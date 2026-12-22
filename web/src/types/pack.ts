@@ -1,0 +1,255 @@
+import { z } from 'zod';
+
+// ==================== Corpus Pack Schemas ====================
+export const ListeningItemSchema = z.object({
+  itemId: z.string().min(1),
+  module: z.literal('listening').default('listening'),
+  word: z.string().min(1),
+  answers: z.array(z.string().min(1)).min(1),
+  pos: z.string().default('n.'),
+  phonetic: z.string().default(''),
+  zh: z.string().min(1),
+  contextBefore: z.string().default(''),
+  contextAfter: z.string().default(''),
+  wordLimit: z.string().default('NO MORE THAN TWO WORDS'),
+  speakText: z.string().default(''),
+  audioUrl: z.string().optional(),
+  tags: z.array(z.string()).default([]),
+  contentHash: z.string().default(''),
+});
+
+export const ParaphrasePairSchema = z.object({
+  stem: z.string(),
+  passage: z.string(),
+  zh: z.string(),
+});
+
+export const ReadingItemSchema = z.object({
+  itemId: z.string().min(1),
+  module: z.literal('reading').default('reading'),
+  topic: z.string().min(1),
+  tokens: z.array(z.string()).min(10),
+  anchorTokenIndices: z.array(z.number().int().nonnegative()).min(1),
+  statement: z.string().min(1),
+  answer: z.enum(['TRUE', 'FALSE', 'NOT GIVEN']),
+  trapType: z.string().default('synonym_paraphrase'),
+  explanation: z.string().min(1),
+  paraphrases: z.array(ParaphrasePairSchema).default([]),
+  tags: z.array(z.string()).default(['reading_tfng']),
+  contentHash: z.string().default(''),
+});
+
+export const CollocationItemSchema = z.object({
+  phrase: z.string().min(1),
+  zh: z.string().min(1),
+});
+
+export const WritingItemSchema = z.object({
+  itemId: z.string().min(1),
+  module: z.literal('writing').default('writing'),
+  taskType: z.enum(['task1', 'task2']),
+  title: z.string().min(1),
+  topicTag: z.string().default('general'),
+  prompt: z.string().min(1),
+  visualKind: z.enum(['svg', 'markdownTable', 'image', 'none']).default('none'),
+  visualData: z.string().default(''),
+  trTrapAlert: z.string().default(''),
+  scaffold: z.array(z.string()).default([]),
+  collocations: z.array(CollocationItemSchema).default([]),
+  tags: z.array(z.string()).default(['writing']),
+  contentHash: z.string().default(''),
+});
+
+export const SpeakingPart3Schema = z.object({
+  question: z.string().min(1),
+  angle_hint: z.string().default(''),
+});
+
+export const SpeakingItemSchema = z.object({
+  itemId: z.string().min(1),
+  module: z.literal('speaking').default('speaking'),
+  title: z.string().min(1),
+  linkedThemes: z.array(z.string()).default([]),
+  cueCard: z.string().min(1),
+  bullets: z.array(z.string()).default([]),
+  sampleKeywords: z.string().default(''),
+  hiddenStoryNotes: z.string().default(''),
+  part3Questions: z.array(SpeakingPart3Schema).min(1),
+  collocations: z.array(CollocationItemSchema).default([]),
+  tags: z.array(z.string()).default(['speaking']),
+  contentHash: z.string().default(''),
+});
+
+export const CorpusPackSchema = z.object({
+  packId: z.string().min(1),
+  packName: z.string().min(1),
+  version: z.string().default('1.0.0'),
+  listening: z.array(ListeningItemSchema).default([]),
+  reading: z.array(ReadingItemSchema).default([]),
+  writing: z.array(WritingItemSchema).default([]),
+  speaking: z.array(SpeakingItemSchema).default([]),
+});
+
+export type ListeningItem = z.infer<typeof ListeningItemSchema>;
+export type ReadingItem = z.infer<typeof ReadingItemSchema>;
+export type WritingItem = z.infer<typeof WritingItemSchema>;
+export type SpeakingItem = z.infer<typeof SpeakingItemSchema>;
+export type CorpusPack = z.infer<typeof CorpusPackSchema>;
+
+// ==================== Self-Contained FSRS Card & Local DB Records ====================
+export type CardKind = 'listening_spell' | 'reading_synonym' | 'writing_collocation';
+
+export interface CardSnapshot {
+  word: string;
+  cardKind: CardKind;
+  prompt: string;
+  answers: string[];
+  phonetic?: string;
+  pos?: string;
+  zhHint?: string;
+  clozePattern?: string;
+  contextSentence?: string;
+  audioUrl?: string;
+  detail?: string;
+}
+
+export interface FsrsCardRecord {
+  cardId: string;
+  itemId: string;
+  source: string;
+  snapshot: CardSnapshot;
+  errataUpdated?: boolean;
+  // ts-fsrs serialized fields
+  due: number;
+  stability: number;
+  difficulty: number;
+  elapsed_days: number;
+  scheduled_days: number;
+  learning_steps: number;
+  reps: number;
+  lapses: number;
+  state: number;
+  last_review?: number;
+}
+
+export interface ReviewLogRecord {
+  eventId: string;
+  cardId: string;
+  rating: 1 | 2 | 3 | 4;
+  clientTs: number;
+  synced: 0 | 1;
+}
+
+export type ErrorTag =
+  | 'plural_omission'
+  | 'double_consonant'
+  | 'vowel_order'
+  | 'listening_distractor'
+  | 'listening_wordlimit'
+  | 'tfng_overinference'
+  | 'reading_anchor_miss';
+
+export interface MistakeEventRecord {
+  eventId: string;
+  dayKey: string;
+  ts: number;
+  module: 'fsrs' | 'listening' | 'reading' | 'writing' | 'speaking' | 'cambridge';
+  itemId: string;
+  target: string;
+  userInput: string;
+  errorTags: ErrorTag[];
+  deviceType: 'desktop-kb' | 'touch-pad';
+  synced: 0 | 1;
+}
+
+export interface EssayReviewDimension {
+  band: string;
+  comment: string;
+}
+
+export const AiEssayReviewSchema = z.object({
+  overallBand: z.string(),
+  trOrTa: z.object({ band: z.string(), comment: z.string() }),
+  cc: z.object({ band: z.string(), comment: z.string() }),
+  lr: z.object({ band: z.string(), comment: z.string() }),
+  gra: z.object({ band: z.string(), comment: z.string() }),
+  recommendedCollocations: z
+    .array(z.object({ phrase: z.string().min(1), zh: z.string().min(1) }))
+    .default([]),
+});
+
+export type AiEssayReview = z.infer<typeof AiEssayReviewSchema>;
+
+export interface WritingDraftRecord {
+  draftId: string; // e.g. itemId
+  taskType: 'task1' | 'task2';
+  promptTitle: string;
+  content: string;
+  wordCount: number;
+  updatedAt: number;
+  lastReview?: AiEssayReview;
+}
+
+export interface SpeakingRecordingSegment {
+  segmentKey: 'part2' | 'part3_q1' | 'part3_q2';
+  label: string;
+  promptText: string;
+  blob: Blob;
+  mimeType: string;
+  sizeBytes: number;
+  durationSec: number;
+  recordedAt: number;
+}
+
+export interface SpeakingSessionRecord {
+  sessionId: string; // itemId
+  title: string;
+  keywords: string;
+  updatedAt: number;
+  segments: Record<string, SpeakingRecordingSegment>;
+}
+
+export interface PlaylistStep {
+  stepId: string;
+  module: 'fsrs' | 'listening' | 'reading' | 'writing' | 'speaking';
+  badge: string;
+  title: string;
+  description: string;
+  targetCount: number;
+  filterTag?: string;
+  estimatedMinutes: number;
+  completed?: boolean;
+}
+
+export interface StudyPlanRecord {
+  dayKey: string;
+  source: 'L0_LOCAL' | 'L1_API' | 'L1_CLIPBOARD';
+  version: number;
+  headline: string;
+  summary: string;
+  dueLockedCount: number;
+  newCardsQuota: number;
+  playlist: PlaylistStep[];
+  updatedAt: number;
+}
+
+export const AiCoachPlanResponseSchema = z.object({
+  encouragementHeadline: z.string().min(1),
+  encouragementSummary: z.string().default(''),
+  newCardsQuota: z.number().min(0).max(15).default(5),
+  focusListeningTag: z.string().default('plural_trap'),
+  focusReadingTrap: z.string().default('comparative_unmentioned'),
+  recommendedOutputMode: z.enum(['writing_task1', 'writing_task2', 'speaking']).default('writing_task1'),
+});
+
+export type AiCoachPlanResponse = z.infer<typeof AiCoachPlanResponseSchema>;
+
+export interface UserProfileRecord {
+  id: 'singleton';
+  targetPreset: '6.0' | '6.5' | '7.0+';
+  defaultSpeed: 1.0 | 1.2 | 1.4;
+  accent: 'en-GB' | 'en-AU';
+  importedPacks: Array<{ packId: string; packName: string; version: string; importedAt: number }>;
+  streakDays: number;
+  lastActiveDayKey: string;
+}

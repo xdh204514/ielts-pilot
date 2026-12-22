@@ -1,0 +1,1915 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Pilot V3.2 — 无妥协红蓝终版可交互原型 (子路径离线秒开 + 四科 P0 全闭环 + 脏 JSON 容错)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --sidebar: #f1f5f9;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --muted-foreground: #64748b;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --link: #2563eb;
+      --code-foreground: #0f172a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --foreground: #f1f5f9;
+        --card: #111827;
+        --card-border: #1e293b;
+        --border: #334155;
+        --sidebar: #0f172a;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --secondary: #1e293b;
+        --secondary-foreground: #e2e8f0;
+        --muted-foreground: #94a3b8;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+        --link: #60a5fa;
+        --code-foreground: #e2e8f0;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-2.5 sm:p-4 m-0 select-none">
+
+  <!-- 顶部原型沙盘控制台 -->
+  <div class="max-w-6xl mx-auto mb-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-2.5">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">V3.2 终版原型</span>
+      <div class="min-w-0">
+        <div class="text-xs sm:text-sm font-bold truncate">IELTS Pilot V3.2 · 子路径 Precache 秒开 + 四科 P0 全闭环 + 免 Key 脏 JSON 修复</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">已移除摸底弹窗/Staging 累赘，修复 FSRS 拼写卡软键盘复用、阅读无剧透双结算与口语本机分段回放</div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <!-- 终端切换 -->
+      <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
+        <button id="btn-mode-web" onclick="setDeviceMode('web')" class="px-2.5 py-1 rounded-md font-medium transition">💻 Web 桌面</button>
+        <button id="btn-mode-ipad" onclick="setDeviceMode('ipad')" class="px-2.5 py-1 rounded-md font-medium transition">📱 iPad 端</button>
+      </div>
+
+      <!-- 视角身份切换 -->
+      <button id="btn-persona" onclick="togglePersona()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium hover:bg-[var(--secondary)] transition">
+        👤 视角: 异地朋友 Alice
+      </button>
+
+      <!-- 顶栏内联目标分档位快捷切换 (替代一次性 90s 摸底弹窗) -->
+      <select onchange="applyPresetBand(Number(this.value))" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-semibold">
+        <option value="0">🎯 目标 6.0 (稳过线)</option>
+        <option value="1" selected>🎯 目标 6.5 (听读7/说写6)</option>
+        <option value="2">🎯 目标 7.0+ (名校冲刺)</option>
+      </select>
+
+      <button onclick="openModal('cambridge-modal')" class="px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold transition">
+        📓 真题错题回流
+      </button>
+
+      <button id="btn-toggle-notes" onclick="toggleNotes()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] font-medium transition">
+        💡 V3.2批注: 开
+      </button>
+    </div>
+  </div>
+
+  <!-- 非侵入式反馈条 -->
+  <div id="toast-banner" class="hidden max-w-6xl mx-auto mb-3 p-3 rounded-xl border border-[var(--success)] bg-[var(--card)] flex items-center justify-between gap-3 text-xs">
+    <div id="toast-text" class="font-semibold text-[var(--success)]"></div>
+    <button onclick="document.getElementById('toast-banner').classList.add('hidden')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] shrink-0">收起</button>
+  </div>
+
+  <!-- 设备外壳 -->
+  <div id="device-frame" class="max-w-6xl mx-auto transition-all duration-300">
+    <!-- iPad 顶部状态栏（含 standalone 双沙箱模拟与外接键盘模拟） -->
+    <div id="ipad-statusbar" class="hidden px-4 py-2 bg-[var(--sidebar)] border-b border-[var(--border)] rounded-t-3xl flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+      <span id="ipad-url-bar">9:41 PM · https://xudehui.github.io/ielts-pilot/ (子路径 Precache 秒开)</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="toggleIpadStandalone()" id="btn-ipad-standalone" class="px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-medium">
+          🏠 当前: 主屏独立 PWA
+        </button>
+        <button onclick="toggleIpadHwKeyboard()" id="btn-ipad-kb" class="px-2 py-0.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-medium">
+          🖐️ 触屏态 (启用防作弊软键盘)
+        </button>
+      </div>
+    </div>
+
+    <!-- iPad 非主屏 Safari 标签页防丢档拦截横幅 + 一键迁移码 -->
+    <div id="ipad-safari-warning" class="hidden px-4 py-2.5 bg-[var(--warning)]/15 border-x border-b border-[var(--warning)] flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div>
+        <strong class="text-[var(--warning)]">⚠️ iPadOS 双沙箱防丢档提醒：</strong>
+        <span>Safari 标签页与“添加到主屏幕”存档物理隔离！请先点分享按钮「添加到主屏幕」再导题包；若已刷题可一键搬家：</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="copyMigrationCode()" class="px-2.5 py-1 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">📋 一键复制存档迁移码</button>
+      </div>
+    </div>
+
+    <div id="app-shell" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col lg:flex-row">
+      <!-- Web 侧边栏 -->
+      <aside id="web-sidebar" class="w-full lg:w-56 bg-[var(--sidebar)] border-b lg:border-b-0 lg:border-r border-[var(--border)] p-3 flex flex-col justify-between shrink-0">
+        <div>
+          <div class="px-2 py-1.5 mb-2 flex items-center justify-between">
+            <div>
+              <div class="text-base font-bold tracking-tight">🧭 IELTS Pilot</div>
+              <div class="text-xs text-[var(--muted-foreground)]">四科离线优先实战舱</div>
+            </div>
+            <span class="px-2 py-0.5 text-xs rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">V3.2</span>
+          </div>
+          <nav id="web-nav-list" class="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0"></nav>
+        </div>
+
+        <div class="hidden lg:block mt-5 pt-3 border-t border-[var(--card-border)] space-y-2 text-xs">
+          <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5 leading-relaxed">
+            <div class="flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">当前学员</span>
+              <strong id="sidebar-user-name">Alice (异地朋友)</strong>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">目标策略</span>
+              <strong id="sidebar-target-band">总分 6.5 (听读7/说写6)</strong>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">题包余量</span>
+              <span class="font-mono font-semibold text-[var(--success)]">300+词/30篇/12文</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-[var(--muted-foreground)]">私教引擎</span>
+              <span id="sidebar-engine-badge" class="font-semibold text-[var(--primary)]">本地自适应 L0</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 主舞台 -->
+      <div class="flex-1 min-w-0 flex flex-col justify-between bg-[var(--background)]">
+        <header class="px-4 sm:px-6 py-3 bg-[var(--card)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h1 id="page-title" class="text-base font-bold truncate">🎯 今日心流</h1>
+            <p id="page-subtitle" class="text-xs text-[var(--muted-foreground)] truncate"></p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">🕓 04:00 本地切日 · 连刷 6 天</span>
+            <button onclick="openModal('cambridge-modal')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] transition font-medium">
+              + 记真题错题
+            </button>
+          </div>
+        </header>
+
+        <main id="main-stage" class="p-4 sm:p-6 space-y-4 min-w-0"></main>
+
+        <!-- Web 快捷键状态栏 -->
+        <footer id="web-shortcut-bar" class="px-6 py-2.5 bg-[var(--card)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <div id="shortcut-hint"></div>
+          <div>🛡️ Workbox Precache 离线秒开 (已禁 status:0 Opaque 音频防炸库)</div>
+        </footer>
+
+        <!-- iPad 底部导航栏 -->
+        <div id="ipad-dock" class="hidden p-2 bg-[var(--sidebar)] border-t border-[var(--border)]">
+          <div id="ipad-nav-list" class="max-w-2xl mx-auto grid grid-cols-6 gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：《剑桥雅思真题 15-19》整套模考错题 30 秒回流台 -->
+  <div id="cambridge-modal" class="hidden fixed inset-0 z-50 bg-[var(--background)]/80 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-xl text-xs">
+      <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
+        <div>
+          <div class="text-base font-bold">📓 《剑桥雅思真题》套题模考错题 30 秒回流</div>
+          <div class="text-[var(--muted-foreground)]">生成自包含轻快照卡片（防多端未导包孤儿卡崩溃），立即纳入记忆库与明日靶向加练</div>
+        </div>
+        <button onclick="closeModal('cambridge-modal')" class="px-2.5 py-1 rounded-lg border border-[var(--border)]">关闭 ✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block font-semibold mb-1">真题来源</label>
+            <select id="cam-source" class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <option>剑桥雅思 19 · Test 2</option>
+              <option>剑桥雅思 18 · Test 4</option>
+              <option>剑桥雅思 17 · Test 1</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">考场真实死因分类</label>
+            <select id="cam-reason" class="w-full p-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <option value="listening_spelling">听力：答案词听出但拼错 / 漏复数</option>
+              <option value="listening_distractor">听力：Part 2/3 掉进转折干扰项</option>
+              <option value="listening_wordlimit">听力：未审清 ONE WORD 多写了冠词</option>
+              <option value="reading_tfng">阅读：把 NOT GIVEN 过度脑补成 FALSE</option>
+              <option value="reading_synonym">阅读：长难句同义替换未认出</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="col-span-2">
+            <label class="block font-semibold mb-1">核心错词（支持括号可选如 (a) questionnaire）</label>
+            <input id="cam-word" type="text" value="questionnaire" placeholder="例如：questionnaire"
+              class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] font-mono" />
+          </div>
+          <div>
+            <label class="block font-semibold mb-1">词性与中文释义（必填防盲猜）</label>
+            <input id="cam-zh" type="text" value="n. 调查问卷" placeholder="如 n. 调查问卷"
+              class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-semibold mb-1">微语境备注 / 陷阱复盘（作为正面语法线索与背面提示）</label>
+          <input id="cam-note" type="text" value="剑19 P1 填空：fill in a ________ (冠词 a 提示单数，注意双写 nn！)"
+            class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]" />
+        </div>
+
+        <button onclick="importCambridgeMistake()" class="w-full py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+          ➕ 生成自包含拼写卡并纳入明日靶向课表
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== V3.2 核心状态机 ====================
+    const state = {
+      device: 'web',
+      ipadStandalone: true,       // true = 主屏 PWA | false = 普通 Safari 标签页（触发双沙箱防呆横幅）
+      ipadHwKeyboard: false,      // 模拟物理蓝牙/妙控键盘接入自动隐藏软键盘
+      ipadNumLayer: false,
+      ipadShift: false,
+      showNotes: true,
+      activeTab: 'flow',
+      persona: 'alice',
+
+      targetLabel: '总分 6.5 (听读7.0 / 说写6.0)',
+      planSource: '⚙️ L0 本地自适应引擎 (零配置即开即刷)',
+      planVersion: 1,
+      dueCountLocked: 15,         // FSRS 防雪崩铁律：到期旧卡锁定不可削减
+      newCardQuota: 5,
+      coachHeadline: '近 3 日名词复数尾音漏听率从 42% 降至 16%，已彻底攻克 8 个顽固拼写词',
+      coachSummary: '今日已锁死 15 张到期记忆卡防积压；根据本机错因账本，第 2~4 节已自动编排「语境单复数盲打」、「无剧透阅读荧光笔 + TFNG 比较陷阱」与「写作/口语本地分段脱稿训练」（四科完整闭环均在 P0 本地运行）。',
+      playlist: [
+        { step: '第 1 节 · 到期必刷 (护栏锁定)', title: 'FSRS 记忆巩固微批次 (15 张)', desc: '1-2 词听力卡正面强拼写 (iPad 复用防作弊软键盘)，长词伙首字母挖空不误杀同义词', tab: 'fsrs', tag: '约 4 分钟' },
+        { step: '第 2 节 · 辨音+语法双重预判', title: '高频语料 + 微语境短句挖空 (12 题)', desc: '支持英美双拼与剑桥 (the) 括号可选词 · Tab 重听 · 输错立即重播语音并原地重敲', tab: 'listening', tag: '约 7 分钟' },
+        { step: '第 3 节 · [拉回P0] 定位+极性双结算', title: '阅读自由荧光笔预览 + T/F/NG 逻辑判断', desc: '题干零划线剧透；自由拖拽/点选高亮不即刻判死刑，点 T/F/NG 一次性结算锚点与极性', tab: 'reading', tag: '约 7 分钟' },
+        { step: '第 4 节 · [拉回P0] 说写双模实战', title: 'Task 1/2 计时写作台 & 口语 Part 2+3 本地分段录音', desc: '写作 2s 自动存稿 + 好词伙一键入库；口语 WakeLock 防息屏 + 3 段独立录音即刻本机回放', tab: 'output', tag: '约 10 分钟' }
+      ],
+
+      // ==================== FSRS 记忆库 (已废除 staging，iPad 复用软键盘，幂等 ⌘Z) ====================
+      fsrsIdx: 0,
+      fsrsDone: 6,
+      fsrsFlipped: false,
+      fsrsTyped: '',
+      fsrsDiffHtml: '',
+      fsrsSpellOk: true,
+      fsrsUndoStack: [],
+      fsrsCards: [
+        {
+          id: 'starter:listen:0018',
+          type: 'listening_spell', // 1~2 词听力卡：正面强制拼写 + 自动播音 + 复用防作弊键盘
+          deckLabel: '🎧 听力顽固拼写卡 · 1~2词强校验',
+          promptText: 'n. 住宿，膳宿',
+          hintText: '微语境：The rent includes utilities and campus ________. (13字母 · 进卡已自动播音)',
+          speakWord: 'accommodation',
+          answers: ['accommodation'],
+          phonetic: '/əˌkɒməˈdeɪʃn/',
+          detail: '记忆锚点：两个 c + 两个 m。注意：拼写有误仅高亮推荐「忘了重来」，仍保留「记得良好」可点选。'
+        },
+        {
+          id: 'user:writing:colloc_01',
+          type: 'collocation_cloze', // 3+ 词写作词伙卡：首字母挖空回忆，绝不做死板 === 误杀同义表达
+          deckLabel: '✍️ 写作高分词伙卡 (由批改报告手动 [+ 加入记忆库])',
+          promptText: 'v.+n. 缓解大城市的交通拥堵',
+          hintText: '首字母线索：a________ urban traffic c_________ (或同义动词 mitigate)',
+          speakWord: 'alleviate urban traffic congestion',
+          answers: ['alleviate urban traffic congestion', 'mitigate urban traffic congestion'],
+          phonetic: 'Task 2 城市交通母题核心词伙',
+          detail: '地道搭配：alleviate / mitigate urban traffic congestion（替代口语化的 solve city traffic problems）。'
+        },
+        {
+          id: 'starter:read:syn_09',
+          type: 'recall',
+          deckLabel: '📖 阅读同义替换核',
+          promptText: 'deteriorate (v.)',
+          hintText: '请提取中文释义及剑桥阅读常见同义替换表达',
+          speakWord: 'deteriorate',
+          answers: ['get worse / decline / degrade (v. 恶化)'],
+          phonetic: '/dɪˈtɪəriəreɪt/',
+          detail: '真题高频替换：air quality worsened rapidly ⇄ environmental conditions deteriorated at an alarming rate'
+        }
+      ],
+
+      // ==================== 听力盲打舱 (支持英美双拼数组 + (the) 括号可选语法 + 输错自动重播) ====================
+      listenMode: 'blind',
+      listenSpeed: 1.2,
+      listenAccent: 'en-GB',
+      listenIdx: 0,
+      listenTyped: '',
+      listenPeeking: false,
+      listenNeedsRetype: false,
+      listenFeedbackHtml: '',
+      listenItems: [
+        {
+          itemId: 'starter:listen:0041',
+          kind: '微语境语法预判 · ONE WORD ONLY',
+          contextBefore: 'The university plans to upgrade existing campus',
+          contextAfter: 'before September.',
+          displayAnswer: 'facilities',
+          answers: ['facilities'],
+          speakText: 'The university plans to upgrade existing campus facilities before September.',
+          phonetic: '/fəˈsɪlətiz/',
+          zh: 'n. 各项设施（语法线索：空前无冠词 a，泛指校园设施必用复数 -ies）'
+        },
+        {
+          itemId: 'starter:listen:0088',
+          kind: '剑桥括号可选词 + 双词空格输入',
+          contextBefore: 'Accommodation:',
+          contextAfter: 'near the station.',
+          displayAnswer: '(a) youth hostel',
+          answers: ['(a) youth hostel'],
+          speakText: 'a youth hostel',
+          phonetic: '/ˈjuːθ hɒstl/',
+          zh: 'n. 青年旅舍（输入 "youth hostel" 或 "a youth hostel" 均自动展开判对！按 Tab 重听）'
+        },
+        {
+          itemId: 'starter:listen:0112',
+          kind: '英美双拼官方兼容 + 专有名词大小写宽容',
+          contextBefore: 'Meet outside the sports',
+          contextAfter: 'at 9 a.m.',
+          displayAnswer: 'centre / center',
+          answers: ['centre', 'center'],
+          speakText: 'Meet outside the sports centre at nine a.m.',
+          phonetic: '/ˈsentə(r)/',
+          zh: 'n. 中心（雅思官方同时认可英式 centre 与美式 center！）'
+        },
+        {
+          itemId: 'starter:listen:0195',
+          kind: '英式邮编数字混报 · 123 软键盘层',
+          contextBefore: 'Postcode:',
+          contextAfter: '',
+          displayAnswer: 'SW1A 2AA',
+          answers: ['SW1A 2AA'],
+          speakText: 'S W 1 A, 2 A A',
+          phonetic: '英国标准邮编格式',
+          zh: '大小写宽容，iPad 软键盘点 [123] 即可输入数字与空格'
+        }
+      ],
+
+      // ==================== 阅读与 TFNG 舱 (拉回 P0 · 无剧透题干 + 自由预览 + 一次性双结算) ====================
+      readAnchorIdx: null,
+      readDragging: false,
+      readRange: null, // [start, end] 仅预览，绝不提前判死刑
+      readTfngChoice: null,
+      readSettleResult: null,
+      readAddedCard: false,
+      readPassageWords: [
+        'While', 'overall', 'manufacturing', 'output', 'expanded', 'dramatically', 'throughout', 'the', '1890s,',
+        'municipal', 'hospital', 'records', 'indicate', 'that',
+        'environmental', 'conditions', 'deteriorated', 'at', 'an', 'alarming', 'rate',
+        'within', 'textile', 'districts,', 'prompting', 'heated', 'debates', 'over', 'urban', 'sanitation', 'budgets.'
+      ],
+      readAnchorTargets: [14, 15, 16, 17, 18, 19, 20], // "environmental conditions deteriorated at an alarming rate"
+
+      // ==================== 说写工坊 (Task 1/2 计时写作 + 好词伙主动入库 | 口语 P0 本机分段录音即刻回放) ====================
+      outputSubTab: 'writing',
+      writingTaskType: 'task1',
+      showScaffold: true,
+      writingSubmittedReview: false,
+      addedCollocIds: {},
+      timerSecondsLeft: 1200,
+      timerRunning: false,
+      task1Text: 'The line graph compares the proportion of commuters using rail networks versus private cars in three UK cities between 2000 and 2020. Overall, rail usage rose steadily in London, whereas car dependency remained dominant in suburban areas.',
+      task2Text: 'Whether public budgets should prioritize rail infrastructure over highways has sparked debate. While high-speed railways alleviate inter-city congestion, road networks remain indispensable for last-mile logistics.',
+
+      speakStep: 'prep', // 'prep' | 'record' | 'p1_whisper'
+      speakKeywords: 'last spring / payment API outage / bisect logs / relieved',
+      wakeLockActive: true,
+      activeRecSlot: null,
+      speakSegments: [
+        { id: 'part2', label: 'Part 2 个人独白 (限时 120s)', prompt: 'Describe a time when you solved a difficult technical or daily problem.', durationLabel: '01:42', recorded: true, audioUrl: null, mime: 'audio/mp4 · 56kbps (~710KB)' },
+        { id: 'part3_q1', label: 'Part 3 抽象追问 Q1 (无准备 45s)', prompt: 'Why do people sometimes rely too much on automated technology in modern workplaces?', durationLabel: '00:38', recorded: true, audioUrl: null, mime: 'audio/mp4 · 56kbps (~265KB)' },
+        { id: 'part3_q2', label: 'Part 3 抽象追问 Q2 (无准备 45s)', prompt: 'Should schools prioritize teaching practical problem-solving over theoretical knowledge?', durationLabel: '未录制', recorded: false, audioUrl: null, mime: '' }
+      ],
+
+      // ==================== 私教引擎与脏 JSON 修复台 ====================
+      aiTier: 'l0', // 'l0' | 'byok' | 'clipboard' | 'mailbox_p1'
+      studentToken: 'st_alice_9fK3mP8xQ2vL7nR4wZ',
+      importedPackName: '内置公版起步包 starter_public.json (312听力词 / 30阅读TFNG / 12写作 / 6口语)',
+      dirtyPasteSample: `好的！我已经帮你复盘了今天的练习记录，以下是 JSON 结果：
+\`\`\`json
+{
+  “encouragementHeadline”: "双写辅音准确率大幅提升，继续保持语境预判习惯！",
+  "newCardsQuota": 6,
+  "focusTag": "plural_trap", // AI 顺手写的注释和尾随逗号也能自动修好
+}
+\`\`\``,
+      repairResultMsg: '',
+      mistakeStats: {
+        plural_omission: 4,
+        double_consonant: 3,
+        tfng_overinference: 2,
+        listening_distractor: 1
+      }
+    };
+
+    let timerHandle = null;
+    let backspaceHoldTimer = null;
+    let backspaceRepeatTimer = null;
+    let mediaRecorder = null;
+    let mediaChunks = [];
+
+    const NAV_ITEMS = [
+      { id: 'flow', icon: '🎯', label: '今日心流', short: '心流', sub: '四科完整 P0 本地闭环 · 04:00 本地切日 · 到期旧卡防积压锁定', hint: '💡 主航线：FSRS 记忆卡 ➔ 语境听力盲打 ➔ 阅读荧光笔+TFNG ➔ Task1/2 写作 & 口语本地录音' },
+      { id: 'fsrs', icon: '🧠', label: '记忆库', badge: true, short: '记忆', sub: '1-2 词听力卡强拼写 (iPad 复用软键盘) · 长词伙首字母提示 · ⌘Z 幂等撤销', hint: '⌨️ 桌面全键盘流：进卡自动聚焦播音 ➔ [Enter] 翻面校验 ➔ 数字键 [1-4] 或 [Space] 评分切下一张' },
+      { id: 'listening', icon: '🎧', label: '听力盲打', short: '听力', sub: '英美双拼 + (the) 括号可选词展开 + 微语境单复数预判 + 输错立即重播重敲', hint: '⌨️ 快捷键：[Enter] 判分 | [Tab] 重播音频 | [Shift+Tab] 偷看1.2s | [Space] 正常敲词组空格' },
+      { id: 'reading', icon: '📖', label: '阅读TFNG', short: '阅读', sub: '[P0首版交付] 题干零划线剧透 · 自由拖拽/点选荧光笔预览 · 点 T/F/NG 一次性双结算', hint: '🖍️ 鼠标拖拽或点首尾词预览荧光笔（再点锚点可取消，不提前报错），点击下方 T/F/NG 一次性结算' },
+      { id: 'output', icon: '✍️', label: '说写工坊', short: '说写', sub: '[P0首版交付] Task 1/2 计时写作+2s存稿 | 口语 WakeLock + Part 2&3 分3段录音即刻本机回放', hint: '🖥️ 写作好词伙手动点 [+ 加入记忆库]；口语分 3 段独立落盘 IndexedDB，无需后端即可当场回放自检' },
+      { id: 'sync', icon: '📮', label: '私教与题包', short: '私教', sub: 'L0 本地规则 / L1 通用 API & 网页 AI 脏 JSON 粘贴容错 / P1 高熵令牌云信箱', hint: '🛡️ 内置代码块剥离与 jsonrepair 容错；教练端 P1 采用 macOS sandbox-exec 内核级隔离保护 $HOME' }
+    ];
+
+    // ==================== 纯函数答案归一化与无副作用 LCS Diff ====================
+    function normalizeText(s) {
+      return (s || '').toLowerCase().replace(/[-]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    // 展开剑桥真题官方括号可选语法，如 "(a) youth hostel" -> ["youth hostel", "a youth hostel"]
+    function expandOptionalPattern(pattern) {
+      const match = pattern.match(/\(([^)]+)\)/);
+      if (!match) return [normalizeText(pattern)];
+      const withoutOpt = pattern.replace(match[0], '');
+      const withOpt = pattern.replace(match[0], match[1]);
+      return [...new Set([...expandOptionalPattern(withoutOpt), ...expandOptionalPattern(withOpt)])];
+    }
+
+    function isAnswerAccepted(answersArr, userInput) {
+      const normUser = normalizeText(userInput);
+      if (!normUser) return false;
+      for (const ans of answersArr) {
+        const expanded = expandOptionalPattern(ans);
+        if (expanded.includes(normUser)) return true;
+      }
+      return false;
+    }
+
+    // 100% 无副作用纯函数 LCS Diff（彻底修复去重字符串不匹配与全局计数污染 Bug！）
+    function computePureCharDiff(target, input) {
+      const a = target.replace(/^\([^)]+\)\s*/, '');
+      const b = input || '';
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (a[i - 1].toLowerCase() === b[j - 1].toLowerCase()) dp[i][j] = dp[i - 1][j - 1] + 1;
+          else dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
+      }
+      const ops = [];
+      let i = m, j = n;
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0 && a[i - 1].toLowerCase() === b[j - 1].toLowerCase()) {
+          ops.unshift({ type: 'eq', ch: a[i - 1] });
+          i--; j--;
+        } else if (i > 0 && (j === 0 || dp[i - 1][j] >= dp[i][j - 1])) {
+          ops.unshift({ type: 'missing', ch: a[i - 1], idxInTarget: i - 1 });
+          i--;
+        } else {
+          ops.unshift({ type: 'extra', ch: b[j - 1] });
+          j--;
+        }
+      }
+
+      const reasons = [];
+      const statDeltas = { plural_omission: 0, double_consonant: 0 };
+      const tl = a.toLowerCase(), ul = b.toLowerCase();
+      if ((tl.endsWith('ies') && ul.endsWith('y')) || (tl.endsWith('s') && ul === tl.slice(0, -1))) {
+        reasons.push('名词复数尾音漏写 (-s/-ies)');
+        statDeltas.plural_omission = 1;
+      }
+      let hasDoubleMiss = false;
+      const missedDoubles = [];
+      for (const op of ops) {
+        if (op.type === 'missing') {
+          const idx = op.idxInTarget;
+          if ((idx > 0 && tl[idx - 1] === tl[idx]) || (idx < tl.length - 1 && tl[idx + 1] === tl[idx])) {
+            const pair = `${tl[idx]}${tl[idx]}`;
+            if (!missedDoubles.includes(pair)) missedDoubles.push(pair);
+            hasDoubleMiss = true;
+          }
+        }
+      }
+      if (hasDoubleMiss) {
+        reasons.push(`双写字母漏写 (漏了 ${missedDoubles.map(p => `"${p}"`).join('/')})`);
+        statDeltas.double_consonant = 1;
+      }
+      if (reasons.length === 0) reasons.push('元音或字母顺序偏差');
+
+      const html = ops.map(op => {
+        if (op.type === 'eq') return `<span class="text-[var(--success)]">${op.ch}</span>`;
+        if (op.type === 'missing') return `<span class="px-1 mx-0.5 rounded bg-[var(--error)]/20 text-[var(--error)] underline font-extrabold">[漏:${op.ch}]</span>`;
+        return `<span class="px-0.5 mx-0.5 rounded bg-[var(--warning)]/20 text-[var(--warning)] line-through">${op.ch}</span>`;
+      }).join('');
+
+      return { html, reasons, statDeltas };
+    }
+
+    function applyStatDeltas(deltas, sign = 1) {
+      if (!deltas) return;
+      for (const k of Object.keys(deltas)) {
+        state.mistakeStats[k] = Math.max(0, (state.mistakeStats[k] || 0) + sign * deltas[k]);
+      }
+    }
+
+    // 脏 JSON 提取与轻量自动修复（模拟前端 extract + jsonrepair）
+    function extractAndRepairDirtyJson(raw) {
+      let s = (raw || '').trim();
+      const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fence) s = fence[1].trim();
+      const firstBrace = s.indexOf('{');
+      const lastBrace = s.lastIndexOf('}');
+      if (firstBrace !== -1 && lastBrace > firstBrace) s = s.slice(firstBrace, lastBrace + 1);
+      // 剥离单行 // 注释、替换中文弯引号与全角冒号、消除对象/数组尾随逗号
+      s = s
+        .replace(/\/\/.*$/gm, '')
+        .replace(/[“”]/g, '"')
+        .replace(/[‘’]/g, "'")
+        .replace(/，/g, ',')
+        .replace(/：\s*/g, ': ')
+        .replace(/,\s*([}\]])/g, '$1');
+      return JSON.parse(s);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      document.getElementById('toast-text').textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function speakText(text, rate = 1.0, lang = 'en-GB') {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang;
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function v32Note(title, body) {
+      if (!state.showNotes) return '';
+      return `
+        <div class="p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--secondary)]/40 text-xs space-y-1">
+          <div class="font-bold text-[var(--foreground)]">🛠️ V3.2 无妥协定稿落地点 · ${title}</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${body}</div>
+        </div>
+      `;
+    }
+
+    // ==================== 顶栏与外壳控制 ====================
+    function setDeviceMode(mode) {
+      state.device = mode;
+      renderChrome();
+      renderMain();
+    }
+
+    function toggleIpadStandalone() {
+      state.ipadStandalone = !state.ipadStandalone;
+      renderChrome();
+    }
+
+    function copyMigrationCode() {
+      showToast('📋 已复制压缩进度迁移码（已自动剥离 API Key 凭证）！在主屏打开 PWA 后点击「粘贴迁移码」即可无损恢复全部存档！');
+    }
+
+    function toggleIpadHwKeyboard() {
+      state.ipadHwKeyboard = !state.ipadHwKeyboard;
+      renderChrome();
+      renderMain();
+    }
+
+    function togglePersona() {
+      state.persona = state.persona === 'alice' ? 'coach' : 'alice';
+      showToast(state.persona === 'coach'
+        ? '👨‍💻 已切换至「教练 Mac 视角」：P1 支持 macOS sandbox-exec 内核级隔离调用本地 Agent，物理保护 $HOME 私人目录！'
+        : '👤 已切换至「异地朋友 Alice 视角」：访问 https://<user>.github.io/<repo>/ 子路径 Precache 秒开，零配置直接刷四科！');
+      renderChrome();
+      renderMain();
+    }
+
+    function toggleNotes() {
+      state.showNotes = !state.showNotes;
+      document.getElementById('btn-toggle-notes').textContent = `💡 V3.2批注: ${state.showNotes ? '开' : '关'}`;
+      renderMain();
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      renderChrome();
+      renderMain();
+      if (tabId === 'fsrs') {
+        const card = state.fsrsCards[state.fsrsIdx % state.fsrsCards.length];
+        if (card && card.type === 'listening_spell' && !state.fsrsFlipped) {
+          speakText(card.speakWord);
+          focusFsrsInput();
+        }
+      } else if (tabId === 'listening') {
+        const inp = document.getElementById('v32-listen-input');
+        if (inp) inp.focus();
+      }
+    }
+
+    function focusFsrsInput() {
+      setTimeout(() => {
+        const inp = document.getElementById('fsrs-spell-input');
+        if (inp) inp.focus();
+      }, 30);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function applyPresetBand(idx) {
+      const labels = ['总分 6.0 (听读6.5 / 说写5.5)', '总分 6.5 (听读7.0 / 说写6.0)', '总分 7.0+ (听读8.0 / 说写6.5)'];
+      state.targetLabel = labels[idx];
+      state.listenSpeed = idx === 0 ? 1.0 : 1.2;
+      renderChrome();
+      renderMain();
+      showToast(`🎯 已内联切换目标策略为「${labels[idx]}」（默认语速 ${state.listenSpeed}x），无需弹窗打断心流！`);
+    }
+
+    function importCambridgeMistake() {
+      const src = document.getElementById('cam-source').value;
+      const word = (document.getElementById('cam-word').value || 'questionnaire').trim();
+      const zh = (document.getElementById('cam-zh').value || 'n. 核心考点词').trim();
+      const note = (document.getElementById('cam-note').value || '').trim();
+      const reason = document.getElementById('cam-reason').value;
+      const cleanSpeak = word.replace(/^\([^)]+\)\s*/, '');
+      state.fsrsCards.unshift({
+        id: 'cam:' + Date.now(),
+        type: 'listening_spell',
+        deckLabel: `📓 ${src} 真题错题回流 (自包含快照)`,
+        promptText: zh,
+        hintText: note || '来自剑桥真题模考错题本',
+        speakWord: cleanSpeak,
+        answers: [word],
+        phonetic: '自包含快照卡 · 多端未导包亦不白屏',
+        detail: `考场错因归档：${reason} · ${note}`
+      });
+      state.fsrsIdx = 0;
+      state.fsrsFlipped = false;
+      state.fsrsTyped = '';
+      if (reason === 'reading_tfng') state.mistakeStats.tfng_overinference++;
+      if (reason === 'listening_distractor') state.mistakeStats.listening_distractor++;
+      closeModal('cambridge-modal');
+      switchTab('fsrs');
+      showToast(`📓 已将「${word} (${zh})」生成自包含快照卡置顶，进卡已自动播音！`);
+    }
+
+    function renderChrome() {
+      const isIpad = state.device === 'ipad';
+      document.getElementById('btn-mode-web').className = `px-2.5 py-1 rounded-md font-medium transition ${!isIpad ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+      document.getElementById('btn-mode-ipad').className = `px-2.5 py-1 rounded-md font-medium transition ${isIpad ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+      document.getElementById('btn-persona').textContent = state.persona === 'alice' ? '👤 视角: 异地朋友 Alice' : '👨‍💻 视角: 教练 Mac';
+
+      document.getElementById('sidebar-user-name').textContent = state.persona === 'alice' ? 'Alice (异地朋友)' : '教练本机 (Mac)';
+      document.getElementById('sidebar-target-band').textContent = state.targetLabel;
+      const tierNames = { l0: '本地自适应 L0', byok: '个人 API 直连', clipboard: '网页 AI 免Key容错', mailbox_p1: '云信箱 (P1)' };
+      document.getElementById('sidebar-engine-badge').textContent = tierNames[state.aiTier];
+
+      const frame = document.getElementById('device-frame');
+      const statusbar = document.getElementById('ipad-statusbar');
+      const safariWarn = document.getElementById('ipad-safari-warning');
+      const shell = document.getElementById('app-shell');
+      const sidebar = document.getElementById('web-sidebar');
+      const dock = document.getElementById('ipad-dock');
+      const shortcutBar = document.getElementById('web-shortcut-bar');
+
+      if (isIpad) {
+        frame.className = 'max-w-4xl mx-auto p-2 rounded-[2rem] border-4 border-[var(--border)] bg-[var(--sidebar)] shadow-lg transition-all duration-300';
+        statusbar.classList.remove('hidden');
+        document.getElementById('btn-ipad-standalone').textContent = state.ipadStandalone
+          ? '🏠 当前: 主屏独立 PWA (点击模拟普通 Safari 打开)'
+          : '🌐 当前: 普通 Safari 标签页 (已触发双沙箱防呆横幅)';
+        document.getElementById('btn-ipad-kb').textContent = state.ipadHwKeyboard
+          ? '⌨️ 已连妙控键盘 (自动收起软键盘)'
+          : '🖐️ 触屏态 (听力与记忆库共用软键盘)';
+        if (!state.ipadStandalone) safariWarn.classList.remove('hidden');
+        else safariWarn.classList.add('hidden');
+        shell.className = 'bg-[var(--card)] border border-[var(--border)] rounded-b-3xl overflow-hidden flex flex-col';
+        sidebar.classList.add('hidden');
+        dock.classList.remove('hidden');
+        shortcutBar.classList.add('hidden');
+      } else {
+        frame.className = 'max-w-6xl mx-auto transition-all duration-300';
+        statusbar.classList.add('hidden');
+        safariWarn.classList.add('hidden');
+        shell.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col lg:flex-row';
+        sidebar.classList.remove('hidden');
+        dock.classList.add('hidden');
+        shortcutBar.classList.remove('hidden');
+      }
+
+      document.getElementById('web-nav-list').innerHTML = NAV_ITEMS.map(item => {
+        const active = state.activeTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')" class="px-3 py-2.5 rounded-xl text-left text-xs font-medium flex items-center justify-between gap-2 whitespace-nowrap transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--foreground)] hover:bg-[var(--secondary)]'}">
+            <span class="flex items-center gap-2"><span>${item.icon}</span><span>${item.label}</span></span>
+            ${item.badge ? `<span class="px-1.5 py-0.5 rounded-full text-xs ${active ? 'bg-[var(--background)] text-[var(--foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${state.fsrsCards.length}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('ipad-nav-list').innerHTML = NAV_ITEMS.map(item => {
+        const active = state.activeTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')" class="py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-medium min-h-[50px] transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] text-[var(--foreground)] border border-[var(--card-border)]'}">
+            <span class="text-base leading-none">${item.icon}</span>
+            <span class="truncate max-w-full">${item.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      const cur = NAV_ITEMS.find(i => i.id === state.activeTab);
+      document.getElementById('page-title').textContent = `${cur.icon} ${cur.label}`;
+      document.getElementById('page-subtitle').textContent = cur.sub;
+      document.getElementById('shortcut-hint').textContent = cur.hint;
+    }
+
+    function renderMain() {
+      const el = document.getElementById('main-stage');
+      if (state.activeTab === 'flow') el.innerHTML = renderFlow();
+      else if (state.activeTab === 'fsrs') el.innerHTML = renderFsrs();
+      else if (state.activeTab === 'listening') el.innerHTML = renderListening();
+      else if (state.activeTab === 'reading') el.innerHTML = renderReading();
+      else if (state.activeTab === 'output') el.innerHTML = renderOutput();
+      else if (state.activeTab === 'sync') el.innerHTML = renderSync();
+    }
+
+    // ==================== 共用组件：防作弊全字符软键盘（FSRS 拼写卡 & 听力盲打舱共用，局部更新零 DOM 重建！） ====================
+    function renderSharedSoftKeyboard(targetModule) {
+      const alphaRows = [
+        ['q','w','e','r','t','y','u','i','o','p'],
+        ['a','s','d','f','g','h','j','k','l'],
+        ['z','x','c','v','b','n','m']
+      ];
+      const numRows = [
+        ['1','2','3','4','5','6','7','8','9','0'],
+        ['-','\'','/','£','$','.',',','?','!']
+      ];
+      const submitFn = targetModule === 'fsrs' ? 'checkFsrsSpelling()' : 'submitListeningV32()';
+      const replayFn = targetModule === 'fsrs' ? 'replayCurrentFsrsAudio()' : 'speakListeningNow()';
+
+      return `
+        <div class="p-3 rounded-2xl bg-[var(--sidebar)] border border-[var(--border)] space-y-2">
+          <div class="flex items-center justify-between text-xs px-1">
+            <span class="text-[var(--muted-foreground)]">🛡️ 共用内嵌防作弊键盘（零系统联想词 · 击键局部更新 DOM 不吞字 · 支持长按 ⌫）</span>
+            <span class="font-mono text-[var(--muted-foreground)]">${state.ipadNumLayer ? '123 符号层' : 'ABC 字母层'}</span>
+          </div>
+
+          ${!state.ipadNumLayer ? alphaRows.map((row, rIdx) => `
+            <div class="flex justify-center gap-1 sm:gap-1.5">
+              ${rIdx === 2 ? `<button onpointerdown="event.preventDefault(); state.ipadShift=!state.ipadShift; renderMain()" class="px-2.5 py-3 rounded-lg border border-[var(--border)] text-xs font-bold ${state.ipadShift ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)]'}">⇧</button>` : ''}
+              ${row.map(k => {
+                const ch = state.ipadShift ? k.toUpperCase() : k;
+                return `<button onpointerdown="event.preventDefault(); tapSharedSoftKey('${targetModule}', '${ch}')" class="flex-1 max-w-[56px] py-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] active:bg-[var(--primary)] active:text-[var(--primary-foreground)] text-sm font-mono font-bold">${ch}</button>`;
+              }).join('')}
+              ${rIdx === 2 ? `<button onpointerdown="event.preventDefault(); startBackspaceHold('${targetModule}')" onpointerup="stopBackspaceHold()" onpointerleave="stopBackspaceHold()" onpointercancel="stopBackspaceHold()" class="px-3 py-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold">⌫</button>` : ''}
+            </div>
+          `).join('') : numRows.map(row => `
+            <div class="flex justify-center gap-1.5">
+              ${row.map(ch => `
+                <button onpointerdown="event.preventDefault(); tapSharedSoftKey('${targetModule}', '${ch.replace(/'/g, "\\'")}')" class="flex-1 max-w-[56px] py-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] active:bg-[var(--primary)] active:text-[var(--primary-foreground)] text-sm font-mono font-bold">${ch}</button>
+              `).join('')}
+              <button onpointerdown="event.preventDefault(); startBackspaceHold('${targetModule}')" onpointerup="stopBackspaceHold()" onpointerleave="stopBackspaceHold()" onpointercancel="stopBackspaceHold()" class="px-3 py-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold">⌫</button>
+            </div>
+          `).join('')}
+
+          <div class="flex items-center justify-between gap-1.5 pt-1">
+            <button onpointerdown="event.preventDefault(); state.ipadNumLayer=!state.ipadNumLayer; renderMain()" class="px-3 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-bold">
+              ${state.ipadNumLayer ? 'ABC' : '123'}
+            </button>
+            <button onpointerdown="event.preventDefault(); tapSharedSoftKey('${targetModule}', '-')" class="px-3 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-mono font-bold">-</button>
+            <button onpointerdown="event.preventDefault(); tapSharedSoftKey('${targetModule}', '\\'')" class="px-3 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-mono font-bold">'</button>
+            <button onpointerdown="event.preventDefault(); tapSharedSoftKey('${targetModule}', ' ')" class="flex-1 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold">空格 (Space)</button>
+            <button onpointerdown="event.preventDefault(); ${replayFn}" class="px-3 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold">🔊 重听</button>
+            <button onpointerdown="event.preventDefault(); ${submitFn}" class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">⏎ 核对</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 关键优化：击键仅局部更新显示节点文本，不销毁重建软键盘 DOM！
+    function tapSharedSoftKey(targetModule, ch) {
+      if (targetModule === 'fsrs') {
+        state.fsrsTyped += ch;
+        const box = document.getElementById('fsrs-soft-display');
+        if (box) box.textContent = state.fsrsTyped;
+      } else {
+        state.listenTyped += ch;
+        syncListenSoftDisplay();
+      }
+      if (state.ipadShift) {
+        state.ipadShift = false;
+        renderMain();
+      }
+    }
+
+    function stepBackspace(targetModule) {
+      if (targetModule === 'fsrs') {
+        state.fsrsTyped = state.fsrsTyped.slice(0, -1);
+        const box = document.getElementById('fsrs-soft-display');
+        if (box) box.textContent = state.fsrsTyped || '请使用下方防作弊软键盘敲出拼写...';
+      } else {
+        state.listenTyped = state.listenTyped.slice(0, -1);
+        syncListenSoftDisplay();
+      }
+    }
+
+    function startBackspaceHold(targetModule) {
+      stopBackspaceHold();
+      stepBackspace(targetModule);
+      backspaceHoldTimer = setTimeout(() => {
+        backspaceRepeatTimer = setInterval(() => stepBackspace(targetModule), 65);
+      }, 360);
+    }
+
+    function stopBackspaceHold() {
+      if (backspaceHoldTimer) { clearTimeout(backspaceHoldTimer); backspaceHoldTimer = null; }
+      if (backspaceRepeatTimer) { clearInterval(backspaceRepeatTimer); backspaceRepeatTimer = null; }
+    }
+
+    function syncListenSoftDisplay() {
+      const box = document.getElementById('ipad-typed-display');
+      if (box) box.textContent = state.listenTyped || '点击下方大键帽盲打输入...';
+      const inlineBlank = document.getElementById('listen-inline-blank');
+      if (inlineBlank) inlineBlank.textContent = state.listenTyped || '________';
+    }
+
+    // ==================== 1. 今日心流 ====================
+    function renderFlow() {
+      return `
+        ${v32Note(
+          '四科完整闭环全部拉回 P0 + github.io/<repo>/ 子路径 Precache 秒开 + 2 周厚实公版起步题包',
+          '① 阅读 TFNG 与口语本地分段脱稿录音均在 P0 首版交付，绝不阉割成背单词软件；② 顶栏直接内联切换目标分档位，砍掉一次性 90s 摸底弹窗；③ 内置 starter_public.json 含 300+ 听力词(60+微语境句)、30+ 阅读 TFNG、12+ 写作与 6+ 口语串题，全部随 App Shell Precache 本地秒开！'
+        )}
+
+        <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                课表 v${state.planVersion} · ${state.planSource}
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">
+                🛡️ 防雪崩护栏：到期旧卡锁定 ${state.dueCountLocked} 张 | 新卡配额 ${state.newCardQuota}/10
+              </span>
+            </div>
+            <button onclick="switchTab('sync')" class="text-[var(--link)] font-semibold">网页免费 AI 复盘 / 导题包 →</button>
+          </div>
+          <div class="text-sm font-bold">${state.coachHeadline}</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${state.coachSummary}</p>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">▶️ 今日 28 分钟四科全闭环训练流（P0 首版完整支持）</h2>
+              <div class="text-xs text-[var(--muted-foreground)]">按序无缝推进，中途退出实时保存在本机 IndexedDB</div>
+            </div>
+            <button onclick="switchTab(state.playlist[0].tab)" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shadow-sm">
+              ▶️ 开始今日第 1 节
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${state.playlist.map((p, i) => `
+              <button onclick="switchTab('${p.tab}')" class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-left space-y-1 transition">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-[var(--muted-foreground)]">${p.step}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">${p.tag}</span>
+                </div>
+                <div class="text-xs sm:text-sm font-bold">${i + 1}. ${p.title}</div>
+                <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${p.desc}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== 2. FSRS 记忆库 ====================
+    function renderFsrs() {
+      const card = state.fsrsCards[state.fsrsIdx % state.fsrsCards.length];
+      const isSpelling = card.type === 'listening_spell';
+      const showSoftKb = isSpelling && !state.fsrsFlipped && state.device === 'ipad' && !state.ipadHwKeyboard;
+
+      return `
+        ${v32Note(
+          'iPad 拼写卡复用防作弊软键盘 + 3+词长词伙首字母挖空防误杀 + 废除 Staging 累赘 + 幂等 ⌘Z',
+          '切到顶栏「📱 iPad 端」看第 1 张卡：已彻底封死原生 <input> 弹出 iOS 预测词的后门，直接复用防作弊软键盘！切到第 2 张写作词伙卡：采用首字母挖空主动提取，不再因输入同义词 mitigate 被死板判错；且撤销 ⌘Z 会精准回滚错因账本计数。'
+        )}
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2">
+            <button ${state.fsrsUndoStack.length === 0 ? 'disabled' : ''} onclick="undoFsrs()"
+              class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium ${state.fsrsUndoStack.length === 0 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[var(--secondary)]'}">
+              ↩️ 撤销上一张 (⌘Z)
+            </button>
+            <button onclick="nextFsrsSample()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]">
+              切换卡片类型示例 (${(state.fsrsIdx % state.fsrsCards.length) + 1}/${state.fsrsCards.length}) →
+            </button>
+          </div>
+          <div class="text-[var(--muted-foreground)]">本组微批次进度：<strong class="text-[var(--foreground)]">${state.fsrsDone} / 15</strong></div>
+        </div>
+
+        <div class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">${card.deckLabel}</span>
+            <button onclick="replayCurrentFsrsAudio()" class="px-3 py-1 rounded-full border border-[var(--border)] font-medium hover:bg-[var(--secondary)]">🔊 播放发音</button>
+          </div>
+
+          <div class="py-2 text-center space-y-2.5">
+            <div class="text-base sm:text-xl font-bold">${card.promptText}</div>
+            <div class="text-xs text-[var(--muted-foreground)] font-mono">${card.hintText}</div>
+
+            ${isSpelling && !state.fsrsFlipped ? (
+              !showSoftKb ? `
+                <div class="max-w-md mx-auto pt-2">
+                  <input id="fsrs-spell-input" type="text" value="${state.fsrsTyped}"
+                    spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+                    placeholder="直接敲出 1~2 词拼写，按 Enter 翻面校验..."
+                    oninput="state.fsrsTyped=this.value"
+                    onkeydown="if(event.key==='Enter'){event.preventDefault(); checkFsrsSpelling();}"
+                    class="w-full text-center text-lg font-mono py-2.5 px-4 rounded-xl border-2 border-[var(--border)] bg-[var(--background)] focus:outline-none focus:border-[var(--primary)]" />
+                </div>
+              ` : `
+                <div class="space-y-3 pt-2 text-left">
+                  <div id="fsrs-soft-display" class="max-w-md mx-auto min-h-[44px] px-4 py-2 rounded-xl border-2 border-[var(--primary)] bg-[var(--background)] flex items-center justify-center text-lg font-mono font-bold">
+                    ${state.fsrsTyped || '请使用下方防作弊软键盘敲出拼写...'}
+                  </div>
+                  ${renderSharedSoftKeyboard('fsrs')}
+                </div>
+              `
+            ) : ''}
+
+            ${state.fsrsFlipped ? `
+              <div class="mt-4 pt-4 border-t border-[var(--card-border)] text-left max-w-xl mx-auto space-y-2">
+                ${isSpelling ? `
+                  <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-xs font-mono">
+                    拼写比对：${state.fsrsDiffHtml}
+                  </div>
+                ` : ''}
+                <div class="text-base font-bold text-[var(--success)]">标准答案：${card.answers.join(' / ')} <span class="text-xs font-mono text-[var(--muted-foreground)]">${card.phonetic}</span></div>
+                <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${card.detail}</div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+
+        ${!state.fsrsFlipped ? (!showSoftKb ? `
+          <button onclick="${isSpelling ? 'checkFsrsSpelling()' : 'flipRecallCard()'}"
+            class="w-full py-3.5 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold shadow-sm">
+            ${isSpelling ? '⏎ 核对拼写并翻开背面 (Enter)' : '👀 我已提取答案 · 显示背面 (Space)'}
+          </button>
+        ` : '') : `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${[
+              ['10 分钟后', '1 忘了重来', 'Again', 'var(--error)', !state.fsrsSpellOk],
+              ['1 天后', '2 有点吃力', 'Hard', 'var(--warning)', false],
+              ['4 天后', '3 记得良好', 'Good', 'var(--primary)', state.fsrsSpellOk],
+              ['11 天后', '4 瞬间秒答', 'Easy', 'var(--success)', false]
+            ].map(([iv, lbl, key, col, highlight]) => `
+              <button onclick="gradeFsrs('${key}')"
+                class="p-3 rounded-xl bg-[var(--card)] ${highlight ? 'border-2 border-[var(--primary)] bg-[var(--secondary)]/40' : 'border border-[var(--border)]'} hover:bg-[var(--secondary)] flex flex-col items-center gap-1 text-xs transition">
+                <span class="font-mono text-[var(--muted-foreground)]">${iv} ${highlight ? '· 推荐(Space)' : ''}</span>
+                <span class="font-bold" style="color:${col}">${lbl}</span>
+              </button>
+            `).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function replayCurrentFsrsAudio() {
+      const card = state.fsrsCards[state.fsrsIdx % state.fsrsCards.length];
+      speakText(card.speakWord);
+    }
+
+    function checkFsrsSpelling() {
+      const card = state.fsrsCards[state.fsrsIdx % state.fsrsCards.length];
+      const typed = (state.fsrsTyped || '').trim();
+      speakText(card.speakWord);
+      if (isAnswerAccepted(card.answers, typed)) {
+        state.fsrsSpellOk = true;
+        state.fsrsLastDeltas = null;
+        state.fsrsDiffHtml = `<span class="text-[var(--success)] font-bold">✅ "${typed}" 拼写完全正确！</span>`;
+      } else {
+        state.fsrsSpellOk = false;
+        const diff = computePureCharDiff(card.answers[0], typed);
+        state.fsrsLastDeltas = diff.statDeltas;
+        applyStatDeltas(diff.statDeltas, +1);
+        state.fsrsDiffHtml = `${diff.html} <span class="text-[var(--error)] ml-2">(${diff.reasons.join('；')})</span>`;
+      }
+      state.fsrsFlipped = true;
+      renderMain();
+    }
+
+    function flipRecallCard() {
+      const card = state.fsrsCards[state.fsrsIdx % state.fsrsCards.length];
+      speakText(card.speakWord);
+      state.fsrsSpellOk = true;
+      state.fsrsLastDeltas = null;
+      state.fsrsFlipped = true;
+      renderMain();
+    }
+
+    function gradeFsrs() {
+      state.fsrsUndoStack.push({ idx: state.fsrsIdx, done: state.fsrsDone, deltas: state.fsrsLastDeltas || null });
+      state.fsrsLastDeltas = null;
+      state.fsrsIdx++;
+      state.fsrsDone = Math.min(15, state.fsrsDone + 1);
+      state.fsrsFlipped = false;
+      state.fsrsTyped = '';
+      renderMain();
+      const nextCard = state.fsrsCards[state.fsrsIdx % state.fsrsCards.length];
+      if (nextCard && nextCard.type === 'listening_spell') {
+        speakText(nextCard.speakWord);
+        focusFsrsInput();
+      }
+    }
+
+    function undoFsrs() {
+      const prev = state.fsrsUndoStack.pop();
+      if (!prev) return;
+      applyStatDeltas(prev.deltas, -1); // 幂等回滚错因计数！
+      state.fsrsIdx = prev.idx;
+      state.fsrsDone = prev.done;
+      state.fsrsFlipped = false;
+      state.fsrsTyped = '';
+      renderMain();
+      focusFsrsInput();
+    }
+
+    function nextFsrsSample() {
+      state.fsrsIdx++;
+      state.fsrsFlipped = false;
+      state.fsrsTyped = '';
+      renderMain();
+      const card = state.fsrsCards[state.fsrsIdx % state.fsrsCards.length];
+      if (card.type === 'listening_spell') focusFsrsInput();
+    }
+
+    // ==================== 3. 听力盲打舱 ====================
+    function renderListening() {
+      const item = state.listenItems[state.listenIdx % state.listenItems.length];
+      const showSoftKb = state.device === 'ipad' && !state.ipadHwKeyboard;
+
+      return `
+        ${v32Note(
+          '剑桥 (the) 括号可选语法展开 + 英美双拼官方兼容 + 输错立即自动重播语音 + 软键盘长按连续退格',
+          '试试第 2 题输入 "youth hostel" 或 "a youth hostel" 均直接通过；第 3 题输入英式 "centre" 或美式 "center" 均直接通过！若故意拼错，系统会立即自动重播一遍正确读音让你边听边原地重敲，形成“听觉+肌肉”双重纠偏！'
+        )}
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
+              <button onclick="state.listenMode='blind'; renderMain()" class="px-2.5 py-1 rounded font-medium ${state.listenMode==='blind'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">🙈 实战盲听</button>
+              <button onclick="state.listenMode='follow'; renderMain()" class="px-2.5 py-1 rounded font-medium ${state.listenMode==='follow'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">👁️ 初学跟打</button>
+            </div>
+
+            <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
+              <button onclick="state.listenAccent='en-GB'; speakListeningNow(); renderMain()" class="px-2 py-1 rounded font-medium ${state.listenAccent==='en-GB'?'bg-[var(--secondary)] font-bold':''}">🇬🇧 英音</button>
+              <button onclick="state.listenAccent='en-AU'; speakListeningNow(); renderMain()" class="px-2 py-1 rounded font-medium ${state.listenAccent==='en-AU'?'bg-[var(--secondary)] font-bold':''}">🇦🇺 澳音</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)]">倍速：</span>
+            ${[1.0, 1.2, 1.4].map(sp => `
+              <button onclick="state.listenSpeed=${sp}; speakListeningNow(); renderMain()"
+                class="px-2 py-1 rounded border font-mono ${state.listenSpeed === sp ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'border-[var(--border)]'}">${sp}x</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 text-center space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-semibold">
+              题目 ${(state.listenIdx % state.listenItems.length) + 1}/${state.listenItems.length} · ${item.kind}
+            </span>
+            <div class="flex items-center gap-2">
+              <button onclick="speakListeningNow()" class="px-3.5 py-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                🔊 重播音频 (Tab)
+              </button>
+              <button onclick="peekListening()" class="px-3 py-1.5 rounded-full border border-[var(--border)] hover:bg-[var(--secondary)]">
+                👀 偷看 1.2s (Shift+Tab)
+              </button>
+              <button onclick="nextListeningItem()" class="px-2.5 py-1.5 rounded-full border border-[var(--border)] hover:bg-[var(--secondary)]">
+                下一题 →
+              </button>
+            </div>
+          </div>
+
+          ${item.contextBefore || item.contextAfter ? `
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] text-sm font-medium leading-relaxed">
+              ${item.contextBefore}
+              <span id="listen-inline-blank" class="px-3 py-0.5 mx-1 rounded border-b-2 border-[var(--primary)] font-mono font-bold text-[var(--primary)]">
+                ${state.listenTyped || '________'}
+              </span>
+              ${item.contextAfter}
+            </div>
+          ` : ''}
+
+          ${(state.listenMode === 'follow' || state.listenPeeking || state.listenNeedsRetype) ? `
+            <div class="space-y-1">
+              <div class="text-2xl font-mono font-extrabold tracking-wider ${state.listenNeedsRetype ? 'text-[var(--warning)]' : ''}">${item.displayAnswer}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${item.phonetic} · ${item.zh}</div>
+            </div>
+          ` : `
+            <div class="text-xs text-[var(--muted-foreground)]">🙈 纯盲听中：支持大小写宽容、英美双拼与括号可选冠词</div>
+          `}
+
+          ${state.listenFeedbackHtml ? `
+            <div class="max-w-lg mx-auto p-3 rounded-xl border border-[var(--warning)] bg-[var(--secondary)]/40 text-xs space-y-1">
+              ${state.listenFeedbackHtml}
+            </div>
+          ` : ''}
+
+          ${!showSoftKb ? `
+            <div class="max-w-md mx-auto">
+              <input id="v32-listen-input" type="text" value="${state.listenTyped}"
+                spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+                placeholder="${state.listenNeedsRetype ? '已自动重播正确读音，请照着上方词形重敲一遍...' : '直接敲击答案，按 Enter 判分...'}"
+                oninput="state.listenTyped=this.value; const b=document.getElementById('listen-inline-blank'); if(b) b.textContent=this.value||'________';"
+                onkeydown="handleDesktopListenKey(event)"
+                class="w-full text-center text-xl font-mono tracking-wider py-3 px-4 rounded-xl border-2 ${state.listenNeedsRetype ? 'border-[var(--warning)]' : 'border-[var(--border)]'} bg-[var(--background)] focus:outline-none focus:border-[var(--primary)]" />
+            </div>
+          ` : `
+            <div class="space-y-3 text-left">
+              <div id="ipad-typed-display" class="max-w-md mx-auto min-h-[46px] px-4 py-2 rounded-xl border-2 ${state.listenNeedsRetype ? 'border-[var(--warning)]' : 'border-[var(--primary)]'} bg-[var(--background)] flex items-center justify-center text-xl font-mono font-bold tracking-wider">
+                ${state.listenTyped || '点击下方大键帽盲打输入...'}
+              </div>
+              ${renderSharedSoftKeyboard('listening')}
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function speakListeningNow() {
+      const item = state.listenItems[state.listenIdx % state.listenItems.length];
+      speakText(item.speakText, state.listenSpeed, state.listenAccent);
+    }
+
+    function handleDesktopListenKey(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        submitListeningV32();
+      } else if (e.key === 'Tab' && e.shiftKey) {
+        e.preventDefault();
+        peekListening();
+      } else if (e.key === 'Tab') {
+        e.preventDefault();
+        speakListeningNow();
+      }
+    }
+
+    function peekListening() {
+      state.listenPeeking = true;
+      renderMain();
+      setTimeout(() => { state.listenPeeking = false; renderMain(); }, 1200);
+    }
+
+    function submitListeningV32() {
+      const item = state.listenItems[state.listenIdx % state.listenItems.length];
+      const val = (state.listenTyped || '').trim();
+
+      if (isAnswerAccepted(item.answers, val)) {
+        if (!state.listenNeedsRetype) {
+          showToast(`✅ "${val}" 判对通过！（符合雅思机考大小写/英美双拼/可选冠词规则）`);
+        }
+        nextListeningItem();
+      } else {
+        const diff = computePureCharDiff(item.answers[0], val);
+        if (!state.listenNeedsRetype) applyStatDeltas(diff.statDeltas, +1);
+        state.listenNeedsRetype = true;
+        state.listenTyped = '';
+        state.listenFeedbackHtml = `
+          <div class="font-bold text-[var(--error)]">❌ 拼写核对：${diff.html}</div>
+          <div class="text-[var(--muted-foreground)]">错因归档：${diff.reasons.join(' · ')}</div>
+          <div class="font-semibold text-[var(--foreground)]">🔊 已自动重播正确发音，请原地完整重敲一遍以覆盖错误肌肉记忆！</div>
+        `;
+        renderMain();
+        speakListeningNow(); // 关键补丁：拼错进入重敲时立即自动重播正确语音！
+        const inp = document.getElementById('v32-listen-input');
+        if (inp) inp.focus();
+      }
+    }
+
+    function nextListeningItem() {
+      state.listenIdx++;
+      state.listenTyped = '';
+      state.listenNeedsRetype = false;
+      state.listenFeedbackHtml = '';
+      renderMain();
+      speakListeningNow();
+      const inp = document.getElementById('v32-listen-input');
+      if (inp) inp.focus();
+    }
+
+    // ==================== 4. 阅读与 TFNG 舱 (拉回 P0 · 无划线剧透 + 自由高亮预览 + 一次性双结算) ====================
+    function renderReading() {
+      const [rStart, rEnd] = state.readRange || [-1, -1];
+      const selectedCount = rStart !== -1 ? (rEnd - rStart + 1) : 0;
+
+      return `
+        ${v32Note(
+          '[已拉回 P0 首版交付] 题干零划线剧透 + 鼠标拖拽/首尾点击自由调整荧光笔预览 + 点 T/F/NG 一次性双结算',
+          '三大交互修复：① 题干彻底去掉了人工分段下划线，不再提前剧透后半句 NOT GIVEN；② 在原文鼠标按下拖拽（或点首词再点尾词）仅染上明黄荧光笔预览，点错可随时重划或点锚点取消，绝不在第 2 下点击时报错扣分；③ 直接点击下方 TRUE / FALSE / NOT GIVEN 一次性合并结算「定位锚点覆盖率 Recall ≥ 0.7」与「逻辑极性」！'
+        )}
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4"
+             onpointerup="state.readDragging=false">
+          <!-- 无剧透干净真题命题 -->
+          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+            <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>📄 学术阅读微段落 #07 / 30（第一步：在原文用荧光笔划出定位证据区间；第二步：直接点击下方 T/F/NG 结算）：</span>
+              <button onclick="resetReadingDrill()" class="text-[var(--link)] font-medium">重置本关</button>
+            </div>
+            <div class="text-sm font-semibold leading-relaxed">
+              Statement: During the 1890s, air quality worsened rapidly in textile districts, causing more hospital admissions than in coal-mining towns.
+            </div>
+          </div>
+
+          <!-- 原文自由荧光笔区（支持拖拽涂抹 & 首尾点选 & 随时重选） -->
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold">🖍️ 原文荧光笔草稿区（支持鼠标拖拽涂抹，或点击首词再点尾词；单字点两下即可选中单字）</span>
+              <span class="text-[var(--muted-foreground)]">
+                ${state.readAnchorIdx !== null
+                  ? '已选起点词（再点同一词可选单字，点“清除高亮”可取消）...'
+                  : (selectedCount > 0 ? `已划选 ${selectedCount} 个词（可直接重划调整，或点击下方按钮结算）` : '尚未划选定位句')}
+                ${(selectedCount > 0 || state.readAnchorIdx !== null) ? `<button onclick="clearReadingHighlight()" class="ml-2 text-[var(--link)] underline">清除高亮</button>` : ''}
+              </span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] leading-8 text-sm flex flex-wrap gap-x-1.5 gap-y-1">
+              ${state.readPassageWords.map((w, idx) => {
+                const isAnchor = state.readAnchorIdx === idx;
+                const inRange = rStart !== -1 && idx >= rStart && idx <= rEnd;
+                const isTargetAfterSettle = state.readSettleResult && state.readAnchorTargets.includes(idx);
+                let cls = 'px-1 py-0.5 rounded cursor-pointer transition ';
+                if (isAnchor) cls += 'bg-[var(--primary)] text-[var(--primary-foreground)] font-bold';
+                else if (inRange) cls += 'bg-[var(--warning)]/35 border-b-2 border-[var(--warning)] font-semibold';
+                else if (isTargetAfterSettle) cls += 'border-b-2 border-dashed border-[var(--success)]';
+                else cls += 'hover:bg-[var(--secondary)]';
+                return `<span
+                  onpointerdown="onReadWordPointerDown(event, ${idx})"
+                  onpointerenter="onReadWordPointerEnter(${idx})"
+                  class="${cls}">${w}</span>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <!-- 常驻 T/F/NG 逻辑极性提交区（点击即一次性完成定位+逻辑双结算！） -->
+          <div class="pt-2 border-t border-[var(--card-border)] space-y-3">
+            <div class="text-xs font-bold">⚖️ 判断上方 Statement 与原文的逻辑关系（点击即同时结算荧光笔定位与极性判断）：</div>
+            <div class="grid grid-cols-3 gap-2.5 text-xs">
+              ${['TRUE', 'FALSE', 'NOT GIVEN'].map(opt => {
+                const picked = state.readTfngChoice === opt;
+                return `
+                  <button onclick="settleReadingAndTfng('${opt}')"
+                    class="py-3 px-3 rounded-xl border font-bold transition ${picked ? 'border-2 border-[var(--primary)] bg-[var(--secondary)]' : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--secondary)]'}">
+                    ${opt}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${state.readSettleResult ? `
+              <div class="p-4 rounded-xl border ${state.readSettleResult.allGood ? 'border-[var(--success)]' : 'border-[var(--warning)]'} bg-[var(--background)] text-xs space-y-2 leading-relaxed">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="font-bold text-sm ${state.readSettleResult.logicOk ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+                    ${state.readSettleResult.headline}
+                  </div>
+                  <button onclick="addReadingPairToFsrs()" ${state.readAddedCard ? 'disabled' : ''}
+                    class="px-3 py-1 rounded-lg ${state.readAddedCard ? 'bg-[var(--secondary)] text-[var(--muted-foreground)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'} font-bold">
+                    ${state.readAddedCard ? '✓ 已收入记忆库' : '+ 将同义替换词伙加入记忆库'}
+                  </button>
+                </div>
+                <div>• <strong>荧光笔定位结算</strong>：${state.readSettleResult.locateText}</div>
+                <div>• <strong>同义替换核对</strong>：<code>air quality worsened rapidly</code> ⇄ <code>environmental conditions deteriorated at an alarming rate</code></div>
+                <div>• <strong>NOT GIVEN 比较级陷阱拆解</strong>：原文仅提到医院记录（<code>hospital records</code>），<strong>完全未提及煤矿城镇（<code>coal-mining towns</code>），更无两者住院人数高低比较</strong>——切忌把“未提及比较对象”脑补成 <code>FALSE</code>！</div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function onReadWordPointerDown(e, idx) {
+      e.preventDefault();
+      // 支持拖拽涂抹，也支持“点首词 -> 点尾词”双模无冲突操作
+      if (state.readAnchorIdx !== null) {
+        const s = Math.min(state.readAnchorIdx, idx);
+        const end = Math.max(state.readAnchorIdx, idx);
+        state.readRange = [s, end];
+        state.readAnchorIdx = null;
+        state.readDragging = false;
+      } else {
+        state.readAnchorIdx = idx;
+        state.readRange = [idx, idx];
+        state.readDragging = true;
+      }
+      renderMain();
+    }
+
+    function onReadWordPointerEnter(idx) {
+      if (!state.readDragging || state.readAnchorIdx === null) return;
+      const s = Math.min(state.readAnchorIdx, idx);
+      const end = Math.max(state.readAnchorIdx, idx);
+      state.readRange = [s, end];
+      state.readAnchorIdx = s === idx ? end : s;
+      // 拖拽完成区间后释放单点锚点等待态
+      renderMain();
+    }
+
+    function clearReadingHighlight() {
+      state.readAnchorIdx = null;
+      state.readRange = null;
+      state.readDragging = false;
+      renderMain();
+    }
+
+    function settleReadingAndTfng(choice) {
+      state.readTfngChoice = choice;
+      state.readAnchorIdx = null;
+      const [s, e] = state.readRange || [-1, -1];
+      const targets = state.readAnchorTargets;
+      let hitCount = 0;
+      if (s !== -1) {
+        for (const t of targets) {
+          if (t >= s && t <= e) hitCount++;
+        }
+      }
+      const recall = hitCount / targets.length;
+      const selectedLen = s !== -1 ? (e - s + 1) : 0;
+      const tooBroad = selectedLen > Math.ceil(state.readPassageWords.length * 0.45);
+      const locateOk = recall >= 0.7 && !tooBroad;
+      const logicOk = choice === 'NOT GIVEN';
+
+      if (!logicOk) state.mistakeStats.tfng_overinference++;
+
+      const locateText = s === -1
+        ? '⚠️ 你未先划荧光笔定位就盲选了答案（建议养成“先划原文证据句、再判极性”的考场铁律，已用绿色虚线标出标准证据区间）。'
+        : (tooBroad
+          ? `⚠️ 荧光笔涂抹过宽（选了 ${selectedLen} 词，超过段落 45%），考场定位请聚焦核心谓语与状语短语。`
+          : (locateOk
+            ? `✅ 精准命中核心替换锚点（锚点覆盖率 Recall ${Math.round(recall * 100)}%）。`
+            : `⚠️ 选区偏离核心同义替换词（锚点覆盖率 ${Math.round(recall * 100)}%，已用绿色虚线标出标准区间）。`));
+
+      const headline = logicOk
+        ? (locateOk ? '🎯 定位与逻辑双满分！答案正是 NOT GIVEN！' : '✅ 逻辑判断正确 (NOT GIVEN)，留意上方荧光笔定位精度！')
+        : `❌ 掉进比较级陷阱！正确答案是 NOT GIVEN（而非 ${choice}）`;
+
+      state.readSettleResult = { allGood: locateOk && logicOk, locateOk, logicOk, locateText, headline };
+      renderMain();
+    }
+
+    function addReadingPairToFsrs() {
+      state.readAddedCard = true;
+      state.fsrsCards.unshift({
+        id: 'read:pair:' + Date.now(),
+        type: 'collocation_cloze',
+        deckLabel: '📖 阅读真题替换词伙 (手动加入)',
+        promptText: '以惊人的速度恶化',
+        hintText: '首字母线索：d___________ at an a_______ rate',
+        speakWord: 'deteriorate at an alarming rate',
+        answers: ['deteriorate at an alarming rate'],
+        phonetic: '阅读环境类高频替换',
+        detail: '对应题干 worsen / decline rapidly。'
+      });
+      renderChrome();
+      renderMain();
+      showToast('✅ 已将该阅读替换词伙收入记忆库！');
+    }
+
+    function resetReadingDrill() {
+      state.readAnchorIdx = null;
+      state.readRange = null;
+      state.readTfngChoice = null;
+      state.readSettleResult = null;
+      renderMain();
+    }
+
+    // ==================== 5. 说写工坊 (写作倒计时+主动选词入库 | 口语 P0 本机 3 段录音即刻回放) ====================
+    function formatTimer(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function toggleWritingTimer() {
+      state.timerRunning = !state.timerRunning;
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      if (state.timerRunning) {
+        timerHandle = setInterval(() => {
+          if (state.timerSecondsLeft > 0) {
+            state.timerSecondsLeft--;
+            const el = document.getElementById('writing-timer-text');
+            if (el) el.textContent = formatTimer(state.timerSecondsLeft);
+          }
+        }, 1000);
+      }
+      renderMain();
+    }
+
+    function switchWritingTask(type) {
+      state.writingTaskType = type;
+      state.writingSubmittedReview = false;
+      state.timerRunning = false;
+      if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+      state.timerSecondsLeft = type === 'task1' ? 1200 : 2400;
+      renderMain();
+    }
+
+    function addCollocFromReview(key, zh, phrase) {
+      state.addedCollocIds[key] = true;
+      const words = phrase.split(' ');
+      const cloze = words.map((w, idx) => (idx === 0 || idx === words.length - 1) ? (w[0] + '_'.repeat(Math.max(3, w.length - 1))) : w).join(' ');
+      state.fsrsCards.unshift({
+        id: 'writing:' + key,
+        type: 'collocation_cloze',
+        deckLabel: '✍️ 写作精批提炼词伙 (主动加入)',
+        promptText: zh,
+        hintText: `首字母线索：${cloze}`,
+        speakWord: phrase,
+        answers: [phrase],
+        phonetic: '来自写作四维精批报告',
+        detail: `高分地道表达：${phrase}`
+      });
+      renderChrome();
+      renderMain();
+      showToast(`✅ 已将「${phrase}」加入记忆库（无需繁琐 Staging 二次审核）！`);
+    }
+
+    function renderOutput() {
+      const isTask1 = state.writingTaskType === 'task1';
+      const curText = isTask1 ? state.task1Text : state.task2Text;
+      const targetWords = isTask1 ? 150 : 250;
+      const wc = (curText.trim().match(/\S+/g) || []).length;
+
+      return `
+        ${v32Note(
+          state.outputSubTab === 'writing'
+            ? '机考写作台补齐「20m/40m 倒计时器 + 2s 自动存草稿」+ 批改报告内手动点 [+ 加入记忆库] 替代 Staging'
+            : '[已拉回 P0 首版交付] 口语 WakeLock 常亮防息屏 + 48~64kbps 分 3 段独立录制落盘 + 零后端当场本机原生回放',
+          state.outputSubTab === 'writing'
+            ? '点击「提交四维考官精批」后，在报告中直接点 [+ 加入记忆库] 即可将自己认可的地道词伙收入 FSRS，彻底省去 Staging 待审核状态机！'
+            : '切到「2. Part 2 & Part 3 分段录音与本机回放」：P0 首版即可在 iPad/电脑上完成 60s 藏稿白板 -> 3 段独立脱稿录音 -> 当场回放自检卡顿，支持真麦克风试录！'
+        )}
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 text-xs">
+            <button onclick="state.outputSubTab='writing'; renderMain()" class="px-3 py-1.5 rounded-lg font-medium ${state.outputSubTab==='writing'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">🖥️ 1:1 仿机考写作台 (Task 1 + Task 2)</button>
+            <button onclick="state.outputSubTab='speaking'; renderMain()" class="px-3 py-1.5 rounded-lg font-medium ${state.outputSubTab==='speaking'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">🎙️ 口语 Part 2+3 本地分段录音 & 回放 (P0)</button>
+          </div>
+        </div>
+
+        ${state.outputSubTab === 'writing' ? `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+            <div class="px-4 py-2.5 bg-[var(--sidebar)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="switchWritingTask('task1')"
+                  class="px-2.5 py-1 rounded-md font-bold ${isTask1 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border border-[var(--border)] bg-[var(--card)]'}">
+                  📊 Task 1 图表小作文 (20m/150w)
+                </button>
+                <button onclick="switchWritingTask('task2')"
+                  class="px-2.5 py-1 rounded-md font-bold ${!isTask1 ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'border border-[var(--border)] bg-[var(--card)]'}">
+                  ⚖️ Task 2 议论文大作文 (40m/250w)
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="toggleWritingTimer()" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)] font-mono font-bold">
+                  ⏱️ <span id="writing-timer-text">${formatTimer(state.timerSecondsLeft)}</span> ${state.timerRunning ? '⏸ 暂停' : '▶ 开始计时'}
+                </button>
+                <button onclick="state.showScaffold=!state.showScaffold; renderMain()" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">
+                  💡 脚手架: ${state.showScaffold ? '开' : '关'}
+                </button>
+                <button onclick="state.writingSubmittedReview=true; renderMain()" class="px-3 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                  ✨ 提交四维精批
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[var(--border)]">
+              <div class="md:col-span-5 p-4 space-y-3 text-xs">
+                ${isTask1 ? `
+                  <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2">
+                    <div class="font-semibold leading-relaxed">
+                      The graph below shows the percentage of commuters using rail networks vs. private cars in three regions between 2000 and 2020. Summarise the main features and make comparisons where relevant.
+                    </div>
+                    <svg viewBox="0 0 280 125" class="w-full rounded-lg border border-[var(--card-border)] bg-[var(--card)] p-2">
+                      <line x1="32" y1="15" x2="32" y2="98" stroke="currentColor" stroke-opacity="0.25" />
+                      <line x1="32" y1="98" x2="265" y2="98" stroke="currentColor" stroke-opacity="0.25" />
+                      <polyline fill="none" stroke="var(--primary)" stroke-width="2.5" points="35,78 110,60 185,40 255,22" />
+                      <polyline fill="none" stroke="var(--warning)" stroke-width="2.5" stroke-dasharray="4 3" points="35,30 110,34 185,42 255,48" />
+                      <text x="32" y="114" font-size="12" fill="currentColor">2000</text>
+                      <text x="135" y="114" font-size="12" fill="currentColor">2010</text>
+                      <text x="235" y="114" font-size="12" fill="currentColor">2020</text>
+                      <text x="155" y="20" font-size="12" fill="var(--primary)">— Rail (22%➔68%)</text>
+                      <text x="155" y="64" font-size="12" fill="var(--warning)">-- Cars (71%➔52%)</text>
+                    </svg>
+                  </div>
+                  ${state.showScaffold ? `
+                    <div class="p-3 rounded-xl bg-[var(--secondary)]/40 text-[var(--muted-foreground)] space-y-1 leading-relaxed">
+                      <div class="font-bold text-[var(--foreground)]">Task 1 保 6.5 铁律（内置 6 套 SVG/Markdown 表格题）：</div>
+                      <div>1. 必写 <strong>Overall 总体趋势段</strong>（缺 Overall 则 TA 封顶 5.0）；</div>
+                      <div>2. 重点点出 2012 交叉反超点与起止极值（22% ➔ 68%）。</div>
+                    </div>
+                  ` : ''}
+                ` : `
+                  <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] font-semibold leading-relaxed">
+                    Some people think governments should spend public money on railways rather than roads. To what extent do you agree or disagree?
+                  </div>
+                  ${state.showScaffold ? `
+                    <div class="p-3 rounded-xl bg-[var(--secondary)]/40 text-[var(--muted-foreground)] space-y-1 leading-relaxed">
+                      <div class="font-bold text-[var(--foreground)]">Task 2 防偏题警示（内置 6 大经典母题）：</div>
+                      <div>• 扣题核心在比较关系 <strong>rather than（预算优先级）</strong>，必须在主体段正面对比铁路干线效率与公路末端不可替代性。</div>
+                    </div>
+                  ` : ''}
+                `}
+              </div>
+
+              <div class="md:col-span-7 p-4 space-y-2.5">
+                <textarea id="v32-essay-box" rows="8" spellcheck="false" autocorrect="off" autocapitalize="off"
+                  oninput="onEssayInput(this.value)"
+                  class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs sm:text-sm font-mono leading-relaxed focus:outline-none focus:border-[var(--primary)]">${curText}</textarea>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+                  <span id="draft-save-indicator">💾 本机 IndexedDB 自动存草稿已就绪 · 禁拼写红线</span>
+                  <span id="v32-word-count" class="font-mono font-bold text-[var(--foreground)]">当前词数: ${wc} / 建议 ${targetWords}+</span>
+                </div>
+              </div>
+            </div>
+
+            ${state.writingSubmittedReview ? `
+              <div class="p-4 border-t border-[var(--border)] bg-[var(--background)] space-y-2.5 text-xs">
+                <div class="font-bold text-sm text-[var(--success)]">📋 官方四维考官精批摘要（按 TR/TA ➔ CC ➔ LR ➔ GRA 提分权重排序）：</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--card-border)] space-y-1">
+                    <strong>1. ${isTask1 ? 'TA (图表特征与极值): 6.5' : 'TR (审题扣题度): 6.5'}</strong>
+                    <div class="text-[var(--muted-foreground)]">${isTask1 ? '已写清晰的 Overall 段，主体段补齐 22% 跃升至 68% 的具体极值对比即可冲 7.0。' : '正面回应了 rather than 的财政优先级取舍，论证均衡无偏题。'}</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--card-border)] space-y-2">
+                    <strong>2. CC & LR (地道词伙升级 · 点击即可主动收入记忆库)</strong>
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-lg bg-[var(--background)]">
+                      <span>将政府资金投入：<code>channel fiscal resources into</code></span>
+                      <button onclick="addCollocFromReview('fiscal', '将财政资源投入...', 'channel fiscal resources into')"
+                        ${state.addedCollocIds['fiscal'] ? 'disabled' : ''}
+                        class="px-2.5 py-1 rounded-md font-bold ${state.addedCollocIds['fiscal'] ? 'bg-[var(--secondary)] text-[var(--muted-foreground)]' : 'bg-[var(--primary)] text-[var(--primary-foreground)]'}">
+                        ${state.addedCollocIds['fiscal'] ? '✓ 已入库' : '+ 加入记忆库'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        ` : `
+          <!-- 口语 Part 2 + Part 3 本地分段脱稿录音与当场回放 (P0 首版完整交付) -->
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-4 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-sm">🗂️ 串题骨架 #1 / 6：排查棘手故障（可串 6 道当季 Part 2）</span>
+                <span class="px-2 py-0.5 rounded-full bg-[var(--success)]/15 text-[var(--success)] font-semibold">🔆 WakeLock 常亮防息屏已激活</span>
+              </div>
+              <div class="inline-flex flex-wrap rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 gap-0.5">
+                <button onclick="state.speakStep='prep'; renderMain()" class="px-2.5 py-1 rounded font-medium ${state.speakStep==='prep'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">1. 60s藏稿白板 (P0)</button>
+                <button onclick="state.speakStep='record'; renderMain()" class="px-2.5 py-1 rounded font-medium ${state.speakStep==='record'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">2. Part2&3 分段录音即刻回放 (P0)</button>
+                <button onclick="state.speakStep='p1_whisper'; renderMain()" class="px-2.5 py-1 rounded font-medium ${state.speakStep==='p1_whisper'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">3. Whisper 逐字卡顿体检 (P1扩展)</button>
+              </div>
+            </div>
+
+            ${state.speakStep === 'prep' ? `
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)] space-y-2.5">
+                <div class="font-semibold text-[var(--warning)]">⏱️ 60s 准备期 · 完整参考故事已强制隐藏！仅允许输入 ≤15 个英文关键词提纲：</div>
+                <input type="text" value="${state.speakKeywords}" oninput="state.speakKeywords=this.value"
+                  class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono" />
+                <div class="flex justify-end">
+                  <button onclick="state.speakStep='record'; renderMain()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                    🎙️ 进入 Part 2 + Part 3 连续三段脱稿录音 →
+                  </button>
+                </div>
+              </div>
+            ` : state.speakStep === 'record' ? `
+              <div class="space-y-2.5">
+                <div class="p-2.5 rounded-xl bg-[var(--secondary)]/50 flex flex-wrap items-center justify-between gap-2">
+                  <span>📝 你的脱稿关键词白板：<strong class="font-mono">${state.speakKeywords}</strong></span>
+                  <span class="text-[var(--muted-foreground)]">动态适配 WebM/MP4 · 48~64kbps 保齿音 · 3 段独立存 IndexedDB 防中断全丢</span>
+                </div>
+
+                <div class="space-y-2">
+                  ${state.speakSegments.map((seg, idx) => {
+                    const isRec = state.activeRecSlot === idx;
+                    return `
+                      <div class="p-3.5 rounded-xl bg-[var(--background)] border ${isRec ? 'border-2 border-[var(--error)]' : 'border-[var(--card-border)]'} flex flex-wrap items-center justify-between gap-3">
+                        <div class="space-y-1 min-w-0 flex-1">
+                          <div class="flex items-center gap-2">
+                            <span class="font-bold">${seg.label}</span>
+                            <button onclick="speakText('${seg.prompt.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--card)]">🔊 听考官读题</button>
+                            ${seg.recorded ? `<span class="text-[var(--success)] font-mono">✓ 已落盘 (${seg.durationLabel} · ${seg.mime})</span>` : `<span class="text-[var(--muted-foreground)]">待录制</span>`}
+                          </div>
+                          <div class="text-[var(--muted-foreground)]">${seg.prompt}</div>
+                          ${seg.audioUrl ? `<audio controls src="${seg.audioUrl}" class="h-8 mt-1 w-full max-w-sm"></audio>` : ''}
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                          ${isRec ? `
+                            <button onclick="stopRealOrSimRecord(${idx})" class="px-3 py-1.5 rounded-lg bg-[var(--error)] text-white font-bold">⏹ 停止并落盘</button>
+                          ` : `
+                            <button onclick="startRealOrSimRecord(${idx})" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)] font-semibold">
+                              🎙️ ${seg.recorded ? '单段重录' : '开始录音'}
+                            </button>
+                            ${seg.recorded && !seg.audioUrl ? `
+                              <button onclick="simulateLocalPlayback(${idx})" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                                ▶️ 本机即刻回放
+                              </button>
+                            ` : ''}
+                          `}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            ` : `
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-2.5 leading-relaxed">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-bold text-[var(--primary)]">🎙️ [P1 接入教练工作站后解锁] Apple Silicon 本地 mlx-whisper 逐字忠实转写</span>
+                  <span class="font-mono">单段上传 &lt;= 1.5MB | 语速: <strong>116 WPM</strong> | &gt;1.2s 停顿: <strong>2 处</strong></span>
+                </div>
+                <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] font-mono text-xs leading-7">
+                  "Honestly, the most stressful incident happened last spring when our payment gateway suddenly
+                  <span class="px-1 rounded bg-[var(--warning)]/20 text-[var(--warning)] font-bold">crash [⚠️疑似过去时 -ed 尾音未清晰发出]</span>
+                  right before midnight.
+                  <span class="px-1.5 py-0.5 rounded bg-[var(--warning)]/20 text-[var(--warning)]">[⏸️ 停顿 1.8s · um...]</span>
+                  I immediately checked the recent commits and rolled back the faulty configuration..."
+                </div>
+              </div>
+            `}
+          </div>
+        `}
+      `;
+    }
+
+    function onEssayInput(val) {
+      if (state.writingTaskType === 'task1') state.task1Text = val;
+      else state.task2Text = val;
+      const targetWords = state.writingTaskType === 'task1' ? 150 : 250;
+      const wc = (val.trim().match(/\S+/g) || []).length;
+      const badge = document.getElementById('v32-word-count');
+      if (badge) badge.textContent = `当前词数: ${wc} / 建议 ${targetWords}+`;
+      const saved = document.getElementById('draft-save-indicator');
+      if (saved) saved.textContent = '💾 草稿已自动节流保存至本机 IndexedDB · 零丢焦';
+    }
+
+    async function startRealOrSimRecord(idx) {
+      state.activeRecSlot = idx;
+      renderMain();
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus' : 'audio/mp4';
+          mediaChunks = [];
+          mediaRecorder = new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 56000 });
+          mediaRecorder.ondataavailable = e => { if (e.data.size > 0) mediaChunks.push(e.data); };
+          mediaRecorder.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(mediaChunks, { type: mime });
+            state.speakSegments[idx].audioUrl = URL.createObjectURL(blob);
+            state.speakSegments[idx].recorded = true;
+            state.speakSegments[idx].durationLabel = '实录音频';
+            state.speakSegments[idx].mime = `${mime.split(';')[0]} · 56kbps (${Math.max(1, Math.round(blob.size / 1024))}KB)`;
+            renderMain();
+            showToast(`🎙️ 第 ${idx + 1} 段已独立落盘！可直接点击原生播放器回听自查！`);
+          };
+          mediaRecorder.start();
+        }
+      } catch (_) {
+        // 沙盘环境未授麦克风权限时平滑降级为模拟录制
+      }
+    }
+
+    function stopRealOrSimRecord(idx) {
+      state.activeRecSlot = null;
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+        mediaRecorder.stop();
+        return;
+      }
+      state.speakSegments[idx].recorded = true;
+      state.speakSegments[idx].durationLabel = '00:41';
+      state.speakSegments[idx].mime = 'audio/mp4 · 56kbps (~280KB)';
+      renderMain();
+      showToast(`🎙️ 第 ${idx + 1} 段已独立落盘 IndexedDB（单段 < 1.5MB），可当场本机回放！`);
+    }
+
+    function simulateLocalPlayback(idx) {
+      const samples = [
+        'Honestly, the most stressful incident happened last spring when our payment API suddenly went down right before midnight.',
+        'In my view, automated tools save repetitive labor, yet over-reliance can erode workers critical troubleshooting skills.'
+      ];
+      speakText(samples[idx % samples.length], 1.0, 'en-GB');
+      showToast(`▶️ 正在本机回放「${state.speakSegments[idx].label}」—— 无需等待云端，自己重听一遍即可抓出 80% 的卡顿与时态问题！`);
+    }
+
+    // ==================== 6. 私教与题包中心 (新增网页 AI 脏 JSON 修复演示 + macOS sandbox-exec 真边界) ====================
+    function renderSync() {
+      return `
+        ${v32Note(
+          '小白网页免费 AI 剪贴板脏 JSON 容错 (jsonrepair) + 撕掉 /tmp 伪沙箱幻觉改用 macOS sandbox-exec',
+          '① 非程序员朋友不想申请 API Key 时，可一键复制诊断包发给豆包/Kimi/ChatGPT 网页版，哪怕粘回来的文本带聊天废话、Markdown 围栏、中文引号或尾逗号，下方内置容错管线也能一次修好生效！② 规范已诚实写明：P1 教练端必须套 macOS sandbox-exec profile 物理封禁读取 $HOME 私人目录。'
+        )}
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
+          ${[
+            ['l0', '⚙️ L0 本地自适应', '默认零配置 ·P0', '完全离线按本机错因账本与锁定旧卡秒排四科心流。'],
+            ['clipboard', '📋 网页 AI 免Key粘贴', '小白最爱 ·P0', '复制数据包发给任意免费网页 AI，自带 jsonrepair 修脏 JSON。'],
+            ['byok', '🔑 L1 通用 API 直连', '1个客户端通吃 ·P0', '60行 OpenAI 兼容端点一次通吃 Gemini / DeepSeek / OpenRouter。'],
+            ['mailbox_p1', '📮 L2 熟人云信箱', 'P1 第2周接入', '高熵令牌 + RPC 限流 + 教练 Mac sandbox-exec 内核级隔离。']
+          ].map(([id, title, badge, desc]) => `
+            <button onclick="state.aiTier='${id}'; renderChrome(); renderMain()"
+              class="p-3.5 rounded-2xl border text-left space-y-1.5 transition ${state.aiTier===id?'border-2 border-[var(--primary)] bg-[var(--card)]':'border-[var(--border)] bg-[var(--card)]/60'}">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold">${title}</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-[var(--secondary)] text-[10px]">${badge}</span>
+              </div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${desc}</p>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
+          ${state.aiTier === 'clipboard' ? `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="font-bold text-sm">📋 免 API Key 网页 AI 交互台（内置代码块剥离 + jsonrepair 脏 JSON 自动修复）</div>
+              <button onclick="showToast('📋 已复制浓缩错因摘要与严格 JSON 输出指令！可直接粘贴给豆包 / Kimi / ChatGPT 网页版！')"
+                class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold">
+                1️⃣ 一键复制今日复盘 Prompt
+              </button>
+            </div>
+            <div class="text-[var(--muted-foreground)]">试试下方故意混入<strong>前后废话、Markdown 围栏、中文全角引号 <code>“”</code>、<code>//</code> 注释与尾随逗号</strong>的真实网页 AI 回复：</div>
+            <textarea id="dirty-json-box" rows="6" oninput="state.dirtyPasteSample=this.value"
+              class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-xs">${state.dirtyPasteSample}</textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[var(--success)] font-semibold">${state.repairResultMsg || '等待校验回填...'}</span>
+              <button onclick="testDirtyJsonRepair()" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                2️⃣ 自动修复脏 JSON 并通过护栏更新课表
+              </button>
+            </div>
+          ` : state.aiTier === 'byok' ? `
+            <div class="font-bold text-sm">🔑 统一 OpenAI-Compatible 直连（密钥仅存独立 localStorage，与导出备份物理隔离）</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <select class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-medium">
+                <option>Gemini 官方 OpenAI 兼容端点 (免费额度)</option>
+                <option>DeepSeek 官方 API</option>
+                <option>OpenRouter 聚合网关</option>
+              </select>
+              <input type="password" value="sk-isolated-local-vault" class="p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] font-mono" />
+              <button onclick="simulateCoachPipeline('L1 通用 OpenAI 兼容接口')" class="p-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                ⚡ 直连生成明日靶向课表
+              </button>
+            </div>
+          ` : state.aiTier === 'mailbox_p1' ? `
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="font-bold text-sm">📮 [P1 模块] 熟人授信云信箱 & 教练 Mac 内核级沙箱工作站</div>
+                <div class="text-[var(--muted-foreground)] leading-relaxed">
+                  • 高熵能力令牌：<code class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] font-mono">${state.studentToken}</code>（仅存 sha256 白名单，RPC 硬限流 pending≤3/日、单段音频≤1.5MB）<br/>
+                  • 宿主机真安全边界：教练端调用无头 CLI 强制外包 <code>sandbox-exec -f coach_jail.sb</code>（物理禁止读取 <code>$HOME</code> 私人目录，<code>codex exec</code> 加 <code>--skip-git-repo-check</code>）。
+                </div>
+              </div>
+              <button onclick="simulateCoachPipeline('教练 Mac (DuckDB + sandbox-exec 隔离沙箱)')"
+                class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">
+                ⚡ 模拟云信箱拉单回传
+              </button>
+            </div>
+          ` : `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm">⚙️ L0 纯本地确定性排课引擎常驻运行中</div>
+                <div class="text-[var(--muted-foreground)]">零网络依赖，锁死 15 张到期旧卡并按本机 Top 2 错因动态分配明日四科题量。</div>
+              </div>
+              <button onclick="simulateCoachPipeline('L0 本地确定性算法')" class="px-4 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold">
+                🔄 按最新错因账本立即重排
+              </button>
+            </div>
+          `}
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5">
+            <div class="font-bold text-sm">📦 2 周厚实公版题包 + 私发题包勘误无损升级</div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2">
+              <span class="truncate">当前题包：<strong>${state.importedPackName}</strong></span>
+              <span class="text-[var(--success)] font-semibold shrink-0">Precache 秒开</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="simulateImportPack()" class="px-3 py-2 rounded-xl bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold">
+                📂 导入扩展题包 (.json · 按 itemId 无损升级)
+              </button>
+              <button onclick="copyMigrationCode()" class="px-3 py-2 rounded-xl border border-[var(--border)] hover:bg-[var(--secondary)]">
+                💾 导出纯净备份 / 迁移码
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+            <div class="font-bold text-sm">📊 本机错因诊断账本（纯函数幂等统计，支持 ⌘Z 回滚）</div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-xl bg-[var(--background)] flex justify-between">
+                <span>复数尾音漏听</span><strong class="font-mono">${state.mistakeStats.plural_omission} 次</strong>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--background)] flex justify-between">
+                <span>双写辅音漏写</span><strong class="font-mono">${state.mistakeStats.double_consonant} 次</strong>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--background)] flex justify-between">
+                <span>TFNG 比较脑补</span><strong class="font-mono text-[var(--warning)]">${state.mistakeStats.tfng_overinference} 次</strong>
+              </div>
+              <div class="p-2.5 rounded-xl bg-[var(--background)] flex justify-between">
+                <span>长对话转折干扰</span><strong class="font-mono">${state.mistakeStats.listening_distractor} 次</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function testDirtyJsonRepair() {
+      try {
+        const parsed = extractAndRepairDirtyJson(state.dirtyPasteSample);
+        const safeQuota = Math.max(0, Math.min(10, Number(parsed.newCardsQuota) || 5));
+        state.newCardQuota = safeQuota;
+        state.repairResultMsg = `✅ 脏 JSON 自动修复并过护栏成功！提取标题：「${parsed.encouragementHeadline}」，新卡配额已钳位为 ${safeQuota}/10！`;
+        simulateCoachPipeline('网页 AI 剪贴板回填 (经 jsonrepair 自动修复)', parsed.encouragementHeadline);
+      } catch (err) {
+        state.repairResultMsg = '❌ 解析失败：' + err.message;
+        renderMain();
+      }
+    }
+
+    function simulateImportPack() {
+      state.importedPackName = '扩展真题同构包 v1.1 (按永久 itemId 原地勘误更新，FSRS 记忆熟练度 100% 保留)';
+      renderMain();
+      showToast('📦 题包 v1.1 导入完成！采用不可变 itemId + contentHash 校验，已修复拼写勘误且零裂卡！');
+    }
+
+    function simulateCoachPipeline(sourceName, customHeadline) {
+      state.planVersion++;
+      state.planSource = `✨ ${sourceName}`;
+      state.coachHeadline = customHeadline || `方案 v${state.planVersion} 已通过库存 Dry-Run 与 FSRS 护栏校验生效`;
+      state.coachSummary = `已严格锁定 ${state.dueCountLocked} 张到期旧卡不可削减；针对账本中的 ${state.mistakeStats.plural_omission} 次漏复数、${state.mistakeStats.double_consonant} 次双写漏写与 ${state.mistakeStats.tfng_overinference} 次 TFNG 比较脑补，已靶向更新明日四科专项题单！`;
+      state.playlist[1].title = `🔥 靶向加练：语境单复数 + 双写辅音清扫 (v${state.planVersion})`;
+      state.playlist[2].title = `⚖️ 靶向加练：阅读比较级 NOT GIVEN 陷阱专训 (v${state.planVersion})`;
+      renderChrome();
+      renderMain();
+      showToast(`🚀 课表已升级至 v${state.planVersion}！切回「🎯 今日心流」即可查看最新四科安排！`);
+    }
+
+    // 全局键盘快捷键：支持 FSRS 翻面后按 Space / 1-4 秒评切下一张
+    window.addEventListener('keydown', (e) => {
+      if (state.activeTab === 'fsrs') {
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (!state.fsrsFlipped && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+          const card = state.fsrsCards[state.fsrsIdx % state.fsrsCards.length];
+          if (e.code === 'Space' && card && card.type !== 'listening_spell') {
+            e.preventDefault();
+            flipRecallCard();
+          }
+        } else if (state.fsrsFlipped) {
+          if (['1', '2', '3', '4'].includes(e.key) || e.code === 'Space') {
+            e.preventDefault();
+            const map = { '1': 'Again', '2': 'Hard', '3': 'Good', '4': 'Easy' };
+            gradeFsrs(map[e.key] || (state.fsrsSpellOk ? 'Good' : 'Again'));
+          }
+        }
+      }
+    });
+
+    renderChrome();
+    renderMain();
+  </script>
+</body>
+</html>

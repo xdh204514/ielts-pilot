@@ -1,0 +1,179 @@
+import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs';
+import { db, generateUuidV7 } from '../db/db';
+import type { FsrsCardRecord, ReviewLogRecord } from '../types/pack';
+
+const scheduler = fsrs({
+  enable_fuzz: false,
+  enable_short_term: true,
+});
+
+export function toTsFsrsCard(rec: FsrsCardRecord): Card {
+  return {
+    due: new Date(rec.due),
+    stability: rec.stability,
+    difficulty: rec.difficulty,
+    elapsed_days: rec.elapsed_days,
+    scheduled_days: rec.scheduled_days,
+    learning_steps: rec.learning_steps ?? 0,
+    reps: rec.reps,
+    lapses: rec.lapses,
+    state: rec.state,
+    last_review: rec.last_review ? new Date(rec.last_review) : undefined,
+  };
+}
+
+export function formatIntervalDiff(fromMs: number, toMs: number): string {
+  const diffMin = Math.max(1, Math.round((toMs - fromMs) / 60000));
+  if (diffMin < 60) return `${diffMin} 分钟后`;
+  const diffHours = Math.round(diffMin / 60);
+  if (diffHours < 24) return `${diffHours} 小时后`;
+  const diffDays = Math.round(diffHours / 24);
+  if (diffDays < 30) return `${diffDays} 天后`;
+  const diffMonths = (diffDays / 30).toFixed(1);
+  return `${diffMonths} 个月后`;
+}
+
+export interface GradePreviewOption {
+  grade: Grade;
+  ratingNum: 1 | 2 | 3 | 4;
+  keyHint: '1' | '2' | '3' | '4';
+  label: string;
+  intervalText: string;
+}
+
+export function previewCardGrades(rec: FsrsCardRecord, now: Date = new Date()): GradePreviewOption[] {
+  const card = toTsFsrsCard(rec);
+  const outcomes = scheduler.repeat(card, now);
+  const nowMs = now.getTime();
+
+  return [
+    {
+      grade: Rating.Again,
+      ratingNum: 1,
+      keyHint: '1',
+      label: '忘了重来',
+      intervalText: formatIntervalDiff(nowMs, outcomes[Rating.Again].card.due.getTime()),
+    },
+    {
+      grade: Rating.Hard,
+      ratingNum: 2,
+      keyHint: '2',
+      label: '有点吃力',
+      intervalText: formatIntervalDiff(nowMs, outcomes[Rating.Hard].card.due.getTime()),
+    },
+    {
+      grade: Rating.Good,
+      ratingNum: 3,
+      keyHint: '3',
+      label: '记得良好',
+      intervalText: formatIntervalDiff(nowMs, outcomes[Rating.Good].card.due.getTime()),
+    },
+    {
+      grade: Rating.Easy,
+      ratingNum: 4,
+      keyHint: '4',
+      label: '瞬间秒答',
+      intervalText: formatIntervalDiff(nowMs, outcomes[Rating.Easy].card.due.getTime()),
+    },
+  ];
+}
+
+export interface FsrsUndoToken {
+  previousCard: FsrsCardRecord;
+  reviewEventId: string;
+  mistakeEventId?: string;
+}
+
+export async function gradeFsrsCard(
+  rec: FsrsCardRecord,
+  ratingNum: 1 | 2 | 3 | 4,
+  mistakeEventId?: string
+): Promise<FsrsUndoToken> {
+  const now = new Date();
+  const gradeMap: Record<1 | 2 | 3 | 4, Grade> = {
+    1: Rating.Again,
+    2: Rating.Hard,
+    3: Rating.Good,
+    4: Rating.Easy,
+  };
+  const next = scheduler.next(toTsFsrsCard(rec), now, gradeMap[ratingNum]).card;
+  const reviewEventId = generateUuidV7(now.getTime());
+
+  const updatedRecord: FsrsCardRecord = {
+    ...rec,
+    errataUpdated: false,
+    due: next.due.getTime(),
+    stability: next.stability,
+    difficulty: next.difficulty,
+    elapsed_days: next.elapsed_days,
+    scheduled_days: next.scheduled_days,
+    learning_steps: next.learning_steps ?? 0,
+    reps: next.reps,
+    lapses: next.lapses,
+    state: next.state,
+    last_review: next.last_review ? next.last_review.getTime() : now.getTime(),
+  };
+
+  await db.transaction('rw', [db.fsrsCards, db.reviewLogs], async () => {
+    await db.fsrsCards.put(updatedRecord);
+    await db.reviewLogs.put({
+      eventId: reviewEventId,
+      cardId: rec.cardId,
+      rating: ratingNum,
+      clientTs: now.getTime(),
+      synced: 0,
+    });
+  });
+
+  return {
+    previousCard: rec,
+    reviewEventId,
+    mistakeEventId,
+  };
+}
+
+// Idempotent Cmd+Z Undo: rolls back FSRS card state, review log, AND mistakeLedger count!
+export async function undoFsrsGrade(token: FsrsUndoToken): Promise<void> {
+  await db.transaction('rw', [db.fsrsCards, db.reviewLogs, db.mistakeLedger], async () => {
+    await db.fsrsCards.put(token.previousCard);
+    await db.reviewLogs.delete(token.reviewEventId);
+    if (token.mistakeEventId) {
+      await db.mistakeLedger.delete(token.mistakeEventId);
+    }
+  });
+}
+
+// Multi-device Event-Sourced Monotonic Replay (clamps clock skew via Math.max(lastTs + 1, log.clientTs))
+export function replayCardFromLogs(baseRec: FsrsCardRecord, logs: ReviewLogRecord[]): FsrsCardRecord {
+  if (logs.length === 0) return baseRec;
+  const sorted = [...logs].sort((a, b) => a.clientTs - b.clientTs);
+  let card = createEmptyCard(new Date(sorted[0].clientTs));
+  let lastTs = sorted[0].clientTs - 1;
+
+  const gradeMap: Record<1 | 2 | 3 | 4, Grade> = {
+    1: Rating.Again,
+    2: Rating.Hard,
+    3: Rating.Good,
+    4: Rating.Easy,
+  };
+
+  for (const log of sorted) {
+    const clampedTs = Math.max(lastTs + 1, log.clientTs);
+    lastTs = clampedTs;
+    card = scheduler.next(card, new Date(clampedTs), gradeMap[log.rating]).card;
+  }
+
+  return {
+    ...baseRec,
+    due: card.due.getTime(),
+    stability: card.stability,
+    difficulty: card.difficulty,
+    elapsed_days: card.elapsed_days,
+    scheduled_days: card.scheduled_days,
+    learning_steps: card.learning_steps ?? 0,
+    reps: card.reps,
+    lapses: card.lapses,
+    state: card.state,
+    last_review: card.last_review ? card.last_review.getTime() : lastTs,
+  };
+}

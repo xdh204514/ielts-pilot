@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IELTS Pilot V2 — 深度打磨版交互设计原型 (Web + iPad + AI Coach)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5 m-0 select-none">
+
+  <!-- 顶部 UX 原型控制器 -->
+  <div class="max-w-6xl mx-auto mb-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">V2 深度打磨版原型</span>
+      <div class="min-w-0">
+        <div class="text-sm font-bold truncate">IELTS Pilot · 行为习惯打磨 + 本地 AI 私教日志闭环</div>
+        <div class="text-xs text-[var(--muted-foreground)] truncate">你在原型里的每次点击都会实时写入 events.jsonl 日志，去「🤖 AI私教」页可体验动态调课！</div>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+        <button id="btn-mode-web" onclick="setDeviceMode('web')" class="px-3 py-1.5 rounded-md font-medium transition">
+          💻 Web 桌面机考端
+        </button>
+        <button id="btn-mode-ipad" onclick="setDeviceMode('ipad')" class="px-3 py-1.5 rounded-md font-medium transition">
+          📱 iPad 触控平板端
+        </button>
+      </div>
+
+      <button id="btn-toggle-notes" onclick="toggleNotes()" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] transition">
+        💡 V2反思批注: 开
+      </button>
+
+      <button onclick="openModal('sync-modal')" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:bg-[var(--secondary)] transition">
+        📲 iPad 扫码同步
+      </button>
+    </div>
+  </div>
+
+  <!-- 即时微正向反馈悬浮横幅 -->
+  <div id="micro-win-banner" class="hidden max-w-6xl mx-auto mb-3 p-3 rounded-xl border-2 border-[var(--success)] bg-[var(--card)] flex items-center justify-between gap-3 text-xs">
+    <div id="micro-win-text" class="font-semibold text-[var(--success)]"></div>
+    <button onclick="document.getElementById('micro-win-banner').classList.add('hidden')" class="px-2 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">知道了</button>
+  </div>
+
+  <!-- 主视口外壳 -->
+  <div id="device-frame" class="max-w-6xl mx-auto transition-all duration-300">
+    <!-- iPad 模拟状态条 -->
+    <div id="ipad-statusbar" class="hidden px-5 py-1.5 bg-[var(--sidebar)] border-b border-[var(--border)] rounded-t-3xl flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+      <span>9:41 PM · Wed Dec 23</span>
+      <span class="font-semibold text-[var(--foreground)]">IELTS Pilot V2 · iPadOS 主屏独立模式</span>
+      <span>🟢 日志实时同步至 Mac · 96%</span>
+    </div>
+
+    <div id="app-shell" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col lg:flex-row">
+      
+      <!-- Web 左侧收束导航栏 -->
+      <aside id="web-sidebar" class="w-full lg:w-56 bg-[var(--sidebar)] border-b lg:border-b-0 lg:border-r border-[var(--border)] p-3 flex flex-col justify-between shrink-0">
+        <div>
+          <div class="px-2 py-2 mb-2 flex items-center justify-between">
+            <div>
+              <div class="text-base font-bold tracking-tight">🧭 IELTS Pilot</div>
+              <div class="text-xs text-[var(--muted-foreground)]">ts-fsrs + 本地 AI 私教</div>
+            </div>
+            <span class="px-2 py-0.5 text-xs rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-mono">V2</span>
+          </div>
+          <nav id="web-nav-list" class="flex lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0"></nav>
+        </div>
+
+        <div class="hidden lg:block mt-6 pt-3 border-t border-[var(--card-border)] space-y-2 text-xs">
+          <div class="flex items-center justify-between text-[var(--muted-foreground)]">
+            <span>日志遥测流</span>
+            <span id="sidebar-log-count" class="font-mono text-[var(--success)] font-semibold">● 4 条记录</span>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)] leading-relaxed">
+            🎯 目标：<strong class="text-[var(--foreground)]" id="sidebar-target-badge">总分 6.5</strong><br/>
+            🤖 私教状态：<span id="sidebar-plan-mode" class="text-[var(--foreground)] font-medium">标准推进</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 主内容区 -->
+      <div class="flex-1 min-w-0 flex flex-col justify-between bg-[var(--background)]">
+        <header class="px-4 sm:px-6 py-3 bg-[var(--card)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <h1 id="page-title" class="text-base font-bold truncate">🎯 今日心流 (Today's Flow)</h1>
+            <p id="page-subtitle" class="text-xs text-[var(--muted-foreground)] truncate">无需纠结先学哪科：AI 私教已按昨日日志为你排好今日 4 节连贯训练</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">🔥 连胜 5 天</span>
+            <button onclick="switchTab('coach')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] hover:bg-[var(--secondary)] transition font-medium">
+              📜 日志 (<span id="header-log-badge">4</span>)
+            </button>
+          </div>
+        </header>
+
+        <main id="main-stage" class="p-4 sm:p-6 space-y-4 min-w-0"></main>
+
+        <!-- Web 快捷键底栏 -->
+        <footer id="web-shortcut-bar" class="px-6 py-2.5 bg-[var(--card)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+          <div id="shortcut-hint">⌨️ 行为减负原则：点击「一键开启今日心流」即可无脑顺滑完成全部每日任务</div>
+          <div class="font-mono">data/logs/events.jsonl 实时落盘中</div>
+        </footer>
+
+        <!-- iPad 底部 Dock -->
+        <div id="ipad-dock" class="hidden p-2.5 bg-[var(--sidebar)] border-t border-[var(--border)]">
+          <div id="ipad-nav-list" class="max-w-2xl mx-auto grid grid-cols-6 gap-1.5"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 弹窗：iPad 局域网扫码同步 -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/50 p-4 flex items-center justify-center">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl max-w-lg w-full p-5 space-y-4 shadow-xl">
+      <div class="flex items-center justify-between border-b border-[var(--card-border)] pb-3">
+        <div>
+          <div class="text-base font-bold">📱 iPad 扫码直连（日志与记忆进度双向同步）</div>
+          <div class="text-xs text-[var(--muted-foreground)]">iPad 上的刷卡与听写行为日志同样实时汇总回 Mac 供 Antigravity / Codex 分析</div>
+        </div>
+        <button onclick="closeModal('sync-modal')" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs">关闭 ✕</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex flex-col items-center space-y-2">
+          <svg viewBox="0 0 120 120" class="w-28 h-28 p-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+            <rect x="10" y="10" width="30" height="30" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="19" y="19" width="12" height="12" fill="currentColor"/>
+            <rect x="80" y="10" width="30" height="30" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="89" y="19" width="12" height="12" fill="currentColor"/>
+            <rect x="10" y="80" width="30" height="30" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="19" y="89" width="12" height="12" fill="currentColor"/>
+            <rect x="48" y="48" width="24" height="24" rx="4" fill="currentColor"/>
+            <rect x="50" y="14" width="18" height="8" fill="currentColor"/>
+            <rect x="14" y="52" width="22" height="8" fill="currentColor"/>
+            <rect x="82" y="50" width="12" height="24" fill="currentColor"/>
+            <rect x="52" y="84" width="48" height="10" fill="currentColor"/>
+          </svg>
+          <span class="text-xs font-mono text-[var(--code-foreground)]">http://192.168.0.103:8765</span>
+        </div>
+        <div class="space-y-2 text-xs text-[var(--muted-foreground)] leading-relaxed">
+          <div>1️⃣ iPad 与 Mac 连同一 Wi-Fi，相机扫码打开 Safari。</div>
+          <div>2️⃣ 点 Safari 分享按钮 ➔ <strong>「添加到主屏幕」</strong>，获得无地址栏全屏体验。</div>
+          <div>3️⃣ 出门断网时走本地 IndexedDB 缓存，回家自动合并行为日志。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== V2 全局状态与真实事件日志流 ====================
+    const state = {
+      device: 'web',
+      showNotes: true,
+      activeTab: 'flow',
+      scores: { L: 7.0, R: 7.0, W: 6.0, S: 6.0 },
+      showIelts101: false,
+
+      // AI 私教反馈与动态课表 (可在 coach 页面一键触发重编排!)
+      coachPlanVersion: 1,
+      coachHeadline: '👏 听觉反射连续 3 天提速！双写辅音准确率从 50% 爬升至 86%',
+      coachLetter: '昨晚 21:15 的练习日志非常亮眼：之前连续卡住你的 accommodation 和 committee 均在 2.2 秒内零退格一次盲打全对！不过日志捕捉到你在名词复数尾音（-s / -ies）上有 3 次漏写。今天已为你下调已纯熟的基础生存名词，定向加入 10 个复数吞音陷阱词特训。',
+      playlist: [
+        { step: '第 1 节 · 热身', title: 'FSRS 到期微批次闪卡 (15 张)', desc: '优先复习昨日标记为 Hard 的词伙与替换', tab: 'fsrs', tag: '预计 4 分钟' },
+        { step: '第 2 节 · 靶向突破', title: '王陆语料 Ch.5 复数与吞音连播 (10 词)', desc: '1.2x 英音纯盲听默写 · 输错原地重敲肌肉纠偏', tab: 'listening', tag: '预计 7 分钟' },
+        { step: '第 3 节 · 实战定位', title: '阅读 538 词对 + 真题微距荧光笔寻宝', desc: '在 60 词真题切片中划出同义改写短语', tab: 'reading', tag: '预计 7 分钟' },
+        { step: '第 4 节 · 主动输出', title: '顾家北词伙造句 / 1:1 禁纠错机考小练', desc: '政府投资母题 4 句造句，沉淀地道搭配', tab: 'output', tag: '预计 10 分钟' }
+      ],
+
+      // FSRS 状态 (V2: 两段式底栏 + 撤销栈 + 15张微批次)
+      fsrsFlipped: false,
+      fsrsIndex: 0,
+      fsrsBatchDone: 6,
+      fsrsHistoryStack: [],
+      fsrsCards: [
+        {
+          id: 'c_fac',
+          deckLabel: '🎧 听力错词重塑 · 曾漏听复数 -ies',
+          frontMode: '🔊 纯听音辨拼写（正面不露英文，点击下方试听）',
+          hintText: '词性提示：n. 各项设施，设备 (10个字母)',
+          speakWord: 'facilities',
+          answer: 'facilities',
+          phonetic: '/fəˈsɪlətiz/',
+          detail: '⚠️ 历史日志记录：曾拼成单数 facility。注意剑桥听力 campus / hotel facilities 90% 为复数！'
+        },
+        {
+          id: 'c_det',
+          deckLabel: '📖 阅读 538 一阶必考同义替换',
+          frontMode: 'deteriorate',
+          hintText: '请在脑中提取：它的中文释义 & 真题最常替换哪两个英文短语？',
+          speakWord: 'deteriorate',
+          answer: 'get worse / decline / degrade (v. 恶化)',
+          phonetic: '/dɪˈtɪəriəreɪt/',
+          detail: '🔄 剑桥真题句对：题干 air quality declined <-> 原文 environmental conditions deteriorated'
+        },
+        {
+          id: 'c_col',
+          deckLabel: '✍️ 顾家北写作词伙卡 (看中文想英文搭配)',
+          frontMode: '“缓解大城市的交通拥堵”',
+          hintText: '提示动词：alleviate ... (避免总写 solve traffic problems)',
+          speakWord: 'alleviate urban traffic congestion',
+          answer: 'alleviate urban traffic congestion',
+          phonetic: '政府与城市交通类核心动宾词伙',
+          detail: '✨ 同分簇替换：ease traffic jams / mitigate road congestion'
+        }
+      ],
+
+      // 听力 V2 状态 (跟打/盲听切换 + Tab偷看 + 输错强制重敲纠偏 + iPad内嵌防作弊纯拼写键盘)
+      listenBlindMode: true, // true = 纯盲听默写(隐藏中文和词形), false = 初学跟打认词
+      listenSpeed: 1.2,
+      listenIdx: 0,
+      listenTyped: '',
+      listenPeeking: false,
+      listenNeedsRetype: false, // V2核心：拼错后进入“原地照着正确拼写重敲一遍”肌肉纠偏态！
+      listenLastErrorMsg: '',
+      listenShiftUpper: false,
+      listenWords: [
+        { word: 'facilities', phonetic: '/fəˈsɪlətiz/', zh: 'n. 各项设施 (注意复数 -ies)', prevErrors: 2 },
+        { word: 'Wednesday', phonetic: '/ˈwenzdeɪ/', zh: 'n. 星期三 (注意吞音 d 在 n 前面，首字母大写)', prevErrors: 1 },
+        { word: 'accommodation', phonetic: '/əˌkɒməˈdeɪʃn/', zh: 'n. 住宿 (经典双写 cc + 双写 mm)', prevErrors: 3 }
+      ],
+
+      // 阅读 V2 状态 (Stage 1 词对消消乐 + Stage 2 真题微距荧光笔寻宝)
+      readingStage: 'hunt', // 默认展示 V2 新打磨的荧光笔寻宝，也可切回词对消消乐
+      huntSelectedIdx: null,
+      huntSolved: false,
+      huntPassageChunks: [
+        { text: 'While industrial output expanded dramatically,', isTarget: false },
+        { text: 'municipal health records reveal that', isTarget: false },
+        { text: 'environmental conditions deteriorated at an alarming rate', isTarget: true },
+        { text: 'across densely populated manufacturing districts.', isTarget: false }
+      ],
+      selectedLeftId: null,
+      matchedIds: [],
+      synonymPairs: [
+        { id: 1, q: 'resemble', p: 'look like / be similar to' },
+        { id: 2, q: 'inevitable', p: 'unavoidable' },
+        { id: 3, q: 'artificial', p: 'man-made / synthetic' },
+        { id: 4, q: 'flourish', p: 'thrive / boom' }
+      ],
+      shuffledRight: [
+        { id: 3, p: 'man-made / synthetic' },
+        { id: 1, p: 'look like / be similar to' },
+        { id: 4, p: 'thrive / boom' },
+        { id: 2, p: 'unavoidable' }
+      ],
+
+      // 说写工坊状态
+      outputMode: 'writing', // 'writing' | 'speaking'
+      showSimonGuide: true,
+      speakingStage: 'prep',
+      essayText: 'Nowadays, whether public funds should be allocated primarily to rail networks rather than highways has sparked heated debate. While high-speed railways alleviate urban traffic congestion, road networks remain vital for door-to-door transport.',
+
+      // 实时 events.jsonl 日志流 (预置 4 条 + 用户在原型中的真实交互实时追加!)
+      eventLogs: [
+        { ts: '21:10:12', device: 'mac-web', type: 'listening_dictation', target: 'committee', ok: true, ms: 1920, tags: ['stubborn_word_conquered'] },
+        { ts: '21:11:04', device: 'mac-web', type: 'listening_dictation', target: 'libraries', input: 'library', ok: false, ms: 2680, tags: ['plural_ies_omission'] },
+        { ts: '21:14:29', device: 'ipad-pwa', type: 'fsrs_review', target: 'inevitable', rating: 'Good (4d)', ok: true, ms: 1540, tags: ['retention_stable'] },
+        { ts: '21:17:50', device: 'ipad-pwa', type: 'listening_dictation', target: 'emergencies', input: 'emergency', ok: false, ms: 3110, tags: ['plural_ies_omission'] }
+      ]
+    };
+
+    const NAV_ITEMS = [
+      { id: 'flow', icon: '🎯', label: '今日心流', short: '今日心流', sub: '零决策负担：AI 私教已根据昨日日志排好 4 节连贯闯关', keyHint: '⌨️ V2 打磨：消除 6 菜单选择瘫痪，每天打开只需点一个播放键顺滑到底' },
+      { id: 'fsrs', icon: '🧠', label: 'FSRS 记忆库', badge: '15', short: '记忆(15)', sub: '官方 ts-fsrs 算法 · 15张微批次闯关 + 翻面前防误触 + ⌘Z 撤销', keyHint: '⌨️ 桌面快捷键：[Space] 翻开答案  |  翻开后 [1-4] 评分  |  [⌘Z] 撤销手滑' },
+      { id: 'listening', icon: '🎧', label: '听力盲打舱', short: '听力', sub: 'qwerty-learner 输错重敲肌肉纠偏 + iPad 内嵌防作弊纯拼写大键盘', keyHint: '⌨️ 桌面快捷键：[Enter] 校验  |  [Space] 重听  |  拼错后原地重敲正确词自动连播下一词' },
+      { id: 'reading', icon: '📖', label: '阅读寻宝舱', short: '阅读', sub: '538 词对快反消消乐 + 剑桥真题微距段落荧光笔 Highlight 寻宝', keyHint: '⌨️ V2 打磨：从“背孤立替换词”进阶到“真题长难句荧光笔实战定位”' },
+      { id: 'output', icon: '✍️', label: '说写工坊', short: '说写', sub: '口语万能故事串题 1+2m 强制脱稿录音 | 1:1 禁拼写红线双栏机考台', keyHint: '⌨️ 拟真铁律：口语准备期隐藏底稿防照念；写作作答区强制 spellcheck="false"' },
+      { id: 'coach', icon: '🤖', label: 'AI 私教与日志', short: 'AI私教', sub: 'events.jsonl 细粒度遥测 <-> 本地 Antigravity / Codex 正向激励与动态调课', keyHint: '⌨️ 本地联动：在项目目录用 Antigravity 或 codex 说“复盘今日”即刻读写更新' }
+    ];
+
+    // ==================== 日志写入与微正向反馈引擎 ====================
+    function appendLog(entry) {
+      const now = new Date();
+      const ts = now.toTimeString().slice(0, 8);
+      const record = {
+        ts,
+        device: state.device === 'ipad' ? 'ipad-pwa' : 'mac-web',
+        ...entry
+      };
+      state.eventLogs.unshift(record);
+      document.getElementById('sidebar-log-count').textContent = `● ${state.eventLogs.length} 条记录`;
+      document.getElementById('header-log-badge').textContent = String(state.eventLogs.length);
+    }
+
+    function showMicroWin(msg) {
+      const banner = document.getElementById('micro-win-banner');
+      document.getElementById('micro-win-text').textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function diagnoseSpellingError(target, input) {
+      const t = target.toLowerCase();
+      const u = (input || '').toLowerCase();
+      const tags = [];
+      if ((t.endsWith('ies') && u.endsWith('y')) || (t.endsWith('s') && u === t.slice(0, -1))) {
+        tags.push('plural_ies_omission');
+      }
+      if (/(.)\1/.test(t) && !/(.)\1/.test(u)) {
+        tags.push('double_consonant');
+      }
+      if (target[0] !== (input || '')[0] && t === u) {
+        tags.push('capitalization_miss');
+      }
+      if (tags.length === 0) tags.push('spelling_mismatch');
+      return tags;
+    }
+
+    function speakEn(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function calcIeltsTotal(L, R, W, S) {
+      const avg = (L + R + W + S) / 4;
+      const rounded = Math.round(avg * 2) / 2;
+      return { avg: avg.toFixed(3), band: rounded.toFixed(1) };
+    }
+
+    function noteBox(title, body) {
+      if (!state.showNotes) return '';
+      return `
+        <div class="p-3 rounded-xl border border-dashed border-[var(--primary)] bg-[var(--secondary)]/50 text-xs space-y-1">
+          <div class="font-bold text-[var(--foreground)]">🔍 V2 自我反思与行为习惯打磨 · ${title}</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${body}</div>
+        </div>
+      `;
+    }
+
+    // ==================== 外壳渲染 ====================
+    function setDeviceMode(mode) {
+      state.device = mode;
+      renderChrome();
+      renderMain();
+    }
+
+    function toggleNotes() {
+      state.showNotes = !state.showNotes;
+      document.getElementById('btn-toggle-notes').textContent = `💡 V2反思批注: ${state.showNotes ? '开' : '关'}`;
+      renderMain();
+    }
+
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      renderChrome();
+      renderMain();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function renderChrome() {
+      const isIpad = state.device === 'ipad';
+      document.getElementById('btn-mode-web').className = `px-3 py-1.5 rounded-md font-medium transition ${!isIpad ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+      document.getElementById('btn-mode-ipad').className = `px-3 py-1.5 rounded-md font-medium transition ${isIpad ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+
+      const frame = document.getElementById('device-frame');
+      const statusbar = document.getElementById('ipad-statusbar');
+      const shell = document.getElementById('app-shell');
+      const sidebar = document.getElementById('web-sidebar');
+      const dock = document.getElementById('ipad-dock');
+      const shortcutBar = document.getElementById('web-shortcut-bar');
+
+      if (isIpad) {
+        frame.className = 'max-w-4xl mx-auto p-2.5 rounded-[2rem] border-4 border-[var(--border)] bg-[var(--sidebar)] shadow-lg transition-all duration-300';
+        statusbar.classList.remove('hidden');
+        shell.className = 'bg-[var(--card)] border border-[var(--border)] rounded-b-3xl overflow-hidden flex flex-col';
+        sidebar.classList.add('hidden');
+        dock.classList.remove('hidden');
+        shortcutBar.classList.add('hidden');
+      } else {
+        frame.className = 'max-w-6xl mx-auto transition-all duration-300';
+        statusbar.classList.add('hidden');
+        shell.className = 'bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden flex flex-col lg:flex-row';
+        sidebar.classList.remove('hidden');
+        dock.classList.add('hidden');
+        shortcutBar.classList.remove('hidden');
+      }
+
+      document.getElementById('web-nav-list').innerHTML = NAV_ITEMS.map(item => {
+        const active = state.activeTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')" class="px-3 py-2.5 rounded-xl text-left text-xs font-medium flex items-center justify-between gap-2 whitespace-nowrap transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--foreground)] hover:bg-[var(--secondary)]'}">
+            <span class="flex items-center gap-2"><span>${item.icon}</span><span>${item.label}</span></span>
+            ${item.badge ? `<span class="px-1.5 py-0.5 rounded-full text-xs ${active ? 'bg-[var(--background)] text-[var(--foreground)]' : 'bg-[var(--secondary)] text-[var(--secondary-foreground)]'}">${item.badge}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('ipad-nav-list').innerHTML = NAV_ITEMS.map(item => {
+        const active = state.activeTab === item.id;
+        return `
+          <button onclick="switchTab('${item.id}')" class="py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-xs font-medium min-h-[52px] transition ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] text-[var(--foreground)] border border-[var(--card-border)]'}">
+            <span class="text-base leading-none">${item.icon}</span>
+            <span class="truncate max-w-full">${item.short}</span>
+          </button>
+        `;
+      }).join('');
+
+      const cur = NAV_ITEMS.find(i => i.id === state.activeTab);
+      document.getElementById('page-title').textContent = `${cur.icon} ${cur.label}`;
+      document.getElementById('page-subtitle').textContent = cur.sub;
+      document.getElementById('shortcut-hint').textContent = cur.keyHint;
+      const calc = calcIeltsTotal(state.scores.L, state.scores.R, state.scores.W, state.scores.S);
+      document.getElementById('sidebar-target-badge').textContent = `总分 ${calc.band}`;
+    }
+
+    function renderMain() {
+      const el = document.getElementById('main-stage');
+      if (state.activeTab === 'flow') el.innerHTML = renderFlow();
+      else if (state.activeTab === 'fsrs') el.innerHTML = renderFsrs();
+      else if (state.activeTab === 'listening') el.innerHTML = renderListening();
+      else if (state.activeTab === 'reading') el.innerHTML = renderReading();
+      else if (state.activeTab === 'output') el.innerHTML = renderOutput();
+      else if (state.activeTab === 'coach') el.innerHTML = renderCoach();
+    }
+
+    // ==================== 1. 今日心流 (Today's Flow) ====================
+    function renderFlow() {
+      const { L, R, W, S } = state.scores;
+      const res = calcIeltsTotal(L, R, W, S);
+      return `
+        ${noteBox('从“6个平铺工具自己选”进化为“AI私教驱动的一键播放列表”', '参考多邻国主航线与 VinceJan/ielts-claude-skills 教练路由：新手下班很累时不该纠结今天练什么。顶部先展示基于昨日日志的真实正向肯定，下方直接给一个由 study_plan.json 驱动的 4 步连续闯关流。')}
+
+        <!-- AI 私教正向反馈寄语卡 -->
+        <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">
+              💌 本地 AI 私教正向复盘 (方案 v${state.coachPlanVersion} · 基于 events.jsonl)
+            </span>
+            <button onclick="switchTab('coach')" class="text-xs text-[var(--link)] font-semibold">查看日志依据与调课逻辑 →</button>
+          </div>
+          <div class="text-sm font-bold">${state.coachHeadline}</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${state.coachLetter}</p>
+        </div>
+
+        <!-- 一键今日播放列表 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-bold">▶️ 今日个性化 28 分钟心流课表（动态编排）</h2>
+              <div class="text-xs text-[var(--muted-foreground)]">点击主按钮按序自动连播闯关，或点击任意单节直接跳入</div>
+            </div>
+            <button onclick="switchTab(state.playlist[0].tab)" class="px-4 py-2 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shadow-sm">
+              ▶️ 一键开启今日连贯训练流
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${state.playlist.map((p, i) => `
+              <button onclick="switchTab('${p.tab}')" class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] hover:border-[var(--primary)] text-left space-y-1 transition">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-[var(--muted-foreground)]">${p.step}</span>
+                  <span class="px-2 py-0.5 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">${p.tag}</span>
+                </div>
+                <div class="text-xs sm:text-sm font-bold">${i + 1}. ${p.title}</div>
+                <div class="text-xs text-[var(--muted-foreground)]">${p.desc}</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 零基础破冰算分器 (默认可折叠，不喧宾夺主) -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold">🎓 零基础随时查：3分钟读懂雅思算分规则 & 四科目标模拟器（当前目标总分 ${res.band}）</span>
+            <button onclick="state.showIelts101=!state.showIelts101; renderMain()" class="text-xs text-[var(--link)] font-medium">
+              ${state.showIelts101 ? '收起 ▲' : '展开算分器 ▼'}
+            </button>
+          </div>
+          ${state.showIelts101 ? `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-[var(--card-border)] text-xs">
+              <div class="space-y-2">
+                ${[['L','🎧 听力 (客观拉分)',L],['R','📖 阅读 (客观拉分)',R],['W','✍️ 写作 (词伙保底)',W],['S','🎙️ 口语 (串题保底)',S]].map(([k,lbl,v]) => `
+                  <div>
+                    <div class="flex justify-between mb-0.5"><span>${lbl}</span><strong class="font-mono">${v.toFixed(1)}</strong></div>
+                    <input type="range" min="4.5" max="9.0" step="0.5" value="${v}" oninput="state.scores['${k}']=parseFloat(this.value); renderChrome(); renderMain()" class="w-full accent-[var(--primary)]"/>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] flex flex-col justify-center space-y-1.5">
+                <div>四科均分 <strong class="font-mono">${res.avg}</strong> ➔ 官方进位总分 <strong class="text-2xl">${res.band}</strong></div>
+                <div class="text-[var(--muted-foreground)]">提示：均分达 6.25 即进位为 6.5！把听力和阅读练到 7.0，口语写作只需稳住 5.5~6.0 就能轻松过关。</div>
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // ==================== 2. FSRS 记忆库 (两段式底栏 + ⌘Z 撤销 + 微批次) ====================
+    function renderFsrs() {
+      const card = state.fsrsCards[state.fsrsIndex % state.fsrsCards.length];
+      return `
+        ${noteBox('严格对齐 Anki / 墨墨背单词的“两段式防误触 + ⌘Z 救命撤销 + 15张微批次”', '修正 V1 缺陷：① 卡片未翻面时底部绝不露出 4 个打分按钮，只有一个超大热区「显示答案」；② 左上角新增手滑必用的「撤销上一张」；③ 以 15 张为一组微批次胶囊闯关，彻底消除面对上百张积压卡的畏难感。')}
+
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <button ${state.fsrsHistoryStack.length === 0 ? 'disabled' : ''} onclick="undoFsrsCard()"
+            class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-medium ${state.fsrsHistoryStack.length === 0 ? 'opacity-40 cursor-not-allowed' : 'hover:bg-[var(--secondary)]'}">
+            ↩️ 撤销上一张 (⌘Z) ${state.fsrsHistoryStack.length ? `[可退 ${state.fsrsHistoryStack.length}]` : ''}
+          </button>
+
+          <div class="flex items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)]">本组微批次进度 (${state.fsrsBatchDone}/15)：</span>
+            <div class="flex gap-0.5">
+              ${Array.from({ length: 15 }).map((_, i) => `
+                <span class="w-2 h-3 rounded-sm ${i < state.fsrsBatchDone ? 'bg-[var(--primary)]' : 'bg-[var(--border)]'}"></span>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <div onclick="if(!state.fsrsFlipped){ state.fsrsFlipped=true; speakEn('${card.speakWord.replace(/'/g, "\\'")}'); renderMain(); }"
+          class="bg-[var(--card)] border-2 border-[var(--border)] rounded-2xl p-6 min-h-[240px] flex flex-col justify-between cursor-pointer">
+          <div class="flex items-center justify-between text-xs">
+            <span class="px-2.5 py-1 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">${card.deckLabel}</span>
+            <button onclick="event.stopPropagation(); speakEn('${card.speakWord.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full border border-[var(--border)] font-medium">🔊 重播英音</button>
+          </div>
+
+          <div class="my-5 text-center space-y-2">
+            <div class="text-lg sm:text-2xl font-bold">${card.frontMode}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${card.hintText}</div>
+
+            ${state.fsrsFlipped ? `
+              <div class="mt-4 pt-4 border-t border-[var(--card-border)] text-left max-w-xl mx-auto space-y-1.5">
+                <div class="text-base font-bold text-[var(--success)]">✅ ${card.answer} <span class="text-xs font-mono text-[var(--muted-foreground)]">${card.phonetic}</span></div>
+                <div class="text-xs text-[var(--muted-foreground)] leading-relaxed">${card.detail}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="text-center text-xs text-[var(--muted-foreground)]">
+            ${state.fsrsFlipped ? '👇 请诚实评估刚才提取记忆的费力程度（评分将实时写入 events.jsonl）' : '💭 先在脑海中拼出答案，再点击下方大按钮揭晓'}
+          </div>
+        </div>
+
+        <!-- V2 核心：两段式底部操作区 -->
+        ${!state.fsrsFlipped ? `
+          <button onclick="state.fsrsFlipped=true; speakEn('${card.speakWord.replace(/'/g, "\\'")}'); renderMain()"
+            class="w-full py-4 rounded-2xl bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold shadow-sm">
+            👀 我已在脑中提取答案 · 点击翻开背面 (Space)
+          </button>
+        ` : `
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            ${[
+              ['< 10 分钟', '[1] 忘了重来', 'Again', 'var(--error)'],
+              ['1 天后', '[2] 有点吃力', 'Hard', 'var(--warning)'],
+              ['4 天后', '[3] 记得良好', 'Good', 'var(--primary)'],
+              ['11 天后', '[4] 瞬间秒答', 'Easy', 'var(--success)']
+            ].map(([iv, lbl, ratingKey, col]) => `
+              <button onclick="gradeFsrsCard('${ratingKey}', '${iv}')"
+                class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)] hover:bg-[var(--secondary)] flex flex-col items-center gap-1 min-h-[56px] transition">
+                <span class="text-xs font-mono text-[var(--muted-foreground)]">下次: ${iv}</span>
+                <span class="text-xs font-bold" style="color:${col}">${lbl}</span>
+              </button>
+            `).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    function gradeFsrsCard(ratingKey, iv) {
+      const card = state.fsrsCards[state.fsrsIndex % state.fsrsCards.length];
+      state.fsrsHistoryStack.push({ index: state.fsrsIndex, batchDone: state.fsrsBatchDone });
+      appendLog({
+        type: 'fsrs_review',
+        target: card.answer.split(' ')[0],
+        rating: `${ratingKey} (${iv})`,
+        ok: ratingKey !== 'Again',
+        ms: 1650,
+        tags: ratingKey === 'Again' ? ['lapse_relearn'] : ['memory_consolidated']
+      });
+      state.fsrsIndex++;
+      state.fsrsBatchDone = Math.min(15, state.fsrsBatchDone + 1);
+      state.fsrsFlipped = false;
+      if (state.fsrsBatchDone === 15) {
+        showMicroWin('🎉 微批次 15 张闪卡闯关达成！记忆稳定性平均提升 +2.8 天！');
+      }
+      renderMain();
+    }
+
+    function undoFsrsCard() {
+      const prev = state.fsrsHistoryStack.pop();
+      if (!prev) return;
+      state.fsrsIndex = prev.index;
+      state.fsrsBatchDone = prev.batchDone;
+      state.fsrsFlipped = true;
+      renderMain();
+    }
+
+    // ==================== 3. 听力盲打舱 (输错强制重敲 + iPad内嵌防作弊纯拼写键盘) ====================
+    function renderListening() {
+      const item = state.listenWords[state.listenIdx % state.listenWords.length];
+      const isIpad = state.device === 'ipad';
+      const rows = [
+        ['q','w','e','r','t','y','u','i','o','p'],
+        ['a','s','d','f','g','h','j','k','l'],
+        ['z','x','c','v','b','n','m']
+      ];
+
+      return `
+        ${noteBox(
+          isIpad ? 'iPad 端重大纠偏：废除“音节积木”，升级为「内嵌防作弊纯拼写 QWERTY 大键盘」' : 'Web 端吸收 qwerty-learner 灵魂：跟打/盲听双模 + Tab偷看 + 输错原地重敲肌肉纠偏',
+          isIpad
+            ? 'V1 的音节块 [Wed][nes][day] 会让人不用记字母顺序就蒙对，上考场照样拼错；而调 iPad 系统原生软键盘又会弹出顶部英文预测词作弊栏并把页面顶跳。现在的「内嵌防作弊大键帽键盘」无任何剧透、零页面抖动，真正练出拼写硬实力！'
+            : '试试故意把 facilities 输成单数 facility 按回车：系统不仅自动识别【漏复数错因】写入 events.jsonl，还会要求你在原地照着正确拼写完整重敲一遍，用正确肌肉记忆覆盖错误记忆！'
+        )}
+
+        <!-- 顶部控制条 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5">
+            <button onclick="state.listenBlindMode=true; renderMain()" class="px-2.5 py-1 rounded font-medium ${state.listenBlindMode ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : ''}">🙈 纯盲听默写 (实战)</button>
+            <button onclick="state.listenBlindMode=false; renderMain()" class="px-2.5 py-1 rounded font-medium ${!state.listenBlindMode ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : ''}">👁️ 初学跟打认词</button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)]">王陆倍速：</span>
+            ${[1.0, 1.2, 1.4, 1.6].map(sp => `
+              <button onclick="state.listenSpeed=${sp}; speakEn('${item.word}', ${sp}); renderMain()"
+                class="px-2 py-1 rounded border font-mono ${state.listenSpeed === sp ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'border-[var(--border)]'}">${sp}x</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 听写中央舞台 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 text-center space-y-4">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button onclick="speakEn('${item.word}', ${state.listenSpeed})"
+              class="px-5 py-2 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold">
+              🔊 播放语料英音 (${(state.listenIdx % state.listenWords.length) + 1}/${state.listenWords.length})
+            </button>
+            <button onclick="peekListeningWord()" class="px-3 py-2 rounded-full border border-[var(--border)] text-xs font-medium hover:bg-[var(--secondary)]">
+              👀 卡壳偷看 1.2秒 (Tab)
+            </button>
+          </div>
+
+          <!-- 是否暴露原词或处于“输错强制跟敲纠偏态” -->
+          ${(!state.listenBlindMode || state.listenPeeking || state.listenNeedsRetype) ? `
+            <div class="space-y-1">
+              <div class="text-2xl font-mono font-extrabold tracking-widest ${state.listenNeedsRetype ? 'text-[var(--warning)]' : 'text-[var(--foreground)]'}">${item.word}</div>
+              <div class="text-xs text-[var(--muted-foreground)]">${item.phonetic} · ${item.zh}</div>
+            </div>
+          ` : `
+            <div class="text-xs text-[var(--muted-foreground)]">🙈 纯盲听模式：已隐藏中文与词形（共 ${item.word.length} 个字母，曾错 ${item.prevErrors} 次）</div>
+          `}
+
+          ${state.listenNeedsRetype ? `
+            <div class="max-w-lg mx-auto p-2.5 rounded-xl border border-[var(--warning)] bg-[var(--secondary)]/50 text-xs font-semibold text-[var(--warning)]">
+              ${state.listenLastErrorMsg}<br/>
+              👉 qwerty-learner 肌肉纠偏：请立刻照着上方正确词形完整重敲一遍，敲对自动连播下一词！
+            </div>
+          ` : ''}
+
+          <!-- 字母槽位回显 / Web 输入框 -->
+          ${!isIpad ? `
+            <div class="max-w-md mx-auto space-y-2.5">
+              <input id="v2-listen-input" type="text" value="${state.listenTyped}"
+                spellcheck="false" autocomplete="off"
+                placeholder="${state.listenNeedsRetype ? '请照着上方正确拼写重敲一遍...' : '听音盲打输入，按 Enter 判分自动连播...'}"
+                oninput="state.listenTyped=this.value"
+                onkeydown="if(event.key==='Enter') submitListening(); if(event.key==='Tab'){event.preventDefault(); peekListeningWord();}"
+                class="w-full text-center text-xl font-mono tracking-widest py-3 px-4 rounded-xl border-2 ${state.listenNeedsRetype ? 'border-[var(--warning)]' : 'border-[var(--border)]'} bg-[var(--background)] focus:outline-none focus:border-[var(--primary)]" />
+              <div class="flex justify-center gap-2 text-xs">
+                <button onclick="submitListening()" class="px-4 py-2 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] font-bold">提交判分 (Enter)</button>
+                <button onclick="advanceListening()" class="px-3 py-2 rounded-lg border border-[var(--border)]">跳过此词 →</button>
+              </div>
+            </div>
+          ` : `
+            <!-- iPad 专属：字母槽显示 + 内嵌防作弊纯拼写 QWERTY 键盘 -->
+            <div class="space-y-3">
+              <div class="max-w-md mx-auto min-h-[48px] px-4 py-2 rounded-xl border-2 ${state.listenNeedsRetype ? 'border-[var(--warning)]' : 'border-[var(--primary)]'} bg-[var(--background)] flex items-center justify-center text-2xl font-mono font-bold tracking-widest">
+                ${state.listenTyped || '<span class="text-xs font-normal tracking-normal text-[var(--muted-foreground)]">使用下方内嵌防作弊键盘拼写 (无系统联想词剧透)</span>'}
+              </div>
+
+              <div class="max-w-xl mx-auto p-2.5 rounded-2xl bg-[var(--sidebar)] border border-[var(--border)] space-y-1.5">
+                ${rows.map((row, rIdx) => `
+                  <div class="flex justify-center gap-1 sm:gap-1.5">
+                    ${rIdx === 2 ? `<button onclick="state.listenShiftUpper=!state.listenShiftUpper; renderMain()" class="px-2.5 py-3 rounded-lg border border-[var(--border)] text-xs font-bold ${state.listenShiftUpper ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)]'}">⇧大写</button>` : ''}
+                    ${row.map(ch => {
+                      const out = state.listenShiftUpper ? ch.toUpperCase() : ch;
+                      return `<button onclick="tapIpadKey('${out}')" class="flex-1 max-w-[46px] py-3 rounded-lg bg-[var(--card)] border border-[var(--card-border)] active:bg-[var(--primary)] active:text-[var(--primary-foreground)] text-sm font-mono font-bold">${out}</button>`;
+                    }).join('')}
+                    ${rIdx === 2 ? `<button onclick="state.listenTyped=state.listenTyped.slice(0,-1); renderMain()" class="px-3 py-3 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs font-bold">⌫</button>` : ''}
+                  </div>
+                `).join('')}
+                <div class="flex justify-center gap-2 pt-1">
+                  <button onclick="speakEn('${item.word}', ${state.listenSpeed})" class="px-4 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] text-xs font-semibold">🔊 再听一遍</button>
+                  <button onclick="submitListening()" class="flex-1 max-w-[220px] py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold">⏎ 确认拼写判分</button>
+                </div>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function tapIpadKey(ch) {
+      state.listenTyped += ch;
+      if (state.listenShiftUpper) state.listenShiftUpper = false;
+      renderMain();
+    }
+
+    function peekListeningWord() {
+      state.listenPeeking = true;
+      renderMain();
+      setTimeout(() => { state.listenPeeking = false; renderMain(); }, 1200);
+    }
+
+    function submitListening() {
+      const item = state.listenWords[state.listenIdx % state.listenWords.length];
+      const val = (state.listenTyped || '').trim();
+
+      if (val === item.word) {
+        const wasRetype = state.listenNeedsRetype;
+        appendLog({
+          type: 'listening_dictation',
+          target: item.word,
+          ok: !wasRetype,
+          ms: 1780,
+          tags: wasRetype ? ['retype_muscle_fixed'] : (item.prevErrors >= 2 ? ['stubborn_word_conquered'] : ['fast_reflex'])
+        });
+        if (!wasRetype && item.prevErrors >= 2) {
+          showMicroWin(`🏆 正向突破！曾连错 ${item.prevErrors} 次的顽固词 "${item.word}" 本次一次盲打全对 (1.78s)！`);
+        }
+        advanceListening();
+      } else {
+        const errTags = diagnoseSpellingError(item.word, val);
+        appendLog({
+          type: 'listening_dictation',
+          target: item.word,
+          input: val || '(空)',
+          ok: false,
+          ms: 2890,
+          tags: errTags
+        });
+        state.listenNeedsRetype = true;
+        state.listenTyped = '';
+        state.listenLastErrorMsg = `❌ 你输入了 "${val || '空'}"（错因标签：${errTags.join(', ')}，已记入 events.jsonl 并加入 FSRS）`;
+        renderMain();
+        const inp = document.getElementById('v2-listen-input');
+        if (inp) inp.focus();
+      }
+    }
+
+    function advanceListening() {
+      state.listenIdx++;
+      state.listenTyped = '';
+      state.listenNeedsRetype = false;
+      state.listenLastErrorMsg = '';
+      renderMain();
+      const next = state.listenWords[state.listenIdx % state.listenWords.length];
+      speakEn(next.word, state.listenSpeed);
+      const inp = document.getElementById('v2-listen-input');
+      if (inp) inp.focus();
+    }
+
+    // ==================== 4. 阅读寻宝舱 (V2新增：真题微距荧光笔寻宝 + 词对消消乐) ====================
+    function renderReading() {
+      return `
+        ${noteBox('从“背孤立词对”进阶到“真题微距荧光笔 Highlight 寻宝”', '吸收 open-lingua/ielts-mastery-hub 仿机考荧光笔高亮体验：阅读考不好的根源是在长难句里认不出变形后的同义替换。点击原文中与题干【declined rapidly】对应的同义表达，体验机考荧光笔一击命中的快感！')}
+
+        <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 text-xs">
+          <button onclick="state.readingStage='hunt'; renderMain()" class="px-3 py-1.5 rounded-lg font-medium ${state.readingStage==='hunt'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">🖍️ 第2阶：真题微距荧光笔寻宝 (V2新增)</button>
+          <button onclick="state.readingStage='match'; renderMain()" class="px-3 py-1.5 rounded-lg font-medium ${state.readingStage==='match'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">⚡ 第1阶：538 词对快反消消乐</button>
+        </div>
+
+        ${state.readingStage === 'hunt' ? `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-4">
+            <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] space-y-1">
+              <div class="text-xs text-[var(--muted-foreground)]">📄 剑桥雅思阅读真题题干（请寻找标红考点词在下方原文中的同义改写）：</div>
+              <div class="text-sm font-semibold">
+                Air quality in manufacturing cities <span class="px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--error)] font-bold underline">declined rapidly</span> during the expansion period.
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-semibold">🖍️ 请直接点击下方真题原文切片中对应的同义替换部分上荧光笔：</div>
+              <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] leading-8 text-sm">
+                ${state.huntPassageChunks.map((c, idx) => {
+                  const picked = state.huntSelectedIdx === idx;
+                  let cls = 'px-1.5 py-0.5 rounded cursor-pointer transition hover:bg-[var(--secondary)] ';
+                  if (picked && c.isTarget) cls += 'bg-[var(--warning)]/30 border border-[var(--warning)] font-bold';
+                  else if (picked && !c.isTarget) cls += 'bg-[var(--error)]/20 border border-[var(--error)]';
+                  return `<span onclick="pickReadingChunk(${idx})" class="${cls}">${c.text}</span> `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${state.huntSelectedIdx !== null ? (
+              state.huntSolved ? `
+                <div class="p-3.5 rounded-xl border border-[var(--success)] text-xs space-y-1">
+                  <div class="font-bold text-[var(--success)]">🎯 荧光笔精准命中！（行为已记入 events.jsonl）</div>
+                  <div>• 题干 <strong>Air quality</strong> ➔ 原文 <strong>environmental conditions</strong></div>
+                  <div>• 题干 <strong>declined</strong> ➔ 原文 <strong>deteriorated</strong>（538 一阶核心考点词！）</div>
+                  <div>• 题干 <strong>rapidly</strong> ➔ 原文 <strong>at an alarming rate</strong>（高频副词短语替换）</div>
+                </div>
+              ` : `
+                <div class="p-3 rounded-xl border border-[var(--error)] text-xs text-[var(--error)] font-medium">
+                  ❌ 这句是背景让步从句（industrial output expanded 对应工业产出增长），再找找表示“环境恶化得很快”的那一处！
+                </div>
+              `
+            ) : ''}
+          </div>
+        ` : `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+            <div class="flex justify-between text-xs">
+              <span class="font-semibold">👆 先点左列考点词，再点右列同义替换</span>
+              <button onclick="state.matchedIds=[]; state.selectedLeftId=null; renderMain()" class="text-[var(--link)]">重置</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-2">
+                ${state.synonymPairs.map(item => {
+                  const done = state.matchedIds.includes(item.id);
+                  const sel = state.selectedLeftId === item.id;
+                  return `<button ${done?'disabled':''} onclick="state.selectedLeftId=${item.id}; speakEn('${item.q}'); renderMain()" class="w-full p-3 rounded-xl border text-left text-xs font-mono font-bold min-h-[48px] ${done?'opacity-25 line-through':sel?'border-2 border-[var(--primary)] bg-[var(--secondary)]':'bg-[var(--background)] border-[var(--border)]'}">${item.q}</button>`;
+                }).join('')}
+              </div>
+              <div class="space-y-2">
+                ${state.shuffledRight.map(item => {
+                  const done = state.matchedIds.includes(item.id);
+                  return `<button ${done?'disabled':''} onclick="if(state.selectedLeftId===${item.id}){state.matchedIds.push(${item.id}); appendLog({type:'reading_synonym_match',target:'pair_${item.id}',ok:true,ms:1400,tags:['fast_paraphrase']});} else if(state.selectedLeftId){appendLog({type:'reading_synonym_match',target:'pair_'+state.selectedLeftId,ok:false,ms:2100,tags:['synonym_blindspot']});} state.selectedLeftId=null; renderMain()" class="w-full p-3 rounded-xl border text-left text-xs font-mono min-h-[48px] ${done?'opacity-25 line-through':'bg-[var(--background)] border-[var(--border)]'}">${item.p}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `}
+      `;
+    }
+
+    function pickReadingChunk(idx) {
+      state.huntSelectedIdx = idx;
+      const chunk = state.huntPassageChunks[idx];
+      state.huntSolved = chunk.isTarget;
+      appendLog({
+        type: 'reading_highlight_hunt',
+        target: 'declined_rapidly->deteriorated',
+        ok: chunk.isTarget,
+        ms: 3200,
+        tags: chunk.isTarget ? ['paraphrase_located'] : ['synonym_blindspot']
+      });
+      renderMain();
+    }
+
+    // ==================== 5. 说写工坊 ====================
+    function renderOutput() {
+      const wc = (state.essayText.trim().match(/\S+/g) || []).length;
+      return `
+        ${noteBox('1:1 考场肌肉习惯还原：写作禁拼写红线 + 口语 60s 强制藏稿', '所有的设计都只服务一个目标：不让你在平时练习中养成上考场会吃亏的坏习惯（如依赖浏览器拼写红线、照着完整口语稿念）。作答保存在本地 data/essays/，本地 Antigravity 或 Codex 可直接读取精批！')}
+
+        <div class="inline-flex rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 text-xs">
+          <button onclick="state.outputMode='writing'; renderMain()" class="px-3 py-1.5 rounded-lg font-medium ${state.outputMode==='writing'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">🖥️ 1:1 仿机考无纠错写作台</button>
+          <button onclick="state.outputMode='speaking'; renderMain()" class="px-3 py-1.5 rounded-lg font-medium ${state.outputMode==='speaking'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">🎙️ 口语串题 & 1+2m 强制脱稿舱</button>
+        </div>
+
+        ${state.outputMode === 'writing' ? `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl overflow-hidden">
+            <div class="px-4 py-2.5 bg-[var(--sidebar)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-bold">CD-IELTS Writing Task 2 · 倒计时 34:12</span>
+              <div class="flex items-center gap-2">
+                <button onclick="state.showSimonGuide=!state.showSimonGuide; renderMain()" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--card)]">💡 Simon四段式提示: ${state.showSimonGuide?'开':'关'}</button>
+                <button onclick="saveEssayAndLog()" class="px-3 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-bold">💾 交卷落盘供本地 AI 精批</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 divide-y md:divide-y-0 md:divide-x divide-[var(--border)]">
+              <div class="md:col-span-5 p-4 space-y-2.5 text-xs">
+                <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--card-border)] font-medium leading-relaxed">
+                  Some people think governments should spend money on railways rather than roads. To what extent do you agree or disagree?
+                </div>
+                ${state.showSimonGuide ? `
+                  <div class="p-3 rounded-xl bg-[var(--secondary)]/40 text-[var(--muted-foreground)] space-y-1 leading-relaxed">
+                    <div class="font-bold text-[var(--foreground)]">Simon 四段式脚手架：</div>
+                    <div>1. 开头(2句)：改写背景 + 亮明平衡立场</div>
+                    <div>2. 主体1(5句)：高铁运力与减排优势</div>
+                    <div>3. 主体2(5句)：公路门到门货运不可替代</div>
+                    <div>4. 结尾(1-2句)：重申按需合理分配</div>
+                  </div>
+                ` : ''}
+              </div>
+              <div class="md:col-span-7 p-4 space-y-2">
+                <textarea rows="7" spellcheck="false" autocorrect="off" autocapitalize="off"
+                  oninput="state.essayText=this.value; renderMain()"
+                  class="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs sm:text-sm font-mono leading-relaxed focus:outline-none focus:border-[var(--primary)]">${state.essayText}</textarea>
+                <div class="flex justify-between text-xs text-[var(--muted-foreground)]">
+                  <span>🚫 spellcheck="false" 已锁定</span>
+                  <span class="font-mono font-bold text-[var(--foreground)]">Words: ${wc} / 250</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-bold text-sm">🗂️ 万能故事卡 #1：熬夜排查线上故障（已串联 6 道当季 Part 2 真题）</span>
+              <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5">
+                <button onclick="state.speakingStage='prep'; renderMain()" class="px-2.5 py-1 rounded ${state.speakingStage==='prep'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">60s 准备(藏稿)</button>
+                <button onclick="state.speakingStage='record'; renderMain()" class="px-2.5 py-1 rounded ${state.speakingStage==='record'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">120s 录音</button>
+                <button onclick="state.speakingStage='review'; renderMain()" class="px-2.5 py-1 rounded ${state.speakingStage==='review'?'bg-[var(--primary)] text-[var(--primary-foreground)]':''}">展开底稿复盘</button>
+              </div>
+            </div>
+            ${state.speakingStage === 'prep' ? `
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-dashed border-[var(--border)] space-y-2">
+                <div class="font-semibold text-[var(--warning)]">⏱️ 准备倒计时 00:48 · 完整串题稿已自动隐藏！请在白板仅写英文关键词：</div>
+                <input type="text" placeholder="last spring / server crash / binary search logs / proud..." class="w-full p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] font-mono"/>
+              </div>
+            ` : state.speakingStage === 'record' ? `
+              <div class="p-5 rounded-xl bg-[var(--background)] border-2 border-[var(--error)] text-center space-y-2">
+                <div class="font-bold text-[var(--error)]">● 正在本地录音 01:19 / 02:00</div>
+                <div class="text-[var(--muted-foreground)]">录音保存至 data/recordings/，iPad 局域网自动兼容原生音频采集</div>
+              </div>
+            ` : `
+              <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--card-border)] leading-relaxed">
+                <strong>地道串题底稿对照：</strong> Honestly, the first experience that springs to mind is a nerve-wracking night last spring when I had to troubleshoot a critical database crash right before launch...
+              </div>
+            `}
+          </div>
+        `}
+      `;
+    }
+
+    function saveEssayAndLog() {
+      const wc = (state.essayText.trim().match(/\S+/g) || []).length;
+      appendLog({
+        type: 'writing_submission',
+        target: 'task2_railways_vs_roads',
+        ok: true,
+        ms: 1850000,
+        tags: [`words_${wc}`, 'saved_to_data_essays']
+      });
+      showMicroWin(`💾 作文已落盘至 data/essays/ 并记入 events.jsonl！现在去「🤖 AI 私教」页可一键触发分析！`);
+      renderMain();
+    }
+
+    // ==================== 6. AI 私教与实时行为日志舱 (核心新页面!) ====================
+    function renderCoach() {
+      const pluralErrors = state.eventLogs.filter(e => (e.tags || []).includes('plural_ies_omission')).length;
+      const blindspots = state.eventLogs.filter(e => (e.tags || []).includes('synonym_blindspot')).length;
+      const wins = state.eventLogs.filter(e => e.ok).length;
+
+      return `
+        ${noteBox('零 API Key 绑定的本地 Agent 原生协同（Antigravity / Codex 直读 events.jsonl 回写方案）', '项目根目录内置 AGENTS.md、GEMINI.md 与 .agents/skills/ielts-coach/SKILL.md。你在原型各页面点的每一次交互都已记录在下方 events.jsonl 中——点击右侧「⚡ 模拟运行本地 Antigravity / Codex 复盘」按钮，亲眼看看它如何根据你的真实错因动态改写首页课表并给你正向反馈！')}
+
+        <!-- 本地 Agent 联动操作卡 -->
+        <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1 min-w-0">
+            <div class="text-sm font-bold">🤖 本地 Antigravity / Codex 双向教练协议</div>
+            <div class="text-xs font-mono text-[var(--code-foreground)] bg-[var(--background)] px-2.5 py-1.5 rounded-lg border border-[var(--card-border)] truncate">
+              $ cd /Users/xudehui/code/ielts-pilot && codex "复盘我最新的雅思日志并更新明日个性化计划"
+            </div>
+          </div>
+          <button onclick="simulateLocalAgentAnalysis()"
+            class="px-4 py-2.5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold shadow-sm shrink-0">
+            ⚡ 模拟运行 Antigravity / Codex 分析当前日志并重排课表
+          </button>
+        </div>
+
+        <!-- 正向成长证据 vs 错因诊断 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 text-xs">
+            <div class="font-bold text-sm text-[var(--success)]">🏆 正向进步证据（只与过去的自己比）</div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] flex justify-between">
+              <span>听力首键平均反应延迟</span>
+              <strong class="font-mono text-[var(--success)]">1.88s ➔ 1.24s (⚡提速 34%)</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] flex justify-between">
+              <span>累计正确有效训练事件</span>
+              <strong class="font-mono">${wins} 次正向强化</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] flex justify-between">
+              <span>黄金高效生物钟识别</span>
+              <strong class="font-mono">21:00 ~ 22:15 (留存率 91%)</strong>
+            </div>
+          </div>
+
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2.5 text-xs">
+            <div class="font-bold text-sm">🎯 实时错因标签统计（驱动明日靶向课表）</div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] flex justify-between">
+              <span>plural_ies_omission (复数尾音漏写)</span>
+              <strong class="font-mono text-[var(--warning)]">${pluralErrors} 次 ➔ 高优靶向</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] flex justify-between">
+              <span>synonym_blindspot (阅读替换未命中)</span>
+              <strong class="font-mono">${blindspots} 次 ➔ 定向加卡</strong>
+            </div>
+            <div class="p-2.5 rounded-xl bg-[var(--background)] flex justify-between">
+              <span>当前课表版本 (study_plan.json)</span>
+              <strong class="font-mono text-[var(--link)]">v${state.coachPlanVersion}</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- 实时 events.jsonl 检视台 -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold">📜 实时行为遥测日志流 (data/logs/events.jsonl · 你刚刚在原型的点击已实时写入！)</span>
+            <span class="font-mono text-[var(--muted-foreground)]">共 ${state.eventLogs.length} 条</span>
+          </div>
+          <div class="space-y-1.5 font-mono text-xs">
+            ${state.eventLogs.slice(0, 6).map(e => `
+              <div class="p-2 rounded-lg bg-[var(--background)] border border-[var(--card-border)] overflow-x-auto whitespace-nowrap">
+                <span class="text-[var(--muted-foreground)]">[${e.ts} | ${e.device}]</span>
+                <span class="${e.ok ? 'text-[var(--success)]' : 'text-[var(--error)]'} font-bold"> ${e.ok ? 'PASS' : 'MISS'} </span>
+                <span>${e.type}</span> · <strong>${e.target}</strong>
+                ${e.input ? `<span class="text-[var(--error)]"> (typed: ${e.input})</span>` : ''}
+                <span class="text-[var(--muted-foreground)]"> · ${e.ms}ms · tags:[${(e.tags||[]).join(', ')}]</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function simulateLocalAgentAnalysis() {
+      const pluralErrors = state.eventLogs.filter(e => (e.tags || []).includes('plural_ies_omission')).length;
+      const total = state.eventLogs.length;
+      state.coachPlanVersion++;
+      state.coachHeadline = `🌟 私教已根据最新 ${total} 条行为日志完成复盘 (方案 v${state.coachPlanVersion} 已生效！)`;
+      state.coachLetter = `太棒了！你在本次会话中主动完成了多模块交互闭环。日志分析发现高频错因集中在 plural_ies_omission（共捕捉到 ${pluralErrors} 次复数尾音漏写）。我已直接更新 study_plan.json：为你把明日第 2 节升级为「王陆复数变形 -ies/-ves 12词专项清扫」，并自动向 FSRS 记忆库注入了 2 张复数高频对比闪卡！`;
+
+      state.playlist[1] = {
+        step: `第 2 节 · AI 动态重排 v${state.coachPlanVersion}`,
+        title: `🔥 复数尾音 -ies/-ves 靶向清扫 (针对你日志中的 ${pluralErrors} 次漏复数)`,
+        desc: '由本地 Antigravity/Codex 分析 events.jsonl 后自动替换生成',
+        tab: 'listening',
+        tag: 'AI 定制 · 6 分钟'
+      };
+
+      document.getElementById('sidebar-plan-mode').textContent = `AI定制 v${state.coachPlanVersion}`;
+      showMicroWin(`🤖 本地 AI 私教已分析完 ${total} 条日志，生成正向激励信并更新了「🎯 今日心流」课表！快点回首页看看吧！`);
+      renderMain();
+    }
+
+    renderChrome();
+    renderMain();
+  </script>
+</body>
+</html>
