@@ -8,6 +8,7 @@ import {
   importProgressFromCodeOrJson,
 } from '../db/db';
 import { buildOrUpdateDailyPlan, summarizeMistakeLedger } from '../engine/localPlannerL0';
+import { playSuccessDing } from '../engine/soundEffects';
 import {
   applyDirtyCoachPlanText,
   buildDailyCoachPromptForClipboard,
@@ -26,7 +27,7 @@ interface SyncSettingsViewProps {
 
 export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, onPlanUpdated }) => {
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
-  const [tierTab, setTierTab] = useState<'l0' | 'clipboard' | 'byok' | 'p1_info'>('clipboard');
+  const [tierTab, setTierTab] = useState<'clipboard' | 'byok' | 'auto'>('clipboard');
   const [vault, setVault] = useState<IsolatedVaultConfig>(() => loadIsolatedVault());
   const [dirtyPlanText, setDirtyPlanText] = useState('');
   const [migrationInput, setMigrationInput] = useState('');
@@ -57,17 +58,18 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
   const handleCopyDailyPrompt = async () => {
     const prompt = await buildDailyCoachPromptForClipboard();
     await navigator.clipboard.writeText(prompt);
-    onNotify('📋 已复制浓缩学习诊断 Prompt！粘贴给豆包 / Kimi / ChatGPT 后将回复贴回下方即可。');
+    onNotify('已复制今日复盘指令！发送给豆包、Kimi 或 ChatGPT 后将回复粘贴回下方即可。');
   };
 
   const handleApplyDirtyPlan = async () => {
     try {
       await applyDirtyCoachPlanText(dirtyPlanText, 'L1_CLIPBOARD');
+      playSuccessDing();
       setDirtyPlanText('');
       onPlanUpdated();
-      onNotify('🚀 脏 JSON 自动修复并通过题库库存与 FSRS 防雪崩护栏，今日心流课表已升级！');
+      onNotify('复盘完成！今日训练重点与课表已更新。');
     } catch (err) {
-      onNotify('❌ 解析失败：' + (err instanceof Error ? err.message : String(err)));
+      onNotify('未能识别粘贴的内容：' + (err instanceof Error ? err.message : String(err)));
     }
   };
 
@@ -76,10 +78,11 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
     try {
       saveIsolatedVault(vault);
       await runDirectApiCoachPlan();
+      playSuccessDing();
       onPlanUpdated();
-      onNotify('✨ 已通过直连模型 API 生成并通过护栏更新今日心流课表！');
+      onNotify('AI 私教已完成复盘并为你更新了今日课表！');
     } catch (err) {
-      onNotify('❌ API 调用失败：' + (err instanceof Error ? err.message : String(err)));
+      onNotify('连接未成功：' + (err instanceof Error ? err.message : String(err)));
     } finally {
       setBusy(false);
     }
@@ -92,13 +95,13 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
       const text = await file.text();
       const res = await importCorpusPackFromRawText(text);
       await buildOrUpdateDailyPlan();
+      playSuccessDing();
       onPlanUpdated();
       onNotify(
-        `📦 扩展题包导入成功！新增/更新：听力 ${res.listeningCount} · 阅读 ${res.readingCount} · 写作 ${res.writingCount} · 口语 ${res.speakingCount}` +
-          (res.errataUpdatedCards > 0 ? `（含 ${res.errataUpdatedCards} 张卡片勘误无损更新）` : '')
+        `题包导入完成！共更新：听力 ${res.listeningCount} · 阅读 ${res.readingCount} · 写作 ${res.writingCount} · 口语 ${res.speakingCount}`
       );
     } catch (err) {
-      onNotify('❌ 题包校验失败：' + (err instanceof Error ? err.message : String(err)));
+      onNotify('题包格式有误：' + (err instanceof Error ? err.message : String(err)));
     } finally {
       e.target.value = '';
     }
@@ -110,57 +113,52 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `ielts-pilot-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `ielts-pilot-progress-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    onNotify('💾 已下载纯净学习存档备份（已物理剔除所有 API Key 敏感凭证）！');
+    onNotify('已下载学习进度备份文件（不包含任何个人密钥，可安全分享或跨设备导入）');
   };
 
   const handleCopyMigrationCode = async () => {
     const code = await exportCompactMigrationCode();
     await navigator.clipboard.writeText(code);
-    onNotify('📋 已复制 iPad 主屏搬家迁移码（零密钥泄露风险）！');
+    onNotify('已复制跨设备进度同步码！在另一台设备粘贴即可恢复全部记录。');
   };
 
   const handleRestoreBackupOrCode = async () => {
     try {
       const res = await importProgressFromCodeOrJson(migrationInput);
+      playSuccessDing();
       setMigrationInput('');
       onPlanUpdated();
-      onNotify(`✅ 恢复完成：已载入 ${res.cardsRestored} 张记忆卡与 ${res.logsRestored} 条复习日志！`);
+      onNotify(`学习进度恢复成功！已导入 ${res.cardsRestored} 张卡片与 ${res.logsRestored} 条练习记录。`);
     } catch (err) {
-      onNotify('❌ 恢复失败：' + (err instanceof Error ? err.message : String(err)));
+      onNotify('恢复未成功：' + (err instanceof Error ? err.message : String(err)));
     }
   };
 
   return (
-    <div className="space-y-4 text-xs">
-      {/* 4 Coach Engine Mode Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+    <div className="space-y-5 text-xs animate-fade-up">
+      {/* Mode Switch Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         {[
           {
-            id: 'l0' as const,
-            title: '⚙️ L0 本地自适应',
-            badge: '默认常驻',
-            desc: '零网络零配置，锁死到期旧卡并按本机错因账本自动靶向排课。',
-          },
-          {
             id: 'clipboard' as const,
-            title: '📋 网页 AI 免Key复盘',
-            badge: '小白推荐',
-            desc: '一键复制数据包给豆包/Kimi/ChatGPT，内置 jsonrepair 自动修脏 JSON。',
+            title: '📋 网页免费 AI 助手复盘',
+            badge: '免配置推荐',
+            desc: '一键复制学习摘要发给豆包、Kimi 或 ChatGPT，将回复粘回即可定制明日重点。',
           },
           {
             id: 'byok' as const,
-            title: '🔑 L1 个人 API 直连',
-            badge: '通用端点',
-            desc: '1 个 OpenAI 兼容客户端通吃 Gemini / DeepSeek / OpenRouter / Ollama。',
+            title: '🔑 连接个人大模型密钥',
+            badge: '一键直连',
+            desc: '支持 Gemini 免费额度、DeepSeek 或 OpenRouter，在应用内直接批改作文与排课。',
           },
           {
-            id: 'p1_info' as const,
-            title: '📮 L2 熟人云信箱',
-            badge: 'P1 架构预留',
-            desc: '高熵令牌 + RPC 限流 + 教练 Mac sandbox-exec 物理隔离工作站。',
+            id: 'auto' as const,
+            title: '⚙️ 智能自适应排课',
+            badge: '默认开启',
+            desc: '无需联网，系统每天自动根据你的错题分布与遗忘曲线安排四科训练。',
           },
         ].map((item) => (
           <button
@@ -169,7 +167,7 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
             onClick={() => setTierTab(item.id)}
             className={`p-4 rounded-2xl border text-left space-y-1.5 transition ${
               tierTab === item.id
-                ? 'border-2 border-blue-600 bg-white dark:bg-slate-900'
+                ? 'border-2 border-blue-600 bg-white dark:bg-slate-900 shadow-xs'
                 : 'border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-900/60'
             }`}
           >
@@ -184,23 +182,23 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
         ))}
       </div>
 
-      {/* Selected Tier Configuration Panel */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 space-y-3">
+      {/* Selected Mode Panel */}
+      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 shadow-2xs">
         {tierTab === 'clipboard' && (
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div className="text-sm font-bold">📋 网页免费 AI 剪贴板交互台（内置代码块抽提 + jsonrepair 容错）</div>
-                <div className="text-slate-500">
-                  无需申请任何 API Key。即便粘贴回来的内容带聊天寒暄、Markdown 围栏、中文全角引号或尾逗号，也能自动修复并通过护栏校验。
+                <div className="text-sm font-extrabold">使用免费网页 AI 定制明日计划</div>
+                <div className="text-slate-500 mt-0.5">
+                  直接把 AI 的整段回复复制进来即可，系统会自动识别其中的课表建议。
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => void handleCopyDailyPrompt()}
-                className="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold"
+                className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold"
               >
-                1️⃣ 复制本机浓缩诊断 Prompt
+                1. 复制我的学习诊断摘要
               </button>
             </div>
 
@@ -208,53 +206,51 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
               rows={5}
               value={dirtyPlanText}
               onChange={(e) => setDirtyPlanText(e.target.value)}
-              placeholder="2️⃣ 将网页版 AI 返回的 JSON（带 ```json 围栏或前后解释文字均可）粘贴在此..."
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3 font-mono"
+              placeholder="2. 将豆包 / Kimi / ChatGPT 的回复完整粘贴到这里..."
+              className="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-3.5 font-mono"
             />
 
             <div className="flex justify-end">
               <button
                 type="button"
                 onClick={() => void handleApplyDirtyPlan()}
-                className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold"
+                className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold"
               >
-                自动修复脏 JSON 并升级今日心流课表
+                应用新学习计划
               </button>
             </div>
           </div>
         )}
 
         {tierTab === 'byok' && (
-          <div className="space-y-3">
-            <div className="text-sm font-bold">
-              🔑 个人模型 API 直连（密钥仅存独立 localStorage 隔离区，导出备份与迁移码时永不触碰）
+          <div className="space-y-4">
+            <div>
+              <div className="text-sm font-extrabold">配置个人模型服务</div>
+              <div className="text-slate-500 mt-0.5">
+                你的密钥仅保存在当前设备本地，导出学习进度时绝不会包含密钥。
+              </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block font-semibold mb-1">厂商预设</label>
-                <select
-                  value={vault.vendor}
-                  onChange={(e) => handleVendorChange(e.target.value as ByokVendorId)}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950"
+
+            <div className="flex flex-wrap gap-1.5">
+              {(Object.keys(VENDOR_PRESETS) as ByokVendorId[]).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => handleVendorChange(k)}
+                  className={`px-3.5 py-2 rounded-xl font-bold transition ${
+                    vault.vendor === k
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                  }`}
                 >
-                  {(Object.keys(VENDOR_PRESETS) as ByokVendorId[]).map((k) => (
-                    <option key={k} value={k}>
-                      {VENDOR_PRESETS[k].label}
-                    </option>
-                  ))}
-                </select>
-              </div>
+                  {VENDOR_PRESETS[k].label.split(' ')[0]} {k === 'gemini' ? '(支持免费额度)' : ''}
+                </button>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block font-semibold mb-1">模型名称 (Model)</label>
-                <input
-                  type="text"
-                  value={vault.model}
-                  onChange={(e) => handleSaveVaultField({ model: e.target.value })}
-                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono"
-                />
-              </div>
-              <div>
-                <label className="block font-semibold mb-1">OpenAI 兼容 Base URL</label>
+                <label className="block font-semibold mb-1">接口地址</label>
                 <input
                   type="text"
                   value={vault.baseUrl}
@@ -263,35 +259,45 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
                 />
               </div>
               <div>
-                <label className="block font-semibold mb-1">API Key (仅保存在本机浏览器)</label>
+                <label className="block font-semibold mb-1">模型名称</label>
+                <input
+                  type="text"
+                  value={vault.model}
+                  onChange={(e) => handleSaveVaultField({ model: e.target.value })}
+                  className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono"
+                />
+              </div>
+              <div>
+                <label className="block font-semibold mb-1">个人密钥 (API Key)</label>
                 <input
                   type="password"
                   value={vault.apiKey}
                   onChange={(e) => handleSaveVaultField({ apiKey: e.target.value })}
-                  placeholder="粘贴 sk-... 或 AIza..."
+                  placeholder="粘贴密钥..."
                   className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono"
                 />
               </div>
             </div>
+
             <div className="flex justify-end">
               <button
                 type="button"
                 disabled={busy}
                 onClick={() => void handleDirectApiPlan()}
-                className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold"
+                className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold"
               >
-                {busy ? '⏳ 请求模型中...' : '⚡ 测试连接并生成今日靶向课表'}
+                {busy ? '正在生成课表...' : '⚡ 立即分析错题并更新课表'}
               </button>
             </div>
           </div>
         )}
 
-        {tierTab === 'l0' && (
+        {tierTab === 'auto' && (
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div className="text-sm font-bold">⚙️ L0 本地确定性排课引擎已常驻激活</div>
-              <div className="text-slate-500">
-                每次记录错题或回流剑桥真题后，L0 引擎都会按真实题包标签库存与锁定旧卡数自动重算四科训练流。
+              <div className="text-sm font-extrabold">智能自适应排课已启用</div>
+              <div className="text-slate-500 mt-0.5">
+                系统会根据下方薄弱项统计与每日到期卡片量，自动为你动态平衡四科训练任务。
               </div>
             </div>
             <button
@@ -299,68 +305,50 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
               onClick={async () => {
                 await buildOrUpdateDailyPlan();
                 onPlanUpdated();
-                onNotify('🔄 已根据最新错因账本重新生成本地自适应课表！');
+                onNotify('已按最新薄弱项重新生成今日训练清单！');
               }}
-              className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold"
+              className="px-4 py-2.5 rounded-xl bg-blue-600 text-white font-bold"
             >
-              🔄 立即按最新账本重算
+              🔄 立即重新排课
             </button>
-          </div>
-        )}
-
-        {tierTab === 'p1_info' && (
-          <div className="space-y-1.5 leading-relaxed text-slate-600 dark:text-slate-300">
-            <div className="text-sm font-bold text-slate-900 dark:text-white">
-              📮 P1 熟人云信箱与教练 Mac 安全工作站（数据表与 UUIDv7 `synced` 游标已预留）
-            </div>
-            <div>
-              • 采用高熵预授信令牌（<code>st_name_&lt;24位随机Base62&gt;</code>）+ Supabase{' '}
-              <code>SECURITY DEFINER</code> RPC 硬限流（单令牌每日 pending ≤ 3、单段录音 ≤ 1.5MB）。
-            </div>
-            <div>
-              • 教练端 Mac 调用本地 Agent CLI 强制包裹 <code>sandbox-exec -f coach_jail.sb</code>{' '}
-              物理封禁读取宿主机 <code>$HOME</code> 私人目录，杜绝 Prompt Injection 数据外带。
-            </div>
           </div>
         )}
       </div>
 
-      {/* Pack Importer, Backup Migration & Mistake Ledger */}
+      {/* Bottom 2-Column: Pack/Backup + Weakness Summary */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-          <div className="text-sm font-bold">📦 合规题包管理与无损存档搬家</div>
-          <div className="space-y-1">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3.5">
+          <div className="text-sm font-extrabold">📦 题库扩展与多设备进度迁移</div>
+          <div className="space-y-1.5">
             {(profile?.importedPacks || []).map((pk) => (
               <div
                 key={pk.packId}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between"
+                className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between"
               >
-                <span className="font-medium truncate">
-                  {pk.packName} (v{pk.version})
-                </span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-semibold shrink-0">离线可用</span>
+                <span className="font-semibold truncate">{pk.packName}</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-bold shrink-0">✓ 已就绪</span>
               </div>
             ))}
           </div>
 
           <div className="flex flex-wrap gap-2">
-            <label className="px-3 py-2 rounded-xl bg-blue-600 text-white font-bold cursor-pointer">
-              📂 导入私发扩展题包 (.json)
+            <label className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer transition">
+              📂 导入扩展题包 (.json)
               <input type="file" accept=".json,application/json" onChange={handlePackFileImport} className="hidden" />
             </label>
             <button
               type="button"
               onClick={() => void handleDownloadBackup()}
-              className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold"
+              className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold"
             >
-              💾 导出进度文件
+              💾 导出备份文件
             </button>
             <button
               type="button"
               onClick={() => void handleCopyMigrationCode()}
-              className="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold"
+              className="px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold"
             >
-              📋 复制迁移码
+              📋 复制同步码
             </button>
           </div>
 
@@ -369,36 +357,36 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
               type="text"
               value={migrationInput}
               onChange={(e) => setMigrationInput(e.target.value)}
-              placeholder="在此粘贴迁移码或进度备份 JSON 恢复存档..."
-              className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-1.5 font-mono"
+              placeholder="在电脑与 iPad 间迁移？粘贴同步码即可恢复..."
+              className="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 font-mono"
             />
             <button
               type="button"
               onClick={() => void handleRestoreBackupOrCode()}
-              className="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold"
+              className="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold"
             >
               恢复
             </button>
           </div>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 space-y-3">
-          <div className="text-sm font-bold">📊 本机错因诊断账本（纯函数幂等统计 · 支持 ⌘Z 撤销回滚）</div>
-          <div className="grid grid-cols-2 gap-2">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-3.5">
+          <div className="text-sm font-extrabold">📊 薄弱考点诊断统计</div>
+          <div className="grid grid-cols-2 gap-2.5">
             {[
               ['plural_omission', '名词复数尾音漏听'],
-              ['double_consonant', '双写辅音漏写'],
-              ['tfng_overinference', 'TFNG 逻辑过度脑补'],
-              ['reading_anchor_miss', '阅读替换定位偏离'],
-              ['listening_wordlimit', '未审清字数上限'],
-              ['listening_distractor', '长对话转折干扰'],
+              ['double_consonant', '双写字母拼写失误'],
+              ['slow_reflex', '听写反应速度偏慢'],
+              ['tfng_overinference', '阅读未提及过度脑补'],
+              ['reading_anchor_miss', '阅读同义替换未定位'],
+              ['listening_wordlimit', '填空超出字数限制'],
             ].map(([k, label]) => (
               <div
                 key={k}
-                className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between"
+                className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 flex items-center justify-between"
               >
-                <span>{label}</span>
-                <strong className="font-mono">{ledgerSummary[k] || 0} 次</strong>
+                <span className="text-slate-600 dark:text-slate-300">{label}</span>
+                <strong className="font-mono text-sm">{ledgerSummary[k] || 0}</strong>
               </div>
             ))}
           </div>

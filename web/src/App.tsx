@@ -2,8 +2,9 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { CambridgeReflowModal } from './components/CambridgeReflowModal';
 import { IpadInstallBanner } from './components/IpadInstallBanner';
-import { bootstrapStarterPackIfNeeded, db, getStudyDayKey } from './db/db';
+import { bootstrapStarterPackIfNeeded, db, getStudyDayKey, markFlowStepDone } from './db/db';
 import { buildOrUpdateDailyPlan } from './engine/localPlannerL0';
+import { playMilestoneChord, setSoundEnabled } from './engine/soundEffects';
 import { FlowRunnerView } from './modules/FlowRunnerView';
 import { FsrsView } from './modules/FsrsView';
 import { ListeningView } from './modules/ListeningView';
@@ -18,59 +19,59 @@ type NavTabId = 'flow' | 'fsrs' | 'listening' | 'reading' | 'writing' | 'speakin
 const NAV_ITEMS: Array<{ id: NavTabId; icon: string; label: string; short: string; sub: string; hint: string }> = [
   {
     id: 'flow',
-    icon: '🎯',
-    label: '今日心流',
-    short: '心流',
-    sub: '四科本地全闭环 · 04:00 本地切日 · 到期旧卡防雪崩锁定',
-    hint: '💡 主航线：FSRS 记忆卡 ➔ 语境听力盲打 ➔ 阅读荧光笔+TFNG ➔ 机考写作 / 口语脱稿录音',
+    icon: '🧭',
+    label: '领航总览',
+    short: '总览',
+    sub: '每日四科沉浸闯关 · 28 天学习热力图 · 四千词掌握进度总览',
+    hint: '💡 建议每天按「记忆唤醒 ➔ 听写盲打 ➔ 双栏阅读 ➔ 表达实战」顺序完成 30 分钟训练',
   },
   {
     id: 'fsrs',
     icon: '🧠',
-    label: '记忆库',
-    short: '记忆',
-    sub: '1-2 词听力卡强拼写 (触屏自动启用防作弊软键盘) · 长词伙首字母提示 · ⌘Z 撤销',
-    hint: '⌨️ 快捷键：进卡自动播音 ➔ [Enter] 核对拼写 / [Space] 翻面 ➔ [1-4] 或 [Space] 评分 ➔ [⌘Z] 撤销',
+    label: '记忆与词库',
+    short: '词库',
+    sub: '遗忘曲线闪卡复习 · 4,480 词三层分仓词库浏览 · 个人错题本',
+    hint: '⌨️ 快捷键：[Enter] 核对拼写 / [Space] 翻开答案 ➔ 数字键 [1-4] 评分 ➔ [⌘Z] 撤销上一张',
   },
   {
     id: 'listening',
     icon: '🎧',
     label: '听力盲打',
     short: '听力',
-    sub: '英美双拼 + (the) 括号可选词展开 + 微语境单复数预判 + 输错立即重播重敲',
-    hint: '⌨️ 快捷键：[Enter] 判分 | [Tab] 重播音频 | [Shift+Tab] 偷看1.2s | [Space] 正常输入空格',
+    sub: '15 章 1,420 核心必拼语料 · 逐字母节奏跟打与盲听纠偏',
+    hint: '⌨️ 快捷键：[Enter] 提交判分 | [Tab] 重播发音 | [Shift+Tab] 查看提示 | [Space] 输入词组空格',
   },
   {
     id: 'reading',
     icon: '📖',
-    label: '阅读TFNG',
+    label: '双栏阅读',
     short: '阅读',
-    sub: '题干零划线剧透 · 自由拖拽/点选荧光笔预览 · 点 T/F/NG 一次性结算锚点与极性',
-    hint: '🖍️ 操作：拖拽或点首尾词预览荧光笔（不提前报错），直接点下方 T/F/NG 一次性完成双结算',
+    sub: '1:1 仿官方机考左右分栏卷面 · 荧光笔定位与真伪未提及逻辑训练',
+    hint: '🖍️ 在左侧文章拖拽或点击首尾词涂上荧光笔，再点击右侧 TRUE / FALSE / NOT GIVEN 提交',
   },
   {
     id: 'writing',
     icon: '✍️',
     label: '机考写作',
     short: '写作',
-    sub: 'Task 1 图表/表格 + Task 2 议论文 · 禁拼写红线 · 2s 自动存稿 · 四维精批词伙入库',
-    hint: '🖥️ 支持直连 API 或免 Key 复制给网页 AI 并粘贴脏 JSON 自动修复渲染报告',
+    sub: 'Task 1 图表与 Task 2 议论文限时模考 · 考官四维批改与历史作文集',
+    hint: '🖥️ 已关闭浏览器自动拼写提示以还原真实考场环境，草稿实时自动保存',
   },
   {
     id: 'speaking',
     icon: '🎙️',
-    label: '口语连考',
+    label: '口语模考',
     short: '口语',
-    sub: '60s 强制藏稿白板 + WakeLock 防息屏 + Part 2 & Part 3 分三段录音与当场本机回放',
-    hint: '🎧 56kbps 保齿音独立落盘 IndexedDB，无需等待后端即可当场重听抓卡顿与过去时失误',
+    sub: '8 组高频万能串题卡 · 1 分钟关键词白板 + Part 2 & Part 3 连考录音室',
+    hint: '🎧 录音完毕后建议立即回听一遍，重点自查过去时态与句间停顿流利度',
   },
   {
     id: 'sync',
-    icon: '📮',
-    label: '私教与题包',
+    icon: '✨',
+    label: '私教与数据',
     short: '私教',
-    sub: 'L0 本地规则 / 网页 AI 免Key脏 JSON 容错 / L1 通用 API / 扩展题包与无损迁移码',
-    hint: '🛡️ API 密钥存独立 localStorage 隔离区，导出存档与迁移码零泄露风险',
+    sub: 'AI 复盘定制课表 · 扩展题包导入 · 跨设备学习进度迁移备份',
+    hint: '🔒 所有练习记录与录音均保存在你的设备本地，支持随时导出备份文件',
   },
 ];
 
@@ -92,6 +93,7 @@ export const App: React.FC = () => {
   const [booting, setBooting] = useState(true);
   const [bootError, setBootError] = useState<string | null>(null);
   const [activeTab, setActiveTab] = useState<NavTabId>('flow');
+  const [fsrsSubView, setFsrsSubView] = useState<'review' | 'catalog' | 'collocations' | 'mistakes'>('review');
   const [plan, setPlan] = useState<StudyPlanRecord | null>(null);
   const [flowStepIdx, setFlowStepIdx] = useState<number | null>(null);
   const [activeFilterTag, setActiveFilterTag] = useState<string | undefined>(undefined);
@@ -105,15 +107,29 @@ export const App: React.FC = () => {
 
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
   const listenCount = useLiveQuery(() => db.listeningItems.count(), []) ?? 0;
+  const readingVocabCount = useLiveQuery(() => db.readingVocabItems.count(), []) ?? 0;
+  const collocCount = useLiveQuery(() => db.collocationItems.count(), []) ?? 0;
   const readCount = useLiveQuery(() => db.readingItems.count(), []) ?? 0;
   const writeCount = useLiveQuery(() => db.writingItems.count(), []) ?? 0;
   const speakCount = useLiveQuery(() => db.speakingItems.count(), []) ?? 0;
   const fsrsTotal = useLiveQuery(() => db.fsrsCards.count(), []) ?? 0;
   const dueCount = useLiveQuery(() => db.fsrsCards.where('due').belowOrEqual(Date.now()).count(), [activeTab]) ?? 0;
 
+  const soundOn = profile?.soundEnabled !== false;
+
+  useEffect(() => {
+    setSoundEnabled(soundOn);
+  }, [soundOn]);
+
   const notify = useCallback((msg: string) => {
     setToastMsg(msg);
   }, []);
+
+  useEffect(() => {
+    if (!toastMsg) return;
+    const t = window.setTimeout(() => setToastMsg(null), 4500);
+    return () => window.clearTimeout(t);
+  }, [toastMsg]);
 
   const refreshPlan = useCallback(async (forceRecalc = false) => {
     const todayKey = getStudyDayKey();
@@ -147,7 +163,6 @@ export const App: React.FC = () => {
     };
   }, [refreshPlan]);
 
-  // Auto-collapse soft keyboard on iPad when physical Bluetooth / Magic Keyboard keystrokes arrive!
   useEffect(() => {
     if (!isTouchDevice) return;
     const onPhysicalKey = (e: KeyboardEvent) => {
@@ -166,35 +181,69 @@ export const App: React.FC = () => {
     }
     const nextPlan = await buildOrUpdateDailyPlan();
     setPlan(nextPlan);
-    notify(`🎯 已切换目标策略为「总分 ${preset}」（默认语速 ${speed}x），今日课表已同步对齐！`);
+    notify(`目标分数已切换为 ${preset}（默认语速 ${speed}x）`);
+  };
+
+  const handleToggleSound = async () => {
+    const next = !soundOn;
+    setSoundEnabled(next);
+    if (profile) {
+      await db.profile.update('singleton', { soundEnabled: next });
+    }
+  };
+
+  const handleUpdateExamDate = async (dateStr: string) => {
+    if (profile) {
+      await db.profile.update('singleton', { examDate: dateStr });
+      notify(`已设定目标考试日期：${dateStr}`);
+    }
   };
 
   const handleStartFlowStep = (step: PlaylistStep, idx: number) => {
     setFlowStepIdx(idx);
     setActiveFilterTag(step.filterTag);
+    if (step.module === 'fsrs') setFsrsSubView('review');
     setActiveTab(step.module);
   };
 
-  const handleAdvanceFlow = () => {
+  const handleAdvanceFlow = async () => {
     if (!plan || flowStepIdx === null) return;
+    const curStep = plan.playlist[flowStepIdx];
+    if (curStep) {
+      await markFlowStepDone(curStep.stepId);
+    }
     const nextIdx = flowStepIdx + 1;
     if (nextIdx < plan.playlist.length) {
+      playMilestoneChord();
       handleStartFlowStep(plan.playlist[nextIdx], nextIdx);
     } else {
+      playMilestoneChord();
       setFlowStepIdx(null);
       setActiveTab('flow');
-      notify('🏆 今日四科闭环心流全部通关打卡！每一步真实积累都在帮你稳拿目标分！');
+      notify('🎉 恭喜通关今日全部四节训练！今日学习热力格已点亮！');
     }
   };
 
+  const handleJumpTab = (tab: Exclude<NavTabId, 'flow'>, subView?: string) => {
+    setFlowStepIdx(null);
+    setActiveFilterTag(undefined);
+    if (tab === 'fsrs') {
+      setFsrsSubView(
+        subView === 'catalog' ? 'catalog' : subView === 'collocations' ? 'collocations' : 'review'
+      );
+    }
+    setActiveTab(tab);
+  };
+
   const currentNav = NAV_ITEMS.find((n) => n.id === activeTab) || NAV_ITEMS[0];
+  const totalWordsCount = listenCount + (readingVocabCount || 2750) + collocCount;
 
   if (booting) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
-        <div className="text-center space-y-2">
-          <div className="text-2xl font-bold">🧭 IELTS Pilot</div>
-          <div className="text-xs text-slate-500">正在初始化本机 IndexedDB 与离线四科题库...</div>
+        <div className="text-center space-y-2.5">
+          <div className="text-2xl font-extrabold">🧭 IELTS Pilot</div>
+          <div className="text-xs text-slate-500">正在加载四千词三层词库与今日训练计划...</div>
         </div>
       </div>
     );
@@ -203,15 +252,15 @@ export const App: React.FC = () => {
   if (bootError) {
     return (
       <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
-        <div className="max-w-md rounded-2xl border border-red-500/40 bg-white dark:bg-slate-900 p-6 space-y-3 text-xs">
-          <div className="text-base font-bold text-red-600">启动初始化异常</div>
-          <p className="text-slate-600 dark:text-slate-300 font-mono">{bootError}</p>
+        <div className="max-w-md rounded-3xl border border-red-500/40 bg-white dark:bg-slate-900 p-6 space-y-3 text-xs">
+          <div className="text-base font-bold text-red-600">资源加载遇到问题</div>
+          <p className="text-slate-600 dark:text-slate-300">{bootError}</p>
           <button
             type="button"
             onClick={() => window.location.reload()}
             className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold"
           >
-            重试加载
+            重新加载
           </button>
         </div>
       </div>
@@ -227,30 +276,31 @@ export const App: React.FC = () => {
         onDataRestored={() => void refreshPlan(true)}
       />
 
+      {/* Floating Toast Notification */}
       {toastMsg && (
-        <div className="bg-emerald-600 text-white px-4 py-2.5 text-xs flex items-center justify-between gap-3">
-          <span className="font-semibold">{toastMsg}</span>
+        <div className="fixed top-4 right-4 z-50 max-w-md rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-3 text-xs shadow-xl flex items-center justify-between gap-3 animate-fade-up">
+          <span className="font-semibold leading-relaxed">{toastMsg}</span>
           <button
             type="button"
             onClick={() => setToastMsg(null)}
-            className="px-2 py-0.5 rounded bg-white/20 hover:bg-white/30 font-bold shrink-0"
+            className="opacity-70 hover:opacity-100 font-bold shrink-0"
           >
-            收起
+            ✕
           </button>
         </div>
       )}
 
-      <div className="flex-1 flex flex-col lg:flex-row max-w-7xl w-full mx-auto lg:p-4 gap-0 lg:gap-4">
+      <div className="flex-1 flex flex-col lg:flex-row max-w-[1380px] w-full mx-auto lg:p-4 gap-0 lg:gap-4">
         {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex lg:w-60 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 flex-col justify-between shrink-0 shadow-2xs">
-          <div className="space-y-3">
+        <aside className="hidden lg:flex lg:w-60 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex-col justify-between shrink-0 shadow-2xs">
+          <div className="space-y-4">
             <div className="px-2 py-1 flex items-center justify-between">
               <div>
                 <div className="text-base font-extrabold tracking-tight">🧭 IELTS Pilot</div>
-                <div className="text-[11px] text-slate-500">离线优先四科实战舱</div>
+                <div className="text-[11px] text-slate-500">雅思领航舱 · 四科实战系统</div>
               </div>
               <span className="px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 text-[11px] font-mono font-bold">
-                v3.2
+                V4
               </span>
             </div>
 
@@ -264,21 +314,22 @@ export const App: React.FC = () => {
                     onClick={() => {
                       setFlowStepIdx(null);
                       setActiveFilterTag(undefined);
+                      if (item.id === 'fsrs') setFsrsSubView('review');
                       setActiveTab(item.id);
                     }}
-                    className={`px-3 py-2.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between transition ${
+                    className={`px-3.5 py-2.5 rounded-2xl text-left text-xs font-bold flex items-center justify-between transition ${
                       active
                         ? 'bg-blue-600 text-white shadow-xs'
                         : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
                     }`}
                   >
-                    <span className="flex items-center gap-2">
-                      <span>{item.icon}</span>
+                    <span className="flex items-center gap-2.5">
+                      <span className="text-sm">{item.icon}</span>
                       <span>{item.label}</span>
                     </span>
                     {item.id === 'fsrs' && dueCount > 0 && (
                       <span
-                        className={`px-1.5 py-0.5 rounded-full text-[11px] font-mono ${
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${
                           active ? 'bg-white text-blue-700' : 'bg-blue-600/15 text-blue-600 dark:text-blue-400'
                         }`}
                       >
@@ -291,62 +342,80 @@ export const App: React.FC = () => {
             </nav>
           </div>
 
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2 text-xs">
-            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="text-slate-500">连续打卡</span>
                 <strong>🔥 {profile?.streakDays || 1} 天</strong>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">本地题库</span>
-                <span className="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
-                  {listenCount + readCount + writeCount + speakCount} 题
+                <span className="text-slate-500">系统总词库</span>
+                <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
+                  {totalWordsCount.toLocaleString()} 词
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">存储模式</span>
-                <span className="font-semibold">本机离线持久化</span>
+                <span className="text-slate-500">离线状态</span>
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">● 全库离线可用</span>
               </div>
             </div>
           </div>
         </aside>
 
-        {/* Main Workspace Stage */}
-        <div className="flex-1 min-w-0 flex flex-col justify-between lg:rounded-2xl lg:border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 overflow-hidden">
+        {/* Main Stage */}
+        <div className="flex-1 min-w-0 flex flex-col justify-between lg:rounded-3xl lg:border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 overflow-hidden">
           <div>
-            {/* Top Bar */}
-            <header className="px-4 sm:px-6 py-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            {/* Clean Top Bar (Zero ugly <select>!) */}
+            <header className="px-4 sm:px-6 py-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
-                <h1 className="text-base font-bold truncate">
+                <h1 className="text-base sm:text-lg font-extrabold truncate">
                   {currentNav.icon} {currentNav.label}
                 </h1>
                 <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{currentNav.sub}</p>
               </div>
 
               <div className="flex flex-wrap items-center gap-2 text-xs">
-                <select
-                  value={profile?.targetPreset || '6.5'}
-                  onChange={(e) => void handleTargetPresetChange(e.target.value as UserProfileRecord['targetPreset'])}
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-semibold"
+                {/* Segmented Target Band Pill */}
+                <div className="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
+                  <span className="px-2 text-[11px] text-slate-500 hidden sm:inline">目标</span>
+                  {(['6.0', '6.5', '7.0+'] as const).map((band) => (
+                    <button
+                      key={band}
+                      type="button"
+                      onClick={() => void handleTargetPresetChange(band)}
+                      className={`px-2.5 py-1 rounded-lg font-bold transition ${
+                        (profile?.targetPreset || '6.5') === band
+                          ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                          : 'text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      {band}
+                    </button>
+                  ))}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => void handleToggleSound()}
+                  className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-medium"
+                  title="开启或关闭打字按键音与过关提示音"
                 >
-                  <option value="6.0">🎯 目标 6.0</option>
-                  <option value="6.5">🎯 目标 6.5</option>
-                  <option value="7.0+">🎯 目标 7.0+</option>
-                </select>
+                  {soundOn ? '🔊 音效' : '🔇 静音'}
+                </button>
 
                 <button
                   type="button"
                   onClick={() => setUseSoftKeyboard((v) => !v)}
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-medium"
-                  title="切换屏幕内嵌防作弊软键盘与物理键盘输入框"
+                  className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-medium"
+                  title="切换屏幕纯拼写软键盘与物理键盘"
                 >
-                  {useSoftKeyboard ? '🖐️ 防作弊软键盘: 开' : '⌨️ 物理键盘模式'}
+                  {useSoftKeyboard ? '🖐️ 屏幕键盘' : '⌨️ 物理键盘'}
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setCambridgeOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold"
+                  className="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold shadow-2xs"
                 >
                   + 记真题错题
                 </button>
@@ -355,18 +424,20 @@ export const App: React.FC = () => {
 
             {/* Immersive Flow Runner Progress Strip */}
             {flowStepIdx !== null && plan && (
-              <div className="px-4 sm:px-6 py-2 bg-blue-600/10 border-b border-blue-500/30 flex flex-wrap items-center justify-between gap-2 text-xs">
-                <span className="font-bold text-blue-700 dark:text-blue-300">
-                  ▶️ 心流连续闯关中：第 {flowStepIdx + 1} / {plan.playlist.length} 节 ·{' '}
-                  {plan.playlist[flowStepIdx]?.title}
-                </span>
+              <div className="px-4 sm:px-6 py-2.5 bg-blue-600 text-white flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex items-center gap-2.5">
+                  <span className="px-2 py-0.5 rounded-md bg-white/20 font-mono font-bold">
+                    专注连闯 {flowStepIdx + 1} / {plan.playlist.length}
+                  </span>
+                  <span className="font-bold">{plan.playlist[flowStepIdx]?.title}</span>
+                </div>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={handleAdvanceFlow}
-                    className="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold"
+                    onClick={() => void handleAdvanceFlow()}
+                    className="px-3 py-1 rounded-lg bg-white text-blue-700 font-extrabold"
                   >
-                    {flowStepIdx + 1 < plan.playlist.length ? '跳至下一节 →' : '完成今日打卡 ✓'}
+                    {flowStepIdx + 1 < plan.playlist.length ? '完成本节 · 下一节 →' : '完成今日全部训练 ✓'}
                   </button>
                   <button
                     type="button"
@@ -374,9 +445,9 @@ export const App: React.FC = () => {
                       setFlowStepIdx(null);
                       setActiveTab('flow');
                     }}
-                    className="px-2 py-1 text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                    className="px-2 py-1 text-blue-100 hover:text-white"
                   >
-                    退出连播
+                    暂离
                   </button>
                 </div>
               </div>
@@ -386,25 +457,30 @@ export const App: React.FC = () => {
               {activeTab === 'flow' && (
                 <FlowRunnerView
                   plan={plan}
+                  profile={profile}
                   corpusCounts={{
                     listening: listenCount,
+                    readingVocab: readingVocabCount,
+                    collocations: collocCount,
                     reading: readCount,
                     writing: writeCount,
                     speaking: speakCount,
                     fsrsTotal,
                   }}
                   onStartStep={handleStartFlowStep}
+                  onJumpTab={handleJumpTab}
                   onRefreshL0Plan={() => void refreshPlan(true)}
-                  onGoSync={() => setActiveTab('sync')}
+                  onUpdateExamDate={(d) => void handleUpdateExamDate(d)}
                 />
               )}
 
               {activeTab === 'fsrs' && (
                 <FsrsView
                   profile={profile}
+                  initialSubView={fsrsSubView}
                   useSoftKeyboard={useSoftKeyboard}
                   onNotify={notify}
-                  onAdvanceFlow={flowStepIdx !== null ? handleAdvanceFlow : undefined}
+                  onAdvanceFlow={flowStepIdx !== null ? () => void handleAdvanceFlow() : undefined}
                 />
               )}
 
@@ -414,7 +490,7 @@ export const App: React.FC = () => {
                   initialFilterTag={activeFilterTag}
                   useSoftKeyboard={useSoftKeyboard}
                   onNotify={notify}
-                  onAdvanceFlow={flowStepIdx !== null ? handleAdvanceFlow : undefined}
+                  onAdvanceFlow={flowStepIdx !== null ? () => void handleAdvanceFlow() : undefined}
                 />
               )}
 
@@ -423,7 +499,7 @@ export const App: React.FC = () => {
                   initialTrapFilter={activeFilterTag}
                   useSoftKeyboard={useSoftKeyboard}
                   onNotify={notify}
-                  onAdvanceFlow={flowStepIdx !== null ? handleAdvanceFlow : undefined}
+                  onAdvanceFlow={flowStepIdx !== null ? () => void handleAdvanceFlow() : undefined}
                 />
               )}
 
@@ -431,14 +507,14 @@ export const App: React.FC = () => {
                 <WritingView
                   initialTaskType={activeFilterTag === 'task2' ? 'task2' : 'task1'}
                   onNotify={notify}
-                  onCompleteFlow={flowStepIdx !== null ? handleAdvanceFlow : undefined}
+                  onCompleteFlow={flowStepIdx !== null ? () => void handleAdvanceFlow() : undefined}
                 />
               )}
 
               {activeTab === 'speaking' && (
                 <SpeakingView
                   onNotify={notify}
-                  onCompleteFlow={flowStepIdx !== null ? handleAdvanceFlow : undefined}
+                  onCompleteFlow={flowStepIdx !== null ? () => void handleAdvanceFlow() : undefined}
                 />
               )}
 
@@ -448,15 +524,14 @@ export const App: React.FC = () => {
             </main>
           </div>
 
-          {/* Desktop Footer Shortcut Hint */}
-          <footer className="hidden lg:flex px-6 py-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 items-center justify-between text-xs text-slate-500">
+          <footer className="hidden lg:flex px-6 py-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 items-center justify-between text-xs text-slate-400">
             <span>{currentNav.hint}</span>
-            <span>🛡️ 离线优先 PWA · ielts.204514.xyz</span>
+            <span>IELTS Pilot V4 · 离线全功能系统</span>
           </footer>
         </div>
       </div>
 
-      {/* iPad / Tablet / Mobile Bottom Dock */}
+      {/* Tablet / Mobile Bottom Dock */}
       <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5">
         <div className="grid grid-cols-7 gap-1 max-w-2xl mx-auto">
           {NAV_ITEMS.map((item) => {
@@ -468,9 +543,10 @@ export const App: React.FC = () => {
                 onClick={() => {
                   setFlowStepIdx(null);
                   setActiveFilterTag(undefined);
+                  if (item.id === 'fsrs') setFsrsSubView('review');
                   setActiveTab(item.id);
                 }}
-                className={`py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-semibold transition ${
+                className={`py-1.5 px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold transition ${
                   active ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >

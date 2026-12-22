@@ -1,9 +1,21 @@
 import { z } from 'zod';
 
-// ==================== Corpus Pack Schemas ====================
+// ==================== Chapter & 3-Tier Lexical Schemas ====================
+export const ChapterMetaSchema = z.object({
+  chapterId: z.string().min(1),
+  tier: z.enum(['listening_spell', 'reading_vocab', 'collocation']),
+  title: z.string().min(1),
+  subtitle: z.string().default(''),
+  itemCount: z.number().int().nonnegative().default(0),
+});
+
+export type ChapterMeta = z.infer<typeof ChapterMetaSchema>;
+
 export const ListeningItemSchema = z.object({
   itemId: z.string().min(1),
   module: z.literal('listening').default('listening'),
+  chapterId: z.string().default('listen_ch10'),
+  chapterTitle: z.string().default('核心听力语料'),
   word: z.string().min(1),
   answers: z.array(z.string().min(1)).min(1),
   pos: z.string().default('n.'),
@@ -17,6 +29,38 @@ export const ListeningItemSchema = z.object({
   tags: z.array(z.string()).default([]),
   contentHash: z.string().default(''),
 });
+
+export const ReadingVocabItemSchema = z.object({
+  itemId: z.string().min(1),
+  tier: z.literal('reading_vocab').default('reading_vocab'),
+  chapterId: z.string().min(1),
+  chapterTitle: z.string().default(''),
+  word: z.string().min(1),
+  phonetic: z.string().default(''),
+  pos: z.string().default('n.'),
+  zh: z.string().min(1),
+  isTestPoint: z.boolean().default(false),
+});
+
+export type ReadingVocabItem = z.infer<typeof ReadingVocabItemSchema>;
+
+export const ReadingVocabPackSchema = z.object({
+  packId: z.string(),
+  version: z.string().default('4.0.0'),
+  units: z.array(ChapterMetaSchema).default([]),
+  items: z.array(ReadingVocabItemSchema).default([]),
+});
+
+export const ThemeCollocationItemSchema = z.object({
+  itemId: z.string().min(1),
+  tier: z.literal('collocation').default('collocation'),
+  chapterId: z.string().min(1),
+  chapterTitle: z.string().default(''),
+  phrase: z.string().min(1),
+  zh: z.string().min(1),
+});
+
+export type ThemeCollocationItem = z.infer<typeof ThemeCollocationItemSchema>;
 
 export const ParaphrasePairSchema = z.object({
   stem: z.string(),
@@ -39,7 +83,7 @@ export const ReadingItemSchema = z.object({
   contentHash: z.string().default(''),
 });
 
-export const CollocationItemSchema = z.object({
+export const CollocationPairSchema = z.object({
   phrase: z.string().min(1),
   zh: z.string().min(1),
 });
@@ -55,7 +99,7 @@ export const WritingItemSchema = z.object({
   visualData: z.string().default(''),
   trTrapAlert: z.string().default(''),
   scaffold: z.array(z.string()).default([]),
-  collocations: z.array(CollocationItemSchema).default([]),
+  collocations: z.array(CollocationPairSchema).default([]),
   tags: z.array(z.string()).default(['writing']),
   contentHash: z.string().default(''),
 });
@@ -75,7 +119,7 @@ export const SpeakingItemSchema = z.object({
   sampleKeywords: z.string().default(''),
   hiddenStoryNotes: z.string().default(''),
   part3Questions: z.array(SpeakingPart3Schema).min(1),
-  collocations: z.array(CollocationItemSchema).default([]),
+  collocations: z.array(CollocationPairSchema).default([]),
   tags: z.array(z.string()).default(['speaking']),
   contentHash: z.string().default(''),
 });
@@ -83,8 +127,16 @@ export const SpeakingItemSchema = z.object({
 export const CorpusPackSchema = z.object({
   packId: z.string().min(1),
   packName: z.string().min(1),
-  version: z.string().default('1.0.0'),
+  version: z.string().default('4.0.0'),
+  chapters: z
+    .object({
+      listening: z.array(ChapterMetaSchema).default([]),
+      readingVocab: z.array(ChapterMetaSchema).default([]),
+      collocations: z.array(ChapterMetaSchema).default([]),
+    })
+    .optional(),
   listening: z.array(ListeningItemSchema).default([]),
+  collocations: z.array(ThemeCollocationItemSchema).default([]),
   reading: z.array(ReadingItemSchema).default([]),
   writing: z.array(WritingItemSchema).default([]),
   speaking: z.array(SpeakingItemSchema).default([]),
@@ -96,7 +148,7 @@ export type WritingItem = z.infer<typeof WritingItemSchema>;
 export type SpeakingItem = z.infer<typeof SpeakingItemSchema>;
 export type CorpusPack = z.infer<typeof CorpusPackSchema>;
 
-// ==================== Self-Contained FSRS Card & Local DB Records ====================
+// ==================== Self-Contained FSRS Card & V4 Progress Records ====================
 export type CardKind = 'listening_spell' | 'reading_synonym' | 'writing_collocation';
 
 export interface CardSnapshot {
@@ -119,7 +171,6 @@ export interface FsrsCardRecord {
   source: string;
   snapshot: CardSnapshot;
   errataUpdated?: boolean;
-  // ts-fsrs serialized fields
   due: number;
   stability: number;
   difficulty: number;
@@ -140,10 +191,31 @@ export interface ReviewLogRecord {
   synced: 0 | 1;
 }
 
+export interface ItemProgressRecord {
+  itemId: string;
+  module: 'listening' | 'reading' | 'writing' | 'speaking' | 'reading_vocab' | 'collocation';
+  chapterId: string;
+  status: 'mastered' | 'mistake';
+  attempts: number;
+  correctCount: number;
+  bestLatencyMs?: number;
+  updatedAt: number;
+}
+
+export interface DailyActivityRecord {
+  dayKey: string; // YYYY-MM-DD (04:00 rollover)
+  reviewsCount: number;
+  listeningCount: number;
+  readingCount: number;
+  outputCount: number;
+  completedSteps: string[];
+}
+
 export type ErrorTag =
   | 'plural_omission'
   | 'double_consonant'
   | 'vowel_order'
+  | 'slow_reflex'
   | 'listening_distractor'
   | 'listening_wordlimit'
   | 'tfng_overinference'
@@ -162,11 +234,6 @@ export interface MistakeEventRecord {
   synced: 0 | 1;
 }
 
-export interface EssayReviewDimension {
-  band: string;
-  comment: string;
-}
-
 export const AiEssayReviewSchema = z.object({
   overallBand: z.string(),
   trOrTa: z.object({ band: z.string(), comment: z.string() }),
@@ -181,7 +248,7 @@ export const AiEssayReviewSchema = z.object({
 export type AiEssayReview = z.infer<typeof AiEssayReviewSchema>;
 
 export interface WritingDraftRecord {
-  draftId: string; // e.g. itemId
+  draftId: string;
   taskType: 'task1' | 'task2';
   promptTitle: string;
   content: string;
@@ -202,7 +269,7 @@ export interface SpeakingRecordingSegment {
 }
 
 export interface SpeakingSessionRecord {
-  sessionId: string; // itemId
+  sessionId: string;
   title: string;
   keywords: string;
   updatedAt: number;
@@ -218,7 +285,6 @@ export interface PlaylistStep {
   targetCount: number;
   filterTag?: string;
   estimatedMinutes: number;
-  completed?: boolean;
 }
 
 export interface StudyPlanRecord {
@@ -249,6 +315,9 @@ export interface UserProfileRecord {
   targetPreset: '6.0' | '6.5' | '7.0+';
   defaultSpeed: 1.0 | 1.2 | 1.4;
   accent: 'en-GB' | 'en-AU';
+  examDate?: string; // YYYY-MM-DD
+  soundEnabled?: boolean;
+  splitSoftKeyboard?: boolean;
   importedPacks: Array<{ packId: string; packName: string; version: string; importedAt: number }>;
   streakDays: number;
   lastActiveDayKey: string;

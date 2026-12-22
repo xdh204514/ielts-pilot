@@ -24,7 +24,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/icon.svg', 'packs/starter_public.json'],
+      includeAssets: ['icons/icon.svg', 'packs/starter_public.json', 'packs/reading_vocab_core.json'],
       manifest: {
         name: 'IELTS Pilot — 雅思领航舱',
         short_name: 'IELTS Pilot',

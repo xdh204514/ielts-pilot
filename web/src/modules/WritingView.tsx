@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { addOrGetFsrsCard, buildClozePattern, db } from '../db/db';
+import { addOrGetFsrsCard, buildClozePattern, db, recordPracticeActivity } from '../db/db';
+import { playSuccessDing } from '../engine/soundEffects';
 import {
   buildEssayReviewPromptForClipboard,
   loadIsolatedVault,
@@ -62,19 +63,21 @@ function renderMarkdownTable(md: string): React.ReactNode {
 
 export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNotify, onCompleteFlow }) => {
   const allPrompts = useLiveQuery(() => db.writingItems.toArray(), []);
+  const allDrafts = useLiveQuery(() => db.writingDrafts.orderBy('updatedAt').reverse().toArray(), []);
+
+  const [subMode, setSubMode] = useState<'desk' | 'archive'>('desk');
   const [taskType, setTaskType] = useState<'task1' | 'task2'>(initialTaskType || 'task1');
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [showScaffold, setShowScaffold] = useState(true);
 
   const [essayText, setEssayText] = useState('');
-  const [saveStatus, setSaveStatus] = useState('💾 本机 IndexedDB 自动存稿已就绪');
+  const [saveStatus, setSaveStatus] = useState('草稿自动保存中');
   const [review, setReview] = useState<AiEssayReview | null>(null);
   const [reviewLoading, setReviewLoading] = useState(false);
   const [showClipboardDrawer, setShowClipboardDrawer] = useState(false);
   const [dirtyReviewInput, setDirtyReviewInput] = useState('');
   const [addedCollocs, setAddedCollocs] = useState<Record<string, boolean>>({});
 
-  // Countdown timer (Task 1 = 20:00, Task 2 = 40:00)
   const [secondsLeft, setSecondsLeft] = useState(taskType === 'task1' ? 1200 : 2400);
   const [timerRunning, setTimerRunning] = useState(false);
   const saveTimerRef = useRef<number | null>(null);
@@ -92,7 +95,6 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
     }
   }, [initialTaskType]);
 
-  // Reset countdown when switching task1 <-> task2
   useEffect(() => {
     setTimerRunning(false);
     setSecondsLeft(taskType === 'task1' ? 1200 : 2400);
@@ -106,7 +108,6 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
     return () => window.clearInterval(id);
   }, [timerRunning]);
 
-  // Load saved draft & review from Dexie whenever currentPrompt changes
   useEffect(() => {
     if (!currentPrompt) return;
     let active = true;
@@ -114,17 +115,16 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
       if (!active) return;
       setEssayText(draft?.content || '');
       setReview(draft?.lastReview || null);
-      setSaveStatus(draft ? '💾 已恢复上次自动保存的草稿' : '💾 本机 IndexedDB 自动存稿已就绪');
+      setSaveStatus(draft ? '已加载上次保存的草稿' : '实时自动保存已开启');
     });
     return () => {
       active = false;
     };
   }, [currentPrompt?.itemId]);
 
-  // 2-second debounced Dexie draft auto-save (zero cursor jump!)
   const handleEssayChange = (nextVal: string) => {
     setEssayText(nextVal);
-    setSaveStatus('✍️ 正在输入 (2 秒后自动存盘)...');
+    setSaveStatus('正在输入...');
     if (!currentPrompt) return;
     if (saveTimerRef.current !== null) window.clearTimeout(saveTimerRef.current);
     const promptSnapshot = currentPrompt;
@@ -140,8 +140,13 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
           updatedAt: Date.now(),
           lastReview: review ?? undefined,
         })
-        .then(() => setSaveStatus('💾 草稿已自动保存至本机 IndexedDB'));
-    }, 1800);
+        .then(() => {
+          setSaveStatus('草稿已自动保存');
+          if (wc >= 80) {
+            void recordPracticeActivity({ field: 'outputCount', delta: 0, completedStepId: 'step_output' });
+          }
+        });
+    }, 1500);
   };
 
   const persistReview = async (nextReview: AiEssayReview) => {
@@ -157,18 +162,19 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
       updatedAt: Date.now(),
       lastReview: nextReview,
     });
+    await recordPracticeActivity({ field: 'outputCount', delta: 1, completedStepId: 'step_output' });
   };
 
   const handleApiReview = async () => {
     if (!currentPrompt) return;
     if (essayText.trim().length < 30) {
-      onNotify('⚠️ 请先至少写一段英文草稿再提交四维精批');
+      onNotify('请先写一段英文正文再提交考官批改');
       return;
     }
     const vault = loadIsolatedVault();
     if (!vault.apiKey && vault.vendor !== 'custom') {
       setShowClipboardDrawer(true);
-      onNotify('💡 当前未配置 API Key，已为你展开「免 Key 网页 AI 剪贴板批改抽屉」！');
+      onNotify('你还未填写个人模型密钥，已打开「网页 AI 辅助批改」面板');
       return;
     }
     setReviewLoading(true);
@@ -180,9 +186,10 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
         essayText,
       });
       await persistReview(res);
-      onNotify(`✨ 四维考官精批已完成（总评 Band ${res.overallBand}）！`);
+      playSuccessDing();
+      onNotify(`四维考官精批完成（预估总分 Band ${res.overallBand}）`);
     } catch (err) {
-      onNotify('❌ API 精批失败：' + (err instanceof Error ? err.message : String(err)));
+      onNotify('批改请求未成功：' + (err instanceof Error ? err.message : String(err)));
     } finally {
       setReviewLoading(false);
     }
@@ -197,18 +204,19 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
       essayText: essayText || '(尚未填写正文)',
     });
     await navigator.clipboard.writeText(promptStr);
-    onNotify('📋 已复制四维考官批改 Prompt！发给豆包/Kimi/ChatGPT 后把回复粘贴到下方框内即可自动修复解析。');
+    onNotify('已复制批改指令！发给豆包、Kimi 或 ChatGPT 后把回复粘贴回来即可。');
   };
 
   const handleApplyDirtyReview = async () => {
     try {
       const parsed = parseDirtyEssayReviewText(dirtyReviewInput);
       await persistReview(parsed);
+      playSuccessDing();
       setShowClipboardDrawer(false);
       setDirtyReviewInput('');
-      onNotify(`✅ 脏 JSON 自动修复成功！已渲染官方四维精批报告（Band ${parsed.overallBand}）。`);
+      onNotify(`批改报告已生成（预估总分 Band ${parsed.overallBand}）`);
     } catch (err) {
-      onNotify('❌ 解析失败：' + (err instanceof Error ? err.message : String(err)));
+      onNotify('未能识别粘贴的批改结果：' + (err instanceof Error ? err.message : String(err)));
     }
   };
 
@@ -216,7 +224,7 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
     const itemId = `writing_colloc:${phrase.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
     await addOrGetFsrsCard({
       itemId,
-      source: `✍️ ${taskType.toUpperCase()} 高分词伙 (主动加入)`,
+      source: `写作高分词伙 · ${taskType.toUpperCase()}`,
       snapshot: {
         word: phrase,
         cardKind: 'writing_collocation',
@@ -226,12 +234,21 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
         detail: `来自写作《${currentPrompt?.title || ''}》：${phrase}`,
       },
     });
+    playSuccessDing();
     setAddedCollocs((prev) => ({ ...prev, [phrase]: true }));
-    onNotify(`✅ 已将地道词伙「${phrase}」收入 FSRS 记忆库！`);
+    onNotify(`已将「${phrase}」加入复习词库`);
+  };
+
+  const openDraftFromArchive = (draftId: string, dType: 'task1' | 'task2') => {
+    setTaskType(dType);
+    const list = (allPrompts || []).filter((p) => p.taskType === dType);
+    const foundIdx = list.findIndex((p) => p.itemId === draftId);
+    if (foundIdx !== -1) setSelectedIdx(foundIdx);
+    setSubMode('desk');
   };
 
   if (!currentPrompt) {
-    return <div className="p-8 text-center text-xs text-slate-500">正在加载写作题库...</div>;
+    return <div className="p-10 text-center text-xs text-slate-500">正在加载写作题库...</div>;
   }
 
   const wordCount = (essayText.trim().match(/\S+/g) || []).length;
@@ -240,24 +257,43 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
   const ss = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="space-y-4">
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
-        {/* Top Exam Control Bar */}
-        <div className="px-4 py-3 bg-slate-100/80 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex flex-wrap items-center gap-2">
+    <div className="space-y-4 animate-fade-up">
+      {/* Sub-navigation: Exam Desk vs My Essay Portfolio Archive */}
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2 text-xs">
+        <div className="flex gap-1">
+          <button
+            type="button"
+            onClick={() => setSubMode('desk')}
+            className={`px-3.5 py-2 rounded-xl font-bold transition ${
+              subMode === 'desk' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            🖥️ 1:1 仿机考写作台
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubMode('archive')}
+            className={`px-3.5 py-2 rounded-xl font-bold transition ${
+              subMode === 'archive' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            🗂️ 我的历史作文集 ({(allDrafts || []).filter((d) => d.wordCount > 0).length})
+          </button>
+        </div>
+
+        {subMode === 'desk' && (
+          <div className="flex flex-wrap items-center gap-1.5 px-1">
             <button
               type="button"
               onClick={() => {
                 setTaskType('task1');
                 setSelectedIdx(0);
               }}
-              className={`px-3 py-1.5 rounded-xl font-bold transition ${
-                taskType === 'task1'
-                  ? 'bg-blue-600 text-white'
-                  : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900'
+              className={`px-3 py-1.5 rounded-xl font-bold ${
+                taskType === 'task1' ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'text-slate-500'
               }`}
             >
-              📊 Task 1 图表小作文 (20m/150词)
+              Task 1 图表 (7套)
             </button>
             <button
               type="button"
@@ -265,255 +301,303 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
                 setTaskType('task2');
                 setSelectedIdx(0);
               }}
-              className={`px-3 py-1.5 rounded-xl font-bold transition ${
-                taskType === 'task2'
-                  ? 'bg-blue-600 text-white'
-                  : 'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900'
+              className={`px-3 py-1.5 rounded-xl font-bold ${
+                taskType === 'task2' ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'text-slate-500'
               }`}
             >
-              ⚖️ Task 2 议论文大作文 (40m/250词)
+              Task 2 议论文 (7套)
             </button>
-
-            <select
-              value={selectedIdx}
-              onChange={(e) => setSelectedIdx(Number(e.target.value))}
-              className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-medium max-w-[230px] truncate"
-            >
-              {promptsByType.map((p, i) => (
-                <option key={p.itemId} value={i}>
-                  #{i + 1} {p.title}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setTimerRunning((r) => !r)}
-              className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono font-bold"
-            >
-              ⏱️ {mm}:{ss} {timerRunning ? '⏸' : '▶'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowScaffold((s) => !s)}
-              className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
-            >
-              💡 审题脚手架: {showScaffold ? '开' : '关'}
-            </button>
-            <button
-              type="button"
-              disabled={reviewLoading}
-              onClick={() => void handleApiReview()}
-              className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold"
-            >
-              {reviewLoading ? '⏳ 考官精批中...' : '✨ 提交四维精批'}
-            </button>
-            <button
-              type="button"
-              onClick={() => setShowClipboardDrawer((v) => !v)}
-              className="px-2.5 py-1.5 rounded-xl border border-blue-500/50 text-blue-600 dark:text-blue-400 font-semibold"
-            >
-              📋 免Key批改
-            </button>
-          </div>
-        </div>
-
-        {/* Zero-Key Clipboard Examiner Drawer */}
-        {showClipboardDrawer && (
-          <div className="p-4 bg-blue-50/60 dark:bg-blue-950/20 border-b border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-bold">
-                📋 免 API Key 网页考官精批（自动剥离前后聊天废话，经 jsonrepair 修复中文引号与尾逗号）
-              </span>
-              <button
-                type="button"
-                onClick={() => void handleCopyExaminerPrompt()}
-                className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold"
-              >
-                1️⃣ 复制本文四维批改 Prompt
-              </button>
-            </div>
-            <textarea
-              rows={4}
-              value={dirtyReviewInput}
-              onChange={(e) => setDirtyReviewInput(e.target.value)}
-              placeholder="2️⃣ 将豆包 / Kimi / ChatGPT 返回的批改结果直接粘贴在此..."
-              className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 font-mono text-xs"
-            />
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => void handleApplyDirtyReview()}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold"
-              >
-                解析并渲染四维批改报告
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Dual-Column Official Exam Split Pane */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-          {/* Left Pane: Prompt + SVG/Table Visual + Scaffold + High-Band Collocations */}
-          <div className="lg:col-span-5 p-4 space-y-3 text-xs">
-            <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2.5">
-              <div className="font-bold text-sm leading-relaxed">{currentPrompt.prompt}</div>
-
-              {currentPrompt.visualKind === 'svg' && currentPrompt.visualData && (
-                <div
-                  className="bg-white dark:bg-slate-900 rounded-xl"
-                  dangerouslySetInnerHTML={{ __html: currentPrompt.visualData }}
-                />
-              )}
-
-              {currentPrompt.visualKind === 'markdownTable' &&
-                currentPrompt.visualData &&
-                renderMarkdownTable(currentPrompt.visualData)}
-            </div>
-
-            {showScaffold && (
-              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 space-y-1.5 leading-relaxed">
-                <div className="font-bold text-amber-800 dark:text-amber-300">⚠️ 防跑题与高分结构提示：</div>
-                <div className="text-slate-700 dark:text-slate-300">{currentPrompt.trTrapAlert}</div>
-                <ul className="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-400 pt-1">
-                  {currentPrompt.scaffold.map((step, sIdx) => (
-                    <li key={sIdx}>{step}</li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            <div className="space-y-1.5">
-              <div className="font-bold text-slate-700 dark:text-slate-300">
-                💎 本题地道词伙储备（点击即可主动收入记忆库）：
-              </div>
-              <div className="space-y-1.5">
-                {currentPrompt.collocations.map((col) => {
-                  const added = Boolean(addedCollocs[col.phrase]);
-                  return (
-                    <div
-                      key={col.phrase}
-                      className="flex items-center justify-between gap-2 p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800"
-                    >
-                      <div className="min-w-0">
-                        <div className="font-mono font-semibold truncate">{col.phrase}</div>
-                        <div className="text-slate-500 truncate">{col.zh}</div>
-                      </div>
-                      <button
-                        type="button"
-                        disabled={added}
-                        onClick={() => void handleAddCollocation(col.phrase, col.zh)}
-                        className={`px-2 py-1 rounded-md font-bold shrink-0 ${
-                          added ? 'bg-slate-200 dark:bg-slate-800 text-slate-500' : 'bg-blue-600 text-white'
-                        }`}
-                      >
-                        {added ? '✓ 已入库' : '+ 入库'}
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
-          {/* Right Pane: 1:1 No-Spellcheck Computer-Delivered Writing Area */}
-          <div className="lg:col-span-7 p-4 flex flex-col justify-between space-y-3">
-            <textarea
-              rows={15}
-              value={essayText}
-              spellCheck={false}
-              autoCorrect="off"
-              autoCapitalize="off"
-              placeholder={`在此开始全真无拼写红线机考写作（${
-                taskType === 'task1' ? '建议 20 分钟内完成 150+ 词，必含 Overall 段' : '建议 40 分钟内完成 250+ 词'
-              }）...`}
-              onChange={(e) => handleEssayChange(e.target.value)}
-              className="w-full flex-1 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-950 p-3.5 text-xs sm:text-sm font-mono leading-relaxed focus:outline-none focus:border-blue-600"
-            />
-
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-              <span>{saveStatus}</span>
-              <div className="flex items-center gap-3">
-                <span
-                  className={`font-mono font-bold ${
-                    wordCount >= targetWords ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200'
-                  }`}
-                >
-                  Word Count: {wordCount} / {targetWords}+
-                </span>
-                {onCompleteFlow && wordCount >= 50 && (
-                  <button
-                    type="button"
-                    onClick={onCompleteFlow}
-                    className="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold"
-                  >
-                    🎉 完成今日四科心流打卡
-                  </button>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 4-Dimension Official Review Report (TR/TA -> CC -> LR -> GRA) */}
-        {review && (
-          <div className="p-4 sm:p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3 text-xs">
-            <div className="flex items-center justify-between">
-              <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                📋 官方四维考官精批报告（预估总分 Band {review.overallBand} · 按提分决定性权重排序）
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                <strong>
-                  1. {taskType === 'task1' ? 'TA (特征覆盖与 Overall)' : 'TR (审题扣题与论证深度)'}: Band{' '}
-                  {review.trOrTa.band}
-                </strong>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.trOrTa.comment}</p>
-              </div>
-              <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                <strong>2. CC (逻辑推进与指代衔接): Band {review.cc.band}</strong>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.cc.comment}</p>
-              </div>
-              <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                <strong>3. LR (地道词伙与用词准确度): Band {review.lr.band}</strong>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.lr.comment}</p>
-              </div>
-              <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                <strong>4. GRA (句式多样性与语法排雷): Band {review.gra.band}</strong>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.gra.comment}</p>
-              </div>
-            </div>
-
-            {review.recommendedCollocations.length > 0 && (
-              <div className="pt-1 flex flex-wrap items-center gap-2">
-                <span className="font-bold">✨ 批改推荐升级词伙：</span>
-                {review.recommendedCollocations.map((col) => {
-                  const added = Boolean(addedCollocs[col.phrase]);
-                  return (
-                    <button
-                      key={col.phrase}
-                      type="button"
-                      disabled={added}
-                      onClick={() => void handleAddCollocation(col.phrase, col.zh)}
-                      className={`px-3 py-1 rounded-lg font-semibold ${
-                        added
-                          ? 'bg-slate-200 dark:bg-slate-800 text-slate-500'
-                          : 'bg-blue-600 text-white hover:bg-blue-700'
-                      }`}
-                    >
-                      {added ? `✓ 已入库: ${col.phrase}` : `+ 收入记忆库: ${col.phrase} (${col.zh})`}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
           </div>
         )}
       </div>
+
+      {/* ==================== ARCHIVE PORTFOLIO VIEW ==================== */}
+      {subMode === 'archive' ? (
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div className="text-base font-extrabold">我的历史写作与批改档案</div>
+          {!allDrafts || allDrafts.filter((d) => d.wordCount > 0).length === 0 ? (
+            <div className="py-12 text-center text-xs text-slate-500">
+              还没有保存的作文草稿，切回机考写作台开始你的第一篇练习吧！
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              {allDrafts
+                .filter((d) => d.wordCount > 0)
+                .map((d) => (
+                  <button
+                    key={d.draftId}
+                    type="button"
+                    onClick={() => openDraftFromArchive(d.draftId, d.taskType)}
+                    className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-left space-y-2 transition"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold uppercase">
+                        {d.taskType}
+                      </span>
+                      {d.lastReview ? (
+                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
+                          Band {d.lastReview.overallBand}
+                        </span>
+                      ) : (
+                        <span className="text-slate-400">草稿 · {d.wordCount} 词</span>
+                      )}
+                    </div>
+                    <div className="text-sm font-bold">{d.promptTitle}</div>
+                    <p className="text-slate-500 line-clamp-2 font-mono">{d.content}</p>
+                  </button>
+                ))}
+            </div>
+          )}
+        </div>
+      ) : (
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
+          {/* Topic Pill Strip & Exam Timer */}
+          <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {promptsByType.map((p, i) => (
+                <button
+                  key={p.itemId}
+                  type="button"
+                  onClick={() => setSelectedIdx(i)}
+                  className={`px-3 py-1.5 rounded-xl font-bold transition ${
+                    i === selectedIdx
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400'
+                  }`}
+                >
+                  题 {i + 1}
+                </button>
+              ))}
+              <span className="ml-1 font-bold text-slate-700 dark:text-slate-200 truncate max-w-[240px]">
+                {currentPrompt.title}
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setTimerRunning((r) => !r)}
+                className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono font-bold"
+              >
+                ⏱️ {mm}:{ss} {timerRunning ? '暂停' : '开始计时'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowScaffold((s) => !s)}
+                className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
+              >
+                💡 审题提示: {showScaffold ? '开' : '关'}
+              </button>
+              <button
+                type="button"
+                disabled={reviewLoading}
+                onClick={() => void handleApiReview()}
+                className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold"
+              >
+                {reviewLoading ? '批改中...' : '✨ 考官四维精批'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowClipboardDrawer((v) => !v)}
+                className="px-2.5 py-1.5 rounded-xl border border-blue-500/40 text-blue-600 dark:text-blue-400 font-semibold"
+              >
+                网页 AI 批改
+              </button>
+            </div>
+          </div>
+
+          {showClipboardDrawer && (
+            <div className="p-4 bg-blue-50/60 dark:bg-blue-950/20 border-b border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-bold">使用任意免费网页 AI 批改（复制指令发给豆包 / Kimi / ChatGPT，再粘贴结果即可）</span>
+                <button
+                  type="button"
+                  onClick={() => void handleCopyExaminerPrompt()}
+                  className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold"
+                >
+                  1. 复制本文批改指令
+                </button>
+              </div>
+              <textarea
+                rows={4}
+                value={dirtyReviewInput}
+                onChange={(e) => setDirtyReviewInput(e.target.value)}
+                placeholder="2. 将 AI 回复的内容完整粘贴到这里..."
+                className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 p-2.5 font-mono text-xs"
+              />
+              <div className="flex justify-end">
+                <button
+                  type="button"
+                  onClick={() => void handleApplyDirtyReview()}
+                  className="px-4 py-1.5 rounded-lg bg-emerald-600 text-white font-bold"
+                >
+                  生成四维评分报告
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Split Pane */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
+            <div className="lg:col-span-5 p-5 space-y-3.5 text-xs">
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
+                <div className="font-academic-serif font-bold text-sm sm:text-[15px] leading-relaxed">
+                  {currentPrompt.prompt}
+                </div>
+
+                {currentPrompt.visualKind === 'svg' && currentPrompt.visualData && (
+                  <div
+                    className="bg-white dark:bg-slate-900 rounded-xl"
+                    dangerouslySetInnerHTML={{ __html: currentPrompt.visualData }}
+                  />
+                )}
+
+                {currentPrompt.visualKind === 'image' && currentPrompt.visualData && (
+                  <img
+                    src={currentPrompt.visualData}
+                    alt={currentPrompt.title}
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-800"
+                  />
+                )}
+
+                {currentPrompt.visualKind === 'markdownTable' &&
+                  currentPrompt.visualData &&
+                  renderMarkdownTable(currentPrompt.visualData)}
+              </div>
+
+              {showScaffold && (
+                <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 space-y-1.5 leading-relaxed">
+                  <div className="font-bold text-amber-800 dark:text-amber-300">💡 审题要点与高分段落骨架：</div>
+                  <div className="text-slate-700 dark:text-slate-300">{currentPrompt.trTrapAlert}</div>
+                  <ul className="list-disc pl-4 space-y-1 text-slate-600 dark:text-slate-400 pt-1">
+                    {currentPrompt.scaffold.map((step, sIdx) => (
+                      <li key={sIdx}>{step}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="space-y-1.5">
+                <div className="font-bold text-slate-700 dark:text-slate-300">💎 本题高分搭配（点击可收藏复习）：</div>
+                <div className="space-y-1.5">
+                  {currentPrompt.collocations.map((col) => {
+                    const added = Boolean(addedCollocs[col.phrase]);
+                    return (
+                      <div
+                        key={col.phrase}
+                        className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800"
+                      >
+                        <div className="min-w-0">
+                          <div className="font-mono font-semibold truncate">{col.phrase}</div>
+                          <div className="text-slate-500 truncate">{col.zh}</div>
+                        </div>
+                        <button
+                          type="button"
+                          disabled={added}
+                          onClick={() => void handleAddCollocation(col.phrase, col.zh)}
+                          className={`px-2.5 py-1 rounded-lg font-bold shrink-0 ${
+                            added ? 'bg-slate-200 dark:bg-slate-800 text-slate-400' : 'bg-blue-600 text-white'
+                          }`}
+                        >
+                          {added ? '✓ 已收藏' : '+ 收藏'}
+                        </button>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 p-5 flex flex-col justify-between space-y-3">
+              <textarea
+                rows={16}
+                value={essayText}
+                spellCheck={false}
+                autoCorrect="off"
+                autoCapitalize="off"
+                placeholder={`在此开始机考写作（无自动拼写纠错干扰，${
+                  taskType === 'task1' ? '建议 20 分钟完成 150+ 词' : '建议 40 分钟完成 250+ 词'
+                }）...`}
+                onChange={(e) => handleEssayChange(e.target.value)}
+                className="w-full flex-1 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 p-4 text-xs sm:text-sm font-mono leading-relaxed focus:outline-none focus:border-blue-600"
+              />
+
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+                <span>{saveStatus}</span>
+                <div className="flex items-center gap-3">
+                  <span
+                    className={`font-mono font-bold ${
+                      wordCount >= targetWords ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-800 dark:text-slate-200'
+                    }`}
+                  >
+                    词数统计: {wordCount} / {targetWords}+
+                  </span>
+                  {onCompleteFlow && wordCount >= 50 && (
+                    <button
+                      type="button"
+                      onClick={onCompleteFlow}
+                      className="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-bold"
+                    >
+                      🎉 完成今日训练打卡
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {review && (
+            <div className="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3 text-xs">
+              <div className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+                📋 雅思考官四维精批报告 · 预估总分 Band {review.overallBand}
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                  <strong>
+                    1. {taskType === 'task1' ? '任务完成度 (TA)' : '审题与任务回应 (TR)'}: Band {review.trOrTa.band}
+                  </strong>
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.trOrTa.comment}</p>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                  <strong>2. 连贯与衔接 (CC): Band {review.cc.band}</strong>
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.cc.comment}</p>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                  <strong>3. 词汇丰富度 (LR): Band {review.lr.band}</strong>
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.lr.comment}</p>
+                </div>
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                  <strong>4. 语法多样性与准确性 (GRA): Band {review.gra.band}</strong>
+                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.gra.comment}</p>
+                </div>
+              </div>
+
+              {review.recommendedCollocations.length > 0 && (
+                <div className="pt-1 flex flex-wrap items-center gap-2">
+                  <span className="font-bold">✨ 推荐升级词伙：</span>
+                  {review.recommendedCollocations.map((col) => {
+                    const added = Boolean(addedCollocs[col.phrase]);
+                    return (
+                      <button
+                        key={col.phrase}
+                        type="button"
+                        disabled={added}
+                        onClick={() => void handleAddCollocation(col.phrase, col.zh)}
+                        className={`px-3 py-1 rounded-xl font-semibold ${
+                          added ? 'bg-slate-200 dark:bg-slate-800 text-slate-500' : 'bg-blue-600 text-white'
+                        }`}
+                      >
+                        {added ? `✓ 已收藏: ${col.phrase}` : `+ 收藏: ${col.phrase} (${col.zh})`}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 };

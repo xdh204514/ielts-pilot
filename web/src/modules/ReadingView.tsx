@@ -1,6 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { addOrGetFsrsCard, buildClozePattern, db, recordMistakeEvent } from '../db/db';
+import {
+  addOrGetFsrsCard,
+  buildClozePattern,
+  db,
+  recordItemOutcome,
+  recordMistakeEvent,
+  recordPracticeActivity,
+} from '../db/db';
+import { playErrorThud, playSuccessDing } from '../engine/soundEffects';
 import type { ErrorTag } from '../types/pack';
 
 interface ReadingViewProps {
@@ -14,9 +22,16 @@ interface SettlementOutcome {
   choice: 'TRUE' | 'FALSE' | 'NOT GIVEN';
   locateOk: boolean;
   logicOk: boolean;
-  recallPct: number;
   locateComment: string;
 }
+
+const TRAP_LABELS: Record<string, string> = {
+  all: '全部篇目',
+  comparative_unmentioned: '比较关系未提及',
+  polarity_contradiction: '反义与极性冲突',
+  absolute_modifier: '绝对化限定词陷阱',
+  synonym_paraphrase: '高密度同义改写',
+};
 
 export const ReadingView: React.FC<ReadingViewProps> = ({
   initialTrapFilter,
@@ -25,22 +40,32 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   onAdvanceFlow,
 }) => {
   const allPassages = useLiveQuery(() => db.readingItems.toArray(), []);
+  const progressRows = useLiveQuery(() => db.itemProgress.where('module').equals('reading').toArray(), []);
+
+  const [viewMode, setViewMode] = useState<'catalog' | 'exam'>(initialTrapFilter ? 'exam' : 'catalog');
   const [filterTrap, setFilterTrap] = useState<string>(initialTrapFilter || 'all');
   const [idx, setIdx] = useState(0);
 
-  // Free highlight preview state (NO instant 2nd-click failure penalty!)
   const [anchorIdx, setAnchorIdx] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
   const [range, setRange] = useState<[number, number] | null>(null);
   const [settlement, setSettlement] = useState<SettlementOutcome | null>(null);
   const [addedPairs, setAddedPairs] = useState<Record<string, boolean>>({});
+  const [sessionDoneCount, setSessionDoneCount] = useState(0);
 
   useEffect(() => {
     if (initialTrapFilter) {
       setFilterTrap(initialTrapFilter);
       setIdx(0);
+      setViewMode('exam');
     }
   }, [initialTrapFilter]);
+
+  const progressMap = useMemo(() => {
+    const m = new Map<string, 'mastered' | 'mistake'>();
+    for (const p of progressRows || []) m.set(p.itemId, p.status);
+    return m;
+  }, [progressRows]);
 
   const filtered = useMemo(() => {
     if (!allPassages) return [];
@@ -84,7 +109,6 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   const handlePointerUpGlobal = () => {
     if (isDragging) {
       setIsDragging(false);
-      // If user dragged across multiple words, finalize preview range; if single tap, keep anchorIdx for 2nd tap
       if (range && range[1] > range[0]) {
         setAnchorIdx(null);
       }
@@ -110,6 +134,24 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     const locateOk = recall >= 0.7 && !tooBroad;
     const logicOk = choice === item.answer;
 
+    if (logicOk) playSuccessDing();
+    else playErrorThud();
+
+    await recordItemOutcome({
+      itemId: item.itemId,
+      module: 'reading',
+      chapterId: item.trapType,
+      isCorrect: logicOk && locateOk,
+    });
+
+    const nextDone = sessionDoneCount + 1;
+    setSessionDoneCount(nextDone);
+    await recordPracticeActivity({
+      field: 'readingCount',
+      delta: 1,
+      completedStepId: nextDone >= 3 ? 'step_reading' : undefined,
+    });
+
     const tagsToRecord: ErrorTag[] = [];
     if (!logicOk) tagsToRecord.push('tfng_overinference');
     if (!locateOk) tagsToRecord.push('reading_anchor_miss');
@@ -127,21 +169,19 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
 
     let locateComment = '';
     if (s === -1) {
-      locateComment =
-        '⚠️ 你未先划荧光笔证据句就盲选了答案（考场请务必先划定位证据再判极性，上方已用绿虚线标出标准锚点区间）。';
+      locateComment = '未在原文划定证据句就直接作答（左侧已用绿色虚线标出标准证据区间）。';
     } else if (tooBroad) {
-      locateComment = `⚠️ 荧光笔涂抹过宽（划了 ${selectedLen} 词，超过全段 45%），定位请精准锁定核心谓语与比较结构。`;
+      locateComment = `荧光笔涂抹范围过宽（选了 ${selectedLen} 词），考场定位建议精准聚焦核心谓语与比较结构。`;
     } else if (locateOk) {
-      locateComment = `✅ 荧光笔精准命中核心同义替换锚点（锚点覆盖率 Recall ${Math.round(recall * 100)}%）。`;
+      locateComment = '荧光笔精准锁定了原文核心同义替换区间！';
     } else {
-      locateComment = `⚠️ 荧光笔选区偏离核心替换证据（覆盖率 ${Math.round(recall * 100)}%，上方已用绿虚线标出标准证据词）。`;
+      locateComment = '荧光笔选区偏离了核心替换证据（左侧已用绿色虚线标出标准证据句）。';
     }
 
     setSettlement({
       choice,
       locateOk,
       logicOk,
-      recallPct: Math.round(recall * 100),
       locateComment,
     });
   };
@@ -150,7 +190,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     if (!item) return;
     await addOrGetFsrsCard({
       itemId: `${item.itemId}:${pairKey}`,
-      source: '📖 阅读真题替换词伙 (主动加入)',
+      source: '阅读学术同义替换',
       snapshot: {
         word: passagePhrase,
         cardKind: 'reading_synonym',
@@ -160,49 +200,143 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         detail: `${stem} ⇄ ${passagePhrase} · ${item.topic}`,
       },
     });
+    playSuccessDing();
     setAddedPairs((prev) => ({ ...prev, [pairKey]: true }));
-    onNotify(`✅ 已将同义替换「${passagePhrase}」加入 FSRS 记忆库！`);
+    onNotify(`已将「${passagePhrase}」收入复习词库`);
   };
 
+  // ==================== VIEW 1: PASSAGE DIRECTORY ====================
+  if (viewMode === 'catalog') {
+    const masteredCnt = Array.from(progressMap.values()).filter((v) => v === 'mastered').length;
+    const mistakeCnt = Array.from(progressMap.values()).filter((v) => v === 'mistake').length;
+
+    return (
+      <div className="space-y-5 animate-fade-up">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 shadow-2xs">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-extrabold">📖 学术阅读定位与逻辑题库（共 {allPassages?.length || 32} 篇）</h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                1:1 还原官方机考左右双栏阅读体验，专项训练“同义改写定位 + TRUE / FALSE / NOT GIVEN 逻辑边界”
+              </p>
+            </div>
+            <div className="flex gap-2.5 text-xs">
+              <span className="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold">
+                已通关 {masteredCnt} 篇
+              </span>
+              <span className="px-3 py-1.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 font-bold">
+                曾错待重刷 {mistakeCnt} 篇
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-1.5 text-xs">
+            {Object.entries(TRAP_LABELS).map(([k, lbl]) => (
+              <button
+                key={k}
+                type="button"
+                onClick={() => setFilterTrap(k)}
+                className={`px-3.5 py-1.5 rounded-xl font-semibold transition ${
+                  filterTrap === k
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {lbl}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {filtered.map((p, pIdx) => {
+            const st = progressMap.get(p.itemId);
+            return (
+              <button
+                key={p.itemId}
+                type="button"
+                onClick={() => {
+                  setIdx(pIdx);
+                  resetCurrentState();
+                  setViewMode('exam');
+                }}
+                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-left space-y-2 transition group"
+              >
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-mono text-slate-400">Passage #{String(pIdx + 1).padStart(2, '0')}</span>
+                  {st === 'mastered' ? (
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
+                      ✓ 已通关
+                    </span>
+                  ) : st === 'mistake' ? (
+                    <span className="px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-400 font-bold">
+                      ✕ 曾错需重练
+                    </span>
+                  ) : (
+                    <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
+                      未练习
+                    </span>
+                  )}
+                </div>
+                <div className="text-sm font-bold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
+                  {p.topic.split('·')[0].trim()}
+                </div>
+                <div className="text-xs text-slate-500 line-clamp-2 font-academic-serif">{p.statement}</div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
+
+  // ==================== VIEW 2: 1:1 CAMBRIDGE SPLIT-SCREEN EXAM READER ====================
   if (!item) {
-    return <div className="p-8 text-center text-xs text-slate-500">正在加载学术阅读 TFNG 题库...</div>;
+    return <div className="p-10 text-center text-xs text-slate-500">正在加载阅读卷面...</div>;
   }
 
   const [rStart, rEnd] = range ?? [-1, -1];
   const selectedWordCount = rStart !== -1 ? rEnd - rStart + 1 : 0;
 
   return (
-    <div className="space-y-4" onPointerUp={handlePointerUpGlobal}>
-      {/* Filter & Navigation Bar */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div className="flex flex-wrap items-center gap-2">
-          <select
-            value={filterTrap}
-            onChange={(e) => {
-              setFilterTrap(e.target.value);
-              setIdx(0);
-              resetCurrentState();
-            }}
-            className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-semibold"
+    <div className="space-y-3 animate-fade-up" onPointerUp={handlePointerUpGlobal}>
+      {/* Official Exam Header Bar */}
+      <div className="rounded-2xl bg-slate-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setViewMode('catalog')}
+            className="px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 font-semibold"
           >
-            <option value="all">全部学术微段落 ({allPassages?.length || 32})</option>
-            <option value="comparative_unmentioned">比较关系未提及 (NOT GIVEN 陷阱)</option>
-            <option value="polarity_contradiction">极性/反义冲突 (FALSE 陷阱)</option>
-            <option value="absolute_modifier">绝对化限定词偷换 (FALSE 陷阱)</option>
-            <option value="synonym_paraphrase">高密度同义改写 (TRUE 命中)</option>
-          </select>
-          <span className="text-slate-500 dark:text-slate-400">
-            篇目 {(idx % filtered.length) + 1} / {filtered.length} · {item.topic}
+            ← 篇目目录
+          </button>
+          <span className="font-bold">
+            IELTS Academic Reading · Passage {(idx % filtered.length) + 1} of {filtered.length}
           </span>
         </div>
 
         <div className="flex items-center gap-2">
+          {(selectedWordCount > 0 || anchorIdx !== null) && !settlement && (
+            <button
+              type="button"
+              onClick={() => {
+                setAnchorIdx(null);
+                setRange(null);
+              }}
+              className="px-3 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold"
+            >
+              🖍️ 擦除荧光笔
+            </button>
+          )}
           <button
             type="button"
-            onClick={resetCurrentState}
-            className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+            onClick={() => {
+              setIdx((i) => (i - 1 + filtered.length) % filtered.length);
+              resetCurrentState();
+            }}
+            className="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20"
           >
-            重做本篇
+            上一篇
           </button>
           <button
             type="button"
@@ -210,63 +344,45 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
               setIdx((i) => i + 1);
               resetCurrentState();
             }}
-            className="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 font-bold"
+            className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 font-bold"
           >
             下一篇 →
           </button>
         </div>
       </div>
 
-      {/* Main Reading & TFNG Card */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 space-y-4 shadow-xs">
-        {/* Clean Un-underlined Exam Statement (Zero Spoiler!) */}
-        <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1">
-          <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-            📄 命题陈述 Statement（零人工划线剧透 · 请先在下方原文涂上荧光笔定位证据，再点选 T/F/NG 一次性结算）：
-          </div>
-          <div className="text-sm sm:text-base font-bold leading-relaxed">{item.statement}</div>
-        </div>
-
-        {/* Free Token Highlighter Area */}
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="font-bold">🖍️ 原文荧光笔草稿区（支持鼠标拖拽涂抹，或依次点击首词与尾词）</span>
-            <div className="text-slate-500 dark:text-slate-400">
+      {/* 1:1 Split-Screen Reading Passage (Left) & Question Sheet (Right) */}
+      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800 shadow-xs">
+        {/* Left Pane: Serif Academic Paper with Drag/Tap Highlighter */}
+        <div className="lg:col-span-7 p-6 sm:p-8 bg-amber-50/25 dark:bg-slate-900/90 space-y-4">
+          <div className="flex items-center justify-between text-xs text-slate-500 border-b border-slate-200/80 dark:border-slate-800 pb-3">
+            <span className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              Reading Passage · {item.topic.split('·')[0]}
+            </span>
+            <span>
               {anchorIdx !== null
-                ? '已选起点词，请点击终点词（再点同一词可选单字）...'
+                ? '请点击终点词完成高亮...'
                 : selectedWordCount > 0
-                  ? `已高亮预览 ${selectedWordCount} 个词（可直接重划调整）`
-                  : '尚未划选证据句'}
-              {(selectedWordCount > 0 || anchorIdx !== null) && !settlement && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAnchorIdx(null);
-                    setRange(null);
-                  }}
-                  className="ml-2 text-blue-600 dark:text-blue-400 underline font-medium"
-                >
-                  清除高亮
-                </button>
-              )}
-            </div>
+                  ? `已标记 ${selectedWordCount} 词`
+                  : '用鼠标拖拽或点首尾词涂荧光笔'}
+            </span>
           </div>
 
-          <div className="no-touch-callout p-4 rounded-xl bg-slate-50/70 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 leading-8 text-sm sm:text-[15px] flex flex-wrap gap-x-1.5 gap-y-1">
+          <div className="no-touch-callout font-academic-serif text-base sm:text-[17px] leading-9 text-slate-800 dark:text-slate-100 flex flex-wrap gap-x-1.5 gap-y-1 py-2">
             {item.tokens.map((tok, wIdx) => {
               const isAnchor = anchorIdx === wIdx;
               const inRange = rStart !== -1 && wIdx >= rStart && wIdx <= rEnd;
               const isStandardTarget = settlement && item.anchorTokenIndices.includes(wIdx);
 
-              let tokenCls = 'px-1 py-0.5 rounded-md cursor-pointer transition ';
+              let tokenCls = 'px-1 py-0.5 rounded cursor-pointer transition ';
               if (isAnchor) {
                 tokenCls += 'bg-blue-600 text-white font-bold';
               } else if (inRange) {
-                tokenCls += 'bg-amber-300/60 dark:bg-amber-500/35 border-b-2 border-amber-500 font-semibold';
+                tokenCls += 'bg-amber-300/75 dark:bg-amber-400/35 text-slate-950 dark:text-white';
               } else if (isStandardTarget) {
-                tokenCls += 'border-b-2 border-dashed border-emerald-500 text-emerald-700 dark:text-emerald-300';
+                tokenCls += 'border-b-2 border-dashed border-emerald-600 text-emerald-700 dark:text-emerald-300 font-semibold';
               } else {
-                tokenCls += 'hover:bg-slate-200/70 dark:hover:bg-slate-800';
+                tokenCls += 'hover:bg-slate-200/60 dark:hover:bg-slate-800';
               }
 
               return (
@@ -283,107 +399,113 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
           </div>
         </div>
 
-        {/* One-Shot TFNG Polarity & Anchor Recall Settlement */}
-        <div className="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-3">
-          <div className="text-xs font-bold">
-            ⚖️ 判断上方 Statement 与原文的逻辑极性（点击即同时结算荧光笔定位精度与逻辑判断）：
-          </div>
-          <div className="grid grid-cols-3 gap-2.5 text-xs sm:text-sm">
-            {(['TRUE', 'FALSE', 'NOT GIVEN'] as const).map((opt) => {
-              const picked = settlement?.choice === opt;
-              return (
-                <button
-                  key={opt}
-                  type="button"
-                  onClick={() => void handleSettleTfng(opt)}
-                  className={`py-3 px-3 rounded-xl border font-bold transition ${
-                    picked
-                      ? 'border-2 border-blue-600 bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300'
-                      : 'border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800'
-                  }`}
-                >
-                  {opt}
-                </button>
-              );
-            })}
+        {/* Right Pane: Official Exam Question & Logic Analysis */}
+        <div className="lg:col-span-5 p-6 flex flex-col justify-between space-y-5 bg-white dark:bg-slate-950/60">
+          <div className="space-y-4">
+            <div className="text-xs text-slate-500 leading-relaxed">
+              Do the following statements agree with the information given in the Reading Passage?
+              <div className="mt-1 text-[11px] space-y-0.5">
+                <div>
+                  <strong>TRUE</strong> — if the statement agrees with the information
+                </div>
+                <div>
+                  <strong>FALSE</strong> — if the statement contradicts the information
+                </div>
+                <div>
+                  <strong>NOT GIVEN</strong> — if there is no information on this
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-academic-serif text-sm sm:text-base font-bold leading-relaxed">
+              {(idx % filtered.length) + 1}. {item.statement}
+            </div>
+
+            <div className="space-y-2 text-xs sm:text-sm">
+              {(['TRUE', 'FALSE', 'NOT GIVEN'] as const).map((opt) => {
+                const picked = settlement?.choice === opt;
+                const isAnswer = settlement && item.answer === opt;
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => void handleSettleTfng(opt)}
+                    className={`w-full py-3 px-4 rounded-2xl border text-left font-bold flex items-center justify-between transition ${
+                      isAnswer
+                        ? 'border-2 border-emerald-600 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
+                        : picked
+                          ? 'border-2 border-red-500 bg-red-500/10 text-red-600 dark:text-red-400'
+                          : 'border-slate-200 dark:border-slate-800 hover:border-blue-500 bg-white dark:bg-slate-900'
+                    }`}
+                  >
+                    <span>{opt}</span>
+                    {isAnswer && <span>✓ 标准答案</span>}
+                    {picked && !isAnswer && <span>✕ 你的选择</span>}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
           {settlement && (
-            <div
-              className={`p-4 rounded-xl border text-xs space-y-2.5 leading-relaxed ${
-                settlement.logicOk && settlement.locateOk
-                  ? 'border-emerald-500/60 bg-emerald-500/5'
-                  : 'border-amber-500/60 bg-amber-500/5'
-              }`}
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div
-                  className={`text-sm font-bold ${
-                    settlement.logicOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
-                  }`}
-                >
-                  {settlement.logicOk
-                    ? `🎯 逻辑极性判断正确（标准答案：${item.answer}）！`
-                    : `❌ 掉进考场逻辑陷阱！标准答案是 ${item.answer}（你选了 ${settlement.choice}）`}
-                </div>
+            <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-xs space-y-2.5 leading-relaxed animate-fade-up">
+              <div
+                className={`text-sm font-extrabold ${
+                  settlement.logicOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
+                }`}
+              >
+                {settlement.logicOk ? '🎯 判断正确！' : `❌ 落入考场陷阱（正确答案为 ${item.answer}）`}
+              </div>
+
+              <div className="text-slate-600 dark:text-slate-300">• 定位评估：{settlement.locateComment}</div>
+              <div className="text-slate-700 dark:text-slate-200">• 解析：{item.explanation}</div>
+
+              {item.paraphrases.map((pair, pIdx) => {
+                const pKey = `${item.itemId}_${pIdx}`;
+                const added = Boolean(addedPairs[pKey]);
+                return (
+                  <div
+                    key={pKey}
+                    className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800"
+                  >
+                    <span>
+                      <code>{pair.stem}</code> ⇄ <strong>{pair.passage}</strong> ({pair.zh})
+                    </span>
+                    <button
+                      type="button"
+                      disabled={added}
+                      onClick={() => void handleAddParaphraseCard(pKey, pair.stem, pair.passage, pair.zh)}
+                      className={`px-2.5 py-1 rounded-lg font-bold ${
+                        added ? 'bg-slate-100 dark:bg-slate-800 text-slate-400' : 'bg-blue-600 text-white'
+                      }`}
+                    >
+                      {added ? '✓ 已收藏' : '+ 收藏词组'}
+                    </button>
+                  </div>
+                );
+              })}
+
+              <div className="pt-1 flex flex-wrap justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     setIdx((i) => i + 1);
                     resetCurrentState();
                   }}
-                  className="px-3 py-1.5 rounded-lg bg-blue-600 text-white font-bold"
+                  className="px-4 py-2 rounded-xl bg-blue-600 text-white font-bold"
                 >
                   继续下一篇 →
                 </button>
-              </div>
-
-              <div>• {settlement.locateComment}</div>
-              <div>
-                • <strong>考场逻辑拆解</strong>：{item.explanation}
-              </div>
-
-              {item.paraphrases.length > 0 && (
-                <div className="pt-1 space-y-1.5">
-                  <div className="font-semibold">📌 核心同义替换词伙（点击主动收入 FSRS 记忆库）：</div>
-                  {item.paraphrases.map((pair, pIdx) => {
-                    const pKey = `${item.itemId}_${pIdx}`;
-                    const added = Boolean(addedPairs[pKey]);
-                    return (
-                      <div
-                        key={pKey}
-                        className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
-                      >
-                        <span>
-                          <code>{pair.stem}</code> ⇄ <strong className="font-mono">{pair.passage}</strong> ({pair.zh})
-                        </span>
-                        <button
-                          type="button"
-                          disabled={added}
-                          onClick={() => void handleAddParaphraseCard(pKey, pair.stem, pair.passage, pair.zh)}
-                          className={`px-2.5 py-1 rounded-lg font-bold ${
-                            added ? 'bg-slate-200 dark:bg-slate-800 text-slate-500' : 'bg-blue-600 text-white'
-                          }`}
-                        >
-                          {added ? '✓ 已入库' : '+ 加入记忆库'}
-                        </button>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              {onAdvanceFlow && (
-                <div className="pt-1">
+                {onAdvanceFlow && sessionDoneCount >= 2 && (
                   <button
                     type="button"
                     onClick={onAdvanceFlow}
                     className="px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold"
                   >
-                    进入心流第 4 节说写实战 →
+                    进入第 4 节表达实战 →
                   </button>
-                </div>
-              )}
+                )}
+              </div>
             </div>
           )}
         </div>

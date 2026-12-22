@@ -24,9 +24,9 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
     try {
       const code = await exportCompactMigrationCode();
       await navigator.clipboard.writeText(code);
-      onNotify('📋 已复制压缩存档迁移码（不含任何 API 密钥）！添加到主屏幕打开后点击「粘贴迁移码」即可无损恢复。');
+      onNotify('已复制学习进度同步码！从主屏幕打开应用后粘贴即可恢复全部记录。');
     } catch (err) {
-      onNotify('生成迁移码失败：' + (err instanceof Error ? err.message : String(err)));
+      onNotify('复制失败：' + (err instanceof Error ? err.message : String(err)));
     }
   };
 
@@ -36,36 +36,35 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
       setShowPasteBox(false);
       setPasteVal('');
       onDataRestored();
-      onNotify(`✅ 迁移恢复成功！已导入 ${res.cardsRestored} 张记忆卡与 ${res.logsRestored} 条复习记录。`);
+      onNotify(`学习进度已同步！共恢复 ${res.cardsRestored} 张卡片与 ${res.logsRestored} 条练习记录。`);
     } catch (err) {
-      onNotify('❌ 迁移码解析失败：' + (err instanceof Error ? err.message : String(err)));
+      onNotify('同步码无效：' + (err instanceof Error ? err.message : String(err)));
     }
   };
 
   return (
-    <div className="bg-amber-500/15 border-b border-amber-500/40 px-4 py-2.5 text-xs space-y-2">
+    <div className="bg-amber-500/15 border-b border-amber-500/30 px-4 py-2.5 text-xs space-y-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="leading-relaxed">
-          <strong className="text-amber-700 dark:text-amber-400">⚠️ iPadOS 双沙箱防丢档提醒：</strong>
+          <strong className="text-amber-700 dark:text-amber-400">📲 建议添加到主屏幕全屏练习：</strong>
           <span>
-            Safari 标签页与「添加到主屏幕」后的独立应用存档物理隔离！强烈建议先点浏览器顶部分享按钮{' '}
-            <strong>添加到主屏幕</strong> 再导题包开练。
+            点击浏览器顶部分享按钮选择 <strong>添加到主屏幕</strong>，即可解锁沉浸全屏与离线使用（浏览器网页与主屏图标的学习进度相互独立，可用同步码一键搬家）。
           </span>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={handleCopyCode}
-            className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-bold"
+            className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold"
           >
-            📋 一键复制存档迁移码
+            复制进度码
           </button>
           <button
             type="button"
             onClick={() => setShowPasteBox((v) => !v)}
             className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 font-medium"
           >
-            📥 粘贴迁移码
+            粘贴恢复
           </button>
           <button
             type="button"
@@ -83,7 +82,7 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
             type="text"
             value={pasteVal}
             onChange={(e) => setPasteVal(e.target.value)}
-            placeholder="在此粘贴 IELTS_PILOT_V32:... 迁移码"
+            placeholder="粘贴刚复制的进度同步码..."
             className="flex-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 font-mono text-xs"
           />
           <button

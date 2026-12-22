@@ -2,24 +2,29 @@ import Dexie, { type Table } from 'dexie';
 import { createEmptyCard } from 'ts-fsrs';
 import {
   CorpusPackSchema,
+  ReadingVocabPackSchema,
   type CardSnapshot,
+  type ChapterMeta,
   type CorpusPack,
+  type DailyActivityRecord,
   type ErrorTag,
   type FsrsCardRecord,
+  type ItemProgressRecord,
   type ListeningItem,
   type MistakeEventRecord,
   type ReadingItem,
+  type ReadingVocabItem,
   type ReviewLogRecord,
   type SpeakingItem,
   type SpeakingSessionRecord,
   type StudyPlanRecord,
+  type ThemeCollocationItem,
   type UserProfileRecord,
   type WritingDraftRecord,
   type WritingItem,
 } from '../types/pack';
 import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
 
-// Local 04:00 AM study-day rollover (prevents 20:00 Beijing Time UTC rollover reset!)
 export function getStudyDayKey(date: Date = new Date(), rolloverHour = 4): string {
   const shifted = new Date(date.getTime() - rolloverHour * 60 * 60 * 1000);
   const y = shifted.getFullYear();
@@ -28,7 +33,16 @@ export function getStudyDayKey(date: Date = new Date(), rolloverHour = 4): strin
   return `${y}-${m}-${d}`;
 }
 
-// Monotonic time-ordered UUIDv7 generator for event-sourced logs
+export function getRecentDayKeys(daysCount = 28): string[] {
+  const out: string[] = [];
+  const now = new Date();
+  for (let i = daysCount - 1; i >= 0; i--) {
+    const d = new Date(now.getTime() - i * 24 * 3600 * 1000);
+    out.push(getStudyDayKey(d));
+  }
+  return out;
+}
+
 export function generateUuidV7(nowMs: number = Date.now()): string {
   const hexTs = nowMs.toString(16).padStart(12, '0');
   const rand = new Uint8Array(10);
@@ -56,12 +70,17 @@ export function buildClozePattern(phrase: string): string {
 
 export class IeltsPilotDatabase extends Dexie {
   profile!: Table<UserProfileRecord, string>;
+  chapterMeta!: Table<ChapterMeta, string>;
   listeningItems!: Table<ListeningItem, string>;
+  readingVocabItems!: Table<ReadingVocabItem, string>;
+  collocationItems!: Table<ThemeCollocationItem, string>;
   readingItems!: Table<ReadingItem, string>;
   writingItems!: Table<WritingItem, string>;
   speakingItems!: Table<SpeakingItem, string>;
   fsrsCards!: Table<FsrsCardRecord, string>;
   reviewLogs!: Table<ReviewLogRecord, string>;
+  itemProgress!: Table<ItemProgressRecord, string>;
+  dailyActivity!: Table<DailyActivityRecord, string>;
   mistakeLedger!: Table<MistakeEventRecord, string>;
   writingDrafts!: Table<WritingDraftRecord, string>;
   speakingSessions!: Table<SpeakingSessionRecord, string>;
@@ -82,6 +101,26 @@ export class IeltsPilotDatabase extends Dexie {
       speakingSessions: 'sessionId, updatedAt',
       studyPlans: 'dayKey, source',
     });
+
+    // V4 Upgrade: 4,480-word 3-tier chapters, per-item mastery status, and daily study heatmap
+    this.version(2).stores({
+      profile: 'id',
+      chapterMeta: 'chapterId, tier',
+      listeningItems: 'itemId, chapterId, *tags',
+      readingVocabItems: 'itemId, chapterId, word',
+      collocationItems: 'itemId, chapterId',
+      readingItems: 'itemId, answer, trapType, *tags',
+      writingItems: 'itemId, taskType, topicTag, *tags',
+      speakingItems: 'itemId, *tags',
+      fsrsCards: 'cardId, itemId, due, state, source',
+      reviewLogs: 'eventId, cardId, clientTs, synced',
+      itemProgress: 'itemId, module, chapterId, status',
+      dailyActivity: 'dayKey',
+      mistakeLedger: 'eventId, dayKey, ts, module, itemId, *errorTags, synced',
+      writingDrafts: 'draftId, taskType, updatedAt',
+      speakingSessions: 'sessionId, updatedAt',
+      studyPlans: 'dayKey, source',
+    });
   }
 }
 
@@ -93,7 +132,7 @@ export async function requestStoragePersistence(): Promise<boolean> {
       return await navigator.storage.persist();
     }
   } catch {
-    // Ignore browser permission prompt errors
+    // Ignore
   }
   return false;
 }
@@ -144,6 +183,168 @@ export async function addOrGetFsrsCard(params: {
   return { card, created: true };
 }
 
+export async function enrollUnitToFsrs(
+  tier: 'listening_spell' | 'reading_vocab' | 'collocation',
+  chapterId: string,
+  limit = 20
+): Promise<number> {
+  const existingIds = new Set((await db.fsrsCards.toArray()).map((c) => c.itemId));
+  const newCards: FsrsCardRecord[] = [];
+
+  if (tier === 'reading_vocab') {
+    const items = await db.readingVocabItems.where('chapterId').equals(chapterId).toArray();
+    for (const item of items) {
+      if (existingIds.has(item.itemId)) continue;
+      newCards.push(
+        serializeEmptyFsrsCard({
+          cardId: `card:${item.itemId}`,
+          itemId: item.itemId,
+          source: item.chapterTitle || '阅读核心认知词',
+          snapshot: {
+            word: item.word,
+            cardKind: 'reading_synonym',
+            prompt: item.word,
+            answers: [item.zh],
+            phonetic: item.phonetic,
+            pos: item.pos,
+            zhHint: '请在脑中快速反应中文词义与同义表达',
+            detail: `${item.pos} ${item.zh}`,
+          },
+        })
+      );
+      if (newCards.length >= limit) break;
+    }
+  } else if (tier === 'collocation') {
+    const items = await db.collocationItems.where('chapterId').equals(chapterId).toArray();
+    for (const item of items) {
+      if (existingIds.has(item.itemId)) continue;
+      newCards.push(
+        serializeEmptyFsrsCard({
+          cardId: `card:${item.itemId}`,
+          itemId: item.itemId,
+          source: `词伙 · ${item.chapterTitle}`,
+          snapshot: {
+            word: item.phrase,
+            cardKind: 'writing_collocation',
+            prompt: item.zh,
+            answers: [item.phrase],
+            clozePattern: buildClozePattern(item.phrase),
+            detail: `${item.phrase} — ${item.zh}`,
+          },
+        })
+      );
+      if (newCards.length >= limit) break;
+    }
+  } else {
+    const items = await db.listeningItems.where('chapterId').equals(chapterId).toArray();
+    for (const item of items) {
+      if (existingIds.has(item.itemId)) continue;
+      newCards.push(
+        serializeEmptyFsrsCard({
+          cardId: `card:${item.itemId}`,
+          itemId: item.itemId,
+          source: item.chapterTitle,
+          snapshot: {
+            word: item.answers[0].replace(/^\([^)]+\)\s*/, ''),
+            cardKind: 'listening_spell',
+            prompt: `${item.pos} ${item.zh.split('（')[0]}`,
+            answers: item.answers,
+            phonetic: item.phonetic,
+            pos: item.pos,
+            zhHint: item.zh,
+            contextSentence:
+              item.contextBefore || item.contextAfter
+                ? `${item.contextBefore} ________ ${item.contextAfter}`.trim()
+                : undefined,
+            detail: item.zh,
+          },
+        })
+      );
+      if (newCards.length >= limit) break;
+    }
+  }
+
+  if (newCards.length > 0) {
+    await db.fsrsCards.bulkPut(newCards);
+  }
+  return newCards.length;
+}
+
+export async function recordPracticeActivity(params: {
+  field: 'reviewsCount' | 'listeningCount' | 'readingCount' | 'outputCount';
+  delta?: number;
+  completedStepId?: string;
+}): Promise<void> {
+  const dayKey = getStudyDayKey();
+  const delta = params.delta ?? 1;
+  await db.transaction('rw', db.dailyActivity, async () => {
+    const cur = (await db.dailyActivity.get(dayKey)) ?? {
+      dayKey,
+      reviewsCount: 0,
+      listeningCount: 0,
+      readingCount: 0,
+      outputCount: 0,
+      completedSteps: [],
+    };
+    const nextSteps =
+      params.completedStepId && !cur.completedSteps.includes(params.completedStepId)
+        ? [...cur.completedSteps, params.completedStepId]
+        : cur.completedSteps;
+    await db.dailyActivity.put({
+      ...cur,
+      [params.field]: Math.max(0, (cur[params.field] || 0) + delta),
+      completedSteps: nextSteps,
+    });
+  });
+}
+
+export async function markFlowStepDone(stepId: string): Promise<void> {
+  const dayKey = getStudyDayKey();
+  const cur = (await db.dailyActivity.get(dayKey)) ?? {
+    dayKey,
+    reviewsCount: 0,
+    listeningCount: 0,
+    readingCount: 0,
+    outputCount: 0,
+    completedSteps: [],
+  };
+  if (!cur.completedSteps.includes(stepId)) {
+    await db.dailyActivity.put({
+      ...cur,
+      completedSteps: [...cur.completedSteps, stepId],
+    });
+  }
+}
+
+export async function recordItemOutcome(params: {
+  itemId: string;
+  module: ItemProgressRecord['module'];
+  chapterId: string;
+  isCorrect: boolean;
+  latencyMs?: number;
+}): Promise<void> {
+  const prev = await db.itemProgress.get(params.itemId);
+  const attempts = (prev?.attempts || 0) + 1;
+  const correctCount = (prev?.correctCount || 0) + (params.isCorrect ? 1 : 0);
+  const bestLatencyMs =
+    params.latencyMs && params.isCorrect
+      ? prev?.bestLatencyMs
+        ? Math.min(prev.bestLatencyMs, params.latencyMs)
+        : params.latencyMs
+      : prev?.bestLatencyMs;
+
+  await db.itemProgress.put({
+    itemId: params.itemId,
+    module: params.module,
+    chapterId: params.chapterId,
+    status: params.isCorrect ? 'mastered' : 'mistake',
+    attempts,
+    correctCount,
+    bestLatencyMs,
+    updatedAt: Date.now(),
+  });
+}
+
 export async function recordMistakeEvent(params: {
   module: MistakeEventRecord['module'];
   itemId: string;
@@ -169,53 +370,74 @@ export async function recordMistakeEvent(params: {
   return eventId;
 }
 
-// Idempotent & Errata-safe Pack Upsert (preserves FSRS stability/difficulty across v1.0 -> v1.1 typo fixes!)
 export async function upsertCorpusPack(pack: CorpusPack): Promise<{
   listeningCount: number;
   readingCount: number;
   writingCount: number;
   speakingCount: number;
+  collocationsCount: number;
   errataUpdatedCards: number;
 }> {
   let errataUpdatedCards = 0;
 
   await db.transaction(
     'rw',
-    [db.profile, db.listeningItems, db.readingItems, db.writingItems, db.speakingItems, db.fsrsCards],
+    [
+      db.profile,
+      db.chapterMeta,
+      db.listeningItems,
+      db.collocationItems,
+      db.readingItems,
+      db.writingItems,
+      db.speakingItems,
+      db.fsrsCards,
+    ],
     async () => {
+      if (pack.chapters) {
+        const allCh = [
+          ...pack.chapters.listening,
+          ...pack.chapters.readingVocab,
+          ...pack.chapters.collocations,
+        ];
+        if (allCh.length > 0) await db.chapterMeta.bulkPut(allCh);
+      }
+
       if (pack.listening.length > 0) {
         await db.listeningItems.bulkPut(pack.listening);
-        // Check existing FSRS cards by stable semantic itemId for errata updates
-        for (const item of pack.listening) {
-          const existingCard = await db.fsrsCards.where('itemId').equals(item.itemId).first();
-          if (existingCard) {
-            const prevPrimary = (existingCard.snapshot.answers[0] || '').toLowerCase();
-            const nextPrimary = (item.answers[0] || '').toLowerCase();
-            const answerChanged = prevPrimary !== nextPrimary;
-            if (answerChanged) errataUpdatedCards++;
-            await db.fsrsCards.update(existingCard.cardId, {
-              errataUpdated: existingCard.errataUpdated || answerChanged,
+      }
+      if (pack.collocations.length > 0) {
+        await db.collocationItems.bulkPut(pack.collocations);
+      }
+      if (pack.reading.length > 0) await db.readingItems.bulkPut(pack.reading);
+      if (pack.writing.length > 0) await db.writingItems.bulkPut(pack.writing);
+      if (pack.speaking.length > 0) await db.speakingItems.bulkPut(pack.speaking);
+
+      // Errata-safe check for existing FSRS cards
+      const existingCards = await db.fsrsCards.toArray();
+      if (existingCards.length > 0 && pack.listening.length > 0) {
+        const listenMap = new Map(pack.listening.map((x) => [x.itemId, x]));
+        for (const c of existingCards) {
+          const item = listenMap.get(c.itemId);
+          if (!item) continue;
+          const prevPrimary = (c.snapshot.answers[0] || '').toLowerCase();
+          const nextPrimary = (item.answers[0] || '').toLowerCase();
+          const answerChanged = prevPrimary !== nextPrimary;
+          if (answerChanged) errataUpdatedCards++;
+          if (answerChanged || c.snapshot.zhHint !== item.zh) {
+            await db.fsrsCards.update(c.cardId, {
+              errataUpdated: c.errataUpdated || answerChanged,
               snapshot: {
-                ...existingCard.snapshot,
-                word: item.word,
+                ...c.snapshot,
+                word: item.answers[0].replace(/^\([^)]+\)\s*/, ''),
                 answers: item.answers,
                 phonetic: item.phonetic,
                 pos: item.pos,
                 zhHint: item.zh,
-                contextSentence:
-                  item.contextBefore || item.contextAfter
-                    ? `${item.contextBefore} ________ ${item.contextAfter}`.trim()
-                    : existingCard.snapshot.contextSentence,
-                audioUrl: item.audioUrl ?? existingCard.snapshot.audioUrl,
               },
             });
           }
         }
       }
-
-      if (pack.reading.length > 0) await db.readingItems.bulkPut(pack.reading);
-      if (pack.writing.length > 0) await db.writingItems.bulkPut(pack.writing);
-      if (pack.speaking.length > 0) await db.speakingItems.bulkPut(pack.speaking);
 
       const todayKey = getStudyDayKey();
       const prof = (await db.profile.get('singleton')) ?? {
@@ -223,6 +445,8 @@ export async function upsertCorpusPack(pack: CorpusPack): Promise<{
         targetPreset: '6.5',
         defaultSpeed: 1.2,
         accent: 'en-GB',
+        soundEnabled: true,
+        splitSoftKeyboard: false,
         importedPacks: [],
         streakDays: 1,
         lastActiveDayKey: todayKey,
@@ -243,6 +467,7 @@ export async function upsertCorpusPack(pack: CorpusPack): Promise<{
     readingCount: pack.reading.length,
     writingCount: pack.writing.length,
     speakingCount: pack.speaking.length,
+    collocationsCount: pack.collocations.length,
     errataUpdatedCards,
   };
 }
@@ -251,6 +476,29 @@ export async function importCorpusPackFromRawText(rawText: string) {
   const parsedObj = extractAndRepairJson(rawText);
   const validated = CorpusPackSchema.parse(parsedObj);
   return await upsertCorpusPack(validated);
+}
+
+// Background streams 2,750 Reading Recognition Vocabulary items right after first paint!
+export async function streamReadingVocabIfNeeded(): Promise<void> {
+  const rCount = await db.readingVocabItems.count();
+  if (rCount >= 2500) return;
+  try {
+    const baseUrl = import.meta.env.BASE_URL || './';
+    const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/reading_vocab_core.json`;
+    const resp = await fetch(packUrl);
+    if (!resp.ok) return;
+    const raw = await resp.json();
+    const parsed = ReadingVocabPackSchema.parse(raw);
+    await db.transaction('rw', [db.chapterMeta, db.readingVocabItems], async () => {
+      if (parsed.units.length > 0) await db.chapterMeta.bulkPut(parsed.units);
+      // Bulk insert in 600-item chunks so main thread stays silky 60fps
+      for (let i = 0; i < parsed.items.length; i += 600) {
+        await db.readingVocabItems.bulkPut(parsed.items.slice(i, i + 600));
+      }
+    });
+  } catch {
+    // Non-blocking background enhancement
+  }
 }
 
 export async function bootstrapStarterPackIfNeeded(): Promise<void> {
@@ -266,104 +514,82 @@ export async function bootstrapStarterPackIfNeeded(): Promise<void> {
   }
 
   const listenCount = await db.listeningItems.count();
-  if (listenCount >= 300) return;
+  // Automatically upgrade from V3.2 (331 words) to V4 (1,420 listening + 310 collocations + 2,750 reading words)!
+  if (listenCount < 1200) {
+    const baseUrl = import.meta.env.BASE_URL || './';
+    const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/starter_public.json`;
+    const resp = await fetch(packUrl);
+    if (!resp.ok) {
+      throw new Error(`题库资源加载失败 (${resp.status})`);
+    }
+    const rawPack = await resp.json();
+    const validated = CorpusPackSchema.parse(rawPack);
+    await upsertCorpusPack(validated);
 
-  // V3.2 Relative Subpath Rule: ALWAYS resolve via import.meta.env.BASE_URL (never hardcoded '/packs/...')
-  const baseUrl = import.meta.env.BASE_URL || './';
-  const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/starter_public.json`;
-  const resp = await fetch(packUrl);
-  if (!resp.ok) {
-    throw new Error(`Failed to load starter corpus (${resp.status} ${packUrl})`);
+    const existingCards = await db.fsrsCards.count();
+    if (existingCards === 0) {
+      const seedCards: FsrsCardRecord[] = [];
+      const listenSeeds = [
+        ...validated.listening.filter((x) => x.chapterId === 'listen_ch08').slice(0, 5),
+        ...validated.listening.filter((x) => x.chapterId === 'listen_ch01').slice(0, 5),
+      ];
+      for (const item of listenSeeds) {
+        seedCards.push(
+          serializeEmptyFsrsCard({
+            cardId: `card:${item.itemId}`,
+            itemId: item.itemId,
+            source: item.chapterTitle,
+            snapshot: {
+              word: item.answers[0].replace(/^\([^)]+\)\s*/, ''),
+              cardKind: 'listening_spell',
+              prompt: `${item.pos} ${item.zh.split('（')[0]}`,
+              answers: item.answers,
+              phonetic: item.phonetic,
+              pos: item.pos,
+              zhHint: item.zh,
+              contextSentence:
+                item.contextBefore || item.contextAfter
+                  ? `${item.contextBefore} ________ ${item.contextAfter}`.trim()
+                  : undefined,
+              detail: item.zh,
+            },
+          })
+        );
+      }
+
+      for (const col of validated.collocations.slice(0, 5)) {
+        seedCards.push(
+          serializeEmptyFsrsCard({
+            cardId: `card:${col.itemId}`,
+            itemId: col.itemId,
+            source: `高分词伙 · ${col.chapterTitle}`,
+            snapshot: {
+              word: col.phrase,
+              cardKind: 'writing_collocation',
+              prompt: col.zh,
+              answers: [col.phrase],
+              clozePattern: buildClozePattern(col.phrase),
+              detail: `${col.phrase} — ${col.zh}`,
+            },
+          })
+        );
+      }
+      await db.fsrsCards.bulkPut(seedCards);
+    }
   }
-  const rawPack = await resp.json();
-  const validated = CorpusPackSchema.parse(rawPack);
-  await upsertCorpusPack(validated);
 
-  // Seed initial 15 balanced FSRS due cards on a brand-new install so Section 1 is ready immediately
-  const existingCards = await db.fsrsCards.count();
-  if (existingCards === 0) {
-    const seedCards: FsrsCardRecord[] = [];
-    const listenSeeds = [
-      ...validated.listening.filter((x) => x.tags.includes('double_consonant')).slice(0, 5),
-      ...validated.listening.filter((x) => x.tags.includes('plural_trap')).slice(0, 5),
-    ];
-    for (const item of listenSeeds) {
-      seedCards.push(
-        serializeEmptyFsrsCard({
-          cardId: `card:${item.itemId}`,
-          itemId: item.itemId,
-          source: '内置高频易错拼写核',
-          snapshot: {
-            word: item.answers[0].replace(/^\([^)]+\)\s*/, ''),
-            cardKind: 'listening_spell',
-            prompt: `${item.pos} ${item.zh.split('（')[0]}`,
-            answers: item.answers,
-            phonetic: item.phonetic,
-            pos: item.pos,
-            zhHint: item.zh,
-            contextSentence:
-              item.contextBefore || item.contextAfter
-                ? `${item.contextBefore} ________ ${item.contextAfter}`.trim()
-                : undefined,
-            detail: item.zh,
-          },
-        })
-      );
-    }
-
-    for (const rItem of validated.reading.slice(0, 3)) {
-      const pair = rItem.paraphrases[0];
-      if (!pair) continue;
-      seedCards.push(
-        serializeEmptyFsrsCard({
-          cardId: `card:${rItem.itemId}:syn`,
-          itemId: `${rItem.itemId}:syn`,
-          source: '阅读学术同义替换核',
-          snapshot: {
-            word: pair.passage,
-            cardKind: 'reading_synonym',
-            prompt: `${pair.stem} (${pair.zh})`,
-            answers: [pair.passage],
-            zhHint: `请提取原文对应的高分学术同义表达`,
-            clozePattern: buildClozePattern(pair.passage),
-            detail: `${pair.stem} ⇄ ${pair.passage} · ${rItem.topic}`,
-          },
-        })
-      );
-    }
-
-    for (const wItem of validated.writing.slice(0, 2)) {
-      const col = wItem.collocations[0];
-      if (!col) continue;
-      seedCards.push(
-        serializeEmptyFsrsCard({
-          cardId: `card:${wItem.itemId}:col0`,
-          itemId: `${wItem.itemId}:col0`,
-          source: '写作高分地道词伙',
-          snapshot: {
-            word: col.phrase,
-            cardKind: 'writing_collocation',
-            prompt: col.zh,
-            answers: [col.phrase],
-            clozePattern: buildClozePattern(col.phrase),
-            detail: `来自 ${wItem.taskType.toUpperCase()}《${wItem.title}》核心表达`,
-          },
-        })
-      );
-    }
-
-    await db.fsrsCards.bulkPut(seedCards);
-  }
+  // Trigger non-blocking background load for 2,750 Reading Vocabulary items
+  void streamReadingVocabIfNeeded();
 }
 
-// Physically isolated Progress Snapshot / iPad Safari -> Home Screen PWA Migration Code
-// NEVER reads localStorage['ielts_pilot_vault_v3'] so API keys cannot leak!
 export interface PureProgressSnapshot {
-  schemaVersion: '3.2';
+  schemaVersion: '4.0';
   exportedAt: number;
   profile?: UserProfileRecord;
   fsrsCards: FsrsCardRecord[];
   reviewLogs: ReviewLogRecord[];
+  itemProgress: ItemProgressRecord[];
+  dailyActivity: DailyActivityRecord[];
   mistakeLedger: MistakeEventRecord[];
   writingDrafts: WritingDraftRecord[];
   studyPlans: StudyPlanRecord[];
@@ -371,11 +597,13 @@ export interface PureProgressSnapshot {
 
 export async function exportPureProgressSnapshot(): Promise<PureProgressSnapshot> {
   return {
-    schemaVersion: '3.2',
+    schemaVersion: '4.0',
     exportedAt: Date.now(),
     profile: await db.profile.get('singleton'),
     fsrsCards: await db.fsrsCards.toArray(),
     reviewLogs: await db.reviewLogs.toArray(),
+    itemProgress: await db.itemProgress.toArray(),
+    dailyActivity: await db.dailyActivity.toArray(),
     mistakeLedger: await db.mistakeLedger.toArray(),
     writingDrafts: await db.writingDrafts.toArray(),
     studyPlans: await db.studyPlans.toArray(),
@@ -388,31 +616,42 @@ export async function exportCompactMigrationCode(): Promise<string> {
   const bytes = new TextEncoder().encode(json);
   let binary = '';
   for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-  return `IELTS_PILOT_V32:${btoa(binary)}`;
+  return `IELTS_PILOT_V4:${btoa(binary)}`;
 }
 
 export async function importProgressFromCodeOrJson(raw: string): Promise<{ cardsRestored: number; logsRestored: number }> {
   const trimmed = raw.trim();
   let jsonStr = trimmed;
-  if (trimmed.startsWith('IELTS_PILOT_V32:')) {
-    const b64 = trimmed.slice('IELTS_PILOT_V32:'.length).trim();
+  if (trimmed.startsWith('IELTS_PILOT_V4:') || trimmed.startsWith('IELTS_PILOT_V32:')) {
+    const b64 = trimmed.slice(trimmed.indexOf(':') + 1).trim();
     const binary = atob(b64);
     const bytes = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
     jsonStr = new TextDecoder().decode(bytes);
   }
-  const snap = extractAndRepairJson(jsonStr) as PureProgressSnapshot;
+  const snap = extractAndRepairJson(jsonStr) as Partial<PureProgressSnapshot>;
   if (!snap || !Array.isArray(snap.fsrsCards)) {
-    throw new Error('无效的进度快照或迁移码格式');
+    throw new Error('无法识别该备份或迁移码，请检查是否复制完整');
   }
 
   await db.transaction(
     'rw',
-    [db.profile, db.fsrsCards, db.reviewLogs, db.mistakeLedger, db.writingDrafts, db.studyPlans],
+    [
+      db.profile,
+      db.fsrsCards,
+      db.reviewLogs,
+      db.itemProgress,
+      db.dailyActivity,
+      db.mistakeLedger,
+      db.writingDrafts,
+      db.studyPlans,
+    ],
     async () => {
       if (snap.profile) await db.profile.put(snap.profile);
       if (snap.fsrsCards?.length) await db.fsrsCards.bulkPut(snap.fsrsCards);
       if (snap.reviewLogs?.length) await db.reviewLogs.bulkPut(snap.reviewLogs);
+      if (snap.itemProgress?.length) await db.itemProgress.bulkPut(snap.itemProgress);
+      if (snap.dailyActivity?.length) await db.dailyActivity.bulkPut(snap.dailyActivity);
       if (snap.mistakeLedger?.length) await db.mistakeLedger.bulkPut(snap.mistakeLedger);
       if (snap.writingDrafts?.length) await db.writingDrafts.bulkPut(snap.writingDrafts);
       if (snap.studyPlans?.length) await db.studyPlans.bulkPut(snap.studyPlans);

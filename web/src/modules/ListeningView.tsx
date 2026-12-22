@@ -1,10 +1,22 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { AntiCheatKeyboard } from '../components/AntiCheatKeyboard';
-import { addOrGetFsrsCard, db, recordMistakeEvent } from '../db/db';
+import {
+  addOrGetFsrsCard,
+  db,
+  recordItemOutcome,
+  recordMistakeEvent,
+  recordPracticeActivity,
+} from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
-import { computePureCharDiff, isAnswerAccepted, type PureSpellDiffResult } from '../engine/spellDiff';
-import type { UserProfileRecord } from '../types/pack';
+import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
+import {
+  computePureCharDiff,
+  isAnswerAccepted,
+  stripLeadingOptionalBracket,
+  type PureSpellDiffResult,
+} from '../engine/spellDiff';
+import type { ErrorTag, UserProfileRecord } from '../types/pack';
 
 interface ListeningViewProps {
   profile?: UserProfileRecord;
@@ -14,16 +26,6 @@ interface ListeningViewProps {
   onAdvanceFlow?: () => void;
 }
 
-const TAG_FILTERS = [
-  { id: 'all', label: '全部题库 (331)' },
-  { id: 'context_cloze', label: '微语境语法挖空 (76)' },
-  { id: 'plural_trap', label: '复数尾音变形' },
-  { id: 'double_consonant', label: '双写辅音高频错词' },
-  { id: 'proper_calendar_geo', label: '星期月份地名' },
-  { id: 'number_postcode', label: '邮编电话日期混报' },
-  { id: 'academic_core', label: 'Part 3/4 学术核心' },
-];
-
 export const ListeningView: React.FC<ListeningViewProps> = ({
   profile,
   initialFilterTag,
@@ -31,8 +33,14 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   onNotify,
   onAdvanceFlow,
 }) => {
+  const chapters = useLiveQuery(() => db.chapterMeta.where('tier').equals('listening_spell').toArray(), []);
   const allItems = useLiveQuery(() => db.listeningItems.toArray(), []);
-  const [selectedTag, setSelectedTag] = useState<string>(initialFilterTag || 'context_cloze');
+  const progressRows = useLiveQuery(() => db.itemProgress.where('module').equals('listening').toArray(), []);
+
+  const [viewMode, setViewMode] = useState<'chapters' | 'practice'>(initialFilterTag ? 'practice' : 'chapters');
+  const [activeChapterOrTag, setActiveChapterOrTag] = useState<string>(initialFilterTag || 'listen_ch01');
+  const [mistakesOnly, setMistakesOnly] = useState(false);
+
   const [mode, setMode] = useState<'blind' | 'follow'>('blind');
   const [speed, setSpeed] = useState<1.0 | 1.2 | 1.4>(profile?.defaultSpeed || 1.2);
   const [accent, setAccent] = useState<'en-GB' | 'en-AU'>(profile?.accent || 'en-GB');
@@ -41,26 +49,67 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   const [typed, setTyped] = useState('');
   const [peeking, setPeeking] = useState(false);
   const [needsRetype, setNeedsRetype] = useState(false);
+  const [shakeError, setShakeError] = useState(false);
   const [diffFeedback, setDiffFeedback] = useState<PureSpellDiffResult | null>(null);
-  const [sessionSolved, setSessionSolved] = useState(0);
 
-  const inputRef = useRef<HTMLInputElement | null>(null);
+  // Reflex latency & batch settlement metrics
+  const promptShownAtRef = useRef<number>(Date.now());
+  const firstKeyAtRef = useRef<number | null>(null);
+  const [lastLatencyMs, setLastLatencyMs] = useState<number | null>(null);
+  const [batchSolved, setBatchSolved] = useState(0);
+  const [batchFirstTryOk, setBatchFirstTryOk] = useState(0);
+  const [batchLatencySum, setBatchLatencySum] = useState(0);
+  const [showSettlement, setShowSettlement] = useState(false);
+
+  const hiddenInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
     if (initialFilterTag) {
-      setSelectedTag(initialFilterTag);
+      setActiveChapterOrTag(initialFilterTag);
+      setMistakesOnly(false);
+      setViewMode('practice');
       setIdx(0);
+      setBatchSolved(0);
+      setBatchFirstTryOk(0);
+      setShowSettlement(false);
     }
   }, [initialFilterTag]);
 
-  const filteredItems = useMemo(() => {
-    if (!allItems) return [];
-    if (selectedTag === 'all') return allItems;
-    const matched = allItems.filter((item) => item.tags.includes(selectedTag));
-    return matched.length > 0 ? matched : allItems;
-  }, [allItems, selectedTag]);
+  const progressMap = useMemo(() => {
+    const m = new Map<string, 'mastered' | 'mistake'>();
+    for (const p of progressRows || []) {
+      m.set(p.itemId, p.status);
+    }
+    return m;
+  }, [progressRows]);
 
-  const currentItem = filteredItems.length > 0 ? filteredItems[idx % filteredItems.length] : null;
+  const chapterStats = useMemo(() => {
+    const stats: Record<string, { total: number; mastered: number; mistake: number }> = {};
+    for (const item of allItems || []) {
+      const cid = item.chapterId || 'listen_ch10';
+      if (!stats[cid]) stats[cid] = { total: 0, mastered: 0, mistake: 0 };
+      stats[cid].total++;
+      const st = progressMap.get(item.itemId);
+      if (st === 'mastered') stats[cid].mastered++;
+      else if (st === 'mistake') stats[cid].mistake++;
+    }
+    return stats;
+  }, [allItems, progressMap]);
+
+  const activeItems = useMemo(() => {
+    if (!allItems) return [];
+    let pool = allItems.filter(
+      (x) => x.chapterId === activeChapterOrTag || x.tags.includes(activeChapterOrTag)
+    );
+    if (pool.length === 0) pool = allItems;
+    if (mistakesOnly) {
+      const errPool = pool.filter((x) => progressMap.get(x.itemId) === 'mistake');
+      if (errPool.length > 0) return errPool;
+    }
+    return pool;
+  }, [activeChapterOrTag, allItems, mistakesOnly, progressMap]);
+
+  const currentItem = activeItems.length > 0 ? activeItems[idx % activeItems.length] : null;
 
   const speakCurrent = useCallback(
     (overrideSpeed?: number, overrideAccent?: 'en-GB' | 'en-AU') => {
@@ -77,59 +126,121 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
     [accent, currentItem, speed]
   );
 
-  const triggerPeek = useCallback(() => {
-    setPeeking(true);
-    window.setTimeout(() => setPeeking(false), 1200);
-  }, []);
-
-  const moveNext = useCallback(() => {
-    setIdx((i) => i + 1);
-    setTyped('');
-    setNeedsRetype(false);
-    setDiffFeedback(null);
+  const focusStageInput = useCallback(() => {
     if (!useSoftKeyboard) {
-      window.setTimeout(() => inputRef.current?.focus(), 20);
+      window.setTimeout(() => hiddenInputRef.current?.focus(), 25);
     }
   }, [useSoftKeyboard]);
 
   useEffect(() => {
-    if (!currentItem) return;
+    if (viewMode !== 'practice' || !currentItem || showSettlement) return;
+    promptShownAtRef.current = Date.now();
+    firstKeyAtRef.current = null;
     speakCurrent();
-    if (!useSoftKeyboard) {
-      window.setTimeout(() => inputRef.current?.focus(), 30);
+    focusStageInput();
+  }, [currentItem?.itemId, showSettlement, viewMode]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const triggerPeek = useCallback(() => {
+    setPeeking(true);
+    window.setTimeout(() => setPeeking(false), 1300);
+    focusStageInput();
+  }, [focusStageInput]);
+
+  const handleTypedChange = useCallback((nextVal: string) => {
+    if (nextVal.length > 0 && firstKeyAtRef.current === null) {
+      firstKeyAtRef.current = Date.now();
     }
-  }, [currentItem?.itemId]); // eslint-disable-line react-hooks/exhaustive-deps
+    playKeyClick();
+    setTyped(nextVal);
+  }, []);
 
   const handleSubmit = useCallback(async () => {
     if (!currentItem) return;
     const cleanVal = typed.trim();
 
     if (isAnswerAccepted(currentItem.answers, cleanVal)) {
+      playSuccessDing();
+      const latency = firstKeyAtRef.current
+        ? Math.max(180, firstKeyAtRef.current - promptShownAtRef.current)
+        : 1200;
+      setLastLatencyMs(latency);
+
       if (!needsRetype) {
-        setSessionSolved((c) => c + 1);
+        const isSlow = latency > 2800;
+        await recordItemOutcome({
+          itemId: currentItem.itemId,
+          module: 'listening',
+          chapterId: currentItem.chapterId,
+          isCorrect: true,
+          latencyMs: latency,
+        });
+        if (isSlow) {
+          await recordMistakeEvent({
+            module: 'listening',
+            itemId: currentItem.itemId,
+            target: currentItem.answers[0],
+            userInput: cleanVal,
+            errorTags: ['slow_reflex'],
+            deviceType: useSoftKeyboard ? 'touch-pad' : 'desktop-kb',
+          });
+        }
+        setBatchFirstTryOk((c) => c + 1);
+        setBatchLatencySum((s) => s + latency);
       }
-      moveNext();
+
+      const nextSolved = batchSolved + 1;
+      await recordPracticeActivity({
+        field: 'listeningCount',
+        delta: 1,
+        completedStepId: nextSolved >= 10 ? 'step_listening' : undefined,
+      });
+
+      setTyped('');
+      setNeedsRetype(false);
+      setDiffFeedback(null);
+
+      if (nextSolved >= 15) {
+        playMilestoneChord();
+        setBatchSolved(15);
+        setShowSettlement(true);
+      } else {
+        setBatchSolved(nextSolved);
+        setIdx((i) => i + 1);
+        focusStageInput();
+      }
       return;
     }
+
+    // Spelling Error -> Shake + Audio Replay + Muscle-Memory Retype
+    playErrorThud();
+    setShakeError(true);
+    window.setTimeout(() => setShakeError(false), 360);
 
     const diff = computePureCharDiff(currentItem.answers[0], cleanVal);
     setDiffFeedback(diff);
 
     if (!needsRetype) {
+      await recordItemOutcome({
+        itemId: currentItem.itemId,
+        module: 'listening',
+        chapterId: currentItem.chapterId,
+        isCorrect: false,
+      });
+      const tags: ErrorTag[] = diff.errorTags;
       await recordMistakeEvent({
         module: 'listening',
         itemId: currentItem.itemId,
         target: currentItem.answers[0],
         userInput: cleanVal,
-        errorTags: diff.errorTags,
+        errorTags: tags,
         deviceType: useSoftKeyboard ? 'touch-pad' : 'desktop-kb',
       });
 
       const res = await addOrGetFsrsCard({
         itemId: currentItem.itemId,
-        source: '🎧 听力盲打错词自动收录',
+        source: `听力错词 · ${currentItem.chapterTitle.split(' ')[0]}`,
         snapshot: {
-          word: currentItem.answers[0].replace(/^\([^)]+\)\s*/, ''),
+          word: stripLeadingOptionalBracket(currentItem.answers[0]),
           cardKind: 'listening_spell',
           prompt: `${currentItem.pos} ${currentItem.zh.split('（')[0]}`,
           answers: currentItem.answers,
@@ -144,70 +255,227 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
         },
       });
       if (res.created) {
-        onNotify(`📌 已将错词「${currentItem.word}」自动加入 FSRS 记忆库！`);
+        onNotify(`已将易错词「${currentItem.word}」自动加入复习计划`);
       }
     }
 
     setNeedsRetype(true);
     setTyped('');
-    // Crucial V3.2 fix: Immediately replay correct pronunciation so ear + fingers bind together!
     speakCurrent();
-    if (!useSoftKeyboard) {
-      window.setTimeout(() => inputRef.current?.focus(), 20);
-    }
-  }, [currentItem, moveNext, needsRetype, onNotify, speakCurrent, typed, useSoftKeyboard]);
+    focusStageInput();
+  }, [batchSolved, currentItem, focusStageInput, needsRetype, onNotify, speakCurrent, typed, useSoftKeyboard]);
 
-  if (!currentItem) {
-    return <div className="p-8 text-center text-xs text-slate-500">正在加载听力语料库...</div>;
+  // ==================== VIEW 1: 15-CHAPTER MAP ====================
+  if (viewMode === 'chapters') {
+    const totalWords = allItems?.length || 1420;
+    const totalMastered = Object.values(chapterStats).reduce((s, x) => s + x.mastered, 0);
+    const totalMistakes = Object.values(chapterStats).reduce((s, x) => s + x.mistake, 0);
+
+    return (
+      <div className="space-y-5 animate-fade-up">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 shadow-2xs">
+          <div className="space-y-1">
+            <h2 className="text-lg font-extrabold">🎧 听力必拼语料闯关地图（共 15 章 · {totalWords} 核心词）</h2>
+            <p className="text-xs text-slate-500">
+              严选考场填空真实必拼词，按场景与拼写陷阱分级。每组 15 词微闯关，拼错自动进入复习曲线。
+            </p>
+          </div>
+          <div className="flex items-center gap-4 text-xs">
+            <div className="px-3.5 py-2 rounded-2xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold">
+              已掌握：{totalMastered} 词
+            </div>
+            <div className="px-3.5 py-2 rounded-2xl bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold">
+              待攻克错词：{totalMistakes} 词
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {(chapters || []).map((ch) => {
+            const st = chapterStats[ch.chapterId] || { total: ch.itemCount, mastered: 0, mistake: 0 };
+            const pct = Math.min(100, Math.round((st.mastered / Math.max(1, st.total)) * 100));
+
+            return (
+              <div
+                key={ch.chapterId}
+                className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-col justify-between space-y-3 hover:border-blue-500 transition shadow-2xs"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-600 dark:text-blue-400 font-mono font-bold">
+                      {st.total} 词
+                    </span>
+                    <span className="font-mono text-slate-400">掌握率 {pct}%</span>
+                  </div>
+                  <div className="text-sm font-bold leading-snug">{ch.title}</div>
+                  <p className="text-xs text-slate-500 leading-relaxed line-clamp-2">{ch.subtitle}</p>
+                </div>
+
+                <div className="space-y-2.5">
+                  <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div className="h-full bg-emerald-500 rounded-full transition-all" style={{ width: `${pct}%` }} />
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveChapterOrTag(ch.chapterId);
+                        setMistakesOnly(false);
+                        setIdx(0);
+                        setBatchSolved(0);
+                        setBatchFirstTryOk(0);
+                        setBatchLatencySum(0);
+                        setShowSettlement(false);
+                        setViewMode('practice');
+                      }}
+                      className="flex-1 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
+                    >
+                      {st.mastered > 0 ? '继续闯关' : '开始训练'}
+                    </button>
+
+                    {st.mistake > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setActiveChapterOrTag(ch.chapterId);
+                          setMistakesOnly(true);
+                          setIdx(0);
+                          setBatchSolved(0);
+                          setBatchFirstTryOk(0);
+                          setShowSettlement(false);
+                          setViewMode('practice');
+                        }}
+                        className="px-3 py-2 rounded-xl bg-amber-500/15 text-amber-700 dark:text-amber-300 font-bold"
+                      >
+                        刷错词 ({st.mistake})
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
   }
 
+  // ==================== VIEW 2: QWERTY-LEARNER TACTILE DICTATION STAGE ====================
+  if (!currentItem) {
+    return <div className="p-10 text-center text-xs text-slate-500">正在准备本章音频与词条...</div>;
+  }
+
+  if (showSettlement) {
+    const accuracy = Math.round((batchFirstTryOk / 15) * 100);
+    const avgReflexSec = batchFirstTryOk > 0 ? (batchLatencySum / batchFirstTryOk / 1000).toFixed(2) : '—';
+
+    return (
+      <div className="rounded-3xl border border-emerald-500/40 bg-white dark:bg-slate-900 p-8 text-center space-y-5 shadow-sm animate-fade-up">
+        <div className="text-4xl">🎯</div>
+        <div className="text-xl font-extrabold">本组 15 词盲打闯关完成！</div>
+        <div className="grid grid-cols-3 gap-3 max-w-md mx-auto text-xs">
+          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950">
+            <div className="text-slate-500">一次盲打准确率</div>
+            <div className="text-xl font-extrabold text-emerald-600 mt-1">{accuracy}%</div>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950">
+            <div className="text-slate-500">平均首键反应</div>
+            <div className="text-xl font-extrabold text-blue-600 mt-1">{avgReflexSec}s</div>
+          </div>
+          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950">
+            <div className="text-slate-500">错词纠偏入库</div>
+            <div className="text-xl font-extrabold text-amber-600 mt-1">{15 - batchFirstTryOk} 词</div>
+          </div>
+        </div>
+        <div className="flex flex-wrap justify-center gap-3 pt-2 text-xs">
+          <button
+            type="button"
+            onClick={() => {
+              setBatchSolved(0);
+              setBatchFirstTryOk(0);
+              setBatchLatencySum(0);
+              setShowSettlement(false);
+              setIdx((i) => i + 1);
+            }}
+            className="px-5 py-2.5 rounded-2xl bg-blue-600 text-white font-bold"
+          >
+            继续下一组 15 词 →
+          </button>
+          <button
+            type="button"
+            onClick={() => setViewMode('chapters')}
+            className="px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-slate-700 font-semibold"
+          >
+            返回 15 章地图
+          </button>
+          {onAdvanceFlow && (
+            <button
+              type="button"
+              onClick={onAdvanceFlow}
+              className="px-5 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold"
+            >
+              进入第 3 节双栏阅读 →
+            </button>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  const canonicalTarget = stripLeadingOptionalBracket(currentItem.answers[0]);
+  const showTargetLetters = mode === 'follow' || peeking || needsRetype;
   const hasContext = Boolean(currentItem.contextBefore || currentItem.contextAfter);
 
   return (
-    <div className="space-y-4">
-      {/* Control Toolbar */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 flex flex-wrap items-center justify-between gap-2.5 text-xs">
+    <div className="space-y-4 animate-fade-up" onClick={focusStageInput}>
+      {/* Top Ergonomic Bar */}
+      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
         <div className="flex flex-wrap items-center gap-2">
-          <select
-            value={selectedTag}
-            onChange={(e) => {
-              setSelectedTag(e.target.value);
-              setIdx(0);
-              setTyped('');
-              setNeedsRetype(false);
-              setDiffFeedback(null);
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setViewMode('chapters');
             }}
-            className="px-2.5 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-semibold"
+            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 font-bold"
           >
-            {TAG_FILTERS.map((f) => (
-              <option key={f.id} value={f.id}>
-                专项：{f.label}
-              </option>
-            ))}
-          </select>
+            ← 章节地图
+          </button>
+          <span className="font-bold text-slate-700 dark:text-slate-200 truncate max-w-[220px]">
+            {currentItem.chapterTitle}
+          </span>
+        </div>
 
-          <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-0.5">
+        <div className="flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
+          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
             <button
               type="button"
-              onClick={() => setMode('blind')}
-              className={`px-2.5 py-1 rounded-lg font-medium ${
-                mode === 'blind' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'
+              onClick={() => {
+                setMode('blind');
+                focusStageInput();
+              }}
+              className={`px-2.5 py-1 rounded-lg font-semibold ${
+                mode === 'blind' ? 'bg-blue-600 text-white' : ''
               }`}
             >
-              🙈 实战盲听
+              🙈 盲听默写
             </button>
             <button
               type="button"
-              onClick={() => setMode('follow')}
-              className={`px-2.5 py-1 rounded-lg font-medium ${
-                mode === 'follow' ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'
+              onClick={() => {
+                setMode('follow');
+                focusStageInput();
+              }}
+              className={`px-2.5 py-1 rounded-lg font-semibold ${
+                mode === 'follow' ? 'bg-blue-600 text-white' : ''
               }`}
             >
-              👁️ 初学跟打
+              👁️ 看词跟打
             </button>
           </div>
 
-          <div className="inline-flex rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-0.5">
+          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
             {(['en-GB', 'en-AU'] as const).map((ac) => (
               <button
                 key={ac}
@@ -215,79 +483,98 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                 onClick={() => {
                   setAccent(ac);
                   speakCurrent(speed, ac);
+                  focusStageInput();
                 }}
-                className={`px-2.5 py-1 rounded-lg font-medium ${
-                  accent === ac ? 'bg-slate-200 dark:bg-slate-800 font-bold' : ''
+                className={`px-2.5 py-1 rounded-lg font-semibold ${
+                  accent === ac ? 'bg-white dark:bg-slate-900 shadow-2xs' : ''
                 }`}
               >
                 {ac === 'en-GB' ? '🇬🇧 英音' : '🇦🇺 澳音'}
               </button>
             ))}
           </div>
-        </div>
 
-        <div className="flex items-center gap-1.5">
-          <span className="text-slate-500">倍速：</span>
-          {([1.0, 1.2, 1.4] as const).map((sp) => (
-            <button
-              key={sp}
-              type="button"
-              onClick={() => {
-                setSpeed(sp);
-                speakCurrent(sp, accent);
-              }}
-              className={`px-2 py-1 rounded-lg border font-mono ${
-                speed === sp
-                  ? 'bg-blue-600 text-white border-blue-600'
-                  : 'border-slate-300 dark:border-slate-700'
-              }`}
-            >
-              {sp}x
-            </button>
-          ))}
+          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 font-mono">
+            {([1.0, 1.2, 1.4] as const).map((sp) => (
+              <button
+                key={sp}
+                type="button"
+                onClick={() => {
+                  setSpeed(sp);
+                  speakCurrent(sp, accent);
+                  focusStageInput();
+                }}
+                className={`px-2 py-1 rounded-lg font-bold ${
+                  speed === sp ? 'bg-blue-600 text-white' : ''
+                }`}
+              >
+                {sp}x
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      {/* Dictation Stage */}
-      <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 text-center space-y-4 shadow-xs">
+      {/* Main Qwerty-Learner Center Stage */}
+      <div
+        className={`rounded-3xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-10 text-center space-y-6 shadow-xs relative ${
+          shakeError ? 'animate-shake border-red-400' : ''
+        }`}
+      >
+        {/* Top Progress Dots & Reflex Badge */}
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">
-              题 {(idx % filteredItems.length) + 1} / {filteredItems.length} · {currentItem.wordLimit}
-            </span>
-            <span className="text-emerald-600 dark:text-emerald-400 font-medium">
-              本轮一次盲打命中：{sessionSolved}
-            </span>
+          <div className="flex items-center gap-2">
+            <div className="flex gap-1">
+              {Array.from({ length: 15 }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`w-2 h-2 rounded-full transition ${
+                    i < batchSolved ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-800'
+                  }`}
+                />
+              ))}
+            </div>
+            <span className="font-mono text-slate-500">本组 {batchSolved}/15</span>
+            {lastLatencyMs !== null && (
+              <span
+                className={`px-2 py-0.5 rounded-full font-mono text-[11px] ${
+                  lastLatencyMs <= 2000
+                    ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                    : 'bg-amber-500/10 text-amber-700 dark:text-amber-400'
+                }`}
+              >
+                ⚡ 上词反应 {(lastLatencyMs / 1000).toFixed(2)}s
+              </span>
+            )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
-              onClick={() => speakCurrent()}
-              className="px-3.5 py-1.5 rounded-full bg-blue-600 text-white font-bold"
+              onClick={() => {
+                speakCurrent();
+                focusStageInput();
+              }}
+              className="px-3.5 py-1.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-bold"
             >
-              🔊 重播音频 (Tab)
+              🔊 重听 (Tab)
             </button>
             <button
               type="button"
               onClick={triggerPeek}
-              className="px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+              className="px-3 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-medium"
             >
-              👀 偷看 1.2s (Shift+Tab)
-            </button>
-            <button
-              type="button"
-              onClick={moveNext}
-              className="px-2.5 py-1.5 rounded-full border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
-            >
-              跳过 →
+              👀 提示 (Shift+Tab)
             </button>
           </div>
         </div>
 
-        {/* Micro-context Cloze Sentence */}
+        {/* Context Sentence Cloze Card (if present) */}
         {hasContext && (
-          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm sm:text-base font-medium leading-relaxed max-w-2xl mx-auto">
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm sm:text-base font-medium leading-relaxed max-w-2xl mx-auto">
+            <div className="text-[11px] font-mono font-bold text-blue-600 dark:text-blue-400 mb-1">
+              审题字数要求：{currentItem.wordLimit}
+            </div>
             {currentItem.contextBefore}{' '}
             <span className="px-3 py-0.5 mx-1 rounded border-b-2 border-blue-600 font-mono font-bold text-blue-600 dark:text-blue-400">
               {typed || '________'}
@@ -296,31 +583,74 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
           </div>
         )}
 
-        {/* Follow / Peek / Muscle-Memory Retype Target */}
-        {mode === 'follow' || peeking || needsRetype ? (
-          <div className="space-y-1">
-            <div
-              className={`text-2xl sm:text-3xl font-mono font-extrabold tracking-wider ${
-                needsRetype ? 'text-amber-600 dark:text-amber-400' : ''
-              }`}
-            >
-              {currentItem.word}
+        {/* Giant Qwerty-Learner Letter-by-Letter Interactive Stage */}
+        <div className="py-4 space-y-3">
+          {showTargetLetters ? (
+            <div className="flex flex-wrap justify-center gap-1 sm:gap-1.5 font-mono text-3xl sm:text-5xl font-extrabold tracking-wide">
+              {canonicalTarget.split('').map((ch, cIdx) => {
+                const typedCh = typed[cIdx];
+                let colorCls = 'text-slate-300 dark:text-slate-600 border-slate-200 dark:border-slate-800';
+                if (typedCh !== undefined) {
+                  if (typedCh.toLowerCase() === ch.toLowerCase()) {
+                    colorCls = 'text-emerald-600 dark:text-emerald-400 border-emerald-500';
+                  } else {
+                    colorCls = 'text-red-600 dark:text-red-400 border-red-500 bg-red-500/10 rounded-lg';
+                  }
+                } else if (cIdx === typed.length) {
+                  colorCls = 'text-slate-800 dark:text-slate-100 border-blue-600';
+                }
+                return (
+                  <span
+                    key={cIdx}
+                    className={`min-w-[22px] sm:min-w-[34px] pb-1 border-b-4 text-center transition-colors ${colorCls}`}
+                  >
+                    {ch === ' ' ? '␣' : ch}
+                  </span>
+                );
+              })}
             </div>
-            <div className="text-xs text-slate-500 dark:text-slate-400">
-              {currentItem.pos} {currentItem.phonetic} · {currentItem.zh}
+          ) : (
+            <div className="flex flex-wrap justify-center gap-1.5 sm:gap-2 font-mono text-3xl sm:text-5xl font-extrabold">
+              {Array.from({ length: Math.max(canonicalTarget.length, typed.length) }).map((_, cIdx) => {
+                const userCh = typed[cIdx];
+                const isCursor = cIdx === typed.length;
+                return (
+                  <span
+                    key={cIdx}
+                    className={`min-w-[24px] sm:min-w-[36px] h-12 sm:h-16 flex items-center justify-center border-b-4 transition ${
+                      userCh
+                        ? 'border-blue-600 text-slate-900 dark:text-white'
+                        : isCursor
+                          ? 'border-blue-500 animate-pulse text-blue-500'
+                          : 'border-slate-200 dark:border-slate-800 text-transparent'
+                    }`}
+                  >
+                    {userCh ? (userCh === ' ' ? '␣' : userCh) : '_'}
+                  </span>
+                );
+              })}
             </div>
-          </div>
-        ) : (
-          <div className="text-xs text-slate-500 dark:text-slate-400">
-            🙈 纯盲听中（词性提示：<strong>{currentItem.pos}</strong> · 支持大小写宽容、英美双拼与括号可选冠词）
-          </div>
-        )}
+          )}
 
-        {/* Error Diff & Muscle-Memory Retype Prompt */}
+          {/* Phonetic & POS / Meaning Clue */}
+          <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 pt-1">
+            {showTargetLetters ? (
+              <span>
+                <strong className="font-mono">{currentItem.phonetic}</strong> · {currentItem.pos} {currentItem.zh}
+              </span>
+            ) : (
+              <span>
+                词性提示：<strong>{currentItem.pos}</strong> · 共 {canonicalTarget.length} 个字符（直接敲击键盘输入，按 Enter 提交）
+              </span>
+            )}
+          </div>
+        </div>
+
+        {/* Muscle-Memory Error Feedback Banner */}
         {needsRetype && diffFeedback && (
-          <div className="max-w-lg mx-auto p-3.5 rounded-xl border border-amber-500/50 bg-amber-500/10 text-xs space-y-1.5">
-            <div className="font-mono font-bold">
-              拼写差异：
+          <div className="max-w-lg mx-auto p-3.5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-xs space-y-1.5 animate-fade-up">
+            <div className="font-mono font-bold text-sm">
+              刚才拼写差异：
               {diffFeedback.segments.map((seg, sIdx) => {
                 if (seg.type === 'eq') {
                   return (
@@ -349,28 +679,24 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                 );
               })}
             </div>
-            <div className="text-slate-600 dark:text-slate-300">归因：{diffFeedback.reasons.join(' · ')}</div>
-            <div className="font-bold text-slate-900 dark:text-white">
-              🔊 已自动重播正确发音！请对照上方正确词形原地完整重敲一遍以继续连播
+            <div className="font-semibold text-slate-800 dark:text-slate-200">
+              🔊 已重播正确读音（{diffFeedback.reasons.join(' · ')}），请对照上方字母完整敲对一遍继续
             </div>
           </div>
         )}
 
-        {/* Desktop Input vs Shared Anti-Cheat Touch Keyboard */}
+        {/* Hidden / Transparent Desktop Keyboard Receiver vs Touch Anti-Cheat Keyboard */}
         {!useSoftKeyboard ? (
-          <div className="max-w-md mx-auto">
+          <div className="max-w-xs mx-auto">
             <input
-              ref={inputRef}
+              ref={hiddenInputRef}
               type="text"
               value={typed}
               spellCheck={false}
               autoComplete="off"
               autoCorrect="off"
               autoCapitalize="off"
-              placeholder={
-                needsRetype ? '请照着上方正确词形完整重敲一遍...' : '直接盲打输入（空格键正常输词组），Enter 判分...'
-              }
-              onChange={(e) => setTyped(e.target.value)}
+              onChange={(e) => handleTypedChange(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
                   e.preventDefault();
@@ -383,45 +709,19 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                   speakCurrent();
                 }
               }}
-              className={`w-full text-center text-xl font-mono tracking-wider py-3 px-4 rounded-xl border-2 bg-slate-50 dark:bg-slate-950 focus:outline-none ${
-                needsRetype
-                  ? 'border-amber-500 focus:border-amber-500'
-                  : 'border-slate-300 dark:border-slate-700 focus:border-blue-600'
-              }`}
+              placeholder="在此保持焦点盲打，Enter 提交..."
+              className="w-full text-center text-xs py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500 focus:outline-none focus:border-blue-500"
             />
           </div>
         ) : (
-          <div className="space-y-3 text-left">
-            <div
-              className={`max-w-md mx-auto min-h-[48px] px-4 py-2 rounded-xl border-2 bg-slate-50 dark:bg-slate-950 flex items-center justify-center text-xl font-mono font-bold tracking-wider ${
-                needsRetype ? 'border-amber-500' : 'border-blue-600'
-              }`}
-            >
-              {typed || (
-                <span className="text-xs font-normal tracking-normal text-slate-400">
-                  点击下方大键帽盲打输入...
-                </span>
-              )}
-            </div>
+          <div className="pt-2 text-left" onClick={(e) => e.stopPropagation()}>
             <AntiCheatKeyboard
-              onChar={(ch) => setTyped((prev) => prev + ch)}
+              onChar={(ch) => handleTypedChange(typed + ch)}
               onBackspace={() => setTyped((prev) => prev.slice(0, -1))}
               onReplayAudio={() => speakCurrent()}
               onSubmit={() => void handleSubmit()}
               submitLabel="⏎ 判分"
             />
-          </div>
-        )}
-
-        {onAdvanceFlow && sessionSolved >= 8 && (
-          <div className="pt-2">
-            <button
-              type="button"
-              onClick={onAdvanceFlow}
-              className="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"
-            >
-              ✓ 本节听力达标，进入下一节阅读 TFNG →
-            </button>
           </div>
         )}
       </div>
