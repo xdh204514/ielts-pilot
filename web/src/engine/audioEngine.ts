@@ -1,11 +1,13 @@
-// Safe Audio Playback Engine (V3.2 Anti-Quota-Bomb Compliant)
-// 1. If item provides an explicit CORS audioUrl (e.g. https://audio.204514.xyz/...), plays with crossorigin="anonymous"
-//    so Workbox caches status:200 cleanly.
-// 2. For 1~2 word vocabulary without custom CORS audioUrl, tries standard <audio> dictionary voice WITHOUT crossorigin
-//    (browser HTTP disk cache accelerates repeat plays; Workbox never caches status:0 opaque responses!).
-// 3. Falls back seamlessly to Web Speech API speechSynthesis (en-GB / en-AU) when offline or for full context sentences.
+// Safe Audio Playback Engine (V5.4 Multi-Sentence Streaming & WebView-Safe)
+// 1. Explicit CORS audioUrl (e.g. https://audio.204514.xyz/...): plays with crossorigin="anonymous".
+// 2. Online vocabulary AND full example sentences / micro-reading paragraphs:
+//    Splits text into <=200-char sentence chunks and streams via HTML5 <audio> (no-cors tag, excluded from SW CacheStorage).
+//    This works reliably even inside embedded Chromium/Electron WebViews where window.speechSynthesis has 0 OS voices!
+// 3. Offline fallback: Web Speech API speechSynthesis with Chromium cancel()-race & paused-queue workarounds.
 
 let sharedAudio: HTMLAudioElement | null = null;
+let activePlaySeq = 0;
+let ttsTimer: number | null = null;
 
 function getAudioElement(): HTMLAudioElement {
   if (!sharedAudio) {
@@ -15,27 +17,78 @@ function getAudioElement(): HTMLAudioElement {
 }
 
 export function stopAllAudio(): void {
+  activePlaySeq++;
+  if (ttsTimer !== null && typeof window !== 'undefined') {
+    window.clearTimeout(ttsTimer);
+    ttsTimer = null;
+  }
   if (sharedAudio) {
+    sharedAudio.onended = null;
+    sharedAudio.onerror = null;
     sharedAudio.pause();
   }
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
+    if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+      window.speechSynthesis.cancel();
+    }
   }
 }
 
 export function speakViaTts(text: string, rate = 1.0, accent: 'en-GB' | 'en-AU' = 'en-GB'): void {
   if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-  window.speechSynthesis.cancel();
-  const utter = new SpeechSynthesisUtterance(text);
-  utter.lang = accent;
-  utter.rate = rate;
-  const voices = window.speechSynthesis.getVoices();
-  const preferred =
-    voices.find((v) => v.lang === accent) ||
-    voices.find((v) => v.lang.startsWith('en-GB')) ||
-    voices.find((v) => v.lang.startsWith('en'));
-  if (preferred) utter.voice = preferred;
-  window.speechSynthesis.speak(utter);
+  const synth = window.speechSynthesis;
+  const wasBusy = synth.speaking || synth.pending;
+  if (wasBusy) {
+    synth.cancel();
+  }
+
+  const startSpeak = () => {
+    try {
+      synth.resume();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = accent;
+      utter.rate = rate;
+      const voices = synth.getVoices();
+      const preferred =
+        voices.find((v) => v.lang === accent) ||
+        voices.find((v) => v.lang.startsWith('en-GB')) ||
+        voices.find((v) => v.lang.startsWith('en'));
+      if (preferred) utter.voice = preferred;
+      synth.speak(utter);
+    } catch {
+      // Ignore if host WebView disables OS TTS
+    }
+  };
+
+  // Avoid Chromium bug where synchronous cancel() immediately cancels the next speak() call
+  if (wasBusy) {
+    ttsTimer = window.setTimeout(startSpeak, 60);
+  } else {
+    startSpeak();
+  }
+}
+
+function splitIntoPlayableSentences(text: string, maxLen = 200): string[] {
+  const normalized = text.replace(/\s+/g, ' ').trim();
+  if (!normalized) return [];
+  if (normalized.length <= maxLen) return [normalized];
+
+  const rawSentences = normalized.split(/(?<=[.!?])\s+/);
+  const chunks: string[] = [];
+  let buf = '';
+
+  for (const s of rawSentences) {
+    if (!buf) {
+      buf = s;
+    } else if ((buf + ' ' + s).length <= maxLen) {
+      buf += ' ' + s;
+    } else {
+      chunks.push(buf);
+      buf = s;
+    }
+  }
+  if (buf) chunks.push(buf);
+  return chunks;
 }
 
 export function playPronunciation(params: {
@@ -47,11 +100,11 @@ export function playPronunciation(params: {
 }): void {
   const { text, wordOnly, audioUrl, rate = 1.0, accent = 'en-GB' } = params;
   stopAllAudio();
+  const seq = activePlaySeq;
 
   const cleanTarget = (text || wordOnly || '').replace(/^\([^)]+\)\s*/, '').trim();
   if (!cleanTarget) return;
 
-  const isShortLexeme = cleanTarget.split(/\s+/).length <= 2 && !/\d/.test(cleanTarget);
   const isOnline = typeof navigator === 'undefined' ? true : navigator.onLine;
 
   // Case 1: Explicit CORS R2 audioUrl
@@ -61,24 +114,45 @@ export function playPronunciation(params: {
     audio.src = audioUrl;
     audio.preservesPitch = true;
     audio.playbackRate = rate;
-    audio.onerror = () => speakViaTts(cleanTarget, rate, accent);
-    audio.play().catch(() => speakViaTts(cleanTarget, rate, accent));
+    audio.onerror = () => {
+      if (seq === activePlaySeq) speakViaTts(cleanTarget, rate, accent);
+    };
+    audio.play().catch(() => {
+      if (seq === activePlaySeq) speakViaTts(cleanTarget, rate, accent);
+    });
     return;
   }
 
-  // Case 2: 1~2 word vocabulary online -> real human dictionary pronunciation (no-cors tag, excluded from SW CacheStorage)
-  if (isShortLexeme && isOnline) {
+  // Case 2: Online HTML5 <audio> streaming for BOTH vocabulary AND full sentences/paragraphs!
+  if (isOnline) {
+    const chunks = splitIntoPlayableSentences(cleanTarget, 200);
+    const typeParam = accent === 'en-GB' ? 1 : 2;
     const audio = getAudioElement();
     audio.removeAttribute('crossorigin');
-    const typeParam = accent === 'en-GB' ? 1 : 2;
-    audio.src = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(cleanTarget)}&type=${typeParam}`;
-    audio.preservesPitch = true;
-    audio.playbackRate = rate;
-    audio.onerror = () => speakViaTts(cleanTarget, rate, accent);
-    audio.play().catch(() => speakViaTts(cleanTarget, rate, accent));
+
+    const playChunkAt = (idx: number) => {
+      if (seq !== activePlaySeq || idx >= chunks.length) return;
+      const chunk = chunks[idx];
+      audio.src = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(chunk)}&le=eng&type=${typeParam}`;
+      audio.preservesPitch = true;
+      audio.playbackRate = rate;
+      audio.onended = () => {
+        if (seq === activePlaySeq && idx + 1 < chunks.length) {
+          playChunkAt(idx + 1);
+        }
+      };
+      audio.onerror = () => {
+        if (seq === activePlaySeq) speakViaTts(cleanTarget, rate, accent);
+      };
+      audio.play().catch(() => {
+        if (seq === activePlaySeq) speakViaTts(cleanTarget, rate, accent);
+      });
+    };
+
+    playChunkAt(0);
     return;
   }
 
-  // Case 3: Full micro-context sentence or offline -> instant local TTS
+  // Case 3: Offline fallback -> local Web Speech API
   speakViaTts(cleanTarget, rate, accent);
 }
