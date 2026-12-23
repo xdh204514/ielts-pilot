@@ -628,6 +628,12 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                         )}
                       </div>
 
+                      {currentCard.snapshot.syllables && currentCard.snapshot.syllables.length > 1 && (
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-blue-600/8 border border-blue-500/20 font-mono text-xs font-bold text-blue-700 dark:text-blue-300">
+                          🧩 音节拆解：{currentCard.snapshot.syllables.join(' · ')}
+                        </div>
+                      )}
+
                       {currentCard.snapshot.detail && (
                         <div className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                           {currentCard.snapshot.detail}

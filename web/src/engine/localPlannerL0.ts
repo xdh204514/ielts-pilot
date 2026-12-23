@@ -79,13 +79,18 @@ export async function buildOrUpdateDailyPlan(aiOverride?: {
     l0ListenTag = 'plural_trap';
   } else if (ledger.counts.double_consonant > 0) {
     l0ListenTag = 'double_consonant';
+  } else if (profile?.roadmap?.weakestDimension === 'listening') {
+    l0ListenTag = 'double_consonant';
   }
 
   const candidateListenTag = aiOverride?.payload.focusListeningTag || l0ListenTag;
   const validListenTag =
     (inventory.listenTagCounts[candidateListenTag] || 0) >= 5 ? candidateListenTag : l0ListenTag;
 
-  const l0ReadTrap = ledger.counts.tfng_overinference > 0 ? 'comparative_unmentioned' : 'synonym_paraphrase';
+  const l0ReadTrap =
+    ledger.counts.tfng_overinference > 0 || profile?.roadmap?.weakestDimension === 'logic'
+      ? 'comparative_unmentioned'
+      : 'synonym_paraphrase';
   const candidateReadTrap = aiOverride?.payload.focusReadingTrap || l0ReadTrap;
   const validReadTrap =
     (inventory.readTrapCounts[candidateReadTrap] || 0) >= 3 ? candidateReadTrap : l0ReadTrap;

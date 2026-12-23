@@ -23,6 +23,16 @@ import {
   type WritingDraftRecord,
   type WritingItem,
 } from '../types/pack';
+import {
+  CurriculumPackV5Schema,
+  ExternalResourcePackSchema,
+  type CurriculumPackV5,
+  type ExternalResourceBookmark,
+  type ExternalResourcePack,
+  type InteractiveLesson,
+  type LessonProgressRecord,
+  type PersonalizedStudyRoadmap,
+} from '../types/curriculum';
 import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
 
 export function getStudyDayKey(date: Date = new Date(), rolloverHour = 4): string {
@@ -85,6 +95,8 @@ export class IeltsPilotDatabase extends Dexie {
   writingDrafts!: Table<WritingDraftRecord, string>;
   speakingSessions!: Table<SpeakingSessionRecord, string>;
   studyPlans!: Table<StudyPlanRecord, string>;
+  lessonProgress!: Table<LessonProgressRecord, string>;
+  resourceBookmarks!: Table<ExternalResourceBookmark, string>;
 
   constructor() {
     super('IeltsPilotDB_V32');
@@ -120,6 +132,28 @@ export class IeltsPilotDatabase extends Dexie {
       writingDrafts: 'draftId, taskType, updatedAt',
       speakingSessions: 'sessionId, updatedAt',
       studyPlans: 'dayKey, source',
+    });
+
+    // V5 Upgrade: 5-Stage 36-lesson guided curriculum progress & External Resource Bookmark Vault
+    this.version(3).stores({
+      profile: 'id',
+      chapterMeta: 'chapterId, tier',
+      listeningItems: 'itemId, chapterId, *tags',
+      readingVocabItems: 'itemId, chapterId, word',
+      collocationItems: 'itemId, chapterId',
+      readingItems: 'itemId, answer, trapType, *tags',
+      writingItems: 'itemId, taskType, topicTag, *tags',
+      speakingItems: 'itemId, *tags',
+      fsrsCards: 'cardId, itemId, due, state, source',
+      reviewLogs: 'eventId, cardId, clientTs, synced',
+      itemProgress: 'itemId, module, chapterId, status',
+      dailyActivity: 'dayKey',
+      mistakeLedger: 'eventId, dayKey, ts, module, itemId, *errorTags, synced',
+      writingDrafts: 'draftId, taskType, updatedAt',
+      speakingSessions: 'sessionId, updatedAt',
+      studyPlans: 'dayKey, source',
+      lessonProgress: 'lessonId, stageId, status',
+      resourceBookmarks: 'bookmarkId, stageId, lessonId, skillTag, consumed, cleanUrl',
     });
   }
 }
@@ -583,7 +617,7 @@ export async function bootstrapStarterPackIfNeeded(): Promise<void> {
 }
 
 export interface PureProgressSnapshot {
-  schemaVersion: '4.0';
+  schemaVersion: '4.0' | '5.0';
   exportedAt: number;
   profile?: UserProfileRecord;
   fsrsCards: FsrsCardRecord[];
@@ -593,11 +627,13 @@ export interface PureProgressSnapshot {
   mistakeLedger: MistakeEventRecord[];
   writingDrafts: WritingDraftRecord[];
   studyPlans: StudyPlanRecord[];
+  lessonProgress?: LessonProgressRecord[];
+  resourceBookmarks?: ExternalResourceBookmark[];
 }
 
 export async function exportPureProgressSnapshot(): Promise<PureProgressSnapshot> {
   return {
-    schemaVersion: '4.0',
+    schemaVersion: '5.0',
     exportedAt: Date.now(),
     profile: await db.profile.get('singleton'),
     fsrsCards: await db.fsrsCards.toArray(),
@@ -607,6 +643,8 @@ export async function exportPureProgressSnapshot(): Promise<PureProgressSnapshot
     mistakeLedger: await db.mistakeLedger.toArray(),
     writingDrafts: await db.writingDrafts.toArray(),
     studyPlans: await db.studyPlans.toArray(),
+    lessonProgress: await db.lessonProgress.toArray(),
+    resourceBookmarks: await db.resourceBookmarks.toArray(),
   };
 }
 
@@ -616,13 +654,17 @@ export async function exportCompactMigrationCode(): Promise<string> {
   const bytes = new TextEncoder().encode(json);
   let binary = '';
   for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-  return `IELTS_PILOT_V4:${btoa(binary)}`;
+  return `IELTS_PILOT_V5:${btoa(binary)}`;
 }
 
 export async function importProgressFromCodeOrJson(raw: string): Promise<{ cardsRestored: number; logsRestored: number }> {
   const trimmed = raw.trim();
   let jsonStr = trimmed;
-  if (trimmed.startsWith('IELTS_PILOT_V4:') || trimmed.startsWith('IELTS_PILOT_V32:')) {
+  if (
+    trimmed.startsWith('IELTS_PILOT_V5:') ||
+    trimmed.startsWith('IELTS_PILOT_V4:') ||
+    trimmed.startsWith('IELTS_PILOT_V32:')
+  ) {
     const b64 = trimmed.slice(trimmed.indexOf(':') + 1).trim();
     const binary = atob(b64);
     const bytes = new Uint8Array(binary.length);
@@ -645,6 +687,8 @@ export async function importProgressFromCodeOrJson(raw: string): Promise<{ cards
       db.mistakeLedger,
       db.writingDrafts,
       db.studyPlans,
+      db.lessonProgress,
+      db.resourceBookmarks,
     ],
     async () => {
       if (snap.profile) await db.profile.put(snap.profile);
@@ -655,6 +699,8 @@ export async function importProgressFromCodeOrJson(raw: string): Promise<{ cards
       if (snap.mistakeLedger?.length) await db.mistakeLedger.bulkPut(snap.mistakeLedger);
       if (snap.writingDrafts?.length) await db.writingDrafts.bulkPut(snap.writingDrafts);
       if (snap.studyPlans?.length) await db.studyPlans.bulkPut(snap.studyPlans);
+      if (snap.lessonProgress?.length) await db.lessonProgress.bulkPut(snap.lessonProgress);
+      if (snap.resourceBookmarks?.length) await db.resourceBookmarks.bulkPut(snap.resourceBookmarks);
     }
   );
 
@@ -662,4 +708,220 @@ export async function importProgressFromCodeOrJson(raw: string): Promise<{ cards
     cardsRestored: snap.fsrsCards.length,
     logsRestored: snap.reviewLogs?.length ?? 0,
   };
+}
+
+// ==================== V5 Curriculum Loader, Lesson Completion & Bookmark Vault Helpers ====================
+let cachedCurriculumV5: CurriculumPackV5 | null = null;
+
+export async function loadCurriculumPackV5(): Promise<CurriculumPackV5> {
+  if (cachedCurriculumV5) return cachedCurriculumV5;
+  const baseUrl = import.meta.env.BASE_URL || './';
+  const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/curriculum_v5.json`;
+  const resp = await fetch(packUrl);
+  if (!resp.ok) {
+    throw new Error(`五阶课程包加载失败 (${resp.status})`);
+  }
+  const raw = await resp.json();
+  cachedCurriculumV5 = CurriculumPackV5Schema.parse(raw);
+  return cachedCurriculumV5;
+}
+
+export async function completeInteractiveLesson(
+  lesson: InteractiveLesson
+): Promise<{ newlyEnrolledCards: number }> {
+  const existingCards = await db.fsrsCards.toArray();
+  const seenItemIds = new Set(existingCards.map((c) => c.itemId));
+  const seenWords = new Set(existingCards.map((c) => c.snapshot.word.toLowerCase()));
+  const newCards: FsrsCardRecord[] = [];
+
+  const isListeningOrBasic =
+    lesson.stageId === 'stage_1' ||
+    lesson.stageId === 'stage_2' ||
+    lesson.skillTag === 'listening';
+
+  for (const v of lesson.vocabDrills) {
+    const wl = v.word.toLowerCase();
+    if (seenItemIds.has(v.itemId) || seenWords.has(wl)) continue;
+    seenItemIds.add(v.itemId);
+    seenWords.add(wl);
+
+    newCards.push(
+      serializeEmptyFsrsCard({
+        cardId: `card:${v.itemId}`,
+        itemId: v.itemId,
+        source: `主线课 ${lesson.lessonId} · ${lesson.title}`,
+        snapshot: {
+          word: v.word,
+          cardKind: isListeningOrBasic ? 'listening_spell' : 'reading_synonym',
+          prompt: isListeningOrBasic ? `${v.pos} ${v.zh}` : v.word,
+          answers: isListeningOrBasic ? [v.word] : [v.zh],
+          phonetic: v.phonetic,
+          pos: v.pos,
+          zhHint: v.zh,
+          detail: v.morphemeTip ? `${v.pos} ${v.zh} ｜ 💡 ${v.morphemeTip}` : `${v.pos} ${v.zh}`,
+          syllables: v.syllables,
+          morphemeTip: v.morphemeTip,
+        },
+      })
+    );
+  }
+
+  const now = Date.now();
+  await db.transaction('rw', [db.lessonProgress, db.fsrsCards], async () => {
+    if (newCards.length > 0) {
+      await db.fsrsCards.bulkPut(newCards);
+    }
+    await db.lessonProgress.put({
+      lessonId: lesson.lessonId,
+      stageId: lesson.stageId,
+      status: 'completed',
+      completedSteps: 4,
+      enrolledVocabCount: newCards.length,
+      completedAt: now,
+      updatedAt: now,
+    });
+  });
+
+  await recordPracticeActivity({
+    field: lesson.skillTag === 'listening' ? 'listeningCount' : lesson.skillTag === 'reading' ? 'readingCount' : 'reviewsCount',
+    delta: 1,
+    completedStepId: `lesson_${lesson.lessonId}`,
+  });
+
+  return { newlyEnrolledCards: newCards.length };
+}
+
+export async function applyRoadmapAndExemptions(
+  roadmap: PersonalizedStudyRoadmap,
+  lessons: InteractiveLesson[]
+): Promise<{ sampledExemptWords: number }> {
+  const targetPreset: UserProfileRecord['targetPreset'] =
+    roadmap.targetBand === '6.0'
+      ? '6.0'
+      : roadmap.targetBand === '6.5'
+        ? '6.5'
+        : '7.0+';
+  const preferredTrack: 'curriculum' | 'arena' =
+    roadmap.estimatedBand === '6.5+' ? 'arena' : 'curriculum';
+
+  const existingCards = await db.fsrsCards.toArray();
+  const seenWords = new Set(existingCards.map((c) => c.snapshot.word.toLowerCase()));
+  const sampledCards: FsrsCardRecord[] = [];
+  const threeDaysLaterMs = Date.now() + 3 * 24 * 3600 * 1000;
+
+  if (roadmap.exemptStageIds.length > 0) {
+    const exemptSet = new Set(roadmap.exemptStageIds);
+    for (const les of lessons) {
+      if (!exemptSet.has(les.stageId)) continue;
+      // Lightly sample 2 high-value spelling words per exempted lesson at higher initial stability
+      for (const v of les.vocabDrills.slice(0, 2)) {
+        const wl = v.word.toLowerCase();
+        if (seenWords.has(wl)) continue;
+        seenWords.add(wl);
+        const card = serializeEmptyFsrsCard({
+          cardId: `card:${v.itemId}`,
+          itemId: v.itemId,
+          source: `免修托底抽检 · ${les.lessonId}`,
+          snapshot: {
+            word: v.word,
+            cardKind: 'listening_spell',
+            prompt: `${v.pos} ${v.zh}`,
+            answers: [v.word],
+            phonetic: v.phonetic,
+            pos: v.pos,
+            zhHint: v.zh,
+            detail: v.morphemeTip ? `${v.pos} ${v.zh} ｜ 💡 ${v.morphemeTip}` : `${v.pos} ${v.zh}`,
+            syllables: v.syllables,
+            morphemeTip: v.morphemeTip,
+          },
+        });
+        card.due = threeDaysLaterMs;
+        card.scheduled_days = 3;
+        card.stability = 3.5;
+        sampledCards.push(card);
+      }
+    }
+  }
+
+  await db.transaction('rw', [db.profile, db.fsrsCards], async () => {
+    const prof = await db.profile.get('singleton');
+    if (prof) {
+      await db.profile.update('singleton', {
+        onboardingDone: true,
+        preferredTrack,
+        targetPreset,
+        defaultSpeed: targetPreset === '6.0' ? 1.0 : 1.2,
+        roadmap,
+      });
+    }
+    if (sampledCards.length > 0) {
+      await db.fsrsCards.bulkPut(sampledCards);
+    }
+  });
+
+  return { sampledExemptWords: sampledCards.length };
+}
+
+export async function addOrUpdateResourceBookmark(
+  input: Omit<ExternalResourceBookmark, 'bookmarkId' | 'createdAt'> & { bookmarkId?: string }
+): Promise<ExternalResourceBookmark> {
+  const existingByUrl = await db.resourceBookmarks.where('cleanUrl').equals(input.cleanUrl.trim()).first();
+  const nowIso = new Date().toISOString();
+  const record: ExternalResourceBookmark = {
+    bookmarkId: input.bookmarkId || existingByUrl?.bookmarkId || generateUuidV7(),
+    title: input.title.trim(),
+    cleanUrl: input.cleanUrl.trim(),
+    platform: input.platform,
+    stageId: input.stageId,
+    lessonId: input.lessonId || undefined,
+    skillTag: input.skillTag,
+    takeawayNote: (input.takeawayNote || '').trim(),
+    consumed: input.consumed ?? existingByUrl?.consumed ?? false,
+    createdAt: existingByUrl?.createdAt || nowIso,
+  };
+  await db.resourceBookmarks.put(record);
+  return record;
+}
+
+export async function exportExternalResourcePack(
+  packTitle = 'IELTS Pilot 五阶配套精选视频与文章资料单'
+): Promise<ExternalResourcePack> {
+  const bookmarks = await db.resourceBookmarks.orderBy('createdAt').reverse().toArray();
+  return {
+    packType: 'ielts_pilot_resource_bookmarks_v1',
+    packTitle,
+    exportedAt: new Date().toISOString(),
+    bookmarks,
+  };
+}
+
+export async function importExternalResourcePackFromRawText(
+  rawText: string
+): Promise<{ addedCount: number; updatedCount: number }> {
+  const parsed = extractAndRepairJson(rawText);
+  const validated = ExternalResourcePackSchema.parse(parsed);
+  let addedCount = 0;
+  let updatedCount = 0;
+
+  await db.transaction('rw', db.resourceBookmarks, async () => {
+    for (const bm of validated.bookmarks) {
+      const existing = await db.resourceBookmarks.where('cleanUrl').equals(bm.cleanUrl.trim()).first();
+      if (existing) {
+        await db.resourceBookmarks.put({
+          ...bm,
+          bookmarkId: existing.bookmarkId,
+          consumed: existing.consumed,
+        });
+        updatedCount++;
+      } else {
+        await db.resourceBookmarks.put({
+          ...bm,
+          bookmarkId: bm.bookmarkId || generateUuidV7(),
+        });
+        addedCount++;
+      }
+    }
+  });
+
+  return { addedCount, updatedCount };
 }

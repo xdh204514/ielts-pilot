@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { PersonalizedStudyRoadmap } from './curriculum';
 
 // ==================== Chapter & 3-Tier Lexical Schemas ====================
 export const ChapterMetaSchema = z.object({
@@ -163,6 +164,8 @@ export interface CardSnapshot {
   contextSentence?: string;
   audioUrl?: string;
   detail?: string;
+  syllables?: string[];
+  morphemeTip?: string;
 }
 
 export interface FsrsCardRecord {
@@ -321,4 +324,7 @@ export interface UserProfileRecord {
   importedPacks: Array<{ packId: string; packName: string; version: string; importedAt: number }>;
   streakDays: number;
   lastActiveDayKey: string;
+  onboardingDone?: boolean;
+  preferredTrack?: 'curriculum' | 'arena';
+  roadmap?: PersonalizedStudyRoadmap;
 }
