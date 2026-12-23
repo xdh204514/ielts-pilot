@@ -41,12 +41,12 @@
       (function () {
         window.__healIeltsSw = function (force) {
           try {
-            if (!force && sessionStorage.getItem('ielts_sw_healed_v52') === '1') {
+            if (!force && sessionStorage.getItem('ielts_sw_healed_v53') === '1') {
               var btn = document.getElementById('boot-heal-btn');
               if (btn) btn.style.display = 'inline-block';
               return;
             }
-            sessionStorage.setItem('ielts_sw_healed_v52', '1');
+            sessionStorage.setItem('ielts_sw_healed_v53', '1');
             var p1 = ('serviceWorker' in navigator)
               ? navigator.serviceWorker.getRegistrations().then(function (regs) {
                   return Promise.all(regs.map(function (r) { return r.unregister(); }));
@@ -57,8 +57,17 @@
                   return Promise.all(keys.map(function (k) { return caches.delete(k); }));
                 })
               : Promise.resolve();
-            Promise.all([p1, p2]).finally(function () {
-              window.location.replace(window.location.pathname + '?v=52_' + Date.now());
+            var assets = Array.prototype.slice.call(
+              document.querySelectorAll('script[type="module"][src], link[rel="stylesheet"][href]')
+            );
+            var p3 = Promise.all(
+              assets.map(function (el) {
+                var u = el.src || el.href;
+                return u ? fetch(u, { cache: 'reload' }).catch(function () {}) : Promise.resolve();
+              })
+            );
+            Promise.all([p1, p2, p3]).finally(function () {
+              window.location.replace(window.location.pathname + '?v=53_' + Date.now());
             });
           } catch (e) {
             window.location.reload();
