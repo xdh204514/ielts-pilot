@@ -10,9 +10,67 @@
     <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
     <link rel="apple-touch-icon" href="./icons/icon.svg" />
     <title>IELTS Pilot — 雅思领航舱</title>
+    <style>
+      html, body { margin: 0; padding: 0; min-height: 100%; background: #f8fafc; color: #0f172a; }
+      @media (prefers-color-scheme: dark) {
+        html, body { background: #020617; color: #f1f5f9; }
+      }
+      .boot-shell {
+        min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: 10px; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        padding: 24px; text-align: center;
+      }
+      .boot-btn {
+        margin-top: 8px; padding: 8px 16px; border-radius: 10px; border: 1px solid rgba(37,99,235,0.4);
+        background: rgba(37,99,235,0.12); color: #3b82f6; font-size: 12px; font-weight: 700; cursor: pointer;
+        display: none;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-shell">
+        <div style="font-size: 20px; font-weight: 800;">🧭 IELTS Pilot · 雅思领航舱</div>
+        <div id="boot-msg" style="font-size: 12px; opacity: 0.65;">正在初始化离线五阶课程与词库...</div>
+        <button id="boot-heal-btn" class="boot-btn" type="button" onclick="window.__healIeltsSw && window.__healIeltsSw(true)">
+          检测到旧版离线缓存冲突 · 点击一键刷新进入
+        </button>
+      </div>
+    </div>
+    <script>
+      (function () {
+        window.__healIeltsSw = function (force) {
+          try {
+            if (!force && sessionStorage.getItem('ielts_sw_healed_v52') === '1') {
+              var btn = document.getElementById('boot-heal-btn');
+              if (btn) btn.style.display = 'inline-block';
+              return;
+            }
+            sessionStorage.setItem('ielts_sw_healed_v52', '1');
+            var p1 = ('serviceWorker' in navigator)
+              ? navigator.serviceWorker.getRegistrations().then(function (regs) {
+                  return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                })
+              : Promise.resolve();
+            var p2 = ('caches' in window)
+              ? caches.keys().then(function (keys) {
+                  return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                })
+              : Promise.resolve();
+            Promise.all([p1, p2]).finally(function () {
+              window.location.replace(window.location.pathname + '?v=52_' + Date.now());
+            });
+          } catch (e) {
+            window.location.reload();
+          }
+        };
+        window.setTimeout(function () {
+          if (!window.__IELTS_PILOT_READY__) {
+            window.__healIeltsSw(false);
+          }
+        }, 3800);
+      })();
+    </script>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

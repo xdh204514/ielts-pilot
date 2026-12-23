@@ -3,19 +3,19 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
-// V3.2 Iron Rule:
 // Relative base './' works identically on root custom domain (https://ielts.204514.xyz/)
 // AND GitHub Pages project subpath (https://xdh204514.github.io/ielts-pilot/).
 export default defineConfig({
   base: './',
   build: {
+    chunkSizeWarningLimit: 900,
     rollupOptions: {
       output: {
-        manualChunks: {
-          react: ['react', 'react-dom'],
-          storage_fsrs: ['dexie', 'dexie-react-hooks', 'ts-fsrs'],
-          schema_repair: ['zod', 'jsonrepair'],
-        },
+        // Single atomic app bundle with versioned prefix prevents partial chunk skew
+        // and bypasses any poisoned historical chunk URLs in browser/edge HTTP caches.
+        entryFileNames: 'assets/app-v52-[hash].js',
+        chunkFileNames: 'assets/chunk-v52-[hash].js',
+        assetFileNames: 'assets/asset-v52-[hash].[ext]',
       },
     },
   },
@@ -24,16 +24,11 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: [
-        'icons/icon.svg',
-        'packs/starter_public.json',
-        'packs/reading_vocab_core.json',
-        'packs/curriculum_v5.json',
-      ],
+      includeManifestIcons: false,
       manifest: {
         name: 'IELTS Pilot — 雅思领航舱',
         short_name: 'IELTS Pilot',
-        description: '离线优先四科全闭环雅思实战舱 (FSRS + 语境盲打 + 阅读TFNG + 听说写实战)',
+        description: '离线优先五阶互动带教与四科全真雅思实战系统',
         start_url: './',
         scope: './',
         display: 'standalone',
@@ -50,18 +45,26 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Precache App Shell + starter_public.json for <50ms instant offline boot
+        // Deduplicated precache glob (do not duplicate in includeAssets)
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
+        globIgnores: ['**/404.html'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         clientsClaim: true,
         skipWaiting: true,
-        // Prevent NetworkFirst navigation hangs during DNS/TCP slowdowns
         navigateFallback: 'index.html',
+        // Never intercept static asset, pack JSON, or SW script requests with index.html!
+        navigateFallbackDenylist: [
+          /\/assets\//,
+          /\/packs\//,
+          /\/icons\//,
+          /\/sw\.js$/,
+          /\/registerSW\.js$/,
+          /\/workbox-.*\.js$/,
+          /\.[a-z0-9]{2,5}(?:\?.*)?$/i,
+        ],
         runtimeCaching: [
           {
-            // Only cache CORS-enabled status:200 audio (e.g. Cloudflare R2 audio.204514.xyz).
-            // NEVER cache status:0 opaque responses to avoid the ~7MB/entry quota bomb!
             urlPattern: /^https:\/\/audio\.204514\.xyz\/.*\.(?:mp3|opus|ogg|m4a|wav)$/i,
             handler: 'CacheFirst',
             options: {
