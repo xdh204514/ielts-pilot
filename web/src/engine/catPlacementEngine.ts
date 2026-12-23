@@ -187,28 +187,28 @@ export function computeRoadmapFromCatAnswers(params: {
   let estimatedBand: PersonalizedStudyRoadmap['estimatedBand'] = '<4.5';
   let entryStageId: StageId = 'stage_1';
   let exemptStageIds: StageId[] = [];
-  let remainingLessons = 36;
+  let remainingTotalHours = 180; // Realistic CEFR Guided Learning Hours (core lessons + deliberate practice + FSRS)
 
   if (avgScore >= 78) {
     estimatedBand = '6.5+';
     entryStageId = 'stage_5';
     exemptStageIds = ['stage_1', 'stage_2', 'stage_3', 'stage_4'];
-    remainingLessons = 9; // 6 sprint lessons + ~3 highlighted review lessons
+    remainingTotalHours = 65; // Output mastery + timed mock sprints
   } else if (avgScore >= 60) {
     estimatedBand = '6.0';
     entryStageId = 'stage_3';
     exemptStageIds = ['stage_1', 'stage_2'];
-    remainingLessons = 22; // Stages 3, 4, 5
+    remainingTotalHours = 120; // Stages 3, 4, 5, 6 + 538/179 + full skills
   } else if (avgScore >= 40) {
     estimatedBand = '5.0-5.5';
     entryStageId = 'stage_2';
     exemptStageIds = ['stage_1'];
-    remainingLessons = 30; // Stages 2, 3, 4, 5
+    remainingTotalHours = 155; // Stages 2..6 + 100 sentences + corpus
   } else {
     estimatedBand = '<4.5';
     entryStageId = 'stage_1';
     exemptStageIds = [];
-    remainingLessons = 36;
+    remainingTotalHours = 180;
   }
 
   // Highlighted specific lessons from missed diagnostic tags
@@ -218,7 +218,7 @@ export function computeRoadmapFromCatAnswers(params: {
       highlightedSet.add(a.diagnosticTag);
     }
   }
-  const highlightedLessonIds = Array.from(highlightedSet).slice(0, 5);
+  const highlightedLessonIds = Array.from(highlightedSet).slice(0, 6);
 
   // Weakest dimension for targeted daily add-on patching
   let weakestDimension: AssessmentDimension = 'vocab';
@@ -230,13 +230,12 @@ export function computeRoadmapFromCatAnswers(params: {
     }
   }
 
-  // Each lesson + FSRS consolidation takes ~30 minutes total effort
-  const lessonsPerWeek = params.dailyMinutes === 90 ? 10 : params.dailyMinutes === 60 ? 7 : 4.5;
+  const weeklyHours = (params.dailyMinutes / 60) * 7;
   const targetStretchMultiplier =
     params.targetBand === '7.5' ? 1.25 : params.targetBand === '7.0' ? 1.12 : 1.0;
   const estimatedWeeksToComplete = Math.max(
-    2,
-    Math.ceil((remainingLessons / lessonsPerWeek) * targetStretchMultiplier)
+    4,
+    Math.ceil((remainingTotalHours / Math.max(3.5, weeklyHours)) * targetStretchMultiplier)
   );
 
   return {
@@ -258,8 +257,8 @@ export function buildZeroBaseDirectRoadmap(params: {
   targetBand: PersonalizedStudyRoadmap['targetBand'];
   dailyMinutes: PersonalizedStudyRoadmap['dailyMinutes'];
 }): PersonalizedStudyRoadmap {
-  const lessonsPerWeek = params.dailyMinutes === 90 ? 9 : params.dailyMinutes === 60 ? 6 : 4;
-  const estimatedWeeksToComplete = Math.max(4, Math.ceil(36 / lessonsPerWeek));
+  const weeklyHours = (params.dailyMinutes / 60) * 7;
+  const estimatedWeeksToComplete = Math.max(8, Math.ceil(180 / Math.max(3.5, weeklyHours)));
   return {
     assessedAt: new Date().toISOString(),
     mode: 'zero_base_direct',
@@ -274,7 +273,7 @@ export function buildZeroBaseDirectRoadmap(params: {
     },
     entryStageId: 'stage_1',
     exemptStageIds: [],
-    highlightedLessonIds: ['L1.1', 'L1.2'],
+    highlightedLessonIds: ['L1.1', 'L1.2', 'L1.4'],
     weakestDimension: 'vocab',
     estimatedWeeksToComplete,
   };

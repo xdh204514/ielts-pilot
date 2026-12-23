@@ -5,7 +5,7 @@ import { parseRawShareText, PLATFORM_BADGES } from '../engine/bookmarkParser';
 import { playSuccessDing } from '../engine/soundEffects';
 import type {
   BookmarkScopeStageId,
-  InteractiveLesson,
+  LessonIndexEntry,
   ResourcePlatform,
   ResourceSkillTag,
   StageMeta,
@@ -17,7 +17,7 @@ interface BookmarkDrawerModalProps {
   defaultStageId?: BookmarkScopeStageId;
   defaultLessonId?: string;
   stages: StageMeta[];
-  lessons: InteractiveLesson[];
+  lessons: Array<Pick<LessonIndexEntry, 'lessonId' | 'stageId' | 'skillTag' | 'title'>>;
   onNotify: (msg: string) => void;
 }
 
@@ -27,8 +27,9 @@ const SCOPE_STAGES: Array<{ id: BookmarkScopeStageId; label: string }> = [
   { id: 'stage_1', label: '🌱 第一阶' },
   { id: 'stage_2', label: '🦴 第二阶' },
   { id: 'stage_3', label: '🔍 第三阶' },
-  { id: 'stage_4', label: '🪜 第四阶' },
-  { id: 'stage_5', label: '🏆 第五阶' },
+  { id: 'stage_4', label: '🎧 第四阶' },
+  { id: 'stage_5', label: '✍️ 第五阶' },
+  { id: 'stage_6', label: '🎙️ 第六阶' },
 ];
 
 const SKILL_PILLS: Array<{ id: ResourceSkillTag; label: string }> = [

@@ -13,24 +13,25 @@ import {
 import { playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
 import type {
   AssessmentDimension,
-  CurriculumPackV5,
+  CurriculumManifestV6,
   PersonalizedStudyRoadmap,
 } from '../types/curriculum';
 
 interface StageZeroAndCatModalProps {
   open: boolean;
   initialMode?: 'guide' | 'cat_quiz';
-  curriculum: CurriculumPackV5;
+  curriculum: CurriculumManifestV6;
   onClose: () => void;
   onApplyRoadmap: (roadmap: PersonalizedStudyRoadmap) => Promise<void>;
 }
 
 const STAGE_NAMES: Record<string, string> = {
-  stage_1: '🌱 第一阶：破冰筑基期（切音节 + 看穿简单句）',
-  stage_2: '🦴 第二阶：长难句剥洋葱与五大生活场景',
-  stage_3: '🔍 第三阶：听阅同义替换与防脑补定位',
-  stage_4: '🪜 第四阶：大小作文因果链与口语短句串题',
-  stage_5: '🏆 第五阶：四科全真限时冲刺与真题闭环',
+  stage_1: '🌱 第一阶：语音、音节与简单句破冰（8课）',
+  stage_2: '🦴 第二阶：百句长难句与五大生存听力（12课）',
+  stage_3: '🔍 第三阶：阅读全 8 题型与 538 同义快反（12课）',
+  stage_4: '🎧 第四阶：听力进阶选择/配对与 179 考点（8课）',
+  stage_5: '✍️ 第五阶：写作全图型/全问法与双模造句（12课）',
+  stage_6: '🎙️ 第六阶：口语三段全覆盖与真题模考飞轮（8课）',
 };
 
 const TIER_FRIENDLY_BADGES: Record<string, string> = {
@@ -406,16 +407,22 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
 
             {guideStep === 3 && (
               <div className="space-y-4">
-                <div className="grid sm:grid-cols-5 gap-2">
+                <div className="p-3.5 rounded-2xl border border-blue-500/25 bg-blue-600/5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
+                  📊 <strong>真实 180 小时科学学时账本（告别速成幻觉）：</strong>
+                  共 <strong>60 节全题型互动正课（~31h）</strong> + <strong>三星绑定专项刻意训练（~100h：4,480词库 · 320组同义快反 · 100句长难句 · 四科靶场）</strong> + <strong>遗忘曲线滚动复习与真题回流（~49h）</strong>。
+                </div>
+
+                <div className="grid sm:grid-cols-3 gap-2">
                   {curriculum.stages.map((st) => (
                     <div
                       key={st.stageId}
                       className="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1"
                     >
-                      <div className="text-base">{st.icon}</div>
-                      <div className="text-[11px] font-extrabold text-blue-600 dark:text-blue-400">{st.badge}</div>
+                      <div className="text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
+                        {st.icon} {st.badge}
+                      </div>
                       <div className="text-xs font-bold leading-snug">{st.title}</div>
-                      <div className="text-[11px] text-slate-400">{st.lessonCount} 节互动课</div>
+                      <div className="text-[11px] text-slate-400">{st.recommendedPeriod}</div>
                     </div>
                   ))}
                 </div>
@@ -442,11 +449,11 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                   <div className="space-y-1">
                     <div className="text-[11px] font-bold text-slate-500">每天可投入学习时长</div>
                     <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
-                      {([30, 60, 90] as const).map((mins) => (
+                      {([60, 90, 120] as const).map((mins) => (
                         <button
                           key={mins}
                           type="button"
-                          onClick={() => setDailyMinutes(mins)}
+                          onClick={() => setDailyMinutes(mins as 30 | 60 | 90)}
                           className={`px-3 py-1 rounded-lg text-xs font-bold ${
                             dailyMinutes === mins ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'
                           }`}

@@ -13,9 +13,9 @@ export default defineConfig({
       output: {
         // Single atomic app bundle with versioned prefix prevents partial chunk skew
         // and bypasses any poisoned historical chunk URLs in browser/edge HTTP caches.
-        entryFileNames: 'assets/app-v54-[hash].js',
-        chunkFileNames: 'assets/chunk-v54-[hash].js',
-        assetFileNames: 'assets/asset-v54-[hash].[ext]',
+        entryFileNames: 'assets/app-v60-[hash].js',
+        chunkFileNames: 'assets/chunk-v60-[hash].js',
+        assetFileNames: 'assets/asset-v60-[hash].[ext]',
       },
     },
   },

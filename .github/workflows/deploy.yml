@@ -21,10 +21,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify & build starter_public.json and curriculum_v5.json
+      - name: Verify & build starter_public.json and V6 stage-chunked curriculum packs
         run: |
           python3 scripts/build_starter_pack.py
-          python3 scripts/build_v5_curriculum.py
+          python3 scripts/build_v6_curriculum.py
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4

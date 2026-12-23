@@ -24,14 +24,21 @@ import {
   type WritingItem,
 } from '../types/pack';
 import {
-  CurriculumPackV5Schema,
+  CurriculumManifestV6Schema,
   ExternalResourcePackSchema,
-  type CurriculumPackV5,
+  HundredSentencesPackV6Schema,
+  ParaphraseBankV6Schema,
+  StagePackV6Schema,
+  type CurriculumManifestV6,
   type ExternalResourceBookmark,
   type ExternalResourcePack,
+  type HundredSentencesPackV6,
   type InteractiveLesson,
   type LessonProgressRecord,
+  type ParaphraseBankV6,
   type PersonalizedStudyRoadmap,
+  type StageId,
+  type StagePackV6,
 } from '../types/curriculum';
 import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
 
@@ -710,25 +717,67 @@ export async function importProgressFromCodeOrJson(raw: string): Promise<{ cards
   };
 }
 
-// ==================== V5 Curriculum Loader, Lesson Completion & Bookmark Vault Helpers ====================
-let cachedCurriculumV5: CurriculumPackV5 | null = null;
+// ==================== V6 Stage-Chunked Lazy Loaders, 3-Star Mastery & Bookmark Vault Helpers ====================
+let cachedManifestV6: CurriculumManifestV6 | null = null;
+const cachedStagePacksV6 = new Map<StageId, StagePackV6>();
+let cachedParaphraseBankV6: ParaphraseBankV6 | null = null;
+let cachedHundredSentencesV6: HundredSentencesPackV6 | null = null;
 
-export async function loadCurriculumPackV5(): Promise<CurriculumPackV5> {
-  if (cachedCurriculumV5) return cachedCurriculumV5;
+function resolvePublicPackUrl(relPath: string): string {
   const baseUrl = import.meta.env.BASE_URL || './';
-  const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/curriculum_v5.json`;
-  const resp = await fetch(packUrl);
+  return `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/${relPath}`;
+}
+
+export async function loadCurriculumManifestV6(): Promise<CurriculumManifestV6> {
+  if (cachedManifestV6) return cachedManifestV6;
+  const resp = await fetch(resolvePublicPackUrl('v6/manifest.json'));
   if (!resp.ok) {
-    throw new Error(`五阶课程包加载失败 (${resp.status})`);
+    throw new Error(`六阶课程目录清单加载失败 (${resp.status})`);
   }
   const raw = await resp.json();
-  cachedCurriculumV5 = CurriculumPackV5Schema.parse(raw);
-  return cachedCurriculumV5;
+  cachedManifestV6 = CurriculumManifestV6Schema.parse(raw);
+  return cachedManifestV6;
+}
+
+export async function loadStagePackV6(stageId: StageId): Promise<StagePackV6> {
+  const existing = cachedStagePacksV6.get(stageId);
+  if (existing) return existing;
+  const resp = await fetch(resolvePublicPackUrl(`v6/${stageId}.json`));
+  if (!resp.ok) {
+    throw new Error(`阶段课程包 ${stageId} 加载失败 (${resp.status})`);
+  }
+  const raw = await resp.json();
+  const parsed = StagePackV6Schema.parse(raw);
+  cachedStagePacksV6.set(stageId, parsed);
+  return parsed;
+}
+
+export async function loadParaphraseBankV6(): Promise<ParaphraseBankV6> {
+  if (cachedParaphraseBankV6) return cachedParaphraseBankV6;
+  const resp = await fetch(resolvePublicPackUrl('v6/paraphrase_bank.json'));
+  if (!resp.ok) {
+    throw new Error(`同义替换库加载失败 (${resp.status})`);
+  }
+  const raw = await resp.json();
+  cachedParaphraseBankV6 = ParaphraseBankV6Schema.parse(raw);
+  return cachedParaphraseBankV6;
+}
+
+export async function loadHundredSentencesV6(): Promise<HundredSentencesPackV6> {
+  if (cachedHundredSentencesV6) return cachedHundredSentencesV6;
+  const resp = await fetch(resolvePublicPackUrl('v6/sentences_100.json'));
+  if (!resp.ok) {
+    throw new Error(`百句长难句库加载失败 (${resp.status})`);
+  }
+  const raw = await resp.json();
+  cachedHundredSentencesV6 = HundredSentencesPackV6Schema.parse(raw);
+  return cachedHundredSentencesV6;
 }
 
 export async function completeInteractiveLesson(
-  lesson: InteractiveLesson
-): Promise<{ newlyEnrolledCards: number }> {
+  lesson: InteractiveLesson,
+  earnedStars: 1 | 2 | 3 = 2
+): Promise<{ newlyEnrolledCards: number; stars: 1 | 2 | 3 }> {
   const existingCards = await db.fsrsCards.toArray();
   const seenItemIds = new Set(existingCards.map((c) => c.itemId));
   const seenWords = new Set(existingCards.map((c) => c.snapshot.word.toLowerCase()));
@@ -767,33 +816,59 @@ export async function completeInteractiveLesson(
   }
 
   const now = Date.now();
+  let finalStars: 1 | 2 | 3 = earnedStars;
   await db.transaction('rw', [db.lessonProgress, db.fsrsCards], async () => {
     if (newCards.length > 0) {
       await db.fsrsCards.bulkPut(newCards);
     }
+    const prev = await db.lessonProgress.get(lesson.lessonId);
+    finalStars = Math.max(prev?.stars || 0, earnedStars) as 1 | 2 | 3;
     await db.lessonProgress.put({
       lessonId: lesson.lessonId,
       stageId: lesson.stageId,
       status: 'completed',
+      stars: finalStars,
       completedSteps: 4,
-      enrolledVocabCount: newCards.length,
-      completedAt: now,
+      enrolledVocabCount: (prev?.enrolledVocabCount || 0) + newCards.length,
+      completedAt: prev?.completedAt || now,
       updatedAt: now,
     });
   });
 
   await recordPracticeActivity({
-    field: lesson.skillTag === 'listening' ? 'listeningCount' : lesson.skillTag === 'reading' ? 'readingCount' : 'reviewsCount',
+    field:
+      lesson.skillTag === 'listening'
+        ? 'listeningCount'
+        : lesson.skillTag === 'reading'
+          ? 'readingCount'
+          : 'reviewsCount',
     delta: 1,
     completedStepId: `lesson_${lesson.lessonId}`,
   });
 
-  return { newlyEnrolledCards: newCards.length };
+  return { newlyEnrolledCards: newCards.length, stars: finalStars };
+}
+
+export async function markLessonStar3Achieved(
+  lessonId: string,
+  stageId: StageId
+): Promise<void> {
+  const now = Date.now();
+  const prev = await db.lessonProgress.get(lessonId);
+  await db.lessonProgress.put({
+    lessonId,
+    stageId,
+    status: 'completed',
+    stars: 3,
+    completedSteps: 4,
+    enrolledVocabCount: prev?.enrolledVocabCount || 0,
+    completedAt: prev?.completedAt || now,
+    updatedAt: now,
+  });
 }
 
 export async function applyRoadmapAndExemptions(
-  roadmap: PersonalizedStudyRoadmap,
-  lessons: InteractiveLesson[]
+  roadmap: PersonalizedStudyRoadmap
 ): Promise<{ sampledExemptWords: number }> {
   const targetPreset: UserProfileRecord['targetPreset'] =
     roadmap.targetBand === '6.0'
@@ -810,36 +885,36 @@ export async function applyRoadmapAndExemptions(
   const threeDaysLaterMs = Date.now() + 3 * 24 * 3600 * 1000;
 
   if (roadmap.exemptStageIds.length > 0) {
-    const exemptSet = new Set(roadmap.exemptStageIds);
-    for (const les of lessons) {
-      if (!exemptSet.has(les.stageId)) continue;
-      // Lightly sample 2 high-value spelling words per exempted lesson at higher initial stability
-      for (const v of les.vocabDrills.slice(0, 2)) {
-        const wl = v.word.toLowerCase();
-        if (seenWords.has(wl)) continue;
-        seenWords.add(wl);
-        const card = serializeEmptyFsrsCard({
-          cardId: `card:${v.itemId}`,
-          itemId: v.itemId,
-          source: `免修托底抽检 · ${les.lessonId}`,
-          snapshot: {
-            word: v.word,
-            cardKind: 'listening_spell',
-            prompt: `${v.pos} ${v.zh}`,
-            answers: [v.word],
-            phonetic: v.phonetic,
-            pos: v.pos,
-            zhHint: v.zh,
-            detail: v.morphemeTip ? `${v.pos} ${v.zh} ｜ 💡 ${v.morphemeTip}` : `${v.pos} ${v.zh}`,
-            syllables: v.syllables,
-            morphemeTip: v.morphemeTip,
-          },
-        });
-        card.due = threeDaysLaterMs;
-        card.scheduled_days = 3;
-        card.stability = 3.5;
-        sampledCards.push(card);
-      }
+    // Sample 12 high-value survival & double-consonant words from listeningItems so exempted learners never miss basics
+    const basicPool = await db.listeningItems
+      .where('chapterId')
+      .anyOf(['listen_ch02', 'listen_ch08', 'listen_ch09'])
+      .limit(18)
+      .toArray();
+    for (const item of basicPool.slice(0, 14)) {
+      const cleanW = item.answers[0].replace(/^\([^)]+\)\s*/, '');
+      const wl = cleanW.toLowerCase();
+      if (seenWords.has(wl)) continue;
+      seenWords.add(wl);
+      const card = serializeEmptyFsrsCard({
+        cardId: `card:${item.itemId}`,
+        itemId: item.itemId,
+        source: '免修基础阶托底拼写抽检',
+        snapshot: {
+          word: cleanW,
+          cardKind: 'listening_spell',
+          prompt: `${item.pos} ${item.zh.split('（')[0]}`,
+          answers: item.answers,
+          phonetic: item.phonetic,
+          pos: item.pos,
+          zhHint: item.zh,
+          detail: item.zh,
+        },
+      });
+      card.due = threeDaysLaterMs;
+      card.scheduled_days = 3;
+      card.stability = 3.5;
+      sampledCards.push(card);
     }
   }
 

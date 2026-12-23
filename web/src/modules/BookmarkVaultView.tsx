@@ -10,13 +10,13 @@ import { PLATFORM_BADGES } from '../engine/bookmarkParser';
 import { playSuccessDing } from '../engine/soundEffects';
 import type {
   BookmarkScopeStageId,
-  CurriculumPackV5,
+  CurriculumManifestV6,
   ExternalResourceBookmark,
   ResourceSkillTag,
 } from '../types/curriculum';
 
 interface BookmarkVaultViewProps {
-  curriculum: CurriculumPackV5;
+  curriculum: CurriculumManifestV6;
   onNotify: (msg: string) => void;
 }
 
@@ -32,11 +32,12 @@ const SKILL_FILTERS: Array<{ id: 'all' | ResourceSkillTag; label: string }> = [
 
 const STAGE_BUCKETS: Array<{ id: BookmarkScopeStageId; title: string }> = [
   { id: 'stage_0', title: '📘 Stage 0 · 入门导览与全局备考攻略' },
-  { id: 'stage_1', title: '🌱 第一阶 · 破冰筑基期（音节拆词 & 简单句）' },
-  { id: 'stage_2', title: '🦴 第二阶 · 长难句剥洋葱与五大生活场景' },
-  { id: 'stage_3', title: '🔍 第三阶 · 听阅同义替换与证据定位' },
-  { id: 'stage_4', title: '🪜 第四阶 · 大小作文因果链与口语短句串题' },
-  { id: 'stage_5', title: '🏆 第五阶 · 四科全真限时冲刺与真题模考' },
+  { id: 'stage_1', title: '🌱 第一阶 · 语音、音节与简单句破冰' },
+  { id: 'stage_2', title: '🦴 第二阶 · 百句长难句与五大生存听力' },
+  { id: 'stage_3', title: '🔍 第三阶 · 阅读全 8 题型与 538 同义快反' },
+  { id: 'stage_4', title: '🎧 第四阶 · 听力进阶选择/配对与 179 考点' },
+  { id: 'stage_5', title: '✍️ 第五阶 · 写作全图型/全问法与双模造句' },
+  { id: 'stage_6', title: '🎙️ 第六阶 · 口语三段全覆盖与真题模考飞轮' },
   { id: 'inbox', title: '📥 待整理收件箱（随手暂存，稍后归入对应课节）' },
 ];
 
@@ -52,11 +53,11 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
 
   const lessonTitleMap = useMemo(() => {
     const m = new Map<string, string>();
-    for (const l of curriculum.lessons) {
+    for (const l of curriculum.lessonIndex) {
       m.set(l.lessonId, `${l.lessonId} ${l.title}`);
     }
     return m;
-  }, [curriculum.lessons]);
+  }, [curriculum.lessonIndex]);
 
   const filteredBookmarks = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -349,7 +350,7 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
         onClose={() => setDrawerOpen(false)}
         defaultStageId={drawerStage}
         stages={curriculum.stages}
-        lessons={curriculum.lessons}
+        lessons={curriculum.lessonIndex}
         onNotify={onNotify}
       />
     </div>

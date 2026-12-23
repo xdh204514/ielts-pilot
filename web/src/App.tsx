@@ -8,7 +8,7 @@ import {
   bootstrapStarterPackIfNeeded,
   db,
   getStudyDayKey,
-  loadCurriculumPackV5,
+  loadCurriculumManifestV6,
   markFlowStepDone,
 } from './db/db';
 import { buildOrUpdateDailyPlan } from './engine/localPlannerL0';
@@ -17,13 +17,15 @@ import { BookmarkVaultView } from './modules/BookmarkVaultView';
 import { CurriculumMapView } from './modules/CurriculumMapView';
 import { FlowRunnerView } from './modules/FlowRunnerView';
 import { FsrsView } from './modules/FsrsView';
+import { HundredSentencesView } from './modules/HundredSentencesView';
 import { ListeningView } from './modules/ListeningView';
+import { ParaphraseReflexView } from './modules/ParaphraseReflexView';
 import { ReadingView } from './modules/ReadingView';
 import { SpeakingView } from './modules/SpeakingView';
 import { SyncSettingsView } from './modules/SyncSettingsView';
 import { WritingView } from './modules/WritingView';
 import type {
-  CurriculumPackV5,
+  CurriculumManifestV6,
   InteractiveLesson,
   PersonalizedStudyRoadmap,
   StageId,
@@ -33,6 +35,8 @@ import type { PlaylistStep, StudyPlanRecord, UserProfileRecord } from './types/p
 type NavTabId =
   | 'curriculum'
   | 'vault'
+  | 'paraphrase'
+  | 'sentences100'
   | 'flow'
   | 'fsrs'
   | 'listening'
@@ -41,60 +45,61 @@ type NavTabId =
   | 'speaking'
   | 'sync';
 
-const NAV_META: Record<NavTabId, { icon: string; label: string; groupLabel: string; hint: string }> = {
+const NAV_META: Record<NavTabId, { icon: string; label: string; groupLabel: string }> = {
   curriculum: {
     icon: '🗺️',
-    label: '五阶通关课程',
+    label: '六阶通关课程',
     groupLabel: '主线带教',
-    hint: '🌱 每通关 1 课自动将新词汇入记忆曲线；在左侧可随时切换第 1~5 阶段',
   },
   vault: {
     icon: '🗂️',
     label: '随身外挂资料夹',
     groupLabel: '主线带教',
-    hint: '📎 直接粘贴抖音 / B站 / 小红书分享口令，系统自动清洗链接并匹配对应课节',
+  },
+  paraphrase: {
+    icon: '⚡',
+    label: '同义替换快反 (538/179)',
+    groupLabel: '专项提分靶场',
+  },
+  sentences100: {
+    icon: '🦴',
+    label: '百句长难句精拆',
+    groupLabel: '专项提分靶场',
   },
   flow: {
     icon: '🧭',
     label: '今日训练课表',
-    groupLabel: '四科专项训练',
-    hint: '💡 按「记忆唤醒 ➔ 听写盲打 ➔ 双栏阅读 ➔ 表达实战」顺序完成每日训练',
+    groupLabel: '四科全真训练',
   },
   fsrs: {
     icon: '🧠',
     label: '记忆与四千词库',
-    groupLabel: '四科专项训练',
-    hint: '⌨️ [Enter] 核对拼写 / [Space] 翻面 ➔ 数字键 [1-4] 评分 ➔ [⌘Z] 撤销',
+    groupLabel: '四科全真训练',
   },
   listening: {
     icon: '🎧',
     label: '听力语料盲打',
-    groupLabel: '四科专项训练',
-    hint: '⌨️ [Enter] 提交判分 | [Tab] 重播发音 | [Shift+Tab] 查看提示',
+    groupLabel: '四科全真训练',
   },
   reading: {
     icon: '📖',
     label: '双栏学术阅读',
-    groupLabel: '四科专项训练',
-    hint: '🖍️ 在左侧原文划荧光笔锁定证据句，再在右侧判断 TRUE / FALSE / NOT GIVEN',
+    groupLabel: '四科全真训练',
   },
   writing: {
     icon: '✍️',
     label: '机考限时写作',
-    groupLabel: '四科专项训练',
-    hint: '🖥️ 已关闭拼写自动纠错以还原考场，草稿实时保存在本地',
+    groupLabel: '四科全真训练',
   },
   speaking: {
     icon: '🎙️',
     label: '口语串题录音',
-    groupLabel: '四科专项训练',
-    hint: '🎧 1 分钟关键词白板 + Part 2 & Part 3 连录自检',
+    groupLabel: '四科全真训练',
   },
   sync: {
     icon: '✨',
-    label: 'AI 复盘与数据',
-    groupLabel: '系统与备份',
-    hint: '🔒 所有学习进度与录音均保存在设备本地，支持随时导出备份',
+    label: 'AI 复盘与备份',
+    groupLabel: '工具与数据',
   },
 };
 
@@ -115,14 +120,13 @@ function detectStandalonePwa(): boolean {
 export const App: React.FC = () => {
   const [booting, setBooting] = useState(true);
   const [bootError, setBootError] = useState<string | null>(null);
-  const [curriculum, setCurriculum] = useState<CurriculumPackV5 | null>(null);
+  const [curriculum, setCurriculum] = useState<CurriculumManifestV6 | null>(null);
 
   const [activeTab, setActiveTab] = useState<NavTabId>('curriculum');
   const [selectedStageId, setSelectedStageId] = useState<StageId>('stage_1');
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
   const [initialTrackApplied, setInitialTrackApplied] = useState(false);
 
-  // Sidebar collapse (desktop/tablet >=640px) & drawer (<640px)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
@@ -189,12 +193,12 @@ export const App: React.FC = () => {
     let mounted = true;
     void (async () => {
       try {
-        const [, loadedV5] = await Promise.all([
+        const [, loadedManifest] = await Promise.all([
           bootstrapStarterPackIfNeeded(),
-          loadCurriculumPackV5(),
+          loadCurriculumManifestV6(),
         ]);
         if (mounted) {
-          setCurriculum(loadedV5);
+          setCurriculum(loadedManifest);
         }
         await refreshPlan(false);
       } catch (err) {
@@ -274,8 +278,7 @@ export const App: React.FC = () => {
   };
 
   const handleApplyRoadmap = async (roadmap: PersonalizedStudyRoadmap) => {
-    if (!curriculum) return;
-    const { sampledExemptWords } = await applyRoadmapAndExemptions(roadmap, curriculum.lessons);
+    const { sampledExemptWords } = await applyRoadmapAndExemptions(roadmap);
     await refreshPlan(true);
     setSelectedStageId(roadmap.entryStageId);
     setActiveLessonId(null);
@@ -283,7 +286,7 @@ export const App: React.FC = () => {
     setActiveTab(goArena ? 'flow' : 'curriculum');
     notify(
       roadmap.mode === 'zero_base_direct'
-        ? `🌱 已开启零基础第一阶路线（目标 ${roadmap.targetBand} 分 · 预计 ${roadmap.estimatedWeeksToComplete} 周）`
+        ? `🌱 已开启零基础六阶 180 小时完整路线（目标 ${roadmap.targetBand} 分 · 预计 ${roadmap.estimatedWeeksToComplete} 周）`
         : `🎯 定级方案已生效：已定位至 ${roadmap.entryStageId.replace('stage_', '第 ')} 阶${
             sampledExemptWords > 0 ? `（免修阶已抽样 ${sampledExemptWords} 词托底）` : ''
           }`
@@ -340,7 +343,10 @@ export const App: React.FC = () => {
     }
   };
 
-  const handleJumpTab = (tab: Exclude<NavTabId, 'flow' | 'curriculum' | 'vault'>, subView?: string) => {
+  const handleJumpTab = (
+    tab: 'fsrs' | 'listening' | 'reading' | 'writing' | 'speaking' | 'sync',
+    subView?: string
+  ) => {
     setFlowStepIdx(null);
     setActiveFilterTag(undefined);
     if (tab === 'fsrs') {
@@ -359,6 +365,10 @@ export const App: React.FC = () => {
     if (mod === 'fsrs_review') {
       setFsrsSubView('review');
       setActiveTab('fsrs');
+    } else if (mod === 'paraphrase') {
+      setActiveTab('paraphrase');
+    } else if (mod === 'sentences100') {
+      setActiveTab('sentences100');
     } else if (mod === 'listening') {
       setActiveTab('listening');
     } else if (mod === 'reading') {
@@ -381,7 +391,7 @@ export const App: React.FC = () => {
       <div className="h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
         <div className="text-center space-y-2">
           <div className="text-xl font-extrabold">🧭 IELTS Pilot</div>
-          <div className="text-xs text-slate-400">正在就绪离线课程与词库...</div>
+          <div className="text-xs text-slate-400">正在就绪六阶 60 课全题型课程与词库...</div>
         </div>
       </div>
     );
@@ -408,13 +418,11 @@ export const App: React.FC = () => {
   const currentMeta = NAV_META[activeTab];
   const currentStageMeta = curriculum?.stages.find((s) => s.stageId === selectedStageId);
   const currentLessonMeta = activeLessonId
-    ? curriculum?.lessons.find((l) => l.lessonId === activeLessonId)
+    ? curriculum?.lessonIndex.find((l) => l.lessonId === activeLessonId)
     : null;
 
-  // Reusable Sidebar Content (shared between persistent sm+ Left Sidebar & <640px Slide-over Drawer)
   const renderSidebarBody = (collapsed: boolean) => (
     <div className="h-full flex flex-col justify-between select-none">
-      {/* Top Brand */}
       <div>
         <div className="h-14 px-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
           {!collapsed ? (
@@ -422,7 +430,7 @@ export const App: React.FC = () => {
               <span className="text-lg">🧭</span>
               <div className="truncate">
                 <div className="text-sm font-extrabold tracking-tight leading-none">IELTS Pilot</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">雅思领航舱 V5</div>
+                <div className="text-[10px] text-slate-400 mt-0.5">雅思领航舱 V6 · 180h体系</div>
               </div>
             </div>
           ) : (
@@ -442,12 +450,11 @@ export const App: React.FC = () => {
           </button>
         </div>
 
-        {/* Navigation Groups */}
-        <div className="px-2.5 py-3 space-y-5 overflow-y-auto max-h-[calc(100vh-175px)]">
-          {/* Group 1: Guided Curriculum */}
+        <div className="px-2.5 py-3 space-y-4 overflow-y-auto max-h-[calc(100vh-170px)]">
+          {/* Group 1: Guided 6-Stage Curriculum */}
           <div className="space-y-1">
             {!collapsed && (
-              <div className="px-2.5 pb-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              <div className="px-2.5 pb-0.5 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
                 零基础带教主线
               </div>
             )}
@@ -456,7 +463,7 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => setStageZeroModal({ open: true, mode: 'guide' })}
               title="雅思入门导览与 3 分钟摸底定级"
-              className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition"
+              className="w-full px-2.5 py-1.5 rounded-xl text-left text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition"
             >
               <span className="text-sm shrink-0">📘</span>
               {!collapsed && <span className="truncate">入门导览与定级</span>}
@@ -465,7 +472,7 @@ export const App: React.FC = () => {
             <button
               type="button"
               onClick={() => handleSelectTab('curriculum')}
-              title="五阶通关课程"
+              title="六阶 60 课全题型通关课程"
               className={`w-full px-2.5 py-2 rounded-xl text-left text-xs font-bold flex items-center justify-between transition ${
                 activeTab === 'curriculum'
                   ? 'bg-blue-600 text-white shadow-2xs'
@@ -474,7 +481,7 @@ export const App: React.FC = () => {
             >
               <span className="flex items-center gap-2.5 truncate">
                 <span className="text-sm shrink-0">🗺️</span>
-                {!collapsed && <span className="truncate">五阶通关课程</span>}
+                {!collapsed && <span className="truncate">六阶通关课程</span>}
               </span>
               {!collapsed && curriculum && (
                 <span
@@ -484,16 +491,16 @@ export const App: React.FC = () => {
                       : 'bg-slate-200/80 dark:bg-slate-800 text-slate-500'
                   }`}
                 >
-                  36课
+                  {curriculum.lessonIndex.length}课
                 </span>
               )}
             </button>
 
-            {/* Indented 5-Stage Sub-Navigation Tree directly inside Left Sidebar! */}
+            {/* Indented 6-Stage Sub-Navigation Tree */}
             {!collapsed && curriculum && (
-              <div className="ml-3.5 pl-2.5 border-l border-slate-200 dark:border-slate-800 space-y-0.5 py-1">
+              <div className="ml-3.5 pl-2.5 border-l border-slate-200 dark:border-slate-800 space-y-0.5 py-0.5">
                 {curriculum.stages.map((st) => {
-                  const stageLessons = curriculum.lessons.filter((l) => l.stageId === st.stageId);
+                  const stageLessons = curriculum.lessonIndex.filter((l) => l.stageId === st.stageId);
                   const doneCnt = exemptStageSet.has(st.stageId)
                     ? stageLessons.length
                     : stageLessons.filter((l) => completedLessonSet.has(l.lessonId)).length;
@@ -504,14 +511,14 @@ export const App: React.FC = () => {
                       key={st.stageId}
                       type="button"
                       onClick={() => handleSelectStageInSidebar(st.stageId)}
-                      className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[11px] flex items-center justify-between transition ${
+                      className={`w-full px-2 py-1 rounded-lg text-left text-[11px] flex items-center justify-between transition ${
                         isCurrentStage
                           ? 'bg-blue-600/10 text-blue-700 dark:text-blue-300 font-extrabold'
                           : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/40 dark:hover:bg-slate-800/50 font-medium'
                       }`}
                     >
                       <span className="truncate">
-                        {st.icon} 第{st.order}阶 · {st.badge.split('·')[1]?.replace('期', '').trim() || st.title.slice(0, 5)}
+                        {st.icon} 第{st.order}阶 · {st.badge.split('·')[1]?.trim() || st.title.slice(0, 6)}
                       </span>
                       <span className="font-mono text-[10px] opacity-75 shrink-0">
                         {doneCnt}/{stageLessons.length}
@@ -526,7 +533,7 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => handleSelectTab('vault')}
               title="随身外挂资料夹"
-              className={`w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between transition ${
+              className={`w-full px-2.5 py-1.5 rounded-xl text-left text-xs font-semibold flex items-center justify-between transition ${
                 activeTab === 'vault'
                   ? 'bg-blue-600 text-white font-bold shadow-2xs'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80'
@@ -548,11 +555,58 @@ export const App: React.FC = () => {
             </button>
           </div>
 
-          {/* Group 2: 4-Skill Free Practice Arena */}
+          {/* Group 2: V6 Core Open-Source Fusion Arenas (538/179 Paraphrase & 100 Long Sentences) */}
           <div className="space-y-1">
             {!collapsed && (
-              <div className="px-2.5 pb-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
-                四科专项训练场
+              <div className="px-2.5 pb-0.5 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+                专项提分靶场
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => handleSelectTab('paraphrase')}
+              title="阅读 538 与听力 179 同义替换快反舱"
+              className={`w-full px-2.5 py-1.5 rounded-xl text-left text-xs flex items-center justify-between transition ${
+                activeTab === 'paraphrase'
+                  ? 'bg-blue-600 text-white font-bold shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 font-semibold'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 truncate">
+                <span className="text-sm shrink-0">⚡</span>
+                {!collapsed && <span className="truncate">同义替换 (538/179)</span>}
+              </span>
+              {!collapsed && curriculum && (
+                <span className="text-[10px] font-mono opacity-70">
+                  {curriculum.specialBanksMeta.paraphraseTotalPairs}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSelectTab('sentences100')}
+              title="剑桥同构 100 句长难句剥洋葱与双模造句"
+              className={`w-full px-2.5 py-1.5 rounded-xl text-left text-xs flex items-center justify-between transition ${
+                activeTab === 'sentences100'
+                  ? 'bg-blue-600 text-white font-bold shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 font-semibold'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 truncate">
+                <span className="text-sm shrink-0">🦴</span>
+                {!collapsed && <span className="truncate">百句长难句精拆</span>}
+              </span>
+              {!collapsed && <span className="text-[10px] font-mono opacity-70">100</span>}
+            </button>
+          </div>
+
+          {/* Group 3: 4-Skill Free Practice Arena */}
+          <div className="space-y-1">
+            {!collapsed && (
+              <div className="px-2.5 pb-0.5 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+                四科全真训练
               </div>
             )}
 
@@ -565,7 +619,7 @@ export const App: React.FC = () => {
                   type="button"
                   onClick={() => handleSelectTab(tabId)}
                   title={item.label}
-                  className={`w-full px-2.5 py-2 rounded-xl text-left text-xs flex items-center justify-between transition ${
+                  className={`w-full px-2.5 py-1.5 rounded-xl text-left text-xs flex items-center justify-between transition ${
                     active
                       ? 'bg-blue-600 text-white font-bold shadow-2xs'
                       : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 font-semibold'
@@ -589,10 +643,10 @@ export const App: React.FC = () => {
             })}
           </div>
 
-          {/* Group 3: Utilities */}
+          {/* Group 4: Utilities */}
           <div className="space-y-1">
             {!collapsed && (
-              <div className="px-2.5 pb-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+              <div className="px-2.5 pb-0.5 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
                 工具与数据
               </div>
             )}
@@ -604,7 +658,7 @@ export const App: React.FC = () => {
                 setCambridgeOpen(true);
               }}
               title="录入剑桥真题错题"
-              className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition"
+              className="w-full px-2.5 py-1.5 rounded-xl text-left text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition"
             >
               <span className="text-sm shrink-0">➕</span>
               {!collapsed && <span className="truncate">记剑桥真题错题</span>}
@@ -614,7 +668,7 @@ export const App: React.FC = () => {
               type="button"
               onClick={() => handleSelectTab('sync')}
               title="AI 复盘与备份"
-              className={`w-full px-2.5 py-2 rounded-xl text-left text-xs flex items-center gap-2.5 transition ${
+              className={`w-full px-2.5 py-1.5 rounded-xl text-left text-xs flex items-center gap-2.5 transition ${
                 activeTab === 'sync'
                   ? 'bg-blue-600 text-white font-bold shadow-2xs'
                   : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 font-semibold'
@@ -696,7 +750,6 @@ export const App: React.FC = () => {
         onDataRestored={() => void refreshPlan(true)}
       />
 
-      {/* Toast */}
       {toastMsg && (
         <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-2.5 text-xs shadow-xl flex items-center justify-between gap-3 animate-fade-up">
           <span className="font-semibold leading-relaxed">{toastMsg}</span>
@@ -710,7 +763,6 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {/* Mobile (<640px) Slide-Over Left Sidebar Drawer */}
       {mobileDrawerOpen && (
         <div className="sm:hidden fixed inset-0 z-50 flex">
           <div className="w-64 h-full bg-slate-50 dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl">
@@ -724,7 +776,6 @@ export const App: React.FC = () => {
       )}
 
       <div className="flex-1 min-h-0 flex">
-        {/* Persistent Full-Height Left Sidebar (visible on ALL screens >= 640px!) */}
         <aside
           className={`hidden sm:block h-full bg-slate-50/90 dark:bg-slate-900/90 border-r border-slate-200/80 dark:border-slate-800 shrink-0 transition-all duration-200 ${
             sidebarCollapsed ? 'w-14' : 'w-60'
@@ -733,9 +784,7 @@ export const App: React.FC = () => {
           {renderSidebarBody(sidebarCollapsed)}
         </aside>
 
-        {/* Clean, Focused Right Workspace */}
         <div className="flex-1 min-w-0 h-full flex flex-col bg-white dark:bg-slate-950">
-          {/* Minimalist Top Breadcrumb Header (Zero Button Clutter!) */}
           <header className="h-14 px-4 sm:px-7 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-white/90 dark:bg-slate-950/90 backdrop-blur-xs">
             <div className="flex items-center gap-2.5 min-w-0 text-xs sm:text-sm">
               <button
@@ -756,7 +805,9 @@ export const App: React.FC = () => {
                   }
                 }}
                 className={`font-extrabold truncate ${
-                  activeTab === 'curriculum' && activeLessonId ? 'text-slate-500 hover:text-slate-900 dark:hover:text-white' : ''
+                  activeTab === 'curriculum' && activeLessonId
+                    ? 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                    : ''
                 }`}
               >
                 {currentMeta.icon} {currentMeta.label}
@@ -805,7 +856,6 @@ export const App: React.FC = () => {
             </div>
           </header>
 
-          {/* Immersive Flow Runner Strip (Only active during 4-step playlist run) */}
           {flowStepIdx !== null && plan && (
             <div className="px-6 py-2 bg-blue-600 text-white flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
               <div className="flex items-center gap-2.5">
@@ -836,7 +886,6 @@ export const App: React.FC = () => {
             </div>
           )}
 
-          {/* Independently Scrollable Focused Workspace */}
           <main className="flex-1 overflow-y-auto bg-slate-50/40 dark:bg-slate-950">
             <div className="max-w-5xl mx-auto p-4 sm:p-7">
               {activeTab === 'curriculum' && curriculum && (
@@ -856,6 +905,10 @@ export const App: React.FC = () => {
               {activeTab === 'vault' && curriculum && (
                 <BookmarkVaultView curriculum={curriculum} onNotify={notify} />
               )}
+
+              {activeTab === 'paraphrase' && <ParaphraseReflexView onNotify={notify} />}
+
+              {activeTab === 'sentences100' && <HundredSentencesView />}
 
               {activeTab === 'flow' && (
                 <FlowRunnerView

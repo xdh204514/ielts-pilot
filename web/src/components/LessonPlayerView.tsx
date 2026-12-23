@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { DualModeSentenceBuilder } from './DualModeSentenceBuilder';
 import { playPronunciation } from '../engine/audioEngine';
 import {
   playErrorThud,
@@ -9,20 +10,27 @@ import {
 import { computePureCharDiff, isAnswerAccepted, type PureSpellDiffResult } from '../engine/spellDiff';
 import type {
   InteractiveLesson,
+  LessonIndexEntry,
   ScaffoldedDrill,
   SyllableVocabDrill,
 } from '../types/curriculum';
 
 interface LessonPlayerViewProps {
   lesson: InteractiveLesson;
-  nextLesson?: InteractiveLesson;
+  nextLesson?: LessonIndexEntry;
   bookmarkCount: number;
-  isCompletedBefore: boolean;
+  currentStars: 0 | 1 | 2 | 3;
   onBackToMap: () => void;
   onOpenLessonBookmarks: () => void;
-  onCompleteLesson: (lesson: InteractiveLesson) => Promise<{ newlyEnrolledCards: number }>;
-  onGoNextLesson: (next: InteractiveLesson) => void;
-  onJumpArenaModule?: (arenaModule: NonNullable<InteractiveLesson['arenaJumpModule']>) => void;
+  onCompleteLesson: (
+    lesson: InteractiveLesson,
+    earnedStars: 1 | 2 | 3
+  ) => Promise<{ newlyEnrolledCards: number; stars: 1 | 2 | 3 }>;
+  onGoNextLesson: (next: LessonIndexEntry) => void;
+  onJumpArenaModule?: (
+    arenaModule: NonNullable<InteractiveLesson['arenaJumpModule']>,
+    markStar3?: boolean
+  ) => void;
   onNotify: (msg: string) => void;
 }
 
@@ -98,11 +106,322 @@ const SingleScaffoldedDrillCard: React.FC<{
   const recorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<BlobPart[]>([]);
 
+  // 6) paraphrase_reflex state
+  const [selectedParaStem, setSelectedParaStem] = useState<number | null>(null);
+  const [matchedParaSet, setMatchedParaSet] = useState<Record<number, boolean>>({});
+  const [wrongParaRightIdx, setWrongParaRightIdx] = useState<number | null>(null);
+
+  // 7) sentence_dictation state
+  const [dictInputs, setDictInputs] = useState<Record<number, string>>({});
+  const [dictChecked, setDictChecked] = useState(false);
+
+  // 8) multi_question_passage state
+  const [mqAnswers, setMqAnswers] = useState<Record<string, number>>({});
+
   useEffect(() => {
     return () => {
       if (audioBlobUrl) URL.revokeObjectURL(audioBlobUrl);
     };
   }, [audioBlobUrl]);
+
+  // ==================== V6 NEW DRILL #1: DUAL-MODE SENTENCE BUILDER ====================
+  if (drill.kind === 'dual_mode_sentence_builder') {
+    return (
+      <DualModeSentenceBuilder
+        badge={`微练 ${drillIndex + 1} · 汉译英双模连词成句`}
+        zhPrompt={drill.zhPrompt}
+        grammarHint={drill.grammarHint}
+        chunks={drill.chunks}
+        distractorChunks={drill.distractorChunks}
+        fullSentence={drill.fullSentence}
+        onSolved={onSolved}
+      />
+    );
+  }
+
+  // ==================== V6 NEW DRILL #2: 538/179 PARAPHRASE REFLEX ====================
+  if (drill.kind === 'paraphrase_reflex') {
+    const rightOrder = deterministicShuffle(
+      drill.pairs.map((p, origIdx) => ({ p, origIdx })),
+      `para_${drillIndex}_${drill.pairs[0]?.stem || ''}`
+    );
+    const allMatched = drill.pairs.every((_, i) => matchedParaSet[i]);
+
+    return (
+      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <span className="px-2.5 py-0.5 rounded-lg bg-amber-500/12 text-amber-700 dark:text-amber-300 text-xs font-extrabold">
+            微练 {drillIndex + 1} · {drill.title || '538/179 英英同义改写快反配对'}
+          </span>
+          {allMatched && (
+            <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">✓ 全部秒配</span>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 text-xs">
+          <div className="space-y-2">
+            <div className="text-[11px] font-bold text-slate-400">点选题干词 (Stem)</div>
+            {drill.pairs.map((p, idx) => {
+              const done = matchedParaSet[idx];
+              const active = selectedParaStem === idx;
+              return (
+                <button
+                  key={p.stem}
+                  type="button"
+                  disabled={done}
+                  onClick={() => {
+                    playKeyClick();
+                    setSelectedParaStem(idx);
+                    playPronunciation({ text: p.stem, rate: 1.0, accent: 'en-GB' });
+                  }}
+                  className={`w-full p-3 rounded-xl border text-left font-serif transition ${
+                    done
+                      ? 'border-emerald-500/30 bg-emerald-500/8 text-emerald-700 dark:text-emerald-400 opacity-65'
+                      : active
+                        ? 'border-2 border-blue-600 bg-blue-600/10 text-blue-700 dark:text-blue-300 font-extrabold'
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 font-semibold'
+                  }`}
+                >
+                  <div>{p.stem}</div>
+                  {done && <div className="text-[10px] font-sans mt-0.5">{p.zh}</div>}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="space-y-2">
+            <div className="text-[11px] font-bold text-slate-400">点选原文/音频改写</div>
+            {rightOrder.map(({ p, origIdx }) => {
+              const done = matchedParaSet[origIdx];
+              const wrong = wrongParaRightIdx === origIdx;
+              return (
+                <button
+                  key={p.paraphrase}
+                  type="button"
+                  disabled={done}
+                  onClick={() => {
+                    if (selectedParaStem === null || done) return;
+                    if (selectedParaStem === origIdx) {
+                      playSuccessDing();
+                      const next = { ...matchedParaSet, [origIdx]: true };
+                      setMatchedParaSet(next);
+                      setSelectedParaStem(null);
+                      if (drill.pairs.every((_, i) => next[i])) {
+                        onSolved();
+                      }
+                    } else {
+                      playErrorThud();
+                      setWrongParaRightIdx(origIdx);
+                      window.setTimeout(() => setWrongParaRightIdx(null), 320);
+                    }
+                  }}
+                  className={`w-full p-3 rounded-xl border text-left font-serif transition ${
+                    done
+                      ? 'border-emerald-500/30 bg-emerald-500/8 text-emerald-700 dark:text-emerald-400 opacity-65'
+                      : wrong
+                        ? 'border-rose-500 bg-rose-500/12 animate-shake'
+                        : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-indigo-500 font-semibold'
+                  }`}
+                >
+                  <div>{p.paraphrase}</div>
+                  {done && <div className="text-[10px] font-sans mt-0.5">✓ {p.ruleType}</div>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ==================== V6 NEW DRILL #3: CONNECTED-SPEECH SENTENCE DICTATION ====================
+  if (drill.kind === 'sentence_dictation') {
+    const chunks = drill.template.split(/(\[\d+\])/g);
+    const slotCnt = drill.expectedWords.length;
+    const allFilled = Array.from({ length: slotCnt }).every((_, i) => Boolean(dictInputs[i]?.trim()));
+    const allOk =
+      dictChecked &&
+      drill.expectedWords.every((exp, i) => isAnswerAccepted([exp], dictInputs[i] || ''));
+
+    return (
+      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="px-2.5 py-0.5 rounded-lg bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">
+            微练 {drillIndex + 1} · 连读语流逐句精听挖空
+          </span>
+          <div className="flex items-center gap-1.5 text-xs">
+            <button
+              type="button"
+              onClick={() => playPronunciation({ text: drill.speakText, rate: 0.85, accent: 'en-GB' })}
+              className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold"
+            >
+              🐢 0.85x 慢放辨音
+            </button>
+            <button
+              type="button"
+              onClick={() => playPronunciation({ text: drill.speakText, rate: 1.0, accent: 'en-GB' })}
+              className="px-3 py-1 rounded-lg bg-blue-600 text-white font-extrabold"
+            >
+              🔊 1.0x 原速精听
+            </button>
+          </div>
+        </div>
+
+        {drill.phoneticTip && (
+          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
+            👂 <strong>听辨要点：</strong>
+            {drill.phoneticTip}
+          </div>
+        )}
+
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-serif leading-[2.3]">
+          {chunks.map((c, idx) => {
+            const m = c.match(/^\[(\d+)\]$/);
+            if (!m) return <span key={idx}>{c}</span>;
+            const sIdx = Number(m[1]);
+            const val = dictInputs[sIdx] || '';
+            const exp = drill.expectedWords[sIdx] || '';
+            const slotOk = dictChecked && isAnswerAccepted([exp], val);
+            return (
+              <input
+                key={idx}
+                type="text"
+                value={val}
+                onChange={(e) => {
+                  setDictChecked(false);
+                  setDictInputs((prev) => ({ ...prev, [sIdx]: e.target.value }));
+                }}
+                autoComplete="off"
+                autoCorrect="off"
+                autoCapitalize="off"
+                spellCheck={false}
+                placeholder={`第${sIdx + 1}空`}
+                className={`mx-1 px-2.5 py-0.5 rounded-lg border-2 font-mono text-sm w-32 focus:outline-none ${
+                  !dictChecked
+                    ? 'border-blue-500/50 bg-white dark:bg-slate-900'
+                    : slotOk
+                      ? 'border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold'
+                      : 'border-rose-500 bg-rose-500/10 text-rose-600'
+                }`}
+              />
+            );
+          })}
+        </div>
+
+        <div className="flex justify-end">
+          <button
+            type="button"
+            disabled={!allFilled}
+            onClick={() => {
+              setDictChecked(true);
+              const ok = drill.expectedWords.every((exp, i) =>
+                isAnswerAccepted([exp], dictInputs[i] || '')
+              );
+              if (ok) playSuccessDing();
+              else playErrorThud();
+              onSolved();
+            }}
+            className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+          >
+            核对精听答案
+          </button>
+        </div>
+
+        {dictChecked && (
+          <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs space-y-1">
+            <div className="font-extrabold">
+              {allOk
+                ? '✅ 连贯语流精听全对！'
+                : `💡 标准填词：${drill.expectedWords.join(' / ')}`}
+            </div>
+            <div className="font-serif text-slate-600 dark:text-slate-300">原文：{drill.speakText}</div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // ==================== V6 NEW DRILL #4: PARALLEL READING MULTI-TYPE PASSAGE ====================
+  if (drill.kind === 'multi_question_passage') {
+    return (
+      <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600/12 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
+            微练 {drillIndex + 1} · 多段混合题型平行阅读（{drill.title}）
+          </span>
+        </div>
+
+        {/* Multi-Paragraph Passage */}
+        <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3 font-serif text-xs sm:text-sm leading-relaxed">
+          {drill.paragraphs.map((para) => (
+            <p key={para.label}>
+              <strong className="inline-block px-1.5 py-0.2 mr-2 rounded bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-sans text-xs">
+                [{para.label}]
+              </strong>
+              {para.text}
+            </p>
+          ))}
+        </div>
+
+        {/* Mixed Question Set */}
+        <div className="space-y-3">
+          {drill.questions.map((q, qIdx) => {
+            const picked = mqAnswers[q.qId];
+            return (
+              <div
+                key={q.qId}
+                className="p-4 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/60 space-y-2.5 text-xs"
+              >
+                <div className="flex items-center gap-2">
+                  <span className="px-2 py-0.5 rounded bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold text-[11px]">
+                    Q{qIdx + 1} · {q.qTypeLabel}
+                  </span>
+                </div>
+                <div className="font-bold text-xs sm:text-sm">{q.prompt}</div>
+                <div className="space-y-1.5">
+                  {q.options.map((opt, oIdx) => {
+                    const isChosen = picked === oIdx;
+                    const isRight = q.correctIndex === oIdx;
+                    let cls = 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900';
+                    if (picked !== undefined) {
+                      if (isRight) {
+                        cls = 'border-emerald-500 bg-emerald-500/12 text-emerald-800 dark:text-emerald-300 font-bold';
+                      } else if (isChosen) {
+                        cls = 'border-rose-500 bg-rose-500/12 text-rose-700';
+                      }
+                    }
+                    return (
+                      <button
+                        key={opt}
+                        type="button"
+                        onClick={() => {
+                          const next = { ...mqAnswers, [q.qId]: oIdx };
+                          setMqAnswers(next);
+                          if (isRight) playSuccessDing();
+                          else playErrorThud();
+                          if (drill.questions.every((item) => next[item.qId] !== undefined)) {
+                            onSolved();
+                          }
+                        }}
+                        className={`w-full p-2.5 rounded-lg border text-left transition ${cls}`}
+                      >
+                        {opt}
+                      </button>
+                    );
+                  })}
+                </div>
+                {picked !== undefined && (
+                  <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-slate-700 dark:text-slate-200 leading-relaxed">
+                    💡 {q.explanation}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    );
+  }
 
   if (drill.kind === 'svo_spotter') {
     const targetSet = new Set(drill.targetIndices);
@@ -641,7 +960,7 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
   lesson,
   nextLesson,
   bookmarkCount,
-  isCompletedBefore,
+  currentStars,
   onBackToMap,
   onOpenLessonBookmarks,
   onCompleteLesson,
@@ -665,9 +984,12 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
   const [activeVocabPopover, setActiveVocabPopover] = useState<SyllableVocabDrill | null>(null);
   const [readingQuizChoice, setReadingQuizChoice] = useState<number | null>(null);
 
-  // Step 4 state: scaffolded drills & completion
+  // Step 4 state: scaffolded drills & 3-star completion
   const [solvedDrills, setSolvedDrills] = useState<Record<number, boolean>>({});
-  const [completionInfo, setCompletionInfo] = useState<{ newlyEnrolledCards: number } | null>(null);
+  const [completionInfo, setCompletionInfo] = useState<{
+    newlyEnrolledCards: number;
+    stars: 1 | 2 | 3;
+  } | null>(null);
   const [completing, setCompleting] = useState(false);
 
   // Reset internal player state whenever switching to another lesson
@@ -749,10 +1071,13 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
     [lesson.microReading.segments]
   );
 
-  const handleFinishLesson = async () => {
+  const handleFinishLesson = async (requestedStars?: 1 | 2) => {
     setCompleting(true);
     try {
-      const res = await onCompleteLesson(lesson);
+      const solvedCount = Object.keys(solvedDrills).length;
+      const autoStars: 1 | 2 =
+        requestedStars ?? (solvedCount >= Math.max(2, lesson.scaffoldedDrills.length - 1) ? 2 : 1);
+      const res = await onCompleteLesson(lesson, autoStars);
       playMilestoneChord();
       setCompletionInfo(res);
     } finally {
@@ -786,9 +1111,9 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                   {lesson.lessonId}
                 </span>
                 <h2 className="text-sm sm:text-base font-extrabold truncate">{lesson.title}</h2>
-                {isCompletedBefore && (
-                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[11px] font-bold shrink-0">
-                    ✓ 已通关
+                {currentStars > 0 && (
+                  <span className="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold shrink-0">
+                    {'⭐'.repeat(currentStars)}
                   </span>
                 )}
               </div>
@@ -1435,16 +1760,16 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
             </div>
           )}
 
-          {/* Lesson Completion & FSRS Enrollment Banner */}
+          {/* Lesson 3-Star Completion & FSRS Enrollment Banner */}
           {!completionInfo ? (
             <div className="p-6 rounded-3xl border-2 border-emerald-500/40 bg-emerald-500/8 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="text-sm sm:text-base font-extrabold text-emerald-800 dark:text-emerald-300">
-                  🏁 准备通关 {lesson.lessonId}《{lesson.title}》
+                  🏁 结算本课掌握度 · {lesson.lessonId}《{lesson.title}》
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-300">
-                  已完成微练 {Object.keys(solvedDrills).length} / {lesson.scaffoldedDrills.length} · 点击通关后，本课{' '}
-                  <strong>{lesson.vocabDrills.length} 个核心词</strong>将自动排入你的个人遗忘曲线按时复习！
+                  已完成随堂实操 <strong>{Object.keys(solvedDrills).length} / {lesson.scaffoldedDrills.length}</strong> 组（完成大部分可点亮{' '}
+                  <strong>⭐⭐ 二星熟句型</strong>，学完前三步亦可先拿 <strong>⭐ 一星懂方法</strong> 不锁死后续进度）。
                 </p>
               </div>
               <button
@@ -1453,23 +1778,39 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                 onClick={() => void handleFinishLesson()}
                 className="px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold shadow-md"
               >
-                🎉 完成本课 · 解锁下一关并排入复习曲线
+                🎉 结算星级并排入复习曲线
               </button>
             </div>
           ) : (
             <div className="p-6 rounded-3xl border-2 border-blue-600/45 bg-blue-600/8 space-y-4">
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="text-base sm:text-lg font-extrabold text-blue-700 dark:text-blue-300">
-                  🎉 恭喜通关 {lesson.lessonId}！今日学习热力格已记录
+                  🎉 已点亮 {'⭐'.repeat(completionInfo.stars)}（{completionInfo.stars} / 3 星）！
                 </div>
                 <p className="text-xs text-slate-600 dark:text-slate-300">
                   {completionInfo.newlyEnrolledCards > 0
-                    ? `已将本课 ${completionInfo.newlyEnrolledCards} 个新核心词汇加入你的个人记忆复习队列，明天将按遗忘曲线科学唤醒。`
-                    : '本课核心词汇均已在你的个人记忆复习库中持续跟进。'}
+                    ? `已将本课 ${completionInfo.newlyEnrolledCards} 个新核心词汇加入个人记忆复习队列。`
+                    : '本课核心词汇已在你的个人记忆复习库中持续跟进。'}
                 </p>
+                {lesson.star3Homework && (
+                  <div className="p-3 rounded-xl bg-white/80 dark:bg-slate-900 border border-amber-500/30 text-xs text-slate-700 dark:text-slate-200">
+                    ⭐⭐⭐ <strong>三星刻意练习目标（建议约 {lesson.practiceMinutes} 分钟，可穿插在每日课表逐步完成）：</strong>
+                    {lesson.star3Homework}
+                  </div>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
+                {lesson.arenaJumpModule && onJumpArenaModule && (
+                  <button
+                    type="button"
+                    onClick={() => onJumpArenaModule(lesson.arenaJumpModule!, true)}
+                    className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 text-xs sm:text-sm font-extrabold shadow-xs"
+                  >
+                    ⭐⭐⭐ 去完成三星刻意练习任务 →
+                  </button>
+                )}
+
                 {nextLesson && (
                   <button
                     type="button"
@@ -1480,22 +1821,12 @@ export const LessonPlayerView: React.FC<LessonPlayerViewProps> = ({
                   </button>
                 )}
 
-                {lesson.arenaJumpModule && onJumpArenaModule && (
-                  <button
-                    type="button"
-                    onClick={() => onJumpArenaModule(lesson.arenaJumpModule!)}
-                    className="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-extrabold"
-                  >
-                    🚀 前往专项全真训练舱实战演练 →
-                  </button>
-                )}
-
                 <button
                   type="button"
                   onClick={onBackToMap}
                   className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold"
                 >
-                  返回五阶闯关地图
+                  返回阶段课表
                 </button>
               </div>
             </div>
