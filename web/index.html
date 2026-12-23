@@ -2,6 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <meta name="theme-color" content="#2563eb" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -41,12 +42,12 @@
       (function () {
         window.__healIeltsSw = function (force) {
           try {
-            if (!force && sessionStorage.getItem('ielts_sw_healed_v60') === '1') {
+            if (!force && sessionStorage.getItem('ielts_sw_healed_v61') === '1') {
               var btn = document.getElementById('boot-heal-btn');
               if (btn) btn.style.display = 'inline-block';
               return;
             }
-            sessionStorage.setItem('ielts_sw_healed_v60', '1');
+            sessionStorage.setItem('ielts_sw_healed_v61', '1');
             var p1 = ('serviceWorker' in navigator)
               ? navigator.serviceWorker.getRegistrations().then(function (regs) {
                   return Promise.all(regs.map(function (r) { return r.unregister(); }));
@@ -67,7 +68,7 @@
               })
             );
             Promise.all([p1, p2, p3]).finally(function () {
-              window.location.replace(window.location.pathname + '?v=60_' + Date.now());
+              window.location.replace(window.location.pathname + '?v=61_' + Date.now());
             });
           } catch (e) {
             window.location.reload();

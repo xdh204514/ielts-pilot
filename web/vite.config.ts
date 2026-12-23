@@ -13,9 +13,9 @@ export default defineConfig({
       output: {
         // Single atomic app bundle with versioned prefix prevents partial chunk skew
         // and bypasses any poisoned historical chunk URLs in browser/edge HTTP caches.
-        entryFileNames: 'assets/app-v60-[hash].js',
-        chunkFileNames: 'assets/chunk-v60-[hash].js',
-        assetFileNames: 'assets/asset-v60-[hash].[ext]',
+        entryFileNames: 'assets/app-v61-[hash].js',
+        chunkFileNames: 'assets/chunk-v61-[hash].js',
+        assetFileNames: 'assets/asset-v61-[hash].[ext]',
       },
     },
   },
@@ -55,6 +55,7 @@ export default defineConfig({
         navigateFallback: 'index.html',
         // Never intercept static asset, pack JSON, or SW script requests with index.html!
         navigateFallbackDenylist: [
+          /\/api\//,
           /\/assets\//,
           /\/packs\//,
           /\/icons\//,

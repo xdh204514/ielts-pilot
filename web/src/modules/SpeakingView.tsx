@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { addOrGetFsrsCard, buildClozePattern, db, recordPracticeActivity } from '../db/db';
-import { speakViaTts } from '../engine/audioEngine';
+import { playPronunciation } from '../engine/audioEngine';
 import { playSuccessDing } from '../engine/soundEffects';
 import type { SpeakingRecordingSegment } from '../types/pack';
 
@@ -478,7 +478,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({ onNotify, onComplete
                             <span className="font-bold text-sm">{slot.label}</span>
                             <button
                               type="button"
-                              onClick={() => speakViaTts(slot.promptText, 1.0, 'en-GB')}
+                              onClick={() => playPronunciation({ text: slot.promptText, rate: 1.0, accent: 'en-GB' })}
                               className="px-2.5 py-0.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-medium"
                             >
                               🔊 听考官提问
