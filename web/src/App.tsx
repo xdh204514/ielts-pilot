@@ -26,6 +26,7 @@ import type {
   CurriculumPackV5,
   InteractiveLesson,
   PersonalizedStudyRoadmap,
+  StageId,
 } from './types/curriculum';
 import type { PlaylistStep, StudyPlanRecord, UserProfileRecord } from './types/pack';
 
@@ -40,107 +41,62 @@ type NavTabId =
   | 'speaking'
   | 'sync';
 
-const NAV_ITEMS: Array<{
-  id: NavTabId;
-  group: 'guided' | 'arena';
-  icon: string;
-  label: string;
-  short: string;
-  sub: string;
-  hint: string;
-  showInMobileDock?: boolean;
-}> = [
-  {
-    id: 'curriculum',
-    group: 'guided',
+const NAV_META: Record<NavTabId, { icon: string; label: string; groupLabel: string; hint: string }> = {
+  curriculum: {
     icon: '🗺️',
-    label: '五阶通关课',
-    short: '五阶课',
-    sub: '5 大阶段 · 36 节零基础自包含互动教案（先精讲 ➔ 切音节 ➔ 拆长句 ➔ 搭梯子微练）',
-    hint: '🌱 每通关 1 课自动将本课核心新词汇入你的遗忘曲线；有四六级底子可点「3分钟摸底」智能跳过基础阶',
-    showInMobileDock: true,
+    label: '五阶通关课程',
+    groupLabel: '主线带教',
+    hint: '🌱 每通关 1 课自动将新词汇入记忆曲线；在左侧可随时切换第 1~5 阶段',
   },
-  {
-    id: 'vault',
-    group: 'guided',
+  vault: {
     icon: '🗂️',
-    label: '随身资料夹',
-    short: '资料夹',
-    sub: '阶段挂合集 · 36 课挂单点视频/文章 · 粘贴口令自动猜课 · 导出资料单分享朋友',
+    label: '随身外挂资料夹',
+    groupLabel: '主线带教',
     hint: '📎 直接粘贴抖音 / B站 / 小红书分享口令，系统自动清洗链接并匹配对应课节',
-    showInMobileDock: false,
   },
-  {
-    id: 'flow',
-    group: 'arena',
+  flow: {
     icon: '🧭',
-    label: '自由刷题舱',
-    short: '刷题舱',
-    sub: '每日四科沉浸闯关 · 28 天学习热力图 · 四千词掌握进度总览',
-    hint: '💡 建议每天按「记忆唤醒 ➔ 听写盲打 ➔ 双栏阅读 ➔ 表达实战」顺序完成 30 分钟训练',
-    showInMobileDock: true,
+    label: '今日训练课表',
+    groupLabel: '四科专项训练',
+    hint: '💡 按「记忆唤醒 ➔ 听写盲打 ➔ 双栏阅读 ➔ 表达实战」顺序完成每日训练',
   },
-  {
-    id: 'fsrs',
-    group: 'arena',
+  fsrs: {
     icon: '🧠',
-    label: '记忆与词库',
-    short: '词库',
-    sub: '遗忘曲线闪卡复习 · 4,480 词三层分仓词库浏览 · 个人错题本',
-    hint: '⌨️ 快捷键：[Enter] 核对拼写 / [Space] 翻开答案 ➔ 数字键 [1-4] 评分 ➔ [⌘Z] 撤销上一张',
-    showInMobileDock: true,
+    label: '记忆与四千词库',
+    groupLabel: '四科专项训练',
+    hint: '⌨️ [Enter] 核对拼写 / [Space] 翻面 ➔ 数字键 [1-4] 评分 ➔ [⌘Z] 撤销',
   },
-  {
-    id: 'listening',
-    group: 'arena',
+  listening: {
     icon: '🎧',
-    label: '听力盲打',
-    short: '听力',
-    sub: '15 章 1,420 核心必拼语料 · 逐字母节奏跟打与盲听纠偏',
-    hint: '⌨️ 快捷键：[Enter] 提交判分 | [Tab] 重播发音 | [Shift+Tab] 查看提示 | [Space] 输入词组空格',
-    showInMobileDock: true,
+    label: '听力语料盲打',
+    groupLabel: '四科专项训练',
+    hint: '⌨️ [Enter] 提交判分 | [Tab] 重播发音 | [Shift+Tab] 查看提示',
   },
-  {
-    id: 'reading',
-    group: 'arena',
+  reading: {
     icon: '📖',
-    label: '双栏阅读',
-    short: '阅读',
-    sub: '1:1 仿官方机考左右分栏卷面 · 荧光笔定位与真伪未提及逻辑训练',
-    hint: '🖍️ 在左侧文章拖拽或点击首尾词涂上荧光笔，再点击右侧 TRUE / FALSE / NOT GIVEN 提交',
-    showInMobileDock: true,
+    label: '双栏学术阅读',
+    groupLabel: '四科专项训练',
+    hint: '🖍️ 在左侧原文划荧光笔锁定证据句，再在右侧判断 TRUE / FALSE / NOT GIVEN',
   },
-  {
-    id: 'writing',
-    group: 'arena',
+  writing: {
     icon: '✍️',
-    label: '机考写作',
-    short: '写作',
-    sub: 'Task 1 图表与 Task 2 议论文限时模考 · 考官四维批改与历史作文集',
-    hint: '🖥️ 已关闭浏览器自动拼写提示以还原真实考场环境，草稿实时自动保存',
-    showInMobileDock: true,
+    label: '机考限时写作',
+    groupLabel: '四科专项训练',
+    hint: '🖥️ 已关闭拼写自动纠错以还原考场，草稿实时保存在本地',
   },
-  {
-    id: 'speaking',
-    group: 'arena',
+  speaking: {
     icon: '🎙️',
-    label: '口语模考',
-    short: '口语',
-    sub: '8 组高频万能串题卡 · 1 分钟关键词白板 + Part 2 & Part 3 连考录音室',
-    hint: '🎧 录音完毕后建议立即回听一遍，重点自查过去时态与句间停顿流利度',
-    showInMobileDock: true,
+    label: '口语串题录音',
+    groupLabel: '四科专项训练',
+    hint: '🎧 1 分钟关键词白板 + Part 2 & Part 3 连录自检',
   },
-  {
-    id: 'sync',
-    group: 'arena',
+  sync: {
     icon: '✨',
-    label: '私教与数据',
-    short: '私教',
-    sub: 'AI 复盘定制课表 · 扩展题包导入 · 跨设备学习进度迁移备份',
-    hint: '🔒 所有练习记录与录音均保存在你的设备本地，支持随时导出备份文件',
-    showInMobileDock: true,
+    label: 'AI 复盘与数据',
+    groupLabel: '系统与备份',
+    hint: '🔒 所有学习进度与录音均保存在设备本地，支持随时导出备份',
   },
-];
+};
 
 function detectTouchTablet(): boolean {
   if (typeof window === 'undefined') return false;
@@ -160,8 +116,15 @@ export const App: React.FC = () => {
   const [booting, setBooting] = useState(true);
   const [bootError, setBootError] = useState<string | null>(null);
   const [curriculum, setCurriculum] = useState<CurriculumPackV5 | null>(null);
+
   const [activeTab, setActiveTab] = useState<NavTabId>('curriculum');
+  const [selectedStageId, setSelectedStageId] = useState<StageId>('stage_1');
+  const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
   const [initialTrackApplied, setInitialTrackApplied] = useState(false);
+
+  // Sidebar collapse (desktop/tablet >=640px) & drawer (<640px)
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
 
   const [fsrsSubView, setFsrsSubView] = useState<'review' | 'catalog' | 'collocations' | 'mistakes'>('review');
   const [plan, setPlan] = useState<StudyPlanRecord | null>(null);
@@ -182,6 +145,7 @@ export const App: React.FC = () => {
   const [useSoftKeyboard, setUseSoftKeyboard] = useState<boolean>(() => detectTouchTablet());
 
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
+  const lessonProgressRows = useLiveQuery(() => db.lessonProgress.toArray(), []) ?? [];
   const listenCount = useLiveQuery(() => db.listeningItems.count(), []) ?? 0;
   const readingVocabCount = useLiveQuery(() => db.readingVocabItems.count(), []) ?? 0;
   const collocCount = useLiveQuery(() => db.collocationItems.count(), []) ?? 0;
@@ -204,7 +168,7 @@ export const App: React.FC = () => {
 
   useEffect(() => {
     if (!toastMsg) return;
-    const t = window.setTimeout(() => setToastMsg(null), 4500);
+    const t = window.setTimeout(() => setToastMsg(null), 4200);
     return () => window.clearTimeout(t);
   }, [toastMsg]);
 
@@ -246,11 +210,13 @@ export const App: React.FC = () => {
     };
   }, [refreshPlan]);
 
-  // Honor user's preferred track & auto-open Stage 0 Panoramic Guide on first visit
   useEffect(() => {
     if (booting || !profile) return;
     if (!initialTrackApplied) {
       setInitialTrackApplied(true);
+      if (profile.roadmap?.entryStageId) {
+        setSelectedStageId(profile.roadmap.entryStageId);
+      }
       if (profile.preferredTrack === 'arena') {
         setActiveTab('flow');
       } else {
@@ -274,27 +240,53 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('keydown', onPhysicalKey);
   }, [isTouchDevice]);
 
-  const handleSwitchTopTrack = async (track: 'curriculum' | 'arena') => {
+  const completedLessonSet = useMemo(
+    () => new Set(lessonProgressRows.filter((r) => r.status === 'completed').map((r) => r.lessonId)),
+    [lessonProgressRows]
+  );
+
+  const exemptStageSet = useMemo(
+    () => new Set<StageId>(profile?.roadmap?.exemptStageIds || []),
+    [profile?.roadmap?.exemptStageIds]
+  );
+
+  const handleSelectTab = (tab: NavTabId) => {
     setFlowStepIdx(null);
     setActiveFilterTag(undefined);
-    setActiveTab(track === 'curriculum' ? 'curriculum' : 'flow');
+    if (tab === 'fsrs') setFsrsSubView('review');
+    if (tab === 'curriculum') setActiveLessonId(null);
+    setActiveTab(tab);
+    setMobileDrawerOpen(false);
     if (profile) {
-      await db.profile.update('singleton', { preferredTrack: track });
+      const nextTrack = tab === 'curriculum' || tab === 'vault' ? 'curriculum' : 'arena';
+      if (profile.preferredTrack !== nextTrack) {
+        void db.profile.update('singleton', { preferredTrack: nextTrack });
+      }
     }
+  };
+
+  const handleSelectStageInSidebar = (stageId: StageId) => {
+    setFlowStepIdx(null);
+    setSelectedStageId(stageId);
+    setActiveLessonId(null);
+    setActiveTab('curriculum');
+    setMobileDrawerOpen(false);
   };
 
   const handleApplyRoadmap = async (roadmap: PersonalizedStudyRoadmap) => {
     if (!curriculum) return;
     const { sampledExemptWords } = await applyRoadmapAndExemptions(roadmap, curriculum.lessons);
     await refreshPlan(true);
+    setSelectedStageId(roadmap.entryStageId);
+    setActiveLessonId(null);
     const goArena = roadmap.estimatedBand === '6.5+';
     setActiveTab(goArena ? 'flow' : 'curriculum');
     notify(
       roadmap.mode === 'zero_base_direct'
-        ? `🌱 已为你开启零基础五阶带教路线（目标 ${roadmap.targetBand} 分 · 预计 ${roadmap.estimatedWeeksToComplete} 周）！`
-        : `🎯 专属方案已生效：从 ${roadmap.entryStageId.replace('stage_', '第')} 阶起步${
-            sampledExemptWords > 0 ? `（免修阶段已抽样 ${sampledExemptWords} 个核心拼写词托底）` : ''
-          }！`
+        ? `🌱 已开启零基础第一阶路线（目标 ${roadmap.targetBand} 分 · 预计 ${roadmap.estimatedWeeksToComplete} 周）`
+        : `🎯 定级方案已生效：已定位至 ${roadmap.entryStageId.replace('stage_', '第 ')} 阶${
+            sampledExemptWords > 0 ? `（免修阶已抽样 ${sampledExemptWords} 词托底）` : ''
+          }`
     );
   };
 
@@ -305,7 +297,7 @@ export const App: React.FC = () => {
     }
     const nextPlan = await buildOrUpdateDailyPlan();
     setPlan(nextPlan);
-    notify(`目标分数已切换为 ${preset}（默认语速 ${speed}x）`);
+    notify(`目标总分已切换为 ${preset}`);
   };
 
   const handleToggleSound = async () => {
@@ -344,7 +336,7 @@ export const App: React.FC = () => {
       playMilestoneChord();
       setFlowStepIdx(null);
       setActiveTab('flow');
-      notify('🎉 恭喜通关今日全部四节训练！今日学习热力格已点亮！');
+      notify('🎉 恭喜通关今日全部四节训练！');
     }
   };
 
@@ -384,16 +376,12 @@ export const App: React.FC = () => {
     }
   };
 
-  const currentNav = NAV_ITEMS.find((n) => n.id === activeTab) || NAV_ITEMS[0];
-  const totalWordsCount = listenCount + (readingVocabCount || 2750) + collocCount;
-  const isGuidedTrackActive = activeTab === 'curriculum' || activeTab === 'vault';
-
   if (booting) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
-        <div className="text-center space-y-2.5">
-          <div className="text-2xl font-extrabold">🧭 IELTS Pilot</div>
-          <div className="text-xs text-slate-500">正在加载五阶 36 课互动教案与四千词三层词库...</div>
+      <div className="h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
+        <div className="text-center space-y-2">
+          <div className="text-xl font-extrabold">🧭 IELTS Pilot</div>
+          <div className="text-xs text-slate-400">正在就绪离线课程与词库...</div>
         </div>
       </div>
     );
@@ -401,8 +389,8 @@ export const App: React.FC = () => {
 
   if (bootError) {
     return (
-      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
-        <div className="max-w-md rounded-3xl border border-red-500/40 bg-white dark:bg-slate-900 p-6 space-y-3 text-xs">
+      <div className="h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
+        <div className="max-w-md rounded-2xl border border-red-500/40 bg-white dark:bg-slate-900 p-6 space-y-3 text-xs">
           <div className="text-base font-bold text-red-600">资源加载遇到问题</div>
           <p className="text-slate-600 dark:text-slate-300">{bootError}</p>
           <button
@@ -417,12 +405,290 @@ export const App: React.FC = () => {
     );
   }
 
-  const guidedNavItems = NAV_ITEMS.filter((x) => x.group === 'guided');
-  const arenaNavItems = NAV_ITEMS.filter((x) => x.group === 'arena');
-  const mobileDockItems = NAV_ITEMS.filter((x) => x.showInMobileDock);
+  const currentMeta = NAV_META[activeTab];
+  const currentStageMeta = curriculum?.stages.find((s) => s.stageId === selectedStageId);
+  const currentLessonMeta = activeLessonId
+    ? curriculum?.lessons.find((l) => l.lessonId === activeLessonId)
+    : null;
+
+  // Reusable Sidebar Content (shared between persistent sm+ Left Sidebar & <640px Slide-over Drawer)
+  const renderSidebarBody = (collapsed: boolean) => (
+    <div className="h-full flex flex-col justify-between select-none">
+      {/* Top Brand */}
+      <div>
+        <div className="h-14 px-3.5 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+          {!collapsed ? (
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-lg">🧭</span>
+              <div className="truncate">
+                <div className="text-sm font-extrabold tracking-tight leading-none">IELTS Pilot</div>
+                <div className="text-[10px] text-slate-400 mt-0.5">雅思领航舱 V5</div>
+              </div>
+            </div>
+          ) : (
+            <span className="text-lg mx-auto">🧭</span>
+          )}
+
+          <button
+            type="button"
+            onClick={() => {
+              setSidebarCollapsed((v) => !v);
+              setMobileDrawerOpen(false);
+            }}
+            className="hidden sm:inline-flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800 text-xs"
+            title={collapsed ? '展开左侧导航栏' : '收起为紧凑图标栏'}
+          >
+            {collapsed ? '⇥' : '⇤'}
+          </button>
+        </div>
+
+        {/* Navigation Groups */}
+        <div className="px-2.5 py-3 space-y-5 overflow-y-auto max-h-[calc(100vh-175px)]">
+          {/* Group 1: Guided Curriculum */}
+          <div className="space-y-1">
+            {!collapsed && (
+              <div className="px-2.5 pb-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+                零基础带教主线
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => setStageZeroModal({ open: true, mode: 'guide' })}
+              title="雅思入门导览与 3 分钟摸底定级"
+              className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition"
+            >
+              <span className="text-sm shrink-0">📘</span>
+              {!collapsed && <span className="truncate">入门导览与定级</span>}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSelectTab('curriculum')}
+              title="五阶通关课程"
+              className={`w-full px-2.5 py-2 rounded-xl text-left text-xs font-bold flex items-center justify-between transition ${
+                activeTab === 'curriculum'
+                  ? 'bg-blue-600 text-white shadow-2xs'
+                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-800/80'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 truncate">
+                <span className="text-sm shrink-0">🗺️</span>
+                {!collapsed && <span className="truncate">五阶通关课程</span>}
+              </span>
+              {!collapsed && curriculum && (
+                <span
+                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded-md ${
+                    activeTab === 'curriculum'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-200/80 dark:bg-slate-800 text-slate-500'
+                  }`}
+                >
+                  36课
+                </span>
+              )}
+            </button>
+
+            {/* Indented 5-Stage Sub-Navigation Tree directly inside Left Sidebar! */}
+            {!collapsed && curriculum && (
+              <div className="ml-3.5 pl-2.5 border-l border-slate-200 dark:border-slate-800 space-y-0.5 py-1">
+                {curriculum.stages.map((st) => {
+                  const stageLessons = curriculum.lessons.filter((l) => l.stageId === st.stageId);
+                  const doneCnt = exemptStageSet.has(st.stageId)
+                    ? stageLessons.length
+                    : stageLessons.filter((l) => completedLessonSet.has(l.lessonId)).length;
+                  const isCurrentStage = activeTab === 'curriculum' && selectedStageId === st.stageId;
+
+                  return (
+                    <button
+                      key={st.stageId}
+                      type="button"
+                      onClick={() => handleSelectStageInSidebar(st.stageId)}
+                      className={`w-full px-2.5 py-1.5 rounded-lg text-left text-[11px] flex items-center justify-between transition ${
+                        isCurrentStage
+                          ? 'bg-blue-600/10 text-blue-700 dark:text-blue-300 font-extrabold'
+                          : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/40 dark:hover:bg-slate-800/50 font-medium'
+                      }`}
+                    >
+                      <span className="truncate">
+                        {st.icon} 第{st.order}阶 · {st.badge.split('·')[1]?.replace('期', '').trim() || st.title.slice(0, 5)}
+                      </span>
+                      <span className="font-mono text-[10px] opacity-75 shrink-0">
+                        {doneCnt}/{stageLessons.length}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => handleSelectTab('vault')}
+              title="随身外挂资料夹"
+              className={`w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold flex items-center justify-between transition ${
+                activeTab === 'vault'
+                  ? 'bg-blue-600 text-white font-bold shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80'
+              }`}
+            >
+              <span className="flex items-center gap-2.5 truncate">
+                <span className="text-sm shrink-0">🗂️</span>
+                {!collapsed && <span className="truncate">随身资料夹</span>}
+              </span>
+              {!collapsed && bookmarkCount > 0 && (
+                <span
+                  className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
+                    activeTab === 'vault' ? 'bg-white text-blue-700' : 'bg-blue-600/12 text-blue-600 dark:text-blue-400'
+                  }`}
+                >
+                  {bookmarkCount}
+                </span>
+              )}
+            </button>
+          </div>
+
+          {/* Group 2: 4-Skill Free Practice Arena */}
+          <div className="space-y-1">
+            {!collapsed && (
+              <div className="px-2.5 pb-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+                四科专项训练场
+              </div>
+            )}
+
+            {(['flow', 'fsrs', 'listening', 'reading', 'writing', 'speaking'] as const).map((tabId) => {
+              const item = NAV_META[tabId];
+              const active = activeTab === tabId;
+              return (
+                <button
+                  key={tabId}
+                  type="button"
+                  onClick={() => handleSelectTab(tabId)}
+                  title={item.label}
+                  className={`w-full px-2.5 py-2 rounded-xl text-left text-xs flex items-center justify-between transition ${
+                    active
+                      ? 'bg-blue-600 text-white font-bold shadow-2xs'
+                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 font-semibold'
+                  }`}
+                >
+                  <span className="flex items-center gap-2.5 truncate">
+                    <span className="text-sm shrink-0">{item.icon}</span>
+                    {!collapsed && <span className="truncate">{item.label}</span>}
+                  </span>
+                  {!collapsed && tabId === 'fsrs' && dueCount > 0 && (
+                    <span
+                      className={`px-1.5 py-0.5 rounded-full text-[10px] font-mono ${
+                        active ? 'bg-white text-blue-700' : 'bg-blue-600/12 text-blue-600 dark:text-blue-400'
+                      }`}
+                    >
+                      {dueCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Group 3: Utilities */}
+          <div className="space-y-1">
+            {!collapsed && (
+              <div className="px-2.5 pb-1 text-[10px] font-bold tracking-wider text-slate-400 uppercase">
+                工具与数据
+              </div>
+            )}
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileDrawerOpen(false);
+                setCambridgeOpen(true);
+              }}
+              title="录入剑桥真题错题"
+              className="w-full px-2.5 py-2 rounded-xl text-left text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 flex items-center gap-2.5 transition"
+            >
+              <span className="text-sm shrink-0">➕</span>
+              {!collapsed && <span className="truncate">记剑桥真题错题</span>}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSelectTab('sync')}
+              title="AI 复盘与备份"
+              className={`w-full px-2.5 py-2 rounded-xl text-left text-xs flex items-center gap-2.5 transition ${
+                activeTab === 'sync'
+                  ? 'bg-blue-600 text-white font-bold shadow-2xs'
+                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80 font-semibold'
+              }`}
+            >
+              <span className="text-sm shrink-0">✨</span>
+              {!collapsed && <span className="truncate">AI 复盘与备份</span>}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Sidebar Bottom Compact Preferences */}
+      <div className="p-2.5 border-t border-slate-200/80 dark:border-slate-800 space-y-2 text-[11px]">
+        {!collapsed ? (
+          <>
+            <div className="flex items-center justify-between px-1">
+              <span className="text-slate-400">目标分</span>
+              <div className="inline-flex rounded-lg bg-slate-200/70 dark:bg-slate-800 p-0.5">
+                {(['6.0', '6.5', '7.0+'] as const).map((band) => (
+                  <button
+                    key={band}
+                    type="button"
+                    onClick={() => void handleTargetPresetChange(band)}
+                    className={`px-2 py-0.5 rounded-md font-bold text-[10px] transition ${
+                      (profile?.targetPreset || '6.5') === band
+                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                        : 'text-slate-500'
+                    }`}
+                  >
+                    {band}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between px-1 text-slate-500">
+              <span>🔥 打卡 {profile?.streakDays || 1} 天</span>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => void handleToggleSound()}
+                  className="px-2 py-1 rounded-md hover:bg-slate-200/70 dark:hover:bg-slate-800"
+                  title="按键与过关音效开关"
+                >
+                  {soundOn ? '🔊' : '🔇'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setUseSoftKeyboard((v) => !v)}
+                  className="px-2 py-1 rounded-md hover:bg-slate-200/70 dark:hover:bg-slate-800"
+                  title="切换屏幕软键盘与物理键盘"
+                >
+                  {useSoftKeyboard ? '🖐️' : '⌨️'}
+                </button>
+              </div>
+            </div>
+          </>
+        ) : (
+          <button
+            type="button"
+            onClick={() => void handleToggleSound()}
+            className="w-full py-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-800 text-center"
+            title="音效开关"
+          >
+            {soundOn ? '🔊' : '🔇'}
+          </button>
+        )}
+      </div>
+    </div>
+  );
 
   return (
-    <div className="min-h-screen bg-slate-100 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
+    <div className="h-screen overflow-hidden bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
       <IpadInstallBanner
         isTouchTablet={isTouchDevice}
         isStandalone={isStandalone}
@@ -430,9 +696,9 @@ export const App: React.FC = () => {
         onDataRestored={() => void refreshPlan(true)}
       />
 
-      {/* Floating Toast Notification */}
+      {/* Toast */}
       {toastMsg && (
-        <div className="fixed top-4 right-4 z-50 max-w-md rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-3 text-xs shadow-xl flex items-center justify-between gap-3 animate-fade-up">
+        <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-2.5 text-xs shadow-xl flex items-center justify-between gap-3 animate-fade-up">
           <span className="font-semibold leading-relaxed">{toastMsg}</span>
           <button
             type="button"
@@ -444,277 +710,144 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      <div className="flex-1 flex flex-col lg:flex-row max-w-[1400px] w-full mx-auto lg:p-4 gap-0 lg:gap-4">
-        {/* Desktop Sidebar */}
-        <aside className="hidden lg:flex lg:w-64 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex-col justify-between shrink-0 shadow-2xs">
-          <div className="space-y-4">
-            <div className="px-2 py-1 flex items-center justify-between">
-              <div>
-                <div className="text-base font-extrabold tracking-tight">🧭 IELTS Pilot</div>
-                <div className="text-[11px] text-slate-500">五阶互动带教 · 四科全真机考</div>
-              </div>
-              <span className="px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 text-[11px] font-mono font-bold">
-                V5
-              </span>
-            </div>
-
-            {/* Track A: Guided Curriculum */}
-            <div className="space-y-1">
-              <div className="px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                🌱 零基础手把手带教
-              </div>
-              {guidedNavItems.map((item) => {
-                const active = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setFlowStepIdx(null);
-                      setActiveFilterTag(undefined);
-                      setActiveTab(item.id);
-                    }}
-                    className={`w-full px-3.5 py-2.5 rounded-2xl text-left text-xs font-bold flex items-center justify-between transition ${
-                      active
-                        ? 'bg-blue-600 text-white shadow-xs'
-                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <span className="text-sm">{item.icon}</span>
-                      <span>{item.label}</span>
-                    </span>
-                    {item.id === 'vault' && bookmarkCount > 0 && (
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${
-                          active ? 'bg-white text-blue-700' : 'bg-blue-600/15 text-blue-600 dark:text-blue-400'
-                        }`}
-                      >
-                        {bookmarkCount}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Track B: Free Practice Arena */}
-            <div className="space-y-1 pt-2 border-t border-slate-100 dark:border-slate-800/80">
-              <div className="px-2.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                ⚡ 四科自由训练场
-              </div>
-              {arenaNavItems.map((item) => {
-                const active = activeTab === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => {
-                      setFlowStepIdx(null);
-                      setActiveFilterTag(undefined);
-                      if (item.id === 'fsrs') setFsrsSubView('review');
-                      setActiveTab(item.id);
-                    }}
-                    className={`w-full px-3.5 py-2 rounded-2xl text-left text-xs font-bold flex items-center justify-between transition ${
-                      active
-                        ? 'bg-blue-600 text-white shadow-xs'
-                        : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <span className="text-sm">{item.icon}</span>
-                      <span>{item.label}</span>
-                    </span>
-                    {item.id === 'fsrs' && dueCount > 0 && (
-                      <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-mono ${
-                          active ? 'bg-white text-blue-700' : 'bg-blue-600/15 text-blue-600 dark:text-blue-400'
-                        }`}
-                      >
-                        {dueCount}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+      {/* Mobile (<640px) Slide-Over Left Sidebar Drawer */}
+      {mobileDrawerOpen && (
+        <div className="sm:hidden fixed inset-0 z-50 flex">
+          <div className="w-64 h-full bg-slate-50 dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 shadow-2xl">
+            {renderSidebarBody(false)}
           </div>
+          <div
+            className="flex-1 bg-slate-950/50 backdrop-blur-xs"
+            onClick={() => setMobileDrawerOpen(false)}
+          />
+        </div>
+      )}
 
-          <div className="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2 text-xs">
-            <button
-              type="button"
-              onClick={() => setStageZeroModal({ open: true, mode: 'guide' })}
-              className="w-full px-3 py-2 rounded-2xl border border-blue-500/30 bg-blue-600/6 text-blue-700 dark:text-blue-300 font-extrabold text-left flex items-center justify-between hover:bg-blue-600/12"
-            >
-              <span>📘 雅思新手指南 & 定级</span>
-              <span>→</span>
-            </button>
-
-            <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1">
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500">连续打卡</span>
-                <strong>🔥 {profile?.streakDays || 1} 天</strong>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500">课程与词库</span>
-                <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
-                  36 课 · {totalWordsCount.toLocaleString()} 词
-                </span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="text-slate-500">离线状态</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">● 全库离线可用</span>
-              </div>
-            </div>
-          </div>
+      <div className="flex-1 min-h-0 flex">
+        {/* Persistent Full-Height Left Sidebar (visible on ALL screens >= 640px!) */}
+        <aside
+          className={`hidden sm:block h-full bg-slate-50/90 dark:bg-slate-900/90 border-r border-slate-200/80 dark:border-slate-800 shrink-0 transition-all duration-200 ${
+            sidebarCollapsed ? 'w-14' : 'w-60'
+          }`}
+        >
+          {renderSidebarBody(sidebarCollapsed)}
         </aside>
 
-        {/* Main Stage */}
-        <div className="flex-1 min-w-0 flex flex-col justify-between lg:rounded-3xl lg:border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 overflow-hidden">
-          <div>
-            {/* Clean Top Bar (Zero raw <select>!) */}
-            <header className="px-4 sm:px-6 py-3.5 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <div className="min-w-0">
-                <h1 className="text-base sm:text-lg font-extrabold truncate">
-                  {currentNav.icon} {currentNav.label}
-                </h1>
-                <p className="text-xs text-slate-500 dark:text-slate-400 truncate">{currentNav.sub}</p>
-              </div>
+        {/* Clean, Focused Right Workspace */}
+        <div className="flex-1 min-w-0 h-full flex flex-col bg-white dark:bg-slate-950">
+          {/* Minimalist Top Breadcrumb Header (Zero Button Clutter!) */}
+          <header className="h-14 px-4 sm:px-7 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 shrink-0 bg-white/90 dark:bg-slate-950/90 backdrop-blur-xs">
+            <div className="flex items-center gap-2.5 min-w-0 text-xs sm:text-sm">
+              <button
+                type="button"
+                onClick={() => setMobileDrawerOpen(true)}
+                className="sm:hidden px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs font-bold"
+              >
+                ☰ 菜单
+              </button>
 
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                {/* Dual-Track Segmented Switcher */}
-                <div className="inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
+              <span className="text-slate-400 font-medium hidden md:inline">{currentMeta.groupLabel}</span>
+              <span className="text-slate-300 dark:text-slate-700 hidden md:inline">/</span>
+              <button
+                type="button"
+                onClick={() => {
+                  if (activeTab === 'curriculum' && activeLessonId) {
+                    setActiveLessonId(null);
+                  }
+                }}
+                className={`font-extrabold truncate ${
+                  activeTab === 'curriculum' && activeLessonId ? 'text-slate-500 hover:text-slate-900 dark:hover:text-white' : ''
+                }`}
+              >
+                {currentMeta.icon} {currentMeta.label}
+              </button>
+
+              {activeTab === 'curriculum' && currentStageMeta && (
+                <>
+                  <span className="text-slate-300 dark:text-slate-700">/</span>
                   <button
                     type="button"
-                    onClick={() => void handleSwitchTopTrack('curriculum')}
-                    className={`px-2.5 py-1 rounded-lg font-extrabold transition ${
-                      isGuidedTrackActive
-                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                        : 'text-slate-600 dark:text-slate-300'
+                    onClick={() => setActiveLessonId(null)}
+                    className={`truncate font-bold ${
+                      activeLessonId
+                        ? 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
+                        : 'text-blue-600 dark:text-blue-400'
                     }`}
                   >
-                    🌱 五阶带教
+                    {currentStageMeta.icon} 第{currentStageMeta.order}阶
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => void handleSwitchTopTrack('arena')}
-                    className={`px-2.5 py-1 rounded-lg font-extrabold transition ${
-                      !isGuidedTrackActive
-                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                        : 'text-slate-600 dark:text-slate-300'
-                    }`}
-                  >
-                    ⚡ 自由刷题
-                  </button>
-                </div>
+                </>
+              )}
 
-                {/* Quick Access: Guide & Bookmark Vault */}
-                <button
-                  type="button"
-                  onClick={() => setStageZeroModal({ open: true, mode: 'guide' })}
-                  className="px-2.5 py-1.5 rounded-xl border border-blue-500/30 bg-blue-600/6 text-blue-700 dark:text-blue-300 font-bold"
-                >
-                  📘 指南
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveTab('vault')}
-                  className={`px-2.5 py-1.5 rounded-xl border font-bold ${
-                    activeTab === 'vault'
-                      ? 'border-blue-600 bg-blue-600 text-white'
-                      : 'border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950'
-                  }`}
-                >
-                  🗂️ 资料夹{bookmarkCount > 0 ? ` (${bookmarkCount})` : ''}
-                </button>
-
-                {/* Segmented Target Band Pill */}
-                <div className="hidden sm:inline-flex items-center rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
-                  <span className="px-2 text-[11px] text-slate-500">目标</span>
-                  {(['6.0', '6.5', '7.0+'] as const).map((band) => (
-                    <button
-                      key={band}
-                      type="button"
-                      onClick={() => void handleTargetPresetChange(band)}
-                      className={`px-2 py-1 rounded-lg font-bold transition ${
-                        (profile?.targetPreset || '6.5') === band
-                          ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                          : 'text-slate-600 dark:text-slate-300'
-                      }`}
-                    >
-                      {band}
-                    </button>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => void handleToggleSound()}
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-medium"
-                  title="开启或关闭打字按键音与过关提示音"
-                >
-                  {soundOn ? '🔊' : '🔇'}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setUseSoftKeyboard((v) => !v)}
-                  className="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 font-medium"
-                  title="切换屏幕纯拼写软键盘与物理键盘"
-                >
-                  {useSoftKeyboard ? '🖐️ 软键' : '⌨️ 实体键'}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setCambridgeOpen(true)}
-                  className="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 font-bold shadow-2xs"
-                >
-                  + 记真题错题
-                </button>
-              </div>
-            </header>
-
-            {/* Immersive Flow Runner Progress Strip */}
-            {flowStepIdx !== null && plan && (
-              <div className="px-4 sm:px-6 py-2.5 bg-blue-600 text-white flex flex-wrap items-center justify-between gap-2 text-xs">
-                <div className="flex items-center gap-2.5">
-                  <span className="px-2 py-0.5 rounded-md bg-white/20 font-mono font-bold">
-                    专注连闯 {flowStepIdx + 1} / {plan.playlist.length}
+              {activeTab === 'curriculum' && currentLessonMeta && (
+                <>
+                  <span className="text-slate-300 dark:text-slate-700">/</span>
+                  <span className="font-mono font-extrabold text-blue-600 dark:text-blue-400 truncate">
+                    {currentLessonMeta.lessonId}
                   </span>
-                  <span className="font-bold">{plan.playlist[flowStepIdx]?.title}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => void handleAdvanceFlow()}
-                    className="px-3 py-1 rounded-lg bg-white text-blue-700 font-extrabold"
-                  >
-                    {flowStepIdx + 1 < plan.playlist.length ? '完成本节 · 下一节 →' : '完成今日全部训练 ✓'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setFlowStepIdx(null);
-                      setActiveTab('flow');
-                    }}
-                    className="px-2 py-1 text-blue-100 hover:text-white"
-                  >
-                    暂离
-                  </button>
-                </div>
-              </div>
-            )}
+                </>
+              )}
+            </div>
 
-            <main className="p-4 sm:p-6 pb-24 lg:pb-6">
+            <div className="flex items-center gap-2 text-xs shrink-0">
+              {activeTab === 'curriculum' && !activeLessonId && (
+                <button
+                  type="button"
+                  onClick={() => setStageZeroModal({ open: true, mode: 'cat_quiz' })}
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-slate-600 dark:text-slate-300 font-semibold transition"
+                >
+                  🧭 {profile?.roadmap ? '重新定级' : '3分钟摸底跳级'}
+                </button>
+              )}
+              <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[11px] font-semibold">
+                ● 离线就绪
+              </span>
+            </div>
+          </header>
+
+          {/* Immersive Flow Runner Strip (Only active during 4-step playlist run) */}
+          {flowStepIdx !== null && plan && (
+            <div className="px-6 py-2 bg-blue-600 text-white flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
+              <div className="flex items-center gap-2.5">
+                <span className="px-2 py-0.5 rounded-md bg-white/20 font-mono font-bold">
+                  连闯 {flowStepIdx + 1} / {plan.playlist.length}
+                </span>
+                <span className="font-bold">{plan.playlist[flowStepIdx]?.title}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => void handleAdvanceFlow()}
+                  className="px-3 py-1 rounded-lg bg-white text-blue-700 font-extrabold"
+                >
+                  {flowStepIdx + 1 < plan.playlist.length ? '下一节 →' : '完成训练 ✓'}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFlowStepIdx(null);
+                    setActiveTab('flow');
+                  }}
+                  className="px-2 py-1 text-blue-100 hover:text-white"
+                >
+                  退出连闯
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Independently Scrollable Focused Workspace */}
+          <main className="flex-1 overflow-y-auto bg-slate-50/40 dark:bg-slate-950">
+            <div className="max-w-5xl mx-auto p-4 sm:p-7">
               {activeTab === 'curriculum' && curriculum && (
                 <CurriculumMapView
                   curriculum={curriculum}
                   profile={profile}
-                  dueCount={dueCount}
+                  selectedStageId={selectedStageId}
+                  onSelectStageId={setSelectedStageId}
+                  activeLessonId={activeLessonId}
+                  onSetActiveLessonId={setActiveLessonId}
                   onOpenStageZeroGuide={(mode) => setStageZeroModal({ open: true, mode })}
-                  onSwitchToArenaTrack={() => void handleSwitchTopTrack('arena')}
                   onJumpArenaModule={handleJumpFromCurriculumToArena}
                   onNotify={notify}
                 />
@@ -791,42 +924,10 @@ export const App: React.FC = () => {
               {activeTab === 'sync' && (
                 <SyncSettingsView onNotify={notify} onPlanUpdated={() => void refreshPlan(false)} />
               )}
-            </main>
-          </div>
-
-          <footer className="hidden lg:flex px-6 py-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 items-center justify-between text-xs text-slate-400">
-            <span>{currentNav.hint}</span>
-            <span>IELTS Pilot V5 · 五阶互动带教 & 四科全功能离线系统</span>
-          </footer>
+            </div>
+          </main>
         </div>
       </div>
-
-      {/* Tablet / Mobile Bottom Dock */}
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1.5 py-1.5">
-        <div className="grid grid-cols-8 gap-1 max-w-2xl mx-auto">
-          {mobileDockItems.map((item) => {
-            const active = activeTab === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  setFlowStepIdx(null);
-                  setActiveFilterTag(undefined);
-                  if (item.id === 'fsrs') setFsrsSubView('review');
-                  setActiveTab(item.id);
-                }}
-                className={`py-1.5 px-0.5 rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-bold transition ${
-                  active ? 'bg-blue-600 text-white' : 'text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                <span className="text-sm leading-none">{item.icon}</span>
-                <span className="truncate max-w-full">{item.short}</span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
 
       {curriculum && (
         <StageZeroAndCatModal

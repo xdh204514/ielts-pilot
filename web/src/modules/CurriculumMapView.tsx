@@ -1,9 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { BookmarkDrawerModal } from '../components/BookmarkDrawerModal';
 import { LessonPlayerView } from '../components/LessonPlayerView';
 import { completeInteractiveLesson, db } from '../db/db';
-import { DIMENSION_LABELS } from '../engine/catPlacementEngine';
 import type {
   BookmarkScopeStageId,
   CurriculumPackV5,
@@ -15,57 +14,43 @@ import type { UserProfileRecord } from '../types/pack';
 interface CurriculumMapViewProps {
   curriculum: CurriculumPackV5;
   profile?: UserProfileRecord;
-  dueCount: number;
+  selectedStageId: StageId;
+  onSelectStageId: (stageId: StageId) => void;
+  activeLessonId: string | null;
+  onSetActiveLessonId: (lessonId: string | null) => void;
   onOpenStageZeroGuide: (mode: 'guide' | 'cat_quiz') => void;
-  onSwitchToArenaTrack: () => void;
   onJumpArenaModule: (
     mod: NonNullable<InteractiveLesson['arenaJumpModule']> | 'fsrs_review'
   ) => void;
   onNotify: (msg: string) => void;
 }
 
-const SKILL_BADGE_LABELS: Record<string, { label: string; cls: string }> = {
-  grammar_vocab: {
-    label: '词句筑基',
-    cls: 'bg-blue-600/10 text-blue-600 dark:text-blue-400',
-  },
-  listening: {
-    label: '听力辨音',
-    cls: 'bg-indigo-600/10 text-indigo-600 dark:text-indigo-400',
-  },
-  reading: {
-    label: '阅读方法',
-    cls: 'bg-emerald-600/10 text-emerald-700 dark:text-emerald-400',
-  },
-  writing: {
-    label: '写作造句',
-    cls: 'bg-purple-600/10 text-purple-700 dark:text-purple-400',
-  },
-  speaking: {
-    label: '口语开口',
-    cls: 'bg-rose-600/10 text-rose-600 dark:text-rose-400',
-  },
-  overview: {
-    label: '综合冲刺',
-    cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
-  },
+const SKILL_LABELS: Record<string, string> = {
+  grammar_vocab: '词句筑基',
+  listening: '听力辨音',
+  reading: '阅读方法',
+  writing: '写作造句',
+  speaking: '口语表达',
+  overview: '综合冲刺',
 };
 
 export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
   curriculum,
   profile,
-  dueCount,
+  selectedStageId,
+  onSelectStageId,
+  activeLessonId,
+  onSetActiveLessonId,
   onOpenStageZeroGuide,
-  onSwitchToArenaTrack,
   onJumpArenaModule,
   onNotify,
 }) => {
-  const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
+  const [previewLessonId, setPreviewLessonId] = useState<string | null>(null);
   const [drawerContext, setDrawerContext] = useState<{
     open: boolean;
     stageId: BookmarkScopeStageId;
     lessonId?: string;
-  }>({ open: false, stageId: 'stage_1' });
+  }>({ open: false, stageId: selectedStageId });
 
   const lessonProgressRows = useLiveQuery(() => db.lessonProgress.toArray(), []) ?? [];
   const allBookmarks = useLiveQuery(() => db.resourceBookmarks.toArray(), []) ?? [];
@@ -85,25 +70,29 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
     [profile?.roadmap?.highlightedLessonIds]
   );
 
-  // Determine the next recommended lesson along the user's personalized roadmap
-  const recommendedLesson = useMemo(() => {
-    const firstNonExemptUnfinished = curriculum.lessons.find(
-      (les) => !exemptStages.has(les.stageId) && !completedSet.has(les.lessonId)
-    );
-    if (firstNonExemptUnfinished) return firstNonExemptUnfinished;
-    return curriculum.lessons.find((les) => !completedSet.has(les.lessonId)) || curriculum.lessons[0];
-  }, [curriculum.lessons, exemptStages, completedSet]);
+  const activeStage = useMemo(
+    () => curriculum.stages.find((s) => s.stageId === selectedStageId) || curriculum.stages[0],
+    [curriculum.stages, selectedStageId]
+  );
 
-  const effectiveCompletedCount = useMemo(() => {
-    let cnt = 0;
-    for (const les of curriculum.lessons) {
-      if (completedSet.has(les.lessonId) || exemptStages.has(les.stageId)) cnt++;
-    }
-    return cnt;
-  }, [curriculum.lessons, completedSet, exemptStages]);
+  const stageLessons = useMemo(
+    () => curriculum.lessons.filter((l) => l.stageId === activeStage.stageId),
+    [curriculum.lessons, activeStage.stageId]
+  );
+
+  // Default preview row inside the selected stage to the first unfinished lesson in this stage
+  useEffect(() => {
+    const firstUnfinished = stageLessons.find((l) => !completedSet.has(l.lessonId));
+    setPreviewLessonId((firstUnfinished || stageLessons[0])?.lessonId || null);
+  }, [activeStage.stageId, stageLessons.length]);
+
+  const previewLesson = useMemo(
+    () => stageLessons.find((l) => l.lessonId === previewLessonId) || stageLessons[0],
+    [stageLessons, previewLessonId]
+  );
 
   const activeLesson = useMemo(
-    () => curriculum.lessons.find((l) => l.lessonId === activeLessonId) || null,
+    () => (activeLessonId ? curriculum.lessons.find((l) => l.lessonId === activeLessonId) || null : null),
     [curriculum.lessons, activeLessonId]
   );
 
@@ -112,6 +101,7 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
     return curriculum.lessons.find((l) => l.order === activeLesson.order + 1);
   }, [curriculum.lessons, activeLesson]);
 
+  // ==================== IMMERSIVE LESSON PLAYER MODE ====================
   if (activeLesson) {
     const lessonBmCount = allBookmarks.filter(
       (b) =>
@@ -126,7 +116,7 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
           nextLesson={nextLessonAfterActive}
           bookmarkCount={lessonBmCount}
           isCompletedBefore={completedSet.has(activeLesson.lessonId)}
-          onBackToMap={() => setActiveLessonId(null)}
+          onBackToMap={() => onSetActiveLessonId(null)}
           onOpenLessonBookmarks={() =>
             setDrawerContext({
               open: true,
@@ -134,11 +124,13 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
               lessonId: activeLesson.lessonId,
             })
           }
-          onCompleteLesson={async (les) => {
-            const res = await completeInteractiveLesson(les);
-            return res;
+          onCompleteLesson={async (les) => await completeInteractiveLesson(les)}
+          onGoNextLesson={(nxt) => {
+            if (nxt.stageId !== selectedStageId) {
+              onSelectStageId(nxt.stageId);
+            }
+            onSetActiveLessonId(nxt.lessonId);
           }}
-          onGoNextLesson={(nxt) => setActiveLessonId(nxt.lessonId)}
           onJumpArenaModule={(mod) => onJumpArenaModule(mod)}
           onNotify={onNotify}
         />
@@ -156,259 +148,259 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
     );
   }
 
-  const roadmap = profile?.roadmap;
-  const pct = Math.round((effectiveCompletedCount / curriculum.lessons.length) * 100);
+  // ==================== FOCUSED SINGLE-STAGE MASTER-DETAIL WORKSPACE ====================
+  const doneInStage = stageLessons.filter((l) => completedSet.has(l.lessonId)).length;
+  const isStageExempt = exemptStages.has(activeStage.stageId);
+  const stageCollectionCount = allBookmarks.filter(
+    (b) => b.stageId === activeStage.stageId && !b.lessonId
+  ).length;
+  const previewBookmarks = previewLesson
+    ? allBookmarks.filter((b) => b.lessonId === previewLesson.lessonId)
+    : [];
 
   return (
     <div className="space-y-5">
-      {/* Top Hero Banner: Personalized Roadmap + Today's Next Lesson CTA */}
-      <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-3">
-          <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-extrabold">
-                🌱 五阶螺旋带教主线 · 100% 自包含互动课堂
+      {/* Compact Horizontal Stage Tabs (helpful when sidebar is collapsed or on narrow screens) */}
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
+        {curriculum.stages.map((st) => {
+          const active = st.stageId === activeStage.stageId;
+          const stLessons = curriculum.lessons.filter((l) => l.stageId === st.stageId);
+          const stDone = exemptStages.has(st.stageId)
+            ? stLessons.length
+            : stLessons.filter((l) => completedSet.has(l.lessonId)).length;
+
+          return (
+            <button
+              key={st.stageId}
+              type="button"
+              onClick={() => onSelectStageId(st.stageId)}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-2 transition ${
+                active
+                  ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-2xs'
+                  : 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-400'
+              }`}
+            >
+              <span>{st.icon}</span>
+              <span>第{st.order}阶</span>
+              <span className="font-mono text-[10px] opacity-70">
+                {stDone}/{stLessons.length}
               </span>
-              {roadmap && (
-                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
-                  起点 {roadmap.estimatedBand} ➔ 目标 {roadmap.targetBand}（预计 {roadmap.estimatedWeeksToComplete} 周）
-                </span>
-              )}
-            </div>
-            <h2 className="text-lg sm:text-xl font-extrabold">
-              一步步先学透方法与音节拆词，再读文章、搭梯子造句
-            </h2>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              {roadmap
-                ? `当前重点补强维度：「${DIMENSION_LABELS[roadmap.weakestDimension]}」· 每通关 1 课自动将新词汇入你的遗忘曲线`
-                : '零基础无需到处找网课拼凑——每课 15 分钟走完「精讲卡片 ➔ 音节拆词 ➔ 主干微阅读 ➔ 搭梯微练」闭环'}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => onOpenStageZeroGuide('guide')}
-              className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-extrabold hover:bg-slate-100 dark:hover:bg-slate-800"
-            >
-              📘 3分钟看懂雅思导览
             </button>
-            <button
-              type="button"
-              onClick={() => onOpenStageZeroGuide('cat_quiz')}
-              className="px-3.5 py-2 rounded-xl border border-blue-500/35 bg-blue-600/8 text-blue-700 dark:text-blue-300 text-xs font-extrabold hover:bg-blue-600/15"
-            >
-              🧭 {roadmap ? '重新摸底定级' : '3分钟摸底智能跳级'}
-            </button>
-          </div>
-        </div>
+          );
+        })}
+      </div>
 
-        {/* Progress Bar */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-bold text-slate-600 dark:text-slate-300">
-              五阶通关总进度：{effectiveCompletedCount} / {curriculum.lessons.length} 课（含免修点亮）
+      {/* Calm Single-Stage Header Card */}
+      <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1 max-w-2xl">
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-extrabold text-blue-600 dark:text-blue-400">
+              {activeStage.icon} {activeStage.badge}
             </span>
-            <span className="font-mono font-extrabold text-blue-600 dark:text-blue-400">{pct}%</span>
+            <span className="text-slate-400">· {activeStage.recommendedPeriod}</span>
+            {isStageExempt && (
+              <span className="px-2 py-0.5 rounded-md bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold">
+                ✓ 测评免修已点亮（可随时选课回看）
+              </span>
+            )}
           </div>
-          <div className="h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-            <div
-              className="h-full rounded-full bg-blue-600 transition-all duration-500"
-              style={{ width: `${Math.max(3, pct)}%` }}
-            />
-          </div>
+          <h2 className="text-base sm:text-lg font-extrabold">{activeStage.title}</h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+            {activeStage.subtitle}
+          </p>
         </div>
 
-        {/* Primary Action Strip: Next Lesson + Due FSRS Review */}
-        <div className="grid sm:grid-cols-3 gap-3 pt-1">
-          {recommendedLesson && (
-            <div className="sm:col-span-2 p-4 rounded-2xl border-2 border-blue-600/45 bg-blue-600/6 flex flex-wrap items-center justify-between gap-3">
-              <div className="space-y-0.5 min-w-0">
-                <div className="text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
-                  ★ 今日推荐主线课（约 {recommendedLesson.estimatedMinutes} 分钟）
-                </div>
-                <div className="text-sm sm:text-base font-extrabold truncate">
-                  {recommendedLesson.lessonId} · {recommendedLesson.title}
-                </div>
-                <div className="text-xs text-slate-500 truncate">{recommendedLesson.subtitle}</div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveLessonId(recommendedLesson.lessonId)}
-                className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold shadow-xs shrink-0"
-              >
-                ▶ 立即开课
-              </button>
-            </div>
-          )}
-
-          <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col justify-between gap-2">
-            <div>
-              <div className="text-[11px] font-bold text-slate-500">课后巩固 & 自由刷题场</div>
-              <div className="text-sm font-extrabold mt-0.5">
-                待复习记忆卡：{dueCount} 张
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => onJumpArenaModule('fsrs_review')}
-                className="px-3 py-1.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-extrabold"
-              >
-                去复习闪卡
-              </button>
-              <button
-                type="button"
-                onClick={onSwitchToArenaTrack}
-                className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300"
-              >
-                ⚡ 自由训练场
-              </button>
-            </div>
+        <div className="flex items-center gap-2.5 shrink-0 text-xs">
+          <button
+            type="button"
+            onClick={() =>
+              setDrawerContext({ open: true, stageId: activeStage.stageId, lessonId: undefined })
+            }
+            className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-semibold"
+          >
+            📎 本阶合集资料 ({stageCollectionCount})
+          </button>
+          <div className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono font-bold">
+            进度 {isStageExempt ? stageLessons.length : doneInStage} / {stageLessons.length}
           </div>
         </div>
       </div>
 
-      {/* 5 Stages Spiral Curriculum Roadmap */}
-      <div className="space-y-4">
-        {curriculum.stages.map((stage) => {
-          const stageLessons = curriculum.lessons.filter((l) => l.stageId === stage.stageId);
-          const doneInStage = stageLessons.filter((l) => completedSet.has(l.lessonId)).length;
-          const isExempt = exemptStages.has(stage.stageId);
-          const stageCollectionBookmarks = allBookmarks.filter(
-            (b) => b.stageId === stage.stageId && !b.lessonId
-          );
+      {/* Master-Detail Split: Left Syllabus List (5 cols) + Right Lesson Preview Inspector (7 cols) */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+        {/* Left Column: Clean Vertical Lesson Directory List (Zero tiled card clutter!) */}
+        <div className="md:col-span-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800/80">
+          <div className="px-4 py-3 bg-slate-50/70 dark:bg-slate-950/60 flex items-center justify-between text-[11px] font-bold text-slate-400">
+            <span>本阶课表目录（点击切换预览）</span>
+            <span>双击直接开课</span>
+          </div>
 
-          return (
-            <section
-              key={stage.stageId}
-              className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-4"
-            >
-              {/* Stage Header */}
-              <div className="flex flex-wrap items-start justify-between gap-3 pb-3 border-b border-slate-200/80 dark:border-slate-800">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-lg">{stage.icon}</span>
-                    <span className="px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-extrabold">
-                      {stage.badge}
-                    </span>
-                    <span className="text-xs text-slate-400 font-medium">{stage.recommendedPeriod}</span>
-                    {isExempt && (
-                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[11px] font-extrabold">
-                        ✓ 测评已掌握 · 免修点亮（随时可点开回看）
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="text-base sm:text-lg font-extrabold">{stage.title}</h3>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">{stage.subtitle}</p>
-                </div>
+          {stageLessons.map((les) => {
+            const isSelected = previewLesson?.lessonId === les.lessonId;
+            const isDone = completedSet.has(les.lessonId);
+            const isDiag = highlightedLessons.has(les.lessonId);
 
-                <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setDrawerContext({ open: true, stageId: stage.stageId, lessonId: undefined })
-                    }
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-bold hover:border-blue-500"
+            return (
+              <button
+                key={les.lessonId}
+                type="button"
+                onClick={() => setPreviewLessonId(les.lessonId)}
+                onDoubleClick={() => onSetActiveLessonId(les.lessonId)}
+                className={`w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 transition ${
+                  isSelected
+                    ? 'bg-blue-600/8 dark:bg-blue-500/12 border-l-4 border-l-blue-600'
+                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                }`}
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <span
+                    className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-mono font-extrabold shrink-0 ${
+                      isDone
+                        ? 'bg-emerald-500 text-white'
+                        : isSelected
+                          ? 'bg-blue-600 text-white'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                    }`}
                   >
-                    📎 本阶合集资料 ({stageCollectionBookmarks.length})
-                  </button>
-                  <span className="px-3 py-1.5 rounded-xl bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono text-xs font-extrabold">
-                    {isExempt ? `${stageLessons.length}/${stageLessons.length}` : `${doneInStage}/${stageLessons.length}`}
+                    {isDone ? '✓' : les.lessonId.split('.')[1]}
                   </span>
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-mono text-[11px] font-bold text-slate-400">
+                        {les.lessonId}
+                      </span>
+                      {isDiag && !isDone && (
+                        <span className="px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">
+                          短板重点
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-xs sm:text-sm font-bold truncate mt-0.5">{les.title}</div>
+                  </div>
+                </div>
+
+                <span className="text-[11px] text-slate-400 shrink-0">{les.estimatedMinutes}m</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right Column: Calm Single-Lesson Detail & Launch Card */}
+        {previewLesson && (
+          <div className="md:col-span-7 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5">
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-md bg-blue-600 text-white font-mono text-xs font-extrabold">
+                    {previewLesson.lessonId}
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    {SKILL_LABELS[previewLesson.skillTag] || '核心课'}
+                  </span>
+                  {completedSet.has(previewLesson.lessonId) && (
+                    <span className="px-2.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                      ✓ 已通关
+                    </span>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDrawerContext({
+                      open: true,
+                      stageId: previewLesson.stageId,
+                      lessonId: previewLesson.lessonId,
+                    })
+                  }
+                  className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"
+                >
+                  📎 辅助资料 ({previewBookmarks.length})
+                </button>
+              </div>
+
+              <h3 className="text-lg sm:text-xl font-extrabold leading-snug">{previewLesson.title}</h3>
+              <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+                {previewLesson.subtitle}
+              </p>
+            </div>
+
+            {/* Clean 3-Point Lesson Syllabus Outline */}
+            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-3 text-xs">
+              <div className="font-bold text-slate-700 dark:text-slate-200">
+                📋 本课 {previewLesson.estimatedMinutes} 分钟四步学习内容：
+              </div>
+              <ul className="space-y-2 text-slate-600 dark:text-slate-300">
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold shrink-0">1. 精讲：</span>
+                  <span>{previewLesson.slides.map((s) => s.headline).join(' ； ')}</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold shrink-0">2. 拆词：</span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {previewLesson.vocabDrills.map((v) => (
+                      <span
+                        key={v.word}
+                        className="px-2 py-0.5 rounded bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-[11px]"
+                      >
+                        {v.syllables.join('·')}
+                      </span>
+                    ))}
+                  </div>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold shrink-0">3. 微读：</span>
+                  <span>《{previewLesson.microReading.title}》（支持一键拆解句子主谓宾主干）</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <span className="text-blue-600 font-bold shrink-0">4. 微练：</span>
+                  <span>{previewLesson.scaffoldedDrills.length} 组搭梯子互动巩固练习（通关自动排入复习曲线）</span>
+                </li>
+              </ul>
+            </div>
+
+            {/* Attached Bookmarks Quick Links if any */}
+            {previewBookmarks.length > 0 && (
+              <div className="space-y-1.5 text-xs">
+                <div className="font-bold text-slate-500">已挂载的外部辅助视频 / 文章：</div>
+                <div className="flex flex-col gap-1.5">
+                  {previewBookmarks.map((bm) => (
+                    <a
+                      key={bm.bookmarkId}
+                      href={bm.cleanUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 flex items-center justify-between text-blue-600 dark:text-blue-400 font-semibold"
+                    >
+                      <span className="truncate">{bm.title}</span>
+                      <span className="shrink-0 ml-2">打开 ↗</span>
+                    </a>
+                  ))}
                 </div>
               </div>
+            )}
 
-              {/* Lesson Cards Grid */}
-              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {stageLessons.map((les) => {
-                  const isDone = completedSet.has(les.lessonId);
-                  const isRecommended = recommendedLesson?.lessonId === les.lessonId;
-                  const isHighlighted = highlightedLessons.has(les.lessonId);
-                  const skillBadge = SKILL_BADGE_LABELS[les.skillTag] || SKILL_BADGE_LABELS.grammar_vocab;
-                  const lesBookmarks = allBookmarks.filter((b) => b.lessonId === les.lessonId).length;
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+              <button
+                type="button"
+                onClick={() => onOpenStageZeroGuide('guide')}
+                className="text-xs text-slate-400 hover:text-slate-600 font-medium"
+              >
+                查看雅思算分与五阶全貌
+              </button>
 
-                  return (
-                    <div
-                      key={les.lessonId}
-                      onClick={() => setActiveLessonId(les.lessonId)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') setActiveLessonId(les.lessonId);
-                      }}
-                      className={`p-4 rounded-2xl border text-left flex flex-col justify-between gap-3 cursor-pointer transition hover:-translate-y-0.5 ${
-                        isRecommended
-                          ? 'border-2 border-blue-600 bg-blue-600/6 shadow-sm'
-                          : isDone
-                            ? 'border-emerald-500/40 bg-emerald-500/5'
-                            : isHighlighted
-                              ? 'border-amber-500/50 bg-amber-500/6'
-                              : 'border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 hover:border-blue-500/50'
-                      }`}
-                    >
-                      <div className="space-y-2">
-                        <div className="flex items-center justify-between gap-1.5">
-                          <div className="flex items-center gap-1.5">
-                            <span className="px-2 py-0.5 rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-mono text-[11px] font-extrabold">
-                              {les.lessonId}
-                            </span>
-                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${skillBadge.cls}`}>
-                              {skillBadge.label}
-                            </span>
-                          </div>
-
-                          {isDone ? (
-                            <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
-                              ✓ 已学
-                            </span>
-                          ) : isRecommended ? (
-                            <span className="px-2 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-extrabold">
-                              当前主攻
-                            </span>
-                          ) : isHighlighted ? (
-                            <span className="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold">
-                              🎯 短板必看
-                            </span>
-                          ) : isExempt ? (
-                            <span className="text-[11px] font-semibold text-emerald-600/80">免修可看</span>
-                          ) : null}
-                        </div>
-
-                        <div className="text-xs sm:text-sm font-extrabold leading-snug">{les.title}</div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-                          {les.subtitle}
-                        </p>
-                      </div>
-
-                      <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800/80 flex items-center justify-between text-[11px] text-slate-500">
-                        <span>🧩 {les.vocabDrills.length} 词 · ⏱️ {les.estimatedMinutes}m</span>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setDrawerContext({
-                              open: true,
-                              stageId: les.stageId,
-                              lessonId: les.lessonId,
-                            });
-                          }}
-                          className={`px-2 py-0.5 rounded-md font-bold transition ${
-                            lesBookmarks > 0
-                              ? 'bg-blue-600/12 text-blue-600 dark:text-blue-400'
-                              : 'hover:bg-slate-200/70 dark:hover:bg-slate-800'
-                          }`}
-                        >
-                          📎 {lesBookmarks > 0 ? `${lesBookmarks}条资料` : '+挂资料'}
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          );
-        })}
+              <button
+                type="button"
+                onClick={() => onSetActiveLessonId(previewLesson.lessonId)}
+                className="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition"
+              >
+                {completedSet.has(previewLesson.lessonId)
+                  ? `↻ 重新复习 ${previewLesson.lessonId}`
+                  : `▶ 开始学习 ${previewLesson.lessonId}（约 ${previewLesson.estimatedMinutes} 分钟）`}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       <BookmarkDrawerModal

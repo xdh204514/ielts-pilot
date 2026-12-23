@@ -205,28 +205,30 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     onNotify(`已将「${passagePhrase}」收入复习词库`);
   };
 
-  // ==================== VIEW 1: PASSAGE DIRECTORY ====================
+  // ==================== VIEW 1: CLEAN UNIFIED PASSAGE DIRECTORY LIST ====================
   if (viewMode === 'catalog') {
     const masteredCnt = Array.from(progressMap.values()).filter((v) => v === 'mastered').length;
     const mistakeCnt = Array.from(progressMap.values()).filter((v) => v === 'mistake').length;
 
     return (
-      <div className="space-y-5 animate-fade-up">
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 shadow-2xs">
+      <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden animate-fade-up">
+        <div className="p-5 border-b border-slate-200/80 dark:border-slate-800 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-extrabold">📖 学术阅读定位与逻辑题库（共 {allPassages?.length || 32} 篇）</h2>
+              <h2 className="text-base font-extrabold">📖 学术阅读定位与逻辑题库（共 {allPassages?.length || 32} 篇）</h2>
               <p className="text-xs text-slate-500 mt-0.5">
-                1:1 还原官方机考左右双栏阅读体验，专项训练“同义改写定位 + TRUE / FALSE / NOT GIVEN 逻辑边界”
+                点选任一篇目进入 1:1 仿官方左右双栏机考阅读器
               </p>
             </div>
-            <div className="flex gap-2.5 text-xs">
-              <span className="px-3 py-1.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold">
-                已通关 {masteredCnt} 篇
+            <div className="flex gap-2 text-xs">
+              <span className="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold">
+                已通关 {masteredCnt}
               </span>
-              <span className="px-3 py-1.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400 font-bold">
-                曾错待重刷 {mistakeCnt} 篇
-              </span>
+              {mistakeCnt > 0 && (
+                <span className="px-3 py-1 rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 font-bold">
+                  待重刷 {mistakeCnt}
+                </span>
+              )}
             </div>
           </div>
 
@@ -236,7 +238,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
                 key={k}
                 type="button"
                 onClick={() => setFilterTrap(k)}
-                className={`px-3.5 py-1.5 rounded-xl font-semibold transition ${
+                className={`px-3 py-1.5 rounded-lg font-semibold transition ${
                   filterTrap === k
                     ? 'bg-blue-600 text-white'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
@@ -248,7 +250,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
           {filtered.map((p, pIdx) => {
             const st = progressMap.get(p.itemId);
             return (
@@ -260,28 +262,35 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
                   resetCurrentState();
                   setViewMode('exam');
                 }}
-                className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-left space-y-2 transition group"
+                className="w-full px-5 py-3.5 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition group"
               >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-mono text-slate-400">Passage #{String(pIdx + 1).padStart(2, '0')}</span>
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <span className="font-mono text-xs text-slate-400 shrink-0">
+                    #{String(pIdx + 1).padStart(2, '0')}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                      {p.topic.split('·')[0].trim()}
+                    </div>
+                    <div className="text-xs text-slate-500 truncate font-academic-serif mt-0.5">
+                      {p.statement}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="shrink-0 text-xs">
                   {st === 'mastered' ? (
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
+                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
                       ✓ 已通关
                     </span>
                   ) : st === 'mistake' ? (
-                    <span className="px-2 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-400 font-bold">
-                      ✕ 曾错需重练
+                    <span className="px-2.5 py-1 rounded-lg bg-red-500/12 text-red-600 dark:text-red-400 font-bold">
+                      待重练
                     </span>
                   ) : (
-                    <span className="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
-                      未练习
-                    </span>
+                    <span className="text-slate-400 group-hover:text-blue-600 font-semibold">进入双栏 →</span>
                   )}
                 </div>
-                <div className="text-sm font-bold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">
-                  {p.topic.split('·')[0].trim()}
-                </div>
-                <div className="text-xs text-slate-500 line-clamp-2 font-academic-serif">{p.statement}</div>
               </button>
             );
           })}
