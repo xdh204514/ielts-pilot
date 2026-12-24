@@ -11,6 +11,7 @@ Outputs into `web/public/packs/v6/`:
 
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -329,6 +330,19 @@ def main() -> None:
     if legacy_v5.exists():
         legacy_v5.unlink()
         print("🧹 Removed obsolete packs/curriculum_v5.json")
+
+    # Run A2 content linter (progressive enforcement: strictly enforce completed rules, warn on pending M1/M2/M4 rules)
+    lint_cmd = [
+        sys.executable,
+        str(ROOT / "scripts" / "lint_content.py"),
+        "--only-rules",
+        "L-ANS",
+        "--max-hits",
+        "3",
+    ]
+    res = subprocess.run(lint_cmd, cwd=str(ROOT))
+    if res.returncode != 0:
+        sys.exit(res.returncode)
 
 
 if __name__ == "__main__":
