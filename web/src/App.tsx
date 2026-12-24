@@ -19,6 +19,7 @@ import {
 import { buildOrUpdateDailyPlan } from './engine/localPlannerL0';
 import { playMilestoneChord, setSoundEnabled } from './engine/soundEffects';
 import { computeStreakDays } from './engine/streak';
+import { cycleThemeMode, THEME_OPTIONS, useThemeMode, type ThemeMode } from './engine/theme';
 import type {
   CurriculumManifestV6,
   InteractiveLesson,
@@ -90,6 +91,7 @@ const TOP_DESTINATIONS = [
 
 export const App: React.FC = () => {
   const route = useHashRoute();
+  const { themeMode, setThemeMode } = useThemeMode();
   const [booting, setBooting] = useState(true);
   const [bootError, setBootError] = useState<string | null>(null);
   const [curriculum, setCurriculum] = useState<CurriculumManifestV6 | null>(null);
@@ -366,6 +368,17 @@ export const App: React.FC = () => {
   }
 
   const activeTopTab = route.top === 'practice' ? route.from || 'today' : route.top;
+  const currentThemeOpt = THEME_OPTIONS.find((o) => o.id === themeMode) || THEME_OPTIONS[2];
+
+  const handleSelectThemeMode = (next: ThemeMode) => {
+    setThemeMode(next);
+    const meta = THEME_OPTIONS.find((o) => o.id === next) || THEME_OPTIONS[2];
+    notify(`已切换外观主题：${meta.icon} ${meta.label}`);
+  };
+
+  const handleCycleTheme = () => {
+    handleSelectThemeMode(cycleThemeMode(themeMode));
+  };
 
   return (
     <div className="h-screen overflow-hidden bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
@@ -485,8 +498,17 @@ export const App: React.FC = () => {
               </nav>
             </div>
 
-            <div className="flex flex-col items-center gap-2 text-[11px] text-slate-400">
-              <span title="连续打卡天数" className="font-mono font-bold">
+            <div className="w-full px-2 flex flex-col items-center gap-2.5 text-[11px] text-slate-500 dark:text-slate-400">
+              <button
+                type="button"
+                onClick={handleCycleTheme}
+                title={`当前主题：${currentThemeOpt.label}（点击切换 白天 / 黑夜 / 跟随系统）`}
+                className="w-full py-2 px-1 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 flex flex-col items-center gap-0.5 font-extrabold transition"
+              >
+                <span className="text-sm leading-none">{currentThemeOpt.icon}</span>
+                <span className="text-[10px]">{currentThemeOpt.shortLabel}</span>
+              </button>
+              <span title="连续打卡天数" className="font-mono font-bold text-slate-400">
                 🔥{liveStreakDays}
               </span>
             </div>
@@ -516,13 +538,23 @@ export const App: React.FC = () => {
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => void handleCompleteActivePractice()}
-                className="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold"
-              >
-                完成并返回 ✓
-              </button>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={handleCycleTheme}
+                  title={`当前主题：${currentThemeOpt.label}（点击切换）`}
+                  className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-50 dark:hover:bg-slate-800"
+                >
+                  {currentThemeOpt.icon} {currentThemeOpt.shortLabel}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void handleCompleteActivePractice()}
+                  className="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold"
+                >
+                  完成并返回 ✓
+                </button>
+              </div>
             </header>
           )}
 
@@ -583,6 +615,8 @@ export const App: React.FC = () => {
                     profile={profile}
                     curriculum={curriculum}
                     streakDays={liveStreakDays}
+                    themeMode={themeMode}
+                    onThemeModeChange={handleSelectThemeMode}
                     soundOn={soundOn}
                     useSoftKeyboard={useSoftKeyboard}
                     onToggleSound={async () => {

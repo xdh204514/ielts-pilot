@@ -4,18 +4,31 @@
     <meta charset="UTF-8" />
     <meta name="referrer" content="no-referrer" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#f8fafc" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="IELTS Pilot" />
     <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
     <title>IELTS Pilot — 雅思领航舱</title>
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('ielts_theme_mode') || 'system';
+          var sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode !== 'light' && sysDark);
+          var root = document.documentElement;
+          if (isDark) root.classList.add('dark');
+          else root.classList.remove('dark');
+          root.style.colorScheme = isDark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#020617' : '#f8fafc');
+        } catch (e) {}
+      })();
+    </script>
     <style>
       html, body { margin: 0; padding: 0; min-height: 100%; background: #f8fafc; color: #0f172a; }
-      @media (prefers-color-scheme: dark) {
-        html, body { background: #020617; color: #f1f5f9; }
-      }
+      html.dark, html.dark body { background: #020617; color: #f1f5f9; }
       .boot-shell {
         min-height: 100vh; display: flex; flex-direction: column; align-items: center;
         justify-content: center; gap: 10px; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif;

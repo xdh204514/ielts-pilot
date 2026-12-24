@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { MeSectionId } from '../app/Router';
 import { db, getRecentDayKeys, getStudyDayKey } from '../db/db';
+import { THEME_OPTIONS, type ThemeMode } from '../engine/theme';
 import type { CurriculumManifestV6 } from '../types/curriculum';
 import type { UserProfileRecord } from '../types/pack';
 import { BookmarkVaultView } from './BookmarkVaultView';
@@ -14,6 +15,8 @@ interface MeHubViewProps {
   profile?: UserProfileRecord;
   curriculum: CurriculumManifestV6 | null;
   streakDays: number;
+  themeMode: ThemeMode;
+  onThemeModeChange: (mode: ThemeMode) => void;
   soundOn: boolean;
   useSoftKeyboard: boolean;
   onToggleSound: () => void;
@@ -50,6 +53,8 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   profile,
   curriculum,
   streakDays,
+  themeMode,
+  onThemeModeChange,
   soundOn,
   useSoftKeyboard,
   onToggleSound,
@@ -319,6 +324,30 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
 
           <div className="space-y-4 divide-y divide-slate-100 dark:divide-slate-800">
             <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="font-bold text-sm">外观主题模式</div>
+                <div className="text-slate-500">支持白天浅色、黑夜护眼深色或自动跟随系统设置</div>
+              </div>
+              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
+                {THEME_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => onThemeModeChange(opt.id)}
+                    className={`px-3 py-1.5 rounded-lg font-extrabold flex items-center gap-1 transition ${
+                      themeMode === opt.id
+                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                        : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                    }`}
+                  >
+                    <span>{opt.icon}</span>
+                    <span>{opt.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <div className="font-bold text-sm">目标总分档位</div>
                 <div className="text-slate-500">影响每日推荐新词配额与默认精听语速</div>
