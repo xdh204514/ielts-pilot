@@ -18,21 +18,63 @@ import {
   pickItems,
 } from './itemPicker';
 
-const LISTEN_TAG_LABELS: Record<string, string> = {
+export const LISTEN_TAG_LABELS: Record<string, string> = {
   plural_trap: '名词复数变形与尾音辨析',
-  double_consonant: '双写字母与易拼错陷阱词',
+  double_consonant: '双写辅音与易拼错陷阱词',
   context_cloze: '微语境单复数与冠词预判填空',
   proper_calendar_geo: '日期地名与数字快反',
   number_postcode: '邮编电话与金额数字听辨',
   academic_core: '学术讲座高频核心填词',
+  accommodation_rent: '租房住宿与生活设施场景',
+  campus_life: '校园注册、图书馆与导师沟通',
+  travel_tourism: '旅游交通、酒店与方位导览',
+  medical_health: '医疗健康、膳食营养与运动',
+  finance_work: '银行金融、求职面试与职场',
+  listen_ch01: '微语境语法与冠词预判填空',
+  listen_ch02: '租房住宿与生活设施场景词',
+  listen_ch03: '校园注册、图书馆与论文场景词',
+  listen_ch04: '旅游交通、酒店与地图方位词',
+  listen_ch05: '医疗健康、饮食营养与运动词',
+  listen_ch06: '银行金融、求职职场与商业词',
+  listen_ch07: '星期月份、地理科目与邮编数字',
+  listen_ch08: '双写辅音与不发音字母高频词',
+  listen_ch09: '复数变形与不可数名词辨析',
+  listen_ch10: '听力高频场景核心词精练（一）',
+  listen_ch11: '听力高频场景核心词精练（二）',
+  listen_ch12: '听力高频场景核心词精练（三）',
+  listen_ch13: '听力高频场景核心词精练（四）',
+  listen_ch14: '学术讲座：动植物生态与环境地理',
+  listen_ch15: '学术讲座：历史建筑、科技与社科',
 };
 
-const READING_TRAP_LABELS: Record<string, string> = {
-  comparative_unmentioned: '比较关系未提及 (NOT GIVEN 陷阱)',
+export const READING_TRAP_LABELS: Record<string, string> = {
+  comparative_unmentioned: '比较关系未提及（NOT GIVEN 陷阱）',
+  comparative_contradiction: '比较级方向反转（FALSE 陷阱）',
   polarity_contradiction: '反义冲突与逻辑极性反转',
   absolute_modifier: '绝对化限定词边界辨析',
   synonym_paraphrase: '高密度学术同义改写定位',
+  cause_unmentioned: '强加因果关系（未提及陷阱）',
+  consequence_unmentioned: '结果外推过度脑补辨析',
+  detail_unmentioned: '局部细节未提及边界判断',
+  mechanism_contradiction: '运作机制与原文冲突辨析',
+  purpose_unmentioned: '主观目的未提及（防过度推理）',
+  reaction_unmentioned: '人物/公众态度未提及辨析',
+  scope_unmentioned: '范围偷换与以偏概全陷阱',
+  subject_reversal: '动作主客体颠倒辨析',
+  trend_contradiction: '增减趋势方向反转辨析',
 };
+
+export function humanizePlannerText(text: string): string {
+  if (!text) return '';
+  let out = text;
+  for (const [k, label] of Object.entries(LISTEN_TAG_LABELS)) {
+    out = out.replaceAll(`『${k}』`, `「${label}」`).replaceAll(`「${k}」`, `「${label}」`).replaceAll(k, label);
+  }
+  for (const [k, label] of Object.entries(READING_TRAP_LABELS)) {
+    out = out.replaceAll(`『${k}』`, `「${label}」`).replaceAll(`「${k}」`, `「${label}」`).replaceAll(k, label);
+  }
+  return out;
+}
 
 const ARENA_HOMEWORK_TITLES: Record<NonNullable<ArenaJumpModule>, string> = {
   listening: '听力专项盲打达标（≥15 词且正确率 ≥80%）',

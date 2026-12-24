@@ -1,5 +1,27 @@
 import React, { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import {
+  AlertCircle,
+  BarChart3,
+  BookMarked,
+  Calendar,
+  Compass,
+  Flame,
+  FolderHeart,
+  HardDriveDownload,
+  Info,
+  Keyboard,
+  Monitor,
+  Moon,
+  NotebookPen,
+  Play,
+  RotateCcw,
+  Settings,
+  Sparkles,
+  Sun,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import type { MeSectionId } from '../app/Router';
 import { db, getRecentDayKeys, getStudyDayKey } from '../db/db';
 import { THEME_OPTIONS, type ThemeMode } from '../engine/theme';
@@ -29,13 +51,18 @@ interface MeHubViewProps {
   onNotify: (msg: string) => void;
 }
 
-const SECTION_TABS: Array<{ id: MeSectionId; icon: string; label: string }> = [
-  { id: 'overview', icon: '📊', label: '概览与定级' },
-  { id: 'deck', icon: '🧠', label: '记忆库与错题' },
-  { id: 'vault', icon: '🗂️', label: '资料夹' },
-  { id: 'coach', icon: '✨', label: 'AI 复盘与备份' },
-  { id: 'settings', icon: '⚙️', label: '设置' },
-  { id: 'about', icon: '📜', label: '关于与许可证' },
+const SECTION_TABS: Array<{
+  id: MeSectionId;
+  Icon: React.ComponentType<{ className?: string }>;
+  label: string;
+}> = [
+  { id: 'overview', Icon: BarChart3, label: '概览与定级' },
+  { id: 'catalog', Icon: BookMarked, label: '四千词库' },
+  { id: 'mistakes', Icon: AlertCircle, label: '错题本' },
+  { id: 'vault', Icon: FolderHeart, label: '资料夹' },
+  { id: 'coach', Icon: Sparkles, label: 'AI 复盘与备份' },
+  { id: 'settings', Icon: Settings, label: '偏好设置' },
+  { id: 'about', Icon: Info, label: '关于与许可' },
 ];
 
 const DIM_LABELS: Record<string, string> = {
@@ -67,7 +94,6 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   onNotify,
 }) => {
   const [editingDate, setEditingDate] = useState(false);
-  const [deckMode, setDeckMode] = useState<'catalog' | 'mistakes'>('catalog');
 
   const recent28Keys = useMemo(() => getRecentDayKeys(28), []);
   const todayKey = getStudyDayKey();
@@ -98,48 +124,62 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   );
 
   return (
-    <div className="space-y-5">
-      {/* Sub-navigation Pills */}
-      <div className="p-2 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap gap-1.5">
-        {SECTION_TABS.map((t) => {
-          const active = section === t.id;
-          return (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => onSelectSection(t.id)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition ${
-                active
-                  ? 'bg-blue-600 text-white shadow-2xs'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
-              }`}
-            >
-              <span>{t.icon}</span>
-              <span>{t.label}</span>
-            </button>
-          );
-        })}
+    <div className="space-y-6">
+      {/* Single-Level Clean Underline Navigation Bar (Eliminates 3-4 Nested Pill Bars) */}
+      <div className="border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+        <div className="flex items-center gap-1 min-w-max">
+          {SECTION_TABS.map((t) => {
+            const active = section === t.id;
+            const TabIcon = t.Icon;
+            return (
+              <button
+                key={t.id}
+                type="button"
+                onClick={() => onSelectSection(t.id)}
+                className={`px-3.5 py-3 text-sm font-bold flex items-center gap-2 border-b-2 -mb-px transition whitespace-nowrap ${
+                  active
+                    ? 'border-blue-600 text-blue-600 dark:text-blue-400'
+                    : 'border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700'
+                }`}
+              >
+                <TabIcon className="w-4 h-4" />
+                <span>{t.label}</span>
+                {t.id === 'mistakes' && mistakeCount > 0 && (
+                  <span className="px-1.5 py-0.2 rounded-full bg-slate-100 dark:bg-slate-800 text-xs font-mono">
+                    {mistakeCount}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* 1. OVERVIEW: Heatmap + 4D CEFR Radar + Re-assess + Cambridge Reflow */}
       {section === 'overview' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <div className="lg:col-span-7 p-6 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5">
+          <div className="lg:col-span-7 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5 shadow-2xs">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="text-base font-extrabold">🔥 连续打卡 {streakDays} 天 · 累计 {totalStars} 颗课程星</div>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <div className="text-base sm:text-lg font-extrabold inline-flex items-center gap-2">
+                  <Flame className="w-5 h-5 text-amber-500" />
+                  <span>
+                    连续打卡 {streakDays} 天 · 累计 {totalStars} 颗课程星
+                  </span>
+                </div>
+                <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
                   记忆库共 {fsrsCount} 张卡片 · 累计记录 {mistakeCount} 条错题样本
                 </p>
               </div>
-              <div className="flex items-center gap-2 text-xs">
+              <div className="flex items-center gap-2 text-xs sm:text-sm">
                 {!editingDate ? (
                   <button
                     type="button"
                     onClick={() => setEditingDate(true)}
-                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
+                    className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold inline-flex items-center gap-1.5 hover:border-blue-500 transition"
                   >
-                    📅 {profile?.examDate ? `考试日 ${profile.examDate}` : '设定考试日期'}
+                    <Calendar className="w-4 h-4 text-slate-500" />
+                    <span>{profile?.examDate ? `考试日 ${profile.examDate}` : '设定考试日期'}</span>
                   </button>
                 ) : (
                   <input
@@ -156,8 +196,10 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               </div>
             </div>
 
-            <div className="space-y-2">
-              <div className="text-xs font-bold text-slate-500">近 28 天真实练习热力图（凌晨 04:00 换日，仅打开不计打卡）</div>
+            <div className="space-y-2.5">
+              <div className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">
+                近 28 天真实练习热力图（凌晨 04:00 换日，仅打开页面不计打卡）
+              </div>
               <div className="grid grid-cols-7 gap-2">
                 {recent28Keys.map((dk) => {
                   const score = activityMap.get(dk) || 0;
@@ -171,7 +213,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                     <div
                       key={dk}
                       title={`${dk}: 练习热度 ${score}`}
-                      className={`h-8 rounded-lg flex items-center justify-center text-[11px] font-mono ${bgCls} ${
+                      className={`h-8 rounded-lg flex items-center justify-center text-xs font-mono ${bgCls} ${
                         isToday ? 'ring-2 ring-blue-500 font-extrabold' : ''
                       }`}
                     >
@@ -182,60 +224,60 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2.5 text-xs">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2.5 text-xs sm:text-sm">
               <button
                 type="button"
                 onClick={onOpenCambridgeModal}
-                className="px-4 py-2.5 rounded-xl bg-blue-600 text-white font-extrabold"
+                className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold inline-flex items-center gap-1.5 transition"
               >
-                📓 录入剑桥真题模考错题
+                <NotebookPen className="w-4 h-4" />
+                <span>录入剑桥真题模考错题</span>
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setDeckMode('mistakes');
-                  onSelectSection('deck');
-                }}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
+                onClick={() => onSelectSection('mistakes')}
+                className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1.5 transition"
               >
-                📕 打开错题本 ({mistakeCount})
+                <AlertCircle className="w-4 h-4 text-slate-500" />
+                <span>打开错题本 ({mistakeCount})</span>
               </button>
               <button
                 type="button"
                 onClick={() => onSelectSection('coach')}
-                className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
+                className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1.5 transition"
               >
-                💾 完整备份与跨端恢复
+                <HardDriveDownload className="w-4 h-4 text-slate-500" />
+                <span>完整备份与跨端恢复</span>
               </button>
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-6 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+          <div className="lg:col-span-5 p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-2xs">
             <div className="flex items-center justify-between gap-2">
-              <div className="text-base font-extrabold">🧭 四维能力定级剖面</div>
-              <span className="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-extrabold">
-                当前预估 {profile?.roadmap?.estimatedBand || '未测评'}
+              <div className="text-base sm:text-lg font-extrabold">四维能力定级剖面</div>
+              <span className="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-bold">
+                预估 {profile?.roadmap?.estimatedBand || '未测评'}
               </span>
             </div>
 
             {profile?.roadmap ? (
-              <div className="space-y-3 text-xs">
+              <div className="space-y-3.5 text-sm">
                 {(['vocab', 'grammar', 'listening', 'logic'] as const).map((dim) => {
                   const lv = profile.roadmap!.levels[dim] ?? 0;
                   const pct = profile.roadmap!.radarScores[dim] ?? 0;
                   const isWeakest = profile.roadmap!.weakestDimension === dim;
                   return (
-                    <div key={dim} className="space-y-1">
+                    <div key={dim} className="space-y-1.5">
                       <div className="flex items-center justify-between">
                         <span className="font-bold">
                           {DIM_LABELS[dim]}
                           {isWeakest && (
-                            <span className="ml-1.5 px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px]">
+                            <span className="ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs">
                               优先补强
                             </span>
                           )}
                         </span>
-                        <span className="font-mono font-bold text-slate-600 dark:text-slate-300">
+                        <span className="font-mono text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
                           {LEVEL_NAMES[lv]} ({pct}/100)
                         </span>
                       </div>
@@ -250,115 +292,118 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 })}
               </div>
             ) : (
-              <p className="text-xs text-slate-500 leading-relaxed">
+              <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
                 尚未完成阶梯式摸底测评。花 3 分钟测出词汇、语法、听力、逻辑四维 CEFR 等级，系统将为你定制起点阶段与免修抽检。
               </p>
             )}
 
-            <div className="flex flex-wrap gap-2 pt-2 text-xs">
+            <div className="flex flex-wrap gap-2.5 pt-2 text-xs sm:text-sm">
               <button
                 type="button"
                 onClick={() => onOpenStageZero('cat_quiz')}
-                className="px-4 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-extrabold"
+                className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold inline-flex items-center gap-1.5 transition"
               >
-                {profile?.roadmap ? '↻ 重新定级测评' : '▶ 开始 3 分钟定级'}
+                {profile?.roadmap ? (
+                  <RotateCcw className="w-4 h-4" />
+                ) : (
+                  <Play className="w-4 h-4 fill-current" />
+                )}
+                <span>{profile?.roadmap ? '重新定级测评' : '开始 3 分钟定级'}</span>
               </button>
               <button
                 type="button"
                 onClick={() => onOpenStageZero('guide')}
-                className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
+                className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold transition"
               >
-                📘 雅思算分与入门导览
+                雅思算分与入门导览
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* 2. DECK & MISTAKE NOTEBOOK */}
-      {section === 'deck' && (
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-xs">
-            <button
-              type="button"
-              onClick={() => setDeckMode('catalog')}
-              className={`px-3.5 py-1.5 rounded-xl font-bold ${
-                deckMode === 'catalog' ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'
-              }`}
-            >
-              📚 四千词分仓词库浏览
-            </button>
-            <button
-              type="button"
-              onClick={() => setDeckMode('mistakes')}
-              className={`px-3.5 py-1.5 rounded-xl font-bold ${
-                deckMode === 'mistakes' ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800'
-              }`}
-            >
-              📕 顽固错题本
-            </button>
-          </div>
-          <FsrsView
-            profile={profile}
-            initialSubView={deckMode}
-            useSoftKeyboard={useSoftKeyboard}
-            onNotify={onNotify}
-          />
-        </div>
+      {/* 2. 4,480 VOCAB CATALOG (Flattened — no outer redundant mode bar) */}
+      {section === 'catalog' && (
+        <FsrsView
+          embeddedMode
+          profile={profile}
+          initialSubView="catalog"
+          useSoftKeyboard={useSoftKeyboard}
+          onNotify={onNotify}
+        />
       )}
 
-      {/* 3. BOOKMARK VAULT */}
+      {/* 3. MISTAKE NOTEBOOK (Flattened — direct 1-click access) */}
+      {section === 'mistakes' && (
+        <FsrsView
+          embeddedMode
+          profile={profile}
+          initialSubView="mistakes"
+          useSoftKeyboard={useSoftKeyboard}
+          onNotify={onNotify}
+        />
+      )}
+
+      {/* 4. BOOKMARK VAULT */}
       {section === 'vault' && curriculum && (
         <BookmarkVaultView curriculum={curriculum} onNotify={onNotify} />
       )}
 
-      {/* 4. AI COACH & BACKUP */}
+      {/* 5. AI COACH & BACKUP */}
       {section === 'coach' && (
         <SyncSettingsView onNotify={onNotify} onPlanUpdated={onPlanUpdated} />
       )}
 
-      {/* 5. SETTINGS */}
+      {/* 6. SETTINGS */}
       {section === 'settings' && (
-        <div className="max-w-2xl p-6 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5 text-xs">
-          <div className="text-base font-extrabold">⚙️ 训练偏好与系统设置</div>
+        <div className="max-w-2xl p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5 text-sm shadow-2xs">
+          <div className="text-base sm:text-lg font-extrabold">训练偏好与系统设置</div>
 
           <div className="space-y-4 divide-y divide-slate-100 dark:divide-slate-800">
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-sm">外观主题模式</div>
-                <div className="text-slate-500">支持白天浅色、黑夜护眼深色或自动跟随系统设置</div>
+                <div className="font-bold">外观主题模式</div>
+                <div className="text-xs sm:text-sm text-slate-500">
+                  支持白天浅色、黑夜护眼深色或自动跟随系统设置
+                </div>
               </div>
-              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
-                {THEME_OPTIONS.map((opt) => (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => onThemeModeChange(opt.id)}
-                    className={`px-3 py-1.5 rounded-lg font-extrabold flex items-center gap-1 transition ${
-                      themeMode === opt.id
-                        ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                        : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
-                    }`}
-                  >
-                    <span>{opt.icon}</span>
-                    <span>{opt.label}</span>
-                  </button>
-                ))}
+              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs sm:text-sm">
+                {THEME_OPTIONS.map((opt) => {
+                  const IconComp =
+                    opt.id === 'light' ? Sun : opt.id === 'dark' ? Moon : Monitor;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => onThemeModeChange(opt.id)}
+                      className={`px-3 py-1.5 rounded-lg font-bold flex items-center gap-1.5 transition ${
+                        themeMode === opt.id
+                          ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                          : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                      }`}
+                    >
+                      <IconComp className="w-3.5 h-3.5" />
+                      <span>{opt.label}</span>
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-sm">目标总分档位</div>
-                <div className="text-slate-500">影响每日推荐新词配额与默认精听语速</div>
+                <div className="font-bold">目标总分档位</div>
+                <div className="text-xs sm:text-sm text-slate-500">
+                  影响每日推荐新词配额与默认精听语速
+                </div>
               </div>
-              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
+              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs sm:text-sm">
                 {(['6.0', '6.5', '7.0+'] as const).map((b) => (
                   <button
                     key={b}
                     type="button"
                     onClick={() => onTargetPresetChange(b)}
-                    className={`px-3 py-1.5 rounded-lg font-extrabold ${
+                    className={`px-3 py-1.5 rounded-lg font-bold ${
                       (profile?.targetPreset || '6.5') === b
                         ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
                         : 'text-slate-500'
@@ -370,25 +415,25 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               </div>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-sm">默认发音口音与语速</div>
-                <div className="text-slate-500">支持英式 RP 与澳式发音切换</div>
+                <div className="font-bold">默认发音口音与语速</div>
+                <div className="text-xs sm:text-sm text-slate-500">支持英式 RP 与澳式发音切换</div>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
                 <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
                   {(['en-GB', 'en-AU'] as const).map((acc) => (
                     <button
                       key={acc}
                       type="button"
                       onClick={() => void db.profile.update('singleton', { accent: acc })}
-                      className={`px-3 py-1 rounded-lg font-bold ${
+                      className={`px-3 py-1.5 rounded-lg font-bold ${
                         (profile?.accent || 'en-GB') === acc
                           ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
                           : 'text-slate-500'
                       }`}
                     >
-                      {acc === 'en-GB' ? '🇬🇧 英音' : '🇦🇺 澳音'}
+                      {acc === 'en-GB' ? '英音 (UK)' : '澳音 (AU)'}
                     </button>
                   ))}
                 </div>
@@ -398,7 +443,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                       key={spd}
                       type="button"
                       onClick={() => void db.profile.update('singleton', { defaultSpeed: spd })}
-                      className={`px-2.5 py-1 rounded-lg font-mono font-bold ${
+                      className={`px-2.5 py-1.5 rounded-lg font-mono font-bold ${
                         (profile?.defaultSpeed || 1.2) === spd
                           ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
                           : 'text-slate-500'
@@ -411,12 +456,14 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               </div>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-sm">语音朗读音源（H2 离线控制）</div>
-                <div className="text-slate-500">「仅系统语音」完全离线零网络请求，不依赖任何第三方接口</div>
+                <div className="font-bold">语音朗读音源（离线控制）</div>
+                <div className="text-xs sm:text-sm text-slate-500">
+                  「仅系统离线语音」零外部网络请求，完全离线运行
+                </div>
               </div>
-              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1">
+              <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs sm:text-sm">
                 {(
                   [
                     { id: 'auto', label: '自动优选音源' },
@@ -451,34 +498,42 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               </div>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-sm">拼写输入与反馈音效</div>
-                <div className="text-slate-500">iPad 触屏可开启内嵌防联想纯拼写软键盘</div>
+                <div className="font-bold">拼写输入与反馈音效</div>
+                <div className="text-xs sm:text-sm text-slate-500">
+                  iPad 触屏可开启内嵌防联想纯拼写软键盘
+                </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 text-xs sm:text-sm">
                 <button
                   type="button"
                   onClick={onToggleSoftKeyboard}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold inline-flex items-center gap-1.5"
                 >
-                  {useSoftKeyboard ? '🖐️ 内嵌软键盘：开' : '⌨️ 实体键盘输入'}
+                  <Keyboard className="w-4 h-4 text-slate-500" />
+                  <span>{useSoftKeyboard ? '内嵌软键盘：开' : '实体键盘输入'}</span>
                 </button>
                 <button
                   type="button"
                   onClick={onToggleSound}
-                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
+                  className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold inline-flex items-center gap-1.5"
                 >
-                  {soundOn ? '🔊 音效：开' : '🔇 音效：关'}
+                  {soundOn ? (
+                    <Volume2 className="w-4 h-4 text-blue-600" />
+                  ) : (
+                    <VolumeX className="w-4 h-4 text-slate-400" />
+                  )}
+                  <span>{soundOn ? '音效：开' : '音效：关'}</span>
                 </button>
               </div>
             </div>
 
-            <div className="pt-4 flex flex-wrap items-center justify-between gap-2">
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <div className="font-bold text-sm">显示全部专项练习入口（高级自由模式）</div>
-                <div className="text-slate-500">
-                  开启后在「课程」各阶底部解锁全部自由刷题入口（注：自由练习不计入课程 3★）
+                <div className="font-bold">显示全部专项练习入口（自由模式）</div>
+                <div className="text-xs sm:text-sm text-slate-500">
+                  开启后在「课程」各阶底部展示全部自由刷题入口（自由练习不计入课程 3★）
                 </div>
               </div>
               <button
@@ -486,9 +541,13 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 onClick={() => {
                   const next = !profile?.showAllArenaEntrances;
                   void db.profile.update('singleton', { showAllArenaEntrances: next });
-                  onNotify(next ? '已在课程页展开全部自由专项练习入口' : '已恢复按课程星级渐进解锁专项练习');
+                  onNotify(
+                    next
+                      ? '已在课程页展开全部自由专项练习入口'
+                      : '已恢复按课程星级渐进解锁专项练习'
+                  );
                 }}
-                className={`px-4 py-1.5 rounded-xl font-extrabold ${
+                className={`px-4 py-1.5 rounded-xl text-xs sm:text-sm font-bold ${
                   profile?.showAllArenaEntrances
                     ? 'bg-blue-600 text-white'
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
@@ -501,21 +560,24 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
         </div>
       )}
 
-      {/* 6. ABOUT & LICENSES */}
+      {/* 7. ABOUT & LICENSES */}
       {section === 'about' && (
-        <div className="max-w-2xl p-6 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 text-xs leading-relaxed">
-          <div className="flex items-center justify-between">
-            <div className="text-base font-extrabold">🧭 IELTS Pilot（雅思领航舱）V7.0.0</div>
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
+        <div className="max-w-2xl p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 text-sm leading-relaxed shadow-2xs">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-base sm:text-lg font-extrabold inline-flex items-center gap-2">
+              <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+              <span>IELTS Pilot（雅思领航舱）V7.0.0</span>
+            </div>
+            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
               纯本地离线优先 PWA
             </span>
           </div>
           <p className="text-slate-600 dark:text-slate-300">
             零付费服务器依赖、零商业教材侵权照搬的雅思系统学习与刻意练习工具。全部学习进度、记忆调度参数与录音均存储于用户本地浏览器 IndexedDB（IeltsPilotDB_V7）。
           </p>
-          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-            <div className="font-extrabold">📜 开源与内容许可声明</div>
-            <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs sm:text-sm">
+            <div className="font-bold">开源与内容许可声明</div>
+            <ul className="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-300">
               <li>
                 <strong>应用源代码（Code）：</strong> 采用 <code>MIT License</code> 开源发布。
               </li>
@@ -528,7 +590,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 <code>React</code> (MIT)、<code>Zod</code> (MIT)；连词成句交互形式受开源语言学习社区启发，未复制任何上游 AGPL 代码或语料。
               </li>
               <li>
-                <strong>语音接口说明（H2）：</strong> 在「自动优选音源」模式下会尝试调用公开发音接口加速在线朗读，第三方公开接口可用性可能随外部策略变化；你可随时在「我的 → 设置」切换为「仅系统离线语音」获得 100% 本地离线发音。
+                <strong>语音接口说明：</strong> 在「自动优选音源」模式下会尝试调用公开发音接口加速在线朗读，第三方公开接口可用性可能随外部策略变化；你可随时在「我的 → 偏好设置」切换为「仅系统离线语音」获得 100% 本地离线发音。
               </li>
             </ul>
           </div>

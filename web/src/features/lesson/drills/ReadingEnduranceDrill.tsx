@@ -231,9 +231,9 @@ export const ReadingEnduranceDrill: React.FC<
           计时已暂停（累计暂停 {pauseCount} 次）。点击右上角「继续计时」恢复阅读与作答。
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-          {/* Left: 700-900w Academic Passage */}
-          <div className="lg:col-span-6 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 max-h-[620px] overflow-y-auto space-y-3 font-serif text-xs sm:text-sm leading-relaxed">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          {/* Left: 700-900w Academic Passage (Independent Viewport Scroll) */}
+          <div className="lg:col-span-6 p-5 sm:p-6 rounded-2xl bg-amber-50/25 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 lg:h-[calc(100vh-15rem)] lg:min-h-[500px] overflow-y-auto space-y-3.5 font-academic-serif text-[15px] sm:text-base leading-7">
             {drill.paragraphs.map((p) => (
               <p key={p.label}>
                 <strong className="inline-block px-1.5 py-0.2 mr-2 rounded bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-sans text-xs">
@@ -242,13 +242,13 @@ export const ReadingEnduranceDrill: React.FC<
                 {p.text}
               </p>
             ))}
-            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 text-[11px] font-sans text-slate-400 text-right">
+            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs font-sans text-slate-400 text-right">
               — {drill.attributionNote || '原创练习材料'}（{passageWordCount} words）
             </div>
           </div>
 
-          {/* Right: 13-14 Mixed Questions */}
-          <div className="lg:col-span-6 max-h-[620px] overflow-y-auto space-y-2.5 pr-1 text-xs">
+          {/* Right: 13-14 Mixed Questions (Independent Viewport Scroll) */}
+          <div className="lg:col-span-6 lg:h-[calc(100vh-15rem)] lg:min-h-[500px] overflow-y-auto space-y-3 pr-1 text-sm">
             {preparedQuestions.map((q, idx) => {
               const wasRight = lockedRight[q.qId];
               const locked = isFinal || status === 'retry' || Boolean(wasRight);

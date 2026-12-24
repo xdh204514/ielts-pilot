@@ -1,6 +1,19 @@
 import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
+  ArrowLeft,
+  BookOpen,
+  Check,
+  Compass,
+  Flame,
+  ListChecks,
+  Monitor,
+  Moon,
+  Star,
+  Sun,
+  User,
+} from 'lucide-react';
+import {
   buildPracticeHash,
   navigateHash,
   useHashRoute,
@@ -84,9 +97,9 @@ function detectStandalonePwa(): boolean {
 }
 
 const TOP_DESTINATIONS = [
-  { id: 'today' as const, hash: '#/today', icon: '🧭', label: '今天' },
-  { id: 'course' as const, hash: '#/course', icon: '🗺️', label: '课程' },
-  { id: 'me' as const, hash: '#/me', icon: '👤', label: '我的' },
+  { id: 'today' as const, hash: '#/today', Icon: ListChecks, label: '今天' },
+  { id: 'course' as const, hash: '#/course', Icon: BookOpen, label: '课程' },
+  { id: 'me' as const, hash: '#/me', Icon: User, label: '我的' },
 ];
 
 export const App: React.FC = () => {
@@ -341,9 +354,12 @@ export const App: React.FC = () => {
   if (booting) {
     return (
       <div className="h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
-        <div className="text-center space-y-2">
-          <div className="text-xl font-extrabold">🧭 IELTS Pilot</div>
-          <div className="text-xs text-slate-400">正在就绪六阶课程与本地词库...</div>
+        <div className="text-center space-y-2.5">
+          <div className="inline-flex items-center gap-2 text-xl font-extrabold">
+            <Compass className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+            <span>IELTS Pilot</span>
+          </div>
+          <div className="text-sm text-slate-400">正在就绪六阶课程与本地词库...</div>
         </div>
       </div>
     );
@@ -369,11 +385,16 @@ export const App: React.FC = () => {
 
   const activeTopTab = route.top === 'practice' ? route.from || 'today' : route.top;
   const currentThemeOpt = THEME_OPTIONS.find((o) => o.id === themeMode) || THEME_OPTIONS[2];
+  const ThemeIcon = themeMode === 'light' ? Sun : themeMode === 'dark' ? Moon : Monitor;
+  const isImmersiveLesson = route.top === 'course' && Boolean(route.lessonId);
+  const isImmersiveShell = route.top === 'practice' || isImmersiveLesson;
+  const isSplitExamWorkspace =
+    route.top === 'practice' && (route.module === 'reading' || route.module === 'writing');
 
   const handleSelectThemeMode = (next: ThemeMode) => {
     setThemeMode(next);
     const meta = THEME_OPTIONS.find((o) => o.id === next) || THEME_OPTIONS[2];
-    notify(`已切换外观主题：${meta.icon} ${meta.label}`);
+    notify(`已切换外观主题：${meta.label}`);
   };
 
   const handleCycleTheme = () => {
@@ -461,36 +482,37 @@ export const App: React.FC = () => {
       )}
 
       <div className="flex-1 min-h-0 flex">
-        {route.top !== 'practice' && (
+        {!isImmersiveShell && (
           <aside className="hidden md:flex w-20 h-full bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex-col items-center justify-between py-4 shrink-0 select-none">
-            <div className="space-y-4 flex flex-col items-center w-full px-2">
+            <div className="space-y-4 flex flex-col items-center w-full px-2.5">
               <button
                 type="button"
                 onClick={() => navigateHash('#/today')}
                 title="IELTS Pilot · 雅思领航舱 V7"
-                className="w-11 h-11 rounded-2xl bg-blue-600/10 flex items-center justify-center text-xl"
+                className="w-11 h-11 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center hover:bg-blue-600/15 transition"
               >
-                🧭
+                <Compass className="w-5 h-5" strokeWidth={2} />
               </button>
 
-              <nav className="w-full space-y-2 pt-2">
+              <nav className="w-full space-y-1.5 pt-2">
                 {TOP_DESTINATIONS.map((dest) => {
                   const active = activeTopTab === dest.id;
+                  const NavIcon = dest.Icon;
                   return (
                     <button
                       key={dest.id}
                       type="button"
                       onClick={() => navigateHash(dest.hash)}
-                      className={`relative w-full py-2.5 px-1 rounded-2xl flex flex-col items-center gap-1 text-xs font-extrabold transition ${
+                      className={`relative w-full py-2.5 px-1 rounded-2xl flex flex-col items-center gap-1 text-xs font-bold transition ${
                         active
                           ? 'bg-blue-600 text-white shadow-xs'
                           : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
                       }`}
                     >
-                      <span className="text-lg leading-none">{dest.icon}</span>
+                      <NavIcon className="w-5 h-5" strokeWidth={active ? 2.2 : 1.8} />
                       <span>{dest.label}</span>
                       {dest.id === 'today' && dueCount > 0 && !active && (
-                        <span className="absolute top-1.5 right-2 w-2 h-2 rounded-full bg-blue-600" />
+                        <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-blue-600" />
                       )}
                     </button>
                   );
@@ -498,43 +520,81 @@ export const App: React.FC = () => {
               </nav>
             </div>
 
-            <div className="w-full px-2 flex flex-col items-center gap-2.5 text-[11px] text-slate-500 dark:text-slate-400">
+            <div className="w-full px-2.5 flex flex-col items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
               <button
                 type="button"
                 onClick={handleCycleTheme}
                 title={`当前主题：${currentThemeOpt.label}（点击切换 白天 / 黑夜 / 跟随系统）`}
-                className="w-full py-2 px-1 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 flex flex-col items-center gap-0.5 font-extrabold transition"
+                className="w-full py-2 px-1 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 flex flex-col items-center gap-1 font-bold transition"
               >
-                <span className="text-sm leading-none">{currentThemeOpt.icon}</span>
-                <span className="text-[10px]">{currentThemeOpt.shortLabel}</span>
+                <ThemeIcon className="w-4 h-4" strokeWidth={1.9} />
+                <span className="text-[11px]">{currentThemeOpt.shortLabel}</span>
               </button>
-              <span title="连续打卡天数" className="font-mono font-bold text-slate-400">
-                🔥{liveStreakDays}
+              <span
+                title="连续打卡天数"
+                className="inline-flex items-center gap-1 font-mono font-bold text-slate-500 dark:text-slate-400"
+              >
+                <Flame className="w-3.5 h-3.5 text-amber-500" />
+                {liveStreakDays}
               </span>
             </div>
           </aside>
         )}
 
         <div className="flex-1 min-w-0 h-full flex flex-col">
+          {!isImmersiveShell && (
+            <header className="md:hidden h-12 px-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => navigateHash('#/today')}
+                className="flex items-center gap-2 font-extrabold text-sm text-slate-900 dark:text-white"
+              >
+                <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" strokeWidth={2} />
+                <span>IELTS Pilot</span>
+              </button>
+
+              <div className="flex items-center gap-2 text-xs">
+                <span
+                  title="连续打卡天数"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-mono font-bold text-slate-600 dark:text-slate-300"
+                >
+                  <Flame className="w-3.5 h-3.5 text-amber-500" />
+                  {liveStreakDays}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleCycleTheme}
+                  title={`当前主题：${currentThemeOpt.label}（点击切换）`}
+                  className="px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold flex items-center gap-1 text-slate-700 dark:text-slate-200"
+                >
+                  <ThemeIcon className="w-3.5 h-3.5" />
+                  <span>{currentThemeOpt.shortLabel}</span>
+                </button>
+              </div>
+            </header>
+          )}
+
           {route.top === 'practice' && (
-            <header className="h-13 px-4 sm:px-6 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 text-xs shrink-0">
+            <header className="h-13 px-4 sm:px-6 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 text-xs sm:text-sm shrink-0">
               <button
                 type="button"
                 onClick={() =>
                   navigateHash(route.from === 'course' ? `#/course/${selectedStageId}` : '#/today')
                 }
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-extrabold hover:bg-slate-50 dark:hover:bg-slate-800"
+                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5"
               >
-                ← {route.from === 'course' ? '返回课程' : '返回今日清单'}
+                <ArrowLeft className="w-4 h-4" />
+                <span>{route.from === 'course' ? '返回课程' : '返回今日清单'}</span>
               </button>
 
               <div className="flex items-center gap-2 truncate">
                 {route.lessonId ? (
-                  <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 font-extrabold">
-                    ⭐⭐⭐ 正在执行 {route.lessonId} 归属三星任务
+                  <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold inline-flex items-center gap-1 text-xs">
+                    <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+                    <span>{route.lessonId} 归属三星任务</span>
                   </span>
                 ) : (
-                  <span className="text-slate-500 font-semibold">专注训练模式</span>
+                  <span className="text-slate-500 font-semibold text-xs sm:text-sm">专注训练台</span>
                 )}
               </div>
 
@@ -543,23 +603,41 @@ export const App: React.FC = () => {
                   type="button"
                   onClick={handleCycleTheme}
                   title={`当前主题：${currentThemeOpt.label}（点击切换）`}
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-50 dark:hover:bg-slate-800"
+                  className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5 text-xs"
                 >
-                  {currentThemeOpt.icon} {currentThemeOpt.shortLabel}
+                  <ThemeIcon className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">{currentThemeOpt.shortLabel}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => void handleCompleteActivePractice()}
-                  className="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white font-extrabold"
+                  className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold inline-flex items-center gap-1 text-xs sm:text-sm"
                 >
-                  完成并返回 ✓
+                  <Check className="w-4 h-4" />
+                  <span>完成并返回</span>
                 </button>
               </div>
             </header>
           )}
 
-          <main className="flex-1 overflow-y-auto pb-20 md:pb-6">
-            <div className="max-w-5xl mx-auto p-4 sm:p-7">
+          <main
+            className={`flex-1 overflow-y-auto ${
+              isImmersiveLesson
+                ? 'pb-6'
+                : isSplitExamWorkspace
+                  ? 'lg:overflow-hidden pb-6 lg:pb-0'
+                  : 'pb-20 md:pb-6'
+            }`}
+          >
+            <div
+              className={
+                isImmersiveLesson
+                  ? 'w-full'
+                  : isSplitExamWorkspace
+                    ? 'max-w-[1440px] mx-auto p-3 sm:p-5 lg:h-full'
+                    : 'max-w-5xl mx-auto p-4 sm:p-7'
+              }
+            >
               <Suspense
                 fallback={
                   <div className="py-16 text-center text-xs text-slate-400">
@@ -594,6 +672,8 @@ export const App: React.FC = () => {
                       navigateHash(lid ? `#/course/${sid}/${encodeURIComponent(lid)}` : `#/course/${sid}`);
                     }}
                     externalKeyboardDetected={externalKeyboardDetected}
+                    themeMode={themeMode}
+                    onCycleTheme={handleCycleTheme}
                     onOpenStageZeroGuide={(mode) => setStageZeroModal({ open: true, mode })}
                     onJumpArenaModule={handleJumpFromCourseToPractice}
                     onRoadmapUpdated={() => void refreshPlan(true)}
@@ -710,21 +790,25 @@ export const App: React.FC = () => {
         </div>
       </div>
 
-      {route.top !== 'practice' && (
+      {!isImmersiveShell && (
         <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 px-2 pb-[env(safe-area-inset-bottom)]">
           {TOP_DESTINATIONS.map((dest) => {
             const active = activeTopTab === dest.id;
+            const NavIcon = dest.Icon;
             return (
               <button
                 key={dest.id}
                 type="button"
                 onClick={() => navigateHash(dest.hash)}
-                className={`flex flex-col items-center justify-center gap-0.5 text-xs font-extrabold transition ${
+                className={`relative flex flex-col items-center justify-center gap-1 text-xs font-bold transition ${
                   active ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'
                 }`}
               >
-                <span className="text-base leading-none">{dest.icon}</span>
+                <NavIcon className="w-5 h-5" strokeWidth={active ? 2.2 : 1.8} />
                 <span>{dest.label}</span>
+                {dest.id === 'today' && dueCount > 0 && !active && (
+                  <span className="absolute top-2 right-1/3 w-2 h-2 rounded-full bg-blue-600" />
+                )}
               </button>
             );
           })}

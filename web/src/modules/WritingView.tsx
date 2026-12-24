@@ -281,9 +281,9 @@ export const WritingView: React.FC<WritingViewProps> = ({
   const ss = String(secondsLeft % 60).padStart(2, '0');
 
   return (
-    <div className="space-y-4 animate-fade-up">
+    <div className="space-y-3 lg:space-y-0 lg:h-full lg:flex lg:flex-col lg:gap-3 animate-fade-up">
       {/* Sub-navigation: Exam Desk vs My Essay Portfolio Archive */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2 text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2 text-xs sm:text-sm shrink-0">
         <div className="flex gap-1">
           <button
             type="button"
@@ -337,14 +337,14 @@ export const WritingView: React.FC<WritingViewProps> = ({
 
       {/* ==================== ARCHIVE PORTFOLIO VIEW ==================== */}
       {subMode === 'archive' ? (
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
-          <div className="text-base font-extrabold">我的历史写作与批改档案</div>
+        <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
+          <div className="text-base sm:text-lg font-extrabold">我的历史写作与批改档案</div>
           {!allDrafts || allDrafts.filter((d) => d.wordCount > 0).length === 0 ? (
-            <div className="py-12 text-center text-xs text-slate-500">
+            <div className="py-12 text-center text-sm text-slate-500">
               还没有保存的作文草稿，切回机考写作台开始你的第一篇练习吧！
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
               {allDrafts
                 .filter((d) => d.wordCount > 0)
                 .map((d) => (
@@ -374,9 +374,9 @@ export const WritingView: React.FC<WritingViewProps> = ({
           )}
         </div>
       ) : (
-        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
+        <div className="lg:flex-1 lg:min-h-0 lg:flex lg:flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
           {/* Topic Pill Strip & Exam Timer */}
-          <div className="px-4 py-3 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
             <div className="flex flex-wrap items-center gap-1.5">
               {promptsByType.map((p, i) => (
                 <button
@@ -431,7 +431,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
           </div>
 
           {showClipboardDrawer && (
-            <div className="p-4 bg-blue-50/60 dark:bg-blue-950/20 border-b border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
+            <div className="p-4 bg-blue-50/60 dark:bg-blue-950/20 border-b border-slate-200 dark:border-slate-800 space-y-2.5 text-xs sm:text-sm shrink-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-bold">使用任意免费网页 AI 批改（复制指令发给豆包 / Kimi / ChatGPT，再粘贴结果即可）</span>
                 <button
@@ -461,11 +461,11 @@ export const WritingView: React.FC<WritingViewProps> = ({
             </div>
           )}
 
-          {/* Split Pane */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
-            <div className="lg:col-span-5 p-5 space-y-3.5 text-xs">
+          {/* 1:1 Independent Viewport-Scroll Split Pane */}
+          <div className="lg:flex-1 lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800">
+            <div className="lg:col-span-5 lg:h-full lg:overflow-y-auto p-5 space-y-4 text-sm">
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
-                <div className="font-academic-serif font-bold text-sm sm:text-[15px] leading-relaxed">
+                <div className="font-academic-serif font-bold text-[15px] sm:text-base leading-relaxed">
                   {currentPrompt.prompt}
                 </div>
 
@@ -532,7 +532,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
               </div>
             </div>
 
-            <div className="lg:col-span-7 p-5 flex flex-col justify-between space-y-3">
+            <div className="lg:col-span-7 lg:h-full lg:overflow-y-auto p-5 flex flex-col justify-between gap-3">
               <textarea
                 rows={16}
                 value={essayText}
@@ -543,10 +543,10 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   taskType === 'task1' ? '建议 20 分钟完成 150+ 词' : '建议 40 分钟完成 250+ 词'
                 }）...`}
                 onChange={(e) => handleEssayChange(e.target.value)}
-                className="w-full flex-1 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 p-4 text-xs sm:text-sm font-mono leading-relaxed focus:outline-none focus:border-blue-600"
+                className="w-full min-h-[300px] flex-1 rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 p-4 text-sm sm:text-[15px] font-mono leading-7 focus:outline-none focus:border-blue-600"
               />
 
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm text-slate-500">
                 <span>{saveStatus}</span>
                 <div className="flex items-center gap-3">
                   <span
@@ -576,9 +576,9 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   mustUse: [],
                 });
                 return (
-                  <div className="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] space-y-1">
+                  <div className="p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
                     <div className="font-extrabold text-slate-700 dark:text-slate-200">
-                      🔍 纯本地离线自检：连接词 {localCheck.foundConnectors.length} 处 · 共 {localCheck.sentenceCount} 句（句长标准差 {localCheck.sentenceLengthStdDev}）
+                      纯本地离线自检：连接词 {localCheck.foundConnectors.length} 处 · 共 {localCheck.sentenceCount} 句（句长标准差 {localCheck.sentenceLengthStdDev}）
                     </div>
                     {!localCheck.connectorsOk && (
                       <div className="text-amber-600 font-semibold">建议补充学术逻辑连接词（如 overall / whereas / consequently / furthermore）</div>
@@ -599,76 +599,76 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   </div>
                 );
               })()}
-            </div>
-          </div>
 
-          {review && (
-            <div className="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3 text-xs">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
-                  📋 四维写作诊断报告 · 预估总分 Band {review.overallBand}
-                </div>
-                <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold">
-                  ⚠️ AI 分数仅供参考，误差可能达到 ±1 分
-                </span>
-              </div>
+              {review && (
+                <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3 text-xs sm:text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">
+                      四维写作诊断报告 · 预估总分 Band {review.overallBand}
+                    </div>
+                    <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                      AI 分数仅供参考，误差可能达到 ±1 分
+                    </span>
+                  </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                  <strong>
-                    1. {taskType === 'task1' ? '任务完成度 (TA)' : '审题与任务回应 (TR)'}: Band {review.trOrTa.band}
-                  </strong>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.trOrTa.comment}</p>
-                  {review.trOrTa.evidence && (
-                    <p className="text-[11px] font-serif italic text-slate-500">原文依据：“{review.trOrTa.evidence}”</p>
-                  )}
-                </div>
-                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                  <strong>2. 连贯与衔接 (CC): Band {review.cc.band}</strong>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.cc.comment}</p>
-                  {review.cc.evidence && (
-                    <p className="text-[11px] font-serif italic text-slate-500">原文依据：“{review.cc.evidence}”</p>
-                  )}
-                </div>
-                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                  <strong>3. 词汇丰富度 (LR): Band {review.lr.band}</strong>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.lr.comment}</p>
-                  {review.lr.evidence && (
-                    <p className="text-[11px] font-serif italic text-slate-500">原文依据：“{review.lr.evidence}”</p>
-                  )}
-                </div>
-                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
-                  <strong>4. 语法多样性与准确性 (GRA): Band {review.gra.band}</strong>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.gra.comment}</p>
-                  {review.gra.evidence && (
-                    <p className="text-[11px] font-serif italic text-slate-500">原文依据：“{review.gra.evidence}”</p>
-                  )}
-                </div>
-              </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                      <strong>
+                        1. {taskType === 'task1' ? '任务完成度 (TA)' : '审题与任务回应 (TR)'}: Band {review.trOrTa.band}
+                      </strong>
+                      <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.trOrTa.comment}</p>
+                      {review.trOrTa.evidence && (
+                        <p className="text-xs font-serif italic text-slate-500">原文依据：“{review.trOrTa.evidence}”</p>
+                      )}
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                      <strong>2. 连贯与衔接 (CC): Band {review.cc.band}</strong>
+                      <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.cc.comment}</p>
+                      {review.cc.evidence && (
+                        <p className="text-xs font-serif italic text-slate-500">原文依据：“{review.cc.evidence}”</p>
+                      )}
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                      <strong>3. 词汇丰富度 (LR): Band {review.lr.band}</strong>
+                      <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.lr.comment}</p>
+                      {review.lr.evidence && (
+                        <p className="text-xs font-serif italic text-slate-500">原文依据：“{review.lr.evidence}”</p>
+                      )}
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
+                      <strong>4. 语法多样性与准确性 (GRA): Band {review.gra.band}</strong>
+                      <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.gra.comment}</p>
+                      {review.gra.evidence && (
+                        <p className="text-xs font-serif italic text-slate-500">原文依据：“{review.gra.evidence}”</p>
+                      )}
+                    </div>
+                  </div>
 
-              {review.recommendedCollocations.length > 0 && (
-                <div className="pt-1 flex flex-wrap items-center gap-2">
-                  <span className="font-bold">✨ 推荐升级词伙：</span>
-                  {review.recommendedCollocations.map((col) => {
-                    const added = Boolean(addedCollocs[col.phrase]);
-                    return (
-                      <button
-                        key={col.phrase}
-                        type="button"
-                        disabled={added}
-                        onClick={() => void handleAddCollocation(col.phrase, col.zh)}
-                        className={`px-3 py-1 rounded-xl font-semibold ${
-                          added ? 'bg-slate-200 dark:bg-slate-800 text-slate-500' : 'bg-blue-600 text-white'
-                        }`}
-                      >
-                        {added ? `✓ 已收藏: ${col.phrase}` : `+ 收藏: ${col.phrase} (${col.zh})`}
-                      </button>
-                    );
-                  })}
+                  {review.recommendedCollocations.length > 0 && (
+                    <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
+                      <span className="font-bold">推荐升级词伙：</span>
+                      {review.recommendedCollocations.map((col) => {
+                        const added = Boolean(addedCollocs[col.phrase]);
+                        return (
+                          <button
+                            key={col.phrase}
+                            type="button"
+                            disabled={added}
+                            onClick={() => void handleAddCollocation(col.phrase, col.zh)}
+                            className={`px-3 py-1 rounded-xl font-semibold ${
+                              added ? 'bg-slate-200 dark:bg-slate-800 text-slate-500' : 'bg-blue-600 text-white'
+                            }`}
+                          >
+                            {added ? `✓ 已收藏: ${col.phrase}` : `+ 收藏: ${col.phrase} (${col.zh})`}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
-          )}
+          </div>
         </div>
       )}
     </div>

@@ -26,6 +26,7 @@ import type { UserProfileRecord } from '../types/pack';
 interface FsrsViewProps {
   profile?: UserProfileRecord;
   initialSubView?: 'review' | 'catalog' | 'collocations' | 'mistakes';
+  embeddedMode?: boolean;
   activeLessonId?: string;
   useSoftKeyboard: boolean;
   onNotify: (msg: string) => void;
@@ -35,6 +36,7 @@ interface FsrsViewProps {
 export const FsrsView: React.FC<FsrsViewProps> = ({
   profile,
   initialSubView = 'review',
+  embeddedMode = false,
   activeLessonId,
   useSoftKeyboard,
   onNotify,
@@ -56,6 +58,10 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     } else if (initialSubView === 'catalog') {
       setSubTab('catalog');
       setCatalogTier('reading_vocab');
+    } else if (initialSubView === 'mistakes') {
+      setSubTab('mistakes');
+    } else if (initialSubView === 'review') {
+      setSubTab('review');
     }
   }, [initialSubView]);
 
@@ -400,42 +406,44 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
   return (
     <div className="space-y-4 animate-fade-up">
-      {/* Sub-Navigation Segmented Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2">
-        <div className="flex flex-wrap gap-1 text-xs">
-          <button
-            type="button"
-            onClick={() => setSubTab('review')}
-            className={`px-3.5 py-2 rounded-xl font-bold transition ${
-              subTab === 'review' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`}
-          >
-            ⚡ 今日待复习 ({activeQueue.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubTab('catalog')}
-            className={`px-3.5 py-2 rounded-xl font-bold transition ${
-              subTab === 'catalog' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`}
-          >
-            📚 四千词分仓词库 (4,480)
-          </button>
-          <button
-            type="button"
-            onClick={() => setSubTab('mistakes')}
-            className={`px-3.5 py-2 rounded-xl font-bold transition ${
-              subTab === 'mistakes' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`}
-          >
-            📕 顽固错题本 ({mistakes?.length || 0})
-          </button>
-        </div>
+      {/* Sub-Navigation Segmented Bar (hidden when embedded directly in MeHubView tabs) */}
+      {!embeddedMode && (
+        <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2">
+          <div className="flex flex-wrap gap-1 text-xs sm:text-sm">
+            <button
+              type="button"
+              onClick={() => setSubTab('review')}
+              className={`px-3.5 py-2 rounded-xl font-bold transition ${
+                subTab === 'review' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              今日待复习 ({activeQueue.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('catalog')}
+              className={`px-3.5 py-2 rounded-xl font-bold transition ${
+                subTab === 'catalog' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              四千词分仓词库 (4,480)
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('mistakes')}
+              className={`px-3.5 py-2 rounded-xl font-bold transition ${
+                subTab === 'mistakes' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+              }`}
+            >
+              顽固错题本 ({mistakes?.length || 0})
+            </button>
+          </div>
 
-        <div className="px-2 text-xs text-slate-500">
-          个人复习库总计：<strong className="text-slate-900 dark:text-white">{allCards?.length || 0}</strong> 张卡片
+          <div className="px-2 text-xs sm:text-sm text-slate-500">
+            个人复习库总计：<strong className="text-slate-900 dark:text-white">{allCards?.length || 0}</strong> 张卡片
+          </div>
         </div>
-      </div>
+      )}
 
       {/* ==================== SUB-VIEW 1: FLASHCARD REVIEW ==================== */}
       {subTab === 'review' && (

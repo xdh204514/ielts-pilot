@@ -225,13 +225,13 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     const mistakeCnt = Array.from(progressMap.values()).filter((v) => v === 'mistake').length;
 
     return (
-      <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden animate-fade-up">
-        <div className="p-5 border-b border-slate-200/80 dark:border-slate-800 space-y-3">
+      <div className="lg:h-full lg:flex lg:flex-col rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden animate-fade-up">
+        <div className="p-5 border-b border-slate-200/80 dark:border-slate-800 space-y-3 shrink-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base font-extrabold">📖 学术阅读定位与逻辑题库（共 {allPassages?.length || 32} 篇）</h2>
-              <p className="text-xs text-slate-500 mt-0.5">
-                点选任一篇目进入 1:1 仿官方左右双栏机考阅读器
+              <h2 className="text-base sm:text-lg font-extrabold">学术阅读定位与逻辑题库（共 {allPassages?.length || 32} 篇）</h2>
+              <p className="text-sm text-slate-500 mt-0.5">
+                点选任一篇目进入 1:1 仿官方左右双栏独立滚动机考阅读器
               </p>
             </div>
             <div className="flex gap-2 text-xs">
@@ -264,7 +264,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
           </div>
         </div>
 
-        <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
+        <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
           {filtered.map((p, pIdx) => {
             const st = progressMap.get(p.itemId);
             return (
@@ -322,9 +322,12 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   const selectedWordCount = rStart !== -1 ? rEnd - rStart + 1 : 0;
 
   return (
-    <div className="space-y-3 animate-fade-up" onPointerUp={handlePointerUpGlobal}>
+    <div
+      className="space-y-3 lg:space-y-0 lg:h-full lg:flex lg:flex-col lg:gap-3 animate-fade-up"
+      onPointerUp={handlePointerUpGlobal}
+    >
       {/* Official Exam Header Bar */}
-      <div className="rounded-2xl bg-slate-900 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="rounded-2xl bg-slate-900 text-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -374,10 +377,10 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         </div>
       </div>
 
-      {/* 1:1 Split-Screen Reading Passage (Left) & Question Sheet (Right) */}
-      <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800 shadow-xs">
+      {/* 1:1 Split-Screen Reading Passage (Left) & Question Sheet (Right) with Independent Scroll */}
+      <div className="lg:flex-1 lg:min-h-0 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-slate-800 shadow-xs">
         {/* Left Pane: Serif Academic Paper with Drag/Tap Highlighter */}
-        <div className="lg:col-span-7 p-6 sm:p-8 bg-amber-50/25 dark:bg-slate-900/90 space-y-4">
+        <div className="lg:col-span-7 lg:h-full lg:overflow-y-auto p-6 sm:p-8 bg-amber-50/25 dark:bg-slate-900/90 space-y-4">
           <div className="flex items-center justify-between text-xs text-slate-500 border-b border-slate-200/80 dark:border-slate-800 pb-3">
             <span className="font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
               Reading Passage · {item.topic.split('·')[0]}
@@ -435,11 +438,11 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         </div>
 
         {/* Right Pane: Official Exam Question & Logic Analysis */}
-        <div className="lg:col-span-5 p-6 flex flex-col justify-between space-y-5 bg-white dark:bg-slate-950/60">
+        <div className="lg:col-span-5 lg:h-full lg:overflow-y-auto p-6 flex flex-col justify-between space-y-5 bg-white dark:bg-slate-950/60">
           <div className="space-y-4">
-            <div className="text-xs text-slate-500 leading-relaxed">
+            <div className="text-xs sm:text-sm text-slate-500 leading-relaxed">
               Do the following statements agree with the information given in the Reading Passage?
-              <div className="mt-1 text-[11px] space-y-0.5">
+              <div className="mt-1.5 text-xs space-y-0.5">
                 <div>
                   <strong>TRUE</strong> — if the statement agrees with the information
                 </div>
@@ -452,11 +455,11 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
               </div>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-academic-serif text-sm sm:text-base font-bold leading-relaxed">
+            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-academic-serif text-base font-bold leading-relaxed">
               {(idx % filtered.length) + 1}. {item.statement}
             </div>
 
-            <div className="space-y-2 text-xs sm:text-sm">
+            <div className="space-y-2 text-sm">
               {(['TRUE', 'FALSE', 'NOT GIVEN'] as const).map((opt) => {
                 const picked = settlement?.choice === opt;
                 const isAnswer = settlement && item.answer === opt;
@@ -483,7 +486,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
           </div>
 
           {settlement && (
-            <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-xs space-y-2.5 leading-relaxed animate-fade-up">
+            <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 text-sm space-y-2.5 leading-relaxed animate-fade-up">
               <div
                 className={`text-sm font-extrabold ${
                   settlement.logicOk ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'

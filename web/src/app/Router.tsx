@@ -1,7 +1,14 @@
 import { useEffect, useState } from 'react';
 import type { StageId } from '../types/curriculum';
 
-export type MeSectionId = 'overview' | 'deck' | 'vault' | 'coach' | 'settings' | 'about';
+export type MeSectionId =
+  | 'overview'
+  | 'catalog'
+  | 'mistakes'
+  | 'vault'
+  | 'coach'
+  | 'settings'
+  | 'about';
 export type PracticeModuleId =
   | 'fsrs'
   | 'listening'
@@ -35,7 +42,8 @@ const VALID_STAGES = new Set<string>([
 ]);
 const VALID_ME_SECTIONS = new Set<MeSectionId>([
   'overview',
-  'deck',
+  'catalog',
+  'mistakes',
   'vault',
   'coach',
   'settings',
@@ -66,12 +74,14 @@ export function parseHashRoute(rawHash: string): AppRoute {
   }
 
   if (head === 'me') {
-    const sec =
+    const sec: MeSectionId =
       segs[1] && VALID_ME_SECTIONS.has(segs[1] as MeSectionId)
         ? (segs[1] as MeSectionId)
-        : segs[1] === 'backup'
-          ? 'coach'
-          : 'overview';
+        : segs[1] === 'deck'
+          ? 'catalog'
+          : segs[1] === 'backup'
+            ? 'coach'
+            : 'overview';
     return { top: 'me', section: sec };
   }
 
