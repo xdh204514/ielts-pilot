@@ -6,6 +6,7 @@ import {
   buildClozePattern,
   db,
   enrollUnitToFsrs,
+  evaluateStar3,
   recordMistakeEvent,
   recordPracticeActivity,
 } from '../db/db';
@@ -25,6 +26,7 @@ import type { UserProfileRecord } from '../types/pack';
 interface FsrsViewProps {
   profile?: UserProfileRecord;
   initialSubView?: 'review' | 'catalog' | 'collocations' | 'mistakes';
+  activeLessonId?: string;
   useSoftKeyboard: boolean;
   onNotify: (msg: string) => void;
   onAdvanceFlow?: () => void;
@@ -33,6 +35,7 @@ interface FsrsViewProps {
 export const FsrsView: React.FC<FsrsViewProps> = ({
   profile,
   initialSubView = 'review',
+  activeLessonId,
   useSoftKeyboard,
   onNotify,
   onAdvanceFlow,
@@ -263,7 +266,11 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
         spellOk,
         firstKeyLatencyMs,
         isPracticeAhead: isUnexpiredAheadCard,
+        lessonId: activeLessonId,
       });
+      if (activeLessonId) {
+        void evaluateStar3(activeLessonId);
+      }
       if (isUnexpiredAheadCard) {
         setAheadDoneIds((prev) => [...prev, currentCard.cardId]);
       }
@@ -291,6 +298,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       }
     },
     [
+      activeLessonId,
       activeQueue.length,
       allowedRatings,
       batchDone,

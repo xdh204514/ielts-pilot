@@ -450,6 +450,7 @@ export interface LessonAttemptRecord {
 export interface LessonProgressRecord {
   lessonId: string;
   stageId: StageId;
+  arenaJumpModule?: ArenaJumpModule;
   status: 'completed' | 'in_progress';
   stars?: 0 | 1 | 2 | 3;
   stepsDone?: number;

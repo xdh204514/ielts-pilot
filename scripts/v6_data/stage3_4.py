@@ -58,12 +58,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "若题干写『experienced a rapid decline in water quality』，上面原文哪处构成了同义替换？",
                     "options": [
-                        "entered nearby streams（流入了附近溪流）",
-                        "deteriorated rapidly（迅速恶化 = 质量急剧下降）",
-                        "chemical fertilisers（化学肥料）",
+                        "chemical fertilisers",
+                        "entered nearby streams",
+                        "deteriorated rapidly",
                     ],
-                    "correctIndex": 1,
-                    "why": "动词 deteriorated（恶化）近义替换名词 decline（下降），副词 rapidly 同根词性转换对应形容词 rapid——这是剑桥 538 考点词最高频的『近义 + 词性转换』组合拳！",
+                    "correctIndex": 2,
+                    "why": "动词 deteriorated（恶化）近义替换名词 decline（下降），副词 rapidly 同根词性转换对应形容词 rapid——这是剑桥 538 考点词最高频的『近义 + 词性转换』组合拳；其余两项分别为致污物名词与时间从句动作。",
                 },
             },
             {
@@ -97,14 +97,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "本土蜜蜂、食蚜蝇和夜蛾在大量喷洒农药的果园里绝迹了。",
                 },
                 "quickCheck": {
-                    "question": "原文只提到了『cattle, sheep, and goats』，题干写成哪个词属于完全等价的『上义归纳』？",
+                    "question": "原文只提到了『cattle, sheep, and goats』，题干写成哪个词组属于完全等价的『上义归纳』？",
                     "options": [
-                        "marine mammals（海洋哺乳动物）",
-                        "wild carnivores（野生食肉猛兽）",
-                        "domestic livestock（饲养家畜/牲畜）",
+                        "domestic livestock",
+                        "migratory seabirds",
+                        "tropical carnivores",
                     ],
-                    "correctIndex": 2,
-                    "why": "牛、绵羊、山羊统称为家畜（livestock）。把原文具体名单归纳为所属大类，是剑桥阅读 TRUE 与 Summary 摘要填空的招牌动作。",
+                    "correctIndex": 0,
+                    "why": "牛、绵羊、山羊统称为饲养家畜（domestic livestock），而非迁徙海鸟（migratory seabirds）或热带食肉猛兽（tropical carnivores）。把具体名单归纳为所属大类，是剑桥阅读 TRUE 与摘要填空的招牌动作。",
                 },
             },
             {
@@ -138,14 +138,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "尽管遭遇了猛烈的季节性台风，沿海红树林覆盖面积并未出现波动。",
                 },
                 "quickCheck": {
-                    "question": "原文写某项生态损失『was far from negligible（远非微不足道）』，若题干写『had a minimal impact（影响极小）』，应判什么？",
+                    "question": "原文写某项生态损失『was far from negligible』，若题干写『had a minimal impact』，应作何判断？",
                     "options": [
-                        "FALSE（原文负负得正表示『损失极大』，与题干『影响极小』正面冲突）",
-                        "TRUE（negligible 和 minimal 都是微小的意思）",
-                        "NOT GIVEN（原文没有给出具体百分比）",
+                        "判 TRUE，因为 negligible 与 minimal 都表示影响极小",
+                        "判 FALSE，原文双重否定表示损失极大，与题干所称影响极小正面冲突",
+                        "判 NOT GIVEN，原文并未给出生态损失的具体百分比与统计数据",
                     ],
-                    "correctIndex": 0,
-                    "why": "只盯 negligible=minimal 就会掉坑！加上否定词 far from（远非）后，原文意思是『绝不可忽视/影响巨大』，与题干 minimal impact 正面相反，必选 FALSE！",
+                    "correctIndex": 1,
+                    "why": "只盯 negligible=minimal 就会掉坑！加上否定词 far from（远非）后，原文意思是『绝不可忽视/影响巨大』，与题干 minimal impact 正面相反，必判 FALSE！",
                 },
             },
         ],
@@ -249,14 +249,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据短文同义替换逻辑，下列哪一项陈述与原文意思完全一致？",
                 "options": [
+                    "Pollinator population declines have remained too minor to alarm field botanists.",
+                    "Rare mountain butterfly populations have stayed stable over the past ten years.",
                     "Native alpine plants used to be plentiful before intensive grazing spread.",
-                    "Pollinator population changes have been too minor to worry scientists.",
-                    "Mountain butterfly numbers have remained stable over the past decade.",
                 ],
-                "correctIndex": 0,
+                "correctIndex": 2,
                 "explanation": (
-                    "A 项完美演绎三大同义替换：Native alpine plants 替换 indigenous wildflowers，plentiful 替换 abundant，"
-                    "intensive grazing 替换 intensive livestock farming！B 项把 far from negligible 看反了；C 项与 could vanish 矛盾。"
+                    "C 项完美演绎三大同义替换：Native alpine plants 替换 indigenous wildflowers，plentiful 替换 abundant，"
+                    "intensive grazing 替换 intensive livestock farming！A 项把 far from negligible 看反了；B 项与 could vanish within a decade 矛盾。"
                 ),
             },
         },
@@ -330,7 +330,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "seasonal rainfall in the basin did not fluctuate between 1990 and 2020",
                 "statement": "The amount of seasonal rain falling in the basin remained stable over the thirty-year period.",
                 "answer": "TRUE",
-                "step1Hint": "先定位前半句提及『seasonal rainfall 与 1990–2020』的从句，注意『did not fluctuate』正话反说等于什么？",
+                "step1Hint": "先借助句中的年份跨度定位前半句让步分句，再核对降雨量在这三十年间的变化状态描述。",
                 "explanation": (
                     "标准『反义双重否定 + 时间跨度归纳』同义替换！原文 did not fluctuate（没有波动）= 题干 remained stable（保持稳定）；"
                     "between 1990 and 2020 = over the thirty-year period，意思 100% 吻合，选 TRUE！"
@@ -345,7 +345,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "suffered far from negligible mortality rates",
                 "statement": "Invasive cane toads caused only minimal deaths among indigenous wetland wildlife.",
                 "answer": "FALSE",
-                "step1Hint": "先看原文结尾『far from negligible mortality rates』，检查它是『死亡率极低』还是『死亡率绝不可忽视』？",
+                "step1Hint": "先定位主句列举本土湿地物种之后的结果谓语部分，再核对句末否定修饰语所表达的真实程度。",
                 "explanation": (
                     "原文 native frogs, lizards, and small marsupials 上义归纳为 indigenous wetland wildlife，但关键考点写的是 "
                     "far from negligible（绝非微不足道的，即死亡率很高），与题干 only minimal deaths（仅造成极少死亡）正面相反，选 FALSE！"
@@ -356,11 +356,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "尽管季节性降雨并未波动，集约化畜牧养殖仍加速了陡坡上的草场恶化。",
                 "grammarHint": "Although 让步从句前置 + 反义否定 did not fluctuate + 主句谓语 accelerated。",
                 "chunks": [
-                    "Although seasonal rainfall",
+                    "although seasonal rainfall",
                     "did not fluctuate,",
                     "intensive livestock farming",
                     "accelerated pasture deterioration",
-                    "along steep slopes.",
+                    "along steep slopes",
                 ],
                 "distractorChunks": [
                     "remained negligible",
@@ -426,12 +426,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "题干：『Maritime trade expanded rapidly after the Suez Canal opened in 1869.』哪组词是最优的一级铁锚？",
                     "options": [
-                        "expanded rapidly（迅速扩张）",
-                        "Maritime trade（海事贸易——全文主题词）",
-                        "Suez Canal 与 1869（大写专名 + 四位年份数字）",
+                        "expanded 与 rapidly",
+                        "Maritime 与 opened",
+                        "Suez Canal 与 1869",
                     ],
                     "correctIndex": 2,
-                    "why": "全文都在讲 Maritime trade，拿它找等于大海捞针；expanded rapidly 随时会被改写；唯有大写专名 Suez Canal 和数字 1869 像钢钉一样钉在原文段落里！",
+                    "why": "全文都在围绕海事贸易（Maritime trade）展开，expanded 与 opened 这类普通动词又随时会被改写；唯有大写专名 Suez Canal 和四位年份数字 1869 像钢钉一样钉在原文段落里！",
                 },
             },
             {
@@ -472,11 +472,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "某篇文章同时配了『Q14-18 段落细节配对（Which paragraph contains...）』和『Q19-23 T/F/NG 判断题』，最高效的策略是？",
                     "options": [
-                        "先死磕全乱序的 Q14-18，把全文翻来覆去读五遍",
-                        "优先做严格按顺序且带铁锚的 Q19-23 判断题，摸清每段内容后顺手秒杀乱序的 Q14-18",
-                        "不看题目直接从头逐字翻译全文",
+                        "先做按原文顺序且带铁锚的 Q19-23 判断题，摸清各段内容后再回头收割乱序的 Q14-18",
+                        "严格按卷面题号先死磕全篇乱序的 Q14-18，把整篇文章反复通读几遍之后再看 Q19-23",
+                        "完全不看后面任何题干与定位锚点，先从第一段首句开始逐词逐句把整篇英文长文完整精读翻译一遍",
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 0,
                     "why": "Which paragraph contains 是全篇乱序题，裸做极慢；先做有铁锚且严格顺序的判断题/填空题，等于免费把各段家底摸清了一遍，回手做段落配对快如闪电！",
                 },
             },
@@ -513,12 +513,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "上句中若题干写『Optical semaphore towers remained widely used long after electric telegraphs gained patents』，错在哪？",
                     "options": [
-                        "定位词错了，原文没提光学信号塔和电报专利",
-                        "门牌号全对，但考点词 became obsolete（被淘汰）与 remained widely used（仍广泛使用）正面相反",
-                        "原文没提具体年份，所以只能选 NOT GIVEN",
+                        "定位锚点找错了，原文根本没有提及光学信号塔以及电报获得专利保护这两处核心信息",
+                        "定位门牌号全对，但原文谓语表示迅速被时代淘汰，与题干仍被广泛使用形成正面冲突",
+                        "原文并未交代信号塔停用的具体年份与持续时长，因此无法判断真伪，只能归入未提及",
                     ],
                     "correctIndex": 1,
-                    "why": "定位词 Optical semaphore towers 与 patent 全都对上了，但核心谓语状态『淘汰』与『仍广泛使用』彻底相反，标准 FALSE！",
+                    "why": "定位词 Optical semaphore towers 与 patent 全都对上了，但核心谓语状态 became obsolete（被淘汰）与 remained widely used（仍广泛使用）彻底相反，标准 FALSE！",
                 },
             },
         ],
@@ -612,11 +612,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "假如题干问『gutta-percha rubber（古塔胶）』的作用，你在扫读时应该用什么策略最快锁死答案句？",
                 "options": [
-                    "从第一句第一个词逐字精读翻译，直到读完全文",
-                    "先盯紧 1851 与 English Channel 确定前半段，再紧接着锁定带连字符的专有材料怪词 gutta-percha",
-                    "直接搜索常见动词 changed 或 improved",
+                    "先借助 1851 与 English Channel 定位前文，再顺势锁定连字符专有材料词 gutta-percha",
+                    "跳过年份与大写专名不看，直接在全文逐行搜索 transformed 或 improved 等普通高频谓语动词来定位答案",
+                    "只盯全文反复出现的主题词 maritime 与 merchandise，凡是包含这两个词的句子都逐一精读排查",
                 ],
-                "correctIndex": 1,
+                "correctIndex": 0,
                 "explanation": (
                     "1851 与大写 English Channel 是一级铁锚，带连字符的具体材料词 gutta-percha 是极佳的二级铜锚，"
                     "两者结合不到 3 秒即可精准锁死第三句！"
@@ -704,7 +704,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "visual coastal beacons rapidly became obsolete soon afterwards",
                 "statement": "Coastal signal beacons continued to replace undersea cables well after 1851.",
                 "answer": "FALSE",
-                "step1Hint": "先靠一级铁锚『1851』锁定这句，再看后半句『coastal beacons』到底是取代了电缆，还是自己被淘汰了？",
+                "step1Hint": "先借助四位年份数字锁定对应复合句，再核对后半句关于沿海视觉信号塔后续命运的谓语表述。",
                 "explanation": (
                     "靠 1851 与 coastal beacons 3 秒敲对门牌号后，核对考点词：原文说沿海视觉信号塔『rapidly became obsolete（迅速被淘汰）』，"
                     "题干却说它『继续取代海底电缆』，事实完全颠倒，必选 FALSE！"
@@ -715,11 +715,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "一旦发明家获得了古塔胶的专利权，沿海视觉信号塔很快就被时代淘汰了。",
                 "grammarHint": "Once 时间条件状语从句前置 + 主句系表结构 rapidly became obsolete。",
                 "chunks": [
-                    "Once inventors secured",
+                    "once inventors secured",
                     "patent rights",
                     "for gutta-percha rubber,",
                     "visual coastal beacons",
-                    "rapidly became obsolete.",
+                    "rapidly became obsolete",
                 ],
                 "distractorChunks": [
                     "remained chronological",
@@ -786,12 +786,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "摘要题干：『Arid cave conditions protected ancient scroll fragments as well as bright mineral ____.』（限填一词），对照上句该填？",
                     "options": [
-                        "pigment（漏掉了原文的复数 -s，语法与原文双重失分！）",
-                        "pigments（as well as 并列连词对齐 and，bright mineral 对应 vivid mineral，原词直抄复数 pigments！）",
-                        "mineral pigments（超出 ONE WORD ONLY 一词上限，直接 0 分！）",
+                        "pigment",
+                        "pigments",
+                        "mineral pigments",
                     ],
                     "correctIndex": 1,
-                    "why": "空前 bright mineral 已经把原文的 vivid mineral 换好了，你只需要把核心宾语原词 pigments 连同它的复数尾巴一字不改抄上去！",
+                    "why": "as well as 对齐原文 and，空前 bright mineral 已经把 vivid mineral 换好了，只需直抄复数原词 pigments！漏掉复数 -s 会语法与原词双重失分，写成 mineral pigments 则超出 ONE WORD ONLY 一词上限。",
                 },
             },
             {
@@ -834,12 +834,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "若摘要写：『By contrast, manuscripts near coastal marshes decayed rapidly owing to corrosive ____.』（ONE WORD ONLY），应填？",
                     "options": [
-                        "salt（owing to 对齐 because，corrosive 由动词 corroded 词性转换而来，精准锁定主语原词 salt！）",
-                        "corroded（填了动词过去式，接在形容词 corrosive 后面语法不通）",
-                        "parchment（羊皮纸是被腐蚀的受害者，不是导致腐烂的原因！）",
+                        "salt",
+                        "corroded",
+                        "parchment",
                     ],
                     "correctIndex": 0,
-                    "why": "这就是『词性转换逆推法』！考官把原文动词 corroded 改成了摘要里的形容词 corrosive，那么发起腐蚀动作的元凶名词 salt 就是唯一正解！",
+                    "why": "这就是『词性转换逆推法』！owing to 对齐 because，考官把原文动词 corroded 改成了形容词 corrosive，那么发起腐蚀动作的元凶名词 salt 就是唯一正解（填过去式 corroded 语法不通，填受害物 parchment 则颠倒了因果）！",
                 },
             },
             {
@@ -880,12 +880,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "题目要求 `ONE WORD ONLY`，题干写『In 1998, researchers unearthed an undamaged bronze seal featuring a royal ____.』应填？",
                     "options": [
-                        "a inscription（多抄了冠词，既超字数又语法错）",
-                        "inscription（unearthed=excavated，undamaged=intact，featuring=bearing，a royal 后直抄单数原词 inscription！）",
-                        "inscriptions（擅自给原文单数名词加了 s，违背原词直抄铁律！）",
+                        "an inscription",
+                        "inscriptions",
+                        "inscription",
                     ],
-                    "correctIndex": 1,
-                    "why": "空前已经有 `a royal`，原文正好是 `a royal inscription`，一字不改直填单数 `inscription`，字数、词性、原词三条红线全部满分过关！",
+                    "correctIndex": 2,
+                    "why": "unearthed=excavated，undamaged=intact，featuring=bearing；空前已有 `a royal`，原文正好是 `a royal inscription`，一字不改直填单数 `inscription`（多抄冠词超字数，擅自加 s 则违背原词零变形铁律）！",
                 },
             },
         ],
@@ -982,14 +982,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "摘要填空题（ONE WORD ONLY）：『Sealed jars with no moisture kept delicate mineral colours ____, while a bronze object bore a tax ____.』依次应填？",
                 "options": [
-                    "intact 与 inscription（mineral colours 替换 mineral pigments，bore 替换 carried，语法与原词完美契合！）",
-                    "preserve 与 artifacts（词性与单复数均与空前语法冲突）",
-                    "fragments 与 arid（张冠李戴，把前面并列对象填错了槽位）",
+                    "preserved 与 artifacts",
+                    "fragments 与 limestone",
+                    "intact 与 inscription",
                 ],
-                "correctIndex": 0,
+                "correctIndex": 2,
                 "explanation": (
-                    "第一空 `kept + 宾语 + 形容词宾补` 精准对应原文 `kept delicate mineral pigments remarkably intact`，填 `intact`；"
-                    "第二空 `a tax ____` 单数可数名词槽位对应 `a clear royal inscription recording ancient grain taxes`，填 `inscription`！"
+                    "第一空 `kept + 宾语 + 形容词宾补`（mineral colours 替换 mineral pigments）精准对应原文 `kept delicate mineral pigments remarkably intact`，填 `intact`；"
+                    "第二空 `a tax ____` 单数可数名词槽位（bore 替换 carried）对应 `a clear royal inscription recording ancient provincial grain taxes`，填 `inscription`！"
                 ),
             },
         },
@@ -1073,16 +1073,16 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     {
                         "qId": "q1",
                         "qTypeLabel": "Summary 摘要词性预判填空（ONE WORD ONLY）",
-                        "prompt": "In the Altai Mountains, underground ice preserved organic items such as carpets and wooden saddles, whereas textiles in damp lowland graves quickly ____. (Hint: 找动词过去式原词)",
-                        "options": ["intact", "decayed", "excavated", "pigments"],
-                        "correctIndex": 1,
+                        "prompt": "In the Altai Mountains, underground ice preserved organic items such as carpets and wooden saddles, whereas textiles in damp lowland graves quickly ____.",
+                        "options": ["intact", "pigments", "excavated", "decayed"],
+                        "correctIndex": 3,
                         "explanation": "whereas 对比路标对齐 A 段第二句 `Unlike humid lowland graves where organic textiles decayed within decades`，主语 textiles 后缺不及物动词过去式，直填原词 `decayed`！",
                     },
                     {
                         "qId": "q2",
                         "qTypeLabel": "Note 笔记名词槽位填空（ONE WORD ONLY）",
                         "prompt": "1920s discoveries: tombs yielded bright blue ____ made from wild woad plants.",
-                        "options": ["pigments", "harnesses", "lenses", "sculptures"],
+                        "options": ["pigments", "harnesses", "chambers", "sculptures"],
                         "correctIndex": 0,
                         "explanation": "靠一级铁锚 `1920s` 与 `wild woad plants` 锁死 A 段末句：`recovering vivid blue dye pigments derived from wild woad plants`，bright blue 后缺复数核心名词 `pigments`！",
                     },
@@ -1104,7 +1104,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "bacteria rapidly destroy ancient leather and wool artifacts",
                 "statement": "Ancient leather and wool objects remain undamaged even after meltwater enters the timber tombs.",
                 "answer": "FALSE",
-                "step1Hint": "核对时间条件『Once... penetrate（一旦融水渗入）』之后，皮革与羊毛文物是 remain undamaged 还是被迅速摧毁？",
+                "step1Hint": "先定位由时间连词引导的条件从句，再核对融水渗入墓壁之后主句对皮革与羊毛文物状态的描述。",
                 "explanation": (
                     "原文明确指出一旦氧气和融水渗入木墓壁，细菌就会『rapidly destroy（迅速摧毁）』皮革和羊毛文物，"
                     "与题干『remain undamaged（依然完好无损）』正面冲突，选 FALSE！"
@@ -1115,11 +1115,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "由于干旱的洞穴内几乎没有湿气，脆弱的亚麻残片得以完好无损地保存下来。",
                 "grammarHint": "Owing to 因果介词短语前置 + 主句被动语态 were preserved intact。",
                 "chunks": [
-                    "Owing to",
+                    "owing to",
                     "minimal moisture",
                     "inside the arid caves,",
                     "fragile linen fragments",
-                    "were preserved intact.",
+                    "were preserved intact",
                 ],
                 "distractorChunks": [
                     "excavated pigments",
@@ -1183,14 +1183,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "由时差引起的轻度认知疲劳在绝大多数情况下可在 48 小时内逆转恢复。",
                 },
                 "quickCheck": {
-                    "question": "对照上面例句，若题干写『In most cases, people can recover from mild jet-lag mental tiredness within two days』，应判？",
+                    "question": "对照上面例句，若题干写『In most cases, people can recover from mild jet-lag mental tiredness within two days』，应作何判断？",
                     "options": [
-                        "TRUE（in most cases=predominantly，recover=reversible，two days=forty-eight hours）",
-                        "FALSE（原文没提 people 这个词）",
-                        "NOT GIVEN（原文写的是 48 小时，不是两天）",
+                        "判 TRUE，句中程度范围、恢复状态与时间跨度均与原文实现了严谨同义复述",
+                        "判 FALSE，因为原文主语是认知疲劳而非具体的人，主语概念被题干偷偷篡改了",
+                        "判 NOT GIVEN，原文仅提及四十八小时，并未说明是否等价于整整两天的时间",
                     ],
                     "correctIndex": 0,
-                    "why": "每一个限定范围和核心概念都实现了严谨的同义复述（48 小时=两天，认知疲劳=脑力疲惫，主要可逆=多数能恢复），妥妥的 TRUE！",
+                    "why": "每一个限定范围和核心概念都实现了严谨的同义复述（in most cases=predominantly，recover=reversible，two days=forty-eight hours），妥妥的 TRUE！",
                 },
             },
             {
@@ -1226,14 +1226,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "午夜过量接触蓝光会抑制青少年的褪黑素分泌。",
                 },
                 "quickCheck": {
-                    "question": "若原文说某种疗法带来的神经损伤是『reversible（可逆的）』，而题干说造成了『permanent damage（永久损伤）』，应判？",
+                    "question": "若原文说某种疗法带来的神经损伤是『reversible』，而题干说造成了『permanent damage』，应作何判断？",
                     "options": [
-                        "NOT GIVEN",
-                        "FALSE（可逆恢复 vs 永久不可逆，正面矛盾）",
-                        "TRUE",
+                        "判 NOT GIVEN，原文并未交代神经恢复所需的具体周期",
+                        "判 FALSE，可逆恢复与永久不可逆属于互斥状态，正面冲突",
+                        "判 TRUE，只要出现了神经损伤就意味着在一定程度上永久存在",
                     ],
                     "correctIndex": 1,
-                    "why": "reversible（可恢复原状）与 permanent（永久性的）在逻辑上不可能同时为真，正面冲突必选 FALSE！",
+                    "why": "reversible（可恢复原状）与 permanent（永久性的）在逻辑上不可能同时为真，正面冲突必判 FALSE！",
                 },
             },
             {
@@ -1272,14 +1272,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "记忆巩固主要依赖深度慢波睡眠，同时也离不开日间的有氧运动。",
                 },
                 "quickCheck": {
-                    "question": "根据上面例句，题干：『Memory consolidation depends exclusively on deep slow-wave sleep.』为什么选 FALSE 而不是 NOT GIVEN？",
+                    "question": "根据上面例句，题干：『Memory consolidation depends exclusively on deep slow-wave sleep.』为什么应判 FALSE 而非 NOT GIVEN？",
                     "options": [
-                        "因为原文明确说了『主要靠慢波睡眠 + 同时还有日间有氧运动』，题干说『唯一只靠慢波睡眠』直接打脸原文",
-                        "只要看到 exclusively 不管原文写了什么都可以闭眼猜 FALSE",
-                        "其实应该选 TRUE，因为主要靠它约等于只靠它",
+                        "凡在题干见到 exclusively 这类绝对词，无需核对原文证据即可直接判定为错误",
+                        "其实此处更应该判为 TRUE，因为在学术语境下主要依赖某项机制基本等价于完全依赖该项机制",
+                        "原文明确指出主要靠慢波睡眠且同时需要日间有氧运动配合，直接推翻了题干唯一排他的说法",
                     ],
-                    "correctIndex": 0,
-                    "why": "切记不盲猜、凭铁证！原文既有 predominantly（主要而非全部），又明确列出了第二个因素 daytime aerobic exercise，直接粉碎了题干的 exclusively（唯一排他），证据确凿选 FALSE！",
+                    "correctIndex": 2,
+                    "why": "切记不盲猜、凭铁证！原文既有 predominantly（主要而非全部），又明确列出了第二个因素 daytime aerobic exercise，直接粉碎了题干的 exclusively（唯一排他），证据确凿判 FALSE！",
                 },
             },
         ],
@@ -1383,14 +1383,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "针对短文内容，如果题干写『Brain synaptic recovery takes place solely during overnight sleep』，正确判断是？",
                 "options": [
-                    "TRUE（夜间规律作息能逆转损伤）",
-                    "FALSE（solely=exclusively，原文明确否定了『唯独在夜间发生』并指出午睡也能刺激修复）",
-                    "NOT GIVEN（原文没有比较夜间睡眠与午睡哪个更重要）",
+                    "判 TRUE，原文证实恢复规律的夜间作息能够在大多数情况下逆转短期记忆损伤",
+                    "判 FALSE，原文明确否定了唯独在夜间恢复的说法，并指出午后小睡也能刺激修复",
+                    "判 NOT GIVEN，原文并未对比夜间深度睡眠与午后短暂小睡究竟哪一方修复效率更高",
                 ],
                 "correctIndex": 1,
                 "explanation": (
                     "题干中的 solely 正是 exclusively（唯一地）的同义绝对词！原文倒数第二句明确写明 does not occur exclusively during night sleep "
-                    "且午睡也能刺激修复，正面否定题干，必选 FALSE！"
+                    "且午睡也能刺激修复，正面否定题干，必判 FALSE！"
                 ),
             },
         },
@@ -1434,7 +1434,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "prove predominantly reversible",
                 "statement": "In the majority of cases, memory impairments linked to sleep loss can be restored to normal.",
                 "answer": "TRUE",
-                "step1Hint": "先看核心证据短语『predominantly reversible』，核对它与题干『In the majority of cases... can be restored』是否等价？",
+                "step1Hint": "先借助句首副词定位主句系表结构，再比对原文程度修饰词及表语形容词与题干表述的范围是否一致。",
                 "explanation": (
                     "严丝合缝的同义复述！predominantly = in the majority of cases（在绝大多数情况下），"
                     "reversible = can be restored to normal（可逆转恢复正常），范围与极性完全一致，选 TRUE！"
@@ -1449,7 +1449,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "high evening doses actively inhibit deep restorative sleep stages",
                 "statement": "Consuming large amounts of caffeine in the evening helps stimulate deep restorative sleep.",
                 "answer": "FALSE",
-                "step1Hint": "定位到后半句『high evening doses』，盯紧谓语动词是 inhibit（抑制）还是题干说的 stimulate（促进）？",
+                "step1Hint": "先顺着转折连词定位后半句关于晚间高剂量摄入的分句，再核对谓语动词与题干动作的极性方向。",
                 "explanation": (
                     "典型的动词极性反义对撞！原文明确写晚间高剂量咖啡因会『actively inhibit（显著抑制）』深度睡眠，"
                     "题干却偷换成『stimulate（刺激促进）』，正面矛盾，选 FALSE！"
@@ -1464,7 +1464,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "does not occur exclusively during night sleep",
                 "statement": "Neural repair in the brain happens only when a person sleeps at night.",
                 "answer": "FALSE",
-                "step1Hint": "盯紧题干绝对词『only when... at night』，对照原文『does not occur exclusively』与午睡的作用！",
+                "step1Hint": "先定位神经学家指出的宾语从句与原因从句，再核对原文关于夜间睡眠排他性及午后小睡的表述。",
                 "explanation": (
                     "绝对词 only 正面撞上原文的否定 `does not occur exclusively during night sleep` 以及并列补充 `afternoon naps also stimulate`，必选 FALSE！"
                 ),
@@ -1474,11 +1474,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "长期睡眠不足会抑制短期记忆，但这种认知疲劳在绝大多数情况下是可逆的。",
                 "grammarHint": "前半句主谓宾 can inhibit + yet 并列转折 + 系表结构 remains predominantly reversible。",
                 "chunks": [
-                    "Chronic sleep loss",
+                    "chronic sleep loss",
                     "can inhibit short-term memory,",
                     "yet such cognitive fatigue",
                     "remains predominantly reversible",
-                    "with regular rest.",
+                    "with regular rest",
                 ],
                 "distractorChunks": [
                     "stimulates exclusively",
@@ -1542,11 +1542,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "市政当局于 2018 年开征拥堵费，通勤骑行人数也随之明显上升。",
                 },
                 "quickCheck": {
-                    "question": "对照上句，若题干写『Commuters preferred cycling because bicycles were cheaper than buses』，做共存测试应判？",
+                    "question": "对照上句，若题干写『Commuters preferred cycling because bicycles were cheaper than buses』，做共存测试应作何判断？",
                     "options": [
-                        "FALSE（因为是因为收拥堵费才骑车的，不是因为比公交便宜）",
-                        "NOT GIVEN（原文压根没提公交票价和通勤者主观偏好，两句话互不冲突，纯属无中生有）",
-                        "TRUE（骑车肯定比坐公交省钱，这是生活常识）",
+                        "判 FALSE，因为通勤骑行人数上升是开征拥堵费导致的，并非由于比公交便宜",
+                        "判 NOT GIVEN，原文未提公交票价与主观偏好，两句话并存完全不冲突",
+                        "判 TRUE，日常通勤中骑自行车显然比买票坐公交更省钱，符合基本生活常识",
                     ],
                     "correctIndex": 1,
                     "why": "千万收起『生活常识脑补』！原文既没提 bus 票价，也没提通勤者内心更喜欢什么。题干哪怕为真也和原文不打架，标准 NOT GIVEN！",
@@ -1589,14 +1589,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "过路费收入帮助补贴了电动公交，而新建的步行区则重振了市中心商铺。",
                 },
                 "quickCheck": {
-                    "question": "基于上句，题干：『Pedestrian zones brought greater economic benefits to the city than electric buses.』应选？",
+                    "question": "基于上句，题干：『Pedestrian zones brought greater economic benefits to the city than electric buses.』应作何判断？",
                     "options": [
-                        "NOT GIVEN（A 和 B 都在原文出现了，但『greater... than』比较天平纯属题干硬塞！）",
-                        "TRUE（因为商铺重振就是经济效益更大）",
-                        "FALSE（公交拿了补贴说明公交效益更差）",
+                        "判 TRUE，因为重振市中心商铺所创造的商业价值显然高于单纯给电动公交发放补贴",
+                        "判 FALSE，电动公交还需要靠过路费收入来财政输血，说明其自身经济效益远不如步行区",
+                        "判 NOT GIVEN，两项措施虽均被提及，但原文从未将两者的经济效益做高低对比",
                     ],
-                    "correctIndex": 0,
-                    "why": "A（electric buses）和 B（pedestrian zones）两个定位词全都能在原文找到，最容易诱骗新手瞎推！但原文根本没做经济效益对比，一剑封喉选 NOT GIVEN。",
+                    "correctIndex": 2,
+                    "why": "A（electric buses）和 B（pedestrian zones）两个定位词全都能在原文找到，最容易诱骗新手瞎推！但原文根本没做经济效益对比（greater... than），一剑封喉判 NOT GIVEN。",
                 },
             },
             {
@@ -1630,13 +1630,13 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "五月郊区铁路票价上涨了 10%，同年秋天市中心写字楼的空置率有所上升。",
                 },
                 "quickCheck": {
-                    "question": "针对上句，题干写『The May rail fare hike caused downtown office vacancies to rise in autumn』，为什么是 NOT GIVEN？",
+                    "question": "针对上句，题干写『The May rail fare hike caused downtown office vacancies to rise in autumn』，为什么应判 NOT GIVEN？",
                     "options": [
-                        "因为五月和秋天隔了几个月，所以肯定是 FALSE",
-                        "原文仅用 and 并列陈述先后发生的两件事，完全没说票价上涨『导致（caused）』写字楼空置，强加因果选 NOT GIVEN",
-                        "先发生的事肯定导致后发生的事，应该选 TRUE",
+                        "原文仅用并列连词陈述先后发生的两件事，并未说明票价上涨导致了写字楼空置率上升",
+                        "五月份调价与秋季空置之间相隔了好几个月，在时间跨度上足以直接推翻两者的因果关联",
+                        "凡是同一城市在同一年内先后出现的两项经济波动，在逻辑上都必然构成直接的因果链条",
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 0,
                     "why": "『先后发生 ≠ 因果关系』是雅思学术逻辑的铁底线！原文没写明因果链条前，任何替作者脑补的 caused / because 一律判 NOT GIVEN。",
                 },
             },
@@ -1744,7 +1744,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "question": "仔细核对短文证据，下列哪一道题属于典型的『NOT GIVEN（强加未提及的比较）』？",
                 "options": [
                     "Suburban motorists were hesitant at first to stop driving their own vehicles.",
-                    "Express buses carried more daily commuters than suburban rail lines after 2006.",
+                    "Express buses carried more daily commuters than suburban rail lines did.",
                     "Operating the toll cameras cost more than the environmental benefits achieved.",
                 ],
                 "correctIndex": 1,
@@ -1794,7 +1794,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "subsidise twenty express bus routes",
                 "statement": "More toll revenue was spent on widening pedestrian plazas than on subsidising express bus routes.",
                 "answer": "NOT GIVEN",
-                "step1Hint": "原文确实既提到了『补贴快速公交』也提到了『拓宽步行广场』，但请检查：原文有没有把两者的『花费金额』摆上天平比大小？",
+                "step1Hint": "先分别定位句中关于快速公交线路与步行广场的两个分句，再核查原文是否对两者的资金投入做过大小对比。",
                 "explanation": (
                     "头号 NG 陷阱『强加比较级（More... than）』！原文只说用过路费收入补贴了快速公交，甚至都没提步行广场是不是用过路费建的，"
                     "更没有对比两边谁花钱更多，零脑补必选 NOT GIVEN！"
@@ -1809,7 +1809,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "daily ticket fares remained unaffordable for low-wage factory labourers",
                 "statement": "Low-wage factory labourers preferred walking to work because they disliked crowded electric trams.",
                 "answer": "NOT GIVEN",
-                "step1Hint": "看后半句关于『factory labourers』的证据：原文只说了客观经济事实『票价负担不起』，有没有提他们『主观更喜欢走路或嫌电车拥挤』？",
+                "step1Hint": "先定位让步连词之后的后半句，核查原文除陈述票价经济负担之外，是否提及工人的出行偏好或对车厢拥挤度的态度。",
                 "explanation": (
                     "典型『无中生有主观偏好与因果』陷阱！坐不起电车（unaffordable）是客观经济条件，绝不等于心里更喜欢走路或嫌电车挤（preferred / disliked），"
                     "两句话共存不打架，果断选 NOT GIVEN！"
@@ -1824,7 +1824,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "clearly outweigh the administrative expenses of operating the toll cameras",
                 "statement": "The administrative costs of running the toll cameras were greater than the transport and environmental gains.",
                 "answer": "FALSE",
-                "step1Hint": "注意与前两题对比！这回原文【亲口做了高低比较（outweigh 超过）】，题干把天平两头颠倒过来，还算不算没提？",
+                "step1Hint": "先定位独立审计结论的宾语从句，找出原文已明确给出的利弊衡量谓语，再核对题干比较方向是否一致。",
                 "explanation": (
                     "对比顿悟时刻！当原文【没有比较】题干硬比 ➔ NOT GIVEN；当原文【明确比了 A > B（收益 outweigh 成本）】，"
                     "而题干非说 B > A（成本 greater than 收益）➔ 天平正面打脸，必选 FALSE！"
@@ -1835,11 +1835,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "市政规划者利用年度过路费收入来补贴快速公交，且环境收益明显大于运营成本。",
                 "grammarHint": "used A to subsidise B 目的结构 + and 并列从句 benefits clearly outweigh costs。",
                 "chunks": [
-                    "Municipal planners",
+                    "municipal planners",
                     "used annual toll revenue",
                     "to subsidise express buses,",
                     "and environmental benefits",
-                    "clearly outweigh operating costs.",
+                    "clearly outweigh operating costs",
                 ],
                 "distractorChunks": [
                     "reluctant pedestrians",
@@ -1906,12 +1906,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "假如某段开头就是上面这句，后面举了某软件公司的例子，这段正确的 Heading 应该选？",
                     "options": [
-                        "The historical benefits of strict corporate hierarchy（掉进前半句旧靶子陷阱！）",
-                        "Evidence challenging traditional views on employee independence（实证推翻旧观念：员工自主更有益）",
-                        "How one software company trained its junior engineers（掉进后文局部例子陷阱！）",
+                        "Evidence challenging traditional views on employee independence",
+                        "The enduring historical advantages of strict corporate hierarchy",
+                        "How one software company trained and promoted its junior engineers",
                     ],
-                    "correctIndex": 1,
-                    "why": "A 项抄了转折前被批驳的旧靶子，C 项抄了后文支撑论点的局部例子；唯有 B 项精准概括了『however 之后实证数据推翻传统层级观、肯定员工自主（autonomy=independence）』！",
+                    "correctIndex": 0,
+                    "why": "B 项抄了转折前被批驳的旧靶子，C 项抄了后文支撑论点的局部例子；唯有 A 项精准概括了『however 之后实证数据推翻传统层级观、肯定员工自主（autonomy=independence）』！",
                 },
             },
             {
@@ -1952,11 +1952,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "某段前四句都在描述科学家如何给护士发手环测心率，最后一句是上面例句。该段最佳 Heading 是？",
                     "options": [
-                        "Technical challenges in designing wrist heart-rate monitors（抓了实验工具细节！）",
-                        "A link between stable scheduling and reduced employee exhaustion（排班规律性与员工疲惫下降的关联）",
-                        "Why hospitals struggle to recruit young nurses（无中生有！）",
+                        "Technical challenges encountered in designing wrist heart-rate monitors",
+                        "Why major teaching hospitals struggle to recruit young nursing graduates",
+                        "A link between stable scheduling and reduced employee exhaustion",
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 2,
                     "why": "实验过程手环测心率只是手段，段尾 `demonstrated that...` 后的结论才是实验目的与全段中心：predictable shift rotation = stable scheduling，burnout = employee exhaustion！",
                 },
             },
@@ -1998,9 +1998,9 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "在段落第 4 行看到『To illustrate this effect, researchers studied 400 bakeries in Lyon...』，选 Heading 时该怎么用它？",
                     "options": [
-                        "立刻去选项里找含有 French bakeries 或 bread production 的标题",
+                        "立刻去标题列表里优先寻找直接包含 French bakeries 或 bread production 原词的选项",
                         "识别出 To illustrate 是举例信号，直接回看它前一句『this effect』指代的主题句来选 Heading",
-                        "例子越长越应该选作全段标题",
+                        "看到 Lyon 与 400 bakeries 篇幅最长，就把这段具体烘焙调查的数据细节直接选作全段中心标题",
                     ],
                     "correctIndex": 1,
                     "why": "To illustrate this effect（为了说明这一效应）明明白白告诉你：真正的段落主旨就是它前一句所讲的『this effect』！例子在 Heading 题里直接跳过。",
@@ -2095,14 +2095,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "如果给上面这一整段配一个 List of Headings（段落标题），哪一项最精准？",
                 "options": [
-                    "Why Helsinki engineering firms suffered from patent delays",
+                    "Why engineering firms in Helsinki suffered from repeated patent delays",
+                    "The enduring necessity of conventional supervision in modern corporate offices",
                     "Research evidence overturning traditional beliefs about strict workplace control",
-                    "The enduring necessity of conventional office supervision",
                 ],
-                "correctIndex": 1,
+                "correctIndex": 2,
                 "explanation": (
                     "第一句是『prevailing assumption / conventional...（旧观念靶子）』，第二、三句『However, empirical findings contradict... autonomy...』"
-                    "才是统领全段的核心主旨，末句『For example, Helsinki...』只是支撑论据。B 项精准命中转折后的灵魂主旨！"
+                    "才是统领全段的核心主旨，末句『For example, Helsinki...』只是支撑论据。C 项精准命中转折后的灵魂主旨！"
                 ),
             },
         },
@@ -2187,20 +2187,20 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "qTypeLabel": "List of Headings — Paragraph A 主旨配对",
                         "prompt": "Choose the most suitable heading for Paragraph A:",
                         "options": [
-                            "The financial savings of removing interior office walls in the 1970s",
                             "Surprising data refuting the expected social benefits of wall-free offices",
-                            "Why modern employees prefer headphones over instant messaging",
+                            "The major financial savings of removing interior office walls in the 1970s",
+                            "Why modern corporate employees prefer headphones over instant messaging apps",
                         ],
-                        "correctIndex": 1,
-                        "explanation": "A 段是标准的『欲扬先抑』结构！首句 1970s 假设拆墙能促进交流是旧靶子，第二句 `Yet empirical tracking... overturned this prevailing belief`（面对面交流反而暴跌 70%）才是核心主旨，故选第 2 项！",
+                        "correctIndex": 0,
+                        "explanation": "A 段是标准的『欲扬先抑』结构！首句 1970s 假设拆墙能促进交流是旧靶子，第二句 `Yet empirical tracking... overturned this prevailing belief`（面对面交流反而暴跌 70%）才是核心主旨，故选首项！",
                     },
                     {
                         "qId": "q2",
                         "qTypeLabel": "List of Headings — Paragraph B 主旨配对",
                         "prompt": "Choose the most suitable heading for Paragraph B:",
                         "options": [
-                            "How an Amsterdam publisher became the largest book firm in Europe",
-                            "Acoustic flaws found inside soundproof collaborative pods",
+                            "How an Amsterdam publishing house became the largest book firm in Europe",
+                            "Unexpected acoustic flaws discovered inside soundproof collaborative pods",
                             "A trial showing how flexible workspace choices improve focus and teamwork",
                         ],
                         "correctIndex": 2,
@@ -2225,7 +2225,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "a three-year audit of Helsinki engineering firms recorded twenty-four percent fewer patent delays",
                 "statement": "Flexible working hours eliminated all patent delays across Helsinki engineering companies.",
                 "answer": "FALSE",
-                "step1Hint": "靠铁锚『Helsinki』锁死末句，核对『twenty-four percent fewer（减少了 24%）』与绝对词『eliminated all（彻底消除全部）』！",
+                "step1Hint": "先借助大写城市专名定位举例句末尾，再比对原文统计的降幅比例与题干范围限定词是否吻合。",
                 "explanation": (
                     "原文说专利延误『减少了 24%（仍有 76% 存在）』，题干用绝对词 eliminated all（消除全部 100% 延误）夸大事实，正面冲突选 FALSE！"
                 ),
@@ -2235,11 +2235,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "传统管理理论推崇森严的等级制度，然而实证研究反驳了这一盛行假设。",
                 "grammarHint": "前半句主谓宾 prized rigid hierarchy + 分号或逗号衔接 however 转折主句。",
                 "chunks": [
-                    "Conventional management theory",
+                    "conventional management theory",
                     "prized rigid hierarchy;",
                     "however, empirical studies",
                     "directly contradict",
-                    "this prevailing assumption.",
+                    "this prevailing assumption",
                 ],
                 "distractorChunks": [
                     "for instance Dublin",
@@ -2305,12 +2305,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "段落细节配对题干写：『a mention of the heavy financial burden of building early plants』。去原文扫读时眼睛该抓什么具象画面？",
                     "options": [
-                        "死找 financial 和 burden 这两个单词本身",
-                        "扫读货币符号（£ / $）、百万亿数字（forty million）、budget / capital expenditure 等具体砸钱字眼",
-                        "只读每一段的第一句，其它句子全跳过",
+                        "在全文各段逐行死盯 financial 与 burden 这两个抽象英文单词的原词拼写",
+                        "只快速浏览每个自然段开头的首句主旨，把段落中部出现的所有数字与技术细节全部略过",
+                        "扫读货币符号、百万级金额数字以及 budget 或 expenditure 等具体开销表达",
                     ],
-                    "correctIndex": 1,
-                    "why": "段落细节配对考的是『局部一句话细节』（绝不是段落主旨，只看首句必漏！），必须把抽象词 financial burden 逆向脑暴还原成钱数与成本词去抓！",
+                    "correctIndex": 2,
+                    "why": "段落细节配对考的是『局部一句话细节』（绝不是段落主旨，只看首句必漏！），必须把抽象词 financial burden 逆向脑暴还原成货币符号（£/$）、百万金额与 capital expenditure 等成本词去抓！",
                 },
             },
             {
@@ -2354,8 +2354,8 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "question": "上句如果在 C 段第 5 行，它能完美命中下面哪道 `Which paragraph contains` 题干？",
                     "options": [
                         "an explanation of an engineering problem that interrupted early equipment trials",
-                        "a comparison of electricity prices across two European countries",
-                        "predictions regarding future household heating demand",
+                        "a direct comparison of industrial electricity tariffs across two European nations",
+                        "official predictions regarding long-term household geothermal heating demand",
                     ],
                     "correctIndex": 0,
                     "why": "完美对号入座！`severe pipe corrosion` 具象对应 `an engineering problem`，`halting the first prototype turbine` 对应 `interrupted early equipment trials`！",
@@ -2399,9 +2399,9 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "当卷面出现提示语 `NB You may use any letter more than once` 时，以下哪种心态是正确的？",
                     "options": [
-                        "这只是客套话，每个段落肯定还是各选一次最安全",
-                        "高度警惕！必然有 1~2 个信息密集的长段落会被选两次，且必有某个过渡短段一次都不选",
-                        "把所有不会的题全部蒙同一个字母 A",
+                        "这只是试卷印制的常规客套说明，实际做题时每个段落依然严格各选一次最为稳妥",
+                        "高度警惕，通常会有信息密集的长段落被复选两次，同时某个过渡短段可能一次都不选",
+                        "说明各题答案全部集中于同一段落，遇到拿不准的配对题干直接统一填写首段字母即可",
                     ],
                     "correctIndex": 1,
                     "why": "剑桥真题统计铁律：只要印了 NB，98% 的情况下必有一个字母出现两次（同时有 1~2 个段落是空包弹一次都不选），千万别因为『B 段已经选过了』就不敢再选 B！",
@@ -2507,13 +2507,13 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "如果把上文拆成不同句子，哪一处细节直接对应抽象题干『an account of the earliest experimental demonstration』？",
                 "options": [
-                    "1904 年孔蒂亲王用微型蒸汽原型机点亮五盏电灯（Tuscany, 1904, prototype, five light bulbs）",
-                    "酸性矿物质引发钢材管道快速腐蚀（对应 technical limitation）",
-                    "庞大的钻探经费阻碍私人投资者（对应 financial obstacle）",
+                    "1904 年孔蒂亲王在托斯卡纳用微型蒸汽原型机点亮了五盏电灯",
+                    "地下富含的酸性矿物质引发钢材管道出现快速锈蚀与严峻的技术局限",
+                    "高昂的深井钻探经费开支至今仍然是阻碍私人投资者入场的主要难关",
                 ],
                 "correctIndex": 0,
                 "explanation": (
-                    "抽象词 `earliest experimental demonstration` 逆向具象化就是『最早年份 1904 + 试验样机 prototype + 点亮五盏灯泡的现场演示』！"
+                    "抽象词 `earliest experimental demonstration` 逆向具象化就是『最早年份 1904 + 试验样机 prototype + 点亮五盏灯泡的现场演示』；后两项分别对应 technical limitation 与 financial obstacle！"
                 ),
             },
         },
@@ -2596,24 +2596,24 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "qTypeLabel": "Which paragraph contains...（抽象对比还原）",
                         "prompt": "Which paragraph contains a contrast between tidal power and a more weather-dependent energy source?",
                         "options": [
-                            "Paragraph A（含 Unlike offshore wind farms whose output fluctuates... 显式对比！）",
-                            "Paragraph B（对比的是维修租金成本，而非发电受天气波动影响）",
-                            "Neither Paragraph A nor B",
+                            "Only in Paragraph A",
+                            "Only in Paragraph B",
+                            "In neither A nor B",
                         ],
                         "correctIndex": 0,
-                        "explanation": "题干 `weather-dependent energy source` 对应 A 段第二句 `Unlike offshore wind farms whose output fluctuates wildly during calm summer weeks`（无风周波动的海上风电），选 Paragraph A！",
+                        "explanation": "题干 `weather-dependent energy source` 对应 A 段第二句 `Unlike offshore wind farms whose output fluctuates wildly during calm summer weeks`（无风周波动的海上风电；B 段对比的是维修成本而非天气波动），选 Paragraph A！",
                     },
                     {
                         "qId": "q2",
                         "qTypeLabel": "Which paragraph contains...（NB 同段复选实战）",
                         "prompt": "NB You may use any letter more than once: Which paragraph mentions a physical hazard that damages underwater machinery AND the daily financial cost of repair ships?",
                         "options": [
-                            "Paragraph A",
-                            "Paragraph B（同时包含 barnacles/sand blade corrosion 物理腐蚀 + £85,000 per day 维修船日租金！）",
-                            "Paragraph A for hazard, Paragraph B for cost",
+                            "Both details in Paragraph A",
+                            "Both details in Paragraph B",
+                            "Split across Paragraphs A and B",
                         ],
                         "correctIndex": 1,
-                        "explanation": "B 段信息密度极高：第二句 `Saltwater barnacles and abrasive sand trigger rapid blade corrosion` 命中水下机械物理损坏，第三句 `£85,000 per day` 命中日均维修船开支，双重铁证锁定 Paragraph B！",
+                        "explanation": "B 段信息密度极高：第二句 `Saltwater barnacles and abrasive sand trigger rapid blade corrosion` 命中水下机械物理损坏，第三句 `£85,000 per day` 命中日均维修船开支，双重铁证均集中在 Paragraph B！",
                     },
                     {
                         "qId": "q3",
@@ -2634,7 +2634,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "allowing grid operators to forecast electricity supply decades in advance",
                 "statement": "Grid operators can accurately predict tidal power generation many years ahead of time.",
                 "answer": "TRUE",
-                "step1Hint": "核对证据短语里的『forecast... decades in advance』与题干『predict... many years ahead of time』！",
+                "step1Hint": "先定位主句逗号后的分词结果状语，核对电网运营商对电力供应可提前预估的时间跨度。",
                 "explanation": (
                     "完美同义复述！forecast = predict（预测），decades in advance = many years ahead of time（提前数十年/多年），选 TRUE！"
                 ),
@@ -2644,11 +2644,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "庞大的钻探经费开支与严重的管道腐蚀仍然是阻碍地热普及的主要障碍。",
                 "grammarHint": "并列名词短语作复数主语 + 系动词 remain + 表语 major obstacles deterring...",
                 "chunks": [
-                    "Massive drilling expenditure",
+                    "massive drilling expenditure",
                     "and severe pipe corrosion",
                     "remain major obstacles",
                     "deterring widespread adoption",
-                    "of geothermal turbines.",
+                    "of geothermal turbines",
                 ],
                 "distractorChunks": [
                     "originated in prototypes",
@@ -2713,12 +2713,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "你在 B 段圈出了某位教授做实验的单位和毕业院校，在 F 段又圈出了他说的『Yet this approach may disrupt monsoons』，哪处会出题？",
                     "options": [
-                        "B 段的毕业院校和头衔介绍",
-                        "F 段带转折与主观判断的观点句（Matching Features 专考学者的核心主张、质疑或警告！）",
-                        "两处都不看，凭姓氏猜国家",
+                        "B 段交代该教授早年求学经历、毕业院校与实验室头衔的背景句",
+                        "两处原文都不必细看，直接根据该学者的姓氏拼写推测其学术国籍",
+                        "F 段带有转折信号且表达学者核心主张、质疑或警告的观点句",
                     ],
-                    "correctIndex": 1,
-                    "why": "头衔和实验步骤只是背景铺垫，考官永远只把学者『引号内外的核心论断、批评或警告』改写成题干选项！",
+                    "correctIndex": 2,
+                    "why": "头衔和实验步骤只是背景铺垫，Matching Features 专考学者的核心主张、质疑或警告，考官永远只把引号内外的核心论断改写成题干选项！",
                 },
             },
             {
@@ -2754,12 +2754,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "上句中 Clara Lin 的真实观点应该配下面哪一个题干陈述？",
                     "options": [
-                        "Sea-salt spraying is a permanent substitute for reducing carbon emissions.（反了！这是她 dismissed 驳斥的靶子！）",
+                        "Marine sea-salt spraying offers a permanent substitute for reducing carbon emissions.",
                         "Artificial cloud spraying cannot serve as a lasting alternative to cutting emissions.",
-                        "Carbon emissions have already stopped rising in coastal cities.",
+                        "Industrial carbon emissions have already stopped rising across major coastal cities.",
                     ],
                     "correctIndex": 1,
-                    "why": "头号大坑预警！不认识 `dismissed（驳回/否定）` 的同学看到后面原词重现就会误选 A；认准黑榜否定动词 dismissed，就知道她认为『喷海盐绝不能永久替代减排』，秒选 B！",
+                    "why": "头号大坑预警！不认识 `dismissed（驳回/否定）` 的同学看到后面原词重现就会误选 A（那是她驳斥的错误靶子！）；认准黑榜否定动词 dismissed，就知道她认为『喷海盐绝不能永久替代减排』，秒选 B！",
                 },
             },
             {
@@ -2800,12 +2800,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "题干：『Global legal agreements are essential before cooling technologies are put into practice.』应配给上句中的谁？",
                     "options": [
-                        "Dr. Patel（cautions against deploying... without international treaties 正话反说 = 部署前必须先有国际法律协议！）",
-                        "Early model designers（他们只对早期模型达成共识，未提国际条约）",
-                        "无人提及（NOT GIVEN）",
+                        "The viewpoint of Dr. Patel",
+                        "The early model designers",
+                        "Neither party in the text",
                     ],
                     "correctIndex": 0,
-                    "why": "`cautions against doing X without Y`（警告在没有 Y 的情况下切勿做 X）等价转换为 `Y is essential before X is put into practice`（实施 X 前必须先有 Y），精准配对 Dr. Patel！",
+                    "why": "`cautions against doing X without Y`（警告在没有国际条约的情况下切勿部署）正话反说等价于 `Y is essential before X is put into practice`（实施前必须先有国际法律协议），精准配对 Dr. Patel（早期模型设计者未提国际条约）！",
                 },
             },
         ],
@@ -2908,13 +2908,13 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "按照人名观点配对规则，陈述『Temporary reef cooling can win precious time for marine ecosystems』应配给谁？",
                 "options": [
-                    "Kenji Sato（他持 sceptical 怀疑态度并质疑安全性）",
-                    "Reef biologists（他们 endorse 降温试验并 contend that shading reefs buys vital decades！）",
-                    "UN advisers（他们 caution against 全球共识达成前盲目扩建）",
+                    "Several reef biologists",
+                    "Climatologist Kenji Sato",
+                    "The UN climate advisers",
                 ],
-                "correctIndex": 1,
+                "correctIndex": 0,
                 "explanation": (
-                    "锁死态度动词 `contend that shading reefs buys vital decades`（主张为珊瑚遮阴能赢得宝贵数十年）= `win precious time`，精准匹配 Reef biologists！"
+                    "锁死态度动词 `contend that shading reefs buys vital decades`（主张为珊瑚遮阴能赢得宝贵数十年）= `win precious time`，精准匹配 Several reef biologists！Kenji Sato 持怀疑态度，UN advisers 则警告全球共识达成前切勿扩建。"
                 ),
             },
         },
@@ -3002,7 +3002,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "options": [
                             "Dr. Marcus Webb",
                             "Dr. Hannah Cole",
-                            "Professor Priya Nair",
+                            "Prof. Priya Nair",
                         ],
                         "correctIndex": 1,
                         "explanation": "圈出 A 段末句 `Dr. Hannah Cole`：她 `disputes this overkill thesis, noting that fossil sites contain remarkably few spear-marked bones`（带矛痕骨骼化石极少，不足以证实大规模捕猎），秒配 Dr. Hannah Cole！",
@@ -3014,7 +3014,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "options": [
                             "Dr. Marcus Webb",
                             "Dr. Hannah Cole",
-                            "Professor Priya Nair",
+                            "Prof. Priya Nair",
                         ],
                         "correctIndex": 2,
                         "explanation": "圈出 B 段首句 `Professor Priya Nair`：`who cautions against blaming any single culprit`（警告切勿归咎于单一元凶）= `attributing the extinction to just one factor is misguided`！",
@@ -3038,7 +3038,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "she acknowledges small-scale human hunting around shrinking waterholes",
                 "statement": "Professor Nair completely denies that early humans hunted any megafauna near waterholes.",
                 "answer": "FALSE",
-                "step1Hint": "看让步从句里 Nair 的态度动词『acknowledges（承认）』，对比题干『completely denies（完全否认）』！",
+                "step1Hint": "先定位句首让步从句中该学者所持的态度动词，再核对她对水坑周边早期人类捕猎活动的立场。",
                 "explanation": (
                     "精准识破极端态度偷换！Nair 明确 `acknowledges small-scale human hunting`（承认水坑周边存在小规模人类捕猎），"
                     "题干说她 `completely denies`（彻底否认任何捕猎），正面打脸选 FALSE！"
@@ -3049,11 +3049,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "尽管数位生物学家支持局部降温试验，气候学家仍对其长期风险深表怀疑。",
                 "grammarHint": "While 让步状语从句 + 主句系表结构 remain deeply sceptical about...",
                 "chunks": [
-                    "While several biologists",
+                    "while several biologists",
                     "endorse local cooling trials,",
                     "climatologists remain",
                     "deeply sceptical about",
-                    "their long-term risks.",
+                    "their long-term risks",
                 ],
                 "distractorChunks": [
                     "dismissed consensus",
@@ -3166,12 +3166,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "针对上句，为什么干扰项『Seawater routinely dissolves entire Roman piers through wide cracks』必错？",
                     "options": [
-                        "它连犯两罪：把零星微裂纹 sporadic micro-cracks 夸大成常规宽缝 routinely... wide，且把『石灰碎屑溶解自愈』嫁接成了『整座码头被海水溶解摧毁』！",
-                        "因为原文没有出现 seawater 和 dissolve 这两个词",
-                        "其实这个选项是对的，因为原词最多",
+                        "因为原文只提海水渗入，自始至终未出现 seawater 与 dissolve 这两个词",
+                        "该项完全正确，因为它在选项中保留了 seawater 与 dissolve 等最多原词",
+                        "把 sporadic 微裂纹夸大为常规宽缝，还将碎屑溶解自愈嫁接成整座罗马码头被海水溶解",
                     ],
-                    "correctIndex": 0,
-                    "why": "这就是典型的『原词拼贴杂糅 + 频率程度夸大』毒选项！虽然 seawater 和 dissolve 全是原文原词，但主宾关系与最终结果完全反了！",
+                    "correctIndex": 2,
+                    "why": "这就是典型的『原词拼贴杂糅 + 频率程度夸大』毒选项！虽然 seawater 和 dissolve 全是原文原词，但把零星微裂纹夸大成常规宽缝，且主宾关系与自愈结果完全颠倒了！",
                 },
             },
             {
@@ -3213,12 +3213,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "假如全文围绕『揭开古罗马海港混凝土千年不倒的自愈化学奥秘、纠正旧误解』展开，最佳全文标题单选是？",
                     "options": [
-                        "Why modern coastal harbours should be demolished immediately（极端呼吁词，跑题！）",
-                        "Uncovering the hidden chemical secret behind durable Roman concrete（客观精准概括全文核心谜底！）",
-                        "A biography of famous Roman military emperors（无中生有大帽子！）",
+                        "Why modern coastal harbours should be demolished and rebuilt now",
+                        "Uncovering the hidden chemical secret behind durable Roman concrete",
+                        "A comprehensive biography of famous Roman military harbour emperors",
                     ],
                     "correctIndex": 1,
-                    "why": "B 项既有客观探究调性 `Uncovering the hidden chemical secret`，又精准锁住全文主角 `durable Roman concrete`，不偏不倚正中靶心！",
+                    "why": "A 项属于极端呼吁跑题项，C 项属于无中生有大帽子；B 项既有客观探究调性 `Uncovering the hidden chemical secret`，又精准锁住全文主角 `durable Roman concrete`，正中靶心！",
                 },
             },
         ],
@@ -3316,14 +3316,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "单选题：According to MIT researchers, what enables Roman harbour piers to endure for centuries?",
                 "options": [
-                    "Roman builders routinely avoided using lime speckles in volcanic mortar.（与原文完全颠倒！）",
-                    "A chemical process formed during hot mixing allows minor cracks to repair themselves.（精准同义转换！）",
-                    "Chemists exaggerated the role of seawater waves in damaging modern piers.（原词乱拼杂糅！）",
+                    "Roman builders routinely avoided adding white lime speckles to harbour mortar.",
+                    "Modern chemists exaggerated the role of seawater waves in eroding harbour piers.",
+                    "A chemical process formed during hot mixing allows minor cracks to repair themselves.",
                 ],
-                "correctIndex": 1,
+                "correctIndex": 2,
                 "explanation": (
                     "锁死末句 `attribute this extreme longevity to a subtle hot-mixing mechanism that heals sporadic wave cracks through subtle mineral regrowth`："
-                    "`endure for centuries` = `extreme longevity`，`repair themselves` = `heals sporadic wave cracks`，B 项零瑕疵胜出！"
+                    "`endure for centuries` = `extreme longevity`，`repair themselves` = `heals sporadic wave cracks`，C 项精准同义转换（A 与原文颠倒，B 为原词乱拼杂糅）！"
                 ),
             },
         },
@@ -3411,9 +3411,9 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "qTypeLabel": "Single MCQ — 细节机制单选",
                         "prompt": "What did Andrew Parker's microscope study reveal about the Namib beetle's shell?",
                         "options": [
-                            "Its entire surface repels fog droplets equally in strong winds.",
+                            "Its entire outer surface repels fog droplets equally in strong winds.",
                             "It combines contrasting surface textures to capture and guide water.",
-                            "It absorbs rainwater directly into the beetle's bloodstream.",
+                            "It absorbs rainwater directly into the desert beetle's bloodstream.",
                         ],
                         "correctIndex": 1,
                         "explanation": "A 项是首句被推翻的 `popular misconception`（旧靶子陷阱）；B 项精准改写 A 段末句 `a subtle patchwork mechanism: microscopic hydrophilic bumps attract... roll down waxy, water-repellent channels`（亲水凸起+疏水蜡质沟槽两种相反表面纹理协同集水导流）！",
@@ -3424,7 +3424,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "prompt": "Why do scientists warn against overstating the near-term commercial use of biomimetic roof meshes?",
                         "options": [
                             "Conventional nylon nets routinely collect three times more water in autumn.",
-                            "Chilean villagers were reluctant to drink water harvested from coastal mist.",
+                            "Chilean villagers were reluctant to drink freshwater harvested from coastal mist.",
                             "Harsh solar radiation breaks down the special coating in less than two years.",
                         ],
                         "correctIndex": 2,
@@ -3437,7 +3437,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "options": [
                             "To explain a natural water-harvesting mechanism and its engineering adaptation",
                             "To urge governments to ban conventional nylon fog nets across South America",
-                            "To prove that desert insects face imminent extinction from ultraviolet light",
+                            "To prove that desert beetles face imminent extinction from ultraviolet sunlight",
                         ],
                         "correctIndex": 0,
                         "explanation": "A 段揭示甲虫集水自然机理（natural mechanism），B 段展示仿生涂层工程应用与改进空间（engineering adaptation），第 1 项客观全面；B、C 均为极端呼吁与原词张冠李戴毒项！",
@@ -3453,7 +3453,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "tripled daily freshwater yields during sporadic autumn fogs",
                 "statement": "Autumn fogs occur routinely every single morning at the Chilean test site.",
                 "answer": "FALSE",
-                "step1Hint": "盯紧证据短语里的频率形容词『sporadic（零星偶发的）』与题干『routinely every single morning（每天早上常规出现）』！",
+                "step1Hint": "先定位主句末尾的时间介词短语，核对原文修饰秋雾出现频次的形容词与题干日常频率表述是否相符。",
                 "explanation": (
                     "单选与判断通用的频率偷换必杀技！原文明确限定是 `sporadic autumn fogs`（零星断续的秋雾），与 `routinely every single morning` 正面冲突，选 FALSE！"
                 ),
@@ -3463,11 +3463,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "研究人员将该海港的非凡耐久性归因于一种能修复零星裂纹的精妙机制。",
                 "grammarHint": "attribute A to B 核心归因框架 + that 定语从句修饰 mechanism。",
                 "chunks": [
-                    "Researchers attribute",
+                    "researchers attribute",
                     "the harbour's remarkable durability",
                     "to a subtle mechanism",
                     "that heals",
-                    "sporadic cracks.",
+                    "sporadic cracks",
                 ],
                 "distractorChunks": [
                     "routinely overlooked",
@@ -3533,8 +3533,8 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "question": "对照上句，若五选二问『Which TWO environmental benefits of Miyawaki micro-forests are stated?』，哪两项入选？",
                     "options": [
                         "Cooling overheated city districts 与 Blocking nearby noise pollution",
-                        "Generating timber export revenue 与 Replacing suburban farmland",
-                        "Eliminating winter snowstorms 与 Attracting rare desert reptiles",
+                        "Generating timber export revenue 与 Replacing surrounding farmland",
+                        "Eliminating winter snowstorms 与 Attracting rare desert lizard species",
                     ],
                     "correctIndex": 0,
                     "why": "`alleviate summer heat islands` 同义转换为 `Cooling overheated city districts`，并列词 `and simultaneously` 后的 `natural acoustic barriers` 转换为 `Blocking nearby noise pollution`，一箭双雕！",
@@ -3573,12 +3573,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "句首 Q23 写：『Relying on single-species tree plantations...』，锁定上面原文后，该选哪个句尾？",
                     "options": [
-                        "A. complemented native wildflower meadows in city parks.（极性相反，夸成了正面互补！）",
-                        "B. left the woodland highly vulnerable to devastating insect outbreaks.（完美同义转换原文后半句！）",
-                        "C. remained economically viable without municipal water pipes.（无中生有！）",
+                        "complemented native wildflower meadows planted across urban city parks.",
+                        "left the woodland highly vulnerable to devastating insect outbreaks.",
+                        "remained economically viable without relying on municipal water pipes.",
                     ],
                     "correctIndex": 1,
-                    "why": "原文 `proved detrimental because bark beetles could wipe out entire plots` 完美换装为 `left the woodland highly vulnerable to devastating insect outbreaks`（使林地极易遭受毁灭性虫害）！",
+                    "why": "原文 `proved detrimental because bark beetles could wipe out entire plots` 完美换装为 `left the woodland highly vulnerable to devastating insect outbreaks`（使林地极易遭受毁灭性虫害；A 极性相反，C 无中生有）！",
                 },
             },
             {
@@ -3616,14 +3616,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "厚厚的护根覆盖层能锁住土壤水分，而带刺的外围灌木则起到防止人为蓄意破坏的威慑作用。",
                 },
                 "quickCheck": {
-                    "question": "如果题干句首是『Spreading thick mulch over the soil...（铺设厚土壤覆盖层……）』，为什么不能选句尾『discourages vandals from entering the plot』？",
+                    "question": "如果题干句首是『Spreading thick mulch over the soil...』，为什么不能选句尾『discourages vandals from entering the plot』？",
                     "options": [
-                        "因为防破坏（deterrent against vandalism）是 whereas 后面『带刺灌木（thorny shrubs）』干的事，考官故意移花接木偷换了主语！",
-                        "因为 vandals 和 vandalism 不是同根词",
-                        "其实可以选，因为都在同一句话里",
+                        "因为句尾中的 vandals 与原文的 vandalism 词性不同，无法构成合法的同根词转换",
+                        "该句尾完全可以入选，因为 mulch 与 vandalism 都出现在原文同一个完整的复合句内部",
+                        "防人为破坏是连词 whereas 之后带刺外围灌木的作用，选它就掉进了移花接木偷换主语的陷阱",
                     ],
-                    "correctIndex": 0,
-                    "why": "同一长句里 `whereas` 前后有两个不同主语！铺覆盖层的真尾巴只能是 `helps prevent water evaporation from the ground`，选防破坏就掉进了考官的移花接木陷阱！",
+                    "correctIndex": 2,
+                    "why": "同一长句里 `whereas` 前后有两个不同主语！铺覆盖层（mulch）的真尾巴只能是锁住土壤水分，而防止人为破坏（deterrent against vandalism）是带刺外围灌木（thorny shrubs）干的事！",
                 },
             },
         ],
@@ -3717,14 +3717,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "句首配句尾测试：句首『Imported turf lawns in urban parks...』应匹配下列哪个句尾？",
                 "options": [
-                    "encourage native shrubs and canopy trees to complement each other.（移花接木给了首句主语！）",
-                    "harm pollinating insects and gradually weaken underground soil quality.（精准同义替换 detrimental + undermine！）",
-                    "act as a thorny barrier that discourages people from dropping litter.（移花接木给了边界灌木！）",
+                    "encourage native shrubs and tall canopy trees to complement each other.",
+                    "harm pollinating insects and gradually weaken underground soil quality.",
+                    "act as a thorny border barrier that deters visitors from dropping litter.",
                 ],
                 "correctIndex": 1,
                 "explanation": (
                     "锁死 `imported turf lawns` 所在主谓：`prove detrimental to pollinators and can undermine soil health`，"
-                    "B 项 `harm pollinating insects` = `detrimental to pollinators`，`weaken... soil quality` = `undermine soil health`！"
+                    "B 项 `harm pollinating insects` = `detrimental to pollinators`，`weaken... soil quality` = `undermine soil health`（A、C 分别移花接木给了首句混种乔灌木与边界带刺灌木）！"
                 ),
             },
         },
@@ -3809,9 +3809,9 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "qTypeLabel": "Multiple Selection（5选2 组合核验）",
                         "prompt": "Which TWO environmental benefits of porous concrete blocks are mentioned in Paragraph A?",
                         "options": [
-                            "Reducing surface floodwater on streets AND preventing metallic traffic pollutants from entering groundwater",
-                            "Accelerating sewer pipe water flow AND melting winter road ice automatically",
-                            "Supporting heavy motorway freight lorries AND eliminating annual street cleaning",
+                            "Reducing surface floodwater on streets AND stopping metallic brake dust from reaching aquifers",
+                            "Accelerating underground sewer pipe flow AND melting heavy winter road ice without salt sprays",
+                            "Supporting high-speed motorway freight lorries AND eliminating twice-yearly street vacuum work",
                         ],
                         "correctIndex": 0,
                         "explanation": "锁死 A 段 `two simultaneous advantages`：其一 `alleviate street flooding`（减少路面积水），并列词 `and furthermore` 后其二 `trap heavy-metal brake dust before water reaches underground aquifers`（拦截重金属刹车粉尘防污染地下水）！",
@@ -3821,9 +3821,9 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "qTypeLabel": "Matching Sentence Endings — 句首配句尾 1",
                         "prompt": "Complete the sentence: Using porous concrete blocks on high-speed freight motorways...",
                         "options": [
-                            "keeps underground aquifers completely free of winter sand.",
+                            "keeps deep underground aquifers completely free of fine winter sand.",
                             "causes structural damage to the pavement due to heavy lorry forces.",
-                            "eliminates the need for municipal sewer pipes altogether.",
+                            "eliminates the need for overloaded municipal sewer pipes altogether.",
                         ],
                         "correctIndex": 1,
                         "explanation": "按顺序定位到 B 段第二句：`Heavy freight lorries travelling at motorway speeds... rapidly undermine the porous surface structure`（高速重载卡车迅速破坏多孔路面结构），精准匹配第 2 项！",
@@ -3833,12 +3833,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "qTypeLabel": "Matching Sentence Endings — 句首配句尾 2",
                         "prompt": "Complete the sentence: Failing to vacuum winter sand from porous pavements...",
                         "options": [
+                            "acts as an effective physical deterrent against heavy freight lorries.",
+                            "helps complement conventional dense asphalt streets during cloudbursts.",
                             "blocks the internal air spaces and stops the drainage system from working.",
-                            "acts as a deterrent against heavy lorries entering car parks.",
-                            "helps complement conventional asphalt streets during cloudbursts.",
                         ],
-                        "correctIndex": 0,
-                        "explanation": "顺推到 B 段末句：`winter sand left uncleaned clogs the tiny pores and renders drainage no longer viable`（未清理的冬沙堵塞细孔，使排水不再可行），严丝合缝匹配第 1 项！",
+                        "correctIndex": 2,
+                        "explanation": "顺推到 B 段末句：`winter sand left uncleaned clogs the tiny pores and renders drainage no longer viable`（未清理的冬沙堵塞细孔，使排水不再可行），严丝合缝匹配最后一项！",
                     },
                 ],
             },
@@ -3851,7 +3851,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "councils must vacuum the blocks twice a year",
                 "statement": "Porous concrete pavements function permanently without requiring any routine cleaning.",
                 "answer": "FALSE",
-                "step1Hint": "对照证据句『must vacuum the blocks twice a year（每年必须吸尘清理两次）』与题干『without requiring any routine cleaning』！",
+                "step1Hint": "先顺着递进连词定位句首主句关于市政养护职责的描述，再核对题干中关于常规清理频率的说法。",
                 "explanation": (
                     "原文明确指出市政必须每年两次真空吸尘清理，否则细孔堵塞失去排水功能，与『无需任何常规清理即可永久运行』正面矛盾，选 FALSE！"
                 ),
@@ -3861,11 +3861,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "密集的本土灌木不仅能缓解城市高温，还能同时充当防止乱扔垃圾的天然屏障。",
                 "grammarHint": "not only alleviate... + but also simultaneously act as...",
                 "chunks": [
-                    "Dense native shrubs",
+                    "dense native shrubs",
                     "not only alleviate urban heat",
                     "but also simultaneously",
                     "act as a natural deterrent",
-                    "against littering.",
+                    "against littering",
                 ],
                 "distractorChunks": [
                     "proved detrimental",
@@ -3930,11 +3930,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "平行阅读法之所以能成立且不漏题，利用了剑桥阅读哪条底层出题规律？",
                     "options": [
-                        "所有题型答案全都在第一段",
-                        "文章段落是线性向前的，而各大细节题型（填空/判断/单选/句首配句尾）内部各自严格遵守原文先后顺序！",
-                        "只需要读每段最后一个单词就能猜出所有题",
+                        "文章自然段线性向前推进，且填空、判断、单选与句尾配对内部各自严格遵守原文先后顺序",
+                        "剑桥阅读所有不同题型的核心证据句都高度集中在首段和末段，中间过渡段落完全无需细读",
+                        "各类细节题的答案全部对应每段结尾最后三个单词，只需跳读段尾词组就能直接推导出所有选项",
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 0,
                     "why": "因为每种顺序题型内部都按文章顺序走，所以读 Paragraph A 时，你只需要盯住各题型的『当前排头兵（第1题）』，根本不用背后面所有题！",
                 },
             },
@@ -3978,11 +3978,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "你在读 B 段时成功撞上并做完了判断题 Q10，在把目光移向 C 段之前，你必须花 3 秒钟做什么动作？",
                     "options": [
-                        "回 A 段把文章再重读一遍庆祝一下",
-                        "立刻看一眼下一道判断题 Q11 的定位锚点词（递补进锚点购物篮），带着新锚点进 C 段！",
-                        "把后面 Q11–Q13 全部直接蒙成 TRUE",
+                        "立刻返回首段开头把已经读过的两段文字重新通读一遍，确认前面没有遗漏其他隐藏生词",
+                        "既然已经在前半篇找到了第 10 题的答案，后面剩下的几道判断题可以直接按相同极性填涂",
+                        "立即看一眼下一道判断题 Q11 的定位锚点递补进购物篮，带着新锚点继续读 C 段",
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 2,
                     "why": "『结账一题、递补一题』是平行阅读不断链的核心！购物篮里永远保持每种题型最新的 1~2 个排头锚点，脑容量零负担，一路推到底。",
                 },
             },
@@ -4024,9 +4024,9 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "平行阅读时你同时记了 Q7（无大写词）和 Q8（含大写铁锚 Oman）。读到 C 段第 2 行突然看到了 Oman，此时该怎么处理 Q7？",
                     "options": [
-                        "说明 Q7 在 D 段或 E 段，继续往下读",
-                        "立即用三明治夹逼法：在 Q6 结束位置到 C 段第 2 行 Oman 之间的短短几行内精准回查同义改写，秒抓 Q7！",
-                        "放弃 Q7 永远不做",
+                        "说明第 7 题发生了罕见的跨段落乱序跳跃，应当直接跳过 C 段继续去 D 段与 E 段寻找",
+                        "立即用三明治夹逼法，在 Q6 结束处到 C 段 Oman 之间的短短几行内精准回查同义改写",
+                        "既然没有直接看到第 7 题题干里的原词拼写，说明原文未提及该细节，无需回查直接放弃",
                     ],
                     "correctIndex": 1,
                     "why": "双排头锚点（Q7+Q8）就是平行阅读的防脱轨护栏！撞上 Q8 铁锚等于瞬间给 Q7 画出了几行以内的包围圈，绝不漏网！",
@@ -4131,11 +4131,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "假如你在平行阅读这段文字时，购物篮里同时装着『Heading 段落大意』和『Summary 填空：cardboard evaporators pull pure ____ from sea winds』，一趟读完的正确收获是？",
                 "options": [
-                    "Heading 选『传统淡化厂在欧洲的扩张历史』；填空填 electricity",
-                    "Heading 选『一种无需外接电网的自给式海水淡化温室机制』；填空顺手锁定原词 vapour！",
-                    "必须先关掉填空题重读三遍才能做出来",
+                    "Heading 锁定无需外接电网的自给式海水淡化温室机制，同时填空顺手抓取原词 vapour",
+                    "Heading 锁定传统高耗电海水淡化厂在欧洲海岸的扩张史，同时填空填入原词 electricity",
+                    "第一遍阅读只能先确定段落主旨标题，必须重新通读第二遍全文才能定位 Summary 填空原词",
                 ],
-                "correctIndex": 1,
+                "correctIndex": 0,
                 "explanation": (
                     "首句摆出传统高耗电瓶颈，第二三句揭示新型无电网系统循环机制（Heading 秒定），同时目光扫过 `cardboard evaporators` 顺手在 `extract pure vapour` 抓出原词 `vapour`，一趟清盘！"
                 ),
@@ -4234,19 +4234,19 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "qTypeLabel": "List of Headings — Paragraph B 段落主旨",
                         "prompt": "Choose the best heading for Paragraph B:",
                         "options": [
-                            "Why diesel generators failed along the Gulf of Aden in 2017",
                             "How the internal evaporation and condensation cycle produces cool air and water",
-                            "Profits earned from selling surplus sea salt to regional food markets",
+                            "Why imported diesel power generators failed along the Gulf of Aden back in 2017",
+                            "Commercial profits earned from selling surplus sea salt to regional food markets",
                         ],
-                        "correctIndex": 1,
-                        "explanation": "B 段首句开门见山：`The structure operates through a systematic two-wall cooling loop`，全段依次拆解前墙蒸发降温与后墙冷凝提取淡水，第 2 项完美统领全段！",
+                        "correctIndex": 0,
+                        "explanation": "B 段首句开门见山：`The structure operates through a systematic two-wall cooling loop`，全段依次拆解前墙蒸发降温与后墙冷凝提取淡水，首项完美统领全段！",
                     },
                     {
                         "qId": "q2",
                         "qTypeLabel": "Summary 摘要填空（平行收割 Paragraph B · ONE WORD ONLY）",
                         "prompt": "Inside the front wall, hot wind blows across seawater-soaked ____ pads, lowering greenhouse temperatures by fifteen degrees.",
-                        "options": ["diesel", "cardboard", "polymer", "coral"],
-                        "correctIndex": 1,
+                        "options": ["saltwater", "condenser", "polymer", "cardboard"],
+                        "correctIndex": 3,
                         "explanation": "读完 B 段选出 Heading 后顺手扫第二句：`front honeycomb cardboard pads soaked in pumped seawater`，pads 前直取材质原词 `cardboard`！",
                     },
                     {
@@ -4254,8 +4254,8 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "qTypeLabel": "Matching Features — 人名态度配对（平行收割 Paragraph C）",
                         "prompt": "What reservation does Dr. Nadia Farah express regarding the Somaliland greenhouse?",
                         "options": [
-                            "Brine waste from the greenhouse is destroying nearby coral reefs.",
-                            "Open-air desert plots produce four times more vegetables per square metre.",
+                            "Concentrated brine waste from the greenhouse is destroying nearby Gulf coral reefs.",
+                            "Open-air desert plots still produce four times more vegetables per square metre.",
                             "Rural farming groups must plan finances carefully to afford foreign condenser pipes.",
                         ],
                         "correctIndex": 2,
@@ -4280,7 +4280,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "remains unaffordable in rural Somaliland because diesel generators create a crippling fuel bottleneck",
                 "statement": "High diesel fuel expenses make traditional reverse-osmosis desalination too costly for rural Somaliland.",
                 "answer": "TRUE",
-                "step1Hint": "核对因果链：『diesel generators create a crippling fuel bottleneck ➔ remains unaffordable』是否等价于题干？",
+                "step1Hint": "先定位主句表语形容词与原因状语从句，核对传统反渗透淡化技术在当地面临的燃料成本制约因果链。",
                 "explanation": (
                     "严丝合缝的因果倒装同义复述！`too costly` = `unaffordable`，`traditional` = `conventional`，`high diesel fuel expenses` = `diesel generators create a crippling fuel bottleneck`，选 TRUE！"
                 ),
@@ -4290,11 +4290,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "通过将主旨扫读与锚点检索同步协调，考生能够彻底消除多余的返工重读。",
                 "grammarHint": "By synchronizing A with B 方式状语前置 + 主句 can eliminate redundant rereading。",
                 "chunks": [
-                    "By synchronizing",
+                    "by synchronizing",
                     "main-idea scanning",
                     "with anchor retrieval,",
                     "candidates can eliminate",
-                    "redundant rereading.",
+                    "redundant rereading",
                 ],
                 "distractorChunks": [
                     "allocated bottlenecks",
@@ -4361,12 +4361,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "把二阶长难句语法与三阶阅读合体：上面这句带 Although 的真题句，考官最爱针对哪半句设段落主旨或单选考点？",
                     "options": [
-                        "前半句虽然干旱很严重",
-                        "逗号后面的主句重心：drip-irrigated quinoa crops remained resilient（滴灌藜麦在极端大旱下依然强韧抗逆）",
-                        "2019 这个年份数字本身",
+                        "逗号前的让步从句 although unprecedented droughts struck，旨在强调极端干旱本身",
+                        "逗号后的主句重心 drip-irrigated quinoa crops remained resilient，凸显抗逆主旨",
+                        "句中仅充当时间与地点定位铁锚的 Atacama plateau in 2019 这一地理区域与具体年份背景短语",
                     ],
                     "correctIndex": 1,
-                    "why": "二阶句法 + 三阶阅读完美闭环！铁锚 Atacama 与 2019 帮你 3 秒找到门牌号，而 Although 让步转折告诉你：逗号后的主句才是作者真正要强调的核心结论！",
+                    "why": "二阶句法 + 三阶阅读完美闭环！铁锚 Atacama 与 2019 帮你 3 秒找到门牌号，而 Although 让步转折告诉你：逗号后的主句（滴灌藜麦在大旱下依然强韧抗逆）才是作者真正要强调的核心结论！",
                 },
             },
             {
@@ -4407,14 +4407,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "农学家无法证实『单靠捕雾网就能让沙漠农业在经济上可行』这一说法。",
                 },
                 "quickCheck": {
-                    "question": "精读上面例句，若题干写『Researchers have proven that using fog nets by themselves makes desert agriculture financially viable』，应判？",
+                    "question": "精读上面例句，若题干写『Researchers have proven that using fog nets by themselves makes desert agriculture financially viable』，应作何判断？",
                     "options": [
-                        "FALSE（原文明确说 could not substantiate『无法证实』，题干却说 have proven『已经证实』，正面冲突！）",
-                        "NOT GIVEN（因为还没证实，所以就是未提及）",
-                        "TRUE（alone = by themselves，feasible = viable，同义替换全对）",
+                        "判 FALSE，原文明确写无法证实该说法，而题干却声称研究人员已经证实，正面冲突",
+                        "判 NOT GIVEN，既然目前农学家尚未证实，就说明经济可行性在原文中属于完全未提及",
+                        "判 TRUE，题干里单独使用捕雾网以及经济可行这两处表述都与原文实现了同义改写",
                     ],
                     "correctIndex": 0,
-                    "why": "高手过招看谓语极性！虽然 alone=by themselves、economically feasible=financially viable 全换对了，但核心动词『无法证实』与『已经证实』正面打脸，果断判 FALSE！",
+                    "why": "高手过招看谓语极性！虽然 alone=by themselves、economically feasible=financially viable 全换对了，但核心动词 could not substantiate（无法证实）与 have proven（已经证实）正面打脸，果断判 FALSE！",
                 },
             },
             {
@@ -4456,9 +4456,9 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "做完一篇阅读对完答案错 3 题，下面哪种复盘动作真正能让你下一篇涨分？",
                     "options": [
-                        "只把红叉改成绿勾，感叹一句『下次细心点』就翻篇",
-                        "把整篇 900 词所有生僻拉丁植物学名全部抄下来背拼写",
-                        "逐题定位错题证据句，提取『题干词 ⇄ 原文同义替换词』并辨析自己掉进了绝对词、强加比较还是原词杂糅哪个坑！",
+                        "核对完答案后只把错题红叉改成正确字母，提醒自己下次看题更细心一点就立刻进入下一篇",
+                        "把整篇九百词长文里出现的所有生僻拉丁动植物学名与人名地名全部摘抄下来反复默写拼写",
+                        "逐题定位证据句提取题干与原文的同义替换对，并复盘自己掉进了绝对词、强加比较还是杂糅陷阱",
                     ],
                     "correctIndex": 2,
                     "why": "专有名词和拉丁动植物学名只是定位符号不用背；唯有提取『英英同义替换对 + 干扰项错因归类』才能直接重塑你的考场判题反射弧！",
@@ -4563,15 +4563,15 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "综合运用第三阶全部阅读技能判断：下列哪一项完全符合上文事实（TRUE）？",
                 "options": [
-                    "Mountain villagers relied exclusively on buried clay pipes without storing any rainwater.",
-                    "Heat-tolerant quinoa outperformed traditional barley yields during the 2021 drought.",
-                    "Field evidence confirms that underground clay-pipe irrigation is financially viable for isolated highland villages.",
+                    "Mountain villagers relied exclusively on buried clay pipes without storing seasonal rainwater.",
+                    "Field data confirm that buried clay-pipe irrigation is financially viable for remote villages.",
+                    "Heat-tolerant quinoa strains outperformed traditional mountain barley yields during the drought.",
                 ],
-                "correctIndex": 2,
+                "correctIndex": 1,
                 "explanation": (
                     "A 项撞上绝对词 exclusively（原文明确写了 alongside seasonal rainwater tanks）；"
-                    "B 项撞上强加比较级 outperformed traditional barley（原文从未提过 barley 大麦）；"
-                    "C 项完美同义替换最后一句：Field evidence confirms = field data substantiate，financially viable = economically feasible，isolated highland villages = remote mountain communities！"
+                    "C 项撞上强加比较级 outperformed traditional mountain barley（原文从未提过 barley 大麦）；"
+                    "B 项完美同义替换最后一句：Field data confirm = field data substantiate，financially viable = economically feasible，remote villages = remote mountain communities！"
                 ),
             },
         },
@@ -4632,7 +4632,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "options": [
                             "Paragraph A",
                             "Paragraph B",
-                            "Paragraph C（含 ten tonnes per hectare compared with barely two tonnes on adjacent conventional fields！）",
+                            "Paragraph C",
                         ],
                         "correctIndex": 2,
                         "explanation": "抽象词 `direct numerical comparison of crop yields` 逆向脑暴找产量数字对比，C 段首句 `ten tonnes of potatoes per hectare, compared with barely two tonnes on adjacent conventional fields` 精准命中！",
@@ -4641,7 +4641,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "qId": "q3",
                         "qTypeLabel": "Summary 摘要词性填空（Paragraph B · ONE WORD ONLY）",
                         "prompt": "At night, sun-warmed canals release mist to shield crops from frost, while fertile canal ____ is spread over raised beds every spring.",
-                        "options": ["diesel", "silt", "radiation", "salinity"],
+                        "options": ["diesel", "silt", "frost", "plain"],
                         "correctIndex": 1,
                         "explanation": "顺着并列信号 `while` 对齐 B 段末句 `Simultaneously, nutrient-rich canal silt is scooped onto the beds each spring`，`fertile canal` 对应 `nutrient-rich canal`，直取不可数名词原词 `silt`（淤泥）！",
                     },
@@ -4650,12 +4650,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "qTypeLabel": "Single MCQ & Matching Features — 学者观点排雷",
                         "prompt": "What point does Dr. Elena Morales make about restoring waru-waru canal systems?",
                         "options": [
+                            "Restored stone canals produce fewer potatoes per hectare than fields using chemical fertilisers.",
                             "Digging the raised beds requires heavy physical effort that calls for collective village labour.",
-                            "Restored canals produce fewer potatoes than fields treated with chemical fertilisers.",
-                            "Diesel pumps remain more economically feasible than traditional earthen canals.",
+                            "Imported diesel water pumps remain far more economically feasible than traditional stone canals.",
                         ],
-                        "correctIndex": 0,
-                        "explanation": "圈出 C 段 `Dr. Elena Morales`：转折后 `she cautions that initial earth-moving labour remains strenuous unless villages pool communal workforces`（初期土方劳作极其繁重，除非村庄汇集集体劳力），第 1 项完美同义改写！",
+                        "correctIndex": 1,
+                        "explanation": "圈出 C 段 `Dr. Elena Morales`：转折后 `she cautions that initial earth-moving labour remains strenuous unless villages pool communal workforces`（初期土方劳作极其繁重，除非村庄汇集集体劳力），第 2 项完美同义改写！",
                     },
                 ],
             },
@@ -4698,7 +4698,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "to irrigate crop roots directly alongside seasonal rainwater tanks",
                 "statement": "The highland irrigation trial depended solely on buried clay pipes to supply water to crop roots.",
                 "answer": "FALSE",
-                "step1Hint": "终极绝对词检验：盯紧题干『solely（唯一只靠）』，对照原文『alongside seasonal rainwater tanks』！",
+                "step1Hint": "先定位工程师铺设地下陶土管的目的状语，再核查句末介词短语是否提及其他配套供水设施。",
                 "explanation": (
                     "一眼揪出绝对词杀手 solely（= exclusively / only）！原文明确指出地下陶土管是『配合季节性雨水收集罐共同使用』，"
                     "与『唯独只靠陶土管』正面冲突，稳稳拿下 FALSE！"
@@ -4713,7 +4713,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "evidencePhrase": "heat-tolerant quinoa strains that remained remarkably resilient amid prolonged water scarcity",
                 "statement": "Heat-tolerant quinoa strains required less fertiliser than conventional mountain potato crops.",
                 "answer": "NOT GIVEN",
-                "step1Hint": "终极强加比较检验：看到『less fertiliser than... potato crops』，快查这段话有没有提化肥和土豆，有没有摆天平？",
+                "step1Hint": "先定位村民改种耐高温藜麦品系的定语从句，核查原文是否提及化肥用量或与马铃薯作物的对比。",
                 "explanation": (
                     "教科书级 NOT GIVEN！原文只夸耐高温藜麦在缺水下抗逆性强（resilient），既没提化肥用量，也没提土豆对比，零脑补秒选 NOT GIVEN！"
                 ),
@@ -4723,11 +4723,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "两年田间数据如今证实，地下陶土管灌溉对偏远社区而言是一种经济上可行的方案。",
                 "grammarHint": "主语 Two-year field data + 谓语 now substantiate + that 宾语从句。",
                 "chunks": [
-                    "Two-year field data",
+                    "two-year field data",
                     "now substantiate that",
                     "buried clay-pipe irrigation",
                     "is an economically feasible solution",
-                    "for remote communities.",
+                    "for remote communities",
                 ],
                 "distractorChunks": [
                     "catastrophic scarcity",
@@ -4792,12 +4792,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "做听力地图题时，导游刚讲完北边的 A 馆，下一句开头说『If you return to the reception area...』，你的笔尖该移到哪？",
                     "options": [
-                        "继续停在北边 A 馆附近往北找",
-                        "立刻移回地图下方的 Reception（接待处）基准点重新出发",
-                        "随便猜一个离 A 馆最近的字母",
+                        "继续停留在北边 A 馆位置不动，顺着北侧边界继续往上方搜寻",
+                        "不必理会这句过渡语，直接在北边 A 馆隔壁就近挑一个空框填上",
+                        "立刻把笔尖移回地图上的 Reception 基准点重新出发",
                     ],
-                    "correctIndex": 1,
-                    "why": "地图题 80% 的连环崩盘都是因为漏听了 `return to / back at / starting again from...` 起点重置信号！笔尖跟着回起点，永远不迷路。",
+                    "correctIndex": 2,
+                    "why": "地图题 80% 的连环崩盘都是因为漏听了 `return to / back at / starting again from...` 起点重置信号！笔尖跟着移回 Reception（接待处），永远不迷路。",
                 },
             },
             {
@@ -4839,9 +4839,9 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "走廊左边是图书馆（Library），隔着走廊正对面右边是 B 房间，图书馆同侧紧挨着北边是 A 房间。听到『adjacent to the library』该选谁？",
                     "options": [
-                        "选 A 房间（同一侧紧挨隔壁 = adjacent to）",
-                        "选 B 房间（隔走廊正对才是 opposite / facing）",
-                        "两个都不对",
+                        "选择位于图书馆同侧且紧挨隔壁北边的 A 房间",
+                        "选择与图书馆隔着中央走廊正对着的右侧 B 房间",
+                        "两间都不选，应当去走廊最南端大门入口处寻找",
                     ],
                     "correctIndex": 0,
                     "why": "adjacent to 强调『毗邻相连、同侧紧挨』（选 A）；隔着走廊正对着的 B 房间在录音里会说成 directly opposite / across the corridor from the library！",
@@ -4886,9 +4886,9 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "地图上一条小路走到中段拐了一个大急弯，H 框正好画在这个拐弯弧度外侧。录音里最可能怎么描述 H 框？",
                     "options": [
-                        "at the very end of the straight corridor",
+                        "at the end of the straight path",
                         "right on the bend in the path",
-                        "in the middle of the circular pond",
+                        "in the centre of the lily pond",
                     ],
                     "correctIndex": 1,
                     "why": "`on the bend`（在道路拐弯处）是剑桥地图题的万年宠儿，听见 bend / curve 目光立刻去抓地图上弯曲弧度最显眼的那一段路！",
@@ -4994,14 +4994,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据导游的方位描述，『新建的兰花馆（new orchid house）』和『竹制茶亭（bamboo tea pavilion）』分别位于哪里？",
                 "options": [
-                    "兰花馆在老水车正对面；茶亭在大门前台里面",
-                    "兰花馆在东侧紧挨着工具棚（adjacent to the tool shed）；茶亭在北边岔路口、老水车的正对面（opposite the old watermill）",
-                    "兰花馆在圆形睡莲池正中央；茶亭在玻璃长廊南端",
+                    "兰花馆在东侧紧挨着工具棚隔壁，茶亭在北边主岔路口且正对着老水车",
+                    "兰花馆在北边主岔路口正对着老水车，茶亭在正门入口翻新接待台里面",
+                    "兰花馆坐落在圆形睡莲池的正中央，茶亭位于玻璃长廊南侧紧邻工具棚",
                 ],
-                "correctIndex": 1,
+                "correctIndex": 0,
                 "explanation": (
-                    "抓准两组黄金定位词伙：orchid house 对应 `adjacent to the tool shed on your east side`；"
-                    "bamboo tea pavilion 对应 `at the main junction... directly opposite the old watermill`！"
+                    "抓准两组黄金定位词伙：orchid house 对应 `adjacent to the tool shed on your east side`（东侧紧挨着工具棚）；"
+                    "bamboo tea pavilion 对应 `at the main junction... directly opposite the old watermill`（北边主岔路口正对老水车）！"
                 ),
             },
         },
@@ -5038,21 +5038,21 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "连读与失爆提醒：『main entrance』辅元连读 /meɪˈnentrəns/；『straight down』中 /t/ 遇到 /d/ 失去爆破不吐气，只留停顿直接发 down！",
+                "phoneticTip": "连读与失爆提醒：空前形容词尾音 /n/ 会与第一空词首元音发生紧密辅元连读；后半句『straight down』中词尾 /t/ 遇到 /d/ 失去爆破不吐气，只留短暂阻音便直接滑向 down！",
                 "speakText": "Starting from the main entrance, walk straight down the glass corridor until you pass the pond.",
                 "template": "Starting from the main [0], walk straight down the glass [1] until you pass the pond.",
                 "expectedWords": ["entrance", "corridor"],
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "弱读提醒：『adjacent to』里前一个 /t/ 与后一个 /t/ 合二为一读作 /əˈdʒeɪsn tə/，to 弱读为轻巧的 /tə/，拼写切勿漏掉末尾 t！",
+                "phoneticTip": "同音合并与弱读提醒：『right on』辅元连读为 /raɪtɒn/；第二空词尾爆破音 /t/ 与其后介词『to』词首 /t/ 在语流中合二为一，且『to』弱读为轻短的 /tə/，听音时注意辨识词尾不完全爆破！",
                 "speakText": "The wooden tea pavilion stands right on the bend, immediately adjacent to the rose garden.",
                 "template": "The wooden tea [0] stands right on the bend, immediately [1] to the rose garden.",
                 "expectedWords": ["pavilion", "adjacent"],
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "地形名词预判：空前有定冠词『the』、空后接『of the pine trail and the river path』，听音填入表示『交叉路口』的 8 字母单数名词：",
+                "grammarTip": "语法槽位预判：空前有定冠词『the』、空后接『of + 两条步道名称』，锁定单数可数地形名词槽位，听音抓取表示两路汇合处的单数名词：",
                 "contextBefore": "Walk past the circular lily pond until you reach the",
                 "contextAfter": "of the pine trail and the river path.",
                 "answers": ["junction"],
@@ -5063,11 +5063,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "从正门入口出发，竹制茶亭坐落在老水车的正对面、紧挨着玫瑰园。",
                 "grammarHint": "Starting from... 分词起点短语 + 主谓 stands directly opposite A + and adjacent to B。",
                 "chunks": [
-                    "Starting from the main entrance,",
+                    "starting from the main entrance,",
                     "the bamboo tea pavilion",
                     "stands directly opposite",
                     "the old watermill",
-                    "and adjacent to the rose garden.",
+                    "and adjacent to the rose garden",
                 ],
                 "distractorChunks": [
                     "corridor junctions",
@@ -5132,12 +5132,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "表格顶行第三列表头印着『 Requirement 』，同行第一列印着『 Silver Membership 』，第三列写着『 pay an initial ____ 』。听到 Silver Membership 后该抓什么？",
                     "options": [
-                        "抓 an 后面的元音开头词",
-                        "注意空前已经是 an initial（元音被 initial 接住了！），后面紧跟一个单数付款类名词（如 deposit / fee）！",
-                        "填形容词 silver",
+                        "看清空前印有 an initial 已接住元音，只需紧抓后面的单数付款类名词",
+                        "因为句中出现了不定冠词 an，空格首字母必须严格限定为元音字母开头的单词",
+                        "直接把同行左列已知格里的形容词 silver 原封不动抄写进右侧第三列空格内",
                     ],
-                    "correctIndex": 1,
-                    "why": "超级细节防坑！很多同学看到 `an` 以为答案首字母必须元音，却没看清 `an` 后面已经印着元音开头的 `initial` 了！空格本身填辅音开头的单数名词 `deposit` 完全合法！",
+                    "correctIndex": 0,
+                    "why": "超级细节防坑！很多同学看到 `an` 以为答案首字母必须元音，却没看清 `an` 后面已经印着元音开头的 `initial` 了！空格本身填辅音开头的单数名词 `deposit / fee` 完全合法！",
                 },
             },
             {
@@ -5178,12 +5178,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "流程图 Step 3 框印着：『 Metal caps removed by a magnetic ____ 』，下面箭头 Step 4 框印着：『 Packaging line 』。听到上面例句应填？",
                     "options": [
-                        "packaging（看串行了，抄了下一框已经印出来的词！）",
-                        "filter（subsequent stage 切入 Step 3，a magnetic 后锁定单数器械名词 filter，before packaging 正好印证还没进 Step 4！）",
-                        "crushed（词性错误）",
+                        "packaging",
+                        "crushed",
+                        "filter",
                     ],
-                    "correctIndex": 1,
-                    "why": "利用下一框的已知词 `packaging` 做下界护栏，稳稳把中间的 `magnetic filter` 卡死在 Step 3 空格里！",
+                    "correctIndex": 2,
+                    "why": "subsequent stage 切入 Step 3，a magnetic 后锁定单数器械名词 filter；利用下一框已知词 packaging 做下界护栏，可防止看串行误抄 packaging 或填错过去分词 crushed！",
                 },
             },
             {
@@ -5217,14 +5217,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "申请人必须在周五前在线注册，以便在核对包裹尺寸前领取纸质安全宣传手册。",
                 },
                 "quickCheck": {
-                    "question": "听力高频词『宣传小册子』读作 /ˈbrəʊʃə(r)/（听起来像 bro-sher），它的唯一正确英文拼写是？",
+                    "question": "听力高频词『宣传小册子』读作 /ˈbrəʊʃə(r)/，它的唯一正确英文拼写是？",
                     "options": [
-                        "broshure（按发音瞎拼 sh，0 分！）",
-                        "brochure（法语借词 ch 发 /ʃ/ 音：bro-chure，与 machine / chef 同理！）",
-                        "broucher（元音顺序颠倒，0 分！）",
+                        "broshure",
+                        "brochure",
+                        "broucher",
                     ],
                     "correctIndex": 1,
-                    "why": "`brochure`（宣传册）是雅思听力表格题排名前十的高频易错拼写词！记住 `bro + chure`，法语词根 `ch` 发 `/ʃ/` 音，默写三遍永不再错！",
+                    "why": "`brochure`（宣传册）是雅思听力表格题排名前十的高频易错拼写词！记住 `bro + chure`，法语词根 `ch` 发 `/ʃ/` 音（与 machine / chef 同理），切勿按发音瞎拼成 sh 或颠倒元音！",
                 },
             },
         ],
@@ -5324,12 +5324,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "question": "流程图填空：Step 1『Optical cameras check bottles for ceramics』 ➔ Step 2『Metal lids caught by a rotating steel ____』 ➔ Step 3『Cardboard packaging』。Step 2 应填？",
                 "options": [
                     "brochure",
-                    "filter（In the subsequent stage 推进到 Step 2，traps 替换 caught，prior to packaging 卡死下界，锁定原词 filter！）",
+                    "filter",
                     "deposit",
                 ],
                 "correctIndex": 1,
                 "explanation": (
-                    "借助 Step 1 的 `ceramics` 与 Step 3 的 `packaging` 上下夹击，顺着 `In the subsequent stage` 直接锁死 `a rotating steel filter`！"
+                    "借助 Step 1 的 `ceramics` 与 Step 3 的 `packaging` 上下夹击，顺着 `In the subsequent stage`（traps 替换 caught）直接锁死 `a rotating steel filter`！"
                 ),
             },
         },
@@ -5366,14 +5366,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "连读与拼写提醒：『pass through a』连读为 /pɑːs θruː ə/；注意第二个空『包装』拼写中间是 a（pack-ag-ing），切勿多写 e！",
+                "phoneticTip": "连读与弱读提醒：『pass through a』在自然语流中连读为 /pɑːs θruː ə/，不定冠词弱读为 /ə/；后半句『before entering』在元音间常产生轻微连音过渡 /r/，注意听辨词尾轻读音节！",
                 "speakText": "Once crushed, the glass fragments pass through a fine filter before entering the packaging unit.",
                 "template": "Once crushed, the glass fragments pass through a fine [0] before entering the [1] unit.",
                 "expectedWords": ["filter", "packaging"],
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "表格物品名词预判：空前有『a printed welcome』，注意法语借词 ch 发 /ʃ/ 音的 8 字母单数名词『宣传手册』：",
+                "grammarTip": "表格物品名词预判：空前有不定冠词加修饰语『a printed welcome』，空后接地点状语，语法槽位锁定单数可数物品名词：",
                 "contextBefore": "Every visitor who registers online receives a printed welcome",
                 "contextAfter": "at the museum gate.",
                 "answers": ["brochure"],
@@ -5381,7 +5381,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "流程图跳框路标听辨：空前有定冠词『the』、空后有『stage』，填入表示『随后的、紧接着的』10 字母形容词：",
+                "grammarTip": "工序顺序词听辨：空前有定冠词『the』、空后紧跟名词『stage』，语法槽位锁定形容词定语，听音捕捉推进下一工序的路标词：",
                 "contextBefore": "Once the clay cools down, technicians glaze the tiles during the",
                 "contextAfter": "stage of production.",
                 "answers": ["subsequent"],
@@ -5392,11 +5392,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "在进行纸板包装之前，光学摄像头会仔细检查每个瓶子，并在随后的阶段过滤杂质。",
                 "grammarHint": "Prior to... 时间介词短语前置 + 主句并列谓语 carefully inspect... and filter...",
                 "chunks": [
-                    "Prior to cardboard packaging,",
+                    "prior to cardboard packaging,",
                     "optical cameras",
                     "carefully inspect each bottle",
                     "and filter impurities",
-                    "in the subsequent stage.",
+                    "in the subsequent stage",
                 ],
                 "distractorChunks": [
                     "refundable deposits",
@@ -5462,12 +5462,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "卷面印着：『Climbing sessions delayed owing to a lack of qualified ____』（限一词）。听到上面例句时，哪个词是等价替换了 delayed？",
                     "options": [
-                        "certified（这是替换 qualified 有资质的！）",
-                        "postponed（postponed = delayed = put back 推迟延期；shortage = lack 短缺；最终抓出答案词 coaches！）",
+                        "postponed",
+                        "certified",
                         "unexpected",
                     ],
-                    "correctIndex": 1,
-                    "why": "一句短短的听力原音连埋三处 179 同义转换：`postponed ⇄ delayed`、`shortage ⇄ lack`、`certified ⇄ qualified`，看穿这三层外壳，答案 `coaches` 手到擒来！",
+                    "correctIndex": 0,
+                    "why": "一句短短的听力原音连埋三处 179 同义转换：`postponed ⇄ delayed`（推迟延期）、`shortage ⇄ lack`（短缺）、`certified ⇄ qualified`（有资质的），看穿这三层外壳，答案 `coaches` 手到擒来！",
                 },
             },
             {
@@ -5508,14 +5508,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "初学者的安全头盔是免费提供的，而参加十分钟的安全简报则是强制性的。",
                 },
                 "quickCheck": {
-                    "question": "卷面笔记印着：『Items provided at no extra cost: towels and safety ____』。耳机里读出上面例句，哪个词提示你头盔是『at no extra cost』？",
+                    "question": "卷面笔记印着：『Items provided at no extra cost: towels and safety ____』。耳机里读出上面例句，哪处表达提示你头盔是『at no extra cost』？",
                     "options": [
-                        "mandatory（这是强制必须参加的意思，千万别和免费搞混！）",
-                        "complimentary（注意中间是 i！表示『免费赠送的』= free of charge / at no extra cost！）",
-                        "beginners",
+                        "the ten-minute briefing",
+                        "attending is mandatory",
+                        "helmets are complimentary",
                     ],
-                    "correctIndex": 1,
-                    "why": "`complimentary`（免费赠送的，带 i）在酒店、航空、健身房场景出场率极高！一听见 `/ˌkɒmplɪˈmentri/` 大脑立刻弹出 `= FREE`，稳稳填出 `helmets`！",
+                    "correctIndex": 2,
+                    "why": "`complimentary`（免费赠送的，注意中间字母是 i；mandatory 则是强制必须参加的）在酒店、航空、健身房场景出场率极高！一听见 `/ˌkɒmplɪˈmentri/` 大脑立刻弹出 `= FREE / at no extra cost`，稳稳填出 `helmets`！",
                 },
             },
             {
@@ -5556,12 +5556,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "卷面印着：『Poolside rule: glass ____ are not permitted』（ONE WORD ONLY）。听到上面例句应填？",
                     "options": [
-                        "glass bottles（超字数，且 glass 已经印在空前了，重复抄写必扣分！）",
-                        "bottles（are not permitted 被动否定对应主动动词 strictly prohibit，空前已有 glass，精准只填复数原词 bottles！）",
-                        "prohibit（词性错误）",
+                        "glass bottles",
+                        "bottles",
+                        "prohibit",
                     ],
                     "correctIndex": 1,
-                    "why": "两大考场细节满分合体：① 听懂 `prohibit ⇄ are not permitted` 主动变被动否定；② 看清空前已印 `glass`，绝不重抄，只填 `bottles`！",
+                    "why": "两大考场细节满分合体：① 听懂 `prohibit ⇄ are not permitted` 主动变被动否定（填动词 prohibit 词性不符）；② 看清空前已印 `glass`，若写 `glass bottles` 既超字数又重复抄写，必须只填复数原词 `bottles`！",
                 },
             },
         ],
@@ -5660,13 +5660,13 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "假如卷面大纲印着：『Yearly swim competition put back to ____ due to roof refurbishment』，对应上文应填？",
                 "options": [
-                    "November（Yearly=annual，swim competition=swimming gala，put back=postpone，refurbishment=renovate，锁死月份 November！）",
+                    "November",
                     "shortage",
-                    "lockers",
+                    "newcomers",
                 ],
                 "correctIndex": 0,
                 "explanation": (
-                    "一句话连环四组听力 179 同义转换：`Yearly ⇄ annual`、`put back ⇄ postpone`、`refurbishment ⇄ renovate`，月份专名 `November` 稳稳入袋！"
+                    "一句话连环四组听力 179 同义转换：`Yearly ⇄ annual`、`swim competition ⇄ swimming gala`、`put back ⇄ postpone`、`refurbishment ⇄ renovate`，月份专名 `November` 稳稳入袋！"
                 ),
             },
         },
@@ -5733,14 +5733,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "重音与弱读提醒：『mandatory』重音在第一音节 /ˈmændətəri/；『complimentary』重音在 men /ˌkɒmplɪˈmentri/（注意中间字母是 i 不是 e！）。",
+                "phoneticTip": "重音与弱读提醒：第一空为首音节重读的四音节形容词，后半音节元音均弱化为央元音 /ə/；第二空主重音落在第三音节，词中弱读元音极易与相近同音词混淆，注意结合语境重音听辨！",
                 "speakText": "Safety induction is mandatory for new climbers, and lockers are complimentary during your first visit.",
                 "template": "Safety induction is [0] for new climbers, and lockers are [1] during your first visit.",
                 "expectedWords": ["mandatory", "complimentary"],
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "179 同义触发预判：如果卷面写『lack of instructors』，耳机里听到『an unexpected ____ of certified coaches』，请拼出这个 8 字母名词：",
+                "grammarTip": "同义替换槽位预判：空前有不定冠词加形容词『an unexpected』、空后接『of + 复数名词』，对应卷面『lack of』结构，锁定单数可数名词槽位：",
                 "contextBefore": "Weekend classes were delayed owing to an unexpected",
                 "contextAfter": "of certified swimming coaches.",
                 "answers": ["shortage"],
@@ -5751,11 +5751,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "在承包商翻新室内更衣室期间，我们必须将一年一度的游泳盛会推迟。",
                 "grammarHint": "主句 We must postpone... + while 时间状语从句 contractors renovate...",
                 "chunks": [
-                    "We must postpone",
+                    "we must postpone",
                     "the annual swimming gala",
                     "while contractors",
                     "renovate",
-                    "the indoor changing rooms.",
+                    "the indoor changing rooms",
                 ],
                 "distractorChunks": [
                     "vacant shortages",
@@ -5821,11 +5821,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "题干问：『What was the main problem during the exhibition's opening week?』听到上面录音，为什么不能选『High ticket prices』？",
                     "options": [
-                        "因为录音里根本没读 ticket prices",
-                        "因为 ticket prices 前面挂着死亡过去预期词 initially worried（起初瞎担心），而 yet... turned out to be 之后才揭晓真正的问题是停车位不足！",
-                        "因为 parking 比 ticket 短",
+                        "因为整段录音自始至终压根没有念出 ticket prices 这组原词，属于无中生有的无关干扰",
+                        "因为 parking 在句子最末尾才出现，做听力单选只要无脑勾选录音里最后念到的那个名词即可",
+                        "该词前面挂着过去预期词 initially worried，转折词 yet 后才揭晓真正难题是车位不足",
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 2,
                     "why": "记住剑桥听力单选第一定律：紧跟在 `We initially assumed / At first / People expected...` 后面的原词选项，99% 是用来钓急性子考生的炮灰诱饵！",
                 },
             },
@@ -5864,14 +5864,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "我们的广告预算控制在了限额内，而家庭观众人数却超出了所有预测，让工作人员措手不及。",
                 },
                 "quickCheck": {
-                    "question": "卷面三个选项：A. Overspending on advertising  B. An unexpected surge in family visitors  C. Staff refusing weekend shifts。听到上句应选？",
+                    "question": "题干问：『What caught the exhibition staff by surprise?』听到上面例句时应选哪一项？",
                     "options": [
-                        "A（因为清清楚楚听到了 advertising budget 原词！）",
-                        "B（stayed within limits 否定了超支 A；exceeded every forecast + catching off guard 完美同义演绎 unexpected surge in family visitors！）",
-                        "C",
+                        "An unexpected surge in family visitors",
+                        "Heavy overspending on the advertising",
+                        "Gallery staff refusing weekend shifts",
                     ],
-                    "correctIndex": 1,
-                    "why": "听见 `advertising budget` 沉住气听完谓语 `stayed within limits`（没超支），立刻划掉 A；紧接着转折后同义换装句稳稳命中 B！",
+                    "correctIndex": 0,
+                    "why": "听见 `advertising budget` 沉住气听完谓语 `stayed within limits`（没超支，排除广告超支干扰项）；紧接着转折后 `exceeded every forecast, catching staff off guard` 同义换装稳稳命中首项！",
                 },
             },
             {
@@ -5912,12 +5912,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "题干问：『What task will the students work on FIRST?』听到上句时应选？",
                     "options": [
-                        "Updating their presentation slides（撞进 Instead of 否定陷阱！）",
-                        "Organising the recorded sound files so they can be searched（audio archive = recorded sound files，immediate priority = work on FIRST！）",
-                        "Recording brand-new interviews",
+                        "Updating all the visual charts on their presentation slides",
+                        "Organising the recorded sound files so they can be searched",
+                        "Recording several brand-new interviews with museum curators",
                     ],
                     "correctIndex": 1,
-                    "why": "`Instead of / Rather than` 后面的动作直接判出局；`immediate priority` 对齐题干大写的 `FIRST`，`audio archive searchable` 换装为 `recorded sound files... searched`！",
+                    "why": "`Instead of / Rather than` 后面的动作（修改幻灯片）直接判出局；`immediate priority` 对齐题干大写的 `FIRST`，`audio archive searchable` 换装为 `recorded sound files... searched`！",
                 },
             },
         ],
@@ -6008,13 +6008,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "听辨单选：What practical difficulty did the maritime gallery actually experience?",
                 "options": [
-                    "Weekday ticket sales were much lower than planners had predicted.（掉进 initially feared 假担忧陷阱！）",
-                    "There was not enough storage room for visitors' coats and bags near the entrance.（insufficient cloakroom space 同义换装！）",
-                    "The interactive sonar screens broke down during school visits.（把 breakthrough 突破听反了！）",
+                    "Weekday ticket sales were much lower than museum planners had initially predicted.",
+                    "The interactive hands-on sonar screens broke down repeatedly during school visits.",
+                    "There was not enough storage room for visitors' coats and bags near the entrance.",
                 ],
-                "correctIndex": 1,
+                "correctIndex": 2,
                 "explanation": (
-                    "首句 `initially feared... overestimate` 是起初没发生的假担忧；`As it turned out` 后揭晓真痛点 `insufficient cloakroom space near the lobby` = `not enough storage room for visitors' coats and bags near the entrance`！"
+                    "首句 `initially feared... overestimate` 是起初没发生的假担忧（排除 A）；声呐互动屏是 `breakthrough` 突破而非故障（排除 B）；"
+                    "`As it turned out` 后揭晓真痛点 `insufficient cloakroom space near the lobby` = `not enough storage room for visitors' coats and bags near the entrance`！"
                 ),
             },
         },
@@ -6069,14 +6070,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "连读提醒：『turned out to be』在自然语速下连读失爆为 /tɜːnd aʊt tə bi/；紧盯 yet 反转后的真实痛点形容词 insufficient！",
+                "phoneticTip": "连读与失爆提醒：『turned out to be』在自然语速下连读失爆为 /tɜːnd aʊt tə bi/，其中介词『to』弱读为 /tə/；注意紧抓转折连词『yet』之后重读的负向程度修饰词！",
                 "speakText": "We initially worried about ticket prices, yet the real bottleneck turned out to be insufficient parking.",
                 "template": "We [0] worried about ticket prices, yet the real bottleneck turned out to be [1] parking.",
                 "expectedWords": ["initially", "insufficient"],
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "定案词捕手：听到『Instead of...』排除前项后，抓住空前形容词『immediate』修饰的 8 字母单数名词『优先要务』：",
+                "grammarTip": "定案名词捕手：听到『Instead of...』排除前项动作后，紧抓空前物主代词加形容词『our immediate』所修饰的单数核心名词：",
                 "contextBefore": "Instead of printing extra posters, fixing the audio guide app is our immediate",
                 "contextAfter": "before Saturday.",
                 "answers": ["priority"],
@@ -6087,11 +6088,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "我们起初高估了宣传成本，但真正的挑战结果却是衣帽间空间不足。",
                 "grammarHint": "We initially overestimated... + yet 转折 + turned out to be insufficient...",
                 "chunks": [
-                    "We initially overestimated",
+                    "we initially overestimated",
                     "the publicity costs,",
                     "yet the real challenge",
                     "turned out to be",
-                    "insufficient cloakroom space.",
+                    "insufficient cloakroom space",
                 ],
                 "distractorChunks": [
                     "revised breakthroughs",
@@ -6157,12 +6158,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "题干问：『Which TWO modules MUST first-year students take THIS semester?』录音说『Statistics used to be compulsory, though first-years can omit it now.』Statistics 选不选？",
                     "options": [
-                        "选！因为听到了 compulsory（必修）",
-                        "坚决不选！used to be 是过去曾必修，now can omit it 说明本学期已改为可省略免修，时态与极性双重淘汰！",
-                        "不确定",
+                        "坚决不选，used to be 表过去曾必修，后半句说明本学期已改为可免修，时态与极性双重淘汰",
+                        "必须勾选，因为录音里清清楚楚念出了题干核心词 compulsory，出现原词就代表本学期必选",
+                        "应当勾选入选，只要录音前半句明确提到了 compulsory 属性，后面 though 从句可忽略不计",
                     ],
-                    "correctIndex": 1,
-                    "why": "这就是多选题最经典的『过去时 + 转折免除』连环坑！紧盯题干大写的 `MUST` 与 `THIS semester`，`used to be` 当场判死刑！",
+                    "correctIndex": 0,
+                    "why": "这就是多选题最经典的『过去时 + 转折免除』连环坑！紧盯题干大写的 `MUST` 与 `THIS semester`，`used to be`（过去曾是）加上 `can omit it now`（现在可免修）当场判出局！",
                 },
             },
             {
@@ -6202,14 +6203,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "至于《海岸地质学》教材，它的章节很简明，不过地图数据遗憾地已经过时了。",
                 },
                 "quickCheck": {
-                    "question": "选项箱印着：A. lacks up-to-date illustrations  B. is too lengthy for beginners  C. has become compulsory。听到上句后 Q21 选谁？",
+                    "question": "配对题题干为『Q21 Coastal Geology textbook』，听到上面例句后，应从选项箱中匹配哪一项评价？",
                     "options": [
-                        "B（因为提到了 chapters）",
-                        "A（concise 简明扼要直接反杀 B 项 too lengthy；map figures are sadly outdated 完美同义转换 lacks up-to-date illustrations！）",
-                        "C",
+                        "is far too lengthy for beginners",
+                        "has recently become compulsory",
+                        "lacks up-to-date illustrations",
                     ],
-                    "correctIndex": 1,
-                    "why": "`map figures`（地图图表）属于 `illustrations`，`sadly outdated`（过时陈旧）正话反说等于 `lacks up-to-date`（缺乏最新数据），秒配 A！",
+                    "correctIndex": 2,
+                    "why": "前半句 `concise`（简明扼要）直接反杀首项 `too lengthy`；转折后 `map figures`（地图图表）属于 `illustrations`，`sadly outdated`（过时陈旧）正话反说等于 `lacks up-to-date`，精准匹配最后一项！",
                 },
             },
             {
@@ -6249,14 +6250,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "zhTranslation": "《野外实习手册》避免了行话术语，使复杂的采样方法对新手而言真正通俗易懂且实用。",
                 },
                 "quickCheck": {
-                    "question": "在学术书评听力中，形容一本书『written in accessible language』是什么意思？（千万别按字面翻成『可进入的』！）",
+                    "question": "在学术书评听力中，形容一本书『written in accessible language』是什么意思？",
                     "options": [
-                        "这本书锁在图书馆地下室很难借到",
-                        "语言通俗易懂、深入浅出，外行或初学者也能轻松读懂（= easy to understand）！",
-                        "这本书可以在网上免费下载",
+                        "该教材存放在图书馆闭架地下书库，普通新生很难申请借阅",
+                        "行文语言通俗易懂、深入浅出，初学者或外行也能轻松读懂",
+                        "该书已开放校园网电子版权，所有选课学生均可免费在线下载",
                     ],
                     "correctIndex": 1,
-                    "why": "`accessible` 在建筑交通场景指『交通便利/无障碍通行』，但在 Part 3 书籍、讲座评价场景是超高频 179 考点词，专指『内容通俗易懂、平易近人的』！",
+                    "why": "`accessible` 在建筑交通场景指『交通便利/无障碍通行』，但在 Part 3 书籍、讲座评价场景是超高频 179 考点词，专指『内容通俗易懂、平易近人的（= easy to understand）』！",
                 },
             },
         ],
@@ -6355,13 +6356,13 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "配对与时态综合检测：根据上文，下列哪一项是【本学期已经确定推荐或执行】的事实？",
                 "options": [
-                    "First-year students are required to complete the Soil Chemistry lab workbook this semester.（used to be + may now omit 双重否定！）",
-                    "Coastal camping trips have already been lengthened to ten days.（Next summer might extend 是将来未定假设！）",
-                    "Dr. Bell's river guide is easy to understand and provides hands-on checklists.（accessible = easy to understand，practical = hands-on！）",
+                    "First-year students are required to complete the Soil Chemistry workbook this term.",
+                    "Coastal camping field trips have already been extended to ten days for all classes.",
+                    "Dr. Bell's river guide is easy to understand and provides hands-on checklists.",
                 ],
                 "correctIndex": 2,
                 "explanation": (
-                    "用时态剪刀一把剪掉过去时 A（used to be）和将来假设 B（Next summer might extend），唯有 C 项完美同义改写当前推荐的贝尔博士指南！"
+                    "用时态剪刀一把剪掉过去时 A（used to be + may now omit）和将来假设 B（Next summer might extend），唯有 C 项完美同义改写当前推荐的贝尔博士指南（accessible = easy to understand，practical = hands-on）！"
                 ),
             },
         },
@@ -6417,14 +6418,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "连读与对比重音：『used to be』中 used 的 /d/ 清化与 to 合并读作 /ˈjuːstə bi/（表示过去曾是、现在已不是！）；whereas 后 now 重读！",
+                "phoneticTip": "同化与对比重音提醒：『used to be』中词尾 /d/ 受后面 /t/ 影响清化合并读作 /ˈjuːstə bi/；转折词『whereas』之后的时间副词『now』会明显重读以凸显今昔对比！",
                 "speakText": "The evening workshop used to be compulsory, whereas now tutors advise us to omit repetitive surveys.",
                 "template": "The evening workshop used to be [0], whereas now tutors advise us to [1] repetitive surveys.",
                 "expectedWords": ["compulsory", "omit"],
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "书籍好评词捕手：注意双写字母（ac-ces-si-ble），听音拼出表示『（对新手）通俗易懂的』10 字母形容词：",
+                "grammarTip": "语法修饰槽位预判：空前有程度副词『genuinely』、空后紧跟不可数名词『language』，锁定形容词定语槽位，听音捕捉表示内容对新手平易好懂的形容词：",
                 "contextBefore": "Unlike dense academic journals, this manual explains statistical models in genuinely",
                 "contextAfter": "language for novices.",
                 "answers": ["accessible"],
@@ -6435,11 +6436,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "尽管旧练习册已经过时，这本简明指南却用通俗易懂的语言提供了实用清单。",
                 "grammarHint": "Although 让步从句 + 主句 explains... in accessible language / offers practical checklists。",
                 "chunks": [
-                    "Although the old workbook",
+                    "although the old workbook",
                     "is outdated,",
                     "this concise guide",
                     "offers practical checklists",
-                    "in accessible language.",
+                    "in accessible language",
                 ],
                 "distractorChunks": [
                     "compulsory omissions",
@@ -6505,12 +6506,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "在雅思 Part 3 导师嘴里，听到评价某学生的论文计划『That's rather ambitious given our deadline』，导师的真实态度是？",
                     "options": [
-                        "大加赞赏学生志向远大，批准立刻执行",
-                        "委婉否定！潜台词是『范围太大、时间根本来不及，必须缩减规模（unrealistic / needs narrowing down）』！",
-                        "导师觉得样本太少，要求扩充到二十家",
+                        "高度赞赏学生选题立意深远，当场批准按十二家医院的原计划立刻执行",
+                        "委婉否定，潜台词是调研摊子铺得太大、期限内做不完，必须缩减规模",
+                        "认为现有调研样本数量仍然偏少，要求学生把访谈范围扩充到二十家以上",
                     ],
                     "correctIndex": 1,
-                    "why": "Part 3 万年必考潜台词！英国导师说 `a bit ambitious` 绝不是夸你有志气，而是客气地告诉你『贪多嚼不烂、期限内做不完，赶紧砍小范围』！",
+                    "why": "Part 3 万年必考潜台词！英国导师说 `rather ambitious` 绝不是夸你有志气，而是客气地告诉你『贪多嚼不烂、期限内做不完（unrealistic），赶紧砍小范围（narrow down）』！",
                 },
             },
             {
@@ -6553,12 +6554,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "录音里女生提议砍掉历史背景章节，男生回答：『I couldn't agree with you more!』此时两人对该章节的态度是？",
                     "options": [
-                        "意见分歧，男生不同意女生的提议",
-                        "完全达成共识（Consensus）！两个人一致同意砍掉历史背景章节",
-                        "男生表示无所谓，听导师的",
+                        "两人完全达成共识，一致同意把历史背景这一章节直接删掉",
+                        "两人出现明显分歧，男生坚决反对女生删减历史背景的提议",
+                        "男生自己拿不定主意，决定把该章节去留问题留给导师裁决",
                     ],
-                    "correctIndex": 1,
-                    "why": "`couldn't agree more`（不可能再同意更多了 = 同意到了极点）是听力最爱考的负负得正地道口语，听见它直接锁定『双方一致同意』！",
+                    "correctIndex": 0,
+                    "why": "`couldn't agree more`（不可能再同意更多了 = 同意到了极点，达成共识 Consensus）是听力最爱考的负负得正地道口语，听见它直接锁定『双方一致同意』！",
                 },
             },
             {
@@ -6594,12 +6595,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "如果耳机里女生反问男生：『Wouldn't it be wiser to pilot the survey on ten classmates first?』男生答『Good call!』最后定下的行动是？",
                     "options": [
-                        "直接向全校一千人发正式问卷",
-                        "采纳女生反问句里的建议：先拿十名同班同学做小规模预测试（pilot test）！",
-                        "取消整个问卷调查",
+                        "跳过繁琐的小范围试测环节，直接向全校一千名学生发放正式问卷",
+                        "认为设计问卷耗时过长，决定彻底取消问卷改用纯文献阅读分析法",
+                        "采纳女生反问句里的委婉提议，先找十名同班同学做小规模预测试",
                     ],
-                    "correctIndex": 1,
-                    "why": "`Wouldn't it be wiser to do X?`（难道先做 X 不是更明智吗？）是极地道的委婉提议句式，加上搭档回应 `Good call!（好主意！）`，100% 拍板执行 X！",
+                    "correctIndex": 2,
+                    "why": "`Wouldn't it be wiser to do X?`（难道先做小规模预测试 pilot test 不是更明智吗？）是极地道的委婉提议句式，加上搭档回应 `Good call!（好主意！）`，100% 拍板执行！",
                 },
             },
         ],
@@ -6747,21 +6748,21 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "连读提醒：『sounds overly ambitious』中 /z/ 与 /əʊ/ 辅元连读为 /saʊndˈzəʊvəli/；注意『I see your point... yet...』是英式委婉反驳铁律！",
+                "phoneticTip": "连读与语调提醒：『sounds overly』中词尾浊擦音 /z/ 与后词词首双元音 /əʊ/ 发生辅元连读，读作 /saʊndˈzəʊvəli/；『yet』转折后评价词携带明显降调重音！",
                 "speakText": "I see your point, Leo, yet interviewing twelve hospitals sounds overly ambitious unless we narrow our focus.",
                 "template": "I see your point, Leo, yet interviewing twelve hospitals sounds overly [0] unless we [1] our focus.",
                 "expectedWords": ["ambitious", "narrow"],
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "拼写高危预警：『调查问卷』questionnaire 必须双写 n 且结尾带 e（ques-tion-naire）！前面 valid /ˈvælɪd/ 重音在第一音节。",
+                "phoneticTip": "连读与弱读提醒：『make a』在自然语流中辅元连读为 /meɪkə/；第一空词尾浊塞音 /d/ 与紧随其后的『argument』词首元音 /ɑː/ 顺滑连读，注意听辨连音分界！",
                 "speakText": "You make a valid argument, Maya, so I happily approve your revised questionnaire.",
                 "template": "You make a [0] argument, Maya, so I happily [1] your revised questionnaire.",
                 "expectedWords": ["valid", "approve"],
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "Part 3 必拼学术工具词：空前有『revised』，请准确拼出带双写 n 的 13 字母单数名词『调查问卷』：",
+                "grammarTip": "学术工具名词预判：空前有物主代词加过去分词修饰语『their revised』，空后接介词『on』，语法槽位锁定单数可数调研工具名词：",
                 "contextBefore": "Both students agreed to pilot their revised",
                 "contextAfter": "on twenty clinic patients first.",
                 "answers": ["questionnaire"],
@@ -6776,7 +6777,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "by this overly ambitious plan",
                     "unless we narrow",
                     "the scope of",
-                    "our questionnaire.",
+                    "our questionnaire",
                 ],
                 "distractorChunks": [
                     "happily approved",
@@ -6842,11 +6843,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "做 Part 4 笔记填空时你在 Q33 卡壳了，突然听到耳机里说『Moving on to how desert seeds retain moisture...』，最正确的反应是？",
                     "options": [
-                        "继续低头冥思苦想 Q33 刚才那个词怎么拼，不听后面了",
-                        "0.5 秒断尾放弃纠结 Q33，视线立刻跳到卷面印着 Seed Moisture 的下一节小标题死盯 Q34！",
-                        "把 Q34 到 Q40 全部蒙上 birds",
+                        "继续低头反复回忆 Q33 刚才漏听的那个单词拼写，哪怕暂时漏听后面的新段落也在所不惜",
+                        "既然中间有一题没跟上节奏，说明整篇讲座语速过快，后面 Q34 至 Q40 统一猜测常见生态词",
+                        "果断放弃纠结 Q33，视线立刻跳到卷面 Seed Moisture 小标题死盯 Q34",
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 2,
                     "why": "『断尾求生、跟紧换行路标』是 Part 4 拿 8/10 以上的头号纪律！听到 Moving on to... 说明 Q33 已翻篇，立刻空降下一节才能稳稳接住 Q34~Q40。",
                 },
             },
@@ -6889,9 +6890,9 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "卷面笔记写着：『Problem: ground-nesting island birds had no natural ____』。听到哪组路标词时必须集中全部注意力抓紧后面的名词？",
                     "options": [
-                        "For centuries, early sailors admired...",
+                        "For centuries, early European sailors greatly admired the island...",
                         "However, one fatal drawback was the complete absence of natural...",
-                        "In next week's lecture we might explore...",
+                        "In next week's seminar, our department might briefly explore how...",
                     ],
                     "correctIndex": 1,
                     "why": "`fatal drawback` 同义预警卷面的 `Problem:`，`complete absence of` 同义替换卷面的 `had no`，紧接着蹦出的复数名词 `predators`（天敌）就是满分答案！",
@@ -6936,12 +6937,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "卷面填空：『Flightless island birds were highly vulnerable to introduced ____.』（空前无 a/an）。录音里读了 predator 的复数但尾音很轻，该怎么写？",
                     "options": [
-                        "predator（可数名词无冠词单数裸奔，语法与听音双重判 0 分！）",
-                        "predators（空前无 a/an + 可数名词泛指一类引进天敌，语法反推也必须加 -s！）",
-                        "predatores（拼写错误）",
+                        "predators",
+                        "predator",
+                        "predatores",
                     ],
-                    "correctIndex": 1,
-                    "why": "哪怕耳机里尾音 `/z/` 被后面单词吃掉了，只要语法验算发现『可数名词前没有冠词 a/an』，果断补上复数 `predators`，每年能帮你白捡回 2~3 道冤枉分！",
+                    "correctIndex": 0,
+                    "why": "哪怕耳机里尾音 `/z/` 被后面单词吃掉了，只要语法验算发现『可数名词前没有冠词 a/an』，单数 predator 裸奔必错（predatores 则是错误拼写），果断补上复数 `predators`！",
                 },
             },
         ],
@@ -7046,11 +7047,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "如果 Part 4 卷面笔记写着：『Concrete seawalls — Disadvantage: fail to keep soil ____』，教授用哪个路标词引出了答案？",
                 "options": [
-                    "靠 Turning now to 引出答案 cyclones",
-                    "靠对比路标 By contrast 引出 Concrete seawalls，并用 cannot retain 同义替换 fail to keep，锁定不可数名词 moisture",
-                    "靠 Furthermore 引出复数名词 shorebirds",
+                    "靠开篇换行路标 Turning now to 切入海堤话题，并直接抓出热带气旋复数名词 cyclones",
+                    "靠递进路标 Furthermore 引出防波堤缺陷，并锁定迁徙水鸟复数名词 shorebirds",
+                    "靠对比路标 By contrast 引出海堤并替换 fail to keep，锁定 moisture",
                 ],
-                "correctIndex": 1,
+                "correctIndex": 2,
                 "explanation": (
                     "卷面切到 Concrete seawalls 时，教授正好说出对比路标 `By contrast, concrete seawalls...`，"
                     "接着 `cannot retain` 替换 `fail to keep`，精准送出不可数核心名词 `moisture`（水分）！"
@@ -7090,7 +7091,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "换行路标与不可数双检：听准开篇换行口令『Turning now to...』！两个空『海岸侵蚀 erosion』与『河口沉积泥沙 sediment』均为高频不可数名词，零复数！",
+                "phoneticTip": "路标停顿与摩擦音衔接提醒：开篇换行路标『Turning now to...』后会有明显意群停顿；『accelerates shoreline』中词尾 /ts/ 与词首 /ʃ/ 紧接过渡，注意两个空位均为不可数自然名词，词尾无复数摩擦音！",
                 "speakText": "Turning now to coastal threats, removing mangroves accelerates shoreline erosion and scatters river sediment.",
                 "template": "Turning now to coastal threats, removing mangroves accelerates shoreline [0] and scatters river [1].",
                 "expectedWords": ["erosion", "sediment"],
@@ -7105,7 +7106,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "对比路标与不可数预判：听『By contrast...』！空前有名词修饰语 soil，填入表示『水分、潮气』的 8 字母不可数名词：",
+                "grammarTip": "对比路标与不可数名词预判：听准开篇对比路标『By contrast...』！空前有名词修饰语『soil』且无不定冠词，锁定不可数自然名词槽位：",
                 "contextBefore": "By contrast, concrete seawalls reflect wave energy and fail to retain soil",
                 "contextAfter": "during dry summer months.",
                 "answers": ["moisture"],
@@ -7116,11 +7117,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "然而，重新种植红树林的一个主要弊端是幼苗极易受到螃蟹捕食者的侵害。",
                 "grammarHint": "However, a major drawback of... is + that 表语从句 remain highly vulnerable to...",
                 "chunks": [
-                    "However, a major drawback",
+                    "however, a major drawback",
                     "of replanting mangroves",
                     "is that young seedlings",
                     "remain highly vulnerable",
-                    "to crab predators.",
+                    "to crab predators",
                 ],
                 "distractorChunks": [
                     "retained moisture",
@@ -7186,12 +7187,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "雅思听力拼写『死亡双子星』——『容纳/提供住宿』与『日常维护保养』，下面哪一组拼写 100% 正确？",
                     "options": [
-                        "acommodate 与 maintainance（全错！第一个少写了 c，第二个把中间 ten 错拼成了动词原形 tain！）",
-                        "accommodate（双 c 双 m）与 maintenance（main-te-nance，中间是 te！）",
-                        "accomodate 与 maintanence（全错！）",
+                        "acommodate 与 maintainance",
+                        "accommodate 与 maintenance",
+                        "accomodate 与 maintanence",
                     ],
                     "correctIndex": 1,
-                    "why": "考场血泪重灾区！牢记口诀：`ac-com-mo-date`（两间房两张床：双 c 双 m）；动词 `maintain` 变名词时元音缩减为 `main-te-nance`！",
+                    "why": "考场血泪重灾区！牢记口诀：`ac-com-mo-date`（两间房两张床：双 c 双 m）；动词 `maintain` 变名词时中间元音缩减为 `te`（`main-te-nance`，切勿写成 maintainance）！",
                 },
             },
             {
@@ -7234,11 +7235,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "Part 2 刚刚播完最后一道题，耳机里响起『You now have 30 seconds to check your answers to Part 2』，此时最黄金的动作是？",
                     "options": [
-                        "发呆休息 30 秒深呼吸",
-                        "立刻翻到 Part 3，趁这宝贵的 30 秒加上接下来的读题时间，从容划完 Part 3 所有长单选题的差异谓语和配对题中文标签！",
-                        "重新把 Part 1 的名字涂掉再描一遍",
+                        "原地闭眼休息三十秒平复心情，等耳机正式念完 Part 3 开场背景说明后再翻页看题",
+                        "立刻翻回 Part 1 开头，把已经填好的姓名拼写、星期日期和电话号码重新描摹检查一遍",
+                        "立刻翻到 Part 3，利用这宝贵的三十秒提前划出长单选题的差异谓语与配对题中文标签",
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 2,
                     "why": "Part 3 选项最长、阅读量最大，光靠系统给的那 30 秒根本读不完！把 Part 2 结尾的 30 秒借给 Part 3，你就拥有了整整 60~70 秒黄金审题期，彻底告别手忙脚乱！",
                 },
             },
@@ -7283,12 +7284,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "quickCheck": {
                     "question": "Part 4 填空：『Scientists observed a rare natural ____ above the green roof.』（空前有冠词 a）。听到 /fəˈnɒmɪnən/ 应填？",
                     "options": [
-                        "phenomena（这是希腊词源的复数形式，跟空前的单数冠词 a 语法冲突！）",
-                        "phenomenon（单数冠词 a 锁死单数原形 phe-nom-e-non！）",
-                        "fenomenon（首字母 ph 发 /f/ 音，拼成 f 必判 0 分！）",
+                        "phenomenon",
+                        "phenomena",
+                        "phenomenons",
                     ],
-                    "correctIndex": 1,
-                    "why": "`a ... phenomenon`（单数：一种现象）vs `these ... phenomena`（复数：这些现象）是剑桥 Part 4 最经典的单复数试金石，看准空前冠词 `a` 一秒锁死 `-non`！",
+                    "correctIndex": 0,
+                    "why": "`a ... phenomenon`（单数：一种现象）vs `these ... phenomena`（希腊词源不规则复数：这些现象；英语中绝无 phenomenons 形式）是剑桥 Part 4 最经典的单复数试金石，看准空前冠词 `a` 一秒锁死 `phenomenon`！",
                 },
             },
         ],
@@ -7387,12 +7388,12 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "question": "综合听辨验收：若 Part 4 卷面印着『Financial benefit: halves yearly ____ costs + comes with a 20-year warranty』，空格应填？",
                 "options": [
                     "statistics",
-                    "maintenance（halves = cutting... in half，yearly = annual，warranty = guarantee，精准锁定高频必拼词 maintenance！）",
-                    "maintainance（错误拼写！）",
+                    "maintenance",
+                    "maintainance",
                 ],
                 "correctIndex": 1,
                 "explanation": (
-                    "完美串联 179 同义转换与拼写铁律：`cutting annual maintenance expenses in half` 对齐 `halves yearly ____ costs`，正确拼写 `main-te-nance` 满分收官！"
+                    "完美串联 179 同义转换与拼写铁律：`cutting annual maintenance expenses in half` 对齐 `halves yearly ____ costs`（warranty 替换 guarantee），正确拼写中间是 `te`（`maintenance`，而非错误拼写 maintainance）！"
                 ),
             },
         },
@@ -7429,21 +7430,21 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "高语速连读与双写终极压测：『municipal initiative aims to accommodate』包含两处辅元连读与『to』弱读 /tə/；务必检查 accommodate 的双 c 双 m！",
+                "phoneticTip": "高语速连读与弱读压测：第一空前形容词尾音 /l/ 会与第一空词首元音发生辅元连读；后接『aims to』中不定式符号『to』极度弱读为 /tə/ 并迅速滑向第二空词首元音！",
                 "speakText": "This municipal initiative aims to accommodate wildlife while lowering roof temperatures.",
                 "template": "This municipal [0] aims to [1] wildlife while lowering roof temperatures.",
                 "expectedWords": ["initiative", "accommodate"],
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "失爆与易错元音压测：『confirm that』中 /t/ 失爆；『统计数据』statistics 勿漏复数 s，『维护保养』maintenance 中间务必拼作 te！",
+                "phoneticTip": "失爆与弱读音节压测：『confirm that』中词尾 /t/ 遇到后面辅音 /r/ 发生不完全爆破；第一空注意听清词尾清擦音簇 /-ks/，第二空注意重音落在首音节而中间音节弱读为央元音 /ə/！",
                 "speakText": "Recent statistics confirm that routine maintenance prevents structural leaks during storms.",
                 "template": "Recent [0] confirm that routine [1] prevents structural leaks during storms.",
                 "expectedWords": ["statistics", "maintenance"],
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "单复数与希腊词源拼写验收：空前有不定冠词『an intriguing』，提示必填单数！注意首音 /f/ 拼作 ph、结尾是 -non：",
+                "grammarTip": "单复数语法双保险验收：空前有单数不定冠词加修饰语『an intriguing cooling』，严格锁死单数可数抽象名词原形（切勿误填不规则复数词形）：",
                 "contextBefore": "Five-year temperature logs revealed an intriguing cooling",
                 "contextAfter": "above planted city roofs.",
                 "answers": ["phenomenon"],
@@ -7473,11 +7474,11 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "zhPrompt": "我同事汇总的最新统计数据保证，可持续屋顶能将年度维护成本减半。",
                 "grammarHint": "主语 Recent statistics + 分词后置定语 compiled by my colleague + 谓语 guarantee that...",
                 "chunks": [
-                    "Recent statistics",
+                    "recent statistics",
                     "compiled by my colleague",
                     "guarantee that",
                     "sustainable roofs",
-                    "halve annual maintenance costs.",
+                    "halve annual maintenance costs",
                 ],
                 "distractorChunks": [
                     "accommodated phenomenon",

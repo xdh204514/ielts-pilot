@@ -1,0 +1,363 @@
+import { describe, expect, it } from 'vitest';
+import { detectDefaultSentenceInputMode } from '../src/components/DualModeSentenceBuilder';
+import { shuffleArray } from '../src/engine/shuffle';
+import {
+  computeCourseUnlockState,
+  computeLessonStarsFromAttempt,
+  computeUnlockedArenaModules,
+  estimateShadowDuration,
+  findEvidenceTokenIndices,
+  formatDisplaySentence,
+  isDrillSolved,
+  isEvidenceSelectionMatch,
+  isLessonStepUnlocked,
+  maxAllowedHintsForDrill,
+  normalizeSentenceForComparison,
+  PRE_DRILL_STEPS_MASK,
+  STEP_BIT,
+  tokenizePassageWords,
+} from '../src/features/lesson/grading';
+import type { LessonIndexEntry, ScaffoldedDrill, StageMeta } from '../src/types/curriculum';
+
+const SAMPLE_DRILLS: Record<ScaffoldedDrill['kind'], ScaffoldedDrill> = {
+  dual_mode_sentence_builder: {
+    kind: 'dual_mode_sentence_builder',
+    zhPrompt: '城市化改变了人们的通勤方式。',
+    grammarHint: 'SVO',
+    chunks: ['urbanisation', 'has transformed', 'how commuters', 'travel', 'every day', 'in major cities'],
+    distractorChunks: ['transforming'],
+    fullSentence: 'Urbanisation has transformed how commuters travel every day in major cities.',
+  },
+  paraphrase_reflex: {
+    kind: 'paraphrase_reflex',
+    title: '同义快反',
+    pairs: [
+      { stem: 'decline', paraphrase: 'drop sharply', zh: '下降', ruleType: '释义解释' },
+      { stem: 'mandatory', paraphrase: 'compulsory', zh: '强制的', ruleType: '上下义' },
+      { stem: 'prior to', paraphrase: 'before', zh: '在…之前', ruleType: '短语改写' },
+    ],
+  },
+  sentence_dictation: {
+    kind: 'sentence_dictation',
+    phoneticTip: '注意连读弱读',
+    speakText: 'The library opens at nine on weekdays.',
+    template: 'The [0] opens at [1] on weekdays.',
+    expectedWords: ['library', 'nine'],
+  },
+  multi_question_passage: {
+    kind: 'multi_question_passage',
+    title: 'Urban Trees',
+    paragraphs: [
+      { label: 'A', text: 'Trees cool urban streets significantly.' },
+      { label: 'B', text: 'Maintenance budgets remain constrained.' },
+    ],
+    questions: [
+      {
+        qId: 'q1',
+        qTypeLabel: '单选',
+        prompt: 'What effect do urban trees have?',
+        options: ['Cooling streets', 'Raising noise', 'Blocking transit'],
+        correctIndex: 0,
+        explanation: 'Paragraph A states trees cool urban streets.',
+      },
+      {
+        qId: 'q2',
+        qTypeLabel: '判断',
+        prompt: 'Funding is unlimited.',
+        options: ['TRUE', 'FALSE', 'NOT GIVEN'],
+        correctIndex: 1,
+        explanation: 'Paragraph B states budgets remain constrained.',
+      },
+    ],
+  },
+  svo_spotter: {
+    kind: 'svo_spotter',
+    prompt: '选出主谓宾主干',
+    tokens: ['Researchers', 'at the institute', 'analysed', 'ancient samples'],
+    targetIndices: [0, 2, 3],
+    explanation: 'Researchers analysed ancient samples',
+  },
+  guided_listening_cloze: {
+    kind: 'guided_listening_cloze',
+    grammarTip: '空前有冠词 a，填单数可数名词',
+    contextBefore: 'Please complete a short',
+    contextAfter: 'before leaving.',
+    answers: ['survey'],
+    speakText: 'Please complete a short survey before leaving.',
+  },
+  tfng_guided: {
+    kind: 'tfng_guided',
+    passageSnippet:
+      'Early solar panels were expensive to manufacture. Modern production lines cut unit costs by half within a decade.',
+    evidencePhrase: 'Modern production lines cut unit costs by half',
+    statement: 'Manufacturing costs fell by fifty percent.',
+    answer: 'TRUE',
+    step1Hint: '找到关于现代生产线成本变化的句子',
+    explanation: 'cut unit costs by half = fell by fifty percent',
+  },
+  causal_chain_builder: {
+    kind: 'causal_chain_builder',
+    theme: 'Environment',
+    zhChain: ['排放上升', '气温升高'],
+    sentenceTemplate: 'Rising emissions [0] higher global [1].',
+    wordBank: ['lead to', 'temperatures', 'prevent'],
+    expectedSlots: ['lead to', 'temperatures'],
+    fullModelSentence: 'Rising emissions lead to higher global temperatures.',
+  },
+  speaking_short_shadow: {
+    kind: 'speaking_short_shadow',
+    zhIdea: '周末喜欢去公园散步放松',
+    shortSentences: [
+      { en: 'I usually take a walk in the local park on Sundays.', zh: '周日我常去附近公园散步。' },
+      { en: 'It helps me clear my mind after a busy week.', zh: '这能帮我在忙碌一周后放松大脑。' },
+    ],
+  },
+};
+
+describe('B3/B7 Drill Honesty, Sentence Normalization & Anti-Leak Grading', () => {
+  it('B7: normalizes lowercased unpunctuated chunks to match capitalized punctuated fullSentence', () => {
+    const drill = SAMPLE_DRILLS.dual_mode_sentence_builder;
+    if (drill.kind !== 'dual_mode_sentence_builder') throw new Error('unexpected');
+    const joined = drill.chunks.join(' ');
+    expect(normalizeSentenceForComparison(joined)).toBe(
+      normalizeSentenceForComparison(drill.fullSentence)
+    );
+    expect(formatDisplaySentence(joined)).toBe(drill.fullSentence);
+  });
+
+  it('B7: shuffles chunk order differently across attemptIds while deterministic within same attemptId', () => {
+    const chunks = ['urbanisation', 'has transformed', 'how commuters', 'travel', 'every day'];
+    const a1First = shuffleArray(chunks, 'L1.1_d0:att_1').items;
+    const a1Second = shuffleArray(chunks, 'L1.1_d0:att_1').items;
+    expect(a1First).toEqual(a1Second);
+
+    const distinctOrders = new Set<string>();
+    for (let att = 1; att <= 10; att++) {
+      distinctOrders.add(shuffleArray(chunks, `L1.1_d0:att_${att}`).items.join('|'));
+    }
+    expect(distinctOrders.size).toBeGreaterThan(1);
+  });
+
+  it('B7: defaults touch devices to chunks mode and non-touch devices to keyboard mode', () => {
+    expect(detectDefaultSentenceInputMode(true)).toBe('chunks');
+    expect(detectDefaultSentenceInputMode(false)).toBe('keyboard');
+  });
+
+  it('B3: every drill kind marks wrong submission or revealed answer as unsolved', () => {
+    for (const drill of Object.values(SAMPLE_DRILLS)) {
+      // 1) Wrong once, unrevealed -> solved === false, revealed === false
+      const firstMiss = { correct: false, attempts: 1, hintsUsed: 0, revealed: false };
+      expect(firstMiss.revealed).toBe(false);
+      expect(isDrillSolved(drill, firstMiss)).toBe(false);
+
+      // 2) Revealed answer -> solved === false even if correct flag were true
+      expect(
+        isDrillSolved(drill, { correct: true, attempts: 2, hintsUsed: 0, revealed: true })
+      ).toBe(false);
+
+      // 3) Clean solve within hint/attempt budget -> solved === true
+      expect(
+        isDrillSolved(drill, { correct: true, attempts: 1, hintsUsed: 0, revealed: false })
+      ).toBe(true);
+    }
+  });
+
+  it('B3/B7: enforces hint budget floor(chunks/3) and paraphrase mismatch budget pairs + 2', () => {
+    const sb = SAMPLE_DRILLS.dual_mode_sentence_builder;
+    expect(maxAllowedHintsForDrill(sb)).toBe(2); // floor(6/3) = 2
+    expect(isDrillSolved(sb, { correct: true, attempts: 1, hintsUsed: 2, revealed: false })).toBe(true);
+    expect(isDrillSolved(sb, { correct: true, attempts: 1, hintsUsed: 3, revealed: false })).toBe(false);
+
+    const para = SAMPLE_DRILLS.paraphrase_reflex; // 3 pairs -> max 5 attempts
+    expect(isDrillSolved(para, { correct: true, attempts: 5, hintsUsed: 0, revealed: false })).toBe(true);
+    expect(isDrillSolved(para, { correct: true, attempts: 6, hintsUsed: 0, revealed: false })).toBe(false);
+  });
+
+  it('B3: TFNG evidence matcher requires hitting target evidence tokens and rejects unrelated spans', () => {
+    const tfng = SAMPLE_DRILLS.tfng_guided;
+    if (tfng.kind !== 'tfng_guided') throw new Error('unexpected');
+    const tokens = tokenizePassageWords(tfng.passageSnippet);
+    const target = findEvidenceTokenIndices(tokens, tfng.evidencePhrase);
+    expect(target.length).toBeGreaterThanOrEqual(5);
+    expect(isEvidenceSelectionMatch([0, 1, 2], target)).toBe(false);
+    expect(isEvidenceSelectionMatch(target, target)).toBe(true);
+    // Auto-highlight after 2 misses sets hintsUsed = 1 -> unsolved!
+    expect(isDrillSolved(tfng, { correct: true, attempts: 1, hintsUsed: 1, revealed: false })).toBe(false);
+  });
+
+  it('B3/E5: estimates dynamic shadow duration and 60% minimum speaking threshold', () => {
+    const sh = SAMPLE_DRILLS.speaking_short_shadow;
+    if (sh.kind !== 'speaking_short_shadow') throw new Error('unexpected');
+    const est = estimateShadowDuration(sh.shortSentences);
+    expect(est.wordCount).toBe(21);
+    // 21 / 2.5 = 8.4s -> 60% = 5.0s
+    expect(est.minRequiredSec).toBeCloseTo(5.0, 1);
+    expect(est.targetRecordSec).toBeGreaterThanOrEqual(15);
+  });
+});
+
+describe('B4/B5/B6/C7 Step Gating, Honest Star Calculation & Soft Unlock', () => {
+  it('B4: step gating locks Step 4 until Steps 1, 2, and 3 are completed unless in review/preview mode', () => {
+    expect(isLessonStepUnlocked(1, 0, false)).toBe(true);
+    expect(isLessonStepUnlocked(2, 0, false)).toBe(false);
+    expect(isLessonStepUnlocked(2, STEP_BIT[1], false)).toBe(true);
+    expect(isLessonStepUnlocked(4, STEP_BIT[1] | STEP_BIT[2], false)).toBe(false);
+    expect(isLessonStepUnlocked(4, PRE_DRILL_STEPS_MASK, false)).toBe(true);
+    expect(isLessonStepUnlocked(4, 0, true)).toBe(true);
+  });
+
+  it('B4/B5: jumping steps or solving 0 drills yields 0 stars; 50% -> 1 star; 80% + retry cleared -> 2 stars', () => {
+    const drills = [
+      SAMPLE_DRILLS.svo_spotter,
+      SAMPLE_DRILLS.sentence_dictation,
+      SAMPLE_DRILLS.guided_listening_cloze,
+      SAMPLE_DRILLS.tfng_guided,
+      SAMPLE_DRILLS.causal_chain_builder,
+    ];
+    const ok = { correct: true, attempts: 1, hintsUsed: 0, revealed: false };
+    const bad = { correct: false, attempts: 2, hintsUsed: 0, revealed: true };
+
+    // Missing Step 2 -> 0 stars even if all drills solved
+    expect(
+      computeLessonStarsFromAttempt({
+        stepsDoneMask: STEP_BIT[1] | STEP_BIT[3],
+        drillEntries: drills.map((drill) => ({ drill, result: ok })),
+        retryQueueCleared: true,
+      }).stars
+    ).toBe(0);
+
+    // 0 solved -> 0 stars
+    expect(
+      computeLessonStarsFromAttempt({
+        stepsDoneMask: PRE_DRILL_STEPS_MASK,
+        drillEntries: drills.map((drill) => ({ drill, result: bad })),
+        retryQueueCleared: false,
+      }).stars
+    ).toBe(0);
+
+    // 3/5 (60%) solved -> 1 star
+    expect(
+      computeLessonStarsFromAttempt({
+        stepsDoneMask: PRE_DRILL_STEPS_MASK,
+        drillEntries: drills.map((drill, idx) => ({ drill, result: idx < 3 ? ok : bad })),
+        retryQueueCleared: true,
+      }).stars
+    ).toBe(1);
+
+    // 4/5 (80%) solved, retry queue NOT cleared -> 1 star
+    expect(
+      computeLessonStarsFromAttempt({
+        stepsDoneMask: PRE_DRILL_STEPS_MASK,
+        drillEntries: drills.map((drill, idx) => ({ drill, result: idx < 4 ? ok : bad })),
+        retryQueueCleared: false,
+      }).stars
+    ).toBe(1);
+
+    // 4/5 (80%) solved + retry queue cleared -> 2 stars
+    expect(
+      computeLessonStarsFromAttempt({
+        stepsDoneMask: PRE_DRILL_STEPS_MASK,
+        drillEntries: drills.map((drill, idx) => ({ drill, result: idx < 4 ? ok : bad })),
+        retryQueueCleared: true,
+      }).stars
+    ).toBe(2);
+  });
+
+  it('B3/B5: deducts at most 1 self_report shadow drill per lesson from denominator', () => {
+    const sh = SAMPLE_DRILLS.speaking_short_shadow;
+    const svo = SAMPLE_DRILLS.svo_spotter;
+    // 3 shadow drills all self-reported + 0 other solved: only 1 deducted -> 0/2 = 0% -> 0 stars!
+    const calcAllSelfReport = computeLessonStarsFromAttempt({
+      stepsDoneMask: PRE_DRILL_STEPS_MASK,
+      drillEntries: [
+        { drill: sh, result: { correct: false, attempts: 1, hintsUsed: 0, revealed: false, skipped: 'self_report' } },
+        { drill: sh, result: { correct: false, attempts: 1, hintsUsed: 0, revealed: false, skipped: 'self_report' } },
+        { drill: sh, result: { correct: false, attempts: 1, hintsUsed: 0, revealed: false, skipped: 'self_report' } },
+      ],
+      retryQueueCleared: true,
+    });
+    expect(calcAllSelfReport.effectiveTotal).toBe(2);
+    expect(calcAllSelfReport.stars).toBe(0);
+
+    // 1 self-report + 1 solved svo -> effectiveTotal = 1, solved = 1 -> 100% -> 2 stars
+    const calcOneSelfReport = computeLessonStarsFromAttempt({
+      stepsDoneMask: PRE_DRILL_STEPS_MASK,
+      drillEntries: [
+        { drill: sh, result: { correct: false, attempts: 1, hintsUsed: 0, revealed: false, skipped: 'self_report' } },
+        { drill: svo, result: { correct: true, attempts: 1, hintsUsed: 0, revealed: false } },
+      ],
+      retryQueueCleared: true,
+    });
+    expect(calcOneSelfReport.effectiveTotal).toBe(1);
+    expect(calcOneSelfReport.stars).toBe(2);
+  });
+
+  it('B6 & C7: unlocks lessons/stages sequentially or via confirmed exemptions, and unlocks arena modules data-driven', () => {
+    const stages: StageMeta[] = [
+      { stageId: 'stage_1', order: 1, icon: '🌱', badge: 'S1', title: 'S1', subtitle: '', recommendedPeriod: '', lessonCount: 3 },
+      { stageId: 'stage_2', order: 2, icon: '🌿', badge: 'S2', title: 'S2', subtitle: '', recommendedPeriod: '', lessonCount: 2 },
+      { stageId: 'stage_3', order: 3, icon: '🌳', badge: 'S3', title: 'S3', subtitle: '', recommendedPeriod: '', lessonCount: 2 },
+    ];
+    const mkLesson = (lessonId: string, stageId: StageMeta['stageId'], order: number, mod: LessonIndexEntry['arenaJumpModule']): LessonIndexEntry => ({
+      lessonId,
+      stageId,
+      order,
+      skillTag: 'grammar_vocab',
+      title: lessonId,
+      subtitle: '',
+      estimatedMinutes: 30,
+      practiceMinutes: 60,
+      vocabCount: 6,
+      drillCount: 4,
+      slideHeadlines: [],
+      vocabPreview: [],
+      microReadingTitle: '',
+      star3Homework: '',
+      arenaJumpModule: mod,
+    });
+    const lessonIndex: LessonIndexEntry[] = [
+      mkLesson('L1.1', 'stage_1', 1, 'listening'),
+      mkLesson('L1.2', 'stage_1', 2, 'listening'),
+      mkLesson('L1.3', 'stage_1', 3, 'paraphrase'),
+      mkLesson('L2.1', 'stage_2', 4, 'sentences100'),
+      mkLesson('L2.2', 'stage_2', 5, 'listening'),
+      mkLesson('L3.1', 'stage_3', 6, 'reading'),
+    ];
+
+    // Brand-new user: ONLY L1.1 unlocked
+    const fresh = computeCourseUnlockState({
+      stages,
+      lessonIndex,
+      starsByLesson: new Map(),
+      confirmedExemptStages: new Set(),
+    });
+    expect(Array.from(fresh.unlockedStages)).toEqual(['stage_1']);
+    expect(Array.from(fresh.unlockedLessons)).toEqual(['L1.1']);
+
+    // Confirmed exempt stage_1 + stage_2 -> can start directly at L3.1
+    const exempted = computeCourseUnlockState({
+      stages,
+      lessonIndex,
+      starsByLesson: new Map(),
+      confirmedExemptStages: new Set(['stage_1', 'stage_2']),
+    });
+    expect(exempted.unlockedStages.has('stage_3')).toBe(true);
+    expect(exempted.unlockedLessons.has('L3.1')).toBe(true);
+
+    // C7: L1.3 reaching 1 star unlocks paraphrase module
+    const stars = new Map<string, number>([['L1.3', 1]]);
+    const modsBefore = computeUnlockedArenaModules({
+      lessonIndex,
+      starsByLesson: new Map(),
+      confirmedExemptStages: new Set(),
+    });
+    expect(modsBefore.has('paraphrase')).toBe(false);
+
+    const modsAfter = computeUnlockedArenaModules({
+      lessonIndex,
+      starsByLesson: stars,
+      confirmedExemptStages: new Set(),
+    });
+    expect(modsAfter.has('paraphrase')).toBe(true);
+  });
+});

@@ -535,7 +535,7 @@ export interface ExemptionQuizQuestionItem {
 
 export function buildExemptionQuizItems(
   stagePack: StagePackV6,
-  seed: number = Date.now()
+  seed: number | string = Date.now()
 ): ExemptionQuizQuestionItem[] {
   const items: ExemptionQuizQuestionItem[] = [];
   for (const lesson of stagePack.lessons) {

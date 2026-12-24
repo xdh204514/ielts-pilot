@@ -3,30 +3,24 @@ import {
   addOrGetFsrsCard,
   buildClozePattern,
   loadParaphraseBankV6,
+  recordItemOutcome,
   recordPracticeActivity,
 } from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
+import { shuffleArray } from '../engine/shuffle';
 import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
 import type { ParaphraseBankV6, ParaphrasePairEntry } from '../types/curriculum';
 
 interface ParaphraseReflexViewProps {
+  activeLessonId?: string;
   onNotify: (msg: string) => void;
 }
 
-function shuffleWithSeed<T>(items: T[], seed: number): T[] {
-  const arr = [...items];
-  let s = seed + 1013904223;
-  for (let i = arr.length - 1; i > 0; i--) {
-    s = Math.imul(s ^ (s >>> 15), 2246822507);
-    const j = Math.abs(s) % (i + 1);
-    const tmp = arr[i];
-    arr[i] = arr[j];
-    arr[j] = tmp;
-  }
-  return arr;
-}
 
-export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({ onNotify }) => {
+export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
+  activeLessonId,
+  onNotify,
+}) => {
   const [bank, setBank] = useState<ParaphraseBankV6 | null>(null);
   const [loading, setLoading] = useState(true);
   const [categoryTab, setCategoryTab] = useState<'reading_538' | 'listening_179'>('reading_538');
@@ -38,6 +32,7 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({ onNo
   const [selectedStemId, setSelectedStemId] = useState<string | null>(null);
   const [matchedIds, setMatchedIds] = useState<Record<string, boolean>>({});
   const [wrongFlashId, setWrongFlashId] = useState<string | null>(null);
+  const [batchWrongCount, setBatchWrongCount] = useState(0);
   const [savedCardIds, setSavedCardIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
@@ -85,8 +80,12 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({ onNo
   }, [activeUnit, batchPage, totalBatches]);
 
   const rightShuffledPairs = useMemo(
-    () => shuffleWithSeed(currentBatchPairs, batchPage * 37 + 11),
-    [currentBatchPairs, batchPage]
+    () =>
+      shuffleArray(
+        currentBatchPairs,
+        `${activeUnit?.unitId || 'unit'}:batch_${batchPage}:${activeLessonId || 'free'}`
+      ).items,
+    [currentBatchPairs, activeUnit?.unitId, batchPage, activeLessonId]
   );
 
   if (loading || !bank || !activeUnit) {
@@ -106,6 +105,15 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({ onNo
       setSelectedStemId(null);
       if (currentBatchPairs.every((p) => nextMatched[p.pairId])) {
         playMilestoneChord();
+        const totalTries = currentBatchPairs.length + batchWrongCount;
+        const unitAccuracyOk = currentBatchPairs.length / Math.max(1, totalTries) >= 0.8 - 1e-9;
+        await recordItemOutcome({
+          itemId: `para_batch:${activeUnit.unitId}:${batchPage}`,
+          module: 'paraphrase',
+          chapterId: activeUnit.unitId,
+          isCorrect: unitAccuracyOk,
+          lessonId: activeLessonId,
+        });
         await recordPracticeActivity({
           field: categoryTab === 'reading_538' ? 'readingCount' : 'listeningCount',
           delta: 1,
@@ -113,6 +121,7 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({ onNo
       }
     } else {
       playErrorThud();
+      setBatchWrongCount((c) => c + 1);
       setWrongFlashId(rightPair.pairId);
       window.setTimeout(() => setWrongFlashId(null), 350);
     }

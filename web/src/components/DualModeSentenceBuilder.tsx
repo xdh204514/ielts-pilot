@@ -1,8 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { playPronunciation } from '../engine/audioEngine';
+import { shuffleArray } from '../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../engine/soundEffects';
+import {
+  formatDisplaySentence,
+  normalizeSentenceForComparison,
+} from '../features/lesson/grading';
+import type { DrillResult } from '../types/curriculum';
 
 export interface DualModeSentenceBuilderProps {
+  questionId?: string;
+  attemptNumber?: number;
   badge?: string;
   zhPrompt: string;
   grammarHint?: string;
@@ -10,37 +18,30 @@ export interface DualModeSentenceBuilderProps {
   distractorChunks?: string[];
   fullSentence: string;
   defaultTouchMode?: boolean;
+  externalKeyboardDetected?: boolean;
+  forceKeyboardOnly?: boolean;
+  onResult?: (result: DrillResult) => void;
+  /** Legacy callback kept for HundredSentencesView standalone mode */
   onSolved?: () => void;
-}
-
-function deterministicShuffle<T>(items: T[], seedStr: string): T[] {
-  const arr = items.map((item, idx) => ({ item, idx }));
-  let h = 2166136261;
-  for (let i = 0; i < seedStr.length; i++) {
-    h ^= seedStr.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  for (let i = arr.length - 1; i > 0; i--) {
-    h ^= i + 97;
-    h = Math.imul(h, 16777619);
-    const j = Math.abs(h) % (i + 1);
-    const tmp = arr[i];
-    arr[i] = arr[j];
-    arr[j] = tmp;
-  }
-  if (arr.length >= 2 && arr.every((x, i) => x.idx === i)) {
-    const tmp = arr[0];
-    arr[0] = arr[arr.length - 1];
-    arr[arr.length - 1] = tmp;
-  }
-  return arr.map((x) => x.item);
 }
 
 function cleanWordForTyping(raw: string): string {
   return raw.replace(/^[^a-zA-Z0-9']+|[^a-zA-Z0-9']+$/g, '').toLowerCase();
 }
 
+export function detectDefaultSentenceInputMode(defaultTouchMode?: boolean): 'chunks' | 'keyboard' {
+  if (defaultTouchMode !== undefined) {
+    return defaultTouchMode ? 'chunks' : 'keyboard';
+  }
+  if (typeof navigator !== 'undefined' && navigator.maxTouchPoints > 1) {
+    return 'chunks';
+  }
+  return 'keyboard';
+}
+
 export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = ({
+  questionId = 'sb',
+  attemptNumber = 1,
   badge = '连词成句实战',
   zhPrompt,
   grammarHint,
@@ -48,23 +49,32 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
   distractorChunks = [],
   fullSentence,
   defaultTouchMode,
+  externalKeyboardDetected = false,
+  forceKeyboardOnly = false,
+  onResult,
   onSolved,
 }) => {
   const [inputMode, setInputMode] = useState<'chunks' | 'keyboard'>(() => {
+    if (forceKeyboardOnly) return 'keyboard';
     if (typeof window !== 'undefined') {
-      const saved = window.localStorage.getItem('ielts_sentence_mode_v6');
+      const saved = window.localStorage.getItem('ielts_sentence_mode_v7');
       if (saved === 'chunks' || saved === 'keyboard') return saved;
-      if (defaultTouchMode !== undefined) return defaultTouchMode ? 'chunks' : 'keyboard';
-      return navigator.maxTouchPoints > 1 ? 'chunks' : 'chunks';
     }
-    return 'chunks';
+    return detectDefaultSentenceInputMode(defaultTouchMode);
   });
 
-  // Mode A: Touch-friendly Chunk Assembly state
-  const [pickedPoolIndices, setPickedPoolIndices] = useState<number[]>([]);
-  const [chunkChecked, setChunkChecked] = useState<'ok' | 'err' | null>(null);
+  const [localAttemptId, setLocalAttemptId] = useState(1);
+  const [attemptsCount, setAttemptsCount] = useState(0);
+  const [hintsUsed, setHintsUsed] = useState(0);
+  const [revealed, setRevealed] = useState(false);
+  const [completedOk, setCompletedOk] = useState(false);
+  const resultReportedRef = useRef(false);
 
-  // Mode B: Earthworm whole-sentence word-by-word typing state
+  // Mode A: Chunk assembly
+  const [pickedPoolIndices, setPickedPoolIndices] = useState<number[]>([]);
+  const [chunkFeedback, setChunkFeedback] = useState<'ok' | 'retry' | 'revealed' | null>(null);
+
+  // Mode B: Earthworm word-by-word typing
   const sentenceWords = useMemo(
     () => fullSentence.trim().split(/\s+/).filter(Boolean),
     [fullSentence]
@@ -72,53 +82,133 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
   const [wordCursor, setWordCursor] = useState(0);
   const [currentTyped, setCurrentTyped] = useState('');
   const [typingWrongFlash, setTypingWrongFlash] = useState(false);
-  const [typingCompleted, setTypingCompleted] = useState(false);
   const wordInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
+    if (forceKeyboardOnly) {
+      setInputMode('keyboard');
+    }
+  }, [forceKeyboardOnly]);
+
+  useEffect(() => {
     setPickedPoolIndices([]);
-    setChunkChecked(null);
+    setChunkFeedback(null);
     setWordCursor(0);
     setCurrentTyped('');
-    setTypingCompleted(false);
-  }, [fullSentence]);
+    setAttemptsCount(0);
+    setHintsUsed(0);
+    setRevealed(false);
+    setCompletedOk(false);
+    resultReportedRef.current = false;
+  }, [fullSentence, attemptNumber]);
 
-  const poolBlocks = useMemo(
-    () =>
-      deterministicShuffle(
-        [...chunks, ...distractorChunks].map((text, origIdx) => ({ text, origIdx })),
-        fullSentence
-      ),
-    [chunks, distractorChunks, fullSentence]
-  );
+  const shuffleSeed = `${questionId}:${fullSentence}:att_${attemptNumber}_${localAttemptId}`;
+  const poolBlocks = useMemo(() => {
+    const raw = [...chunks, ...distractorChunks].map((text, origIdx) => ({ text, origIdx }));
+    return shuffleArray(raw, shuffleSeed).items;
+  }, [chunks, distractorChunks, shuffleSeed]);
+
+  // B3/B7: Demo audio is strictly locked until completed OR >= 2 wrong attempts / revealed!
+  const canPlayDemoAudio = completedOk || revealed || attemptsCount >= 2;
+  const maxAllowedHints = Math.floor(chunks.length / 3);
+
+  const reportAttemptResult = (res: DrillResult, isFinal: boolean) => {
+    if (resultReportedRef.current) return;
+    if (isFinal) {
+      resultReportedRef.current = true;
+    }
+    onResult?.(res);
+    if (isFinal && res.correct && !res.revealed && res.hintsUsed <= maxAllowedHints) {
+      onSolved?.();
+    }
+  };
 
   const switchMode = (m: 'chunks' | 'keyboard') => {
+    if (forceKeyboardOnly && m === 'chunks') return;
     setInputMode(m);
     if (typeof window !== 'undefined') {
-      window.localStorage.setItem('ielts_sentence_mode_v6', m);
+      window.localStorage.setItem('ielts_sentence_mode_v7', m);
     }
     if (m === 'keyboard') {
       window.setTimeout(() => wordInputRef.current?.focus(), 40);
     }
   };
 
-  // ==================== Mode A Handlers ====================
-  const assembledSentence = pickedPoolIndices.map((i) => poolBlocks[i]?.text || '').join(' ');
+  const assembledRaw = pickedPoolIndices.map((i) => poolBlocks[i]?.text || '').join(' ');
 
   const handleCheckChunks = () => {
-    if (assembledSentence.trim() === fullSentence.trim()) {
-      setChunkChecked('ok');
+    if (completedOk || revealed) return;
+    const nextAttempts = attemptsCount + 1;
+    setAttemptsCount(nextAttempts);
+
+    const isMatch =
+      normalizeSentenceForComparison(assembledRaw) === normalizeSentenceForComparison(fullSentence);
+
+    if (isMatch) {
+      setCompletedOk(true);
+      setChunkFeedback('ok');
       playSuccessDing();
       playPronunciation({ text: fullSentence, rate: 0.98, accent: 'en-GB' });
-      onSolved?.();
+      reportAttemptResult(
+        {
+          correct: true,
+          attempts: nextAttempts,
+          hintsUsed,
+          revealed: false,
+        },
+        true
+      );
+      return;
+    }
+
+    playErrorThud();
+    if (nextAttempts >= 2) {
+      // 2nd wrong submission -> reveal answer and mark unsolved for retry queue (B3)
+      setRevealed(true);
+      setChunkFeedback('revealed');
+      reportAttemptResult(
+        {
+          correct: false,
+          attempts: nextAttempts,
+          hintsUsed,
+          revealed: true,
+        },
+        true
+      );
     } else {
-      setChunkChecked('err');
-      playErrorThud();
+      // 1st wrong submission -> mark wrong WITHOUT revealing answer
+      setChunkFeedback('retry');
+      reportAttemptResult(
+        {
+          correct: false,
+          attempts: nextAttempts,
+          hintsUsed,
+          revealed: false,
+        },
+        false
+      );
     }
   };
 
-  // ==================== Mode B (Earthworm Keystroke) Handlers ====================
-  const commitCurrentWord = (rawVal: string) => {
+  const handleGiveUpReveal = () => {
+    if (completedOk || revealed) return;
+    const nextAttempts = attemptsCount + 1;
+    setAttemptsCount(nextAttempts);
+    setRevealed(true);
+    setChunkFeedback('revealed');
+    reportAttemptResult(
+      {
+        correct: false,
+        attempts: nextAttempts,
+        hintsUsed,
+        revealed: true,
+      },
+      true
+    );
+  };
+
+  const commitCurrentWord = (rawVal: string, viaHint = false) => {
+    if (completedOk || revealed) return;
     const targetRaw = sentenceWords[wordCursor];
     if (!targetRaw) return;
     const expectedClean = cleanWordForTyping(targetRaw);
@@ -129,93 +219,128 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
       const nextIdx = wordCursor + 1;
       setCurrentTyped('');
       if (nextIdx >= sentenceWords.length) {
+        const totalAttempts = attemptsCount + 1;
+        setAttemptsCount(totalAttempts);
         setWordCursor(sentenceWords.length);
-        setTypingCompleted(true);
+        setCompletedOk(true);
         playSuccessDing();
         playPronunciation({ text: fullSentence, rate: 0.98, accent: 'en-GB' });
-        onSolved?.();
+        reportAttemptResult(
+          {
+            correct: true,
+            attempts: totalAttempts,
+            hintsUsed: viaHint ? hintsUsed + 1 : hintsUsed,
+            revealed: false,
+          },
+          true
+        );
       } else {
         setWordCursor(nextIdx);
       }
     } else {
+      // B7: Every wrong word attempt in keyboard mode increments `attempts`
+      setAttemptsCount((a) => a + 1);
       playErrorThud();
       setTypingWrongFlash(true);
       window.setTimeout(() => setTypingWrongFlash(false), 320);
     }
   };
 
-  const handleHintOneWord = () => {
+  const handleHintNext = () => {
+    if (completedOk || revealed) return;
+    const nextHints = hintsUsed + 1;
+    setHintsUsed(nextHints);
+
     if (inputMode === 'chunks') {
-      // Find next correct chunk
-      const currentCorrectPrefixLen = pickedPoolIndices.findIndex(
-        (pIdx, slot) => poolBlocks[pIdx]?.text !== chunks[slot]
+      const mismatchPos = pickedPoolIndices.findIndex(
+        (pIdx, slot) =>
+          normalizeSentenceForComparison(poolBlocks[pIdx]?.text || '') !==
+          normalizeSentenceForComparison(chunks[slot] || '')
       );
       const validPicked =
-        currentCorrectPrefixLen === -1
-          ? pickedPoolIndices
-          : pickedPoolIndices.slice(0, currentCorrectPrefixLen);
+        mismatchPos === -1 ? pickedPoolIndices : pickedPoolIndices.slice(0, mismatchPos);
       if (validPicked.length >= chunks.length) return;
-      const neededText = chunks[validPicked.length];
+      const neededNorm = normalizeSentenceForComparison(chunks[validPicked.length]);
       const nextPoolIdx = poolBlocks.findIndex(
-        (b, idx) => !validPicked.includes(idx) && b.text === neededText
+        (b, idx) =>
+          !validPicked.includes(idx) && normalizeSentenceForComparison(b.text) === neededNorm
       );
       if (nextPoolIdx >= 0) {
         playKeyClick();
-        setChunkChecked(null);
+        setChunkFeedback(null);
         setPickedPoolIndices([...validPicked, nextPoolIdx]);
       }
     } else {
       if (wordCursor >= sentenceWords.length) return;
-      commitCurrentWord(sentenceWords[wordCursor]);
+      commitCurrentWord(sentenceWords[wordCursor], true);
       wordInputRef.current?.focus();
     }
   };
 
   return (
     <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
-      {/* Header + Dual-Mode Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="px-2.5 py-0.5 rounded-lg bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-extrabold">
           {badge}
         </span>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
-            <button
-              type="button"
-              onClick={() => switchMode('chunks')}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                inputMode === 'chunks'
-                  ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                  : 'text-slate-500'
-              }`}
-            >
-              🖐️ 语块拼装（触屏友好）
-            </button>
-            <button
-              type="button"
-              onClick={() => switchMode('keyboard')}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
-                inputMode === 'keyboard'
-                  ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
-                  : 'text-slate-500'
-              }`}
-            >
-              ⌨️ 整句敲击（Earthworm模式）
-            </button>
-          </div>
+          {!forceKeyboardOnly && (
+            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
+              <button
+                type="button"
+                onClick={() => switchMode('chunks')}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                  inputMode === 'chunks'
+                    ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                    : 'text-slate-500'
+                }`}
+              >
+                🖐️ 语块拼装
+              </button>
+              <button
+                type="button"
+                onClick={() => switchMode('keyboard')}
+                className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${
+                  inputMode === 'keyboard'
+                    ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-2xs'
+                    : 'text-slate-500'
+                }`}
+              >
+                ⌨️ 整句盲敲
+              </button>
+            </div>
+          )}
 
           <button
             type="button"
-            onClick={() => playPronunciation({ text: fullSentence, rate: 0.96, accent: 'en-GB' })}
-            className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-bold text-[11px]"
+            disabled={!canPlayDemoAudio}
+            onClick={() => {
+              if (canPlayDemoAudio) {
+                playPronunciation({ text: fullSentence, rate: 0.96, accent: 'en-GB' });
+              }
+            }}
+            title={canPlayDemoAudio ? '播放标准示范句' : '请先独立完成拼句（或提交 2 次后解锁示范音频）'}
+            className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-bold text-[11px] disabled:opacity-40 disabled:cursor-not-allowed"
           >
-            🔊 听示范
+            {canPlayDemoAudio ? '🔊 听示范' : '🔒 先作答后听示范'}
           </button>
         </div>
       </div>
 
-      {/* Chinese Meaning & Grammar Hint */}
+      {externalKeyboardDetected && inputMode === 'chunks' && !forceKeyboardOnly && (
+        <div className="px-3 py-1.5 rounded-xl bg-blue-600/8 border border-blue-500/20 flex items-center justify-between text-[11px] text-blue-700 dark:text-blue-300">
+          <span>⌨️ 检测到外接实体键盘，推荐切换至「整句盲敲」强化肌肉记忆</span>
+          <button
+            type="button"
+            onClick={() => switchMode('keyboard')}
+            className="font-extrabold underline ml-2"
+          >
+            立即切换
+          </button>
+        </div>
+      )}
+
       <div className="space-y-1">
         <div className="text-sm font-extrabold text-slate-900 dark:text-white leading-relaxed">
           🇨🇳 {zhPrompt}
@@ -225,35 +350,38 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
         )}
       </div>
 
-      {/* ==================== MODE A: CHUNK-TAP SENTENCE ASSEMBLY ==================== */}
+      {/* ==================== MODE A: CHUNK ASSEMBLY ==================== */}
       {inputMode === 'chunks' && (
         <div className="space-y-3">
-          {/* Assembly Box */}
           <div
             className={`min-h-[58px] p-3.5 rounded-2xl border-2 bg-slate-50 dark:bg-slate-950 flex flex-wrap items-center gap-2 transition ${
-              chunkChecked === 'ok'
+              chunkFeedback === 'ok'
                 ? 'border-emerald-500 bg-emerald-500/8'
-                : chunkChecked === 'err'
+                : chunkFeedback === 'retry' || chunkFeedback === 'revealed'
                   ? 'border-rose-500/70'
                   : 'border-dashed border-slate-300 dark:border-slate-700'
             }`}
           >
             {pickedPoolIndices.length === 0 ? (
               <span className="text-xs text-slate-400">
-                按英文「主谓宾 + 后置修饰」语序依次点击下方语块拼出整句...
+                按英文语序依次点击下方语块拼出整句（首字母大写与句末标点将在核对后自动补齐）...
+              </span>
+            ) : completedOk ? (
+              <span className="text-sm sm:text-base font-serif font-bold text-emerald-700 dark:text-emerald-300">
+                {formatDisplaySentence(assembledRaw)}
               </span>
             ) : (
               pickedPoolIndices.map((pIdx, slotOrder) => (
                 <button
                   key={`picked_${pIdx}_${slotOrder}`}
                   type="button"
+                  disabled={completedOk || revealed}
                   onClick={() => {
                     playKeyClick();
-                    setChunkChecked(null);
+                    setChunkFeedback(null);
                     setPickedPoolIndices((prev) => prev.filter((_, idx) => idx !== slotOrder));
                   }}
                   className="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-serif font-semibold shadow-2xs hover:bg-rose-600 transition"
-                  title="点击撤回该语块"
                 >
                   {poolBlocks[pIdx]?.text}
                 </button>
@@ -261,18 +389,17 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
             )}
           </div>
 
-          {/* Pool of Shuffled Chunks */}
           <div className="flex flex-wrap gap-2">
             {poolBlocks.map((blk, idx) => {
               const used = pickedPoolIndices.includes(idx);
               return (
                 <button
-                  key={`${blk.text}_${idx}`}
+                  key={`${blk.origIdx}_${idx}`}
                   type="button"
-                  disabled={used}
+                  disabled={used || completedOk || revealed}
                   onClick={() => {
                     playKeyClick();
-                    setChunkChecked(null);
+                    setChunkFeedback(null);
                     setPickedPoolIndices((prev) => [...prev, idx]);
                   }}
                   className={`px-3 py-1.5 rounded-xl border text-xs sm:text-sm font-serif transition ${
@@ -287,32 +414,43 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
             })}
           </div>
 
-          <div className="flex items-center justify-between gap-2 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <div className="flex items-center gap-2 text-xs">
               <button
                 type="button"
-                onClick={handleHintOneWord}
-                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold text-slate-600 dark:text-slate-300"
+                disabled={completedOk || revealed}
+                onClick={handleHintNext}
+                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 font-semibold text-slate-600 dark:text-slate-300 disabled:opacity-35"
               >
-                💡 提示下一块
+                💡 提示下一块 ({hintsUsed}/{maxAllowedHints} 免重练额度)
               </button>
-              {pickedPoolIndices.length > 0 && (
+              {pickedPoolIndices.length > 0 && !completedOk && !revealed && (
                 <button
                   type="button"
                   onClick={() => {
                     setPickedPoolIndices([]);
-                    setChunkChecked(null);
+                    setChunkFeedback(null);
+                    setLocalAttemptId((n) => n + 1);
                   }}
                   className="text-slate-400 hover:text-slate-600"
                 >
-                  清空
+                  清空重排
+                </button>
+              )}
+              {!completedOk && !revealed && attemptsCount >= 1 && (
+                <button
+                  type="button"
+                  onClick={handleGiveUpReveal}
+                  className="text-rose-500 hover:underline font-semibold"
+                >
+                  查看答案（本课末尾重练）
                 </button>
               )}
             </div>
 
             <button
               type="button"
-              disabled={pickedPoolIndices.length === 0}
+              disabled={pickedPoolIndices.length === 0 || completedOk || revealed}
               onClick={handleCheckChunks}
               className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
             >
@@ -320,15 +458,27 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
             </button>
           </div>
 
-          {chunkChecked === 'ok' && (
+          {chunkFeedback === 'ok' && (
             <div className="p-3 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-300 font-bold">
-              ✅ 整句语序完全正确！{fullSentence}
+              ✅ 整句语序准确！{formatDisplaySentence(fullSentence)}
+              {hintsUsed > maxAllowedHints && (
+                <span className="block font-normal text-amber-700 dark:text-amber-300 mt-1">
+                  （注：本题使用提示超过 {maxAllowedHints} 次，已自动加入本课末尾无提示巩固队列）
+                </span>
+              )}
             </div>
           )}
-          {chunkChecked === 'err' && (
+          {chunkFeedback === 'retry' && (
+            <div className="p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 font-semibold">
+              ⚠️ 语序或干扰词块有误（还剩 1 次独立修正机会，暂不揭晓答案；点击上方蓝色语块可撤回调整）
+            </div>
+          )}
+          {chunkFeedback === 'revealed' && (
             <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300 space-y-1">
-              <div className="font-bold">语序或修饰成分位置有偏差（点击蓝色语块可撤回微调，或点“提示下一块”）：</div>
-              <div className="font-serif text-slate-600 dark:text-slate-300">参考标准句：{fullSentence}</div>
+              <div className="font-bold">标准句已揭晓（本题已排入本课末尾重练队列）：</div>
+              <div className="font-serif text-slate-800 dark:text-slate-100">
+                {formatDisplaySentence(fullSentence)}
+              </div>
             </div>
           )}
         </div>
@@ -340,7 +490,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
           <div
             onClick={() => wordInputRef.current?.focus()}
             className={`p-4 rounded-2xl border-2 bg-slate-50 dark:bg-slate-950 flex flex-wrap items-baseline gap-x-2.5 gap-y-3 cursor-text ${
-              typingCompleted
+              completedOk
                 ? 'border-emerald-500 bg-emerald-500/8'
                 : typingWrongFlash
                   ? 'border-rose-500 animate-shake'
@@ -348,7 +498,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
             }`}
           >
             {sentenceWords.map((w, idx) => {
-              if (idx < wordCursor) {
+              if (idx < wordCursor || completedOk) {
                 return (
                   <span
                     key={idx}
@@ -358,7 +508,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                   </span>
                 );
               }
-              if (idx === wordCursor && !typingCompleted) {
+              if (idx === wordCursor && !completedOk && !revealed) {
                 const cleanLen = Math.max(3, cleanWordForTyping(w).length);
                 return (
                   <input
@@ -371,7 +521,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                     autoCorrect="off"
                     autoCapitalize="off"
                     spellCheck={false}
-                    placeholder={w[0] + '_'.repeat(Math.max(1, cleanLen - 1))}
+                    placeholder={forceKeyboardOnly ? '_'.repeat(cleanLen) : w[0] + '_'.repeat(Math.max(1, cleanLen - 1))}
                     onChange={(e) => {
                       const v = e.target.value;
                       if (v.endsWith(' ')) {
@@ -390,8 +540,8 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                       } else if (e.key === 'Tab') {
                         e.preventDefault();
                         if (e.shiftKey) {
-                          handleHintOneWord();
-                        } else {
+                          handleHintNext();
+                        } else if (canPlayDemoAudio) {
                           playPronunciation({ text: fullSentence, rate: 0.96, accent: 'en-GB' });
                         }
                       } else if (e.key === 'Backspace' && currentTyped === '' && wordCursor > 0) {
@@ -420,20 +570,36 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-            <span>⌨️ 敲完每个词按 [Space 空格] 推进 · [Tab] 重听整句 · [Shift+Tab] 提示当前词</span>
-            <button
-              type="button"
-              onClick={handleHintOneWord}
-              disabled={typingCompleted}
-              className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold disabled:opacity-35"
-            >
-              💡 提示当前词
-            </button>
+            <span>⌨️ 敲完每个词按 [Space] 推进 · [Shift+Tab] 提示当前词（失误 {attemptsCount} 次）</span>
+            <div className="flex items-center gap-2">
+              {!completedOk && !revealed && (
+                <button
+                  type="button"
+                  onClick={handleGiveUpReveal}
+                  className="text-rose-500 hover:underline font-semibold"
+                >
+                  放弃并看答案
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={handleHintNext}
+                disabled={completedOk || revealed}
+                className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold disabled:opacity-35"
+              >
+                💡 提示当前词 ({hintsUsed}/{maxAllowedHints})
+              </button>
+            </div>
           </div>
 
-          {typingCompleted && (
+          {completedOk && (
             <div className="p-3 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-300 font-bold">
-              🎉 整句盲敲通关！{fullSentence}
+              🎉 整句盲敲通关！{formatDisplaySentence(fullSentence)}
+            </div>
+          )}
+          {revealed && !completedOk && (
+            <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300">
+              标准句已揭晓（已排入本课末尾重练）：<span className="font-serif">{formatDisplaySentence(fullSentence)}</span>
             </div>
           )}
         </div>

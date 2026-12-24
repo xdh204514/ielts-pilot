@@ -201,6 +201,8 @@ export interface ItemProgressRecord {
   module: 'listening' | 'reading' | 'writing' | 'speaking' | 'reading_vocab' | 'collocation' | 'paraphrase' | 'sentences100';
   chapterId: string;
   lessonId?: string;
+  lessonIds?: string[];
+  lessonOutcomes?: Record<string, boolean>;
   status: 'mastered' | 'mistake';
   attempts: number;
   correctCount: number;

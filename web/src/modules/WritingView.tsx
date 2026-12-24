@@ -1,6 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { addOrGetFsrsCard, buildClozePattern, db, recordPracticeActivity } from '../db/db';
+import {
+  addOrGetFsrsCard,
+  buildClozePattern,
+  db,
+  evaluateStar3,
+  recordPracticeActivity,
+} from '../db/db';
 import { playSuccessDing } from '../engine/soundEffects';
 import {
   buildEssayReviewPromptForClipboard,
@@ -12,6 +18,7 @@ import type { AiEssayReview } from '../types/pack';
 
 interface WritingViewProps {
   initialTaskType?: 'task1' | 'task2';
+  activeLessonId?: string;
   onNotify: (msg: string) => void;
   onCompleteFlow?: () => void;
 }
@@ -61,7 +68,12 @@ function renderMarkdownTable(md: string): React.ReactNode {
   );
 }
 
-export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNotify, onCompleteFlow }) => {
+export const WritingView: React.FC<WritingViewProps> = ({
+  initialTaskType,
+  activeLessonId,
+  onNotify,
+  onCompleteFlow,
+}) => {
   const allPrompts = useLiveQuery(() => db.writingItems.toArray(), []);
   const allDrafts = useLiveQuery(() => db.writingDrafts.orderBy('updatedAt').reverse().toArray(), []);
 
@@ -130,18 +142,24 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
     const promptSnapshot = currentPrompt;
     saveTimerRef.current = window.setTimeout(() => {
       const wc = (nextVal.trim().match(/\S+/g) || []).length;
+      const minReq = promptSnapshot.taskType === 'task1' ? 150 : 250;
       void db.writingDrafts
         .put({
-          draftId: promptSnapshot.itemId,
+          draftId: activeLessonId ? `${promptSnapshot.itemId}:${activeLessonId}` : promptSnapshot.itemId,
           taskType: promptSnapshot.taskType,
+          lessonId: activeLessonId,
           promptTitle: promptSnapshot.title,
           content: nextVal,
           wordCount: wc,
+          selfCheckPassed: wc >= minReq,
           updatedAt: Date.now(),
           lastReview: review ?? undefined,
         })
         .then(() => {
           setSaveStatus('草稿已自动保存');
+          if (activeLessonId && wc >= minReq) {
+            void evaluateStar3(activeLessonId);
+          }
           if (wc >= 80) {
             void recordPracticeActivity({ field: 'outputCount', delta: 0, completedStepId: 'step_output' });
           }
@@ -153,15 +171,21 @@ export const WritingView: React.FC<WritingViewProps> = ({ initialTaskType, onNot
     setReview(nextReview);
     if (!currentPrompt) return;
     const wc = (essayText.trim().match(/\S+/g) || []).length;
+    const minReq = currentPrompt.taskType === 'task1' ? 150 : 250;
     await db.writingDrafts.put({
-      draftId: currentPrompt.itemId,
+      draftId: activeLessonId ? `${currentPrompt.itemId}:${activeLessonId}` : currentPrompt.itemId,
       taskType: currentPrompt.taskType,
+      lessonId: activeLessonId,
       promptTitle: currentPrompt.title,
       content: essayText,
       wordCount: wc,
+      selfCheckPassed: wc >= minReq,
       updatedAt: Date.now(),
       lastReview: nextReview,
     });
+    if (activeLessonId && wc >= minReq) {
+      await evaluateStar3(activeLessonId);
+    }
     await recordPracticeActivity({ field: 'outputCount', delta: 1, completedStepId: 'step_output' });
   };
 

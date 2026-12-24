@@ -72,6 +72,10 @@ def load_existing_word_id_map() -> tuple[dict[str, dict], str, str]:
     return word_map, starter_ver, rvocab_ver
 
 
+def normalize_sentence_for_check(raw: str) -> str:
+    return " ".join(raw.strip().rstrip(".?!").split()).lower()
+
+
 def validate_drill(lid: str, d: dict) -> None:
     kind = d["kind"]
     allowed = {
@@ -90,7 +94,7 @@ def validate_drill(lid: str, d: dict) -> None:
     if kind == "dual_mode_sentence_builder":
         assert len(d["chunks"]) >= 4, f"{lid} dual_mode_sentence_builder <4 chunks"
         joined = " ".join(d["chunks"])
-        assert joined == d["fullSentence"], (
+        assert normalize_sentence_for_check(joined) == normalize_sentence_for_check(d["fullSentence"]), (
             f"{lid} dual_mode_sentence_builder chunks mismatch:\n  {joined!r}\n  != {d['fullSentence']!r}"
         )
     elif kind == "paraphrase_reflex":
@@ -255,9 +259,9 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
         assert " ".join(s["text"] for s in sent["segments"]) == sent["fullSentence"], (
             f"{sent['sentenceId']} segments join mismatch"
         )
-        assert " ".join(sent["chunks"]) == sent["fullSentence"], (
-            f"{sent['sentenceId']} chunks join mismatch"
-        )
+        assert normalize_sentence_for_check(" ".join(sent["chunks"])) == normalize_sentence_for_check(
+            sent["fullSentence"]
+        ), f"{sent['sentenceId']} chunks join mismatch"
         assert 4 <= len(sent["chunks"]) <= 9
 
     valid_ids_set = {x["lessonId"] for x in lesson_index}
@@ -358,14 +362,14 @@ def main() -> None:
         legacy_v5.unlink()
         print("🧹 Removed obsolete packs/curriculum_v5.json")
 
-    # Run A2 content linter (progressive enforcement: strictly enforce completed rules, warn on pending M1/M2/M4 rules)
+    # Run A2 content linter (strictly enforce all M0+M1 anti-leak & option-balance rules!)
     lint_cmd = [
         sys.executable,
         str(ROOT / "scripts" / "lint_content.py"),
         "--only-rules",
-        "L-ANS",
+        "L-LEN,L-LEN2,L-POS,L-PAREN,L-CHUNK,L-LEAK,L-HINT,L-ANS",
         "--max-hits",
-        "3",
+        "5",
     ]
     res = subprocess.run(lint_cmd, cwd=str(ROOT))
     if res.returncode != 0:

@@ -21,6 +21,8 @@ import type { ErrorTag, UserProfileRecord } from '../types/pack';
 interface ListeningViewProps {
   profile?: UserProfileRecord;
   initialFilterTag?: string;
+  initialItemIds?: string[];
+  activeLessonId?: string;
   useSoftKeyboard: boolean;
   onNotify: (msg: string) => void;
   onAdvanceFlow?: () => void;
@@ -29,6 +31,8 @@ interface ListeningViewProps {
 export const ListeningView: React.FC<ListeningViewProps> = ({
   profile,
   initialFilterTag,
+  initialItemIds,
+  activeLessonId,
   useSoftKeyboard,
   onNotify,
   onAdvanceFlow,
@@ -37,7 +41,11 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   const allItems = useLiveQuery(() => db.listeningItems.toArray(), []);
   const progressRows = useLiveQuery(() => db.itemProgress.where('module').equals('listening').toArray(), []);
 
-  const [viewMode, setViewMode] = useState<'chapters' | 'practice'>(initialFilterTag ? 'practice' : 'chapters');
+  const [viewMode, setViewMode] = useState<'chapters' | 'practice'>(
+    initialFilterTag || (initialItemIds && initialItemIds.length > 0) || activeLessonId
+      ? 'practice'
+      : 'chapters'
+  );
   const [activeChapterOrTag, setActiveChapterOrTag] = useState<string>(initialFilterTag || 'listen_ch01');
   const [mistakesOnly, setMistakesOnly] = useState(false);
 
@@ -64,8 +72,8 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   const hiddenInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    if (initialFilterTag) {
-      setActiveChapterOrTag(initialFilterTag);
+    if (initialFilterTag || (initialItemIds && initialItemIds.length > 0) || activeLessonId) {
+      if (initialFilterTag) setActiveChapterOrTag(initialFilterTag);
       setMistakesOnly(false);
       setViewMode('practice');
       setIdx(0);
@@ -73,7 +81,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
       setBatchFirstTryOk(0);
       setShowSettlement(false);
     }
-  }, [initialFilterTag]);
+  }, [initialFilterTag, initialItemIds, activeLessonId]);
 
   const progressMap = useMemo(() => {
     const m = new Map<string, 'mastered' | 'mistake'>();
@@ -98,6 +106,11 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
 
   const activeItems = useMemo(() => {
     if (!allItems) return [];
+    if (initialItemIds && initialItemIds.length > 0) {
+      const byId = new Map(allItems.map((x) => [x.itemId, x]));
+      const ordered = initialItemIds.map((id) => byId.get(id)).filter((x): x is NonNullable<typeof x> => Boolean(x));
+      if (ordered.length > 0) return ordered;
+    }
     let pool = allItems.filter(
       (x) => x.chapterId === activeChapterOrTag || x.tags.includes(activeChapterOrTag)
     );
@@ -107,7 +120,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
       if (errPool.length > 0) return errPool;
     }
     return pool;
-  }, [activeChapterOrTag, allItems, mistakesOnly, progressMap]);
+  }, [activeChapterOrTag, allItems, initialItemIds, mistakesOnly, progressMap]);
 
   const currentItem = activeItems.length > 0 ? activeItems[idx % activeItems.length] : null;
 
@@ -173,6 +186,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
           chapterId: currentItem.chapterId,
           isCorrect: true,
           latencyMs: latency,
+          lessonId: activeLessonId,
         });
         if (isSlow) {
           await recordMistakeEvent({
@@ -225,6 +239,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
         module: 'listening',
         chapterId: currentItem.chapterId,
         isCorrect: false,
+        lessonId: activeLessonId,
       });
       const tags: ErrorTag[] = diff.errorTags;
       await recordMistakeEvent({
@@ -263,7 +278,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
     setTyped('');
     speakCurrent();
     focusStageInput();
-  }, [batchSolved, currentItem, focusStageInput, needsRetype, onNotify, speakCurrent, typed, useSoftKeyboard]);
+  }, [activeLessonId, batchSolved, currentItem, focusStageInput, needsRetype, onNotify, speakCurrent, typed, useSoftKeyboard]);
 
   // ==================== VIEW 1: CLEAN UNIFIED 15-CHAPTER DIRECTORY LIST ====================
   if (viewMode === 'chapters') {

@@ -1,18 +1,30 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { addOrGetFsrsCard, buildClozePattern, db, recordPracticeActivity } from '../db/db';
+import {
+  addOrGetFsrsCard,
+  buildClozePattern,
+  db,
+  evaluateStar3,
+  generateUuidV7,
+  recordPracticeActivity,
+} from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
 import { playSuccessDing } from '../engine/soundEffects';
 import type { SpeakingRecordingSegment } from '../types/pack';
 
 interface SpeakingViewProps {
+  activeLessonId?: string;
   onNotify: (msg: string) => void;
   onCompleteFlow?: () => void;
 }
 
 type SegmentSlotKey = 'part2' | 'part3_q1' | 'part3_q2';
 
-export const SpeakingView: React.FC<SpeakingViewProps> = ({ onNotify, onCompleteFlow }) => {
+export const SpeakingView: React.FC<SpeakingViewProps> = ({
+  activeLessonId,
+  onNotify,
+  onCompleteFlow,
+}) => {
   const allTopics = useLiveQuery(() => db.speakingItems.toArray(), []);
   const allSessions = useLiveQuery(() => db.speakingSessions.orderBy('updatedAt').reverse().toArray(), []);
 
@@ -222,6 +234,21 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({ onNotify, onComplete
           updatedAt: Date.now(),
           segments: mergedSegments,
         });
+
+        await db.speakingTakes.put({
+          takeId: generateUuidV7(),
+          topicId: topicSnapshot.itemId,
+          slotKey,
+          lessonId: activeLessonId,
+          blob,
+          mimeType: actualMime,
+          durationSec: durSec,
+          recordedAt: Date.now(),
+        });
+
+        if (activeLessonId) {
+          await evaluateStar3(activeLessonId);
+        }
 
         await recordPracticeActivity({ field: 'outputCount', delta: 1, completedStepId: 'step_output' });
 

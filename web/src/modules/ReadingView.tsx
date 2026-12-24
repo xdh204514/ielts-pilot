@@ -13,6 +13,8 @@ import type { ErrorTag } from '../types/pack';
 
 interface ReadingViewProps {
   initialTrapFilter?: string;
+  initialItemIds?: string[];
+  activeLessonId?: string;
   useSoftKeyboard: boolean;
   onNotify: (msg: string) => void;
   onAdvanceFlow?: () => void;
@@ -35,6 +37,8 @@ const TRAP_LABELS: Record<string, string> = {
 
 export const ReadingView: React.FC<ReadingViewProps> = ({
   initialTrapFilter,
+  initialItemIds,
+  activeLessonId,
   useSoftKeyboard,
   onNotify,
   onAdvanceFlow,
@@ -42,7 +46,11 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   const allPassages = useLiveQuery(() => db.readingItems.toArray(), []);
   const progressRows = useLiveQuery(() => db.itemProgress.where('module').equals('reading').toArray(), []);
 
-  const [viewMode, setViewMode] = useState<'catalog' | 'exam'>(initialTrapFilter ? 'exam' : 'catalog');
+  const [viewMode, setViewMode] = useState<'catalog' | 'exam'>(
+    initialTrapFilter || (initialItemIds && initialItemIds.length > 0) || activeLessonId
+      ? 'exam'
+      : 'catalog'
+  );
   const [filterTrap, setFilterTrap] = useState<string>(initialTrapFilter || 'all');
   const [idx, setIdx] = useState(0);
 
@@ -54,12 +62,12 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
   const [sessionDoneCount, setSessionDoneCount] = useState(0);
 
   useEffect(() => {
-    if (initialTrapFilter) {
-      setFilterTrap(initialTrapFilter);
+    if (initialTrapFilter || (initialItemIds && initialItemIds.length > 0) || activeLessonId) {
+      if (initialTrapFilter) setFilterTrap(initialTrapFilter);
       setIdx(0);
       setViewMode('exam');
     }
-  }, [initialTrapFilter]);
+  }, [initialTrapFilter, initialItemIds, activeLessonId]);
 
   const progressMap = useMemo(() => {
     const m = new Map<string, 'mastered' | 'mistake'>();
@@ -69,10 +77,15 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
 
   const filtered = useMemo(() => {
     if (!allPassages) return [];
+    if (initialItemIds && initialItemIds.length > 0) {
+      const byId = new Map(allPassages.map((p) => [p.itemId, p]));
+      const ordered = initialItemIds.map((id) => byId.get(id)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+      if (ordered.length > 0) return ordered;
+    }
     if (filterTrap === 'all') return allPassages;
     const sub = allPassages.filter((p) => p.trapType === filterTrap);
     return sub.length > 0 ? sub : allPassages;
-  }, [allPassages, filterTrap]);
+  }, [allPassages, filterTrap, initialItemIds]);
 
   const item = filtered.length > 0 ? filtered[idx % filtered.length] : null;
 
@@ -142,6 +155,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       module: 'reading',
       chapterId: item.trapType,
       isCorrect: logicOk && locateOk,
+      lessonId: activeLessonId,
     });
 
     const nextDone = sessionDoneCount + 1;

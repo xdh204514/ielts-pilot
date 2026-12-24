@@ -41,12 +41,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "在雅思听力原速音频里，“an English advisor” 听起来最接近哪种切分节奏？",
                     "options": [
-                        "an | English | advisor（三个词之间各停顿一秒）",
-                        "a-nEng-li-shad-vi-sor（辅音 n 与 E 连读，sh 与 a 自然滑过去！）",
-                        "English 的 g 完全不发音"
+                        "a-nEng-li-shad-vi-sor 辅元连读成顺滑语流",
+                        "an-Eng-lish-ad-vi-sor 三个词之间逐个停顿断开读",
+                        "an-En-lish-a-vi-sor 吞掉词中全部辅音字母"
                     ],
-                    "correctIndex": 1,
-                    "why": "an 的尾辅音 /n/ 会自动贴上下一个词开头的元音 /ɪ/，English 的尾音 /ʃ/ 又会贴上 advisor 开头的 /ə/，形成丝滑连读语流。"
+                    "correctIndex": 0,
+                    "why": "an 的尾辅音 /n/ 会自动贴上下一个词开头的元音 /ɪ/，English 的尾音 /ʃ/ 又会贴上 advisor 开头的 /ə/，形成 a-nEng-li-shad-vi-sor 的丝滑连读语流，而非逐词停顿或吞掉词中正常发音的辅音。"
                 }
             },
             {
@@ -67,12 +67,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "听力词汇 pronunciation（发音）不仅重音后移，拼写更是高频陷阱！下面哪个拼写完全正确？",
                     "options": [
-                        "pronounciation（跟着动词 pronounce 误多写了字母 o）",
-                        "pronunciation（中间音节缩减为 nun，读作 /prəˌnʌnsiˈeɪʃn/，没有字母 o！）",
-                        "pronuncation"
+                        "pronounciation",
+                        "pronuncation",
+                        "pronunciation"
                     ],
-                    "correctIndex": 1,
-                    "why": "动词是 pronounce（含 oun），但变名词后重音移位、元音弱化，中间拼写变成 nun（pro·nun·ci·a·tion），这是雅思听力经典拼写杀手！"
+                    "correctIndex": 2,
+                    "why": "动词是 pronounce（含 oun），但变名词后重音移位至 /prəˌnʌnsiˈeɪʃn/，中间音节缩减为 nun（没有字母 o），后面保留 ci-a-tion；误多写 o 成 pronounciation 或漏写 i 成 pronuncation 均判零分！"
                 }
             },
             {
@@ -93,12 +93,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "录音里导游说 “Every guest joined a guided tour.”，其中 joined 和 guided 的尾音 -ed 分别发什么音？",
                     "options": [
-                        "两个都读 /ɪd/（多出一个音节）",
-                        "joined 尾音读 /d/（不加音节），而 guided 因以 d 结尾必须多读一拍 /ˈɡaɪdɪd/！",
-                        "两个都不发音"
+                        "joined 与 guided 尾音都多读一拍 /ɪd/",
+                        "joined 尾音读 /d/，guided 多读一拍 /ɪd/",
+                        "joined 尾音读 /t/，guided 尾音只读轻音 /d/"
                     ],
                     "correctIndex": 1,
-                    "why": "join 以浊鼻音 /n/ 结尾，加 -ed 直接顺滑发 /d/；guide 以 /d/ 结尾，加 -ed 必须多读一拍 /ɪd/，掌握这条规则再也不会把 guided tour 漏写成 guide tour！"
+                    "why": "join 以浊鼻音 /n/ 结尾，加 -ed 直接顺滑发 /d/（不增加音节）；guide 以 /d/ 结尾，加 -ed 必须多读一拍 /ɪd/（/ˈɡaɪdɪd/），掌握这条规则再也不会把 guided tour 漏写成 guide tour！"
                 }
             }
         ],
@@ -194,32 +194,32 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据短文，学员们是如何让口语变得流利自然（fluent）的？",
                 "options": [
-                    "把每个孤立单词大声背诵十遍",
-                    "标出重读音节（stressed syllable）并跟读模仿整句的自然节奏（natural sentence rhythm）",
-                    "只背诵书面语法术语不听音频"
+                    "标出每个重读音节并跟读模仿整句的自然说话节奏",
+                    "反复孤立朗读单个生词并背诵英式发音的书面语法规则",
+                    "先默写城市摄影对话全文再逐词核对词典重音符号"
                 ],
-                "correctIndex": 1,
+                "correctIndex": 0,
                 "explanation": "原文最后一句指出 “Instead of reading single words, students mark every stressed syllable and copy the natural sentence rhythm until their speech sounds fluent.”"
             }
         },
         "scaffoldedDrills": [
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【辅元连读 + 弱读特训】注意 pick up an 连读为 /pɪ-kʌ-pən/，且 photography 的重音落在第二音节 tog 上：",
+                "phoneticTip": "【辅元连读 + 重音移位】注意动词短语与不定冠词之间的辅元连读弱读，以及四音节学科名词的重音落在第二音节上。",
                 "speakText": "Students pick up an entry form for the photography club.",
                 "template": "Students pick up [0] entry form for the [1] club.",
                 "expectedWords": ["an", "photography"]
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【-ed 尾音与复数 -s 听辨】booked 的 -ed 遇后面元音轻滑为 /t/，而 guided 以 d 结尾会清晰多读一拍 /ˈɡaɪdɪd/，千万别漏写 ed！",
+                "phoneticTip": "【-ed 尾音与复数 -s 听辨】注意清辅音后的过去式词尾 -ed 轻读为 /t/，以 /d/ 结尾的动词加 -ed 多读一拍 /ɪd/，以及句尾名词的清辅音复数词尾 /s/。",
                 "speakText": "Visitors booked a guided tour and recorded local accents.",
                 "template": "Visitors [0] a [1] tour and recorded local [2].",
                 "expectedWords": ["booked", "guided", "accents"]
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【高频拼写死角】空前有形容词 clear 修饰名词“发音”——牢记动词是 pronounce，变名词后中间音节是 nun（没有 o）！",
+                "grammarTip": "【词性预判：形容词 + 不可数名词】空前有形容词 Clear，空后由 and 并列另一个名词短语 natural rhythm，此处必填单数抽象名词，注意重音后移后的元音弱化拼写。",
                 "contextBefore": "Clear",
                 "contextAfter": "and natural rhythm help candidates score higher in speaking.",
                 "answers": ["pronunciation"],
@@ -230,11 +230,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "新学员通过跟读简短对话来改善他们的英语发音。",
                 "grammarHint": "先立主谓宾骨架（New learners improve their English pronunciation），再用介词短语（by repeating short dialogues）挂在句尾表方式。",
                 "chunks": [
-                    "New learners",
+                    "new learners",
                     "improve",
                     "their English pronunciation",
                     "by repeating",
-                    "short dialogues."
+                    "short dialogues"
                 ],
                 "distractorChunks": ["their English pronounciation", "repeat short dialogues"],
                 "fullSentence": "New learners improve their English pronunciation by repeating short dialogues."
@@ -290,12 +290,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "按照“跟着发音切音节”的方法，environment（环境）最自然的音节切分是哪一组？",
                     "options": [
-                        "e · n · v · i · r · o · n · ment",
-                        "en · vi · ron · ment（4 块，清楚提醒中间有个 ron，绝不漏 n！）",
-                        "envir · onm · ent"
+                        "env · ir · onm · ent",
+                        "en · vir · on · me · nt",
+                        "en · vi · ron · ment"
                     ],
-                    "correctIndex": 1,
-                    "why": "切成 en · vi · ron · ment 四块后，不仅一口气就能顺畅读出来，还能治好 80% 考生漏写中间字母 n 的老毛病！"
+                    "correctIndex": 2,
+                    "why": "顺着每个元音切分为 en · vi · ron · ment 四块后，不仅一口气就能顺畅读出来，还能清楚提醒第三块是 ron，彻底治好 80% 考生漏写中间字母 n 的老毛病！"
                 }
             },
             {
@@ -315,9 +315,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "看到生词 “implementation” 站在句首，虽然不确定具体词义，你能立刻断定它是什么词性吗？",
                     "options": [
-                        "名词（尾巴是 -tion，大概率是这句话的主语核心词！）",
-                        "动词（句首第一个词一定是动词）",
-                        "副词（用来修饰时间）"
+                        "名词，带 -tion 后缀且常在句首充当主语核心词",
+                        "动词，位于句首第一个位置通常充当核心谓语动作",
+                        "副词，放在句首主要用来修饰整句话发生的时间背景"
                     ],
                     "correctIndex": 0,
                     "why": "-tion 是英文最标准的名词后缀，站在句首紧跟谓语动词前，妥妥就是主语核心词！"
@@ -340,8 +340,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "在短语 “an effective requirement” 中，哪一个词才是被修饰的核心名词？",
-                    "options": ["an", "effective（-ive 形容词尾巴）", "requirement（-ment 名词尾巴）"],
-                    "correctIndex": 2,
+                    "options": [
+                        "带 -ive 后缀位于中间位置的 effective",
+                        "带 -ment 后缀位于短语末尾的 requirement",
+                        "位于最前端引出整个名词结构的冠词组合 an effective"
+                    ],
+                    "correctIndex": 1,
                     "why": "effective 带 -ive 尾巴是形容词（“有效的”），用来修饰后面带 -ment 尾巴的核心名词 requirement（“要求”）。"
                 }
             }
@@ -406,7 +410,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             {
                 "word": "alternative",
                 "syllables": ["al", "ter", "na", "tive"],
-                "morphemeTip": "alter(改变/另一个) + native ➔ 另一条可选的路 ➔ 替代方案；可替代的",
+                "morphemeTip": "源自拉丁语 alternus（轮流的、另一选择的，与词根 alter『另一个』同源）+ 形容词后缀 -ative，与 native 无关",
                 "phonetic": "/ɔːlˈtɜːnətɪv/",
                 "pos": "n.",
                 "zh": "替代方案，备选办法（亦可作 adj.）"
@@ -450,18 +454,18 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "短文中现代学生宿舍采用太阳能供暖的目的是什么？",
                 "options": [
-                    "提高学生的住宿申请费",
-                    "营造可持续的（sustainable）校园环境",
-                    "取消五月前的线上申请流程"
+                    "降低暑期合租公寓的押金并简化五月前的线上申请",
+                    "为地铁线周边的国际旅客提供短期低预算住宿选择",
+                    "通过高效清洁能源供暖来建设可持续的环保校园环境"
                 ],
-                "correctIndex": 1,
+                "correctIndex": 2,
                 "explanation": "原文第三句明确指出 “use effective solar heating to build a sustainable campus environment”，即打造可持续的环保校园环境。"
             }
         },
         "scaffoldedDrills": [
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "空前有形容词 affordable（买得起的），且不可数无复数 ➔ 填“双写 c 双写 m”的 13 字母住宿核心长词：",
+                "grammarTip": "【不可数名词预判】空前有形容词 affordable 且无不定冠词 a/an，空后接介词 for，此处必填表示住宿空间的不可数抽象名词（词尾不加复数 -s）。",
                 "contextBefore": "The university guarantees affordable",
                 "contextAfter": "for all first-year overseas students.",
                 "answers": ["accommodation"],
@@ -479,12 +483,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "校内住宿需要一份提早提交的线上申请表。",
                 "grammarHint": "注意 accommodation 不可数（谓语动词配三单 requires），形容词 early 和 online 站在名词 application 前面修饰它。",
                 "chunks": [
-                    "Campus accommodation",
+                    "campus accommodation",
                     "requires",
                     "an early",
-                    "online application."
+                    "online application"
                 ],
-                "distractorChunks": ["require", "Campus accommodations"],
+                "distractorChunks": ["require", "campus accommodations"],
                 "fullSentence": "Campus accommodation requires an early online application."
             },
             {
@@ -492,10 +496,10 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "合租公寓为国际学生提供了一个价格实惠的替代方案。",
                 "grammarHint": "形容词 affordable（-able 尾巴）修饰名词 alternative（替代方案），对象用 for international students 挂在句尾。",
                 "chunks": [
-                    "Shared flats",
+                    "shared flats",
                     "provide",
                     "an affordable alternative",
-                    "for international students."
+                    "for international students"
                 ],
                 "distractorChunks": ["an affordably alternative", "provides"],
                 "fullSentence": "Shared flats provide an affordable alternative for international students."
@@ -563,12 +567,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "阅读中遇到没背过的长词 “irreversible environmental damage”，靠前缀 ir- 和后缀 -ible 能瞬间猜出什么意思？",
                     "options": [
-                        "轻微且容易修复的破坏",
-                        "不可逆转的环境破坏（ir- 表否定“不” + revers 翻转 + -ible“能…的” ➔ 无法翻回来的！）",
-                        "反复发生的自然现象"
+                        "周期性反复出现且容易在短期内修复的环境损耗",
+                        "无法逆转恢复原状、已经造成永久后果的环境破坏",
+                        "尚未被官方环境监测报告充分证实的潜在局部生态风险"
                     ],
                     "correctIndex": 1,
-                    "why": "ir- 是 in- 在 r 开头的词根前的变体（表否定），reverse 是逆转，-ible 是能够…的，三块一拼立刻得出“不可逆转的”！"
+                    "why": "ir- 是 in- 在 r 开头词根前的变体（表否定“不”），revers 是翻转/逆转，-ible 是“能够…的”，三块一拼立刻得出“无法翻回来的、不可逆转的环境破坏”！"
                 }
             },
             {
@@ -589,12 +593,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "如果文章说 “Many factory owners underestimate the cost of water treatment.”，对应判断题哪种意思？",
                     "options": [
-                        "工厂主认为水处理成本比实际要高（那是 overestimate 高估！）",
-                        "工厂主把水处理成本想得太低了（under- 在标准之下 + estimate 估计 = 低估！）",
-                        "工厂主拒绝支付任何水费"
+                        "许多工厂主对水处理所需成本的预估低于实际水平",
+                        "许多工厂主把水处理所需成本预估得比实际支出水平更高",
+                        "许多工厂主因水处理费用过高而削减日常治污预算"
                     ],
-                    "correctIndex": 1,
-                    "why": "under- 代表“低于实际水平”，over- 代表“超出实际水平”；考场看清这两个前缀就能躲开 90% 的程度反转陷阱！"
+                    "correctIndex": 0,
+                    "why": "under- 代表“在标准之下/低于实际水平”（underestimate = 低估），而认为成本比实际更高则是 overestimate（高估）；看清这两个前缀就能躲开 90% 的程度反转陷阱！"
                 }
             },
             {
@@ -615,11 +619,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "看到句子 “Wetland plants naturally purify agricultural wastewater.” 中间的 purify 是什么词性和含义？",
                     "options": [
-                        "形容词，表示非常干净",
-                        "动词（-ify 后缀代表“使…变纯净”，即自然净化农业废水，充当全句核心谓语！）",
-                        "人物名词，表示清洁工"
+                        "形容词，修饰后面的农业废水并表示水质已经十分纯净",
+                        "名词，指代湿地植物分泌出的一种天然水体过滤物",
+                        "动词，表示使受污染的农业废水变纯净并充当谓语"
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 2,
                     "why": "-ify 是典型的使动动词后缀（pure + ify ➔ purify 使纯净/净化），在主语 Wetland plants 后面充当核心谓语动词。"
                 }
             }
@@ -729,9 +733,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据短文第一句，是什么原因导致官员们低估（underestimate）了森林砍伐的破坏力？",
                 "options": [
-                    "生态学家拒绝提供雨水净化数据",
-                    "具有误导性的经济报告（misleading economic reports）",
-                    "风力发电站占用了过多城市土地"
+                    "过度拥挤的城市地区在干旱夏季出现了严重缺水危机",
+                    "长期以来具有误导性的经济报告掩盖了真实生态代价",
+                    "当地山丘扩建可再生风力发电站占用了原有的林地空间"
                 ],
                 "correctIndex": 1,
                 "explanation": "首句主干清晰指出 “misleading economic reports caused officials to underestimate the damage of deforestation”，即误导性的经济报告造成了低估。"
@@ -788,12 +792,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "许多规划者低估了过度拥挤城市里的住房压力。",
                 "grammarHint": "主语 Many planners + 核心动词 underestimate（低估）+ 宾语 housing pressure + 地点挂件 in overcrowded cities。",
                 "chunks": [
-                    "Many planners",
+                    "many planners",
                     "underestimate",
                     "housing pressure",
-                    "in overcrowded cities."
+                    "in overcrowded cities"
                 ],
-                "distractorChunks": ["overestimate", "in overcrowd cities."],
+                "distractorChunks": ["overestimate", "in overcrowd cities"],
                 "fullSentence": "Many planners underestimate housing pressure in overcrowded cities."
             },
             {
@@ -801,13 +805,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "现代化过滤设备利用可再生太阳能来净化受污染的河水。",
                 "grammarHint": "主谓宾先站稳（Modern filters purify polluted river water），工具方式（with renewable solar energy）挂在句尾。",
                 "chunks": [
-                    "Modern filters",
+                    "modern filters",
                     "purify",
                     "polluted river water",
                     "with renewable",
-                    "solar energy."
+                    "solar energy"
                 ],
-                "distractorChunks": ["pure", "insufficient solar energy."],
+                "distractorChunks": ["pure", "insufficient solar energy"],
                 "fullSentence": "Modern filters purify polluted river water with renewable solar energy."
             }
         ],
@@ -842,8 +846,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "在句子 “New freshmen register online courses.” 中，哪一个词是整句话的【核心动作（谓语动词）】？",
-                    "options": ["New freshmen", "register", "online courses"],
-                    "correctIndex": 1,
+                    "options": [
+                        "freshmen",
+                        "courses",
+                        "register"
+                    ],
+                    "correctIndex": 2,
                     "why": "register（注册/选课）表示主语发出的核心动作；左边 New freshmen 是发出动作的人（主语），右边 online courses 是注册的对象（宾语）。"
                 }
             },
@@ -864,11 +872,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "为什么上面句中的 “written” 不是整句话的核心谓语动词？",
                     "options": [
-                        "因为 written 在这里只是修饰 assignment 的形容词（“书面的作业”），真正的动作发动机是 check！",
-                        "因为英文句子可以随便放两个并列谓语",
-                        "因为 advisors 不是人，不能发出动作"
+                        "因为 written 是过去时动词，不能和复数主语 advisors 搭配",
+                        "因为 written 只是修饰 assignment 的分词定语，真谓语是 check",
+                        "因为英文简单句允许同时并列 check 和 written 两个核心谓语动词"
                     ],
-                    "correctIndex": 0,
+                    "correctIndex": 1,
                     "why": "check（检查）才是导师发出的核心动作；written 放在名词 assignment 前面只是过去分词作定语（“书面的”）。"
                 }
             },
@@ -889,8 +897,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "读句子 “Applicants need to confirm their email.” 谁才是真正的【主干谓语动词】？",
-                    "options": ["Applicants", "confirm", "need"],
-                    "correctIndex": 2,
+                    "options": [
+                        "主语后直接表达当前需求的 need",
+                        "句中表达具体确认动作的 confirm",
+                        "句尾表示被确认对象的词 email"
+                    ],
+                    "correctIndex": 0,
                     "why": "confirm 前面戴了小帽子 to，属于 need 的宾语部分（需要去确认…）；真正代表主语当前核心动作的谓语动词是 need！"
                 }
             }
@@ -988,11 +1000,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据短文，新生在学业导师（academic advisor）的帮助下完成了哪件事？",
                 "options": [
-                    "在周五前批改完所有人的阅读作业",
-                    "确认均衡的每周课程日程表（confirm a balanced weekly schedule）",
-                    "独自搭建院系选课网站"
+                    "确认一份兼顾各门功课、安排均衡的每周课程日程表",
+                    "在院系选课网站上自行独立注册四门大一必修的核心课程",
+                    "在周五下午截止前通过数字门户提交首份阅读课作业"
                 ],
-                "correctIndex": 1,
+                "correctIndex": 0,
                 "explanation": "原文第三句主干为 “advisor helps each student to confirm a balanced weekly schedule”，即导师协助每位学生确认每周课表。"
             }
         },
@@ -1016,10 +1028,10 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "国际新生在校园网站上注册他们的核心课程。",
                 "grammarHint": "严格按英文【主语 + 核心谓语 + 宾语 + 地点状语】语序组装，千万别把“在校园网站上”像中文一样塞到动词前面！",
                 "chunks": [
-                    "International freshmen",
+                    "international freshmen",
                     "register",
                     "their core courses",
-                    "on the campus website."
+                    "on the campus website"
                 ],
                 "distractorChunks": ["to register", "registers"],
                 "fullSentence": "International freshmen register their core courses on the campus website."
@@ -1029,12 +1041,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "学业导师帮助新生在周五前确认每周课表。",
                 "grammarHint": "主语 Academic advisors（复数配原形动词 help）+ 宾语 new students + 宾补 to confirm a weekly schedule + 时间 before Friday。",
                 "chunks": [
-                    "Academic advisors",
+                    "academic advisors",
                     "help",
                     "new students",
                     "to confirm",
                     "a weekly schedule",
-                    "before Friday."
+                    "before Friday"
                 ],
                 "distractorChunks": ["helps", "confirming"],
                 "fullSentence": "Academic advisors help new students to confirm a weekly schedule before Friday."
@@ -1083,12 +1095,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "把上面例句里的四个介词短语（During... / from... / across... / by...）全部打括号拿掉后，剩下的句子主干是什么？",
                     "options": [
-                        "Rush hours travel city.",
-                        "Quiet suburbs subway.",
-                        "Commuters travel.（通勤族出行——两秒看穿全句骨架！）"
+                        "Commuters travel.",
+                        "Rush hours travel.",
+                        "Suburbs by subway."
                     ],
-                    "correctIndex": 2,
-                    "why": "rush hours 在 During 后、suburbs 在 from 后、city 在 across 后、subway 在 by 后，统统是介词宾语挂件；只有 commuters 是自由的真主语！"
+                    "correctIndex": 0,
+                    "why": "rush hours 在 During 后、suburbs 在 from 后、city 在 across 后、subway 在 by 后，统统是介词宾语挂件；剥离后全句主谓骨架仅剩 Commuters travel（通勤族出行）！"
                 }
             },
             {
@@ -1109,11 +1121,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "为什么例句里的动词用的是单数 “attracts”，而不是跟着紧挨着它的复数 “stations” 用 attract？",
                     "options": [
-                        "因为 stations 被介词 near 管着，只是地点挂件；真正的主语是括号外面的单数 facility！",
-                        "因为英国人习惯在复数后面加 s",
-                        "因为 pedestrians 是复数"
+                        "因为宾语 many pedestrians 是复数名词，谓语动词需要反向用单数形式",
+                        "因为地点名词 stations 表示公共场所整体时在语法上只能搭配单数谓语动词",
+                        "因为 stations 属于介词 near 的修饰挂件，真正的主语是单数 facility"
                     ],
-                    "correctIndex": 0,
+                    "correctIndex": 2,
                     "why": "主谓一致永远只看【没被介词管辖的真正主语】！stations 在介词 near 短语内部，绝不能决定主句谓语单复数。"
                 }
             },
@@ -1137,7 +1149,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                     "question": "想用英文地道表达“行人在没有红绿灯的情况下穿过繁忙街道很危险”中的“行人在没有交通信号的情况下穿过街道”，哪句语序最地道？",
                     "options": [
                         "Pedestrians without traffic signals across busy streets walk.",
-                        "Pedestrians walk across busy streets without traffic signals.（主谓 Pedestrians walk 先立住，再挂路线 across... 与伴随条件 without...！）",
+                        "Pedestrians walk across busy streets without traffic signals.",
                         "Without traffic signals walk pedestrians across busy streets."
                     ],
                     "correctIndex": 1,
@@ -1237,11 +1249,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "把短文第二句 “Near the terminal, a public sports facility with convenient showers serves busy office workers.” 的介词挂件全剥掉后，真正的主谓宾主干是？",
                 "options": [
-                    "Terminal serves showers.",
-                    "A public sports facility serves busy office workers.（公共体育设施服务上班族）",
-                    "Convenient showers serve workers."
+                    "The terminal with showers serves busy office workers.",
+                    "Convenient showers near the terminal serve office workers.",
+                    "A public sports facility serves busy office workers."
                 ],
-                "correctIndex": 1,
+                "correctIndex": 2,
                 "explanation": "Near the terminal（方位挂件）和 with convenient showers（特征挂件）都是介词短语；真正的主干是 facility（单数主语）+ serves（单数谓语）+ busy office workers（宾语）。"
             }
         },
@@ -1265,12 +1277,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "安静郊区的居民每天早上乘地铁前往商业区通勤。",
                 "grammarHint": "主语 Residents + 后置介词定语 in quiet suburbs + 谓语 commute + 方向 to the business district + 方式 by subway + 时间 every morning。",
                 "chunks": [
-                    "Residents",
+                    "residents",
                     "in quiet suburbs",
                     "commute",
                     "to the business district",
                     "by subway",
-                    "every morning."
+                    "every morning"
                 ],
                 "distractorChunks": ["commutes", "every morning by subway commute"],
                 "fullSentence": "Residents in quiet suburbs commute to the business district by subway every morning."
@@ -1280,12 +1292,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "地铁站附近的新健身设施吸引了许多行人。",
                 "grammarHint": "先摆单数主语 The new fitness facility，紧跟方位挂件 near the subway station，再用单数谓语 attracts 接宾语 many pedestrians。",
                 "chunks": [
-                    "The new fitness facility",
+                    "the new fitness facility",
                     "near the subway station",
                     "attracts",
-                    "many pedestrians."
+                    "many pedestrians"
                 ],
-                "distractorChunks": ["attract", "many pedestrian."],
+                "distractorChunks": ["attract", "many pedestrian"],
                 "fullSentence": "The new fitness facility near the subway station attracts many pedestrians."
             },
             {
@@ -1333,7 +1345,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                     "options": [
                         "Modern technology is transform daily communication.",
                         "Modern technology transform daily communication.",
-                        "Modern technology transforms daily communication.（单数主语 + 实义动词加 -s！）"
+                        "Modern technology transforms daily communication."
                     ],
                     "correctIndex": 2,
                     "why": "transform 本身就是实义动词，绝不能在前面乱加 is；且主语 Modern technology 是第三人称单数，动词必须加 -s 变成 transforms。"
@@ -1357,11 +1369,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "小作文折线图横轴是 1995 年到 2015 年，写“煤炭使用量在 2008 年下降了”，该选哪个词形？",
                     "options": [
-                        "declines",
-                        "declined（2008 年已彻底成为历史，果断用一般过去时！）",
-                        "has declined"
+                        "declined — 2008 年属于已完结的过去时间点",
+                        "declines — 图表题描述客观统计数据一律用一般现在时",
+                        "has declined — 2008 年的降幅持续至今"
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 0,
                     "why": "in 2008 是明确完结的过去时间点，严禁用现在完成时 has declined，必须用一般过去时 declined。"
                 }
             },
@@ -1383,11 +1395,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "看到句首写着 “Since 2018, the city government ___ three new metro lines.” 空格该填哪个？",
                     "options": [
-                        "built",
-                        "builds",
-                        "has built（看到 Since + 过去年份，从 2018 累计至今，单数主语必配 has built！）"
+                        "built — 2018 年是明确的过去年份，直接用一般过去时",
+                        "has built — Since 贯通至今，单数主语配现在完成时",
+                        "have built — 修建了三条地铁线属于复数概念，配 have"
                     ],
-                    "correctIndex": 2,
+                    "correctIndex": 1,
                     "why": "Since 2018 表示“从 2018 年算起直到今天”，主语 government 视为单数整体，标准答案是 has built。"
                 }
             }
@@ -1485,9 +1497,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "为什么短文第一句用一般过去时 “overtook”，而第二句却改用现在完成时 “have expanded”？",
                 "options": [
-                    "因为第一句绑定了已结束的历史年份 in 2018，而第二句的时间状语是贯通至今的 Over the past decade",
-                    "因为 expand 这个词没有过去式",
-                    "纯粹为了变换句式随机选时态"
+                    "首句绑定已结束的历史年份 2018，次句时间状语贯通过去十年至今",
+                    "首句主语电子下载量属于不可数抽象概念，次句主语公共图书馆属于复数名词",
+                    "首句描述数据短暂波动用过去时，次句描述长期客观规律必须用完成时"
                 ],
                 "correctIndex": 0,
                 "explanation": "in 2018 是彻底结束的历史时间点，必用一般过去时 overtook；Over the past decade（过去十年至今）连接过去与现在，必用现在完成时 have expanded。"
@@ -1515,11 +1527,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "在 2018 年，电子下载量最终反超了纸质书借阅量。",
                 "grammarHint": "看到明确历史年份 In 2018，核心动词 overtake 必须变成不规则过去式 overtook！",
                 "chunks": [
-                    "In 2018,",
+                    "in 2018,",
                     "electronic downloads",
                     "finally",
                     "overtook",
-                    "printed book loans."
+                    "printed book loans"
                 ],
                 "distractorChunks": ["overtake", "have overtaken"],
                 "fullSentence": "In 2018, electronic downloads finally overtook printed book loans."
@@ -1529,10 +1541,10 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "在过去十年间，公共图书馆逐渐扩大了它们的数字数据库。",
                 "grammarHint": "看到贯通至今的信号词 Over the past decade，复数主语 public libraries 必须配现在完成时 have gradually expanded！",
                 "chunks": [
-                    "Over the past decade,",
+                    "over the past decade,",
                     "public libraries",
                     "have gradually expanded",
-                    "their digital databases."
+                    "their digital databases"
                 ],
                 "distractorChunks": ["gradually expand", "has gradually expanded"],
                 "fullSentence": "Over the past decade, public libraries have gradually expanded their digital databases."
@@ -1587,7 +1599,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "录音里重音狠狠砸在前半拍、后半拍一闪而过：“FIF-ty dollars”，你应该写多少？",
-                    "options": ["15", "50（首音节重读且短促，一定是几十 -ty！）", "55"],
+                    "options": [
+                        "15",
+                        "50",
+                        "55"
+                    ],
                     "correctIndex": 1,
                     "why": "FIF-ty 重音落在第一音节，代表 50；如果是 15，录音会把重音拖在后面的 -TEEN 上（fif-TEEN）。"
                 }
@@ -1608,7 +1624,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "听到预约参考号（reference number）报出：“R - F - oh - triple four - nine”，正确写法是？",
-                    "options": ["RF04449", "RFO349", "RF0449"],
+                    "options": [
+                        "RF04449",
+                        "RFO3449",
+                        "RF04499"
+                    ],
                     "correctIndex": 0,
                     "why": "前两位是字母 RF，数字串里的 oh 是 0，triple four 是三个 4（444），最后跟上 9，合起来是 RF04449。"
                 }
@@ -1630,11 +1650,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "如果题目写着 “Postcode: ______”，下面哪一个格式最符合地道英式邮编规范？",
                     "options": [
-                        "100084（纯六位数字）",
-                        "GL52 9AT（全部大写字母搭配阿拉伯数字，标准英式两段结构）",
-                        "gl fifty-two nine at"
+                        "10008420",
+                        "gl52-9at",
+                        "GL52 9AT"
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 2,
                     "why": "英式邮编由大写字母与阿拉伯数字组成两段结构（如 GL52 9AT），字母一律大写，数字直接写阿拉伯数字即可。"
                 }
             }
@@ -1733,32 +1753,32 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据确认单，旅客需要支付的最低押金（minimum deposit）与大学生折扣（discount）分别是多少？",
                 "options": [
-                    "押金 13 英镑，折扣 50%",
-                    "押金 30 英镑（thirty pounds），折扣 15%（fifteen percent）",
-                    "押金 15 英镑，折扣 30%"
+                    "最低押金 13 英镑，大学生预订折扣 50%",
+                    "最低押金 15 英镑，大学生预订折扣 30%",
+                    "最低押金 30 英镑，大学生预订折扣 15%"
                 ],
-                "correctIndex": 1,
+                "correctIndex": 2,
                 "explanation": "原文明确区分了 -ty 与 -teen：minimum deposit of thirty (30) pounds，以及 a fifteen (15) percent discount。"
             }
         },
         "scaffoldedDrills": [
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【-ty vs -teen 重音对比精听】听清首音节重读的 forty（拼写无 u！）还是尾音节重读的 fourteen，以及“押金”核心词：",
+                "phoneticTip": "【-ty vs -teen 重音拍子精听】注意辨别重音砸在首音节、尾音短促的整十数词（勿与尾音节拖长的十几混淆），以及冠词 a 后面的形容词与单数名词连读。",
                 "speakText": "Guests pay a minimum deposit of forty pounds before check-in.",
                 "template": "Guests pay a [0] [1] of [2] pounds before check-in.",
                 "expectedWords": ["minimum", "deposit", "forty"]
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【自我修正数字 + 预订参考号】注意说话人说到 sorry 改口后的真正百分比单词（fifteen），以及句尾的“参考编号”：",
+                "phoneticTip": "【口误修正 + 后重音数词精听】注意捕捉转折改口词之后的最终有效数字（重音落在后半拍长元音），以及句中与句尾的单数双音节与三音节名词。",
                 "speakText": "Students get a ten—sorry, fifteen percent discount with a booking reference.",
                 "template": "Students get a ten—sorry, [0] percent [1] with a booking [2].",
                 "expectedWords": ["fifteen", "discount", "reference"]
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "空前有不定冠词 a 和形容词 refundable（可退还的），表示入住前先交的一笔担保金，必填单数名词：",
+                "grammarTip": "空前有不定冠词 a 和形容词 refundable（可退还的），表示入住前先交的一笔担保金，必填可数单数名词。",
                 "contextBefore": "Every guest must pay a refundable",
                 "contextAfter": "of thirty pounds upon arrival.",
                 "answers": ["deposit"],
@@ -1766,7 +1786,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "注意听重音落在后半拍拖长的 -TEEN 还是前半拍短促的 -TY（可填阿拉伯数字或英文数词）：",
+                "grammarTip": "注意听重音落在后半拍拖长的 -teen 还是前半拍短促的 -ty（可填阿拉伯数字或英文数词）。",
                 "contextBefore": "Full-time university students receive a",
                 "contextAfter": "percent discount on weekly railcards.",
                 "answers": ["15", "fifteen"],
@@ -1777,11 +1797,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "每位客人必须在登记表上清晰拼写他们的姓氏和邮政编码。",
                 "grammarHint": "主语 Every guest + 情态动词加原形 must spell + 宾语 their surname and postcode + 方式副词 clearly + 地点挂件 on the registration form。",
                 "chunks": [
-                    "Every guest",
+                    "every guest",
                     "must spell",
                     "their surname and postcode",
                     "clearly",
-                    "on the registration form."
+                    "on the registration form"
                 ],
                 "distractorChunks": ["must spells", "post code"],
                 "fullSentence": "Every guest must spell their surname and postcode clearly on the registration form."
@@ -1820,12 +1840,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "下面哪一组星期与月份的拼写 100% 零瑕疵、能在雅思机考直接拿分？",
                     "options": [
-                        "Wensday, Febuary",
-                        "wednesday, february（首字母没大写）",
-                        "Wednesday, February（首字母大写 + 哑音 d 与双 r 全部到位！）"
+                        "Wednesday, February",
+                        "Wednsday, Feburary",
+                        "wednesday, february"
                     ],
-                    "correctIndex": 2,
-                    "why": "星期与月份属于专有名词，首字母必须大写；Wednesday 中间的 d 与 February 第一个 r 缺一不可。"
+                    "correctIndex": 0,
+                    "why": "星期与月份属于专有名词，首字母必须大写（小写判零分）；同时 Wednesday 中间不发音的 d 与 e、February 前后的两个 r 缺一不可。"
                 }
             },
             {
@@ -1847,12 +1867,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "听力卷面印着 “Campers must carry their own cooking ______.” 录音说 “cooking equipment”，下面哪个写法能得分？",
                     "options": [
-                        "equipments（画蛇添足加了 s，直接判 0 分！）",
-                        "an equipment（不可数前乱加 an，0 分！）",
-                        "equipment（纯正不可数单数原形，稳稳拿分！）"
+                        "equipments",
+                        "equipment",
+                        "equippment"
                     ],
-                    "correctIndex": 2,
-                    "why": "equipment 是雅思听力阅读写作通考的头号不可数名词，永远只写原形 equipment！"
+                    "correctIndex": 1,
+                    "why": "equipment 是雅思听力阅读写作通考的头号不可数名词，永远只写单数原形 equipment；词尾误加 -s、前面乱加冠词 an 或中间误双写 p 均直接判零分！"
                 }
             },
             {
@@ -1874,12 +1894,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "题目要求 ONE WORD ONLY，卷面印着 “pick up tickets at the ______”，录音说 “at the main entrance”，你该填什么？",
                     "options": [
-                        "main entrance（两个词，超字数直接归零！）",
-                        "entrance（果断砍掉形容词 main，精准保留核心单数名词 entrance！）",
-                        "the entrance"
+                        "连带形容词写 main entrance",
+                        "连带定冠词写 the entrance",
+                        "仅填写单个核心名词 entrance"
                     ],
-                    "correctIndex": 1,
-                    "why": "在 ONE WORD ONLY 铁律下，遇到“形容词 + 核心名词”，砍掉修饰词留下决定意义的灵魂名词 entrance 即为标准满分答案。"
+                    "correctIndex": 2,
+                    "why": "在 ONE WORD ONLY 铁律下，写 main entrance 或重复抄写 the entrance 都因超过一词上限直接判零分；砍掉修饰词保留核心名词 entrance 即为满分答案。"
                 }
             }
         ],
@@ -1987,9 +2007,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "观察短文第三句中的 luggage（行李）与 equipment（设备），它们在语法形式上遵守了哪条听力铁律？",
                 "options": [
-                    "前面都加了不定冠词 a",
-                    "两个词都是不可数名词，既没有加 a/an，词尾也绝不加复数 -s！",
-                    "两个词都加了复数 -s"
+                    "两个词前面都必须加上不定冠词 a 或 an 来表示单件物品",
+                    "两个词均属不可数名词，前面不加 a/an 且词尾不加复数 -s",
+                    "两个词被形容词修饰时必须在词尾加上复数 -s 来表示多件行李与器材"
                 ],
                 "correctIndex": 1,
                 "explanation": "heavy luggage 与 lighting equipment 严格遵守不可数名词零冠词 a/an、零复数 -s 的核心语法规则。"
@@ -1998,21 +2018,21 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【第一阶日历拼写大考】同时考验哑音 d 的“周三”、双 r 的“二月”（首字母均需大写！）以及 ch 发 /ʃ/ 的“宣传册”：",
+                "phoneticTip": "【专有名词弱读与哑音听辨】注意法语借词中辅音字母组合发 /ʃ/ 的摩擦音，以及星期与月份专有名词在语流中的不发音辅音与弱读元音（专有名词首字母需大写）。",
                 "speakText": "Visitors collect a free brochure on Wednesday, fourteenth February.",
                 "template": "Visitors collect a free [0] on [1], fourteenth [2].",
                 "expectedWords": ["brochure", "Wednesday", "February"]
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【不可数双雄排雷】听清“行李”（双写 g）和“设备器材”，哪怕前面有 heavy 和 audio，词尾也绝不能多加 s！",
+                "phoneticTip": "【不可数名词零尾音与定冠词变音】注意句中两个集合不可数名词词尾均无复数摩擦音，以及定冠词 the 在元音开头名词前变读为 /ði/ 的连读现象。",
                 "speakText": "Guests leave heavy luggage downstairs and borrow audio equipment at the entrance.",
                 "template": "Guests leave heavy [0] downstairs and borrow audio [1] at the [2].",
                 "expectedWords": ["luggage", "equipment", "entrance"]
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【ONE WORD ONLY + 元音冠词 an】空前印有 an，答案必是元音音素开头的单数名词（注意中间不发音的字母 h）：",
+                "grammarTip": "【元音冠词预判】空前印有不定冠词 an，答案必是元音音素开头的单数可数名词（注意词中不发音的辅音字母，切勿重复抄写冠词 an）。",
                 "contextBefore": "The gallery will organize an",
                 "contextAfter": "of modern wildlife photographs next month.",
                 "answers": ["exhibition"],
@@ -2020,7 +2040,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【ONE WORD ONLY】星期专有名词：首字母大写，牢记音节切分 Wed-nes-day 中间不发音的 d！",
+                "grammarTip": "【专有名词预判】空前有频率词 every，空后接时间名词 morning，此处必填星期专有名词（首字母必须大写，注意词中不发音的塞音字母）。",
                 "contextBefore": "Guided museum tours are free every",
                 "contextAfter": "morning for overseas students.",
                 "answers": ["Wednesday"],
@@ -2031,13 +2051,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "在周三上午，游客必须在美术馆北入口寄存沉重的行李。",
                 "grammarHint": "【第一阶通关验收】时间挂件 On Wednesday mornings 放句首加逗号 + 主语谓语宾语 tourists must store heavy luggage（不可数零复数！）+ 地点挂件 at the north entrance。",
                 "chunks": [
-                    "On Wednesday mornings,",
+                    "on Wednesday mornings,",
                     "tourists",
                     "must store",
                     "heavy luggage",
-                    "at the north entrance."
+                    "at the north entrance"
                 ],
-                "distractorChunks": ["heavy luggages", "On Wensday mornings,"],
+                "distractorChunks": ["heavy luggages", "on Wensday mornings,"],
                 "fullSentence": "On Wednesday mornings, tourists must store heavy luggage at the north entrance."
             }
         ],
@@ -2076,8 +2096,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "在例句 “Local authorities introduced a policy which reduces traffic congestion.” 中，挂钩词 which 指代前面的哪一个词？",
-                    "options": ["Local authorities", "a policy（紧挨在 which 左边的先行词名词！）", "traffic congestion"],
-                    "correctIndex": 1,
+                    "options": [
+                        "句首发出出台动作的 Local authorities",
+                        "句尾充当从句宾语的 traffic congestion",
+                        "主句动词后面表示新政策的宾语词组 a policy"
+                    ],
+                    "correctIndex": 2,
                     "why": "定语从句挂钩词（which/that/who）默认钩住紧挨在它左边的核心名词（先行词 a policy），整节车厢都在说明这项政策的作用。"
                 }
             },
@@ -2099,12 +2123,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "大作文想写非限制性定语从句：“政府投资了地铁网络，这缓解了交通拥堵。” 逗号后面该选哪个？“The government invested in metro networks, ______ eased traffic congestion.”",
                     "options": [
-                        "that（逗号后写 that 是雅思写作经典语法扣分项！）",
-                        "which（非限制性定语从句，逗号后用 which 指代前面扩建地铁这件事或地铁网络，满分标准写法！）",
-                        "who"
+                        "which — 逗号后引导非限制性定语从句指代前文事物或整件事",
+                        "that — 定语从句万能关系词，可直接放在逗号后面指代地铁网",
+                        "where — 前面地铁网络属于城市地点概念，逗号后必用关系副词"
                     ],
-                    "correctIndex": 1,
-                    "why": "英文语法严禁在非限制性定语从句的逗号后面使用 that；用 , which 既可指代先行词物，也可指代前面整个主句事件！"
+                    "correctIndex": 0,
+                    "why": "英文语法严禁在非限制性定语从句的逗号后面使用 that；同时从句 eased traffic congestion 缺少主语，不能用关系副词 where，用 , which 既可作主语指代地铁网也可指代整件事！"
                 }
             },
             {
@@ -2125,9 +2149,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "在句子 “Vehicles that burn diesel fuel produce harmful emissions.” 中，整句话真正的【主句谓语动词】是哪个？",
                     "options": [
-                        "burn（它被关在 that burn diesel fuel 拖车里修饰 Vehicles！）",
-                        "produce（括起 that...fuel 拖车后的第二个动词，才是主句真谓语！）",
-                        "diesel"
+                        "burn — 紧跟在 that 后面最先出现的实义动作",
+                        "produce — 跳过定语从句后统领全句的主干谓语",
+                        "harmful — 位于句尾排放物前面描述危害程度的核心词"
                     ],
                     "correctIndex": 1,
                     "why": "把 “[that burn diesel fuel]” 括起来跳过，主干一清二楚：Vehicles（车辆）+ produce（产生）+ harmful emissions（有害排放物）！"
@@ -2237,11 +2261,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "用定语从句剥离法看短文第二句 “Older trucks which release toxic emissions now pay daily charges...”，旧卡车（Older trucks）发出的主句核心动作是什么？",
                 "options": [
-                    "pay（缴纳每日费用——which release toxic emissions 只是修饰旧卡车的定语拖车！）",
-                    "release（排放尾气是全句唯一主干谓语）",
-                    "breathe（呼吸空气）"
+                    "release — 紧跟关系词向街道排放有毒尾气",
+                    "limits — 限制首都中心街道的严重道路拥堵",
+                    "pay — 在市中心街道按规定缴纳每日通行费用"
                 ],
-                "correctIndex": 0,
+                "correctIndex": 2,
                 "explanation": "把 “[which release toxic emissions]” 括起来跳过，主句主谓宾清晰浮现：Older trucks now pay daily charges！"
             }
         },
@@ -2265,13 +2289,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "地方当局出台了一项限制严重道路拥堵的交通政策。",
                 "grammarHint": "先写主句（Local authorities introduced a transport policy），再在先行词 policy 后面紧跟 which 引导的定语拖车（which limits severe road congestion）。",
                 "chunks": [
-                    "Local authorities",
+                    "local authorities",
                     "introduced",
                     "a transport policy",
                     "which limits",
-                    "severe road congestion."
+                    "severe road congestion"
                 ],
-                "distractorChunks": ["who limits", "severe road congestions."],
+                "distractorChunks": ["who limits", "severe road congestions"],
                 "fullSentence": "Local authorities introduced a transport policy which limits severe road congestion."
             },
             {
@@ -2279,13 +2303,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "居住在繁忙高速公路附近的城市居民饱受严重空气污染之苦。",
                 "grammarHint": "主语 Urban residents 后面直接挂上 who 定语从句（who live near busy highways），再接主句谓语 suffer from 与不可数宾语 heavy air pollution。",
                 "chunks": [
-                    "Urban residents",
+                    "urban residents",
                     "who live",
                     "near busy highways",
                     "suffer from",
-                    "heavy air pollution."
+                    "heavy air pollution"
                 ],
-                "distractorChunks": ["which live", "heavy air pollutions."],
+                "distractorChunks": ["which live", "heavy air pollutions"],
                 "fullSentence": "Urban residents who live near busy highways suffer from heavy air pollution."
             },
             {
@@ -2351,12 +2375,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "读句首主语从句：“______ researchers discovered in the ice core challenged earlier climate models.”（研究人员在冰芯中所发现的东西挑战了早期的气候模型），句首该填哪个引导词？",
                     "options": [
-                        "That（discovered 后面缺了宾语“发现了什么”，that 不能充当宾语成分！）",
-                        "What（What = the data that，既引导句首主语从句，又充当 discovered 的宾语，意为“所发现的事物”！）",
-                        "Whether"
+                        "What — 引导主语从句并兼作 discovered 的宾语",
+                        "That — 引导主语从句打包研究人员在冰芯中的既定发现事实",
+                        "Whether — 引导主语从句表达冰芯发现是否挑战旧模型"
                     ],
-                    "correctIndex": 1,
-                    "why": "从句里谓语 discovered 后面缺宾语，必须派自带名词成分的 What 上场（What researchers discovered = 研究人员所发现的事实）。"
+                    "correctIndex": 0,
+                    "why": "从句里谓语 discovered 后面缺宾语（that 不能充当宾语成分），必须派自带名词成分的 What 上场（What = the data that，意为“研究人员所发现的事物”）。"
                 }
             },
             {
@@ -2377,11 +2401,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "在例句 “Recent trials challenge the assumption that multitasking improves study outcomes.” 中，实验结果到底支不支持“一心多用能提升学习成果”？",
                     "options": [
-                        "支持，因为后面写了 improves study outcomes",
-                        "不支持（否定）！因为主句动词是 challenge（挑战/质疑）这个 assumption（假设），说明该假设站不住脚！",
-                        "文章未提及"
+                        "明确支持，因为从句直接写出了能提升学习成果的正面结论",
+                        "尚未定论，因为实验只提出了假设而并未给出正反验证结果",
+                        "明确反对，因为主句动词直接质疑并推翻了这一流行假设"
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 2,
                     "why": "这就是雅思阅读最经典的同位语陷阱！that 从句只是摆出靶子观点（假设的内容），主句谓语 challenge 才是作者和实验对这个靶子的否定态度！"
                 }
             },
@@ -2403,11 +2427,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "判断句子 “Many linguists remain skeptical about the notion that AI will replace human translators.” 中的 `that AI will replace human translators` 是什么从句？",
                     "options": [
-                        "同位语从句（AI will replace human translators 主谓宾完整无缺，直接等于前面的抽象观念 notion！）",
-                        "定语从句（that 充当 replace 的宾语）",
-                        "时间状语从句"
+                        "定语从句，关系代词 that 在从句内部充当动词 replace 的宾语成分",
+                        "同位语从句，that 后主谓宾完整并直接揭示抽象名词 notion 的内容",
+                        "宾语从句，直接跟在形容词 skeptical 后面充当整句话的受事动作对象"
                     ],
-                    "correctIndex": 0,
+                    "correctIndex": 1,
                     "why": "去掉 that 后，“AI（主）will replace（谓）human translators（宾）”结构 100% 完整，专门揭示 notion（观念）的具体命题内容，是标准的同位语从句！"
                 }
             }
@@ -2517,11 +2541,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据短文第三句，专家们对 “teenagers process multiple screens effortlessly”（青少年能轻松同时处理多块屏幕）这一假设持什么态度？",
                 "options": [
-                    "完全赞同并大力推广",
-                    "持怀疑态度（remain skeptical about the popular assumption that...）",
-                    "认为从未出现过这种现象"
+                    "持怀疑与否定态度，认为不受干扰的专注才能带来更佳学业成果",
+                    "持赞同与推广态度，认为当代青少年已具备高效处理多块屏幕的能力",
+                    "持中立观望态度，认为平板电脑通知对深度阅读的影响尚无共识"
                 ],
-                "correctIndex": 1,
+                "correctIndex": 0,
                 "explanation": "主句明确写出 “Many experts remain skeptical about the popular assumption that...”，skeptical（怀疑的）直接否定了后面同位语从句里的流行臆断。"
             }
         },
@@ -2545,12 +2569,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "研究人员调查了早期的音乐训练是否能改善学习成果。",
                 "grammarHint": "主语谓语 Researchers investigated + 悬念引导词 whether（是否）+ 完整宾语从句 early music training improves learning outcomes。",
                 "chunks": [
-                    "Researchers",
+                    "researchers",
                     "investigated",
                     "whether",
                     "early music training",
                     "improves",
-                    "learning outcomes."
+                    "learning outcomes"
                 ],
                 "distractorChunks": ["what", "improve"],
                 "fullSentence": "Researchers investigated whether early music training improves learning outcomes."
@@ -2560,14 +2584,14 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "科学家们达成了一项明确共识，即充足的睡眠能保护记忆力。",
                 "grammarHint": "用 reach a clear consensus that... 同位语从句结构，that 后面接主谓宾完整的客观事实句 sufficient sleep protects memory。",
                 "chunks": [
-                    "Scientists",
+                    "scientists",
                     "reached",
                     "a clear consensus",
                     "that",
                     "sufficient sleep",
-                    "protects memory."
+                    "protects memory"
                 ],
-                "distractorChunks": ["which", "protect memory."],
+                "distractorChunks": ["which", "protect memory"],
                 "fullSentence": "Scientists reached a clear consensus that sufficient sleep protects memory."
             },
             {
@@ -2615,11 +2639,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                     "question": "下面哪一句是零语法错误、能直接写进大作文的 7 分让步句？",
                     "options": [
                         "Although remote work is flexible, but teamwork may suffer.",
-                        "Although remote work is flexible, teamwork may suffer.（砍掉多余的 but，逗号后直接立主句！）",
-                        "Although remote work is flexible, however teamwork may suffer."
+                        "Although remote work is flexible, teamwork may suffer.",
+                        "Although remote work is flexible, however teamwork suffers."
                     ],
                     "correctIndex": 1,
-                    "why": "Although 是从属连词，本身已完成两分句连接；选项 B 无多余连词，干净标准。"
+                    "why": "Although 是从属连词，本身已完成主从两分句的连接；逗号后面若再叠加并列连词 but 或无分号隔开的副词 however 均属语法硬伤，直接接干净主句才是满分写法。"
                 }
             },
             {
@@ -2640,11 +2664,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "读完例句 “While tourism boosts local income, fragile ecosystems deteriorate rapidly.”，作者对当地无节制旅游业的真正态度是？",
                     "options": [
-                        "大力赞扬，因为它增加了当地收入（掉进前半句 While 诱饵坑！）",
-                        "担忧与警示，重心在逗号后面“脆弱生态系统正在迅速恶化”",
-                        "完全中立，没有倾向"
+                        "担忧与警示，论述重心落在逗号后主句“脆弱生态系统正在迅速恶化”",
+                        "赞赏与肯定，论述重心落在句首从句“旅游业显著增加了当地居民收入”",
+                        "客观折中，认为当地旅游创收与生态环境恶化两方面重要程度完全对等"
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 0,
                     "why": "While 放在句首等于 Although（尽管），只做礼貌让步；逗号后的主句 “fragile ecosystems deteriorate rapidly” 才是作者真正敲响的警钟！"
                 }
             },
@@ -2666,8 +2690,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "小作文对比两类能源数据时：“法国核电占比高达 70%，______ 邻国德国更依赖风能与太阳能。” 空格填哪个词最地道？",
-                    "options": ["because", "whereas（专门用于两类对象的对称反差对比！）", "therefore"],
-                    "correctIndex": 1,
+                    "options": [
+                        "because — 引出法国核电占比偏高的深层原因",
+                        "therefore — 顺势推导邻国发展风光能源的结果",
+                        "whereas — 在句中连接两类对象的对称反差对比"
+                    ],
+                    "correctIndex": 2,
                     "why": "法国重核电 vs 德国重风光，属于典型的双边对称反差，用逗号加 whereas 连接既紧凑又极具剑桥学术感。"
                 }
             }
@@ -2772,9 +2800,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "综合全文的 Although 与 Nevertheless 两大转折重心，作者对推广电动公交车的核心立场是？",
                 "options": [
-                    "反对推广，因为初期投资太贵且冬季充电慢",
-                    "坚定支持推广：尽管前期投入高且有人质疑充电速度，但电动公交维护更省且能防止空气质量恶化",
-                    "建议保留传统柴油公交车队"
+                    "反对盲目推广，认为前期电池采购投入过高且冬季充电速度仍遭司机质疑",
+                    "坚定支持推广，认为电动公交维护成本更低且能防止城市空气质量迅速恶化",
+                    "主张暂缓替换，建议保留传统柴油车队直到冬季快充技术彻底成熟之后再议"
                 ],
                 "correctIndex": 1,
                 "explanation": "首句 Although 让步完前期投入后，主句立刻亮明核心判断 “prove highly beneficial”；末句更在 Nevertheless 后强调没有它空气质量将迅速恶化（deteriorate）。"
@@ -2802,14 +2830,14 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "虽然电动公交车需要高昂的初期投资，但城市能省下长期的维护成本。",
                 "grammarHint": "牢记铁律：前半句用了 Although，逗号后面直接写主句 cities save long-term maintenance costs，严禁加 but！",
                 "chunks": [
-                    "Although",
+                    "although",
                     "electric buses",
                     "require",
                     "high initial investment,",
                     "cities save",
-                    "long-term maintenance costs."
+                    "long-term maintenance costs"
                 ],
-                "distractorChunks": ["but cities save", "long-term maintainance costs."],
+                "distractorChunks": ["but cities save", "long-term maintainance costs"],
                 "fullSentence": "Although electric buses require high initial investment, cities save long-term maintenance costs."
             },
             {
@@ -2817,14 +2845,14 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "年长市民偏爱纸质报纸，反观年轻人则依赖数字新闻信息流。",
                 "grammarHint": "对称反差对比：前半句写甲方，打逗号后用 whereas（反观/然而）引出乙方 young adults rely on digital news feeds。",
                 "chunks": [
-                    "Older citizens",
+                    "older citizens",
                     "prefer",
                     "printed newspapers,",
                     "whereas",
                     "young adults",
-                    "rely on digital news feeds."
+                    "rely on digital news feeds"
                 ],
-                "distractorChunks": ["nevertheless", "relies on digital news feeds."],
+                "distractorChunks": ["nevertheless", "relies on digital news feeds"],
                 "fullSentence": "Older citizens prefer printed newspapers, whereas young adults rely on digital news feeds."
             },
             {
@@ -2890,12 +2918,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "读句子 “Products designed by innovative engineers attract global buyers.” 谁才是整句话真正的【主干谓语动词】？",
                     "options": [
-                        "designed（如果它是真谓语，后面的 attract 就没主语了！）",
-                        "attract（designed by innovative engineers 是修饰 Products 的“被…设计的”挂件，attract 才是真谓语！）",
-                        "innovative"
+                        "designed — 紧接主语之后最先出现的过去式核心动作",
+                        "innovative — 决定产品能否赢得全球买家的关键特征词",
+                        "attract — 跳过后置被动分词短语之后的唯一主句真谓语"
                     ],
-                    "correctIndex": 1,
-                    "why": "designed by... = which are designed by...（由创新工程师设计的产品），括起这串被动分词挂件后，主干即 Products attract global buyers！"
+                    "correctIndex": 2,
+                    "why": "如果 designed 是真谓语，后面的 attract 就没有连词和主语了；designed by innovative engineers 等于 which are designed by...（后置被动分词挂件），括起跳过后主干即 Products attract global buyers！"
                 }
             },
             {
@@ -2916,9 +2944,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "想表达“由智能机器人组装的汽车”，空格该填哪个分词形式？“vehicles ______ by smart robots”",
                     "options": [
-                        "assembling（汽车自己组装别人？）",
-                        "assembled（汽车是“被机器人组装”，被动承受动作 + by 标志，必用 -ed 过去分词！）",
-                        "assemble"
+                        "assembling — 用现在分词修饰汽车正在持续进行的生产过程",
+                        "assembled — 汽车被动承受组装动作，用过去分词作定语",
+                        "assemble — 跟在复数名词后面直接使用动词原形表示常态"
                     ],
                     "correctIndex": 1,
                     "why": "汽车（vehicles）与组装（assemble）是被动承受关系，且后面有明显的被动施动者 by smart robots，果断用 assembled。"
@@ -2942,11 +2970,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "用句尾分词升级大作文句子：“Cities expand metro lines, ______ severe road congestion.”（从而缓解了严重的道路拥堵），该填哪个？",
                     "options": [
-                        "reduce（英文严禁单靠一个逗号直接连接两个独立谓语动词！）",
-                        "reduced",
-                        "reducing（逗号后用 -ing 分词作自然结果状语，既地道零语病又尽显复杂句功底！）"
+                        "reducing — 逗号后用现在分词顺势引出自然伴随的结果",
+                        "reduce — 逗号后直接跟动词原形与前面主句构成并列谓语动作",
+                        "reduced — 逗号后用过去分词表示道路拥堵已被彻底消除"
                     ],
-                    "correctIndex": 2,
+                    "correctIndex": 0,
                     "why": "单靠逗号连两个谓语属于严重语法错误（Comma Splice）；改用现在分词 reducing 充当自然结果状语，语法严丝合缝！"
                 }
             }
@@ -3055,11 +3083,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "在短文第一句 “Precision components manufactured in modern robotics plants meet strict international standards.” 中，整句话真正的谓语动词是哪个？",
                 "options": [
-                    "manufactured（被制造出来的）",
-                    "meet（符合/满足——manufactured in... 只是修饰 components 的 -ed 被动分词挂件！）",
-                    "standards"
+                    "meet — 跳过后置被动分词修饰语之后统领全句的主干谓语",
+                    "manufactured — 紧跟主语核心词后表示生产动作的谓语",
+                    "strict — 限定国际工业检测标准严格程度的核心表语词"
                 ],
-                "correctIndex": 1,
+                "correctIndex": 0,
                 "explanation": "manufactured in modern robotics plants 是后置被动分词短语（= which are manufactured...），整句主谓宾主干是 Precision components meet strict international standards！"
             }
         },
@@ -3085,11 +3113,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "在自动化工厂里制造的电子零部件符合严格的全球标准。",
                 "grammarHint": "主语 Electronic components 后面紧跟 -ed 被动分词短语 manufactured in automated plants（被制造的），再接主句谓语宾语 meet strict global standards。",
                 "chunks": [
-                    "Electronic components",
+                    "electronic components",
                     "manufactured",
                     "in automated plants",
                     "meet",
-                    "strict global standards."
+                    "strict global standards"
                 ],
                 "distractorChunks": ["manufacturing", "meets"],
                 "fullSentence": "Electronic components manufactured in automated plants meet strict global standards."
@@ -3099,11 +3127,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "现代化工厂使危险的装配线实现自动化，从而消除了代价高昂的人为失误。",
                 "grammarHint": "主句写完（Modern factories automate dangerous assembly lines,），句尾打逗号接现在分词伴随结果（eliminating costly human errors.）。",
                 "chunks": [
-                    "Modern factories",
+                    "modern factories",
                     "automate",
                     "dangerous assembly lines,",
                     "eliminating",
-                    "costly human errors."
+                    "costly human errors"
                 ],
                 "distractorChunks": ["eliminate", "eliminated"],
                 "fullSentence": "Modern factories automate dangerous assembly lines, eliminating costly human errors."
@@ -3171,12 +3199,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "小作文工业流程图写“废玻璃首先在工厂里被分类和清洗”，下面哪一句被动语态完全正确？",
                     "options": [
-                        "Waste glass first sorts and cleans in the plant.",
-                        "Waste glass is first sorted and cleaned in the plant.（glass 不可数单数 + is sorted and cleaned 被分类与清洗！）",
-                        "Workers are sorted waste glass in the plant."
+                        "Waste glass is first sorted and cleaned in the plant.",
+                        "Waste glass first sorts and cleans inside the plant.",
+                        "Workers are first sorted waste glass inside the plant."
                     ],
-                    "correctIndex": 1,
-                    "why": "废玻璃（waste glass）是动作承受者（被分类、被清洗），必须使用 be + 过去分词（is sorted and cleaned）。"
+                    "correctIndex": 0,
+                    "why": "废玻璃（waste glass）是不可数名词且为动作承受者（被分类、被清洗），必须搭配单数被动语态 is first sorted and cleaned。"
                 }
             },
             {
@@ -3196,11 +3224,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "在阅读长句中看到 “It is often argued by urban economists that...”，最快抓住全句核心观点的读法是？",
                     "options": [
-                        "往回翻前一段找 It 指代哪座城市",
-                        "一眼认出 It is...that 是引出学者观点的形式主语外壳，目光直接锁定 that 后面的主谓宾命题！",
-                        "把 that 后面的内容当成次要例子跳过"
+                        "立即回读上一段末尾句子，确认形式代词 It 具体指代哪座目标城市",
+                        "重点分析介词 by 后的学者头衔，略过 that 后的次要举例",
+                        "认出形式主语固定外壳，目光直接跳到 that 后面抓主谓宾命题"
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 2,
                     "why": "形式主语 It 并不指代上文某件物品，只是给后面的 that 从句占位置；真正的核心观点 100% 在 that 从句内部！"
                 }
             },
@@ -3221,12 +3249,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "下面哪一句是符合剑桥学术规范的零语病句子？",
                     "options": [
-                        "Many evidences were happened in the laboratory.",
-                        "Significant evidence was collected to test the hypothesis.（evidence 不可数配单数 was collected + to do 目的状语！）",
-                        "An evidence demonstrates the hypothesis."
+                        "Many new evidences were happened inside the laboratory.",
+                        "Significant evidence was collected to test the hypothesis.",
+                        "An important evidence clearly demonstrates this hypothesis."
                     ],
                     "correctIndex": 1,
-                    "why": "evidence 不可数，既不加 an 也不加 s，搭配单数被动谓语 was collected 与目的状语 to test the hypothesis 严谨地道。"
+                    "why": "evidence 永远不可数（严禁加 an 或复数 -s），且不及物动词 happen 绝无被动语态 were happened；用 Significant evidence 搭配单数被动谓语 was collected 与目的状语 to test the hypothesis 才严谨地道。"
                 }
             }
         ],
@@ -3333,11 +3361,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "短文第二句为了保持客观严谨的科研语体，是如何表达“为了验证临床假说，在大学实验室进行了三次对照实验”的？",
                 "options": [
-                    "We did three trials in a lab because we wanted to test a hypothesis.",
-                    "To test a clinical hypothesis, three controlled trials were conducted in a university laboratory.（目的状语 To test... + 被动语态 were conducted！）",
-                    "A clinical hypothesis conducted three trials."
+                    "We did three controlled trials in a university laboratory because we wanted to test it.",
+                    "A clinical hypothesis actively conducted three controlled trials in a university lab.",
+                    "To test a clinical hypothesis, three controlled trials were conducted in a university laboratory."
                 ],
-                "correctIndex": 1,
+                "correctIndex": 2,
                 "explanation": "原文采用句首 To do 目的状语搭配标准学术被动句 were conducted，既简练严谨又避免了主观第一人称。"
             }
         },
@@ -3363,12 +3391,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "人们普遍公认，充足的休息能保护大脑健康。",
                 "grammarHint": "套用大作文万能形式主语开场句壳 It is widely acknowledged that...，后面接完整客观事实句 sufficient rest protects brain health。",
                 "chunks": [
-                    "It is",
+                    "it is",
                     "widely acknowledged",
                     "that",
                     "sufficient rest",
                     "protects",
-                    "brain health."
+                    "brain health"
                 ],
                 "distractorChunks": ["widely acknowledge", "protect"],
                 "fullSentence": "It is widely acknowledged that sufficient rest protects brain health."
@@ -3378,10 +3406,10 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "为了验证这项假说，三次记忆实验在一所大学实验室里被实施。",
                 "grammarHint": "句首放目的状语 To test this hypothesis, 主句采用复数过去时被动语态 three memory trials were conducted + 地点 in a university laboratory。",
                 "chunks": [
-                    "To test this hypothesis,",
+                    "to test this hypothesis,",
                     "three memory trials",
                     "were conducted",
-                    "in a university laboratory."
+                    "in a university laboratory"
                 ],
                 "distractorChunks": ["conducted", "was conducted"],
                 "fullSentence": "To test this hypothesis, three memory trials were conducted in a university laboratory."
@@ -3450,12 +3478,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "在阅读倒装句 “Rarely do urban planners anticipate such rapid population growth.” 中，谁是真正的主语和核心实义动作？",
                     "options": [
-                        "Rarely 是主语，do 是核心实义动作",
-                        "urban planners 是主语，anticipate（预料）是核心动作（do 只是因 Rarely 置首而提前的助动词！）",
-                        "这是一句漏印了问号的疑问句"
+                        "Rarely 充当全句主语，提前的 do 则是表达执行动作的核心谓语",
+                        "urban planners 是主语，anticipate 是核心实义动作",
+                        "population growth 是主语，句首构成省略了问号的一般疑问句式"
                     ],
                     "correctIndex": 1,
-                    "why": "还原成正常语序即 “Urban planners rarely anticipate...”，把提前的助动词 do 放回原位，主谓宾瞬间水落石出！"
+                    "why": "否定副词 Rarely 置首触发部分倒装，do 只是提前的助动词；还原成正常语序即 Urban planners rarely anticipate...，因此主语是 urban planners，核心实义动作是 anticipate（预料）！"
                 }
             },
             {
@@ -3477,12 +3505,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "下面哪一句 `Not only...` 句首倒装句 100% 语法零失误？",
                     "options": [
-                        "Not only public libraries preserve heritage, but they also offer free internet.",
-                        "Not only does remote work save commuting time, but it also reduces traffic emissions.（does 提前 + 动词原形 save + 后半句正常三单 reduces！）",
-                        "Not only does remote work saves commuting time, but it also reduces emissions."
+                        "Not only does remote work save commuting time, but it also reduces traffic emissions.",
+                        "Not only remote work saves commuting time, but it also reduces urban traffic emissions.",
+                        "Not only does remote work saves commuting time, but it also reduces traffic emissions."
                     ],
-                    "correctIndex": 1,
-                    "why": "选项 A 漏了助动词 do；选项 C 在 does 后面误加了 s（saves）；只有选项 B 严格遵守“does + 主语 + 动词原形”与“后半句正常语序”！"
+                    "correctIndex": 0,
+                    "why": "Not only 置首时前半句必须部分倒装为“助动词 does + 主语 + 动词原形 save”（漏写助动词 does 或在 does 后误加 -s 写成 saves 均属语法错误），后半句则恢复正常陈述语序 it also reduces！"
                 }
             },
             {
@@ -3504,9 +3532,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "在上面这句三层嵌套长句中，总共出现了四个动词（seem / fund / demonstrate / can mitigate），哪一个才是统领全句的【主句顶层谓语】？",
                     "options": [
-                        "seem（被关在 Although 让步从句里）",
-                        "fund（被关在 that 定语从句里修饰 policies）",
-                        "demonstrate（剥掉 Although 外皮并跳过 that fund... 定语拖车后的主句唯一核心发动机！）"
+                        "seem — 位于句首第一分句内最先出现的系动词谓语",
+                        "fund — 紧跟主句名词后面表资助动作的实义动词",
+                        "demonstrate — 跳过前两层从句后的主句顶层谓语"
                     ],
                     "correctIndex": 2,
                     "why": "seem 归 Although 管，fund 归第一个 that（定语从句）管，can mitigate 归第二个 that（宾语从句）管；唯有 demonstrate 是顶层主句谓语！"
@@ -3618,9 +3646,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "用本课“三层嵌套剥洋葱法”解剖末句（“Although some pessimists claim that habitat collapse is inevitable, global treaties which curb carbon output show that...”），作者真正想表达的主句核心结论是？",
                 "options": [
-                    "栖息地崩溃完全不可避免，人类无能为力（掉进 Although 悲观者让步从句陷阱！）",
-                    "遏制碳排放的全球条约表明，协同行动能够减轻跨国生态灾难（global treaties... show that coordinated action can mitigate disasters）",
-                    "生态灾难从不跨越国界"
+                    "海洋栖息地崩溃已完全不可避免，各国签订的减排条约难以扭转极地变暖",
+                    "遏制碳排放的全球条约表明，各国协同行动能够有效减轻跨国蔓延的生态灾难",
+                    "极地海冰消融引发的洪灾严格受国界限制，仅对沿海渔业小镇造成局部冲击"
                 ],
                 "correctIndex": 1,
                 "explanation": "砍掉句首 Although 让步外皮，再括起 treaties 后面的 which curb carbon output 定语拖车，主句核心果核即 global treaties show that coordinated action can mitigate disasters！"
@@ -3650,15 +3678,15 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "绿色公共交通不仅能减少碳排放，而且还能减轻城市空气污染。",
                 "grammarHint": "使用 C1 倒装公式：Not only does + 单数主语 green transit + 动词原形 reduce...! 后半句恢复正常语序 , but it also mitigates...!",
                 "chunks": [
-                    "Not only does",
+                    "not only does",
                     "green transit",
                     "reduce",
                     "carbon emissions,",
                     "but it also",
                     "mitigates",
-                    "urban air pollution."
+                    "urban air pollution"
                 ],
-                "distractorChunks": ["reduces", "Not only green transit"],
+                "distractorChunks": ["reduces", "not only green transit"],
                 "fullSentence": "Not only does green transit reduce carbon emissions, but it also mitigates urban air pollution."
             },
             {
@@ -3666,12 +3694,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "城市规划者极少目睹生物多样性发生如此史无前例的变化。",
                 "grammarHint": "把否定词 Seldom 置于句首触发现在完成时部分倒装：Seldom + have + 复数主语 urban planners + 过去分词 witnessed...!",
                 "chunks": [
-                    "Seldom",
+                    "seldom",
                     "have",
                     "urban planners",
                     "witnessed",
                     "such unprecedented changes",
-                    "in biodiversity."
+                    "in biodiversity"
                 ],
                 "distractorChunks": ["urban planners have", "has"],
                 "fullSentence": "Seldom have urban planners witnessed such unprecedented changes in biodiversity."
@@ -3719,9 +3747,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "听力卷面问 “Who pays for monthly water and gas bills?” 录音里中介说 “The owner of the flat covers those utilities.” 空格填哪个一词角色？",
-                    "options": ["tenant（租客）", "landlord（房东 = owner of the flat！）", "agent"],
-                    "correctIndex": 1,
-                    "why": "owner of the flat（房屋所有人）正是 landlord（房东）的标准同义释义；tenant 是付房租住进去的房客。"
+                    "options": [
+                        "填入单数角色名词 tenant",
+                        "填入单数角色名词 housemate",
+                        "填入单数角色名词 landlord"
+                    ],
+                    "correctIndex": 2,
+                    "why": "owner of the flat（房屋所有人）正是 landlord（房东）的标准同义释义；tenant 是签约入住的租客，housemate 是合租室友。"
                 }
             },
             {
@@ -3743,12 +3775,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "录音说 “There is a broken cleaner in the cupboard—we need a new ______ cleaner.”（需要一台新吸尘器），哪个拼写能拿分？",
                     "options": [
-                        "vaccum（写成了双 c 单 u，80% 考生踩坑判 0 分！）",
-                        "vacuum（vac·u·um：单 c + 双写 u，满分标准拼写！）",
+                        "vacuum",
+                        "vaccum",
                         "vacume"
                     ],
-                    "correctIndex": 1,
-                    "why": "vacuum 是剑桥听力拼写死亡率最高的生活词之一，务必记住：一个 c，两个连着的 u（vac-u-um）！"
+                    "correctIndex": 0,
+                    "why": "vacuum（吸尘器）是剑桥听力拼写死亡率最高的生活词之一，按音节 vac·u·um 记忆：一个 c 接两个连写的 u，误写成双 c 单 u 的 vaccum 或 vacume 均直接判零分！"
                 }
             },
             {
@@ -3769,7 +3801,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "听力笔记写着 “Outdoor area: a sunny ______ overlooking the garden”（俯瞰花园的阳光露台），正确拼写是？",
-                    "options": ["terace", "terrace（ter·race，牢记中间双写 rr！）", "terrasse"],
+                    "options": [
+                        "terace",
+                        "terrace",
+                        "terrasse"
+                    ],
                     "correctIndex": 1,
                     "why": "terrace 源自词根 terr（土地平台，同 territory），中间必须双写 r。"
                 }
@@ -3879,32 +3915,32 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "对比短文中的 wooden furniture 与 electric appliances / cooking utensils，为什么只有后两者加了复数 -s？",
                 "options": [
-                    "因为木制家具只有一件",
-                    "因为 furniture（家具总称）永远不可数，而 appliance（电器）和 utensil（厨具）是可数名词，泛指多种电器厨具必用复数！",
-                    "因为 landlord 后面不能出现复数"
+                    "furniture 属于不可数集合名词，而电器与厨具均为可数名词故用复数",
+                    "公寓内木制家具仅配置了一件单品，而厨房电器与烹饪器皿均配有多套",
+                    "形容词 wooden 修饰的名词习惯用单数，分词修饰的名词则必须加复数"
                 ],
-                "correctIndex": 1,
+                "correctIndex": 0,
                 "explanation": "furniture 属于抽象集合不可数名词（零复数），而 appliances 与 utensils 为标准可数名词，泛指配齐的各类电器与厨具时使用复数。"
             }
         },
         "scaffoldedDrills": [
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【租房家具双写 + 不可数精听】听清“房东”（合写无空格）、不可数的“家具”以及双 t 双 s 的“床垫”：",
+                "phoneticTip": "【失去爆破与不可数名词听辨】注意复合名词内部的辅音失去爆破、不可数总称名词的弱读词尾 /tʃə/，以及句尾双音节可数名词的短元音重读。",
                 "speakText": "The landlord replaced the old furniture and bought a firm mattress.",
                 "template": "The [0] replaced the old [1] and bought a firm [2].",
                 "expectedWords": ["landlord", "furniture", "mattress"]
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【厨房电器与露台复数听辨】注意 electric 与 appliances 的辅元连读，以及 cooking 后面的“厨房器皿”复数形式：",
+                "phoneticTip": "【复数词尾 /ɪz/ 与 /z/ 听辨】注意并列宾语中两个可数名词分别带多音节复数尾音 /ɪz/ 与浊辅音复数尾音 /z/，以及句尾场所名词的央元音弱读。",
                 "speakText": "Tenants clean kitchen appliances and cooking utensils near the terrace.",
                 "template": "Tenants clean kitchen [0] and cooking [1] near the [2].",
                 "expectedWords": ["appliances", "utensils", "terrace"]
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【拼写死亡率第一词】空前有 a new，空后有 cleaner（吸尘器）——牢记“单 c + 双写 uu”！",
+                "grammarTip": "【名词定语预判】空前有不定冠词与形容词 a new，空后接核心名词 cleaner 构成固定家电搭配，注意听清双元音连缀的准确拼写。",
                 "contextBefore": "The flat needs a new",
                 "contextAfter": "cleaner for the living room carpet.",
                 "answers": ["vacuum"],
@@ -3912,7 +3948,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【双写 tt + 双写 ss】空前有冠词 a comfortable，指床上睡觉垫着的“床垫”：",
+                "grammarTip": "【单数可数名词预判】空前有冠词与形容词 a comfortable，并与后面的 a wooden desk 并列，此处必填卧室寝具单数可数名词。",
                 "contextBefore": "The upstairs bedroom comes with a comfortable",
                 "contextAfter": "and a wooden desk.",
                 "answers": ["mattress"],
@@ -3923,11 +3959,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "每位新租客在与房东签订合同前都会检查厨房电器。",
                 "grammarHint": "单数主语 Each new tenant 配三单动词 inspects + 复数宾语 the kitchen appliances + 时间介词短语 before signing a contract with the landlord。",
                 "chunks": [
-                    "Each new tenant",
+                    "each new tenant",
                     "inspects",
                     "the kitchen appliances",
                     "before signing a contract",
-                    "with the landlord."
+                    "with the landlord"
                 ],
                 "distractorChunks": ["inspect", "the kitchen furnitures"],
                 "fullSentence": "Each new tenant inspects the kitchen appliances before signing a contract with the landlord."
@@ -3967,12 +4003,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "听力题干写着 “Students can buy notebooks and pens at the campus ______ shop.”（校园文具店），哪个拼写完全正确？",
                     "options": [
-                        "stationary（带 a 的是形容词“静止不动的”，填进名词文具店判 0 分！）",
-                        "stationery（e 对应 pen 钢笔，特指纸笔文具，不可数零复数！）",
+                        "stationery",
+                        "stationary",
                         "stationnery"
                     ],
-                    "correctIndex": 1,
-                    "why": "记住口诀“钢笔 p-e-n 对应文具 station-e-ry；停车 p-a-rk 对应静止 station-a-ry”，考场永不混！"
+                    "correctIndex": 0,
+                    "why": "记住口诀“钢笔 p-e-n 对应纸笔文具 station-e-ry（不可数零复数）；停车 p-a-rk 对应静止不动的形容词 station-a-ry”，填错字母或双写 n 均判零分！"
                 }
             },
             {
@@ -3993,11 +4029,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "在图书馆场景听到管理员提醒 “You will be charged a daily penalty if the journal is overdue.” 这意味着什么？",
                     "options": [
-                        "期刊过期不还会按天收取逾期罚款",
-                        "每天都可以免费续借期刊",
-                        "图书馆会赠送一本新杂志"
+                        "外借学术期刊每天都可以前往流通柜台免费办理续借手续",
+                        "借阅的学术期刊一旦超期未还将会按天收取逾期罚金",
+                        "外借热门学术期刊需要提前按天支付固定押金费用"
                     ],
-                    "correctIndex": 0,
+                    "correctIndex": 1,
                     "why": "overdue 表示借阅超期未还，charge a daily penalty / fine 即按天收取逾期罚金。"
                 }
             },
@@ -4021,10 +4057,10 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                     "question": "拼写大考验：下面哪一组学术考核高频词的双写字母 100% 正确？",
                     "options": [
                         "assesment, disertation",
-                        "assessment（两组双写 ss），dissertation（双写 ss）",
-                        "assessmment, disserttation"
+                        "assessmment, disserttation",
+                        "assessment, dissertation"
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 2,
                     "why": "assess（评估）本身含两组双写 ss，加 -ment 后为 assessment；dissertation 中间有一组双写 ss。"
                 }
             }
@@ -4132,32 +4168,32 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据研究生手册，在什么唯一例外情况下学生可以晚于五月截止日期（May deadline）提交学位论文？",
                 "options": [
-                    "在校园商店没有买到文具",
-                    "因医疗健康原因获得了正式批准的延期（unless a formal extension is granted for medical reasons）",
-                    "错过了大礼堂的秋季迎新会"
+                    "缺席了中央大礼堂举办的秋季迎新周教学大纲说明会",
+                    "前期实验报告在平时课程考核中的得分尚未达到及格线",
+                    "因医疗健康原因向院系申请并获得了正式批准的延期"
                 ],
-                "correctIndex": 1,
+                "correctIndex": 2,
                 "explanation": "末句明确规定 “Every candidate must upload chapters before the May deadline, unless a formal extension is granted for medical reasons.”"
             }
         },
         "scaffoldedDrills": [
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【迎新礼堂与教学大纲精听】注意 in the 与 auditorium 的元音滑读，以及 syllabus 中间的 y 与双写 ll：",
+                "phoneticTip": "【多音节次重音与定冠词连读】注意五音节抽象名词的重音后移、定冠词 the 在元音音素前的 /ði/ 滑读，以及句尾三音节学术名词的首音节重读。",
                 "speakText": "Freshmen attend orientation in the auditorium and receive a course syllabus.",
                 "template": "Freshmen attend [0] in the [1] and receive a course [2].",
                 "expectedWords": ["orientation", "auditorium", "syllabus"]
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【Part 3 论文延期高频原句】听清双写 ss 的“学位论文”、配冠词 an 的“延期”以及合成词连写的“截止期限”：",
+                "phoneticTip": "【辅元连读与复合词首重音】注意不定冠词与元音开头名词的辅元连读、四音节学术名词在重读音节前的弱化央元音，以及句尾合成名词的首音节重读。",
                 "speakText": "You must request an extension for your dissertation before the Friday deadline.",
                 "template": "You must request an [0] for your [1] before the Friday [2].",
                 "expectedWords": ["extension", "dissertation", "deadline"]
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【易混双胞胎排雷】指在书店一楼售卖的纸笔文件夹“文具”——牢记 e 对应 pen，且不可数不加 s！",
+                "grammarTip": "【不可数集合名词预判】空前由 Folders, pens, and other office 引出总称概念，注意区分同音形容词与不可数集合名词的元音拼写差异。",
                 "contextBefore": "Folders, pens, and other office",
                 "contextAfter": "are sold on the ground floor of the bookshop.",
                 "answers": ["stationery"],
@@ -4165,7 +4201,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【两组双写 ss + ss】指占总成绩 40% 的平时课堂“考核评估”：",
+                "grammarTip": "【主谓一致语法反推】空前有形容词 Continuous 与名词定语 classroom，空后谓语为第三人称单数 accounts for，此处必填单数或不可数抽象名词。",
                 "contextBefore": "Continuous classroom",
                 "contextAfter": "accounts for forty percent of the final grade.",
                 "answers": ["assessment"],
@@ -4176,13 +4212,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "研究生在周五截止日期前与导师讨论他们的学位论文提纲。",
                 "grammarHint": "复数主语 Postgraduate students + 原形谓语 discuss + 宾语 their dissertation outline + 对象 with a tutor + 时间挂件 before the Friday deadline。",
                 "chunks": [
-                    "Postgraduate students",
+                    "postgraduate students",
                     "discuss",
                     "their dissertation outline",
                     "with a tutor",
-                    "before the Friday deadline."
+                    "before the Friday deadline"
                 ],
-                "distractorChunks": ["their disertation outline", "before the Friday dead line."],
+                "distractorChunks": ["their disertation outline", "before the Friday dead line"],
                 "fullSentence": "Postgraduate students discuss their dissertation outline with a tutor before the Friday deadline."
             }
         ],
@@ -4218,7 +4254,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "听力题干写着 “Free airport bus leaves from outside the main ______.” 录音说 “Wait right outside the main reception.” 该填什么？",
-                    "options": ["recieption", "reception（re·cep·tion，标准拼写一分到手！）", "receptions"],
+                    "options": [
+                        "recieption",
+                        "reception",
+                        "receptions"
+                    ],
                     "correctIndex": 1,
                     "why": "reception（前台接待处）源自 receive 的词根 cep，没有字母 i，且作前台讲时用单数。"
                 }
@@ -4241,12 +4281,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "公园地图与导览题常考“展馆/亭阁”（pavilion）与“纪念品”（souvenir），下面哪组拼写完全正确？",
                     "options": [
-                        "pavillion（误双写了 l）, souvenier",
-                        "pavilion（像百万 million 但只有一个 l！）, souvenir（sou·ve·nir）",
-                        "paviloin, suvenir"
+                        "pavillion, souvenier",
+                        "paviloin, souvernir",
+                        "pavilion, souvenir"
                     ],
-                    "correctIndex": 1,
-                    "why": "pavilion 中间只有一个 l（千万别受 million 影响双写 l！）；souvenir 是法语借词 sou + ve + nir。"
+                    "correctIndex": 2,
+                    "why": "pavilion 中间只有一个 l（虽与百万 million 押韵但绝不能双写 l！）；souvenir 是法语借词 sou + ve + nir。"
                 }
             },
             {
@@ -4267,11 +4307,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "录音里客服说 “Ticket prices cover coach transport and museum entry, but personal travel insurance is extra.” 这说明旅游保险怎么算？",
                     "options": [
-                        "已经免费包含在门票总价里",
-                        "不包含在票价内，需要额外另付费用（is extra / at additional cost）",
-                        "完全禁止购买"
+                        "不包含在门票总价之内，需要旅客自行额外付费购买",
+                        "已经同往返大巴车费及博物馆门票一起免费包含在总价内",
+                        "仅对十二人以上的团体旅客免费赠送个人旅游保险"
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 0,
                     "why": "but... is extra 是剑桥听力旅游预订最经典的排除转换：前面的交通和门票包含在内，但转折后的保险需额外自费！"
                 }
             }
@@ -4379,9 +4419,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据行前须知，游船上层甲板为旅客免费（Complimentary）提供什么？",
                 "options": [
-                    "个人旅游医疗保险（personal travel insurance）",
-                    "免费茶点饮料（Complimentary refreshments——注意 complimentary 等于 free！）",
-                    "超大件行李托运箱"
+                    "每位旅客出发前所需的个人旅游医疗保险与大件行李寄存服务",
+                    "供游船旅客在航行途中享用的免费茶点与饮品轻食服务",
+                    "植物园玻璃展馆周边的导览手册与手工陶瓷纪念品礼盒"
                 ],
                 "correctIndex": 1,
                 "explanation": "原文最后一句指出 “Complimentary refreshments are served on the upper deck”，其中 complimentary 是雅思听力 179 核心替换词（= free of charge 免费的）！"
@@ -4390,21 +4430,21 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【乘客行李与前台精听】注意 passenger 双写 ss、baggage 不可数双写 gg（无复数！）以及酒店“前台”：",
+                "phoneticTip": "【弱读音节 /ɪn/ 与 /ɪdʒ/ 听辨】注意三音节人物名词中间的央元音弱化、不可数名词词尾的浊塞擦音 /dʒ/，以及句尾清塞音在辅音前的失去爆破。",
                 "speakText": "Each passenger leaves heavy baggage at the hotel reception desk.",
                 "template": "Each [0] leaves heavy [1] at the hotel [2] desk.",
                 "expectedWords": ["passenger", "baggage", "reception"]
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【五音节行程表 + 复数茶点 + 单 l 展馆】把 i-tin-er-ar-y 拆成五拍稳稳写出，并注意 refreshments 的复数尾巴 s！",
+                "phoneticTip": "【五音节弱读连缀与复数尾音】注意五音节名词后半段的连续弱读音节节奏、可数复数名词词尾的清辅音簇 /ts/，以及句尾三音节名词的第二音节重读。",
                 "speakText": "Our tour itinerary includes free refreshments inside the garden pavilion.",
                 "template": "Our tour [0] includes free [1] inside the garden [2].",
                 "expectedWords": ["itinerary", "refreshments", "pavilion"]
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【法语借词拼写】空前有 local handmade（无冠词 a，泛指多种手工纪念品），注意词根 sou-ve-nir 并加复数 s：",
+                "grammarTip": "【零冠词复数反推】空前为形容词 local handmade 且无冠词 a/an，泛指集市售卖的各类特色物品，必填可数名词复数形式。",
                 "contextBefore": "Visitors can purchase local handmade",
                 "contextAfter": "at the harbor gift market.",
                 "answers": ["souvenirs"],
@@ -4412,7 +4452,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【不可数核心词】指门票不包含、需旅客自行购买的“旅游保险”（in-sur-ance）：",
+                "grammarTip": "【不可数名词预判】空前有形容词短语 personal travel 且无不定冠词，此处必填不可数抽象名词（词尾不加复数 -s）。",
                 "contextBefore": "The ferry ticket does not include personal travel",
                 "contextAfter": "for overseas tourists.",
                 "answers": ["insurance"],
@@ -4423,12 +4463,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "每位乘客都可以在酒店前台领取一份印好的旅行日程表。",
                 "grammarHint": "单数主语 Every passenger + 情态动词加原形 can collect + 宾语 a printed tour itinerary + 地点挂件 at the hotel reception。",
                 "chunks": [
-                    "Every passenger",
+                    "every passenger",
                     "can collect",
                     "a printed tour itinerary",
-                    "at the hotel reception."
+                    "at the hotel reception"
                 ],
-                "distractorChunks": ["a printed tour itinery", "Every passengers"],
+                "distractorChunks": ["a printed tour itinery", "every passengers"],
                 "fullSentence": "Every passenger can collect a printed tour itinerary at the hotel reception."
             }
         ],
@@ -4466,12 +4506,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "听力笔记写着 “Common flu ______ include high fever and dry cough.”（常见流感症状包括高烧与干咳），哪个拼写完全正确？",
                     "options": [
-                        "symtoms（漏掉了中间不明显的字母 p！）",
-                        "symptoms（symp·toms：m 后紧跟 p，且空后动词是复数 include，必加复数 s！）",
-                        "simptoms"
+                        "symtoms",
+                        "simptoms",
+                        "symptoms"
                     ],
-                    "correctIndex": 1,
-                    "why": "symptom 中间的 p 在语流中极轻，按音节 symp + tom 记忆才能确保不漏字母，配合复数动词 include 填 symptoms。"
+                    "correctIndex": 2,
+                    "why": "symptom 中间的 p 在语流中极轻（按音节 symp + tom 记忆绝不漏写 p），且空后谓语动词是复数原形 include，主语必填复数 symptoms。"
                 }
             },
             {
@@ -4492,11 +4532,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "录音里主厨说 “We steam organic ______ to keep all the /ˈvɪtəmɪnz/.” 西兰花的正确拼写是？",
                     "options": [
-                        "brocolli（单 c 双 l 错误）",
-                        "broccoli（broc·co·li：双写 cc + 单 l，满分标准拼写！）",
+                        "broccoli",
+                        "brocolli",
                         "broccolli"
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 0,
                     "why": "按三块音节切开：broc + co + li，立刻记住前面两个 c、后面一个 l！"
                 }
             },
@@ -4519,9 +4559,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "健身房前台说 “Off-peak members can use the swimming pool between 10 a.m. and 4 p.m. on weekdays, not on weekends.” 这意味着 off-peak 会员卡：",
                     "options": [
-                        "周末全天可以免费游泳",
-                        "仅限工作日非高峰白天时段使用泳池，周末不可用",
-                        "只能晚上八点后进场"
+                        "工作日全天及周末下午四点前均可免费使用游泳池",
+                        "仅限工作日白天指定非高峰时段使用泳池，周末不可使用",
+                        "仅限工作日晚间下班后及周末清晨的非拥挤时段进场游泳"
                     ],
                     "correctIndex": 1,
                     "why": "off-peak（非高峰期）是健身房、火车票、电费最爱考的时间段限定词，避开早晚通勤和周末高峰以换取低价优惠。"
@@ -4630,32 +4670,32 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据校医院就诊指南，患者在领取医生签字处方（signed prescription）前需要向诊所报告什么信息？",
                 "options": [
-                    "每天吃了多少克清蒸西兰花",
-                    "任何食物或药物过敏情况（report any food allergy）",
-                    "健身房非高峰会员卡编号"
+                    "本人是否存在任何食物过敏史或相关过敏反应情况",
+                    "过去一周每日摄入清蒸西兰花与瘦肉蛋白的具体克数",
+                    "在校运动中心办理的健身会员卡档位及体能评估编号"
                 ],
-                "correctIndex": 1,
+                "correctIndex": 0,
                 "explanation": "原文第二句明确说明 “patients report any food allergy before collecting a signed prescription for the local pharmacy”。"
             }
         },
         "scaffoldedDrills": [
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【诊所三连拼写】听清双写 pp 的“预约”、中间带轻音 p 的复数“症状”以及医生开的“处方”：",
+                "phoneticTip": "【辅元连读与鼻音后塞音失爆】注意不定冠词与元音开头词的连读、双音节复数名词内部鼻音后轻塞音 /p/ 的轻微过渡，以及句尾清辅音簇 /pr-/ 与 /-ʃn/ 的发音。",
                 "speakText": "Book an appointment if flu symptoms require a medical prescription.",
                 "template": "Book an [0] if flu [1] require a medical [2].",
                 "expectedWords": ["appointment", "symptoms", "prescription"]
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【过敏与膳食双杀】注意双写 ll 的“过敏”、双 c 单 l 的“西兰花”以及不可数的“营养”：",
+                "phoneticTip": "【三音节重音位置对比听辨】注意前两个三音节名词均为首音节重读且尾音节弱化，而句尾抽象不可数名词的重音后移至倒数第二音节。",
                 "speakText": "Guests without a peanut allergy enjoy steamed broccoli for balanced nutrition.",
                 "template": "Guests without a peanut [0] enjoy steamed [1] for balanced [2].",
                 "expectedWords": ["allergy", "broccoli", "nutrition"]
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【ph 发 /f/ 拼写预警】指拿着处方去领药片的街角“药房”（千万别用字母 f 开头！）：",
+                "grammarTip": "【场所单数名词预判】空前有定冠词与复合定语 the twenty-four-hour，空后接方位短语 next to the clinic，此处必填单数地点名词（注意发 /f/ 音的字母组合）。",
                 "contextBefore": "You can pick up your tablets at the twenty-four-hour",
                 "contextAfter": "next to the clinic.",
                 "answers": ["pharmacy"],
@@ -4663,7 +4703,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【hy-giene 元音顺序】餐饮培训必修的“食品卫生”课程（g 后面依次是 i-e-n-e）：",
+                "grammarTip": "【名词作定语预判】空前为 a basic food，空后为核心名词 certificate，此处需填修饰证书类别的不可数抽象名词。",
                 "contextBefore": "All cafeteria staff must pass a basic food",
                 "contextAfter": "certificate before working.",
                 "answers": ["hygiene"],
@@ -4674,14 +4714,14 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "诊所医生检查了她的过敏症状，并开了一张去药房的处方。",
                 "grammarHint": "主语 The clinic doctor + 过去式谓语 checked + 宾语 her allergy symptoms + 并列动作 and wrote a prescription + 方向 for the pharmacy。",
                 "chunks": [
-                    "The clinic doctor",
+                    "the clinic doctor",
                     "checked",
                     "her allergy symptoms",
                     "and wrote",
                     "a prescription",
-                    "for the pharmacy."
+                    "for the pharmacy"
                 ],
-                "distractorChunks": ["her alergy symtoms", "for the farmacy."],
+                "distractorChunks": ["her alergy symtoms", "for the farmacy"],
                 "fullSentence": "The clinic doctor checked her allergy symptoms and wrote a prescription for the pharmacy."
             }
         ],
@@ -4719,11 +4759,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "听力报销场景说 “Please attach a paper ______ for every taxi fare.”（每笔出租车费请附上一张纸质收据），正确拼写是？",
                     "options": [
-                        "recipt（漏了 e）",
-                        "receipt（遵循“c 后接 ei”规则，且牢牢补上不发音的字母 p！）",
+                        "receipt",
+                        "reciept",
                         "receit"
                     ],
-                    "correctIndex": 1,
+                    "correctIndex": 0,
                     "why": "英文拼写顺口溜“i before e except after c”（如 receive / receipt / ceiling），加上不发音的 p，拼作 receipt！"
                 }
             },
@@ -4745,9 +4785,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "卷面印着 “All engineering ______ are listed on the company portal.” 录音听到 vacancy（空缺岗位），封卷时该写什么？",
                     "options": [
-                        "vacancy（单数原形，与后面的 are 严重冲突！）",
-                        "vacancys（直接加 s 拼写错误！）",
-                        "vacancies（All + 空后复数谓语 are 锁死复数，且辅音 c + y 必须去 y 变 ies！）"
+                        "填入词项 vacancy",
+                        "填入词项 vacancys",
+                        "填入词项 vacancies"
                     ],
                     "correctIndex": 2,
                     "why": "左有 All、右有复数谓语 are listed，双重铁证锁定复数；vacancy 以辅音字母 + y 结尾，必须变 ies 为 vacancies！"
@@ -4772,8 +4812,8 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                     "question": "下面哪一组金融职场词汇的拼写 100% 零错误？",
                     "options": [
                         "morgage, collegues, salarys",
-                        "mortgage（含哑音 t）, colleagues（双 l + gue）, salaries（y 变 ies）",
-                        "mortage, colleagues, salaries"
+                        "mortgage, colleagues, salaries",
+                        "mortage, coleagues, sallaries"
                     ],
                     "correctIndex": 1,
                     "why": "mortgage 源于古法语 mort（死契）+ gage（抵押），中间的 t 千万不能漏；colleagues 含双 l 与 gue；salaries 去 y 变 ies。"
@@ -4882,32 +4922,32 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "根据财务报销规范，员工采购办公电脑后必须归档保存哪两样凭证？",
                 "options": [
-                    "个人房屋按揭合同与起薪证明",
-                    "纸质收据（printed receipt）与硬件保修单（hardware guarantee）",
-                    "求职简历与招聘广告"
+                    "家庭房屋按揭贷款申请表与银行批准的月度部门预算单",
+                    "应届管培生岗位录用通知书与试用期满后的起薪调整单",
+                    "采购电脑开具的纸质付款收据与配套的硬件质量保修单"
                 ],
-                "correctIndex": 1,
+                "correctIndex": 2,
                 "explanation": "原文第三句明确规定 “Staff members who purchase office laptops must file the printed receipt and hardware guarantee”。"
             }
         },
         "scaffoldedDrills": [
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【复数 -ies 与连读吞音特训】听清 y 变 ies 的“空缺岗位”、复数“求职者”以及 y 变 ies 的“薪水”：",
+                "phoneticTip": "【词尾 -ies / -s 复数语流听辨】注意句中三个三音节可数名词在语流中的复数尾音：两处元音加浊音 /ɪz/（或 /iz/）与一处清辅音簇 /ts/ 在介词前的快速衔接。",
                 "speakText": "Current vacancies attract skilled applicants with competitive salaries.",
                 "template": "Current [0] attract skilled [1] with competitive [2].",
                 "expectedWords": ["vacancies", "applicants", "salaries"]
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【三大金融哑音词大满贯】一次性征服含哑音 p 的“收据”、双 ee 的“保修单”以及含哑音 d 的“预算”：",
+                "phoneticTip": "【哑音辅音与尾音节重读听辨】注意语流中含有不发音塞音字母的金融高频词，以及法语来源三音节名词重音落在末音节长元音 /iː/ 上的节奏特征。",
                 "speakText": "Keep your receipt and product guarantee to stay within the budget.",
                 "template": "Keep your [0] and product [1] to stay within the [2].",
                 "expectedWords": ["receipt", "guarantee", "budget"]
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【哑音 t 拼写排雷】指在银行申请的二十年期买房“按揭抵押贷款”（mort-gage，千万别漏中间的 t！）：",
+                "grammarTip": "【单数可数名词预判】空前有 a low-interest bank，空后接期限短语 over twenty years，此处必填单数金融名词（注意词中不发音的塞音字母）。",
                 "contextBefore": "First-time home buyers can apply for a low-interest bank",
                 "contextAfter": "over twenty years.",
                 "answers": ["mortgage"],
@@ -4915,7 +4955,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【语法反推复数 + 哑音结尾 gue】空前无冠词 a，空后谓语动词是复数原形 share，必填“同事”的复数：",
+                "grammarTip": "【复数主语语法反推】空前仅有形容词 Experienced 而无冠词 a/an，空后谓语动词为复数原形 share，主语必填可数人物名词的复数形式。",
                 "contextBefore": "Experienced",
                 "contextAfter": "share practical financial advice during the first month.",
                 "answers": ["colleagues"],
@@ -4926,13 +4966,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "资深同事教新求职者如何管理严格的部门预算。",
                 "grammarHint": "复数主语 Senior colleagues + 谓语 teach + 宾语 new applicants + 疑问词加不定式宾语 how to manage a strict department budget。",
                 "chunks": [
-                    "Senior colleagues",
+                    "senior colleagues",
                     "teach",
                     "new applicants",
                     "how to manage",
-                    "a strict department budget."
+                    "a strict department budget"
                 ],
-                "distractorChunks": ["Senior collegues", "a strict department buget."],
+                "distractorChunks": ["senior collegues", "a strict department buget"],
                 "fullSentence": "Senior colleagues teach new applicants how to manage a strict department budget."
             }
         ],
@@ -4969,8 +5009,8 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "录音里项目主管说：“The government grant covers thirty percent of costs—wait, sorry, I meant forty percent for rural startups.” 补贴比例该填多少？",
                     "options": [
-                        "30%（第一个蹦出来的数字毒饵）",
-                        "40%（捕捉到 wait, sorry, I meant 修正信号，果断锁定改口后的 forty！）",
+                        "30%",
+                        "40%",
                         "70%"
                     ],
                     "correctIndex": 1,
@@ -4996,9 +5036,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "题干写着 “Current funding focus: rural ______”，听到上面例句后，为什么绝对不能填 stadiums？",
                     "options": [
-                        "因为 stadiums 绑在 used to（过去老黄历）后面已被淘汰，but actually... instead 后面的 infrastructure 才是现行重点！",
-                        "因为 stadiums 太难拼写",
-                        "因为 stadiums 是不可数名词"
+                        "因为 stadiums 属于 used to 引出的过去旧做法，现行重点已改为铁路基建",
+                        "因为 stadiums 属于可数名词复数形式，语法上不能跟在形容词 rural 后面作宾语",
+                        "因为 stadiums 经费超出年度财政预算，双方讨论后决定暂缓一切交通与场馆补贴计划"
                     ],
                     "correctIndex": 0,
                     "why": "题干 Current（当前的）精准对应 but actually... instead 后的现行方案，used to 引导的过去旧做法是标准干扰项！"
@@ -5023,9 +5063,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "quickCheck": {
                     "question": "听力卷面印着 “Top national ______ are clean energy and rural railways.” 听到 priority（优先要务），封卷检查时应该写成什么？",
                     "options": [
-                        "priority（单数原形）",
-                        "prioritys（直接加 s）",
-                        "priorities（空后是复数谓语 are，且辅音字母 r + y 必须去 y 变 ies！）"
+                        "填入词项 priority",
+                        "填入词项 prioritys",
+                        "填入词项 priorities"
                     ],
                     "correctIndex": 2,
                     "why": "空后 be 动词是复数 are，锁定复数名词；priority 以辅音 r + y 结尾，变复数必须写成 priorities！"
@@ -5135,9 +5175,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "comprehensionCheck": {
                 "question": "识破首句的 originally... but actually... instead 转折排雷结构！区域当局最终确定的头号优先事项（top priority）是什么？",
                 "options": [
-                    "修建豪华高速公路隧道（luxury highway tunnels——已被 originally 淘汰的原计划毒饵！）",
-                    "公共铁路基础设施（public rail infrastructure——紧跟在 but actually... instead 中的最终真答案！）",
-                    "彻底取消所有安全监管法规"
+                    "按最初规划动工修建连接偏远山区城镇的豪华高速公路隧道工程",
+                    "放弃原定公路隧道方案，改为优先升级建设公共铁路基础设施",
+                    "大幅削减清洁列车财政补贴并放宽现行公共交通的安全监管法规"
                 ],
                 "correctIndex": 1,
                 "explanation": "originally planned luxury highway tunnels 是典型的前置废弃计划干扰项，but actually... instead 明确锁定最终优先事项为 public rail infrastructure！"
@@ -5146,21 +5186,21 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【口误修正 sorry, I meant 终极排雷】前面先报了周二，注意听清 sorry, I meant 改口后的真正星期与不可数“基础设施”报告：",
+                "phoneticTip": "【口误自我修正与四音节次重音】注意捕捉改口信号词之后的更正专有名词（区分齿间摩擦音 /θ/ 与塞音 /t/），以及句尾四音节不可数名词的首音节主重音。",
                 "speakText": "Submit the Tuesday—sorry, I meant Thursday report on rural infrastructure.",
                 "template": "Submit the Tuesday—sorry, I meant [0] report on rural [1].",
                 "expectedWords": ["Thursday", "infrastructure"]
             },
             {
                 "kind": "sentence_dictation",
-                "phoneticTip": "【老黄历 used to + 转折 actually + 复数 -ies】躲开前面的 bank loans 诱饵，填出 actually 后面的形容词“财政的”与 y 变 ies 的“政府补贴”：",
+                "phoneticTip": "【转折重音突显与复数尾音】注意转折副词后说话人自然加重语调的实义词组：形容词词尾 /-ʃl/ 与紧随其后的三音节名词复数尾音 /-iz/。",
                 "speakText": "Firms used to seek loans, but actually they receive financial subsidies now.",
                 "template": "Firms used to seek loans, but actually they receive [0] [1] now.",
                 "expectedWords": ["financial", "subsidies"]
             },
             {
                 "kind": "guided_listening_cloze",
-                "grammarTip": "【复数谓语 are 反推 -ies + 排除干扰】空后是复数谓语 are，必须把“优先事项” priority 的 y 变 ies！",
+                "grammarTip": "【复数谓语语法反推】空前有最高级定语 top funding，空后系动词为复数 are，主语必填可数名词复数形式（辅音字母加 -y 结尾需变 -ies）。",
                 "contextBefore": "Our top funding",
                 "contextAfter": "are rural railways and clean clinics rather than city stadiums.",
                 "answers": ["priorities"],
@@ -5181,12 +5221,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "zhPrompt": "虽然财政补贴给年度预算带来压力，但升级铁路基础设施依然是一项国家优先事项。",
                 "grammarHint": "【第二阶通关造句】Although 让步从句（严禁加 but！）+ 动名词短语主语 upgrading rail infrastructure（配单数系动词 remains）+ 表语 a national priority。",
                 "chunks": [
-                    "Although",
+                    "although",
                     "financial subsidies",
                     "strain annual budgets,",
                     "upgrading rail infrastructure",
                     "remains",
-                    "a national priority."
+                    "a national priority"
                 ],
                 "distractorChunks": ["but upgrading rail infrastructure", "remain"],
                 "fullSentence": "Although financial subsidies strain annual budgets, upgrading rail infrastructure remains a national priority."

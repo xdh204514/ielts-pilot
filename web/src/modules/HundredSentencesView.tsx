@@ -1,8 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { DualModeSentenceBuilder } from '../components/DualModeSentenceBuilder';
-import { loadHundredSentencesV6, recordPracticeActivity } from '../db/db';
+import {
+  loadHundredSentencesV6,
+  recordItemOutcome,
+  recordPracticeActivity,
+} from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
 import type { HundredSentencesPackV6 } from '../types/curriculum';
+
+interface HundredSentencesViewProps {
+  activeLessonId?: string;
+}
 
 const ROLE_LABELS: Record<string, string> = {
   subject: '主语',
@@ -12,7 +20,9 @@ const ROLE_LABELS: Record<string, string> = {
   connector: '逻辑连词',
 };
 
-export const HundredSentencesView: React.FC = () => {
+export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
+  activeLessonId,
+}) => {
   const [pack, setPack] = useState<HundredSentencesPackV6 | null>(null);
   const [loading, setLoading] = useState(true);
   const [categoryFilter, setCategoryFilter] = useState<string>('全部');
@@ -81,6 +91,13 @@ export const HundredSentencesView: React.FC = () => {
     } catch {
       // Ignore quota
     }
+    void recordItemOutcome({
+      itemId: `sent100:${currentSentence.sentenceId}`,
+      module: 'sentences100',
+      chapterId: currentSentence.category,
+      isCorrect: true,
+      lessonId: activeLessonId,
+    });
     void recordPracticeActivity({ field: 'readingCount', delta: 1 });
   };
 
