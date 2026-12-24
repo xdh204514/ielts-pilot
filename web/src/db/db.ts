@@ -17,6 +17,7 @@ import {
   type ReviewLogRecord,
   type SpeakingItem,
   type SpeakingSessionRecord,
+  type SpeakingTakeRecord,
   type StudyPlanRecord,
   type ThemeCollocationItem,
   type UserProfileRecord,
@@ -34,6 +35,7 @@ import {
   type ExternalResourcePack,
   type HundredSentencesPackV6,
   type InteractiveLesson,
+  type LessonAttemptRecord,
   type LessonProgressRecord,
   type ParaphraseBankV6,
   type PersonalizedStudyRoadmap,
@@ -101,29 +103,17 @@ export class IeltsPilotDatabase extends Dexie {
   mistakeLedger!: Table<MistakeEventRecord, string>;
   writingDrafts!: Table<WritingDraftRecord, string>;
   speakingSessions!: Table<SpeakingSessionRecord, string>;
+  speakingTakes!: Table<SpeakingTakeRecord, string>;
   studyPlans!: Table<StudyPlanRecord, string>;
   lessonProgress!: Table<LessonProgressRecord, string>;
+  lessonAttempts!: Table<LessonAttemptRecord, string>;
   resourceBookmarks!: Table<ExternalResourceBookmark, string>;
 
   constructor() {
-    super('IeltsPilotDB_V32');
+    // V7 Fresh Database (zero legacy upgrade baggage; V6 IeltsPilotDB_V32 is deleted on first boot)
+    super('IeltsPilotDB_V7');
     this.version(1).stores({
       profile: 'id',
-      listeningItems: 'itemId, *tags',
-      readingItems: 'itemId, answer, trapType, *tags',
-      writingItems: 'itemId, taskType, topicTag, *tags',
-      speakingItems: 'itemId, *tags',
-      fsrsCards: 'cardId, itemId, due, state, source',
-      reviewLogs: 'eventId, cardId, clientTs, synced',
-      mistakeLedger: 'eventId, dayKey, ts, module, itemId, *errorTags, synced',
-      writingDrafts: 'draftId, taskType, updatedAt',
-      speakingSessions: 'sessionId, updatedAt',
-      studyPlans: 'dayKey, source',
-    });
-
-    // V4 Upgrade: 4,480-word 3-tier chapters, per-item mastery status, and daily study heatmap
-    this.version(2).stores({
-      profile: 'id',
       chapterMeta: 'chapterId, tier',
       listeningItems: 'itemId, chapterId, *tags',
       readingVocabItems: 'itemId, chapterId, word',
@@ -132,40 +122,45 @@ export class IeltsPilotDatabase extends Dexie {
       writingItems: 'itemId, taskType, topicTag, *tags',
       speakingItems: 'itemId, *tags',
       fsrsCards: 'cardId, itemId, due, state, source',
-      reviewLogs: 'eventId, cardId, clientTs, synced',
-      itemProgress: 'itemId, module, chapterId, status',
+      reviewLogs: 'eventId, cardId, lessonId, clientTs, synced',
+      itemProgress: 'itemId, module, chapterId, lessonId, status, updatedAt',
       dailyActivity: 'dayKey',
       mistakeLedger: 'eventId, dayKey, ts, module, itemId, *errorTags, synced',
-      writingDrafts: 'draftId, taskType, updatedAt',
+      writingDrafts: 'draftId, taskType, lessonId, updatedAt',
       speakingSessions: 'sessionId, updatedAt',
-      studyPlans: 'dayKey, source',
-    });
-
-    // V5 Upgrade: 5-Stage 36-lesson guided curriculum progress & External Resource Bookmark Vault
-    this.version(3).stores({
-      profile: 'id',
-      chapterMeta: 'chapterId, tier',
-      listeningItems: 'itemId, chapterId, *tags',
-      readingVocabItems: 'itemId, chapterId, word',
-      collocationItems: 'itemId, chapterId',
-      readingItems: 'itemId, answer, trapType, *tags',
-      writingItems: 'itemId, taskType, topicTag, *tags',
-      speakingItems: 'itemId, *tags',
-      fsrsCards: 'cardId, itemId, due, state, source',
-      reviewLogs: 'eventId, cardId, clientTs, synced',
-      itemProgress: 'itemId, module, chapterId, status',
-      dailyActivity: 'dayKey',
-      mistakeLedger: 'eventId, dayKey, ts, module, itemId, *errorTags, synced',
-      writingDrafts: 'draftId, taskType, updatedAt',
-      speakingSessions: 'sessionId, updatedAt',
+      speakingTakes: 'takeId, topicId, slotKey, lessonId, recordedAt',
       studyPlans: 'dayKey, source',
       lessonProgress: 'lessonId, stageId, status',
+      lessonAttempts: 'attemptId, lessonId, finishedAt',
       resourceBookmarks: 'bookmarkId, stageId, lessonId, skillTag, consumed, cleanUrl',
     });
   }
 }
 
 export const db = new IeltsPilotDatabase();
+
+const V7_CLEAN_BOOT_FLAG = 'ielts_v7_clean_boot_done';
+const LEGACY_LOCAL_STORAGE_KEYS = [
+  'ielts_ai_coach_cfg_v3',
+  'ielts_sw_healed_v53',
+  'ielts_sw_healed_v60',
+  'ielts_sw_healed_v61',
+];
+
+export async function cleanupLegacyV6StorageOnce(): Promise<void> {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      if (localStorage.getItem(V7_CLEAN_BOOT_FLAG) === '1') return;
+      for (const k of LEGACY_LOCAL_STORAGE_KEYS) {
+        localStorage.removeItem(k);
+      }
+      localStorage.setItem(V7_CLEAN_BOOT_FLAG, '1');
+    }
+    await Dexie.delete('IeltsPilotDB_V32');
+  } catch {
+    // Ignore if legacy DB does not exist or storage is restricted
+  }
+}
 
 export async function requestStoragePersistence(): Promise<boolean> {
   try {
@@ -543,6 +538,7 @@ export async function streamReadingVocabIfNeeded(): Promise<void> {
 }
 
 export async function bootstrapStarterPackIfNeeded(): Promise<void> {
+  await cleanupLegacyV6StorageOnce();
   await requestStoragePersistence();
   const todayKey = getStudyDayKey();
   const existingProfile = await db.profile.get('singleton');
@@ -867,6 +863,49 @@ export async function markLessonStar3Achieved(
   });
 }
 
+export async function sampleExemptSurvivalWordsToFsrs(): Promise<number> {
+  const existingCards = await db.fsrsCards.toArray();
+  const seenWords = new Set(existingCards.map((c) => c.snapshot.word.toLowerCase()));
+  const sampledCards: FsrsCardRecord[] = [];
+  const threeDaysLaterMs = Date.now() + 3 * 24 * 3600 * 1000;
+
+  const basicPool = await db.listeningItems
+    .where('chapterId')
+    .anyOf(['listen_ch02', 'listen_ch08', 'listen_ch09'])
+    .limit(18)
+    .toArray();
+  for (const item of basicPool.slice(0, 14)) {
+    const cleanW = item.answers[0].replace(/^\([^)]+\)\s*/, '');
+    const wl = cleanW.toLowerCase();
+    if (seenWords.has(wl)) continue;
+    seenWords.add(wl);
+    const card = serializeEmptyFsrsCard({
+      cardId: `card:${item.itemId}`,
+      itemId: item.itemId,
+      source: '免修基础阶托底拼写抽检',
+      snapshot: {
+        word: cleanW,
+        cardKind: 'listening_spell',
+        prompt: `${item.pos} ${item.zh.split('（')[0]}`,
+        answers: item.answers,
+        phonetic: item.phonetic,
+        pos: item.pos,
+        zhHint: item.zh,
+        detail: item.zh,
+      },
+    });
+    card.due = threeDaysLaterMs;
+    card.scheduled_days = 3;
+    card.stability = 3.5;
+    sampledCards.push(card);
+  }
+
+  if (sampledCards.length > 0) {
+    await db.fsrsCards.bulkPut(sampledCards);
+  }
+  return sampledCards.length;
+}
+
 export async function applyRoadmapAndExemptions(
   roadmap: PersonalizedStudyRoadmap
 ): Promise<{ sampledExemptWords: number }> {
@@ -876,65 +915,25 @@ export async function applyRoadmapAndExemptions(
       : roadmap.targetBand === '6.5'
         ? '6.5'
         : '7.0+';
-  const preferredTrack: 'curriculum' | 'arena' =
-    roadmap.estimatedBand === '6.5+' ? 'arena' : 'curriculum';
 
-  const existingCards = await db.fsrsCards.toArray();
-  const seenWords = new Set(existingCards.map((c) => c.snapshot.word.toLowerCase()));
-  const sampledCards: FsrsCardRecord[] = [];
-  const threeDaysLaterMs = Date.now() + 3 * 24 * 3600 * 1000;
-
+  let sampledExemptWords = 0;
   if (roadmap.exemptStageIds.length > 0) {
-    // Sample 12 high-value survival & double-consonant words from listeningItems so exempted learners never miss basics
-    const basicPool = await db.listeningItems
-      .where('chapterId')
-      .anyOf(['listen_ch02', 'listen_ch08', 'listen_ch09'])
-      .limit(18)
-      .toArray();
-    for (const item of basicPool.slice(0, 14)) {
-      const cleanW = item.answers[0].replace(/^\([^)]+\)\s*/, '');
-      const wl = cleanW.toLowerCase();
-      if (seenWords.has(wl)) continue;
-      seenWords.add(wl);
-      const card = serializeEmptyFsrsCard({
-        cardId: `card:${item.itemId}`,
-        itemId: item.itemId,
-        source: '免修基础阶托底拼写抽检',
-        snapshot: {
-          word: cleanW,
-          cardKind: 'listening_spell',
-          prompt: `${item.pos} ${item.zh.split('（')[0]}`,
-          answers: item.answers,
-          phonetic: item.phonetic,
-          pos: item.pos,
-          zhHint: item.zh,
-          detail: item.zh,
-        },
-      });
-      card.due = threeDaysLaterMs;
-      card.scheduled_days = 3;
-      card.stability = 3.5;
-      sampledCards.push(card);
-    }
+    sampledExemptWords = await sampleExemptSurvivalWordsToFsrs();
   }
 
-  await db.transaction('rw', [db.profile, db.fsrsCards], async () => {
+  await db.transaction('rw', [db.profile], async () => {
     const prof = await db.profile.get('singleton');
     if (prof) {
       await db.profile.update('singleton', {
         onboardingDone: true,
-        preferredTrack,
         targetPreset,
         defaultSpeed: targetPreset === '6.0' ? 1.0 : 1.2,
         roadmap,
       });
     }
-    if (sampledCards.length > 0) {
-      await db.fsrsCards.bulkPut(sampledCards);
-    }
   });
 
-  return { sampledExemptWords: sampledCards.length };
+  return { sampledExemptWords };
 }
 
 export async function addOrUpdateResourceBookmark(

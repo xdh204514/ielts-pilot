@@ -149,8 +149,8 @@ export type WritingItem = z.infer<typeof WritingItemSchema>;
 export type SpeakingItem = z.infer<typeof SpeakingItemSchema>;
 export type CorpusPack = z.infer<typeof CorpusPackSchema>;
 
-// ==================== Self-Contained FSRS Card & V4 Progress Records ====================
-export type CardKind = 'listening_spell' | 'reading_synonym' | 'writing_collocation';
+// ==================== Self-Contained FSRS Card & V7 Progress Records ====================
+export type CardKind = 'listening_spell' | 'reading_synonym' | 'writing_collocation' | 'sentence_build';
 
 export interface CardSnapshot {
   word: string;
@@ -190,14 +190,16 @@ export interface ReviewLogRecord {
   eventId: string;
   cardId: string;
   rating: 1 | 2 | 3 | 4;
+  lessonId?: string;
   clientTs: number;
   synced: 0 | 1;
 }
 
 export interface ItemProgressRecord {
   itemId: string;
-  module: 'listening' | 'reading' | 'writing' | 'speaking' | 'reading_vocab' | 'collocation';
+  module: 'listening' | 'reading' | 'writing' | 'speaking' | 'reading_vocab' | 'collocation' | 'paraphrase' | 'sentences100';
   chapterId: string;
+  lessonId?: string;
   status: 'mastered' | 'mistake';
   attempts: number;
   correctCount: number;
@@ -253,11 +255,28 @@ export type AiEssayReview = z.infer<typeof AiEssayReviewSchema>;
 export interface WritingDraftRecord {
   draftId: string;
   taskType: 'task1' | 'task2';
+  paragraphSubtype?: string;
+  lessonId?: string;
   promptTitle: string;
   content: string;
   wordCount: number;
+  selfCheckPassed?: boolean;
   updatedAt: number;
   lastReview?: AiEssayReview;
+}
+
+export interface SpeakingTakeRecord {
+  takeId: string;
+  topicId: string;
+  slotKey: string;
+  lessonId?: string;
+  blob?: Blob;
+  audioBase64?: string;
+  mimeType: string;
+  durationSec: number;
+  recordedAt: number;
+  pinned?: boolean;
+  transcript?: string;
 }
 
 export interface SpeakingRecordingSegment {
@@ -281,12 +300,16 @@ export interface SpeakingSessionRecord {
 
 export interface PlaylistStep {
   stepId: string;
-  module: 'fsrs' | 'listening' | 'reading' | 'writing' | 'speaking';
+  module: 'fsrs' | 'listening' | 'reading' | 'writing' | 'speaking' | 'lesson' | 'exemption_quiz' | 'paraphrase' | 'sentences100';
   badge: string;
   title: string;
   description: string;
   targetCount: number;
   filterTag?: string;
+  lessonId?: string;
+  stageId?: string;
+  itemIds?: string[];
+  reason?: string;
   estimatedMinutes: number;
 }
 
@@ -325,6 +348,9 @@ export interface UserProfileRecord {
   streakDays: number;
   lastActiveDayKey: string;
   onboardingDone?: boolean;
-  preferredTrack?: 'curriculum' | 'arena';
+  showAllArenaEntrances?: boolean;
+  ttsSourceMode?: 'auto' | 'system_only';
+  backupReminderDisabled?: boolean;
+  lastBackupExportedAt?: number;
   roadmap?: PersonalizedStudyRoadmap;
 }

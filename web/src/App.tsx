@@ -221,11 +221,7 @@ export const App: React.FC = () => {
       if (profile.roadmap?.entryStageId) {
         setSelectedStageId(profile.roadmap.entryStageId);
       }
-      if (profile.preferredTrack === 'arena') {
-        setActiveTab('flow');
-      } else {
-        setActiveTab('curriculum');
-      }
+      setActiveTab('flow');
     }
     if (!profile.onboardingDone && !autoPromptedOnboarding) {
       setAutoPromptedOnboarding(true);
@@ -261,12 +257,6 @@ export const App: React.FC = () => {
     if (tab === 'curriculum') setActiveLessonId(null);
     setActiveTab(tab);
     setMobileDrawerOpen(false);
-    if (profile) {
-      const nextTrack = tab === 'curriculum' || tab === 'vault' ? 'curriculum' : 'arena';
-      if (profile.preferredTrack !== nextTrack) {
-        void db.profile.update('singleton', { preferredTrack: nextTrack });
-      }
-    }
   };
 
   const handleSelectStageInSidebar = (stageId: StageId) => {
@@ -282,13 +272,16 @@ export const App: React.FC = () => {
     await refreshPlan(true);
     setSelectedStageId(roadmap.entryStageId);
     setActiveLessonId(null);
-    const goArena = roadmap.estimatedBand === '6.5+';
-    setActiveTab(goArena ? 'flow' : 'curriculum');
+    setActiveTab('curriculum');
     notify(
       roadmap.mode === 'zero_base_direct'
-        ? `🌱 已开启零基础六阶 180 小时完整路线（目标 ${roadmap.targetBand} 分 · 预计 ${roadmap.estimatedWeeksToComplete} 周）`
-        : `🎯 定级方案已生效：已定位至 ${roadmap.entryStageId.replace('stage_', '第 ')} 阶${
-            sampledExemptWords > 0 ? `（免修阶已抽样 ${sampledExemptWords} 词托底）` : ''
+        ? `🌱 已开启零基础六阶完整路线（目标 ${roadmap.targetBand} 分 · 预计 ${roadmap.estimatedWeeksToComplete} 周）`
+        : `🎯 定级方案已生效：推荐起点第 ${roadmap.entryStageId.replace('stage_', '')} 阶${
+            roadmap.pendingExemptStageIds.length > 0
+              ? `（含 ${roadmap.pendingExemptStageIds.length} 阶待验证免修）`
+              : sampledExemptWords > 0
+                ? `（免修阶已抽样 ${sampledExemptWords} 词托底）`
+                : ''
           }`
     );
   };
@@ -321,7 +314,17 @@ export const App: React.FC = () => {
   const handleStartFlowStep = (step: PlaylistStep, idx: number) => {
     setFlowStepIdx(idx);
     setActiveFilterTag(step.filterTag);
-    if (step.module === 'fsrs') setFsrsSubView('review');
+    if (step.module === 'fsrs') {
+      setFsrsSubView('review');
+      setActiveTab('fsrs');
+      return;
+    }
+    if (step.module === 'lesson' || step.module === 'exemption_quiz') {
+      if (step.stageId) setSelectedStageId(step.stageId as StageId);
+      if (step.lessonId) setActiveLessonId(step.lessonId);
+      setActiveTab('curriculum');
+      return;
+    }
     setActiveTab(step.module);
   };
 

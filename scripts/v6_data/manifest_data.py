@@ -9,7 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from v5_data.stage0_and_cat import CAT_PLACEMENT_BANK as _V5_CAT, STAGE_ZERO_GUIDE as _V5_GUIDE
+from v6_data.placement_and_guide import (
+    CAT_PLACEMENT_BANK_V7 as CAT_PLACEMENT_BANK_V6,
+    STAGE_ZERO_GUIDE_V7 as _V7_GUIDE,
+)
 
 STAGE_META_V6 = [
     {
@@ -94,45 +97,7 @@ STUDY_HOURS_LEDGER_V6 = {
     "cefrNote": "依据剑桥官方 CEFR 学时指南，从 B1 (4.5分) 扎实跃升至 B2 (6.5分) 约需 180~200 小时有效投入：其中 31 小时完成 60 节方法与句型互动课，100 小时完成三星词库/同义快反/百句拆解/四科刻意练习，49 小时用于遗忘曲线滚动复习与真题模考复盘。",
 }
 
-# Remap V5 diagnostic tags onto the expanded 60-lesson V6 syllabus IDs
-_TAG_REMAP_V6 = {
-    "L1.1": "L1.4",
-    "L1.2": "L1.2",
-    "L1.3": "L1.5",
-    "L1.4": "L1.6",
-    "L1.5": "L1.7",
-    "L1.6": "L1.8",
-    "L2.1": "L2.1",
-    "L2.2": "L2.3",
-    "L2.3": "L2.4",
-    "L2.4": "L2.5",
-    "L2.5": "L2.7",
-    "L2.6": "L2.12",
-    "L2.7": "L1.8",
-    "L2.8": "L2.6",
-    "L3.1": "L3.1",
-    "L3.2": "L3.2",
-    "L3.3": "L3.4",
-    "L3.4": "L3.5",
-    "L3.6": "L4.1",
-    "L3.7": "L4.7",
-    "L4.1": "L5.1",
-    "L4.2": "L5.2",
-    "L4.4": "L5.6",
-    "L4.5": "L5.7",
-    "L4.6": "L5.8",
-    "L4.8": "L6.4",
-}
-
-CAT_PLACEMENT_BANK_V6 = [
-    {
-        **q,
-        "diagnosticTag": _TAG_REMAP_V6.get(q["diagnosticTag"], q["diagnosticTag"]),
-    }
-    for q in _V5_CAT
-]
-
 STAGE_ZERO_GUIDE_V6 = {
-    **_V5_GUIDE,
+    **_V7_GUIDE,
     "studyHoursLedger": STUDY_HOURS_LEDGER_V6,
 }

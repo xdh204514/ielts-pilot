@@ -410,18 +410,41 @@ export const HundredSentencesPackV6Schema = z.object({
 export type HundredSentencesPackV6 = z.infer<typeof HundredSentencesPackV6Schema>;
 
 // ==================== 4. Personalized Roadmap, 3-Star Progress & Bookmark Vault ====================
+export type CefrLevelNum = 0 | 1 | 2 | 3 | 4;
+export type EstimatedBandV7 = '<4.0' | '4.0' | '4.5-5.0' | '5.5-6.5' | '7.0+';
+
 export interface PersonalizedStudyRoadmap {
   assessedAt: string;
   mode: 'zero_base_direct' | 'cat_assessed';
-  estimatedBand: '<4.5' | '5.0-5.5' | '6.0' | '6.5+';
+  estimatedBand: EstimatedBandV7;
   targetBand: '6.0' | '6.5' | '7.0' | '7.5';
   dailyMinutes: 30 | 60 | 90 | 120;
+  levels: Record<AssessmentDimension, CefrLevelNum>;
   radarScores: Record<AssessmentDimension, number>;
   entryStageId: StageId;
+  pendingExemptStageIds: StageId[];
   exemptStageIds: StageId[];
+  remainingTotalHours: number;
   highlightedLessonIds: string[];
   weakestDimension: AssessmentDimension;
   estimatedWeeksToComplete: number;
+}
+
+export interface DrillResult {
+  correct: boolean;
+  attempts: number;
+  hintsUsed: number;
+  revealed: boolean;
+  skipped?: 'no_mic' | 'self_report' | 'user_skip';
+}
+
+export interface LessonAttemptRecord {
+  attemptId: string;
+  lessonId: string;
+  startedAt: number;
+  finishedAt: number;
+  drillResults: Array<DrillResult & { drillIndex: number; kind: string; solved: boolean }>;
+  earnedStars: 0 | 1 | 2;
 }
 
 export interface LessonProgressRecord {
@@ -429,6 +452,10 @@ export interface LessonProgressRecord {
   stageId: StageId;
   status: 'completed' | 'in_progress';
   stars?: 0 | 1 | 2 | 3;
+  stepsDone?: number;
+  bestSolvedRatio?: number;
+  star3EvidenceAt?: number;
+  star3SelfReported?: boolean;
   completedSteps: number;
   enrolledVocabCount: number;
   completedAt?: number;

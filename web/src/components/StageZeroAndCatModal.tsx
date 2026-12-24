@@ -8,6 +8,7 @@ import {
   DIMENSION_LABELS,
   evaluateCatQuestionInput,
   pickCurrentCatQuestion,
+  prepareCatChoiceOptions,
   type CatSessionState,
 } from '../engine/catPlacementEngine';
 import { playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
@@ -24,15 +25,6 @@ interface StageZeroAndCatModalProps {
   onClose: () => void;
   onApplyRoadmap: (roadmap: PersonalizedStudyRoadmap) => Promise<void>;
 }
-
-const STAGE_NAMES: Record<string, string> = {
-  stage_1: '🌱 第一阶：语音、音节与简单句破冰（8课）',
-  stage_2: '🦴 第二阶：百句长难句与五大生存听力（12课）',
-  stage_3: '🔍 第三阶：阅读全 8 题型与 538 同义快反（12课）',
-  stage_4: '🎧 第四阶：听力进阶选择/配对与 179 考点（8课）',
-  stage_5: '✍️ 第五阶：写作全图型/全问法与双模造句（12课）',
-  stage_6: '🎙️ 第六阶：口语三段全覆盖与真题模考飞轮（8课）',
-};
 
 const TIER_FRIENDLY_BADGES: Record<string, string> = {
   A2: '基础热身阶梯',
@@ -146,9 +138,25 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
     }
   }, [open, initialMode]);
 
+  const stageLabelMap = useMemo(() => {
+    const out: Record<string, string> = {};
+    for (const st of curriculum.stages) {
+      out[st.stageId] = `${st.icon} ${st.badge}（${st.lessonCount}课）`;
+    }
+    return out;
+  }, [curriculum.stages]);
+
   const currentQuestion = useMemo(
     () => pickCurrentCatQuestion(curriculum.placementBank, catState),
     [curriculum.placementBank, catState]
+  );
+
+  const preparedChoices = useMemo(
+    () =>
+      currentQuestion && currentQuestion.kind === 'choice'
+        ? prepareCatChoiceOptions(currentQuestion, catState.sessionSeed)
+        : null,
+    [currentQuestion, catState.sessionSeed]
   );
 
   if (!open) return null;
@@ -159,7 +167,12 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
   const handleStartDirectZeroBase = async () => {
     setApplying(true);
     try {
-      const roadmap = buildZeroBaseDirectRoadmap({ targetBand, dailyMinutes });
+      const roadmap = buildZeroBaseDirectRoadmap({
+        targetBand,
+        dailyMinutes,
+        stages: curriculum.stages,
+        ledger: curriculum.studyHoursLedger,
+      });
       playMilestoneChord();
       await onApplyRoadmap(roadmap);
       onClose();
@@ -176,32 +189,34 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
     setMode('cat_quiz');
   };
 
-  const handleSubmitCatAnswer = () => {
+  const handleSubmitCatAnswer = (isUnsureClick = false) => {
     if (!currentQuestion) return;
-    const isCorrect = evaluateCatQuestionInput(currentQuestion, {
-      selectedIndex: selectedChoice ?? undefined,
-      typedText: typedSpell,
-    });
+    const { isCorrect, isUnsure } = evaluateCatQuestionInput(
+      currentQuestion,
+      {
+        selectedIndex: selectedChoice ?? undefined,
+        typedText: typedSpell,
+        isUnsureClick,
+      },
+      catState.sessionSeed
+    );
     if (isCorrect) {
       playSuccessDing();
     } else {
       playKeyClick();
     }
 
-    const correctDisplay =
-      currentQuestion.kind === 'choice'
-        ? currentQuestion.options?.[currentQuestion.correctIndex ?? 0] || ''
-        : currentQuestion.expectedSpellings?.[0] || '';
-
     setLastFeedback({
       ok: isCorrect,
       msg: isCorrect
         ? '回答准确！难度阶梯自动上调 →'
-        : `本题未命中（参考答案：${correctDisplay.split('（')[0]}），系统已记录对应补强课 ${currentQuestion.diagnosticTag}`,
+        : isUnsure
+          ? `已记录为不确定，自适应调回基础阶梯（关联课节 ${currentQuestion.diagnosticTag}）`
+          : `本题未命中，系统已记录对应补强课 ${currentQuestion.diagnosticTag}`,
     });
 
     window.setTimeout(() => {
-      const next = advanceCatSession(catState, currentQuestion, isCorrect);
+      const next = advanceCatSession(catState, currentQuestion, isCorrect, isUnsure);
       setCatState(next);
       setSelectedChoice(null);
       setTypedSpell('');
@@ -211,12 +226,15 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
           answers: next.answers,
           targetBand,
           dailyMinutes,
+          stages: curriculum.stages,
+          ledger: curriculum.studyHoursLedger,
+          lessonIndex: curriculum.lessonIndex,
         });
         playMilestoneChord();
         setGeneratedRoadmap(roadmap);
         setMode('result');
       }
-    }, 850);
+    }, 650);
   };
 
   const handleConfirmCatRoadmap = async () => {
@@ -241,11 +259,11 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                 ? '📘 Stage 0 · 3 分钟看懂雅思作战地图'
                 : mode === 'cat_quiz'
                   ? '🧭 纯本地自适应英语摸底定级（动态升降档）'
-                  : '🎯 你的个人专属雅思五阶通关方案'}
+                  : '🎯 你的个人专属雅思六阶通关方案'}
             </div>
             <h2 className="text-base sm:text-lg font-extrabold mt-0.5">
               {mode === 'guide'
-                ? ['一图看懂雅思规则与进位福利', '中国考生的「田忌赛马」拿分真相', '零基础三大致命弯路避坑指南', '五阶通关全景图与起点选择'][
+                ? ['一图看懂雅思规则与进位福利', '中国考生的「田忌赛马」拿分真相', '零基础三大致命弯路避坑指南', '六阶通关全景图与起点选择'][
                     guideStep
                   ]
                 : mode === 'cat_quiz'
@@ -570,24 +588,31 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                 </button>
               )}
 
-              {currentQuestion.kind === 'choice' && currentQuestion.options && (
+              {currentQuestion.kind === 'choice' && preparedChoices && (
                 <div className="space-y-2 pt-1">
-                  {currentQuestion.options.map((opt, idx) => (
-                    <button
-                      key={opt}
-                      type="button"
-                      disabled={Boolean(lastFeedback)}
-                      onClick={() => setSelectedChoice(idx)}
-                      className={`w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition ${
-                        selectedChoice === idx
-                          ? 'border-blue-600 bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold'
-                          : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70'
-                      }`}
-                    >
-                      <span className="font-mono mr-2 opacity-60">{String.fromCharCode(65 + idx)}.</span>
-                      {opt.split('（✅')[0].split('（❌')[0]}
-                    </button>
-                  ))}
+                  {preparedChoices.displayOptions.map((opt, idx) => {
+                    const isUnsureOpt = idx === preparedChoices.unsureDisplayIndex;
+                    return (
+                      <button
+                        key={`${currentQuestion.questionId}_opt_${idx}`}
+                        type="button"
+                        disabled={Boolean(lastFeedback)}
+                        onClick={() => setSelectedChoice(idx)}
+                        className={`w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition ${
+                          selectedChoice === idx
+                            ? 'border-blue-600 bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold'
+                            : isUnsureOpt
+                              ? 'border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/70 dark:bg-slate-900/60 text-slate-500'
+                              : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800/70'
+                        }`}
+                      >
+                        <span className="font-mono mr-2 opacity-60">
+                          {isUnsureOpt ? '?' : `${String.fromCharCode(65 + idx)}.`}
+                        </span>
+                        {opt}
+                      </button>
+                    );
+                  })}
                 </div>
               )}
 
@@ -599,7 +624,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                     disabled={Boolean(lastFeedback)}
                     onChange={(e) => setTypedSpell(e.target.value)}
                     onKeyDown={(e) => {
-                      if (e.key === 'Enter' && typedSpell.trim() && !lastFeedback) {
+                      if (e.key === 'Enter' && !lastFeedback) {
                         handleSubmitCatAnswer();
                       }
                     }}
@@ -628,38 +653,26 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
             )}
 
             <div className="flex items-center justify-between">
-              <button
-                type="button"
-                disabled={Boolean(lastFeedback)}
-                onClick={() => {
-                  // Allow stress-free "I'm not sure" skip -> records as missed so adaptive engine lowers difficulty kindly
-                  setSelectedChoice(-1);
-                  setTypedSpell('');
-                  if (!currentQuestion) return;
-                  const next = advanceCatSession(catState, currentQuestion, false);
-                  setCatState(next);
-                  if (next.finished) {
-                    const roadmap = computeRoadmapFromCatAnswers({
-                      answers: next.answers,
-                      targetBand,
-                      dailyMinutes,
-                    });
-                    setGeneratedRoadmap(roadmap);
-                    setMode('result');
-                  }
-                }}
-                className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
-              >
-                这题不太确定，跳过
-              </button>
+              {currentQuestion.kind === 'audio_spell' ? (
+                <button
+                  type="button"
+                  disabled={Boolean(lastFeedback)}
+                  onClick={() => handleSubmitCatAnswer(true)}
+                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  没听清 / 留空跳过
+                </button>
+              ) : (
+                <span className="text-[11px] text-slate-400">拿不准请选「不确定 / 没听清」，勿盲猜</span>
+              )}
 
               <button
                 type="button"
                 disabled={
                   Boolean(lastFeedback) ||
-                  (currentQuestion.kind === 'choice' ? selectedChoice === null : !typedSpell.trim())
+                  (currentQuestion.kind === 'choice' && selectedChoice === null)
                 }
-                onClick={handleSubmitCatAnswer}
+                onClick={() => handleSubmitCatAnswer(false)}
                 className="px-6 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40 shadow-xs"
               >
                 确认提交 →
@@ -693,17 +706,17 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
 
                 <div className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 space-y-1.5">
                   <div className="font-extrabold text-slate-800 dark:text-slate-100">
-                    🚀 定制上车起点：{STAGE_NAMES[generatedRoadmap.entryStageId]}
+                    🚀 推荐上车起点：{stageLabelMap[generatedRoadmap.entryStageId] || generatedRoadmap.entryStageId}
                   </div>
-                  {generatedRoadmap.exemptStageIds.length > 0 ? (
-                    <p className="text-emerald-700 dark:text-emerald-400 leading-relaxed">
-                      ✅ 已为你自动点亮免修{' '}
-                      <strong>{generatedRoadmap.exemptStageIds.length} 个基础阶段</strong>
-                      （仍可随时回看，系统已抽样核心必拼词加入记忆托底，防眼高手低）。
+                  {generatedRoadmap.pendingExemptStageIds.length > 0 ? (
+                    <p className="text-amber-700 dark:text-amber-300 leading-relaxed">
+                      ⏳ 已获得{' '}
+                      <strong>{generatedRoadmap.pendingExemptStageIds.length} 个基础阶段待确认免修资格</strong>
+                      ：今日清单将优先派发「免修验证小测（正确率 ≥ 80% 即可正式跳过）」，确保语法与听写地基零盲区。
                     </p>
                   ) : (
                     <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                      从第一阶 L1.1 稳扎稳打起步，先把音节拆词与简单句主谓宾打牢，零跳步焦虑。
+                      从第一阶 L1.1 稳扎稳打起步，先把语音连读、音节拆词与简单句主谓宾打牢。
                     </p>
                   )}
                 </div>
