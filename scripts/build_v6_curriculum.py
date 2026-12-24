@@ -88,6 +88,14 @@ def validate_drill(lid: str, d: dict) -> None:
         "tfng_guided",
         "causal_chain_builder",
         "speaking_short_shadow",
+        "map_labelling",
+        "mcq_single",
+        "mcq_multi",
+        "matching",
+        "matching_headings",
+        "gap_completion",
+        "reading_endurance_sprint",
+        "paragraph_writing",
     }
     assert kind in allowed, f"{lid} unknown drill kind: {kind}"
 
@@ -119,6 +127,61 @@ def validate_drill(lid: str, d: dict) -> None:
             assert exp in d["wordBank"], f"{lid} causal_chain_builder {exp!r} missing from wordBank"
     elif kind == "tfng_guided":
         assert d["answer"] in {"TRUE", "FALSE", "NOT GIVEN"}, f"{lid} invalid tfng answer"
+    elif kind == "map_labelling":
+        assert len(d["audioScript"]) >= 2, f"{lid} map_labelling <2 audio turns"
+        slot_letters = {s["letter"] for s in d["slots"]}
+        assert len(d["questions"]) >= 2, f"{lid} map_labelling <2 questions"
+        for q in d["questions"]:
+            assert q["answerLetter"] in slot_letters, f"{lid} map_labelling answer {q['answerLetter']} not in slots"
+    elif kind == "mcq_single":
+        assert len(d["questions"]) >= 1, f"{lid} mcq_single empty questions"
+        for q in d["questions"]:
+            assert len(q["options"]) >= 3, f"{lid} mcq_single <3 options"
+            assert 0 <= q["correctIndex"] < len(q["options"]), f"{lid} mcq_single invalid correctIndex"
+    elif kind == "mcq_multi":
+        assert len(d["options"]) >= 5, f"{lid} mcq_multi <5 options"
+        assert d["choose"] == len(d["correctIndices"]) >= 2, f"{lid} mcq_multi choose != len(correctIndices)"
+        for ci in d["correctIndices"]:
+            assert 0 <= ci < len(d["options"]), f"{lid} mcq_multi invalid correctIndex {ci}"
+    elif kind in {"matching", "matching_headings"}:
+        assert len(d["items"]) == len(d["answer"]) >= 2, f"{lid} {kind} items/answer length mismatch"
+        assert len(d["options"]) >= len(d["items"]), f"{lid} {kind} options < items"
+        for ans_i in d["answer"]:
+            assert 0 <= ans_i < len(d["options"]), f"{lid} {kind} invalid answer index {ans_i}"
+    elif kind == "gap_completion":
+        assert d["variant"] in {"summary", "sentence", "note", "table", "flowchart"}
+        assert d["source"] in {"reading", "listening"}
+        assert d["wordLimit"] in {
+            "ONE WORD ONLY",
+            "NO MORE THAN TWO WORDS",
+            "ONE WORD AND/OR A NUMBER",
+            "NO MORE THAN THREE WORDS",
+        }
+        for i in range(len(d["answers"])):
+            assert f"[{i}]" in d["template"], f"{lid} gap_completion missing [{i}] in template"
+            assert len(d["answers"][i]) >= 1, f"{lid} gap_completion empty answer slot [{i}]"
+    elif kind == "reading_endurance_sprint":
+        assert len(d["paragraphs"]) >= 4, f"{lid} reading_endurance_sprint <4 paragraphs"
+        assert 13 <= len(d["questions"]) <= 15, f"{lid} reading_endurance_sprint questions={len(d['questions'])}, expected 13..15"
+        full_txt = " ".join(p["text"] for p in d["paragraphs"])
+        wc = len([w for w in full_txt.split() if any(ch.isalpha() for ch in w)])
+        assert 680 <= wc <= 950, f"{lid} reading_endurance_sprint passage word count {wc} outside 700..900 range"
+        sub_kinds = {q["subKind"] for q in d["questions"]}
+        assert {"heading", "tfng", "gap", "mcq"}.issubset(sub_kinds), (
+            f"{lid} reading_endurance_sprint must mix heading/tfng/gap/mcq, got {sub_kinds}"
+        )
+    elif kind == "paragraph_writing":
+        assert d["taskType"] in {
+            "task1_overview",
+            "task1_detail",
+            "task2_intro",
+            "task2_body",
+            "task2_conclusion",
+            "task1_full",
+            "task2_full",
+        }
+        assert len(d["mustUse"]) >= 1, f"{lid} paragraph_writing empty mustUse"
+        assert 0 < d["minWords"] < d["maxWords"], f"{lid} paragraph_writing invalid minWords/maxWords"
 
 
 def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
@@ -306,12 +369,54 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
         "sentences_100": sentences_pack["version"],
     }
 
+    # D5 / L-LEDGER: Dynamically compute stage hours, recommendedPeriod & studyHoursLedger from the 60 lessons!
+    def fmt_h(val: float) -> str:
+        return str(int(val)) if abs(val - round(val)) < 1e-6 else f"{val:.1f}"
+
+    computed_stages: list[dict] = []
+    total_core_min = 0
+    total_prac_min = 0
+    for st in STAGE_META_V6:
+        sid = st["stageId"]
+        s_lessons = stage_buckets[sid]
+        c_min = sum(x["estimatedMinutes"] for x in s_lessons)
+        p_min = sum(x["practiceMinutes"] for x in s_lessons)
+        total_core_min += c_min
+        total_prac_min += p_min
+        c_h = round(c_min / 60.0, 1)
+        p_h = round(p_min / 60.0, 1)
+        prac_label = "模考与练习" if sid == "stage_6" else "三星实操"
+        computed_stages.append({
+            **st,
+            "lessonCount": len(s_lessons),
+            "coreHours": int(c_h) if abs(c_h - round(c_h)) < 1e-6 else c_h,
+            "practiceHours": int(p_h) if abs(p_h - round(p_h)) < 1e-6 else p_h,
+            "recommendedPeriod": f"共 {len(s_lessons)} 课 · 正课 ~{fmt_h(c_h)}h + {prac_label} ~{fmt_h(p_h)}h",
+        })
+
+    comp_core_h = round(total_core_min / 60.0, 1)
+    comp_prac_h = round(total_prac_min / 60.0, 1)
+    fsrs_mock_h = STUDY_HOURS_LEDGER_V6.get("fsrsAndMockHours", 49)
+    comp_total_h = round(comp_core_h + comp_prac_h + fsrs_mock_h, 1)
+
+    computed_ledger = {
+        **STUDY_HOURS_LEDGER_V6,
+        "totalTargetHours": int(comp_total_h) if abs(comp_total_h - round(comp_total_h)) < 1e-6 else comp_total_h,
+        "coreLessonsHours": int(comp_core_h) if abs(comp_core_h - round(comp_core_h)) < 1e-6 else comp_core_h,
+        "deliberatePracticeHours": int(comp_prac_h) if abs(comp_prac_h - round(comp_prac_h)) < 1e-6 else comp_prac_h,
+        "fsrsAndMockHours": fsrs_mock_h,
+    }
+    computed_guide = {
+        **STAGE_ZERO_GUIDE_V6,
+        "studyHoursLedger": computed_ledger,
+    }
+
     manifest: dict = {
         "packId": "curriculum_v6_manifest",
         "contentVersions": content_versions,
-        "studyHoursLedger": STUDY_HOURS_LEDGER_V6,
-        "stages": STAGE_META_V6,
-        "stageZeroGuide": STAGE_ZERO_GUIDE_V6,
+        "studyHoursLedger": computed_ledger,
+        "stages": computed_stages,
+        "stageZeroGuide": computed_guide,
         "placementBank": CAT_PLACEMENT_BANK_V6,
         "lessonIndex": lesson_index,
         "specialBanksMeta": {
@@ -367,7 +472,7 @@ def main() -> None:
         sys.executable,
         str(ROOT / "scripts" / "lint_content.py"),
         "--only-rules",
-        "L-LEN,L-LEN2,L-POS,L-PAREN,L-CHUNK,L-LEAK,L-HINT,L-STAGE,L-ANS",
+        "L-LEN,L-LEN2,L-POS,L-PAREN,L-CHUNK,L-LEAK,L-HINT,L-STAGE,L-LEDGER,L-ANS",
         "--max-hits",
         "5",
     ]

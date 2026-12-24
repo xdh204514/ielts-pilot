@@ -4,77 +4,276 @@ import { parseDirtyJsonWithSchema } from '../engine/parseDirtyAiJson';
 import {
   AiCoachPlanResponseSchema,
   AiEssayReviewSchema,
+  AiSpeakingReviewSchema,
   type AiEssayReview,
+  type AiSpeakingReview,
   type StudyPlanRecord,
 } from '../types/pack';
 
 // Physically isolated localStorage vault — NEVER read by backup or migration exporters!
-const VAULT_STORAGE_KEY = 'ielts_pilot_vault_v3';
+const VAULT_STORAGE_KEY_V7 = 'ielts_pilot_vault_v7';
+const LEGACY_VAULT_KEY_V3 = 'ielts_pilot_vault_v3';
 
-export type ByokVendorId = 'gemini' | 'deepseek' | 'openrouter' | 'custom';
+// E7: Empirically verified CORS-passing presets ordered:
+//  1) Free domestic CORS-verified (SiliconFlow, Moonshot/Kimi; Zhipu excluded due to missing CORS allow-origin header)
+//  2) DeepSeek ("付费，便宜")
+//  3) Custom / Local Ollama
+//  4) Gemini & OpenRouter ("需要境外网络")
+export type ByokVendorId =
+  | 'siliconflow'
+  | 'moonshot'
+  | 'deepseek'
+  | 'custom'
+  | 'gemini'
+  | 'openrouter';
+
+export const BYOK_VENDOR_ORDER: readonly ByokVendorId[] = [
+  'siliconflow',
+  'moonshot',
+  'deepseek',
+  'custom',
+  'gemini',
+  'openrouter',
+];
+
+export interface EncryptedKeyPayload {
+  saltB64: string;
+  ivB64: string;
+  cipherB64: string;
+}
 
 export interface IsolatedVaultConfig {
   vendor: ByokVendorId;
   baseUrl: string;
   model: string;
-  apiKey: string;
+  apiKey: string; // empty in localStorage when encryptedPayload is used
+  customEnabled?: boolean;
+  encryptedPayload?: EncryptedKeyPayload;
 }
 
-export const VENDOR_PRESETS: Record<ByokVendorId, { label: string; baseUrl: string; defaultModel: string }> = {
-  gemini: {
-    label: 'Google Gemini (官方 OpenAI 兼容免费层)',
-    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
-    defaultModel: 'gemini-2.5-flash',
+export const VENDOR_PRESETS: Record<
+  ByokVendorId,
+  { label: string; baseUrl: string; defaultModel: string; requiresForeignNetwork?: boolean }
+> = {
+  siliconflow: {
+    label: '硅基流动 SiliconFlow（国内直连 · 含免费模型）',
+    baseUrl: 'https://api.siliconflow.cn/v1',
+    defaultModel: 'Qwen/Qwen2.5-7B-Instruct',
+  },
+  moonshot: {
+    label: 'Kimi / Moonshot（国内直连 · 新号赠免费额度）',
+    baseUrl: 'https://api.moonshot.cn/v1',
+    defaultModel: 'moonshot-v1-8k',
   },
   deepseek: {
-    label: 'DeepSeek 官方 API',
+    label: 'DeepSeek 官方 API（国内直连 · 付费，便宜）',
     baseUrl: 'https://api.deepseek.com/v1',
     defaultModel: 'deepseek-chat',
   },
-  openrouter: {
-    label: 'OpenRouter 聚合网关',
-    baseUrl: 'https://openrouter.ai/api/v1',
-    defaultModel: 'google/gemini-2.5-flash',
-  },
   custom: {
-    label: '自定义 OpenAI 兼容端点 (如本机 Ollama)',
+    label: '自定义兼容端点（如本机免费 Ollama）',
     baseUrl: 'http://127.0.0.1:11434/v1',
     defaultModel: 'qwen2.5:7b',
   },
+  gemini: {
+    label: 'Google Gemini（需要境外网络）',
+    baseUrl: 'https://generativelanguage.googleapis.com/v1beta/openai',
+    defaultModel: 'gemini-2.5-flash',
+    requiresForeignNetwork: true,
+  },
+  openrouter: {
+    label: 'OpenRouter 聚合网关（需要境外网络）',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    defaultModel: 'google/gemini-2.5-flash',
+    requiresForeignNetwork: true,
+  },
 };
 
-export function loadIsolatedVault(): IsolatedVaultConfig {
+// Session-only decrypted key in memory (never persisted to disk)
+let sessionUnlockedApiKey: string | null = null;
+
+function purgeLegacyVaultIfPresent(): void {
   try {
-    const raw = localStorage.getItem(VAULT_STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw) as Partial<IsolatedVaultConfig>;
-      const vendor = parsed.vendor || 'gemini';
-      return {
-        vendor,
-        baseUrl: parsed.baseUrl || VENDOR_PRESETS[vendor].baseUrl,
-        model: parsed.model || VENDOR_PRESETS[vendor].defaultModel,
-        apiKey: parsed.apiKey || '',
-      };
+    if (typeof localStorage !== 'undefined' && localStorage.getItem(LEGACY_VAULT_KEY_V3) !== null) {
+      localStorage.removeItem(LEGACY_VAULT_KEY_V3);
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function loadIsolatedVault(): IsolatedVaultConfig {
+  purgeLegacyVaultIfPresent();
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const raw = localStorage.getItem(VAULT_STORAGE_KEY_V7);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<IsolatedVaultConfig>;
+        const vendor: ByokVendorId =
+          parsed.vendor && parsed.vendor in VENDOR_PRESETS ? parsed.vendor : 'siliconflow';
+        return {
+          vendor,
+          baseUrl: parsed.baseUrl || VENDOR_PRESETS[vendor].baseUrl,
+          model: parsed.model || VENDOR_PRESETS[vendor].defaultModel,
+          apiKey: parsed.encryptedPayload ? sessionUnlockedApiKey || '' : parsed.apiKey || '',
+          customEnabled: parsed.customEnabled,
+          encryptedPayload: parsed.encryptedPayload,
+        };
+      }
     }
   } catch {
     // Ignore parse errors
   }
   return {
-    vendor: 'gemini',
-    baseUrl: VENDOR_PRESETS.gemini.baseUrl,
-    model: VENDOR_PRESETS.gemini.defaultModel,
+    vendor: 'siliconflow',
+    baseUrl: VENDOR_PRESETS.siliconflow.baseUrl,
+    model: VENDOR_PRESETS.siliconflow.defaultModel,
     apiKey: '',
   };
 }
 
 export function saveIsolatedVault(cfg: IsolatedVaultConfig): void {
-  localStorage.setItem(VAULT_STORAGE_KEY, JSON.stringify(cfg));
+  purgeLegacyVaultIfPresent();
+  sessionUnlockedApiKey = null;
+  const toStore: IsolatedVaultConfig = {
+    ...cfg,
+    customEnabled: cfg.vendor === 'custom' ? true : cfg.customEnabled,
+    encryptedPayload: undefined,
+  };
+  localStorage.setItem(VAULT_STORAGE_KEY_V7, JSON.stringify(toStore));
+}
+
+export function clearIsolatedVault(): void {
+  sessionUnlockedApiKey = null;
+  try {
+    localStorage.removeItem(VAULT_STORAGE_KEY_V7);
+    localStorage.removeItem(LEGACY_VAULT_KEY_V3);
+  } catch {
+    // Ignore
+  }
+}
+
+export function isByokConfigured(): boolean {
+  const v = loadIsolatedVault();
+  if (v.vendor === 'custom' && v.customEnabled) return true;
+  return Boolean(v.apiKey || v.encryptedPayload);
+}
+
+export function isVaultEncrypted(): boolean {
+  const v = loadIsolatedVault();
+  return Boolean(v.encryptedPayload);
+}
+
+export function isVaultSessionUnlocked(): boolean {
+  const v = loadIsolatedVault();
+  if (!v.encryptedPayload) return Boolean(v.apiKey);
+  return Boolean(sessionUnlockedApiKey);
+}
+
+// ==================== WebCrypto PBKDF2 + AES-GCM Key Encryption (E7) ====================
+function bytesToBase64(bytes: Uint8Array): string {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+  return btoa(binary);
+}
+
+function base64ToBytes(b64: string): Uint8Array {
+  const binary = atob(b64);
+  const out = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+  return out;
+}
+
+async function deriveAesGcmKey(passphrase: string, salt: Uint8Array): Promise<CryptoKey> {
+  const enc = new TextEncoder();
+  const baseKey = await crypto.subtle.importKey(
+    'raw',
+    enc.encode(passphrase),
+    'PBKDF2',
+    false,
+    ['deriveKey']
+  );
+  return await crypto.subtle.deriveKey(
+    {
+      name: 'PBKDF2',
+      salt: salt as BufferSource,
+      iterations: 100000,
+      hash: 'SHA-256',
+    },
+    baseKey,
+    { name: 'AES-GCM', length: 256 },
+    false,
+    ['encrypt', 'decrypt']
+  );
+}
+
+export async function encryptAndSaveVaultWithPassphrase(
+  cfg: IsolatedVaultConfig,
+  passphrase: string
+): Promise<void> {
+  if (!cfg.apiKey.trim()) {
+    throw new Error('请先输入 API Key 再进行口令加密');
+  }
+  if (passphrase.length < 4) {
+    throw new Error('会话口令至少需要 4 个字符');
+  }
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const key = await deriveAesGcmKey(passphrase, salt);
+  const cipherBuf = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', iv: iv as BufferSource },
+    key,
+    new TextEncoder().encode(cfg.apiKey.trim())
+  );
+
+  sessionUnlockedApiKey = cfg.apiKey.trim();
+  const stored: IsolatedVaultConfig = {
+    vendor: cfg.vendor,
+    baseUrl: cfg.baseUrl,
+    model: cfg.model,
+    apiKey: '',
+    customEnabled: cfg.customEnabled,
+    encryptedPayload: {
+      saltB64: bytesToBase64(salt),
+      ivB64: bytesToBase64(iv),
+      cipherB64: bytesToBase64(new Uint8Array(cipherBuf)),
+    },
+  };
+  localStorage.setItem(VAULT_STORAGE_KEY_V7, JSON.stringify(stored));
+}
+
+export async function unlockVaultWithPassphrase(passphrase: string): Promise<string> {
+  const raw = localStorage.getItem(VAULT_STORAGE_KEY_V7);
+  if (!raw) throw new Error('当前未保存任何加密密钥');
+  const parsed = JSON.parse(raw) as Partial<IsolatedVaultConfig>;
+  if (!parsed.encryptedPayload) {
+    throw new Error('当前密钥未启用口令加密');
+  }
+  try {
+    const salt = base64ToBytes(parsed.encryptedPayload.saltB64);
+    const iv = base64ToBytes(parsed.encryptedPayload.ivB64);
+    const cipher = base64ToBytes(parsed.encryptedPayload.cipherB64);
+    const key = await deriveAesGcmKey(passphrase, salt);
+    const plainBuf = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: iv as BufferSource },
+      key,
+      cipher as BufferSource
+    );
+    const plainKey = new TextDecoder().decode(plainBuf);
+    sessionUnlockedApiKey = plainKey;
+    return plainKey;
+  } catch {
+    throw new Error('口令错误，无法解密当前会话 API Key');
+  }
 }
 
 async function callOpenAiCompatible(systemPrompt: string, userPrompt: string): Promise<string> {
   const vault = loadIsolatedVault();
+  if (vault.encryptedPayload && !sessionUnlockedApiKey) {
+    throw new Error('当前 API Key 已用口令加密，请先在「我的 → AI 复盘与备份」输入会话口令解锁，或使用免 Key 网页中继模式');
+  }
   if (!vault.apiKey && vault.vendor !== 'custom') {
-    throw new Error('请先填写个人模型 API Key，或切换使用「网页免费 AI 免 Key 复制粘贴」模式');
+    throw new Error('当前默认采用免 Key 网页中继模式；如需直连，请先在高级设置中配置 API Key');
   }
   const endpoint = `${vault.baseUrl.replace(/\/+$/, '')}/chat/completions`;
   const headers: Record<string, string> = {
@@ -122,19 +321,19 @@ export async function buildDailyCoachPromptForClipboard(): Promise<string> {
     '你是一位严谨温和的雅思私教。请根据以下学员本地学习统计，输出明日靶向排课 JSON（只输出纯 JSON 对象，不要多余解释）：',
     `- 目标分数: ${profile?.targetPreset || '6.5'}`,
     `- 今日到期锁定 FSRS 卡数 (不可削减): ${dueCount}`,
-    `- 历史错因统计: ${JSON.stringify(ledger.counts)}`,
+    `- 近 30 天衰减加权错因统计: ${JSON.stringify(ledger.counts)}`,
     `- 题库可用听力标签及题量: ${JSON.stringify(inventory.listenTagCounts)}`,
     `- 题库可用阅读陷阱标签及题量: ${JSON.stringify(inventory.readTrapCounts)}`,
     '',
     '必须严格按以下 JSON 字段输出：',
     JSON.stringify(
       {
-        encouragementHeadline: '一句话具体数据化鼓励标题',
-        encouragementSummary: '两句话复盘诊断与明日训练重点说明',
-        newCardsQuota: 6,
-        focusListeningTag: '从上方可用听力标签中选1个',
-        focusReadingTrap: '从上方可用阅读标签中选1个',
-        recommendedOutputMode: 'writing_task1 或 writing_task2 或 speaking 三选一',
+        encouragementHeadline: '<一句话具体数据化鼓励标题>',
+        encouragementSummary: '<两句话复盘诊断与明日训练重点说明>',
+        newCardsQuota: '<0 到 10 之间的整数>',
+        focusListeningTag: '<从上方可用听力标签中选 1 个>',
+        focusReadingTrap: '<从上方可用阅读标签中选 1 个>',
+        recommendedOutputMode: '<writing_task1 或 writing_task2 或 speaking 三选一>',
       },
       null,
       2
@@ -159,37 +358,75 @@ export async function runDirectApiCoachPlan(): Promise<StudyPlanRecord> {
   return await applyDirtyCoachPlanText(rawReply, 'L1_API');
 }
 
-// ==================== 2. Official 4-Dimension Essay Examiner ====================
+// ==================== 2. E2: 4-Dimension Essay Examiner (Zero Score Anchoring + Evidence Quotes) ====================
 export function buildEssayReviewPromptForClipboard(params: {
   taskType: 'task1' | 'task2';
   promptText: string;
-  trTrapAlert: string;
+  trTrapAlert?: string;
   essayText: string;
 }): string {
   const wordCount = (params.essayText.trim().match(/\S+/g) || []).length;
+  const rubricSummary =
+    params.taskType === 'task1'
+      ? [
+          '【评分要点（独立归纳摘要，官方公开说明参见 https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail ）】',
+          '1. TA (任务完成度): 是否写出清晰的宏观总览 (Overview)？是否准确选取并对比了关键极值、转折点与倍数差，而非机械罗列数字或主观臆测原因？',
+          '2. CC (连贯与衔接): 分段是否合理？指代与衔接词是否自然、不生硬堆砌？',
+          '3. LR (词汇资源): 趋势、占比与比较搭配是否准确地道？有无拼写或词性误用？',
+          '4. GRA (语法广度与准确度): 是否兼顾简单句与定从/状从/非谓语复合结构？时态、主谓一致与冠词是否准确？',
+        ].join('\n')
+      : [
+          '【评分要点（独立归纳摘要，官方公开说明参见 https://ielts.org/organisations/ielts-for-organisations/ielts-scoring-in-detail ）】',
+          '1. TR (任务回应度): 是否正面回应题干所有部分且立场前后一致？主体段论点是否有具体因果推进与例证支撑，而非空泛喊口号或偏题？',
+          '2. CC (连贯与衔接): 每段是否有明确的中心句？句间逻辑推进与指代衔接是否顺畅自然？',
+          '3. LR (词汇资源): 话题词伙搭配是否地道精准？是否存在生造大词、中式直译或拼写失误？',
+          '4. GRA (语法广度与准确度): 句式是否具备多样性且从句、非谓语、冠词、单复数准确无误？',
+        ].join('\n');
+
   return [
-    `请作为雅思考官，按官方四维标准批改以下 ${params.taskType.toUpperCase()} 作文（当前词数: ${wordCount}）。`,
+    `请作为严谨客观的雅思写作考官，批改以下 ${params.taskType.toUpperCase()} 英文写作（当前词数: ${wordCount}）。`,
     `题目: ${params.promptText}`,
-    `审题红线提醒: ${params.trTrapAlert}`,
-    `考生作文:\n${params.essayText}`,
+    params.trTrapAlert ? `审题要点提醒: ${params.trTrapAlert}` : '',
+    rubricSummary,
     '',
-    '请只输出以下结构的 JSON（先评判 TR/TA 扣题与极值覆盖，再评 CC、LR、GRA，并给出 3 个可替换进本文的高分地道词伙）：',
+    `考生原文:\n${params.essayText}`,
+    '',
+    '请严格只输出以下 JSON 对象（不要写任何示例默认分，必须基于考生实际水平在 0~9 之间按 0.5 步长独立判分；每一项的 evidence 字段必须直接摘录考生原文中的 1~2 句作为评分依据）：',
     JSON.stringify(
       {
-        overallBand: '6.5',
-        trOrTa: { band: '6.5', comment: '针对扣题度/Overall段/极值或比较关系的中文具体诊断' },
-        cc: { band: '6.5', comment: '针对段落推进与指代衔接的具体诊断' },
-        lr: { band: '6.5', comment: '针对词汇准确度与搭配自然度的具体诊断' },
-        gra: { band: '6.0', comment: '指出具体语法/冠词/时态失误并给出修改示范' },
+        overallBand: '<0-9，步长 0.5>',
+        trOrTa: {
+          band: '<0-9，步长 0.5>',
+          comment: '<针对扣题度/Overview/因果展开的具体中文诊断>',
+          evidence: '<直接引用考生原文 1~2 句作为该项评分依据>',
+        },
+        cc: {
+          band: '<0-9，步长 0.5>',
+          comment: '<针对段落结构与逻辑衔接的具体中文诊断>',
+          evidence: '<直接引用考生原文 1~2 句作为该项评分依据>',
+        },
+        lr: {
+          band: '<0-9，步长 0.5>',
+          comment: '<针对词伙搭配准确度与用词自然度的具体中文诊断>',
+          evidence: '<直接引用考生原文 1~2 句作为该项评分依据>',
+        },
+        gra: {
+          band: '<0-9，步长 0.5>',
+          comment: '<指出具体语法/冠词/时态问题并给出修改后示范句>',
+          evidence: '<直接引用考生原文 1~2 句作为该项评分依据>',
+        },
         recommendedCollocations: [
-          { phrase: 'channel fiscal resources into', zh: '将财政资源投入……' },
-          { phrase: 'alleviate inter-city congestion', zh: '缓解城际交通拥堵' },
+          { phrase: '<可替换进本文的地道英文词伙 1>', zh: '<对应中文释义>' },
+          { phrase: '<可替换进本文的地道英文词伙 2>', zh: '<对应中文释义>' },
+          { phrase: '<可替换进本文的地道英文词伙 3>', zh: '<对应中文释义>' },
         ],
       },
       null,
       2
     ),
-  ].join('\n');
+  ]
+    .filter(Boolean)
+    .join('\n');
 }
 
 export function parseDirtyEssayReviewText(rawText: string): AiEssayReview {
@@ -199,13 +436,78 @@ export function parseDirtyEssayReviewText(rawText: string): AiEssayReview {
 export async function runDirectApiEssayReview(params: {
   taskType: 'task1' | 'task2';
   promptText: string;
-  trTrapAlert: string;
+  trTrapAlert?: string;
   essayText: string;
 }): Promise<AiEssayReview> {
   const prompt = buildEssayReviewPromptForClipboard(params);
   const rawReply = await callOpenAiCompatible(
-    'You are an official IELTS Writing examiner. Output strictly valid JSON matching the requested schema.',
+    'You are an objective IELTS Writing examiner. Output strictly valid JSON matching the requested schema without score inflation.',
     prompt
   );
   return parseDirtyEssayReviewText(rawReply);
+}
+
+// ==================== 3. E3: Speaking Transcript AI Relay (Excludes Pronunciation) ====================
+export function buildSpeakingReviewPromptForClipboard(params: {
+  partLabel: string;
+  promptText: string;
+  transcript: string;
+  durationSec?: number;
+}): string {
+  const wc = (params.transcript.trim().match(/\S+/g) || []).length;
+  return [
+    `请作为客观的雅思口语教练，根据以下口语回答文字转写稿（题型: ${params.partLabel}，词数: ${wc}${
+      params.durationSec ? `，录音时长: ${params.durationSec}s` : ''
+    }）进行三维诊断。`,
+    `重要原则：由于输入仅为文字转写稿，无法根据文字评估考生的语音、语调与连读重音，请明确说明无法评估发音，绝不给 Pronunciation 打分！`,
+    `口语题目: ${params.promptText}`,
+    `考生转写稿:\n${params.transcript}`,
+    '',
+    '请严格只输出以下 JSON 对象（分数范围 0~9、步长 0.5；每项 evidence 必须引用考生转写原句）：',
+    JSON.stringify(
+      {
+        fluencyAndCoherence: {
+          band: '<0-9，步长 0.5>',
+          comment: '<分析逻辑展开长度、连接词自然度、是否存在明显填充停顿词或原地重复>',
+          evidence: '<引用考生转写中的 1~2 句原话>',
+        },
+        lexicalResource: {
+          band: '<0-9，步长 0.5>',
+          comment: '<分析口语地道习语/词伙使用情况与表达精准度>',
+          evidence: '<引用考生转写中的 1~2 句原话>',
+        },
+        grammaticalRangeAndAccuracy: {
+          band: '<0-9，步长 0.5>',
+          comment: '<指出过去时态漏变、主谓一致或句式单一问题并给出自然口语改写示范>',
+          evidence: '<引用考生转写中的 1~2 句原话>',
+        },
+        pronunciationNote: '基于文字转写无法评估发音与语调（Pronunciation 不予评分）',
+        upgradedExpressions: [
+          { phrase: '<适合本题的自然口语词伙 1>', zh: '<中文释义>' },
+          { phrase: '<适合本题的自然口语词伙 2>', zh: '<中文释义>' },
+          { phrase: '<适合本题的自然口语词伙 3>', zh: '<中文释义>' },
+        ],
+      },
+      null,
+      2
+    ),
+  ].join('\n');
+}
+
+export function parseDirtySpeakingReviewText(rawText: string): AiSpeakingReview {
+  return parseDirtyJsonWithSchema(rawText, AiSpeakingReviewSchema);
+}
+
+export async function runDirectApiSpeakingReview(params: {
+  partLabel: string;
+  promptText: string;
+  transcript: string;
+  durationSec?: number;
+}): Promise<AiSpeakingReview> {
+  const prompt = buildSpeakingReviewPromptForClipboard(params);
+  const rawReply = await callOpenAiCompatible(
+    'You are an objective IELTS Speaking examiner reviewing a text transcript. Do NOT score Pronunciation. Output strictly valid JSON.',
+    prompt
+  );
+  return parseDirtySpeakingReviewText(rawReply);
 }

@@ -375,10 +375,10 @@ export function playDialogueScript(
   onComplete?: () => void
 ): void {
   stopAllAudio();
-  const seq = activePlaySeq;
+  const initialSeq = activePlaySeq;
 
-  const playTurn = (idx: number) => {
-    if (seq !== activePlaySeq) return;
+  const playTurn = (idx: number, expectedSeq: number) => {
+    if (activePlaySeq !== expectedSeq) return;
     if (idx >= script.length) {
       onComplete?.();
       return;
@@ -395,13 +395,10 @@ export function playDialogueScript(
       voiceIndexOffset,
       pitch,
       onEnd: () => {
-        // Note: playPronunciation increments activePlaySeq on entry, so capture current activePlaySeq
         const afterSeq = activePlaySeq;
         if (idx + 1 < script.length) {
           ttsTimer = window.setTimeout(() => {
-            if (activePlaySeq === afterSeq) {
-              playTurn(idx + 1);
-            }
+            playTurn(idx + 1, afterSeq);
           }, 300);
         } else {
           onComplete?.();
@@ -411,6 +408,6 @@ export function playDialogueScript(
   };
 
   if (script.length > 0) {
-    playTurn(0);
+    playTurn(0, initialSeq);
   }
 }

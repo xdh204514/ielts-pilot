@@ -1,6 +1,7 @@
 import type {
   ArenaJumpModule,
   DrillResult,
+  GapWordLimit,
   LessonIndexEntry,
   ScaffoldedDrill,
   StageId,
@@ -30,6 +31,32 @@ export function formatDisplaySentence(raw: string): string {
   if (!collapsed) return '';
   const capitalized = collapsed[0].toUpperCase() + collapsed.slice(1);
   return /[.?!]$/.test(capitalized) ? capitalized : `${capitalized}.`;
+}
+
+export function checkGapWordLimit(
+  wordLimit: GapWordLimit,
+  userInput: string
+): { withinLimit: boolean; wordCount: number; maxWords: number } {
+  const trimmed = (userInput || '').trim();
+  if (!trimmed) {
+    return { withinLimit: true, wordCount: 0, maxWords: 1 };
+  }
+  // In IELTS, hyphenated words ("drop-in", "well-known") count as ONE word
+  const tokens = trimmed.split(/\s+/).filter(Boolean);
+  const wordCount = tokens.length;
+
+  if (wordLimit === 'ONE WORD ONLY') {
+    return { withinLimit: wordCount <= 1, wordCount, maxWords: 1 };
+  }
+  if (wordLimit === 'ONE WORD AND/OR A NUMBER') {
+    const nonNumberTokens = tokens.filter((t) => !/^\$?£?€?\d+(?:[.,:/]\d+)*%?$/.test(t));
+    const withinLimit = wordCount <= 2 && nonNumberTokens.length <= 1;
+    return { withinLimit, wordCount, maxWords: 2 };
+  }
+  if (wordLimit === 'NO MORE THAN TWO WORDS') {
+    return { withinLimit: wordCount <= 2, wordCount, maxWords: 2 };
+  }
+  return { withinLimit: wordCount <= 3, wordCount, maxWords: 3 };
 }
 
 export function maxAllowedHintsForDrill(drill: ScaffoldedDrill): number {

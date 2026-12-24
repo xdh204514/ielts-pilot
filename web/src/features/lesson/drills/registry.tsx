@@ -2,9 +2,15 @@ import React from 'react';
 import type { DrillResult, ScaffoldedDrill } from '../../../types/curriculum';
 import { CausalChainDrill } from './CausalChainDrill';
 import { DictationDrill } from './DictationDrill';
+import { GapCompletionDrill } from './GapCompletionDrill';
 import { ListeningClozeDrill } from './ListeningClozeDrill';
+import { MapLabellingDrill } from './MapLabellingDrill';
+import { MatchingDrill } from './MatchingDrill';
+import { McqDrill } from './McqDrill';
 import { MultiQuestionDrill } from './MultiQuestionDrill';
+import { ParagraphWritingDrill } from './ParagraphWritingDrill';
 import { ParaphraseDrill } from './ParaphraseDrill';
+import { ReadingEnduranceDrill } from './ReadingEnduranceDrill';
 import { SentenceBuilderDrill } from './SentenceBuilderDrill';
 import { ShadowDrill } from './ShadowDrill';
 import { SvoSpotterDrill } from './SvoSpotterDrill';
@@ -41,5 +47,19 @@ export const ScaffoldedDrillRenderer: React.FC<RenderScaffoldedDrillProps> = (pr
       return <CausalChainDrill drill={drill} {...rest} />;
     case 'speaking_short_shadow':
       return <ShadowDrill drill={drill} {...rest} />;
+    case 'map_labelling':
+      return <MapLabellingDrill drill={drill} {...rest} />;
+    case 'mcq_single':
+    case 'mcq_multi':
+      return <McqDrill drill={drill} {...rest} />;
+    case 'matching':
+    case 'matching_headings':
+      return <MatchingDrill drill={drill} {...rest} />;
+    case 'gap_completion':
+      return <GapCompletionDrill drill={drill} {...rest} />;
+    case 'reading_endurance_sprint':
+      return <ReadingEnduranceDrill drill={drill} {...rest} />;
+    case 'paragraph_writing':
+      return <ParagraphWritingDrill drill={drill} {...rest} />;
   }
 };

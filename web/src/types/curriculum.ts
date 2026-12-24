@@ -105,6 +105,55 @@ export const MicroReadingPassageSchema = z.object({
 });
 export type MicroReadingPassage = z.infer<typeof MicroReadingPassageSchema>;
 
+export const DialogueLineSchema = z.object({
+  speaker: z.enum(['A', 'B', 'C']),
+  text: z.string().min(1),
+});
+export type DialogueLine = z.infer<typeof DialogueLineSchema>;
+
+export const GapWordLimitSchema = z.enum([
+  'ONE WORD ONLY',
+  'NO MORE THAN TWO WORDS',
+  'ONE WORD AND/OR A NUMBER',
+  'NO MORE THAN THREE WORDS',
+]);
+export type GapWordLimit = z.infer<typeof GapWordLimitSchema>;
+
+export const EnduranceSubQuestionSchema = z.discriminatedUnion('subKind', [
+  z.object({
+    qId: z.string(),
+    subKind: z.literal('heading'),
+    paragraphLabel: z.string(),
+    options: z.array(z.string()).min(4),
+    correctIndex: z.number().int().nonnegative(),
+    explanation: z.string(),
+  }),
+  z.object({
+    qId: z.string(),
+    subKind: z.literal('tfng'),
+    statement: z.string(),
+    answer: z.enum(['TRUE', 'FALSE', 'NOT GIVEN']),
+    explanation: z.string(),
+  }),
+  z.object({
+    qId: z.string(),
+    subKind: z.literal('gap'),
+    wordLimit: GapWordLimitSchema,
+    promptTemplate: z.string(),
+    acceptedAnswers: z.array(z.string().min(1)).min(1),
+    explanation: z.string(),
+  }),
+  z.object({
+    qId: z.string(),
+    subKind: z.literal('mcq'),
+    prompt: z.string(),
+    options: z.array(z.string()).min(3),
+    correctIndex: z.number().int().nonnegative(),
+    explanation: z.string(),
+  }),
+]);
+export type EnduranceSubQuestion = z.infer<typeof EnduranceSubQuestionSchema>;
+
 export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
   // V6 New #1: Earthworm + iPad Touch Dual-Mode Chinese->English Whole-Sentence Builder
   z.object({
@@ -138,7 +187,7 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
     template: z.string(),
     expectedWords: z.array(z.string()).min(1),
   }),
-  // V6 New #4: openIELTS Parallel Reading Multi-Paragraph Multi-Type Bridge Passage
+  // V6/V7 #4: Multi-Paragraph Multi-Type Bridge Passage (supports qType: 'mcq' | 'tfng' for D4)
   z.object({
     kind: z.literal('multi_question_passage'),
     title: z.string(),
@@ -147,6 +196,7 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
       .array(
         z.object({
           qId: z.string(),
+          qType: z.enum(['mcq', 'tfng']).optional(),
           qTypeLabel: z.string(),
           prompt: z.string(),
           options: z.array(z.string()).min(2),
@@ -194,6 +244,152 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
     kind: z.literal('speaking_short_shadow'),
     zhIdea: z.string(),
     shortSentences: z.array(z.object({ en: z.string(), zh: z.string() })).min(2),
+  }),
+  // D2 #1: Original SVG Map Labelling with Multi-Speaker Dialogue
+  z.object({
+    kind: z.literal('map_labelling'),
+    title: z.string().default('听力地图方位标注'),
+    audioScript: z.array(DialogueLineSchema).min(2),
+    grid: z.object({
+      cols: z.number().int().min(3).max(8),
+      rows: z.number().int().min(3).max(8),
+      landmarks: z
+        .array(
+          z.object({
+            label: z.string(),
+            x: z.number().int().nonnegative(),
+            y: z.number().int().nonnegative(),
+          })
+        )
+        .min(2),
+    }),
+    slots: z
+      .array(
+        z.object({
+          letter: z.string().min(1),
+          x: z.number().int().nonnegative(),
+          y: z.number().int().nonnegative(),
+        })
+      )
+      .min(3),
+    questions: z
+      .array(
+        z.object({
+          place: z.string(),
+          answerLetter: z.string().min(1),
+          explanation: z.string().default(''),
+        })
+      )
+      .min(2),
+  }),
+  // D2 #2: Single MCQ (with 1-3 speaker dialogue or reading excerpt)
+  z.object({
+    kind: z.literal('mcq_single'),
+    title: z.string().default('听力长选项单选题'),
+    audioScript: z.array(DialogueLineSchema).optional(),
+    passage: z.string().optional(),
+    questions: z
+      .array(
+        z.object({
+          prompt: z.string(),
+          options: z.array(z.string()).min(3),
+          correctIndex: z.number().int().nonnegative(),
+          explanation: z.string(),
+        })
+      )
+      .min(1),
+  }),
+  // D2 #3: Multi-Select MCQ (5 choose 2 or 7 choose 3)
+  z.object({
+    kind: z.literal('mcq_multi'),
+    title: z.string().default('多选题（五选二）'),
+    audioScript: z.array(DialogueLineSchema).optional(),
+    passage: z.string().optional(),
+    prompt: z.string(),
+    options: z.array(z.string()).min(5),
+    correctIndices: z.array(z.number().int().nonnegative()).min(2),
+    choose: z.number().int().min(2),
+    explanation: z.string().default(''),
+  }),
+  // D2 #4: Feature/Opinion Matching
+  z.object({
+    kind: z.literal('matching'),
+    title: z.string().default('观点与特征配对题'),
+    audioScript: z.array(DialogueLineSchema).optional(),
+    paragraphs: z.array(z.object({ label: z.string(), text: z.string() })).optional(),
+    items: z.array(z.string()).min(2),
+    options: z.array(z.string()).min(3),
+    answer: z.array(z.number().int().nonnegative()).min(2),
+    explanation: z.string().default(''),
+  }),
+  // D8: List of Headings Matching (reuses MatchingDrill component)
+  z.object({
+    kind: z.literal('matching_headings'),
+    title: z.string().default('段落标题配对 (List of Headings)'),
+    paragraphs: z.array(z.object({ label: z.string(), text: z.string() })).min(2),
+    items: z.array(z.string()).min(2),
+    options: z.array(z.string()).min(3),
+    answer: z.array(z.number().int().nonnegative()).min(2),
+    explanation: z.string().default(''),
+  }),
+  // D3: Verbatim Input Gap Completion (Summary / Sentence / Note / Table / Flowchart)
+  z.object({
+    kind: z.literal('gap_completion'),
+    title: z.string().default('原词填空题'),
+    variant: z.enum(['summary', 'sentence', 'note', 'table', 'flowchart']),
+    source: z.enum(['reading', 'listening']),
+    passage: z.string().optional(),
+    audioScript: z.array(DialogueLineSchema).optional(),
+    wordLimit: GapWordLimitSchema,
+    template: z.string(),
+    answers: z.array(z.array(z.string().min(1)).min(1)).min(1),
+    explanation: z.string().default(''),
+  }),
+  // D8: 20-Minute 700-900 Word Reading Endurance Sprint (13-14 mixed questions)
+  z.object({
+    kind: z.literal('reading_endurance_sprint'),
+    title: z.string(),
+    timeLimitSeconds: z.number().int().positive().default(1200),
+    paragraphs: z.array(z.object({ label: z.string(), text: z.string() })).min(4),
+    attributionNote: z.string().default('原创练习材料'),
+    questions: z.array(EnduranceSubQuestionSchema).min(13).max(15),
+  }),
+  // E1: Paragraph & Full-Task Writing Production Drill with Pure-Local Self-Check
+  z.object({
+    kind: z.literal('paragraph_writing'),
+    title: z.string().default('段落写作实战产出'),
+    taskType: z.enum([
+      'task1_overview',
+      'task1_detail',
+      'task2_intro',
+      'task2_body',
+      'task2_conclusion',
+      'task1_full',
+      'task2_full',
+    ]),
+    prompt: z.string(),
+    chartSpec: z
+      .object({
+        chartType: z.enum(['line', 'bar', 'table', 'process']),
+        title: z.string(),
+        xLabels: z.array(z.string()).default([]),
+        series: z
+          .array(
+            z.object({
+              name: z.string(),
+              values: z.array(z.number()),
+            })
+          )
+          .default([]),
+        steps: z.array(z.string()).default([]),
+      })
+      .optional(),
+    mustUse: z.array(z.string()).min(1),
+    minWords: z.number().int().positive(),
+    maxWords: z.number().int().positive(),
+    timeLimitMinutes: z.number().int().positive().optional(),
+    modelParagraph: z.string().min(20),
+    checklist: z.array(z.string()).min(2),
   }),
 ]);
 export type ScaffoldedDrill = z.infer<typeof ScaffoldedDrillSchema>;
@@ -385,6 +581,9 @@ export type ParaphraseBankV6 = z.infer<typeof ParaphraseBankV6Schema>;
 export const LongSentenceEntrySchema = z.object({
   sentenceId: z.string(),
   order: z.number().int().positive(),
+  stageId: StageIdSchema.optional(),
+  wordCount: z.number().int().positive().optional(),
+  clauseDepth: z.number().int().nonnegative().optional(),
   category: z.string(),
   fullSentence: z.string(),
   segments: z

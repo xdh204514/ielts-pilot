@@ -344,7 +344,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {recordedArchives.map((sess) => {
-                const segCount = Object.keys(sess.segments).length;
+                const segCount = Object.keys(sess.segments || {}).length;
                 return (
                   <button
                     key={sess.sessionId}

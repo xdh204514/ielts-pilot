@@ -242,18 +242,61 @@ export interface MistakeEventRecord {
   synced: 0 | 1;
 }
 
+const BandScoreStringSchema = z
+  .union([z.string(), z.number()])
+  .transform((v) => String(v).trim())
+  .refine(
+    (s) => {
+      const n = Number(s);
+      return Number.isFinite(n) && n >= 0 && n <= 9 && Math.abs(n * 2 - Math.round(n * 2)) < 1e-6;
+    },
+    { message: '分数必须在 0~9 之间且步长为 0.5' }
+  );
+
+const EssayCriterionReviewSchema = z.object({
+  band: BandScoreStringSchema,
+  comment: z.string().min(1),
+  evidence: z.string().default(''),
+});
+
 export const AiEssayReviewSchema = z.object({
-  overallBand: z.string(),
-  trOrTa: z.object({ band: z.string(), comment: z.string() }),
-  cc: z.object({ band: z.string(), comment: z.string() }),
-  lr: z.object({ band: z.string(), comment: z.string() }),
-  gra: z.object({ band: z.string(), comment: z.string() }),
+  overallBand: BandScoreStringSchema,
+  trOrTa: EssayCriterionReviewSchema,
+  cc: EssayCriterionReviewSchema,
+  lr: EssayCriterionReviewSchema,
+  gra: EssayCriterionReviewSchema,
   recommendedCollocations: z
     .array(z.object({ phrase: z.string().min(1), zh: z.string().min(1) }))
     .default([]),
 });
 
 export type AiEssayReview = z.infer<typeof AiEssayReviewSchema>;
+
+export const AiSpeakingReviewSchema = z.object({
+  fluencyAndCoherence: z.object({
+    band: BandScoreStringSchema,
+    comment: z.string().min(1),
+    evidence: z.string().default(''),
+  }),
+  lexicalResource: z.object({
+    band: BandScoreStringSchema,
+    comment: z.string().min(1),
+    evidence: z.string().default(''),
+  }),
+  grammaticalRangeAndAccuracy: z.object({
+    band: BandScoreStringSchema,
+    comment: z.string().min(1),
+    evidence: z.string().default(''),
+  }),
+  pronunciationNote: z
+    .string()
+    .default('基于文字转写无法评估发音与语调（Pronunciation 不予评分）'),
+  upgradedExpressions: z
+    .array(z.object({ phrase: z.string().min(1), zh: z.string().min(1) }))
+    .default([]),
+});
+
+export type AiSpeakingReview = z.infer<typeof AiSpeakingReviewSchema>;
 
 export interface WritingDraftRecord {
   draftId: string;
@@ -298,7 +341,7 @@ export interface SpeakingSessionRecord {
   title: string;
   keywords: string;
   updatedAt: number;
-  segments: Record<string, SpeakingRecordingSegment>;
+  segments?: Record<string, SpeakingRecordingSegment>;
 }
 
 export interface PlaylistStep {

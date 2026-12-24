@@ -309,6 +309,21 @@ def collect_mcq_items(
                                 "isCat": False,
                             }
                         )
+                elif kind == "reading_endurance_sprint":
+                    for q in drill.get("questions", []):
+                        if q.get("subKind") == "mcq":
+                            items.append(
+                                {
+                                    "category": "endurance_mcq",
+                                    "stageId": stage_id,
+                                    "file": f_rel,
+                                    "itemId": f"{lid}#d{d_idx}:{q.get('qId', 'mcq')}",
+                                    "prompt": q.get("prompt", ""),
+                                    "rawOptions": q["options"],
+                                    "rawCorrectIndex": q["correctIndex"],
+                                    "isCat": False,
+                                }
+                            )
 
     for q in manifest.get("placementBank", []):
         if q.get("kind") == "choice" and isinstance(q.get("options"), list):
@@ -884,6 +899,10 @@ def evaluate_all_rules(
                             ci = q.get("correctIndex", -1)
                             if 0 <= ci < len(opts):
                                 cnt[opts[ci]] += 1
+                elif drill.get("kind") == "reading_endurance_sprint":
+                    for q in drill.get("questions", []):
+                        if q.get("subKind") == "tfng":
+                            cnt[q.get("answer", "")] += 1
         stage_tot = sum(cnt.values())
         if stage_tot > 0:
             tfng_by_stage[sid] = (f_rel, cnt)
@@ -1159,6 +1178,28 @@ def evaluate_all_rules(
         for lesson in sp.get("lessons", []):
             lid = lesson["lessonId"]
             for d_idx, drill in enumerate(lesson.get("scaffoldedDrills", [])):
+                if drill.get("kind") == "reading_endurance_sprint":
+                    passage = " ".join(p.get("text", "") for p in drill.get("paragraphs", []))
+                    for q in drill.get("questions", []):
+                        if q.get("subKind") != "gap":
+                            continue
+                        gap_blanks_total += 1
+                        max_w = word_limit_max.get(q.get("wordLimit", "ONE WORD ONLY"), 1)
+                        for ans_str in q.get("acceptedAnswers", []):
+                            wc = len(ans_str.strip().split())
+                            if wc > max_w:
+                                r_ans.add_hit(
+                                    f_rel,
+                                    f"{lid}#d{d_idx}:{q.get('qId', 'gap')}",
+                                    f"答案 {ans_str!r} 词数 {wc} 超过上限 {q.get('wordLimit')} ({max_w})",
+                                )
+                            if ans_str.strip() not in passage:
+                                r_ans.add_hit(
+                                    f_rel,
+                                    f"{lid}#d{d_idx}:{q.get('qId', 'gap')}",
+                                    f"长篇阅读填空答案 {ans_str!r} 未原样出现在 passage 中",
+                                )
+                    continue
                 if drill.get("kind") != "gap_completion":
                     continue
                 max_w = word_limit_max.get(drill.get("wordLimit", "ONE WORD ONLY"), 1)

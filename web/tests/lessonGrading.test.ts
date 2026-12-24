@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { detectDefaultSentenceInputMode } from '../src/components/DualModeSentenceBuilder';
 import { shuffleArray } from '../src/engine/shuffle';
 import {
+  checkGapWordLimit,
   computeCourseUnlockState,
   computeLessonStarsFromAttempt,
   computeUnlockedArenaModules,
@@ -112,10 +113,135 @@ const SAMPLE_DRILLS: Record<ScaffoldedDrill['kind'], ScaffoldedDrill> = {
       { en: 'It helps me clear my mind after a busy week.', zh: '这能帮我在忙碌一周后放松大脑。' },
     ],
   },
+  map_labelling: {
+    kind: 'map_labelling',
+    title: '听力地图方位标注',
+    audioScript: [
+      { speaker: 'A', text: 'From the main gate, walk north past the pond.' },
+      { speaker: 'B', text: 'Right, and the café sits just opposite the pond.' },
+    ],
+    grid: {
+      cols: 4,
+      rows: 4,
+      landmarks: [
+        { label: 'Main Gate', x: 1, y: 3 },
+        { label: 'Pond', x: 1, y: 1 },
+      ],
+    },
+    slots: [
+      { letter: 'A', x: 0, y: 1 },
+      { letter: 'B', x: 2, y: 1 },
+      { letter: 'C', x: 2, y: 3 },
+    ],
+    questions: [
+      { place: 'Visitor Café', answerLetter: 'B', explanation: 'Opposite the pond.' },
+      { place: 'Ticket Booth', answerLetter: 'C', explanation: 'East of main gate.' },
+    ],
+  },
+  mcq_single: {
+    kind: 'mcq_single',
+    title: '听力长选项单选',
+    audioScript: [
+      { speaker: 'A', text: 'Did you book the conference hall?' },
+      { speaker: 'B', text: 'We postponed it until coastal transport resumes.' },
+    ],
+    questions: [
+      {
+        prompt: 'Why was the seminar delayed?',
+        options: ['Transit disruptions along the coast', 'Insufficient speaker funding', 'Renovation of the main hall'],
+        correctIndex: 0,
+        explanation: 'Speaker B cites coastal transport.',
+      },
+    ],
+  },
+  mcq_multi: {
+    kind: 'mcq_multi',
+    title: '听力五选二多选',
+    prompt: 'Which TWO facilities are included in the membership?',
+    options: [
+      'Indoor swimming lanes',
+      'Private locker rental',
+      'Weekend yoga workshops',
+      'Personal nutrition coaching',
+      'Underground car parking',
+    ],
+    correctIndices: [0, 2],
+    choose: 2,
+    explanation: 'Swimming lanes and weekend workshops are included.',
+  },
+  matching: {
+    kind: 'matching',
+    title: '特征配对',
+    items: ['Fieldwork module', 'Archive seminar'],
+    options: ['Requires prior lab clearance', 'Held entirely online', 'Assessed via group portfolio'],
+    answer: [0, 2],
+    explanation: 'Fieldwork needs lab clearance; archive uses portfolio.',
+  },
+  matching_headings: {
+    kind: 'matching_headings',
+    title: '段落标题配对',
+    paragraphs: [
+      { label: 'A', text: 'Early lighthouses relied on open wood fires.' },
+      { label: 'B', text: 'Fresnel lenses revolutionised beam concentration.' },
+    ],
+    items: ['Paragraph A', 'Paragraph B'],
+    options: ['Primitive coastal beacons', 'Optical lens breakthroughs', 'Modern satellite navigation'],
+    answer: [0, 1],
+    explanation: 'A covers early fires; B covers Fresnel lenses.',
+  },
+  gap_completion: {
+    kind: 'gap_completion',
+    title: '摘要原词填空',
+    variant: 'summary',
+    source: 'reading',
+    passage: 'Wetland reeds filter excess nitrogen from agricultural runoff.',
+    wordLimit: 'ONE WORD ONLY',
+    template: 'Reeds remove surplus [0] from farm water.',
+    answers: [['nitrogen']],
+    explanation: 'excess = surplus; nitrogen appears verbatim.',
+  },
+  reading_endurance_sprint: {
+    kind: 'reading_endurance_sprint',
+    title: '20 分钟长篇阅读耐力实战',
+    timeLimitSeconds: 1200,
+    attributionNote: '原创练习材料',
+    paragraphs: [
+      { label: 'A', text: ' Paragraph A text ' },
+      { label: 'B', text: ' Paragraph B text ' },
+      { label: 'C', text: ' Paragraph C text ' },
+      { label: 'D', text: ' Paragraph D text ' },
+    ],
+    questions: Array.from({ length: 13 }, (_, i) => ({
+      qId: `sq_${i}`,
+      subKind: 'tfng' as const,
+      statement: `Statement ${i}`,
+      answer: 'TRUE' as const,
+      explanation: 'Explanation',
+    })),
+  },
+  paragraph_writing: {
+    kind: 'paragraph_writing',
+    title: '小作文总览段写作',
+    taskType: 'task1_overview',
+    prompt: 'Summarise the main trends shown in the freight table.',
+    mustUse: ['account for'],
+    minWords: 35,
+    maxWords: 70,
+    modelParagraph:
+      'Overall, it is clear that rail freight capacity expanded steadily, whereas coastal shipping accounted for the largest share throughout.',
+    checklist: ['未罗列具体琐碎数字', '包含了宏观对比连词'],
+  },
 };
 
 describe('B3/B7 Drill Honesty, Sentence Normalization & Anti-Leak Grading', () => {
   it('B7: normalizes lowercased unpunctuated chunks to match capitalized punctuated fullSentence', () => {
+    expect(checkGapWordLimit('ONE WORD ONLY', 'nitrogen').withinLimit).toBe(true);
+    expect(checkGapWordLimit('ONE WORD ONLY', 'well-known').withinLimit).toBe(true);
+    expect(checkGapWordLimit('ONE WORD ONLY', 'two words').withinLimit).toBe(false);
+    expect(checkGapWordLimit('ONE WORD AND/OR A NUMBER', '15 May').withinLimit).toBe(true);
+    expect(checkGapWordLimit('ONE WORD AND/OR A NUMBER', 'early May').withinLimit).toBe(false);
+    expect(checkGapWordLimit('NO MORE THAN TWO WORDS', 'coastal runoff').withinLimit).toBe(true);
+    expect(checkGapWordLimit('NO MORE THAN TWO WORDS', 'heavy coastal runoff').withinLimit).toBe(false);
     const drill = SAMPLE_DRILLS.dual_mode_sentence_builder;
     if (drill.kind !== 'dual_mode_sentence_builder') throw new Error('unexpected');
     const joined = drill.chunks.join(' ');
