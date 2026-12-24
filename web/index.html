@@ -3,13 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="referrer" content="no-referrer" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#2563eb" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="IELTS Pilot" />
     <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
-    <link rel="apple-touch-icon" href="./icons/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png" />
     <title>IELTS Pilot — 雅思领航舱</title>
     <style>
       html, body { margin: 0; padding: 0; min-height: 100%; background: #f8fafc; color: #0f172a; }
@@ -32,53 +32,74 @@
     <div id="root">
       <div class="boot-shell">
         <div style="font-size: 20px; font-weight: 800;">🧭 IELTS Pilot · 雅思领航舱</div>
-        <div id="boot-msg" style="font-size: 12px; opacity: 0.65;">正在初始化离线六阶课程与专项靶场...</div>
+        <div id="boot-msg" style="font-size: 12px; opacity: 0.65;">正在初始化离线六阶课程与词库...</div>
+        <button id="boot-retry-btn" class="boot-btn" type="button" onclick="window.location.reload()">
+          离线或慢速网络加载超时 · 点击重试（不会清空离线缓存）
+        </button>
         <button id="boot-heal-btn" class="boot-btn" type="button" onclick="window.__healIeltsSw && window.__healIeltsSw(true)">
-          检测到旧版离线缓存冲突 · 点击一键刷新进入
+          检测到旧版程序缓存冲突 · 点击修复（保留全部学习数据与音频缓存）
         </button>
       </div>
     </div>
     <script>
       (function () {
+        function showBtn(id) {
+          var el = document.getElementById(id);
+          if (el) el.style.display = 'inline-block';
+        }
+
         window.__healIeltsSw = function (force) {
           try {
-            if (!force && sessionStorage.getItem('ielts_sw_healed_v61') === '1') {
-              var btn = document.getElementById('boot-heal-btn');
-              if (btn) btn.style.display = 'inline-block';
+            // F2 #2: NEVER clear Service Worker or caches when offline!
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+              showBtn('boot-retry-btn');
               return;
             }
-            sessionStorage.setItem('ielts_sw_healed_v61', '1');
-            var p1 = ('serviceWorker' in navigator)
-              ? navigator.serviceWorker.getRegistrations().then(function (regs) {
-                  return Promise.all(regs.map(function (r) { return r.unregister(); }));
-                })
-              : Promise.resolve();
-            var p2 = ('caches' in window)
-              ? caches.keys().then(function (keys) {
-                  return Promise.all(keys.map(function (k) { return caches.delete(k); }));
-                })
-              : Promise.resolve();
-            var assets = Array.prototype.slice.call(
-              document.querySelectorAll('script[type="module"][src], link[rel="stylesheet"][href]')
-            );
-            var p3 = Promise.all(
-              assets.map(function (el) {
-                var u = el.src || el.href;
-                return u ? fetch(u, { cache: 'reload' }).catch(function () {}) : Promise.resolve();
+            if (!force && sessionStorage.getItem('ielts_sw_healed_v70') === '1') {
+              showBtn('boot-retry-btn');
+              showBtn('boot-heal-btn');
+              return;
+            }
+            // F2 #3: Confirm real network reachability before unregistering SW
+            fetch('./index.html', { cache: 'no-store' })
+              .then(function (resp) {
+                if (!resp || !resp.ok) {
+                  showBtn('boot-retry-btn');
+                  return;
+                }
+                sessionStorage.setItem('ielts_sw_healed_v70', '1');
+                var p1 = ('serviceWorker' in navigator)
+                  ? navigator.serviceWorker.getRegistrations().then(function (regs) {
+                      return Promise.all(regs.map(function (r) { return r.unregister(); }));
+                    })
+                  : Promise.resolve();
+                // F2 #4: ONLY delete workbox-precache-* caches; preserve audio & user caches!
+                var p2 = ('caches' in window)
+                  ? caches.keys().then(function (keys) {
+                      var precacheKeys = keys.filter(function (k) {
+                        return k.indexOf('workbox-precache') === 0;
+                      });
+                      return Promise.all(precacheKeys.map(function (k) { return caches.delete(k); }));
+                    })
+                  : Promise.resolve();
+                Promise.all([p1, p2]).finally(function () {
+                  window.location.replace(window.location.pathname + '?v=70_' + Date.now());
+                });
               })
-            );
-            Promise.all([p1, p2, p3]).finally(function () {
-              window.location.replace(window.location.pathname + '?v=61_' + Date.now());
-            });
+              .catch(function () {
+                showBtn('boot-retry-btn');
+              });
           } catch (e) {
-            window.location.reload();
+            showBtn('boot-retry-btn');
           }
         };
+
+        // F2 #1: 12-second timeout (was 3.8s)
         window.setTimeout(function () {
           if (!window.__IELTS_PILOT_READY__) {
             window.__healIeltsSw(false);
           }
-        }, 3800);
+        }, 12000);
       })();
     </script>
     <script type="module" src="./src/main.tsx"></script>

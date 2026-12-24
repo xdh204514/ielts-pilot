@@ -135,6 +135,9 @@ export const App: React.FC = () => {
   const [plan, setPlan] = useState<StudyPlanRecord | null>(null);
   const [flowStepIdx, setFlowStepIdx] = useState<number | null>(null);
   const [activeFilterTag, setActiveFilterTag] = useState<string | undefined>(undefined);
+  const [activePracticeLessonId, setActivePracticeLessonId] = useState<string | undefined>(undefined);
+  const [activePracticeItemIds, setActivePracticeItemIds] = useState<string[] | undefined>(undefined);
+  const [externalKeyboardDetected, setExternalKeyboardDetected] = useState(false);
 
   const [stageZeroModal, setStageZeroModal] = useState<{
     open: boolean;
@@ -168,6 +171,11 @@ export const App: React.FC = () => {
 
   const soundOn = profile?.soundEnabled !== false;
 
+  // F2 #5: Signal boot readiness only after App actually mounts and runs its first effect!
+  useEffect(() => {
+    (window as unknown as { __IELTS_PILOT_READY__?: boolean }).__IELTS_PILOT_READY__ = true;
+  }, []);
+
   useEffect(() => {
     setSoundEnabled(soundOn);
   }, [soundOn]);
@@ -199,12 +207,13 @@ export const App: React.FC = () => {
     let mounted = true;
     void (async () => {
       try {
-        const [, loadedManifest] = await Promise.all([
-          bootstrapStarterPackIfNeeded(),
-          loadCurriculumManifestV6(),
-        ]);
+        const loadedManifest = await loadCurriculumManifestV6();
+        const bootRes = await bootstrapStarterPackIfNeeded(loadedManifest);
         if (mounted) {
           setCurriculum(loadedManifest);
+          if (bootRes.errataUpdatedCards > 0) {
+            setToastMsg(`题库已更新 ${bootRes.errataUpdatedCards} 处修正`);
+          }
         }
         await refreshPlan(false);
       } catch (err) {
@@ -240,6 +249,7 @@ export const App: React.FC = () => {
     const onPhysicalKey = (e: KeyboardEvent) => {
       if (e.isTrusted && e.key.length === 1 && !e.metaKey && !e.ctrlKey) {
         setUseSoftKeyboard(false);
+        setExternalKeyboardDetected(true);
       }
     };
     window.addEventListener('keydown', onPhysicalKey);
@@ -259,6 +269,8 @@ export const App: React.FC = () => {
   const handleSelectTab = (tab: NavTabId) => {
     setFlowStepIdx(null);
     setActiveFilterTag(undefined);
+    setActivePracticeLessonId(undefined);
+    setActivePracticeItemIds(undefined);
     if (tab === 'fsrs') setFsrsSubView('review');
     if (tab === 'curriculum') setActiveLessonId(null);
     setActiveTab(tab);
@@ -320,6 +332,8 @@ export const App: React.FC = () => {
   const handleStartFlowStep = (step: PlaylistStep, idx: number) => {
     setFlowStepIdx(idx);
     setActiveFilterTag(step.filterTag);
+    setActivePracticeLessonId(step.lessonId);
+    setActivePracticeItemIds(step.itemIds);
     if (step.module === 'fsrs') {
       setFsrsSubView('review');
       setActiveTab('fsrs');
@@ -358,6 +372,8 @@ export const App: React.FC = () => {
   ) => {
     setFlowStepIdx(null);
     setActiveFilterTag(undefined);
+    setActivePracticeLessonId(undefined);
+    setActivePracticeItemIds(undefined);
     if (tab === 'fsrs') {
       setFsrsSubView(
         subView === 'catalog' ? 'catalog' : subView === 'collocations' ? 'collocations' : 'review'
@@ -367,10 +383,13 @@ export const App: React.FC = () => {
   };
 
   const handleJumpFromCurriculumToArena = (
-    mod: NonNullable<InteractiveLesson['arenaJumpModule']> | 'fsrs_review'
+    mod: NonNullable<InteractiveLesson['arenaJumpModule']> | 'fsrs_review',
+    lessonId?: string
   ) => {
     setFlowStepIdx(null);
     setActiveFilterTag(undefined);
+    setActivePracticeLessonId(lessonId);
+    setActivePracticeItemIds(undefined);
     if (mod === 'fsrs_review') {
       setFsrsSubView('review');
       setActiveTab('fsrs');
@@ -759,6 +778,35 @@ export const App: React.FC = () => {
         onDataRestored={() => void refreshPlan(true)}
       />
 
+      {profile &&
+        !profile.backupReminderDisabled &&
+        completedLessonSet.size >= 1 &&
+        Date.now() - (profile.lastBackupExportedAt || 0) > 7 * 24 * 3600 * 1000 && (
+          <div className="bg-emerald-600/10 border-b border-emerald-500/25 px-4 py-1.5 text-xs flex flex-wrap items-center justify-between gap-2">
+            <span>
+              💾 <strong>定期数据安全提醒：</strong> 距离上次导出完整备份已超过 7 天，建议导出备份文件防止浏览器清理缓存。
+            </span>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleSelectTab('sync')}
+                className="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white font-bold"
+              >
+                去导出备份
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  void db.profile.update('singleton', { backupReminderDisabled: true })
+                }
+                className="text-slate-500 hover:underline"
+              >
+                关闭提醒
+              </button>
+            </div>
+          </div>
+        )}
+
       {toastMsg && (
         <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-2.5 text-xs shadow-xl flex items-center justify-between gap-3 animate-fade-up">
           <span className="font-semibold leading-relaxed">{toastMsg}</span>
@@ -905,8 +953,11 @@ export const App: React.FC = () => {
                   onSelectStageId={setSelectedStageId}
                   activeLessonId={activeLessonId}
                   onSetActiveLessonId={setActiveLessonId}
+                  externalKeyboardDetected={externalKeyboardDetected}
                   onOpenStageZeroGuide={(mode) => setStageZeroModal({ open: true, mode })}
                   onJumpArenaModule={handleJumpFromCurriculumToArena}
+                  onRoadmapUpdated={() => void refreshPlan(true)}
+                  onLessonCompleted={() => void refreshPlan(true)}
                   onNotify={notify}
                 />
               )}
@@ -915,9 +966,13 @@ export const App: React.FC = () => {
                 <BookmarkVaultView curriculum={curriculum} onNotify={notify} />
               )}
 
-              {activeTab === 'paraphrase' && <ParaphraseReflexView onNotify={notify} />}
+              {activeTab === 'paraphrase' && (
+                <ParaphraseReflexView activeLessonId={activePracticeLessonId} onNotify={notify} />
+              )}
 
-              {activeTab === 'sentences100' && <HundredSentencesView />}
+              {activeTab === 'sentences100' && (
+                <HundredSentencesView activeLessonId={activePracticeLessonId} />
+              )}
 
               {activeTab === 'flow' && (
                 <FlowRunnerView
@@ -943,6 +998,7 @@ export const App: React.FC = () => {
                 <FsrsView
                   profile={profile}
                   initialSubView={fsrsSubView}
+                  activeLessonId={activePracticeLessonId}
                   useSoftKeyboard={useSoftKeyboard}
                   onNotify={notify}
                   onAdvanceFlow={flowStepIdx !== null ? () => void handleAdvanceFlow() : undefined}
@@ -953,6 +1009,8 @@ export const App: React.FC = () => {
                 <ListeningView
                   profile={profile}
                   initialFilterTag={activeFilterTag}
+                  initialItemIds={activePracticeItemIds}
+                  activeLessonId={activePracticeLessonId}
                   useSoftKeyboard={useSoftKeyboard}
                   onNotify={notify}
                   onAdvanceFlow={flowStepIdx !== null ? () => void handleAdvanceFlow() : undefined}
@@ -962,6 +1020,8 @@ export const App: React.FC = () => {
               {activeTab === 'reading' && (
                 <ReadingView
                   initialTrapFilter={activeFilterTag}
+                  initialItemIds={activePracticeItemIds}
+                  activeLessonId={activePracticeLessonId}
                   useSoftKeyboard={useSoftKeyboard}
                   onNotify={notify}
                   onAdvanceFlow={flowStepIdx !== null ? () => void handleAdvanceFlow() : undefined}
@@ -971,6 +1031,7 @@ export const App: React.FC = () => {
               {activeTab === 'writing' && (
                 <WritingView
                   initialTaskType={activeFilterTag === 'task2' ? 'task2' : 'task1'}
+                  activeLessonId={activePracticeLessonId}
                   onNotify={notify}
                   onCompleteFlow={flowStepIdx !== null ? () => void handleAdvanceFlow() : undefined}
                 />
@@ -978,6 +1039,7 @@ export const App: React.FC = () => {
 
               {activeTab === 'speaking' && (
                 <SpeakingView
+                  activeLessonId={activePracticeLessonId}
                   onNotify={notify}
                   onCompleteFlow={flowStepIdx !== null ? () => void handleAdvanceFlow() : undefined}
                 />

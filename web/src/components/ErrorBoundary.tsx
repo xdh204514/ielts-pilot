@@ -1,0 +1,112 @@
+import React from 'react';
+import { exportFullBackupFileBlob } from '../db/db';
+
+interface ErrorBoundaryState {
+  hasError: boolean;
+  errorMessage: string;
+  exportStatus: string | null;
+}
+
+export class ErrorBoundary extends React.Component<
+  { children: React.ReactNode },
+  ErrorBoundaryState
+> {
+  constructor(props: { children: React.ReactNode }) {
+    super(props);
+    this.state = {
+      hasError: false,
+      errorMessage: '',
+      exportStatus: null,
+    };
+  }
+
+  static getDerivedStateFromError(error: unknown): ErrorBoundaryState {
+    return {
+      hasError: true,
+      errorMessage: error instanceof Error ? `${error.name}: ${error.message}` : String(error),
+      exportStatus: null,
+    };
+  }
+
+  handleEmergencyExport = async () => {
+    try {
+      this.setState({ exportStatus: '正在从本地数据库打包备份...' });
+      const res = await exportFullBackupFileBlob();
+      const url = URL.createObjectURL(res.blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = res.filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      this.setState({ exportStatus: `✅ 已导出备份文件 ${res.filename}` });
+    } catch (err) {
+      this.setState({
+        exportStatus: `导出失败：${err instanceof Error ? err.message : String(err)}`,
+      });
+    }
+  };
+
+  handleClearSwCache = () => {
+    const win = window as unknown as { __healIeltsSw?: (force: boolean) => void };
+    if (typeof win.__healIeltsSw === 'function') {
+      win.__healIeltsSw(true);
+    } else {
+      window.location.reload();
+    }
+  };
+
+  render() {
+    if (!this.state.hasError) {
+      return this.props.children;
+    }
+
+    return (
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
+        <div className="max-w-lg w-full rounded-3xl border border-rose-500/35 bg-white dark:bg-slate-900 p-6 sm:p-8 shadow-xl space-y-4 text-xs">
+          <div className="space-y-1">
+            <div className="text-base sm:text-lg font-extrabold text-rose-600 dark:text-rose-400">
+              ⚠️ 页面渲染遇到意外错误
+            </div>
+            <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
+              你的全部学习记录、FSRS 记忆卡片与口语录音均安全保存在本地 IndexedDB 数据库中，不会丢失。你可以先导出备份，再尝试重新加载。
+            </p>
+          </div>
+
+          <pre className="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-[11px] text-rose-700 dark:text-rose-300 whitespace-pre-wrap break-words max-h-40 overflow-y-auto">
+            {this.state.errorMessage}
+          </pre>
+
+          {this.state.exportStatus && (
+            <div className="p-3 rounded-xl bg-blue-600/10 border border-blue-500/25 font-semibold text-blue-700 dark:text-blue-300">
+              {this.state.exportStatus}
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={() => void this.handleEmergencyExport()}
+              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold"
+            >
+              💾 导出备份
+            </button>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold"
+            >
+              🔄 重新加载
+            </button>
+            <button
+              type="button"
+              onClick={this.handleClearSwCache}
+              className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
+            >
+              🧹 清除缓存（高级）
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+}

@@ -30,6 +30,7 @@ import {
   HundredSentencesPackV6Schema,
   ParaphraseBankV6Schema,
   StagePackV6Schema,
+  type ArenaJumpModule,
   type CurriculumManifestV6,
   type ExternalResourceBookmark,
   type ExternalResourcePack,
@@ -44,6 +45,18 @@ import {
 } from '../types/curriculum';
 import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
 import { computeStreakDays, getStudyDayKey } from '../engine/streak';
+import type { LessonAttemptSummary } from '../features/lesson/useLessonAttempt';
+import {
+  base64ToBlob,
+  blobToBase64Chunked,
+  DEFAULT_MAX_BACKUP_BYTES,
+  encodeBytesToBase64Chunked,
+  parseAndValidateBackupV7,
+  V7_SYNC_CODE_PREFIX,
+  type BackupPreviewInfo,
+  type ProgressSnapshotV7,
+  type SerializedSpeakingTakeV7,
+} from './backupSchema';
 
 export { getStudyDayKey };
 
@@ -118,7 +131,7 @@ export class IeltsPilotDatabase extends Dexie {
       speakingItems: 'itemId, *tags',
       fsrsCards: 'cardId, itemId, due, state, source',
       reviewLogs: 'eventId, cardId, lessonId, clientTs, synced',
-      itemProgress: 'itemId, module, chapterId, lessonId, status, updatedAt',
+      itemProgress: 'itemId, module, chapterId, lessonId, *lessonIds, status, updatedAt',
       dailyActivity: 'dayKey',
       mistakeLedger: 'eventId, dayKey, ts, module, itemId, *errorTags, synced',
       writingDrafts: 'draftId, taskType, lessonId, updatedAt',
@@ -368,6 +381,7 @@ export async function recordItemOutcome(params: {
   chapterId: string;
   isCorrect: boolean;
   latencyMs?: number;
+  lessonId?: string;
 }): Promise<void> {
   const prev = await db.itemProgress.get(params.itemId);
   const attempts = (prev?.attempts || 0) + 1;
@@ -379,16 +393,32 @@ export async function recordItemOutcome(params: {
         : params.latencyMs
       : prev?.bestLatencyMs;
 
+  const prevLessonIds = prev?.lessonIds ?? (prev?.lessonId ? [prev.lessonId] : []);
+  const nextLessonIds = params.lessonId
+    ? Array.from(new Set([...prevLessonIds, params.lessonId]))
+    : prevLessonIds;
+  const nextLessonOutcomes = { ...(prev?.lessonOutcomes ?? {}) };
+  if (params.lessonId) {
+    nextLessonOutcomes[params.lessonId] = params.isCorrect;
+  }
+
   await db.itemProgress.put({
     itemId: params.itemId,
     module: params.module,
     chapterId: params.chapterId,
+    lessonId: params.lessonId ?? prev?.lessonId,
+    lessonIds: nextLessonIds,
+    lessonOutcomes: nextLessonOutcomes,
     status: params.isCorrect ? 'mastered' : 'mistake',
     attempts,
     correctCount,
     bestLatencyMs,
     updatedAt: Date.now(),
   });
+
+  if (params.lessonId) {
+    await evaluateStar3(params.lessonId);
+  }
 }
 
 export async function recordMistakeEvent(params: {
@@ -458,29 +488,61 @@ export async function upsertCorpusPack(pack: CorpusPack): Promise<{
       if (pack.writing.length > 0) await db.writingItems.bulkPut(pack.writing);
       if (pack.speaking.length > 0) await db.speakingItems.bulkPut(pack.speaking);
 
-      // Errata-safe check for existing FSRS cards
+      // F1: Errata-safe snapshot sync across ALL card types in CorpusPack (listening + collocations)
+      // NEVER touches FSRS scheduling fields (due, stability, difficulty, reps, lapses, state, last_review)!
       const existingCards = await db.fsrsCards.toArray();
-      if (existingCards.length > 0 && pack.listening.length > 0) {
+      if (existingCards.length > 0) {
         const listenMap = new Map(pack.listening.map((x) => [x.itemId, x]));
+        const collocMap = new Map(pack.collocations.map((x) => [x.itemId, x]));
         for (const c of existingCards) {
-          const item = listenMap.get(c.itemId);
-          if (!item) continue;
-          const prevPrimary = (c.snapshot.answers[0] || '').toLowerCase();
-          const nextPrimary = (item.answers[0] || '').toLowerCase();
-          const answerChanged = prevPrimary !== nextPrimary;
-          if (answerChanged) errataUpdatedCards++;
-          if (answerChanged || c.snapshot.zhHint !== item.zh) {
-            await db.fsrsCards.update(c.cardId, {
-              errataUpdated: c.errataUpdated || answerChanged,
-              snapshot: {
-                ...c.snapshot,
-                word: item.answers[0].replace(/^\([^)]+\)\s*/, ''),
-                answers: item.answers,
-                phonetic: item.phonetic,
-                pos: item.pos,
-                zhHint: item.zh,
-              },
-            });
+          const listenItem = listenMap.get(c.itemId);
+          if (listenItem) {
+            const prevPrimary = (c.snapshot.answers[0] || '').toLowerCase();
+            const nextPrimary = (listenItem.answers[0] || '').toLowerCase();
+            const answerChanged = prevPrimary !== nextPrimary;
+            const metaChanged =
+              c.snapshot.zhHint !== listenItem.zh ||
+              c.snapshot.phonetic !== listenItem.phonetic ||
+              c.snapshot.pos !== listenItem.pos;
+            if (answerChanged || metaChanged) {
+              errataUpdatedCards++;
+              await db.fsrsCards.update(c.cardId, {
+                errataUpdated: c.errataUpdated || answerChanged,
+                snapshot: {
+                  ...c.snapshot,
+                  word: listenItem.answers[0].replace(/^\([^)]+\)\s*/, ''),
+                  prompt: `${listenItem.pos} ${listenItem.zh.split('（')[0]}`,
+                  answers: listenItem.answers,
+                  phonetic: listenItem.phonetic,
+                  pos: listenItem.pos,
+                  zhHint: listenItem.zh,
+                  detail: listenItem.zh,
+                },
+              });
+            }
+            continue;
+          }
+
+          const colItem = collocMap.get(c.itemId);
+          if (colItem) {
+            const prevPhrase = (c.snapshot.answers[0] || '').toLowerCase();
+            const nextPhrase = colItem.phrase.toLowerCase();
+            const phraseChanged = prevPhrase !== nextPhrase;
+            const zhChanged = c.snapshot.prompt !== colItem.zh;
+            if (phraseChanged || zhChanged) {
+              errataUpdatedCards++;
+              await db.fsrsCards.update(c.cardId, {
+                errataUpdated: c.errataUpdated || phraseChanged,
+                snapshot: {
+                  ...c.snapshot,
+                  word: colItem.phrase,
+                  prompt: colItem.zh,
+                  answers: [colItem.phrase],
+                  clozePattern: buildClozePattern(colItem.phrase),
+                  detail: `${colItem.phrase} — ${colItem.zh}`,
+                },
+              });
+            }
           }
         }
       }
@@ -524,41 +586,224 @@ export async function importCorpusPackFromRawText(rawText: string) {
   return await upsertCorpusPack(validated);
 }
 
-// Background streams 2,750 Reading Recognition Vocabulary items right after first paint!
-export async function streamReadingVocabIfNeeded(): Promise<void> {
-  const rCount = await db.readingVocabItems.count();
-  if (rCount >= 2500) return;
+export async function upsertReadingVocabPack(
+  parsed: ReturnType<typeof ReadingVocabPackSchema.parse>
+): Promise<{ itemCount: number; errataUpdatedCards: number }> {
+  let errataUpdatedCards = 0;
+  await db.transaction(
+    'rw',
+    [db.chapterMeta, db.readingVocabItems, db.fsrsCards, db.profile],
+    async () => {
+      if (parsed.units.length > 0) await db.chapterMeta.bulkPut(parsed.units);
+      for (let i = 0; i < parsed.items.length; i += 600) {
+        await db.readingVocabItems.bulkPut(parsed.items.slice(i, i + 600));
+      }
+
+      // F1 #3: Errata sync for reading_vocab FSRS cards without touching scheduling fields!
+      const existingCards = await db.fsrsCards.toArray();
+      if (existingCards.length > 0 && parsed.items.length > 0) {
+        const rvMap = new Map(parsed.items.map((x) => [x.itemId, x]));
+        for (const c of existingCards) {
+          const rv = rvMap.get(c.itemId);
+          if (!rv) continue;
+          const nextDetail = `${rv.pos} ${rv.zh}`;
+          const wordChanged = c.snapshot.word.toLowerCase() !== rv.word.toLowerCase();
+          const zhChanged = (c.snapshot.answers[0] || '') !== rv.zh || c.snapshot.detail !== nextDetail;
+          if (wordChanged || zhChanged) {
+            errataUpdatedCards++;
+            await db.fsrsCards.update(c.cardId, {
+              errataUpdated: c.errataUpdated || wordChanged,
+              snapshot: {
+                ...c.snapshot,
+                word: rv.word,
+                prompt: rv.word,
+                answers: [rv.zh],
+                phonetic: rv.phonetic,
+                pos: rv.pos,
+                detail: nextDetail,
+              },
+            });
+          }
+        }
+      }
+
+      // F1 #2: Record reading_vocab_core version inside the same transaction so partial failure never writes version!
+      const todayKey = getStudyDayKey();
+      const prof = (await db.profile.get('singleton')) ?? {
+        id: 'singleton',
+        targetPreset: '6.5',
+        defaultSpeed: 1.2,
+        accent: 'en-GB',
+        soundEnabled: true,
+        splitSoftKeyboard: false,
+        importedPacks: [],
+        streakDays: 0,
+        lastActiveDayKey: todayKey,
+      };
+      const filtered = prof.importedPacks.filter(
+        (p) => p.packId !== 'reading_vocab_core' && p.packId !== parsed.packId
+      );
+      filtered.push({
+        packId: 'reading_vocab_core',
+        packName: '阅读核心认知词库',
+        version: parsed.version,
+        importedAt: Date.now(),
+      });
+      await db.profile.put({ ...prof, importedPacks: filtered });
+    }
+  );
+  return { itemCount: parsed.items.length, errataUpdatedCards };
+}
+
+export async function streamReadingVocabIfNeeded(
+  expectedVersion?: string
+): Promise<{ errataUpdatedCards: number }> {
+  const [rCount, prof] = await Promise.all([
+    db.readingVocabItems.count(),
+    db.profile.get('singleton'),
+  ]);
+  const recorded = prof?.importedPacks.find(
+    (p) => p.packId === 'reading_vocab_core' || p.packId === 'reading_vocab_core_v4_0'
+  );
+  if (
+    rCount > 0 &&
+    recorded &&
+    (!expectedVersion || recorded.version === expectedVersion)
+  ) {
+    return { errataUpdatedCards: 0 };
+  }
   try {
     const baseUrl = import.meta.env.BASE_URL || './';
     const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/reading_vocab_core.json`;
     const resp = await fetch(packUrl);
-    if (!resp.ok) return;
+    if (!resp.ok) return { errataUpdatedCards: 0 };
     const raw = await resp.json();
     const parsed = ReadingVocabPackSchema.parse(raw);
-    await db.transaction('rw', [db.chapterMeta, db.readingVocabItems], async () => {
-      if (parsed.units.length > 0) await db.chapterMeta.bulkPut(parsed.units);
-      // Bulk insert in 600-item chunks so main thread stays silky 60fps
-      for (let i = 0; i < parsed.items.length; i += 600) {
-        await db.readingVocabItems.bulkPut(parsed.items.slice(i, i + 600));
-      }
-    });
+    const res = await upsertReadingVocabPack(parsed);
+    return { errataUpdatedCards: res.errataUpdatedCards };
   } catch {
-    // Non-blocking background enhancement
+    return { errataUpdatedCards: 0 };
   }
 }
 
-export async function bootstrapStarterPackIfNeeded(): Promise<void> {
+export async function syncStagePackErrata(pack: StagePackV6): Promise<number> {
+  const existingCards = await db.fsrsCards.toArray();
+  if (existingCards.length === 0) return 0;
+
+  const vocabMap = new Map<
+    string,
+    { lesson: InteractiveLesson; v: InteractiveLesson['vocabDrills'][number] }
+  >();
+  const sentMap = new Map<
+    string,
+    { fullSentence: string; zhPrompt: string; grammarHint?: string }
+  >();
+
+  for (const lesson of pack.lessons) {
+    for (const v of lesson.vocabDrills) {
+      vocabMap.set(v.itemId, { lesson, v });
+    }
+    lesson.scaffoldedDrills.forEach((d, idx) => {
+      if (d.kind === 'dual_mode_sentence_builder') {
+        sentMap.set(`sent_${lesson.lessonId}_d${idx}`, {
+          fullSentence: d.fullSentence,
+          zhPrompt: d.zhPrompt,
+          grammarHint: d.grammarHint,
+        });
+      }
+    });
+  }
+
+  let updated = 0;
+  await db.transaction('rw', db.fsrsCards, async () => {
+    for (const c of existingCards) {
+      const hitV = vocabMap.get(c.itemId);
+      if (hitV) {
+        const { lesson, v } = hitV;
+        const isListeningOrBasic =
+          lesson.stageId === 'stage_1' ||
+          lesson.stageId === 'stage_2' ||
+          lesson.skillTag === 'listening';
+        const nextAnswers = isListeningOrBasic ? [v.word] : [v.zh];
+        const nextDetail = v.morphemeTip
+          ? `${v.pos} ${v.zh} ｜ 💡 ${v.morphemeTip}`
+          : `${v.pos} ${v.zh}`;
+        const changed =
+          c.snapshot.word !== v.word ||
+          (c.snapshot.answers[0] || '') !== nextAnswers[0] ||
+          c.snapshot.zhHint !== v.zh ||
+          c.snapshot.morphemeTip !== v.morphemeTip ||
+          c.snapshot.detail !== nextDetail;
+        if (changed) {
+          updated++;
+          await db.fsrsCards.update(c.cardId, {
+            errataUpdated: c.errataUpdated || c.snapshot.word !== v.word,
+            snapshot: {
+              ...c.snapshot,
+              word: v.word,
+              prompt: isListeningOrBasic ? `${v.pos} ${v.zh}` : v.word,
+              answers: nextAnswers,
+              phonetic: v.phonetic,
+              pos: v.pos,
+              zhHint: v.zh,
+              detail: nextDetail,
+              syllables: v.syllables,
+              morphemeTip: v.morphemeTip,
+            },
+          });
+        }
+        continue;
+      }
+
+      const hitS = sentMap.get(c.itemId);
+      if (hitS) {
+        const changed =
+          c.snapshot.word !== hitS.fullSentence || c.snapshot.prompt !== hitS.zhPrompt;
+        if (changed) {
+          updated++;
+          await db.fsrsCards.update(c.cardId, {
+            errataUpdated: true,
+            snapshot: {
+              ...c.snapshot,
+              word: hitS.fullSentence,
+              prompt: hitS.zhPrompt,
+              answers: [hitS.fullSentence],
+              detail: `${hitS.fullSentence} — ${hitS.zhPrompt}`,
+            },
+          });
+        }
+      }
+    }
+  });
+  return updated;
+}
+
+export async function bootstrapStarterPackIfNeeded(
+  manifest?: CurriculumManifestV6
+): Promise<{ errataUpdatedCards: number }> {
   await cleanupLegacyV6StorageOnce();
   await requestStoragePersistence();
-  const existingProfile = await db.profile.get('singleton');
+  const [existingProfile, listenCount] = await Promise.all([
+    db.profile.get('singleton'),
+    db.listeningItems.count(),
+  ]);
 
   if (existingProfile) {
     await refreshCachedProfileStreak();
   }
 
-  const listenCount = await db.listeningItems.count();
-  // Automatically upgrade from V3.2 (331 words) to V4 (1,420 listening + 310 collocations + 2,750 reading words)!
-  if (listenCount < 1200) {
+  const expectedStarterVersion = manifest?.contentVersions.starter_public;
+  const recordedStarter = existingProfile?.importedPacks.find(
+    (p) => p.packId === 'starter_public' || p.packId.startsWith('starter_public')
+  );
+
+  let totalErrataUpdated = 0;
+  const needsStarterImport =
+    listenCount === 0 ||
+    !recordedStarter ||
+    (Boolean(expectedStarterVersion) && recordedStarter.version !== expectedStarterVersion);
+
+  if (needsStarterImport) {
     const baseUrl = import.meta.env.BASE_URL || './';
     const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/starter_public.json`;
     const resp = await fetch(packUrl);
@@ -567,7 +812,8 @@ export async function bootstrapStarterPackIfNeeded(): Promise<void> {
     }
     const rawPack = await resp.json();
     const validated = CorpusPackSchema.parse(rawPack);
-    await upsertCorpusPack(validated);
+    const upRes = await upsertCorpusPack(validated);
+    totalErrataUpdated += upRes.errataUpdatedCards;
 
     const existingCards = await db.fsrsCards.count();
     if (existingCards === 0) {
@@ -621,69 +867,208 @@ export async function bootstrapStarterPackIfNeeded(): Promise<void> {
     }
   }
 
-  // Trigger non-blocking background load for 2,750 Reading Vocabulary items
-  void streamReadingVocabIfNeeded();
+  const rvRes = await streamReadingVocabIfNeeded(manifest?.contentVersions.reading_vocab_core);
+  totalErrataUpdated += rvRes.errataUpdatedCards;
+  return { errataUpdatedCards: totalErrataUpdated };
 }
 
-export interface PureProgressSnapshot {
-  schemaVersion: '4.0' | '5.0';
-  exportedAt: number;
-  profile?: UserProfileRecord;
-  fsrsCards: FsrsCardRecord[];
-  reviewLogs: ReviewLogRecord[];
-  itemProgress: ItemProgressRecord[];
-  dailyActivity: DailyActivityRecord[];
-  mistakeLedger: MistakeEventRecord[];
-  writingDrafts: WritingDraftRecord[];
-  studyPlans: StudyPlanRecord[];
-  lessonProgress?: LessonProgressRecord[];
-  resourceBookmarks?: ExternalResourceBookmark[];
+// ==================== F3: V7 Zod-Validated Sync Code & Full Audio Backup ====================
+export interface BackupSizeEstimate {
+  exceedsLimit: boolean;
+  estimatedBytes: number;
+  maxBytes: number;
+  candidateTakes: Array<{
+    takeId: string;
+    topicId: string;
+    slotKey: string;
+    durationSec: number;
+    recordedAt: number;
+    pinned?: boolean;
+    estimatedBytes: number;
+  }>;
 }
 
-export async function exportPureProgressSnapshot(): Promise<PureProgressSnapshot> {
+export async function estimateFullBackupSize(
+  maxBytes = DEFAULT_MAX_BACKUP_BYTES
+): Promise<BackupSizeEstimate> {
+  const allTakes = await db.speakingTakes.orderBy('recordedAt').reverse().toArray();
+  let audioB64Bytes = 0;
+  const candidateTakes = allTakes.map((t) => {
+    const rawBytes = t.blob ? t.blob.size : t.audioBase64 ? t.audioBase64.length : 0;
+    const b64Bytes = t.blob ? Math.ceil(rawBytes * 1.37) + 220 : rawBytes + 220;
+    audioB64Bytes += b64Bytes;
+    return {
+      takeId: t.takeId,
+      topicId: t.topicId,
+      slotKey: t.slotKey,
+      durationSec: t.durationSec,
+      recordedAt: t.recordedAt,
+      pinned: t.pinned,
+      estimatedBytes: b64Bytes,
+    };
+  });
+
+  // Base JSON metadata overhead (~350KB typical)
+  const baseOverhead = 350 * 1024;
+  const estimatedBytes = baseOverhead + audioB64Bytes;
   return {
-    schemaVersion: '5.0',
-    exportedAt: Date.now(),
-    profile: await db.profile.get('singleton'),
-    fsrsCards: await db.fsrsCards.toArray(),
-    reviewLogs: await db.reviewLogs.toArray(),
-    itemProgress: await db.itemProgress.toArray(),
-    dailyActivity: await db.dailyActivity.toArray(),
-    mistakeLedger: await db.mistakeLedger.toArray(),
-    writingDrafts: await db.writingDrafts.toArray(),
-    studyPlans: await db.studyPlans.toArray(),
-    lessonProgress: await db.lessonProgress.toArray(),
-    resourceBookmarks: await db.resourceBookmarks.toArray(),
+    exceedsLimit: estimatedBytes > maxBytes,
+    estimatedBytes,
+    maxBytes,
+    candidateTakes,
+  };
+}
+
+export async function exportProgressSnapshotV7(options?: {
+  includeAudio?: boolean;
+  selectedTakeIds?: ReadonlySet<string>;
+  maxBytes?: number;
+}): Promise<ProgressSnapshotV7> {
+  const includeAudio = options?.includeAudio ?? false;
+  const maxBytes = options?.maxBytes ?? DEFAULT_MAX_BACKUP_BYTES;
+  const exportedAt = Date.now();
+
+  if (db.profile) {
+    const prof = await db.profile.get('singleton');
+    if (prof) {
+      await db.profile.update('singleton', { lastBackupExportedAt: exportedAt });
+    }
+  }
+
+  const [
+    profile,
+    fsrsCards,
+    reviewLogs,
+    itemProgress,
+    dailyActivity,
+    mistakeLedger,
+    writingDrafts,
+    studyPlans,
+    lessonProgress,
+    lessonAttempts,
+    resourceBookmarks,
+    rawSessions,
+    rawTakes,
+  ] = await Promise.all([
+    db.profile.get('singleton'),
+    db.fsrsCards.toArray(),
+    db.reviewLogs.toArray(),
+    db.itemProgress.toArray(),
+    db.dailyActivity.toArray(),
+    db.mistakeLedger.toArray(),
+    db.writingDrafts.toArray(),
+    db.studyPlans.toArray(),
+    db.lessonProgress.toArray(),
+    db.lessonAttempts.toArray(),
+    db.resourceBookmarks.toArray(),
+    db.speakingSessions.toArray(),
+    includeAudio ? db.speakingTakes.toArray() : Promise.resolve([]),
+  ]);
+
+  const speakingSessions = rawSessions.map((s) => ({
+    sessionId: s.sessionId,
+    title: s.title,
+    keywords: s.keywords,
+    updatedAt: s.updatedAt,
+  }));
+
+  const speakingTakes: SerializedSpeakingTakeV7[] = [];
+  if (includeAudio) {
+    let totalEncodedBytes = 0;
+    const filteredTakes = options?.selectedTakeIds
+      ? rawTakes.filter((t) => options.selectedTakeIds!.has(t.takeId))
+      : rawTakes;
+
+    for (const t of filteredTakes) {
+      let audioBase64 = t.audioBase64;
+      if (!audioBase64 && t.blob) {
+        audioBase64 = await blobToBase64Chunked(t.blob);
+      }
+      totalEncodedBytes += (audioBase64?.length || 0) + 200;
+      if (!options?.selectedTakeIds && totalEncodedBytes > maxBytes) {
+        throw new Error(
+          `BACKUP_SIZE_EXCEEDED:录音备份总大小超过 ${Math.round(maxBytes / (1024 * 1024))}MB 保护上限，请选择需要导出的录音条目`
+        );
+      }
+      speakingTakes.push({
+        takeId: t.takeId,
+        topicId: t.topicId,
+        slotKey: t.slotKey,
+        lessonId: t.lessonId,
+        audioBase64,
+        mimeType: t.mimeType,
+        durationSec: t.durationSec,
+        recordedAt: t.recordedAt,
+        pinned: t.pinned,
+        transcript: t.transcript,
+      });
+    }
+  }
+
+  return {
+    schemaVersion: 7,
+    format: includeAudio ? 'full_file' : 'sync_code',
+    exportedAt,
+    profile,
+    fsrsCards,
+    reviewLogs,
+    itemProgress,
+    dailyActivity,
+    mistakeLedger,
+    writingDrafts,
+    studyPlans,
+    lessonProgress,
+    lessonAttempts,
+    resourceBookmarks,
+    speakingSessions,
+    speakingTakes,
   };
 }
 
 export async function exportCompactMigrationCode(): Promise<string> {
-  const snap = await exportPureProgressSnapshot();
+  const snap = await exportProgressSnapshotV7({ includeAudio: false });
   const json = JSON.stringify(snap);
   const bytes = new TextEncoder().encode(json);
-  let binary = '';
-  for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
-  return `IELTS_PILOT_V5:${btoa(binary)}`;
+  return `${V7_SYNC_CODE_PREFIX}${encodeBytesToBase64Chunked(bytes)}`;
 }
 
-export async function importProgressFromCodeOrJson(raw: string): Promise<{ cardsRestored: number; logsRestored: number }> {
-  const trimmed = raw.trim();
-  let jsonStr = trimmed;
-  if (
-    trimmed.startsWith('IELTS_PILOT_V5:') ||
-    trimmed.startsWith('IELTS_PILOT_V4:') ||
-    trimmed.startsWith('IELTS_PILOT_V32:')
-  ) {
-    const b64 = trimmed.slice(trimmed.indexOf(':') + 1).trim();
-    const binary = atob(b64);
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    jsonStr = new TextDecoder().decode(bytes);
-  }
-  const snap = extractAndRepairJson(jsonStr) as Partial<PureProgressSnapshot>;
-  if (!snap || !Array.isArray(snap.fsrsCards)) {
-    throw new Error('无法识别该备份或迁移码，请检查是否复制完整');
-  }
+export async function exportFullBackupFileBlob(options?: {
+  selectedTakeIds?: ReadonlySet<string>;
+  maxBytes?: number;
+}): Promise<{ blob: Blob; filename: string; snapshot: ProgressSnapshotV7 }> {
+  const snapshot = await exportProgressSnapshotV7({
+    includeAudio: true,
+    selectedTakeIds: options?.selectedTakeIds,
+    maxBytes: options?.maxBytes,
+  });
+  const datePart = new Date(snapshot.exportedAt).toISOString().slice(0, 10).replace(/-/g, '');
+  const filename = `ielts-pilot-backup-${datePart}.json`;
+
+  // Build Blob via chunked parts to avoid a single huge string concatenation spike on iOS Safari (F3 #3)
+  const { speakingTakes, ...metaOnly } = snapshot;
+  const metaJson = JSON.stringify(metaOnly);
+  const prefix = metaJson.slice(0, -1) + ',"speakingTakes":[';
+  const blobParts: BlobPart[] = [prefix];
+  speakingTakes.forEach((t, idx) => {
+    if (idx > 0) blobParts.push(',');
+    blobParts.push(JSON.stringify(t));
+  });
+  blobParts.push(']}');
+
+  return {
+    blob: new Blob(blobParts, { type: 'application/json' }),
+    filename,
+    snapshot,
+  };
+}
+
+export async function applyValidatedBackupV7(preview: BackupPreviewInfo): Promise<{
+  cardsRestored: number;
+  lessonsRestored: number;
+  logsRestored: number;
+  takesRestored: number;
+}> {
+  const snap = preview.snapshot;
 
   await db.transaction(
     'rw',
@@ -697,26 +1082,179 @@ export async function importProgressFromCodeOrJson(raw: string): Promise<{ cards
       db.writingDrafts,
       db.studyPlans,
       db.lessonProgress,
+      db.lessonAttempts,
       db.resourceBookmarks,
+      db.speakingSessions,
+      db.speakingTakes,
     ],
     async () => {
-      if (snap.profile) await db.profile.put(snap.profile);
-      if (snap.fsrsCards?.length) await db.fsrsCards.bulkPut(snap.fsrsCards);
-      if (snap.reviewLogs?.length) await db.reviewLogs.bulkPut(snap.reviewLogs);
-      if (snap.itemProgress?.length) await db.itemProgress.bulkPut(snap.itemProgress);
-      if (snap.dailyActivity?.length) await db.dailyActivity.bulkPut(snap.dailyActivity);
-      if (snap.mistakeLedger?.length) await db.mistakeLedger.bulkPut(snap.mistakeLedger);
-      if (snap.writingDrafts?.length) await db.writingDrafts.bulkPut(snap.writingDrafts);
-      if (snap.studyPlans?.length) await db.studyPlans.bulkPut(snap.studyPlans);
-      if (snap.lessonProgress?.length) await db.lessonProgress.bulkPut(snap.lessonProgress);
-      if (snap.resourceBookmarks?.length) await db.resourceBookmarks.bulkPut(snap.resourceBookmarks);
+      // F3 #6: Timestamp-based merge across every table!
+      if (snap.profile) {
+        const curProf = await db.profile.get('singleton');
+        if (!curProf) {
+          await db.profile.put(snap.profile);
+        } else {
+          const curAssessed = curProf.roadmap?.assessedAt || '';
+          const incAssessed = snap.profile.roadmap?.assessedAt || '';
+          await db.profile.put({
+            ...curProf,
+            ...snap.profile,
+            importedPacks: curProf.importedPacks.length >= snap.profile.importedPacks.length
+              ? curProf.importedPacks
+              : snap.profile.importedPacks,
+            roadmap: incAssessed >= curAssessed ? (snap.profile.roadmap ?? curProf.roadmap) : curProf.roadmap,
+          });
+        }
+      }
+
+      if (snap.fsrsCards.length > 0) {
+        const curCards = new Map((await db.fsrsCards.toArray()).map((c) => [c.cardId, c]));
+        const toPut: FsrsCardRecord[] = [];
+        for (const inc of snap.fsrsCards) {
+          const cur = curCards.get(inc.cardId);
+          if (!cur || (inc.last_review ?? 0) >= (cur.last_review ?? 0)) {
+            toPut.push(inc);
+          }
+        }
+        if (toPut.length > 0) await db.fsrsCards.bulkPut(toPut);
+      }
+
+      if (snap.reviewLogs.length > 0) {
+        const curLogs = new Map((await db.reviewLogs.toArray()).map((l) => [l.eventId, l]));
+        const toPut = snap.reviewLogs.filter((inc) => {
+          const cur = curLogs.get(inc.eventId);
+          return !cur || inc.clientTs >= cur.clientTs;
+        });
+        if (toPut.length > 0) await db.reviewLogs.bulkPut(toPut);
+      }
+
+      if (snap.itemProgress.length > 0) {
+        const curProg = new Map((await db.itemProgress.toArray()).map((p) => [p.itemId, p]));
+        const toPut = snap.itemProgress.filter((inc) => {
+          const cur = curProg.get(inc.itemId);
+          return !cur || inc.updatedAt >= cur.updatedAt;
+        });
+        if (toPut.length > 0) await db.itemProgress.bulkPut(toPut);
+      }
+
+      if (snap.dailyActivity.length > 0) {
+        const curDays = new Map((await db.dailyActivity.toArray()).map((d) => [d.dayKey, d]));
+        const mergedDays: DailyActivityRecord[] = snap.dailyActivity.map((inc) => {
+          const cur = curDays.get(inc.dayKey);
+          if (!cur) return inc;
+          return {
+            dayKey: inc.dayKey,
+            reviewsCount: Math.max(cur.reviewsCount, inc.reviewsCount),
+            listeningCount: Math.max(cur.listeningCount, inc.listeningCount),
+            readingCount: Math.max(cur.readingCount, inc.readingCount),
+            outputCount: Math.max(cur.outputCount, inc.outputCount),
+            completedSteps: Array.from(new Set([...cur.completedSteps, ...inc.completedSteps])),
+          };
+        });
+        await db.dailyActivity.bulkPut(mergedDays);
+      }
+
+      if (snap.mistakeLedger.length > 0) {
+        await db.mistakeLedger.bulkPut(snap.mistakeLedger);
+      }
+
+      if (snap.writingDrafts.length > 0) {
+        const curDrafts = new Map((await db.writingDrafts.toArray()).map((d) => [d.draftId, d]));
+        const toPut = snap.writingDrafts.filter((inc) => {
+          const cur = curDrafts.get(inc.draftId);
+          return !cur || inc.updatedAt >= cur.updatedAt;
+        });
+        if (toPut.length > 0) await db.writingDrafts.bulkPut(toPut);
+      }
+
+      if (snap.studyPlans.length > 0) {
+        const curPlans = new Map((await db.studyPlans.toArray()).map((p) => [p.dayKey, p]));
+        const toPut = snap.studyPlans.filter((inc) => {
+          const cur = curPlans.get(inc.dayKey);
+          return !cur || inc.updatedAt >= cur.updatedAt;
+        });
+        if (toPut.length > 0) await db.studyPlans.bulkPut(toPut);
+      }
+
+      if (snap.lessonProgress.length > 0) {
+        const curLP = new Map((await db.lessonProgress.toArray()).map((l) => [l.lessonId, l]));
+        const toPut = snap.lessonProgress.filter((inc) => {
+          const cur = curLP.get(inc.lessonId);
+          if (!cur) return true;
+          if ((inc.stars ?? 0) > (cur.stars ?? 0)) return true;
+          return inc.updatedAt >= cur.updatedAt && (inc.stars ?? 0) >= (cur.stars ?? 0);
+        });
+        if (toPut.length > 0) await db.lessonProgress.bulkPut(toPut);
+      }
+
+      if (snap.lessonAttempts.length > 0) {
+        await db.lessonAttempts.bulkPut(snap.lessonAttempts);
+      }
+
+      if (snap.resourceBookmarks.length > 0) {
+        await db.resourceBookmarks.bulkPut(snap.resourceBookmarks);
+      }
+
+      if (snap.speakingSessions.length > 0) {
+        const curSess = new Map((await db.speakingSessions.toArray()).map((s) => [s.sessionId, s]));
+        for (const inc of snap.speakingSessions) {
+          const cur = curSess.get(inc.sessionId);
+          if (!cur || inc.updatedAt >= cur.updatedAt) {
+            await db.speakingSessions.put({
+              sessionId: inc.sessionId,
+              title: inc.title,
+              keywords: inc.keywords,
+              updatedAt: inc.updatedAt,
+              segments: cur?.segments ?? {},
+            });
+          }
+        }
+      }
+
+      if (snap.speakingTakes.length > 0) {
+        const curTakes = new Map((await db.speakingTakes.toArray()).map((t) => [t.takeId, t]));
+        const takesToPut: SpeakingTakeRecord[] = [];
+        for (const inc of snap.speakingTakes) {
+          const cur = curTakes.get(inc.takeId);
+          if (!cur || inc.recordedAt >= cur.recordedAt) {
+            const blob = inc.audioBase64 ? base64ToBlob(inc.audioBase64, inc.mimeType) : cur?.blob;
+            takesToPut.push({
+              takeId: inc.takeId,
+              topicId: inc.topicId,
+              slotKey: inc.slotKey,
+              lessonId: inc.lessonId,
+              blob,
+              mimeType: inc.mimeType,
+              durationSec: inc.durationSec,
+              recordedAt: inc.recordedAt,
+              pinned: inc.pinned,
+              transcript: inc.transcript,
+            });
+          }
+        }
+        if (takesToPut.length > 0) await db.speakingTakes.bulkPut(takesToPut);
+      }
     }
   );
 
+  await refreshCachedProfileStreak();
+
   return {
     cardsRestored: snap.fsrsCards.length,
-    logsRestored: snap.reviewLogs?.length ?? 0,
+    lessonsRestored: snap.lessonProgress.length,
+    logsRestored: snap.reviewLogs.length,
+    takesRestored: snap.speakingTakes.length,
   };
+}
+
+export async function importProgressFromCodeOrJson(raw: string): Promise<{
+  cardsRestored: number;
+  lessonsRestored: number;
+  logsRestored: number;
+  takesRestored: number;
+}> {
+  const preview = parseAndValidateBackupV7(raw);
+  return await applyValidatedBackupV7(preview);
 }
 
 // ==================== V6 Stage-Chunked Lazy Loaders, 3-Star Mastery & Bookmark Vault Helpers ====================
@@ -730,15 +1268,35 @@ function resolvePublicPackUrl(relPath: string): string {
   return `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/${relPath}`;
 }
 
-export async function loadCurriculumManifestV6(): Promise<CurriculumManifestV6> {
-  if (cachedManifestV6) return cachedManifestV6;
+export async function loadCurriculumManifestV6(forceReload = false): Promise<CurriculumManifestV6> {
+  if (cachedManifestV6 && !forceReload) return cachedManifestV6;
   const resp = await fetch(resolvePublicPackUrl('v6/manifest.json'));
   if (!resp.ok) {
     throw new Error(`六阶课程目录清单加载失败 (${resp.status})`);
   }
   const raw = await resp.json();
-  cachedManifestV6 = CurriculumManifestV6Schema.parse(raw);
+  const parsed = CurriculumManifestV6Schema.parse(raw);
+
+  // F1 #4: Clear in-memory stage/special caches whenever contentVersions change!
+  if (cachedManifestV6) {
+    const prevV = cachedManifestV6.contentVersions;
+    const nextV = parsed.contentVersions;
+    for (const sid of ['stage_1', 'stage_2', 'stage_3', 'stage_4', 'stage_5', 'stage_6'] as const) {
+      if (prevV[sid] !== nextV[sid]) cachedStagePacksV6.delete(sid);
+    }
+    if (prevV.paraphrase_bank !== nextV.paraphrase_bank) cachedParaphraseBankV6 = null;
+    if (prevV.sentences_100 !== nextV.sentences_100) cachedHundredSentencesV6 = null;
+  }
+
+  cachedManifestV6 = parsed;
   return cachedManifestV6;
+}
+
+export function clearCurriculumMemoryCaches(): void {
+  cachedManifestV6 = null;
+  cachedStagePacksV6.clear();
+  cachedParaphraseBankV6 = null;
+  cachedHundredSentencesV6 = null;
 }
 
 export async function loadStagePackV6(stageId: StageId): Promise<StagePackV6> {
@@ -751,6 +1309,8 @@ export async function loadStagePackV6(stageId: StageId): Promise<StagePackV6> {
   const raw = await resp.json();
   const parsed = StagePackV6Schema.parse(raw);
   cachedStagePacksV6.set(stageId, parsed);
+  // F1 #3: Automatically sync errata for any enrolled lesson vocab/sentence cards in this stage
+  void syncStagePackErrata(parsed);
   return parsed;
 }
 
@@ -778,8 +1338,43 @@ export async function loadHundredSentencesV6(): Promise<HundredSentencesPackV6> 
 
 export async function completeInteractiveLesson(
   lesson: InteractiveLesson,
-  earnedStars: 1 | 2 | 3 = 2
-): Promise<{ newlyEnrolledCards: number; stars: 1 | 2 | 3 }> {
+  summary: LessonAttemptSummary
+): Promise<{ newlyEnrolledCards: number; stars: 0 | 1 | 2 | 3 }> {
+  const now = summary.finishedAt || Date.now();
+  const attemptRecord: LessonAttemptRecord = {
+    attemptId: summary.attemptId || generateUuidV7(now),
+    lessonId: lesson.lessonId,
+    startedAt: summary.startedAt || now,
+    finishedAt: now,
+    drillResults: summary.drillResults,
+    earnedStars: summary.earnedStars,
+  };
+
+  if (summary.earnedStars === 0) {
+    let keptStars: 0 | 1 | 2 | 3 = 0;
+    await db.transaction('rw', [db.lessonProgress, db.lessonAttempts], async () => {
+      await db.lessonAttempts.put(attemptRecord);
+      const prev = await db.lessonProgress.get(lesson.lessonId);
+      keptStars = (prev?.stars ?? 0) as 0 | 1 | 2 | 3;
+      await db.lessonProgress.put({
+        lessonId: lesson.lessonId,
+        stageId: lesson.stageId,
+        arenaJumpModule: lesson.arenaJumpModule,
+        status: prev?.status === 'completed' ? 'completed' : 'in_progress',
+        stars: keptStars,
+        stepsDone: (prev?.stepsDone ?? 0) | summary.stepsDoneMask,
+        bestSolvedRatio: Math.max(prev?.bestSolvedRatio ?? 0, summary.solvedRatio),
+        star3EvidenceAt: prev?.star3EvidenceAt,
+        star3SelfReported: prev?.star3SelfReported,
+        completedSteps: prev?.completedSteps ?? 3,
+        enrolledVocabCount: prev?.enrolledVocabCount ?? 0,
+        completedAt: prev?.completedAt,
+        updatedAt: now,
+      });
+    });
+    return { newlyEnrolledCards: 0, stars: keptStars };
+  }
+
   const existingCards = await db.fsrsCards.toArray();
   const seenItemIds = new Set(existingCards.map((c) => c.itemId));
   const seenWords = new Set(existingCards.map((c) => c.snapshot.word.toLowerCase()));
@@ -817,19 +1412,51 @@ export async function completeInteractiveLesson(
     );
   }
 
-  const now = Date.now();
-  let finalStars: 1 | 2 | 3 = earnedStars;
-  await db.transaction('rw', [db.lessonProgress, db.fsrsCards], async () => {
+  // D7: Enroll solved dual_mode_sentence_builder sentences as `sentence_build` FSRS cards!
+  for (const dIdx of summary.solvedSentenceIndices) {
+    const drill = lesson.scaffoldedDrills[dIdx];
+    if (!drill || drill.kind !== 'dual_mode_sentence_builder') continue;
+    const sentItemId = `sent_${lesson.lessonId}_d${dIdx}`;
+    const sentNorm = drill.fullSentence.trim().toLowerCase();
+    if (seenItemIds.has(sentItemId) || seenWords.has(sentNorm)) continue;
+    seenItemIds.add(sentItemId);
+    seenWords.add(sentNorm);
+
+    newCards.push(
+      serializeEmptyFsrsCard({
+        cardId: `card:${sentItemId}`,
+        itemId: sentItemId,
+        source: `主线课 ${lesson.lessonId} · 整句造句`,
+        snapshot: {
+          word: drill.fullSentence,
+          cardKind: 'sentence_build',
+          prompt: drill.zhPrompt,
+          answers: [drill.fullSentence],
+          zhHint: drill.grammarHint || '请根据中文提示整句盲敲英文句子',
+          detail: `${drill.fullSentence} — ${drill.zhPrompt}`,
+        },
+      })
+    );
+  }
+
+  let finalStars: 1 | 2 | 3 = summary.earnedStars;
+  await db.transaction('rw', [db.lessonProgress, db.lessonAttempts, db.fsrsCards], async () => {
+    await db.lessonAttempts.put(attemptRecord);
     if (newCards.length > 0) {
       await db.fsrsCards.bulkPut(newCards);
     }
     const prev = await db.lessonProgress.get(lesson.lessonId);
-    finalStars = Math.max(prev?.stars || 0, earnedStars) as 1 | 2 | 3;
+    finalStars = Math.max(prev?.stars || 0, summary.earnedStars) as 1 | 2 | 3;
     await db.lessonProgress.put({
       lessonId: lesson.lessonId,
       stageId: lesson.stageId,
+      arenaJumpModule: lesson.arenaJumpModule ?? prev?.arenaJumpModule,
       status: 'completed',
       stars: finalStars,
+      stepsDone: 15,
+      bestSolvedRatio: Math.max(prev?.bestSolvedRatio ?? 0, summary.solvedRatio),
+      star3EvidenceAt: prev?.star3EvidenceAt,
+      star3SelfReported: prev?.star3SelfReported,
       completedSteps: 4,
       enrolledVocabCount: (prev?.enrolledVocabCount || 0) + newCards.length,
       completedAt: prev?.completedAt || now,
@@ -851,22 +1478,123 @@ export async function completeInteractiveLesson(
   return { newlyEnrolledCards: newCards.length, stars: finalStars };
 }
 
-export async function markLessonStar3Achieved(
+export async function evaluateStar3(
   lessonId: string,
-  stageId: StageId
-): Promise<void> {
+  overrideModule?: NonNullable<ArenaJumpModule>
+): Promise<boolean> {
+  const prog = await db.lessonProgress.get(lessonId);
+  if (!prog || prog.status !== 'completed') return false;
+  if ((prog.stars ?? 0) >= 3) return true;
+  if ((prog.stars ?? 0) < 2) return false;
+
+  const targetMod =
+    overrideModule ??
+    prog.arenaJumpModule ??
+    cachedManifestV6?.lessonIndex.find((l) => l.lessonId === lessonId)?.arenaJumpModule;
+  if (!targetMod || targetMod === 'cambridge') return false;
+
+  const getAttributedItems = async (mod: ItemProgressRecord['module']) => {
+    const byMulti = await db.itemProgress.where('lessonIds').equals(lessonId).toArray();
+    const bySingle = await db.itemProgress.where('lessonId').equals(lessonId).toArray();
+    const merged = new Map<string, ItemProgressRecord>();
+    for (const r of [...bySingle, ...byMulti]) {
+      if (r.module === mod) merged.set(r.itemId, r);
+    }
+    return Array.from(merged.values());
+  };
+
+  const isItemRightForLesson = (r: ItemProgressRecord): boolean => {
+    if (r.lessonOutcomes && lessonId in r.lessonOutcomes) {
+      return Boolean(r.lessonOutcomes[lessonId]);
+    }
+    return r.status === 'mastered';
+  };
+
+  let achieved = false;
+
+  if (targetMod === 'listening') {
+    const rows = await getAttributedItems('listening');
+    if (rows.length >= 15) {
+      const okCount = rows.filter(isItemRightForLesson).length;
+      achieved = okCount / rows.length >= 0.8 - 1e-9;
+    }
+  } else if (targetMod === 'reading') {
+    const rows = await getAttributedItems('reading');
+    const okCount = rows.filter(isItemRightForLesson).length;
+    achieved = okCount >= 2;
+  } else if (targetMod === 'writing_task1' || targetMod === 'writing_task2') {
+    const expectedTaskType = targetMod === 'writing_task1' ? 'task1' : 'task2';
+    const minWords = expectedTaskType === 'task1' ? 150 : 250;
+    const drafts = await db.writingDrafts.where('lessonId').equals(lessonId).toArray();
+    achieved = drafts.some(
+      (d) =>
+        d.taskType === expectedTaskType &&
+        d.wordCount >= minWords &&
+        d.selfCheckPassed === true
+    );
+  } else if (targetMod === 'speaking') {
+    const takes = await db.speakingTakes.where('lessonId').equals(lessonId).toArray();
+    const byTopic = new Map<string, SpeakingTakeRecord[]>();
+    for (const t of takes) {
+      if (t.topicId.includes('#d')) continue; // Ignore in-lesson shadow snippets
+      const arr = byTopic.get(t.topicId) ?? [];
+      arr.push(t);
+      byTopic.set(t.topicId, arr);
+    }
+    for (const [, list] of byTopic) {
+      const hasPart2 = list.some((t) => t.slotKey === 'part2' && t.durationSec >= 72);
+      const hasQ1 = list.some((t) => t.slotKey === 'part3_q1' && t.durationSec >= 27);
+      const hasQ2 = list.some((t) => t.slotKey === 'part3_q2' && t.durationSec >= 27);
+      const hasPart1Full =
+        list.filter((t) => t.slotKey.startsWith('part1_') && t.durationSec >= 18).length >= 3;
+      if ((hasPart2 && hasQ1 && hasQ2) || hasPart1Full) {
+        achieved = true;
+        break;
+      }
+    }
+  } else if (targetMod === 'paraphrase') {
+    const rows = await getAttributedItems('paraphrase');
+    achieved = rows.some(isItemRightForLesson);
+  } else if (targetMod === 'sentences100') {
+    const rows = await getAttributedItems('sentences100');
+    achieved = rows.filter(isItemRightForLesson).length >= 5;
+  } else if (targetMod === 'fsrs_review') {
+    const allCards = await db.fsrsCards.toArray();
+    const lessonCards = allCards.filter((c) => c.source.includes(`主线课 ${lessonId}`));
+    const logs = await db.reviewLogs.where('lessonId').equals(lessonId).toArray();
+    const goodCardIds = new Set(
+      logs.filter((l) => !l.practiceOnly && l.rating >= 3).map((l) => l.cardId)
+    );
+    if (lessonCards.length > 0) {
+      achieved = lessonCards.every((c) => goodCardIds.has(c.cardId));
+    } else {
+      achieved = goodCardIds.size >= 5;
+    }
+  }
+
+  if (achieved) {
+    const now = Date.now();
+    await db.lessonProgress.update(lessonId, {
+      stars: 3,
+      star3EvidenceAt: now,
+      star3SelfReported: false,
+      updatedAt: now,
+    });
+  }
+  return achieved;
+}
+
+export async function selfReportCambridgeStar3(lessonId: string): Promise<boolean> {
+  const prog = await db.lessonProgress.get(lessonId);
+  if (!prog || prog.status !== 'completed' || (prog.stars ?? 0) < 2) return false;
   const now = Date.now();
-  const prev = await db.lessonProgress.get(lessonId);
-  await db.lessonProgress.put({
-    lessonId,
-    stageId,
-    status: 'completed',
+  await db.lessonProgress.update(lessonId, {
     stars: 3,
-    completedSteps: 4,
-    enrolledVocabCount: prev?.enrolledVocabCount || 0,
-    completedAt: prev?.completedAt || now,
+    star3EvidenceAt: now,
+    star3SelfReported: true,
     updatedAt: now,
   });
+  return true;
 }
 
 export async function sampleExemptSurvivalWordsToFsrs(): Promise<number> {
@@ -964,7 +1692,7 @@ export async function addOrUpdateResourceBookmark(
 }
 
 export async function exportExternalResourcePack(
-  packTitle = 'IELTS Pilot 五阶配套精选视频与文章资料单'
+  packTitle = 'IELTS Pilot 六阶配套精选视频与文章资料单'
 ): Promise<ExternalResourcePack> {
   const bookmarks = await db.resourceBookmarks.orderBy('createdAt').reverse().toArray();
   return {
