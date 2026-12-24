@@ -21,17 +21,6 @@ interface BookmarkDrawerModalProps {
   onNotify: (msg: string) => void;
 }
 
-const SCOPE_STAGES: Array<{ id: BookmarkScopeStageId; label: string }> = [
-  { id: 'inbox', label: '📥 待整理' },
-  { id: 'stage_0', label: '📘 入门攻略' },
-  { id: 'stage_1', label: '🌱 第一阶' },
-  { id: 'stage_2', label: '🦴 第二阶' },
-  { id: 'stage_3', label: '🔍 第三阶' },
-  { id: 'stage_4', label: '🎧 第四阶' },
-  { id: 'stage_5', label: '✍️ 第五阶' },
-  { id: 'stage_6', label: '🎙️ 第六阶' },
-];
-
 const SKILL_PILLS: Array<{ id: ResourceSkillTag; label: string }> = [
   { id: 'overview', label: '全局攻略' },
   { id: 'grammar_vocab', label: '词汇与长难句' },
@@ -46,9 +35,21 @@ export const BookmarkDrawerModal: React.FC<BookmarkDrawerModalProps> = ({
   onClose,
   defaultStageId = 'inbox',
   defaultLessonId,
+  stages,
   lessons,
   onNotify,
 }) => {
+  const scopeStages = useMemo<Array<{ id: BookmarkScopeStageId; label: string }>>(
+    () => [
+      { id: 'inbox', label: '📥 待整理' },
+      { id: 'stage_0', label: '📘 入门攻略' },
+      ...stages.map((s) => ({
+        id: s.stageId as BookmarkScopeStageId,
+        label: `${s.icon} 第${s.order}阶`,
+      })),
+    ],
+    [stages]
+  );
   const [showAddForm, setShowAddForm] = useState(false);
   const [rawPaste, setRawPaste] = useState('');
   const [title, setTitle] = useState('');
@@ -234,7 +235,7 @@ export const BookmarkDrawerModal: React.FC<BookmarkDrawerModalProps> = ({
               <div className="space-y-1.5">
                 <div className="text-[11px] font-bold text-slate-500">一级归属（挂在哪个阶段？）</div>
                 <div className="flex flex-wrap gap-1.5">
-                  {SCOPE_STAGES.map((st) => (
+                  {scopeStages.map((st) => (
                     <button
                       key={st.id}
                       type="button"

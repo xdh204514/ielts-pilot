@@ -367,7 +367,7 @@ def main() -> None:
         sys.executable,
         str(ROOT / "scripts" / "lint_content.py"),
         "--only-rules",
-        "L-LEN,L-LEN2,L-POS,L-PAREN,L-CHUNK,L-LEAK,L-HINT,L-ANS",
+        "L-LEN,L-LEN2,L-POS,L-PAREN,L-CHUNK,L-LEAK,L-HINT,L-STAGE,L-ANS",
         "--max-hits",
         "5",
     ]

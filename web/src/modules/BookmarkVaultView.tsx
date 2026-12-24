@@ -30,17 +30,6 @@ const SKILL_FILTERS: Array<{ id: 'all' | ResourceSkillTag; label: string }> = [
   { id: 'speaking', label: '🎙️ 口语' },
 ];
 
-const STAGE_BUCKETS: Array<{ id: BookmarkScopeStageId; title: string }> = [
-  { id: 'stage_0', title: '📘 Stage 0 · 入门导览与全局备考攻略' },
-  { id: 'stage_1', title: '🌱 第一阶 · 语音、音节与简单句破冰' },
-  { id: 'stage_2', title: '🦴 第二阶 · 百句长难句与五大生存听力' },
-  { id: 'stage_3', title: '🔍 第三阶 · 阅读全 8 题型与 538 同义快反' },
-  { id: 'stage_4', title: '🎧 第四阶 · 听力进阶选择/配对与 179 考点' },
-  { id: 'stage_5', title: '✍️ 第五阶 · 写作全图型/全问法与双模造句' },
-  { id: 'stage_6', title: '🎙️ 第六阶 · 口语三段全覆盖与真题模考飞轮' },
-  { id: 'inbox', title: '📥 待整理收件箱（随手暂存，稍后归入对应课节）' },
-];
-
 export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum, onNotify }) => {
   const [viewMode, setViewMode] = useState<'tree' | 'skill'>('tree');
   const [skillFilter, setSkillFilter] = useState<'all' | ResourceSkillTag>('all');
@@ -50,6 +39,19 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
   const [drawerStage, setDrawerStage] = useState<BookmarkScopeStageId>('inbox');
 
   const bookmarks = useLiveQuery(() => db.resourceBookmarks.toArray(), []) ?? [];
+  const totalLessonCount = curriculum.lessonIndex.length;
+
+  const stageBuckets = useMemo<Array<{ id: BookmarkScopeStageId; title: string }>>(
+    () => [
+      { id: 'stage_0', title: '📘 入门导览与全局备考攻略' },
+      ...curriculum.stages.map((s) => ({
+        id: s.stageId as BookmarkScopeStageId,
+        title: `${s.icon} 第 ${s.order} 阶 · ${s.title}`,
+      })),
+      { id: 'inbox', title: '📥 待整理收件箱（随手暂存，稍后归入对应课节）' },
+    ],
+    [curriculum.stages]
+  );
 
   const lessonTitleMap = useMemo(() => {
     const m = new Map<string, string>();
@@ -178,7 +180,7 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <h2 className="text-base sm:text-lg font-extrabold">
-              🗂️ 随身外挂资料夹（阶段挂合集 · 36 课挂单点干货）
+              🗂️ 随身外挂资料夹（阶段挂合集 · {totalLessonCount} 课挂单点干货）
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               把平时在 B站 / 抖音 / 小红书刷到的好课挂到对应关卡上，上哪一课就浮现哪一课的辅助弹药；还可一键导出 `.json` 资料单私发给朋友共享！
@@ -228,7 +230,7 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
                   viewMode === 'tree' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
-                🌳 按五阶课程树看
+                🌳 按六阶课程树看
               </button>
               <button
                 type="button"
@@ -300,7 +302,7 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
           <div className="text-3xl">🗂️</div>
           <div className="text-sm font-extrabold">随身资料夹暂无匹配的外部链接</div>
           <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-            即使一条外部视频都不存，领航舱内置的 36 节五阶互动课也足以带你完整学完雅思。当你平时在 B站 或 抖音 刷到讲得极好的干货时，点下方按钮直接粘贴分享口令，系统会自动帮你挂到对应课节！
+            即使一条外部视频都不存，领航舱内置的 {totalLessonCount} 节六阶互动课也足以带你完整学完雅思。当你平时在 B站 或 抖音 刷到讲得极好的干货时，点下方按钮直接粘贴分享口令，系统会自动帮你挂到对应课节！
           </p>
           <button
             type="button"
@@ -317,7 +319,7 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
         <div className="grid sm:grid-cols-2 gap-3">{filteredBookmarks.map(renderBookmarkCard)}</div>
       ) : (
         <div className="space-y-4">
-          {STAGE_BUCKETS.map((bucket) => {
+          {stageBuckets.map((bucket) => {
             const items = filteredBookmarks.filter((b) => b.stageId === bucket.id);
             if (items.length === 0) return null;
             return (

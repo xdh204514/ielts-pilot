@@ -1,69 +1,40 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, getRecentDayKeys, getStudyDayKey } from '../db/db';
+import { db, getStudyDayKey } from '../db/db';
 import type { PlaylistStep, StudyPlanRecord, UserProfileRecord } from '../types/pack';
 
 interface FlowRunnerViewProps {
   plan: StudyPlanRecord | null;
   profile?: UserProfileRecord;
-  corpusCounts: {
-    listening: number;
-    readingVocab: number;
-    collocations: number;
-    reading: number;
-    writing: number;
-    speaking: number;
-    fsrsTotal: number;
-  };
+  streakDays?: number;
   onStartStep: (step: PlaylistStep, stepIndex: number) => void;
-  onJumpTab: (tab: 'fsrs' | 'listening' | 'reading' | 'writing' | 'speaking' | 'sync', subView?: string) => void;
+  onGoCourse: () => void;
+  onGoMe: (section?: 'overview' | 'coach') => void;
   onRefreshL0Plan: () => void;
-  onUpdateExamDate: (dateStr: string) => void;
 }
 
 export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   plan,
   profile,
-  corpusCounts,
+  streakDays = 0,
   onStartStep,
-  onJumpTab,
+  onGoCourse,
+  onGoMe,
   onRefreshL0Plan,
-  onUpdateExamDate,
 }) => {
-  const [editingDate, setEditingDate] = useState(false);
-
-  const recent28Keys = useMemo(() => getRecentDayKeys(28), []);
   const activityRows = useLiveQuery(() => db.dailyActivity.toArray(), []);
-  const progressRows = useLiveQuery(() => db.itemProgress.toArray(), []);
-
-  const activityMap = useMemo(() => {
-    const m = new Map<string, number>();
-    const stepMap = new Map<string, string[]>();
-    for (const row of activityRows || []) {
-      const total =
-        (row.reviewsCount || 0) +
-        (row.listeningCount || 0) +
-        (row.readingCount || 0) * 3 +
-        (row.outputCount || 0) * 10;
-      m.set(row.dayKey, total);
-      stepMap.set(row.dayKey, row.completedSteps || []);
-    }
-    return { totals: m, steps: stepMap };
-  }, [activityRows]);
-
-  const masteryStats = useMemo(() => {
-    let listenMastered = 0;
-    let readDone = 0;
-    for (const p of progressRows || []) {
-      if (p.module === 'listening' && p.status === 'mastered') listenMastered++;
-      if (p.module === 'reading') readDone++;
-    }
-    return { listenMastered, readDone };
-  }, [progressRows]);
+  const lessonRows = useLiveQuery(() => db.lessonProgress.toArray(), []);
 
   const todayKey = getStudyDayKey();
-  const todayCompletedSteps = activityMap.steps.get(todayKey) || [];
-  const todayTotalScore = activityMap.totals.get(todayKey) || 0;
+  const todayCompletedSteps = useMemo(() => {
+    const todayRow = (activityRows || []).find((r) => r.dayKey === todayKey);
+    return todayRow?.completedSteps || [];
+  }, [activityRows, todayKey]);
+
+  const completedLessonsCount = useMemo(
+    () => (lessonRows || []).filter((r) => r.status === 'completed' && (r.stars ?? 0) >= 1).length,
+    [lessonRows]
+  );
 
   const daysUntilExam = useMemo(() => {
     if (!profile?.examDate) return null;
@@ -72,48 +43,68 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   }, [profile?.examDate]);
 
   if (!plan) {
-    return <div className="p-10 text-center text-sm text-slate-500">正在准备今日学习计划...</div>;
+    return <div className="p-10 text-center text-sm text-slate-500">正在生成今日学习清单...</div>;
   }
 
   const totalMinutes = plan.playlist.reduce((acc, s) => acc + s.estimatedMinutes, 0);
+  const doneStepsCount = plan.playlist.filter((s) => todayCompletedSteps.includes(s.stepId)).length;
   const firstUnfinishedIdx = plan.playlist.findIndex((s) => !todayCompletedSteps.includes(s.stepId));
   const nextStepIdx = firstUnfinishedIdx === -1 ? 0 : firstUnfinishedIdx;
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-      {/* Left Main Column (7 cols): Single Unified Today's 4-Step Training Panel */}
-      <div className="lg:col-span-7 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
-        {/* Clean Header */}
-        <div className="p-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1 max-w-lg">
-            <div className="flex items-center gap-2 text-xs text-slate-400">
-              <span>今日四科专项课表 · 约 {totalMinutes} 分钟</span>
-              <span>·</span>
-              <button type="button" onClick={onRefreshL0Plan} className="hover:text-blue-600 underline">
-                重算计划
-              </button>
-              <span>·</span>
-              <button type="button" onClick={() => onJumpTab('sync')} className="hover:text-blue-600 underline">
-                AI 复盘
-              </button>
-            </div>
-            <h2 className="text-base sm:text-lg font-extrabold leading-snug">{plan.headline}</h2>
+    <div className="max-w-3xl mx-auto space-y-4">
+      {/* Top Today Status Banner */}
+      <div className="p-5 sm:p-6 rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-4">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            <span className="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 font-extrabold">
+              🧭 今天 · 预计 {totalMinutes} 分钟
+            </span>
+            <span>🔥 连续学习 {streakDays} 天</span>
+            <span>· 已学完 {completedLessonsCount} 课</span>
+            {daysUntilExam !== null && daysUntilExam >= 0 && (
+              <span className="text-amber-600 dark:text-amber-400 font-bold">· 距考 {daysUntilExam} 天</span>
+            )}
           </div>
+          <h1 className="text-base sm:text-xl font-extrabold leading-snug">{plan.headline}</h1>
+          <p className="text-xs text-slate-500 dark:text-slate-400">{plan.summary}</p>
+        </div>
 
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => onStartStep(plan.playlist[nextStepIdx], nextStepIdx)}
-            className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow-2xs shrink-0 transition"
+            className="px-5 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition"
           >
-            {todayCompletedSteps.length === 0
-              ? '▶ 开始今日连闯'
-              : todayCompletedSteps.length < plan.playlist.length
-                ? `▶ 继续第 ${nextStepIdx + 1} 节`
-                : '↻ 再刷一轮'}
+            {doneStepsCount === 0
+              ? '▶ 开始今日任务'
+              : doneStepsCount < plan.playlist.length
+                ? `▶ 继续第 ${nextStepIdx + 1} 项`
+                : '🎉 今日已通关 · 再练一轮'}
           </button>
         </div>
+      </div>
 
-        {/* Clean Vertical 4-Row Divider List (Zero 2x2 Box Clutter!) */}
+      {/* Unified Today Checklist */}
+      <div className="rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden">
+        <div className="px-5 py-3.5 bg-slate-50/70 dark:bg-slate-950/60 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span className="font-extrabold text-slate-700 dark:text-slate-200">
+            📋 今日任务清单（已完成 {doneStepsCount} / {plan.playlist.length}）
+          </span>
+          <div className="flex items-center gap-3 text-slate-400">
+            <button type="button" onClick={onRefreshL0Plan} className="hover:text-blue-600 underline">
+              刷新清单 (v{plan.version})
+            </button>
+            <button
+              type="button"
+              onClick={() => onGoMe('coach')}
+              className="hover:text-blue-600 underline"
+            >
+              AI 定制重点
+            </button>
+          </div>
+        </div>
+
         <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
           {plan.playlist.map((step, idx) => {
             const isDone = todayCompletedSteps.includes(step.stepId);
@@ -122,7 +113,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
                 key={step.stepId}
                 type="button"
                 onClick={() => onStartStep(step, idx)}
-                className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition group"
+                className="w-full px-5 py-4 text-left flex items-start justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition group"
               >
                 <div className="flex items-start gap-3.5 min-w-0">
                   <div
@@ -134,22 +125,36 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
                   >
                     {isDone ? '✓' : idx + 1}
                   </div>
-                  <div className="min-w-0 space-y-0.5">
-                    <div className="text-[11px] font-semibold text-slate-400">{step.badge}</div>
-                    <div className="text-sm font-bold truncate group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                  <div className="min-w-0 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
+                        {step.badge}
+                      </span>
+                      {step.lessonId && (
+                        <span className="px-1.5 py-0.2 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-mono text-[10px] font-bold">
+                          归属 {step.lessonId}
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-sm font-extrabold group-hover:text-blue-600 dark:group-hover:text-blue-400">
                       {step.title}
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                       {step.description}
                     </p>
+                    {step.reason && (
+                      <div className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
+                        💡 为什么派发：{step.reason}
+                      </div>
+                    )}
                   </div>
                 </div>
 
                 <span
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold shrink-0 ${
+                  className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold shrink-0 mt-1 ${
                     isDone
                       ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                      : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-blue-600 group-hover:text-white transition'
                   }`}
                 >
                   {isDone ? '已完成' : `${step.estimatedMinutes}m →`}
@@ -160,107 +165,14 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
         </div>
       </div>
 
-      {/* Right Insights Column (5 cols): Compact Heatmap + Unified Corpus Mastery List */}
-      <div className="lg:col-span-5 space-y-4">
-        {/* Compact 28-Day Heatmap */}
-        <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-          <div className="flex items-center justify-between gap-2 text-xs">
-            <span className="font-extrabold">近 28 天打卡热力图（今日 {todayTotalScore} 点）</span>
-            {!editingDate ? (
-              <button
-                type="button"
-                onClick={() => setEditingDate(true)}
-                className="text-blue-600 dark:text-blue-400 font-semibold hover:underline"
-              >
-                {daysUntilExam !== null && daysUntilExam >= 0
-                  ? `距考 ${daysUntilExam} 天`
-                  : '设考试日'}
-              </button>
-            ) : (
-              <input
-                type="date"
-                defaultValue={profile?.examDate || ''}
-                onChange={(e) => {
-                  if (e.target.value) onUpdateExamDate(e.target.value);
-                  setEditingDate(false);
-                }}
-                onBlur={() => setEditingDate(false)}
-                className="px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-mono"
-              />
-            )}
-          </div>
-
-          <div className="grid grid-cols-7 gap-1.5">
-            {recent28Keys.map((dk) => {
-              const score = activityMap.totals.get(dk) || 0;
-              const isToday = dk === todayKey;
-              let bgCls = 'bg-slate-100 dark:bg-slate-800/80 text-slate-400';
-              if (score >= 40) bgCls = 'bg-emerald-600 text-white';
-              else if (score >= 20) bgCls = 'bg-emerald-500/80 text-white';
-              else if (score >= 8) bgCls = 'bg-emerald-400/60';
-              else if (score > 0) bgCls = 'bg-emerald-300/40';
-
-              return (
-                <div
-                  key={dk}
-                  title={`${dk}: 练习热度 ${score}`}
-                  className={`h-6 rounded-md flex items-center justify-center text-[10px] font-mono ${bgCls} ${
-                    isToday ? 'ring-2 ring-blue-500 font-bold' : ''
-                  }`}
-                >
-                  {dk.slice(8)}
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Compact Unified 4-Row Corpus Directory (Replaces 4 giant tiled cards!) */}
-        <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden divide-y divide-slate-100 dark:divide-slate-800/80 text-xs">
-          <div className="px-4 py-2.5 bg-slate-50/70 dark:bg-slate-950/60 text-[11px] font-bold text-slate-400">
-            专项词库与真题库直达
-          </div>
-
-          <button
-            type="button"
-            onClick={() => onJumpTab('listening')}
-            className="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"
-          >
-            <span className="font-bold">🎧 听力必拼语料（15 章）</span>
-            <span className="font-mono text-slate-500">
-              {masteryStats.listenMastered} / {corpusCounts.listening} 词 →
-            </span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onJumpTab('fsrs', 'catalog')}
-            className="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"
-          >
-            <span className="font-bold">📖 阅读核心认知词（25 单元）</span>
-            <span className="font-mono text-slate-500">{corpusCounts.readingVocab || 2750} 词 →</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onJumpTab('fsrs', 'collocations')}
-            className="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"
-          >
-            <span className="font-bold">✍️ 说写十大母题高分词伙</span>
-            <span className="font-mono text-slate-500">{corpusCounts.collocations} 组 →</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => onJumpTab('reading')}
-            className="w-full px-4 py-3 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"
-          >
-            <span className="font-bold">📄 四科机考实战篇目</span>
-            <span className="font-mono text-slate-500">
-              已练 {masteryStats.readDone} / {corpusCounts.reading + corpusCounts.writing + corpusCounts.speaking} →
-            </span>
-          </button>
-        </div>
+      {/* Subtle Bottom Links to Course & Me */}
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500">
+        <button type="button" onClick={onGoCourse} className="hover:text-blue-600 font-semibold">
+          🗺️ 查看六阶完整课表与专项练习 →
+        </button>
+        <button type="button" onClick={() => onGoMe('overview')} className="hover:text-blue-600 font-semibold">
+          👤 查看学习热力图、错题本与备份 →
+        </button>
       </div>
     </div>
   );

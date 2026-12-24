@@ -28,7 +28,7 @@ export default defineConfig({
       manifest: {
         name: 'IELTS Pilot — 雅思领航舱',
         short_name: 'IELTS Pilot',
-        description: '离线优先五阶互动带教与四科全真雅思实战系统',
+        description: '离线优先六阶互动带教与四科全真雅思实战系统',
         start_url: './',
         scope: './',
         display: 'standalone',
