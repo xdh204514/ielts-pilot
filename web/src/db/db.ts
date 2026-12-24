@@ -43,14 +43,9 @@ import {
   type StagePackV6,
 } from '../types/curriculum';
 import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
+import { computeStreakDays, getStudyDayKey } from '../engine/streak';
 
-export function getStudyDayKey(date: Date = new Date(), rolloverHour = 4): string {
-  const shifted = new Date(date.getTime() - rolloverHour * 60 * 60 * 1000);
-  const y = shifted.getFullYear();
-  const m = String(shifted.getMonth() + 1).padStart(2, '0');
-  const d = String(shifted.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
+export { getStudyDayKey };
 
 export function getRecentDayKeys(daysCount = 28): string[] {
   const out: string[] = [];
@@ -332,6 +327,20 @@ export async function recordPracticeActivity(params: {
       completedSteps: nextSteps,
     });
   });
+  await refreshCachedProfileStreak();
+}
+
+export async function refreshCachedProfileStreak(now: Date = new Date()): Promise<number> {
+  const allDays = await db.dailyActivity.toArray();
+  const streak = computeStreakDays(allDays, now);
+  const prof = await db.profile.get('singleton');
+  if (prof) {
+    await db.profile.update('singleton', {
+      streakDays: streak,
+      lastActiveDayKey: getStudyDayKey(now),
+    });
+  }
+  return streak;
 }
 
 export async function markFlowStepDone(stepId: string): Promise<void> {
@@ -349,6 +358,7 @@ export async function markFlowStepDone(stepId: string): Promise<void> {
       ...cur,
       completedSteps: [...cur.completedSteps, stepId],
     });
+    await refreshCachedProfileStreak();
   }
 }
 
@@ -484,7 +494,7 @@ export async function upsertCorpusPack(pack: CorpusPack): Promise<{
         soundEnabled: true,
         splitSoftKeyboard: false,
         importedPacks: [],
-        streakDays: 1,
+        streakDays: 0,
         lastActiveDayKey: todayKey,
       };
       const filteredPacks = prof.importedPacks.filter((p) => p.packId !== pack.packId);
@@ -540,14 +550,10 @@ export async function streamReadingVocabIfNeeded(): Promise<void> {
 export async function bootstrapStarterPackIfNeeded(): Promise<void> {
   await cleanupLegacyV6StorageOnce();
   await requestStoragePersistence();
-  const todayKey = getStudyDayKey();
   const existingProfile = await db.profile.get('singleton');
 
-  if (existingProfile && existingProfile.lastActiveDayKey !== todayKey) {
-    await db.profile.update('singleton', {
-      streakDays: (existingProfile.streakDays || 1) + 1,
-      lastActiveDayKey: todayKey,
-    });
+  if (existingProfile) {
+    await refreshCachedProfileStreak();
   }
 
   const listenCount = await db.listeningItems.count();
