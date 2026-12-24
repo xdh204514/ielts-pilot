@@ -467,12 +467,10 @@ def main() -> None:
         legacy_v5.unlink()
         print("🧹 Removed obsolete packs/curriculum_v5.json")
 
-    # Run A2 content linter (strictly enforce all M0+M1 anti-leak & option-balance rules!)
+    # Run A2 content linter (strictly enforce ALL 13 V7 pedagogy, anti-leak & consistency rules!)
     lint_cmd = [
         sys.executable,
         str(ROOT / "scripts" / "lint_content.py"),
-        "--only-rules",
-        "L-LEN,L-LEN2,L-POS,L-PAREN,L-CHUNK,L-LEAK,L-HINT,L-STAGE,L-LEDGER,L-ANS",
         "--max-hits",
         "5",
     ]

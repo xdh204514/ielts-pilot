@@ -100,11 +100,18 @@ const KEYWORD_RULES: Array<{
     reason: '识别到非谓语分词关键词 ➔ 推荐挂载 L2.4 分词浓缩器',
   },
   {
-    keywords: ['被动语态', '形式主语', '倒装'],
+    keywords: ['被动语态', '形式主语'],
     stageId: 'stage_2',
     lessonId: 'L2.5',
     skillTag: 'grammar_vocab',
-    reason: '识别到被动语态/倒装关键词 ➔ 推荐挂载 L2.5 客观学术腔',
+    reason: '识别到被动语态/形式主语关键词 ➔ 推荐挂载 L2.5 客观学术腔',
+  },
+  {
+    keywords: ['倒装', '强调句', '插入语'],
+    stageId: 'stage_3',
+    lessonId: 'L3.2',
+    skillTag: 'reading',
+    reason: '识别到倒装/强调/插入语关键词 ➔ 推荐挂载第三阶 L3.2 学术长句定位破拆',
   },
   {
     keywords: ['租房', '语料库', '场景词', '住宿', 'part1', 'part 1'],

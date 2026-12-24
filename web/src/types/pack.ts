@@ -113,6 +113,8 @@ export const SpeakingPart3Schema = z.object({
 export const SpeakingItemSchema = z.object({
   itemId: z.string().min(1),
   module: z.literal('speaking').default('speaking'),
+  part: z.enum(['part1', 'part2_3']).default('part2_3'),
+  category: z.string().default(''),
   title: z.string().min(1),
   linkedThemes: z.array(z.string()).default([]),
   cueCard: z.string().min(1),
@@ -325,23 +327,11 @@ export interface SpeakingTakeRecord {
   transcript?: string;
 }
 
-export interface SpeakingRecordingSegment {
-  segmentKey: 'part2' | 'part3_q1' | 'part3_q2';
-  label: string;
-  promptText: string;
-  blob: Blob;
-  mimeType: string;
-  sizeBytes: number;
-  durationSec: number;
-  recordedAt: number;
-}
-
 export interface SpeakingSessionRecord {
   sessionId: string;
   title: string;
   keywords: string;
   updatedAt: number;
-  segments?: Record<string, SpeakingRecordingSegment>;
 }
 
 export interface PlaylistStep {

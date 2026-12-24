@@ -1205,7 +1205,6 @@ export async function applyValidatedBackupV7(preview: BackupPreviewInfo): Promis
               title: inc.title,
               keywords: inc.keywords,
               updatedAt: inc.updatedAt,
-              segments: cur?.segments ?? {},
             });
           }
         }

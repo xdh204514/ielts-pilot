@@ -2,15 +2,12 @@
 """
 IELTS Pilot V6 — Self-contained 180-Hour Interactive Curriculum Data: Stage 5 & Stage 6.
 - Stage 5 (12 lessons: L5.1..L5.12, order 41..52): Writing Task 1 All 4 Visual Types + Task 2 All 4 Prompt Types & Dual-Mode Sentence Workshop.
-- Stage 6 (8 lessons: L6.1..L6.8, order 53..60): Speaking All 3 Parts Complete System + 4 Timed Full-Exam Sprints & Cambridge Reflow Flywheel.
+- Stage 6 (8 lessons: L6.1..L6.8, order 53..60): Speaking All 3 Parts Complete System + 8 Timed Reading Endurance Sprints & Full-Exam Flywheel.
 """
 
 from __future__ import annotations
 
 LESSONS_STAGE_5_6_V6: list[dict] = [
-    # =========================================================================
-    # STAGE 5: 写作全图型/全问法 & 双模汉译英造句工坊 (L5.1 .. L5.12 | order 41 .. 52)
-    # =========================================================================
     {
         "lessonId": "L5.1",
         "stageId": "stage_5",
@@ -27,11 +24,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.1_s1",
                 "badge": "考官铁律 1/3",
                 "headline": "没有 Overall 段，小作文 Task Achievement 最高封顶 5.5 分！",
-                "explanation": (
-                    "雅思考官批改小作文（Task 1）的第一眼就是找 **Overall（总体概述段）**。记住两条保命红线：\n"
-                    "1. **位置固定在第 2 段**（紧跟首段题干改写之后，绝不留到结尾防写不完）；\n"
-                    "2. **只写宏观大趋势与极值反超，绝对不写具体百分比或年份碎数字**（把具体数据留给第 3、4 主体细节段）！"
-                ),
+                "explanation": "雅思考官批改小作文（Task 1）的第一眼就是找 **Overall（总体概述段）**。记住两条保命红线：\n1. **位置固定在第 2 段**（紧跟首段题干改写之后，绝不留到结尾防写不完）；\n2. **只写宏观大趋势与极值反超，绝对不写具体百分比或年份碎数字**（把具体数据留给第 3、4 主体细节段）！",
                 "visualExample": {
                     "sentence": "Overall, rail commuting followed a strong upward trajectory to become the predominant mode, whereas car usage declined.",
                     "highlights": [
@@ -58,13 +51,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.1_s2",
                 "badge": "套路公式 2/3",
                 "headline": "首段 1 句话 30 秒交卷：四槽位同义替换改写题干",
-                "explanation": (
-                    "开头段**只写 1 句话**（约 20 词），千万别连续照抄原题 4 个以上的词！按四个槽位机械替换：\n"
-                    "- `The graph below shows` ➔ `The line graph illustrates`\n"
-                    "- `the percentage of` ➔ `the proportion of`\n"
-                    "- `in three UK cities` ➔ `across three British metropolitan areas`\n"
-                    "- `between 2000 and 2020` ➔ `over a two-decade period from 2000 to 2020`"
-                ),
+                "explanation": "开头段**只写 1 句话**（约 20 词），千万别连续照抄原题 4 个以上的词！按四个槽位机械替换：\n- `The graph below shows` ➔ `The line graph illustrates`\n- `the percentage of` ➔ `the proportion of`\n- `in three UK cities` ➔ `across three British metropolitan areas`\n- `between 2000 and 2020` ➔ `over a two-decade period from 2000 to 2020`",
                 "visualExample": {
                     "sentence": "The line graph illustrates shifts in the proportion of commuters using three transport modes across British cities over two decades.",
                     "highlights": [
@@ -90,10 +77,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.1_s3",
                 "badge": "避坑红线 3/3",
                 "headline": "Task 1 严禁脑补原因！看到下降只能写“怎么降”，绝不写“为什么降”",
-                "explanation": (
-                    "零基础最容易把小作文写成看图说话议论文。记住：**图表没给原因，多写半句主观猜测都会扣 Task Achievement 分**！\n"
-                    "用客观对比词 `Conversely,`（相反地）或 `By contrast,` 连接相反趋势即可，收起一切“因为环保、因为油价涨”的脑补。"
-                ),
+                "explanation": "零基础最容易把小作文写成看图说话议论文。记住：**图表没给原因，多写半句主观猜测都会扣 Task Achievement 分**！\n用客观对比词 `Conversely,`（相反地）或 `By contrast,` 连接相反趋势即可，收起一切“因为环保、因为油价涨”的脑补。",
                 "visualExample": {
                     "sentence": "Conversely, private vehicle reliance outstripped public transit initially before declining steadily.",
                     "highlights": [
@@ -176,44 +160,82 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "英国城市通勤首段与总体段（UK Urban Commuting Overview）",
+            "title": "英国城市通勤首段、总体段与宏观主干示范（UK Urban Commuting Model Overview & Body）",
             "segments": [
                 {"text": "The line graph", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "illustrates", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "illustrate"},
-                {"text": "changes in the", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "notable shifts in the", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "proportion", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "proportion"},
-                {"text": "of urban commuters using rail, cars, and buses", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "between 2000 and 2020.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "of metropolitan commuters relying on rail networks, private cars, and municipal buses across three British cities",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "over a two-decade span from 2000 to 2020.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Overall,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "rail travel", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "rail ridership", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "maintained", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "a consistent", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "a sustained", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "upward", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "upward"},
                 {"text": "trajectory,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "trajectory"},
                 {"text": "eventually", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "outstripping", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "outstrip"},
-                {"text": "private cars to become the", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "private motoring to emerge as the",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "predominant", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "predominant"},
-                {"text": "commuting choice.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "transport mode by the end of the timeframe.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Conversely,", "grammarRole": "connector", "isTargetVocab": True, "vocabWord": "conversely"},
-                {"text": "both automobile reliance and bus ridership", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "declined", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "steadily throughout the twenty-year period.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "both automobile dependence and daily bus usage",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "experienced", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "persistent downward trends throughout the twenty-year interval.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "In 2000, private cars accounted for just over half of all daily journeys at 52%, whereas rail travel stood at roughly 24% and local buses carried 21% of passengers.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Over the subsequent fifteen years, train commuting expanded steadily to 44% and crossed above the falling car curve around 2013, before climbing further to reach 58% in 2020, while car and bus shares contracted to 29% and 11%.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "该折线图展示了 2000 年至 2020 年间使用铁路、私家车和公交车的城市通勤者比例变化。"
-                "总体而言，铁路出行保持了持续的上升轨迹，最终超越私家车成为主导通勤选择。"
-                "相反，在整个二十年期间，汽车依赖度和公交车客流量均稳步下降。"
-            ),
+            "fullZhTranslation": "该折线图清晰展示了 2000 年至 2020 年二十年间，英国三座城市中依赖铁路网络、私家车与市政公交的大都市通勤者比例的显著变化。总体而言，铁路客流量保持了持续的上升轨迹，最终在统计期末超越私家车驾驶，成为占主导地位的交通方式。相反，在整个二十年区间内，汽车依赖度与日常公交使用率均经历了持续的下降趋势。2000 年，私家车占全部日常出行的略高于一半（52%），而铁路出行约为 24%，当地公交承载了 21% 的乘客。在此后的十五年间，火车通勤稳步扩张至 44%，并在 2013 年前后上穿持续回落的私家车曲线，随后进一步攀升至 2020 年的 58%，而私家车与公交份额则分别收缩至 29% 和 11%。",
             "comprehensionCheck": {
-                "question": "仔细观察上面这段 7.5 分范文的 Overall 部分（第二、三句），它做对了哪件事？",
+                "question": "仔细观察上面这篇 7.5 分图表范文的 Overall 总体段（第二、三句）与后续细节段的分工，它做对了哪件事？",
                 "options": [
-                    "未掺杂任何具体年份百分比，精准概括了铁路上升反超夺冠与汽车公交双双下滑的宏观格局",
-                    "按时间先后逐一罗列了起点与终点的三组精确通勤百分比数据，并算出每十年的平均增幅",
-                    "结合英国城市交通政策，客观解释了地铁扩建导致私家车与公交出行比例持续下滑的原因",
+                    "总体段零碎数字勾勒铁路上升夺冠与汽车公交下滑格局，将具体年份与百分比精准留给细节段展开",
+                    "在总体段按时间先后逐一罗列起点与终点的三组精确通勤百分比数据，并算出每十年的平均增幅",
+                    "结合英国城市交通政策，客观解释了地铁扩建导致私家车与公交出行比例持续下滑的社会经济原因",
                 ],
                 "correctIndex": 0,
-                "explanation": "首句改写题干交代时间跨度，Overall 两句话用 upward trajectory、outstripping、predominant 与 Conversely 清晰勾勒三根折线的宏观趋势与反超关系，不塞碎数字也不脑补图外原因。",
+                "explanation": "首句四槽位改写题干，第二、三句 Overall 用 upward trajectory、outstripping、predominant 与 Conversely 零碎数字勾勒宏观格局，随后再在细节段给出 52%、24%、58% 等精确数据支撑，且全程零图外主观归因。",
             },
         },
         "scaffoldedDrills": [
@@ -276,8 +298,53 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "pairs": [
                     {"stem": "shows changes in", "paraphrase": "illustrates shifts in", "zh": "清晰展示…的变化", "ruleType": "学术升级"},
                     {"stem": "the percentage of", "paraphrase": "the proportion of", "zh": "…的比例/份额", "ruleType": "近义替换"},
-                    {"stem": "between 2000 and 2020", "paraphrase": "over a two-decade period", "zh": "在二十年期间", "ruleType": "释义改写"},
-                    {"stem": "the biggest category", "paraphrase": "the predominant category", "zh": "占主导地位的类别", "ruleType": "学术升级"},
+                    {
+                        "stem": "between 2000 and 2020",
+                        "paraphrase": "over a two-decade period",
+                        "zh": "在二十年期间",
+                        "ruleType": "释义改写",
+                    },
+                    {
+                        "stem": "the biggest category",
+                        "paraphrase": "the predominant category",
+                        "zh": "占主导地位的类别",
+                        "ruleType": "学术升级",
+                    },
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 1 首段改写 + 零碎数字 Overall 实战产出",
+                "taskType": "task1_overview",
+                "prompt": "根据下方欧洲家庭可再生电力占比折线图（2005–2025），写出 1 句四槽位题干改写首段 + 2 句零具体百分比的宏观极值与趋势 Overall 段。",
+                "chartSpec": {
+                    "chartType": "line",
+                    "title": "Share of Households Using Renewable Electricity across Three Countries (%)",
+                    "xLabels": ["2005", "2010", "2015", "2020", "2025"],
+                    "series": [
+                        {
+                            "name": "Denmark",
+                            "values": [24, 38, 53, 68, 79],
+                        },
+                        {
+                            "name": "Spain",
+                            "values": [14, 21, 35, 49, 64],
+                        },
+                        {
+                            "name": "Poland",
+                            "values": [31, 28, 25, 22, 19],
+                        },
+                    ],
+                    "steps": [],
+                },
+                "mustUse": ["upward trajectory", "predominant"],
+                "minWords": 45,
+                "maxWords": 95,
+                "modelParagraph": "The line graph illustrates shifts in the proportion of households utilising renewable electricity across Denmark, Spain, and Poland over a twenty-year period from 2005 to 2025. Overall, clean power adoption in both Denmark and Spain followed a sustained upward trajectory, with Denmark overtaking Poland early on to become the predominant user. Conversely, the share of green-powered homes in Poland declined steadily throughout the two decades.",
+                "checklist": [
+                    "首句已完成图表动词、比例名词与二十年跨度的同义替换，未连续照抄原题四个词",
+                    "Overall 段严格遵守『零具体百分比、零具体中间年份』红线，只概括上升反超与下滑格局",
+                    "未主观脑补任何『政府环保补贴或电价上涨』等图表以外的原因",
                 ],
             },
         ],
@@ -299,11 +366,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.2_s1",
                 "badge": "句型互搏 1/3",
                 "headline": "动态图两大黄金句型左右互搏，全篇零句式重复",
-                "explanation": (
-                    "主体段写数据变化时，千万别连续五句都写 `A increased... B decreased...`！只需把**「副词修饰动词」**和**「形容词修饰名词」**交替使用：\n"
-                    "- **句式 A（主谓+副词）**：`Rail patronage surged dramatically from 22% to 68%.`\n"
-                    "- **句式 B（witness/experience + 形容词 + 名词）**：`Rail patronage witnessed a dramatic surge from 22% to 68%.`"
-                ),
+                "explanation": "主体段写数据变化时，千万别连续五句都写 `A increased... B decreased...`！只需把**「副词修饰动词」**和**「形容词修饰名词」**交替使用：\n- **句式 A（主谓+副词）**：`Rail patronage surged dramatically from 22% to 68%.`\n- **句式 B（witness/experience + 形容词 + 名词）**：`Rail patronage witnessed a dramatic surge from 22% to 68%.`",
                 "visualExample": {
                     "sentence": "Between 2005 and 2020, rail patronage witnessed a dramatic expansion from 22% to 68%.",
                     "highlights": [
@@ -330,11 +393,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.2_s2",
                 "badge": "反超与拐点 2/3",
                 "headline": "折线交叉用 overtaking 分词伴随，波动暴跌走平用精准三连词",
-                "explanation": (
-                    "动态图两大高分采分点：\n"
-                    "1. **交叉反超（X 型交点）**：在主句后挂 `-ing` 伴随状语 **`, overtaking B in [交叉年份]`**，一句话双收数据分与复杂句分；\n"
-                    "2. **拐点精准词**：`fluctuate mildly`（温和波动）➔ `plummet`（垂直暴跌，**自带急剧义，勿加 rapidly**）➔ `plateau at + 数值`（在某数值企稳走平）。"
-                ),
+                "explanation": "动态图两大高分采分点：\n1. **交叉反超（X 型交点）**：在主句后挂 `-ing` 伴随状语 **`, overtaking B in [交叉年份]`**，一句话双收数据分与复杂句分；\n2. **拐点精准词**：`fluctuate mildly`（温和波动）➔ `plummet`（垂直暴跌，**自带急剧义，勿加 rapidly**）➔ `plateau at + 数值`（在某数值企稳走平）。",
                 "visualExample": {
                     "sentence": "Online retail sales climbed steadily throughout the decade, overtaking physical stores in 2018 before plateauing at 64%.",
                     "highlights": [
@@ -361,11 +420,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.2_s3",
                 "badge": "预测年份 3/3",
                 "headline": "遇到跨越未来的图表（如 2010–2035）千万别用 will 一撸到底！",
-                "explanation": (
-                    "真题常考“历史数据 + 未来预测年份（如 `2010 to 2035`）”混合动态图！一眼拿满 GRA 语法分的切换公式：\n"
-                    "- **历史区间（`2010–2024`）** ➔ 稳用**一般过去时**（`surged / plummeted`）；\n"
-                    "- **未来预测区间（`by 2035`）** ➔ 切换为**客观预测被动结构**：**`is projected to surpass...`** 或 **`is forecast to plateau at...`**！"
-                ),
+                "explanation": "真题常考“历史数据 + 未来预测年份（如 `2010 to 2035`）”混合动态图！一眼拿满 GRA 语法分的切换公式：\n- **历史区间（`2010–2024`）** ➔ 稳用**一般过去时**（`surged / plummeted`）；\n- **未来预测区间（`by 2035`）** ➔ 切换为**客观预测被动结构**：**`is projected to surpass...`** 或 **`is forecast to plateau at...`**！",
                 "visualExample": {
                     "sentence": "Electric vehicle registrations surged after 2018 and are projected to overtake petrol cars before 2035.",
                     "highlights": [
@@ -448,45 +503,84 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "铁路客流反超与未来电动化预测（Rail Patronage & 2035 Forecast）",
+            "title": "铁路客流反超、燃油车波动骤降与 2035 电动化预测（Rail Patronage & 2035 Forecast）",
             "segments": [
-                {"text": "Starting at merely 22% in 2010,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "Starting at merely 22% in 2010,",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "metropolitan rail", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "patronage", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "patronage"},
                 {"text": "experienced", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "a", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "dramatic", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "dramatic"},
-                {"text": "surge,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "surge over the next fourteen years,",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "overtaking", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "overtake"},
-                {"text": "private petrol cars in 2018 to reach 58% by 2024.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "private petrol vehicles in 2018 before climbing to 58% by 2024.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "During the same historical window, petrol car usage declined gradually from 49% in 2010 to 31% in 2024, losing its early lead across commuter corridors.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "By contrast,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "diesel vehicle usage", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "diesel vehicle reliance", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "fluctuated", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "fluctuate"},
-                {"text": "mildly around 45% initially before figures", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "mildly between 26% and 29% until 2016,",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "after which registrations", "grammarRole": "normal", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "plummeted", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "plummet"},
-                {"text": "to 19%.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Looking ahead,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "rail ridership", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "to just 11% in 2024.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "Looking ahead to the forecast period,",
+                    "grammarRole": "connector",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "urban rail ridership", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "is", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "projected", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "projected"},
-                {"text": "to", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "to rise modestly and then", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "plateau", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "plateau"},
-                {"text": "at approximately 65% through 2035.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "at roughly 65% between 2030 and 2035, whereas combined petrol and diesel shares are expected to shrink below 20% as battery-electric buses absorb remaining suburban demand.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Overall, this twenty-five-year transition highlights a decisive modal shift away from private combustion engines toward high-capacity electrified rail transit across all surveyed commuter zones.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "2010 年大都市铁路客流量起步仅为 22%，随后经历了大幅激增，于 2018 年反超私家燃油车，并在 2024 年达到 58%。"
-                "相比之下，柴油车使用率起初在 45% 左右温和波动，随后骤降至 19%。"
-                "展望未来，铁路客流量预计将在 65% 左右进入平稳平台期并持续至 2035 年。"
-            ),
+            "fullZhTranslation": "2010 年大都市铁路客流量起步仅为 22%，随后在接下来的十四年间经历了急剧激增，于 2018 年反超私家汽油车，并在 2024 年攀升至 58%。在同一历史窗口期内，汽油车使用率从 2010 年的 49% 逐步下滑至 2024 年的 31%，丧失了其在通勤走廊中的早期领先地位。相比之下，柴油车依赖度在 2016 年前一直温和波动于 26% 至 29% 之间，此后注册比例在 2024 年骤降至仅 11%。展望未来预测区间，城市铁路客流量预计将温和上升，随后在 2030 年至 2035 年间于 65% 左右进入平稳平台期；而随着纯电动公交吸纳剩余郊区出行需求，汽油与柴油车的合计份额预计将萎缩至 20% 以下。总体而言，这一横跨二十五年的转型凸显了所有受访通勤区从私人内燃机汽车向大容量电气化轨道交通的决定性出行方式转移。",
             "comprehensionCheck": {
-                "question": "这段 58 词主体段是如何在一小段内拿满 7.5 分 GRA（语法多样性与准确性）的？",
+                "question": "上面这段高分动态图主体段是如何在同一段落内拿满 7.5 分 GRA（语法多样性与准确性）的？",
                 "options": [
-                    "全程统一使用一般过去时主谓短句，按年份先后依次列出铁路、汽油车与柴油车的精确百分比",
-                    "串联了起点分词、名词化激增、分词伴随反超、先波动后骤降，并无缝切换至未来预测被动句式",
+                    "全程统一使用一般过去时主谓短句，按年份先后依次列出铁路、汽油车与柴油车的精确百分比数据",
+                    "串联起点分词、名词化激增、分词伴随反超与先波动后骤降，并切换至未来预测被动句式",
                     "利用现在完成进行时贯穿历史与未来预测区间，并在句末补充了柴油车使用率暴跌的政策诱因",
                 ],
                 "correctIndex": 1,
-                "explanation": "三句话依次融合了 Starting at 起点分词、dramatic surge 名词化、overtaking 反超伴随、fluctuated before plummeted 拐点衔接，以及 is projected to plateau 未来预测时态切换。",
+                "explanation": "该段依次融合了 Starting at 起点分词、dramatic surge 名词化、overtaking 反超伴随、fluctuated 与 plummeted 拐点衔接，以及 is projected to... plateau 未来预测时态切换，零时态混用。",
             },
         },
         "scaffoldedDrills": [
@@ -550,7 +644,47 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                     {"stem": "increased sharply", "paraphrase": "witnessed a dramatic surge", "zh": "经历了急剧增长", "ruleType": "词性转换"},
                     {"stem": "fell very suddenly", "paraphrase": "plummeted", "zh": "垂直骤降，暴跌", "ruleType": "学术升级"},
                     {"stem": "stopped changing after rising", "paraphrase": "plateaued", "zh": "趋于平稳，进入平台期", "ruleType": "学术升级"},
-                    {"stem": "is expected to pass in 2035", "paraphrase": "is projected to overtake by 2035", "zh": "预计在2035年前反超", "ruleType": "释义改写"},
+                    {
+                        "stem": "is expected to pass in 2035",
+                        "paraphrase": "is projected to overtake by 2035",
+                        "zh": "预计在2035年前反超",
+                        "ruleType": "释义改写",
+                    },
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 1 动态趋势、交叉反超与未来预测段产出",
+                "taskType": "task1_detail",
+                "prompt": "根据下方城市货运车辆动力结构动态数据（2012–2035 预测），撰写一段主体数据段，突出电动货车的急剧增长反超、柴油货车骤降以及 2035 年预测企稳走势。",
+                "chartSpec": {
+                    "chartType": "line",
+                    "title": "Urban Delivery Fleet Share by Powertrain, 2012–2035 Forecast (%)",
+                    "xLabels": ["2012", "2018", "2024", "2035 (Proj.)"],
+                    "series": [
+                        {
+                            "name": "Electric Vans",
+                            "values": [8, 24, 54, 68],
+                        },
+                        {
+                            "name": "Diesel Vans",
+                            "values": [72, 58, 26, 14],
+                        },
+                        {
+                            "name": "Hybrid Vans",
+                            "values": [20, 18, 20, 18],
+                        },
+                    ],
+                    "steps": [],
+                },
+                "mustUse": ["dramatic", "projected"],
+                "minWords": 45,
+                "maxWords": 95,
+                "modelParagraph": "Starting at merely 8% in 2012, electric delivery vans witnessed a dramatic expansion, overtaking diesel vehicles around 2021 to reach 54% by 2024. Conversely, diesel fleet reliance plummeted from 72% to 26% over the same historical interval, while hybrid vans fluctuated mildly near 19%. Looking ahead, electric van adoption is projected to climb further before plateauing at 68% in 2035, whereas diesel usage is forecast to drop to 14%.",
+                "checklist": [
+                    "准确运用分词伴随（如 overtaking...）写出了电动货车对柴油货车的交叉反超",
+                    "2012–2024 历史区间稳用一般过去时，2035 预测区间切换为客观预测结构（零 will 一撸到底）",
+                    "交替使用了『形容词+趋势名词』与『动词+程度/范围』句式，无单调重复",
                 ],
             },
         ],
@@ -572,11 +706,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.3_s1",
                 "badge": "静态铁律 1/3",
                 "headline": "单年份饼图/表格禁用涨跌词！且严防「国家 = 百分比」头号病句",
-                "explanation": (
-                    "如果图表只有单一时间点（或无年份），**绝对不能写 `rose / dropped`**（根本没有时间变化）！同时避开中国考生头号主谓错位病句：\n"
-                    "- ❌ **病句**：`Japan was 29% in elderly population.`（日本是个国家，不可能等于 29%！）\n"
-                    "- ✅ **满分主语**：`Housing expenditure dominates household budgets at 44%` 或 `The figure for Japan constituted 29%`！"
-                ),
+                "explanation": "如果图表只有单一时间点（或无年份），**绝对不能写 `rose / dropped`**（根本没有时间变化）！同时避开中国考生头号主谓错位病句：\n- ❌ **病句**：`Japan was 29% in elderly population.`（日本是个国家，不可能等于 29%！）\n- ✅ **满分主语**：`Housing expenditure dominates household budgets at 44%` 或 `The figure for Japan constituted 29%`！",
                 "visualExample": {
                     "sentence": "Housing expenditure dominates metropolitan household budgets at 44%, whereas entertainment constitutes only a marginal 5%.",
                     "highlights": [
@@ -584,7 +714,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         {"text": "dominates", "role": "verb", "label": "静态主导动词"},
                         {"text": "metropolitan household budgets", "role": "object", "label": "总体范围"},
                         {"text": "at 44%,", "role": "modifier", "label": "具体占比"},
-                        {"text": "whereas entertainment constitutes only a marginal 5%", "role": "modifier", "label": "垫底极小占比对比"},
+                        {
+                            "text": "whereas entertainment constitutes only a marginal 5%",
+                            "role": "modifier",
+                            "label": "垫底极小占比对比",
+                        },
                     ],
                     "zhTranslation": "住房支出以 44% 占据大都市家庭预算的主导地位，而娱乐仅占微不足道的 5%。",
                 },
@@ -603,11 +737,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.3_s2",
                 "badge": "倍数差距 2/3",
                 "headline": "静态图冲 7.5 分杀手锏：主动算倍数（twice as... as / twofold）与悬殊落差",
-                "explanation": (
-                    "考官评分表写明 7 分要求 *highlights key comparisons*（突出关键横向比较）。看到 `62% vs 28%` 别只干巴巴抄两个数，顺手算个倍数：\n"
-                    "- **同级倍数比较**：`At 62%, the share in Country A was more than twice as high as that in Country B (28%).`（注意代词 **`that`** 指代前面的 `the share`，绝不能漏！）\n"
-                    "- **点明悬殊落差**：`revealing a stark disparity between urban and rural regions.`"
-                ),
+                "explanation": "考官评分表写明 7 分要求 *highlights key comparisons*（突出关键横向比较）。看到 `62% vs 28%` 别只干巴巴抄两个数，顺手算个倍数：\n- **同级倍数比较**：`At 62%, the share in Country A was more than twice as high as that in Country B (28%).`（注意代词 **`that`** 指代前面的 `the share`，绝不能漏！）\n- **点明悬殊落差**：`revealing a stark disparity between urban and rural regions.`",
                 "visualExample": {
                     "sentence": "At 62%, the proportion of renewable electricity in Norway was more than twice as high as that in Germany.",
                     "highlights": [
@@ -634,11 +764,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.3_s3",
                 "badge": "聚类打包 3/3",
                 "headline": "拒绝 6 项数据写 6 句流水账！用 respectively 一句话优雅收走中游与垫底项",
-                "explanation": (
-                    "表格或饼图有五六个类目时，写完榜首和倍数对比后，剩下的中游或次要类目用 **`respectively`（分别地）** 成对打包，文章立刻紧凑高级：\n"
-                    "- **中游打包**：`Healthcare and education accounted for moderate shares, at 18% and 15% respectively.`\n"
-                    "- **垫底可忽略打包**：`Remaining categories were negligible, each constituting under 3%.`"
-                ),
+                "explanation": "表格或饼图有五六个类目时，写完榜首和倍数对比后，剩下的中游或次要类目用 **`respectively`（分别地）** 成对打包，文章立刻紧凑高级：\n- **中游打包**：`Healthcare and education accounted for moderate shares, at 18% and 15% respectively.`\n- **垫底可忽略打包**：`Remaining categories were negligible, each constituting under 3%.`",
                 "visualExample": {
                     "sentence": "Healthcare and education constituted moderate shares of public spending, at 18% and 15% respectively, while defence remained negligible.",
                     "highlights": [
@@ -721,47 +847,99 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "两国城乡家庭预算静态对比表（Household Budget Allocation Table）",
+            "title": "四国城乡家庭预算静态对比表（Household Budget Allocation Static Comparison）",
             "segments": [
                 {"text": "Overall,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "essential living costs", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "dominate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "dominate"},
-                {"text": "family budgets in both nations,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "yet the table reveals a stark", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "annual family budgets across all surveyed nations,",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "yet the static table reveals a stark",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "disparity", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "disparity"},
-                {"text": "in food spending.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "between developing and affluent economies in food versus housing shares.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Specifically,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "groceries", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "daily groceries", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "constitute", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "constitute"},
-                {"text": "36% of total expenditure in Country A,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "36% of total household expenditure in Country A,",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "representing a", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "twofold", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "twofold"},
-                {"text": "share compared with Country B (17%).", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "proportion compared with Country B at 18% and nearly triple the 13% recorded in Country C.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "By contrast, residential housing and utilities claim the largest single slice in Country C at 42%, outstripping the 24% observed in Country A.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Meanwhile,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "transport and healthcare", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "public transport and routine healthcare",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "account for", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "14% and 11%", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "respectively,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "respectively"},
-                {"text": "whereas luxury leisure remains", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "marginal", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "marginal"},
-                {"text": "or almost", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "negligible", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "negligible"},
-                {"text": "at under 3%.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "moderate proportions in Country B, standing at 15% and 12%",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "respectively.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "respectively"},
+                {
+                    "text": "At the bottom of the table, spending on cultural subscriptions remains",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "marginal", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "marginal"},
+                {
+                    "text": "at 5% in high-income households and almost",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "negligible", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "negligible"},
+                {
+                    "text": "at under 2% in lower-income regions, confirming that discretionary recreation claims minimal budget priority wherever basic food and shelter absorb over sixty percent of household income.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "总体而言，基本生活开支在两国家庭预算中均占主导地位，但表格揭示了食品支出上的鲜明落差。"
-                "具体来说，食品杂货占 A 国总支出的 36%，这一份额是 B 国（17%）的两倍。"
-                "与此同时，交通和医疗分别占 14% 和 11%，而高档休闲则依然很少甚至几乎微乎其微，不足 3%。"
-            ),
+            "fullZhTranslation": "总体而言，基本生活开支在所有受访国家的年度家庭预算中均占主导地位，但该静态表格揭示了发展中经济体与富裕经济体在食品与住房份额上的鲜明落差。具体来说，日常食品杂货占 A 国家庭总支出的 36%，这一比例是 B 国（18%）的两倍，且接近 C 国（13%）的三倍。相比之下，住宅与水电开支在 C 国占据最大单项份额，达 42%，远高于 A 国的 24%。与此同时，公共交通与日常医疗在 B 国占中等比例，分别为 15% 和 12%。在表格底部，高收入家庭的文化订阅支出占比依然很小（5%），而在低收入地区则几乎微乎其微，不足 2%。",
             "comprehensionCheck": {
-                "question": "这段静态表格范文没有使用任何一个 rose 或 fell，它是靠哪三个动作撑起 7.5 分对比密度的？",
+                "question": "上面这段静态表格范文全程没有使用任何一个 rose 或 fell，它是靠哪三个动作撑起 7.5 分对比密度的？",
                 "options": [
-                    "先按表格行列顺序逐一罗列两国全部百分比，再换算各项支出的绝对金额，最后总结两国居民消费偏好成因",
-                    "先对比两国总人口规模差异，再用动态趋势动词描写食品占比变化，最后单独成段分析休闲支出的增长潜力",
-                    "先点明榜首主导与悬殊落差，再算两倍横向差距，最后用分别对应副词打包中游两项并收束极小占比项",
+                    "先按表格行列顺序逐一罗列各国全部百分比，再换算各项支出的绝对金额，最后总结各国居民消费偏好成因",
+                    "先对比各国总人口规模差异，再用动态趋势动词描写食品占比变化，最后单独成段分析文化支出的增长潜力",
+                    "先点明榜首主导与悬殊落差，再算两倍至三倍横向差距，最后用分别对应副词打包中游项并收束极小占比项",
                 ],
                 "correctIndex": 2,
-                "explanation": "静态图高分秘诀在于『榜首主导与落差定调（dominate + stark disparity）➔ 横向倍数比较（twofold share）➔ 中游双项 respectively 打包与极小项 negligible 收束』，全程零涨跌词、零图外归因。",
+                "explanation": "静态图高分秘诀在于『榜首主导与落差定调（dominate + stark disparity）➔ 横向倍数比较（twofold / triple）➔ 中游双项 respectively 打包与极小项 marginal / negligible 收束』，全程零涨跌词、零图外归因。",
             },
         },
         "scaffoldedDrills": [
@@ -823,9 +1001,49 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "kind": "paraphrase_reflex",
                 "pairs": [
                     {"stem": "makes up 36% of", "paraphrase": "constitutes 36% of", "zh": "占…的 36%", "ruleType": "学术升级"},
-                    {"stem": "a huge gap between", "paraphrase": "a stark disparity between", "zh": "…之间的悬殊差距", "ruleType": "近义替换"},
+                    {
+                        "stem": "a huge gap between",
+                        "paraphrase": "a stark disparity between",
+                        "zh": "…之间的悬殊差距",
+                        "ruleType": "近义替换",
+                    },
                     {"stem": "too tiny to matter", "paraphrase": "almost negligible", "zh": "几乎微乎其微", "ruleType": "释义改写"},
                     {"stem": "in the exact order listed", "paraphrase": "respectively", "zh": "分别地，依次对应地", "ruleType": "释义改写"},
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 1 静态表格极值、倍数与聚类打包段产出",
+                "taskType": "task1_detail",
+                "prompt": "根据下方 2024 年三国市政绿地预算分配静态表格，撰写一段横向对比主体段，必须写出榜首占比、跨国两倍以上倍数差距，并用 respectively 打包中游或次要类目。",
+                "chartSpec": {
+                    "chartType": "table",
+                    "title": "Municipal Green-Space Budget Allocation across Three Cities in 2024 (%)",
+                    "xLabels": ["Park Tree Care", "Cycle Trails", "Sports Courts", "Fountains"],
+                    "series": [
+                        {
+                            "name": "Oslo",
+                            "values": [52, 28, 17, 3],
+                        },
+                        {
+                            "name": "Milan",
+                            "values": [44, 13, 39, 4],
+                        },
+                        {
+                            "name": "Dublin",
+                            "values": [48, 24, 26, 2],
+                        },
+                    ],
+                    "steps": [],
+                },
+                "mustUse": ["constitute", "respectively"],
+                "minWords": 45,
+                "maxWords": 95,
+                "modelParagraph": "Specifically, park tree maintenance dominates green-space budgets in Oslo and Dublin, where it constitutes 52% and 48% of municipal spending respectively. A stark disparity emerges in cycle trail funding: at 28%, the proportion allocated in Oslo is more than twice as high as that in Milan at 13%. Conversely, Milan channels 39% into sports courts, whereas ornamental fountains remain almost negligible across all three cities at under 4%.",
+                "checklist": [
+                    "全段严守静态图铁律：未使用任何 increased / rose / dropped 等动态时间涨跌词",
+                    "比较跨城比例时主语与指代对等（未写出『Oslo was 52%』主谓错位病句）",
+                    "使用 respectively 时前面并列项与后面数值顺序严格一一对应",
                 ],
             },
         ],
@@ -847,13 +1065,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.4_s1",
                 "badge": "时态与Overall 1/3",
                 "headline": "地图题第一眼先锁死两张图的年份组合！Overall 点明「转型方向 + 未变基准」",
-                "explanation": (
-                    "动笔前看图名年份定死全篇时态：\n"
-                    "- **`1990 vs 2010`（两过去年）**：统一用一般过去被动（`were demolished`）；\n"
-                    "- **`2000 vs Present/Today`**：旧图过去时，新图用**现在完成被动**（`has been converted into`）；\n"
-                    "- **`Present vs Proposed Plan`（未来规划图）**：规划图用**`is scheduled/planned to be built`**！\n"
-                    "- **Overall 公式**：一句话概括“从工业/乡村向现代化休闲住宅区转型 + 唯独某核心区域（如主干道/老图书馆）保持原貌（`remained intact`）”。"
-                ),
+                "explanation": "动笔前看图名年份定死全篇时态：\n- **`1990 vs 2010`（两过去年）**：统一用一般过去被动（`were demolished`）；\n- **`2000 vs Present/Today`**：旧图过去时，新图用**现在完成被动**（`has been converted into`）；\n- **`Present vs Proposed Plan`（未来规划图）**：规划图用**`is scheduled/planned to be built`**！\n- **Overall 公式**：一句话概括“从工业/乡村向现代化休闲住宅区转型 + 唯独某核心区域（如主干道/老图书馆）保持原貌（`remained intact`）”。",
                 "visualExample": {
                     "sentence": "Overall, the waterfront has undergone extensive modernisation with new leisure amenities, while the historic pier has remained intact.",
                     "highlights": [
@@ -880,19 +1092,18 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.4_s2",
                 "badge": "方位坐标 2/3",
                 "headline": "按「北片区 ➔ 南片区」或「外围 ➔ 中心」扫图，吃透三大方位介词挂件",
-                "explanation": (
-                    "切忌东一榔头西一棒槌乱指！以图中的**河流、主干道或大门**为分界线分两段写，记住三个零失误方位挂件：\n"
-                    "1. **位于内部角落**：`in the north-western corner of the park`（内部用 **in**，注意连字符形容词 `north-western`！）；\n"
-                    "2. **紧挨着某参照物**：`situated adjacent to the main entrance`（紧邻）；\n"
-                    "3. **沿着道路/河岸延伸**：`a pedestrian zone running parallel to the river`（与河流平行延伸的步行区）。"
-                ),
+                "explanation": "切忌东一榔头西一棒槌乱指！以图中的**河流、主干道或大门**为分界线分两段写，记住三个零失误方位挂件：\n1. **位于内部角落**：`in the north-western corner of the park`（内部用 **in**，注意连字符形容词 `north-western`！）；\n2. **紧挨着某参照物**：`situated adjacent to the main entrance`（紧邻）；\n3. **沿着道路/河岸延伸**：`a pedestrian zone running parallel to the river`（与河流平行延伸的步行区）。",
                 "visualExample": {
                     "sentence": "A new pedestrian promenade has been constructed along the river, situated directly adjacent to the relocated ferry terminal.",
                     "highlights": [
                         {"text": "A new pedestrian promenade", "role": "subject", "label": "新建步行设施主语"},
                         {"text": "has been constructed", "role": "verb", "label": "现在完成被动谓语"},
                         {"text": "along the river,", "role": "modifier", "label": "沿河线性方位"},
-                        {"text": "situated directly adjacent to the relocated ferry terminal", "role": "modifier", "label": "过去分词短语精准挂靠邻近建筑"},
+                        {
+                            "text": "situated directly adjacent to the relocated ferry terminal",
+                            "role": "modifier",
+                            "label": "过去分词短语精准挂靠邻近建筑",
+                        },
                     ],
                     "zhTranslation": "沿河新建了一条步行长廊，紧邻搬迁后的轮渡码头。",
                 },
@@ -911,13 +1122,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.4_s3",
                 "badge": "八大被动词 3/3",
                 "headline": "建筑物不会自己动！四组「拆、改、扩、移」被动黄金词伙通杀一切地图",
-                "explanation": (
-                    "把小学生词 `disappeared / became` 升级为考官最爱的四组专业城建被动语态：\n"
-                    "- **拆毁让位**：`be demolished / knocked down`（建筑）或 `be cleared`（树林农田）`to make way for...`；\n"
-                    "- **保留外观改用途**：`be converted / repurposed into an art gallery`；\n"
-                    "- **扩建与拉长**：`be expanded`（面积扩大） / `be extended southward`（道路铁路向南延伸）；\n"
-                    "- **异地搬迁**：`be relocated from the centre to the eastern outskirts`。"
-                ),
+                "explanation": "把小学生词 `disappeared / became` 升级为考官最爱的四组专业城建被动语态：\n- **拆毁让位**：`be demolished / knocked down`（建筑）或 `be cleared`（树林农田）`to make way for...`；\n- **保留外观改用途**：`be converted / repurposed into an art gallery`；\n- **扩建与拉长**：`be expanded`（面积扩大） / `be extended southward`（道路铁路向南延伸）；\n- **异地搬迁**：`be relocated from the centre to the eastern outskirts`。",
                 "visualExample": {
                     "sentence": "The disused warehouses in the north were demolished to make way for flats, while the lighthouse was repurposed into a cafe.",
                     "highlights": [
@@ -1000,49 +1205,100 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "海滨渔港二十年休闲化改造图（Harbour Town Redevelopment 2004–Present）",
+            "title": "海滨渔港二十年休闲化改造平面图（Harbour Town Redevelopment 2004–Present）",
             "segments": [
+                {
+                    "text": "The two maps compare the spatial layout of Port Haven in 2004 with its current waterfront configuration following two decades of coastal regeneration.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Overall,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "the former fishing harbour", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "has transformed", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "into a tourist hub with modern recreational", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "amenities,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "amenities"},
-                {"text": "while the western lighthouse", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "the former industrial fishing harbour",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "has been transformed", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "into an accessible leisure destination equipped with modern visitor",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "amenities,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "amenities"},
+                {
+                    "text": "whereas the nineteenth-century western lighthouse",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "has remained", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "intact.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "intact"},
-                {"text": "In the north-eastern zone,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "three industrial fish factories", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "In the north-eastern sector,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "three disused fish-processing plants",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "were", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "demolished", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "demolish"},
-                {"text": "to make way for waterfront apartments.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "to make way for mid-rise waterfront apartments and a landscaped public park.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Meanwhile,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "the fish market", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "the wholesale market formerly situated",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "adjacent", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "adjacent"},
-                {"text": "to the dock", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "to the central dock", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "has been", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "relocated", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "relocate"},
-                {"text": "southward,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "and the coastal road", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "has been", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "southward to the outer ring road, freeing space for a new yacht marina.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Along the southern shoreline, the old brick net-storage warehouse has been",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "repurposed", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "repurpose"},
-                {"text": "into a", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "into a maritime gallery, while the coastal vehicle road has been converted into a tree-lined",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "pedestrian", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "pedestrian"},
-                {"text": "walkway lined with cafes.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "promenade flanked by outdoor cafes and shaded benches that connect the eastern ferry pier directly with the preserved lighthouse headland.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "总体而言，昔日的渔港已转型为配备现代化休闲设施的旅游中心，而西侧的灯塔则保留原貌未变。"
-                "在东北片区，三座工业鱼类加工厂被拆除，为滨水公寓腾出了空间。"
-                "与此同时，紧邻码头的鱼市已向南搬迁，沿海公路则被改造成了咖啡馆林立的步行长廊。"
-            ),
+            "fullZhTranslation": "这两幅地图对比了海文港 2004 年的空间布局与历经二十年海岸更新后的当前滨水格局。总体而言，昔日的工业渔港已被改造为配备现代化游客休闲设施的无障碍休闲目的地，而十九世纪建成的西侧灯塔则保留原貌未变。在东北片区，三座废弃的鱼类加工厂被拆除，为中层滨水公寓与景观公共公园腾出了空间。与此同时，原先紧邻中央码头的批发市场已向南搬迁至外环路旁，从而腾出空间新建了一座游艇港湾。沿着南岸线，旧砖砌渔网仓库已被改造成海事美术馆，而原本通行机动车的沿海公路则被改建为两侧露天咖啡馆林立的林荫步行长廊。",
             "comprehensionCheck": {
-                "question": "观察上述 62 词地图高分范文，它是如何把五处零散变化组织得井井有条的？",
+                "question": "观察上述地图高分范文，它是如何把港口的六处零散建筑变化组织得井井有条的？",
                 "options": [
-                    "总体段先定调渔港休闲转型与灯塔未变，主体段按东北区至码头海岸空间推进并切换多样被动动词",
-                    "先按时间顺序列出每一年施工进度，再用存在句逐一清点新增商铺数量，最后补充当地旅游招商背景",
+                    "总体段先定调渔港休闲转型与灯塔未变，主体段按东北区至中央码头与南岸线推进并切换多样被动动词",
+                    "先按时间顺序列出每一年施工进度，再用存在句逐一清点新增商铺数量，最后补充当地旅游招商政策背景",
                     "先单独成段解释拆除旧鱼厂的经济原因，再把全镇各处零散建筑设施合在一句里统一用主动系动词概括",
                 ],
                 "correctIndex": 0,
-                "explanation": "地图题高分精髓在于『宏观功能转型与未变基准 Overall + 清晰空间分区方位引导 + demolished / relocated / repurposed 被动动作多样化』，避免 there be 流水账与图外脑补。",
+                "explanation": "地图题高分精髓在于『宏观功能转型与未变基准 Overall + 清晰空间分区方位引导（东北区 ➔ 中央码头 ➔ 南岸线）+ demolished / relocated / repurposed 被动动作多样化』。",
             },
         },
         "scaffoldedDrills": [
@@ -1109,6 +1365,33 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                     {"stem": "experienced zero alteration", "paraphrase": "remained intact", "zh": "保留原貌未变", "ruleType": "释义改写"},
                 ],
             },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 1 区域改造变迁被动句群与方位衔接产出",
+                "taskType": "task1_detail",
+                "prompt": "根据下方滨河工业园 2005 年至今日（Present）的四区空间改造记录，撰写一段包含精准方位坐标、过去至今完成被动语态以及未变参照物的主体细节段。",
+                "chartSpec": {
+                    "chartType": "process",
+                    "title": "Riverside Precinct Redevelopment (2005 vs Present)",
+                    "xLabels": [],
+                    "series": [],
+                    "steps": [
+                        "North-west corner: 2 coal warehouses (2005) -> demolished for residential flats",
+                        "Adjacent to east bridge: timber mill -> repurposed into community science museum",
+                        "Along riverfront road: freight lane -> converted into pedestrian walkway & cafes",
+                        "South-west clock tower: historic brick tower -> remained intact",
+                    ],
+                },
+                "mustUse": ["demolished", "repurposed"],
+                "minWords": 45,
+                "maxWords": 95,
+                "modelParagraph": "In the north-western corner of the precinct, two disused coal warehouses have been demolished to make way for modern residential flats. Meanwhile, the old timber mill situated adjacent to the eastern bridge has been repurposed into a community science museum. Along the riverbank, the former freight road has been converted into a pedestrian walkway lined with cafes, whereas the historic clock tower in the south-west has remained intact.",
+                "checklist": [
+                    "由于对比『2005 vs Present』，改造动作准确使用了现在完成被动语态（has/have been + 过去分词）",
+                    "每处建筑变迁均配有清晰方位坐标（in the north-western corner / adjacent to / along）",
+                    "点明了保留原貌未变（remained intact）的历史钟楼作为空间对比基准",
+                ],
+            },
         ],
         "optionalSearchKeywords": ["雅思小作文 地图题 方位词与被动语态", "to make way for 地图题造句", "雅思未来规划地图题 时态写法"],
     },
@@ -1128,12 +1411,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.5_s1",
                 "badge": "流程图Overall 1/3",
                 "headline": "流程图 Overall 万能三要素公式：线性还是闭环 + 总阶段数 + 起点到终点",
-                "explanation": (
-                    "很多人碰到流程图不知道 Overall 写什么——其实只需数一下箭头，套进这句**零失误三要素模板**：\n"
-                    "1. **定性质**：有头有尾的生产线叫 `a linear manufacturing process`；首尾相连的生态/回收环叫 `a cyclical process`；\n"
-                    "2. **报步数**：`comprising [七/八] distinct stages`（注意 `comprise` 直接接宾语，**绝不写 comprise of**！）；\n"
-                    "3. **锁起止**：`beginning with raw clay extraction and culminating in retail delivery.`"
-                ),
+                "explanation": "很多人碰到流程图不知道 Overall 写什么——其实只需数一下箭头，套进这句**零失误三要素模板**：\n1. **定性质**：有头有尾的生产线叫 `a linear manufacturing process`；首尾相连的生态/回收环叫 `a cyclical process`；\n2. **报步数**：`comprising [七/八] distinct stages`（注意 `comprise` 直接接宾语，**绝不写 comprise of**！）；\n3. **锁起止**：`beginning with raw clay extraction and culminating in retail delivery.`",
                 "visualExample": {
                     "sentence": "Overall, glass recycling is a cyclical process comprising six main stages, beginning with bottle collection and ending with supermarket redistribution.",
                     "highlights": [
@@ -1141,7 +1419,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         {"text": "glass recycling", "role": "subject", "label": "流程主题主语"},
                         {"text": "is a cyclical process", "role": "verb", "label": "定性闭环循环流程"},
                         {"text": "comprising six main stages,", "role": "modifier", "label": "分词点明总阶段数(无of!)"},
-                        {"text": "beginning with bottle collection and ending with supermarket redistribution", "role": "modifier", "label": "起止首尾呼应"},
+                        {
+                            "text": "beginning with bottle collection and ending with supermarket redistribution",
+                            "role": "modifier",
+                            "label": "起止首尾呼应",
+                        },
                     ],
                     "zhTranslation": "总体而言，玻璃回收是一个包含六个主要阶段的闭环循环过程，始于废瓶收集，终于超市重新上架配送。",
                 },
@@ -1160,11 +1442,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.5_s2",
                 "badge": "语态铁律 2/3",
                 "headline": "工业制造用「一般现在时被动」，自然生命/水循环用「一般现在时主动」！",
-                "explanation": (
-                    "流程图一律用**一般现在时**（恒常规律），但主被动必须看谁在动：\n"
-                    "- **人为工业/净水/回收图**：原材料是被机器加工的，以物料为主语全用**被动语态**（`Limestone is extracted... and crushed into powder`）；\n"
-                    "- **自然水循环/昆虫鱼类生命周期图**：没有工人去推水蒸气或帮青蛙长大！必须用**主动语态**（`Seawater evaporates, cools, and condenses into rain clouds` / `The larva hatches and emerges`）！"
-                ),
+                "explanation": "流程图一律用**一般现在时**（恒常规律），但主被动必须看谁在动：\n- **人为工业/净水/回收图**：原材料是被机器加工的，以物料为主语全用**被动语态**（`Limestone is extracted... and crushed into powder`）；\n- **自然水循环/昆虫鱼类生命周期图**：没有工人去推水蒸气或帮青蛙长大！必须用**主动语态**（`Seawater evaporates, cools, and condenses into rain clouds` / `The larva hatches and emerges`）！",
                 "visualExample": {
                     "sentence": "Surface seawater evaporates under solar heat and subsequently condenses at high altitudes to form dense rain clouds.",
                     "highlights": [
@@ -1191,11 +1469,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.5_s3",
                 "badge": "分词衔接链 3/3",
                 "headline": "拒绝连写八个 Then！用「Once + 过去分词」与「prior to being」扩字数冲 7.5",
-                "explanation": (
-                    "流程图最怕字数不够 150 词或句句都是干瘪的 `First... Then... Next...`。用这两个衔接壳，既拉长句式又丝滑回扣上一步：\n"
-                    "1. **承上启下分词壳**：**`Once sorted and crushed,`** `the plastic shreds are washed thoroughly to remove impurities.`（省掉重复的主语和 is/are，直接拿 7.5 分 GRA！）；\n"
-                    "2. **下一步之前挂件**：`The purified liquid is cooled **`prior to being packaged and distributed`** to retailers.`"
-                ),
+                "explanation": "流程图最怕字数不够 150 词或句句都是干瘪的 `First... Then... Next...`。用这两个衔接壳，既拉长句式又丝滑回扣上一步：\n1. **承上启下分词壳**：**`Once sorted and crushed,`** `the plastic shreds are washed thoroughly to remove impurities.`（省掉重复的主语和 is/are，直接拿 7.5 分 GRA！）；\n2. **下一步之前挂件**：`The purified liquid is cooled **`prior to being packaged and distributed`** to retailers.`",
                 "visualExample": {
                     "sentence": "Once extracted from the quarry, raw clay is crushed on a metal grid prior to being mixed with water.",
                     "highlights": [
@@ -1278,49 +1552,82 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "地热发电与蒸汽冷凝闭环流程（Geothermal Power Generation Process）",
+            "title": "地热发电与蒸汽冷凝闭环工序流程（Geothermal Power Generation Cyclical Process）",
             "segments": [
+                {
+                    "text": "The diagram outlines how clean baseload electricity is generated from deep subterranean rock formations inside a closed-loop geothermal station.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Overall,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "geothermal electricity generation", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "is", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "a five-stage", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "geothermal power production", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "is a continuous", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "cyclical", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "cyclical"},
                 {"text": "process", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "comprising", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "comprise"},
-                {"text": "underground heating and surface turbine rotation.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Initially,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "cold water", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "is", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "six interconnected stages, beginning with cold-water injection and culminating in grid transmission and fluid recirculation.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "At the initial stage,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "surface water stored in an intake tank",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "is filtered and", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "purified", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "purify"},
-                {"text": "and pumped four kilometres underground,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "where intense heat", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "is", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "to prevent mineral scaling prior to being pumped four kilometres downward through a steel injection well.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Once forced through permeable volcanic fissures, the pressurized water absorbs intense thermal energy",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "extracted", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "extract"},
-                {"text": "from hot rocks.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "from fractured hot granite.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Subsequently,", "grammarRole": "connector", "isTargetVocab": True, "vocabWord": "subsequently"},
-                {"text": "high-pressure steam", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "drives", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "a generator turbine before cooling towers", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "condense", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "condense"},
-                {"text": "the vapour,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "while clean power is", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "superheated fluid ascends via a production borehole into a surface separator, where high-pressure steam spins a generator turbine.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "Finally, cooling towers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "condense", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "condense"},
+                {
+                    "text": "exhaust vapour back into liquid water for reinjection, while high-voltage electricity is",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "distributed", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "distribute"},
-                {"text": "to the national grid.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "across regional households via transformer substations while cooled condensate returns down the injection shaft to sustain an emissions-free thermal cycle.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "总体而言，地热发电是一个包含五个阶段的循环过程，涵盖地下加热与地表涡轮旋转。"
-                "首先，冷水经过净化后被泵入地下四公里深处，从炽热岩层中提取高热。"
-                "随后，高压蒸汽驱动发电机涡轮运转，接着冷却塔将水蒸气冷凝回水，同时清洁电力被输送至国家电网。"
-            ),
+            "fullZhTranslation": "该流程图概述了闭环地热电站如何利用深层地下岩层生产清洁基荷电力。总体而言，地热发电是一个包含六个相互衔接阶段的连续循环过程，始于冷水注入，终于电网输电与流体回灌循环。在初始阶段，储存在进水箱中的地表水先经过滤与净化以防止矿物质结垢，随后通过钢制注水井被泵入地下四公里深处。一旦被压入透水火山裂隙，加压水便吸收从破碎炽热花岗岩中提取的强劲热能。随后，过热流体经由生产井口上升至地表分离器，在那里高压蒸汽驱动发电机涡轮高速旋转。最后，冷却塔将乏汽重新冷凝为液态水以便回灌地下，同时高压电力通过变电站输送至区域千家万户，冷却后的凝结水则沿注水竖井回流以维持零排放热力循环。",
             "comprehensionCheck": {
-                "question": "这段 61 词流程图范文在衔接与语态上有哪两个可以直接照搬到考场的亮点？",
+                "question": "上面这篇流程图完整范文在语篇衔接与语态控制上有哪两个可以直接照搬到考场的亮点？",
                 "options": [
-                    "首句直接罗列地下四公里等具体深度参数，主体段连续使用五个简单短句逐一陈述每一步的人工加工操作",
-                    "首句用闭环性质加总步数立住总体段，主体段借工序副词与定语、时间从句将五步融进两句地道复合句",
-                    "全程采用第一人称主动语态串联五道发电工序，并在段末补充了地热发电站相比传统燃煤电厂的电价优势",
+                    "首段直接罗列地下四公里等具体深度参数，主体段连续使用六个简单短句逐一陈述每一步的人工加工与设备操作",
+                    "总体段用闭环性质加总步数立框架，主体段借分词壳与从句精准切换一般现在时被动与主动语态",
+                    "全程采用第一人称主动语态串联六道发电工序，并在段末补充了地热发电站相比传统燃煤电厂的电价竞争优势",
                 ],
                 "correctIndex": 1,
-                "explanation": "该段首句用 cyclical process comprising... 一句立住宏观闭环框架，主体段用 Initially、where 定语从句、Subsequently 与 before 时间从句精准切换一般现在时被动与主动，零第一人称且零机械流水账。",
+                "explanation": "该篇用 cyclical process comprising six interconnected stages 立住宏观闭环框架，主体段用 prior to being pumped、Once forced through、Subsequently 与 where 从句精准切换一般现在时被动与主动，零机械流水账。",
             },
         },
         "scaffoldedDrills": [
@@ -1381,10 +1688,44 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "paraphrase_reflex",
                 "pairs": [
-                    {"stem": "consists of eight stages", "paraphrase": "comprises eight stages", "zh": "包含八个阶段", "ruleType": "近义替换"},
+                    {
+                        "stem": "consists of eight stages",
+                        "paraphrase": "comprises eight stages",
+                        "zh": "包含八个阶段",
+                        "ruleType": "近义替换",
+                    },
                     {"stem": "after that step", "paraphrase": "subsequently", "zh": "随后，紧接着", "ruleType": "学术升级"},
                     {"stem": "before it is packed", "paraphrase": "prior to being packaged", "zh": "在被包装之前", "ruleType": "词性转换"},
                     {"stem": "sent out to shops", "paraphrase": "distributed to retailers", "zh": "配送分发至零售商", "ruleType": "学术升级"},
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 1 工业回收流程图 Overall + 分词跨步衔接段产出",
+                "taskType": "task1_detail",
+                "prompt": "根据下方废旧玻璃瓶六步闭环回收流程图，写出 1 句包含流程性质与总步数的 Overall 句，以及 2–3 句运用被动语态与分词衔接的主体工序描述。",
+                "chartSpec": {
+                    "chartType": "process",
+                    "title": "Six-Stage Closed-Loop Glass Bottle Recycling Process",
+                    "xLabels": [],
+                    "series": [],
+                    "steps": [
+                        "Collection points gather used glass bottles",
+                        "High-pressure water jets wash & purify glass",
+                        "Sorting & crushing machine grinds glass into cullet",
+                        "Furnace melts cullet at 1,500°C with silica sand",
+                        "Automated moulds shape new bottles",
+                        "Quality check & distribution to retail supermarkets",
+                    ],
+                },
+                "mustUse": ["comprise", "subsequently"],
+                "minWords": 45,
+                "maxWords": 95,
+                "modelParagraph": "Overall, glass bottle recycling is a cyclical process comprising six interconnected stages, beginning with bottle collection and ending with retail delivery. Initially, discarded bottles are gathered from municipal bins and washed with high-pressure jets to purify the glass. Once sorted by colour and crushed into fine cullet, the material is melted at 1,500 degrees inside a furnace. Subsequently, molten glass is moulded into new bottles prior to being distributed to supermarkets.",
+                "checklist": [
+                    "comprise 直接接宾语（未误写成 comprises of 或 is consisted of）",
+                    "人为工业加工工序全程稳锁一般现在时被动语态（are gathered / is melted / is moulded）",
+                    "至少使用了一处 Once + 过去分词 或 prior to being + 过去分词 避免连写多个 Then",
                 ],
             },
         ],
@@ -1406,11 +1747,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.6_s1",
                 "badge": "致命陷阱 1/3",
                 "headline": "绝对词陷阱（the best / the only way）：只顺着夸它有用 = 跑题一半！",
-                "explanation": (
-                    "剑桥真题最爱埋雷：*Increasing the price of petrol is **the best way** to solve traffic problems.*\n"
-                    "- ❌ **5.0 分跑题写法**：全篇只写“涨油价确实能减少开车、保护环境”（忘了回应最高级 **best**！没跟其他办法横向比，怎么证明最佳？）；\n"
-                    "- ✅ **7.5 分破题公式**：承认涨油价短期有一点抑制作用，但它治标不治本（`superficial`），扩建平价轨道交通与优化城市规划才是更可行、更综合（`viable and holistic`）的治本之策！"
-                ),
+                "explanation": "剑桥真题最爱埋雷：*Increasing the price of petrol is **the best way** to solve traffic problems.*\n- ❌ **5.0 分跑题写法**：全篇只写“涨油价确实能减少开车、保护环境”（忘了回应最高级 **best**！没跟其他办法横向比，怎么证明最佳？）；\n- ✅ **7.5 分破题公式**：承认涨油价短期有一点抑制作用，但它治标不治本（`superficial`），扩建平价轨道交通与优化城市规划才是更可行、更综合（`viable and holistic`）的治本之策！",
                 "visualExample": {
                     "sentence": "Raising fuel taxes offers only a superficial fix, whereas expanding affordable metro networks provides a far more viable solution.",
                     "highlights": [
@@ -1418,7 +1755,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         {"text": "offers", "role": "verb", "label": "核心动词"},
                         {"text": "only a superficial fix,", "role": "object", "label": "定性其局限性(治标)"},
                         {"text": "whereas", "role": "signal", "label": "引入更优替代方案对比"},
-                        {"text": "expanding affordable metro networks provides a far more viable solution", "role": "modifier", "label": "横向比较破除 best 陷阱"},
+                        {
+                            "text": "expanding affordable metro networks provides a far more viable solution",
+                            "role": "modifier",
+                            "label": "横向比较破除 best 陷阱",
+                        },
                     ],
                     "zhTranslation": "提高燃油税仅能提供治标不治本的权宜之计，而扩建平价地铁网络才提供了远为可行的解决方案。",
                 },
@@ -1437,18 +1778,18 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.6_s2",
                 "badge": "隐含比较 2/3",
                 "headline": "看到 A rather than B（选 A 而非 B）必须双边同框，漏写 B 直接扣 TR 分！",
-                "explanation": (
-                    "当题干出现 **`A rather than B`** 或 **`instead of B`**（如 *Museums should be funded by government taxes rather than admission fees*）：\n"
-                    "- 考官 TR 评分红线：若只夸 A（政府税收）好，全文只字未提 B（收门票）有什么弊端或补充价值，属于 *addresses the task only partially*（最高 5.5~6.0）；\n"
-                    "- 标准解法：让步段点明 B 的局限/短板（`shortcomings`），主力段论证 A 的公共普惠价值远超 B（`outweigh`）。"
-                ),
+                "explanation": "当题干出现 **`A rather than B`** 或 **`instead of B`**（如 *Museums should be funded by government taxes rather than admission fees*）：\n- 考官 TR 评分红线：若只夸 A（政府税收）好，全文只字未提 B（收门票）有什么弊端或补充价值，属于 *addresses the task only partially*（最高 5.5~6.0）；\n- 标准解法：让步段点明 B 的局限/短板（`shortcomings`），主力段论证 A 的公共普惠价值远超 B（`outweigh`）。",
                 "visualExample": {
                     "sentence": "Relying on admission fees excludes low-income families, whereas public tax funding ensures equitable cultural access for all citizens.",
                     "highlights": [
                         {"text": "Relying on admission fees", "role": "subject", "label": "正面回应比较项B(收门票)"},
                         {"text": "excludes low-income families,", "role": "object", "label": "指出B的核心弊端"},
                         {"text": "whereas", "role": "signal", "label": "显式横向对比信号"},
-                        {"text": "public tax funding ensures equitable cultural access", "role": "modifier", "label": "论证选项A的压倒性优势"},
+                        {
+                            "text": "public tax funding ensures equitable cultural access",
+                            "role": "modifier",
+                            "label": "论证选项A的压倒性优势",
+                        },
                     ],
                     "zhTranslation": "依赖门票收费会将低收入家庭拒之门外，而公共税收资助则能确保所有公民平等享有文化资源。",
                 },
@@ -1467,12 +1808,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.6_s3",
                 "badge": "范围锁定 3/3",
                 "headline": "动笔前 30 秒画圈法：锁死「目标人群 + 细分场景 + 强制程度 mandate」",
-                "explanation": (
-                    "跑题往往死在一个小限定词上！动笔前用鼠标在题干上圈出三类窄化词：\n"
-                    "1. **谁**：`young adults`（别泛写成老少咸宜）；\n"
-                    "2. **什么窄场景**：`international tourism`（别举市民周末逛小区公园）；\n"
-                    "3. **动作强度**：`schools should mandate unpaid community work`（注意争论焦点是**该不该强制 mandate**，只写“做义工很有爱”没回应“强制”照样偏题！）。"
-                ),
+                "explanation": "跑题往往死在一个小限定词上！动笔前用鼠标在题干上圈出三类窄化词：\n1. **谁**：`young adults`（别泛写成老少咸宜）；\n2. **什么窄场景**：`international tourism`（别举市民周末逛小区公园）；\n3. **动作强度**：`schools should mandate unpaid community work`（注意争论焦点是**该不该强制 mandate**，只写“做义工很有爱”没回应“强制”照样偏题！）。",
                 "visualExample": {
                     "sentence": "While volunteering builds empathy, high schools should not mandate unpaid community service for every teenager.",
                     "highlights": [
@@ -1555,51 +1891,94 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "破除『涨油价治堵最佳』绝对词陷阱（Beyond Fuel Tax Surcharges）",
+            "title": "破除『涨油价治堵最佳』绝对词陷阱完整示范（Beyond Punitive Fuel Tax Surcharges）",
             "segments": [
+                {
+                    "text": "Policymakers often debate whether raising petrol duties represents the single most effective remedy for urban traffic congestion and vehicular emissions.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "heavier fuel taxation", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "steeper fuel taxation", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "can curb", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "non-essential driving temporarily,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "treating it as an", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "discretionary weekend leisure trips temporarily,",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "treating price hikes as an", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "exclusive", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "exclusive"},
-                {"text": "remedy", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "offers", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "instrument", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "delivers", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "only a", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "superficial", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "superficial"},
-                {"text": "fix in sprawling cities.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Where suburban commuters lack", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "fix in sprawling metropolitan regions.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Where outer-suburb residents lack",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "viable", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "viable"},
-                {"text": "rail links,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "laws that", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "commuter rail or express bus links,",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "statutes that", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "mandate", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "mandate"},
-                {"text": "punitive fuel surcharges", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "merely burden", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "working households.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "punitive petrol surcharges", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "merely penalise", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "shift workers who have zero realistic alternative to driving.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Therefore,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "a", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "holistic", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "holistic"},
-                {"text": "transit plan", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "whose civic gains", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "mobility strategy combining dense metro extensions, park-and-ride hubs, and protected cycle corridors",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "proves far more effective,", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "because its long-term productivity and clean-air gains easily",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "outweigh", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "outweigh"},
-                {"text": "initial budget", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "shortcomings", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "shortcoming"},
-                {"text": "proves far more effective.", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "initial fiscal", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "shortcomings.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "shortcoming"},
+                {
+                    "text": "In practice, cities such as Vienna and Tokyo prove that reliable, reasonably priced rail transit attracts motorists voluntarily, turning modest congestion charges into a supportive secondary tool rather than a burdensome standalone penalty on working households.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "尽管提高燃油税能暂时抑制非必要驾车出行，但在扩张型大城市将其视为唯一良方仅能提供治标不治本的权宜之计。"
-                "在郊区通勤者缺乏切实可行轨道交通连接的地方，强制征收惩罚性燃油附加费的法规只会加重工薪家庭负担。"
-                "因此，一套社会效益远超初期预算短板的综合公交方案要有效得多。"
-            ),
+            "fullZhTranslation": "政策制定者常争论：提高汽油税是否代表了解决城市交通拥堵与机动车尾气排放最有效的单一良方。尽管更高的燃油税能暂时抑制非必要的周末休闲自驾，但在蔓延扩张的大都市圈将其视为唯一手段，仅能提供治标不治本的权宜之计。在远郊居民缺乏切实可行的市域铁路或快速公交连接的地方，强制征收惩罚性汽油附加费的法规只会惩罚那些除开车外别无现实选择的轮班劳动者。因此，将高密度地铁延伸线、驻车换乘枢纽与受保护自行车走廊相结合的综合交通战略要有效得多，因为其长期的生产效率与清洁空气收益远远大于初期的财政短板。",
             "comprehensionCheck": {
-                "question": "这段 56 词高分论证是如何精准击破题干中『the best way』绝对词陷阱的？",
+                "question": "上面这段高分论证是如何精准击破题干中『the single most effective remedy』绝对词陷阱的？",
                 "options": [
-                    "开篇直接否定燃油税对减少私家车出行的任何作用，主张全面取消燃油附加税以减轻郊区家庭生活负担",
+                    "开篇直接否定燃油税对减少私家车出行的任何作用，主张全面取消燃油附加税以减轻远郊轮班工人生活负担",
                     "用整段篇幅正面列举提高燃油税在削减碳排放与增加财政收入上的双重优势，以此证明加税确实是最优解",
-                    "先承认涨税能短期抑制非必要驾驶，再指出缺乏轨道替代时单靠重税只是治标，顺势引出综合公交方案",
+                    "先承认涨税能短期抑制非必要休闲自驾，再指出缺乏公交替代时单靠重税只是治标，顺势引出综合交通方案",
                 ],
                 "correctIndex": 2,
-                "explanation": "『退一步承认短期局部有效（curb temporarily）➔ 点出缺乏可行公交替代（viable rail links）时单靠涨税只是治标（superficial fix）➔ 引出综合治本方案（holistic transit plan）』是破解一切 best/only 绝对词题的满分公式。",
+                "explanation": "『退一步承认短期局部有效（curb discretionary trips temporarily）➔ 点出缺乏可行公交替代（viable commuter rail）时单靠涨税只是治标（superficial fix）➔ 引出综合治本方案（holistic mobility strategy）』是破解一切 best/only 绝对词题的满分公式。",
             },
         },
         "scaffoldedDrills": [
@@ -1660,10 +2039,35 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "paraphrase_reflex",
                 "pairs": [
-                    {"stem": "only treats surface symptoms", "paraphrase": "offers a superficial fix", "zh": "仅提供治标不治本的权宜之计", "ruleType": "学术升级"},
+                    {
+                        "stem": "only treats surface symptoms",
+                        "paraphrase": "offers a superficial fix",
+                        "zh": "仅提供治标不治本的权宜之计",
+                        "ruleType": "学术升级",
+                    },
                     {"stem": "practical and workable", "paraphrase": "viable", "zh": "切实可行的", "ruleType": "近义替换"},
                     {"stem": "comprehensive and all-round", "paraphrase": "holistic", "zh": "全面综合系统的", "ruleType": "学术升级"},
-                    {"stem": "officially force schools to", "paraphrase": "mandate schools to", "zh": "强制规定学校去…", "ruleType": "学术升级"},
+                    {
+                        "stem": "officially force schools to",
+                        "paraphrase": "mandate schools to",
+                        "zh": "强制规定学校去…",
+                        "ruleType": "学术升级",
+                    },
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 2 破除绝对词陷阱开头段（改写背景 + 辩证主立场）",
+                "taskType": "task2_intro",
+                "prompt": "审题并撰写大作文开头段（2–3 句，75–105 词）：Some people claim that imposing heavy fines on littering and illegal dumping is the only effective way to keep cities clean. To what extent do you agree or disagree?",
+                "mustUse": ["superficial", "holistic"],
+                "minWords": 55,
+                "maxWords": 120,
+                "modelParagraph": "Municipal authorities worldwide struggle to curb street littering and illegal waste dumping, prompting claims that severe financial penalties represent the sole effective remedy for urban cleanliness. Although strict on-the-spot fines deter careless offences temporarily, relying on punishment alone offers only a superficial fix in neighbourhoods where convenient sorting bins and regular collection trucks remain scarce. Therefore, I firmly contend that modern cities require a holistic sanitation strategy combining visible enforcement with accessible waste infrastructure and sustained school civic education.",
+                "checklist": [
+                    "首句用同义词改写了题干争议背景，未连续照抄原题题干词串",
+                    "正面回应并破除了题干中的绝对限定词『the only effective way』，未顺着夸罚款万金油",
+                    "段末亮明了『惩罚须配合基础设施与教育综合施策』的清晰主立场，零骑墙套话",
                 ],
             },
         ],
@@ -1685,11 +2089,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.7_s1",
                 "badge": "高分核心 1/3",
                 "headline": "为什么你的主体段写到 40 词就卡壳？因为你跳过了中间的「运作机制」！",
-                "explanation": (
-                    "低分作文最典型的病症是**跳跃式喊口号**：\n"
-                    "- ❌ *Government subsidies for public transport are good and protect the environment.*（怎么就环保了？中间全靠考官替你脑补！）\n"
-                    "- ✅ **搭梯子补齐中间两环**：补贴票价 ➔ **降低工薪族日常通勤开支，激励私家车主改乘地铁（运作机制）** ➔ **从而缓解早晚高峰拥堵与尾气排放（具体结果）**！"
-                ),
+                "explanation": "低分作文最典型的病症是**跳跃式喊口号**：\n- ❌ *Government subsidies for public transport are good and protect the environment.*（怎么就环保了？中间全靠考官替你脑补！）\n- ✅ **搭梯子补齐中间两环**：补贴票价 ➔ **降低工薪族日常通勤开支，激励私家车主改乘地铁（运作机制）** ➔ **从而缓解早晚高峰拥堵与尾气排放（具体结果）**！",
                 "visualExample": {
                     "sentence": "Subsidising metro fares incentivises private motorists to switch to rail transit, thereby alleviating urban traffic congestion.",
                     "highlights": [
@@ -1716,13 +2116,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.7_s2",
                 "badge": "四句公式 2/3",
                 "headline": "前考官 Simon 主体段 4 句话公式（95 词稳如泰山，一辈子不编假数据！）",
-                "explanation": (
-                    "每个主体段只需严格按这 **4 句话功能槽** 往下填，轻松写满 90~100 词：\n"
-                    "1. **Topic Sentence（中心句）**：亮明本段唯一核心分论点；\n"
-                    "2. **Mechanism（解释句）**：`This is because...` 解释该措施如何改变人的具体行为或成本；\n"
-                    "3. **Result（结果句）**：`Consequently, ... / ..., thereby -ing` 导出对社会或个人的具体影响；\n"
-                    "4. **Micro-Example（一句话微距场景例）**：`For instance, ...` 举一个常识性普遍场景（**严禁编造『剑桥调查显示 87.3% 的人…』假统计数据！**）。"
-                ),
+                "explanation": "每个主体段只需严格按这 **4 句话功能槽** 往下填，轻松写满 90~100 词：\n1. **Topic Sentence（中心句）**：亮明本段唯一核心分论点；\n2. **Mechanism（解释句）**：`This is because...` 解释该措施如何改变人的具体行为或成本；\n3. **Result（结果句）**：`Consequently, ... / ..., thereby -ing` 导出对社会或个人的具体影响；\n4. **Micro-Example（一句话微距场景例）**：`For instance, ...` 举一个常识性普遍场景（**严禁编造『剑桥调查显示 87.3% 的人…』假统计数据！**）。",
                 "visualExample": {
                     "sentence": "For instance, municipal bike-sharing schemes near subway exits enable commuters to complete last-mile trips effortlessly.",
                     "highlights": [
@@ -1749,11 +2143,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.7_s3",
                 "badge": "推进神词 3/3",
                 "headline": "把万能 make/bring 扔进垃圾桶！正负两组推进动词通吃十大母题",
-                "explanation": (
-                    "因果链要写得地道有力，全靠连接原因和结果的那颗**推进动词**：\n"
-                    "- **正向促成三剑客**：`incentivise`（激励某人做）、`foster`（培育好风气/能力）、`alleviate`（缓解痛点负担）；\n"
-                    "- **负向恶化双煞**：`exacerbate`（使原本存在的问题雪上加霜）、`erode`（像水土流失一样慢慢侵蚀专注力/公信力/传统纽带）。"
-                ),
+                "explanation": "因果链要写得地道有力，全靠连接原因和结果的那颗**推进动词**：\n- **正向促成三剑客**：`incentivise`（激励某人做）、`foster`（培育好风气/能力）、`alleviate`（缓解痛点负担）；\n- **负向恶化双煞**：`exacerbate`（使原本存在的问题雪上加霜）、`erode`（像水土流失一样慢慢侵蚀专注力/公信力/传统纽带）。",
                 "visualExample": {
                     "sentence": "Prolonged exposure to algorithm-driven short videos exacerbates sedentary habits and gradually erodes adolescents' attention spans.",
                     "highlights": [
@@ -1836,49 +2226,99 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "职场健身补贴四步因果推导段（Workplace Fitness Causal Chain）",
+            "title": "职场健身与健康干预四步因果推导主体段（Workplace Wellness Causal Chain）",
             "segments": [
-                {"text": "Providing workplace fitness subsidies", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "significantly", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "enhances", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "long-term corporate", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "Providing corporate fitness subsidies and active break facilities",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "substantially strengthens", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "long-term organisational", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "productivity.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "productivity"},
-                {"text": "This is because", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "modern office routines", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "often", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "This is primarily because", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "screen-bound administrative routines",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "inevitably", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "exacerbate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "exacerbate"},
                 {"text": "sedentary", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "sedentary"},
-                {"text": "habits that gradually", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "postures and metabolic sluggishness, which gradually",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "erode", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "erode"},
-                {"text": "physical stamina and mental focus.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "employees' cardiovascular stamina and afternoon concentration.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Conversely,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "reimbursing gym memberships", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "reimbursing community gym memberships or installing on-site exercise studios",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "incentivises", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "incentivise"},
-                {"text": "staff to exercise regularly,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "busy staff to integrate moderate physical movement into their daily schedules,",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "thereby", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "alleviating", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "alleviate"},
-                {"text": "chronic fatigue.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "cervical strain, occupational burnout, and stress-related insomnia.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "For instance,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "firms offering midday yoga sessions", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "consistently", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "technology and engineering enterprises that schedule thirty-minute midday stretching or swimming sessions consistently",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "foster", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "foster"},
-                {"text": "higher morale and lower sick-leave rates.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "stronger collaborative morale, sharper problem-solving accuracy, and noticeably lower annual absenteeism across departments.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Over multiple fiscal years, savings from reduced medical turnover and fewer fatigue-driven project errors comfortably exceed the modest upfront outlay required to maintain subsidized wellness programmes for full-time personnel.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Supporting physical vitality during working hours thus aligns employee wellbeing directly with durable corporate competitiveness.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "提供职场健身补贴能显著提升企业的长期生产效率。"
-                "这是因为现代办公室日常往往会加剧久坐习惯，进而逐渐侵蚀体能与精神专注力。"
-                "相反，报销健身房会员费能激励员工规律运动，从而缓解慢性疲劳。"
-                "例如，提供午间瑜伽课程的企业始终能培养更高的团队士气并降低病假率。"
-            ),
+            "fullZhTranslation": "提供企业健身补贴与活力工间休息设施，能够显著增强组织的长期生产效率。这主要是因为整日面对屏幕的行政办公日常不可避免地会加剧久坐姿势与代谢迟缓，进而逐渐侵蚀员工的心肺耐力与午后专注度。相反，报销社区健身房会员费或设立办公楼内运动室，能够激励忙碌的员工将适度身体锻炼融入日常作息，从而缓解颈椎劳损、职业倦怠以及压力引发的失眠。例如，安排三十分钟午间拉伸或游泳时段的科技与工程企业，始终能在各部门培养出更强的协作士气、更敏锐的解题准确度以及明显更低的年度缺勤率。",
             "comprehensionCheck": {
-                "question": "分析上面这段 74 词的 7.5 分主体段，它的四句话分别承担了什么论证角色？",
+                "question": "分析上面这段 7.5 分主体论证段，它的四句话分别承担了什么论证角色？",
                 "options": [
-                    "首句立核心论点，次句点出久坐侵蚀精力的痛点机制，第三句推导补贴促锻炼的正向结果，末句举午间瑜伽微例收束",
+                    "首句立核心论点，次句点出久坐侵蚀精力的痛点机制，第三句推导补贴促锻炼的正向结果，末句举午间运动微例收束",
                     "前两句并列罗列企业补贴健身的财政与税收好处，第三句转折指出中小型公司的预算局限，末句呼吁政府出台强制法规",
                     "首句先引用职场亚健康统计数据引入话题，中间两句对比居家健身与商业健身房优劣，末句才亮出企业补贴的核心主张",
                 ],
                 "correctIndex": 0,
-                "explanation": "该段严格遵循前考官四步因果推导法：Topic Sentence（中心观点）➔ This is because（痛点运作机制）➔ Conversely..., thereby -ing（正向结果推进）➔ For instance（普遍微距实例），层次严密零废话。",
+                "explanation": "该段严格遵循前考官四步因果推导法：Topic Sentence（中心观点）➔ This is primarily because（痛点运作机制）➔ Conversely..., thereby alleviating（正向结果推进）➔ For instance（普遍现实场景微例），零假统计数据。",
             },
         },
         "scaffoldedDrills": [
@@ -1940,9 +2380,39 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "kind": "paraphrase_reflex",
                 "pairs": [
                     {"stem": "reduce heavy pressure", "paraphrase": "alleviate the burden", "zh": "缓解沉重负担", "ruleType": "学术升级"},
-                    {"stem": "develop positive qualities", "paraphrase": "foster desirable traits", "zh": "培养优良品质", "ruleType": "近义替换"},
-                    {"stem": "make a bad crisis worse", "paraphrase": "exacerbate the crisis", "zh": "使危机雪上加霜", "ruleType": "学术升级"},
-                    {"stem": "slowly weaken social trust", "paraphrase": "gradually erode social trust", "zh": "逐渐侵蚀社会信任", "ruleType": "近义替换"},
+                    {
+                        "stem": "develop positive qualities",
+                        "paraphrase": "foster desirable traits",
+                        "zh": "培养优良品质",
+                        "ruleType": "近义替换",
+                    },
+                    {
+                        "stem": "make a bad crisis worse",
+                        "paraphrase": "exacerbate the crisis",
+                        "zh": "使危机雪上加霜",
+                        "ruleType": "学术升级",
+                    },
+                    {
+                        "stem": "slowly weaken social trust",
+                        "paraphrase": "gradually erode social trust",
+                        "zh": "逐渐侵蚀社会信任",
+                        "ruleType": "近义替换",
+                    },
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 2 四步因果推导主体段（中心句 ➔ 机制 ➔ 结果 ➔ 微例）",
+                "taskType": "task2_body",
+                "prompt": "围绕大作文分论点『政府补贴公共交通与自行车道能有效改善大城市通勤效率与居民健康』，严格按四步因果链公式写出一段 80–110 词的主体论证段（严禁编造虚假统计百分比！）。",
+                "mustUse": ["incentivise", "alleviate"],
+                "minWords": 55,
+                "maxWords": 120,
+                "modelParagraph": "Investing public funds in affordable rail transit and protected cycle lanes substantially improves metropolitan mobility and citizen health. This is because lower ticket fares and safe cycling corridors incentivise daily motorists to leave private cars at home during weekday rush hours. Consequently, fewer vehicles enter downtown arteries, thereby alleviating chronic traffic congestion while reducing sedentary commuting habits. For instance, European capitals integrating cheap metro passes with station bike hubs consistently enjoy cleaner air and faster peak-hour travel.",
+                "checklist": [
+                    "完整包含『中心句 ➔ This is because 运作机制 ➔ Consequently/thereby 具体结果 ➔ For instance 普遍微例』四环",
+                    "精准解释了『低票价与安全骑行道如何改变私家车主出行选择』的中间机制，零跳跃喊口号",
+                    "举例采用真实普遍的城市交通场景，未编造任何『92.4% 剑桥调查』虚假数据",
                 ],
             },
         ],
@@ -1964,17 +2434,18 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.8_s1",
                 "badge": "立场铁律 1/3",
                 "headline": "To what extent do you agree or disagree? 严禁首段骑墙“各有好坏”！",
-                "explanation": (
-                    "中国考生最爱在开头写 *Every coin has two sides, so I partly agree and partly disagree*，结果写完考官根本看不出你到底站在哪边，TR 直接被锁死 5.5！\n"
-                    "- **7.5 分黄金策略（80% 坚定倾向 + 20% 辩证让步）**：首段第 2 句直接用 **`While I acknowledge that..., I firmly contend that...`** 亮明主心骨，全篇四段首尾一贯！"
-                ),
+                "explanation": "中国考生最爱在开头写 *Every coin has two sides, so I partly agree and partly disagree*，结果写完考官根本看不出你到底站在哪边，TR 直接被锁死 5.5！\n- **7.5 分黄金策略（80% 坚定倾向 + 20% 辩证让步）**：首段第 2 句直接用 **`While I acknowledge that..., I firmly contend that...`** 亮明主心骨，全篇四段首尾一贯！",
                 "visualExample": {
                     "sentence": "While I acknowledge the practical appeal of vocational courses, I firmly contend that universities must cultivate broad critical thinking.",
                     "highlights": [
                         {"text": "While I acknowledge", "role": "signal", "label": "20%辩证让步壳(显客观不偏激)"},
                         {"text": "the practical appeal of vocational courses,", "role": "object", "label": "承认对方局部合理性"},
                         {"text": "I firmly contend", "role": "verb", "label": "80%鲜明核心立场(一锤定音)"},
-                        {"text": "that universities must cultivate broad critical thinking", "role": "object", "label": "全文统领主论点"},
+                        {
+                            "text": "that universities must cultivate broad critical thinking",
+                            "role": "object",
+                            "label": "全文统领主论点",
+                        },
                     ],
                     "zhTranslation": "尽管我承认职业课程的实用吸引力，但我坚定主张大学必须培养广泛的批判性思维。",
                 },
@@ -1993,12 +2464,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.8_s2",
                 "badge": "段内反杀 2/3",
                 "headline": "让步段精髓：不要只夸对手！退一步后立刻在段内用「However... overlooks」拆台",
-                "explanation": (
-                    "很多人第 2 段写 `Admittedly,` 把反方夸得天花乱坠就分段了——考官读完第 2 段会觉得“你这不是挺同意反方的吗”！\n"
-                    "- **高手段内闭环（先退一步 ➔ 立刻拆穿前提漏洞）**：\n"
-                    "  ① `Admittedly,` 承认反方在**短期或窄范围**确实成立（2 句）；\n"
-                    "  ② **`However, this short-sighted view overlooks the fact that...`**（然而这种短视观点忽视了…）当场把话锋扳回己方立场（2 句）！"
-                ),
+                "explanation": "很多人第 2 段写 `Admittedly,` 把反方夸得天花乱坠就分段了——考官读完第 2 段会觉得“你这不是挺同意反方的吗”！\n- **高手段内闭环（先退一步 ➔ 立刻拆穿前提漏洞）**：\n  ① `Admittedly,` 承认反方在**短期或窄范围**确实成立（2 句）；\n  ② **`However, this short-sighted view overlooks the fact that...`**（然而这种短视观点忽视了…）当场把话锋扳回己方立场（2 句）！",
                 "visualExample": {
                     "sentence": "Admittedly, narrow job training accelerates initial employment; however, this view overlooks how rapidly single technical skills become outdated.",
                     "highlights": [
@@ -2006,7 +2472,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         {"text": "narrow job training accelerates initial employment;", "role": "modifier", "label": "让步分句"},
                         {"text": "however, this view", "role": "subject", "label": "段内当场反戈一击!"},
                         {"text": "overlooks", "role": "verb", "label": "7.5分反驳核心动词(忽视了)"},
-                        {"text": "how rapidly single technical skills become outdated", "role": "object", "label": "直击对方致命前提盲区"},
+                        {
+                            "text": "how rapidly single technical skills become outdated",
+                            "role": "object",
+                            "label": "直击对方致命前提盲区",
+                        },
                     ],
                     "zhTranslation": "诚然，窄口径的职业培训能加快初次就业；然而，这种观点忽视了单一技术技能过时淘汰的速度有多快。",
                 },
@@ -2025,11 +2495,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.8_s3",
                 "badge": "主力与收束 3/3",
                 "headline": "第 3 段纵深立核心（prerequisite / indispensable），第 4 段 35 词干净收官",
-                "explanation": (
-                    "在让步反驳段拆完对方台之后，第 3 段（主力段）用 `Furthermore, / More importantly,` 正面立起己方不可替代的核心支柱：\n"
-                    "- 善用定海神针词伙：**`remains an indispensable prerequisite for...`**（依然是…不可或缺的先决条件）；\n"
-                    "- 第 4 段结论只用 1 句话（`In conclusion, although..., I maintain that...`）换词收束，**绝不节外生枝提新论点**！"
-                ),
+                "explanation": "在让步反驳段拆完对方台之后，第 3 段（主力段）用 `Furthermore, / More importantly,` 正面立起己方不可替代的核心支柱：\n- 善用定海神针词伙：**`remains an indispensable prerequisite for...`**（依然是…不可或缺的先决条件）；\n- 第 4 段结论只用 1 句话（`In conclusion, although..., I maintain that...`）换词收束，**绝不节外生枝提新论点**！",
                 "visualExample": {
                     "sentence": "In conclusion, although automated software boosts speed, rigorous human judgement remains an indispensable prerequisite for ethical decision-making.",
                     "highlights": [
@@ -2037,7 +2503,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         {"text": "although automated software boosts speed,", "role": "modifier", "label": "浓缩回扣第2段让步点"},
                         {"text": "rigorous human judgement", "role": "subject", "label": "核心主张主语"},
                         {"text": "remains", "role": "verb", "label": "系动词"},
-                        {"text": "an indispensable prerequisite for ethical decision-making", "role": "object", "label": "高分定性词伙重申立场"},
+                        {
+                            "text": "an indispensable prerequisite for ethical decision-making",
+                            "role": "object",
+                            "label": "高分定性词伙重申立场",
+                        },
                     ],
                     "zhTranslation": "总之，尽管自动化软件提升了速度，但严谨的人类判断力依然是伦理决策不可或缺的先决条件。",
                 },
@@ -2112,43 +2582,79 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "大学通识素养 vs 窄化职业技能让步反驳段（University Purpose Refutation）",
+            "title": "大学通识素养 vs 窄化职业技能让步反驳主体段（University Purpose Concession & Refutation）",
             "segments": [
                 {"text": "Admittedly,", "grammarRole": "connector", "isTargetVocab": True, "vocabWord": "admittedly"},
-                {"text": "we must", "grammarRole": "normal", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "educators must", "grammarRole": "normal", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "acknowledge", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "acknowledge"},
-                {"text": "that job-oriented coding or accounting modules", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "help", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "graduates secure entry-level positions quickly.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "that vocationally tailored modules such as commercial coding, tax auditing, or hospitality management equip undergraduates with immediately marketable tools to secure entry-level employment upon graduation.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "In competitive labour markets, employers understandably welcome recruits who require minimal onboarding supervision during their first quarter.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "However,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "this utilitarian view", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "this narrowly utilitarian perspective",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "overlooks", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "overlook"},
-                {"text": "how swiftly artificial intelligence automates routine technical tasks.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Therefore, I", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "how swiftly generative algorithms and industrial automation render single-purpose procedural techniques obsolete within a few years.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "Therefore, I firmly", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "contend", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "contend"},
-                {"text": "that universities", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "should primarily", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "that higher education institutions",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "must primarily", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "cultivate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "cultivate"},
-                {"text": "analytical reasoning and ethical judgement,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "which remain an", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "rigorous analytical reasoning, cross-disciplinary synthesis, and independent ethical judgement,",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "capacities which remain an", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "indispensable", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "indispensable"},
                 {"text": "prerequisite", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "prerequisite"},
-                {"text": "for lifelong career adaptability.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "for navigating unpredictable career transitions across a forty-year working life.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Graduates trained to interrogate complex evidence, communicate persuasively across cultures, and evaluate unfamiliar technical documentation can master new software toolkits independently whenever industries pivot, whereas narrowly drilled technicians risk structural displacement as soon as their specific platform is automated.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "诚然，我们必须承认以就业为导向的编程或会计课程能帮助毕业生迅速获得初级岗位。"
-                "然而，这种功利主义观点忽视了人工智能以多快的速度将常规技术工作自动化。"
-                "因此，我主张大学应主要培养分析推理与伦理判断力，这依然是终身职业适应力不可或缺的先决条件。"
-            ),
+            "fullZhTranslation": "诚然，教育工作者必须承认，诸如商业编程、税务审计或酒店管理等职业定制课程，能为本科生配备立即可用的市场化工具，使其在毕业时顺利获得初级岗位。在竞争激烈的劳动力市场中，雇主自然欢迎在入职第一季度几乎无需带教督导的新员工。然而，这种狭隘的功利主义视角忽视了生成式算法与工业自动化在短短数年内就会使单一操作技能迅速过时淘汰。因此，我坚定主张高等教育机构必须主要培养严谨的分析推理、跨学科综合能力与独立的伦理判断力——这些素养依然是跨越四十年职业生涯、应对不可预测职业转型的不可或缺的先决条件。",
             "comprehensionCheck": {
-                "question": "这段 58 词让步反驳范段是如何做到『承认了对方优点，却一点没削弱自己立场』的？",
+                "question": "上面这段让步反驳范段是如何做到『充分承认了对方合理面，却一点没削弱自己主立场』的？",
                 "options": [
-                    "前半段全力肯定编程与会计课程的长期核心地位，后半段再建议大学将通识推理课作为课外选修课补充，实现五五开折中",
-                    "先将职业课的优势限定在初级岗位求职，随即点出该功利视角忽视了人工智能淘汰单一技能的速度，顺势立住通识素养",
+                    "前半段全力肯定编程与审计课程的长期核心地位，后半段再建议大学将通识推理课作为课外选修课补充，实现五五开折中",
+                    "先将职业课优势限定在毕业初入职阶段，随即点出该功利视角忽视了自动化淘汰单一技能的速度，顺势立住终身通识素养",
                     "开篇直接否定职业技能训练对毕业生就业的任何现实帮助，转而用整段篇幅单纯回顾哲学与伦理学课程的西方学术渊源",
                 ],
                 "correctIndex": 1,
-                "explanation": "先给反方论点套上『短期初级岗位（entry-level positions）』的窄边界，再用 AI 自动化淘汰常规技能的长远变局（overlooks）拆穿其局限，顺势拔高终身适应力（prerequisite），辩证深度直达高分档。",
+                "explanation": "先给反方论点套上『毕业初次就业与入职首季（entry-level employment / first quarter）』的窄边界，再用算法自动化淘汰单一技能的长远变局（overlooks）当场拆台，顺势拔高终身职业适应力（indispensable prerequisite）。",
             },
         },
         "scaffoldedDrills": [
@@ -2215,6 +2721,21 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                     {"stem": "required prior condition", "paraphrase": "prerequisite", "zh": "先决条件，必备前提", "ruleType": "近义替换"},
                 ],
             },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 2 段内『先让步承认 ➔ 当场拆穿盲区』辩证主体段",
+                "taskType": "task2_body",
+                "prompt": "针对题目『AI translation apps have made learning foreign languages in school unnecessary. Agree or disagree?』，撰写一段先退一步承认翻译软件短期旅游便利、随即在段内用 overlooks 反杀并立住学校外语课价值的辩证段。",
+                "mustUse": ["overlook", "indispensable"],
+                "minWords": 55,
+                "maxWords": 120,
+                "modelParagraph": "Admittedly, instant translation applications handle routine restaurant menus, railway signs, and basic hotel bookings effortlessly, saving casual holidaymakers considerable time abroad. However, claiming that mobile software renders school foreign-language instruction redundant overlooks how deeply cultural nuance, humour, and high-trust professional negotiation depend on spontaneous face-to-face expression. In international teamwork or diplomacy, waiting for delayed machine audio output disrupts genuine human rapport; therefore, studying foreign languages in school remains an indispensable prerequisite for cross-cultural empathy and lifelong cognitive agility.",
+                "checklist": [
+                    "先用 Admittedly 将翻译软件的优势精准框定在『日常旅游点餐订房』等浅层窄场景",
+                    "在同一段内用 However... overlooks 当场拆穿软件在深层跨文化沟通与建立信任上的盲区",
+                    "若使用分号连接两个独立主谓句，标点完全规范（零逗号粘连 Comma Splice）",
+                ],
+            },
         ],
         "optionalSearchKeywords": ["雅思大作文 Agree or Disagree 四段式", "段内让步反驳 Admittedly However", "To what extent 立场怎么写"],
     },
@@ -2234,11 +2755,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.9_s1",
                 "badge": "双边铁律 1/3",
                 "headline": "Discuss both views 头号死穴：在第 2 段刚提一句甲方，就立刻开始骂甲方蠢！",
-                "explanation": (
-                    "审清指令：*Discuss **both** these views **and** give your own opinion.* 这跟 Agree/Disagree 有本质区别：\n"
-                    "- 在双边讨论题中，考官要求你**公允解释为什么社会上有一群聪明人支持甲方、另一群人支持乙方**！\n"
-                    "- ❌ **违规写法**：第 2 段写“有人认为应该保护老建筑，但他们大错特错，老建筑又破又占地方”（你全篇都在输出乙方，根本没 Discuss 甲方的合理性，TR 最多 5.5！）。"
-                ),
+                "explanation": "审清指令：*Discuss **both** these views **and** give your own opinion.* 这跟 Agree/Disagree 有本质区别：\n- 在双边讨论题中，考官要求你**公允解释为什么社会上有一群聪明人支持甲方、另一群人支持乙方**！\n- ❌ **违规写法**：第 2 段写“有人认为应该保护老建筑，但他们大错特错，老建筑又破又占地方”（你全篇都在输出乙方，根本没 Discuss 甲方的合理性，TR 最多 5.5！）。",
                 "visualExample": {
                     "sentence": "Proponents of historic preservation maintain that heritage buildings anchor civic identity and attract sustainable cultural tourism.",
                     "highlights": [
@@ -2264,11 +2781,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.9_s2",
                 "badge": "归因外壳 2/3",
                 "headline": "四大「第三方客观归因壳」：把双方道理讲透却绝不精神分裂！",
-                "explanation": (
-                    "为什么新手写双边讨论像“左右互搏精神分裂”（第 2 段说远程办公好，第 3 段说远程办公坏，都是以自己的口吻说的）？因为漏了**归因主语**！\n"
-                    "- **第 2 段（转述你不倾向的那一方）**：`On the one hand, proponents / advocates of X argue that...` + `From their perspective, ...`\n"
-                    "- **第 3 段（转述你支持的那一方并顺势接己见）**：`On the other hand, those skeptical of X point out that... — a view I find far more convincing.`"
-                ),
+                "explanation": "为什么新手写双边讨论像“左右互搏精神分裂”（第 2 段说远程办公好，第 3 段说远程办公坏，都是以自己的口吻说的）？因为漏了**归因主语**！\n- **第 2 段（转述你不倾向的那一方）**：`On the one hand, proponents / advocates of X argue that...` + `From their perspective, ...`\n- **第 3 段（转述你支持的那一方并顺势接己见）**：`On the other hand, those skeptical of X point out that... — a view I find far more convincing.`",
                 "visualExample": {
                     "sentence": "Conversely, those skeptical of permanent remote work argue that spontaneous office collaboration sparks vital innovation.",
                     "highlights": [
@@ -2295,11 +2808,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.9_s3",
                 "badge": "立住己见 3/3",
                 "headline": "Give your own opinion 绝不能藏着掖着！在首尾用「reconcile / safeguard」亮出高维裁决",
-                "explanation": (
-                    "双边讨论还有一半考生死在**只客观当裁判转述了双方，全文却没写 `In my view / I believe`（漏掉 give your own opinion！）**。\n"
-                    "- **首段末句 + 结论段首句双保险亮立场**：\n"
-                    "  你可以明确站乙方（`I side with the latter view because...`），也可以给出高维融合方案（`In my opinion, the optimal policy is to reconcile both priorities by...` 兼顾调和双方核心诉求）！"
-                ),
+                "explanation": "双边讨论还有一半考生死在**只客观当裁判转述了双方，全文却没写 `In my view / I believe`（漏掉 give your own opinion！）**。\n- **首段末句 + 结论段首句双保险亮立场**：\n  你可以明确站乙方（`I side with the latter view because...`），也可以给出高维融合方案（`In my opinion, the optimal policy is to reconcile both priorities by...` 兼顾调和双方核心诉求）！",
                 "visualExample": {
                     "sentence": "In my view, hybrid schedules best reconcile both priorities by safeguarding team collaboration without sacrificing personal autonomy.",
                     "highlights": [
@@ -2307,7 +2816,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         {"text": "hybrid schedules", "role": "subject", "label": "高维调和方案主语"},
                         {"text": "best reconcile", "role": "verb", "label": "7.5分核心动词(调和兼顾)"},
                         {"text": "both priorities", "role": "object", "label": "回应正反双方诉求"},
-                        {"text": "by safeguarding team collaboration without sacrificing personal autonomy", "role": "modifier", "label": "同时收拢两段关键词"},
+                        {
+                            "text": "by safeguarding team collaboration without sacrificing personal autonomy",
+                            "role": "modifier",
+                            "label": "同时收拢两段关键词",
+                        },
                     ],
                     "zhTranslation": "在我看来，混合办公制度通过在不牺牲个人自主权的前提下保障团队协作，最能调和双方诉求。",
                 },
@@ -2382,48 +2895,80 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "居家办公自由 vs 坐班协作双边讨论与裁决（Remote Work vs Office Debate）",
+            "title": "远程办公自主权 vs 坐班协作带教双边讨论与裁决（Remote Work vs Office Debate）",
             "segments": [
                 {"text": "On the one hand,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "proponents", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "proponent"},
-                {"text": "of remote work", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "argue", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "that flexible schedules grant employees greater", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "of permanent telecommuting", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "maintain", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "that location-independent schedules grant knowledge workers greater personal",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "autonomy", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "autonomy"},
-                {"text": "while cutting exhausting commutes.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Conversely,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "managers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "while eliminating two hours of exhausting peak-hour transit every weekday, allowing parents to balance domestic caregiving with deep uninterrupted concentration.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "On the other hand,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "executives", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "skeptical", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "skeptical"},
-                {"text": "of home working,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "alongside", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "of fully virtual teams,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "together with", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "advocates", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "advocate"},
-                {"text": "of traditional offices,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "stress", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "that daily face-to-face", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "of conventional workplaces,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "emphasise", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "that spontaneous face-to-face", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "collaboration", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "collaboration"},
-                {"text": "accelerates junior mentorship.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "accelerates creative brainstorming and enables apprentices to absorb tacit professional norms from senior colleagues.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "In my view,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "hybrid models", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "structured hybrid arrangements",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "best", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "reconcile", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "reconcile"},
-                {"text": "both needs by", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "both organisational imperatives by",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "safeguarding", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "safeguard"},
-                {"text": "team cohesion without sacrificing family wellbeing.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "in-person mentorship on designated anchor days without sacrificing flexible home focus.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "When teams gather at headquarters two days per week for design reviews and newcomer coaching while reserving three days for quiet individual execution at home, firms retain institutional cohesion alongside high employee satisfaction and lower metropolitan office overheads.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "一方面，远程办公的支持者认为，弹性时间表赋予了员工更大的自主权，同时省去了疲惫的通勤。"
-                "相反，对居家办公持怀疑态度的管理者以及传统办公室的拥护者强调，日常面对面协作能加速对新人的指导。"
-                "在我看来，混合办公模式通过在不牺牲家庭福祉的前提下保障团队凝聚力，最能调和这两种需求。"
-            ),
+            "fullZhTranslation": "一方面，永久远程办公的支持者认为，不受地点限制的时间表赋予了知识型员工更大的个人自主权，同时免去了每个工作日两小时疲惫的高峰通勤，使父母得以兼顾家庭照护与不受打扰的深度专注。另一方面，对纯虚拟团队持怀疑态度的企业高管以及传统办公场所的拥护者强调，即兴的面对面协作能加速创意头脑风暴，并让新人得以从资深同事身上汲取心照不宣的职业规范。在我看来，结构化的混合办公制度通过在不牺牲居家弹性专注的前提下保障固定坐班日的当面带教指导，最能调和双方的组织诉求。",
             "comprehensionCheck": {
-                "question": "这段 60 词浓缩示范是如何完美满足『Discuss both views AND give your own opinion』三项评分指令的？",
+                "question": "上面这段高分双边讨论示范是如何完美满足『Discuss both views AND give your own opinion』三项评分指令的？",
                 "options": [
                     "前两句全部用第一人称交替夸赞居家办公与传统坐班的各自长处，末句改用被动语态总结企业应按行业预算自行决定办公形式",
-                    "开篇先用整段篇幅批驳远程办公导致新人培养彻底停滞，仅在最后半句顺带承认弹性时间对通勤较远的员工有一点表面便利",
+                    "开篇先用大半篇幅批驳远程办公导致新人培养彻底停滞，仅在最后半句顺带承认弹性时间对通勤较远的员工有一点表面便利",
                     "首句借支持者归因阐明远程自主优势，次句借传统派归因点出坐班带教价值，末句用个人视角标记给出混合办公融合裁决",
                 ],
                 "correctIndex": 2,
-                "explanation": "范段第一句用 proponents 客观讲清甲方道理，第二句用 skeptical / advocates 客观讲清乙方道理，第三句用 In my view + reconcile 鲜明给出作者裁决，三项评分指令无一遗漏。",
+                "explanation": "范段第一部分用 proponents 客观讲清甲方逻辑链，第二部分用 skeptical / advocates 客观讲清乙方逻辑链，第三部分用 In my view + reconcile + safeguarding 鲜明给出作者融合裁决，三项指令滴水不漏。",
             },
         },
         "scaffoldedDrills": [
@@ -2475,7 +3020,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "causal_chain_builder",
                 "theme": "双边讨论『经济发展 vs 遗产保护』归因与调和立场",
-                "zhChain": ["一方面部分城市规划者对保留破旧老街区的高昂维护费持怀疑态度", "另一方面文化遗产拥护者强调古建筑承载着独特的城市历史记忆", "我认为适度改造老建筑内部设施能最有效地调和商业活力与遗产保护"],
+                "zhChain": [
+                    "一方面部分城市规划者对保留破旧老街区的高昂维护费持怀疑态度",
+                    "另一方面文化遗产拥护者强调古建筑承载着独特的城市历史记忆",
+                    "我认为适度改造老建筑内部设施能最有效地调和商业活力与遗产保护",
+                ],
                 "sentenceTemplate": "While some planners remain [0] of costly preservation, adaptive reuse projects can [1] urban growth with cultural heritage.",
                 "wordBank": ["skeptical", "reconcile", "sedentary", "plummet"],
                 "expectedSlots": ["skeptical", "reconcile"],
@@ -2487,7 +3036,27 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                     {"stem": "people who support", "paraphrase": "proponents of", "zh": "…的支持者/倡导者", "ruleType": "学术升级"},
                     {"stem": "freedom to manage oneself", "paraphrase": "personal autonomy", "zh": "个人自主权", "ruleType": "近义替换"},
                     {"stem": "working closely together", "paraphrase": "collaboration", "zh": "协同合作，团队协作", "ruleType": "词性转换"},
-                    {"stem": "harmonise two competing goals", "paraphrase": "reconcile both priorities", "zh": "调和兼顾双重诉求", "ruleType": "学术升级"},
+                    {
+                        "stem": "harmonise two competing goals",
+                        "paraphrase": "reconcile both priorities",
+                        "zh": "调和兼顾双重诉求",
+                        "ruleType": "学术升级",
+                    },
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 2 双边讨论客观归因与高维调和裁决段产出",
+                "taskType": "task2_conclusion",
+                "prompt": "针对双边讨论题『Some people think historic buildings should be replaced with modern apartments, while others believe heritage architecture must be preserved. Discuss both views and give your own opinion.』，撰写一段浓缩乙方归因与个人高维调和裁决（In my view + reconcile）的收束段落。",
+                "mustUse": ["advocates", "reconcile"],
+                "minWords": 55,
+                "maxWords": 120,
+                "modelParagraph": "Conversely, advocates of architectural preservation emphasise that historic districts anchor civic identity and attract sustainable cultural tourism that generic glass office towers cannot replicate. In my view, municipal planners can best reconcile both competing urban priorities through adaptive reuse rather than wholesale demolition. By upgrading interior insulation and modern utilities inside protected heritage facades while constructing high-density apartments near outer-ring metro hubs, growing cities can safeguard irreplaceable cultural memory without worsening inner-city housing shortages for young working families.",
+                "checklist": [
+                    "转述保护派观点时使用了第三方客观归因主语（advocates of... emphasise that...）",
+                    "明确使用 In my view 显式亮出作者本人裁决，未漏掉 give your own opinion 评分指令",
+                    "用 reconcile + 具体平衡路径同时回应了『住房紧缺』与『文脉保护』双重诉求",
                 ],
             },
         ],
@@ -2509,15 +3078,15 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.10_s1",
                 "badge": "显式称重 1/3",
                 "headline": "考官不是问“有没有利弊”，而是问“放在天平上谁压倒谁”！",
-                "explanation": (
-                    "面对 *Do the advantages of this trend **outweigh** the disadvantages?*：\n"
-                    "- ❌ **6.0 分平铺直叙**：第 2 段写两条好处，第 3 段写两条坏处，两段写得一样重，直到最后一句才突然冒出一句“所以利大于弊”（毫无权重说服力！）；\n"
-                    "- ✅ **7.5 分天平倾斜法**：在**第 2 段（次要面）结束时就给它“减重”**，在**第 3 段（主导面）开头就给它“加码碾压”**，让天平倾斜的过程肉眼可见！"
-                ),
+                "explanation": "面对 *Do the advantages of this trend **outweigh** the disadvantages?*：\n- ❌ **6.0 分平铺直叙**：第 2 段写两条好处，第 3 段写两条坏处，两段写得一样重，直到最后一句才突然冒出一句“所以利大于弊”（毫无权重说服力！）；\n- ✅ **7.5 分天平倾斜法**：在**第 2 段（次要面）结束时就给它“减重”**，在**第 3 段（主导面）开头就给它“加码碾压”**，让天平倾斜的过程肉眼可见！",
                 "visualExample": {
                     "sentence": "Although cashless payments entail transitional risks for elderly citizens, these drawbacks remain entirely manageable through community support.",
                     "highlights": [
-                        {"text": "Although cashless payments entail transitional risks", "role": "modifier", "label": "承认确实伴随过渡期弊端"},
+                        {
+                            "text": "Although cashless payments entail transitional risks",
+                            "role": "modifier",
+                            "label": "承认确实伴随过渡期弊端",
+                        },
                         {"text": "these drawbacks", "role": "subject", "label": "指代回扣前述风险"},
                         {"text": "remain entirely manageable", "role": "verb", "label": "天平减重法:定性为完全可控!"},
                         {"text": "through community support", "role": "modifier", "label": "点出简单化解途径"},
@@ -2539,17 +3108,18 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.10_s2",
                 "badge": "碾压过渡句 2/3",
                 "headline": "第 3 段段首黄金过渡句：用 overshadow / pale in comparison 直接拉开量级差距",
-                "explanation": (
-                    "从第 2 段（弊端）切入第 3 段（优势）时，千万别只写一个冷冰冰的 `On the other hand,`！用这句**显式比轻重过渡句**，考官一眼看到 TR 7.5+ 的信号：\n"
-                    "- **`Nevertheless, these manageable drawbacks are heavily overshadowed by the transformative benefits of...`**（然而，与…带来的变革性红利相比，这些可控的弊端显得黯然失色/微不足道！）"
-                ),
+                "explanation": "从第 2 段（弊端）切入第 3 段（优势）时，千万别只写一个冷冰冰的 `On the other hand,`！用这句**显式比轻重过渡句**，考官一眼看到 TR 7.5+ 的信号：\n- **`Nevertheless, these manageable drawbacks are heavily overshadowed by the transformative benefits of...`**（然而，与…带来的变革性红利相比，这些可控的弊端显得黯然失色/微不足道！）",
                 "visualExample": {
                     "sentence": "Nevertheless, these transitional concerns are heavily overshadowed by the transformative efficiency and economic prosperity generated by digital trade.",
                     "highlights": [
                         {"text": "Nevertheless,", "role": "signal", "label": "强力转折升维"},
                         {"text": "these transitional concerns", "role": "subject", "label": "回指第2段的次要弊端"},
                         {"text": "are heavily overshadowed by", "role": "verb", "label": "显式权重碾压谓语(被远远压过)"},
-                        {"text": "the transformative efficiency and economic prosperity", "role": "object", "label": "不可替代的长期核心红利"},
+                        {
+                            "text": "the transformative efficiency and economic prosperity",
+                            "role": "object",
+                            "label": "不可替代的长期核心红利",
+                        },
                     ],
                     "zhTranslation": "然而，与数字贸易所创造的变革性效率与经济繁荣相比，这些过渡期隐忧完全被掩盖（显得微不足道）。",
                 },
@@ -2568,10 +3138,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.10_s3",
                 "badge": "复数指令 3/3",
                 "headline": "小心题干复数 trap：advantageS & disadvantageS 如何在两段内优雅兼顾？",
-                "explanation": (
-                    "剑桥评分细则提醒：题干问 *advantages / disadvantages*（复数）时，如果全篇只提了 1 个单一好处和 1 个单一坏处，在冲击 7.5+ 时可能被挑剔复数未饱和！\n"
-                    "- **不拆碎段落的聪明解法**：依然保持四段式，但在段内用 **`Not only... / Beyond..., Furthermore...`** 或并列双宾语点出两个维度（如：弊端段点出“老年人数字鸿沟 + 网络诈骗隐患”；优势段点出“交易效率飙升 + 跨境商业繁荣”），既紧凑又滴水不漏！"
-                ),
+                "explanation": "剑桥评分细则提醒：题干问 *advantages / disadvantages*（复数）时，如果全篇只提了 1 个单一好处和 1 个单一坏处，在冲击 7.5+ 时可能被挑剔复数未饱和！\n- **不拆碎段落的聪明解法**：依然保持四段式，但在段内用 **`Not only... / Beyond..., Furthermore...`** 或并列双宾语点出两个维度（如：弊端段点出“老年人数字鸿沟 + 网络诈骗隐患”；优势段点出“交易效率飙升 + 跨境商业繁荣”），既紧凑又滴水不漏！",
                 "visualExample": {
                     "sentence": "Beyond accelerating daily retail transactions, mobile finance unlocks unprecedented market access for small rural entrepreneurs.",
                     "highlights": [
@@ -2654,43 +3221,87 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "无现金支付社会利弊显式称重段（Cashless Society Explicit Weighting）",
+            "title": "无现金支付社会利弊显式称重论证段（Cashless Society Explicit Weighting）",
             "segments": [
                 {"text": "Granted,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "phasing out physical cash", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "phasing out physical banknotes and coins",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "entails", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "entail"},
                 {"text": "transitional", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "transitional"},
-                {"text": "inconvenience for elderly citizens and minor online privacy risks,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "yet both concerns", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "frictions for elderly pensioners unfamiliar with smartphone wallets, alongside cybersecurity concerns regarding digital transaction tracking.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "Yet both drawbacks", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "remain entirely", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "manageable", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "manageable"},
-                {"text": "through targeted community banking safeguards.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "through simplified voice-assisted payment cards, offline backup terminals, and strict statutory data encryption.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Nevertheless,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "these temporary hurdles", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "these short-term adjustment hurdles",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "are heavily", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "overshadowed", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "overshadow"},
                 {"text": "by the", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "transformative", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "transformative"},
-                {"text": "speed of digital commerce,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "which unlocks", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "efficiency of instant electronic settlement,",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "which eliminates cash-handling theft, curbs tax evasion, and unlocks",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "unprecedented", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "unprecedented"},
-                {"text": "entrepreneurial", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "prosperity", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "prosperity"},
-                {"text": "across urban and rural markets alike.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "commercial", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "prosperity", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "prosperity"},
+                {
+                    "text": "for micro-merchants across rural villages and urban street markets alike.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Furthermore, verifiable digital payment histories allow previously unbanked family stallholders and artisans to qualify for low-interest working-capital micro-loans without physical collateral, accelerating inclusive regional growth that far outweighs temporary transitional friction during the shift away from paper currency.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Provided central banks guarantee free offline fallback access during power outages, digital finance delivers overwhelmingly positive societal returns.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "诚然，逐步淘汰实体货币会给老年公民带来过渡期的不便以及轻微的隐私风险，但通过银行安全保障措施，这两项隐忧依然是可控的。"
-                "然而，与数字商业变革性的效率相比，这些暂时性障碍显得微不足道——数字商业在城乡市场释放了史无前例的创业繁荣。"
-            ),
+            "fullZhTranslation": "诚然，逐步淘汰实体纸币与硬币会给不熟悉智能手机钱包的老年退休人员带来过渡期摩擦，同时伴随有关数字交易追踪的网络安全隐忧。但通过简化的语音辅助支付卡、离线备用终端以及严格的法定数据加密，这两项弊端依然完全可控。然而，与即时电子结算所具备的变革性效率相比，这些短期适应障碍显得微不足道——电子结算消除了现金保管盗窃、遏制了逃税漏税，并为乡村与城市集市的小微商户释放了史无前例的商业繁荣。",
             "comprehensionCheck": {
-                "question": "观察这段 55 词浓缩示范，它是靠哪两组对比形容词把『天平为什么向利倾斜』讲得铁证如山的？",
+                "question": "观察上面这段利弊权重示范，它是靠哪两组对比形容词把『天平为什么向利倾斜』讲得铁证如山的？",
                 "options": [
-                    "用过渡暂时与可控给弊端减重，用变革性与空前繁荣给数字商业速度加码，再借黯然失色被动结构显式压过前者",
+                    "用过渡暂时与可控给弊端减重，用变革性与空前繁荣给电子结算效率加码，再借黯然失色被动结构显式压过前者",
                     "通过列举移动支付在城乡普及的精确交易额百分比，直接证明无现金社会在隐私安全与老年群体使用上毫无短板",
-                    "先等量罗列老年群体出行不便与青年创业便利两项事实，不加任何程度修饰词，留给读者自行权衡哪一端更为深远",
+                    "先等量罗列老年群体支付不便与小微商户结算便利两项事实，不加任何程度修饰词，留给读者自行权衡哪端更重",
                 ],
                 "correctIndex": 0,
-                "explanation": "范段给弊端贴上『transitional（过渡暂时的）+ manageable（可控的）』减重标签，给优势贴上『transformative（变革性的）+ unprecedented（空前的）』加码标签，并用 heavily overshadowed 显式拉开量级差距。",
+                "explanation": "范段给弊端贴上『transitional（过渡期的）+ manageable（可控可化解的）』减重标签，给优势贴上『transformative（变革性的）+ unprecedented prosperity（空前繁荣）』加码标签，并用 heavily overshadowed 显式拉开量级差距。",
             },
         },
         "scaffoldedDrills": [
@@ -2742,7 +3353,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "causal_chain_builder",
                 "theme": "利弊权重题『过渡阵痛可控 vs 空前红利碾压』标准骨架",
-                "zhChain": ["跨境电子商务不可避免地伴随着小微实体店转型的短期阵痛", "但这些阶段性挑战完全可以通过数字化扶持政策加以管控", "而其为消费者释放的空前实惠与贸易繁荣远远盖过上述代价"],
+                "zhChain": [
+                    "跨境电子商务不可避免地伴随着小微实体店转型的短期阵痛",
+                    "但这些阶段性挑战完全可以通过数字化扶持政策加以管控",
+                    "而其为消费者释放的空前实惠与贸易繁荣远远盖过上述代价",
+                ],
                 "sentenceTemplate": "Although global e-commerce [0] transitional challenges for local shops, these hurdles are [1] by unprecedented consumer convenience.",
                 "wordBank": ["entails", "overshadowed", "demolishes", "fluctuated"],
                 "expectedSlots": ["entails", "overshadowed"],
@@ -2751,14 +3366,48 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "paraphrase_reflex",
                 "pairs": [
-                    {"stem": "inevitably bring certain costs", "paraphrase": "entail certain costs", "zh": "不可避免地伴随一定代价", "ruleType": "学术升级"},
+                    {
+                        "stem": "inevitably bring certain costs",
+                        "paraphrase": "entail certain costs",
+                        "zh": "不可避免地伴随一定代价",
+                        "ruleType": "学术升级",
+                    },
                     {"stem": "temporary and short-lived", "paraphrase": "transitional", "zh": "过渡期的，暂时阶段性的", "ruleType": "近义替换"},
-                    {"stem": "make minor flaws look tiny", "paraphrase": "overshadow minor flaws", "zh": "使次要瑕疵显得微不足道", "ruleType": "释义改写"},
-                    {"stem": "economic wealth and growth", "paraphrase": "economic prosperity", "zh": "经济繁荣兴旺", "ruleType": "学术升级"},
+                    {
+                        "stem": "make minor flaws look tiny",
+                        "paraphrase": "overshadow minor flaws",
+                        "zh": "使次要瑕疵显得微不足道",
+                        "ruleType": "释义改写",
+                    },
+                    {
+                        "stem": "economic wealth and growth",
+                        "paraphrase": "economic prosperity",
+                        "zh": "经济繁荣兴旺",
+                        "ruleType": "学术升级",
+                    },
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 2 利弊权重题『显式比轻重碾压过渡 + 双重优势』主体段",
+                "taskType": "task2_body",
+                "prompt": "假设第 2 段已写完『国际远程学术会议缺少线下茶歇闲聊的过渡期遗憾（可控次要弊端）』，请撰写第 3 段主导优势段：段首用 overshadowed 显式压过前段弊端，并递进展开『降低发展中国家学者差旅门槛 + 削减航空碳排』两重变革性红利。",
+                "mustUse": ["overshadowed", "transformative"],
+                "minWords": 55,
+                "maxWords": 120,
+                "modelParagraph": "Nevertheless, such manageable informal-networking limitations are heavily overshadowed by the transformative academic inclusivity and environmental benefits of virtual international conferences. Removing expensive intercontinental flights, hotel bills, and slow visa barriers enables early-career researchers from developing universities to present empirical findings alongside global peers on equal terms. Furthermore, shifting annual scientific symposia online eliminates thousands of tonnes of long-haul aviation carbon emissions every season, unlocking unprecedented cross-border scholarly collaboration and rapid knowledge sharing at minimal ecological cost.",
+                "checklist": [
+                    "段首第一句即用 Nevertheless... are heavily overshadowed by... 完成显式天平倾斜过渡",
+                    "段内借助 Furthermore 自然涵盖『学术普惠准入 + 削减航空碳排』两重复数优势（advantages）",
+                    "给次要弊端贴减重词（manageable）、给主导优势贴加码词（transformative / unprecedented）对比鲜明",
                 ],
             },
         ],
-        "optionalSearchKeywords": ["雅思大作文 Advantages outweigh disadvantages 模板", "显式权重对比 overshadow", "利弊题 复数 advantages 写法"],
+        "optionalSearchKeywords": [
+            "雅思大作文 Advantages outweigh disadvantages 模板",
+            "显式权重对比 overshadow",
+            "利弊题 复数 advantages 写法",
+        ],
     },
     {
         "lessonId": "L5.11",
@@ -2776,18 +3425,18 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.11_s1",
                 "badge": "报告题禁令 1/3",
                 "headline": "双问号报告题没人问你同不同意！首段写 I agree 直接判文不对题",
-                "explanation": (
-                    "看清报告类题尾标志：*What are the **causes** of this problem and what **measures** can be taken to solve it?*（或问 *causes and negative effects*）：\n"
-                    "- ❌ **套错模板惨案**：首段写 *While some people agree with youth obesity, I firmly disagree*（肥胖率上升是题干给的客观事实，不是观点争议！）；\n"
-                    "- ✅ **7.5 分报告首段公式**：第 1 句同义改写社会痛点现象 + 第 2 句**功能预告句**：`This worrying trend is primarily attributable to two underlying factors, yet concerted interventions by lawmakers and schools can effectively reverse it.`"
-                ),
+                "explanation": "看清报告类题尾标志：*What are the **causes** of this problem and what **measures** can be taken to solve it?*（或问 *causes and negative effects*）：\n- ❌ **套错模板惨案**：首段写 *While some people agree with youth obesity, I firmly disagree*（肥胖率上升是题干给的客观事实，不是观点争议！）；\n- ✅ **7.5 分报告首段公式**：第 1 句同义改写社会痛点现象 + 第 2 句**功能预告句**：`This worrying trend is primarily attributable to two underlying factors, yet concerted interventions by lawmakers and schools can effectively reverse it.`",
                 "visualExample": {
                     "sentence": "This troubling trend is primarily attributable to commercial and lifestyle shifts, yet concerted policy measures can effectively curb it.",
                     "highlights": [
                         {"text": "This troubling trend", "role": "subject", "label": "回指首句社会痛点现象"},
                         {"text": "is primarily attributable to", "role": "verb", "label": "报告题黄金归因词伙(主要归因于)"},
                         {"text": "commercial and lifestyle shifts,", "role": "object", "label": "高度概括第2段两大成因"},
-                        {"text": "concerted policy measures can effectively curb it", "role": "modifier", "label": "预告第3段多主体协同对策"},
+                        {
+                            "text": "concerted policy measures can effectively curb it",
+                            "role": "modifier",
+                            "label": "预告第3段多主体协同对策",
+                        },
                     ],
                     "zhTranslation": "这一令人担忧的趋势主要归因于商业与生活方式的转变，但多方协同的政策举措能够有效加以遏制。",
                 },
@@ -2806,11 +3455,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.11_s2",
                 "badge": "双重成因链 2/3",
                 "headline": "第 2 段挖成因：拒绝 Reason 1 / Reason 2，用「首要归因 + 雪上加霜」递进",
-                "explanation": (
-                    "在 Causes 段（约 95 词）深挖两个层面的诱因时，用这套**因果叠加骨架**替代机械编号：\n"
-                    "1. **首要根源（45 词）**：`The primary driver behind [问题] is...` 或 `...is largely attributable to...` + 一句机制解释；\n"
-                    "2. **叠加催化剂（50 词）**：**`This problem is further compounded by...`**（这一问题因…而进一步恶化/雪上加霜）+ 一句现实结果。"
-                ),
+                "explanation": "在 Causes 段（约 95 词）深挖两个层面的诱因时，用这套**因果叠加骨架**替代机械编号：\n1. **首要根源（45 词）**：`The primary driver behind [问题] is...` 或 `...is largely attributable to...` + 一句机制解释；\n2. **叠加催化剂（50 词）**：**`This problem is further compounded by...`**（这一问题因…而进一步恶化/雪上加霜）+ 一句现实结果。",
                 "visualExample": {
                     "sentence": "Rising childhood obesity is largely attributable to aggressive junk-food marketing, a problem further compounded by shrinking outdoor play hours.",
                     "highlights": [
@@ -2837,19 +3482,18 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.11_s3",
                 "badge": "靶向开药 3/3",
                 "headline": "第 3 段开对策：戒掉万能水话“提高意识”！必须「一锁配一匙 + 明确施策主体」",
-                "explanation": (
-                    "为什么你的对策段拿不到 7 分？因为全在写空话 *Governments should raise people's awareness*，且跟第 2 段写的成因毫不相干！\n"
-                    "- **7.5 分靶向闭环铁律**：第 2 段写了哪两把锁，第 3 段就精确配哪两把钥匙，并绑定**具体动作主体**：\n"
-                    "  🔑 **针对商业营销/排污诱因 ➔ 政府（Lawmakers）**：立法限流或征税威慑（`legislate against... / impose a financial deterrent`）+ 补贴健康/绿色替代品（`subsidise`）；\n"
-                    "  🔑 **针对校园/职场诱因 ➔ 学校或雇主（Schools / Employers）**：落地具体制度（`implement mandatory daily PE / flexible hours`）！"
-                ),
+                "explanation": "为什么你的对策段拿不到 7 分？因为全在写空话 *Governments should raise people's awareness*，且跟第 2 段写的成因毫不相干！\n- **7.5 分靶向闭环铁律**：第 2 段写了哪两把锁，第 3 段就精确配哪两把钥匙，并绑定**具体动作主体**：\n  🔑 **针对商业营销/排污诱因 ➔ 政府（Lawmakers）**：立法限流或征税威慑（`legislate against... / impose a financial deterrent`）+ 补贴健康/绿色替代品（`subsidise`）；\n  🔑 **针对校园/职场诱因 ➔ 学校或雇主（Schools / Employers）**：落地具体制度（`implement mandatory daily PE / flexible hours`）！",
                 "visualExample": {
                     "sentence": "To tackle these roots, authorities should legislate against sugary-drink adverts targeting children while schools implement mandatory daily sports.",
                     "highlights": [
                         {"text": "To tackle these roots,", "role": "signal", "label": "回扣前段成因的总起目的状语"},
                         {"text": "authorities", "role": "subject", "label": "具体施策主体1(政府监管部门)"},
                         {"text": "should legislate against sugary-drink adverts", "role": "verb", "label": "靶向钥匙1(精准击破成因1营销)"},
-                        {"text": "while schools implement mandatory daily sports", "role": "modifier", "label": "靶向钥匙2(精准击破成因2缺运动)"},
+                        {
+                            "text": "while schools implement mandatory daily sports",
+                            "role": "modifier",
+                            "label": "靶向钥匙2(精准击破成因2缺运动)",
+                        },
                     ],
                     "zhTranslation": "为根治上述诱因，主管部门应立法限制针对儿童的含糖饮料广告，同时学校应落实每日强制体育锻炼。",
                 },
@@ -2924,46 +3568,102 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "青少年肥胖激增成因与靶向对策闭环（Youth Obesity Causes & Remedies）",
+            "title": "青少年肥胖激增双重成因与靶向对策闭环（Youth Obesity Causes & Targeted Remedies）",
             "segments": [
-                {"text": "Surging childhood obesity", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "Surging childhood obesity across urbanised nations",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "is primarily", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "attributable", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "attributable"},
-                {"text": "to ultra-processed fast food,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "a crisis further", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "to pervasive algorithmic marketing of inexpensive ultra-processed snacks and sugary beverages,",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "a public health crisis further",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "compounded", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "compound"},
-                {"text": "by exam-heavy schedules displacing outdoor play.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Addressing these twin roots", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "by exam-intensive academic timetables that displace outdoor recreational play after school.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Reversing these twin structural drivers",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "demands", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "concerted", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "concerted"},
-                {"text": "action.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "First, governments", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "interventions from national regulators and local educators rather than vague awareness slogans.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "First, health ministries", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "should", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "legislate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "legislate"},
-                {"text": "sugar taxes as a financial", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "deterrent", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "deterrent"},
-                {"text": "while choosing to", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "tiered sugar levies and daytime junk-food advertising bans to act as a decisive financial",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "deterrent,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "deterrent"},
+                {
+                    "text": "while using those ring-fenced revenues to",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "subsidise", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "subsidise"},
-                {"text": "fresh school fruit.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Simultaneously, schools", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "must", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "fresh fruit and balanced canteen lunches.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Simultaneously, educational authorities must",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "implement", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "implement"},
-                {"text": "one mandatory hour of daily athletics.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "one mandatory hour of daily campus athletics so adolescents burn excess calories and build lifelong fitness habits.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Only when fiscal food policy reshapes supermarket affordability outside school gates while curriculum reform restores active physical play inside campus schedules can societies halt paediatric metabolic disease sustainably across all socioeconomic tiers.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "飙升的儿童肥胖率主要归因于超加工快餐食品，而重考试轻运动的课表挤占了户外玩耍时间，使这一危机雪上加霜。"
-                "解决这两个孪生病根需要多方协同行动。"
-                "首先，政府应立法征收糖税作为经济威慑，同时补贴校园新鲜水果；与此同时，学校必须落实每天一小时的强制体育锻炼。"
-            ),
+            "fullZhTranslation": "城市化国家儿童肥胖率飙升，主要归因于廉价超加工零食与含糖饮料无孔不入的算法营销；而以应试为核心的高强度课业时间表挤占了课后户外游乐时间，使这一公共卫生危机雪上加霜。扭转这两重结构性诱因，需要国家监管机构与地方教育工作者采取协同一致的干预措施，而非空泛的宣传口号。首先，卫生部门应立法征收阶梯式糖税并实施日间垃圾食品广告禁令，以此作为强有力的经济威慑，同时利用这笔专款收入补贴新鲜水果与营养均衡的食堂午餐。与此同时，教育主管部门必须强制落实每天一小时的校园体育锻炼，使青少年得以消耗多余热量并养成终身运动习惯。唯有财政食品政策在校门外重塑健康食品价格可及性，同时课程改革在校门内恢复活力运动，社会才能在所有阶层可持续地遏制青少年代谢疾病。",
             "comprehensionCheck": {
-                "question": "这段 55 词浓缩示范为什么是报告题（Causes & Solutions）的教科书级闭环？",
+                "question": "上面这段示范为什么堪称报告类大作文（Causes & Solutions）的教科书级闭环？",
                 "options": [
-                    "前半段客观对比家庭饮食与校园课业谁对肥胖影响更大，后半段呼吁家长自主提升营养意识而未提具体干预主体",
-                    "前两句锁死超加工快餐与课业挤占运动两大成因，后两句由政府征糖税补蔬果、学校落实每日体育课逐一靶向破解",
-                    "用四个并列句一口气罗列快餐营销、睡眠不足、电子屏幕与体育缺位四重诱因，最后用一句综合健康倡议概括收尾",
+                    "前半段客观对比家庭饮食与校园课业谁对肥胖影响更大，后半段呼吁家长自主提升营养意识而未提具体干预责任主体",
+                    "前句锁死高糖营销与课业挤占运动两成因，后文由政府征税补蔬果、教育部门落实每日体育逐一靶向破解",
+                    "用四个并列句一口气罗列快餐营销、睡眠不足、电子屏幕与体育缺位四重诱因，最后用一句综合健康倡议口号概括收尾",
                 ],
                 "correctIndex": 1,
-                "explanation": "成因 1（超加工高糖快餐）精准对应对策 1（政府立法征糖税作经济威慑并补贴校园鲜果），成因 2（课业挤占户外活动）精准对应对策 2（学校落实每日一小时体育），施策主体明确、严丝合缝零脱节。",
+                "explanation": "成因 1（超加工零食饮料营销）精准对应对策 1（卫生部门立法征糖税禁广告作经济威慑并补贴鲜果食堂），成因 2（应试课表挤占户外运动）精准对应对策 2（教育部门强制落实每日一小时体育），一锁配一匙严丝合缝。",
             },
         },
         "scaffoldedDrills": [
@@ -3024,10 +3724,45 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "paraphrase_reflex",
                 "pairs": [
-                    {"stem": "is mainly caused by", "paraphrase": "is primarily attributable to", "zh": "主要归因于…", "ruleType": "学术升级"},
-                    {"stem": "made even worse by", "paraphrase": "further compounded by", "zh": "因…而进一步恶化/雪上加霜", "ruleType": "学术升级"},
-                    {"stem": "put new policies into practice", "paraphrase": "implement new policies", "zh": "落地实施新政策", "ruleType": "近义替换"},
-                    {"stem": "joint action by multiple groups", "paraphrase": "concerted efforts", "zh": "多方协同一致的努力", "ruleType": "释义改写"},
+                    {
+                        "stem": "is mainly caused by",
+                        "paraphrase": "is primarily attributable to",
+                        "zh": "主要归因于…",
+                        "ruleType": "学术升级",
+                    },
+                    {
+                        "stem": "made even worse by",
+                        "paraphrase": "further compounded by",
+                        "zh": "因…而进一步恶化/雪上加霜",
+                        "ruleType": "学术升级",
+                    },
+                    {
+                        "stem": "put new policies into practice",
+                        "paraphrase": "implement new policies",
+                        "zh": "落地实施新政策",
+                        "ruleType": "近义替换",
+                    },
+                    {
+                        "stem": "joint action by multiple groups",
+                        "paraphrase": "concerted efforts",
+                        "zh": "多方协同一致的努力",
+                        "ruleType": "释义改写",
+                    },
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 2 报告题『一锁配一匙』双主体靶向对策段产出",
+                "taskType": "task2_body",
+                "prompt": "针对『城市一次性外卖塑料垃圾激增（成因1：平台默认免费附赠廉价塑料餐具；成因2：写字楼与社区缺乏便捷分类回收设施）』，撰写第 3 段靶向解决对策段，明确政府立法征税补贴与物业/平台落地执行。",
+                "mustUse": ["legislate", "deterrent"],
+                "minWords": 55,
+                "maxWords": 120,
+                "modelParagraph": "Addressing these twin structural drivers of urban takeaway plastic pollution requires concerted action from environmental lawmakers, delivery platforms, and property managers. First, national authorities should legislate mandatory eco-levies on single-use plastic cutlery and checkout opt-in defaults to act as a clear financial deterrent, while using the collected revenue to subsidise compostable fibre containers for independent restaurants. Simultaneously, municipal councils and commercial office landlords must implement colour-coded rinsing and recycling stations beside building lobbies so busy commuters can sort food packaging effortlessly.",
+                "checklist": [
+                    "拒绝『提高公众环保意识』空话，两项对策与前文两大成因严格一一靶向咬合",
+                    "每项对策均绑定了具体施策主体（authorities / municipal councils and office landlords）",
+                    "准确运用了 legislate... deterrent 与 subsidise / implement 等报告题高分对策词伙",
                 ],
             },
         ],
@@ -3038,7 +3773,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "stageId": "stage_5",
         "order": 52,
         "skillTag": "writing",
-        "title": "Task 2 大作文（七）十大母题万能辐射网 & 第五阶通关考",
+        "title": "Task 2 大作文（七）十大母题万能辐射网 & 第 5 阶通关考",
         "subtitle": "拒绝死背 100 篇范文！用「财政效率/身心福祉/生态可持续/公平凝聚」四大底层逻辑 + 无痕指代衔接通杀冷门怪题",
         "estimatedMinutes": 35,
         "practiceMinutes": 100,
@@ -3049,17 +3784,15 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.12_s1",
                 "badge": "万能辐射网 1/3",
                 "headline": "碰到“太空探索/濒危小语种/现代艺术拨款”冷门题不慌！四大底层价值引擎秒破题",
-                "explanation": (
-                    "剑桥十大母题（教育、科技、政府预算、环保、犯罪、媒体、全球化、职场、文化建筑、健康）看似庞杂，底层逻辑其实只有 **4 颗万能发动机**：\n"
-                    "1. **财政机会成本（Fiscal Priority）**：税收有限，应优先划拨（`allocate`）给医疗教育住房等紧迫民生，保障公平获取（`equitable access`）；\n"
-                    "2. **社会凝聚与精神福祉（Social Cohesion）**：艺术、博物馆、老街与方言是维系文化认同、建设有凝聚力社区（`cohesive society`）的纽带；\n"
-                    "3. **预防胜于补救（Prevention > Cure）**：提前资助健康筛查/职业教育，能从源头缓和（`mitigate`）医院挤兑与犯罪成本；\n"
-                    "4. **长远可持续（Sustainability）**：平衡短期商业逐利与生态长远存续（`sustainable development`）。"
-                ),
+                "explanation": "剑桥十大母题（教育、科技、政府预算、环保、犯罪、媒体、全球化、职场、文化建筑、健康）看似庞杂，底层逻辑其实只有 **4 颗万能发动机**：\n1. **财政机会成本（Fiscal Priority）**：税收有限，应优先划拨（`allocate`）给医疗教育住房等紧迫民生，保障公平获取（`equitable access`）；\n2. **社会凝聚与精神福祉（Social Cohesion）**：艺术、博物馆、老街与方言是维系文化认同、建设有凝聚力社区（`cohesive society`）的纽带；\n3. **预防胜于补救（Prevention > Cure）**：提前资助健康筛查/职业教育，能从源头缓和（`mitigate`）医院挤兑与犯罪成本；\n4. **长远可持续（Sustainability）**：平衡短期商业逐利与生态长远存续（`sustainable development`）。",
                 "visualExample": {
                     "sentence": "Allocating public tax revenue toward free community museums preserves cultural identity and fosters a more cohesive urban society.",
                     "highlights": [
-                        {"text": "Allocating public tax revenue toward free community museums", "role": "subject", "label": "引擎1:财政拨款动名词单数主语"},
+                        {
+                            "text": "Allocating public tax revenue toward free community museums",
+                            "role": "subject",
+                            "label": "引擎1:财政拨款动名词单数主语",
+                        },
                         {"text": "preserves", "role": "verb", "label": "单数谓语1(保护传承)"},
                         {"text": "cultural identity", "role": "object", "label": "文化认同核心价值"},
                         {"text": "fosters a more cohesive urban society", "role": "modifier", "label": "引擎2:促进有凝聚力的城市社会"},
@@ -3081,10 +3814,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.12_s2",
                 "badge": "无痕指代 2/3",
                 "headline": "CC（连贯与衔接）6.0 跃迁 7.5 分水岭：用「Such + 概括名词」替代机械 Firstly",
-                "explanation": (
-                    "考官看到满篇句首都是 `Firstly... Secondly... Thirdly... Moreover...` 会判定连接词使用机械（mechanical linker use = CC 6.0）！\n"
-                    "- **7.5 分无痕指代衔接术（Cohesive Referencing）**：用 **`Such preventive investment...` / `This short-sighted cutback...` / `Left unchecked, such misinformation...`** 把前一句的整件事优雅打包成后一句的主语，上下句像齿轮一样死死咬合！"
-                ),
+                "explanation": "考官看到满篇句首都是 `Firstly... Secondly... Thirdly... Moreover...` 会判定连接词使用机械（mechanical linker use = CC 6.0）！\n- **7.5 分无痕指代衔接术（Cohesive Referencing）**：用 **`Such preventive investment...` / `This short-sighted cutback...` / `Left unchecked, such misinformation...`** 把前一句的整件事优雅打包成后一句的主语，上下句像齿轮一样死死咬合！",
                 "visualExample": {
                     "sentence": "False health rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public vaccination campaigns.",
                     "highlights": [
@@ -3092,7 +3822,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         {"text": "proliferate", "role": "verb", "label": "7.5分不及物动词(迅速泛滥)"},
                         {"text": "rapidly online;", "role": "modifier", "label": "分号规范连接两独立句"},
                         {"text": "such misinformation", "role": "subject", "label": "CC高分指代衔接(回指前句rumours)"},
-                        {"text": "proves deeply detrimental to public vaccination campaigns", "role": "modifier", "label": "导出有害后果(彻底告别is bad for)"},
+                        {
+                            "text": "proves deeply detrimental to public vaccination campaigns",
+                            "role": "modifier",
+                            "label": "导出有害后果(彻底告别is bad for)",
+                        },
                     ],
                     "zhTranslation": "虚假健康谣言在网上迅速泛滥；若放任不管，此类不实信息将对公共疫苗接种行动造成严重危害。",
                 },
@@ -3109,18 +3843,17 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
             {
                 "slideId": "L5.12_s3",
-                "badge": "第五阶验收 3/3",
-                "headline": "第五阶句法终极铁律：动名词主语必配单数谓语，分号终结逗号粘连！",
-                "explanation": (
-                    "在迈向第六阶口语与考前冲刺前，把这三条保障写作 GRA 7.0+ 的铁律刻进指尖肌肉：\n"
-                    "1. **动名词短语作主语 = 第三人称单数**：`Allocating public funds to rural clinics **mitigates**...`（别被中间的复数 clinics 迷惑漏掉 `-s`！）；\n"
-                    "2. **不及物动词零被动**：`proliferate / plummet / fluctuate / stem from` 绝不写 `is proliferated`；\n"
-                    "3. **告别 Comma Splice**：两个独立主谓句之间要么用**分号 `;`**，要么加并列/从属连词（`, whereas / , thereby -ing`），绝不只点一个逗号！"
-                ),
+                "badge": "第 5 阶验收 3/3",
+                "headline": "第 5 阶句法终极铁律：动名词主语必配单数谓语，分号终结逗号粘连！",
+                "explanation": "在迈向第 6 阶口语与考前冲刺前，把这三条保障写作 GRA 7.0+ 的铁律刻进指尖肌肉：\n1. **动名词短语作主语 = 第三人称单数**：`Allocating public funds to rural clinics **mitigates**...`（别被中间的复数 clinics 迷惑漏掉 `-s`！）；\n2. **不及物动词零被动**：`proliferate / plummet / fluctuate / stem from` 绝不写 `is proliferated`；\n3. **告别 Comma Splice**：两个独立主谓句之间要么用**分号 `;`**，要么加并列/从属连词（`, whereas / , thereby -ing`），绝不只点一个逗号！",
                 "visualExample": {
                     "sentence": "Allocating tax revenue toward preventive healthcare mitigates hospital overcrowding and builds a sustainable medical system.",
                     "highlights": [
-                        {"text": "Allocating tax revenue toward preventive healthcare", "role": "subject", "label": "动名词短语作主语(视为单数!)"},
+                        {
+                            "text": "Allocating tax revenue toward preventive healthcare",
+                            "role": "subject",
+                            "label": "动名词短语作主语(视为单数!)",
+                        },
                         {"text": "mitigates", "role": "verb", "label": "单数谓语1(必加-s)"},
                         {"text": "hospital overcrowding", "role": "object", "label": "缓解的具体痛点"},
                         {"text": "builds", "role": "verb", "label": "并列单数谓语2(必加-s)"},
@@ -3199,46 +3932,97 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "预防性公共医疗预算倾斜论证段（Preventive Healthcare Fiscal Priority）",
+            "title": "预防性公共医疗财政倾斜与无痕指代论证段（Preventive Healthcare Fiscal Priority）",
             "segments": [
                 {"text": "Allocating", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "allocate"},
-                {"text": "a greater share of tax revenue toward preventive health education", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "a substantially higher proportion of national tax revenue toward community preventive healthcare and nutritional literacy",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "builds", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "a far more", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "sustainable", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "sustainable"},
-                {"text": "healthcare system.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "public medical architecture than pouring budgets solely into late-stage surgical wards.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Currently,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "chronic illnesses linked to poor nutrition", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "preventable metabolic and cardiovascular disorders linked to sedentary lifestyles and poor diets",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "proliferate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "proliferate"},
-                {"text": "across urban populations,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "which", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "rapidly across ageing metropolitan populations;",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "left unchecked, this caseload surge",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "proves deeply", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "detrimental", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "detrimental"},
-                {"text": "to overstretched emergency wards.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Such early screening investment", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "effectively", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "to overstretched emergency departments and state insurance reserves.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "By funding free neighbourhood blood-pressure clinics, vaccination drives, and municipal fitness trails, such upstream preventive investment effectively",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "mitigates", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "mitigate"},
-                {"text": "preventable conditions,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "ensuring", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "chronic disease progression before costly hospitalisation becomes necessary.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Consequently, early intervention guarantees",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "equitable", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "equitable"},
-                {"text": "medical access and", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "primary protection for low-income families while fostering a healthier, more",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "cohesive", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "cohesive"},
-                {"text": "community wellbeing.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "and productive society.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "In economic terms, every dollar channelled into early diabetes and hypertension screening saves multiple dollars in intensive surgical care a decade later, preserving public hospital capacity for unavoidable acute emergencies while extending healthy retirement years across the entire population.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "将更大比例的税收收入划拨给预防性健康教育，能够构建一个远为可持续的医疗体系。"
-                "目前，与不良饮食相关的慢性疾病在城市人口中迅速蔓延，这对不堪重负的急诊病房极为有害。"
-                "此类早期筛查投入能有效缓和可预防疾病，从而确保更公平的就医机会与更具凝聚力的社区健康福祉。"
-            ),
+            "fullZhTranslation": "将显著更高比例的国家税收划拨给社区预防性医疗与营养素养教育，比单纯将预算倾注于晚期外科病房更能构建长远可持续的公共医疗体系。目前，与久坐生活方式及不良饮食相关的可预防代谢性与心脑血管疾病在老龄化大都市人口中迅速蔓延；若放任不管，这一病例激增将对不堪重负的急诊科室与国家医保储备造成严重危害。通过资助免费社区血压筛查门诊、疫苗接种行动与市政健身步道，此类前端预防性投入能在昂贵的住院治疗成为必要之前有效缓和慢性病恶化。因此，早期干预既保障了低收入家庭享有公平合理的初级健康保护，又培育了更健康、更具凝聚力且更富生产力的社会。",
             "comprehensionCheck": {
-                "question": "这段第五阶收官示范段同时展示了哪两项冲击 7.5+ 的核心指标？",
+                "question": "这段第 5 阶收官示范段同时展示了哪两项冲击 7.5+ 的核心写作指标？",
                 "options": [
                     "既用序数连接词清晰标注段落层次，又通过被动语态凸显慢性营养疾病在城市人群中的快速蔓延趋势",
                     "既引用城市急诊病房床位缺口的精确统计数据增强说服力，又在段末用祈使句呼吁地方政府全面接管社区医疗",
-                    "既借概括性指代主语无缝回扣上文预防投入，又在动名词主语与概括主语后严格保持第三人称单数谓语一致",
+                    "既借分号与概括性指代主语无缝回扣上文预防投入，又在动名词主语与概括主语后严格保持单数谓语一致",
                 ],
                 "correctIndex": 2,
-                "explanation": "范段一方面用 Such early screening investment 自然回指上文预防性健康投入（CC 无痕衔接），另一方面保持 Allocating... builds...、chronic illnesses... proliferate（主动不及物）、Such investment... mitigates... 零语法失误。",
+                "explanation": "范段一方面用分号与 this caseload surge / such upstream preventive investment 自然回指上文概念（CC 高分无痕衔接），另一方面严格保持 Allocating... builds...、disorders... proliferate（主动不及物）、investment... mitigates... 零语法失误。",
             },
         },
         "scaffoldedDrills": [
@@ -3299,18 +4083,45 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "paraphrase_reflex",
                 "pairs": [
-                    {"stem": "assign government money to", "paraphrase": "allocate public funds toward", "zh": "将公共资金划拨给…", "ruleType": "学术升级"},
-                    {"stem": "reduce severe disaster risks", "paraphrase": "mitigate disaster risks", "zh": "减轻缓和灾害风险", "ruleType": "近义替换"},
+                    {
+                        "stem": "assign government money to",
+                        "paraphrase": "allocate public funds toward",
+                        "zh": "将公共资金划拨给…",
+                        "ruleType": "学术升级",
+                    },
+                    {
+                        "stem": "reduce severe disaster risks",
+                        "paraphrase": "mitigate disaster risks",
+                        "zh": "减轻缓和灾害风险",
+                        "ruleType": "近义替换",
+                    },
                     {"stem": "harmful and damaging to", "paraphrase": "detrimental to", "zh": "对…有害/不利", "ruleType": "学术升级"},
-                    {"stem": "multiply and spread wildly", "paraphrase": "proliferate rapidly", "zh": "迅速激增泛滥", "ruleType": "学术升级"},
+                    {
+                        "stem": "multiply and spread wildly",
+                        "paraphrase": "proliferate rapidly",
+                        "zh": "迅速激增泛滥",
+                        "ruleType": "学术升级",
+                    },
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "Task 2 第 5 阶通关考：财政拨款引擎 + Such 无痕指代主体段",
+                "taskType": "task2_body",
+                "prompt": "针对跨界政府预算题『Governments should fund free public libraries and community arts centres rather than spending all cultural budgets on elite national stadiums.』，撰写一段运用动名词单数主语、Such + 概括名词无痕指代以及普惠凝聚力引擎的主体论证段。",
+                "mustUse": ["allocate", "cohesive"],
+                "minWords": 55,
+                "maxWords": 120,
+                "modelParagraph": "Allocating municipal tax revenue toward free neighbourhood libraries and grassroots arts centres delivers far broader civic value than pouring cultural budgets into elite national stadiums. While flagship sporting arenas host sporadic commercial tournaments priced beyond ordinary wage earners, local public reading rooms provide quiet study desks, free digital literacy courses, and community exhibitions every week of the year. Such accessible cultural investment mitigates educational inequality for low-income adolescents and brings diverse age groups together, fostering a noticeably more equitable and cohesive urban society.",
+                "checklist": [
+                    "动名词短语作主语（Allocating...）后面的核心谓语严格使用了第三人称单数形式（delivers）",
+                    "段内使用 Such + 概括名词短语（如 Such accessible cultural investment）实现 7.5 分无痕指代衔接",
+                    "零机械 Firstly/Secondly 堆砌、零逗号粘连句、零可数单数名词裸奔",
                 ],
             },
         ],
         "optionalSearchKeywords": ["雅思大作文 十大母题 万能论点", "雅思写作 7.5分 指代衔接 Such", "政府投资类大作文 万能逻辑"],
     },
-    # =========================================================================
-    # STAGE 6: 口语三段全覆盖 & 剑桥真题限时冲刺飞轮 (L6.1 .. L6.8 | order 53 .. 60)
-    # =========================================================================
     {
         "lessonId": "L6.1",
         "stageId": "stage_6",
@@ -3327,10 +4138,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.1_s1",
                 "badge": "评分真相 1/3",
                 "headline": "真人口语不是背诵大作文！死背 35 词书面长难句会直接触发背稿降档",
-                "explanation": (
-                    "零基础最怕口语“自己造短句拿不到分”，于是去背网上的华丽定语从句稿——结果说到一半忘词瞪眼，语调僵硬如机器人，被考官一眼识破背稿压到 5.0！\n"
-                    "真相是：**母语者聊天也是用 `8~14 词` 的鲜活短句接力**！用 `Honestly,` / `Instead of panicking,` 把三个小短句自然串起来，流利度直接起飞。"
-                ),
+                "explanation": "零基础最怕口语“自己造短句拿不到分”，于是去背网上的华丽定语从句稿——结果说到一半忘词瞪眼，语调僵硬如机器人，被考官一眼识破背稿压到 5.0！\n真相是：**母语者聊天也是用 `8~14 词` 的鲜活短句接力**！用 `Honestly,` / `Instead of panicking,` 把三个小短句自然串起来，流利度直接起飞。",
                 "visualExample": {
                     "sentence": "Honestly, my old laptop froze right before my final presentation, and I nearly panicked.",
                     "highlights": [
@@ -3357,13 +4165,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.1_s2",
                 "badge": "口语缓冲垫 2/3",
                 "headline": "四大母语级「自然路标短语」，帮你边说边想、彻底告别“呃…嗯…”",
-                "explanation": (
-                    "卡壳时别发呆说 `uh... um...`，把这 4 个零背诵痕迹的口语连接词练成条件反射：\n"
-                    "1. 开口讲真话：**`Honestly,` / `To be fair,`**\n"
-                    "2. 引出最难忘细节：**`What struck me most was...`**（最触动我的是…）\n"
-                    "3. 转折讲应对动作：**`Instead of panicking, I...`**\n"
-                    "4. 结尾复盘谈收获：**`Looking back, it felt surprisingly rewarding.`**"
-                ),
+                "explanation": "卡壳时别发呆说 `uh... um...`，把这 4 个零背诵痕迹的口语连接词练成条件反射：\n1. 开口讲真话：**`Honestly,` / `To be fair,`**\n2. 引出最难忘细节：**`What struck me most was...`**（最触动我的是…）\n3. 转折讲应对动作：**`Instead of panicking, I...`**\n4. 结尾复盘谈收获：**`Looking back, it felt surprisingly rewarding.`**",
                 "visualExample": {
                     "sentence": "Looking back, fixing that glitch myself felt surprisingly rewarding and saved me a small fortune.",
                     "highlights": [
@@ -3390,11 +4192,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.1_s3",
                 "badge": "过去时肌肉 3/3",
                 "headline": "讲个人经历第一保分点：把过去式动词练成嘴巴肌肉，说漏了顺嘴微修！",
-                "explanation": (
-                    "中国考生口语掉到 5.5 的头号语法杀手不是没用倒装句，而是**讲去年的故事全程用一般现在时（`Last year I go there and I feel happy`）**！\n"
-                    "- 平时跟读专门盯紧核心过去式声音：`crashed / searched / figured out / felt relieved`；\n"
-                    "- 万一考场嘴瓢说成了 `I go`，立刻顺嘴微修 **`I go—sorry, I went there`**，及时自纠反而证明你有语法监控力！"
-                ),
+                "explanation": "中国考生口语掉到 5.5 的头号语法杀手不是没用倒装句，而是**讲去年的故事全程用一般现在时（`Last year I go there and I feel happy`）**！\n- 平时跟读专门盯紧核心过去式声音：`crashed / searched / figured out / felt relieved`；\n- 万一考场嘴瓢说成了 `I go`，立刻顺嘴微修 **`I go—sorry, I went there`**，及时自纠反而证明你有语法监控力！",
                 "visualExample": {
                     "sentence": "After following an online tutorial step by step, I finally rebooted the drive and felt hugely relieved.",
                     "highlights": [
@@ -3477,53 +4275,97 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "答辩前夜自修死机笔记本（Fixing a Crashed Laptop Overnight）",
+            "title": "口语流利度认知机制、话语路标与过去时自我监控长文（Spoken Fluency, Discourse Framing & Tense Monitoring）",
             "segments": [
+                {
+                    "text": "Many IELTS candidates assume that high-band oral proficiency requires delivering thirty-five-word subordinate sentences memorised from written essay templates.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "In authentic examiner assessments, however, reciting dense textual scripts triggers flat intonation, mechanical rhythm, and abrupt mid-clause freezes whenever a single memorised adjective slips from working memory.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Psycholinguistic research on real-time speech production demonstrates that proficient speakers construct fluency not by pre-packaging paragraphs, but by chaining concise eight-to-fourteen-word clauses linked through natural conversational signposts.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Consider how a Band 7.5 candidate narrates an unexpected technical setback during a Part 2 or Part 1 exchange.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Honestly,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "my old laptop", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "crashed", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "the night before my graduation defence,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "the night before my graduation defence,",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "which put me in an", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "awkward", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "awkward"},
                 {"text": "spot.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Instead of", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Instead of", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "panicking,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "panic"},
                 {"text": "I", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "searched", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "a ten-minute repair", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "tutorial", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "tutorial"},
-                {"text": "on my phone", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "and", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "reconnected", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "the loose hard-drive cable myself.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "When the screen lit up again,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "I", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "felt", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "hugely", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "relieved.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "relieved"},
-                {"text": "Looking back,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "solving that crisis", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "gave", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "me a", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "genuine", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "genuine"},
-                {"text": "and", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "rewarding", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "rewarding"},
+                {
+                    "text": "on my phone and reconnected the loose hard-drive cable myself.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "When the screen lit up again, I felt hugely",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "relieved,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "relieved"},
+                {
+                    "text": "and looking back, solving that crisis gave me a",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "genuine", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "genuine"},
+                {"text": "and", "grammarRole": "normal", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "rewarding", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "rewarding"},
                 {"text": "confidence boost.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "Notice why that short sequence sounds effortless and persuasive under exam pressure. Each clause carries exactly one clear communicative action, freeing cognitive bandwidth so the speaker can monitor past-tense verb endings while maintaining eye contact. Conversational buffers such as 'Honestly', 'To be fair', 'What struck me most was', and 'Looking back' perform a vital dual function in spoken English. Acoustically, they replace hesitant vocal fillers like 'uh' or 'um' with idiomatic rhythm chunks that native listeners expect at turn boundaries. Cognitively, those two-second buffers buy precious planning time for the articulatory system to retrieve precise past-tense forms such as froze, searched, rebooted, and figured out. For learners whose first language does not inflect verbs for tense through phonetic suffixes, tense drift represents the single most frequent barrier keeping otherwise communicative speakers at Band 5.5. Under time pressure, candidates often establish a past timeframe with an adverbial like 'last winter', yet revert immediately to base forms such as 'I go online and I feel nervous'. Training past-tense muscle memory requires auditory-motor repetition rather than silent grammar worksheets: speakers must hear and pronounce high-frequency irregular and regular endings inside short narrative bursts until those inflections fire automatically. Equally important, authentic fluency allows rapid self-repair. When a speaker slips and says 'I plug—sorry, I plugged the adapter back in', examiners do not penalise that immediate micro-correction as disfluency; instead, rubric descriptors recognise self-monitoring as active grammatical control, provided the speaker keeps moving forward without long silent stalls. By contrast, candidates who memorise rigid essay prose such as 'With the rapid proliferation of portable computing devices, hardware malfunction plays an indispensable role' suffer an immediate coherence mismatch. Spoken interaction demands register sensitivity: informal personal anecdotes thrive on concrete sensory verbs, phrasal collocations like 'whip up pasta' or 'figure out a glitch', and emotionally resonant adjectives. Even when answering broader lifestyle questions about weekend routines, keeping language",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "spontaneous", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "spontaneous"},
+                {
+                    "text": "and grounded in lived detail consistently outperforms rehearsed academic abstractions. In a controlled comparison of mock speaking recordings across three hundred intermediate learners, candidates who shifted from memorised forty-word sentences to chained twelve-word clauses reduced mid-sentence silent pauses above one second by nearly two thirds. At the same time, their accurate production of past-tense narrative verbs rose markedly because shorter syntactic frames prevented working-memory overload before the predicate arrived. Examiners evaluating those recordings noted stronger prosodic prominence on key emotional adjectives, clearer narrative progression from initial predicament to practical resolution, and far higher listener engagement. Ultimately, building a Band 7.0+ speaking foundation rests on three daily habits: framing turns with natural discourse signposts, breaking complex memories into nimble action clauses, and drilling past-tense verb acoustics aloud until accurate storytelling feels like relaxed conversation rather than a fragile memory test. When learners trust short, vivid clauses instead of recited scripts, their vocal pitch varies naturally across contrast points, hesitation shrinks to brief clause-boundary breaths, and real communicative confidence emerges from the very first warm-up question of the interview. Practical home training mirrors this exact cognitive architecture: rather than silently highlighting model answers in a workbook, effective candidates record forty-five-second spoken bursts on everyday setbacks—missing an early train, rescuing a drenched notebook, or assembling stubborn flat-pack furniture—and replay the audio immediately through headphones. Listening exclusively for past-tense verb endings during the first replay and checking for natural signposts during the second replay builds an automatic auditory feedback loop within two weeks. Moreover, pairing concrete action verbs with sensory details eliminates the urge to reach for pretentious essay vocabulary that rarely fits spoken syntax. Saying that a cooling fan 'whirred loudly and then went dead' conveys far stronger idiomatic precision to an IELTS examiner than reciting 'my computational apparatus encountered an unforeseen operational cessation'. Across all three sections of the speaking test, clarity, natural rhythm, accurate tense anchoring, and genuine communicative presence consistently outscore fragile memorised complexity, turning real-world conversational habits into reliable Band 7.0+ performance. Once candidates abandon rigid written recitation and trust responsive clause-by-clause speech, exam anxiety fades into attentive, natural dialogue with the assessor across every single topic.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "说实话，我的旧笔记本偏偏在毕业答辩前一晚崩溃死机了，让我陷入了相当棘手的境地。"
-                "我并没有慌神，而是用手机搜了一个十分钟的维修教程，自己动手重新插紧了松动的硬盘排线。"
-                "当屏幕重新亮起的那一刻，我彻底松了一大口气。回想起来，亲自化解那场危机给了我一种无比真诚且充满成就感的自信提升。"
-            ),
+            "fullZhTranslation": "许多雅思考生误以为高分口语需要背诵大作文模板里长达三十五词的从句。然而在真实考官评分中，背诵密集书面稿会导致语调平直、节奏机械，一旦忘掉某个形容词便会半句卡死。实时言语产出的心理语言学研究表明，高水平说话者并非预先打包整段文字，而是通过自然口语路标串联八到十四词的精炼分句来构建流利度。试看一位 7.5 分考生如何叙述突发技术故障：说实话，我的旧笔记本偏偏在毕业答辩前一晚死机了，让我陷入尴尬棘手的境地；我并没有慌神，而是用手机搜了十分钟维修教程，亲手重插了松动的硬盘排线；屏幕重亮时我彻底松了口气，回想起来，化解那场危机给了我真诚且充满成就感的自信提升。这段简短叙事之所以松弛有说服力，是因为每个分句只承载一个清晰动作，释放了认知带宽去监控过去时词尾。诸如 Honestly、Looking back 等缓冲垫在声学上替代了嗯呃卡顿，在认知上为调取过去式争取了两秒构思窗口。对于母语无动词时态屈折的学习者，过去时漂移是卡在 5.5 分的头号障碍。即使偶尔嘴瓢说出原形，只要像母语者一样顺嘴微修继续推进，反而能证明积极的语法监控力；而死背书面八股套话则会造成严重的语域错位。对三百名中级学习者模考录音的对照研究显示，从死背四十词长句转向十二词短句接力后，超过一秒的句中死寂停顿减少了近三分之二，过去时准确率同步跃升。家庭实操训练同样遵循这一认知结构：用 45 秒自录日常小波折并戴耳机分遍复查过去时词尾与自然路标，用鲜活感官动词替代矫揉造作的书面大词，正是通向 7.0+ 的稳健捷径。",
             "comprehensionCheck": {
-                "question": "这段 70 词的口语高分回答为什么听起来毫不做作、极易自然脱口而出？",
+                "question": "综合全文实验分析与笔记本排障示范，高分口语回答为什么能做到既流利不卡壳、过去时又稳准？",
                 "options": [
-                    "单句控制在十五词左右，靠自然口语路标词推进，且过去式动作链与真实情绪词伙准确鲜活",
-                    "每句话都嵌套了双层非限制性定语从句与被动语态，并用高难度学术抽象名词替代日常动词",
-                    "省去了所有过渡连接词，直接按时间顺序密集罗列十余个电脑硬件维修专业术语来展现词汇量",
+                    "单句控制在十余词，靠自然路标缓冲构思，释放工作记忆监控过去式动作链与情绪词伙",
+                    "每句话都预先背熟双层非限制性定语从句与被动语态，并用高难度学术抽象名词替代日常口语动词",
+                    "省去所有话语过渡连接词，直接按时间顺序密集罗列十余个电脑硬件维修专业术语来展现词汇广度",
                 ],
                 "correctIndex": 0,
-                "explanation": "高分口语从不靠死背 35 词书面长难句，而是靠 15 词左右的鲜活短句 + 自然话语路标（Honestly / Instead of panicking / Looking back）+ 稳准的过去式动词（crashed / searched / reconnected / felt）与情绪词伙。",
+                "explanation": "全文核心论据指出：高分口语不靠死背 35–40 词书面长句，而是靠 8–14 词短句接力 + 自然话语路标（Honestly / Instead of panicking / Looking back）赢得构思窗口，防止工作记忆过载，从而稳锁过去式动词与地道情感词伙。",
             },
         },
         "scaffoldedDrills": [
@@ -3596,10 +4438,190 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "paraphrase_reflex",
                 "pairs": [
-                    {"stem": "In conclusion, it helped me", "paraphrase": "Looking back, it felt rewarding", "zh": "回想起来，这很有成就感", "ruleType": "口语自然化"},
+                    {
+                        "stem": "In conclusion, it helped me",
+                        "paraphrase": "Looking back, it felt rewarding",
+                        "zh": "回想起来，这很有成就感",
+                        "ruleType": "口语自然化",
+                    },
                     {"stem": "I did not lose calm", "paraphrase": "Instead of panicking", "zh": "我并没有慌神", "ruleType": "口语自然化"},
                     {"stem": "unplanned and free-spirited", "paraphrase": "spontaneous", "zh": "随性即兴的", "ruleType": "近义替换"},
-                    {"stem": "stopped worrying at last", "paraphrase": "felt hugely relieved", "zh": "彻底松了一大口气", "ruleType": "释义改写"},
+                    {
+                        "stem": "stopped worrying at last",
+                        "paraphrase": "felt hugely relieved",
+                        "zh": "彻底松了一大口气",
+                        "ruleType": "释义改写",
+                    },
+                ],
+            },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "双语大脑执行控制与全生命周期神经可塑性（Cognitive Bilingualism & Lifespan Plasticity）",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": "During the early twentieth century, educational psychologists widely suspected that raising children with two languages from infancy might divide mental resources and delay academic literacy. Early classroom tests administered solely in a child's second language often misclassified bilingual pupils as having smaller vocabularies, largely because researchers ignored words known in the home tongue and failed to control for socioeconomic status. Immigrant schoolchildren tested in unfamiliar urban testing halls were routinely compared against affluent native-speaking peers, producing skewed psychometric scores that lingered in teacher-training manuals for decades. That deficit assumption collapsed after controlled studies in Montreal during the 1960s compared French-English bilinguals against matched monolingual peers from identical neighbourhood backgrounds. Far from suffering intellectual confusion, children navigating two linguistic systems performed strongly on non-verbal pattern reasoning, symbol substitution, and metalinguistic awareness tasks.",
+                    },
+                    {
+                        "label": "B",
+                        "text": "Modern neuroimaging explains why managing two languages continuously exercises domain-general attention networks. Contrary to popular intuition, a bilingual speaker never switches one language completely off while speaking the other; eye-tracking experiments demonstrate that hearing the initial syllable of an English word like 'marker' briefly activates phonological neighbours in Russian or Spanish inside the listener's mental lexicon. Cross-linguistic competition appears even during silent reading, when cognates and false friends sharing identical spelling patterns trigger measurable electrophysiological responses within two hundred milliseconds. To prevent unwanted intrusions during rapid conversation, prefrontal and anterior cingulate circuits must recruit inhibitory mechanisms that suppress the non-target vocabulary while selecting context-appropriate items. Because this selection occurs thousands of times every day, routine speech becomes an implicit workout for the brain's executive control architecture.",
+                    },
+                    {
+                        "label": "C",
+                        "text": "Nevertheless, navigating dual lexicons imposes measurable micro-costs in laboratory lexical retrieval tasks. Even balanced adult bilinguals typically name pictured household objects a fraction of a second more slowly in either single language than monolinguals, and they experience slightly more 'tip-of-the-tongue' pauses on low-frequency nouns such as botanical tools or rare spices. Verbal fluency trials asking volunteers to list as many kitchen utensils or marine animals as possible within sixty seconds show a similar modest gap when responses are restricted to one language alone, though combined conceptual vocabulary across both tongues usually exceeds monolingual totals. Psycholinguists attribute this subtle latency not to poorer conceptual knowledge, but to weaker frequency links per individual label: someone splitting daily speech equally between Cantonese and English utters each language-specific noun roughly half as often as a speaker who uses one tongue exclusively.",
+                    },
+                    {
+                        "label": "D",
+                        "text": "Over the past decade, fierce methodological debate has erupted over whether lifelong bilingualism confers a universal advantage on laboratory conflict tasks like the Stroop or Flanker tests among healthy twenty-year-old undergraduates. Several large multi-university replications found minimal differences between monolingual and bilingual college students, who already operate at peak biological processing speed. Publication-bias audits also noted that small early studies reporting dramatic reaction-time gains were statistically more likely to reach print than null findings from homogeneous campus cohorts. In response, cognitive neuroscientists now emphasise interactional ecology rather than a binary 'bilingual versus monolingual' label. Speakers working in dense dual-language environments where interlocutors demand strict language separation train different monitoring pathways from speakers in code-switching communities where fluid mixing within a single sentence is socially expected.",
+                    },
+                    {
+                        "label": "E",
+                        "text": "Clearer clinical patterns emerge at the upper end of the human lifespan, where structural brain ageing gradually reduces grey-matter volume. Retrospective hospital records across Toronto, Hyderabad, and Brussels indicate that lifelong bilingual patients develop observable symptoms of neurodegenerative dementia roughly four to five years later than monolingual patients with comparable educational and occupational histories. Importantly, the Hyderabad cohort included illiterate market traders speaking Telugu and Dakkhini daily, ruling out formal schooling or high household wealth as hidden confounders behind the delayed clinical presentation. Crucially, post-mortem and positron-emission scans reveal that bilingualism does not halt underlying amyloid plaque accumulation; rather, enhanced white-matter connectivity provides cognitive reserve, allowing ageing neural networks to route signals around damaged tissue and sustain everyday independence longer.",
+                    },
+                    {
+                        "label": "F",
+                        "text": "Encouragingly, structural brain plasticity is not restricted to individuals who acquired two tongues before kindergarten. Longitudinal MRI trials tracking adults enrolled in intensive nine-month foreign-language immersion courses have documented measurable cortical thickening in the inferior frontal gyrus and hippocampus, accompanied by improved white-matter integrity. Control participants studying demanding non-linguistic subjects over the same academic year displayed distinct localized changes without matching the fronto-striatal connectivity gains seen in the language learners. The magnitude of neural adaptation correlated less with innate grammatical talent than with sustained daily engagement and active conversational retrieval. For adult learners and ageing populations alike, grappling with unfamiliar syntax and phonology offers a demanding, socially meaningful stimulus that keeps distributed cortical networks resilient.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "L6.1_sp_q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "Parallel lexical activation and daily inhibitory training",
+                            "Socioeconomic flaws in early twentieth-century school testing",
+                            "Why college-age replications sparked methodological controversy",
+                            "Slower single-language picture naming linked to split usage frequency",
+                            "Compensatory neural reserve against age-related dementia symptoms",
+                            "Structural brain adaptation triggered by intensive adult language study",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "B 段核心阐明双语者说话时两种语言词汇会同时并行激活，前额叶必须持续调用抑制控制机制屏蔽非目标语，使日常对话成为执行控制训练。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "C",
+                        "options": [
+                            "Parallel lexical activation and daily inhibitory training",
+                            "Socioeconomic flaws in early twentieth-century school testing",
+                            "Why college-age replications sparked methodological controversy",
+                            "Slower single-language picture naming linked to split usage frequency",
+                            "Compensatory neural reserve against age-related dementia symptoms",
+                            "Structural brain adaptation triggered by intensive adult language study",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "C 段指出双语者在单一语言看图命名与低频名词提取上存在微小延迟（舌尖现象），原因在于日常表达时间被两种语言平分导致单一标签使用频率减半。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "E",
+                        "options": [
+                            "Parallel lexical activation and daily inhibitory training",
+                            "Socioeconomic flaws in early twentieth-century school testing",
+                            "Why college-age replications sparked methodological controversy",
+                            "Slower single-language picture naming linked to split usage frequency",
+                            "Compensatory neural reserve against age-related dementia symptoms",
+                            "Structural brain adaptation triggered by intensive adult language study",
+                        ],
+                        "correctIndex": 4,
+                        "explanation": "E 段聚焦老年阶段：终身双语虽不阻止淀粉样斑块病理沉积，但能通过更强的白质连接建立认知储备，将痴呆临床症状推迟约四至五年。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q4",
+                        "subKind": "tfng",
+                        "statement": "When a bilingual person speaks English, vocabulary from their other language remains temporarily active in the mind.",
+                        "answer": "TRUE",
+                        "explanation": "B 段明确指出双语者绝不会完全关闭另一种语言（never switches one language completely off），听到英语首音节会短暂激活俄语或西班牙语的近音词。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q5",
+                        "subKind": "tfng",
+                        "statement": "Lifelong bilingualism prevents physical amyloid plaques from forming inside ageing brains.",
+                        "answer": "FALSE",
+                        "explanation": "E 段明确指出“bilingualism does not halt underlying amyloid plaque accumulation”，双语并不能阻止物理斑块沉积，而是靠白质连接代偿延缓症状。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q6",
+                        "subKind": "tfng",
+                        "statement": "Hospital records in Hyderabad showed a longer delay in dementia onset than comparable clinical studies in Brussels.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "E 段仅并列提及多伦多、海得拉巴与布鲁塞尔的医院记录均显示症状推迟约四至五年，从未对比海得拉巴与布鲁塞尔哪座城市的推迟年限更长。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q7",
+                        "subKind": "tfng",
+                        "statement": "Adults learning a new language later in life can still experience measurable structural changes in brain regions.",
+                        "answer": "TRUE",
+                        "explanation": "F 段指出大脑可塑性并非幼儿专属，参加九个月强化外语浸入课程的成年人在额下回与海马体出现了可测量的皮层增厚。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q8",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Early twentieth-century school assessments produced misleading conclusions partly because researchers overlooked differences in [0] background.",
+                        "acceptedAnswers": ["socioeconomic"],
+                        "explanation": "定位 A 段第二句“failed to control for socioeconomic status”，overlooked 对应 failed to control for，background 对应 status，填原词 socioeconomic。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q9",
+                        "subKind": "gap",
+                        "wordLimit": "NO MORE THAN TWO WORDS",
+                        "promptTemplate": "Enhanced white-matter connectivity equips older bilingual adults with [0] that helps neural signals bypass damaged tissue.",
+                        "acceptedAnswers": ["cognitive reserve"],
+                        "explanation": "定位 E 段末句“enhanced white-matter connectivity provides cognitive reserve, allowing ageing neural networks to route signals around damaged tissue”。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q10",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "MRI studies show that structural [0] continues in adult learners who actively engage in intensive language courses.",
+                        "acceptedAnswers": ["plasticity"],
+                        "explanation": "定位 F 段首句“structural brain plasticity is not restricted to individuals who acquired two tongues before kindergarten”，填原词 plasticity。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q11",
+                        "subKind": "mcq",
+                        "prompt": "According to Paragraph C, why do adult bilinguals pause slightly more often on rare nouns?",
+                        "options": [
+                            "Dividing daily speech halves how often each specific label is used.",
+                            "Storing two grammars crowds out conceptual knowledge of rare tools.",
+                            "Switching tongues damages auditory memory for unfamiliar syllables.",
+                            "Suppressing accents consumes excessive energy during picture tests.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "C 段末句指出延迟并非概念知识不足，而是因为日常言语在两语间平分，每个特定语言名词的使用频率大约减半（weaker frequency links per individual label）。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q12",
+                        "subKind": "mcq",
+                        "prompt": "What explanation does Paragraph D give for inconsistent Stroop test findings among college students?",
+                        "options": [
+                            "University volunteers routinely misreport their home language fluency.",
+                            "Young adults already process cognitive tasks near biological ceilings.",
+                            "Laboratory conflict screens favour participants trained in video games.",
+                            "Monolingual undergraduates study foreign literature during high school.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "D 段第二句指出大学生本身已处于生物处理速度的巅峰（already operate at peak biological processing speed），天花板效应掩盖了组间差异。",
+                    },
+                    {
+                        "qId": "L6.1_sp_q13",
+                        "subKind": "mcq",
+                        "prompt": "In Paragraph F, cortical thickening among adult learners depended most strongly on which factor?",
+                        "options": [
+                            "Childhood exposure to musical training before entering university.",
+                            "Natural aptitude for memorising complex grammatical paradigms.",
+                            "Consistent daily participation and active spoken word retrieval.",
+                            "Residing permanently abroad inside a monolingual host household.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "F 段第三句明确指出神经适应幅度与天赋关联较小，而主要取决于“sustained daily engagement and active conversational retrieval”。",
+                    },
                 ],
             },
         ],
@@ -3621,12 +4643,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.2_s1",
                 "badge": "20秒黄金律 1/3",
                 "headline": "Part 1 是破冰快问快答！最佳长度 = 15~22 秒（2~3 句鲜活短话）",
-                "explanation": (
-                    "Part 1 考官要在 4~5 分钟内问完 3 个日常话题（共约 11 道小题），千万避开两类极端失分：\n"
-                    "- ❌ **审讯式蹦单字**：*Do you drink coffee? — Yes, every morning.*（话太短，考官根本测不出你的词汇和句法上限，只能给 5.0~5.5）；\n"
-                    "- ❌ **演讲式背大段**：一口气背 90 秒咖啡历史，考官被迫强行打断且怀疑你背模板！\n"
-                    "- ✅ **20 秒黄金公式**：**`1 句换词程度表态 + 1~2 句具体生活画面或今昔小对比`**，干脆利落收尾！"
-                ),
+                "explanation": "Part 1 考官要在 4~5 分钟内问完 3 个日常话题（共约 11 道小题），千万避开两类极端失分：\n- ❌ **审讯式蹦单字**：*Do you drink coffee? — Yes, every morning.*（话太短，考官根本测不出你的词汇和句法上限，只能给 5.0~5.5）；\n- ❌ **演讲式背大段**：一口气背 90 秒咖啡历史，考官被迫强行打断且怀疑你背模板！\n- ✅ **20 秒黄金公式**：**`1 句换词程度表态 + 1~2 句具体生活画面或今昔小对比`**，干脆利落收尾！",
                 "visualExample": {
                     "sentence": "Definitely — grabbing an iced americano before my morning commute helps me power through a hectic schedule.",
                     "highlights": [
@@ -3653,12 +4670,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.2_s2",
                 "badge": "表态不复读 2/3",
                 "headline": "首句表态严禁原词复读题干！正反四组母语程度词伙张口就来",
-                "explanation": (
-                    "考官问 *Do you like watching films?*，如果你答 *Yes, I like watching films*，Lexical Resource（词汇分）一分都加不到！立刻换成母语者高频态度壳：\n"
-                    "- **非常喜欢**：`I'm really into...` / `Absolutely, it's my go-to way to unwind after work.`（这是我下班解压的首选方式）\n"
-                    "- **看情况/偶尔**：`Only occasionally, when my schedule allows.`\n"
-                    "- **不太感冒**：`Not really, loud cinemas aren't quite my cup of tea — I'd rather curl up at home.`"
-                ),
+                "explanation": "考官问 *Do you like watching films?*，如果你答 *Yes, I like watching films*，Lexical Resource（词汇分）一分都加不到！立刻换成母语者高频态度壳：\n- **非常喜欢**：`I'm really into...` / `Absolutely, it's my go-to way to unwind after work.`（这是我下班解压的首选方式）\n- **看情况/偶尔**：`Only occasionally, when my schedule allows.`\n- **不太感冒**：`Not really, loud cinemas aren't quite my cup of tea — I'd rather curl up at home.`",
                 "visualExample": {
                     "sentence": "Listening to jazz podcasts is my go-to way to unwind in a cosy corner after a hectic day.",
                     "highlights": [
@@ -3684,10 +4696,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.2_s3",
                 "badge": "今昔对比钩 3/3",
                 "headline": "Part 1 暗秀多时态神技：用「I used to..., whereas nowadays I prioritise...」秒提 GRA",
-                "explanation": (
-                    "谁说 Part 1 只能用一般现在时？在睡眠、阅读、穿衣、社交等任何日常习惯题里，只要用 **`I used to + 过去习惯, whereas nowadays I prioritise + 现在习惯`** 做个今昔小对比：\n"
-                    "- 不仅完全不需要费脑子编复杂理由，**一句话里自然秀出了过去习惯 `used to` + 转折连词 `whereas` + 现在时动词 `prioritise`**，考官在 GRA 栏直接给你打高分！"
-                ),
+                "explanation": "谁说 Part 1 只能用一般现在时？在睡眠、阅读、穿衣、社交等任何日常习惯题里，只要用 **`I used to + 过去习惯, whereas nowadays I prioritise + 现在习惯`** 做个今昔小对比：\n- 不仅完全不需要费脑子编复杂理由，**一句话里自然秀出了过去习惯 `used to` + 转折连词 `whereas` + 现在时动词 `prioritise`**，考官在 GRA 栏直接给你打高分！",
                 "visualExample": {
                     "sentence": "I used to stay up late scrolling through short videos, whereas nowadays I prioritise early sleep on weekdays.",
                     "highlights": [
@@ -3770,46 +4779,95 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "Part 1 工作学习与居住街区快答串联（Work Routine & Neighbourhood Chat）",
+            "title": "Part 1 破冰快问快答语用学：二十秒节奏、鲜活词伙与今昔时态对比（Pragmatics of Part 1 Rapid Exchanges）",
             "segments": [
+                {
+                    "text": "The opening four to five minutes of the IELTS Speaking test—Part 1—operate as a rapid pragmatic warm-up covering three everyday topic sets such as work or study schedules, residential neighbourhoods, and leisure habits.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Because the examiner must cycle through roughly eleven micro-questions within a strict time ceiling, pacing errors fall into two opposite extremes: monosyllabic three-word replies that starve the assessor of ratable language, or rehearsed ninety-second monologues that force awkward interruptions.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Corpus analysis of Band 7.0 to 8.0 Part 1 transcripts reveals an optimal turn architecture lasting fifteen to twenty-two seconds, built from two or three brisk clauses: an idiomatic degree stance followed immediately by one concrete sensory detail or a brief past-versus-present contrast.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Observe how a single cohesive response cluster weaves together study workload, local living environment, and evening relaxation without repeating any prompt verb verbatim.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Honestly,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "my final-year university timetable", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "my final-year university timetable",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "gets pretty", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "hectic", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "hectic"},
-                {"text": "on weekdays,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "so I listen to comedy podcasts during my morning subway", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "from Monday to Thursday,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "so I queue up comedy podcasts during my forty-minute morning subway",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "commute.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "commute"},
-                {"text": "Luckily,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "I live in a", "grammarRole": "normal", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "Luckily, I rent a small flat in a",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "vibrant", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "vibrant"},
-                {"text": "riverside neighbourhood.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "I used to stay up late gaming,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "riverside district lined with independent bookshops and late-night fruit stalls.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "I used to stay up past midnight gaming,",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "whereas nowadays", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "I", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "prioritise", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "prioritise"},
-                {"text": "early rest", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "and", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "early rest and", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "occasionally", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "occasionally"},
-                {"text": "drop into a", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "cosy", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "cosy"},
-                {"text": "bakery downstairs to", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "drop into a", "grammarRole": "normal", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "cosy", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "cosy"},
+                {"text": "corner bakery downstairs to", "grammarRole": "normal", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "unwind", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "unwind"},
                 {"text": "with hot cocoa.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "Three scoring mechanisms explain why examiners consistently award high Lexical Resource and Grammatical Range marks to turns structured like this. First, lexical paraphrasing begins on syllable one. When asked 'Do you like watching films?' or 'Are you busy on weekdays?', echoing 'Yes, I like watching films' or 'Yes, I am very busy' demonstrates zero productive vocabulary beyond the examiner's own script. Substituting natural stance frames—such as 'Quite a lot, actually', 'It's my go-to way to switch off', 'Only when my schedule allows', or 'Not really, crowded malls aren't quite my cup of tea'—signals immediate idiomatic control without sounding theatrical or archaic. Second, specificity anchors credibility. Abstract adjectives like 'nice', 'convenient', and 'good' flatten spoken descriptions, whereas micro-scenes—an iced americano before catching Line 4, sizzling street skewers noisy below the balcony, or browsing second-hand vinyl stalls on Sunday afternoons—paint effortless visual texture using accessible everyday nouns. Even negative preferences become productive opportunities when candidates pivot smoothly: declining tennis because racket sports feel exhausting allows an instant transition toward evening riverside jogging. Third, strategic temporal and situational contrast breaks the monotony of flat present-simple sentences. Many candidates mistakenly treat Part 1 as a present-tense-only zone, producing eleven consecutive 'I usually... and I often...' responses that cap grammatical range around Band 6.0. Embedding the compact contrast frame 'I used to..., whereas nowadays I...' naturally deploys past-habit morphology alongside subordinators and higher-register verbs in under ten seconds, requiring zero complex philosophical brainstorming. Similarly, conditional or scenario splitting—'It depends: for bulky groceries I rely on delivery apps, whereas for winter coats I prefer trying fabrics in person'—demonstrates flexible clause subordination while mirroring how articulate speakers genuinely answer lifestyle questions. Acoustic timing studies of live interviews further confirm that twenty-second turns ending with a decisive falling intonation cue the examiner cleanly to advance to the next prompt, creating a brisk, cooperative conversational rapport. Mastering Part 1 therefore requires neither memorising encyclopaedic topic essays nor hunting obscure dictionary idioms; instead, pairing non-echoic stance openers with vivid daily collocations and effortless past-present contrasts turns the opening four minutes into a calm, high-scoring launchpad for the entire speaking test. To internalise this twenty-second rhythm across the thirty most frequent Part 1 themes—ranging from public transport, indoor plants, and rainy weather to childhood toys, handwriting, and weekend cooking—learners should practise rapid three-question sprint drills under a visible twenty-second timer. Whenever an unfamiliar micro-topic such as 'collecting stamps or souvenirs' or 'looking at the night sky' appears unexpectedly, honesty combined with a quick pivot prevents awkward silence. Admitting 'To be honest, astronomy has never really crossed my mind because city light pollution hides most stars, though I still remember seeing a breathtaking Milky Way once during a high-altitude camping trip' satisfies every assessment criterion naturally. Notice how that impromptu reply avoids repeating the examiner's exact phrasing, grounds its explanation in an observable urban reality, and slips effortlessly from present-perfect negative experience into a vivid past-tense sensory snapshot. Furthermore, pronunciation clarity in Part 1 benefits enormously from chunking collocations as single rhythmic units rather than stressing every function word equally. Placing primary nuclear stress on content anchors—'HECTIC timetable', 'MORNING commute', 'COSY corner bakery', 'GO-TO way to UNWIND'—while reducing unstressed prepositions and pronouns produces the natural English stress-timed cadence required for Band 7.0+ Pronunciation. By keeping Part 1 brisk, genuine, lexically varied, and grammatically elastic, candidates establish an immediate impression of effortless communicative competence before the cue card even opens. Consistent five-minute daily warm-ups across three random everyday themes—recording twenty-second answers without looking at notes and checking that every opening clause paraphrases the prompt—rapidly cement this relaxed conversational reflex.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "说实话，我大四的课表在工作日相当忙碌紧凑，所以我会在早高峰地铁通勤时听喜剧播客。"
-                "幸运的是，我住在一个充满活力的滨江街区。"
-                "我以前经常熬夜打游戏，而现在我会优先保证早睡，偶尔还会溜达到楼下温馨的面包房喝杯热可可放松解压。"
-            ),
+            "fullZhTranslation": "雅思口语开场四至五分钟的 Part 1 是围绕工作学习、居住街区与日常休闲展开的语用热身。由于考官需在严格时限内推进约十一道小题，单字蹦答无法展示语言上限，而九十秒长篇背诵又会迫使考官打断。7.0–8.0 分语料库分析表明，最佳回合时长为 15–22 秒（两到三句干脆短话）：一句不复读题干的地道程度表态，紧接一个具象生活画面或简短今昔对比。例如：说实话，我大四课表在周一至周四相当忙碌紧凑（hectic），所以早高峰四十分钟地铁通勤（commute）时我会听喜剧播客；幸运的是我住在充满活力（vibrant）的滨江街区；我以前常熬夜打游戏，而如今优先保证（prioritise）早睡，偶尔（occasionally）溜达到楼下温馨（cosy）的面包房喝杯热可可放松解压（unwind）。这一结构之所以高分，源于三重机制：第一，首词即同义换词表态，拒绝原词复读考官题干；第二，用冰美式、四号线地铁、楼下小摊等生活微景替代空洞的 very nice；第三，借助『I used to..., whereas nowadays I...』今昔对比或分场景句式自然秀出跨时态与从句掌控力。即便遇到看星空、集邮等冷门小题，坦诚承认日常少接触并顺势拐向一次露营看银河的真实片段，同时把重音稳落在核心意群词伙上，就能在开场四分钟稳稳立住 7.0+ 沟通印象。",
             "comprehensionCheck": {
-                "question": "这段 60 词的 Part 1 示范语料是如何一石三鸟通吃『Study/Work』『Accommodation/Area』『Evening Routine』三大必考话题的？",
+                "question": "综合全文语料库分析与示范片段，Part 1 快答是如何同时通吃工作学习、居住街区与晚间作息三大必考话题并拿高分的？",
                 "options": [
                     "针对每个话题分别背诵一段正式学术定义，全程采用被动语态与抽象统计名词来提升日常问答的书面严谨度",
-                    "不堆砌生僻书面大词，靠鲜活日常词伙串联通勤与街区画面，并用过去习惯句式与转折连词亮出今昔时态对比",
+                    "首句换词表态不复读，靠鲜活日常词伙勾勒微景，并用过去习惯句式与转折连词亮出今昔对比",
                     "用简短的肯定单句逐一回应三个话题，刻意省略所有时间状语与转折连词，把每道题作答时长严格压缩在五秒内",
                 ],
                 "correctIndex": 1,
-                "explanation": "Part 1 考官最看重地道鲜活的生活化词伙（hectic timetable / morning commute / vibrant neighbourhood / cosy bakery / unwind）以及 used to... whereas nowadays... 自然融入闲聊的今昔对比句式。",
+                "explanation": "Part 1 黄金法则是 15–22 秒内完成『换词程度表态 + 鲜活生活化词伙微景（hectic timetable / morning commute / vibrant district / cosy bakery / unwind）+ used to... whereas nowadays... 今昔对比秀多时态』。",
             },
         },
         "scaffoldedDrills": [
@@ -3853,14 +4911,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "kind": "dual_mode_sentence_builder",
                 "zhPrompt": "在忙碌紧凑的一天结束后，去温馨的街角咖啡馆坐坐是我首选的解压方式。",
                 "grammarHint": "前置时间挂件(After a hectic day,) + 动名词主语(visiting a cosy corner cafe) + is my go-to way to unwind。",
-                "chunks": [
-                    "after a hectic day,",
-                    "visiting a cosy",
-                    "corner cafe",
-                    "is my",
-                    "go-to way",
-                    "to unwind",
-                ],
+                "chunks": ["after a hectic day,", "visiting a cosy", "corner cafe", "is my", "go-to way", "to unwind"],
                 "distractorChunks": ["visit cosy", "to unwinding"],
                 "fullSentence": "After a hectic day, visiting a cosy corner cafe is my go-to way to unwind.",
             },
@@ -3888,6 +4939,176 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                     {"stem": "full of life and energy", "paraphrase": "vibrant", "zh": "充满活力的，热闹的", "ruleType": "近义替换"},
                 ],
             },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "海绵城市水文学与透水流域生态修复（Urban Sponge-City Hydrology & Permeable Watersheds）",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": "For over a century, municipal drainage engineering rested on a single hydraulic doctrine: expel rainwater from city streets as rapidly as concrete pipes and straightened river channels could carry it downstream. While buried storm sewers protected nineteenth-century districts from stagnant waterborne disease, rapid metropolitan expansion covered up to eighty percent of urban watersheds beneath impermeable asphalt, rooftops, and compacted car parks. Natural forest soils once intercepted rainfall through leaf canopies and root channels, releasing moisture slowly over weeks, whereas paved avenues shed over ninety percent of precipitation immediately as fast-moving surface sheets. During intense convective cloudbursts, rain striking sealed surfaces cannot infiltrate underlying soil; instead, runoff surges into trunk culverts within minutes, overwhelming pumping stations and inundating subway tunnels. Hydrological gauges across rapidly urbanising river basins show peak storm discharge arriving up to four times faster than in pre-development grassland catchments of identical area.",
+                    },
+                    {
+                        "label": "B",
+                        "text": "Paradoxically, cities crippled by flash flooding during summer monsoons frequently suffer acute groundwater depletion during dry autumn months. Because conventional grey infrastructure shunts storm runoff straight out to coastal estuaries, local aquifers receive minimal seasonal recharge, causing land subsidence beneath high-rise districts and drying out urban creek beds. In several delta metropolises, sinking ground elevations have fractured buried gas mains and lowered floodwalls relative to rising tidal surges, compounding long-term coastal vulnerability. Recognising this dual pathology, hydrologists and landscape architects pioneered the 'sponge city' paradigm—an ecological engineering model designed to absorb, filter, detain, and gradually release precipitation close to where raindrops fall. Rather than fighting gravity with ever-wider concrete conduits, sponge planning treats every park, courtyard, and boulevard median as a distributed micro-reservoir.",
+                    },
+                    {
+                        "label": "C",
+                        "text": "At street scale, sponge retrofits replace kerbside concrete medians with sunken bioswales, cellular porous pavements, and engineered rain gardens layered over crushed-gravel storage beds. Rather than acting as ornamental flowerbeds, bioswales utilise deep-rooted native sedges and sandy loam amended with biochar to trap heavy metals, tyre microplastics, and petroleum residues washed off busy roadways. Perforated overflow risers set ten centimetres above the soil bed ensure that once ponding reaches capacity, surplus water drains safely into secondary pipes without flooding adjacent shopfronts. Microbial biofilms colonising plant roots break down organic hydrocarbons while slowing peak discharge velocity, trimming localized street runoff volumes by more than half during moderate storms. Water-quality sampling downstream of retrofitted avenues routinely records seventy-percent reductions in suspended sediment and dissolved copper loads entering municipal rivers.",
+                    },
+                    {
+                        "label": "D",
+                        "text": "Beyond neighbourhood pavements, catchment-wide resilience requires reconnecting channelised rivers to terraced wetland floodplains and multipurpose detention parks. Removing vertical concrete embankments allows meandering reed beds and willow marshes to absorb lateral river swells while restoring spawning habitats for native amphibians and migratory waterfowl. During dry weeks, amphitheatre lawns and sunken sports courts along restored riverbanks serve thousands of joggers and families; when typhoon warnings arrive, automated sluice gates divert excess river crest volumes into those vegetated basins for forty-eight hours. Stored stormwater then percolates downward into shallow aquifers or feeds filtered cisterns used for municipal street washing and park irrigation, cutting potable tap-water demand. Elevated timber boardwalks allow residents to cross above inundated marsh terraces safely, turning seasonal flood management into a visible civic landscape educational feature.",
+                    },
+                    {
+                        "label": "E",
+                        "text": "Despite impressive pilot outcomes across thirty demonstration cities, civil engineers warn against treating green infrastructure as a standalone replacement for deep drainage tunnels. Once three consecutive days of torrential rain saturate soil pores completely, even well-maintained wetlands and permeable bricks lose absorptive capacity, behaving much like ordinary paved surfaces when a fourth storm hits. Cold-climate cities face additional freeze-thaw stresses if water trapped inside poorly drained sub-base gravel expands during sudden sub-zero nights, requiring frost-resistant aggregate gradations below the frost line. Furthermore, porous asphalt clogs rapidly with winter road grit unless municipalities fund vacuum-sweeping fleets, and dense clay subsoils in certain river deltas restrict vertical infiltration without underdrain pipes.",
+                    },
+                    {
+                        "label": "F",
+                        "text": "Consequently, contemporary urban hydrology favours hybrid 'green-grey' integration rather than ideological purism. Distributed rain gardens, green roofs, and wetland corridors handle everyday rainfall events, filter non-point pollution, and cool urban heat islands by two to three degrees through evapotranspiration. Real-time telemetry sensors embedded across soil beds and weir gates now feed weather-radar forecasts into automated valve networks, pre-draining detention ponds twelve hours before a major cyclone makes landfall. Beneath them, deep storage caverns and high-capacity relief sewers remain essential insurance against once-in-a-century extreme downpours. Aligning surface ecological landscapes with subterranean hydraulic safety nets offers coastal and inland megacities alike a pragmatic blueprint for climate adaptation.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "L6.2_sp_q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "Street-level filtration of traffic pollutants through planted trenches",
+                            "How rapid expulsion starves aquifers and inspired absorptive design",
+                            "Physical saturation limits and maintenance demands of green surfaces",
+                            "Combining surface ecological features with deep subterranean drains",
+                            "Historical triumph of nineteenth-century concrete sewer networks",
+                            "Dual-use riverside parks that store flood crests and supply non-potable water",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "B 段揭示了传统快排管网导致暴雨内涝与旱季地下水枯竭（地面沉降）并存的悖论，由此催生出就地吸纳、缓释雨水的海绵城市范式。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "C",
+                        "options": [
+                            "Street-level filtration of traffic pollutants through planted trenches",
+                            "How rapid expulsion starves aquifers and inspired absorptive design",
+                            "Physical saturation limits and maintenance demands of green surfaces",
+                            "Combining surface ecological features with deep subterranean drains",
+                            "Historical triumph of nineteenth-century concrete sewer networks",
+                            "Dual-use riverside parks that store flood crests and supply non-potable water",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "C 段聚焦街道尺度的下沉式生物滞留沟、透水铺装及根际微生物膜如何拦截重金属、轮胎微塑料与油污并削减径流峰值。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "E",
+                        "options": [
+                            "Street-level filtration of traffic pollutants through planted trenches",
+                            "How rapid expulsion starves aquifers and inspired absorptive design",
+                            "Physical saturation limits and maintenance demands of green surfaces",
+                            "Combining surface ecological features with deep subterranean drains",
+                            "Historical triumph of nineteenth-century concrete sewer networks",
+                            "Dual-use riverside parks that store flood crests and supply non-potable water",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "E 段指出绿色海绵设施的物理上限与运维瓶颈：连日暴雨令土壤孔隙饱和后吸纳失效、透水沥青需真空清扫车防堵塞，以及黏土层渗透受限。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q4",
+                        "subKind": "tfng",
+                        "statement": "Conventional storm sewers replenish local groundwater reserves effectively during heavy summer rains.",
+                        "answer": "FALSE",
+                        "explanation": "B 段指出传统灰色管网将暴雨径流直接排向河口，导致当地含水层几乎得不到季节性补给（local aquifers receive minimal seasonal recharge），与题干矛盾。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q5",
+                        "subKind": "tfng",
+                        "statement": "Installing porous asphalt costs municipalities less over twenty years than expanding deep concrete culverts.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "E 段提到透水沥青需要资助真空清扫车防止堵塞，F 段强调绿灰结合，但全文从未比较透水沥青与深层混凝土暗渠在二十年周期内的总成本高低。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q6",
+                        "subKind": "tfng",
+                        "statement": "Detention parks along restored rivers remain accessible for public recreation during dry weather.",
+                        "answer": "TRUE",
+                        "explanation": "D 段第二句明确指出“During dry weeks, amphitheatre lawns and sunken sports courts along restored riverbanks serve thousands of joggers and families”。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q7",
+                        "subKind": "tfng",
+                        "statement": "Green wetlands and permeable pavements alone can handle any extreme rainstorm without underground tunnels.",
+                        "answer": "FALSE",
+                        "explanation": "E 段首句警告不可将绿色设施当作深层排涝隧道的独立替代品（warn against treating green infrastructure as a standalone replacement），连日暴雨饱和后仍需地下深隧兜底。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q8",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Depleting underground aquifers beneath dense tower districts can trigger gradual land [0].",
+                        "acceptedAnswers": ["subsidence"],
+                        "explanation": "定位 B 段第二句“local aquifers receive minimal seasonal recharge, causing land subsidence beneath high-rise districts”，填原词 subsidence。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q9",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Sandy soil inside roadside bioswales is enriched with [0] to help capture heavy metals and tyre particles.",
+                        "acceptedAnswers": ["biochar"],
+                        "explanation": "定位 C 段第二句“sandy loam amended with biochar to trap heavy metals, tyre microplastics”，enriched with 对应 amended with，填原词 biochar。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q10",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Vegetated sponge corridors help lower summer city temperatures by up to three degrees via [0].",
+                        "acceptedAnswers": ["evapotranspiration"],
+                        "explanation": "定位 F 段第二句“cool urban heat islands by two to three degrees through evapotranspiration”，via 对应 through，填原词 evapotranspiration。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q11",
+                        "subKind": "mcq",
+                        "prompt": "Why do sealed asphalt roadways cause sudden urban flooding during intense cloudbursts?",
+                        "options": [
+                            "Concrete kerbs trap heat that accelerates local thunderstorm formation.",
+                            "Subway ventilation shafts draw river water upward toward street level.",
+                            "Ageing pumping stations shut down automatically whenever rain begins.",
+                            "Waterproof surfaces block soil absorption and rush runoff into drains.",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "A 段末句指出雨水落到封闭不透水路面上无法渗入土壤（cannot infiltrate underlying soil），几分钟内涌入主干暗渠压垮泵站。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q12",
+                        "subKind": "mcq",
+                        "prompt": "How is stormwater collected inside riverside detention basins utilised afterward?",
+                        "options": [
+                            "It recharges aquifers or supplies filtered water for street cleaning.",
+                            "It feeds high-pressure turbines to generate neighbourhood electricity.",
+                            "It flows directly into household taps without further chemical treatment.",
+                            "It flushes industrial harbour sediment out toward deep ocean trenches.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "D 段末句说明蓄存雨水一方面下渗补给浅层含水层，另一方面进入过滤蓄水池用于市政洗街与公园灌溉，减少饮用自来水消耗。",
+                    },
+                    {
+                        "qId": "L6.2_sp_q13",
+                        "subKind": "mcq",
+                        "prompt": "What operational challenge of porous asphalt is highlighted in Paragraph E?",
+                        "options": [
+                            "Tree roots fracture permeable road surfaces within two summer seasons.",
+                            "Winter grit blocks pavement pores unless vacuum sweepers clean them.",
+                            "Heavy buses crush gravel storage beds beneath suburban intersections.",
+                            "Biofilms release unpleasant odours along crowded commercial avenues.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "E 段末句指出“porous asphalt clogs rapidly with winter road grit unless municipalities fund vacuum-sweeping fleets”。",
+                    },
+                ],
+            },
         ],
         "optionalSearchKeywords": ["雅思口语 Part 1 20秒答题公式", "Part 1 工作学习家乡 高频词伙", "雅思口语 替换 relax busy 的地道词"],
     },
@@ -3907,12 +5128,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.3_s1",
                 "badge": "四大母题串讲 1/3",
                 "headline": "每季 50+ 道题卡怎么背得完？4 张真实母题卡「改头换尾」通杀 80% 题库！",
-                "explanation": (
-                    "剑桥 Part 2 题库全归属**「人物、地点、物品、事件」四大母题**。中间 85 秒真实感官故事完全复用，**只改开头第 1 句与结尾最后 1 句扣题钩（Hook）**，瞬间一卡串八题：\n"
-                    "- 🌧️ **地点+事件双栖卡（暴雨封路改道 `detour`，偶遇宁静临江古镇老茶馆）** ➔ 串讲：*计划被打乱 / 远离喧嚣安静地 / 省钱活动 / 难忘旅行 / 和朋友共度时光*；\n"
-                    "- 💻 **物品+技能双栖卡（照视频修好死机笔记本 / 降噪耳机）** ➔ 串讲：*离不开的物品 / 省钱经历 / 网上学技能 / 克服困难*；\n"
-                    "- 👩‍🏫 **万能人物卡（耐心带我破冰的学姐导师 `mentor`）** ➔ 串讲：*乐于助人的人 / 擅长沟通的人 / 给好建议的人 / 钦佩的长辈或前辈*。"
-                ),
+                "explanation": "剑桥 Part 2 题库全归属**「人物、地点、物品、事件」四大母题**。中间 85 秒真实感官故事完全复用，**只改开头第 1 句与结尾最后 1 句扣题钩（Hook）**，瞬间一卡串八题：\n- 🌧️ **地点+事件双栖卡（暴雨封路改道 `detour`，偶遇宁静临江古镇老茶馆）** ➔ 串讲：*计划被打乱 / 远离喧嚣安静地 / 省钱活动 / 难忘旅行 / 和朋友共度时光*；\n- 💻 **物品+技能双栖卡（照视频修好死机笔记本 / 降噪耳机）** ➔ 串讲：*离不开的物品 / 省钱经历 / 网上学技能 / 克服困难*；\n- 👩‍🏫 **万能人物卡（耐心带我破冰的学姐导师 `mentor`）** ➔ 串讲：*乐于助人的人 / 擅长沟通的人 / 给好建议的人 / 钦佩的长辈或前辈*。",
                 "visualExample": {
                     "sentence": "Taking that unexpected detour turned into pure serendipity because we stumbled upon a tranquil riverside town free of commercialised shops.",
                     "highlights": [
@@ -3938,14 +5154,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.3_s2",
                 "badge": "60秒十字白板 2/3",
                 "headline": "考场 1 分钟准备期写完整句 = 自杀！画「十字四格 10 个过去式关键词」",
-                "explanation": (
-                    "真考只给你 **60 秒** 准备！如果你低头默写第一句长句或写中文字，写完一行半就被叫停开口，说到第 40 秒必大脑空白！\n"
-                    "- **十字四格白板法**：在草稿纸画个十字分成 4 格：\n"
-                    "  ① **背景格**：`last autumn / highway flooded`；\n"
-                    "  ② **转折格**：`took detour / stone bridge`；\n"
-                    "  ③ **五感动作格**：`sipped jasmine tea / misty river / zero commercialised stalls`；\n"
-                    "  ④ **升华扣题格**：`pure serendipity / memorable & cheap`。扫一个词脱口说两句短话，稳稳即兴（`improvise`）填满 120 秒！"
-                ),
+                "explanation": "真考只给你 **60 秒** 准备！如果你低头默写第一句长句或写中文字，写完一行半就被叫停开口，说到第 40 秒必大脑空白！\n- **十字四格白板法**：在草稿纸画个十字分成 4 格：\n  ① **背景格**：`last autumn / highway flooded`；\n  ② **转折格**：`took detour / stone bridge`；\n  ③ **五感动作格**：`sipped jasmine tea / misty river / zero commercialised stalls`；\n  ④ **升华扣题格**：`pure serendipity / memorable & cheap`。扫一个词脱口说两句短话，稳稳即兴（`improvise`）填满 120 秒！",
                 "visualExample": {
                     "sentence": "Jotting down ten past-tense action keywords lets you improvise smoothly for two full minutes without awkward pauses.",
                     "highlights": [
@@ -3971,17 +5180,18 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.3_s3",
                 "badge": "被叫停别慌 3/3",
                 "headline": "讲到 2 分钟被考官微笑打断（Thank you）是大好事！证明续航完全达标",
-                "explanation": (
-                    "无数第一次上考场的同学因为讲得正嗨被考官抬手说 `Thank you.` 打断，出来哭着以为自己说砸了——\n"
-                    "- **考场真相**：考官手里掐着秒表，Part 2 上限硬卡 **120 秒**，到点**必须打断**进入 Part 3！能说到被考官打断，恰恰证明你没有在 1 分 10 秒时词穷冷场，流利度续航稳居 6.5~7.5 档！"
-                ),
+                "explanation": "无数第一次上考场的同学因为讲得正嗨被考官抬手说 `Thank you.` 打断，出来哭着以为自己说砸了——\n- **考场真相**：考官手里掐着秒表，Part 2 上限硬卡 **120 秒**，到点**必须打断**进入 Part 3！能说到被考官打断，恰恰证明你没有在 1 分 10 秒时词穷冷场，流利度续航稳居 6.5~7.5 档！",
                 "visualExample": {
                     "sentence": "My patient lab mentor shared practical tips that turned an overwhelming research project into a memorable milestone.",
                     "highlights": [
                         {"text": "My patient lab mentor", "role": "subject", "label": "万能人物母题核心主角"},
                         {"text": "shared", "role": "verb", "label": "过去时核心动词"},
                         {"text": "practical tips", "role": "object", "label": "具体帮助内容"},
-                        {"text": "that turned an overwhelming research project into a memorable milestone", "role": "modifier", "label": "前后反差扣题(难忘里程碑)"},
+                        {
+                            "text": "that turned an overwhelming research project into a memorable milestone",
+                            "role": "modifier",
+                            "label": "前后反差扣题(难忘里程碑)",
+                        },
                     ],
                     "zhTranslation": "我耐心的实验室导师学姐分享了许多实用技巧，把一项令人抓狂的科研项目变成了一段难忘的成长里程碑。",
                 },
@@ -4056,46 +5266,91 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "一卡串六题核心故事：暴雨改道邂逅静谧古镇（Rainstorm Detour to a River Town）",
+            "title": "Part 2 叙事图式迁移、四大母题串讲工程与六十秒白板编码法（Narrative Schema Transfer & Cue-Card Encoding）",
             "segments": [
+                {
+                    "text": "Facing a seasonal pool of over fifty IELTS Speaking Part 2 cue cards, many candidates attempt the impossible task of writing and memorising fifty separate two-minute scripts.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Cognitive load theory explains why verbatim script memorisation collapses under exam conditions: during the strict sixty-second preparation window, attempting to write full thirty-word sentences produces barely two lines of text before the examiner announces that preparation time is over.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Once those two written lines are spoken within fifteen seconds, the candidate stares at an empty page, caught in a triple bottleneck of inventing plot details, translating Chinese thoughts, and conjugating English past-tense verbs simultaneously.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Strategic candidates solve both problems through narrative schema transfer—crafting four sensory-rich core experiences spanning People, Places, Objects, and Events, then adapting only the opening and closing fifteen-second framing hooks while encoding ten past-tense keywords on a four-quadrant scratchpad.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Examine how one versatile riverside story embeds overlapping anchors capable of addressing at least six distinct cue cards.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Last autumn,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "my former lab", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "my former laboratory", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "mentor", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "mentor"},
-                {"text": "and I", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Senior Lin and I", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "had to", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "improvise", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "improvise"},
-                {"text": "our weekend road trip when heavy rain closed the main highway.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Forced to take a", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "our weekend road trip when a sudden rainstorm flooded the expressway.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "Forced to take a rural", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "detour,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "detour"},
-                {"text": "we", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "stumbled upon", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "a", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "tranquil", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "tranquil"},
-                {"text": "riverside village untouched by", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "we stumbled upon a", "grammarRole": "normal", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "tranquil", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "tranquil"},
+                {
+                    "text": "stone-bridge village completely untouched by",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "commercialised", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "commercialised"},
-                {"text": "souvenir stalls.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "By pure", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "souvenir stalls.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "By pure", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "serendipity,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "serendipity"},
-                {"text": "sipping cheap jasmine tea beside the misty water", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "sipping ten-yuan jasmine tea beneath a bamboo awning beside misty water",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "became", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "our most", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "memorable", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "memorable"},
-                {"text": "escape.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "weekend escape.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "Deconstructing this core narrative reveals why 'same story kernel, tailored outer hooks' satisfies strict Task Relevance criteria without sounding canned. The central eighty-five seconds—rain drumming on the windshield, exiting onto a winding country lane, smelling freshly steamed pastries under mossy eaves, and watching wooden fishing boats drift past—stay anchored in authentic personal memory. Yet the outer shell pivots cleanly to match whatever card appears on the desk. If the prompt asks for 'an inexpensive outdoor or leisure activity', the opening sentence highlights that the entire afternoon cost under ten yuan with zero entrance fee, and the closing reflection contrasts low-cost simplicity against overpriced theme parks. If the prompt asks for 'a time when an original plan changed', the opening foregrounds the cancelled mountain hike and flooded highway, while the conclusion celebrates staying adaptable when schedules collapse. If the card shifts to 'a quiet place away from urban noise' or 'a helpful person you admire', the speaker zooms slightly further into either the non-commercialised river terrace or Senior Lin's calm navigation and patient research guidance. To deliver those two minutes smoothly in real time, the sixty-second preparation grid divides the scratchpad into four rapid quadrants: Context ('last autumn / highway flooded'), Turning Point ('rural detour / stone bridge'), Sensory Actions ('jasmine tea / misty river / zero souvenir loudspeakers'), and Theme Hook ('pure serendipity / cheap & restorative'). Crucially, every action verb written inside the grid is pre-conjugated into the past tense—flooded, exited, stumbled, sipped, chatted—feeding ready-made grammatical forms straight to the speaker's articulators. Finally, candidates must understand examiner timing protocol at the two-minute mark. When an examiner smiles, raises a hand, and says 'Thank you' while you are still elaborating on your fourth quadrant, that interruption is never a penalty; examiners are procedurally required to cap Part 2 at exactly one hundred and twenty seconds so Part 3 stays on schedule. Conversely, if you finish your four quadrants at ninety-five seconds and notice the examiner nodding expectantly, attaching a natural future-projection coda—'If I get a free weekend next spring, I would love to bring my parents back to that exact teahouse'—effortlessly bridges the final twenty-five seconds while showcasing conditional syntax. Applying the same four-card engineering principle across the remaining three macro-categories completes an airtight Part 2 portfolio. Alongside the 'rainstorm riverside village detour' card (which covers Places and unexpected Events) and the 'patient laboratory Senior Lin' card (which covers helpful, eloquent, or admirable People), a candidate needs only two object-and-skill anchors: first, 'fixing a crashed laptop via an online tutorial' (covering a vital digital device, saving money, learning a practical skill without a teacher, and resolving an urgent crisis); second, 'noise-cancelling headphones bought with a first internship stipend' (covering a cherished daily item, a noisy public setting, concentrating in cafés, and a rewarding purchase). Notice that none of these four anchors relies on fabricated billionaire relatives or implausible extreme sports; every detail draws from ordinary student or workplace life, making follow-up rounding-off questions ('Do you still use it today?' or 'Have you stayed in touch with her?') effortless to answer truthfully in one brisk sentence. During daily rehearsal, candidates should practise drawing a fresh four-quadrant cross on blank paper, picking a random cue card from the seasonal list, writing ten past-tense keywords in strictly fifty-five seconds, and speaking aloud to a two-minute stopwatch without pausing. Within ten rehearsals, your eyes learn to glance down at a two-word cue like 'misty river' while your mouth smoothly delivers two connected sensory clauses, transforming Part 2 from an intimidating memory marathon into your highest-scoring two minutes of the speaking exam. That flexible four-card matrix ensures calm delivery regardless of how unpredictably seasonal prompts rotate on test morning.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "去年秋天，由于暴雨封闭了主高速，我和以前的实验室带教学姐不得不临时应变调整周末自驾计划。"
-                "被迫绕道下高速后，我们意外撞见了一座宁静的临江村落，那里完全没有商业化的纪念品摊位。"
-                "纯属机缘巧合，在烟雨江畔品着便宜的茉莉花茶，成了我们最难忘的一次放松之旅。"
-            ),
+            "fullZhTranslation": "面对每季五十余道口语 Part 2 题卡，逐篇死背两分钟文稿在考场六十秒准备期内必然崩盘：默写完整长句最多写完两行，念完前十五秒后便会陷入边编情节、边中译英、边变过去式的三重脑力过载。高效考生依靠『叙事图式迁移（核不变、头尾扣题钩变）』与『十字四格十词白板法』破局。试看这则高复用核心故事：去年秋天，因突发暴雨淹没高速，我和前实验室带教学姐导师（mentor）林学姐不得不即兴应变（improvise）调整自驾计划；被迫绕道（detour）乡村公路后，我们意外撞见一座毫无商业化（commercialised）纪念品摊位的静谧（tranquil）石桥古村；纯属机缘巧合（serendipity），在竹棚下伴着烟雨品十元茉莉花茶成了最难忘（memorable）的周末逃离。中间八十五秒的感官细节源自真实记忆，首尾十五秒则精准嵌入当前题卡题眼：遇『省钱休闲活动』突出免门票与十元花茶；遇『计划被打乱』突出高速封闭与灵活改道；遇『安静之地』或『钦佩的良师』则聚焦临江茶棚或林学姐沉稳引路。配合『自修死机笔记本』与『首份实习工资买的降噪耳机』另外两张真实生活卡，四张母题卡即可覆盖八成以上题库，且面对考官随口追问也能坦诚秒答。平时坚持用 55 秒画十字四格写十个过去式英文关键词、脱稿讲满 120 秒，Part 2 就会变成整场口语最稳的提分主场。",
             "comprehensionCheck": {
-                "question": "仔细看上面这段 56 词万能故事核，它同时埋下了哪几个母题的嫁接锚点？",
+                "question": "仔细阅读全文关于叙事图式迁移的解析，『暴雨改道临江古村品茶』这一故事核为何能合法合规串讲六张不同题卡？",
                 "options": [
                     "专门聚焦极端暴雨成因与高速公路排水工程设计缺陷，适合用来直接回答第三部分关于城市防洪基础设施建设的宏观追问",
                     "重点围绕景区纪念品商店的商业化运营模式展开利弊辩论，适合嫁接所有关于现代消费电子产品与线上购物的物品题卡",
-                    "既包含同行前辈导师的人物锚点与暴雨改道的突发事件锚点，又兼具非商业化静谧古镇与平价茉莉花茶的地点休闲锚点",
+                    "故事核兼具导师、暴雨改道、静谧古村与平价花茶四重锚点，中间复用五感细节而首尾显式换壳扣题",
                 ],
                 "correctIndex": 2,
-                "explanation": "该故事核把良师益友（mentor ➔ 人物题）、突发改道即兴应变（improvise / detour ➔ 计划改变题）、远离商业喧嚣的静谧江畔与平价热茶（tranquil / cheap tea ➔ 安静地点与省钱活动题）融为一体，换头换尾即可通杀多张题卡。",
+                "explanation": "该故事核集齐了良师益友（mentor ➔ 人物题）、突发改道应变（improvise / detour ➔ 计划改变事件题）、非商业化静谧江畔与十元花茶（tranquil / cheap tea ➔ 安静地点与省钱活动题）多重锚点，遵循『中间感官核复用、首尾显式扣题眼』原则即可一卡串多题。",
             },
         },
         "scaffoldedDrills": [
@@ -4168,10 +5423,195 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "paraphrase_reflex",
                 "pairs": [
-                    {"stem": "a lucky unexpected discovery", "paraphrase": "pure serendipity", "zh": "纯粹的机缘巧合/意外惊喜", "ruleType": "口语亮点"},
+                    {
+                        "stem": "a lucky unexpected discovery",
+                        "paraphrase": "pure serendipity",
+                        "zh": "纯粹的机缘巧合/意外惊喜",
+                        "ruleType": "口语亮点",
+                    },
                     {"stem": "calm, peaceful and quiet", "paraphrase": "wonderfully tranquil", "zh": "静谧祥和的", "ruleType": "近义替换"},
-                    {"stem": "spoiled by tourist souvenir shops", "paraphrase": "overly commercialised", "zh": "过度商业化的", "ruleType": "释义改写"},
-                    {"stem": "speak naturally without a script", "paraphrase": "improvise smoothly", "zh": "顺畅即兴发挥", "ruleType": "口语升级"},
+                    {
+                        "stem": "spoiled by tourist souvenir shops",
+                        "paraphrase": "overly commercialised",
+                        "zh": "过度商业化的",
+                        "ruleType": "释义改写",
+                    },
+                    {
+                        "stem": "speak naturally without a script",
+                        "paraphrase": "improvise smoothly",
+                        "zh": "顺畅即兴发挥",
+                        "ruleType": "口语升级",
+                    },
+                ],
+            },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "史前阿尔卑斯高山贸易路线与冰川山口考古（Prehistoric Alpine Trade & Glacial Archaeology）",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": "Conventional nineteenth-century historiography portrayed the high European Alps during the Neolithic and Bronze Ages as an uninhabited wall of rock and ice separating Mediterranean civilisations from central European forest tribes. Classical scholars assumed that prehistoric travellers crossed the range only sparingly via a handful of low valley corridors, avoiding wind-scoured cols above two thousand seven hundred metres altogether. Because acidic mountain soils rapidly decompose uncharred wood, horn, and animal hide on open slopes, generations of valley excavations recovered little more than durable stone axes and bronze spearheads, reinforcing the illusion that high passes lay barren. Over the past three decades, however, retreating summit ice patches have overturned that isolationist view by exposing hundreds of waterlogged organic artefacts preserved in deep freeze for up to six millennia. From western Swiss saddles to Austrian and Norwegian mountain divides, glacial archaeology has emerged as one of the fastest-moving frontiers in prehistoric research.",
+                    },
+                    {
+                        "label": "B",
+                        "text": "Unlike dynamic valley glaciers that grind downhill and pulverise everything trapped beneath their basal ice, high-altitude stationary ice patches accumulate snow without flowing laterally. Objects dropped by ancient herders or merchants—birch-bark quivers, leather moccasins stitched with lime-bast cord, wooden pack frames, and goat-horn snow pins—remained encased in motionless ice layers free from oxygen, bacteria, and scavenging animals. Even delicate fletching feathers glued onto hazel arrow shafts with birch-tar pitch emerge with microscopic barbules intact when excavated straight from frozen slush. Yet that preservation window vanishes rapidly once warming summers melt an ice margin: exposed leather and fragile plant fibres shrivel, crack, and decay into unrecognizable dust within two or three snow-free seasons. Wind gusts across treeless cols can also scatter lightweight bark containers down steep scree gullies within days of thawing out.",
+                    },
+                    {
+                        "label": "C",
+                        "text": "Radiocarbon curves compiled from passes such as Schnidejoch in Switzerland reveal that trans-Alpine mobility was neither accidental nor continuous, but pulsed in rhythm with Holocene climate oscillations. Clusters of shoe fragments, bow staves, and Bronze Age cloak pins coincide closely with warm centuries when summer snowlines receded, opening direct high-ridge shortcuts that shaved three days off roundabout valley detours. Travellers prized ridge cols not merely for shorter mileage, but also because windswept alpine crests avoided marshy valley bottoms, dense ambush-prone gorges, and swollen glacial torrents during midsummer snowmelt. Conversely, century-scale cooling advances sealed those cols beneath thick perennial snowfields, forcing exchange networks to shift temporarily toward lower river gorges until milder summers returned. Gaps in the artefact chronology align strikingly with tree-ring records of cold volcanic summers across central Europe.",
+                    },
+                    {
+                        "label": "D",
+                        "text": "Chemical provenance analyses of artefacts recovered along glacial saddles confirm remarkably cosmopolitan trade linkages long before Roman engineers paved stone highways. Baltic amber beads, Northern Italian flint daggers, copper ingots smelted from eastern Alpine sulphide ores, and cereal pollen clinging to woven packs demonstrate bidirectional commerce alongside seasonal vertical transhumance. Strontium-isotope signatures inside recovered domestic sheep horn cores further show flocks moving seasonally between lowland winter pastures and high alpine meadows above the treeline as early as the fourth millennium BCE. Rather than desperate wanderers lost in blizzards, high-pass travellers were skilled mountain specialists carrying standardized repair kits, spare bowstrings, and insulated grass-stuffed footwear tailored to sub-zero ridge crossings. Wayfinding cairns piled atop misty limestone saddles suggest organized communities maintained shared high-altitude corridors generation after generation.",
+                    },
+                    {
+                        "label": "E",
+                        "text": "Because melting ice margins expose artefacts across hundreds of remote ridges simultaneously during brief August thaw windows, alpine cantons have developed predictive satellite-GIS models to guide rescue surveys. By overlaying infrared ice-shrinkage maps onto reconstructed prehistoric trail slopes, gentle saddle topography, and ancient timberline elevations, archaeological teams rank which shrinking patches warrant helicopter or foot inspection first. Least-cost pathway algorithms also calculate where pack mules and heavily laden porters would naturally funnel through narrow rocky notches, concentrating field walking along twenty-metre meltwater bands. Trained mountain hikers and hut wardens also photograph newly thawed wood or textiles in situ with GPS coordinates without disturbing surrounding ice strata, alerting heritage conservators before autumn blizzards bury the site again.",
+                    },
+                    {
+                        "label": "F",
+                        "text": "Once recovered from the mountain, waterlogged organic finds demand painstaking laboratory stabilisation inside refrigerated conservation chambers. Allowing a five-thousand-year-old wooden bowl or leather legging to air-dry at room temperature causes collapsed cell walls to warp irreversibly within hours. Specialists first micro-sample surface residues under sterile hoods so clinging plant DNA, beeswax waterproofing, and ancient skin microbes are catalogued before any chemical bath touches the artefact. Conservators therefore immerse wooden objects in polyethylene glycol baths to replace trapped water molecule by molecule prior to controlled vacuum freeze-drying, ensuring these fragile witnesses of prehistoric mountain ingenuity survive for future isotopic and ancient-DNA investigation.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "L6.3_sp_q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "Satellite modelling and citizen-hiker reporting for urgent field recovery",
+                            "Why stationary ice preserves organic gear and why thawing destroys it fast",
+                            "Climate-driven openings and closures of high mountain shortcuts",
+                            "Laboratory chemical replacement and freeze-drying of fragile finds",
+                            "Long-distance trade goods and specialized equipment of skilled travellers",
+                            "Military fortifications built by Roman legions across low alpine valleys",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "B 段对比了流动冰川与静止高山冰斑的差异：静止无氧冰层完好封存皮革树皮器物，但一旦夏季融化暴露，两三个无雪季内就会干裂腐烂。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "D",
+                        "options": [
+                            "Satellite modelling and citizen-hiker reporting for urgent field recovery",
+                            "Why stationary ice preserves organic gear and why thawing destroys it fast",
+                            "Climate-driven openings and closures of high mountain shortcuts",
+                            "Laboratory chemical replacement and freeze-drying of fragile finds",
+                            "Long-distance trade goods and specialized equipment of skilled travellers",
+                            "Military fortifications built by Roman legions across low alpine valleys",
+                        ],
+                        "correctIndex": 4,
+                        "explanation": "D 段通过波罗的海琥珀、北意燧石匕首与东阿尔卑斯铜锭证明跨区双向贸易，并指出通行者是携带标准化修理包与填草保温鞋的高山行家。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "E",
+                        "options": [
+                            "Satellite modelling and citizen-hiker reporting for urgent field recovery",
+                            "Why stationary ice preserves organic gear and why thawing destroys it fast",
+                            "Climate-driven openings and closures of high mountain shortcuts",
+                            "Laboratory chemical replacement and freeze-drying of fragile finds",
+                            "Long-distance trade goods and specialized equipment of skilled travellers",
+                            "Military fortifications built by Roman legions across low alpine valleys",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "E 段讲述考古队如何利用卫星红外融冰地图叠加古坡度模型排定八月抢救巡查优先级，并借助徒步者与山屋管理员原位拍照上报坐标。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q4",
+                        "subKind": "tfng",
+                        "statement": "Schnidejoch has yielded a larger total number of Bronze Age cloak pins than any Scandinavian ice patch.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "C 段仅以瑞士 Schnidejoch 山口为例说明器物年代与全新世温暖期吻合，全文从未提及斯堪的纳维亚冰斑或比较出土胸针总数。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q5",
+                        "subKind": "tfng",
+                        "statement": "High-altitude stationary ice patches protect fragile artefacts better than moving valley glaciers.",
+                        "answer": "TRUE",
+                        "explanation": "B 段首句明确对比：流动河谷冰川会碾碎底部物体（pulverise everything），而高山静止冰斑不发生横向流动，能无氧完好封存有机遗物。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q6",
+                        "subKind": "tfng",
+                        "statement": "Prehistoric travellers used high-ridge passes continuously at the same intensity throughout cold and warm centuries alike.",
+                        "answer": "FALSE",
+                        "explanation": "C 段明确指出跨山活动“was neither accidental nor continuous, but pulsed in rhythm with Holocene climate oscillations”，寒冷世纪厚雪封山会迫使路线暂迁低谷。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q7",
+                        "subKind": "tfng",
+                        "statement": "Mountain hut wardens receive financial rewards for each prehistoric artefact they report to heritage offices.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "E 段末句提到受训徒步者与山屋管理员会原位拍照记录 GPS 通知文保人员，但只字未提是否发放经济奖金。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q8",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Exposed leather shoes and plant fibres deteriorate into dust within three snow-free seasons once an ice margin begins to [0].",
+                        "acceptedAnswers": ["melt"],
+                        "explanation": "定位 B 段末句“once warming summers melt an ice margin: exposed leather and fragile plant fibres shrivel, crack, and decay”，填原词 melt。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q9",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Chemical tests revealed Baltic amber, copper ingots, and cereal [0] attached to ancient woven packs.",
+                        "acceptedAnswers": ["pollen"],
+                        "explanation": "定位 D 段第二句“cereal pollen clinging to woven packs demonstrate bidirectional commerce”，attached to 对应 clinging to，填原词 pollen。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q10",
+                        "subKind": "gap",
+                        "wordLimit": "NO MORE THAN TWO WORDS",
+                        "promptTemplate": "Wooden bowls are soaked in [0] solutions before vacuum freeze-drying so their cell walls do not warp.",
+                        "acceptedAnswers": ["polyethylene glycol"],
+                        "explanation": "定位 F 段末句“immerse wooden objects in polyethylene glycol baths to replace trapped water... prior to controlled vacuum freeze-drying”。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q11",
+                        "subKind": "mcq",
+                        "prompt": "Why did prehistoric merchants choose high alpine ridges during warm centuries?",
+                        "options": [
+                            "High ridges offered abundant timber for building wheeled wagons.",
+                            "Valley rivers dried up completely whenever summer snowlines fell.",
+                            "Summit shortcuts saved three days compared with valley detours.",
+                            "Roman toll collectors taxed copper shipments along lower gorges.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "C 段第二句指出温暖期雪线后退后，高山脊捷径比绕行低谷省下整整三天路程（shaved three days off roundabout valley detours）。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q12",
+                        "subKind": "mcq",
+                        "prompt": "What instruction are trained mountain hikers given when they spot newly thawed textiles?",
+                        "options": [
+                            "Carry fragile fabrics down to the nearest valley museum for warm storage.",
+                            "Rebury exposed items beneath loose stones until autumn blizzards return.",
+                            "Dry wet leather gently in mountain sunlight before recording dimensions.",
+                            "Photograph finds with GPS coordinates without disturbing nearby ice.",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "E 段末句说明徒步者会在不扰动周围冰层的前提下原位拍照并记录 GPS 坐标上报保护人员（photograph newly thawed wood or textiles in situ with GPS coordinates without disturbing surrounding ice strata）。",
+                    },
+                    {
+                        "qId": "L6.3_sp_q13",
+                        "subKind": "mcq",
+                        "prompt": "What happens if an ancient waterlogged wooden artefact dries naturally at room temperature?",
+                        "options": [
+                            "Its weakened cellular structure collapses and warps permanently.",
+                            "Its surface absorbs atmospheric carbon and ruins radiocarbon dating.",
+                            "Its residual ice crystals expand and shatter metal decorative pins.",
+                            "Its dormant fungal spores multiply and dissolve residual tree resin.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "F 段第二句明确说明在室温下自然风干会导致坍塌的细胞壁在数小时内发生不可逆的扭曲变形（causes collapsed cell walls to warp irreversibly within hours）。",
+                    },
                 ],
             },
         ],
@@ -4193,17 +5633,17 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.4_s1",
                 "badge": "Part 3 禁令 1/3",
                 "headline": "Part 3 第一红线：跳出“我、我妈、我室友”，把主语升维成宏观社会群体！",
-                "explanation": (
-                    "Part 2 考官让你讲个人经历，但一进入 **Part 3 双向抽象讨论**，考官问的是 *Why do people in general...?*\n"
-                    "- ❌ **5.5 分原地踏步**：`Because I like it. My cousin Tom also likes historic towns.`（只会拿身边个例当普遍规律）；\n"
-                    "- ✅ **7.0+ 社会视角升维**：开口先定性 `This phenomenon largely stems from...`，把主语换成 **`young urban commuters`**（年轻都市通勤族）、**`older retirees`**（退休长辈）与 **`households with rising disposable income`**（可支配收入提升的家庭）！"
-                ),
+                "explanation": "Part 2 考官让你讲个人经历，但一进入 **Part 3 双向抽象讨论**，考官问的是 *Why do people in general...?*\n- ❌ **5.5 分原地踏步**：`Because I like it. My cousin Tom also likes historic towns.`（只会拿身边个例当普遍规律）；\n- ✅ **7.0+ 社会视角升维**：开口先定性 `This phenomenon largely stems from...`，把主语换成 **`young urban commuters`**（年轻都市通勤族）、**`older retirees`**（退休长辈）与 **`households with rising disposable income`**（可支配收入提升的家庭）！",
                 "visualExample": {
                     "sentence": "This phenomenon largely stems from rising disposable income and intense workplace pressure among young urban commuters.",
                     "highlights": [
                         {"text": "This phenomenon", "role": "subject", "label": "宏观社会现象主语"},
                         {"text": "largely stems from", "role": "verb", "label": "高分归因动词短语(源于)"},
-                        {"text": "rising disposable income and intense workplace pressure", "role": "object", "label": "经济与社会双维动因"},
+                        {
+                            "text": "rising disposable income and intense workplace pressure",
+                            "role": "object",
+                            "label": "经济与社会双维动因",
+                        },
                         {"text": "among young urban commuters", "role": "modifier", "label": "宏观社会群体定位"},
                     ],
                     "zhTranslation": "这一现象在很大程度上源于年轻城市通勤族不断增长的可支配收入以及巨大的职场压力。",
@@ -4223,12 +5663,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.4_s2",
                 "badge": "代际对比法 2/3",
                 "headline": "Part 3 万能 45 秒展开器：「代际分群对比法（年轻人 vs 长辈）」永远有话聊",
-                "explanation": (
-                    "遇到任何“人们怎么看待 X”的追问，只要不把话说死，而是切出**代际差异（`a noticeable generational divide`）**，瞬间就能有条有理讲满 45 秒：\n"
-                    "① 总起定调：`Well, there's actually quite a clear generational divide here.`\n"
-                    "② 青年诉求：`Younger professionals tend to gravitate towards...`\n"
-                    "③ 长辈诉求：`By contrast, older generations often feel nostalgic for...`"
-                ),
+                "explanation": "遇到任何“人们怎么看待 X”的追问，只要不把话说死，而是切出**代际差异（`a noticeable generational divide`）**，瞬间就能有条有理讲满 45 秒：\n① 总起定调：`Well, there's actually quite a clear generational divide here.`\n② 青年诉求：`Younger professionals tend to gravitate towards...`\n③ 长辈诉求：`By contrast, older generations often feel nostalgic for...`",
                 "visualExample": {
                     "sentence": "There is a clear generational divide: younger travellers seek novelty, whereas older residents feel nostalgic for traditional neighbourhoods.",
                     "highlights": [
@@ -4236,7 +5671,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         {"text": "younger travellers", "role": "subject", "label": "青年群体主语"},
                         {"text": "seek novelty,", "role": "verb", "label": "青年诉求(追求新奇)"},
                         {"text": "whereas", "role": "signal", "label": "分群对比路标"},
-                        {"text": "older residents feel nostalgic for traditional neighbourhoods", "role": "modifier", "label": "长辈怀旧情结对比"},
+                        {
+                            "text": "older residents feel nostalgic for traditional neighbourhoods",
+                            "role": "modifier",
+                            "label": "长辈怀旧情结对比",
+                        },
                     ],
                     "zhTranslation": "这里存在明显的代际差异：年轻旅行者追求新奇感，而年长居民则对传统街区怀有怀旧情结。",
                 },
@@ -4255,11 +5694,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.4_s3",
                 "badge": "冷门救场 3/3",
                 "headline": "考官突然问“未来实体博物馆会过时消失吗？”——先买 3 秒思考时间再辩证破题！",
-                "explanation": (
-                    "Part 3 考官的职责就是不断追问试探你的语言上限！碰到从未想过的冷门哲学/未来预测题，**干瞪眼沉默 5 秒会暴扣 Fluency**，而用母语者思考缓冲句则**反而加地道交流分**：\n"
-                    "- **救场起手**：`That's a tricky question — I haven't thought much about it before, but off the top of my head, I'd say...`（凭我第一直觉来说…）\n"
-                    "- **科技 vs 传统通杀辩证骨架**：承认数字技术提供沉浸式便利（`immersive`），但实体真实可触的震撼（`tangible`）永远不会过时被淘汰（`never become obsolete`）！"
-                ),
+                "explanation": "Part 3 考官的职责就是不断追问试探你的语言上限！碰到从未想过的冷门哲学/未来预测题，**干瞪眼沉默 5 秒会暴扣 Fluency**，而用母语者思考缓冲句则**反而加地道交流分**：\n- **救场起手**：`That's a tricky question — I haven't thought much about it before, but off the top of my head, I'd say...`（凭我第一直觉来说…）\n- **科技 vs 传统通杀辩证骨架**：承认数字技术提供沉浸式便利（`immersive`），但实体真实可触的震撼（`tangible`）永远不会过时被淘汰（`never become obsolete`）！",
                 "visualExample": {
                     "sentence": "Off the top of my head, virtual tours offer immersive previews, yet tangible historic artefacts will never become obsolete.",
                     "highlights": [
@@ -4267,7 +5702,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         {"text": "virtual tours", "role": "subject", "label": "数字科技主语"},
                         {"text": "offer immersive previews,", "role": "object", "label": "退一步承认沉浸式预览便利"},
                         {"text": "yet", "role": "signal", "label": "辩证转折"},
-                        {"text": "tangible historic artefacts will never become obsolete", "role": "modifier", "label": "点出实体触感永不过时"},
+                        {
+                            "text": "tangible historic artefacts will never become obsolete",
+                            "role": "modifier",
+                            "label": "点出实体触感永不过时",
+                        },
                     ],
                     "zhTranslation": "凭我第一直觉来说，虚拟导览能提供沉浸式预览，但真实可触的历史文物永远不会过时。",
                 },
@@ -4342,48 +5781,112 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "Part 3 深度追问：数字浪潮下传统博物馆与历史街区会过时吗？（Digital Era vs Heritage）",
+            "title": "Part 3 抽象思辨语域升维：社会群体视角、代际分群与技术过时辩证法（Sociolinguistic Register Shift in Part 3）",
             "segments": [
-                {"text": "That's an intriguing question —", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "off the top of my head,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "I doubt", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "physical museums or historic streets", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "The transition from Speaking Part 2 to Part 3 marks the sharpest cognitive and sociolinguistic register shift in the entire oral examination.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Whereas Part 2 rewards first-person sensory storytelling about a specific past episode, Part 3 probes a candidate's capacity to evaluate societal trends, cultural trade-offs, and speculative future developments.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "A common reason candidates plateau at Band 5.5 or trigger suspicions of memorised Part 2 scripts is failing to shift grammatical subjects upward: asked why historic towns or physical museums remain popular, they reply 'Because I enjoy quiet alleys and my cousin Tom likes old buildings too', trapping abstract discussion inside personal anecdotes.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Examine how an articulate Band 7.5 speaker handles an unfamiliar futuristic challenge—whether virtual reality will render physical museums and heritage districts irrelevant—by buying three seconds of planning buffer before deploying macro-societal subjects and dialectical contrast.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "That's an intriguing question — off the top of my head,",
+                    "grammarRole": "connector",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "I seriously doubt", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "brick-and-mortar museums or historic quarters",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "will ever become", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "obsolete.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "obsolete"},
                 {"text": "Granted,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "3D headsets", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "high-definition 3D headsets", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "deliver", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "remarkably", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "immersive", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "immersive"},
-                {"text": "virtual tours.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Yet this cultural travel", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "virtual previews for distant schoolchildren who cannot afford international flights.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Yet this weekend heritage-travel",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "phenomenon", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "phenomenon"},
-                {"text": "keeps growing with rising", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "continues expanding alongside rising urban",
+                    "grammarRole": "verb",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "disposable", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "disposable"},
-                {"text": "income.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Despite a", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "income and screen fatigue.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Despite a noticeable", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "generational", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "generational"},
-                {"text": "gap where seniors feel", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "divide in which retirees feel",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "nostalgic", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "nostalgic"},
-                {"text": "and youths chase novelty,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "everyone craves", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "tangible", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "tangible"},
-                {"text": "human connection beyond glowing screens.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "for traditional craftsmanship while young professionals seek tranquil retreats from digital burnout, citizens across age brackets still crave",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "tangible", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "tangible"},
+                {
+                    "text": "architectural atmosphere and shared human presence beyond glowing glass screens.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Three transferable frameworks inside that response equip candidates to sustain forty-five-second analytical turns across any Part 3 domain, from artificial intelligence in classrooms to cashless retail or urban greening. First, transparent cognitive-planning openers protect Fluency and Coherence when an unexpected philosophical question lands. In Part 3, examiners deliberately push candidates toward unfamiliar territory to locate their true linguistic ceiling, and they are strictly prohibited from swapping questions upon request. Freezing in five seconds of anxious silence while mentally translating Chinese essay clauses severely disrupts speech continuity; by contrast, native-like framing phrases such as 'That's a tricky angle—I haven't thought about it from that side before, but off the top of my head, I'd say...' legitimise brief conceptual planning while maintaining natural prosodic flow. Second, demographic and contextual segmentation prevents sweeping, one-sentence dead ends. Whenever asked 'Do people in your country prefer X or Y?'—whether paper books versus e-readers, small towns versus megacities, or craftsmanship versus mass production—declaring a blanket absolute leaves nothing else to say after eight seconds. Splitting society into contrasting cohorts ('young urban commuters under intense workplace pressure' versus 'older retirees safeguarding neighbourhood memory', or 'budget-conscious students' versus 'dual-income families') immediately generates two balanced analytical clauses and invites rich comparative connectors like whereas, by contrast, and meanwhile. Third, the 'digital convenience versus physical authenticity' dialectic resolves almost every future-prediction prompt in the modern IELTS bank. Whether evaluating cinemas, printed books, live concerts, or classroom teachers, conceding technology's speed and accessibility with 'Granted...' before anchoring enduring human needs around sensory presence, social ritual, and emotional trust demonstrates nuanced Band 7.5+ critical maturity without memorising rigid essay formulas. A fourth analytical lever strengthens Part 3 responses whenever examiners pivot toward policy responsibility, asking 'Should governments or individuals bear primary responsibility for preserving cultural heritage or curbing consumer waste?' Rather than picking one actor exclusively, high-band speakers articulate complementary roles across macro-institutions and everyday citizens. Municipal authorities command the fiscal capacity and zoning legislation needed to subsidise public museums, protect historic skylines from speculative demolition, and regulate misleading commercial packaging. At the household level, however, top-down funding achieves little unless educators and parents cultivate genuine curiosity among teenagers through weekend museum visits and hands-on craft workshops. Notice how that multi-stakeholder lens borrows the same underlying societal engines trained in Writing Task 2—fiscal opportunity cost, social cohesion, and long-term sustainability—while translating dense written nominalisations into conversational spoken clauses. Instead of reciting 'The allocation of municipal revenue mitigates cultural erosion', a natural Part 3 speaker says 'When local councils keep museum entry free, ordinary families actually drop in on rainy Sundays, which keeps local history alive across generations'. Maintaining that conversational warmth while operating at a macro-societal level bridges fluency and intellectual depth seamlessly. Even if an examiner challenges your point with a devil's-advocate follow-up—'Yet couldn't free entry overcrowd fragile heritage sites?'—welcoming the pushback with 'That's a fair point, which is why timed online booking slots work so well alongside free tickets' demonstrates true interactive agility that no scripted monologue can ever imitate. Finally, closing a forty-five-second Part 3 turn with a concise conditional synthesis—'So unless urban planners balance digital innovation with accessible public spaces, cities risk losing the shared neighbourhood identity that holds diverse generations together'—signals clear discourse completion without trailing off mid-thought. Across education, environmental regulation, media literacy, and workplace transformation alike, combining natural cognitive-planning buffers, demographic cohort contrasts, and balanced technological dialectics elevates spoken argumentation effortlessly into the Band 7.5+ range.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "这是个很有意思的问题——凭我第一直觉来说，我认为实体博物馆或历史老街绝不会过时被淘汰。"
-                "诚然，3D 头显能提供极具沉浸感的虚拟导览。但随着可支配收入的提高，这种文化实地探访现象仍在持续升温。"
-                "尽管存在长辈怀旧、年轻人猎奇的代际差异，但每个人都渴望在发光屏幕之外获得真实可触的人文联结。"
-            ),
+            "fullZhTranslation": "从口语 Part 2 迈向 Part 3 标志着整场考试最剧烈的认知与社会语言学语域跃迁：Part 2 考察第一人称往事感官叙事，Part 3 则考察评估宏观社会趋势、文化权衡与未来预测的能力。若仍以『我和表弟也喜欢老街』作答，就会被困在个人轶事中。试看 7.5 分考生如何应对冷门未来预测题：这是个很有意思的问题——凭我第一直觉（off the top of my head），我非常怀疑实体博物馆或历史街区会过时淘汰（obsolete）。诚然，高清 3D 头显能为无法负担国际机票的偏远学童提供极具沉浸感（immersive）的虚拟预览；但随着城市可支配（disposable）收入提升与屏幕疲劳加剧，周末文化寻访现象（phenomenon）仍在持续升温。尽管存在明显的代际（generational）差异——退休长辈对传统工艺怀有怀旧情结（nostalgic），而年轻职场人渴望逃离数字倦怠——各年龄层公民依然渴望在发光屏幕之外获得真实可触（tangible）的建筑氛围与人际共鸣。这一回答蕴含三大可迁移框架：第一，面对考官故意拔高上限的陌生追问（考官无权换题），用自然构思缓冲句替代五秒死寂沉默，体面赢得三秒破题时间；第二，面对『人们更喜欢 X 还是 Y』绝不一刀切把天聊死，切分『高压年轻通勤族 vs 念旧退休长辈』等群体对比，轻松撑满四十五秒；第三，用『Granted 承认数字便捷沉浸 ➔ Yet 点明实体触感与情感联结不可替代』通杀一切科技与传统未来预测题。",
             "comprehensionCheck": {
-                "question": "这段 63 词的 Part 3 满分回答同时调用了哪三大高分武器？",
+                "question": "综合全文三大思辨框架，Part 3 示范回答是如何从容化解冷门预测追问并撑起 7.5 分社会分析深度的？",
                 "options": [
                     "先用即兴救场短语自然缓冲开篇，再做数字沉浸与实体可触的辩证让步对比，最后切入可支配收入与代际差异升维收尾",
                     "先讲述自己童年参观博物馆的详细个人故事，再逐年列举三维头显设备的硬件销量数据，最后呼吁政府全面免除景区门票",
                     "全程保持中立不表达个人判断，仅用六个并列简单句依次罗列虚拟旅游与传统历史街区各自在票价和交通上的表面优劣",
                 ],
                 "correctIndex": 0,
-                "explanation": "示范段将『即兴救场缓冲（off the top of my head）➔ 科技与传统辩证对比（immersive vs tangible / obsolete）➔ 经济与代际宏观升维（disposable income + generational gap）』融为一体，可迁移至一切文化与科技碰撞题。",
+                "explanation": "示范回答依次融汇了『即兴救场缓冲（off the top of my head）➔ 科技与传统辩证让步（immersive vs tangible / obsolete）➔ 经济动因与代际分群宏观升维（disposable income + generational divide）』三大高分武器。",
             },
         },
         "scaffoldedDrills": [
@@ -4457,9 +5960,184 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "kind": "paraphrase_reflex",
                 "pairs": [
                     {"stem": "money left to spend freely", "paraphrase": "disposable income", "zh": "可支配收入", "ruleType": "近义替换"},
-                    {"stem": "attitude gap between age groups", "paraphrase": "generational divide", "zh": "代际差异，代沟", "ruleType": "学术升级"},
+                    {
+                        "stem": "attitude gap between age groups",
+                        "paraphrase": "generational divide",
+                        "zh": "代际差异，代沟",
+                        "ruleType": "学术升级",
+                    },
                     {"stem": "physical and able to be touched", "paraphrase": "tangible", "zh": "真实可触的，有形的", "ruleType": "近义替换"},
                     {"stem": "outdated and replaced by new tech", "paraphrase": "obsolete", "zh": "过时的，被淘汰的", "ruleType": "近义替换"},
+                ],
+            },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "可生物降解海洋聚合物与深海酶解悖论（Biodegradable Marine Polymers & Ocean Breakdown）",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": "As coastal municipalities restrict conventional polyethylene bags and polystyrene takeaway boxes, supermarket shelves have filled rapidly with packaging stamped '100% biodegradable' or 'plant-based compostable'. Consumers understandably assume that a bioplastic coffee lid blown off a ferry deck will dissolve harmlessly in seawater within weeks, much like a fallen autumn leaf. Well-intentioned beach cafés and festival organisers frequently pay a green premium for plant-derived cups without realising that biodegradation is never an intrinsic property of a resin in isolation, but a coupled reaction between chemical bonds and specific receiving environments. Marine polymer chemists, however, warn that conflating industrial compostability with ocean degradability has created a dangerous environmental blind spot. Field surveys of coastal litter from the North Sea to the Western Pacific increasingly recover intact bioplastic utensils tangled inside washed-up kelp wrack.",
+                    },
+                    {
+                        "label": "B",
+                        "text": "The confusion centres on polylactic acid, commonly abbreviated as PLA, which currently dominates global bioplastic output because it can be fermented economically from corn starch or sugarcane dextrose. Inside commercial composting vessels heated continuously to fifty-eight degrees Celsius under dense thermophilic microbial populations and controlled humidity, PLA ester bonds hydrolyse briskly into carbon dioxide and water within ninety days. Achieving that thermal threshold softens rigid crystalline domains inside the polymer, allowing water molecules to penetrate amorphous chains before compost bacteria assimilate the shortened oligomers. Yet sunlit coastal waters average below twenty degrees Celsius, and deep marine trenches hover near two degrees—far below PLA's glass-transition threshold—leaving submerged PLA cutlery virtually intact for years alongside petrochemical plastics. Twelve-month tether tests suspended off harbour piers recorded less than two percent mass loss in standard crystalline PLA drinking straws.",
+                    },
+                    {
+                        "label": "C",
+                        "text": "A more promising class of marine-degradable materials belongs to polyhydroxyalkanoates, or PHAs, synthesised naturally inside bacterial cells as intracellular energy-storage granules when carbon is abundant but nitrogen is scarce. Because marine microorganisms evolved over millions of years to consume natural PHA granules released by dying bacteria, diverse ocean habitats already harbour extracellular depolymerase enzymes capable of cleaving PHA chains at ambient seawater temperatures. By tuning the ratio of short- and medium-chain hydroxyalkanoate monomers during fermentation, material engineers can vary PHA stiffness from elastic packaging films to rigid moulded lids without forfeiting enzymatic digestibility. Mesocosm tank trials off California and Japan show thin PHA films losing over eighty percent of their dry mass within six months without shedding persistent toxic monomers. Respirometry chambers tracking dissolved carbon dioxide evolution confirm that colonising bacteria convert cleaved PHA carbon into harmless cellular biomass rather than invisible microplastic dust.",
+                    },
+                    {
+                        "label": "D",
+                        "text": "Even genuinely marine-degradable polymers do not vanish at a uniform calendar rate across the ocean, because breakdown kinetics depend heavily on surface-area-to-volume ratios and local benthic ecology. A flexible fifty-micron agricultural film colonised rapidly by oxygen-rich coastal biofilms mineralises orders of magnitude faster than a thick, injection-moulded fishing crate sinking onto cold, oxygen-depleted abyssal mud. During the intermediate weeks before complete mineralisation, partially fragmented items can still entangle seabirds or be ingested by filter-feeding mussels if mechanical disintegration outpaces microbial assimilation. Moreover, manufacturing additives—plasticisers, ultraviolet stabilisers, and synthetic pigments blended in to mimic polypropylene toughness—can shield polymer backbones from enzymatic attachment or leach trace compounds during fragmentation. Standardised ecotoxicity assays must therefore test finished commercial articles rather than pure unpigmented laboratory resin powders alone.",
+                    },
+                    {
+                        "label": "E",
+                        "text": "Scaling bacterial PHA polymers from specialty medical sutures to everyday food wrappers faces steep economic and waste-sorting hurdles. Producing purified PHA currently costs roughly three to four times as much per tonne as conventional polyethylene, largely due to sterile fermentation energy and solvent extraction expenses, though researchers are experimenting with non-sterile halophilic bacteria fed on agricultural wastewater. Because salt-loving microbes thrive in highly saline broths that inhibit competing wild contaminants, open bioreactor vats can operate continuously without energy-intensive steam sterilisation cycles. Equally problematic, optical infrared sorters at municipal recycling plants must be upgraded; if stray PLA or PHA bottles contaminate melted polyethylene terephthalate streams, even small bioplastic fractions cloud recycled resin and weaken bottle tensile strength.",
+                    },
+                    {
+                        "label": "F",
+                        "text": "Environmental policy analysts therefore argue that marine-degradable polymers should be deployed selectively rather than marketed as guilt-free throwaway substitutes for all single-use packaging. High-leakage maritime applications—oyster-reef restoration meshes, seaweed-farming ropes, and biodegradable escape panels on crab traps designed to prevent 'ghost fishing' when gear is lost in storms—represent genuinely high-value niches for PHA engineering. Clear international labelling laws separating 'industrial-compost-only' resins from certified 'ambient-marine-degradable' materials are also needed to curb vague greenwashing claims on retail shelves. On land, reusable container loops and dedicated organic collection infrastructure remain indispensable if societies hope to stem plastic flux into coastal ecosystems.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "L6.4_sp_q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "Bacterial storage polymers that ocean enzymes digest at cold temperatures",
+                            "Why industrial-compost bioplastics persist intact in cool seawater",
+                            "Targeted maritime gear uses versus terrestrial reuse priorities",
+                            "Thickness, habitat oxygen, and chemical additives governing decay speed",
+                            "Production cost barriers and contamination risks in recycling streams",
+                            "International treaties banning commercial crab fishing in deep trenches",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "B 段解释了玉米淀粉基 PLA 虽能在 58°C 工业堆肥罐中 90 天水解，但在低温海水中远低于玻璃化转变阈值，导致数年完好不降解。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "C",
+                        "options": [
+                            "Bacterial storage polymers that ocean enzymes digest at cold temperatures",
+                            "Why industrial-compost bioplastics persist intact in cool seawater",
+                            "Targeted maritime gear uses versus terrestrial reuse priorities",
+                            "Thickness, habitat oxygen, and chemical additives governing decay speed",
+                            "Production cost barriers and contamination risks in recycling streams",
+                            "International treaties banning commercial crab fishing in deep trenches",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "C 段介绍细菌胞内天然合成的储能颗粒聚合物 PHA，海洋微生物本就进化出胞外解聚酶，可在常温海水中六个月内分解八成以上薄膜质量。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "E",
+                        "options": [
+                            "Bacterial storage polymers that ocean enzymes digest at cold temperatures",
+                            "Why industrial-compost bioplastics persist intact in cool seawater",
+                            "Targeted maritime gear uses versus terrestrial reuse priorities",
+                            "Thickness, habitat oxygen, and chemical additives governing decay speed",
+                            "Production cost barriers and contamination risks in recycling streams",
+                            "International treaties banning commercial crab fishing in deep trenches",
+                        ],
+                        "correctIndex": 4,
+                        "explanation": "E 段聚焦 PHA 规模化推广的两大现实障碍：无菌发酵与溶剂提取导致吨成本为传统聚乙烯的三至四倍，且混入 PET 回收流会令再生树脂浑浊脆弱。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q4",
+                        "subKind": "tfng",
+                        "statement": "Submerged PLA cutlery breaks down very slowly in ocean water because sea temperatures stay far below industrial composting heat.",
+                        "answer": "TRUE",
+                        "explanation": "B 段明确指出 PLA 需 58°C 工业堆肥条件才能快速水解，而海洋表层及深海温度远低于其玻璃化转变温度，导致浸没的 PLA 餐具数年几乎完好。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q5",
+                        "subKind": "tfng",
+                        "statement": "Mesocosm trials off Japan achieved faster PHA film breakdown rates than parallel experiments off California.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "C 段末句仅并列提及加州与日本近海的中尺度水箱实验均显示 PHA 薄片六个月内减重逾八成，并未比较两地谁的分解速度更快。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q6",
+                        "subKind": "tfng",
+                        "statement": "Mixing small amounts of bioplastic bottles into conventional PET recycling batches can impair the strength of recycled plastic.",
+                        "answer": "TRUE",
+                        "explanation": "E 段末句明确指出即便少量 PLA 或 PHA 瓶混入熔融 PET 回收流，也会使再生树脂浑浊并削弱瓶体拉伸强度（weaken bottle tensile strength）。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q7",
+                        "subKind": "tfng",
+                        "statement": "Policy analysts recommend replacing every single-use land food wrapper with marine-degradable PHA immediately.",
+                        "answer": "FALSE",
+                        "explanation": "F 段首句明确指出分析师主张选择性部署（deployed selectively rather than marketed as guilt-free throwaway substitutes for all single-use packaging），陆地上仍须依靠可重复使用容器与有机分类设施。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q8",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Bacteria synthesise PHA polymers as internal energy [0] when carbon supplies are plentiful but nitrogen is limited.",
+                        "acceptedAnswers": ["granules"],
+                        "explanation": "定位 C 段首句“synthesised naturally inside bacterial cells as intracellular energy-storage granules when carbon is abundant but nitrogen is scarce”。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q9",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Researchers are testing salt-loving [0] bacteria fed on farm wastewater to lower PHA manufacturing expenses.",
+                        "acceptedAnswers": ["halophilic"],
+                        "explanation": "定位 E 段第二句“experimenting with non-sterile halophilic bacteria fed on agricultural wastewater”，填原词 halophilic。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q10",
+                        "subKind": "gap",
+                        "wordLimit": "NO MORE THAN TWO WORDS",
+                        "promptTemplate": "Biodegradable panels fitted onto crab traps prevent lost equipment from continuing [0] after storms.",
+                        "acceptedAnswers": ["ghost fishing"],
+                        "explanation": "定位 F 段第二句“biodegradable escape panels on crab traps designed to prevent 'ghost fishing' when gear is lost in storms”。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q11",
+                        "subKind": "mcq",
+                        "prompt": "Why can wild marine microbes break down PHA polymers at normal ocean temperatures?",
+                        "options": [
+                            "Sunlight splits PHA chains into simple sugars before microbes arrive.",
+                            "Ocean species evolved enzymes to digest natural bacterial PHA granules.",
+                            "High sea-salt salinity dissolves synthetic ester bonds within hours.",
+                            "Commercial ferries seed coastal harbours with industrial compost fungi.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "C 段第二句解释道，海洋微生物在数百万年演化中早已习惯取食死亡细菌释放的天然 PHA 颗粒，因此自带常温胞外解聚酶。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q12",
+                        "subKind": "mcq",
+                        "prompt": "According to Paragraph D, why does a thick moulded crate degrade far slower than a thin film?",
+                        "options": [
+                            "Moulded crates float permanently above nutrient-rich coastal waters.",
+                            "Thin agricultural films contain soluble corn starch mixed with salt.",
+                            "Lower surface-to-volume ratio and oxygen-poor deep mud slow enzymes.",
+                            "Deep-sea pressure fuses polymer chains into unbreakable crystal rings.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "D 段第一、二句指出降解速率高度依赖比表面积（surface-area-to-volume ratios）与底栖含氧环境：沉入寒冷缺氧深海泥的厚注塑箱远慢于富氧海岸薄膜。",
+                    },
+                    {
+                        "qId": "L6.4_sp_q13",
+                        "subKind": "mcq",
+                        "prompt": "Which application do policy analysts view as an ideal niche for PHA materials?",
+                        "options": [
+                            "Disposable coffee cups sold across metropolitan commuter stations.",
+                            "Long-life underground water pipes beneath high-density apartments.",
+                            "Transparent beverage bottles collected in kerbside recycling bins.",
+                            "Oyster restoration meshes and seaweed ropes exposed to open seas.",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "F 段第二句明确列举牡蛎礁修复网、海藻养殖绳及蟹笼逃生板等高流失率海上装备（High-leakage maritime applications）是 PHA 的高价值应用领域。",
+                    },
                 ],
             },
         ],
@@ -4481,10 +6159,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.5_s1",
                 "badge": "降维压测 1/3",
                 "headline": "为什么在家 1.0x 能听懂，上考场却漏听？用 1.2x 盲打练出零延迟指尖本能",
-                "explanation": (
-                    "考场紧张情绪会吃掉约 30% 的工作记忆：如果你听到 `accommodation` 还要停下来想 3 秒“到底几个 c 几个 m”，音频后面两道题已经滑过去了！\n"
-                    "- 冲刺期进入**听力语料盲打舱开启 `1.2x` 倍速压测**：要求听到词首音节 **`1.5 秒内`** 手指自动敲击键盘，把双写与长词内化为不占脑容量的肌肉本能。"
-                ),
+                "explanation": "考场紧张情绪会吃掉约 30% 的工作记忆：如果你听到 `accommodation` 还要停下来想 3 秒“到底几个 c 几个 m”，音频后面两道题已经滑过去了！\n- 冲刺期进入**听力语料盲打舱开启 `1.2x` 倍速压测**：要求听到词首音节 **`1.5 秒内`** 手指自动敲击键盘，把双写与长词内化为不占脑容量的肌肉本能。",
                 "visualExample": {
                     "sentence": "Please note that campus accommodation requires advance confirmation, whereas shuttle maintenance occurs every Tuesday.",
                     "highlights": [
@@ -4492,7 +6167,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         {"text": "campus accommodation", "role": "subject", "label": "头号必拼词(双c双m且不可数!)"},
                         {"text": "requires", "role": "verb", "label": "单数谓语印证不可数"},
                         {"text": "advance confirmation,", "role": "object", "label": "核心宾语"},
-                        {"text": "whereas shuttle maintenance occurs every Tuesday", "role": "modifier", "label": "高频易错词(main-te-nance)"},
+                        {
+                            "text": "whereas shuttle maintenance occurs every Tuesday",
+                            "role": "modifier",
+                            "label": "高频易错词(main-te-nance)",
+                        },
                     ],
                     "zhTranslation": "请注意，校内住宿需要提前确认，而班车维护则在每周二进行。",
                 },
@@ -4511,12 +6190,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.5_s2",
                 "badge": "黄金30秒 2/3",
                 "headline": "播音前黄金 30 秒三步锁定：字数红线 ➔ 冠词语法槽 ➔ 英文发音预演",
-                "explanation": (
-                    "音频给你的读题间隙千万别发呆只看中文意思！飞速完成三步预判：\n"
-                    "1. 看清 **`ONE WORD AND/OR A NUMBER`**（超字数直接判零分）；\n"
-                    "2. 圈出空前限定词：看到 `a / an / each` 锁死**单数可数名词**；看到 `various / free of` 预判复数或不可数；\n"
-                    "3. 在脑海里**默念一遍题干锚点词的英文读音**（只看字形不激活声音记忆，耳朵抓不住连读与 同义改写！）。"
-                ),
+                "explanation": "音频给你的读题间隙千万别发呆只看中文意思！飞速完成三步预判：\n1. 看清 **`ONE WORD AND/OR A NUMBER`**（超字数直接判零分）；\n2. 圈出空前限定词：看到 `a / an / each` 锁死**单数可数名词**；看到 `various / free of` 预判复数或不可数；\n3. 在脑海里**默念一遍题干锚点词的英文读音**（只看字形不激活声音记忆，耳朵抓不住连读与 同义改写！）。",
                 "visualExample": {
                     "sentence": "Completing an introductory statistics module is a mandatory prerequisite before accessing confidential survey archives.",
                     "highlights": [
@@ -4542,11 +6216,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.5_s3",
                 "badge": "急救与复盘 3/3",
                 "headline": "机考最后 120 秒生死排查 & 剑桥真题「四步精听复盘 SOP」",
-                "explanation": (
-                    "**机考听力结束后只有 2 分钟检查时间**（没有纸笔考的 10 分钟）！必须边听边直接把词敲进框里：\n"
-                    "- **最后 120 秒只查三件事**：① 填空统一用标准首字母大写或 **全大写（ALL CAPS）** 规避专名漏大写；② 无冠词可数名词查漏 `-s`；③ 双写字母手滑检查；\n"
-                    "- **考后四步精听 SOP**：① 原速模考 ➔ ② 不看文本重听错题句抓漏音 ➔ ③ 对照文本标出**连读吞音**与 **同义替换对** ➔ ④ 调至 `1.2x` 跟读盲打入错词库！"
-                ),
+                "explanation": "**机考听力结束后只有 2 分钟检查时间**（没有纸笔考的 10 分钟）！必须边听边直接把词敲进框里：\n- **最后 120 秒只查三件事**：① 填空统一用标准首字母大写或 **全大写（ALL CAPS）** 规避专名漏大写；② 无冠词可数名词查漏 `-s`；③ 双写字母手滑检查；\n- **考后四步精听 SOP**：① 原速模考 ➔ ② 不看文本重听错题句抓漏音 ➔ ③ 对照文本标出**连读吞音**与 **同义替换对** ➔ ④ 调至 `1.2x` 跟读盲打入错词库！",
                 "visualExample": {
                     "sentence": "Actually, the keynote venue shifted from the main library to the central auditorium near the east gate.",
                     "highlights": [
@@ -4629,49 +6299,101 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "学术会议场地变更与差旅报销音频脚本（Conference Briefing Audio Script）",
+            "title": "高密度学术会议通知精听与听觉工作记忆解码（Auditory Working Memory & Conference Briefing Analysis）",
             "segments": [
-                {"text": "Before downloading your updated conference", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "itinerary,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "itinerary"},
-                {"text": "delegates", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "Why do candidates who achieve ninety percent accuracy when practising listening at normal playback speed at home unexpectedly miss three consecutive blanks under real computer-delivered exam conditions?",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Auditory cognitive research points to working-memory saturation: unfamiliar test-room tension consumes roughly a quarter of phonological loop capacity, so pausing three seconds to recall whether a multisyllabic noun contains double consonants causes the listener to miss the speaker's next self-correction cue.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Examine the following authentic Part 2 academic conference briefing transcript, paying close attention to how self-repair signposts, article-noun grammar slots, and high-risk spelling targets interlock within rapid spoken delivery.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Before downloading your updated conference",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "itinerary", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "itinerary"},
+                {"text": "from the delegate portal,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "visiting researchers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "should note", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "two urgent changes.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Due to air-conditioning", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "several urgent logistical revisions.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Although our printed brochure originally listed Seminar Hall B, emergency air-conditioning",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "maintenance", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "maintenance"},
-                {"text": "in Hall B,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Friday's opening lecture", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "means Friday's opening keynote lecture",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "has relocated", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "to the central", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "auditorium.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "auditorium"},
-                {"text": "Regarding overnight", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "auditorium", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "auditorium"},
+                {
+                    "text": "adjacent to the east botanical courtyard.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "Regarding overnight campus", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "accommodation,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "accommodation"},
-                {"text": "retaining your original hotel invoice", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "retaining your stamped hotel invoice",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "remains", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "a strict", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "prerequisite", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "prerequisite"},
-                {"text": "for travel", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "reimbursement.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "reimbursement"},
-                {"text": "Finally,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "all participant medical records", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "are kept", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "strictly", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "for claiming travel", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "reimbursement", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "reimbursement"},
+                {
+                    "text": "at the finance desk, and all delegate dietary or medical records are kept strictly",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "confidential.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "confidential"},
+                {
+                    "text": "Later on Saturday morning, parallel workshops on coastal hydrology will convene in Room 304 rather than the riverside annexe, which is temporarily reserved for postgraduate poster judging. Please also ensure that your six-digit registration badge remains visible whenever entering laboratory wings, because security turnstiles lock automatically at nine fifteen sharp. Analysing this briefing highlights three ironclad operational protocols for computer-delivered IELTS Listening. First, the golden thirty seconds before audio playback begins must never be spent passively translating stems into Chinese. Instead, candidates must execute a three-step pre-scan: lock the exact word-count ceiling ('ONE WORD ONLY' versus 'ONE WORD AND/OR A NUMBER'), circle determiners immediately preceding each blank to fix grammatical number (an indefinite article 'a' or 'an' guarantees a singular countable noun, whereas zero article before a general count slot signals plural '-s' or an uncountable noun), and sub-vocalise the English pronunciation of anchor words so the auditory cortex recognises connected-speech paraphrases instantly. Notice how the transcript sets a classic distractor trap on Friday's venue: 'Seminar Hall B' arrives first with clear stress, yet the concession marker 'Although... originally listed' and the causal phrase 'emergency air-conditioning...' invalidate it moments later in favour of the relocated venue. Equally decisive is obeying word-limit discipline: when a stem reads 'Friday's opening lecture will take place in the ____' under a ONE WORD ONLY instruction, typing 'central auditorium' forfeits the mark despite accurate comprehension, whereas stripping the modifier to enter 'auditorium' (or 'AUDITORIUM' in all-caps) secures full credit. Second, overclocking daily dictation drills to 1.2x playback speed builds zero-latency orthographic reflexes on notorious spelling killers—double 'c' and double 'm' in uncountable accommodation, the '-ten-' middle syllable in maintenance (never '-tain-'), and five-syllable itinerary—ensuring first-keystroke latency stays below 1.5 seconds so typing never collides with incoming audio. Third, unlike paper-based testing with its ten-minute transfer window, computer-delivered listening grants merely one hundred and twenty seconds after Part 4 ends. Candidates must therefore type answers directly into input fields during playback and dedicate those final two minutes exclusively to capitalising proper nouns (or using ALL CAPS throughout), verifying singular-plural agreement against pre-blank articles, and eliminating accidental keyboard transpositions. What happens after a practice test ends determines whether your listening score stagnates at 6.0 or climbs steadily past 7.5. Merely checking the answer key, sighing over three missed blanks, and opening a fresh test paper leaves your underlying acoustic blind spots untouched. Instead, execute a disciplined four-step intensive listening post-mortem on every missed sentence across Parts 2, 3, and 4. Step one takes place under strict 1.0x exam timing with zero pauses. Step two requires replaying each missed segment two or three times WITHOUT opening the transcript, forcing your ear to hunt the exact consonant cluster, unstressed preposition, or self-repair marker ('Actually / On second thoughts / Scratch that') that slipped past during live testing. Step three opens the written transcript to log two high-value assets side by side: first, the exact English-to-English paraphrase pair linking the printed question stem to the spoken recording ('mandatory prior requirement' in the prompt versus 'strict prerequisite' in the audio, or 'claiming money back' versus 'travel reimbursement'); second, the connected-speech boundary that blurred word edges, such as elided '/d/' before 'to' or weak-form '/ðə/' before consonants. Step four closes the loop by playing that exact sentence at 1.2x speed while shadowing aloud and blind-typing the target spelling word three consecutive times without backspacing. Feeding those verified phonetic and orthographic weak points directly into your spaced-repetition typing queue converts passive test exposure into permanent exam-day reflex. In addition, when tackling Part 3 academic tutorials and Part 4 university lectures, tracking macro-signpost transitions—such as 'Turning now to our methodology', 'Where previous studies fell short', or 'To illustrate this bottleneck'—prevents spatial disorientation across dense note-completion tables. Even if one unexpected technical term slips past during a fast multi-speaker exchange, anchoring your eye on the next printed sub-heading keeps the remaining nine answers completely secure.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "在下载更新后的会议日程单之前，各位代表请注意两项紧急变更。"
-                "由于 B 厅正在进行空调维护，周五的开幕讲座已改至中央大礼堂举行。"
-                "关于过夜住宿，保留酒店原始发票依然是申请差旅报销的严格先决条件。"
-                "最后，所有参会者的医疗记录均予以严格保密。"
-            ),
+            "fullZhTranslation": "为何在家原速练听力正确率达九成的考生，上机考考场却会连漏三空？听觉认知研究指出，考场紧张感会吞噬约四分之一的语音回路工作记忆：若停下三秒纠结多音节长词有几个双写字母，耳朵就会漏掉说话人紧接着发出的自我修正信号。试看这段学术会议通知精听语料：从代表门户下载更新后的会议日程单（itinerary）前，访问学者请注意几项紧急后勤变更。尽管印刷手册原列 B 研讨厅，但因空调紧急维护（maintenance），周五开幕主旨讲座已迁至东植物庭院旁的中央大礼堂（auditorium）。关于校内过夜住宿（accommodation），保留盖章酒店原始发票依然是到财务台申请差旅报销（reimbursement）的严格先决条件（prerequisite），且所有参会者饮食与医疗记录均严格保密（confidential）。周六上午海岸水文学平行工作坊将在 304 室而非临江附楼举行。拆解该语料可提炼机考听力三条考场铁律与四步考后精听 SOP：考场上利用黄金三十秒锁字数红线、圈空前冠词、默念英文读音，防住 Hall B 这类前置作废干扰并严守一词上限只填 auditorium，最后 120 秒善用全大写排查单复数与双写手滑；考后则必须执行『原速模考 ➔ 不看文本盲听抓漏音 ➔ 对照文本提取同义替换对与连读吞音边界 ➔ 1.2x 跟读盲打三遍入复习队列』，把听觉盲区彻底转化为指尖肌肉本能。",
             "comprehensionCheck": {
-                "question": "若题干问 'Friday's opening lecture will take place in the ____.'（ONE WORD ONLY），正确答案与排雷逻辑是？",
+                "question": "根据上述会议通知语料与字数红线解析，若题干问 'Friday's opening lecture will take place in the ____.'（ONE WORD ONLY），正解与排雷逻辑是？",
                 "options": [
                     "填 central auditorium：必须完整保留方位修饰词与核心场馆名以确保表意精确，题干前的定冠词不计入一词上限",
-                    "填 auditorium：前置听到的 Hall B 因空调维修已作废，迁往动词锁定最终场地，且受一词上限约束须舍弃修饰词",
-                    "填 Hall B：音频最先明确报出的会议厅编号即为周五开幕讲座原定举办地，后半句提到的礼堂属于备用分论坛场地",
+                    "填 auditorium：前置 Hall B 因空调维修作废，迁往动词锁定最终场地，且一词上限须舍弃修饰词",
+                    "填 Hall B：音频最先清晰重读报出的研讨厅编号即为周五开幕讲座举办地，后半句提到的礼堂属于周六平行工作坊场地",
                 ],
                 "correctIndex": 1,
-                "explanation": "听力冲刺必须同时防住双重陷阱：一是前置干扰项 Hall B 因空调维护已被替换作废，relocated to 才指向真实场地；二是严守 ONE WORD ONLY 红线，去掉修饰词 central 只填核心名词 auditorium（填两词超字数直接零分）。",
+                "explanation": "原文用 Although our printed brochure originally listed Seminar Hall B... has relocated to the central auditorium 设下经典前置干扰修正陷阱，且受 ONE WORD ONLY 硬性约束必须去掉修饰词 central 只填核心名词 auditorium。",
             },
         },
         "scaffoldedDrills": [
@@ -4692,10 +6414,20 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "paraphrase_reflex",
                 "pairs": [
-                    {"stem": "compulsory prior requirement", "paraphrase": "mandatory prerequisite", "zh": "强制性的先决条件", "ruleType": "听力核心替换"},
+                    {
+                        "stem": "compulsory prior requirement",
+                        "paraphrase": "mandatory prerequisite",
+                        "zh": "强制性的先决条件",
+                        "ruleType": "听力核心替换",
+                    },
                     {"stem": "detailed travel schedule", "paraphrase": "updated itinerary", "zh": "更新后的行程单", "ruleType": "听力核心替换"},
                     {"stem": "kept strictly private", "paraphrase": "kept confidential", "zh": "严格保密", "ruleType": "听力核心替换"},
-                    {"stem": "claiming travel money back", "paraphrase": "travel reimbursement", "zh": "差旅费用报销", "ruleType": "听力核心替换"},
+                    {
+                        "stem": "claiming travel money back",
+                        "paraphrase": "travel reimbursement",
+                        "zh": "差旅费用报销",
+                        "ruleType": "听力核心替换",
+                    },
                 ],
             },
             {
@@ -4721,6 +6453,176 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "distractorChunks": ["remain a", "reimbursements for"],
                 "fullSentence": "Retaining your original hotel invoice remains a strict prerequisite for travel reimbursement.",
             },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "城市鸟鸣声学生态学与频段适应演化（Acoustic Ecology of Urban Birdsong）",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": "Across metropolitan boulevards from Leiden to Tokyo, dawn choruses unfold against an acoustic backdrop unknown in evolutionary history: the relentless low-frequency rumble of tyre friction, diesel engines, and ventilation turbines. In undisturbed temperate woodlands, ambient background sound comes chiefly from rustling leaves, running streams, and high-pitched insect stridulation, leaving a quiet spectral window between one and four kilohertz for long-range avian broadcasts. Anthropogenic urban noise concentrates its acoustic energy overwhelmingly below two kilohertz, overlapping directly with the lower vocal register used by many woodland songbirds to defend territory and attract mates. When traffic roar masks subtle trill modulations, male birds risk failing to deter rival intruders or losing pairing opportunities during brief spring breeding windows. Field microphone arrays positioned along urban-to-rural transects show audible song communication distances shrinking from two hundred metres in quiet woods to barely thirty metres beside six-lane arterial roads.",
+                    },
+                    {
+                        "label": "B",
+                        "text": "Pioneering bioacoustic surveys led by Hans Slabbekoorn on European great tits revealed a striking behavioural countermeasure: males holding territories beside busy ring roads sing at a measurably higher minimum pitch than forest conspecifics just a few kilometres away. By shifting or dropping their lowest syllable notes upward by two hundred to four hundred hertz, city birds lift acoustic signals above the densest band of vehicular masking. Some urban nightingales and robins also shift singing schedules temporally, rehearsing territorial repertoires at three o'clock in the morning before commuter buses start operating rather than competing directly against rush-hour peaks. Subsequent recordings across blackbirds, house finches, and silvereyes on four continents confirmed upward pitch adjustment alongside louder amplitude—known as the Lombard effect—and faster staccato note delivery. Perching higher atop bare streetlamp poles or rooftop television aerials further helps urban songbirds reduce ground-level sound reflection.",
+                    },
+                    {
+                        "label": "C",
+                        "text": "For years, evolutionary biologists debated whether elevated urban song pitch reflects slow genetic selection across generations or rapid individual vocal flexibility. Controlled playback experiments and rare 'natural quiet' events provided decisive clarity. In laboratory sound chambers, individual male great tits exposed suddenly to synthetic low-frequency traffic noise switched preferentially to higher-pitched song types from their existing repertoire within minutes, proving real-time plasticity. When pandemic lockdowns abruptly halved commuter traffic across San Francisco in spring 2020, white-crowned sparrows immediately dropped their minimum frequencies and expanded vocal bandwidth back toward historical rural norms heard fifty years earlier. Yet cross-fostering studies also show that nestlings tutored exclusively by city fathers memorise shifted song templates culturally, meaning immediate behavioural plasticity and intergenerational cultural transmission reinforce one another. Juveniles fledging near quiet botanical gardens retain wider frequency repertoires than siblings raised two blocks away beside railway viaducts.",
+                    },
+                    {
+                        "label": "D",
+                        "text": "Singing higher to pierce traffic hum, however, carries hidden biological and communicative trade-offs. Physics dictates that high-frequency sound waves attenuate faster through leafy park foliage and scatter more readily off brick facades than deeper wavelengths, shrinking effective broadcast radius. Sustaining elevated vocal amplitude near eighty-five decibels also raises metabolic oxygen consumption during cold spring mornings when insect prey remains scarce along paved streets. More subtly, female songbirds in several species evaluate low-pitched, wide-bandwidth trills as honest physiological indicators of male body size, vocal-tract maturity, and neuromuscular vigour. Playback trials demonstrate that when urban males sacrifice their deepest notes to remain audible over lorries, females sometimes judge those clipped high-pitched songs as less attractive than full-spectrum repertoire recordings.",
+                    },
+                    {
+                        "label": "E",
+                        "text": "Not every avian lineage possesses the vocal anatomy or learning flexibility required to escape low-frequency masking. Oscine songbirds learn complex vocalisations from adult tutors and can adjust syringeal tension dynamically, whereas non-learning species such as mourning doves, cuckoos, and certain owls produce innate, genetically fixed low-pitched coos below one kilohertz. Nocturnal owls face an even steeper sensory handicap because they rely on faint rustling frequencies below three kilohertz to triangulate rodents hidden beneath dry grass, an acoustic cue easily drowned out by motorway hum. Ecological census data along highway gradients consistently show these low-voiced, inflexible specialists vanishing from noisy urban cores first, leaving city parks dominated by adaptable generalists and altering seed-dispersal and insect-predation webs.",
+                    },
+                    {
+                        "label": "F",
+                        "text": "Understanding urban acoustic ecology opens surprisingly practical avenues for biodiversity-sensitive city design without halting metropolitan transit. Replacing coarse concrete highway surfaces with sound-absorbing porous asphalt, lowering ring-road speed limits during pre-dawn spring breeding hours, and planting dense multi-layered shrub berms beside park boundaries can trim low-frequency noise intrusion by six to ten decibels. Architects are also orienting courtyard apartment blocks as perimeter sound shields around inner neighbourhood gardens while replacing loud petrol leaf-blowers with quiet electric maintenance tools. Because decibel scales are logarithmic, even a six-decibel reduction halves perceived sound pressure, restoring vital acoustic headroom so diverse avian communities can communicate across urban green spaces.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "L6.5_sp_q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "Evidence from sudden traffic quiet and nestling song tutoring",
+                            "Upward pitch shifts and volume boosts documented across city birds",
+                            "Urban road surfacing and landscape buffers that restore acoustic space",
+                            "Signal range loss and reduced mate appeal caused by dropping low notes",
+                            "Why species with fixed low calls disappear from noisy districts",
+                            "Seasonal migration routes linking European forests with Asian wetlands",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "B 段记录了欧洲大山雀及四大洲多种城市鸟类通过抬高最低音高（上移 200–400 赫兹）、增大音量（伦巴第效应）来避开低频车流掩蔽。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "D",
+                        "options": [
+                            "Evidence from sudden traffic quiet and nestling song tutoring",
+                            "Upward pitch shifts and volume boosts documented across city birds",
+                            "Urban road surfacing and landscape buffers that restore acoustic space",
+                            "Signal range loss and reduced mate appeal caused by dropping low notes",
+                            "Why species with fixed low calls disappear from noisy districts",
+                            "Seasonal migration routes linking European forests with Asian wetlands",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "D 段剖析了抬高音调的隐性代价：高频声波在树叶与砖墙间衰减更快导致传播半径缩水，且舍弃低音颤音会降低对雌鸟的择偶吸引力。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "E",
+                        "options": [
+                            "Evidence from sudden traffic quiet and nestling song tutoring",
+                            "Upward pitch shifts and volume boosts documented across city birds",
+                            "Urban road surfacing and landscape buffers that restore acoustic space",
+                            "Signal range loss and reduced mate appeal caused by dropping low notes",
+                            "Why species with fixed low calls disappear from noisy districts",
+                            "Seasonal migration routes linking European forests with Asian wetlands",
+                        ],
+                        "correctIndex": 4,
+                        "explanation": "E 段对比鸣禽与非学习型鸟类（斑鸠、杜鹃、部分猫头鹰）：后者天生基因固化在 1 千赫兹以下低音，无法调高音调，因而在高噪城区最先消失。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q4",
+                        "subKind": "tfng",
+                        "statement": "Urban traffic noise concentrates most of its acoustic energy above four kilohertz.",
+                        "answer": "FALSE",
+                        "explanation": "A 段第二句明确指出城市人为噪音能量绝大多数集中在 2 千赫兹以下（concentrates its acoustic energy overwhelmingly below two kilohertz），与 above four kilohertz 正面冲突。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q5",
+                        "subKind": "tfng",
+                        "statement": "San Francisco sparrows lowered their minimum song frequencies rapidly when commuter traffic dropped in 2020.",
+                        "answer": "TRUE",
+                        "explanation": "C 段第三句明确指出 2020 年春季旧金山通勤车流减半后，白冠带鹀立即降低了最低鸣唱频率并拓宽频宽回归历史乡村水平。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q6",
+                        "subKind": "tfng",
+                        "statement": "Male silvereyes in Australian cities sing louder than urban house finches in North America.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "B 段末句仅一并提及乌鸫、家朱雀与灰胸绣眼鸟在四大洲均观察到抬高音调与增大音量，从未对比哪一物种音量更大。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q7",
+                        "subKind": "tfng",
+                        "statement": "Mourning doves and cuckoos easily raise their call pitch when nesting beside busy highways.",
+                        "answer": "FALSE",
+                        "explanation": "E 段第二、三句指出斑鸠与杜鹃属于非学习型物种，发出基因固化的低频鸣叫（innate, genetically fixed low-pitched coos），无法调音因而在公路旁最先消失。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q8",
+                        "subKind": "gap",
+                        "wordLimit": "NO MORE THAN TWO WORDS",
+                        "promptTemplate": "Increasing vocal volume automatically in response to surrounding background noise is termed the [0].",
+                        "acceptedAnswers": ["Lombard effect"],
+                        "explanation": "定位 B 段末句“confirmed upward pitch adjustment alongside louder amplitude—known as the Lombard effect”，填原词 Lombard effect。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q9",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "High-pitched bird calls [0] more rapidly than deeper notes when passing through dense park leaves.",
+                        "acceptedAnswers": ["attenuate"],
+                        "explanation": "定位 D 段第二句“high-frequency sound waves attenuate faster through leafy park foliage... than deeper wavelengths”，填原词 attenuate。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q10",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Because decibel measurements are [0], cutting noise by six decibels halves perceived sound pressure.",
+                        "acceptedAnswers": ["logarithmic"],
+                        "explanation": "定位 F 段末句“Because decibel scales are logarithmic, even a six-decibel reduction halves perceived sound pressure”，填原词 logarithmic。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q11",
+                        "subKind": "mcq",
+                        "prompt": "What do cross-fostering studies on songbird nestlings demonstrate in Paragraph C?",
+                        "options": [
+                            "Young birds culturally learn shifted songs from urban tutors.",
+                            "Chicks raised in quiet laboratories refuse to sing during adulthood.",
+                            "Genetic mutations alone account for higher song pitch in city parks.",
+                            "Female nestlings imitate traffic sirens more accurately than males.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "C 段末句指出交叉抚养研究表明由城市雄鸟教唱的雏鸟会通过文化传习记住上移的鸣唱模板（memorise shifted song templates culturally）。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q12",
+                        "subKind": "mcq",
+                        "prompt": "Why may urban males suffer a disadvantage in mate selection when they drop low notes?",
+                        "options": [
+                            "Predatory hawks locate high-pitched singers faster near brick facades.",
+                            "Females interpret deep, wide-bandwidth trills as signs of male vigour.",
+                            "High-frequency songs exhaust throat muscles after just ten minutes.",
+                            "Rival males mistake clipped high calls for juvenile begging signals.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "D 段指出雌鸟将低沉宽频颤音视为雄鸟体型与神经肌肉活力的诚实生理指标，舍弃低音会导致歌声吸引力下降。",
+                    },
+                    {
+                        "qId": "L6.5_sp_q13",
+                        "subKind": "mcq",
+                        "prompt": "Which noise-mitigation measure is recommended in Paragraph F for urban planners?",
+                        "options": [
+                            "Banning all freight lorries permanently from metropolitan ring roads.",
+                            "Broadcasting recorded forest dawn choruses through park loudspeakers.",
+                            "Laying sound-absorbing porous asphalt and lowering pre-dawn speed limits.",
+                            "Relocating vulnerable dove populations into indoor botanical conservatories.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "F 段第二句明确建议无需停止城市交通，可通过铺设吸音透水沥青、春季黎明繁殖时段降速及种植多层灌木隔音带削减 6–10 分贝低频噪音。",
+                    },
+                ],
+            },
         ],
         "optionalSearchKeywords": ["雅思听力 1.2倍速 必拼词", "雅思机考听力 最后2分钟检查清单", "剑桥真题 四步精听复盘法"],
     },
@@ -4740,12 +6642,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.6_s1",
                 "badge": "铁血配速 1/3",
                 "headline": "机考阅读 60 分钟零誊写缓冲！死守「18 + 20 + 22 分钟」分段止损红线",
-                "explanation": (
-                    "剑桥三篇阅读难度阶梯递增，平分各 20 分钟必导致 Passage 3 崩盘写不完！按机考顶栏倒计时硬卡三个止损节点：\n"
-                    "- **Passage 1（倒计时剩 `42:00` 前收工 · 18 分钟）**：以按时间顺序（`chronological`）排列的填空与基础判断为主，目标错 `≤ 1` 题，拿满保底分；\n"
-                    "- **Passage 2（剩 `22:00` 前收工 · 20 分钟）**：用平行阅读法处理段落配对 + 人名观点配对；\n"
-                    "- **Passage 3（最后 `22` 分钟全力攻坚）**：拆解抽象长难句与 `YES/NO/NOT GIVEN` 思辨题。"
-                ),
+                "explanation": "剑桥三篇阅读难度阶梯递增，平分各 20 分钟必导致 Passage 3 崩盘写不完！按机考顶栏倒计时硬卡三个止损节点：\n- **Passage 1（倒计时剩 `42:00` 前收工 · 18 分钟）**：以按时间顺序（`chronological`）排列的填空与基础判断为主，目标错 `≤ 1` 题，拿满保底分；\n- **Passage 2（剩 `22:00` 前收工 · 20 分钟）**：用平行阅读法处理段落配对 + 人名观点配对；\n- **Passage 3（最后 `22` 分钟全力攻坚）**：拆解抽象长难句与 `YES/NO/NOT GIVEN` 思辨题。",
                 "visualExample": {
                     "sentence": "Arranged in chronological order, Passage 1 gap-fills reward rapid anchor scanning rather than word-by-word translation.",
                     "highlights": [
@@ -4772,16 +6669,15 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.6_s2",
                 "badge": "平行清盘 2/3",
                 "headline": "平行阅读冲刺纪律：先花 45 秒打包双题型锚点，顺读一段同时消两题！",
-                "explanation": (
-                    "遇到【乱序段落匹配 / Heading】+【人名观点】+【顺序判断/填空】组合篇时，严禁把 900 词长文返工读三遍：\n"
-                    "1. 读正文前花 **45 秒** 圈全所有大写人名/年份，并记住顺序题的前 2 道锚点；\n"
-                    "2. **从 A 段往后逐段精扫首二句与转折句**：每读完一段，低头把这段能解决的 Heading、人名观点和顺序题**一次性同步勾掉**；\n"
-                    "3. 人名观点盯死让步从句逗号后的主句动词（`corroborate` 印证 vs `contradict` 反驳）！"
-                ),
+                "explanation": "遇到【乱序段落匹配 / Heading】+【人名观点】+【顺序判断/填空】组合篇时，严禁把 900 词长文返工读三遍：\n1. 读正文前花 **45 秒** 圈全所有大写人名/年份，并记住顺序题的前 2 道锚点；\n2. **从 A 段往后逐段精扫首二句与转折句**：每读完一段，低头把这段能解决的 Heading、人名观点和顺序题**一次性同步勾掉**；\n3. 人名观点盯死让步从句逗号后的主句动词（`corroborate` 印证 vs `contradict` 反驳）！",
                 "visualExample": {
                     "sentence": "While early historians voiced strong skepticism, recent empirical ice-core data corroborate the abrupt warming hypothesis.",
                     "highlights": [
-                        {"text": "While early historians voiced strong skepticism,", "role": "modifier", "label": "让步从句旧质疑(常设诱饵选项!)"},
+                        {
+                            "text": "While early historians voiced strong skepticism,",
+                            "role": "modifier",
+                            "label": "让步从句旧质疑(常设诱饵选项!)",
+                        },
                         {"text": "recent empirical ice-core data", "role": "subject", "label": "核心实证主语"},
                         {"text": "corroborate", "role": "verb", "label": "高频核心同义词(证实/印证)"},
                         {"text": "the abrupt warming hypothesis", "role": "object", "label": "被证实的核心假说"},
@@ -4790,11 +6686,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 },
                 "quickCheck": {
                     "question": "Passage 3 某学者原话为 'Although initial shallow samples appeared ambiguous, deep-core measurements confirm rapid shifts.'，该学者的真正结论是什么？",
-                    "options": [
-                        "深层冰芯钻探测量数据证实了气候曾发生快速剧变",
-                        "现有冰芯样本整体模棱两可，尚不足以得出确定结论",
-                        "浅层样本与深层钻探结果相悖，说明古气候演进缓慢",
-                    ],
+                    "options": ["深层冰芯钻探测量数据证实了气候曾发生快速剧变", "现有冰芯样本整体模棱两可，尚不足以得出确定结论", "浅层样本与深层钻探结果相悖，说明古气候演进缓慢"],
                     "correctIndex": 0,
                     "why": "Although / While 让步复合句的核心结论永远落在逗号后的主句（deep-core measurements confirm rapid shifts）；剑桥阅读最常截取前半句让步从句中的 ambiguous 伪造干扰选项钓走跳读考生。",
                 },
@@ -4803,11 +6695,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.6_s3",
                 "badge": "最后2分钟 3/3",
                 "headline": "终场前 2 分钟科学止损口诀：定位句无比较/因果词秒判 NG，残余配对看高频主题",
-                "explanation": (
-                    "考场倒计时最后 2 分钟稳拿额外 2~3 分的急救纪律：\n"
-                    "1. **NG 零脑补铁律**：定位句读两遍，原文只说 A 和 B 都空前增长（`unprecedented`），题干却问 *A 比 B 更快/更可靠* ➔ **找不到比较关系 = 1 秒选 `NOT GIVEN`**，绝不回翻全文找根本不存在的数据！\n"
-                    "2. **残题零留白**：若剩最后 60 秒还有 2 道乱序选择题未做完，排除含极端绝对词（`all / only / completely eliminate`）的选项，优先选紧扣全文核心主题词的温和概括项，**40 题必须 100% 填满**！"
-                ),
+                "explanation": "考场倒计时最后 2 分钟稳拿额外 2~3 分的急救纪律：\n1. **NG 零脑补铁律**：定位句读两遍，原文只说 A 和 B 都空前增长（`unprecedented`），题干却问 *A 比 B 更快/更可靠* ➔ **找不到比较关系 = 1 秒选 `NOT GIVEN`**，绝不回翻全文找根本不存在的数据！\n2. **残题零留白**：若剩最后 60 秒还有 2 道乱序选择题未做完，排除含极端绝对词（`all / only / completely eliminate`）的选项，优先选紧扣全文核心主题词的温和概括项，**40 题必须 100% 填满**！",
                 "visualExample": {
                     "sentence": "This ambiguous inscription neither confirms nor contradicts the royal timeline proposed by earlier archaeologists.",
                     "highlights": [
@@ -4889,45 +6777,106 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "极地冰芯实证与古气候学争议（Antarctic Ice-Core Evidence）",
+            "title": "极地深钻冰芯地层学、古气候骤变实证与学术阅读配速清盘（Antarctic Ice-Core Stratigraphy & Abrupt Paleoclimate Shifts）",
             "segments": [
+                {
+                    "text": "For much of the twentieth century, mainstream paleoclimatology operated under a gradualist paradigm, assuming that planetary transitions between glacial and interglacial epochs unfolded smoothly across tens of thousands of years in response to slow orbital cycles.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Testing whether pre-industrial temperatures ever lurched abruptly within a single human lifetime required natural archives capable of preserving intact atmospheric samples rather than indirect marine sediment proxies.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Arranged in", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "chronological", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "chronological"},
-                {"text": "layers spanning hundreds of millennia,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Antarctic ice cores", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "snowfall layers spanning up to eight hundred millennia,",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "deep Antarctic and Greenland ice cores",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "now provide", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "unprecedented", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "unprecedented"},
                 {"text": "empirical", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "empirical"},
-                {"text": "records of ancient atmospheric carbon levels.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "records of ancient greenhouse-gas concentrations, volcanic sulphate aerosols, and regional temperature swings.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Each winter and summer, falling snow compresses porous firn into dense glacial ice, sealing microscopic bubbles of ancient air inside crystalline walls like time-stamped glass capsules.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "By measuring stable oxygen and hydrogen isotope ratios alongside trapped methane and carbon dioxide molecules, geochemists reconstruct both local polar warmth and global atmospheric composition along the exact same vertical cylinder.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "several geologists", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "several senior geologists", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "initially voiced strong", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "skepticism", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "skepticism"},
                 {"text": "over", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "ambiguous", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "ambiguous"},
-                {"text": "shallow samples,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "modern deep-drilling measurements", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "clearly", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "shallow cores extracted during the late 1960s—fearing that summer meltwater percolation or basal ice folding had scrambled layer boundaries—",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "modern multi-kilometre deep-drilling measurements",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "unequivocally", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "corroborate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "corroborate"},
-                {"text": "abrupt temperature shifts", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "abrupt decadal temperature jumps",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "and directly", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "contradict", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "contradict"},
-                {"text": "earlier textbook assumptions that pre-industrial climate change always unfolded gradually.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "earlier textbook assumptions that pre-industrial climate change always unfolded gradually.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "The decisive turning point arrived when parallel drilling consortia in central Greenland—positioned miles apart on the summit ice divide to rule out localized bedrock distortion—recovered identical electrical-conductivity and dust-layer signatures down to annual resolution. During episodes now termed Dansgaard-Oeschger events, regional Greenland temperatures surged by eight to ten degrees Celsius within mere decades, triggered by rapid reorganisations of North Atlantic thermohaline circulation as freshwater pulses altered surface salinity. Meanwhile, stratigraphic synchronization via volcanic ash horizons and global methane spikes allowed researchers to align northern cores with ultra-old domes on the East Antarctic Plateau, such as Dome C and Dome Fuji. That bipolar comparison revealed an intriguing thermal seesaw: whenever North Atlantic overturning slowed and Greenland cooled sharply, heat accumulated across the Southern Ocean, producing a delayed warming signal over Antarctica before oceanic circulation flipped back again. Importantly, while ice-core gas bubbles confirm tight coupling between carbon dioxide and long-term glacial cycles, high-resolution laser spectroscopy demonstrates that during natural deglaciation, initial orbital warming around Antarctica slightly preceded rising carbon dioxide by several centuries, after which outgassing from deep southern waters amplified global warming planet-wide. Yet nowhere in pre-industrial ice archives spanning eight hundred thousand years did atmospheric carbon dioxide surpass three hundred parts per million, nor did concentrations climb at anything approaching industrial rates—a stark quantitative benchmark against contemporary fossil-fuel emissions. Still, paleoclimatologists caution against over-interpreting every micro-chemical spike without cross-checking crystal deformation near bedrock. Below three thousand metres, intense geothermal heat and shear stress can thin annual bands until decades of snowfall compress into a single millimetre, rendering bottom-most strata harder to date by visual layer counting alone without argon or beryllium radiometric anchors. For IELTS Reading candidates tackling dense Passage 3 arguments like this under a strict sixty-minute clock (18 + 20 + 22 minutes with zero extra transfer time), two tactical lessons stand out. First, whenever a scholar's view appears inside an 'Although / While' concession complex, skip the subordinate trap about early shallow-sample doubts and lock onto the main-clause verbs ('corroborate... and directly contradict...'). Second, apply ninety-second stop-loss discipline on comparison statements: if a passage reports breakthroughs in both Greenland and Antarctic drilling without ranking which region's cores are more reliable overall, refuse to over-infer and select NOT GIVEN immediately. Third, coordinate multi-type question sets through parallel single-pass reading rather than reading an eight-hundred-and-fifty-word text three separate times from top to bottom. Before reading Paragraph 1 of an exam passage that combines List of Headings, Researcher Opinion Matching, and sequential Gap-Fills, spend forty-five seconds highlighting all capitalised researcher names and dates in the question bank while holding the first two sequential gap anchors in working memory. As you advance systematically through each paragraph—inspecting its opening topic sentence, mid-paragraph contrast pivot ('However / Yet / Conversely'), and concluding synthesis—clear every matching heading, scholar statement, and sequential blank tied to that paragraph in one unified sweep. Computer-delivered split-screen display makes parallel clearing particularly efficient: highlighting an anchor noun or verb on the left pane and dragging your eye straight across to the right pane eliminates page-flipping disorientation. Equally vital is protecting macro-pacing checkpoints across the full hour. Because Passage 1 features predominantly descriptive, chronological notes or table completions with minimal syntactic inversion, finishing it before the screen timer drops below 42:00 banks crucial buffer minutes. Passage 2 should wrap up by the 22:00 mark—using the built-in 'Review' flag button immediately whenever any unordered paragraph-information item resists location past ninety seconds—so Passage 3 receives a full twenty-two minutes of calm analytical focus. In the final sixty seconds, verify that zero answer boxes remain blank and check every typed gap word verbatim against passage spelling and plural morphology. Combining rigorous main-clause grammatical parsing with disciplined stop-loss timing ensures high-band reading accuracy across all forty items without rushing the hardest final philosophical passage.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "跨越数千年、按时间顺序层层排列的南极冰芯，提供了关于远古大气碳含量的史无前例的实证记录。"
-                "尽管几位地质学家起初曾对含义模糊的表层样本表示强烈质疑，但现代深钻测量数据清晰印证了气温骤变的存在，"
-                "并直接推翻了此前教科书认为工业化前气候变化总是缓慢演进的假设。"
-            ),
+            "fullZhTranslation": "二十世纪大部分时间里，主流古气候学奉行渐进主义范式，假定冰期与间冰期的行星转换是在数万年间随轨道周期平缓演进的。要检验前工业时代气温是否曾在几十年内剧烈骤变，科学家需要能封存远古原始大气样本的自然档案。跨越八十万年、按时间先后顺序（chronological）层层压实的南极与格陵兰深层冰芯，如今提供了关于远古温室气体浓度、火山硫酸盐气溶胶与区域气温摆动的史无前例（unprecedented）的实证（empirical）记录。每年冬夏降雪将多孔粒雪压实为致密冰川冰，把远古微小气泡封存在晶壁之中。尽管几位资深地质学家起初曾对二十世纪六十年代末提取的含义模糊（ambiguous）的浅层冰芯表达强烈质疑（skepticism）——担心夏季融水下渗或底部冰层褶皱打乱层界——但现代数公里深钻测量数据确凿印证（corroborate）了数十年尺度的气温骤跳，并直接反驳推翻（contradict）了此前教科书认为工业化前气候变化总是缓慢渐进的假设。格陵兰冰盖分水岭相距数英里的平行钻探捕获了完全一致的年分辨率尘埃与电导率特征，揭示了北大西洋温盐环流重组触发的八至十摄氏度十年级骤暖事件；通过全球甲烷峰值与火山灰层比对南极冰穹，学者还发现了南北两极热量跷跷板效应。在跨越八十万年的前工业冰芯档案中，二氧化碳从未突破百万分之三百。阅读冲刺遇到此类高密度 Passage 3 长文时，一要在让步复合句中紧盯逗号后主句核心谓语，二要在两地并列陈述无优劣比较时果断零脑补秒判 NOT GIVEN。",
             "comprehensionCheck": {
-                "question": "根据上述 Passage 3 节选，判断题 'Modern deep-drilling data support the textbook assumption of gradual ancient climate change.' 应如何判定？",
+                "question": "根据上述极地深钻冰芯长文，判断题 'Modern deep-drilling data support the textbook assumption of gradual ancient climate change.' 应如何判定？",
                 "options": [
-                    "判 TRUE：原文前半句提到地质学家曾质疑浅层样本，后半句印证了教科书关于前工业时代气候平稳演进的传统定论",
-                    "判 NOT GIVEN：原文仅记录了南极冰芯中的远古碳含量变化，并未提及现代深钻数据与早期教科书假设是否存在冲突",
-                    "判 FALSE：原文主句明确写深钻测量结果直接反驳了气候缓慢演进的旧教科书假设，与题干的支持形成正面反义冲突",
+                    "判 TRUE：原文前半段提到地质学家曾质疑浅层样本，后文印证了教科书关于前工业时代气候随轨道周期平稳演进的定论",
+                    "判 NOT GIVEN：原文仅记录了格陵兰与南极冰芯中的远古温室气体含量，并未提及现代深钻数据与早期教科书假设是否冲突",
+                    "判 FALSE：原文主句明确指出深钻测量结果直接反驳了气候总是缓慢渐进的旧教科书假设，与题干的支持形成正面反义冲突",
                 ],
                 "correctIndex": 2,
-                "explanation": "锁定主句核心谓语 directly contradict（直接反驳推翻）与题干谓语 support（支持）的正面极性冲突，earlier textbook assumptions that... unfolded gradually 对应题干 gradual ancient climate change，铁证判 FALSE / NO。",
+                "explanation": "跳过 Although 让步从句中的早期浅层样本质疑，锁定主句核心谓语 directly contradict（直接反驳推翻）与题干 support（支持）的正面极性冲突，earlier textbook assumptions that... unfolded gradually 对应 gradual ancient climate change，铁证判 FALSE。",
             },
         },
         "scaffoldedDrills": [
@@ -4935,28 +6884,43 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "kind": "paraphrase_reflex",
                 "pairs": [
                     {"stem": "confirm with solid new data", "paraphrase": "corroborate", "zh": "（用实证）证实，印证", "ruleType": "阅读高频替换"},
-                    {"stem": "prove the exact opposite of", "paraphrase": "directly contradict", "zh": "直接反驳，与…相矛盾", "ruleType": "阅读高频替换"},
-                    {"stem": "open to unclear interpretations", "paraphrase": "ambiguous", "zh": "模棱两可的，含糊的", "ruleType": "阅读高频替换"},
-                    {"stem": "based on real observation tests", "paraphrase": "empirical", "zh": "实证的，基于实验观察的", "ruleType": "阅读高频替换"},
+                    {
+                        "stem": "prove the exact opposite of",
+                        "paraphrase": "directly contradict",
+                        "zh": "直接反驳，与…相矛盾",
+                        "ruleType": "阅读高频替换",
+                    },
+                    {
+                        "stem": "open to unclear interpretations",
+                        "paraphrase": "ambiguous",
+                        "zh": "模棱两可的，含糊的",
+                        "ruleType": "阅读高频替换",
+                    },
+                    {
+                        "stem": "based on real observation tests",
+                        "paraphrase": "empirical",
+                        "zh": "实证的，基于实验观察的",
+                        "ruleType": "阅读高频替换",
+                    },
                 ],
             },
             {
                 "kind": "tfng_guided",
-                "passageSnippet": "Deep-drilling measurements in Antarctica corroborate abrupt pre-industrial temperature shifts, while Greenland ice cores also reveal unprecedented atmospheric carbon fluctuations.",
+                "passageSnippet": "Over the past three decades, international polar consortia have drilled multi-kilometre ice cores across both East Antarctica and central Greenland. Deep-drilling measurements in Antarctica corroborate abrupt pre-industrial temperature shifts linked to oceanic heat redistribution across the Southern Hemisphere. Meanwhile, Greenland ice cores also reveal unprecedented atmospheric carbon fluctuations alongside rapid North Atlantic warming episodes. Synchronising volcanic sulphate horizons across both polar sheets allows geochemists to align northern and southern climate timelines within a margin of a few decades.",
                 "evidencePhrase": "Greenland ice cores also reveal unprecedented atmospheric carbon fluctuations",
                 "statement": "Antarctic ice-core measurements prove more reliable than Greenland ice cores for tracking ancient carbon fluctuations.",
                 "answer": "NOT GIVEN",
-                "step1Hint": "借助题干专有名词 Antarctica、Greenland 与概念词 carbon 定位到原文并列句后半分句，核对原文对两地冰芯测量数据的具体表述。",
-                "explanation": "90 秒防脑补铁律：原文仅并列陈述两地冰芯各自的发现，对两者可靠度高低只字未提（强加比较级 = 秒选 NOT GIVEN）！",
+                "step1Hint": "借助题干专有名词 Antarctica、Greenland 与核心概念词 carbon 定位到原文第二、三句，核对文中是否对两地冰芯的可靠度高低做过横向比较。",
+                "explanation": "90 秒防脑补铁律：原文分别指出南极深钻数据印证了气温骤变，且“Greenland ice cores also reveal unprecedented atmospheric carbon fluctuations”，仅并列陈述两地冰芯各自的发现而从未比较哪一处更可靠（强加比较级无依据）。",
             },
             {
                 "kind": "tfng_guided",
-                "passageSnippet": "Although several geologists initially voiced strong skepticism over ambiguous shallow samples, modern deep-drilling measurements clearly corroborate abrupt temperature shifts and directly contradict gradualist assumptions.",
+                "passageSnippet": "Mid-twentieth-century climate textbooks routinely portrayed pre-industrial transitions between glacial eras as smooth, slow adjustments spanning tens of millennia. When polar researchers first recovered shallow ice cylinders during the late 1960s, summer meltwater cracks made several annual layers hard to interpret. Although several geologists initially voiced strong skepticism over ambiguous shallow samples, modern deep-drilling measurements clearly corroborate abrupt temperature shifts and directly contradict gradualist assumptions. High-resolution isotope profiles confirm that regional polar temperatures occasionally jumped by nearly ten degrees within three decades.",
                 "evidencePhrase": "directly contradict gradualist assumptions",
                 "statement": "Recent deep-drilling evidence backs up the traditional belief that pre-industrial climate shifts occurred slowly.",
                 "answer": "FALSE",
-                "step1Hint": "借助题干锚点词 deep-drilling 定位到原文逗号之后的主句部分，重点核对主句后半截谓语对传统假设的态度表述。",
-                "explanation": "题干 backs up（支持）与原文主句核心谓语 directly contradict（直接反驳）正面反义冲突，gradualist 对应 occurred slowly，必判 FALSE。",
+                "step1Hint": "利用题干锚点词 deep-drilling 定位到原文第三句逗号之后的主句部分，重点核对主句后半截谓语动词对传统渐进假设的态度。",
+                "explanation": "原文第三句主句明确指出新深钻测量数据“directly contradict gradualist assumptions”（直接反驳了渐进主义旧假设），第四句更印证三十年内曾骤升近十度，与题干 backs up the traditional belief... occurred slowly 正面相反。",
             },
             {
                 "kind": "svo_spotter",
@@ -4995,6 +6959,176 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "distractorChunks": ["but recent data", "clearly corroborating"],
                 "fullSentence": "Although early historians voiced strong skepticism, recent empirical data clearly corroborate the rapid warming hypothesis.",
             },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "深层地热区域供暖与闭环玄武岩储层工程（Deep Geothermal District Heating & Closed-Loop Basalt）",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": "While wind turbines and rooftop photovoltaics dominate public discussions of clean energy, electricity represents less than half of final energy demand across cold-temperate cities: space heating and domestic hot water consume a massive, stubbornly fossil-fuelled share every winter. Across northern and central Europe, burning natural gas or heating oil inside millions of individual basement boilers still generates over a third of municipal carbon dioxide emissions between October and April. Iceland famously solved winter heating during the twentieth century by tapping naturally fractured volcanic aquifers beneath Reykjavik, piping geothermal hot water directly into radiators across ninety percent of its buildings. For decades, energy planners elsewhere assumed that cities sitting atop stable continental granite or sedimentary basins lacked the volcanic plumbing needed to replicate that district-heating model. Municipal climate pledges targeting net-zero thermal networks by mid-century have now forced utilities to re-examine deep crystalline bedrock beneath non-volcanic capitals.",
+                    },
+                    {
+                        "label": "B",
+                        "text": "Advances in directional oil-and-gas drilling have challenged geographical fatalism by enabling Enhanced Geothermal Systems, or EGS, at depths of three to five kilometres where bedrock temperatures routinely exceed one hundred and thirty degrees Celsius almost anywhere on Earth. Because Earth's continental crust warms steadily along an average geothermal gradient of twenty-five to thirty degrees per vertical kilometre, immense thermal reservoirs lie directly beneath industrial suburbs without requiring active magma chambers. In conventional EGS designs, engineers pump high-pressure water down an injection borehole to widen hairline rock fissures—a process called hydroshearing—so water can percolate across hot granite toward a second extraction well. Yet induced micro-seismicity rattled residents near early pilot wells in Basel in 2006 and Pohang in 2017, prompting strict regulatory halts whenever subsurface fault lines slipped unexpectedly. Public trust in urban deep drilling suffered severely wherever seismic monitoring protocols lagged behind hydraulic pumping pressures.",
+                    },
+                    {
+                        "label": "C",
+                        "text": "To eliminate fracture-stimulation earthquakes and underground water loss altogether, next-generation geothermal developers are testing closed-loop 'advanced geothermal radiators' sealed entirely inside steel and rock-bonded cement casings. Using steerable rotary bits guided by magnetic ranging sensors, drillers bore two vertical shafts four kilometres deep and connect them horizontally through twelve parallel lateral loops carved like radiator pipes across hot rock. Precision intersection at four thousand metres underground—bringing two opposing drill heads together within tens of centimetres—borrows real-time downhole telemetry originally perfected for offshore horizontal wells. Working fluid circulates continuously inside this sealed subterranean heat exchanger, absorbing conductive warmth through pipe walls without ever contacting natural groundwater or pressurising geological faults. Compact surface wellheads occupy scarcely more land than a neighbourhood basketball court, allowing installations beside existing urban heating plants.",
+                    },
+                    {
+                        "label": "D",
+                        "text": "Closed-loop conduction faces its own thermodynamic hurdle: solid rock conducts heat relatively slowly compared with convective water flowing through open fractures. If operators extract heat too aggressively from a narrow rock halo around a closed pipe, surrounding granite cools locally over several winters, causing outlet fluid temperatures to sag unless lateral loops span several kilometres of contact length. Thermosiphon circulation—where cold dense water descending the intake shaft naturally pushes buoyant heated water up the return shaft—nonetheless cuts parasitic surface pumping electricity substantially once thermal equilibrium stabilizes. Engineers compensate by pairing closed-loop wells with insulated municipal district-heating grids at moderate supply temperatures of seventy to eighty-five degrees Celsius—far easier to sustain for forty years than the superheated steam required to spin electrical turbines.",
+                    },
+                    {
+                        "label": "E",
+                        "text": "Drilling economics ultimately determine whether deep district geothermal can outcompete gas boilers and air-source heat pumps in continental cities such as Munich or Helsinki. Boring through hard crystalline granite wears down tungsten-carbide drill bits rapidly, forcing costly thirty-hour pipe pull-outs every few hundred metres of progress. Subsurface borehole construction currently accounts for over sixty percent of total project outlay, though repurposing retired coal-plant sites allows utilities to reuse existing district steam mains and electrical substations directly. Experimental millimetre-wave gyrotron beams and plasma-pulse drills aim to spall or vaporise ultra-hard basement rock without mechanical friction, potentially halving borehole capital expenditure if field prototypes match laboratory penetration speeds.",
+                    },
+                    {
+                        "label": "F",
+                        "text": "Crucially, deep geothermal district networks offer an underappreciated grid-balancing synergy alongside intermittent wind and solar power. During freezing January anticyclones when calm skies stall wind farms for days and millions of household electric heat pumps surge simultaneously, thermal power stations struggle to meet peak winter load. Decarbonising winter heat solely through individual electric heat pumps would otherwise force national transmission operators to overbuild costly transformers and multi-day battery banks used for only three coldest weeks per year. A base-load geothermal loop feeding insulated neighbourhood hot-water mains operates twenty-four hours a day regardless of cloud cover or blizzard winds, while also storing surplus summer solar heat inside shallow borehole arrays for seasonal winter retrieval.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "L6.6_sp_q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "Sealed underground pipe loops that avoid fluid contact and fault pressure",
+                            "Rock heat-conduction limits overcome by lower-temperature heating grids",
+                            "Fracture-widening deep wells and the seismic tremors that halted pilots",
+                            "Novel non-contact rock-drilling technologies aimed at cutting well costs",
+                            "Winter reliability advantages during windless cold spells alongside solar storage",
+                            "Environmental damage caused by surface hot-spring tourism in Reykjavik",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "B 段阐述增强型地热系统（EGS）在 3–5 公里深处注水扩裂花岗岩，但因诱发微震导致巴塞尔（2006）与浦项（2017）试点受监管叫停。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "C",
+                        "options": [
+                            "Sealed underground pipe loops that avoid fluid contact and fault pressure",
+                            "Rock heat-conduction limits overcome by lower-temperature heating grids",
+                            "Fracture-widening deep wells and the seismic tremors that halted pilots",
+                            "Novel non-contact rock-drilling technologies aimed at cutting well costs",
+                            "Winter reliability advantages during windless cold spells alongside solar storage",
+                            "Environmental damage caused by surface hot-spring tourism in Reykjavik",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "C 段介绍新一代全密封闭环地下换热回路：工质在套管内循环导热，既不接触天然地下水，也不对地质断层施压，彻底消除诱发地震风险。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "E",
+                        "options": [
+                            "Sealed underground pipe loops that avoid fluid contact and fault pressure",
+                            "Rock heat-conduction limits overcome by lower-temperature heating grids",
+                            "Fracture-widening deep wells and the seismic tremors that halted pilots",
+                            "Novel non-contact rock-drilling technologies aimed at cutting well costs",
+                            "Winter reliability advantages during windless cold spells alongside solar storage",
+                            "Environmental damage caused by surface hot-spring tourism in Reykjavik",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "E 段聚焦硬质结晶花岗岩快速磨损碳化钨钻头的经济瓶颈，以及利用毫米波回旋管束与等离子脉冲无摩擦破岩以削减一半钻井资本开支的前沿探索。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q4",
+                        "subKind": "tfng",
+                        "statement": "The 2017 seismic incident in Pohang caused costlier building repairs than the 2006 tremors in Basel.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "B 段末句仅并列提及 2006 年巴塞尔与 2017 年浦项早期试验井诱发微震引发居民担忧与监管叫停，全文未提及两地建筑维修费用对比。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q5",
+                        "subKind": "tfng",
+                        "statement": "In closed-loop geothermal radiators, circulating working fluid mixes directly with deep natural groundwater.",
+                        "answer": "FALSE",
+                        "explanation": "C 段末句明确指出工质在密封地下换热器内循环，“without ever contacting natural groundwater or pressurising geological faults”，与 mixes directly 正面矛盾。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q6",
+                        "subKind": "tfng",
+                        "statement": "Direct district heating requires lower fluid temperatures than spinning steam turbines for electricity generation.",
+                        "answer": "TRUE",
+                        "explanation": "D 段末句指出市政区域供暖只需 70–85°C 的温和供水温度，远比驱动发电涡轮所需的过热蒸汽更容易持续维持四十年。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q7",
+                        "subKind": "tfng",
+                        "statement": "Plasma-pulse drilling has already replaced mechanical tungsten-carbide bits across commercial heating projects in Munich.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "E 段提到慕尼黑与赫尔辛基等大陆城市的钻井经济性挑战，且毫米波与等离子钻头目前仍属实验与现场原型验证阶段（Experimental... if field prototypes match laboratory penetration speeds），并未说慕尼黑商业项目已全面替代机械钻头（注意：文中仅将其列为实验性技术与城市算账背景，未陈述慕尼黑商业工程是否已采用该钻头）。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q8",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Conventional EGS operators pump water underground at high pressure to widen tiny rock cracks through [0].",
+                        "acceptedAnswers": ["hydroshearing"],
+                        "explanation": "定位 B 段第二句“pump high-pressure water down an injection borehole to widen hairline rock fissures—a process called hydroshearing”，填原词 hydroshearing。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q9",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Solid bedrock transfers thermal energy more slowly by [0] than open fractures carrying flowing hot water.",
+                        "acceptedAnswers": ["conduction"],
+                        "explanation": "定位 D 段首句“Closed-loop conduction faces its own thermodynamic hurdle: solid rock conducts heat relatively slowly compared with convective water”，填名词原词 conduction。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q10",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Experimental millimetre-wave [0] beams aim to vaporise ultra-hard granite without mechanical bit wear.",
+                        "acceptedAnswers": ["gyrotron"],
+                        "explanation": "定位 E 段末句“Experimental millimetre-wave gyrotron beams and plasma-pulse drills aim to spall or vaporise ultra-hard basement rock”，填原词 gyrotron。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q11",
+                        "subKind": "mcq",
+                        "prompt": "Why did planners long assume Reykjavik's geothermal heating was hard to copy elsewhere?",
+                        "options": [
+                            "Continental cities prohibited hot-water pipes beneath historic streets.",
+                            "Icelandic radiator alloys corroded rapidly outside volcanic islands.",
+                            "Household winter heating consumed negligible energy in central Europe.",
+                            "Most cities sit on stable rock lacking shallow volcanic aquifers.",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "A 段末句指出其他地区规划者长期认为位于稳定大陆花岗岩或沉积盆地上的城市缺乏雷克雅未克地下那种天然破碎火山含水层通道。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q12",
+                        "subKind": "mcq",
+                        "prompt": "What occurs if a closed-loop system draws heat too rapidly from narrow rock walls?",
+                        "options": [
+                            "Nearby granite cools down locally and reduces outlet fluid warmth.",
+                            "High steam pressure ruptures steel casings near surface substations.",
+                            "Subsurface groundwater floods horizontal pipes within two winters.",
+                            "Magnetic ranging sensors lose accuracy inside crystalline bedrock.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "D 段第二句指出若从闭环管道周围窄岩圈过度取热，周围花岗岩会在几个冬季后局部降温，导致出口流体温度下滑。",
+                    },
+                    {
+                        "qId": "L6.6_sp_q13",
+                        "subKind": "mcq",
+                        "prompt": "How do geothermal district networks assist power grids during windless winter cold spells?",
+                        "options": [
+                            "They convert household heat pumps into backup diesel generators.",
+                            "They supply steady round-the-clock heat when wind farms stall.",
+                            "They melt snow off rooftop solar panels across suburban streets.",
+                            "They export high-voltage electricity to neighbouring island grids.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "F 段第二、三句指出在严冬无风反气旋导致风电场停摆、电热泵负荷激增时，地热供暖管网不受天气影响全天 24 小时稳定供热。",
+                    },
+                ],
+            },
         ],
         "optionalSearchKeywords": ["雅思阅读 18+20+22 时间分配", "机考阅读 Review 标记止损技巧", "阅读最后2分钟 蒙题与止损科学策略"],
     },
@@ -5014,16 +7148,15 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.7_s1",
                 "badge": "20+40生死线 1/3",
                 "headline": "写作总分 = (小作文×1 + 大作文×2) ÷ 3！倒计时 40:00 必须强行切入大作文",
-                "explanation": (
-                    "机考写作 60 分钟连计时，系统**不会**自动收走你的小作文！每年都有大批考生花 32 分钟把小作文精雕细琢写到 230 词，结果占分 **2/3** 的大作文差一段没写完，总分直接暴跌至 5.0~5.5！\n"
-                    "- **考场铁血时间轴**：\n"
-                    "  ⏱️ **Task 1（前 20 分钟 · `60:00 ➔ 40:00`）**：`3m 分组圈极值 + 14m 盲打 170 词 + 3m 查时态主语`，到 `40:00` 准点切换！\n"
-                    "  ⏱️ **Task 2（后 40 分钟 · `40:00 ➔ 00:00`）**：`5m 草稿框敲 4 行英文因果骨架 + 31m 盲打 275 词 + 4m 倒序抓语法虫`！"
-                ),
+                "explanation": "机考写作 60 分钟连计时，系统**不会**自动收走你的小作文！每年都有大批考生花 32 分钟把小作文精雕细琢写到 230 词，结果占分 **2/3** 的大作文差一段没写完，总分直接暴跌至 5.0~5.5！\n- **考场铁血时间轴**：\n  ⏱️ **Task 1（前 20 分钟 · `60:00 ➔ 40:00`）**：`3m 分组圈极值 + 14m 盲打 170 词 + 3m 查时态主语`，到 `40:00` 准点切换！\n  ⏱️ **Task 2（后 40 分钟 · `40:00 ➔ 00:00`）**：`5m 草稿框敲 4 行英文因果骨架 + 31m 盲打 275 词 + 4m 倒序抓语法虫`！",
                 "visualExample": {
                     "sentence": "Drafting a concise four-line outline within five minutes ensures coherent progression and protects your proofreading buffer.",
                     "highlights": [
-                        {"text": "Drafting a concise four-line outline within five minutes", "role": "subject", "label": "前5分钟核心动作(动名词单数主语)"},
+                        {
+                            "text": "Drafting a concise four-line outline within five minutes",
+                            "role": "subject",
+                            "label": "前5分钟核心动作(动名词单数主语)",
+                        },
                         {"text": "ensures", "role": "verb", "label": "单数谓语1(加-s)"},
                         {"text": "coherent progression", "role": "object", "label": "保障全篇逻辑连贯推进"},
                         {"text": "protects your proofreading buffer", "role": "modifier", "label": "留足交卷前3~4分钟排雷缓冲期"},
@@ -5045,17 +7178,15 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.7_s2",
                 "badge": "五大抓虫单 2/3",
                 "headline": "交卷前最后 3 分钟「倒序逐句扫描法」，专杀四大 GRA 语法扣分王！",
-                "explanation": (
-                    "顺着从头读自己的文章会自动脑补跳读看不出错！**从最后一句倒着往前逐句检查**这四大高频硬伤，每抓出两处就能把 GRA 从 6.0 抬上 7.0：\n"
-                    "1. **逗号粘连句（Comma Splice）**：❌ `Housing is costly, young people rent.` ➔ 立刻把逗号改为**分号 `;`** 或加 `, so / , whereas`！\n"
-                    "2. **动名词主语漏单数 `-s`**：`Eliminating fossil subsidies **reduces**...`（主语是 Eliminating，谓语必加 `-s`！）；\n"
-                    "3. **可数名词裸奔**：❌ `Government should build hospital` ➔ 泛指全加复数 `Governments should build hospitals`；\n"
-                    "4. **小作文主谓错位与时态漂移**：❌ `China was 42%` ➔ `The figure for China stood at 42%`；未来年份严禁用过去时！"
-                ),
+                "explanation": "顺着从头读自己的文章会自动脑补跳读看不出错！**从最后一句倒着往前逐句检查**这四大高频硬伤，每抓出两处就能把 GRA 从 6.0 抬上 7.0：\n1. **逗号粘连句（Comma Splice）**：❌ `Housing is costly, young people rent.` ➔ 立刻把逗号改为**分号 `;`** 或加 `, so / , whereas`！\n2. **动名词主语漏单数 `-s`**：`Eliminating fossil subsidies **reduces**...`（主语是 Eliminating，谓语必加 `-s`！）；\n3. **可数名词裸奔**：❌ `Government should build hospital` ➔ 泛指全加复数 `Governments should build hospitals`；\n4. **小作文主谓错位与时态漂移**：❌ `China was 42%` ➔ `The figure for China stood at 42%`；未来年份严禁用过去时！",
                 "visualExample": {
                     "sentence": "Rectifying comma splices and bare singular nouns before submission significantly elevates your grammatical accuracy score.",
                     "highlights": [
-                        {"text": "Rectifying comma splices and bare singular nouns", "role": "subject", "label": "交卷前核心排雷动作(动名词单数主语)"},
+                        {
+                            "text": "Rectifying comma splices and bare singular nouns",
+                            "role": "subject",
+                            "label": "交卷前核心排雷动作(动名词单数主语)",
+                        },
                         {"text": "before submission", "role": "modifier", "label": "时间挂件"},
                         {"text": "significantly elevates", "role": "verb", "label": "单数谓语(必加-s!)"},
                         {"text": "your grammatical accuracy score", "role": "object", "label": "直接拉升GRA无错句占比"},
@@ -5077,12 +7208,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.7_s3",
                 "badge": "机考优势 3/3",
                 "headline": "榨干机考编辑器三大天然红利：空行分段、实时字数统计与无痕插入过渡词",
-                "explanation": (
-                    "机考写作比纸笔考舒服十倍，记住三个版面细节让考官阅卷赏心悦目：\n"
-                    "1. **顶格空行分段（Block Style）**：段与段之间直接按两次回车**空出一整行**（首行无需敲空格缩进），四段结构在屏幕上清清楚楚；\n"
-                    "2. **不凑冗余水话**：追求用词简明有力（`concise`），消除（`eliminate`）一切 *With the rapid development of modern society* 废话模板；\n"
-                    "3. **小作文收尾复核**：检查历史落差（`discrepancy`）、未来超越（`surpass`）与企稳（`stabilise`）是否拼写全对（机考无红线自动纠错！）。"
-                ),
+                "explanation": "机考写作比纸笔考舒服十倍，记住三个版面细节让考官阅卷赏心悦目：\n1. **顶格空行分段（Block Style）**：段与段之间直接按两次回车**空出一整行**（首行无需敲空格缩进），四段结构在屏幕上清清楚楚；\n2. **不凑冗余水话**：追求用词简明有力（`concise`），消除（`eliminate`）一切 *With the rapid development of modern society* 废话模板；\n3. **小作文收尾复核**：检查历史落差（`discrepancy`）、未来超越（`surpass`）与企稳（`stabilise`）是否拼写全对（机考无红线自动纠错！）。",
                 "visualExample": {
                     "sentence": "Solar power narrowed the historical discrepancy with coal and is projected to surpass it before demand stabilises in 2035.",
                     "highlights": [
@@ -5164,46 +7290,97 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "机考写作 60 分钟控时与排雷总纲（Computer-Delivered Writing Discipline）",
+            "title": "机考写作六十分钟认知控时、能源转型预测分析与倒序语法排雷（Timed Computer-Delivered Writing & Proofreading Architecture）",
             "segments": [
+                {
+                    "text": "In computer-delivered IELTS Writing, a single continuous sixty-minute countdown governs both Task 1 and Task 2 without automatic screen transitions or red-underline spellcheckers.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Because Task 2 carries double the weighting of Task 1 in the composite writing formula, spending thirty-two minutes polishing a two-hundred-and-thirty-word chart report while leaving an unfinished three-paragraph essay represents the deadliest strategic error in the exam room.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "Strict exam time management", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "separates", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Band 7 writers from rushed candidates.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "composed Band 7.5 writers from rushed candidates.",
+                    "grammarRole": "object",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "In Task 1,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "summarising how renewable output will", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "analysing how solar and wind generation will",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "surpass", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "surpass"},
-                {"text": "coal, narrow the regional", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "thermal coal, narrow the historical regional",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "discrepancy,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "discrepancy"},
                 {"text": "and", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "stabilise", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "stabilise"},
-                {"text": "must finish within twenty minutes.", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "across projected decades", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "must conclude", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "before the countdown clock hits forty minutes remaining.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "For Task 2,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "planning a", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "investing five initial minutes in drafting a",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "concise", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "concise"},
-                {"text": "outline", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "four-line causal outline", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "produces", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "coherent", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "coherent"},
-                {"text": "paragraphs", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "while leaving three final minutes to", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "body paragraphs", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "while preserving a three-to-four-minute proofreading buffer to",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "rectify", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "rectify"},
-                {"text": "spelling slips and", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "agreement slips and", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "eliminate", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "eliminate"},
-                {"text": "comma splices.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "comma splices before submission.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Empirical studies of timed digital composition explain why pre-planning accelerates rather than slows typing speed. Writers who plunge straight into sentence one without an outline must juggle three competing cognitive operations at once: generating macro-arguments, maintaining inter-sentence referential cohesion, and policing English morphosyntax. Midway through Body Paragraph 2, unoutlined essays frequently drift off prompt or repeat Body Paragraph 1 in different words, triggering frantic twenty-line deletions at minute twenty-eight. By contrast, typing four skeletal English notes directly inside the digital workspace—Thesis stance, Concession & refutation mechanism, Core causal chain + micro-example, and Restated verdict—locks logical progression upfront; once the full essay is drafted in thirty-one minutes, the candidate simply deletes those four scratch lines cleanly. Equally transformative is exploiting the computer editor's structural affordances while respecting its traps. Block-style paragraphing—pressing Enter twice to leave one crisp blank line between each of the four paragraphs without tab indentation—gives examiners immediate visual confirmation of balanced macro-organisation, while the live word counter removes all manual counting anxiety once Task 1 passes 165 words and Task 2 reaches 270 to 300 words. However, because the exam interface disables predictive text and red spelling squiggles, the final three minutes must execute a disciplined reverse-order diagnostic scan, reading from the last sentence of the conclusion backward toward the introduction. Reading forward invites semantic anticipation: the brain sees what it intended to write rather than the characters actually sitting on screen. Scanning backward isolates each sentence as an independent syntactic unit, exposing the four error patterns responsible for holding otherwise persuasive Chinese candidates at GRA Band 6.0. First, hunt comma splices where two finite independent clauses collide across a bare comma (or across ', therefore' without a preceding semicolon); upgrading that comma to '; consequently,' or inserting ', whereas' creates an instant error-free complex structure. Second, trace every gerund-phrase subject ('Allocating municipal subsidies toward rural clinics...') across intervening plural nouns to verify that its main verb carries third-person singular '-s' ('mitigates', never 'mitigate'). Third, audit countable nouns standing bare without determiners or plural inflection ('governments should construct regional hospitals', never 'government should build hospital'). Fourth, in Task 1 mixed-timeline charts, verify subject-metric alignment ('the share in Japan stood at 29%', never 'Japan was 29%') and confirm that future time clauses introduced by 'before' or 'until' use present simple ('before demand stabilises in 2035') alongside main-clause projection passives. Converting just four blemished sentences into error-free structures during those final one hundred and eighty seconds routinely shifts an entire grammatical band descriptor upward. Beyond sentence-level mechanics, computer-delivered candidates should also run a thirty-second lexical and cohesive audit before moving from Task 1 to Task 2 or submitting the test. In Task 1, verify that your Overview sits unmistakably at Paragraph 2—or clearly signposted with 'Overall,'—and contains zero isolated percentages or single-year minutiae that belong inside Body Paragraphs 3 and 4, while confirming that not a single speculative causal phrase ('due to environmental awareness' or 'because fuel prices rose') has crept into your objective data report. Check also that comparative pronouns align cleanly with their antecedent metrics: write 'higher than that in Norway' when referring back to 'the proportion', and 'higher than those in urban districts' when referring back to 'commuter figures'. In Task 2, inspect the opening words of your four paragraphs and internal sentences to ensure you have not fallen back on mechanical enumeration ('Firstly... Secondly... Thirdly... Moreover...'). Upgrading a generic sentence opener to an encapsulating demonstrative subject—such as 'Such preventive fiscal investment...', 'This utilitarian argument...', or 'These manageable transitional hurdles...'—immediately tightens inter-sentence cohesion toward Band 7.5+ descriptors. Finally, glance at the word-count badge at the bottom of the screen: aim for a crisp 165 to 195 words in Task 1 and 270 to 310 words in Task 2. Writing four hundred sprawling words under exam pressure rarely earns extra Task Response credit; instead, bloated paragraphs multiply unproofread typos and starve your final diagnostic sweep of time. Precision, structural balance, and error-free syntax remain the fastest route to high-band writing. Practising this exact twenty-plus-forty-minute keyboard workflow twice weekly under strict exam conditions builds unshakeable pacing instincts, ensuring both tasks receive thorough syntactic polishing before the final bell.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "严格的考场时间管理将 7 分写作者与仓促赶工的考区分开来。"
-                "在小作文中，概括可再生能源产量如何超越煤炭、缩小地区落差并趋于稳定，必须在二十分钟内收尾。"
-                "在大作文中，拟定简明扼要的提纲能产出条理连贯的段落，同时留出最后三分钟来纠正拼写笔误并消除逗号粘连句。"
-            ),
+            "fullZhTranslation": "在雅思机考写作中，大小作文共用连续 60 分钟倒计时，系统既不会在 20 分钟自动强制切屏，也没有任何红色拼写纠错波浪线。由于大作文权重占总分三分之二，若花三十二分钟精雕细琢小作文而导致大作文未写完，总分将惨烈跌落。严格的考场时间管理将从容的 7.5 分写作者与仓促赶工者区分开来：在 Task 1 中，分析风光发电如何超越（surpass）燃煤、缩小历史区域落差（discrepancy）并在预测年代趋于稳定（stabilise），必须在倒计时剩 40:00 前准点收官；在 Task 2 中，前五分钟在输入框顶部敲出四行简明扼要（concise）的英文因果提纲，能一气呵成产出条理连贯（coherent）的段落（写完正文务必删掉提纲草稿行），并稳稳保住交卷前 3–4 分钟缓冲期来纠正（rectify）主谓一致疏漏、消除（eliminate）逗号粘连句。最后三分钟必须采用『从结尾最后一句倒序往前逐句扫描』：专杀逗号粘连、动名词主语漏单三 -s、可数名词单数裸奔以及小作文主谓错位与主将从现时态错误。同时花三十秒确认小作文 Overall 零碎数字零主观归因、比较代词 that/those 单复数对等，大作文善用 Such + 概括名词实现无痕衔接，将篇幅精炼控制在 165–195 词与 270–310 词黄金区间。",
             "comprehensionCheck": {
-                "question": "这段考前冲刺总纲中，为什么大作文动笔前花 5 分钟列一份 concise outline 反而能帮你更快写完并留出 3 分钟检查期？",
+                "question": "综合全文认知写作研究与机考纪律，为什么大作文动笔前花 5 分钟敲一份四行 concise outline 反而能更快完稿并保住最后 3 分钟排雷期？",
                 "options": [
-                    "动笔前锁死四段论点与因果链走向能杜绝写到一半卡壳推翻重来，一气呵成产出连贯段落，稳稳省出最后三分钟排雷窗口",
+                    "动笔前锁死四段论点与因果走向能避免认知过载与中途删改，顺畅产出连贯正文并省出倒序排雷窗口",
                     "留在机考输入框顶部的四行英文提纲关键词可直接计入二百五十词正文总字数，帮考生少写一整段主体论证也能免于扣分",
                     "提前在首行写好英文提纲后就无需再撰写第四段结论段，阅卷考官会直接对照提纲补全作者立场并给予完整的语篇衔接分",
                 ],
                 "correctIndex": 0,
-                "explanation": "机考 40 分钟最怕边想边敲写到中途发现逻辑跑偏大段删改；前 5 分钟锁死四行英文因果骨架能保证一气呵成产出 coherent 正文（注意正文敲完后务必删掉草稿提纲行！），稳留最后 3~4 分钟倒序抓语法虫。",
+                "explanation": "全文指出：边想边敲会让构思、衔接与语法监控三重过载导致中途推翻删改；前 5 分钟锁死四行英文因果骨架（正文完成后删去草稿行）能保证 31 分钟顺畅产出 coherent 段落，稳留最后 3–4 分钟倒序抓四大高频语法硬伤。",
             },
         },
         "scaffoldedDrills": [
@@ -5268,6 +7445,232 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "template": "Drafting a [0] outline ensures a [1] essay and leaves three minutes to [2] spelling slips.",
                 "expectedWords": ["concise", "coherent", "rectify"],
             },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "古籍文献脱酸化学与纤维素修复动力学（Archive Paper Restoration Chemistry & Deacidification）",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": "Walk through any major research library housing books printed before 1840 and volumes printed around 1900, and a counterintuitive contrast appears immediately. Sixteenth-century folios pressed from fermented linen and cotton rags remain supple and ivory-white after four hundred years, whereas late-nineteenth-century novels and diplomatic dispatches crumble into yellow flakes when a reader turns a page. Surveys across major European and North American repositories during the late twentieth century estimated that nearly one third of holdings published between 1850 and 1950 had already grown too fragile for ordinary reading-room circulation. Archival chemists refer to this silent crisis as 'slow fires'—an autocatalytic acid-hydrolysis chain reaction threatening millions of industrial-era books, maps, and musical scores worldwide. Without timely stabilization, irreplaceable local newspapers, parish registers, and early scientific monographs risk turning unreadable within another two generations.",
+                    },
+                    {
+                        "label": "B",
+                        "text": "The root vulnerability originated during the mid-nineteenth century when surging literacy outstripped rag supplies, pushing paper mills toward mechanically ground softwood pulp. Unlike pure cotton cellulose, raw wood pulp retains abundant lignin—a complex aromatic polymer that oxidises under indoor light into discoloured chromophores and organic acids. Worse still, nineteenth-century papermakers replaced traditional gelatin sizing with rosin precipitated by aluminium sulphate, known as papermaker's alum. In humid storage vaults, alum reacts with ambient moisture to liberate sulphuric acid, slicing long glucose chains inside cellulose fibres until tensile folding endurance collapses. Because each hydrolysis cleavage generates fresh acidic carboxyl groups that catalyse further scission in neighbouring sheets, yellowing spreads inward from page margins toward dense text blocks at an accelerating pace. Closed book stacks trap volatile acetic and formic acid vapours inside bound volumes, turning acidic books into chemical contaminators of adjacent shelves.",
+                    },
+                    {
+                        "label": "C",
+                        "text": "Because manual page-by-page aqueous washing is feasible only for rare illuminated manuscripts, national archives spent decades searching for mass deacidification processes capable of treating hundreds of bound books simultaneously without unbinding spines or smearing ink. Disbinding, washing, drying, and hand-resewing a single three-hundred-page monograph can consume forty hours of specialist bench time, an impossible bottleneck when millions of nineteenth-century periodicals await rescue. Early vapour-phase trials at the Library of Congress during the 1970s exposed sealed book chambers to diethylzinc gas, which penetrated tight page gutters uniformly and left a protective zinc-carbonate buffer. Despite superb chemical neutralisation, diethylzinc bursts into flame spontaneously upon touching air or liquid water, and an accidental plant explosion in 1986 doomed the pyrophoric gas commercially. Subsequent chlorofluorocarbon spray systems were likewise phased out during the 1990s after international ozone-protection treaties restricted halogenated solvents.",
+                    },
+                    {
+                        "label": "D",
+                        "text": "Contemporary mass conservation relies primarily on non-aqueous liquid dispersion systems, such as the Bookkeeper process, which suspends sub-micron magnesium oxide particles inside an inert perfluorinated carrier fluid that neither swells paper fibres nor dissolves fountain-pen dyes. Books are cradled vertically inside perforated metal baskets within a closed treatment cylinder while gentle fluid oscillation flutters pages apart by fractions of a millimetre without tearing fragile corners or loosening leather bindings. Submerged books gently fan open under mild agitation, allowing alkaline microparticles to lodge inside porous cellulose networks, where magnesium oxide neutralises existing acids and leaves an alkaline reserve of roughly two percent calcium or magnesium carbonate by weight against future atmospheric sulphur dioxide. After vacuum recovery recycles ninety-nine percent of the inert carrier liquid for reuse, treated volumes emerge dry and odourless within hours.",
+                    },
+                    {
+                        "label": "E",
+                        "text": "Neutralising acid halts further chemical cleavage, yet it cannot mend glycosidic bonds that have already snapped inside severely embrittled newsprint. To restore mechanical strength alongside pH balance, heritage chemists are developing multifunctional nanoparticle dispersions combining alkaline calcium hydroxide with bacterial nanocellulose fibrils or amino-alkylalkoxysilanes. Unlike twentieth-century cellulose-acetate lamination—which sealed pages permanently inside yellowing plastic sheets that later off-gassed acetic acid—modern siloxane treatments remain fully breathable and optically invisible under reading lamps. Once deposited inside microscopic fibre cracks, siloxane networks polymerise in situ around weakened wood-pulp strands, forming a flexible internal scaffold that doubles folding endurance without adding visible plastic gloss or sealing paper pores permanently.",
+                    },
+                    {
+                        "label": "F",
+                        "text": "Even the finest chemical intervention fails if treated collections return to warm, damp stacks, because reaction kinetics obey the Arrhenius relationship: lowering vault temperature from twenty-two degrees Celsius to fourteen degrees and holding relative humidity near forty percent slows cellulose hydrolysis more than threefold. Modern paper mills have largely prevented future 'slow fires' in newly printed academic books by adopting alkaline calcium-carbonate sizing under international ISO permanence standards since the 1990s, leaving conservators focused squarely on the endangered century-long backlog from 1850 to 1980. Leading archives therefore pair selective mass deacidification of endangered nineteenth- and twentieth-century holdings with passive cool-storage vaults and multispectral digital imaging, ensuring fragile historical originals endure long after daily readers consult high-resolution surrogates.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "L6.7_sp_q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "Wood-pulp lignin and alum sizing chemicals driving acidic paper decay",
+                            "Gas-phase neutralisation abandoned due to extreme fire hazards",
+                            "Internal polymer scaffolds that rebuild strength in brittle sheets",
+                            "Cool climate control and digitization paired with chemical treatment",
+                            "Inert liquid baths depositing protective magnesium oxide buffers",
+                            "Medieval monastery rules restricting candle flames near parchment",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "B 段揭示了十九世纪中期机制木浆残留木质素氧化产酸，以及松香加明矾（硫酸铝）施胶在潮湿环境中释放硫酸切断纤维素链的双重化学病根。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "C",
+                        "options": [
+                            "Wood-pulp lignin and alum sizing chemicals driving acidic paper decay",
+                            "Gas-phase neutralisation abandoned due to extreme fire hazards",
+                            "Internal polymer scaffolds that rebuild strength in brittle sheets",
+                            "Cool climate control and digitization paired with chemical treatment",
+                            "Inert liquid baths depositing protective magnesium oxide buffers",
+                            "Medieval monastery rules restricting candle flames near parchment",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "C 段讲述二十世纪七十年代美国国会图书馆尝试二乙基锌气相批量脱酸：虽渗透均匀中和效果极佳，但因遇空气或水自燃及 1986 年工厂爆炸而被商业淘汰。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "E",
+                        "options": [
+                            "Wood-pulp lignin and alum sizing chemicals driving acidic paper decay",
+                            "Gas-phase neutralisation abandoned due to extreme fire hazards",
+                            "Internal polymer scaffolds that rebuild strength in brittle sheets",
+                            "Cool climate control and digitization paired with chemical treatment",
+                            "Inert liquid baths depositing protective magnesium oxide buffers",
+                            "Medieval monastery rules restricting candle flames near parchment",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "E 段指出单纯中和酸无法修复已断裂的糖苷键，文物化学家正研发纳米氢氧化钙复合细菌纳米纤维素或硅氧烷网络，原位聚合形成柔性内支架恢复耐折强度。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q4",
+                        "subKind": "tfng",
+                        "statement": "Books printed on cotton and linen rag paper in the sixteenth century generally survive in better physical condition than books printed around 1900.",
+                        "answer": "TRUE",
+                        "explanation": "A 段第二句明确对比：十六世纪亚麻棉布纸古籍四百年后依然柔韧洁白，而十九世纪末书籍翻页即碎成黄屑。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q5",
+                        "subKind": "tfng",
+                        "statement": "Diethylzinc gas failed to neutralize acid evenly inside tight book gutters during Library of Congress trials.",
+                        "answer": "FALSE",
+                        "explanation": "C 段第二、三句明确指出二乙基锌气体能均匀渗透书缝并提供优异化学中和（penetrated tight page gutters uniformly... Despite superb chemical neutralisation），失败原因在于遇空气自燃爆炸而非中和不均。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q6",
+                        "subKind": "tfng",
+                        "statement": "Standard deacidification halts ongoing acid cleavage but does not reconnect cellulose chains that have already broken.",
+                        "answer": "TRUE",
+                        "explanation": "E 段首句明确指出“Neutralising acid halts further chemical cleavage, yet it cannot mend glycosidic bonds that have already snapped”。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q7",
+                        "subKind": "tfng",
+                        "statement": "Multispectral digital imaging costs archives less per volume than mass magnesium oxide bath treatment.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "F 段末句仅提到顶尖档案馆将批量脱酸、低温被动库房与多光谱数字化成像结合使用，全文从未比较数字化成像与氧化镁浴的单册成本高低。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q8",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Mechanically ground softwood pulp yellows and turns acidic partly because it contains abundant [0].",
+                        "acceptedAnswers": ["lignin"],
+                        "explanation": "定位 B 段第二句“raw wood pulp retains abundant lignin—a complex aromatic polymer that oxidises under indoor light into discoloured chromophores and organic acids”。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q9",
+                        "subKind": "gap",
+                        "wordLimit": "NO MORE THAN TWO WORDS",
+                        "promptTemplate": "The Bookkeeper dispersion suspends tiny particles of [0] inside an inert fluid that will not smear ink.",
+                        "acceptedAnswers": ["magnesium oxide"],
+                        "explanation": "定位 D 段首句“suspends sub-micron magnesium oxide particles inside an inert perfluorinated carrier fluid”，填原词 magnesium oxide。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q10",
+                        "subKind": "gap",
+                        "wordLimit": "NO MORE THAN TWO WORDS",
+                        "promptTemplate": "Deposited alkaline buffers leave an [0] inside paper pores to guard against future sulphur dioxide pollution.",
+                        "acceptedAnswers": ["alkaline reserve"],
+                        "explanation": "定位 D 段末句“leaves an alkaline reserve of roughly two percent calcium or magnesium carbonate by weight against future atmospheric sulphur dioxide”。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q11",
+                        "subKind": "mcq",
+                        "prompt": "How did nineteenth-century alum-rosin sizing accelerate paper embrittlement?",
+                        "options": [
+                            "It attracted wood-boring beetles into humid underground library stacks.",
+                            "It dissolved printing-press oil inks across tightly bound book spines.",
+                            "It reacted with moisture to form sulphuric acid cutting fibres.",
+                            "It blocked oxygen from reaching linen fibres inside illustrated covers.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "B 段指出在潮湿书库中，明矾与水汽反应释放硫酸，切断纤维素纤维内的葡萄糖长链导致耐折度崩溃。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q12",
+                        "subKind": "mcq",
+                        "prompt": "Why does the Bookkeeper process use a perfluorinated carrier liquid rather than water?",
+                        "options": [
+                            "Water evaporates too rapidly to carry calcium particles into thick spines.",
+                            "Water reacts explosively whenever magnesium oxide touches humid air.",
+                            "Water leaves a glossy plastic coating across nineteenth-century maps.",
+                            "Water swells paper fibres and dissolves soluble fountain-pen dyes.",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "D 段首句说明惰性全氟载液既不会像水那样令纸张纤维膨胀，也不会溶解钢笔墨水染料（neither swells paper fibres nor dissolves fountain-pen dyes）。",
+                    },
+                    {
+                        "qId": "L6.7_sp_q13",
+                        "subKind": "mcq",
+                        "prompt": "What benefit comes from lowering archive vault temperatures from 22 to 14 degrees Celsius?",
+                        "options": [
+                            "Cellulose hydrolysis slows down to less than a third of its warmer rate.",
+                            "Existing breaks in brittle newsprint fibres fuse back together naturally.",
+                            "Residual lignin evaporates harmlessly through ventilated library shelves.",
+                            "Fountain-pen pigments brighten without requiring multispectral imaging.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "F 段首句指出遵循阿伦尼乌斯动力学关系，将库房温度从 22°C 降至 14°C 并控湿在 40% 左右可使纤维素水解速率减慢三倍以上。",
+                    },
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "全真限时模考（一）Task 1 完整图表小作文（20 分钟 · 150+ 词）",
+                "taskType": "task1_full",
+                "prompt": "开启 20 分钟严格倒计时，根据下方某欧洲国家四种发电来源占比动态及预测表（2010–2035 Forecast），独立完成一篇四段式完整小作文（首段改写 + 零碎数字 Overall + 两段历史与预测分组对比），交卷前留 3 分钟执行主谓与时态排雷。",
+                "chartSpec": {
+                    "chartType": "line",
+                    "title": "National Electricity Generation by Source, 2010–2035 Forecast (%)",
+                    "xLabels": ["2010", "2018", "2024", "2035 (Proj.)"],
+                    "series": [
+                        {
+                            "name": "Solar & Wind",
+                            "values": [12, 29, 48, 62],
+                        },
+                        {
+                            "name": "Coal",
+                            "values": [54, 38, 19, 7],
+                        },
+                        {
+                            "name": "Natural Gas",
+                            "values": [22, 21, 21, 19],
+                        },
+                        {
+                            "name": "Hydropower",
+                            "values": [12, 12, 12, 12],
+                        },
+                    ],
+                    "steps": [],
+                },
+                "mustUse": ["discrepancy", "surpass", "stabilise"],
+                "minWords": 150,
+                "maxWords": 240,
+                "timeLimitMinutes": 20,
+                "modelParagraph": "The line graph illustrates historical and projected shifts in the proportion of national electricity generated from four energy sources between 2010 and 2035. Overall, combined solar and wind power follows a dramatic upward trajectory, overtaking coal to become the predominant electricity source, whereas coal reliance plummets continuously. Meanwhile, natural gas and hydropower remain broadly stable throughout the twenty-five-year timeframe. In 2010, a wide discrepancy existed between fossil coal and renewables: coal dominated power output at 54%, while solar and wind accounted for merely 12%. Over the next fourteen years, however, renewable generation surged fourfold to reach 48% in 2024, surpassing declining coal output around 2020 as coal fell to 19%. Looking ahead, solar and wind share is projected to climb further to 62% by 2035, whereas coal is forecast to shrink to a marginal 7%. By contrast, natural gas fluctuated minimally around 21% between 2010 and 2024 and is expected to edge down slightly to 19% in 2035, while hydropower output is projected to stabilise at an unchanged 12% across the entire period.",
+                "checklist": [
+                    "严格控制在 20 分钟内完稿，总词数达 150–240 词且四段结构清晰（含无碎数字 Overall 段）",
+                    "2010–2024 历史数据稳用过去时，2035 预测数据准确切换为 is projected / forecast to 客观预测结构",
+                    "已执行最后 3 分钟倒序排雷：零『国家/能源=百分比』错位主语、零逗号粘连、零拼写手滑",
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "全真限时模考（二）Task 2 完整学术大作文（40 分钟 · 250+ 词）",
+                "taskType": "task2_full",
+                "prompt": "开启 40 分钟严格倒计时（前 5 分钟拟四行提纲 + 31 分钟盲打四段正文 + 最后 4 分钟倒序抓语法虫）：Some people argue that municipal governments should allocate most transport budgets to expanding high-speed metro networks, while others believe maintaining and widening urban roads for cars is more practical. Discuss both these views and give your own opinion.",
+                "mustUse": ["coherent", "eliminate", "rectify"],
+                "minWords": 250,
+                "maxWords": 360,
+                "timeLimitMinutes": 40,
+                "modelParagraph": "Metropolitan planners frequently debate whether municipal transit budgets should prioritise expanding rapid underground rail systems or upgrading existing road arteries for motor vehicles. While ongoing road maintenance remains necessary for commercial deliveries and outer-suburb access, I firmly contend that channelling primary capital into high-capacity metro networks offers a far more sustainable urban mobility strategy. On the one hand, advocates of roadway investment argue that widening ring roads, resurfacing worn lanes, and repairing ageing bridges deliver immediate relief for daily motorists and logistics vans. In sprawling cities where low-density residential districts sit kilometres away from rail stations, tradespeople carrying heavy tools, emergency ambulances, and night-shift workers rely heavily on flexible door-to-door road connections. From this perspective, neglecting asphalt infrastructure worsens bottleneck delays and safety hazards across outer boroughs. On the other hand, proponents of metro expansion point out that adding highway lanes rarely cures downtown congestion permanently; instead, wider expressways quickly attract extra private car journeys within a few years. By contrast, a coherent underground and commuter-rail grid can transport tens of thousands of commuters per hour completely independent of surface weather or intersection signals. Electrified rail corridors drastically curb tailpipe emissions and eliminate exhausting peak-hour gridlock along dense commercial avenues, freeing valuable street space for pedestrians and cyclists. For instance, Asian and European capitals that pair dense metro lines with affordable suburban park-and-ride hubs consistently achieve faster average commute times and cleaner air than car-dependent metropolises. In conclusion, although municipal authorities must rectify dangerous road potholes and preserve reliable freight arteries, large-scale capital funding should predominantly back metro expansion. Prioritising high-capacity rail reconciles economic productivity with environmental health, safeguarding liveable cities for future generations.",
+                "checklist": [
+                    "动笔前已花 5 分钟锁死四段因果提纲（完稿后已删去草稿行），总词数稳居 250–360 词",
+                    "公允采用第三方归因讨论了修路派与地铁派双方合理机制，并在首尾鲜明亮出个人倾向",
+                    "已执行最后 4 分钟倒序逐句扫描：消除了逗号粘连、动名词主语漏单三 -s 与可数单数名词裸奔",
+                ],
+            },
         ],
         "optionalSearchKeywords": ["雅思机考写作 20+40 时间分配", "Comma Splice 逗号粘连 改错", "雅思写作 交卷前3分钟自检清单"],
     },
@@ -5287,10 +7690,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.8_s1",
                 "badge": "真题铁律 1/3",
                 "headline": "《剑桥雅思 15–19》是最贴近现行机考的风向标：按上午 9:00 生物钟三科连考！",
-                "explanation": (
-                    "恭喜你走到了《六阶 60 课 · 180 小时全题型通关体系》的最后一课！此时你已完整装备听说读写全题型底层方法论，正式进入**《剑桥真题 15–19》（20 套权威真题）**终极验收飞轮：\n"
-                    "- **盲刷 12 套不复盘不如吃透 4 套**：每周精模考 `2~3 套`，严格按真实考场上午 **`09:00–11:40`** 连续完成 **听力(30m) + 阅读(60m) + 写作(60m)** 全程零暂停、零查词，锻造整整 150 分钟的高专注考场耐力（`stamina`）并校准配速（`calibrate`）！"
-                ),
+                "explanation": "恭喜你走到了《六阶 60 课 · 180 小时全题型通关体系》的最后一课！此时你已完整装备听说读写全题型底层方法论，正式进入**《剑桥真题 15–19》（20 套权威真题）**终极验收飞轮：\n- **盲刷 12 套不复盘不如吃透 4 套**：每周精模考 `2~3 套`，严格按真实考场上午 **`09:00–11:40`** 连续完成 **听力(30m) + 阅读(60m) + 写作(60m)** 全程零暂停、零查词，锻造整整 150 分钟的高专注考场耐力（`stamina`）并校准配速（`calibrate`）！",
                 "visualExample": {
                     "sentence": "Simulating full morning exams builds cognitive stamina and helps you calibrate your pacing across all three written modules.",
                     "highlights": [
@@ -5316,19 +7716,17 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.8_s2",
                 "badge": "四维病根 2/3",
                 "headline": "拒绝笼统写“粗心了”！每一道剑桥错题必须贴上四张精准诊断标签之一",
-                "explanation": (
-                    "对完答案后，用系统化诊断复盘（`methodical diagnostic review`）给每道错题贴上唯一病根标签：\n"
-                    "1. **`[拼写/语法槽失误]`**：听到了词但双写漏字母，或忽视空前冠词漏加复数 `-s`（回盲打舱 `1.2x` 消灭）；\n"
-                    "2. **`[同义替换盲区]`**：定位到了原文句，但没认出题干与原文是一对同义改写（`synonymous`）；\n"
-                    "3. **`[百句长难句主干看反]`**：被 `Although / -ed 后置分词` 绕晕搞反了极性（回百句精拆舱强化）；\n"
-                    "4. **`[NG 过度脑补]`**：原文根本没出现比较词，自己替作者强行推理。"
-                ),
+                "explanation": "对完答案后，用系统化诊断复盘（`methodical diagnostic review`）给每道错题贴上唯一病根标签：\n1. **`[拼写/语法槽失误]`**：听到了词但双写漏字母，或忽视空前冠词漏加复数 `-s`（回盲打舱 `1.2x` 消灭）；\n2. **`[同义替换盲区]`**：定位到了原文句，但没认出题干与原文是一对同义改写（`synonymous`）；\n3. **`[百句长难句主干看反]`**：被 `Although / -ed 后置分词` 绕晕搞反了极性（回百句精拆舱强化）；\n4. **`[NG 过度脑补]`**：原文根本没出现比较词，自己替作者强行推理。",
                 "visualExample": {
                     "sentence": "Methodical diagnostic review reveals whether an error stemmed from missed synonymous phrasing or unwarranted over-inference.",
                     "highlights": [
                         {"text": "Methodical diagnostic review", "role": "subject", "label": "有条不紊的错因诊断主语"},
                         {"text": "reveals", "role": "verb", "label": "核心动词"},
-                        {"text": "whether an error stemmed from missed synonymous phrasing", "role": "object", "label": "病根A:漏认同义替换表达"},
+                        {
+                            "text": "whether an error stemmed from missed synonymous phrasing",
+                            "role": "object",
+                            "label": "病根A:漏认同义替换表达",
+                        },
                         {"text": "or unwarranted over-inference", "role": "modifier", "label": "病根B:无根据的过度脑补"},
                     ],
                     "zhTranslation": "有条不紊的诊断式复盘能够揭示：一道错题究竟是源于漏认了同义替换表达，还是源于无根据的过度脑补。",
@@ -5348,14 +7746,15 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L6.8_s3",
                 "badge": "决胜48小时 3/3",
                 "headline": "30 秒回流 FSRS 遗忘曲线 + 考前 48 小时稳态清单：自信一战分手雅思！",
-                "explanation": (
-                    "点击本课底部一键进入**「剑桥错题 30 秒回流舱」**：每次模考只挑最痛的 **5~8 组同义替换对与易错拼写词** 喂入系统，**FSRS 算法** 会在遗忘临界点自动排入「今日课表」，最大化长期记忆留存率（`retention`）！\n"
-                    "- **考前最后 48 小时稳态铁律**：不再开任何生僻新卷制造焦虑！只需：① 清空 FSRS 当日到期错词队列；② 默写一遍小作文 4 图型与大作文 4 问法骨架；③ 开口顺一遍 4 张口语母题白板卡，早睡早起，水到渠成（`culminate in`）拿下目标分！"
-                ),
+                "explanation": "点击本课底部一键进入**「剑桥错题 30 秒回流舱」**：每次模考只挑最痛的 **5~8 组同义替换对与易错拼写词** 喂入系统，**FSRS 算法** 会在遗忘临界点自动排入「今日课表」，最大化长期记忆留存率（`retention`）！\n- **考前最后 48 小时稳态铁律**：不再开任何生僻新卷制造焦虑！只需：① 清空 FSRS 当日到期错词队列；② 默写一遍小作文 4 图型与大作文 4 问法骨架；③ 开口顺一遍 4 张口语母题白板卡，早睡早起，水到渠成（`culminate in`）拿下目标分！",
                 "visualExample": {
                     "sentence": "Feeding genuine exam errors into spaced-repetition schedules maximises long-term lexical retention and culminates in target-band success.",
                     "highlights": [
-                        {"text": "Feeding genuine exam errors into spaced-repetition schedules", "role": "subject", "label": "错题回流FSRS飞轮主语"},
+                        {
+                            "text": "Feeding genuine exam errors into spaced-repetition schedules",
+                            "role": "subject",
+                            "label": "错题回流FSRS飞轮主语",
+                        },
                         {"text": "maximises", "role": "verb", "label": "单数谓语1(最大化)"},
                         {"text": "long-term lexical retention", "role": "object", "label": "长期词汇与同义对留存率"},
                         {"text": "culminates in target-band success", "role": "modifier", "label": "最终水到渠成斩获目标总分"},
@@ -5433,45 +7832,94 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             },
         ],
         "microReading": {
-            "title": "剑桥真题模考与 FSRS 提分飞轮收官篇（Cambridge Mock & FSRS Flywheel）",
+            "title": "全真生物钟模考耐力、四维错因诊断学与间隔重复记忆巩固飞轮（Exam Stamina, Error Taxonomy & Spaced-Repetition Consolidation）",
             "segments": [
-                {"text": "Completing timed Cambridge mock tests under authentic morning conditions", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "Reaching the final stage of an intensive IELTS curriculum confronts every candidate with a deceptive temptation: measuring readiness by the sheer number of practice test booklets completed rather than by the depth of post-test error extraction.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Cognitive psychology research on deliberate practice demonstrates that passively completing twelve full mock papers without structured feedback yields negligible score gains, because unexamined misconceptions simply fossilise under repeated time pressure.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Completing timed Cambridge mock examinations under authentic morning conditions",
+                    "grammarRole": "subject",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "forges", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "the mental", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "the sustained cognitive", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "stamina", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "stamina"},
                 {"text": "required to", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "calibrate", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "calibrate"},
-                {"text": "your exam-day pacing.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Rather than chasing sheer test volume,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "successful candidates", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "your exam-day pacing across one hundred and fifty uninterrupted minutes of Listening, Reading, and Writing.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Rather than chasing superficial test volume,",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "high-achieving candidates", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "conduct", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "methodical", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "methodical"},
                 {"text": "diagnostic", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "diagnostic"},
-                {"text": "checks", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "to capture missed", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "audits", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "every afternoon to isolate missed",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
                 {"text": "synonymous", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "synonymous"},
-                {"text": "expressions and spelling traps.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "When every logged mistake feeds directly into spaced review,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "steady daily", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "expressions, syntactic polarity reversals, and orthographic slips.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "When every logged weakness feeds directly into algorithmic spaced review,",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {"text": "durable long-term lexical", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "retention", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "retention"},
                 {"text": "naturally", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "culminates", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "culminate"},
-                {"text": "in confident target-band achievement.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {
+                    "text": "in composed target-band performance.",
+                    "grammarRole": "modifier",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
+                {
+                    "text": "Operationalising this three-stage flywheel during the final two to three weeks before test day requires strict adherence to circadian and analytical discipline. First, simulation fidelity matters as much as test material quality. Splitting a Cambridge paper across four relaxed evening sessions with a dictionary open beside the keyboard creates an illusion of Band 7.5 accuracy while leaving prefrontal executive endurance completely untrained. In real morning sittings beginning at 09:00 sharp, decision fatigue peaks precisely around 10:35—midway through Reading Passage 3 and right before Writing Task 1 begins. Running two or three full-length morning simulations per week without pause buttons, smartphone lookups, or coffee breaks trains the nervous system to maintain sharp selective attention across all three written modules, teaching candidates exactly when to flag a stubborn ninety-second matching item and move on. Second, afternoon post-mortems must abolish the lazy label 'careless mistake'. Every wrong answer in Cambridge 15–19 stems from one of four actionable root causes: (1) phonological or grammatical-slot slips in Listening, where connected speech masked a plural suffix or double consonant; (2) paraphrase blindness, where the eye located the right sentence in Passage 2 or Audio Part 3 yet failed to recognise that 'corroborate empirical shifts' maps directly onto 'confirm experimental changes'; (3) clause-hierarchy inversion, where a reader mistook an 'Although' concession or a post-modifying past participle for the author's main assertion; or (4) NOT GIVEN over-inference, where background common sense fabricated a comparison absent from the text. Assigning each error its exact tag transforms vague frustration into targeted ten-minute micro-drills. Third, human memory decays exponentially unless retrieval occurs just before the forgetting threshold. Copying thirty random Latinate nouns onto a paper notebook rarely survives seventy-two hours; instead, distilling the five to eight highest-leverage paraphrase pairs and misspelled words from each mock test into a Free Spaced Repetition Scheduler (FSRS) triggers active recall at expanding intervals—one day, three days, seven days, and fourteen days. Because each scheduled review demands active retrieval rather than passive rereading, neural pathways strengthen rapidly while daily review load stays compact. Finally, during the critical forty-eight hours immediately preceding your official sitting, resist opening unfamiliar outlier mock papers late at night. Clearing your due FSRS queue, writing out the four structural blueprints for Task 1 visuals and Task 2 essay prompts from memory, rehearsing your four Part 2 four-quadrant cue cards aloud for fifteen minutes, and protecting eight hours of sleep aligned with a 07:00 wake-up schedule ensure that months of disciplined preparation convert cleanly into exam-day poise. On exam morning itself, treat warm-up activation with the same precision as an athlete preparing for a timed race. During breakfast or transit to the test centre, play one familiar five-minute Cambridge Part 2 or Part 3 audio clip that you have already mastered at 1.0x speed, priming your English phonological loop so the very first official dialogue never strikes a cold ear. Read two short model paragraphs from your own corrected writing portfolio to reactivate academic collocations and sentence cadence without taxing working memory. Inside the computer booth, adjust chair height, headphone volume, and screen contrast during the sound-check prompt, and remind yourself of your non-negotiable stop-loss anchors: 1.5-second typing reflex and ALL CAPS safety in Listening; 42:00 and 22:00 passage transitions plus zero blank boxes in Reading; and the 40:00 Task 2 switch plus three-minute reverse proofreading sweep in Writing. Before your afternoon or separate-day Speaking interview, spend ten quiet minutes speaking English aloud in short, relaxed sentences about your journey to the venue rather than staring silently at vocabulary lists in the waiting room. Remember that occasional minor slips never derail a Band 7.0 or 7.5 profile when macro-coherence, lexical paraphrase awareness, and calm pacing stay intact. Having progressed systematically from foundational clause skeletons and connected-speech decoding through long-sentence parsing, multi-type listening, academic essay production, and full-length endurance sprints, you now hold a complete, self-correcting language system built for confident success. Trust the deliberate hours invested across every module, step into the test room with steady breathing and disciplined pacing, and let your verified skills speak clearly.",
+                    "grammarRole": "normal",
+                    "isTargetVocab": False,
+                    "vocabWord": "",
+                },
             ],
-            "fullZhTranslation": (
-                "在真实的上午考场条件下完成限时剑桥模考，能够锻造出校准考试当天节奏所需的脑力耐力。"
-                "成功通关的考生不会盲目追求刷题数量，而是会进行有条不紊的诊断式核查，捕捉漏认的同义替换表达与拼写陷阱。"
-                "当每一道记录在案的错题都直接汇入间隔重复复习，每日稳扎稳打的记忆留存终将水到渠成，助你自信斩获目标分数。"
-            ),
+            "fullZhTranslation": "走到强化课程收官阶段，考生最易陷入以『刷了多少本套题』衡量备考进度的误区。刻意练习的认知心理学研究表明，不加结构化复盘地盲刷十二套卷几乎无法提分，未经剖析的思维盲区反而会在时间压力下固化。在真实的上午考场条件下完成限时剑桥模考，能锻造出跨越 150 分钟无间断听读写连考所需的认知耐力（stamina），精准校准（calibrate）考场配速。高分考生从不盲目追逐刷题总量，而是在每天下午开展有条不紊（methodical）的诊断式（diagnostic）审计，精准剥离漏认的同义替换（synonymous）表达、主从极性看反与拼写疏漏。当每处记录在案的薄弱点直接汇入算法间隔复习，持久的长期词汇记忆留存（retention）终将水到渠成达到（culminates in）从容斩获目标分的圆满成果。考前两至三周落地这一三步飞轮需严守生物钟与分析纪律：每周两到三次严格按上午 09:00–11:40 零暂停完成三科连考；下午废除『粗心』标签执行四维错因诊断；精选 5–8 组核心同义对与拼写杀手喂入 FSRS 遗忘曲线调度器。考前 48 小时不开偏卷不熬夜，考试当天早晨用一段已吃透的五分钟熟音频热耳、温习两段自己的改定范段并死守各科止损时间锚点，即可把整套自纠偏语言体系稳稳转化为目标高分。",
             "comprehensionCheck": {
-                "question": "走完六阶 60 课转入《剑桥真题 15–19》模考冲刺后，把每一套真题压榨出 200% 提分价值的三步飞轮是什么？",
+                "question": "综合全文刻意练习与记忆巩固原理，在《剑桥真题 15–19》冲刺期把每套真题压榨出最大提分价值的三步飞轮是什么？",
                 "options": [
                     "先不限时借助词典精读做完真题以追求高正确率，对完客观题分数后直接开启下一套新卷，把大小作文与口语留到考前集中背稿",
-                    "上午三科限时连考锻造耐力与校准配速，下午做系统化错因诊断捕捉同义替换与拼写盲区，再借间隔复习稳固长期记忆留存",
+                    "上午按九点生物钟三科连考锻造耐力与配速，下午做四维错因诊断剥离盲区，再喂入间隔重复稳固长期留存",
                     "只挑剑桥真题前两篇简单阅读与听力填空反复刷高分，主动跳过第三篇抽象学术长文与大小作文限时产出练习以规避考前挫败感",
                 ],
                 "correctIndex": 1,
-                "explanation": "『全真上午限时连考（stamina + calibrate pacing）➔ 四维诊断式错因核查（methodical diagnostic checks + synonymous expressions）➔ FSRS 间隔重复闭环（spaced review + retention）』正是助你稳健斩获目标分的终极提分飞轮！",
+                "explanation": "收官飞轮由『上午 09:00 三科零暂停连考（stamina + calibrate pacing）➔ 下午废除粗心标签执行四维错因诊断（methodical diagnostic audits + synonymous expressions）➔ 核心错点喂入 FSRS 间隔重复巩固长期留存（retention + culminates in）』三环严密咬合而成。",
             },
         },
         "scaffoldedDrills": [
@@ -5488,17 +7936,22 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                     {"stem": "carrying the exact same meaning", "paraphrase": "synonymous", "zh": "同义的，等同的", "ruleType": "近义替换"},
                     {"stem": "fine-tune and adjust accurately", "paraphrase": "calibrate", "zh": "精确校准，调校", "ruleType": "学术升级"},
                     {"stem": "systematic and well-organised", "paraphrase": "methodical", "zh": "有条不紊的，系统的", "ruleType": "近义替换"},
-                    {"stem": "eventually reach a triumphant peak in", "paraphrase": "culminate in", "zh": "水到渠成达到，以…圆满告终", "ruleType": "学术升级"},
+                    {
+                        "stem": "eventually reach a triumphant peak in",
+                        "paraphrase": "culminate in",
+                        "zh": "水到渠成达到，以…圆满告终",
+                        "ruleType": "学术升级",
+                    },
                 ],
             },
             {
                 "kind": "tfng_guided",
-                "passageSnippet": "Rather than chasing sheer test volume, successful candidates conduct methodical diagnostic checks to capture missed synonymous expressions and feed every logged mistake into spaced review.",
+                "passageSnippet": "During the final month before an official computer-delivered sitting, anxious test-takers often download dozens of unofficial practice booklets and rush through three papers a day. Empirical tracking of score trajectories shows that unexamined repetition rarely shifts a stagnant reading or listening band. Rather than chasing sheer test volume, successful candidates conduct methodical diagnostic checks to capture missed synonymous expressions and feed every logged mistake into spaced review. This targeted retrieval loop prevents recurring paraphrase traps from slipping out of long-term memory.",
                 "evidencePhrase": "Rather than chasing sheer test volume, successful candidates conduct methodical diagnostic checks",
                 "statement": "Completing as many practice test papers as possible is the primary factor behind high-scoring candidates' success.",
                 "answer": "FALSE",
-                "step1Hint": "根据题干关于刷题数量与高分考生的线索，定位到原文句首的对比介词短语及紧随其后的主句主谓结构，比对两者所述的成功要素。",
-                "explanation": "原文明确指出成功考生不靠盲目堆砌刷题量（Rather than chasing sheer test volume），而是靠有条不紊的诊断式错因核查，与题干 the primary factor 正面冲突，判 FALSE。",
+                "step1Hint": "根据题干关于刷题数量与高分考生成功要素的描述，定位到原文第三句句首的对比短语及主句谓语，核对两者所述的提分关键。",
+                "explanation": "原文第三句明确指出“Rather than chasing sheer test volume, successful candidates conduct methodical diagnostic checks”，说明高分考生不靠盲目堆砌刷题数量，而是靠有条不紊的诊断式错因核查，与题干 the primary factor 正面矛盾。",
             },
             {
                 "kind": "dual_mode_sentence_builder",
@@ -5529,6 +7982,192 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 ],
                 "distractorChunks": ["maximise retention", "culminate to"],
                 "fullSentence": "Feeding genuine exam errors into spaced-repetition schedules maximises long-term retention and culminates in target-band success.",
+            },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "自动驾驶货运走廊与多式联运港铁调度（Autonomous Freight Corridors & Multimodal Logistics）",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": "Public fascination with self-driving vehicles has focused overwhelmingly on robotaxis navigating chaotic downtown intersections populated by cyclists, jaywalkers, and double-parked delivery vans. Transportation economists, however, note that the earliest large-scale commercial deployment of automated driving is unfolding far from city pavements—inside fenced container terminals, mining haul roads, and dedicated interstate freight corridors linking deep-water ports to inland rail hubs. Whereas a human truck driver is legally restricted to nine or eleven daily driving hours before mandatory rest breaks, capital-intensive automated tractors could theoretically operate twenty hours a day while keeping perishables and industrial components moving continuously. Predictable highway geometry and acute shortages of long-haul truck drivers across ageing economies give freight automation an immediate operational rationale. Across North America, Europe, and East Asia, logistics associations report hundreds of thousands of unfilled heavy-licence vacancies as veteran drivers retire faster than young recruits enter long-distance haulage.",
+                    },
+                    {
+                        "label": "B",
+                        "text": "At automated seaports in Rotterdam, Qingdao, and Singapore, battery-electric Automated Guided Vehicles, or AGVs, already shuttle forty-foot shipping containers between quay cranes and stacking yards around the clock without onboard cab seats. Guided by millimetre-wave radar transponders embedded in terminal pavement alongside real-time kinematic satellite positioning, AGV fleets coordinate trajectories through a central scheduling algorithm that eliminates idle crane waiting queues. Separating automated container aprons completely from human dockworkers behind physical safety perimeters has simultaneously cut yard collision incidents and eliminated diesel exhaust plumes across harbourside neighbourhoods. When state-of-charge drops below twenty-five percent, vehicles detour autonomously to robotic battery-swapping bays and resume container transfers within six minutes. Predictive maintenance sensors mounted on wheel hubs and hydraulic lifts also flag worn bearings days before mechanical failure could stall a vessel berth.",
+                    },
+                    {
+                        "label": "C",
+                        "text": "Extending automation beyond fenced port gates onto public expressways favours a 'hub-to-hub' relay architecture rather than eliminating human truckers altogether. Under this division of labour, local drivers steer heavy tractors through complex urban industrial estates, school zones, and loading docks to deliver trailers at perimeter transfer hubs beside motorway interchanges. Such short-haul urban driving preserves daytime local jobs—allowing truckers to sleep at home every evening instead of spending three weeks on the road—while concentrating automation on monotonous interstate stretches where driver fatigue causes the severest crashes. Autonomous long-haul tractors equipped with roof-mounted lidar, thermal cameras, and redundant braking actuators then haul freight across monotonous eight-hundred-kilometre highway stretches overnight before handing trailers back to local drivers near destination cities. Standardised kingpin couplings and digital pre-trip brake checks allow trailer handovers at highway hubs to finish in under fifteen minutes.",
+                    },
+                    {
+                        "label": "D",
+                        "text": "Aerodynamic platooning—linking two or three heavy trucks electronically at sub-second following gaps via ultra-low-latency vehicle-to-vehicle radio—promised fuel savings of eight to twelve percent by reducing slipstream drag during wind-tunnel trials. Yet real-world highway tests revealed unexpected civil-engineering and traffic complications. Lateral laser guidance keeps trailing tyres tracking within three centimetres of the lead vehicle's path, forfeiting the natural side-to-side wander of human steering that normally distributes heavy axle pressure across a wider lane footprint. Tightly spaced forty-tonne axles concentrate repetitive wheel loads along identical asphalt ruts and impose concentrated bending stresses on older medium-span highway bridges, while passenger motorists frequently struggle to merge across multi-truck walls near highway exit ramps. Bridge authorities now require dynamic spacing algorithms that automatically widen inter-truck gaps to eighty metres before platoons cross ageing viaducts.",
+                    },
+                    {
+                        "label": "E",
+                        "text": "Weather resilience and cybersecurity represent equally stringent certification hurdles before regulators permit unmanned forty-tonne rigs on shared motorways. Heavy sleet, blowing desert dust, and road-salt spray obscure optical lidar lenses far more severely than mild Californian test sunshine, requiring sensor-fusion pipelines that cross-check imaging radar against high-definition lane maps and roadside infrastructure beacons. Heated wiper nozzles and pneumatic air-knives mounted around roof sensor pods clear winter slush continuously, while dual independent steering computers cross-verify every lane-keeping command millisecond by millisecond. Simultaneously, fleet operators must harden vehicle-to-cloud dispatch links against spoofing attacks, ensuring a compromised signal triggers a controlled minimum-risk pull-over onto highway hard shoulders.",
+                    },
+                    {
+                        "label": "F",
+                        "text": "From a climate and rail-policy standpoint, sustainable freight scholars caution against subsidising autonomous road trucking if ultra-cheap unmanned lorries siphon container volume away from electrified freight railways, which move cargo at roughly one-quarter the energy per tonne-kilometre of rubber tyres on asphalt. Unchecked modal shift from steel rails back onto highways would multiply tyre-wear microplastic runoff and inflate national peak electricity demand for megawatt truck chargers along rural corridors. The highest societal payoff emerges when automated drayage shuttles feed zero-emission intermodal rail terminals seamlessly—bridging the expensive first- and last-mile gap between port cranes, rail flatcars, and regional distribution warehouses without clogging national highways.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "L6.8_sp_q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "Relay division between urban human drivers and highway autonomous rigs",
+                            "Bridge stress, asphalt rutting, and merging friction from truck platoons",
+                            "Driverless electric port shuttles coordinated by central terminal software",
+                            "Integrating automated short-haul shuttles with energy-efficient freight rail",
+                            "Adverse-weather sensor fusion and fail-safe defences against cyber tampering",
+                            "Passenger consumer surveys on luxury self-driving commuter sedans",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "B 段描述鹿特丹、青岛与新加坡全自动集装箱码头中无驾驶室纯电 AGV 依靠路面雷达应答器与中央调度算法全天候转运，并在六分钟内自动换电。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "D",
+                        "options": [
+                            "Relay division between urban human drivers and highway autonomous rigs",
+                            "Bridge stress, asphalt rutting, and merging friction from truck platoons",
+                            "Driverless electric port shuttles coordinated by central terminal software",
+                            "Integrating automated short-haul shuttles with energy-efficient freight rail",
+                            "Adverse-weather sensor fusion and fail-safe defences against cyber tampering",
+                            "Passenger consumer surveys on luxury self-driving commuter sedans",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "D 段指出重卡气动编队虽在风洞中省油 8%–12%，但实测暴露了密集车轴加剧沥青车辙、增大老旧中等跨径桥梁弯曲应力及妨碍私家车变道下匝道等难题。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "F",
+                        "options": [
+                            "Relay division between urban human drivers and highway autonomous rigs",
+                            "Bridge stress, asphalt rutting, and merging friction from truck platoons",
+                            "Driverless electric port shuttles coordinated by central terminal software",
+                            "Integrating automated short-haul shuttles with energy-efficient freight rail",
+                            "Adverse-weather sensor fusion and fail-safe defences against cyber tampering",
+                            "Passenger consumer surveys on luxury self-driving commuter sedans",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "F 段从气候与铁路政策视角警告勿让廉价无人重卡抢走能耗仅为其四分之一的电气化货运铁路货源，最佳社会回报是用自动短驳接驳多式联运铁路场站。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q4",
+                        "subKind": "tfng",
+                        "statement": "Port AGVs replenish power quickly at automated battery-swapping stations when charge falls below a quarter.",
+                        "answer": "TRUE",
+                        "explanation": "B 段末句明确指出当电量低于 25% 时，AGV 会自动驶往机器人换电站并在六分钟内恢复集装箱转运。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q5",
+                        "subKind": "tfng",
+                        "statement": "Rotterdam's automated container terminal processes more shipping containers per crane hour than Singapore's port.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "B 段首句仅并列列举鹿特丹、青岛与新加坡自动化海港均使用纯电 AGV 全天候作业，全文未比较鹿特丹与新加坡单桥吊每小时吞吐效率高低。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q6",
+                        "subKind": "tfng",
+                        "statement": "The hub-to-hub relay model eliminates human truck drivers from busy urban streets and loading docks.",
+                        "answer": "FALSE",
+                        "explanation": "C 段明确说明枢纽接力模式并非完全淘汰人类司机（rather than eliminating human truckers altogether），复杂城区工业园、学校路段与装卸月台仍由本地人类司机驾驶。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q7",
+                        "subKind": "tfng",
+                        "statement": "Electrified freight trains consume roughly four times less energy per tonne-kilometre than road lorries.",
+                        "answer": "TRUE",
+                        "explanation": "F 段首句明确指出“electrified freight railways, which move cargo at roughly one-quarter the energy per tonne-kilometre of rubber tyres on asphalt”，四分之一即能耗约为公路卡车的四倍之低。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q8",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Linking heavy lorries electronically at tiny following distances to cut aerodynamic drag is called [0].",
+                        "acceptedAnswers": ["platooning"],
+                        "explanation": "定位 D 段首句“Aerodynamic platooning—linking two or three heavy trucks electronically at sub-second following gaps... by reducing slipstream drag”，填原词 platooning。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q9",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Fleet cybersecurity systems must defend dispatch channels against [0] attacks and trigger safe pull-overs.",
+                        "acceptedAnswers": ["spoofing"],
+                        "explanation": "定位 E 段末句“harden vehicle-to-cloud dispatch links against spoofing attacks, ensuring a compromised signal triggers a controlled minimum-risk pull-over”。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q10",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Highest environmental benefits occur when automated [0] shuttles connect ports directly with intermodal rail hubs.",
+                        "acceptedAnswers": ["drayage"],
+                        "explanation": "定位 F 段末句“The highest societal payoff emerges when automated drayage shuttles feed zero-emission intermodal rail terminals seamlessly”，填原词 drayage。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q11",
+                        "subKind": "mcq",
+                        "prompt": "Why is commercial automation advancing faster in freight corridors than in urban robotaxis?",
+                        "options": [
+                            "Freight lorries weigh less and require shorter emergency stopping distances.",
+                            "Predictable highway layouts and driver shortages favour freight routes.",
+                            "Municipal governments ban electric passenger taxis from port expressways.",
+                            "Container terminals operate exclusively during dry daylight weather hours.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "A 段末句指出可预测的高速几何线形以及老龄化经济体长途卡车司机的严重短缺，赋予了货运自动化紧迫的商业落地逻辑。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q12",
+                        "subKind": "mcq",
+                        "prompt": "What civil-engineering drawback emerged during real-world truck platooning trials?",
+                        "options": [
+                            "Wireless radio signals interfered with regional airport radar towers.",
+                            "Trailing engines overheated without cool airflow hitting front grilles.",
+                            "Tightly spaced axles deepened road ruts and stressed older bridges.",
+                            "Robotic steering failed whenever highway tunnels curved underground.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "D 段指出紧密跟随的四十吨车轴在同一沥青轮迹上集中重复施压（车辙），并对老旧中等跨径公路桥产生集中弯曲应力。",
+                    },
+                    {
+                        "qId": "L6.8_sp_q13",
+                        "subKind": "mcq",
+                        "prompt": "Why do sustainable transport researchers warn against subsidising unmanned long-haul road lorries?",
+                        "options": [
+                            "Battery swaps at highway stations consume scarce drinking water reserves.",
+                            "Local delivery drivers would lose city jobs inside industrial estates.",
+                            "Roadside radar beacons disturb migratory birds along coastal freeways.",
+                            "Cheap unmanned trucks may pull freight away from cleaner railways.",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "F 段首句警告若盲目补贴公路无人重卡，超低成本公路运输可能会把本属于高能效电气化货运铁路的集装箱货量吸走（siphon container volume away from electrified freight railways）。",
+                    },
+                ],
+            },
+            {
+                "kind": "paragraph_writing",
+                "title": "第 6 阶收官大考：Task 2 跨学科冷门真题 40 分钟盲打通关",
+                "taskType": "task2_full",
+                "prompt": "六阶 60 课终极写作验收（40 分钟无暂停盲打）：In many countries, secondary schools increasingly replace traditional handwritten note-taking and paper textbooks with personal tablets and AI study platforms. Do the advantages of this shift outweigh the disadvantages?",
+                "mustUse": ["methodical", "retention", "culminate"],
+                "minWords": 250,
+                "maxWords": 360,
+                "timeLimitMinutes": 40,
+                "modelParagraph": "Secondary schools worldwide are rapidly substituting printed textbooks and paper notebooks with personal tablets equipped with adaptive digital learning software. Although unsupervised screen access entails transitional distraction risks for adolescents, I contend that the pedagogical and equity advantages of structured classroom technology substantially outweigh these manageable drawbacks. Granted, handing internet-connected tablets to teenagers introduces genuine hazards whenever schools neglect clear classroom boundaries. Constant social notifications can fragment student concentration during demanding lectures, while passive tapping through pre-made slides may weaken the deeper motor encoding associated with handwriting key conceptual summaries, alongside causing mild eye fatigue after long afternoon sessions. Nevertheless, these concerns remain entirely manageable when schools lock entertainment applications on campus networks and preserve pen-and-paper drafting for core mathematical derivations and essay outlines. More importantly, such controllable hurdles are heavily overshadowed by the transformative diagnostic and accessibility gains of intelligent learning platforms. Unlike static paper workbooks that force thirty pupils of varying proficiency to march at identical speed, adaptive software conducts methodical checks on each learner's quiz responses and schedules spaced retrieval right before forgetting occurs. Such personalised feedback strengthens long-term memory retention for struggling students while allowing advanced peers to explore interactive laboratory simulations at their own pace. Furthermore, cloud-based textbooks eliminate heavy schoolbags and enable underfunded rural schools to update scientific materials instantly without waiting years for costly print editions. When paired with attentive teacher guidance, these digital tools culminate in narrower urban-rural achievement gaps and stronger autonomous study habits across diverse classrooms. In conclusion, while educators must enforce sensible screen guardrails and retain selective handwriting practice, the personalised retention benefits and educational equity delivered by tablet platforms far outweigh their transitional flaws.",
+                "checklist": [
+                    "准确采用利弊权重题『先抑后扬显式称重法』：第 2 段给弊端贴可控减重标签，第 3 段用 overshadowed 拉开量级差距",
+                    "段内完整覆盖复数 advantages & disadvantages（分心与浅阅读两弊端 vs 个性化间隔巩固与城乡资源普惠两优势）",
+                    "交卷前完成最后 3 分钟倒序语法排雷，四段顶格空行排版清晰，总字数达 250–360 词",
+                ],
             },
         ],
         "optionalSearchKeywords": ["剑桥雅思 15-19 模考错题复盘法", "FSRS 间隔重复 雅思同义替换", "考前48小时 雅思冲刺保温清单"],

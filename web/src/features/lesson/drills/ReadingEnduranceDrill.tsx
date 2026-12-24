@@ -150,7 +150,6 @@ export const ReadingEnduranceDrill: React.FC<
     }
 
     if (nextAttempts === 1 && ratio >= 0.75) {
-      // Passed >= 75% Band 6.5+ endurance threshold on 1st attempt! Still let them see full breakdown or retry remaining misses
       playSuccessDing();
       setStatus('solved');
       void persistOutcomes(nextRight);

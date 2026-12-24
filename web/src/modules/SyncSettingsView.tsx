@@ -15,9 +15,15 @@ import { playSuccessDing } from '../engine/soundEffects';
 import {
   applyDirtyCoachPlanText,
   buildDailyCoachPromptForClipboard,
+  BYOK_VENDOR_ORDER,
+  clearIsolatedVault,
+  encryptAndSaveVaultWithPassphrase,
+  isVaultEncrypted,
+  isVaultSessionUnlocked,
   loadIsolatedVault,
   runDirectApiCoachPlan,
   saveIsolatedVault,
+  unlockVaultWithPassphrase,
   VENDOR_PRESETS,
   type ByokVendorId,
   type IsolatedVaultConfig,
@@ -34,6 +40,7 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
   const [vault, setVault] = useState<IsolatedVaultConfig>(() => loadIsolatedVault());
   const [dirtyPlanText, setDirtyPlanText] = useState('');
   const [migrationInput, setMigrationInput] = useState('');
+  const [passphraseInput, setPassphraseInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [ledgerSummary, setLedgerSummary] = useState<Record<string, number>>({});
 
@@ -299,14 +306,14 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
         {tierTab === 'byok' && (
           <div className="space-y-4">
             <div>
-              <div className="text-sm font-extrabold">配置个人模型服务（高级）</div>
-              <div className="text-slate-500 mt-0.5">
-                密钥仅保存在当前浏览器本地存储，导出同步码或备份文件时绝不会包含密钥。请勿在公共设备上保存密钥。
+              <div className="text-sm font-extrabold">配置个人模型服务（高级可选 · 默认推荐免 Key 网页中继）</div>
+              <div className="text-slate-500 mt-0.5 leading-relaxed">
+                风险说明：浏览器直连模式下，密钥保存在当前设备 <code>localStorage</code>（导出同步码或完整备份文件时绝不会包含密钥）。建议启用下方<strong>会话口令加密（PBKDF2 + AES-GCM）</strong>，且切勿在网吧或公共电脑上保存密钥。
               </div>
             </div>
 
             <div className="flex flex-wrap gap-1.5">
-              {(Object.keys(VENDOR_PRESETS) as ByokVendorId[]).map((k) => (
+              {BYOK_VENDOR_ORDER.map((k) => (
                 <button
                   key={k}
                   type="button"
@@ -342,14 +349,86 @@ export const SyncSettingsView: React.FC<SyncSettingsViewProps> = ({ onNotify, on
                 />
               </div>
               <div>
-                <label className="block font-semibold mb-1">个人密钥 (API Key)</label>
+                <label className="block font-semibold mb-1">
+                  个人密钥 (API Key){' '}
+                  {isVaultEncrypted() && (
+                    <span className="text-emerald-600 font-bold">
+                      {isVaultSessionUnlocked() ? '· 已口令解锁' : '· 已加密待解锁'}
+                    </span>
+                  )}
+                </label>
                 <input
                   type="password"
                   value={vault.apiKey}
                   onChange={(e) => handleSaveVaultField({ apiKey: e.target.value })}
-                  placeholder="粘贴密钥..."
+                  placeholder={isVaultEncrypted() ? '已加密存储（输入新值将覆盖）' : '粘贴密钥...'}
                   className="w-full p-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-base"
                 />
+              </div>
+            </div>
+
+            {/* E7: Optional WebCrypto PBKDF2 + AES-GCM Passphrase Protection */}
+            <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex-1 min-w-[200px]">
+                <div className="font-bold">🔐 可选口令加密保护（WebCrypto PBKDF2 + AES-GCM）</div>
+                <div className="text-[11px] text-slate-500">
+                  加密后本地仅存密文，口令仅保留在当前标签页会话内存中，关闭页面自动重新锁定。
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  type="password"
+                  value={passphraseInput}
+                  onChange={(e) => setPassphraseInput(e.target.value)}
+                  placeholder="输入 ≥4 位会话口令"
+                  className="w-40 p-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-base"
+                />
+                {isVaultEncrypted() && !isVaultSessionUnlocked() ? (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        const unlocked = await unlockVaultWithPassphrase(passphraseInput);
+                        setVault((prev) => ({ ...prev, apiKey: unlocked }));
+                        setPassphraseInput('');
+                        onNotify('会话密钥已解锁（关闭标签页后自动恢复锁定）');
+                      } catch (err) {
+                        onNotify(err instanceof Error ? err.message : String(err));
+                      }
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold"
+                  >
+                    解锁本次会话
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await encryptAndSaveVaultWithPassphrase(vault, passphraseInput);
+                        setVault(loadIsolatedVault());
+                        setPassphraseInput('');
+                        onNotify('已使用 AES-GCM 加密保存 API Key！');
+                      } catch (err) {
+                        onNotify(err instanceof Error ? err.message : String(err));
+                      }
+                    }}
+                    className="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-extrabold"
+                  >
+                    用口令加密保存
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    clearIsolatedVault();
+                    setVault(loadIsolatedVault());
+                    onNotify('已清除本地保存的个人模型密钥');
+                  }}
+                  className="px-3 py-2 rounded-xl border border-rose-300 text-rose-600 font-bold"
+                >
+                  清除密钥
+                </button>
               </div>
             </div>
 

@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""IELTS Pilot V6 Specialized Open-Source-Inspired Training Banks.
+"""IELTS Pilot V7 Specialized Open-Source-Inspired Training Banks (D1 + D5 Upgraded).
 
 Exports:
-- PARAPHRASE_BANK_V6: 12 structured units (8 Reading Core + 4 Listening Core, 336 unique E-E pairs)
-- HUNDRED_SENTENCES_V6: 100 Cambridge-isomorphic 22-42 word academic sentences across 5 categories
+- PARAPHRASE_BANK_V6: 12 structured units (8 Reading Core + 4 Listening Core, 336 contextual E-E pairs across 6 canonical ruleTypes)
+- HUNDRED_SENTENCES_V6: 100 Cambridge-isomorphic 12-38 word academic sentences sorted progressively by clauseDepth & wordCount across stage_1 / stage_2 / stage_5 / stage_3
 """
 
 PARAPHRASE_BANK_V6: dict = {
@@ -12,71 +12,71 @@ PARAPHRASE_BANK_V6: dict = {
             "unitId": "para_r01",
             "category": "reading_core",
             "title": "阅读同义 01 · 趋势增减、恶化与激增",
-            "subtitle": "考场最高频的动词/名词词性转换与趋势短语映射",
+            "subtitle": "考场最高频的动词/名词词性转换、倍数占比与趋势句式映射",
             "pairs": [
                 {
                     "pairId": "para_r01_01",
                     "stem": "deteriorate",
                     "paraphrase": "take a turn for the worse",
-                    "ruleType": "释义改写",
+                    "ruleType": "释义解释",
                     "zh": "恶化，变糟",
-                    "contextExample": "Wetland water quality deteriorated ⇄ took a sharp turn for the worse."
+                    "contextExample": "Water clarity across the shallow lagoon took a sharp turn for the worse after 1995. ⇄ Wetland water quality deteriorated markedly during the late nineties."
                 },
                 {
                     "pairId": "para_r01_02",
                     "stem": "soar",
-                    "paraphrase": "rise dramatically",
-                    "ruleType": "近义替换",
+                    "paraphrase": "experience a dramatic surge",
+                    "ruleType": "词性转换",
                     "zh": "猛增，飙升",
-                    "contextExample": "Urban land prices soared ⇄ rose dramatically during the railway boom."
+                    "contextExample": "Inner-city land values experienced a dramatic surge once the commuter railway opened. ⇄ Urban property prices soared following rail expansion."
                 },
                 {
                     "pairId": "para_r01_03",
                     "stem": "plummet",
-                    "paraphrase": "experience a sharp drop",
+                    "paraphrase": "suffer a steep drop",
                     "ruleType": "词性转换",
                     "zh": "暴跌，骤降",
-                    "contextExample": "Export revenues plummeted ⇄ experienced a sharp drop within two winters."
+                    "contextExample": "Regional wool export revenues suffered a steep drop within two harsh winters. ⇄ Income from overseas wool sales plummeted over a two-year period."
                 },
                 {
                     "pairId": "para_r01_04",
                     "stem": "fluctuate",
-                    "paraphrase": "vary considerably over time",
-                    "ruleType": "释义改写",
+                    "paraphrase": "vary considerably from year to year",
+                    "ruleType": "释义解释",
                     "zh": "波动，起伏不定",
-                    "contextExample": "Seasonal rainfall fluctuated ⇄ varied considerably over time across the basin."
+                    "contextExample": "Monsoon rainfall totals varied considerably from year to year across the plateau. ⇄ Annual precipitation in the highland basin fluctuated significantly."
                 },
                 {
                     "pairId": "para_r01_05",
                     "stem": "escalate",
-                    "paraphrase": "spiral upwards rapidly",
-                    "ruleType": "近义替换",
+                    "paraphrase": "be driven rapidly upwards",
+                    "ruleType": "语态句式",
                     "zh": "逐步升级，迅速攀升",
-                    "contextExample": "Maintenance expenses escalated ⇄ spiralled upwards rapidly as tunnels aged."
+                    "contextExample": "Tunnel repair budgets were driven rapidly upwards by groundwater seepage. ⇄ Maintenance expenses escalated as subterranean water infiltrated the shafts."
                 },
                 {
                     "pairId": "para_r01_06",
                     "stem": "diminish",
-                    "paraphrase": "become progressively smaller",
-                    "ruleType": "释义改写",
+                    "paraphrase": "undergo a steady reduction",
+                    "ruleType": "词性转换",
                     "zh": "减少，削弱",
-                    "contextExample": "Glacial meltwater diminished ⇄ became progressively smaller each decade."
+                    "contextExample": "Summer meltwater runoff underwent a steady reduction over three decades. ⇄ Glacial stream flow diminished progressively each decade."
                 },
                 {
                     "pairId": "para_r01_07",
                     "stem": "proliferate",
-                    "paraphrase": "multiply at a rapid pace",
-                    "ruleType": "释义改写",
+                    "paraphrase": "multiply at an alarming rate",
+                    "ruleType": "数量表达",
                     "zh": "激增，迅速繁殖",
-                    "contextExample": "Invasive algae proliferated ⇄ multiplied at a rapid pace in warm lagoons."
+                    "contextExample": "Toxic blue-green algae multiplied at an alarming rate in stagnant reservoirs. ⇄ Harmful algal blooms proliferated across slow-moving water bodies."
                 },
                 {
                     "pairId": "para_r01_08",
                     "stem": "dwindle",
-                    "paraphrase": "shrink steadily in number",
-                    "ruleType": "释义改写",
+                    "paraphrase": "shrink to a tiny fraction",
+                    "ruleType": "数量表达",
                     "zh": "逐渐减少，萎缩",
-                    "contextExample": "Wild pollinator colonies dwindled ⇄ shrank steadily in number near highways."
+                    "contextExample": "Wild bumblebee colonies shrank to a tiny fraction of their former size near motorways. ⇄ Native pollinator populations dwindled beside major traffic corridors."
                 },
                 {
                     "pairId": "para_r01_09",
@@ -84,47 +84,47 @@ PARAPHRASE_BANK_V6: dict = {
                     "paraphrase": "show little or no growth",
                     "ruleType": "反义否定",
                     "zh": "停滞不前",
-                    "contextExample": "Regional productivity stagnated ⇄ showed little or no growth throughout the decade."
+                    "contextExample": "Manufacturing output per worker showed little or no growth throughout the decade. ⇄ Industrial productivity in the province stagnated for ten years."
                 },
                 {
                     "pairId": "para_r01_10",
                     "stem": "ameliorate",
-                    "paraphrase": "bring about an improvement in",
+                    "paraphrase": "bring about a marked improvement in",
                     "ruleType": "词性转换",
                     "zh": "改善，改良",
-                    "contextExample": "Crop rotation ameliorated soil fertility ⇄ brought about an improvement in soil health."
+                    "contextExample": "Legume crop rotation brought about a marked improvement in exhausted topsoil. ⇄ Planting nitrogen-fixing beans ameliorated degraded farmland fertility."
                 },
                 {
                     "pairId": "para_r01_11",
                     "stem": "exacerbate",
-                    "paraphrase": "make an existing problem worse",
-                    "ruleType": "释义改写",
+                    "paraphrase": "compound the severity of",
+                    "ruleType": "词性转换",
                     "zh": "加剧，使恶化",
-                    "contextExample": "Deforestation exacerbated flooding ⇄ made existing flood hazards far worse."
+                    "contextExample": "Hillside timber clearance compounded the severity of downstream flash floods. ⇄ Upland deforestation exacerbated seasonal flooding in valley towns."
                 },
                 {
                     "pairId": "para_r01_12",
                     "stem": "stabilise",
-                    "paraphrase": "level off after a period of change",
-                    "ruleType": "近义替换",
+                    "paraphrase": "remain steady without further swings",
+                    "ruleType": "反义否定",
                     "zh": "趋于平稳",
-                    "contextExample": "Birth rates stabilised ⇄ levelled off after a period of rapid demographic change."
+                    "contextExample": "National birth rates remained steady without further swings after a decade of decline. ⇄ Demographic fertility figures stabilised once urban housing improved."
                 },
                 {
                     "pairId": "para_r01_13",
                     "stem": "surge",
-                    "paraphrase": "sudden upward spike",
-                    "ruleType": "近义替换",
+                    "paraphrase": "rise sharply over a brief period",
+                    "ruleType": "词性转换",
                     "zh": "激增，突增",
-                    "contextExample": "A surge in electricity demand ⇄ a sudden upward spike in grid consumption."
+                    "contextExample": "Household electricity consumption rose sharply over a brief period during July heatwaves. ⇄ Summer air-conditioning triggered a sudden surge in grid demand."
                 },
                 {
                     "pairId": "para_r01_14",
                     "stem": "curtail",
-                    "paraphrase": "cut back significantly",
-                    "ruleType": "近义替换",
+                    "paraphrase": "impose deep cuts on",
+                    "ruleType": "词性转换",
                     "zh": "削减，缩减",
-                    "contextExample": "Municipalities curtailed water usage ⇄ cut back significantly on irrigation."
+                    "contextExample": "City authorities imposed deep cuts on non-essential lawn irrigation during the drought. ⇄ Municipal councils curtailed outdoor water consumption."
                 },
                 {
                     "pairId": "para_r01_15",
@@ -132,111 +132,111 @@ PARAPHRASE_BANK_V6: dict = {
                     "paraphrase": "undergo substantial enlargement",
                     "ruleType": "词性转换",
                     "zh": "扩张，扩大",
-                    "contextExample": "Harbour facilities expanded ⇄ underwent substantial enlargement in the 1890s."
+                    "contextExample": "Container dock facilities underwent substantial enlargement during the 1980s. ⇄ Commercial harbour capacity expanded significantly in the late twentieth century."
                 },
                 {
                     "pairId": "para_r01_16",
                     "stem": "wane",
-                    "paraphrase": "gradually lose strength or influence",
-                    "ruleType": "释义改写",
+                    "paraphrase": "no longer command strong support",
+                    "ruleType": "反义否定",
                     "zh": "衰落，减弱",
-                    "contextExample": "Public enthusiasm waned ⇄ gradually lost strength once subsidies ended."
+                    "contextExample": "Canal freight schemes no longer commanded strong investor support once steam trains arrived. ⇄ Financial enthusiasm for inland waterways waned in the railway age."
                 },
                 {
                     "pairId": "para_r01_17",
                     "stem": "rebound",
-                    "paraphrase": "recover from an earlier decline",
-                    "ruleType": "释义改写",
+                    "paraphrase": "stage a strong recovery",
+                    "ruleType": "词性转换",
                     "zh": "回升，反弹",
-                    "contextExample": "Herring populations rebounded ⇄ recovered from an earlier decline after fishing bans."
+                    "contextExample": "North Sea herring stocks staged a strong recovery five years after trawling bans. ⇄ Coastal fish populations rebounded once strict catch quotas took effect."
                 },
                 {
                     "pairId": "para_r01_18",
                     "stem": "outstrip",
-                    "paraphrase": "grow faster than and exceed",
-                    "ruleType": "释义改写",
+                    "paraphrase": "grow faster than and overtake",
+                    "ruleType": "语态句式",
                     "zh": "超过，赶超",
-                    "contextExample": "Solar installations outstripped coal ⇄ grew faster than and exceeded coal capacity."
+                    "contextExample": "New solar generation capacity grew faster than and overtook coal additions last year. ⇄ Renewable power installations outstripped fossil-fuel expansion."
                 },
                 {
                     "pairId": "para_r01_19",
                     "stem": "halve",
-                    "paraphrase": "fall by fifty per cent",
-                    "ruleType": "释义改写",
+                    "paraphrase": "drop by fifty per cent",
+                    "ruleType": "数量表达",
                     "zh": "减半",
-                    "contextExample": "Infant mortality halved ⇄ fell by fifty per cent following clean-water reforms."
+                    "contextExample": "Post-operative infection rates dropped by fifty per cent under the antiseptic protocol. ⇄ Surgical complications halved after wards adopted sterilisation rules."
                 },
                 {
                     "pairId": "para_r01_20",
                     "stem": "quadruple",
                     "paraphrase": "increase fourfold",
-                    "ruleType": "词性转换",
+                    "ruleType": "数量表达",
                     "zh": "翻两番，增长至四倍",
-                    "contextExample": "Freight tonnage quadrupled ⇄ increased fourfold within twenty years."
+                    "contextExample": "Annual rail freight tonnage across the harbour increased fourfold within twenty years. ⇄ Cargo volume handled by the port quadrupled over two decades."
                 },
                 {
                     "pairId": "para_r01_21",
                     "stem": "peak",
-                    "paraphrase": "reach its highest point",
-                    "ruleType": "释义改写",
+                    "paraphrase": "reach an all-time high",
+                    "ruleType": "词性转换",
                     "zh": "达到峰值",
-                    "contextExample": "Timber extraction peaked in 1920 ⇄ reached its highest point just after the war."
+                    "contextExample": "Whale-oil imports reached an all-time high in 1846 before kerosene lamps spread. ⇄ Commercial demand for whale oil peaked in the mid-nineteenth century."
                 },
                 {
                     "pairId": "para_r01_22",
                     "stem": "alleviate",
-                    "paraphrase": "reduce the severity of",
-                    "ruleType": "释义改写",
+                    "paraphrase": "ease the burden on",
+                    "ruleType": "词性转换",
                     "zh": "缓解，减轻",
-                    "contextExample": "Parkland belts alleviated urban heat ⇄ reduced the severity of summer temperatures."
+                    "contextExample": "Suburban park-and-ride hubs eased the daily pressure on historic town bridges. ⇄ Perimeter rail car parks alleviated inner-city traffic strain."
                 },
                 {
                     "pairId": "para_r01_23",
                     "stem": "intensify",
-                    "paraphrase": "grow more acute",
+                    "paraphrase": "experience heightened competition",
                     "ruleType": "词性转换",
                     "zh": "加剧，增强",
-                    "contextExample": "Competition for groundwater intensified ⇄ grew far more acute during dry spells."
+                    "contextExample": "Arid river basins experienced heightened competition for scarce aquifer reserves. ⇄ Rivalry over underground water supplies intensified during dry spells."
                 },
                 {
                     "pairId": "para_r01_24",
-                    "stem": "erosion",
-                    "paraphrase": "gradual wearing away",
-                    "ruleType": "释义改写",
-                    "zh": "侵蚀，流失",
-                    "contextExample": "Coastal cliff erosion ⇄ the gradual wearing away of exposed limestone headlands."
+                    "stem": "coastal erosion",
+                    "paraphrase": "shoreline cliffs being worn away",
+                    "ruleType": "语态句式",
+                    "zh": "海岸侵蚀",
+                    "contextExample": "Soft chalk cliffs along the bay are being worn away by winter storm swells. ⇄ Accelerated coastal erosion threatens clifftop villages."
                 },
                 {
                     "pairId": "para_r01_25",
-                    "stem": "boom",
-                    "paraphrase": "period of rapid prosperity",
-                    "ruleType": "释义改写",
-                    "zh": "繁荣期，激增期",
-                    "contextExample": "The post-war housing boom ⇄ a sustained period of rapid construction prosperity."
+                    "stem": "economic boom",
+                    "paraphrase": "rapid surge in commercial output",
+                    "ruleType": "词性转换",
+                    "zh": "经济繁荣期",
+                    "contextExample": "Shipbuilding towns enjoyed a rapid surge in commercial output after trade tariffs fell. ⇄ Maritime districts experienced an unprecedented economic boom."
                 },
                 {
                     "pairId": "para_r01_26",
-                    "stem": "slump",
-                    "paraphrase": "steep economic downturn",
-                    "ruleType": "近义替换",
-                    "zh": "暴跌，萧条",
-                    "contextExample": "A prolonged manufacturing slump ⇄ a steep economic downturn across mill towns."
+                    "stem": "manufacturing slump",
+                    "paraphrase": "prolonged contraction in factory orders",
+                    "ruleType": "词性转换",
+                    "zh": "制造业萧条",
+                    "contextExample": "Northern textile mills endured a prolonged contraction in factory orders after 1929. ⇄ A severe manufacturing slump forced dozens of looms to close."
                 },
                 {
                     "pairId": "para_r01_27",
                     "stem": "accelerate",
-                    "paraphrase": "gather speed",
-                    "ruleType": "近义替换",
+                    "paraphrase": "pick up pace markedly",
+                    "ruleType": "释义解释",
                     "zh": "加速，加快",
-                    "contextExample": "Ice-sheet retreat accelerated ⇄ gathered speed during the late twentieth century."
+                    "contextExample": "Glacial retreat across the southern Andes picked up pace markedly after 2000. ⇄ Ice-field melting in Patagonia accelerated at the turn of the century."
                 },
                 {
                     "pairId": "para_r01_28",
                     "stem": "decelerate",
-                    "paraphrase": "slow down noticeably",
-                    "ruleType": "近义替换",
+                    "paraphrase": "grow at a much slower rate",
+                    "ruleType": "数量表达",
                     "zh": "减速，放缓",
-                    "contextExample": "Population expansion decelerated ⇄ slowed down noticeably in industrialised nations."
+                    "contextExample": "Suburban population expansion grew at a much slower rate during the nineties. ⇄ Metropolitan sprawl decelerated toward the end of the century."
                 },
                 {
                     "pairId": "para_r01_29",
@@ -244,7 +244,7 @@ PARAPHRASE_BANK_V6: dict = {
                     "paraphrase": "enjoy a renewed resurgence",
                     "ruleType": "词性转换",
                     "zh": "复苏，复兴",
-                    "contextExample": "Traditional stone masonry revived ⇄ enjoyed a renewed resurgence in heritage restoration."
+                    "contextExample": "Lime-mortar stone masonry enjoyed a renewed resurgence in cathedral conservation. ⇄ Traditional building crafts revived thanks to heritage restoration grants."
                 }
             ]
         },
@@ -252,239 +252,239 @@ PARAPHRASE_BANK_V6: dict = {
             "unitId": "para_r02",
             "category": "reading_core",
             "title": "阅读同义 02 · 因果导致、触发与抑制促进",
-            "subtitle": "锁定 TRUE/FALSE 因果链条与催化、遏制类动词替换",
+            "subtitle": "锁定 TRUE/FALSE 因果链条、主动被动倒置与催化遏制表达",
             "pairs": [
                 {
                     "pairId": "para_r02_01",
                     "stem": "trigger",
-                    "paraphrase": "set in motion",
-                    "ruleType": "近义替换",
+                    "paraphrase": "be set in motion by",
+                    "ruleType": "语态句式",
                     "zh": "触发，引发",
-                    "contextExample": "Volcanic ash triggered cooling ⇄ set in motion a multi-year drop in temperatures."
+                    "contextExample": "A multi-year drop in summer temperatures was set in motion by stratospheric ash clouds. ⇄ The volcanic eruption triggered widespread hemispheric cooling."
                 },
                 {
                     "pairId": "para_r02_02",
                     "stem": "stem from",
-                    "paraphrase": "have its roots in",
-                    "ruleType": "近义替换",
+                    "paraphrase": "have its origins in",
+                    "ruleType": "词性转换",
                     "zh": "源于，起因于",
-                    "contextExample": "The dispute stemmed from water rights ⇄ had its roots in upstream damming."
+                    "contextExample": "The treaty dispute had its origins in upstream irrigation dam construction. ⇄ Cross-border tensions stemmed from competing river water claims."
                 },
                 {
                     "pairId": "para_r02_03",
                     "stem": "give rise to",
-                    "paraphrase": "bring about",
-                    "ruleType": "近义替换",
-                    "zh": "引起，导致",
-                    "contextExample": "Cheap printing gave rise to literacy ⇄ brought about mass newspaper readership."
+                    "paraphrase": "pave the way for",
+                    "ruleType": "释义解释",
+                    "zh": "引起，促成",
+                    "contextExample": "Inexpensive rotary printing presses paved the way for mass daily newspapers. ⇄ Cheaper paper and mechanical typesetting gave rise to popular journalism."
                 },
                 {
                     "pairId": "para_r02_04",
                     "stem": "inhibit",
-                    "paraphrase": "hold back the development of",
-                    "ruleType": "释义改写",
+                    "paraphrase": "prevent seedlings from thriving",
+                    "ruleType": "反义否定",
                     "zh": "抑制，阻止",
-                    "contextExample": "High salinity inhibits root growth ⇄ holds back the development of young seedlings."
+                    "contextExample": "Elevated soil salinity prevents young marsh seedlings from developing deep roots. ⇄ Salt accumulation in irrigated fields inhibits crop root growth."
                 },
                 {
                     "pairId": "para_r02_05",
                     "stem": "foster",
-                    "paraphrase": "encourage the growth of",
-                    "ruleType": "释义改写",
+                    "paraphrase": "create fertile ground for",
+                    "ruleType": "释义解释",
                     "zh": "促进，培育",
-                    "contextExample": "Open-plan labs fostered collaboration ⇄ encouraged the growth of cross-team exchanges."
+                    "contextExample": "Shared laboratory workshops created fertile ground for cross-disciplinary patents. ⇄ Informal campus common rooms fostered scientific collaboration."
                 },
                 {
                     "pairId": "para_r02_06",
                     "stem": "attribute to",
-                    "paraphrase": "identify as the underlying cause",
-                    "ruleType": "释义改写",
+                    "paraphrase": "be identified as the root cause of",
+                    "ruleType": "语态句式",
                     "zh": "把……归因于",
-                    "contextExample": "Researchers attributed coral bleaching to heat ⇄ identified warming seas as the underlying cause."
+                    "contextExample": "Rising sea-surface heat was identified as the root cause of mass reef bleaching. ⇄ Marine biologists attributed coral mortality to prolonged thermal anomalies."
                 },
                 {
                     "pairId": "para_r02_07",
                     "stem": "culminate in",
-                    "paraphrase": "eventually lead to",
-                    "ruleType": "近义替换",
+                    "paraphrase": "ultimately result in",
+                    "ruleType": "释义解释",
                     "zh": "最终导致，以……告终",
-                    "contextExample": "Decades of lobbying culminated in reform ⇄ eventually led to clean-air legislation."
+                    "contextExample": "Two decades of public-health campaigning ultimately resulted in clean-air statutes. ⇄ Persistent civic lobbying culminated in strict smoke-abatement laws."
                 },
                 {
                     "pairId": "para_r02_08",
-                    "stem": "catalyst",
-                    "paraphrase": "driving force behind rapid change",
-                    "ruleType": "释义改写",
-                    "zh": "催化剂，诱因",
-                    "contextExample": "Railways acted as a catalyst ⇄ served as the driving force behind rapid urbanisation."
+                    "stem": "act as a catalyst",
+                    "paraphrase": "accelerate the transition toward",
+                    "ruleType": "词性转换",
+                    "zh": "充当催化剂，加速促成",
+                    "contextExample": "Wartime metal shortages accelerated the industrial transition toward synthetic polymers. ⇄ Raw-material scarcity acted as a catalyst for plastics engineering."
                 },
                 {
                     "pairId": "para_r02_09",
                     "stem": "hamper",
-                    "paraphrase": "interfere with steady progress",
-                    "ruleType": "释义改写",
+                    "paraphrase": "slow down rescue operations",
+                    "ruleType": "释义解释",
                     "zh": "妨碍，束缚",
-                    "contextExample": "Poor visibility hampered rescue vessels ⇄ interfered with steady search progress."
+                    "contextExample": "Freezing sea fog and drifting pack ice slowed down coastal salvage vessels. ⇄ Severe polar weather hampered maritime search efforts."
                 },
                 {
                     "pairId": "para_r02_10",
                     "stem": "spur",
-                    "paraphrase": "provide an incentive for",
+                    "paraphrase": "provide a powerful incentive for",
                     "ruleType": "词性转换",
                     "zh": "激励，鞭策",
-                    "contextExample": "Fuel taxes spurred engine innovation ⇄ provided an incentive for lighter vehicles."
+                    "contextExample": "Steep carbon levies provided a powerful incentive for cleaner kiln designs. ⇄ Higher emission taxes spurred energy-saving innovation in cement plants."
                 },
                 {
                     "pairId": "para_r02_11",
                     "stem": "stifle",
-                    "paraphrase": "prevent from developing freely",
-                    "ruleType": "释义改写",
+                    "paraphrase": "leave little room for creative experiment",
+                    "ruleType": "反义否定",
                     "zh": "扼杀，压制",
-                    "contextExample": "Rigid guild rules stifled experimentation ⇄ prevented artisans from innovating freely."
+                    "contextExample": "Rigid guild apprenticeships left little room for independent technical experiment. ⇄ Overly strict workshop regulations stifled artisanal innovation."
                 },
                 {
                     "pairId": "para_r02_12",
                     "stem": "engender",
-                    "paraphrase": "produce a particular state or feeling",
-                    "ruleType": "释义改写",
-                    "zh": "产生，引起",
-                    "contextExample": "Transparent audits engendered public trust ⇄ produced lasting civic confidence."
+                    "paraphrase": "build lasting public confidence",
+                    "ruleType": "释义解释",
+                    "zh": "产生，促成（信任等）",
+                    "contextExample": "Publishing independent water-testing data built lasting confidence among residents. ⇄ Transparent municipal audits engendered strong civic trust."
                 },
                 {
                     "pairId": "para_r02_13",
                     "stem": "ensue",
-                    "paraphrase": "happen immediately afterwards as a result",
-                    "ruleType": "释义改写",
+                    "paraphrase": "break out shortly afterwards",
+                    "ruleType": "语态句式",
                     "zh": "随之发生，接踵而至",
-                    "contextExample": "Crop failure occurred and famine ensued ⇄ food shortages happened immediately afterwards as a result."
+                    "contextExample": "Severe grain shortages broke out shortly afterwards when autumn rains failed. ⇄ Prolonged drought struck the province and widespread famine ensued."
                 },
                 {
                     "pairId": "para_r02_14",
                     "stem": "precipitate",
-                    "paraphrase": "hasten the occurrence of",
-                    "ruleType": "近义替换",
-                    "zh": "加速促成，骤然引发",
-                    "contextExample": "Bank collapses precipitated a crisis ⇄ hastened the occurrence of credit freezes."
+                    "paraphrase": "bring on a sudden collapse",
+                    "ruleType": "释义解释",
+                    "zh": "骤然引发，加速促成",
+                    "contextExample": "Speculative railway bond defaults brought on a sudden collapse in regional credit. ⇄ Overextended bank lending precipitated the financial panic of 1873."
                 },
                 {
                     "pairId": "para_r02_15",
                     "stem": "counteract",
-                    "paraphrase": "offset the harmful effects of",
-                    "ruleType": "近义替换",
+                    "paraphrase": "offset the damaging impact of",
+                    "ruleType": "释义解释",
                     "zh": "抵消，对抗",
-                    "contextExample": "Lime treatment counteracted acid rain ⇄ offset the harmful effects of acidic runoff."
+                    "contextExample": "Crushed limestone applications offset the damaging impact of acid rain on lakes. ⇄ Alkaline mineral treatment counteracted watershed acidification."
                 },
                 {
                     "pairId": "para_r02_16",
                     "stem": "facilitate",
-                    "paraphrase": "make a complex process easier",
-                    "ruleType": "释义改写",
+                    "paraphrase": "enable smoother cargo transfer",
+                    "ruleType": "词性转换",
                     "zh": "促进，使便利",
-                    "contextExample": "Standardised containers facilitated trade ⇄ made global cargo transfer far easier."
+                    "contextExample": "Uniform steel freight boxes enabled smoother cargo transfer between ships and trains. ⇄ Standardised containers facilitated global intermodal trade."
                 },
                 {
                     "pairId": "para_r02_17",
                     "stem": "detrimental to",
-                    "paraphrase": "exert a damaging effect on",
+                    "paraphrase": "inflict lasting harm upon",
                     "ruleType": "词性转换",
                     "zh": "对……有害",
-                    "contextExample": "Artificial night light is detrimental to moths ⇄ exerts a damaging effect on nocturnal insects."
+                    "contextExample": "Bright highway floodlights inflict lasting harm upon nocturnal moth navigation. ⇄ Artificial night lighting proves detrimental to insect pollinators."
                 },
                 {
                     "pairId": "para_r02_18",
                     "stem": "conducive to",
-                    "paraphrase": "create favourable conditions for",
-                    "ruleType": "释义改写",
+                    "paraphrase": "offer ideal conditions for",
+                    "ruleType": "词性转换",
                     "zh": "有助于，有利于",
-                    "contextExample": "Quiet libraries are conducive to recall ⇄ create favourable conditions for deep study."
+                    "contextExample": "Cool limestone cellars offer ideal conditions for ageing artisan cheeses. ⇄ Stable subterranean humidity is highly conducive to slow fermentation."
                 },
                 {
                     "pairId": "para_r02_19",
                     "stem": "repercussion",
-                    "paraphrase": "unintended knock-on consequence",
-                    "ruleType": "近义替换",
+                    "paraphrase": "unintended downstream consequence",
+                    "ruleType": "释义解释",
                     "zh": "连锁后果，不良影响",
-                    "contextExample": "Ecological repercussions of damming ⇄ unintended knock-on consequences downstream."
+                    "contextExample": "Trapping river silt behind high dams produced unintended downstream consequences for deltas. ⇄ Engineers underestimated the ecological repercussions of river damming."
                 },
                 {
                     "pairId": "para_r02_20",
                     "stem": "by-product",
-                    "paraphrase": "incidental secondary outcome",
-                    "ruleType": "近义替换",
-                    "zh": "副产品，附带结果",
-                    "contextExample": "Molasses was a by-product of refining ⇄ an incidental secondary outcome of sugar mills."
+                    "paraphrase": "be generated alongside primary manufacturing",
+                    "ruleType": "语态句式",
+                    "zh": "副产品，附带产物",
+                    "contextExample": "Coal tar was generated alongside municipal gas manufacturing and later yielded synthetic dyes. ⇄ An industrial by-product of town-gas plants launched organic chemistry."
                 },
                 {
                     "pairId": "para_r02_21",
                     "stem": "hinge on",
-                    "paraphrase": "depend critically upon",
-                    "ruleType": "近义替换",
+                    "paraphrase": "be heavily dependent upon",
+                    "ruleType": "词性转换",
                     "zh": "取决于，依……而定",
-                    "contextExample": "Seed germination hinges on moisture ⇄ depends critically upon spring rainfall."
+                    "contextExample": "Successful desert seed germination is heavily dependent upon brief winter downpours. ⇄ Survival of annual arid flora hinges on seasonal rainfall timing."
                 },
                 {
                     "pairId": "para_r02_22",
                     "stem": "undermine",
-                    "paraphrase": "gradually weaken the effectiveness of",
-                    "ruleType": "释义改写",
+                    "paraphrase": "erode the effectiveness of",
+                    "ruleType": "释义解释",
                     "zh": "暗中削弱，动摇",
-                    "contextExample": "Smuggling undermined tariff barriers ⇄ gradually weakened the effectiveness of customs laws."
+                    "contextExample": "Cross-border contraband trade eroded the effectiveness of high import duties. ⇄ Widespread coastal smuggling undermined royal customs revenues."
                 },
                 {
                     "pairId": "para_r02_23",
                     "stem": "bolster",
-                    "paraphrase": "reinforce and strengthen",
-                    "ruleType": "近义替换",
+                    "paraphrase": "lend substantial support to",
+                    "ruleType": "词性转换",
                     "zh": "巩固，增强",
-                    "contextExample": "Sea walls bolstered coastal defences ⇄ reinforced and strengthened harbour protection."
+                    "contextExample": "Newly discovered tax rolls lent substantial support to the demographic thesis. ⇄ Archival parish records bolstered the historian's population estimate."
                 },
                 {
                     "pairId": "para_r02_24",
                     "stem": "deter",
-                    "paraphrase": "discourage people from acting",
-                    "ruleType": "释义改写",
+                    "paraphrase": "discourage motorists from entering",
+                    "ruleType": "反义否定",
                     "zh": "威慑，劝阻",
-                    "contextExample": "Congestion charges deterred solo drivers ⇄ discouraged commuters from driving alone."
+                    "contextExample": "Weekday congestion tolls discouraged solo motorists from entering the historic core. ⇄ Peak-hour road pricing deterred private car commuting."
                 },
                 {
                     "pairId": "para_r02_25",
                     "stem": "prompt",
-                    "paraphrase": "persuade someone to take immediate action",
-                    "ruleType": "释义改写",
+                    "paraphrase": "lead safety inspectors to overhaul",
+                    "ruleType": "语态句式",
                     "zh": "促使，激起",
-                    "contextExample": "Bridge cracks prompted inspections ⇄ persuaded engineers to take immediate action."
+                    "contextExample": "Hairline girder cracks led bridge inspectors to overhaul structural safety codes. ⇄ Minor fatigue fractures prompted an immediate engineering review."
                 },
                 {
                     "pairId": "para_r02_26",
                     "stem": "suppress",
-                    "paraphrase": "keep under strict control",
-                    "ruleType": "释义改写",
+                    "paraphrase": "keep undergrowth blazes in check",
+                    "ruleType": "释义解释",
                     "zh": "压制，抑制",
-                    "contextExample": "Controlled burns suppressed wildfire fuel ⇄ kept dry undergrowth under strict control."
+                    "contextExample": "Decades of total fire exclusion kept minor undergrowth blazes in check artificially. ⇄ Forestry crews suppressed natural low-intensity woodland fires."
                 },
                 {
                     "pairId": "para_r02_27",
                     "stem": "account for",
-                    "paraphrase": "explain the reason behind",
-                    "ruleType": "释义改写",
+                    "paraphrase": "explain why coastal winters remain mild",
+                    "ruleType": "语态句式",
                     "zh": "解释，说明原因",
-                    "contextExample": "Ocean currents account for mild winters ⇄ explain the reason behind coastal warmth."
+                    "contextExample": "Warm North Atlantic currents explain why Norwegian ports remain ice-free in January. ⇄ Ocean heat transport accounts for mild high-latitude winters."
                 },
                 {
                     "pairId": "para_r02_28",
                     "stem": "ramification",
-                    "paraphrase": "far-reaching implication",
-                    "ruleType": "近义替换",
+                    "paraphrase": "far-reaching legal implication",
+                    "ruleType": "释义解释",
                     "zh": "深远后果，衍生影响",
-                    "contextExample": "Legal ramifications of gene editing ⇄ far-reaching implications for medical ethics."
+                    "contextExample": "Patenting human gene sequences carried far-reaching legal implications for hospitals. ⇄ Courts debated the ethical ramifications of biotechnology patents."
                 },
                 {
                     "pairId": "para_r02_29",
                     "stem": "stimulate",
-                    "paraphrase": "act as a boost to",
+                    "paraphrase": "give a decisive boost to",
                     "ruleType": "词性转换",
                     "zh": "刺激，激发",
-                    "contextExample": "Public grants stimulated clean tech ⇄ acted as a decisive boost to battery research."
+                    "contextExample": "Guaranteed feed-in tariffs gave a decisive boost to domestic solar panel factories. ⇄ Public clean-energy subsidies stimulated local green manufacturing."
                 }
             ]
         },
@@ -497,234 +497,234 @@ PARAPHRASE_BANK_V6: dict = {
                 {
                     "pairId": "para_r03_01",
                     "stem": "indispensable",
-                    "paraphrase": "impossible to do without",
+                    "paraphrase": "impossible to survive without",
                     "ruleType": "反义否定",
                     "zh": "不可或缺的",
-                    "contextExample": "Mycorrhizal fungi prove indispensable ⇄ are impossible for forest pines to do without."
+                    "contextExample": "Forest pine seedlings find it impossible to survive without symbiotic root fungi. ⇄ Mycorrhizal networks prove indispensable to conifer establishment."
                 },
                 {
                     "pairId": "para_r03_02",
                     "stem": "ubiquitous",
-                    "paraphrase": "present almost everywhere",
-                    "ruleType": "释义改写",
+                    "paraphrase": "found in virtually every habitat",
+                    "ruleType": "数量表达",
                     "zh": "无处不在的",
-                    "contextExample": "Microplastics have become ubiquitous ⇄ are now present almost everywhere in marine sediment."
+                    "contextExample": "Synthetic microfibres are now found in virtually every marine habitat sampled. ⇄ Microscopic plastic debris has become ubiquitous across ocean basins."
                 },
                 {
                     "pairId": "para_r03_03",
                     "stem": "paramount",
-                    "paraphrase": "more important than anything else",
-                    "ruleType": "释义改写",
+                    "paraphrase": "take precedence over all other goals",
+                    "ruleType": "词性转换",
                     "zh": "至高无上的，首要的",
-                    "contextExample": "Passenger safety remained paramount ⇄ was treated as more important than anything else."
+                    "contextExample": "Crew survivability took precedence over all other design goals in capsule tests. ⇄ Astronaut safety remained paramount throughout spacecraft engineering."
                 },
                 {
                     "pairId": "para_r03_04",
                     "stem": "inevitable",
-                    "paraphrase": "bound to happen sooner or later",
-                    "ruleType": "近义替换",
+                    "paraphrase": "cannot be avoided in the long run",
+                    "ruleType": "反义否定",
                     "zh": "不可避免的，必然的",
-                    "contextExample": "Mechanical wear was inevitable ⇄ was bound to happen sooner or later under heavy loads."
+                    "contextExample": "Gradual mechanical wear on turbine blades cannot be avoided in the long run. ⇄ Component fatigue is an inevitable outcome of continuous wind loading."
                 },
                 {
                     "pairId": "para_r03_05",
                     "stem": "pivotal",
-                    "paraphrase": "play a central decisive role",
+                    "paraphrase": "play a decisive central role in",
                     "ruleType": "词性转换",
                     "zh": "关键的，枢轴的",
-                    "contextExample": "Antwerp occupied a pivotal position ⇄ played a central decisive role in wool commerce."
+                    "contextExample": "Sixteenth-century Antwerp played a decisive central role in European cloth finance. ⇄ The port city occupied a pivotal position in woollen trade networks."
                 },
                 {
                     "pairId": "para_r03_06",
                     "stem": "prevalent",
-                    "paraphrase": "widespread across a population",
-                    "ruleType": "近义替换",
+                    "paraphrase": "affect a high proportion of residents",
+                    "ruleType": "数量表达",
                     "zh": "普遍的，盛行的",
-                    "contextExample": "Vitamin deficiency remained prevalent ⇄ was widespread across northern port crews."
+                    "contextExample": "Iron deficiency affected a high proportion of mill workers on monotonous grain diets. ⇄ Nutritional anaemia remained prevalent across early industrial towns."
                 },
                 {
                     "pairId": "para_r03_07",
                     "stem": "prerequisite",
-                    "paraphrase": "essential prior condition",
-                    "ruleType": "释义改写",
+                    "paraphrase": "must be satisfied before work begins",
+                    "ruleType": "语态句式",
                     "zh": "先决条件，前提",
-                    "contextExample": "Trust is a prerequisite for trade ⇄ forms an essential prior condition for credit networks."
+                    "contextExample": "Reliable enforceable contracts must be satisfied before long-distance credit expands. ⇄ Legal trust forms an essential prerequisite for maritime commerce."
                 },
                 {
                     "pairId": "para_r03_08",
                     "stem": "cornerstone",
-                    "paraphrase": "foundational element",
-                    "ruleType": "近义替换",
+                    "paraphrase": "form the bedrock of",
+                    "ruleType": "释义解释",
                     "zh": "基石，核心基础",
-                    "contextExample": "Peer review remains the cornerstone ⇄ serves as the foundational element of scientific publishing."
+                    "contextExample": "Independent replication experiments form the bedrock of modern clinical medicine. ⇄ Blinded peer verification remains the cornerstone of scientific inquiry."
                 },
                 {
                     "pairId": "para_r03_09",
                     "stem": "pervasive",
-                    "paraphrase": "spreading throughout every part",
-                    "ruleType": "释义改写",
+                    "paraphrase": "permeate every layer of daily life",
+                    "ruleType": "词性转换",
                     "zh": "弥漫的，遍布各处的",
-                    "contextExample": "Algorithmic recommendations are pervasive ⇄ have spread throughout every part of retail."
+                    "contextExample": "Automated recommendation engines now permeate every layer of online consumption. ⇄ Algorithmic filtering has become a pervasive feature of digital retail."
                 },
                 {
                     "pairId": "para_r03_10",
                     "stem": "imperative",
-                    "paraphrase": "urgently necessary",
-                    "ruleType": "近义替换",
+                    "paraphrase": "require urgent action from planners",
+                    "ruleType": "词性转换",
                     "zh": "迫切必要的",
-                    "contextExample": "Early flood warnings became imperative ⇄ proved urgently necessary along delta villages."
+                    "contextExample": "Subsiding delta megacities require urgent action from groundwater regulators. ⇄ Restricting deep well extraction has become imperative for coastal cities."
                 },
                 {
                     "pairId": "para_r03_11",
                     "stem": "commonplace",
-                    "paraphrase": "no longer unusual or rare",
+                    "paraphrase": "no longer regarded as unusual",
                     "ruleType": "反义否定",
                     "zh": "司空见惯的",
-                    "contextExample": "Glass windows became commonplace ⇄ were no longer unusual or rare by the eighteenth century."
+                    "contextExample": "Clear glass windowpanes were no longer regarded as unusual in eighteenth-century cottages. ⇄ Domestic glazed windows became commonplace as kiln taxes fell."
                 },
                 {
                     "pairId": "para_r03_12",
                     "stem": "intrinsic",
-                    "paraphrase": "built-in and inseparable",
-                    "ruleType": "近义替换",
+                    "paraphrase": "inseparable from human nature",
+                    "ruleType": "反义否定",
                     "zh": "固有的，内在的",
-                    "contextExample": "Curiosity is intrinsic to childhood play ⇄ is a built-in and inseparable feature of exploration."
+                    "contextExample": "Exploratory pretend play appears inseparable from early childhood cognitive growth. ⇄ Spontaneous curiosity is an intrinsic aspect of infant development."
                 },
                 {
                     "pairId": "para_r03_13",
                     "stem": "salient",
-                    "paraphrase": "most noticeable and significant",
-                    "ruleType": "近义替换",
+                    "paraphrase": "stand out most clearly in the survey",
+                    "ruleType": "词性转换",
                     "zh": "显著的，突出的",
-                    "contextExample": "The report highlighted salient trends ⇄ focused on the most noticeable and significant shifts."
+                    "contextExample": "Rural-to-urban youth migration stood out most clearly in the ten-year census report. ⇄ Demographers highlighted the most salient population shifts."
                 },
                 {
                     "pairId": "para_r03_14",
                     "stem": "integral",
-                    "paraphrase": "forming a vital component of the whole",
-                    "ruleType": "释义改写",
+                    "paraphrase": "form an inseparable part of",
+                    "ruleType": "反义否定",
                     "zh": "构成整体所必需的",
-                    "contextExample": "Mangroves are integral to coastal defence ⇄ form a vital component of shoreline protection."
+                    "contextExample": "Tidal mangrove forests form an inseparable part of tropical shoreline defence. ⇄ Coastal wetlands are integral to typhoon surge protection."
                 },
                 {
                     "pairId": "para_r03_15",
                     "stem": "omnipresent",
-                    "paraphrase": "encountered in every setting",
-                    "ruleType": "释义改写",
+                    "paraphrase": "heard across every district of the city",
+                    "ruleType": "语态句式",
                     "zh": "无所不在的",
-                    "contextExample": "Ambient traffic hum is omnipresent ⇄ is encountered in almost every metropolitan setting."
+                    "contextExample": "Low-frequency tyre noise is heard across every district of sprawling motor cities. ⇄ Background traffic hum feels omnipresent in modern suburbs."
                 },
                 {
                     "pairId": "para_r03_16",
                     "stem": "overriding",
-                    "paraphrase": "taking priority over all other factors",
-                    "ruleType": "释义改写",
+                    "paraphrase": "outweigh every secondary consideration",
+                    "ruleType": "释义解释",
                     "zh": "压倒一切的，首要的",
-                    "contextExample": "Cost remained the overriding concern ⇄ took priority over all other engineering factors."
+                    "contextExample": "Structural weight limits outweighed every secondary consideration in airship frames. ⇄ Mass reduction remained the overriding priority for early aviation."
                 },
                 {
                     "pairId": "para_r03_17",
                     "stem": "invariable",
-                    "paraphrase": "occurring without exception",
+                    "paraphrase": "occur without a single exception",
                     "ruleType": "反义否定",
                     "zh": "一成不变的，毫无例外的",
-                    "contextExample": "Migration followed an invariable route ⇄ occurred along the same ridge without exception."
+                    "contextExample": "Arctic terns followed the coastal ridge without a single exception across eight years. ⇄ Satellite tags revealed an almost invariable autumn migration corridor."
                 },
                 {
                     "pairId": "para_r03_18",
                     "stem": "mainstay",
-                    "paraphrase": "chief source of support",
-                    "ruleType": "释义改写",
+                    "paraphrase": "provide the primary livelihood for",
+                    "ruleType": "词性转换",
                     "zh": "支柱，主要依靠",
-                    "contextExample": "Barley remained the mainstay of diet ⇄ served as the chief source of nutritional support."
+                    "contextExample": "Inshore lobster trapping provided the primary livelihood for dozens of island villages. ⇄ Small-boat shellfish harvesting remained the economic mainstay."
                 },
                 {
                     "pairId": "para_r03_19",
-                    "stem": "endemic",
-                    "paraphrase": "regularly found within a specific region",
-                    "ruleType": "释义改写",
+                    "stem": "endemic to",
+                    "paraphrase": "restricted exclusively to one region",
+                    "ruleType": "语态句式",
                     "zh": "某地特有的，地方性的",
-                    "contextExample": "Flightless rails endemic to remote islands ⇄ regularly found only within specific island chains."
+                    "contextExample": "Flightless kiwi species are restricted exclusively to New Zealand forest habitats. ⇄ Several nocturnal ground birds are endemic to isolated island chains."
                 },
                 {
                     "pairId": "para_r03_20",
                     "stem": "compelling",
-                    "paraphrase": "strong enough to command attention",
-                    "ruleType": "释义改写",
-                    "zh": "令人信服的，引人注目的",
-                    "contextExample": "Ice-core records offer compelling proof ⇄ provide evidence strong enough to command consensus."
+                    "paraphrase": "persuasive enough to convince experts",
+                    "ruleType": "释义解释",
+                    "zh": "令人信服的，极具说服力的",
+                    "contextExample": "Deep ice-core records proved persuasive enough to convince sceptical experts. ⇄ Glacial data provided compelling proof for the climate shift hypothesis."
                 },
                 {
                     "pairId": "para_r03_21",
                     "stem": "fundamental",
-                    "paraphrase": "lying at the very core",
-                    "ruleType": "释义改写",
+                    "paraphrase": "reshape the very foundation of",
+                    "ruleType": "词性转换",
                     "zh": "根本的，基础的",
-                    "contextExample": "A fundamental shift in energy storage ⇄ a transformation lying at the very core of grids."
+                    "contextExample": "Grid-scale lithium batteries are reshaping the very foundation of power dispatch. ⇄ Cheap storage represents a fundamental shift in electricity networks."
                 },
                 {
                     "pairId": "para_r03_22",
                     "stem": "unavoidable",
-                    "paraphrase": "cannot be prevented or escaped",
+                    "paraphrase": "impossible to prevent altogether",
                     "ruleType": "反义否定",
                     "zh": "无法回避的",
-                    "contextExample": "Some heat loss is unavoidable ⇄ cannot be prevented or escaped in steam turbines."
+                    "contextExample": "Minor frictional heat losses prove impossible to prevent altogether in mechanical gears. ⇄ Some energy dissipation is unavoidable during power transmission."
                 },
                 {
                     "pairId": "para_r03_23",
                     "stem": "customary",
-                    "paraphrase": "established as normal practice",
-                    "ruleType": "释义改写",
+                    "paraphrase": "long established as standard practice",
+                    "ruleType": "语态句式",
                     "zh": "惯常的，习俗规定的",
-                    "contextExample": "Apprenticeships were customary in guilds ⇄ were established as normal practice for trainees."
+                    "contextExample": "Seven-year workshop contracts were long established as standard practice among silversmiths. ⇄ Formal guild apprenticeships were customary in medieval crafts."
                 },
                 {
                     "pairId": "para_r03_24",
-                    "stem": "landmark",
-                    "paraphrase": "major historical turning point",
-                    "ruleType": "近义替换",
-                    "zh": "里程碑式的，重大转折点",
-                    "contextExample": "A landmark clinical trial ⇄ a major historical turning point in vaccine assessment."
+                    "stem": "landmark study",
+                    "paraphrase": "research that transformed medical thinking",
+                    "ruleType": "语态句式",
+                    "zh": "里程碑式的研究",
+                    "contextExample": "Doll and Hill published clinical research that transformed medical thinking on tobacco. ⇄ A landmark epidemiological study linked smoking to lung disease."
                 },
                 {
                     "pairId": "para_r03_25",
                     "stem": "universal",
-                    "paraphrase": "shared across all human cultures",
-                    "ruleType": "释义改写",
+                    "paraphrase": "observed across every known culture",
+                    "ruleType": "语态句式",
                     "zh": "普遍适用的，全人类的",
-                    "contextExample": "Lullabies appear nearly universal ⇄ are shared across virtually all human cultures."
+                    "contextExample": "Gentle rhythmic lullabies are observed across every known human society studied. ⇄ Soothing infant songs appear to be a nearly universal cultural trait."
                 },
                 {
                     "pairId": "para_r03_26",
                     "stem": "crucial",
-                    "paraphrase": "of decisive importance",
+                    "paraphrase": "of decisive importance to recovery",
                     "ruleType": "词性转换",
                     "zh": "至关重要的",
-                    "contextExample": "Early diagnosis proved crucial ⇄ was of decisive importance for patient recovery."
+                    "contextExample": "Prompt rehydration therapy proved of decisive importance to patient survival. ⇄ Early clinical intervention was crucial during waterborne epidemics."
                 },
                 {
                     "pairId": "para_r03_27",
                     "stem": "predominant",
-                    "paraphrase": "exerting the greatest influence",
-                    "ruleType": "释义改写",
+                    "paraphrase": "account for the vast majority of",
+                    "ruleType": "数量表达",
                     "zh": "占主导地位的",
-                    "contextExample": "Maritime shipping remained predominant ⇄ continued exerting the greatest influence on trade."
+                    "contextExample": "Maritime container vessels still account for the vast majority of intercontinental freight. ⇄ Ocean shipping remains the predominant mode of global trade."
                 },
                 {
                     "pairId": "para_r03_28",
                     "stem": "irreplaceable",
-                    "paraphrase": "having no adequate substitute",
+                    "paraphrase": "lack any viable artificial substitute",
                     "ruleType": "反义否定",
                     "zh": "不可替代的",
-                    "contextExample": "Ancient peatlands are irreplaceable ⇄ have no adequate artificial substitute for carbon storage."
+                    "contextExample": "Ancient boreal peatlands lack any viable artificial substitute for dense carbon storage. ⇄ Intact bog ecosystems remain irreplaceable climate buffers."
                 },
                 {
                     "pairId": "para_r03_29",
-                    "stem": "routine",
-                    "paraphrase": "carried out on a regular basis",
+                    "stem": "routine inspection",
+                    "paraphrase": "safety checks carried out regularly",
                     "ruleType": "词性转换",
-                    "zh": "常规的，例行的",
-                    "contextExample": "Routine hull inspections ⇄ safety checks carried out on a regular basis in dry dock."
+                    "zh": "常规例行检查",
+                    "contextExample": "Ultrasonic hull checks are carried out regularly whenever tankers enter dry dock. ⇄ Routine vessel inspections prevent catastrophic offshore oil leaks."
                 }
             ]
         },
@@ -736,235 +736,235 @@ PARAPHRASE_BANK_V6: dict = {
             "pairs": [
                 {
                     "pairId": "para_r04_01",
-                    "stem": "vulnerable",
-                    "paraphrase": "easily harmed by external threats",
-                    "ruleType": "释义改写",
-                    "zh": "脆弱的，易受害的",
-                    "contextExample": "Shallow reefs remain vulnerable ⇄ are easily harmed by external thermal threats."
+                    "stem": "vulnerable to",
+                    "paraphrase": "easily damaged by rising heat",
+                    "ruleType": "语态句式",
+                    "zh": "易受……伤害的，脆弱的",
+                    "contextExample": "Shallow branching corals are easily damaged by even brief summer temperature spikes. ⇄ Reef-building organisms remain highly vulnerable to marine heatwaves."
                 },
                 {
                     "pairId": "para_r04_02",
                     "stem": "jeopardise",
-                    "paraphrase": "put at serious risk",
+                    "paraphrase": "place coastal livelihoods at grave risk",
                     "ruleType": "词性转换",
                     "zh": "危及，损害",
-                    "contextExample": "Oil spills jeopardised seabird colonies ⇄ put coastal nesting grounds at serious risk."
+                    "contextExample": "Unregulated bottom trawling placed artisanal fishing livelihoods at grave risk. ⇄ Destructive seabed nets jeopardised inshore fish nurseries."
                 },
                 {
                     "pairId": "para_r04_03",
                     "stem": "bottleneck",
-                    "paraphrase": "major obstacle slowing down progress",
-                    "ruleType": "释义改写",
+                    "paraphrase": "hold up capacity across the entire line",
+                    "ruleType": "释义解释",
                     "zh": "瓶颈，制约因素",
-                    "contextExample": "Port congestion created a bottleneck ⇄ became a major obstacle slowing down grain exports."
+                    "contextExample": "A single-track Victorian tunnel held up freight capacity across the entire rail corridor. ⇄ Outdated junction infrastructure created a severe transport bottleneck."
                 },
                 {
                     "pairId": "para_r04_04",
                     "stem": "susceptible to",
-                    "paraphrase": "prone to suffering from",
-                    "ruleType": "近义替换",
+                    "paraphrase": "prone to contracting fungal blight",
+                    "ruleType": "释义解释",
                     "zh": "易受……影响的，易患……的",
-                    "contextExample": "Monoculture crops are susceptible to blight ⇄ are prone to suffering from fungal outbreaks."
+                    "contextExample": "Genetically uniform potato fields proved prone to contracting devastating fungal blight. ⇄ Monoculture crops are far more susceptible to epidemic pathogens."
                 },
                 {
                     "pairId": "para_r04_05",
                     "stem": "on the brink of extinction",
-                    "paraphrase": "facing imminent disappearance",
-                    "ruleType": "近义替换",
+                    "paraphrase": "hover near total disappearance",
+                    "ruleType": "词性转换",
                     "zh": "濒临灭绝",
-                    "contextExample": "River dolphins stood on the brink of extinction ⇄ were facing imminent disappearance."
+                    "contextExample": "Yangtze freshwater porpoises hovered near total disappearance before sand dredging halted. ⇄ Several river cetaceans stood on the brink of extinction."
                 },
                 {
                     "pairId": "para_r04_06",
                     "stem": "impede",
-                    "paraphrase": "place barriers in the way of",
-                    "ruleType": "词性转换",
+                    "paraphrase": "obstruct the free flow of barges",
+                    "ruleType": "释义解释",
                     "zh": "阻碍，妨碍",
-                    "contextExample": "Dense silt impeded navigation ⇄ placed natural barriers in the way of river barges."
+                    "contextExample": "Shifting estuarine sandbars obstructed the free flow of heavily laden grain barges. ⇄ Silt accumulation impeded inland river navigation."
                 },
                 {
                     "pairId": "para_r04_07",
                     "stem": "fragile",
-                    "paraphrase": "delicate and easily disrupted",
-                    "ruleType": "近义替换",
-                    "zh": "脆弱的，易碎的",
-                    "contextExample": "Alpine tundra forms a fragile ecosystem ⇄ remains delicate and easily disrupted by trampling."
+                    "paraphrase": "recover poorly once trampled",
+                    "ruleType": "反义否定",
+                    "zh": "脆弱的，难恢复的",
+                    "contextExample": "High-alpine moss crusts recover poorly once trampled by off-trail hikers. ⇄ Mountain tundra constitutes an exceptionally fragile plant community."
                 },
                 {
                     "pairId": "para_r04_08",
                     "stem": "deplete",
-                    "paraphrase": "use up almost completely",
-                    "ruleType": "释义改写",
+                    "paraphrase": "drain underground reserves almost dry",
+                    "ruleType": "数量表达",
                     "zh": "耗尽，使枯竭",
-                    "contextExample": "Deep pumping depleted aquifers ⇄ used up underground water reserves almost completely."
+                    "contextExample": "Decades of centre-pivot irrigation drained fossil aquifers almost dry across the plains. ⇄ Intensive desert farming depleted non-renewable groundwater."
                 },
                 {
                     "pairId": "para_r04_09",
                     "stem": "constraint",
-                    "paraphrase": "limiting factor",
-                    "ruleType": "近义替换",
+                    "paraphrase": "restrict how far early aircraft could fly",
+                    "ruleType": "词性转换",
                     "zh": "限制，约束条件",
-                    "contextExample": "Battery weight acted as a constraint ⇄ remained the chief limiting factor in early aviation."
+                    "contextExample": "Heavy lead-acid batteries restricted how far early electric prototypes could fly. ⇄ Energy density acted as the primary technical constraint on aviation."
                 },
                 {
                     "pairId": "para_r04_10",
                     "stem": "perish",
-                    "paraphrase": "fail to survive harsh conditions",
+                    "paraphrase": "fail to survive sub-zero frosts",
                     "ruleType": "反义否定",
                     "zh": "死亡，消亡",
-                    "contextExample": "Unprotected saplings perished in frost ⇄ failed to survive harsh sub-zero conditions."
+                    "contextExample": "Uninsulated citrus saplings failed to survive prolonged sub-zero January frosts. ⇄ Young orchard trees perished during the severe winter freeze."
                 },
                 {
                     "pairId": "para_r04_11",
                     "stem": "vanish",
-                    "paraphrase": "disappear without a trace",
-                    "ruleType": "近义替换",
+                    "paraphrase": "leave behind no surviving trace",
+                    "ruleType": "反义否定",
                     "zh": "消失，绝迹",
-                    "contextExample": "Several timber settlements vanished ⇄ disappeared without a trace after mines closed."
+                    "contextExample": "Several timber mining camps left behind no surviving trace once silver veins ran out. ⇄ Remote frontier settlements vanished within a single decade."
                 },
                 {
                     "pairId": "para_r04_12",
                     "stem": "precarious",
-                    "paraphrase": "dangerously unstable and uncertain",
-                    "ruleType": "近义替换",
-                    "zh": "岌岌可危的，不稳固的",
-                    "contextExample": "Freelance weavers eked out a precarious living ⇄ faced dangerously unstable and uncertain incomes."
+                    "paraphrase": "lack any guaranteed weekly income",
+                    "ruleType": "反义否定",
+                    "zh": "不稳定的，岌岌可危的",
+                    "contextExample": "Casual dockworkers lacked any guaranteed weekly income when winter gales closed ports. ⇄ Maritime day labourers endured a precarious financial existence."
                 },
                 {
                     "pairId": "para_r04_13",
                     "stem": "obstruct",
-                    "paraphrase": "block access or movement",
-                    "ruleType": "释义改写",
+                    "paraphrase": "be blocked by fallen masonry",
+                    "ruleType": "语态句式",
                     "zh": "堵塞，遮挡",
-                    "contextExample": "Fallen masonry obstructed the aqueduct ⇄ blocked water movement along the stone channel."
+                    "contextExample": "The Roman stone aqueduct was blocked by fallen arch masonry after the tremor. ⇄ Earthquake debris obstructed municipal water channels."
                 },
                 {
                     "pairId": "para_r04_14",
                     "stem": "eradicate",
-                    "paraphrase": "wipe out altogether",
-                    "ruleType": "近义替换",
+                    "paraphrase": "wipe out the disease completely",
+                    "ruleType": "释义解释",
                     "zh": "根除，彻底消灭",
-                    "contextExample": "Vaccination campaigns eradicated smallpox ⇄ wiped out the viral disease altogether."
+                    "contextExample": "Coordinated global ring-vaccination campaigns wiped out smallpox completely by 1980. ⇄ Public-health teams successfully eradicated the viral pathogen."
                 },
                 {
                     "pairId": "para_r04_15",
                     "stem": "handicap",
-                    "paraphrase": "put at a competitive disadvantage",
+                    "paraphrase": "put inland regions at a disadvantage",
                     "ruleType": "词性转换",
                     "zh": "妨碍，使处于不利地位",
-                    "contextExample": "Landlocked geography handicapped trade ⇄ put inland provinces at a competitive disadvantage."
+                    "contextExample": "Steep mountain passes put landlocked provinces at a severe trading disadvantage. ⇄ Difficult terrain handicapped bulk agricultural exports."
                 },
                 {
                     "pairId": "para_r04_16",
-                    "stem": "finite",
-                    "paraphrase": "existing only in limited supply",
-                    "ruleType": "释义改写",
-                    "zh": "有限的，非取之不尽的",
-                    "contextExample": "Phosphate rock is a finite resource ⇄ exists only in strictly limited geological supply."
+                    "stem": "finite resource",
+                    "paraphrase": "deposits that cannot be replenished",
+                    "ruleType": "反义否定",
+                    "zh": "有限的不可再生资源",
+                    "contextExample": "High-grade phosphate rock consists of geological deposits that cannot be replenished. ⇄ Mineral fertilisers rely upon a strictly finite natural resource."
                 },
                 {
                     "pairId": "para_r04_17",
                     "stem": "defenceless",
-                    "paraphrase": "lacking any natural protection",
+                    "paraphrase": "possess no natural defence against",
                     "ruleType": "反义否定",
                     "zh": "毫无防备的",
-                    "contextExample": "Ground-nesting birds proved defenceless ⇄ lacked any natural protection against introduced rats."
+                    "contextExample": "Island ground-nesting parrots possessed no natural defence against shipborne rats. ⇄ Flightless endemic birds proved defenceless against invasive predators."
                 },
                 {
                     "pairId": "para_r04_18",
                     "stem": "thwart",
-                    "paraphrase": "prevent a plan from succeeding",
-                    "ruleType": "释义改写",
+                    "paraphrase": "prevent salvage crews from reaching",
+                    "ruleType": "反义否定",
                     "zh": "挫败，阻挠",
-                    "contextExample": "Monsoon gales thwarted salvage attempts ⇄ prevented diving teams from succeeding."
+                    "contextExample": "Relentless autumn gales prevented diving crews from reaching the sunken galleon. ⇄ Violent sea conditions thwarted treasure recovery attempts."
                 },
                 {
                     "pairId": "para_r04_19",
-                    "stem": "degradation",
-                    "paraphrase": "loss of ecological quality",
-                    "ruleType": "释义改写",
-                    "zh": "退化，恶化",
-                    "contextExample": "Pasture degradation across drylands ⇄ severe loss of ecological quality in grazing zones."
+                    "stem": "soil degradation",
+                    "paraphrase": "fertile farmland losing organic matter",
+                    "ruleType": "语态句式",
+                    "zh": "土壤退化",
+                    "contextExample": "Overgrazed dryland pastures are rapidly losing topsoil and organic carbon matter. ⇄ Widespread soil degradation threatens semi-arid ranching."
                 },
                 {
                     "pairId": "para_r04_20",
-                    "stem": "scarcity",
-                    "paraphrase": "chronic shortage",
-                    "ruleType": "近义替换",
-                    "zh": "稀缺，匮乏",
-                    "contextExample": "Freshwater scarcity in arid basins ⇄ a chronic shortage of reliable drinking supplies."
+                    "stem": "freshwater scarcity",
+                    "paraphrase": "chronic shortfall in drinking supplies",
+                    "ruleType": "数量表达",
+                    "zh": "淡水匮乏",
+                    "contextExample": "Rapidly growing oasis towns face a chronic shortfall in safe drinking supplies. ⇄ Arid basins confront worsening freshwater scarcity."
                 },
                 {
                     "pairId": "para_r04_21",
                     "stem": "encroach on",
-                    "paraphrase": "gradually intrude into natural habitat",
-                    "ruleType": "释义改写",
+                    "paraphrase": "push steadily into wildlife wetlands",
+                    "ruleType": "释义解释",
                     "zh": "蚕食，侵占",
-                    "contextExample": "Suburban roads encroached on marshland ⇄ gradually intruded into migratory bird habitat."
+                    "contextExample": "Low-density suburban housing estates pushed steadily into coastal migratory marshes. ⇄ Urban sprawl encroached on protected wading-bird habitats."
                 },
                 {
                     "pairId": "para_r04_22",
                     "stem": "curb",
-                    "paraphrase": "impose strict limits upon",
+                    "paraphrase": "place strict ceilings on",
                     "ruleType": "词性转换",
                     "zh": "遏制，限制",
-                    "contextExample": "New bylaws curbed diesel emissions ⇄ imposed strict limits upon heavy exhaust fumes."
+                    "contextExample": "Port authorities placed strict sulphur ceilings on marine bunker fuels. ⇄ Harbour regulations curbed toxic ship exhaust emissions."
                 },
                 {
                     "pairId": "para_r04_23",
                     "stem": "exposed to",
-                    "paraphrase": "left unprotected against",
+                    "paraphrase": "left unprotected against damp air",
                     "ruleType": "反义否定",
                     "zh": "暴露于，遭受",
-                    "contextExample": "Frescoes exposed to humid air ⇄ wall paintings left unprotected against moisture."
+                    "contextExample": "Excavated limestone reliefs were left unprotected against corrosive urban moisture. ⇄ Ancient carvings exposed to acid humidity weathered rapidly."
                 },
                 {
                     "pairId": "para_r04_24",
-                    "stem": "deterrent",
-                    "paraphrase": "factor that discourages harmful action",
+                    "stem": "act as a deterrent",
+                    "paraphrase": "discourage poachers from offending",
                     "ruleType": "词性转换",
-                    "zh": "威慑物，遏制因素",
-                    "contextExample": "Steep fines acted as a deterrent ⇄ served as a factor that discouraged illegal logging."
+                    "zh": "起到威慑遏制作用",
+                    "contextExample": "GPS collar tracking and heavy fines discouraged ivory poachers from entering reserves. ⇄ Ranger patrols acted as an effective deterrent against wildlife crime."
                 },
                 {
                     "pairId": "para_r04_25",
                     "stem": "decimate",
-                    "paraphrase": "destroy a large proportion of",
-                    "ruleType": "释义改写",
+                    "paraphrase": "wipe out over two-thirds of",
+                    "ruleType": "数量表达",
                     "zh": "毁掉大部分，重创",
-                    "contextExample": "Chestnut blight decimated woodland ⇄ destroyed a large proportion of mature canopy trees."
+                    "contextExample": "Imported chestnut blight wiped out over two-thirds of mature canopy trees within years. ⇄ The fungal epidemic decimated eastern hardwood forests."
                 },
                 {
                     "pairId": "para_r04_26",
                     "stem": "restrictive",
-                    "paraphrase": "leaving little room for flexibility",
+                    "paraphrase": "allow builders very little flexibility",
                     "ruleType": "反义否定",
                     "zh": "限制性的，严苛的",
-                    "contextExample": "Restrictive zoning regulations ⇄ planning rules leaving little room for design flexibility."
+                    "contextExample": "Heritage conservation bylaws allow homeowners very little exterior design flexibility. ⇄ Historic districts enforce highly restrictive renovation codes."
                 },
                 {
                     "pairId": "para_r04_27",
                     "stem": "at stake",
-                    "paraphrase": "in danger of being lost",
-                    "ruleType": "释义改写",
-                    "zh": "处于危急关头，岌岌可危",
-                    "contextExample": "Thousands of coastal livelihoods are at stake ⇄ are in immediate danger of being lost."
+                    "paraphrase": "risk being lost forever",
+                    "ruleType": "语态句式",
+                    "zh": "岌岌可危，面临得失风险",
+                    "contextExample": "Centuries of oral botanical knowledge risk being lost forever as elders pass away. ⇄ Indigenous medicinal traditions are at stake across rainforest regions."
                 },
                 {
                     "pairId": "para_r04_28",
                     "stem": "exhaust",
-                    "paraphrase": "drain every remaining reserve",
-                    "ruleType": "释义改写",
+                    "paraphrase": "use up every accessible coal seam",
+                    "ruleType": "数量表达",
                     "zh": "耗尽，用光",
-                    "contextExample": "Intensive mining exhausted copper veins ⇄ drained every remaining ore reserve within decades."
+                    "contextExample": "Eighteenth-century miners used up every easily accessible surface coal seam first. ⇄ Early collieries exhausted shallow fuel deposits within decades."
                 },
                 {
                     "pairId": "para_r04_29",
-                    "stem": "adversity",
-                    "paraphrase": "prolonged difficult circumstances",
-                    "ruleType": "释义改写",
-                    "zh": "逆境，困境",
-                    "contextExample": "Resilience in the face of adversity ⇄ adaptation during prolonged difficult circumstances."
+                    "stem": "timber, slate and lime mortar",
+                    "paraphrase": "traditional building materials",
+                    "ruleType": "上下义",
+                    "zh": "传统建筑材料",
+                    "contextExample": "Cottages built from local timber, split slate and breathable lime mortar resisted damp. ⇄ Historic rural homes relied on traditional building materials."
                 }
             ]
         },
@@ -977,234 +977,234 @@ PARAPHRASE_BANK_V6: dict = {
                 {
                     "pairId": "para_r05_01",
                     "stem": "contend",
-                    "paraphrase": "argue forcefully that",
-                    "ruleType": "近义替换",
+                    "paraphrase": "put forward a forceful argument that",
+                    "ruleType": "词性转换",
                     "zh": "主张，坚称",
-                    "contextExample": "Linguists contend that syntax is innate ⇄ argue forcefully that grammar wiring is inborn."
+                    "contextExample": "Several cognitive linguists put forward a forceful argument that grammar rules are innate. ⇄ Chomsky's followers contend that syntactic wiring is inborn."
                 },
                 {
                     "pairId": "para_r05_02",
                     "stem": "skeptical",
-                    "paraphrase": "unconvinced by the claim",
+                    "paraphrase": "remain unconvinced by early claims",
                     "ruleType": "反义否定",
                     "zh": "怀疑的，持保留态度的",
-                    "contextExample": "Geologists remained skeptical ⇄ were unconvinced by the early continental-drift claim."
+                    "contextExample": "Most geophysicists remained unconvinced by Wegener's early continental-drift lectures. ⇄ Mainstream researchers were initially skeptical of plate motion."
                 },
                 {
                     "pairId": "para_r05_03",
                     "stem": "refute",
-                    "paraphrase": "prove an argument to be false",
-                    "ruleType": "释义改写",
+                    "paraphrase": "disprove the long-standing hypothesis",
+                    "ruleType": "反义否定",
                     "zh": "驳倒，证伪",
-                    "contextExample": "Radiocarbon dating refuted the theory ⇄ proved the earlier settlement timeline to be false."
+                    "contextExample": "Accelerator radiocarbon dates disproved the long-standing late-settlement hypothesis. ⇄ New archaeological chronology refuted earlier migration models."
                 },
                 {
                     "pairId": "para_r05_04",
                     "stem": "advocate",
-                    "paraphrase": "publicly speak in favour of",
+                    "paraphrase": "campaign publicly in favour of",
                     "ruleType": "词性转换",
                     "zh": "提倡，拥护",
-                    "contextExample": "Urbanists advocated car-free squares ⇄ publicly spoke in favour of pedestrian plazas."
+                    "contextExample": "Public-health doctors campaigned publicly in favour of pedestrianised school streets. ⇄ Medical associations advocated car-free zones outside classrooms."
                 },
                 {
                     "pairId": "para_r05_05",
-                    "stem": "consensus",
-                    "paraphrase": "broad agreement among specialists",
-                    "ruleType": "释义改写",
-                    "zh": "共识，一致意见",
-                    "contextExample": "Scientific consensus emerged ⇄ broad agreement among specialists formed in the 1990s."
+                    "stem": "scientific consensus",
+                    "paraphrase": "broad agreement among researchers",
+                    "ruleType": "释义解释",
+                    "zh": "科学界共识",
+                    "contextExample": "Broad agreement among atmospheric researchers emerged after satellite ozone measurements. ⇄ Firm scientific consensus backed the Montreal CFC treaty."
                 },
                 {
                     "pairId": "para_r05_06",
-                    "stem": "misconception",
-                    "paraphrase": "widely held false belief",
-                    "ruleType": "释义改写",
-                    "zh": "误解，错误观念",
-                    "contextExample": "A popular misconception about bats ⇄ a widely held false belief that bats are blind."
+                    "stem": "popular misconception",
+                    "paraphrase": "widely believed myth that proves false",
+                    "ruleType": "反义否定",
+                    "zh": "普遍的误解",
+                    "contextExample": "The widely believed myth that desert bats cannot see in daylight proved completely false. ⇄ Field biologists corrected a popular misconception regarding bat vision."
                 },
                 {
                     "pairId": "para_r05_07",
                     "stem": "postulate",
-                    "paraphrase": "put forward as a working hypothesis",
-                    "ruleType": "释义改写",
+                    "paraphrase": "propose the existence of an unseen body",
+                    "ruleType": "词性转换",
                     "zh": "假定，提出假说",
-                    "contextExample": "Astronomers postulated an unseen planet ⇄ put forward an outer body as a working hypothesis."
+                    "contextExample": "Nineteenth-century mathematicians proposed the existence of an outer planet from orbit wobbles. ⇄ Astronomers postulated Neptune before telescopes spotted it."
                 },
                 {
                     "pairId": "para_r05_08",
                     "stem": "dismiss",
-                    "paraphrase": "reject as unworthy of serious consideration",
-                    "ruleType": "释义改写",
+                    "paraphrase": "write off as impractical fantasy",
+                    "ruleType": "释义解释",
                     "zh": "对……不予理会，摒弃",
-                    "contextExample": "Critics initially dismissed steam carriages ⇄ rejected them as unworthy of serious consideration."
+                    "contextExample": "Railway investors initially wrote off transoceanic voice cables as impractical fantasy. ⇄ Prominent engineers dismissed early submarine telephony."
                 },
                 {
                     "pairId": "para_r05_09",
                     "stem": "corroborate",
-                    "paraphrase": "provide independent evidence supporting",
-                    "ruleType": "释义改写",
+                    "paraphrase": "be backed up by independent ice cores",
+                    "ruleType": "语态句式",
                     "zh": "证实，佐证",
-                    "contextExample": "Pollen cores corroborated written annals ⇄ provided independent evidence supporting chronicles."
+                    "contextExample": "Medieval monastery weather chronicles were backed up by Greenland sulphate ice cores. ⇄ Geological evidence corroborated historical volcanic records."
                 },
                 {
                     "pairId": "para_r05_10",
                     "stem": "dispute",
-                    "paraphrase": "call the validity into question",
+                    "paraphrase": "call the accuracy of figures into question",
                     "ruleType": "词性转换",
                     "zh": "对……提出异议，争论",
-                    "contextExample": "Several historians disputed the census ⇄ called the validity of tax figures into question."
+                    "contextExample": "Economic historians called the accuracy of medieval port customs rolls into question. ⇄ Several scholars disputed the official tax census totals."
                 },
                 {
                     "pairId": "para_r05_11",
                     "stem": "concede",
-                    "paraphrase": "reluctantly admit that a point is true",
-                    "ruleType": "释义改写",
+                    "paraphrase": "admit reluctantly that limits exist",
+                    "ruleType": "释义解释",
                     "zh": "承认，退一步说",
-                    "contextExample": "Even opponents conceded its efficiency ⇄ reluctantly admitted that fuel savings were real."
+                    "contextExample": "Even ardent wind-power supporters admit reluctantly that calm winter weeks require backup. ⇄ Clean-energy proponents concede the need for grid storage."
                 },
                 {
                     "pairId": "para_r05_12",
                     "stem": "scrutinise",
-                    "paraphrase": "examine in painstaking detail",
-                    "ruleType": "释义改写",
+                    "paraphrase": "subject trial logs to close inspection",
+                    "ruleType": "词性转换",
                     "zh": "仔细审查，详查",
-                    "contextExample": "Auditors scrutinised laboratory logs ⇄ examined every trial record in painstaking detail."
+                    "contextExample": "Independent statisticians subjected every clinical trial log to close line-by-line inspection. ⇄ Regulatory panels scrutinised raw hospital patient data."
                 },
                 {
                     "pairId": "para_r05_13",
                     "stem": "endorse",
-                    "paraphrase": "give official approval and backing",
+                    "paraphrase": "give formal backing to",
                     "ruleType": "词性转换",
                     "zh": "赞同，背书支持",
-                    "contextExample": "Medical boards endorsed the guideline ⇄ gave official approval and backing to early screening."
+                    "contextExample": "Paediatric associations gave formal institutional backing to fortified infant cereals. ⇄ National nutrition boards endorsed micronutrient supplementation."
                 },
                 {
                     "pairId": "para_r05_14",
                     "stem": "controversial",
-                    "paraphrase": "sparking intense public disagreement",
-                    "ruleType": "释义改写",
+                    "paraphrase": "spark fierce debate among residents",
+                    "ruleType": "词性转换",
                     "zh": "有争议的",
-                    "contextExample": "Rewilding wolves proved controversial ⇄ sparked intense public disagreement among ranchers."
+                    "contextExample": "Reintroducing grey wolves into alpine valleys sparked fierce debate among sheep farmers. ⇄ Predator rewilding remained highly controversial in rural districts."
                 },
                 {
                     "pairId": "para_r05_15",
                     "stem": "speculate",
-                    "paraphrase": "form theories without firm proof",
-                    "ruleType": "释义改写",
+                    "paraphrase": "advance tentative guesses without proof",
+                    "ruleType": "反义否定",
                     "zh": "推测，臆测",
-                    "contextExample": "Chroniclers could only speculate ⇄ formed theories without firm archaeological proof."
+                    "contextExample": "Without intact DNA samples, palaeontologists could only advance tentative guesses about plumage. ⇄ Early fossil hunters speculated about dinosaur colouration."
                 },
                 {
                     "pairId": "para_r05_16",
-                    "stem": "prevailing view",
-                    "paraphrase": "dominant mainstream opinion",
-                    "ruleType": "近义替换",
-                    "zh": "主流观点，盛行看法",
-                    "contextExample": "Challenging the prevailing view ⇄ overturning the dominant mainstream opinion of the era."
+                    "stem": "prevailing orthodoxy",
+                    "paraphrase": "dominant view accepted at the time",
+                    "ruleType": "语态句式",
+                    "zh": "当时占统治地位的主流学说",
+                    "contextExample": "Galileo challenged the dominant astronomical view accepted across seventeenth-century universities. ⇄ Telescopic moons overturned the prevailing orthodoxy."
                 },
                 {
                     "pairId": "para_r05_17",
                     "stem": "cast doubt on",
-                    "paraphrase": "question the reliability of",
-                    "ruleType": "近义替换",
+                    "paraphrase": "undermine confidence in earlier models",
+                    "ruleType": "释义解释",
                     "zh": "对……产生怀疑",
-                    "contextExample": "New fossils cast doubt on the model ⇄ questioned the reliability of linear evolution."
+                    "contextExample": "Deep-sea stone tools undermined scholarly confidence in coastal-route migration dates. ⇄ Underwater excavations cast doubt on conventional settlement timelines."
                 },
                 {
                     "pairId": "para_r05_18",
                     "stem": "substantiate",
-                    "paraphrase": "back up with solid empirical data",
-                    "ruleType": "释义改写",
+                    "paraphrase": "support claims with empirical measurements",
+                    "ruleType": "词性转换",
                     "zh": "用事实证实",
-                    "contextExample": "Field surveys substantiated her claim ⇄ backed up the hypothesis with solid empirical data."
+                    "contextExample": "Three-year acoustic buoy logs supported her whale-detour claims with empirical measurements. ⇄ Field telemetry substantiated the marine noise hypothesis."
                 },
                 {
                     "pairId": "para_r05_19",
                     "stem": "ambiguous",
-                    "paraphrase": "open to more than one interpretation",
-                    "ruleType": "释义改写",
+                    "paraphrase": "open to conflicting interpretations",
+                    "ruleType": "释义解释",
                     "zh": "模棱两可的，含糊的",
-                    "contextExample": "Inscriptions remained ambiguous ⇄ were open to more than one scholarly interpretation."
+                    "contextExample": "Fragmentary Bronze Age clay tablets remain open to conflicting scholarly interpretations. ⇄ Undeciphered linear symbols yielded ambiguous translation results."
                 },
                 {
                     "pairId": "para_r05_20",
                     "stem": "reconcile",
-                    "paraphrase": "find common ground between conflicting ideas",
-                    "ruleType": "释义改写",
+                    "paraphrase": "bridge the gap between rival theories",
+                    "ruleType": "释义解释",
                     "zh": "调和，使一致",
-                    "contextExample": "Physicists sought to reconcile both models ⇄ tried to find common ground between conflicting theories."
+                    "contextExample": "Quantum electrodynamics bridged the apparent gap between wave and particle light theories. ⇄ Twentieth-century physicists reconciled two competing optical models."
                 },
                 {
                     "pairId": "para_r05_21",
                     "stem": "overlook",
-                    "paraphrase": "fail to take into account",
+                    "paraphrase": "fail to take soil microbes into account",
                     "ruleType": "反义否定",
                     "zh": "忽视，未注意到",
-                    "contextExample": "Early models overlooked soil microbes ⇄ failed to take underground fungi into account."
+                    "contextExample": "Early carbon-cycle simulations failed to take subterranean fungal respiration into account. ⇄ First-generation climate models overlooked microbial soil activity."
                 },
                 {
                     "pairId": "para_r05_22",
-                    "stem": "tenet",
-                    "paraphrase": "core principle of a theory",
-                    "ruleType": "释义改写",
-                    "zh": "信条，核心原则",
-                    "contextExample": "A central tenet of classical economics ⇄ a core principle underlying market theory."
+                    "stem": "central tenet",
+                    "paraphrase": "foundational assumption underlying",
+                    "ruleType": "释义解释",
+                    "zh": "核心信条，基本前提",
+                    "contextExample": "Rational self-interest formed the foundational assumption underlying classical market models. ⇄ Behavioural experiments challenged a central tenet of economics."
                 },
                 {
                     "pairId": "para_r05_23",
                     "stem": "debunk",
-                    "paraphrase": "expose the falseness of a myth",
-                    "ruleType": "释义改写",
+                    "paraphrase": "expose skull-reading claims as fraudulent",
+                    "ruleType": "释义解释",
                     "zh": "揭穿，破除迷信",
-                    "contextExample": "Controlled experiments debunked phrenology ⇄ exposed the falseness of skull-reading myths."
+                    "contextExample": "Controlled anatomical measurements exposed nineteenth-century phrenology claims as unfounded. ⇄ Neurologists thoroughly debunked skull-bump personality theories."
                 },
                 {
                     "pairId": "para_r05_24",
                     "stem": "proponent",
-                    "paraphrase": "active supporter of a proposal",
-                    "ruleType": "近义替换",
+                    "paraphrase": "those campaigning in support of",
+                    "ruleType": "词性转换",
                     "zh": "支持者，倡导者",
-                    "contextExample": "Proponents of tidal barrages ⇄ active supporters of estuarine power proposals."
+                    "contextExample": "Engineers campaigning in support of tidal lagoons cited predictable lunar generation cycles. ⇄ Proponents of estuarine barrages emphasised reliable output."
                 },
                 {
                     "pairId": "para_r05_25",
-                    "stem": "critic",
-                    "paraphrase": "commentator who points out flaws",
-                    "ruleType": "释义改写",
-                    "zh": "批评者，反对者",
-                    "contextExample": "Critics of standardised testing ⇄ commentators who point out flaws in exam rankings."
+                    "stem": "critics of the scheme",
+                    "paraphrase": "opponents who voiced strong objections",
+                    "ruleType": "词性转换",
+                    "zh": "该方案的批评反对者",
+                    "contextExample": "Local anglers voiced strong objections to damming the salmon spawning estuary. ⇄ Critics of the hydroelectric scheme warned of fish migration losses."
                 },
                 {
                     "pairId": "para_r05_26",
-                    "stem": "perception",
-                    "paraphrase": "way in which something is understood",
-                    "ruleType": "释义改写",
-                    "zh": "看法，认知",
-                    "contextExample": "Public perception of wetlands shifted ⇄ the way marshes were understood changed markedly."
+                    "stem": "shift in public perception",
+                    "paraphrase": "marshes came to be seen differently",
+                    "ruleType": "语态句式",
+                    "zh": "公众认知观念的转变",
+                    "contextExample": "Coastal marshes came to be seen as valuable flood buffers rather than mosquito swamps. ⇄ Environmental education drove a major shift in public perception."
                 },
                 {
                     "pairId": "para_r05_27",
                     "stem": "unfounded",
-                    "paraphrase": "lacking any factual basis",
+                    "paraphrase": "lack any solid empirical basis",
                     "ruleType": "反义否定",
                     "zh": "毫无根据的",
-                    "contextExample": "Fears of tunnel collapse proved unfounded ⇄ lacked any factual engineering basis."
+                    "contextExample": "Early panics that passenger trains would suffocate riders lacked any solid physical basis. ⇄ Nineteenth-century fears of high-speed rail travel proved unfounded."
                 },
                 {
                     "pairId": "para_r05_28",
                     "stem": "verify",
-                    "paraphrase": "confirm the accuracy of",
+                    "paraphrase": "confirm the accuracy of readings",
                     "ruleType": "词性转换",
                     "zh": "核实，查证",
-                    "contextExample": "Satellite altimetry verified sea levels ⇄ confirmed the accuracy of tide-gauge readings."
+                    "contextExample": "Laser satellite altimetry confirmed the accuracy of coastal tide-gauge sea-level logs. ⇄ Spaceborne instruments verified century-long ocean measurements."
                 },
                 {
                     "pairId": "para_r05_29",
-                    "stem": "stance",
-                    "paraphrase": "attitude adopted towards an issue",
-                    "ruleType": "释义改写",
-                    "zh": "立场，态度",
-                    "contextExample": "The academy softened its stance ⇄ modified the attitude it adopted towards vernacular speech."
+                    "stem": "journals, monographs and census rolls",
+                    "paraphrase": "printed archival sources",
+                    "ruleType": "上下义",
+                    "zh": "书面档案文献资料",
+                    "contextExample": "Historians cross-checked parish journals, guild monographs and royal tax census rolls. ⇄ Demographic reconstructions relied on diverse printed archival sources."
                 }
             ]
         },
@@ -1216,235 +1216,235 @@ PARAPHRASE_BANK_V6: dict = {
             "pairs": [
                 {
                     "pairId": "para_r06_01",
-                    "stem": "precursor",
-                    "paraphrase": "early forerunner that paved the way",
-                    "ruleType": "近义替换",
-                    "zh": "先驱，前身",
-                    "contextExample": "Abacuses served as a precursor ⇄ were an early forerunner that paved the way for calculators."
+                    "stem": "precursor to",
+                    "paraphrase": "pave the way for later calculators",
+                    "ruleType": "释义解释",
+                    "zh": "……的先驱/前身",
+                    "contextExample": "Punched-card jacquard silk looms paved the way for mechanical tabulating machines. ⇄ Automated weaving frames served as a direct precursor to early computers."
                 },
                 {
                     "pairId": "para_r06_02",
                     "stem": "subsequent",
-                    "paraphrase": "occurring at a later stage",
-                    "ruleType": "释义改写",
+                    "paraphrase": "carried out in later decades",
+                    "ruleType": "语态句式",
                     "zh": "随后的，后来的",
-                    "contextExample": "Subsequent excavations revealed kilns ⇄ digs occurring at a later stage uncovered pottery ovens."
+                    "contextExample": "Deeper radar surveys carried out in later decades revealed a buried outer moat. ⇄ Subsequent excavations expanded the mapped boundary of the citadel."
                 },
                 {
                     "pairId": "para_r06_03",
                     "stem": "contemporary",
-                    "paraphrase": "belonging to the present era or same period",
-                    "ruleType": "释义改写",
-                    "zh": "当代的；同时代的",
-                    "contextExample": "Contemporary timber skyscrapers ⇄ tall wooden structures belonging to the present era."
+                    "paraphrase": "constructed in the present era",
+                    "ruleType": "语态句式",
+                    "zh": "当代的",
+                    "contextExample": "Cross-laminated timber towers constructed in the present era rival concrete high-rises. ⇄ Contemporary wooden architecture meets strict fire-resistance codes."
                 },
                 {
                     "pairId": "para_r06_04",
                     "stem": "obsolete",
-                    "paraphrase": "outdated and no longer in practical use",
+                    "paraphrase": "fall out of practical use",
                     "ruleType": "反义否定",
                     "zh": "淘汰的，过时的",
-                    "contextExample": "Telegraph codes became obsolete ⇄ grew outdated and were no longer in practical use."
+                    "contextExample": "Morse-code coastal signal stations fell out of practical use once satellite beacons spread. ⇄ Manual telegraph relays became obsolete in maritime rescue."
                 },
                 {
                     "pairId": "para_r06_05",
                     "stem": "simultaneous",
-                    "paraphrase": "taking place at the exact same moment",
-                    "ruleType": "释义改写",
+                    "paraphrase": "occur at the exact same moment",
+                    "ruleType": "释义解释",
                     "zh": "同时发生的",
-                    "contextExample": "Simultaneous observations across oceans ⇄ measurements taking place at the exact same moment."
+                    "contextExample": "Seismographs recorded tremors occurring at the exact same moment on opposite ocean rims. ⇄ Simultaneous fault ruptures triggered trans-Pacific tsunami warnings."
                 },
                 {
                     "pairId": "para_r06_06",
                     "stem": "date back to",
-                    "paraphrase": "originate in an earlier historical period",
-                    "ruleType": "近义替换",
+                    "paraphrase": "have been practised since 3000 BCE",
+                    "ruleType": "语态句式",
                     "zh": "追溯到，起源于",
-                    "contextExample": "Terraced irrigation dates back to 3000 BCE ⇄ originated in an early Bronze Age period."
+                    "contextExample": "Stone-walled terraced irrigation has been practised in Andean valleys since 3000 BCE. ⇄ Highland water-harvesting engineering dates back five millennia."
                 },
                 {
                     "pairId": "para_r06_07",
                     "stem": "rudimentary",
-                    "paraphrase": "at an early, basic stage of development",
-                    "ruleType": "释义改写",
+                    "paraphrase": "consist of little more than simple lenses",
+                    "ruleType": "反义否定",
                     "zh": "初步的，简陋原始的",
-                    "contextExample": "Rudimentary stone lenses ⇄ optical tools at an early, basic stage of development."
+                    "contextExample": "Seventeenth-century microscopes consisted of little more than hand-ground glass droplets. ⇄ Leeuwenhoek observed bacteria using rudimentary optical instruments."
                 },
                 {
                     "pairId": "para_r06_08",
-                    "stem": "chronological",
-                    "paraphrase": "arranged in order of time",
-                    "ruleType": "释义改写",
-                    "zh": "按时间先后排列的",
-                    "contextExample": "Galleries follow a chronological layout ⇄ display portraits arranged in order of time."
+                    "stem": "in chronological order",
+                    "paraphrase": "arranged from earliest to most recent",
+                    "ruleType": "上下义",
+                    "zh": "按时间先后顺序",
+                    "contextExample": "Portrait galleries are arranged from the earliest Tudor sketches to twentieth-century oils. ⇄ Museum curators hang royal paintings in strict chronological order."
                 },
                 {
                     "pairId": "para_r06_09",
                     "stem": "unprecedented",
-                    "paraphrase": "never witnessed or recorded before",
+                    "paraphrase": "never previously recorded in history",
                     "ruleType": "反义否定",
                     "zh": "史无前例的",
-                    "contextExample": "Unprecedented urban growth ⇄ city expansion never witnessed or recorded before."
+                    "contextExample": "Post-war metropolitan Tokyo grew at a speed never previously recorded in urban history. ⇄ Rapid industrialisation drove unprecedented city expansion."
                 },
                 {
                     "pairId": "para_r06_10",
                     "stem": "archaic",
-                    "paraphrase": "belonging to remote antiquity",
-                    "ruleType": "近义替换",
+                    "paraphrase": "survive from remote antiquity",
+                    "ruleType": "语态句式",
                     "zh": "古老的，古体的",
-                    "contextExample": "Archaic legal terminology ⇄ statutory phrasing belonging to remote antiquity."
+                    "contextExample": "Several maritime salvage statutes survive almost unchanged from Mediterranean antiquity. ⇄ Admiralty courts occasionally interpret archaic legal phrasing."
                 },
                 {
                     "pairId": "para_r06_11",
                     "stem": "transient",
-                    "paraphrase": "lasting for only a brief duration",
-                    "ruleType": "释义改写",
+                    "paraphrase": "last for no more than a few days",
+                    "ruleType": "数量表达",
                     "zh": "短暂的，转瞬即逝的",
-                    "contextExample": "Desert wildflower blooms are transient ⇄ last for only a brief duration after rain."
+                    "contextExample": "Atacama desert wildflower carpets last for no more than a few days after rare winter rain. ⇄ Arid botanical blooms remain brief, transient phenomena."
                 },
                 {
                     "pairId": "para_r06_12",
                     "stem": "perpetual",
-                    "paraphrase": "continuing indefinitely without interruption",
+                    "paraphrase": "continue non-stop without interruption",
                     "ruleType": "反义否定",
                     "zh": "永久的，持续不断的",
-                    "contextExample": "Deep trenches lie in perpetual darkness ⇄ remain without sunlight indefinitely without interruption."
+                    "contextExample": "Abyssal ocean trenches remain in darkness non-stop without seasonal interruption. ⇄ Deep-sea hydrothermal fauna evolve in perpetual obscurity."
                 },
                 {
                     "pairId": "para_r06_13",
-                    "stem": "advent",
-                    "paraphrase": "initial arrival of a notable invention",
-                    "ruleType": "释义改写",
-                    "zh": "出现，问世",
-                    "contextExample": "With the advent of refrigeration ⇄ following the initial arrival of chilled cargo holds."
+                    "stem": "with the advent of",
+                    "paraphrase": "once chilled cargo holds were introduced",
+                    "ruleType": "语态句式",
+                    "zh": "随着……的问世/出现",
+                    "contextExample": "Transatlantic beef trade boomed once mechanically chilled cargo holds were introduced. ⇄ Livestock farming shifted dramatically with the advent of refrigeration."
                 },
                 {
                     "pairId": "para_r06_14",
                     "stem": "evolve",
-                    "paraphrase": "develop gradually over generations",
-                    "ruleType": "释义改写",
+                    "paraphrase": "develop incrementally across generations",
+                    "ruleType": "释义解释",
                     "zh": "演变，进化",
-                    "contextExample": "Echolocation evolved independently ⇄ developed gradually over generations in bats and whales."
+                    "contextExample": "Ultrasonic bat echolocation developed incrementally across millions of nocturnal generations. ⇄ Complex biosonar hunting strategies evolved gradually."
                 },
                 {
                     "pairId": "para_r06_15",
                     "stem": "prior to",
-                    "paraphrase": "ahead of a particular event",
-                    "ruleType": "近义替换",
+                    "paraphrase": "before steam reapers were invented",
+                    "ruleType": "语态句式",
                     "zh": "在……之前",
-                    "contextExample": "Prior to mechanized harvesting ⇄ ahead of the introduction of steam reapers."
+                    "contextExample": "Harvesting wheat required dozens of scythe labourers before steam reapers were invented. ⇄ Seasonal farm employment peaked prior to agricultural mechanisation."
                 },
                 {
                     "pairId": "para_r06_16",
-                    "stem": "aftermath",
-                    "paraphrase": "period immediately following a major crisis",
-                    "ruleType": "释义改写",
-                    "zh": "余波，灾后时期",
-                    "contextExample": "In the aftermath of the 1666 fire ⇄ during the period immediately following the blaze."
+                    "stem": "in the aftermath of",
+                    "paraphrase": "immediately following the catastrophic blaze",
+                    "ruleType": "释义解释",
+                    "zh": "在……发生后的余波期",
+                    "contextExample": "Strict brick-building ordinances passed immediately following London's catastrophic 1666 blaze. ⇄ Timber overhanging eaves were banned in the aftermath of the fire."
                 },
                 {
                     "pairId": "para_r06_17",
                     "stem": "longevity",
-                    "paraphrase": "remarkably long lifespan",
-                    "ruleType": "近义替换",
-                    "zh": "长寿，持久性",
-                    "contextExample": "Roman concrete owes its longevity ⇄ achieves a remarkably long structural lifespan."
+                    "paraphrase": "endure intact for two millennia",
+                    "ruleType": "数量表达",
+                    "zh": "长寿，持久耐用性",
+                    "contextExample": "Volcanic-ash harbour piers have endured intact beneath seawater for two millennia. ⇄ Scientists marvel at the remarkable structural longevity of Roman concrete."
                 },
                 {
                     "pairId": "para_r06_18",
-                    "stem": "era",
-                    "paraphrase": "distinct historical epoch",
-                    "ruleType": "近义替换",
-                    "zh": "时代，纪元",
-                    "contextExample": "The mercantile sailing era ⇄ a distinct historical epoch of wind-powered commerce."
+                    "stem": "bygone era",
+                    "paraphrase": "historical period long since past",
+                    "ruleType": "释义解释",
+                    "zh": "逝去的旧时代",
+                    "contextExample": "Clipper tea-racing ships evoke a maritime commercial period long since past. ⇄ Copper-hulled sailing vessels belonged to a bygone trading era."
                 },
                 {
                     "pairId": "para_r06_19",
                     "stem": "pioneer",
-                    "paraphrase": "be among the first to explore or develop",
+                    "paraphrase": "be the first to introduce",
                     "ruleType": "词性转换",
                     "zh": "开创，当先驱",
-                    "contextExample": "Nightingale pioneered hospital statistics ⇄ was among the first to develop medical charts."
+                    "contextExample": "Florence Nightingale was among the first to introduce polar-area mortality diagrams. ⇄ Nineteenth-century reformers pioneered visual medical statistics."
                 },
                 {
                     "pairId": "para_r06_20",
                     "stem": "antiquated",
-                    "paraphrase": "too old-fashioned for modern needs",
-                    "ruleType": "释义改写",
+                    "paraphrase": "no longer adequate for modern traffic",
+                    "ruleType": "反义否定",
                     "zh": "陈旧过时的",
-                    "contextExample": "Antiquated drainage networks ⇄ Victorian pipes too old-fashioned for modern storm runoff."
+                    "contextExample": "Narrow wrought-iron canal bridges proved no longer adequate for heavy articulated lorries. ⇄ Municipalities reinforced antiquated nineteenth-century crossings."
                 },
                 {
                     "pairId": "para_r06_21",
                     "stem": "imminent",
-                    "paraphrase": "about to happen very soon",
-                    "ruleType": "释义改写",
+                    "paraphrase": "expected to erupt within hours",
+                    "ruleType": "数量表达",
                     "zh": "迫在眉睫的，即将来临的",
-                    "contextExample": "Seismometers signalled imminent eruption ⇄ warned that magma release was about to happen very soon."
+                    "contextExample": "Shallow harmonic tremors warned geologists that magma release was expected within hours. ⇄ Seismic swarms signalled an imminent volcanic eruption."
                 },
                 {
                     "pairId": "para_r06_22",
                     "stem": "intermittent",
-                    "paraphrase": "stopping and starting at irregular intervals",
-                    "ruleType": "释义改写",
+                    "paraphrase": "stop and start at irregular intervals",
+                    "ruleType": "反义否定",
                     "zh": "间歇性的，断断续续的",
-                    "contextExample": "Wind turbines produce intermittent power ⇄ generate electricity at irregular intervals."
+                    "contextExample": "Offshore wind turbines stop and start generating power at irregular weather intervals. ⇄ Grid operators balance intermittent renewable electricity."
                 },
                 {
                     "pairId": "para_r06_23",
-                    "stem": "enduring",
-                    "paraphrase": "persisting over many centuries",
-                    "ruleType": "近义替换",
-                    "zh": "持久的，经久不衰的",
-                    "contextExample": "An enduring architectural influence ⇄ a stylistic legacy persisting over many centuries."
+                    "stem": "enduring legacy",
+                    "paraphrase": "influence that persists centuries later",
+                    "ruleType": "语态句式",
+                    "zh": "经久不衰的深远影响",
+                    "contextExample": "Moorish courtyard irrigation channels exert an influence that persists centuries later in Spain. ⇄ Medieval hydraulic engineers left an enduring architectural legacy."
                 },
                 {
                     "pairId": "para_r06_24",
-                    "stem": "inception",
-                    "paraphrase": "moment when an institution first began",
-                    "ruleType": "释义改写",
-                    "zh": "创立，开端",
-                    "contextExample": "Since the archive's inception in 1884 ⇄ from the moment when the collection first began."
+                    "stem": "since its inception",
+                    "paraphrase": "from the year it was founded",
+                    "ruleType": "语态句式",
+                    "zh": "自创立之初起",
+                    "contextExample": "The royal botanical herbarium has catalogued dried flora from the year it was founded in 1759. ⇄ Specimen exchange has continued since the institute's inception."
                 },
                 {
                     "pairId": "para_r06_25",
                     "stem": "supersede",
-                    "paraphrase": "replace an older method that has fallen behind",
-                    "ruleType": "释义改写",
+                    "paraphrase": "take the place of older copper cables",
+                    "ruleType": "词性转换",
                     "zh": "取代，替代",
-                    "contextExample": "Fibre optics superseded copper wire ⇄ replaced older cables that had fallen behind in speed."
+                    "contextExample": "High-capacity glass fibre optics took the place of older copper telephone trunk lines. ⇄ Laser data transmission rapidly superseded electrical telegraphy."
                 },
                 {
                     "pairId": "para_r06_26",
                     "stem": "premature",
-                    "paraphrase": "happening earlier than expected or appropriate",
-                    "ruleType": "释义改写",
+                    "paraphrase": "announced before trials were complete",
+                    "ruleType": "语态句式",
                     "zh": "过早的，草率的",
-                    "contextExample": "Celebrations proved premature ⇄ happened earlier than warranted by trial results."
+                    "contextExample": "Early press claims of cold-fusion breakthroughs were announced before replication trials finished. ⇄ Optimistic newspaper headlines proved wholly premature."
                 },
                 {
                     "pairId": "para_r06_27",
-                    "stem": "legacy",
-                    "paraphrase": "long-lasting impact handed down from the past",
-                    "ruleType": "释义改写",
-                    "zh": "遗产，深远影响",
-                    "contextExample": "The canal network left a lasting legacy ⇄ created a long-lasting impact handed down from the past."
+                    "stem": "span six decades",
+                    "paraphrase": "stretch across sixty years",
+                    "ruleType": "数量表达",
+                    "zh": "横跨六十年",
+                    "contextExample": "Jane Goodall's Gombe chimpanzee behavioural logs stretch across more than sixty years. ⇄ Continuous primate field observations span six full decades."
                 },
                 {
                     "pairId": "para_r06_28",
-                    "stem": "span",
-                    "paraphrase": "extend across a period of time",
-                    "ruleType": "词性转换",
-                    "zh": "横跨，持续",
-                    "contextExample": "Her botanical diaries spanned sixty years ⇄ extended across six decades of field study."
+                    "stem": "novel approach",
+                    "paraphrase": "method never tried before",
+                    "ruleType": "反义否定",
+                    "zh": "新颖独特的方法",
+                    "contextExample": "Engineers tested a graphene desalination filter never tried before in municipal plants. ⇄ Researchers unveiled a novel membrane purification approach."
                 },
                 {
                     "pairId": "para_r06_29",
-                    "stem": "novel",
-                    "paraphrase": "new and markedly different from anything before",
-                    "ruleType": "释义改写",
-                    "zh": "新颖的，前所未有的",
-                    "contextExample": "A novel desalination membrane ⇄ a filtration layer markedly different from anything before."
+                    "stem": "stone axes, bone needles and pottery",
+                    "paraphrase": "prehistoric domestic tools",
+                    "ruleType": "上下义",
+                    "zh": "史前日常器物工具",
+                    "contextExample": "Hearths yielded polished stone axes, eyed bone needles and cord-marked cooking pottery. ⇄ Excavators catalogued a rich assemblage of prehistoric domestic tools."
                 }
             ]
         },
@@ -1452,239 +1452,239 @@ PARAPHRASE_BANK_V6: dict = {
             "unitId": "para_r07",
             "category": "reading_core",
             "title": "阅读同义 07 · 数量规模、占比充足与微不足道",
-            "subtitle": "精准区分大量、占主导、稀缺不足与可忽略不计的程度词",
+            "subtitle": "精准区分大量、占主导、稀缺不足与可忽略不计的数量表达",
             "pairs": [
                 {
                     "pairId": "para_r07_01",
                     "stem": "negligible",
-                    "paraphrase": "too tiny to be worth considering",
-                    "ruleType": "释义改写",
+                    "paraphrase": "so tiny as to be practically zero",
+                    "ruleType": "数量表达",
                     "zh": "微不足道的，可忽略的",
-                    "contextExample": "Heat loss through triple glazing was negligible ⇄ proved too tiny to be worth considering."
+                    "contextExample": "Conductive heat leakage through vacuum-insulated panels proved practically zero in winter tests. ⇄ Triple-glazed facades reduced thermal loss to a negligible level."
                 },
                 {
                     "pairId": "para_r07_02",
                     "stem": "abundant",
-                    "paraphrase": "present in generous quantities",
-                    "ruleType": "释义改写",
+                    "paraphrase": "exist in plentiful supply",
+                    "ruleType": "词性转换",
                     "zh": "丰富的，充裕的",
-                    "contextExample": "Kelp forests remained abundant ⇄ grew in generous quantities along cold upwellings."
+                    "contextExample": "Giant kelp forests exist in plentiful supply wherever cold nutrient-rich currents rise. ⇄ Marine macroalgae remain abundant along upwelling coastlines."
                 },
                 {
                     "pairId": "para_r07_03",
-                    "stem": "marginal",
-                    "paraphrase": "very slight in size or significance",
-                    "ruleType": "近义替换",
-                    "zh": "微小的，边缘的",
-                    "contextExample": "Yield gains proved only marginal ⇄ remained very slight in practical agricultural significance."
+                    "stem": "marginal gain",
+                    "paraphrase": "slight improvement of barely two per cent",
+                    "ruleType": "数量表达",
+                    "zh": "微小的边际收益",
+                    "contextExample": "Deep sub-soiling produced a slight yield improvement of barely two per cent on dry plots. ⇄ Farmers achieved only marginal productivity gains from extra tillage."
                 },
                 {
                     "pairId": "para_r07_04",
                     "stem": "constitute",
-                    "paraphrase": "make up a specific share of",
-                    "ruleType": "近义替换",
+                    "paraphrase": "account for roughly one-tenth of",
+                    "ruleType": "数量表达",
                     "zh": "构成，占（比例）",
-                    "contextExample": "Peat bogs constitute ten per cent ⇄ make up a tenth of the island's land area."
+                    "contextExample": "Blanket peat bogs account for roughly one-tenth of the island's total land surface. ⇄ Waterlogged moorlands constitute ten per cent of regional territory."
                 },
                 {
                     "pairId": "para_r07_05",
-                    "stem": "plethora",
-                    "paraphrase": "overwhelming excess or wide array",
-                    "ruleType": "近义替换",
+                    "stem": "a plethora of",
+                    "paraphrase": "dozens of competing varieties",
+                    "ruleType": "数量表达",
                     "zh": "过多，大量",
-                    "contextExample": "A plethora of conflicting apps ⇄ an overwhelming array of competing software tools."
+                    "contextExample": "Consumers faced dozens of competing incompatible charger plugs before standardisation. ⇄ Electronics shops stocked a confusing plethora of power adapters."
                 },
                 {
                     "pairId": "para_r07_06",
-                    "stem": "dearth",
-                    "paraphrase": "acute lack of supply",
-                    "ruleType": "近义替换",
+                    "stem": "a dearth of",
+                    "paraphrase": "severe shortage of surviving records",
+                    "ruleType": "反义否定",
                     "zh": "匮乏，严重不足",
-                    "contextExample": "A dearth of written records ⇄ an acute lack of surviving archival documents."
+                    "contextExample": "Historians confront a severe shortage of surviving timber tax records before 1300. ⇄ Research is hindered by a dearth of early medieval manuscripts."
                 },
                 {
                     "pairId": "para_r07_07",
                     "stem": "substantial",
-                    "paraphrase": "considerable in scale or amount",
-                    "ruleType": "近义替换",
+                    "paraphrase": "run into hundreds of millions",
+                    "ruleType": "数量表达",
                     "zh": "大量的，可观的",
-                    "contextExample": "Substantial investment in rail ⇄ funding considerable in scale across regional lines."
+                    "contextExample": "Upgrading coastal sea dykes ran into hundreds of millions of euros over five years. ⇄ Flood-defence modernisation required substantial capital investment."
                 },
                 {
                     "pairId": "para_r07_08",
-                    "stem": "fraction",
-                    "paraphrase": "only a small proportion of the total",
-                    "ruleType": "释义改写",
+                    "stem": "a tiny fraction",
+                    "paraphrase": "less than five per cent of",
+                    "ruleType": "数量表达",
                     "zh": "极小一部分",
-                    "contextExample": "At a fraction of the original cost ⇄ requiring only a small proportion of earlier budgets."
+                    "contextExample": "LED streetlamps consume less than five per cent of the power drawn by older bulbs. ⇄ Solid-state lighting operates at a tiny fraction of former energy costs."
                 },
                 {
                     "pairId": "para_r07_09",
                     "stem": "myriad",
-                    "paraphrase": "countless diverse varieties",
-                    "ruleType": "近义替换",
+                    "paraphrase": "hundreds of distinct species",
+                    "ruleType": "数量表达",
                     "zh": "无数种，大量的",
-                    "contextExample": "Myriad beetle species inhabit canopy bark ⇄ countless diverse varieties live in treetops."
+                    "contextExample": "A single tropical canopy oak harbours hundreds of distinct bark-dwelling beetle species. ⇄ Myriad insect populations coexist within old-growth tree crowns."
                 },
                 {
                     "pairId": "para_r07_10",
                     "stem": "disproportionate",
-                    "paraphrase": "out of balance with its true share",
-                    "ruleType": "释义改写",
+                    "paraphrase": "far exceed its share of population",
+                    "ruleType": "数量表达",
                     "zh": "不成比例的",
-                    "contextExample": "Cities consume a disproportionate share ⇄ use energy out of balance with their land area."
+                    "contextExample": "Metropolitan hubs consume energy volumes that far exceed their share of national land. ⇄ Megacities account for a disproportionate slice of electricity demand."
                 },
                 {
                     "pairId": "para_r07_11",
-                    "stem": "modest",
-                    "paraphrase": "relatively limited rather than large",
+                    "stem": "modest increase",
+                    "paraphrase": "rise only slightly rather than surge",
                     "ruleType": "反义否定",
-                    "zh": "适度的，不太大的",
-                    "contextExample": "Initial enrolment remained modest ⇄ was relatively limited rather than large in year one."
+                    "zh": "小幅适度增长",
+                    "contextExample": "Regional museum attendance rose only slightly rather than surging after ticket reforms. ⇄ Extended evening hours produced a modest increase in visitor numbers."
                 },
                 {
                     "pairId": "para_r07_12",
                     "stem": "ample",
-                    "paraphrase": "more than enough to meet demand",
-                    "ruleType": "释义改写",
+                    "paraphrase": "more than sufficient to meet peak demand",
+                    "ruleType": "数量表达",
                     "zh": "充足的，绰绰有余的",
-                    "contextExample": "Ample storage capacity in reservoirs ⇄ water volume more than enough to meet dry-season demand."
+                    "contextExample": "Highland snowmelt reservoirs hold volumes more than sufficient to meet August demand. ⇄ Mountain dams provide ample summer drinking-water storage."
                 },
                 {
                     "pairId": "para_r07_13",
                     "stem": "meagre",
-                    "paraphrase": "woefully insufficient in amount",
-                    "ruleType": "近义替换",
+                    "paraphrase": "fall far short of daily calorie needs",
+                    "ruleType": "反义否定",
                     "zh": "贫乏的，少得可怜的",
-                    "contextExample": "Explorers survived on meagre rations ⇄ subsisted on food woefully insufficient in amount."
+                    "contextExample": "Overwintering polar crews subsisted on biscuit rations falling far short of calorie needs. ⇄ Nineteenth-century Arctic explorers survived on meagre food supplies."
                 },
                 {
                     "pairId": "para_r07_14",
-                    "stem": "lion's share",
-                    "paraphrase": "vast majority of the total",
-                    "ruleType": "近义替换",
+                    "stem": "the lion's share",
+                    "paraphrase": "well over two-thirds of the budget",
+                    "ruleType": "数量表达",
                     "zh": "最大份额，绝大多数",
-                    "contextExample": "Transport claimed the lion's share ⇄ absorbed the vast majority of municipal funding."
+                    "contextExample": "Suburban commuter rail extensions absorbed well over two-thirds of municipal transport funds. ⇄ Underground metro works claimed the lion's share of infrastructure spending."
                 },
                 {
                     "pairId": "para_r07_15",
                     "stem": "infinitesimal",
-                    "paraphrase": "microscopically small",
-                    "ruleType": "近义替换",
+                    "paraphrase": "detectable only under electron microscopes",
+                    "ruleType": "数量表达",
                     "zh": "极微小的",
-                    "contextExample": "Infinitesimal traces of iridium ⇄ microscopically small metallic particles in clay layers."
+                    "contextExample": "Iridium dust grains detectable only under precision spectrometers marked the boundary clay. ⇄ Geologists measured infinitesimal traces of extraterrestrial metal."
                 },
                 {
                     "pairId": "para_r07_16",
                     "stem": "immense",
-                    "paraphrase": "extraordinarily vast in scale",
-                    "ruleType": "近义替换",
+                    "paraphrase": "stretch across millions of square kilometres",
+                    "ruleType": "数量表达",
                     "zh": "巨大的，浩瀚的",
-                    "contextExample": "Immense subterranean salt caverns ⇄ underground chambers extraordinarily vast in scale."
+                    "contextExample": "Subterranean artesian water basins stretch across millions of square kilometres beneath Australia. ⇄ Pastoral stations tap an immense underground aquifer system."
                 },
                 {
                     "pairId": "para_r07_17",
                     "stem": "scarce",
-                    "paraphrase": "hard to obtain due to short supply",
-                    "ruleType": "释义改写",
+                    "paraphrase": "in increasingly short supply",
+                    "ruleType": "词性转换",
                     "zh": "稀缺的，罕见的",
-                    "contextExample": "Seasoned oak timber grew scarce ⇄ became hard to obtain due to woodland clearance."
+                    "contextExample": "Straight-grained mature oak beams fell into increasingly short supply for naval dockyards. ⇄ Seasoned shipbuilding timber grew scarce by the late 1700s."
                 },
                 {
                     "pairId": "para_r07_18",
-                    "stem": "bulk",
-                    "paraphrase": "largest portion by volume",
-                    "ruleType": "近义替换",
+                    "stem": "the bulk of",
+                    "paraphrase": "nearly eighty per cent by volume",
+                    "ruleType": "数量表达",
                     "zh": "主体，绝大部分",
-                    "contextExample": "The bulk of Antarctic freshwater ⇄ the largest portion by volume locked in ice sheets."
+                    "contextExample": "Nearly eighty per cent of Earth's unfrozen freshwater by volume lies in deep lakes and aquifers. ⇄ Underground basins store the bulk of accessible liquid water."
                 },
                 {
                     "pairId": "para_r07_19",
                     "stem": "trivial",
-                    "paraphrase": "of little practical value",
-                    "ruleType": "近义替换",
+                    "paraphrase": "carry almost no practical significance",
+                    "ruleType": "反义否定",
                     "zh": "琐碎的，微不足道的",
-                    "contextExample": "Dismissed as a trivial detail ⇄ treated as a minor point of little practical value."
+                    "contextExample": "Colour variations in ceramic glaze carried almost no practical significance for storage jars. ⇄ Early excavators dismissed rim markings as a trivial decorative detail."
                 },
                 {
                     "pairId": "para_r07_20",
                     "stem": "copious",
-                    "paraphrase": "produced in large volumes",
-                    "ruleType": "释义改写",
+                    "paraphrase": "fill dozens of thick notebooks",
+                    "ruleType": "数量表达",
                     "zh": "大量的，丰富的",
-                    "contextExample": "Darwin kept copious field notes ⇄ notebooks produced in large volumes aboard the Beagle."
+                    "contextExample": "Darwin filled dozens of thick leather notebooks with finch and barnacle sketches at sea. ⇄ The naturalist compiled copious field observations aboard the Beagle."
                 },
                 {
                     "pairId": "para_r07_21",
-                    "stem": "handful",
-                    "paraphrase": "only a very small number",
-                    "ruleType": "释义改写",
+                    "stem": "only a handful",
+                    "paraphrase": "fewer than half a dozen examples",
+                    "ruleType": "数量表达",
                     "zh": "少数几个，寥寥无几",
-                    "contextExample": "Only a handful of manuscripts survived ⇄ just a very small number of texts escaped fire."
+                    "contextExample": "Fewer than half a dozen intact wooden waterwheels survive from the fourteenth century. ⇄ Only a handful of medieval mill structures escaped decay."
                 },
                 {
                     "pairId": "para_r07_22",
-                    "stem": "surplus",
-                    "paraphrase": "amount left over beyond what is needed",
-                    "ruleType": "释义改写",
-                    "zh": "过剩，盈余",
-                    "contextExample": "Grain surpluses enabled town trade ⇄ harvests left over beyond subsistence fed artisans."
+                    "stem": "grain surplus",
+                    "paraphrase": "harvests exceeding local food needs",
+                    "ruleType": "数量表达",
+                    "zh": "粮食盈余/过剩",
+                    "contextExample": "Irrigated river valleys produced bumper barley harvests exceeding local village food needs. ⇄ Reliable agricultural surpluses supported specialist craft guilds."
                 },
                 {
                     "pairId": "para_r07_23",
-                    "stem": "deficit",
-                    "paraphrase": "shortfall between supply and demand",
-                    "ruleType": "近义替换",
-                    "zh": "赤字，缺口",
-                    "contextExample": "An acute housing deficit ⇄ a growing shortfall between new homes and urban demand."
+                    "stem": "budget deficit",
+                    "paraphrase": "spending outstripping annual tax revenue",
+                    "ruleType": "数量表达",
+                    "zh": "财政赤字/缺口",
+                    "contextExample": "Municipal expenditure outstripped annual property-tax revenue for three consecutive years. ⇄ The city council confronted a widening budget deficit."
                 },
                 {
                     "pairId": "para_r07_24",
                     "stem": "minutiae",
-                    "paraphrase": "minor precise details",
-                    "ruleType": "近义替换",
-                    "zh": "细枝末节，琐事",
-                    "contextExample": "Recording the minutiae of guild rules ⇄ documenting every minor precise detail of workshop law."
+                    "paraphrase": "every minor clause and sub-rule",
+                    "ruleType": "释义解释",
+                    "zh": "细枝末节，琐碎细节",
+                    "contextExample": "Apprentices memorised every minor workshop clause and weight-inspection sub-rule. ⇄ Guild ledgers recorded the finest minutiae of medieval cloth trading."
                 },
                 {
                     "pairId": "para_r07_25",
                     "stem": "prolific",
-                    "paraphrase": "producing an unusually high output",
-                    "ruleType": "释义改写",
+                    "paraphrase": "turn out hundreds of patented designs",
+                    "ruleType": "数量表达",
                     "zh": "多产的，高产的",
-                    "contextExample": "A prolific nineteenth-century inventor ⇄ an engineer producing an unusually high patent output."
+                    "contextExample": "Edison's Menlo Park workshop turned out hundreds of patented electrical designs in a decade. ⇄ The laboratory proved extraordinarily prolific during the 1880s."
                 },
                 {
                     "pairId": "para_r07_26",
                     "stem": "sparse",
-                    "paraphrase": "thinly scattered across a wide area",
-                    "ruleType": "释义改写",
+                    "paraphrase": "scattered thinly across arid plains",
+                    "ruleType": "释义解释",
                     "zh": "稀疏的，稀少的",
-                    "contextExample": "Sparse steppe vegetation ⇄ tough grasses thinly scattered across a wide semi-arid plain."
+                    "contextExample": "Drought-hardy tussock grasses grow scattered thinly across interior plateau plains. ⇄ Semi-arid steppes support only sparse perennial vegetation."
                 },
                 {
                     "pairId": "para_r07_27",
-                    "stem": "exhaustive",
-                    "paraphrase": "covering almost every possible item",
-                    "ruleType": "释义改写",
-                    "zh": "详尽无遗的，彻底的",
-                    "contextExample": "An exhaustive botanical catalogue ⇄ a survey covering almost every possible regional plant."
+                    "stem": "exhaustive survey",
+                    "paraphrase": "leave no regional parish unrecorded",
+                    "ruleType": "反义否定",
+                    "zh": "详尽无遗的普查",
+                    "contextExample": "Royal cartographers left no coastal parish or tidal creek unrecorded across twelve volumes. ⇄ Eighteenth-century surveyors completed an exhaustive land inventory."
                 },
                 {
                     "pairId": "para_r07_28",
-                    "stem": "nominal",
-                    "paraphrase": "token and minimal in real amount",
-                    "ruleType": "近义替换",
-                    "zh": "象征性的，微不足道的",
-                    "contextExample": "Museums charged a nominal entrance fee ⇄ asked only a token, minimal sum at the door."
+                    "stem": "nominal fee",
+                    "paraphrase": "charge a token sum of one shilling",
+                    "ruleType": "数量表达",
+                    "zh": "象征性的微薄费用",
+                    "contextExample": "Mechanics' institutes charged working readers a token annual sum of just one shilling. ⇄ Evening lending libraries asked only a nominal membership fee."
                 },
                 {
                     "pairId": "para_r07_29",
-                    "stem": "multitude",
-                    "paraphrase": "large gathering of individuals or items",
-                    "ruleType": "释义改写",
-                    "zh": "众多，大量",
-                    "contextExample": "A multitude of micro-organisms ⇄ a large gathering of bacterial species in topsoil."
+                    "stem": "wheat, oats, rye and millet",
+                    "paraphrase": "hardy temperate cereal crops",
+                    "ruleType": "上下义",
+                    "zh": "耐寒温带谷物作物",
+                    "contextExample": "Northern smallholders rotated winter wheat, oats, hardy rye and fast-ripening millet. ⇄ Upland farms diversified across several temperate cereal crops."
                 }
             ]
         },
@@ -1697,234 +1697,234 @@ PARAPHRASE_BANK_V6: dict = {
                 {
                     "pairId": "para_r08_01",
                     "stem": "flora and fauna",
-                    "paraphrase": "plant and animal species",
-                    "ruleType": "上下义归纳",
+                    "paraphrase": "native plant and animal species",
+                    "ruleType": "上下义",
                     "zh": "动植物群",
-                    "contextExample": "Indigenous island flora and fauna ⇄ native plant and animal species isolated for millennia."
+                    "contextExample": "Volcanic archipelagos shelter native plant and animal species isolated for millions of years. ⇄ Remote oceanic islands boast unique endemic flora and fauna."
                 },
                 {
                     "pairId": "para_r08_02",
-                    "stem": "citrus, berries and orchard crops",
-                    "paraphrase": "cultivated fruit varieties",
-                    "ruleType": "上下义归纳",
-                    "zh": "人工栽培水果品类",
-                    "contextExample": "Citrus, berries and orchard crops ⇄ cultivated fruit varieties reliant on bee pollination."
+                    "stem": "citrus, berries and stone fruits",
+                    "paraphrase": "commercial orchard crops",
+                    "ruleType": "上下义",
+                    "zh": "商业果园水果作物",
+                    "contextExample": "Growers of citrus, soft berries and summer stone fruits rely heavily on wild mason bees. ⇄ Pollination shortfalls threaten high-value commercial orchard crops."
                 },
                 {
                     "pairId": "para_r08_03",
                     "stem": "droughts, blizzards and heatwaves",
                     "paraphrase": "extreme weather events",
-                    "ruleType": "上下义归纳",
+                    "ruleType": "上下义",
                     "zh": "极端天气事件",
-                    "contextExample": "Prolonged droughts, blizzards and heatwaves ⇄ extreme weather events disrupting power grids."
+                    "contextExample": "Prolonged droughts, severe spring blizzards and record July heatwaves strained power grids. ⇄ Insurance losses rose alongside more frequent extreme weather events."
                 },
                 {
                     "pairId": "para_r08_04",
-                    "stem": "cholera, malaria and typhus",
-                    "paraphrase": "infectious diseases",
-                    "ruleType": "上下义归纳",
-                    "zh": "传染性疾病",
-                    "contextExample": "Outbreaks of cholera, malaria and typhus ⇄ infectious diseases linked to poor sanitation."
+                    "stem": "cholera, typhoid and dysentery",
+                    "paraphrase": "waterborne infectious diseases",
+                    "ruleType": "上下义",
+                    "zh": "水源性传染病",
+                    "contextExample": "Sand-filtered municipal reservoirs eliminated outbreaks of cholera, typhoid and dysentery. ⇄ Clean piped water curbed deadly waterborne infectious diseases."
                 },
                 {
                     "pairId": "para_r08_05",
-                    "stem": "pottery shards, bronze tools and coins",
-                    "paraphrase": "archaeological artefacts",
-                    "ruleType": "上下义归纳",
+                    "stem": "pottery shards, bronze axes and coins",
+                    "paraphrase": "excavated archaeological artefacts",
+                    "ruleType": "上下义",
                     "zh": "考古出土文物",
-                    "contextExample": "Pottery shards, bronze tools and coins ⇄ archaeological artefacts catalogued by trench depth."
+                    "contextExample": "Sieving trench soil yielded painted pottery shards, socketed bronze axes and silver coins. ⇄ Conservators catalogued thousands of excavated archaeological artefacts."
                 },
                 {
                     "pairId": "para_r08_06",
-                    "stem": "newspapers, radio and television",
-                    "paraphrase": "conventional mass media",
-                    "ruleType": "上下义归纳",
+                    "stem": "newspapers, radio and broadcast TV",
+                    "paraphrase": "traditional mass media",
+                    "ruleType": "上下义",
                     "zh": "传统大众媒体",
-                    "contextExample": "Newspapers, radio and television ⇄ conventional mass media losing ad revenue to online platforms."
+                    "contextExample": "Printed newspapers, FM radio stations and evening broadcast TV lost classified ad income. ⇄ Digital platforms disrupted revenue across traditional mass media."
                 },
                 {
                     "pairId": "para_r08_07",
                     "stem": "coal, crude oil and natural gas",
-                    "paraphrase": "fossil fuels",
-                    "ruleType": "上下义归纳",
+                    "paraphrase": "carbon-intensive fossil fuels",
+                    "ruleType": "上下义",
                     "zh": "化石燃料",
-                    "contextExample": "Burning coal, crude oil and natural gas ⇄ reliance on carbon-intensive fossil fuels."
+                    "contextExample": "Industrial boilers burning coal, heavy crude oil and piped natural gas drove emissions up. ⇄ Heavy manufacturing remained reliant on carbon-intensive fossil fuels."
                 },
                 {
                     "pairId": "para_r08_08",
-                    "stem": "commuters, tourists and freight hauliers",
-                    "paraphrase": "road network users",
-                    "ruleType": "上下义归纳",
-                    "zh": "道路交通使用者",
-                    "contextExample": "Commuters, tourists and freight hauliers ⇄ diverse road network users sharing ring motorways."
+                    "stem": "commuters, delivery vans and hauliers",
+                    "paraphrase": "motorway road users",
+                    "ruleType": "上下义",
+                    "zh": "公路交通使用者",
+                    "contextExample": "Suburban commuters, parcel delivery vans and long-distance freight hauliers share ring roads. ⇄ Electronic tolling charges diverse motorway road users by axle weight."
                 },
                 {
                     "pairId": "para_r08_09",
-                    "stem": "wheat, barley and maize",
+                    "stem": "barley, rice and maize",
                     "paraphrase": "staple cereal grains",
-                    "ruleType": "上下义归纳",
-                    "zh": "主食谷物作物",
-                    "contextExample": "Domestication of wheat, barley and maize ⇄ selective breeding of staple cereal grains."
+                    "ruleType": "上下义",
+                    "zh": "主食谷物",
+                    "contextExample": "Selective domestication of wild barley, wetland rice and highland maize anchored early states. ⇄ Agrarian civilisations depended upon high-yield staple cereal grains."
                 },
                 {
                     "pairId": "para_r08_10",
-                    "stem": "salmon, cod and herring",
+                    "stem": "cod, haddock and herring",
                     "paraphrase": "commercial marine fish stocks",
-                    "ruleType": "上下义归纳",
+                    "ruleType": "上下义",
                     "zh": "商业海洋鱼类种群",
-                    "contextExample": "Quotas on salmon, cod and herring ⇄ catch limits protecting commercial marine fish stocks."
+                    "contextExample": "Acoustic sonar surveys tracked spawning cod, offshore haddock and migratory herring shoals. ⇄ Strict seasonal quotas helped rebuild commercial marine fish stocks."
                 },
                 {
                     "pairId": "para_r08_11",
                     "stem": "copper, tin and iron ore",
-                    "paraphrase": "raw mineral resources",
-                    "ruleType": "上下义归纳",
-                    "zh": "原生矿产资源",
-                    "contextExample": "Smelting copper, tin and iron ore ⇄ processing raw mineral resources near mountain streams."
+                    "paraphrase": "raw metallic minerals",
+                    "ruleType": "上下义",
+                    "zh": "原生金属矿产",
+                    "contextExample": "Packhorse trains carried smelted copper ingots, Cornish tin and bog iron ore to coast ports. ⇄ Bronze and iron workshops traded heavily in raw metallic minerals."
                 },
                 {
                     "pairId": "para_r08_12",
-                    "stem": "infants, toddlers and adolescents",
+                    "stem": "infants, toddlers and teenagers",
                     "paraphrase": "younger age groups",
-                    "ruleType": "上下义归纳",
-                    "zh": "青少年及低龄群体",
-                    "contextExample": "Sleep patterns in infants, toddlers and adolescents ⇄ circadian shifts across younger age groups."
+                    "ruleType": "上下义",
+                    "zh": "青少年及低龄儿童群体",
+                    "contextExample": "Screen-time sleep studies compared six-month infants, nursery toddlers and school teenagers. ⇄ Evening blue-light sensitivity varied across younger age groups."
                 },
                 {
                     "pairId": "para_r08_13",
                     "stem": "glaciers, ice caps and permafrost",
-                    "paraphrase": "frozen water reserves",
-                    "ruleType": "上下义归纳",
-                    "zh": "固态冰川冻土储水",
-                    "contextExample": "Thawing glaciers, ice caps and permafrost ⇄ shrinking frozen water reserves at high latitudes."
+                    "paraphrase": "frozen cryospheric water reserves",
+                    "ruleType": "上下义",
+                    "zh": "冰川与冻土固态储水",
+                    "contextExample": "Satellite gravimetry measured mass loss across mountain glaciers, polar ice caps and permafrost. ⇄ Warming high latitudes are shrinking frozen cryospheric water reserves."
                 },
                 {
                     "pairId": "para_r08_14",
-                    "stem": "surgeons, pharmacists and nurses",
-                    "paraphrase": "healthcare practitioners",
-                    "ruleType": "上下义归纳",
-                    "zh": "医疗卫生从业人员",
-                    "contextExample": "Training surgeons, pharmacists and nurses ⇄ certifying frontline healthcare practitioners."
+                    "stem": "surgeons, pharmacists and ward nurses",
+                    "paraphrase": "frontline healthcare professionals",
+                    "ruleType": "上下义",
+                    "zh": "一线医疗卫生人员",
+                    "contextExample": "Simulation wards train trauma surgeons, clinical pharmacists and acute ward nurses together. ⇄ Checklist protocols reduced errors among frontline healthcare professionals."
                 },
                 {
                     "pairId": "para_r08_15",
                     "stem": "not uncommon",
-                    "paraphrase": "fairly frequent",
+                    "paraphrase": "occur fairly frequently",
                     "ruleType": "反义否定",
                     "zh": "并不罕见（相当常见）",
-                    "contextExample": "Crop failure was not uncommon ⇄ harvest shortfalls remained fairly frequent in upland valleys."
+                    "contextExample": "Late-spring frost damage occurred fairly frequently across high-elevation vineyards. ⇄ Sudden May temperature drops were not uncommon in upland valleys."
                 },
                 {
                     "pairId": "para_r08_16",
                     "stem": "hardly negligible",
-                    "paraphrase": "statistically significant",
+                    "paraphrase": "prove statistically substantial",
                     "ruleType": "反义否定",
                     "zh": "绝非微不足道（相当显著）",
-                    "contextExample": "Methane seepage proved hardly negligible ⇄ represented a statistically significant emission source."
+                    "contextExample": "Methane bubbling from thawing tundra lakes proved statistically substantial in autumn surveys. ⇄ Arctic wetland gas seepage was hardly negligible."
                 },
                 {
                     "pairId": "para_r08_17",
                     "stem": "far from unanimous",
-                    "paraphrase": "still divided in opinion",
+                    "paraphrase": "remain sharply divided",
                     "ruleType": "反义否定",
                     "zh": "远未达成一致（意见分歧）",
-                    "contextExample": "Committee members were far from unanimous ⇄ panellists remained divided in opinion."
+                    "contextExample": "Advisory panellists remained sharply divided over deep-sea polymetallic nodule mining. ⇄ International legal delegates were far from unanimous on seabed licences."
                 },
                 {
                     "pairId": "para_r08_18",
                     "stem": "cannot be ruled out",
-                    "paraphrase": "remains a plausible possibility",
+                    "paraphrase": "remain a plausible explanation",
                     "ruleType": "反义否定",
                     "zh": "不能排除（仍有可能）",
-                    "contextExample": "Volcanic triggering cannot be ruled out ⇄ geothermal activity remains a plausible possibility."
+                    "contextExample": "Submarine landslide triggering remains a plausible explanation for the 1908 cable break. ⇄ Seismic seabed slumping cannot be ruled out by oceanographers."
                 },
                 {
                     "pairId": "para_r08_19",
                     "stem": "not without drawbacks",
-                    "paraphrase": "accompanied by certain limitations",
+                    "paraphrase": "carry notable practical limitations",
                     "ruleType": "反义否定",
                     "zh": "并非没有缺点（伴随局限性）",
-                    "contextExample": "Desalination is not without drawbacks ⇄ brine disposal is accompanied by certain limitations."
+                    "contextExample": "Reverse-osmosis desalination plants carry notable brine-disposal and energy limitations. ⇄ Seawater purification technology is not without environmental drawbacks."
                 },
                 {
                     "pairId": "para_r08_20",
                     "stem": "seldom disputed",
-                    "paraphrase": "widely accepted as accurate",
+                    "paraphrase": "almost universally accepted",
                     "ruleType": "反义否定",
                     "zh": "鲜有争议（广泛公认）",
-                    "contextExample": "Pasteur's germ findings are seldom disputed ⇄ are now widely accepted as accurate."
+                    "contextExample": "Bacterial causation of peptic ulcers is now almost universally accepted in gastroenterology. ⇄ Marshall's clinical findings are seldom disputed today."
                 },
                 {
                     "pairId": "para_r08_21",
                     "stem": "no longer exclusive to elites",
-                    "paraphrase": "accessible to ordinary citizens",
+                    "paraphrase": "become affordable for working families",
                     "ruleType": "反义否定",
                     "zh": "不再由权贵独享（平民可及）",
-                    "contextExample": "Rail travel was no longer exclusive to elites ⇄ became accessible to ordinary working citizens."
+                    "contextExample": "Excursion railway tickets became affordable for factory families by the late 1860s. ⇄ Seaside holiday travel was no longer exclusive to wealthy elites."
                 },
                 {
                     "pairId": "para_r08_22",
                     "stem": "barely distinguishable from",
-                    "paraphrase": "almost identical in appearance to",
+                    "paraphrase": "look virtually identical to",
                     "ruleType": "反义否定",
-                    "zh": "几乎无法区分（外观极度相似）",
-                    "contextExample": "Synthetic gems are barely distinguishable from natural stones ⇄ look almost identical in appearance."
+                    "zh": "几乎无法区分（极度相似）",
+                    "contextExample": "Lab-grown sapphire crystals look virtually identical to mined stones to the naked eye. ⇄ Synthetic corundum gems are barely distinguishable from natural specimens."
                 },
                 {
                     "pairId": "para_r08_23",
                     "stem": "fail to comply with",
-                    "paraphrase": "breach the established regulations",
+                    "paraphrase": "violate mandatory safety standards",
                     "ruleType": "反义否定",
                     "zh": "未能遵守（违反规定）",
-                    "contextExample": "Factories that failed to comply with limits ⇄ plants that breached the established emission rules."
+                    "contextExample": "Three riverside tanneries violated mandatory effluent filtration standards last quarter. ⇄ Workshops that failed to comply with pollution bylaws lost permits."
                 },
                 {
                     "pairId": "para_r08_24",
                     "stem": "devoid of vegetation",
-                    "paraphrase": "completely barren",
+                    "paraphrase": "left completely barren",
                     "ruleType": "反义否定",
                     "zh": "毫无植被（寸草不生）",
-                    "contextExample": "Slopes devoid of vegetation ⇄ lava plains left completely barren for decades."
+                    "contextExample": "Fresh basalt lava fields remained completely barren for decades after cooling. ⇄ Newly formed volcanic slopes stood devoid of vascular vegetation."
                 },
                 {
                     "pairId": "para_r08_25",
                     "stem": "by no means irreversible",
-                    "paraphrase": "capable of being restored",
+                    "paraphrase": "can still be successfully restored",
                     "ruleType": "反义否定",
                     "zh": "绝非不可逆转（仍可修复）",
-                    "contextExample": "River pollution proved by no means irreversible ⇄ estuaries remained capable of being restored."
+                    "contextExample": "Acidified upland streams can still be successfully restored once smokestack scrubbers operate. ⇄ Industrial watershed damage proved by no means irreversible."
                 },
                 {
                     "pairId": "para_r08_26",
                     "stem": "little short of revolutionary",
-                    "paraphrase": "truly transformative",
+                    "paraphrase": "transform surgical practice overnight",
                     "ruleType": "反义否定",
-                    "zh": "不亚于一场革命（真正具有变革性）",
-                    "contextExample": "Transistor miniaturisation was little short of revolutionary ⇄ proved truly transformative."
+                    "zh": "不亚于一场革命（极具变革性）",
+                    "contextExample": "Carbolic antiseptic sprays transformed nineteenth-century ward mortality rates almost overnight. ⇄ Lister's sterile surgical technique proved little short of revolutionary."
                 },
                 {
                     "pairId": "para_r08_27",
-                    "stem": "immune to external pressure",
-                    "paraphrase": "unaffected by outside forces",
+                    "stem": "never immune to outside pressure",
+                    "paraphrase": "repeatedly shaped by political lobbying",
                     "ruleType": "反义否定",
-                    "zh": "不受外部压力影响",
-                    "contextExample": "No judicial body is immune to external pressure ⇄ rarely remains wholly unaffected by outside forces."
+                    "zh": "并非不受外部压力影响",
+                    "contextExample": "Tariff commissions were repeatedly shaped by intense regional manufacturing lobbying. ⇄ Trade regulatory boards proved never wholly immune to outside pressure."
                 },
                 {
                     "pairId": "para_r08_28",
                     "stem": "unlikely to endure",
-                    "paraphrase": "expected to be short-lived",
+                    "paraphrase": "prove short-lived in practice",
                     "ruleType": "反义否定",
-                    "zh": "难以持久（预计昙花一现）",
-                    "contextExample": "Speculative bubbles are unlikely to endure ⇄ are widely expected to be short-lived."
+                    "zh": "难以持久（昙花一现）",
+                    "contextExample": "Speculative tulip bulb price spikes proved short-lived once winter auctions stalled. ⇄ Unregulated asset manias are unlikely to endure for long."
                 },
                 {
                     "pairId": "para_r08_29",
-                    "stem": "free from human interference",
-                    "paraphrase": "left in an untouched natural state",
+                    "stem": "untouched by human activity",
+                    "paraphrase": "free from industrial disturbance",
                     "ruleType": "反义否定",
-                    "zh": "免受人类干预（保持原生态）",
-                    "contextExample": "Core sanctuaries free from human interference ⇄ reserves left in an untouched natural state."
+                    "zh": "免受人类干预（原生态）",
+                    "contextExample": "Sub-glacial Antarctic lakes have remained free from surface industrial disturbance for eons. ⇄ Deep ice-sealed waters survive untouched by human activity."
                 }
             ]
         },
@@ -1937,210 +1937,210 @@ PARAPHRASE_BANK_V6: dict = {
                 {
                     "pairId": "para_l01_01",
                     "stem": "free of charge",
-                    "paraphrase": "complimentary / at no extra cost",
-                    "ruleType": "近义替换",
+                    "paraphrase": "provided at no extra cost",
+                    "ruleType": "反义否定",
                     "zh": "免费，不另收费",
-                    "contextExample": "Audio guides are free of charge ⇄ complimentary headsets are provided at no extra cost."
+                    "contextExample": "Multilingual audio headsets are provided at no extra cost at the museum desk. ⇄ Visitors can borrow gallery tour guides free of charge."
                 },
                 {
                     "pairId": "para_l01_02",
                     "stem": "book in advance",
-                    "paraphrase": "make a prior reservation",
+                    "paraphrase": "make a prior reservation online",
                     "ruleType": "词性转换",
                     "zh": "提前预订",
-                    "contextExample": "Visitors must book in advance ⇄ you need to make a prior reservation online."
+                    "contextExample": "Weekend kayak groups must make a prior reservation online at least two days ahead. ⇄ All watercraft hire needs to be booked in advance."
                 },
                 {
                     "pairId": "para_l01_03",
                     "stem": "non-refundable deposit",
-                    "paraphrase": "upfront payment you cannot get back",
-                    "ruleType": "释义改写",
-                    "zh": "不可退还的押金/定金",
-                    "contextExample": "A twenty-pound non-refundable deposit ⇄ an upfront sum you cannot get back if you cancel."
+                    "paraphrase": "upfront sum that will not be returned",
+                    "ruleType": "反义否定",
+                    "zh": "不可退还的定金",
+                    "contextExample": "Applicants pay a twenty-pound upfront sum that will not be returned upon cancellation. ⇄ Securing a stall requires a non-refundable deposit."
                 },
                 {
                     "pairId": "para_l01_04",
                     "stem": "concession rate",
-                    "paraphrase": "discounted price for students or seniors",
-                    "ruleType": "释义改写",
-                    "zh": "优惠票价（学生/老人/儿童）",
-                    "contextExample": "Concession rates apply on weekdays ⇄ discounted prices are offered to students and pensioners."
+                    "paraphrase": "reduced ticket price for seniors and students",
+                    "ruleType": "数量表达",
+                    "zh": "优惠票价（老人/学生）",
+                    "contextExample": "Reduced ticket prices are available for full-time students and retired pensioners. ⇄ Eligible visitors qualify for the weekday concession rate."
                 },
                 {
                     "pairId": "para_l01_05",
                     "stem": "within budget",
-                    "paraphrase": "affordable without overspending",
+                    "paraphrase": "avoid spending more than planned",
                     "ruleType": "反义否定",
                     "zh": "在预算范围内",
-                    "contextExample": "Keep venue hire within budget ⇄ choose a hall affordable without overspending our grant."
+                    "contextExample": "Choosing the community hall helped the club avoid spending more than planned. ⇄ Venue hire for the awards dinner stayed comfortably within budget."
                 },
                 {
                     "pairId": "para_l01_06",
                     "stem": "included in the fee",
-                    "paraphrase": "covered by the standard ticket price",
-                    "ruleType": "近义替换",
-                    "zh": "包含在费用内",
-                    "contextExample": "Safety helmets are included in the fee ⇄ all gear is covered by the standard ticket price."
+                    "paraphrase": "covered by the standard registration charge",
+                    "ruleType": "语态句式",
+                    "zh": "包含在报名费内",
+                    "contextExample": "Wetsuits, paddles and lockers are all covered by the standard registration charge. ⇄ Safety equipment hire is included in the course fee."
                 },
                 {
                     "pairId": "para_l01_07",
-                    "stem": "surcharge",
-                    "paraphrase": "additional fee on top of the base rate",
-                    "ruleType": "释义改写",
-                    "zh": "附加费，额外收费",
-                    "contextExample": "Late check-out incurs a surcharge ⇄ carries an additional fee on top of the room rate."
+                    "stem": "incur a surcharge",
+                    "paraphrase": "pay an extra ten pounds on top",
+                    "ruleType": "数量表达",
+                    "zh": "产生额外附加费",
+                    "contextExample": "Passengers checking oversized surfboards pay an extra ten pounds on top of base fares. ⇄ Bulky sports luggage will incur an additional surcharge."
                 },
                 {
                     "pairId": "para_l01_08",
                     "stem": "half price",
-                    "paraphrase": "fifty per cent off the normal fare",
-                    "ruleType": "释义改写",
+                    "paraphrase": "fifty per cent off the standard fare",
+                    "ruleType": "数量表达",
                     "zh": "半价，五折",
-                    "contextExample": "Children travel half price ⇄ under-twelves get fifty per cent off the normal rail fare."
+                    "contextExample": "Accompanied children under twelve receive fifty per cent off the standard ferry fare. ⇄ Junior passengers travel half price on coastal crossings."
                 },
                 {
                     "pairId": "para_l01_09",
-                    "stem": "waive the registration fee",
-                    "paraphrase": "drop the sign-up charge",
-                    "ruleType": "近义替换",
-                    "zh": "免除注册费/报名费",
-                    "contextExample": "The gym waived the registration fee ⇄ dropped the initial sign-up charge this month."
+                    "stem": "waive the joining fee",
+                    "paraphrase": "drop the initial sign-up charge",
+                    "ruleType": "释义解释",
+                    "zh": "免除入会注册费",
+                    "contextExample": "The fitness centre has dropped its thirty-pound sign-up charge for October entrants. ⇄ New members joining this week have the joining fee waived."
                 },
                 {
                     "pairId": "para_l01_10",
-                    "stem": "out of pocket",
-                    "paraphrase": "paid using your own personal funds",
-                    "ruleType": "释义改写",
-                    "zh": "自掏腰包垫付",
-                    "contextExample": "Volunteers should not be out of pocket ⇄ travel expenses paid from personal funds are reimbursed."
+                    "stem": "reimburse out-of-pocket expenses",
+                    "paraphrase": "pay back money spent from personal funds",
+                    "ruleType": "语态句式",
+                    "zh": "报销个人垫付费用",
+                    "contextExample": "The charity treasurer pays back train fares spent from volunteers' personal funds. ⇄ Keep receipts so the office can reimburse out-of-pocket expenses."
                 },
                 {
                     "pairId": "para_l01_11",
-                    "stem": "full refund",
-                    "paraphrase": "all your money returned",
-                    "ruleType": "释义改写",
-                    "zh": "全额退款",
-                    "contextExample": "Entitled to a full refund ⇄ you will have all your ticket money returned within five days."
+                    "stem": "entitled to a full refund",
+                    "paraphrase": "get all your ticket money back",
+                    "ruleType": "语态句式",
+                    "zh": "有权获得全额退款",
+                    "contextExample": "If storms cancel the harbour cruise, passengers get all their ticket money back. ⇄ Customers are entitled to a full refund when sailings are called off."
                 },
                 {
                     "pairId": "para_l01_12",
                     "stem": "peak-season tariff",
-                    "paraphrase": "higher rate charged during busy months",
-                    "ruleType": "释义改写",
+                    "paraphrase": "higher room rates during July and August",
+                    "ruleType": "数量表达",
                     "zh": "旺季高价收费标准",
-                    "contextExample": "Peak-season tariffs start in July ⇄ higher cottage rates are charged during busy summer months."
+                    "contextExample": "Coastal cottages charge higher nightly room rates during busy July and August weeks. ⇄ Holiday bookings in mid-summer pay the peak-season tariff."
                 },
                 {
                     "pairId": "para_l01_13",
                     "stem": "group discount",
-                    "paraphrase": "reduced rate for bookings of ten or more",
-                    "ruleType": "释义改写",
-                    "zh": "团体折扣",
-                    "contextExample": "Eligible for a group discount ⇄ parties of ten or more qualify for a reduced admission rate."
+                    "paraphrase": "ten per cent off for parties of twelve or more",
+                    "ruleType": "数量表达",
+                    "zh": "团体购票折扣",
+                    "contextExample": "Parties of twelve or more visitors get ten per cent off gallery admission. ⇄ Larger school bookings qualify for a generous group discount."
                 },
                 {
                     "pairId": "para_l01_14",
                     "stem": "utility bills",
-                    "paraphrase": "monthly charges for gas, water and electricity",
-                    "ruleType": "上下义归纳",
-                    "zh": "水电煤气等生活杂费",
-                    "contextExample": "Rent excludes utility bills ⇄ tenants pay monthly charges for gas, water and electricity separately."
+                    "paraphrase": "monthly gas, water and electricity charges",
+                    "ruleType": "上下义",
+                    "zh": "水电煤气生活杂费",
+                    "contextExample": "Tenants split the monthly gas, water and electricity charges equally between flatmates. ⇄ Weekly rent for the flat excludes household utility bills."
                 },
                 {
                     "pairId": "para_l01_15",
                     "stem": "exorbitant",
-                    "paraphrase": "steeply overpriced",
-                    "ruleType": "近义替换",
+                    "paraphrase": "far too expensive for ordinary students",
+                    "ruleType": "数量表达",
                     "zh": "要价过高的，天价的",
-                    "contextExample": "Airport parking proved exorbitant ⇄ terminal garages were steeply overpriced for long trips."
+                    "contextExample": "City-centre parking garages proved far too expensive for daily student commuters. ⇄ Drivers complained about exorbitant hourly garage charges."
                 },
                 {
                     "pairId": "para_l01_16",
                     "stem": "pay in instalments",
-                    "paraphrase": "spread the cost over several monthly payments",
-                    "ruleType": "释义改写",
+                    "paraphrase": "spread the fee across three monthly payments",
+                    "ruleType": "数量表达",
                     "zh": "分期付款",
-                    "contextExample": "Tuition can be paid in instalments ⇄ students may spread the cost over three monthly payments."
+                    "contextExample": "Evening diploma learners may spread tuition across three equal monthly payments. ⇄ Course fees can be settled in interest-free instalments."
                 },
                 {
                     "pairId": "para_l01_17",
                     "stem": "cash only",
-                    "paraphrase": "cards and digital payments are not accepted",
+                    "paraphrase": "credit cards and mobile pay are not accepted",
                     "ruleType": "反义否定",
                     "zh": "仅收现金",
-                    "contextExample": "The farm stall is cash only ⇄ credit cards and mobile payments are not accepted there."
+                    "contextExample": "Credit cards and contactless phone payments are not accepted at the orchard gate. ⇄ Please bring notes and coins because the farm stall is cash only."
                 },
                 {
                     "pairId": "para_l01_18",
-                    "stem": "voucher",
-                    "paraphrase": "gift coupon redeemable at the counter",
-                    "ruleType": "释义改写",
-                    "zh": "代金券，抵用券",
-                    "contextExample": "Each entrant receives a bookshop voucher ⇄ gets a ten-pound coupon redeemable at the counter."
+                    "stem": "redeem a voucher",
+                    "paraphrase": "exchange a gift coupon at the till",
+                    "ruleType": "词性转换",
+                    "zh": "兑换代金券",
+                    "contextExample": "Survey participants can exchange a ten-pound bookshop coupon at the main till. ⇄ Winners may redeem their gift voucher at any campus branch."
                 },
                 {
                     "pairId": "para_l01_19",
-                    "stem": "subsidised",
-                    "paraphrase": "partly funded by the council or college",
-                    "ruleType": "释义改写",
-                    "zh": "有补贴的，受资助的",
-                    "contextExample": "Subsidised campus childcare ⇄ nursery places partly funded by the university union."
+                    "stem": "subsidised meals",
+                    "paraphrase": "canteen lunches partly funded by the college",
+                    "ruleType": "语态句式",
+                    "zh": "享受补贴的餐食",
+                    "contextExample": "Hot cafeteria lunches are partly funded by the college union to keep prices low. ⇄ Apprentices enjoy affordable subsidised meals on weekdays."
                 },
                 {
                     "pairId": "para_l01_20",
-                    "stem": "breakage deposit",
-                    "paraphrase": "security sum held against accidental damage",
-                    "ruleType": "释义改写",
-                    "zh": "损坏押金",
-                    "contextExample": "A fifty-pound breakage deposit ⇄ a refundable security sum held against accidental damage."
+                    "stem": "refundable breakage deposit",
+                    "paraphrase": "fifty pounds returned if nothing is damaged",
+                    "ruleType": "语态句式",
+                    "zh": "可退还的物品损坏押金",
+                    "contextExample": "Fifty pounds is returned at check-out provided no crockery or furniture is damaged. ⇄ Cabin guests leave a refundable breakage deposit on arrival."
                 },
                 {
                     "pairId": "para_l01_21",
                     "stem": "annual subscription",
-                    "paraphrase": "yearly membership payment",
-                    "ruleType": "近义替换",
-                    "zh": "年费，年度订阅费",
-                    "contextExample": "Renew your annual subscription ⇄ settle the yearly membership payment before October."
+                    "paraphrase": "membership fee paid once a year",
+                    "ruleType": "数量表达",
+                    "zh": "年度会员订阅费",
+                    "contextExample": "Cycling club members settle a forty-pound membership fee paid once a year in May. ⇄ Your annual subscription covers guided Sunday rides."
                 },
                 {
                     "pairId": "para_l01_22",
-                    "stem": "bargain",
-                    "paraphrase": "remarkably good value for money",
-                    "ruleType": "释义改写",
-                    "zh": "划算的买卖，便宜货",
-                    "contextExample": "The off-peak pass is a real bargain ⇄ offers remarkably good value for money."
+                    "stem": "good value for money",
+                    "paraphrase": "well worth the modest ticket price",
+                    "ruleType": "释义解释",
+                    "zh": "性价比高，物有所值",
+                    "contextExample": "Three hours of coaching and boat hire proved well worth the modest fifteen-pound price. ⇄ Reviewers praised the sailing taster as great value for money."
                 },
                 {
                     "pairId": "para_l01_23",
-                    "stem": "quote",
-                    "paraphrase": "estimated cost given before work begins",
-                    "ruleType": "释义改写",
-                    "zh": "报价单，估价",
-                    "contextExample": "Ask three plumbers for a written quote ⇄ compare estimated costs given before repairs begin."
+                    "stem": "written quote",
+                    "paraphrase": "itemised cost estimate before repairs start",
+                    "ruleType": "词性转换",
+                    "zh": "书面报价估价单",
+                    "contextExample": "Always ask the roofer for an itemised cost estimate before any scaffolding goes up. ⇄ Compare at least two written quotes prior to hiring builders."
                 },
                 {
                     "pairId": "para_l01_24",
-                    "stem": "overdrawn",
-                    "paraphrase": "having spent more than is in the bank account",
-                    "ruleType": "释义改写",
-                    "zh": "账户透支",
-                    "contextExample": "Avoid going overdrawn ⇄ check your balance so you never spend more than is in the account."
+                    "stem": "tuition, rent and textbooks",
+                    "paraphrase": "overall living and study expenses",
+                    "ruleType": "上下义",
+                    "zh": "学费房租书本等综合开销",
+                    "contextExample": "Scholarship grants help cover seminar tuition, hall rent and required lab textbooks. ⇄ Bursaries ease students' overall living and study expenses."
                 },
                 {
                     "pairId": "para_l01_25",
-                    "stem": "suggested donation",
-                    "paraphrase": "voluntary contribution rather than a fixed ticket",
+                    "stem": "entry by donation",
+                    "paraphrase": "contribute whatever amount you wish",
                     "ruleType": "反义否定",
-                    "zh": "建议随喜捐赠（无固定票价）",
-                    "contextExample": "Entry is by suggested donation ⇄ visitors make a voluntary contribution rather than buying a ticket."
+                    "zh": "随喜捐赠入场（免固定门票）",
+                    "contextExample": "Concertgoers pay no fixed ticket price and simply contribute whatever amount they wish. ⇄ Admission to the cathedral organ recital is by voluntary donation."
                 },
                 {
                     "pairId": "para_l01_26",
-                    "stem": "early-bird rate",
-                    "paraphrase": "lower price for signing up ahead of the deadline",
-                    "ruleType": "释义改写",
-                    "zh": "早鸟优惠价",
-                    "contextExample": "Qualify for the early-bird rate ⇄ pay a lower conference price by signing up before May."
+                    "stem": "early-bird discount",
+                    "paraphrase": "lower fee for registering before May",
+                    "ruleType": "数量表达",
+                    "zh": "早鸟提前报名优惠",
+                    "contextExample": "Delegates pay a much lower conference fee by registering online before May first. ⇄ Sign up early to secure the early-bird discount."
                 }
             ]
         },
@@ -2153,210 +2153,210 @@ PARAPHRASE_BANK_V6: dict = {
                 {
                     "pairId": "para_l02_01",
                     "stem": "fortnightly",
-                    "paraphrase": "every two weeks",
-                    "ruleType": "释义改写",
+                    "paraphrase": "once every two weeks",
+                    "ruleType": "数量表达",
                     "zh": "每两周一次",
-                    "contextExample": "Garden waste is collected fortnightly ⇄ green bins are emptied every two weeks."
+                    "contextExample": "Green garden-waste wheelie bins are emptied by council lorries once every two weeks. ⇄ Kerbside compost collections run on a fortnightly schedule."
                 },
                 {
                     "pairId": "para_l02_02",
                     "stem": "postpone",
-                    "paraphrase": "put back to a later date",
-                    "ruleType": "近义替换",
+                    "paraphrase": "be put back until the following Thursday",
+                    "ruleType": "语态句式",
                     "zh": "推迟，延后",
-                    "contextExample": "Organisers postponed the choir rehearsal ⇄ put Thursday's session back to next week."
+                    "contextExample": "The orchestra rehearsal has been put back from Tuesday until the following Thursday. ⇄ Organisers had to postpone the evening practice session."
                 },
                 {
                     "pairId": "para_l02_03",
                     "stem": "call off",
-                    "paraphrase": "cancel altogether",
-                    "ruleType": "近义替换",
-                    "zh": "取消",
-                    "contextExample": "High winds forced them to call off sailing ⇄ the regatta had to be cancelled altogether."
+                    "paraphrase": "be cancelled altogether due to gales",
+                    "ruleType": "语态句式",
+                    "zh": "彻底取消",
+                    "contextExample": "Sunday's coastal rowing regatta was cancelled altogether due to severe gale warnings. ⇄ Harbour marshals decided to call off the boat race."
                 },
                 {
                     "pairId": "para_l02_04",
                     "stem": "bring forward",
-                    "paraphrase": "reschedule to an earlier time slot",
-                    "ruleType": "释义改写",
+                    "paraphrase": "move to an earlier morning slot",
+                    "ruleType": "语态句式",
                     "zh": "把（时间）提前",
-                    "contextExample": "The seminar was brought forward ⇄ was rescheduled from Friday afternoon to Wednesday morning."
+                    "contextExample": "Dr Patel moved Friday's tutorial to an earlier Wednesday morning slot instead. ⇄ The dissertation supervision meeting was brought forward two days."
                 },
                 {
                     "pairId": "para_l02_05",
                     "stem": "quarterly",
-                    "paraphrase": "once every three months",
-                    "ruleType": "释义改写",
+                    "paraphrase": "issued every three months",
+                    "ruleType": "数量表达",
                     "zh": "每季度一次",
-                    "contextExample": "Water meters are read quarterly ⇄ statements arrive once every three months."
+                    "contextExample": "Itemised water-meter statements are issued to households every three months. ⇄ Residents receive utility billing on a regular quarterly cycle."
                 },
                 {
                     "pairId": "para_l02_06",
                     "stem": "biannual",
-                    "paraphrase": "held twice a year",
-                    "ruleType": "释义改写",
+                    "paraphrase": "take place twice a year",
+                    "ruleType": "数量表达",
                     "zh": "一年两次的",
-                    "contextExample": "A biannual dental check-up ⇄ routine inspection appointments held twice a year."
+                    "contextExample": "Free dental hygiene check-ups take place twice a year in April and October. ⇄ Members are invited to attend a biannual clinic inspection."
                 },
                 {
                     "pairId": "para_l02_07",
                     "stem": "biennial",
-                    "paraphrase": "taking place every other year",
-                    "ruleType": "释义改写",
+                    "paraphrase": "staged once every second year",
+                    "ruleType": "数量表达",
                     "zh": "每两年一次的",
-                    "contextExample": "The biennial sculpture festival ⇄ an outdoor arts exhibition taking place every other year."
+                    "contextExample": "The international glass-sculpture festival is staged once every second year in Venice. ⇄ Curators spend eighteen months preparing the biennial exhibition."
                 },
                 {
                     "pairId": "para_l02_08",
-                    "stem": "punctual",
-                    "paraphrase": "starting strictly on schedule",
-                    "ruleType": "近义替换",
-                    "zh": "准时的，守时的",
-                    "contextExample": "Coaches depart punctually at eight ⇄ leave the forecourt strictly on schedule."
+                    "stem": "depart punctually",
+                    "paraphrase": "leave dead on eight o'clock",
+                    "ruleType": "释义解释",
+                    "zh": "准点发车",
+                    "contextExample": "Excursion coaches leave the museum forecourt dead on eight o'clock without waiting. ⇄ Field-trip buses depart punctually each Saturday morning."
                 },
                 {
                     "pairId": "para_l02_09",
-                    "stem": "behind schedule",
-                    "paraphrase": "running later than planned",
-                    "ruleType": "近义替换",
-                    "zh": "晚点，进度落后",
-                    "contextExample": "Roof repairs fell behind schedule ⇄ scaffolding work was running three weeks later than planned."
+                    "stem": "fall behind schedule",
+                    "paraphrase": "run three weeks later than planned",
+                    "ruleType": "数量表达",
+                    "zh": "进度滞后，晚点",
+                    "contextExample": "Bridge Masonry repairs are running three weeks later than planned after heavy rain. ⇄ Exterior restoration work has fallen behind schedule."
                 },
                 {
                     "pairId": "para_l02_10",
                     "stem": "round the clock",
-                    "paraphrase": "open twenty-four hours a day",
-                    "ruleType": "释义改写",
-                    "zh": "全天候，二十四小时不间断",
-                    "contextExample": "The study hub operates round the clock ⇄ remains open twenty-four hours a day during exams."
+                    "paraphrase": "stay open twenty-four hours a day",
+                    "ruleType": "数量表达",
+                    "zh": "全天候二十四小时不间断",
+                    "contextExample": "The engineering computer commons stays open twenty-four hours a day during May exams. ⇄ Final-year students enjoy round-the-clock library access."
                 },
                 {
                     "pairId": "para_l02_11",
                     "stem": "provisional date",
-                    "paraphrase": "temporary schedule subject to confirmation",
-                    "ruleType": "释义改写",
-                    "zh": "暂定日期（待确认）",
-                    "contextExample": "Pencil in a provisional date ⇄ set a temporary date subject to speaker confirmation."
+                    "paraphrase": "pencilled in subject to confirmation",
+                    "ruleType": "语态句式",
+                    "zh": "暂定待确认日期",
+                    "contextExample": "June twelfth has been pencilled in for the awards picnic subject to hall confirmation. ⇄ The committee announced a provisional date for the summer social."
                 },
                 {
                     "pairId": "para_l02_12",
                     "stem": "overdue",
-                    "paraphrase": "past the official return deadline",
-                    "ruleType": "释义改写",
-                    "zh": "逾期未还的，延误的",
-                    "contextExample": "Fines apply to overdue journals ⇄ charges accrue once books pass the official return deadline."
+                    "paraphrase": "kept past the two-week loan deadline",
+                    "ruleType": "语态句式",
+                    "zh": "逾期未还的",
+                    "contextExample": "Small daily fines accrue once short-loan journals are kept past the return deadline. ⇄ Borrowers cannot renew books while any item remains overdue."
                 },
                 {
                     "pairId": "para_l02_13",
                     "stem": "at short notice",
-                    "paraphrase": "with very little advance warning",
+                    "paraphrase": "with less than a day's warning",
                     "ruleType": "反义否定",
                     "zh": "临时通知，仓促之间",
-                    "contextExample": "Arrange cover at short notice ⇄ find a replacement tutor with very little advance warning."
+                    "contextExample": "Supply teachers are occasionally called in with less than a day's advance warning. ⇄ Staff sickness required finding a replacement tutor at short notice."
                 },
                 {
                     "pairId": "para_l02_14",
                     "stem": "weekday mornings",
-                    "paraphrase": "Monday to Friday before noon",
-                    "ruleType": "上下义归纳",
+                    "paraphrase": "Monday to Friday before twelve noon",
+                    "ruleType": "上下义",
                     "zh": "工作日上午",
-                    "contextExample": "Lap swimming runs on weekday mornings ⇄ lanes are reserved Monday to Friday before noon."
+                    "contextExample": "Adult lane-swimming sessions operate Monday to Friday before twelve noon only. ⇄ Retirees prefer quiet pool hours on weekday mornings."
                 },
                 {
                     "pairId": "para_l02_15",
-                    "stem": "bank holiday",
-                    "paraphrase": "official public day off",
-                    "ruleType": "近义替换",
-                    "zh": "法定公共假日",
-                    "contextExample": "Closed on bank holidays ⇄ clinics shut on every official public day off."
+                    "stem": "public bank holiday",
+                    "paraphrase": "closed on national days off",
+                    "ruleType": "反义否定",
+                    "zh": "法定公共休假日",
+                    "contextExample": "Suburban branch post offices remain closed on all statutory national days off. ⇄ Counter services do not operate on a public bank holiday."
                 },
                 {
                     "pairId": "para_l02_16",
                     "stem": "valid for twelve months",
-                    "paraphrase": "expires after one full year",
-                    "ruleType": "释义改写",
-                    "zh": "有效期一年",
-                    "contextExample": "Permits remain valid for twelve months ⇄ your parking pass expires after one full year."
+                    "paraphrase": "expire exactly one year after purchase",
+                    "ruleType": "数量表达",
+                    "zh": "有效期十二个月/一年",
+                    "contextExample": "Annual railcards expire exactly one full year after the date of purchase. ⇄ Your commuter parking permit remains valid for twelve months."
                 },
                 {
                     "pairId": "para_l02_17",
                     "stem": "drop-in session",
-                    "paraphrase": "no fixed appointment time required",
-                    "ruleType": "反义否定",
+                    "paraphrase": "attend without booking an appointment",
+                    "ruleType": "释义解释",
                     "zh": "免预约随到随询时段",
-                    "contextExample": "Wednesday is a drop-in session ⇄ students may attend with no fixed appointment time required."
+                    "contextExample": "Undergraduates can walk in on Wednesdays and attend without booking an appointment. ⇄ The campus careers hub runs a weekly drop-in session for students."
                 },
                 {
                     "pairId": "para_l02_18",
-                    "stem": "rush hour",
-                    "paraphrase": "peak commuting period",
-                    "ruleType": "近义替换",
-                    "zh": "上下班交通高峰期",
-                    "contextExample": "Avoid travelling during rush hour ⇄ cycle paths get crowded in the peak commuting period."
+                    "stem": "morning rush hour",
+                    "paraphrase": "peak commuting period between seven and nine",
+                    "ruleType": "数量表达",
+                    "zh": "早高峰通勤时段",
+                    "contextExample": "Dedicated bus lanes operate during the peak commuting period between seven and nine. ⇄ Cyclists avoid the ring road throughout morning rush hour."
                 },
                 {
                     "pairId": "para_l02_19",
-                    "stem": "interval",
-                    "paraphrase": "short break halfway through a performance",
-                    "ruleType": "释义改写",
-                    "zh": "幕间休息",
-                    "contextExample": "Refreshments are served during the interval ⇄ drinks await in the short break halfway through."
+                    "stem": "twenty-minute interval",
+                    "paraphrase": "short break halfway through the play",
+                    "ruleType": "数量表达",
+                    "zh": "演出中场幕间休息",
+                    "contextExample": "Ice cream and coffee are served during a short break halfway through the drama. ⇄ Audience members stretch their legs in the twenty-minute interval."
                 },
                 {
                     "pairId": "para_l02_20",
-                    "stem": "adjourn",
-                    "paraphrase": "pause the meeting and resume later",
-                    "ruleType": "释义改写",
+                    "stem": "adjourn the meeting",
+                    "paraphrase": "pause discussions and resume after lunch",
+                    "ruleType": "语态句式",
                     "zh": "休会，暂停后继续",
-                    "contextExample": "The chair adjourned the hearing ⇄ paused the committee meeting to resume after lunch."
+                    "contextExample": "The committee chair paused budget discussions at noon to resume after lunch. ⇄ Councillors voted to adjourn the planning hearing briefly."
                 },
                 {
                     "pairId": "para_l02_21",
                     "stem": "on a daily basis",
                     "paraphrase": "every single day",
-                    "ruleType": "词性转换",
+                    "ruleType": "语态句式",
                     "zh": "每天，日常地",
-                    "contextExample": "Filters are checked on a daily basis ⇄ technicians inspect water pumps every single day."
+                    "contextExample": "Engineers inspect the filtration pumps every single day before the pool opens. ⇄ Water-treatment equipment at the leisure centre is checked on a daily basis."
                 },
                 {
                     "pairId": "para_l02_22",
                     "stem": "seasonal opening",
-                    "paraphrase": "closed during the winter months",
+                    "paraphrase": "shut to visitors throughout winter",
                     "ruleType": "反义否定",
                     "zh": "季节性开放（冬季闭馆）",
-                    "contextExample": "The lighthouse has seasonal opening ⇄ welcomes visitors from April to October and closes in winter."
+                    "contextExample": "The clifftop lighthouse shuts to visitors from November right through until Easter. ⇄ Coastal heritage towers operate on restricted seasonal opening."
                 },
                 {
                     "pairId": "para_l02_23",
-                    "stem": "duration",
-                    "paraphrase": "total length of time it lasts",
-                    "ruleType": "释义改写",
-                    "zh": "持续时长",
-                    "contextExample": "A workshop of two hours' duration ⇄ the pottery class has a total length of two hours."
+                    "stem": "two-hour duration",
+                    "paraphrase": "last for a full hundred and twenty minutes",
+                    "ruleType": "数量表达",
+                    "zh": "持续两小时时长",
+                    "contextExample": "Each guided pottery-throwing workshop lasts for a full hundred and twenty minutes. ⇄ Beginners book a practical session of two-hour duration."
                 },
                 {
                     "pairId": "para_l02_24",
                     "stem": "deadline extension",
-                    "paraphrase": "extra days granted to submit work",
-                    "ruleType": "释义改写",
-                    "zh": "截止日期顺延/宽限期",
-                    "contextExample": "Apply for a deadline extension ⇄ request seven extra days to submit your dissertation."
+                    "paraphrase": "grant five extra days to hand in work",
+                    "ruleType": "数量表达",
+                    "zh": "截止日期顺延宽限",
+                    "contextExample": "Tutors granted hospitalized students five extra days to hand in lab reports. ⇄ Medical certificates are required for a coursework deadline extension."
                 },
                 {
                     "pairId": "para_l02_25",
-                    "stem": "prior engagement",
-                    "paraphrase": "existing commitment arranged earlier",
-                    "ruleType": "近义替换",
-                    "zh": "事先约好的安排",
-                    "contextExample": "Unable to attend due to a prior engagement ⇄ tied up with an existing commitment arranged earlier."
+                    "stem": "prior commitment",
+                    "paraphrase": "already promised to attend another event",
+                    "ruleType": "语态句式",
+                    "zh": "事先已约好的安排",
+                    "contextExample": "Professor Grant had already promised to chair a conference in Leeds that Friday. ⇄ The keynote speaker apologised due to a prior commitment."
                 },
                 {
                     "pairId": "para_l02_26",
-                    "stem": "phased in",
-                    "paraphrase": "introduced step by step over several months",
-                    "ruleType": "释义改写",
+                    "stem": "phased in gradually",
+                    "paraphrase": "rolled out in three stages over six months",
+                    "ruleType": "语态句式",
                     "zh": "分阶段逐步推行",
-                    "contextExample": "Smart ticketing will be phased in ⇄ new gates are being introduced step by step over six months."
+                    "contextExample": "Contactless smart gates will be rolled out in three stages across six months. ⇄ Paperless tram ticketing is being phased in gradually."
                 }
             ]
         },
@@ -2369,210 +2369,210 @@ PARAPHRASE_BANK_V6: dict = {
                 {
                     "pairId": "para_l03_01",
                     "stem": "adjacent to",
-                    "paraphrase": "right next to",
-                    "ruleType": "近义替换",
+                    "paraphrase": "stand right next door to",
+                    "ruleType": "释义解释",
                     "zh": "紧挨着，毗邻",
-                    "contextExample": "The cycle shelter is adjacent to reception ⇄ stands right next to the main entrance."
+                    "contextExample": "The covered bicycle shelter stands right next door to the glass reception lobby. ⇄ Commuter bike racks are located immediately adjacent to the entrance."
                 },
                 {
                     "pairId": "para_l03_02",
                     "stem": "at full capacity",
-                    "paraphrase": "completely booked up",
-                    "ruleType": "近义替换",
-                    "zh": "满员，满负荷",
-                    "contextExample": "Saturday's pottery class is at full capacity ⇄ all sixteen places are completely booked up."
+                    "paraphrase": "every single seat has been booked",
+                    "ruleType": "数量表达",
+                    "zh": "满员，座无虚席",
+                    "contextExample": "Every single bench seat in Saturday's woodworking class has already been booked. ⇄ The weekend craft workshop is operating at full capacity."
                 },
                 {
                     "pairId": "para_l03_03",
                     "stem": "renovate",
-                    "paraphrase": "refurbish and modernise",
-                    "ruleType": "近义替换",
+                    "paraphrase": "undergo complete interior refurbishment",
+                    "ruleType": "词性转换",
                     "zh": "翻新，装修改造",
-                    "contextExample": "The old granary was renovated ⇄ builders refurbished and modernised the brick warehouse."
+                    "contextExample": "The Victorian grain warehouse underwent complete interior refurbishment last autumn. ⇄ Council architects renovated the harbourside brick building."
                 },
                 {
                     "pairId": "para_l03_04",
                     "stem": "within walking distance",
-                    "paraphrase": "only a short stroll away",
-                    "ruleType": "近义替换",
+                    "paraphrase": "less than ten minutes away on foot",
+                    "ruleType": "数量表达",
                     "zh": "步行可达，很近",
-                    "contextExample": "Shops lie within walking distance ⇄ the supermarket is only a five-minute stroll away."
+                    "contextExample": "Two supermarkets and a chemist lie less than ten minutes away on foot. ⇄ Essential shops sit within easy walking distance of the hostel."
                 },
                 {
                     "pairId": "para_l03_05",
-                    "stem": "opposite",
-                    "paraphrase": "directly across the road from",
-                    "ruleType": "释义改写",
+                    "stem": "directly opposite",
+                    "paraphrase": "face each other across High Street",
+                    "ruleType": "语态句式",
                     "zh": "在……正对面",
-                    "contextExample": "Wait opposite the pharmacy ⇄ stand directly across the road from the chemist's."
+                    "contextExample": "The new community pharmacy faces the town library directly across High Street. ⇄ Wait at the bus stop directly opposite the lending library."
                 },
                 {
                     "pairId": "para_l03_06",
                     "stem": "on the outskirts",
-                    "paraphrase": "at the outer edge of the city",
-                    "ruleType": "释义改写",
+                    "paraphrase": "built along the outer rim of town",
+                    "ruleType": "语态句式",
                     "zh": "在市郊，城边",
-                    "contextExample": "A retail park on the outskirts ⇄ new warehouses built at the outer edge of the city."
+                    "contextExample": "A new park-and-ride terminal was built along the northern outer rim of town. ⇄ Long-stay coach parking sits on the outskirts of the city."
                 },
                 {
                     "pairId": "para_l03_07",
                     "stem": "convert into",
-                    "paraphrase": "turn an old building to a new purpose",
-                    "ruleType": "释义改写",
+                    "paraphrase": "be adapted to serve as art studios",
+                    "ruleType": "语态句式",
                     "zh": "改建为，改造用途",
-                    "contextExample": "Stables were converted into studios ⇄ architects turned the old stables into craft rooms."
+                    "contextExample": "Disused brick tram sheds were adapted to serve as bright sunlit pottery studios. ⇄ Developers converted the historic depot into community workshops."
                 },
                 {
                     "pairId": "para_l03_08",
                     "stem": "demolish",
-                    "paraphrase": "knock down completely",
-                    "ruleType": "近义替换",
+                    "paraphrase": "be knocked down to clear space",
+                    "ruleType": "语态句式",
                     "zh": "拆除，推倒",
-                    "contextExample": "The unsafe pavilion was demolished ⇄ crews knocked down the wooden structure completely."
+                    "contextExample": "The rotting timber boathouse was knocked down last winter to clear shoreline space. ⇄ Safety inspectors ordered crews to demolish the unstable structure."
                 },
                 {
                     "pairId": "para_l03_09",
                     "stem": "wheelchair accessible",
-                    "paraphrase": "equipped with step-free ramps and lifts",
-                    "ruleType": "释义改写",
+                    "paraphrase": "fitted with step-free ramps and wide lifts",
+                    "ruleType": "语态句式",
                     "zh": "无障碍轮椅可通行的",
-                    "contextExample": "All galleries are wheelchair accessible ⇄ every floor is equipped with step-free ramps and lifts."
+                    "contextExample": "Every exhibition gallery is fitted with step-free ramps and wide passenger lifts. ⇄ The entire science museum is fully wheelchair accessible."
                 },
                 {
                     "pairId": "para_l03_10",
-                    "stem": "overlooking",
-                    "paraphrase": "offering an unobstructed view down towards",
-                    "ruleType": "释义改写",
-                    "zh": "俯瞰，面朝",
-                    "contextExample": "A terrace overlooking the harbour ⇄ a balcony offering an unobstructed view down towards boats."
+                    "stem": "overlooking the harbour",
+                    "paraphrase": "command an open view across the boats",
+                    "ruleType": "词性转换",
+                    "zh": "俯瞰海港",
+                    "contextExample": "Upstairs reading desks command an uninterrupted view across the moored fishing boats. ⇄ Visitors relax on a sunlit terrace overlooking the harbour."
                 },
                 {
                     "pairId": "para_l03_11",
                     "stem": "tucked away",
-                    "paraphrase": "hidden in a quiet corner",
-                    "ruleType": "近义替换",
+                    "paraphrase": "hidden quietly behind the conservatory",
+                    "ruleType": "语态句式",
                     "zh": "隐藏在僻静角落",
-                    "contextExample": "The herb garden is tucked away ⇄ lies hidden in a quiet corner behind the conservatory."
+                    "contextExample": "A fragrant medicinal herb garden lies hidden quietly behind the glass conservatory. ⇄ The quiet seating courtyard is tucked away off the main path."
                 },
                 {
                     "pairId": "para_l03_12",
                     "stem": "spacious",
-                    "paraphrase": "plenty of room to move around",
+                    "paraphrase": "offer plenty of room to stretch out",
                     "ruleType": "词性转换",
                     "zh": "宽敞的",
-                    "contextExample": "The upstairs rehearsal hall is spacious ⇄ gives dancers plenty of room to move around."
+                    "contextExample": "The top-floor yoga studio offers twenty mats plenty of room to stretch out. ⇄ Members praised the bright, spacious exercise hall."
                 },
                 {
                     "pairId": "para_l03_13",
                     "stem": "cramped",
-                    "paraphrase": "short of space and overcrowded",
+                    "paraphrase": "far too narrow and short of legroom",
                     "ruleType": "反义否定",
                     "zh": "狭窄拥挤的",
-                    "contextExample": "The basement locker area felt cramped ⇄ was short of space and overcrowded at noon."
+                    "contextExample": "Basement changing cubicles felt far too narrow and short of bench space at noon. ⇄ Swimmers complained about cramped locker facilities."
                 },
                 {
                     "pairId": "para_l03_14",
                     "stem": "pedestrian-only zone",
-                    "paraphrase": "closed to all motor traffic",
+                    "paraphrase": "closed to all motor vehicles",
                     "ruleType": "反义否定",
-                    "zh": "步行街区（禁止机动车通行）",
-                    "contextExample": "Market Square became a pedestrian-only zone ⇄ was closed to all motor traffic last spring."
+                    "zh": "步行街区（禁行机动车）",
+                    "contextExample": "Cobblestone Market Square was permanently closed to cars and delivery lorries in May. ⇄ The historic shopping arcade is now a pedestrian-only zone."
                 },
                 {
                     "pairId": "para_l03_15",
-                    "stem": "junction",
-                    "paraphrase": "point where two main roads meet",
-                    "ruleType": "释义改写",
-                    "zh": "交叉路口",
-                    "contextExample": "Turn left at the traffic-light junction ⇄ branch off at the point where Mill Road meets High Street."
+                    "stem": "at the road junction",
+                    "paraphrase": "where Mill Lane crosses Station Road",
+                    "ruleType": "语态句式",
+                    "zh": "在道路交叉口",
+                    "contextExample": "Turn sharp left at the traffic lights where Mill Lane crosses Station Road. ⇄ The red postbox stands right at the main road junction."
                 },
                 {
                     "pairId": "para_l03_16",
-                    "stem": "annexe",
-                    "paraphrase": "extension wing attached to the main building",
-                    "ruleType": "释义改写",
-                    "zh": "附属建筑，配楼",
-                    "contextExample": "Seminars meet in the library annexe ⇄ use the modern extension wing attached to the main hall."
+                    "stem": "library annexe",
+                    "paraphrase": "modern wing built onto the side",
+                    "ruleType": "语态句式",
+                    "zh": "图书馆附属配楼",
+                    "contextExample": "Quiet group-study pods occupy the modern glass wing built onto the east wall. ⇄ Evening seminars meet inside the newly opened library annexe."
                 },
                 {
                     "pairId": "para_l03_17",
                     "stem": "out of bounds",
-                    "paraphrase": "restricted to authorised staff only",
+                    "paraphrase": "no unauthorised visitors permitted inside",
                     "ruleType": "反义否定",
                     "zh": "禁止入内，非请莫入",
-                    "contextExample": "The laboratory corridor is out of bounds ⇄ access is restricted to authorised technical staff only."
+                    "contextExample": "No visitors without lab badges are permitted inside the radiation storage corridor. ⇄ The basement archive remains strictly out of bounds to tours."
                 },
                 {
                     "pairId": "para_l03_18",
-                    "stem": "soundproofed",
-                    "paraphrase": "fitted with acoustic insulation against noise",
-                    "ruleType": "释义改写",
-                    "zh": "隔音的",
-                    "contextExample": "Practice booths are fully soundproofed ⇄ rooms are fitted with acoustic panels against outside noise."
+                    "stem": "fully soundproofed",
+                    "paraphrase": "lined with thick acoustic wall panels",
+                    "ruleType": "语态句式",
+                    "zh": "完全隔音的",
+                    "contextExample": "Drum rehearsal booths are lined with thick acoustic foam panels to block noise. ⇄ Basement music rooms were fully soundproofed over summer."
                 },
                 {
                     "pairId": "para_l03_19",
                     "stem": "relocate",
-                    "paraphrase": "move premises to a different site",
-                    "ruleType": "释义改写",
+                    "paraphrase": "transfer operations to a larger site",
+                    "ruleType": "词性转换",
                     "zh": "搬迁，迁址",
-                    "contextExample": "The dental clinic relocated ⇄ moved its premises to a larger site near the station."
+                    "contextExample": "The physiotherapy clinic transferred all patient appointments to a larger riverside site. ⇄ Expanding demand persuaded the practice to relocate."
                 },
                 {
                     "pairId": "para_l03_20",
-                    "stem": "ground floor",
-                    "paraphrase": "street level upon entering",
-                    "ruleType": "近义替换",
-                    "zh": "一楼，底层",
-                    "contextExample": "Lockers sit on the ground floor ⇄ are located at street level immediately upon entering."
+                    "stem": "on the ground floor",
+                    "paraphrase": "at street level straight inside the doors",
+                    "ruleType": "释义解释",
+                    "zh": "在一楼大厅层",
+                    "contextExample": "Left-luggage lockers sit at street level straight inside the revolving glass doors. ⇄ Heavy backpacks can be stored on the ground floor."
                 },
                 {
                     "pairId": "para_l03_21",
-                    "stem": "cul-de-sac",
-                    "paraphrase": "dead-end street with no through traffic",
-                    "ruleType": "释义改写",
-                    "zh": "死胡同，尽头路",
-                    "contextExample": "The cottage stands in a quiet cul-de-sac ⇄ sits on a dead-end street with no through traffic."
+                    "stem": "quiet cul-de-sac",
+                    "paraphrase": "no-through lane without passing traffic",
+                    "ruleType": "反义否定",
+                    "zh": "无过境车流的尽头小巷",
+                    "contextExample": "The cottage sits at the end of a leafy no-through lane without passing cars. ⇄ Families preferred houses along a quiet residential cul-de-sac."
                 },
                 {
                     "pairId": "para_l03_22",
-                    "stem": "amenities",
-                    "paraphrase": "on-site facilities such as lockers and cafes",
-                    "ruleType": "上下义归纳",
-                    "zh": "配套便利设施",
-                    "contextExample": "Excellent campsite amenities ⇄ clean on-site facilities including showers, laundry and a cafe."
+                    "stem": "on-site amenities",
+                    "paraphrase": "hot showers, laundry rooms and a cafe",
+                    "ruleType": "上下义",
+                    "zh": "场地配套便利设施",
+                    "contextExample": "Holidaymakers praised the spotless hot showers, coin laundry rooms and camp cafe. ⇄ Ticket prices include full access to all on-site amenities."
                 },
                 {
                     "pairId": "para_l03_23",
                     "stem": "well ventilated",
-                    "paraphrase": "supplied with steady fresh airflow",
-                    "ruleType": "释义改写",
+                    "paraphrase": "extractor fans keep fresh air circulating",
+                    "ruleType": "语态句式",
                     "zh": "通风良好的",
-                    "contextExample": "Kiln workshops must be well ventilated ⇄ need extractor fans supplying steady fresh airflow."
+                    "contextExample": "Ceiling extractor fans keep fresh outdoor air circulating through the welding bay. ⇄ Oil-painting studios must remain well ventilated at all times."
                 },
                 {
                     "pairId": "para_l03_24",
-                    "stem": "en-suite",
-                    "paraphrase": "having a private bathroom attached",
-                    "ruleType": "释义改写",
+                    "stem": "en-suite bedroom",
+                    "paraphrase": "study room with its own private shower",
+                    "ruleType": "词性转换",
                     "zh": "带独立卫浴的卧室",
-                    "contextExample": "Upgrade to an en-suite single room ⇄ book a dormitory room having a private bathroom attached."
+                    "contextExample": "Postgraduate halls feature single study rooms each fitted with a private shower pod. ⇄ International students often request an en-suite bedroom."
                 },
                 {
                     "pairId": "para_l03_25",
                     "stem": "maximum occupancy",
-                    "paraphrase": "upper limit on how many people may enter",
-                    "ruleType": "释义改写",
+                    "paraphrase": "fire rules cap attendance at eighty",
+                    "ruleType": "数量表达",
                     "zh": "最大容纳人数上限",
-                    "contextExample": "Fire rules set a maximum occupancy of eighty ⇄ place an upper limit on how many guests may enter."
+                    "contextExample": "Municipal fire regulations cap recital-hall attendance strictly at eighty seated guests. ⇄ Ushers count heads so the room never exceeds maximum occupancy."
                 },
                 {
                     "pairId": "para_l03_26",
-                    "stem": "bypass",
-                    "paraphrase": "ring road going around the town centre",
-                    "ruleType": "释义改写",
-                    "zh": "绕城公路，旁道",
-                    "contextExample": "Lorries now take the northern bypass ⇄ use the new ring road going around the historic town centre."
+                    "stem": "northern bypass",
+                    "paraphrase": "ring road diverting lorries around town",
+                    "ruleType": "语态句式",
+                    "zh": "北侧绕城公路",
+                    "contextExample": "A new dual-carriageway ring road diverts heavy quarry lorries around the old centre. ⇄ Long-distance freight traffic now uses the northern bypass."
                 }
             ]
         },
@@ -2584,211 +2584,211 @@ PARAPHRASE_BANK_V6: dict = {
             "pairs": [
                 {
                     "pairId": "para_l04_01",
-                    "stem": "drawback",
-                    "paraphrase": "downside / limitation",
-                    "ruleType": "近义替换",
-                    "zh": "缺点，弊端",
-                    "contextExample": "The main drawback of postal surveys ⇄ a major downside and limitation is low response rates."
+                    "stem": "major drawback",
+                    "paraphrase": "chief downside lies in low response rates",
+                    "ruleType": "释义解释",
+                    "zh": "主要缺点与弊端",
+                    "contextExample": "The chief downside of postal questionnaires lies in their disappointingly low return rates. ⇄ Low participation proved a major drawback of mail surveys."
                 },
                 {
                     "pairId": "para_l04_02",
                     "stem": "mandatory",
-                    "paraphrase": "compulsory for all participants",
-                    "ruleType": "近义替换",
+                    "paraphrase": "attendance is required of every entrant",
+                    "ruleType": "语态句式",
                     "zh": "必修的，强制性的",
-                    "contextExample": "Lab safety induction is mandatory ⇄ attendance is compulsory for all first-year students."
+                    "contextExample": "Attendance at Wednesday's chemical-safety briefing is required of every lab entrant. ⇄ The induction workshop is mandatory for first-year students."
                 },
                 {
                     "pairId": "para_l04_03",
-                    "stem": "optional",
-                    "paraphrase": "left to personal choice / elective",
-                    "ruleType": "近义替换",
-                    "zh": "选修的，自愿选择的",
-                    "contextExample": "The field trip to York is optional ⇄ joining the excursion is an elective left to personal choice."
+                    "stem": "optional module",
+                    "paraphrase": "elective unit chosen at students' discretion",
+                    "ruleType": "词性转换",
+                    "zh": "选修模块课程",
+                    "contextExample": "Marine photography is an elective unit chosen entirely at final-year students' discretion. ⇄ Field illustration runs as an optional summer module."
                 },
                 {
                     "pairId": "para_l04_04",
                     "stem": "be in two minds",
-                    "paraphrase": "hesitate and remain undecided",
-                    "ruleType": "释义改写",
+                    "paraphrase": "hesitate between two research topics",
+                    "ruleType": "释义解释",
                     "zh": "犹豫不决，拿不定主意",
-                    "contextExample": "I am still in two minds about the topic ⇄ I hesitate and remain undecided between two case studies."
+                    "contextExample": "Liam is still hesitating between coastal erosion and urban heat-island case studies. ⇄ Both partners remain in two minds over their dissertation focus."
                 },
                 {
                     "pairId": "para_l04_05",
                     "stem": "see eye to eye",
-                    "paraphrase": "fully agree with each other",
-                    "ruleType": "释义改写",
+                    "paraphrase": "be in complete agreement over",
+                    "ruleType": "词性转换",
                     "zh": "看法完全一致",
-                    "contextExample": "Both teammates saw eye to eye on slides ⇄ fully agreed with each other about visual charts."
+                    "contextExample": "Both seminar speakers were in complete agreement over trimming the intro slides. ⇄ The project pair saw eye to eye on presentation structure."
                 },
                 {
                     "pairId": "para_l04_06",
                     "stem": "out of the question",
-                    "paraphrase": "completely unfeasible and rejected",
+                    "paraphrase": "impossible within our tight three-week deadline",
                     "ruleType": "反义否定",
                     "zh": "绝无可能，不予考虑",
-                    "contextExample": "Re-interviewing fifty firms is out of the question ⇄ is completely unfeasible given our deadline."
+                    "contextExample": "Interviewing fifty hospital wards proved impossible within our tight three-week deadline. ⇄ Expanding the clinical survey was completely out of the question."
                 },
                 {
                     "pairId": "para_l04_07",
-                    "stem": "shortcoming",
-                    "paraphrase": "weakness in the methodology",
-                    "ruleType": "近义替换",
-                    "zh": "缺陷，不足之处",
-                    "contextExample": "The tutor pointed out a shortcoming ⇄ highlighted a clear weakness in our sampling method."
+                    "stem": "methodological shortcoming",
+                    "paraphrase": "flaw in how participants were selected",
+                    "ruleType": "释义解释",
+                    "zh": "研究方法上的缺陷",
+                    "contextExample": "The external examiner spotted a serious flaw in how control-group households were picked. ⇄ Biased recruitment remained a key methodological shortcoming."
                 },
                 {
                     "pairId": "para_l04_08",
-                    "stem": "unanimous",
-                    "paraphrase": "agreed upon by everyone in the group",
-                    "ruleType": "释义改写",
-                    "zh": "全体一致同意的",
-                    "contextExample": "The panel reached a unanimous verdict ⇄ the decision was agreed upon by everyone in the group."
+                    "stem": "reach a unanimous decision",
+                    "paraphrase": "every panel member voted in favour",
+                    "ruleType": "数量表达",
+                    "zh": "达成全体一致决定",
+                    "contextExample": "Every single grant-committee member voted in favour of funding the wetland archive. ⇄ Assessors reached a unanimous decision on the research award."
                 },
                 {
                     "pairId": "para_l04_09",
                     "stem": "tedious",
-                    "paraphrase": "monotonous and overly repetitive",
-                    "ruleType": "近义替换",
+                    "paraphrase": "repetitive and mind-numbingly dull",
+                    "ruleType": "释义解释",
                     "zh": "乏味冗长的，枯燥的",
-                    "contextExample": "Transcribing tapes proved tedious ⇄ typing every word felt monotonous and overly repetitive."
+                    "contextExample": "Manually coding four hundred hours of interview audio felt repetitive and dull. ⇄ Students found raw tape transcription unexpectedly tedious."
                 },
                 {
                     "pairId": "para_l04_10",
-                    "stem": "narrow down",
-                    "paraphrase": "focus on a smaller, more manageable scope",
-                    "ruleType": "释义改写",
+                    "stem": "narrow down the scope",
+                    "paraphrase": "focus on a single decade instead",
+                    "ruleType": "数量表达",
                     "zh": "缩小选题范围",
-                    "contextExample": "You should narrow down your thesis ⇄ focus on a smaller, more manageable historical period."
+                    "contextExample": "Dr Morales advised focusing on a single post-war decade instead of a whole century. ⇄ The tutor urged us to narrow down our essay scope."
                 },
                 {
                     "pairId": "para_l04_11",
                     "stem": "behind the times",
-                    "paraphrase": "relying on outdated methods",
-                    "ruleType": "释义改写",
-                    "zh": "落伍的，方法过时的",
-                    "contextExample": "The textbook felt behind the times ⇄ relied on outdated eighties software examples."
+                    "paraphrase": "rely on outdated nineties case studies",
+                    "ruleType": "反义否定",
+                    "zh": "落伍的，材料过时的",
+                    "contextExample": "Chapter four relied heavily on outdated nineties retail case studies before smartphones. ⇄ Reviewers felt the recommended textbook was behind the times."
                 },
                 {
                     "pairId": "para_l04_12",
                     "stem": "first-hand data",
-                    "paraphrase": "primary evidence gathered directly in the field",
-                    "ruleType": "近义替换",
-                    "zh": "一手调研数据",
-                    "contextExample": "Collect your own first-hand data ⇄ gather primary evidence directly through interviews."
+                    "paraphrase": "measurements gathered directly in the field",
+                    "ruleType": "语态句式",
+                    "zh": "一手实地调研数据",
+                    "contextExample": "Water-clarity measurements were gathered directly in the estuary by student kayakers. ⇄ Marks rewarded projects collecting original first-hand data."
                 },
                 {
                     "pairId": "para_l04_13",
                     "stem": "insufficient sample size",
-                    "paraphrase": "too few respondents surveyed",
-                    "ruleType": "释义改写",
+                    "paraphrase": "far too few households were interviewed",
+                    "ruleType": "数量表达",
                     "zh": "样本量过小/不足",
-                    "contextExample": "Critics cited an insufficient sample size ⇄ complained that too few households were surveyed."
+                    "contextExample": "Only fourteen commuters were interviewed, far too few to represent the whole suburb. ⇄ The pilot report suffered from an insufficient sample size."
                 },
                 {
                     "pairId": "para_l04_14",
-                    "stem": "biased",
-                    "paraphrase": "skewed towards one side rather than neutral",
-                    "ruleType": "反义否定",
-                    "zh": "有偏见的，样本失衡的",
-                    "contextExample": "Leading questions produce biased answers ⇄ yield results skewed towards one side rather than neutral."
+                    "stem": "heavily biased",
+                    "paraphrase": "skewed toward affluent city commuters",
+                    "ruleType": "语态句式",
+                    "zh": "存在严重样本偏差的",
+                    "contextExample": "Lunchtime café interviews were skewed heavily toward salaried city-centre office staff. ⇄ Tutor feedback warned that our street poll looked biased."
                 },
                 {
                     "pairId": "para_l04_15",
                     "stem": "feasible",
-                    "paraphrase": "realistic and practical to carry out",
-                    "ruleType": "近义替换",
-                    "zh": "可行的，切合实际的",
-                    "contextExample": "Testing twenty commuters is feasible ⇄ proves realistic and practical to carry out in one week."
+                    "paraphrase": "realistic to complete within one semester",
+                    "ruleType": "释义解释",
+                    "zh": "切实可行的",
+                    "contextExample": "Testing thirty soil plots proved realistic to complete within a twelve-week semester. ⇄ Our supervisor confirmed the revised lab plan was feasible."
                 },
                 {
                     "pairId": "para_l04_16",
                     "stem": "overambitious",
-                    "paraphrase": "trying to cover far too much at once",
-                    "ruleType": "释义改写",
+                    "paraphrase": "attempt to cover far too many variables",
+                    "ruleType": "数量表达",
                     "zh": "过于贪大求全的",
-                    "contextExample": "Our initial outline was overambitious ⇄ tried to cover far too many industries at once."
+                    "contextExample": "Our first draft attempted to track twelve economic variables across eight countries at once. ⇄ The adviser warned that our research outline was overambitious."
                 },
                 {
                     "pairId": "para_l04_17",
                     "stem": "leave out",
-                    "paraphrase": "omit from the final presentation",
-                    "ruleType": "近义替换",
+                    "paraphrase": "be omitted from the final slides",
+                    "ruleType": "语态句式",
                     "zh": "删去，省掉",
-                    "contextExample": "Let us leave out Appendix B ⇄ omit those raw tables from the final ten-minute presentation."
+                    "contextExample": "Dense regression appendices should be omitted from the ten-minute oral slide deck. ⇄ Let us leave out raw statistical tables during the talk."
                 },
                 {
                     "pairId": "para_l04_18",
-                    "stem": "concise",
-                    "paraphrase": "brief and straight to the point",
-                    "ruleType": "近义替换",
-                    "zh": "简明扼要的",
-                    "contextExample": "Keep slide bullet points concise ⇄ make every heading brief and straight to the point."
+                    "stem": "keep headings concise",
+                    "paraphrase": "use no more than five words per bullet",
+                    "ruleType": "数量表达",
+                    "zh": "保持标题简明扼要",
+                    "contextExample": "Poster guidelines advise using no more than five crisp words per bullet point. ⇄ Visual slides work best when speakers keep headings concise."
                 },
                 {
                     "pairId": "para_l04_19",
-                    "stem": "empirical",
-                    "paraphrase": "based on real observation and experiment",
-                    "ruleType": "释义改写",
-                    "zh": "实证的，经验观察的",
-                    "contextExample": "Backed by empirical findings ⇄ supported by measurements based on real lab observation."
+                    "stem": "empirical evidence",
+                    "paraphrase": "findings grounded in controlled experiments",
+                    "ruleType": "语态句式",
+                    "zh": "实证实验证据",
+                    "contextExample": "Claims must be supported by findings grounded in repeatable controlled lab experiments. ⇄ Examiners expect empirical evidence rather than anecdote."
                 },
                 {
                     "pairId": "para_l04_20",
                     "stem": "have reservations about",
-                    "paraphrase": "harbour doubts regarding the plan",
-                    "ruleType": "近义替换",
-                    "zh": "对……持保留/怀疑态度",
-                    "contextExample": "Dr Evans had reservations about questionnaires ⇄ harboured doubts regarding self-reported diaries."
+                    "paraphrase": "express serious doubts regarding",
+                    "ruleType": "词性转换",
+                    "zh": "对……持保留怀疑态度",
+                    "contextExample": "Professor Lin expressed serious doubts regarding self-reported teenager sleep diaries. ⇄ Our supervisor had reservations about unverified questionnaire logs."
                 },
                 {
                     "pairId": "para_l04_21",
-                    "stem": "peer-reviewed",
-                    "paraphrase": "evaluated by independent academic specialists",
-                    "ruleType": "释义改写",
-                    "zh": "经同行评审的",
-                    "contextExample": "Cite only peer-reviewed journals ⇄ rely on articles evaluated by independent academic specialists."
+                    "stem": "peer-reviewed articles",
+                    "paraphrase": "papers vetted by independent specialists",
+                    "ruleType": "语态句式",
+                    "zh": "经同行专家评审的论文",
+                    "contextExample": "Literature reviews should cite only papers vetted in advance by independent specialists. ⇄ Stick to peer-reviewed journal articles for your bibliography."
                 },
                 {
                     "pairId": "para_l04_22",
-                    "stem": "plagiarism",
-                    "paraphrase": "copying uncredited material from other sources",
-                    "ruleType": "释义改写",
-                    "zh": "抄袭，学术剽窃",
-                    "contextExample": "Strict penalties for plagiarism ⇄ zero tolerance for copying uncredited material from articles."
+                    "stem": "penalties for plagiarism",
+                    "paraphrase": "fail to credit quoted authors properly",
+                    "ruleType": "反义否定",
+                    "zh": "学术剽窃/漏标引用的处罚",
+                    "contextExample": "Marks are deducted whenever essays fail to credit quoted researchers properly. ⇄ Faculty handbooks outline strict penalties for plagiarism."
                 },
                 {
                     "pairId": "para_l04_23",
-                    "stem": "hands-on experience",
-                    "paraphrase": "practical fieldwork rather than pure theory",
+                    "stem": "hands-on placement",
+                    "paraphrase": "gain practical lab experience rather than lectures",
                     "ruleType": "反义否定",
-                    "zh": "亲手实操经验",
-                    "contextExample": "Placements offer hands-on experience ⇄ provide practical fieldwork rather than pure lecture theory."
+                    "zh": "亲手实操实习",
+                    "contextExample": "Third-year interns gain practical pathology experience rather than sitting in lecture halls. ⇄ Employers value graduates who complete a hands-on placement."
                 },
                 {
                     "pairId": "para_l04_24",
                     "stem": "steep learning curve",
-                    "paraphrase": "difficult to master at the beginning",
-                    "ruleType": "释义改写",
-                    "zh": "初期上手难度大",
-                    "contextExample": "Statistics software has a steep learning curve ⇄ feels difficult to master at the very beginning."
+                    "paraphrase": "tricky to get the hang of at first",
+                    "ruleType": "释义解释",
+                    "zh": "初期上手难度较大",
+                    "contextExample": "GIS mapping tools feel tricky to get the hang of during the first fortnight. ⇄ New software packages often involve a steep learning curve."
                 },
                 {
                     "pairId": "para_l04_25",
-                    "stem": "silver lining",
-                    "paraphrase": "unexpected positive aspect in a setback",
-                    "ruleType": "释义改写",
-                    "zh": "困境中的一线转机/好处",
-                    "contextExample": "Rainy fieldwork had a silver lining ⇄ brought an unexpected positive aspect by testing drainage."
+                    "stem": "unexpected silver lining",
+                    "paraphrase": "bring a welcome bonus despite the setback",
+                    "ruleType": "释义解释",
+                    "zh": "挫折中的意外转机/收获",
+                    "contextExample": "Storm delays brought a welcome bonus by letting crews record rare flood-peak runoff. ⇄ Cancelled boat surveys offered an unexpected silver lining."
                 },
                 {
                     "pairId": "para_l04_26",
-                    "stem": "reach a compromise",
-                    "paraphrase": "settle on a middle-ground solution",
-                    "ruleType": "释义改写",
-                    "zh": "达成折中妥协方案",
-                    "contextExample": "The pair reached a compromise ⇄ settled on a middle-ground solution combining video and charts."
+                    "stem": "trams, ferries and commuter rail",
+                    "paraphrase": "municipal public transport networks",
+                    "ruleType": "上下义",
+                    "zh": "城市公共交通网络",
+                    "contextExample": "Integrated smartcards work seamlessly across city trams, harbour ferries and commuter rail. ⇄ Subsidised student passes cover municipal public transport networks."
                 }
             ]
         }
@@ -2797,2778 +2797,5510 @@ PARAPHRASE_BANK_V6: dict = {
 
 
 HUNDRED_SENTENCES_V6: list[dict] = [
-    # ==================== 01. 定语从句与同位语 (S001 - S020) ====================
     {
         "sentenceId": "S001",
         "order": 1,
-        "category": "定语从句与同位语",
-        "fullSentence": "Municipal authorities that prioritise shaded pedestrian infrastructure over multi-lane urban motorways consistently report substantially lower chronic respiratory illness rates among vulnerable elderly residents.",
+        "stageId": "stage_1",
+        "wordCount": 12,
+        "clauseDepth": 0,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Coastal mangrove forests along estuaries protect low-lying villages from seasonal typhoon surges.",
         "segments": [
-            {"text": "Municipal authorities", "grammarRole": "subject"},
-            {"text": "that prioritise shaded pedestrian infrastructure over multi-lane urban motorways", "grammarRole": "modifier"},
-            {"text": "consistently", "grammarRole": "modifier"},
-            {"text": "report", "grammarRole": "verb"},
-            {"text": "substantially lower chronic respiratory illness rates", "grammarRole": "object"},
-            {"text": "among vulnerable elderly residents.", "grammarRole": "modifier"}
+            {
+                "text": "Coastal mangrove forests",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "along estuaries",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "protect",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "low-lying villages",
+                "grammarRole": "object"
+            },
+            {
+                "text": "from seasonal typhoon surges.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Municipal authorities",
-            "that prioritise shaded pedestrian infrastructure",
-            "over multi-lane urban motorways",
-            "consistently report",
-            "substantially lower chronic respiratory illness rates",
-            "among vulnerable elderly residents."
+            "coastal mangrove forests",
+            "along estuaries",
+            "protect low-lying villages",
+            "from seasonal typhoon surges"
         ],
-        "zhTranslation": "优先建设林荫步行基础设施而非多车道城市快速路的市政当局，一贯报告其脆弱老年居民群体的慢性呼吸系统疾病发病率显著更低。",
-        "analysisTip": "先括掉主语后的 that...motorways 定语从句与句末 among... 介词短语，23 词长句瞬间浓缩为核心主干：Municipal authorities report lower illness rates。",
+        "zhTranslation": "热带河口沿线的沿海红树林保护低洼渔村免受季节性台风风暴潮侵袭。",
+        "analysisTip": "先括掉主语后的 along... 与句尾 from... 两个介词短语，一眼锁定核心主谓宾：Mangrove forests protect fishing villages。",
         "keyVocab": [
-            {"word": "municipal", "zh": "adj. 市政的"},
-            {"word": "prioritise", "zh": "v. 优先考虑"},
-            {"word": "respiratory", "zh": "adj. 呼吸系统的"}
+            {
+                "word": "estuary",
+                "zh": "n. 河口，入海口"
+            },
+            {
+                "word": "low-lying",
+                "zh": "adj. 地势低洼的"
+            },
+            {
+                "word": "surge",
+                "zh": "n. 风暴潮，激增"
+            }
         ]
     },
     {
         "sentenceId": "S002",
         "order": 2,
-        "category": "定语从句与同位语",
-        "fullSentence": "Coral reefs whose symbiotic algae perish during prolonged marine heatwaves rapidly lose the calcium carbonate skeletons on which thousands of coastal species depend.",
+        "stageId": "stage_1",
+        "wordCount": 15,
+        "clauseDepth": 0,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Prolonged summer droughts across inland river basins severely reduce regional grain harvests and reservoir levels.",
         "segments": [
-            {"text": "Coral reefs", "grammarRole": "subject"},
-            {"text": "whose symbiotic algae perish during prolonged marine heatwaves", "grammarRole": "modifier"},
-            {"text": "rapidly", "grammarRole": "modifier"},
-            {"text": "lose", "grammarRole": "verb"},
-            {"text": "the calcium carbonate skeletons", "grammarRole": "object"},
-            {"text": "on which thousands of coastal species depend.", "grammarRole": "modifier"}
+            {
+                "text": "Prolonged summer droughts",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "across inland river basins",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "severely",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "reduce",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "regional grain harvests",
+                "grammarRole": "object"
+            },
+            {
+                "text": "and reservoir levels.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "Coral reefs",
-            "whose symbiotic algae perish",
-            "during prolonged marine heatwaves",
-            "rapidly lose",
-            "the calcium carbonate skeletons",
-            "on which thousands of coastal species depend."
+            "prolonged summer droughts",
+            "across inland river basins",
+            "severely reduce",
+            "regional grain harvests and reservoir levels"
         ],
-        "zhTranslation": "共生藻类在持久海洋热浪中死亡的珊瑚礁，会迅速失去成千上万种沿海生物赖以生存的碳酸钙骨骼结构。",
-        "analysisTip": "识别两处定语从句：whose 引导所属关系修饰珊瑚礁，句末 on which 还原为 depend on the skeletons，主干仅 4 词：Coral reefs lose skeletons。",
+        "zhTranslation": "内陆流域持续的夏季干旱严重削减了区域粮食收成与水库蓄水水位。",
+        "analysisTip": "无从句单层简单句：跳过地点介词短语 across inland river basins 与程度副词 severely，主干即 Droughts reduce harvests and levels。",
         "keyVocab": [
-            {"word": "symbiotic", "zh": "adj. 共生的"},
-            {"word": "perish", "zh": "v. 死亡，消亡"},
-            {"word": "prolonged", "zh": "adj. 持续很久的"}
+            {
+                "word": "prolonged",
+                "zh": "adj. 持续很久的"
+            },
+            {
+                "word": "basin",
+                "zh": "n. 流域，盆地"
+            },
+            {
+                "word": "reservoir",
+                "zh": "n. 水库，蓄水池"
+            }
         ]
     },
     {
         "sentenceId": "S003",
         "order": 3,
-        "category": "定语从句与同位语",
-        "fullSentence": "The long-held assumption that hunter-gatherer communities lacked permanent ceremonial architecture collapsed completely when archaeologists excavated monumental carved limestone pillars across southeastern Anatolia.",
+        "stageId": "stage_1",
+        "wordCount": 15,
+        "clauseDepth": 0,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Ancient Roman aqueducts delivered fresh mountain spring water over vast valleys into crowded urban bathhouses.",
         "segments": [
-            {"text": "The long-held assumption", "grammarRole": "subject"},
-            {"text": "that hunter-gatherer communities lacked permanent ceremonial architecture", "grammarRole": "modifier"},
-            {"text": "collapsed", "grammarRole": "verb"},
-            {"text": "completely", "grammarRole": "modifier"},
-            {"text": "when archaeologists excavated monumental carved limestone pillars across southeastern Anatolia.", "grammarRole": "modifier"}
+            {
+                "text": "Ancient Roman aqueducts",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "delivered",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "fresh mountain spring water",
+                "grammarRole": "object"
+            },
+            {
+                "text": "over vast valleys",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "into crowded urban bathhouses.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "The long-held assumption",
-            "that hunter-gatherer communities",
-            "lacked permanent ceremonial architecture",
-            "collapsed completely",
-            "when archaeologists excavated",
-            "monumental carved limestone pillars",
-            "across southeastern Anatolia."
+            "ancient Roman aqueducts",
+            "delivered fresh mountain spring water",
+            "over vast valleys",
+            "into crowded urban bathhouses"
         ],
-        "zhTranslation": "认为狩猎采集部落缺乏永久性礼仪建筑这一长期假定，在考古学家于安纳托利亚东南部发掘出巨型雕刻石灰岩柱时彻底崩塌。",
-        "analysisTip": "抽象名词 assumption 后的 that 从句不是定语从句而是同位语从句（完整解释假定的内容），主句谓语直到 collapsed 才真正出现！",
+        "zhTranslation": "古罗马高架引水渠跨越宽阔山谷，将清冽的山泉水输送进熙攘的城市公共浴场。",
+        "analysisTip": "句末连续叠加 over... 与 into... 两组空间路径介词短语，前六词即完整主谓宾：Aqueducts delivered spring water。",
         "keyVocab": [
-            {"word": "assumption", "zh": "n. 假定，设想"},
-            {"word": "ceremonial", "zh": "adj. 礼仪的，宗教仪式的"},
-            {"word": "excavate", "zh": "v. 发掘，挖掘"}
+            {
+                "word": "aqueduct",
+                "zh": "n. 高架引水渠"
+            },
+            {
+                "word": "deliver",
+                "zh": "v. 输送，递送"
+            },
+            {
+                "word": "vast",
+                "zh": "adj. 广阔的，巨大的"
+            }
         ]
     },
     {
         "sentenceId": "S004",
         "order": 4,
-        "category": "定语从句与同位语",
-        "fullSentence": "Subterranean fungal networks through which mature forest trees exchange dissolved carbon and warning chemicals enable shaded saplings to survive severe seasonal droughts.",
+        "stageId": "stage_1",
+        "wordCount": 15,
+        "clauseDepth": 0,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Early railway networks in nineteenth-century Britain dramatically lowered overland coal transport costs for inland factories.",
         "segments": [
-            {"text": "Subterranean fungal networks", "grammarRole": "subject"},
-            {"text": "through which mature forest trees exchange dissolved carbon and warning chemicals", "grammarRole": "modifier"},
-            {"text": "enable", "grammarRole": "verb"},
-            {"text": "shaded saplings", "grammarRole": "object"},
-            {"text": "to survive severe seasonal droughts.", "grammarRole": "modifier"}
+            {
+                "text": "Early railway networks",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "in nineteenth-century Britain",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "dramatically",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "lowered",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "overland coal transport costs",
+                "grammarRole": "object"
+            },
+            {
+                "text": "for inland factories.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Subterranean fungal networks",
-            "through which mature forest trees",
-            "exchange dissolved carbon and warning chemicals",
-            "enable shaded saplings",
-            "to survive severe seasonal droughts."
+            "early railway networks",
+            "in nineteenth-century Britain",
+            "dramatically lowered",
+            "overland coal transport costs",
+            "for inland factories"
         ],
-        "zhTranslation": "成年森林树木借以交换溶解碳与预警化学物质的地下真菌网络，使林荫下的幼苗得以熬过严重的季节性干旱。",
-        "analysisTip": "看到『介词 + which』（through which），把先行词 fungal networks 代入介词后理解（通过这些真菌网络），主干即 Fungal networks enable saplings to survive droughts。",
+        "zhTranslation": "十九世纪英国的早期铁路网大幅降低了内陆工厂的陆路煤炭运输成本。",
+        "analysisTip": "主语与谓语之间被 in nineteenth-century Britain 隔开，切忌断错节奏；主干极清晰：Railway networks lowered transport costs。",
         "keyVocab": [
-            {"word": "subterranean", "zh": "adj. 地下的"},
-            {"word": "dissolved", "zh": "adj. 溶解的"},
-            {"word": "sapling", "zh": "n. 树苗，幼树"}
+            {
+                "word": "dramatically",
+                "zh": "adv. 大幅地，显著地"
+            },
+            {
+                "word": "overland",
+                "zh": "adj. 陆路的"
+            },
+            {
+                "word": "inland",
+                "zh": "adj. 内陆的"
+            }
         ]
     },
     {
         "sentenceId": "S005",
         "order": 5,
-        "category": "定语从句与同位语",
-        "fullSentence": "Roman harbour engineers perfected pozzolanic concrete, a volcanic-ash mixture whose chemical reaction with seawater gradually reinforces underwater piers rather than eroding them.",
+        "stageId": "stage_1",
+        "wordCount": 15,
+        "clauseDepth": 0,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Excessive artificial lighting around modern glass skyscrapers disrupts the nocturnal navigation of migratory coastal songbirds.",
         "segments": [
-            {"text": "Roman harbour engineers", "grammarRole": "subject"},
-            {"text": "perfected", "grammarRole": "verb"},
-            {"text": "pozzolanic concrete,", "grammarRole": "object"},
-            {"text": "a volcanic-ash mixture whose chemical reaction with seawater gradually reinforces underwater piers rather than eroding them.", "grammarRole": "modifier"}
+            {
+                "text": "Excessive artificial lighting",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "around modern glass skyscrapers",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "disrupts",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "the nocturnal navigation",
+                "grammarRole": "object"
+            },
+            {
+                "text": "of migratory coastal songbirds.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "excessive artificial lighting",
+            "around modern glass skyscrapers",
+            "disrupts the nocturnal navigation",
+            "of migratory coastal songbirds"
+        ],
+        "zhTranslation": "现代玻璃摩天大楼周围过度的人造照明会扰乱沿海迁徙鸣禽的夜间导航。",
+        "analysisTip": "主语和宾语各自带一个介词后置定语（around... 与 of...），剥掉挂件即主干：Artificial lighting disrupts navigation。",
+        "keyVocab": [
+            {
+                "word": "excessive",
+                "zh": "adj. 过度的，过量的"
+            },
+            {
+                "word": "nocturnal",
+                "zh": "adj. 夜间的"
+            },
+            {
+                "word": "migratory",
+                "zh": "adj. 迁徙的"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S006",
+        "order": 6,
+        "stageId": "stage_1",
+        "wordCount": 15,
+        "clauseDepth": 0,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Affordable public transit between suburbs and downtown offices curbs rush-hour exhaust emissions across metropolitan corridors.",
+        "segments": [
+            {
+                "text": "Affordable public transit",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "between suburbs",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "and downtown offices",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "curbs",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "rush-hour exhaust emissions",
+                "grammarRole": "object"
+            },
+            {
+                "text": "across metropolitan corridors.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "affordable public transit",
+            "between suburbs and downtown offices",
+            "curbs rush-hour exhaust emissions",
+            "across metropolitan corridors"
+        ],
+        "zhTranslation": "连接郊区住宅区与市中心办公楼的平价公共交通，有效遏制了大都市交通走廊的高峰期尾气排放。",
+        "analysisTip": "between A and B 介词短语较长，读到三单动词 curbs 才进入谓语；核心骨架：Public transit curbs exhaust emissions。",
+        "keyVocab": [
+            {
+                "word": "suburban",
+                "zh": "adj. 郊区的"
+            },
+            {
+                "word": "curb",
+                "zh": "v. 遏制，限制"
+            },
+            {
+                "word": "emission",
+                "zh": "n. 排放物，尾气"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S007",
+        "order": 7,
+        "stageId": "stage_1",
+        "wordCount": 15,
+        "clauseDepth": 0,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Dense peatlands across boreal regions store far greater quantities of carbon than temperate commercial forests.",
+        "segments": [
+            {
+                "text": "Dense peatlands",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "across boreal regions",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "store",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "far greater quantities of carbon",
+                "grammarRole": "object"
+            },
+            {
+                "text": "than temperate commercial forests.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "dense peatlands",
+            "across boreal regions",
+            "store far greater quantities",
+            "of carbon",
+            "than temperate commercial forests"
+        ],
+        "zhTranslation": "北方针叶林带的大片泥炭地储存着比温带商业林多得多的有机碳。",
+        "analysisTip": "含比较结构 far greater... than... 的单层简单句，阅读题常考比较对象主次；主干：Peatlands store greater quantities of carbon。",
+        "keyVocab": [
+            {
+                "word": "peatland",
+                "zh": "n. 泥炭地"
+            },
+            {
+                "word": "boreal",
+                "zh": "adj. 北方针叶林带的"
+            },
+            {
+                "word": "temperate",
+                "zh": "adj. 温带的"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S008",
+        "order": 8,
+        "stageId": "stage_1",
+        "wordCount": 16,
+        "clauseDepth": 0,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Regular aerobic exercise during middle age significantly improves cardiovascular endurance and nocturnal sleep quality in adults.",
+        "segments": [
+            {
+                "text": "Regular aerobic exercise",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "during middle age",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "significantly",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "improves",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "cardiovascular endurance",
+                "grammarRole": "object"
+            },
+            {
+                "text": "and nocturnal sleep quality",
+                "grammarRole": "object"
+            },
+            {
+                "text": "in adults.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "regular aerobic exercise",
+            "during middle age",
+            "significantly improves",
+            "cardiovascular endurance",
+            "and nocturnal sleep quality in adults"
+        ],
+        "zhTranslation": "中年时期规律的有氧运动能显著改善成年人的心血管耐力与夜间睡眠质量。",
+        "analysisTip": "识别 and 连接的并列双宾语 endurance and sleep quality，核心主干仅 5 词：Exercise improves endurance and quality。",
+        "keyVocab": [
+            {
+                "word": "aerobic",
+                "zh": "adj. 有氧的"
+            },
+            {
+                "word": "cardiovascular",
+                "zh": "adj. 心血管的"
+            },
+            {
+                "word": "endurance",
+                "zh": "n. 耐力，持久力"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S009",
+        "order": 9,
+        "stageId": "stage_1",
+        "wordCount": 16,
+        "clauseDepth": 0,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Fragile bronze artefacts from damp underground tombs require strictly stable humidity levels inside museum display cabinets.",
+        "segments": [
+            {
+                "text": "Fragile bronze artefacts",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "from damp underground tombs",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "require",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "strictly stable humidity levels",
+                "grammarRole": "object"
+            },
+            {
+                "text": "inside museum display cabinets.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "fragile bronze artefacts",
+            "from damp underground tombs",
+            "require strictly stable humidity levels",
+            "inside museum display cabinets"
+        ],
+        "zhTranslation": "出土于潮湿地下墓葬的脆弱青铜文物，在博物馆展柜内需要严格稳定的湿度环境。",
+        "analysisTip": "from... 说明文物来源，inside... 说明存放位置；去头去尾留骨架：Bronze artefacts require stable humidity levels。",
+        "keyVocab": [
+            {
+                "word": "fragile",
+                "zh": "adj. 脆弱的，易损的"
+            },
+            {
+                "word": "artefact",
+                "zh": "n. 历史文物，手工艺品"
+            },
+            {
+                "word": "humidity",
+                "zh": "n. 湿度"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S010",
+        "order": 10,
+        "stageId": "stage_1",
+        "wordCount": 16,
+        "clauseDepth": 0,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Standardized freight containers at modern automated ports have transformed maritime supply chains between distant manufacturing economies.",
+        "segments": [
+            {
+                "text": "Standardized freight containers",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "at modern automated ports",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "have transformed",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "maritime supply chains",
+                "grammarRole": "object"
+            },
+            {
+                "text": "between distant manufacturing economies.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "standardized freight containers",
+            "at modern automated ports",
+            "have transformed maritime supply chains",
+            "between distant manufacturing economies"
+        ],
+        "zhTranslation": "现代自动化港口的标准化货运集装箱，彻底改变了遥远制造业经济体之间的海运供应链。",
+        "analysisTip": "现在完成时谓语 have transformed 连接前后名词短语，剥除两处介词短语后主干仅 5 词：Containers have transformed supply chains。",
+        "keyVocab": [
+            {
+                "word": "freight",
+                "zh": "n. 货运，货物"
+            },
+            {
+                "word": "maritime",
+                "zh": "adj. 海运的，海事的"
+            },
+            {
+                "word": "supply chain",
+                "zh": "n. 供应链"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S011",
+        "order": 11,
+        "stageId": "stage_1",
+        "wordCount": 16,
+        "clauseDepth": 1,
+        "category": "简单句与介词修饰",
+        "fullSentence": "High alpine glaciers retreating rapidly under warmer summers supply essential irrigation water to downstream agricultural valleys.",
+        "segments": [
+            {
+                "text": "High alpine glaciers",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "retreating rapidly under warmer summers",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "supply",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "essential irrigation water",
+                "grammarRole": "object"
+            },
+            {
+                "text": "to downstream agricultural valleys.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "high alpine glaciers",
+            "retreating rapidly under warmer summers",
+            "supply essential irrigation water",
+            "to downstream agricultural valleys"
+        ],
+        "zhTranslation": "在炎热夏季下迅速退缩的高山冰川，向下游农业山谷提供着必不可少的灌溉水源。",
+        "analysisTip": "从简单句迈向长句的第一步：主语后紧跟现在分词短语 retreating... 作后置定语，跳过它直连谓语 supply！",
+        "keyVocab": [
+            {
+                "word": "retreat",
+                "zh": "v. 退缩，消退"
+            },
+            {
+                "word": "irrigation",
+                "zh": "n. 灌溉"
+            },
+            {
+                "word": "downstream",
+                "zh": "adj./adv. 下游的"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S012",
+        "order": 12,
+        "stageId": "stage_1",
+        "wordCount": 16,
+        "clauseDepth": 1,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Ceramic jars recovered from sunken Mediterranean merchant ships reveal extensive ancient olive-oil trade across coastal ports.",
+        "segments": [
+            {
+                "text": "Ceramic jars",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "recovered from sunken Mediterranean merchant ships",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "reveal",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "extensive ancient olive-oil trade",
+                "grammarRole": "object"
+            },
+            {
+                "text": "across coastal ports.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "ceramic jars",
+            "recovered from sunken Mediterranean merchant ships",
+            "reveal extensive ancient olive-oil trade",
+            "across coastal ports"
+        ],
+        "zhTranslation": "从地中海沉没商船中打捞出的陶罐，揭示了古代沿海港口之间广泛的橄榄油贸易。",
+        "analysisTip": "注意 recovered 此处不是过去式谓语，而是过去分词短语（被从沉船打捞出的）修饰陶罐；真正谓语是复数动词 reveal！",
+        "keyVocab": [
+            {
+                "word": "ceramic",
+                "zh": "adj. 陶瓷的"
+            },
+            {
+                "word": "sunken",
+                "zh": "adj. 沉没的"
+            },
+            {
+                "word": "extensive",
+                "zh": "adj. 广泛的，大规模的"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S013",
+        "order": 13,
+        "stageId": "stage_1",
+        "wordCount": 16,
+        "clauseDepth": 1,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Botanical gardens established during the eighteenth century preserved rare medicinal plant specimens collected from tropical islands.",
+        "segments": [
+            {
+                "text": "Botanical gardens",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "established during the eighteenth century",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "preserved",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "rare medicinal plant specimens",
+                "grammarRole": "object"
+            },
+            {
+                "text": "collected from tropical islands.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "botanical gardens",
+            "established during the eighteenth century",
+            "preserved rare medicinal plant specimens",
+            "collected from tropical islands"
+        ],
+        "zhTranslation": "建于十八世纪的植物园保存了从热带岛屿采集而来的珍稀药用植物标本。",
+        "analysisTip": "主语和宾语后各带一个过去分词后置定语（established... 与 collected...），唯有中间的 preserved 才是真谓语！",
+        "keyVocab": [
+            {
+                "word": "botanical",
+                "zh": "adj. 植物学的"
+            },
+            {
+                "word": "medicinal",
+                "zh": "adj. 药用的"
+            },
+            {
+                "word": "specimen",
+                "zh": "n. 标本，样本"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S014",
+        "order": 14,
+        "stageId": "stage_1",
+        "wordCount": 18,
+        "clauseDepth": 1,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Municipal libraries renovated with soundproof glass study pods attract thousands of remote workers and university students every week.",
+        "segments": [
+            {
+                "text": "Municipal libraries",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "renovated with soundproof glass study pods",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "attract",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "thousands of remote workers",
+                "grammarRole": "object"
+            },
+            {
+                "text": "and university students",
+                "grammarRole": "object"
+            },
+            {
+                "text": "every week.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "municipal libraries",
+            "renovated with soundproof glass study pods",
+            "attract thousands of remote workers",
+            "and university students every week"
+        ],
+        "zhTranslation": "增设了隔音玻璃自习舱的市政图书馆，每周吸引着成千上万名远程办公者与大学生。",
+        "analysisTip": "过去分词短语 renovated with... 相当于 which were renovated with...，括起修饰语后主干即 Libraries attract workers and students。",
+        "keyVocab": [
+            {
+                "word": "renovate",
+                "zh": "v. 翻新，改造"
+            },
+            {
+                "word": "soundproof",
+                "zh": "adj. 隔音的"
+            },
+            {
+                "word": "municipal",
+                "zh": "adj. 市政的"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S015",
+        "order": 15,
+        "stageId": "stage_1",
+        "wordCount": 18,
+        "clauseDepth": 1,
+        "category": "简单句与介词修饰",
+        "fullSentence": "Offshore wind turbines anchored along shallow continental shelves generate clean electricity for millions of coastal households throughout winter.",
+        "segments": [
+            {
+                "text": "Offshore wind turbines",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "anchored along shallow continental shelves",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "generate",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "clean electricity",
+                "grammarRole": "object"
+            },
+            {
+                "text": "for millions of coastal households",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "throughout winter.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "offshore wind turbines",
+            "anchored along shallow continental shelves",
+            "generate clean electricity",
+            "for millions of coastal households",
+            "throughout winter"
+        ],
+        "zhTranslation": "锚定在浅海大陆架沿线的海上风力涡轮机，整个冬季为数百万沿海家庭生产清洁电力。",
+        "analysisTip": "anchored along... 为过去分词定语修饰风电机组，复数动词 generate 一锤定音锁定主干：Wind turbines generate clean electricity。",
+        "keyVocab": [
+            {
+                "word": "offshore",
+                "zh": "adj. 近海的，海上的"
+            },
+            {
+                "word": "anchor",
+                "zh": "v. 固定，抛锚"
+            },
+            {
+                "word": "continental shelf",
+                "zh": "n. 大陆架"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S016",
+        "order": 16,
+        "stageId": "stage_2",
+        "wordCount": 19,
+        "clauseDepth": 1,
+        "category": "非谓语分词浓缩结构",
+        "fullSentence": "With household refrigeration becoming affordable across post-war suburbs, daily neighbourhood shopping trips gave way to weekly bulk supermarket purchases.",
+        "segments": [
+            {
+                "text": "With household refrigeration becoming affordable across post-war suburbs,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "daily neighbourhood shopping trips",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "gave way to",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "weekly bulk supermarket purchases.",
+                "grammarRole": "object"
+            }
+        ],
+        "chunks": [
+            "with household refrigeration becoming affordable",
+            "across post-war suburbs,",
+            "daily neighbourhood shopping trips",
+            "gave way to",
+            "weekly bulk supermarket purchases"
+        ],
+        "zhTranslation": "随着家用制冷设备在战后郊区变得经济实惠，每日社区采购逐渐让位于每周一次的大宗超市采购。",
+        "analysisTip": "『With + 名词 + 分词』作伴随背景状语，短语动词 gave way to（被……取代）注意方向：后者取代了前者！",
+        "keyVocab": [
+            {
+                "word": "refrigeration",
+                "zh": "n. 制冷冷藏"
+            },
+            {
+                "word": "give way to",
+                "zh": "phr. 让位于，被……取代"
+            },
+            {
+                "word": "bulk",
+                "zh": "adj. 大宗的，批量的"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S017",
+        "order": 17,
+        "stageId": "stage_2",
+        "wordCount": 19,
+        "clauseDepth": 1,
+        "category": "让步转折与条件对比",
+        "fullSentence": "Although automated desalination plants generate reliable freshwater for arid coastal cities, discharging concentrated brine severely threatens shallow seagrass ecosystems.",
+        "segments": [
+            {
+                "text": "Although automated desalination plants generate reliable freshwater for arid coastal cities,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "discharging concentrated brine",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "severely",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "threatens",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "shallow seagrass ecosystems.",
+                "grammarRole": "object"
+            }
+        ],
+        "chunks": [
+            "although automated desalination plants",
+            "generate reliable freshwater",
+            "for arid coastal cities,",
+            "discharging concentrated brine",
+            "severely threatens shallow seagrass ecosystems"
+        ],
+        "zhTranslation": "尽管自动化海水淡化厂能为干旱沿海城市生产可靠淡水，但排放高浓度盐水严重威胁着浅海海草生态系统。",
+        "analysisTip": "剑桥铁律『让步为虚、主句为实』：Although 前半句铺垫优点，逗号后动名词主语 discharging brine threatens ecosystems 才是核心考点！",
+        "keyVocab": [
+            {
+                "word": "desalination",
+                "zh": "n. 海水淡化"
+            },
+            {
+                "word": "brine",
+                "zh": "n. 高浓度盐水"
+            },
+            {
+                "word": "arid",
+                "zh": "adj. 干旱的"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S018",
+        "order": 18,
+        "stageId": "stage_2",
+        "wordCount": 19,
+        "clauseDepth": 1,
+        "category": "非谓语分词浓缩结构",
+        "fullSentence": "Triggered by sudden undersea landslides along continental shelves, tsunami waves travel imperceptibly across deep basins toward shallow coastal bays.",
+        "segments": [
+            {
+                "text": "Triggered by sudden undersea landslides along continental shelves,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "tsunami waves",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "travel",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "imperceptibly across deep basins",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "toward shallow coastal bays.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "triggered by sudden undersea landslides",
+            "along continental shelves,",
+            "tsunami waves travel imperceptibly",
+            "across deep basins",
+            "toward shallow coastal bays"
+        ],
+        "zhTranslation": "由大陆架突发海底滑坡触发的海啸波，在深海盆地中不易察觉地穿行并扑向浅水海湾。",
+        "analysisTip": "句首 Triggered by... 交代海啸成因（因果题同义替换锚点），主句主谓核心仅三词：Tsunami waves travel。",
+        "keyVocab": [
+            {
+                "word": "landslide",
+                "zh": "n. 滑坡，塌方"
+            },
+            {
+                "word": "imperceptibly",
+                "zh": "adv. 不易察觉地"
+            },
+            {
+                "word": "basin",
+                "zh": "n. 海盆，盆地"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S019",
+        "order": 19,
+        "stageId": "stage_2",
+        "wordCount": 19,
+        "clauseDepth": 1,
+        "category": "定语从句与同位语",
+        "fullSentence": "Subterranean fungal networks through which forest trees exchange dissolved carbon enable shaded young saplings to survive severe seasonal droughts.",
+        "segments": [
+            {
+                "text": "Subterranean fungal networks",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "through which forest trees exchange dissolved carbon",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "enable",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "shaded young saplings",
+                "grammarRole": "object"
+            },
+            {
+                "text": "to survive severe seasonal droughts.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "subterranean fungal networks",
+            "through which forest trees",
+            "exchange dissolved carbon",
+            "enable shaded young saplings",
+            "to survive severe seasonal droughts"
+        ],
+        "zhTranslation": "森林树木借以交换溶解碳的地下真菌网络，使林荫下的幼苗得以熬过严重的季节性干旱。",
+        "analysisTip": "看到『介词 + which』（through which），把先行词 networks 代入理解（通过真菌网络），主干：Fungal networks enable saplings to survive droughts。",
+        "keyVocab": [
+            {
+                "word": "subterranean",
+                "zh": "adj. 地下的"
+            },
+            {
+                "word": "dissolved",
+                "zh": "adj. 溶解的"
+            },
+            {
+                "word": "sapling",
+                "zh": "n. 树苗，幼树"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S020",
+        "order": 20,
+        "stageId": "stage_2",
+        "wordCount": 19,
+        "clauseDepth": 1,
+        "category": "定语从句与同位语",
+        "fullSentence": "The widespread notion that medieval cartographers depicted Earth as flat stems largely from nineteenth-century caricatures rather than historical maps.",
+        "segments": [
+            {
+                "text": "The widespread notion",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "that medieval cartographers depicted Earth as flat",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "stems",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "largely from nineteenth-century caricatures rather than historical maps.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "the widespread notion",
+            "that medieval cartographers",
+            "depicted Earth as flat",
+            "stems largely from nineteenth-century caricatures",
+            "rather than historical maps"
+        ],
+        "zhTranslation": "认为中世纪制图师把地球描绘成平面的普遍观念，主要源于十九世纪的讽刺漫画而非真实历史地图。",
+        "analysisTip": "抽象名词 notion 后的 that 从句完整解释观念内容（同位语从句），主句真正谓语是三单动词 stems (from)！",
+        "keyVocab": [
+            {
+                "word": "notion",
+                "zh": "n. 观念，看法"
+            },
+            {
+                "word": "cartographer",
+                "zh": "n. 制图师"
+            },
+            {
+                "word": "depict",
+                "zh": "v. 描绘，刻画"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S021",
+        "order": 21,
+        "stageId": "stage_2",
+        "wordCount": 19,
+        "clauseDepth": 1,
+        "category": "定语从句与同位语",
+        "fullSentence": "Museum conservators increasingly deploy multispectral imaging, an optical technique by which faded manuscripts reveal erased texts underneath dark ink.",
+        "segments": [
+            {
+                "text": "Museum conservators",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "increasingly",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "deploy",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "multispectral imaging,",
+                "grammarRole": "object"
+            },
+            {
+                "text": "an optical technique by which faded manuscripts reveal erased texts underneath dark ink.",
+                "grammarRole": "modifier"
+            }
+        ],
+        "chunks": [
+            "museum conservators",
+            "increasingly deploy multispectral imaging,",
+            "an optical technique",
+            "by which faded manuscripts",
+            "reveal erased texts underneath dark ink"
+        ],
+        "zhTranslation": "博物馆修复师越来越多地运用多光谱成像技术——一种褪色手稿借以显露深色墨迹下方被擦除文字的光学技术。",
+        "analysisTip": "专有名词后紧接逗号同位语 an optical technique 给出通俗定义，再用 by which（借此技术）定语从句补充原理。",
+        "keyVocab": [
+            {
+                "word": "conservator",
+                "zh": "n. 文物修复保护师"
+            },
+            {
+                "word": "deploy",
+                "zh": "v. 有效运用，部署"
+            },
+            {
+                "word": "manuscript",
+                "zh": "n. 手稿，古抄本"
+            }
+        ]
+    },
+    {
+        "sentenceId": "S022",
+        "order": 22,
+        "stageId": "stage_2",
+        "wordCount": 19,
+        "clauseDepth": 1,
+        "category": "定语从句与同位语",
+        "fullSentence": "Roman harbour engineers perfected pozzolanic concrete, a volcanic-ash mixture whose chemical reaction with seawater gradually reinforces submerged stone piers.",
+        "segments": [
+            {
+                "text": "Roman harbour engineers",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "perfected",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "pozzolanic concrete,",
+                "grammarRole": "object"
+            },
+            {
+                "text": "a volcanic-ash mixture whose chemical reaction with seawater gradually reinforces submerged stone piers.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
             "Roman harbour engineers",
             "perfected pozzolanic concrete,",
             "a volcanic-ash mixture",
             "whose chemical reaction with seawater",
-            "gradually reinforces underwater piers",
-            "rather than eroding them."
+            "gradually reinforces submerged stone piers"
         ],
-        "zhTranslation": "古罗马港口工程师完善了火山灰混凝土——一种与海水发生化学反应后不仅不会侵蚀反而会逐步加固水下桥墩的火山灰混合物。",
-        "analysisTip": "剑桥专有名词必考套路：遇到生词 pozzolanic concrete 别慌，紧随其后的逗号同位语 a volcanic-ash mixture 直接白送中文定义，其后再嵌 whose 定语从句。",
+        "zhTranslation": "古罗马港口工程师完善了火山灰混凝土——一种与海水发生化学反应后会逐步加固水下石桥墩的火山灰混合物。",
+        "analysisTip": "遇到生僻术语 pozzolanic concrete 无需慌张，逗号后同位语 a volcanic-ash mixture 直接解释成分，再接 whose 定语从句。",
         "keyVocab": [
-            {"word": "reinforce", "zh": "v. 加固，强化"},
-            {"word": "pier", "zh": "n. 桥墩，码头栈桥"},
-            {"word": "erode", "zh": "v. 侵蚀，腐蚀"}
-        ]
-    },
-    {
-        "sentenceId": "S006",
-        "order": 6,
-        "category": "定语从句与同位语",
-        "fullSentence": "Bilingual infants raised in households where two distinct phonological systems coexist demonstrate heightened executive control long before they utter complete grammatical sentences.",
-        "segments": [
-            {"text": "Bilingual infants", "grammarRole": "subject"},
-            {"text": "raised in households where two distinct phonological systems coexist", "grammarRole": "modifier"},
-            {"text": "demonstrate", "grammarRole": "verb"},
-            {"text": "heightened executive control", "grammarRole": "object"},
-            {"text": "long before they utter complete grammatical sentences.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Bilingual infants",
-            "raised in households",
-            "where two distinct phonological systems coexist",
-            "demonstrate heightened executive control",
-            "long before they utter",
-            "complete grammatical sentences."
-        ],
-        "zhTranslation": "在两种截然不同语音体系并存的家庭中抚养长大的双语婴儿，早在说出完整合乎语法的句子之前很久就展现出更强的执行控制能力。",
-        "analysisTip": "过去分词短语 raised in households 内再嵌套 where 引导的抽象地点定语从句，跳过两层修饰直抓核心：Bilingual infants demonstrate executive control。",
-        "keyVocab": [
-            {"word": "phonological", "zh": "adj. 语音体系的"},
-            {"word": "coexist", "zh": "v. 共存，并存"},
-            {"word": "utter", "zh": "v. 说出，发出声音"}
-        ]
-    },
-    {
-        "sentenceId": "S007",
-        "order": 7,
-        "category": "定语从句与同位语",
-        "fullSentence": "Nineteenth-century telegraph cables, the copper cores of which required natural gutta-percha insulation harvested from tropical forests, transformed diplomatic decision-making across distant continents.",
-        "segments": [
-            {"text": "Nineteenth-century telegraph cables,", "grammarRole": "subject"},
-            {"text": "the copper cores of which required natural gutta-percha insulation harvested from tropical forests,", "grammarRole": "modifier"},
-            {"text": "transformed", "grammarRole": "verb"},
-            {"text": "diplomatic decision-making", "grammarRole": "object"},
-            {"text": "across distant continents.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Nineteenth-century telegraph cables,",
-            "the copper cores of which",
-            "required natural gutta-percha insulation",
-            "harvested from tropical forests,",
-            "transformed diplomatic decision-making",
-            "across distant continents."
-        ],
-        "zhTranslation": "十九世纪的电报电缆——其铜芯需要从热带森林采集的天然古塔胶做绝缘层——彻底改变了遥远大陆之间的外交决策方式。",
-        "analysisTip": "双逗号之间的『名词 + of which』（the copper cores of which = whose copper cores）是非限制性定语从句插入语，先跳读双逗号即可一眼连通主谓宾！",
-        "keyVocab": [
-            {"word": "insulation", "zh": "n. 绝缘材料，隔热层"},
-            {"word": "harvest", "zh": "v. 采集，收割"},
-            {"word": "diplomatic", "zh": "adj. 外交的"}
-        ]
-    },
-    {
-        "sentenceId": "S008",
-        "order": 8,
-        "category": "定语从句与同位语",
-        "fullSentence": "Glaciologists studying deep Antarctic ice cores have identified abrupt atmospheric methane spikes that correspond precisely to ancient monsoon shifts across vast tropical wetlands.",
-        "segments": [
-            {"text": "Glaciologists", "grammarRole": "subject"},
-            {"text": "studying deep Antarctic ice cores", "grammarRole": "modifier"},
-            {"text": "have identified", "grammarRole": "verb"},
-            {"text": "abrupt atmospheric methane spikes", "grammarRole": "object"},
-            {"text": "that correspond precisely to ancient monsoon shifts across vast tropical wetlands.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Glaciologists studying deep Antarctic ice cores",
-            "have identified",
-            "abrupt atmospheric methane spikes",
-            "that correspond precisely",
-            "to ancient monsoon shifts",
-            "across vast tropical wetlands."
-        ],
-        "zhTranslation": "研究南极冰芯的冰川学家识别出了大气甲烷浓度的骤增峰值，这些峰值与古代热带湿地的季风变迁精确吻合。",
-        "analysisTip": "主语带现在分词后置修饰，宾语 spikes 后接 that 定语从句说明这些峰值的科学意义；核心主干：Glaciologists have identified methane spikes。",
-        "keyVocab": [
-            {"word": "abrupt", "zh": "adj. 突然的，骤然的"},
-            {"word": "correspond", "zh": "v. 相吻合，对应"},
-            {"word": "monsoon", "zh": "n. 季风"}
-        ]
-    },
-    {
-        "sentenceId": "S009",
-        "order": 9,
-        "category": "定语从句与同位语",
-        "fullSentence": "Seed vaults constructed deep inside Arctic permafrost safeguard wild crop relatives whose genetic diversity could rescue staple harvests from emerging agricultural pathogens.",
-        "segments": [
-            {"text": "Seed vaults", "grammarRole": "subject"},
-            {"text": "constructed deep inside Arctic permafrost", "grammarRole": "modifier"},
-            {"text": "safeguard", "grammarRole": "verb"},
-            {"text": "wild crop relatives", "grammarRole": "object"},
-            {"text": "whose genetic diversity could rescue staple harvests from emerging agricultural pathogens.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Seed vaults",
-            "constructed deep inside Arctic permafrost",
-            "safeguard wild crop relatives",
-            "whose genetic diversity",
-            "could rescue staple harvests",
-            "from emerging agricultural pathogens."
-        ],
-        "zhTranslation": "建在北极永久冻土层深处的种子库保护着野生作物近缘种，这些物种的基因多样性能够挽救主食作物免遭新兴农业病原体侵害。",
-        "analysisTip": "constructed... 修饰主语种子库，whose genetic diversity... 修饰宾语野生近缘种；剥离两头定语，主干为 Seed vaults safeguard wild crop relatives。",
-        "keyVocab": [
-            {"word": "permafrost", "zh": "n. 永久冻土层"},
-            {"word": "safeguard", "zh": "v. 保护，捍卫"},
-            {"word": "pathogen", "zh": "n. 病原体"}
-        ]
-    },
-    {
-        "sentenceId": "S010",
-        "order": 10,
-        "category": "定语从句与同位语",
-        "fullSentence": "Museum conservators increasingly deploy multispectral imaging, a non-invasive optical technique by which faded medieval manuscripts reveal erased Latin texts underneath later ink.",
-        "segments": [
-            {"text": "Museum conservators", "grammarRole": "subject"},
-            {"text": "increasingly", "grammarRole": "modifier"},
-            {"text": "deploy", "grammarRole": "verb"},
-            {"text": "multispectral imaging,", "grammarRole": "object"},
-            {"text": "a non-invasive optical technique by which faded medieval manuscripts reveal erased Latin texts underneath later ink.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Museum conservators",
-            "increasingly deploy multispectral imaging,",
-            "a non-invasive optical technique",
-            "by which faded medieval manuscripts",
-            "reveal erased Latin texts",
-            "underneath later ink."
-        ],
-        "zhTranslation": "博物馆文物修复师越来越多地运用多光谱成像技术——一种褪色中世纪手稿借以显露出后世墨迹下方被擦除拉丁文的无损光学技术。",
-        "analysisTip": "逗号后 a non-invasive optical technique 是宾语的同位语解释，紧接着用 by which（凭借这种技术）引导定语从句说明其工作原理。",
-        "keyVocab": [
-            {"word": "deploy", "zh": "v. 部署，有效运用"},
-            {"word": "non-invasive", "zh": "adj. 无损的，非侵入式的"},
-            {"word": "manuscript", "zh": "n. 手稿，古抄本"}
-        ]
-    },
-    {
-        "sentenceId": "S011",
-        "order": 11,
-        "category": "定语从句与同位语",
-        "fullSentence": "Empirical evidence that chronic adolescent sleep deprivation impairs hippocampal memory consolidation has persuaded several regional educational boards to delay secondary school morning timetables.",
-        "segments": [
-            {"text": "Empirical evidence", "grammarRole": "subject"},
-            {"text": "that chronic adolescent sleep deprivation impairs hippocampal memory consolidation", "grammarRole": "modifier"},
-            {"text": "has persuaded", "grammarRole": "verb"},
-            {"text": "several regional educational boards", "grammarRole": "object"},
-            {"text": "to delay secondary school morning timetables.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Empirical evidence",
-            "that chronic adolescent sleep deprivation",
-            "impairs hippocampal memory consolidation",
-            "has persuaded several regional educational boards",
-            "to delay secondary school morning timetables."
-        ],
-        "zhTranslation": "证明长期睡眠不足会损害海马体记忆巩固的实证证据，已说服多个教育委员会推迟中学早间上课时间表。",
-        "analysisTip": "evidence 后的 that 从句结构完整、不缺成分，属于同位语从句；跳过同位语即可锁定主干：Empirical evidence has persuaded boards to delay timetables。",
-        "keyVocab": [
-            {"word": "deprivation", "zh": "n. 剥夺，匮乏"},
-            {"word": "impair", "zh": "v. 损害，削弱"},
-            {"word": "consolidation", "zh": "n. 巩固，强化"}
-        ]
-    },
-    {
-        "sentenceId": "S012",
-        "order": 12,
-        "category": "定语从句与同位语",
-        "fullSentence": "Desert beetles native to arid coastal Namibia harvest airborne moisture through microscopic shell bumps on which dense morning fog condenses into drinkable water droplets.",
-        "segments": [
-            {"text": "Desert beetles", "grammarRole": "subject"},
-            {"text": "native to arid coastal Namibia", "grammarRole": "modifier"},
-            {"text": "harvest", "grammarRole": "verb"},
-            {"text": "airborne moisture", "grammarRole": "object"},
-            {"text": "through microscopic shell bumps on which dense morning fog condenses into drinkable water droplets.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Desert beetles",
-            "native to arid coastal Namibia",
-            "harvest airborne moisture",
-            "through microscopic shell bumps",
-            "on which dense morning fog condenses",
-            "into drinkable water droplets."
-        ],
-        "zhTranslation": "原产于纳米比亚沿海的沙漠甲虫通过甲壳上的微观凸起收集空气水分，晨雾会在这些凸起表面凝结成可饮用的水滴。",
-        "analysisTip": "形容词短语 native to... 后置修饰主语甲虫，句尾 on which 修饰 bumps（晨雾在凸起上凝结），主干清晰：Desert beetles harvest airborne moisture。",
-        "keyVocab": [
-            {"word": "airborne", "zh": "adj. 空气传播的，空气中的"},
-            {"word": "microscopic", "zh": "adj. 微观的，极微小的"},
-            {"word": "condense", "zh": "v. 凝结，浓缩"}
-        ]
-    },
-    {
-        "sentenceId": "S013",
-        "order": 13,
-        "category": "定语从句与同位语",
-        "fullSentence": "Pre-industrial windmills, many of which operated continuously along low-lying Dutch polders for centuries, inspired aerodynamic blade profiles used in modern offshore turbines.",
-        "segments": [
-            {"text": "Pre-industrial windmills,", "grammarRole": "subject"},
-            {"text": "many of which operated continuously along low-lying Dutch polders for centuries,", "grammarRole": "modifier"},
-            {"text": "inspired", "grammarRole": "verb"},
-            {"text": "aerodynamic blade profiles", "grammarRole": "object"},
-            {"text": "used in modern offshore turbines.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Pre-industrial windmills,",
-            "many of which operated continuously",
-            "along low-lying Dutch polders for centuries,",
-            "inspired aerodynamic blade profiles",
-            "used in modern offshore turbines."
-        ],
-        "zhTranslation": "前工业时代的风车——其中许多在低洼的荷兰圩田上连续运转了数百年——启发了现代海上风力涡轮机所采用的空气动力学叶片外形。",
-        "analysisTip": "『不定代词/数词 + of which』（many of which）是雅思阅读与大作文通用的高分衔接结构，双逗号内先括号略读，直取主干：Windmills inspired blade profiles。",
-        "keyVocab": [
-            {"word": "low-lying", "zh": "adj. 低洼的"},
-            {"word": "aerodynamic", "zh": "adj. 空气动力学的"},
-            {"word": "offshore", "zh": "adj. 近海的，离岸的"}
-        ]
-    },
-    {
-        "sentenceId": "S014",
-        "order": 14,
-        "category": "定语从句与同位语",
-        "fullSentence": "Acoustic ecologists actively monitor coastal whale migration corridors where continuous low-frequency container-ship noise masks the long-distance mating calls essential for endangered baleen population recovery.",
-        "segments": [
-            {"text": "Acoustic ecologists", "grammarRole": "subject"},
-            {"text": "actively", "grammarRole": "modifier"},
-            {"text": "monitor", "grammarRole": "verb"},
-            {"text": "coastal whale migration corridors", "grammarRole": "object"},
-            {"text": "where continuous low-frequency container-ship noise masks the long-distance mating calls essential for endangered baleen population recovery.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Acoustic ecologists actively monitor",
-            "coastal whale migration corridors",
-            "where continuous low-frequency container-ship noise",
-            "masks the long-distance mating calls",
-            "essential for endangered baleen population recovery."
-        ],
-        "zhTranslation": "声学生态学家监测鲸类迁徙通道，在这些海域里，集装箱船的低频噪音掩盖了对须鲸种群复苏至关重要的远距离求偶鸣叫。",
-        "analysisTip": "前 5 词即完整主谓宾（Acoustic ecologists monitor corridors），where 引导定语从句修饰迁徙通道，末尾 essential for... 形容词短语后置修饰 calls。",
-        "keyVocab": [
-            {"word": "acoustic", "zh": "adj. 声学的，听觉的"},
-            {"word": "corridor", "zh": "n. 走廊，迁徙通道"},
-            {"word": "mask", "zh": "v. 掩盖，遮蔽"}
-        ]
-    },
-    {
-        "sentenceId": "S015",
-        "order": 15,
-        "category": "定语从句与同位语",
-        "fullSentence": "The widespread notion that medieval cartographers depicted Earth as a flat disc stems largely from nineteenth-century literary caricatures rather than authentic historical maps.",
-        "segments": [
-            {"text": "The widespread notion", "grammarRole": "subject"},
-            {"text": "that medieval cartographers depicted Earth as a flat disc", "grammarRole": "modifier"},
-            {"text": "stems", "grammarRole": "verb"},
-            {"text": "largely", "grammarRole": "modifier"},
-            {"text": "from nineteenth-century literary caricatures rather than authentic historical maps.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "The widespread notion",
-            "that medieval cartographers",
-            "depicted Earth as a flat disc",
-            "stems largely",
-            "from nineteenth-century literary caricatures",
-            "rather than authentic historical maps."
-        ],
-        "zhTranslation": "认为中世纪制图师把地球描绘成扁平圆盘这一普遍观念，主要源于十九世纪的文学夸张讽刺，而非真实的历史地图。",
-        "analysisTip": "notion 后的 that 从句解释观念具体内容（同位语从句），主句谓语动词是 stems (from)，阅读判断题常在 rather than 前后设正误陷阱！",
-        "keyVocab": [
-            {"word": "notion", "zh": "n. 观念，看法"},
-            {"word": "depict", "zh": "v. 描绘，刻画"},
-            {"word": "authentic", "zh": "adj. 真实的，真品的"}
-        ]
-    },
-    {
-        "sentenceId": "S016",
-        "order": 16,
-        "category": "定语从句与同位语",
-        "fullSentence": "High-altitude observatories situated on arid Chilean plateaus enjoy cloud-free night skies in which infrared telescopes detect faint exoplanets orbiting distant red-dwarf stars.",
-        "segments": [
-            {"text": "High-altitude observatories", "grammarRole": "subject"},
-            {"text": "situated on arid Chilean plateaus", "grammarRole": "modifier"},
-            {"text": "enjoy", "grammarRole": "verb"},
-            {"text": "cloud-free night skies", "grammarRole": "object"},
-            {"text": "in which infrared telescopes detect faint exoplanets orbiting distant red-dwarf stars.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "High-altitude observatories",
-            "situated on arid Chilean plateaus",
-            "enjoy cloud-free night skies",
-            "in which infrared telescopes",
-            "detect faint exoplanets",
-            "orbiting distant red-dwarf stars."
-        ],
-        "zhTranslation": "坐落于干旱智利高原上的高海拔天文台拥有无云的夜空，红外望远镜得以在这样的夜空中探测到围绕遥远红矮星运行的微弱系外行星。",
-        "analysisTip": "situated on... 修饰主语天文台，in which (= where) 修饰夜空，句末 orbiting... 分词再修饰 exoplanets；层层右展但主干极简：Observatories enjoy skies。",
-        "keyVocab": [
-            {"word": "arid", "zh": "adj. 干旱的"},
-            {"word": "plateau", "zh": "n. 高原"},
-            {"word": "faint", "zh": "adj. 微弱的，模糊的"}
-        ]
-    },
-    {
-        "sentenceId": "S017",
-        "order": 17,
-        "category": "定语从句与同位语",
-        "fullSentence": "Victorian sanitation reformers championed pressurized cast-iron water mains, an engineering breakthrough that dramatically curtailed waterborne cholera outbreaks across densely populated industrial districts.",
-        "segments": [
-            {"text": "Victorian sanitation reformers", "grammarRole": "subject"},
-            {"text": "championed", "grammarRole": "verb"},
-            {"text": "pressurized cast-iron water mains,", "grammarRole": "object"},
-            {"text": "an engineering breakthrough that dramatically curtailed waterborne cholera outbreaks across densely populated industrial districts.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Victorian sanitation reformers",
-            "championed pressurized cast-iron water mains,",
-            "an engineering breakthrough",
-            "that dramatically curtailed",
-            "waterborne cholera outbreaks",
-            "across densely populated industrial districts."
-        ],
-        "zhTranslation": "维多利亚时代的公共卫生改革者大力倡导加压铸铁供水干管——这一工程突破大幅遏制了人口稠密工业区的水源性霍乱疫情。",
-        "analysisTip": "逗号后的概括性同位语 an engineering breakthrough 总结前面整套供水管道技术，再用 that 定语从句引出其历史成效，也是大作文极佳句式！",
-        "keyVocab": [
-            {"word": "champion", "zh": "v. 倡导，力挺"},
-            {"word": "curtail", "zh": "v. 遏制，缩减"},
-            {"word": "waterborne", "zh": "adj. 水传播的，水源性的"}
-        ]
-    },
-    {
-        "sentenceId": "S018",
-        "order": 18,
-        "category": "定语从句与同位语",
-        "fullSentence": "Behavioural economists investigate cognitive framing effects whereby identical financial risks elicit starkly different consumer choices depending on whether outcomes emphasize losses or gains.",
-        "segments": [
-            {"text": "Behavioural economists", "grammarRole": "subject"},
-            {"text": "investigate", "grammarRole": "verb"},
-            {"text": "cognitive framing effects", "grammarRole": "object"},
-            {"text": "whereby identical financial risks elicit starkly different consumer choices depending on whether outcomes emphasize losses or gains.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Behavioural economists",
-            "investigate cognitive framing effects",
-            "whereby identical financial risks",
-            "elicit starkly different consumer choices",
-            "depending on whether outcomes",
-            "emphasize losses or gains."
-        ],
-        "zhTranslation": "行为经济学家研究认知框架效应——凭借这一机制，完全相同的财务风险会因结果表述强调损失还是收益而引发截然不同的消费者选择。",
-        "analysisTip": "whereby 在剑桥学术句中等同于 by which / through which（凭此机制），引导定语从句修饰 framing effects，主干在前四词已全部交代完毕。",
-        "keyVocab": [
-            {"word": "whereby", "zh": "adv. 借此，凭此机制"},
-            {"word": "identical", "zh": "adj. 完全相同的"},
-            {"word": "elicit", "zh": "v. 引发，引出"}
-        ]
-    },
-    {
-        "sentenceId": "S019",
-        "order": 19,
-        "category": "定语从句与同位语",
-        "fullSentence": "Paleobotanists examining fossilized amber droplets from northern Myanmar recovered microscopic fern spores whose cellular walls preserve delicate reproductive structures after ninety million years.",
-        "segments": [
-            {"text": "Paleobotanists", "grammarRole": "subject"},
-            {"text": "examining fossilized amber droplets from northern Myanmar", "grammarRole": "modifier"},
-            {"text": "recovered", "grammarRole": "verb"},
-            {"text": "microscopic fern spores", "grammarRole": "object"},
-            {"text": "whose cellular walls preserve delicate reproductive structures after ninety million years.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Paleobotanists",
-            "examining fossilized amber droplets",
-            "from northern Myanmar",
-            "recovered microscopic fern spores",
-            "whose cellular walls preserve",
-            "delicate reproductive structures",
-            "after ninety million years."
-        ],
-        "zhTranslation": "研究缅甸北部石化琥珀水滴的古植物学家发现了微观蕨类孢子，其细胞壁在九千万年后依然保存着精细的繁殖结构。",
-        "analysisTip": "主语后接 examining... 分词定语，宾语 spores 后接 whose 所属关系定语从句；抓准过去式动词 recovered，主干即 Paleobotanists recovered fern spores。",
-        "keyVocab": [
-            {"word": "fossilized", "zh": "adj. 石化的，变成化石的"},
-            {"word": "spore", "zh": "n. 孢子"},
-            {"word": "reproductive", "zh": "adj. 繁殖的，生殖的"}
-        ]
-    },
-    {
-        "sentenceId": "S020",
-        "order": 20,
-        "category": "定语从句与同位语",
-        "fullSentence": "Periods during which solar magnetic activity declines markedly coincide with subtle shifts in stratospheric wind circulation that alter winter rainfall across western Europe.",
-        "segments": [
-            {"text": "Periods", "grammarRole": "subject"},
-            {"text": "during which solar magnetic activity declines markedly", "grammarRole": "modifier"},
-            {"text": "coincide", "grammarRole": "verb"},
-            {"text": "with subtle shifts in stratospheric wind circulation that alter winter rainfall across western Europe.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Periods",
-            "during which solar magnetic activity",
-            "declines markedly",
-            "coincide with subtle shifts",
-            "in stratospheric wind circulation",
-            "that alter winter rainfall",
-            "across western Europe."
-        ],
-        "zhTranslation": "太阳磁活动显著减弱的时期，恰好与平流层风环流的微妙变化相吻合，而这种风环流变化会改变西欧的冬季降雨格局。",
-        "analysisTip": "主语仅一个词 Periods，紧跟 during which (= when) 定语从句，不要把 declines 误当主句谓语；真正的主句谓语是后面的复数动词 coincide！",
-        "keyVocab": [
-            {"word": "coincide", "zh": "v. 同时发生，相吻合"},
-            {"word": "subtle", "zh": "adj. 微妙的，细微的"},
-            {"word": "circulation", "zh": "n. 环流，循环"}
-        ]
-    },
-
-    # ==================== 02. 让步转折与条件对比 (S021 - S040) ====================
-    {
-        "sentenceId": "S021",
-        "order": 21,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Although automated desalination plants generate reliable freshwater supplies for arid coastal metropolises, discharging concentrated brine back into shallow bays threatens seagrass ecosystems.",
-        "segments": [
-            {"text": "Although automated desalination plants generate reliable freshwater supplies for arid coastal metropolises,", "grammarRole": "modifier"},
-            {"text": "discharging concentrated brine back into shallow bays", "grammarRole": "subject"},
-            {"text": "threatens", "grammarRole": "verb"},
-            {"text": "seagrass ecosystems.", "grammarRole": "object"}
-        ],
-        "chunks": [
-            "Although automated desalination plants",
-            "generate reliable freshwater supplies",
-            "for arid coastal metropolises,",
-            "discharging concentrated brine",
-            "back into shallow bays",
-            "threatens seagrass ecosystems."
-        ],
-        "zhTranslation": "尽管自动化海水淡化厂能为干旱沿海大都市生产可靠的淡水供应，但将高浓度盐水排回浅水海湾仍威胁着海草生态系统。",
-        "analysisTip": "剑桥铁律『让步为虚、转折为实』：Although 前半句夸海水淡化只是铺垫，逗号后动名词主语 discharging brine threatens ecosystems 才是作者真正强调的考点！",
-        "keyVocab": [
-            {"word": "desalination", "zh": "n. 海水淡化"},
-            {"word": "brine", "zh": "n. 高浓度盐水，卤水"},
-            {"word": "metropolis", "zh": "n. 大都市"}
-        ]
-    },
-    {
-        "sentenceId": "S022",
-        "order": 22,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Whereas conventional monoculture plantations exhaust topsoil nitrogen within a few harvest cycles, agroforestry systems intercropping legumes maintain long-term fertility without synthetic fertilizers.",
-        "segments": [
-            {"text": "Whereas conventional monoculture plantations exhaust topsoil nitrogen within a few harvest cycles,", "grammarRole": "modifier"},
-            {"text": "agroforestry systems", "grammarRole": "subject"},
-            {"text": "intercropping legumes", "grammarRole": "modifier"},
-            {"text": "maintain", "grammarRole": "verb"},
-            {"text": "long-term fertility", "grammarRole": "object"},
-            {"text": "without synthetic fertilizers.", "grammarRole": "modifier"}
-        ],
-        "chunks": [
-            "Whereas conventional monoculture plantations",
-            "exhaust topsoil nitrogen",
-            "within a few harvest cycles,",
-            "agroforestry systems intercropping legumes",
-            "maintain long-term fertility",
-            "without synthetic fertilizers."
-        ],
-        "zhTranslation": "传统单一作物种植园在几个收获周期内就会耗尽表层土氮素，而间作豆科植物的农林复合系统无需合成化肥即可保持长期肥力。",
-        "analysisTip": "Whereas 专用于两组事物天平式强对比（单一作物种植 vs 农林复合系统），阅读配对题常利用这种句式同时命制两道特征归属题！",
-        "keyVocab": [
-            {"word": "monoculture", "zh": "n. 单一作物种植"},
-            {"word": "fertility", "zh": "n. 肥沃，肥力"},
-            {"word": "synthetic", "zh": "adj. 人工合成的"}
+            {
+                "word": "reinforce",
+                "zh": "v. 加固，强化"
+            },
+            {
+                "word": "submerged",
+                "zh": "adj. 浸没在水下的"
+            },
+            {
+                "word": "pier",
+                "zh": "n. 桥墩，码头栈桥"
+            }
         ]
     },
     {
         "sentenceId": "S023",
         "order": 23,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Despite widespread enthusiasm surrounding electric passenger vehicles, urban traffic congestion will scarcely diminish unless municipalities simultaneously expand high-capacity rail and cycling networks.",
+        "stageId": "stage_2",
+        "wordCount": 20,
+        "clauseDepth": 1,
+        "category": "非谓语分词浓缩结构",
+        "fullSentence": "Deprived of annual silt deposits from seasonal Nile floods, coastal delta farmlands now require synthetic fertilizers to sustain wheat yields.",
         "segments": [
-            {"text": "Despite widespread enthusiasm surrounding electric passenger vehicles,", "grammarRole": "modifier"},
-            {"text": "urban traffic congestion", "grammarRole": "subject"},
-            {"text": "will scarcely diminish", "grammarRole": "verb"},
-            {"text": "unless municipalities simultaneously expand high-capacity rail and cycling networks.", "grammarRole": "modifier"}
+            {
+                "text": "Deprived of annual silt deposits from seasonal Nile floods,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "coastal delta farmlands",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "now",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "require",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "synthetic fertilizers",
+                "grammarRole": "object"
+            },
+            {
+                "text": "to sustain wheat yields.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Despite widespread enthusiasm",
-            "surrounding electric passenger vehicles,",
-            "urban traffic congestion",
-            "will scarcely diminish",
-            "unless municipalities simultaneously expand",
-            "high-capacity rail and cycling networks."
+            "deprived of annual silt deposits",
+            "from seasonal Nile floods,",
+            "coastal delta farmlands",
+            "now require synthetic fertilizers",
+            "to sustain wheat yields"
         ],
-        "zhTranslation": "尽管公众对电动乘用车普遍怀有热情，但除非市政当局同步扩展大容量轨道交通与骑行网络，否则城市交通拥堵几乎不会减轻。",
-        "analysisTip": "本句叠加『Despite 让步 + scarcely 准否定 + unless 反面条件』三大考点：scarcely diminish = 几乎不减少，unless = 如果不，双重否定还原为『必须扩建公交才能减堵』。",
+        "zhTranslation": "失去了尼罗河季节性泛滥带来的年度淤泥沉积后，沿海三角洲农田如今需要合成化肥来维持小麦产量。",
+        "analysisTip": "句首过去分词短语 Deprived of...（被剥夺了/失去了……）交代因果背景，逗号后主干极简：Delta farmlands require synthetic fertilizers。",
         "keyVocab": [
-            {"word": "congestion", "zh": "n. 交通拥堵"},
-            {"word": "scarcely", "zh": "adv. 几乎不"},
-            {"word": "simultaneously", "zh": "adv. 同时地"}
+            {
+                "word": "deprive",
+                "zh": "v. 剥夺，使丧失"
+            },
+            {
+                "word": "silt",
+                "zh": "n. 淤泥，泥沙"
+            },
+            {
+                "word": "sustain",
+                "zh": "v. 维持，支撑"
+            }
         ]
     },
     {
         "sentenceId": "S024",
         "order": 24,
-        "category": "让步转折与条件对比",
-        "fullSentence": "While early industrialists viewed wetland marshes merely as unproductive wastelands awaiting drainage, contemporary hydrologists recognize these sponges as indispensable buffers against catastrophic river flooding.",
+        "stageId": "stage_2",
+        "wordCount": 20,
+        "clauseDepth": 1,
+        "category": "非谓语分词浓缩结构",
+        "fullSentence": "Confronted with acute labour shortages after fourteenth-century epidemics, European estate owners replaced feudal serf obligations with cash wages and watermills.",
         "segments": [
-            {"text": "While early industrialists viewed wetland marshes merely as unproductive wastelands awaiting drainage,", "grammarRole": "modifier"},
-            {"text": "contemporary hydrologists", "grammarRole": "subject"},
-            {"text": "recognize", "grammarRole": "verb"},
-            {"text": "these sponges", "grammarRole": "object"},
-            {"text": "as indispensable buffers against catastrophic river flooding.", "grammarRole": "modifier"}
+            {
+                "text": "Confronted with acute labour shortages after fourteenth-century epidemics,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "European estate owners",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "replaced",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "feudal serf obligations",
+                "grammarRole": "object"
+            },
+            {
+                "text": "with cash wages and watermills.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "While early industrialists",
-            "viewed wetland marshes",
-            "merely as unproductive wastelands awaiting drainage,",
-            "contemporary hydrologists recognize these sponges",
-            "as indispensable buffers",
-            "against catastrophic river flooding."
+            "confronted with acute labour shortages",
+            "after fourteenth-century epidemics,",
+            "European estate owners",
+            "replaced feudal serf obligations",
+            "with cash wages and watermills"
         ],
-        "zhTranslation": "早期实业家仅仅把沼泽湿地视为等待排干的无产荒地，而当代水文学家则将这些天然海绵体公认为抵御灾难性河流洪水的不可或缺屏障。",
-        "analysisTip": "句首 While 此处不表『当……时』，而表『尽管/然而（古今认知对比）』；重心落在后半句主干：Contemporary hydrologists recognize these sponges as buffers。",
+        "zhTranslation": "面对十四世纪疫情后的严重劳动力短缺，欧洲庄园主用现金工资与省力的水磨取代了封建农奴劳役。",
+        "analysisTip": "Confronted with...（面对……）过去分词作原因背景，主句搭配 replace A with B 清晰交代经济制度转型。",
         "keyVocab": [
-            {"word": "drainage", "zh": "n. 排水，排干"},
-            {"word": "indispensable", "zh": "adj. 不可或缺的"},
-            {"word": "buffer", "zh": "n. 缓冲物，天然屏障"}
+            {
+                "word": "confront",
+                "zh": "v. 面临，遭遇"
+            },
+            {
+                "word": "acute",
+                "zh": "adj. 严重的，急性的"
+            },
+            {
+                "word": "obligation",
+                "zh": "n. 义务，劳役"
+            }
         ]
     },
     {
         "sentenceId": "S025",
         "order": 25,
+        "stageId": "stage_2",
+        "wordCount": 20,
+        "clauseDepth": 1,
         "category": "让步转折与条件对比",
-        "fullSentence": "Provided that museum display cases maintain strictly stable relative humidity throughout seasonal fluctuations, fragile papyrus scrolls can endure public exhibition without measurable fibre degradation.",
+        "fullSentence": "Provided that museum display cases maintain strictly stable relative humidity, fragile papyrus scrolls can endure exhibition without measurable fibre degradation.",
         "segments": [
-            {"text": "Provided that museum display cases maintain strictly stable relative humidity throughout seasonal fluctuations,", "grammarRole": "modifier"},
-            {"text": "fragile papyrus scrolls", "grammarRole": "subject"},
-            {"text": "can endure", "grammarRole": "verb"},
-            {"text": "public exhibition", "grammarRole": "object"},
-            {"text": "without measurable fibre degradation.", "grammarRole": "modifier"}
+            {
+                "text": "Provided that museum display cases maintain strictly stable relative humidity,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "fragile papyrus scrolls",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "can endure",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "exhibition",
+                "grammarRole": "object"
+            },
+            {
+                "text": "without measurable fibre degradation.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Provided that museum display cases",
-            "maintain strictly stable relative humidity",
-            "throughout seasonal fluctuations,",
+            "provided that museum display cases",
+            "maintain strictly stable relative humidity,",
             "fragile papyrus scrolls",
-            "can endure public exhibition",
-            "without measurable fibre degradation."
+            "can endure exhibition",
+            "without measurable fibre degradation"
         ],
-        "zhTranslation": "只要博物馆展柜在季节波动期间保持严格稳定的相对湿度，脆弱的纸莎草卷轴就能经受公开展出而不出现可测量的纤维退化。",
-        "analysisTip": "Provided that (= as long as / on condition that) 引导严格前提条件状语从句，TRUE/FALSE 题常把『在满足某前提下可行』偷换成『无条件可行』！",
+        "zhTranslation": "只要博物馆展柜保持严格稳定的相对湿度，脆弱的纸莎草卷轴就能经受展出而不出现可测量的纤维退化。",
+        "analysisTip": "Provided that (= as long as) 引导严格前提条件从句，阅读判断题常把『满足前提才可行』偷换成『无条件可行』！",
         "keyVocab": [
-            {"word": "humidity", "zh": "n. 湿度"},
-            {"word": "fluctuation", "zh": "n. 波动，起伏"},
-            {"word": "degradation", "zh": "n. 退化，降解"}
+            {
+                "word": "provided that",
+                "zh": "conj. 只要，以……为条件"
+            },
+            {
+                "word": "endure",
+                "zh": "v. 经受，持久"
+            },
+            {
+                "word": "degradation",
+                "zh": "n. 退化，降解"
+            }
         ]
     },
     {
         "sentenceId": "S026",
         "order": 26,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Even though artificial lighting extends productive working hours inside modern factories, nocturnal exposure to short-wavelength blue spectra disrupts human melatonin secretion and circadian rhythms.",
+        "stageId": "stage_2",
+        "wordCount": 20,
+        "clauseDepth": 1,
+        "category": "非谓语分词浓缩结构",
+        "fullSentence": "Drawing upon three decades of tree-ring scar records across boreal forests, ecologists reconstructed historical wildfire frequencies with remarkable regional precision.",
         "segments": [
-            {"text": "Even though artificial lighting extends productive working hours inside modern factories,", "grammarRole": "modifier"},
-            {"text": "nocturnal exposure", "grammarRole": "subject"},
-            {"text": "to short-wavelength blue spectra", "grammarRole": "modifier"},
-            {"text": "disrupts", "grammarRole": "verb"},
-            {"text": "human melatonin secretion and circadian rhythms.", "grammarRole": "object"}
+            {
+                "text": "Drawing upon three decades of tree-ring scar records across boreal forests,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "ecologists",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "reconstructed",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "historical wildfire frequencies",
+                "grammarRole": "object"
+            },
+            {
+                "text": "with remarkable regional precision.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Even though artificial lighting",
-            "extends productive working hours",
-            "inside modern factories,",
-            "nocturnal exposure",
-            "to short-wavelength blue spectra",
-            "disrupts human melatonin secretion",
-            "and circadian rhythms."
+            "drawing upon three decades",
+            "of tree-ring scar records across boreal forests,",
+            "ecologists reconstructed",
+            "historical wildfire frequencies",
+            "with remarkable regional precision"
         ],
-        "zhTranslation": "尽管人造照明延长了现代工厂内的有效工时，但夜间暴露于短波蓝光光谱会扰乱人体褪黑素分泌与昼夜节律。",
-        "analysisTip": "Even though 让步从句退居次位，主句核心主干：Nocturnal exposure disrupts melatonin secretion and circadian rhythms。",
+        "zhTranslation": "借助北方针叶林跨越三十年的树木年轮火疤记录，生态学家以极高的区域精度重建了历史野火频率。",
+        "analysisTip": "句首 Drawing upon...（借助/利用……）是学术阅读交代研究数据来源的高频分词模板；主干：Ecologists reconstructed wildfire frequencies。",
         "keyVocab": [
-            {"word": "nocturnal", "zh": "adj. 夜间的"},
-            {"word": "secretion", "zh": "n. 分泌"},
-            {"word": "circadian", "zh": "adj. 昼夜节律的"}
+            {
+                "word": "draw upon",
+                "zh": "phr. 借助，利用"
+            },
+            {
+                "word": "reconstruct",
+                "zh": "v. 重建，复原"
+            },
+            {
+                "word": "precision",
+                "zh": "n. 精确度"
+            }
         ]
     },
     {
         "sentenceId": "S027",
         "order": 27,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Regardless of how accurately meteorological supercomputers forecast cyclone trajectories days ahead, coastal casualties remain unacceptably high whenever evacuation warnings fail to reach isolated fishing villages.",
+        "stageId": "stage_2",
+        "wordCount": 20,
+        "clauseDepth": 1,
+        "category": "定语从句与同位语",
+        "fullSentence": "Municipal authorities that prioritise shaded pedestrian avenues over urban motorways consistently report lower chronic respiratory illness rates among elderly residents.",
         "segments": [
-            {"text": "Regardless of how accurately meteorological supercomputers forecast cyclone trajectories days ahead,", "grammarRole": "modifier"},
-            {"text": "coastal casualties", "grammarRole": "subject"},
-            {"text": "remain", "grammarRole": "verb"},
-            {"text": "unacceptably high", "grammarRole": "object"},
-            {"text": "whenever evacuation warnings fail to reach isolated fishing villages.", "grammarRole": "modifier"}
+            {
+                "text": "Municipal authorities",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "that prioritise shaded pedestrian avenues over urban motorways",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "consistently",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "report",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "lower chronic respiratory illness rates",
+                "grammarRole": "object"
+            },
+            {
+                "text": "among elderly residents.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Regardless of how accurately",
-            "meteorological supercomputers",
-            "forecast cyclone trajectories days ahead,",
-            "coastal casualties remain unacceptably high",
-            "whenever evacuation warnings",
-            "fail to reach isolated fishing villages."
+            "municipal authorities",
+            "that prioritise shaded pedestrian avenues",
+            "over urban motorways",
+            "consistently report",
+            "lower chronic respiratory illness rates",
+            "among elderly residents"
         ],
-        "zhTranslation": "无论气象超级计算机提前数天预测气旋轨迹有多精准，只要疏散警报未能传达至偏远渔村，沿海伤亡人数依然居高不下。",
-        "analysisTip": "Regardless of how...（无论多么……）引导让步状语，句末 whenever... 引导时间/条件状语，夹在中间的 5 词才是主干：Coastal casualties remain unacceptably high。",
+        "zhTranslation": "优先建设林荫步行大道而非城市快速路的市政当局，一贯报告其老年居民的慢性呼吸系统疾病发病率更低。",
+        "analysisTip": "括掉主语后的 that...motorways 定语从句与句尾介词短语，20 词复合句瞬间浓缩为主干：Municipal authorities report lower illness rates。",
         "keyVocab": [
-            {"word": "meteorological", "zh": "adj. 气象学的"},
-            {"word": "trajectory", "zh": "n. 轨迹，路径"},
-            {"word": "evacuation", "zh": "n. 疏散，撤离"}
+            {
+                "word": "prioritise",
+                "zh": "v. 优先考虑"
+            },
+            {
+                "word": "pedestrian",
+                "zh": "n./adj. 行人（的），步行的"
+            },
+            {
+                "word": "respiratory",
+                "zh": "adj. 呼吸系统的"
+            }
         ]
     },
     {
         "sentenceId": "S028",
         "order": 28,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Rather than eradicating forest fires altogether, indigenous land managers historically ignited controlled low-intensity burns so that dry underbrush could never accumulate into catastrophic crown blazes.",
+        "stageId": "stage_2",
+        "wordCount": 20,
+        "clauseDepth": 1,
+        "category": "定语从句与同位语",
+        "fullSentence": "Victorian sanitation reformers championed pressurized cast-iron water mains, an engineering breakthrough that dramatically curtailed cholera outbreaks across dense industrial districts.",
         "segments": [
-            {"text": "Rather than eradicating forest fires altogether,", "grammarRole": "modifier"},
-            {"text": "indigenous land managers", "grammarRole": "subject"},
-            {"text": "historically", "grammarRole": "modifier"},
-            {"text": "ignited", "grammarRole": "verb"},
-            {"text": "controlled low-intensity burns", "grammarRole": "object"},
-            {"text": "so that dry underbrush could never accumulate into catastrophic crown blazes.", "grammarRole": "modifier"}
+            {
+                "text": "Victorian sanitation reformers",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "championed",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "pressurized cast-iron water mains,",
+                "grammarRole": "object"
+            },
+            {
+                "text": "an engineering breakthrough that dramatically curtailed cholera outbreaks across dense industrial districts.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Rather than eradicating forest fires altogether,",
-            "indigenous land managers",
-            "historically ignited",
-            "controlled low-intensity burns",
-            "so that dry underbrush",
-            "could never accumulate",
-            "into catastrophic crown blazes."
+            "Victorian sanitation reformers",
+            "championed pressurized cast-iron water mains,",
+            "an engineering breakthrough",
+            "that dramatically curtailed cholera outbreaks",
+            "across dense industrial districts"
         ],
-        "zhTranslation": "原住民土地管理者历史上并非彻底扑灭一切森林火灾，而是主动点燃受控的低强度火烧，使干燥灌木丛永远无法堆积成毁灭性的树冠大火。",
-        "analysisTip": "Rather than...（并非……而是……）在句首排除旧做法，主句 Managers ignited controlled burns 是实际做法，so that 引出防火目的。",
+        "zhTranslation": "维多利亚时代的公共卫生改革者大力倡导加压铸铁供水干管——这一工程突破大幅遏制了稠密工业区的霍乱疫情。",
+        "analysisTip": "逗号后概括性同位语 an engineering breakthrough 总结前文供水技术，再接 that 定语从句说明历史成效。",
         "keyVocab": [
-            {"word": "eradicate", "zh": "v. 根除，彻底消灭"},
-            {"word": "indigenous", "zh": "adj. 原住民的，本土的"},
-            {"word": "accumulate", "zh": "v. 堆积，积累"}
+            {
+                "word": "sanitation",
+                "zh": "n. 公共卫生设施"
+            },
+            {
+                "word": "champion",
+                "zh": "v. 倡导，力挺"
+            },
+            {
+                "word": "curtail",
+                "zh": "v. 遏制，缩减"
+            }
         ]
     },
     {
         "sentenceId": "S029",
         "order": 29,
+        "stageId": "stage_2",
+        "wordCount": 20,
+        "clauseDepth": 1,
         "category": "让步转折与条件对比",
-        "fullSentence": "In contrast to rigid concrete seawalls that deflect wave energy onto neighbouring beaches, restored mangrove belts dissipate storm surges while trapping nutrient-rich estuarine sediment.",
+        "fullSentence": "Despite widespread enthusiasm surrounding electric passenger cars, urban traffic congestion will scarcely diminish unless cities simultaneously expand high-capacity rail networks.",
         "segments": [
-            {"text": "In contrast to rigid concrete seawalls that deflect wave energy onto neighbouring beaches,", "grammarRole": "modifier"},
-            {"text": "restored mangrove belts", "grammarRole": "subject"},
-            {"text": "dissipate", "grammarRole": "verb"},
-            {"text": "storm surges", "grammarRole": "object"},
-            {"text": "while trapping nutrient-rich estuarine sediment.", "grammarRole": "modifier"}
+            {
+                "text": "Despite widespread enthusiasm surrounding electric passenger cars,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "urban traffic congestion",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "will scarcely diminish",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "unless cities simultaneously expand high-capacity rail networks.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "In contrast to rigid concrete seawalls",
-            "that deflect wave energy",
-            "onto neighbouring beaches,",
-            "restored mangrove belts",
-            "dissipate storm surges",
-            "while trapping nutrient-rich estuarine sediment."
+            "despite widespread enthusiasm",
+            "surrounding electric passenger cars,",
+            "urban traffic congestion",
+            "will scarcely diminish",
+            "unless cities simultaneously expand",
+            "high-capacity rail networks"
         ],
-        "zhTranslation": "与将波浪能量折射到邻近海滩的刚性混凝土海堤截然不同，修复后的红树林带能够消散风暴潮，同时截留富含营养的河口沉积物。",
-        "analysisTip": "In contrast to... 介词短语内部还套了一个 that 定语从句修饰海堤；读到逗号立刻切换到真正主角：Restored mangrove belts dissipate storm surges。",
+        "zhTranslation": "尽管公众对电动乘用车普遍怀有热情，但除非城市同步扩建大容量轨道交通网，否则城市交通拥堵几乎不会减轻。",
+        "analysisTip": "叠加『Despite 介词让步 + scarcely 准否定 + unless 反面条件』：scarcely...unless... 双重否定还原为『必须扩建轨交才能减堵』！",
         "keyVocab": [
-            {"word": "deflect", "zh": "v. 使偏转，折射"},
-            {"word": "dissipate", "zh": "v. 消散，驱散"},
-            {"word": "sediment", "zh": "n. 沉积物，泥沙"}
+            {
+                "word": "congestion",
+                "zh": "n. 交通拥堵"
+            },
+            {
+                "word": "scarcely",
+                "zh": "adv. 几乎不"
+            },
+            {
+                "word": "simultaneously",
+                "zh": "adv. 同时地"
+            }
         ]
     },
     {
         "sentenceId": "S030",
         "order": 30,
+        "stageId": "stage_2",
+        "wordCount": 20,
+        "clauseDepth": 1,
         "category": "让步转折与条件对比",
-        "fullSentence": "Notwithstanding substantial reductions in manufacturing costs over the past decade, utility-scale battery storage remains economically unviable unless grid operators reward rapid peak-hour frequency stabilization.",
+        "fullSentence": "Whereas adult learners typically analyse foreign grammar rules consciously, young children internalize complex syntactic patterns effortlessly through repetitive social interaction.",
         "segments": [
-            {"text": "Notwithstanding substantial reductions in manufacturing costs over the past decade,", "grammarRole": "modifier"},
-            {"text": "utility-scale battery storage", "grammarRole": "subject"},
-            {"text": "remains", "grammarRole": "verb"},
-            {"text": "economically unviable", "grammarRole": "object"},
-            {"text": "unless grid operators reward rapid peak-hour frequency stabilization.", "grammarRole": "modifier"}
+            {
+                "text": "Whereas adult learners typically analyse foreign grammar rules consciously,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "young children",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "internalize",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "complex syntactic patterns",
+                "grammarRole": "object"
+            },
+            {
+                "text": "effortlessly through repetitive social interaction.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Notwithstanding substantial reductions",
-            "in manufacturing costs",
-            "over the past decade,",
-            "utility-scale battery storage",
-            "remains economically unviable",
-            "unless grid operators reward",
-            "rapid peak-hour frequency stabilization."
+            "whereas adult learners",
+            "typically analyse foreign grammar rules consciously,",
+            "young children internalize",
+            "complex syntactic patterns",
+            "effortlessly through repetitive social interaction"
         ],
-        "zhTranslation": "尽管过去十年制造成本大幅下降，但除非电网运营商对用电高峰期的快速频率稳定服务给予经济回报，否则公用事业级电池储能在经济上仍不可行。",
-        "analysisTip": "Notwithstanding 是剑桥 C1 级学术介词，完全等同于 Despite（尽管）；主干系表结构极精炼：Battery storage remains economically unviable。",
+        "zhTranslation": "成年学习者通常有意识地分析外语语法规则，而幼童则通过重复性社交互动毫不费力地内化复杂句法模式。",
+        "analysisTip": "Whereas 构建成人（consciously 有意识分析）与幼童（effortlessly 无意识内化）的二元对比，配对题高频命题点。",
         "keyVocab": [
-            {"word": "notwithstanding", "zh": "prep. 尽管，虽然"},
-            {"word": "unviable", "zh": "adj. 不可行的，无法维持的"},
-            {"word": "stabilization", "zh": "n. 稳定化"}
+            {
+                "word": "internalize",
+                "zh": "v. 内化，吸收"
+            },
+            {
+                "word": "syntactic",
+                "zh": "adj. 句法的"
+            },
+            {
+                "word": "effortlessly",
+                "zh": "adv. 毫不费力地"
+            }
         ]
     },
     {
         "sentenceId": "S031",
         "order": 31,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Even if global carbon emissions plateau within the coming decade, thermal inertia stored across deep ocean layers will continue driving gradual sea-level expansion for centuries.",
+        "stageId": "stage_2",
+        "wordCount": 20,
+        "clauseDepth": 1,
+        "category": "定语从句与同位语",
+        "fullSentence": "Empirical evidence that chronic adolescent sleep deprivation impairs memory consolidation has persuaded several regional school boards to delay morning timetables.",
         "segments": [
-            {"text": "Even if global carbon emissions plateau within the coming decade,", "grammarRole": "modifier"},
-            {"text": "thermal inertia", "grammarRole": "subject"},
-            {"text": "stored across deep ocean layers", "grammarRole": "modifier"},
-            {"text": "will continue driving", "grammarRole": "verb"},
-            {"text": "gradual sea-level expansion", "grammarRole": "object"},
-            {"text": "for centuries.", "grammarRole": "modifier"}
+            {
+                "text": "Empirical evidence",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "that chronic adolescent sleep deprivation impairs memory consolidation",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "has persuaded",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "several regional school boards",
+                "grammarRole": "object"
+            },
+            {
+                "text": "to delay morning timetables.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Even if global carbon emissions",
-            "plateau within the coming decade,",
-            "thermal inertia",
-            "stored across deep ocean layers",
-            "will continue driving",
-            "gradual sea-level expansion for centuries."
+            "empirical evidence",
+            "that chronic adolescent sleep deprivation",
+            "impairs memory consolidation",
+            "has persuaded several regional school boards",
+            "to delay morning timetables"
         ],
-        "zhTranslation": "即便全球碳排放在未来十年内趋于平稳，深海层中蓄积的热惯性仍将在数百年间持续推动海平面缓慢扩张上升。",
-        "analysisTip": "注意 plateau 此处作动词（趋于平缓）；Even if 假设让步退后，主句核心：Thermal inertia will continue driving sea-level expansion。",
+        "zhTranslation": "证明青少年长期睡眠不足会损害记忆巩固的实证证据，已说服多个地区校董会推迟早间上课时间表。",
+        "analysisTip": "evidence 后的 that 从句不缺主宾成分，是解释证据内容的同位语从句；跳过从句得主干：Empirical evidence has persuaded boards。",
         "keyVocab": [
-            {"word": "plateau", "zh": "v. 趋于平稳，达到稳定期"},
-            {"word": "thermal", "zh": "adj. 热量的，热能的"},
-            {"word": "inertia", "zh": "n. 惯性，惰性"}
+            {
+                "word": "empirical",
+                "zh": "adj. 实证的，经验的"
+            },
+            {
+                "word": "deprivation",
+                "zh": "n. 剥夺，缺乏"
+            },
+            {
+                "word": "consolidation",
+                "zh": "n. 巩固，强化"
+            }
         ]
     },
     {
         "sentenceId": "S032",
         "order": 32,
+        "stageId": "stage_2",
+        "wordCount": 20,
+        "clauseDepth": 1,
         "category": "让步转折与条件对比",
-        "fullSentence": "In spite of meticulous conservation efforts inside zoological breeding centres, captive-born predators frequently falter after release because they lack culturally transmitted hunting strategies.",
+        "fullSentence": "Remote sensing satellites measure canopy greenness across vast rainforest basins, yet ground botanical surveys remain irreplaceable for assessing understorey biodiversity.",
         "segments": [
-            {"text": "In spite of meticulous conservation efforts inside zoological breeding centres,", "grammarRole": "modifier"},
-            {"text": "captive-born predators", "grammarRole": "subject"},
-            {"text": "frequently", "grammarRole": "modifier"},
-            {"text": "falter", "grammarRole": "verb"},
-            {"text": "after release", "grammarRole": "modifier"},
-            {"text": "because they lack culturally transmitted hunting strategies.", "grammarRole": "modifier"}
+            {
+                "text": "Remote sensing satellites",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "measure",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "canopy greenness",
+                "grammarRole": "object"
+            },
+            {
+                "text": "across vast rainforest basins,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "yet",
+                "grammarRole": "connector"
+            },
+            {
+                "text": "ground botanical surveys remain irreplaceable for assessing understorey biodiversity.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "In spite of meticulous conservation efforts",
-            "inside zoological breeding centres,",
-            "captive-born predators",
-            "frequently falter after release",
-            "because they lack",
-            "culturally transmitted hunting strategies."
+            "remote sensing satellites",
+            "measure canopy greenness across vast rainforest basins,",
+            "yet ground botanical surveys",
+            "remain irreplaceable",
+            "for assessing understorey biodiversity"
         ],
-        "zhTranslation": "尽管动物繁育中心付出了细致入微的保护努力，人工圈养出生的掠食者在放归野外后仍屡屡受挫，因为它们缺乏由群体文化传承的捕猎策略。",
-        "analysisTip": "In spite of 让步状语 + 主句（Captive-born predators falter）+ because 原因状语，三段逻辑清晰交代『为何人工繁育放归难成功』。",
+        "zhTranslation": "遥感卫星能测量广阔雨林流域的树冠绿度，然而地面植物学调查对于评估林下生物多样性依然不可替代。",
+        "analysisTip": "并列转折连词 yet（然而 = but）把重心推向后半分句：卫星虽快，但地面调查对林下物种评估不可替代（irreplaceable）。",
         "keyVocab": [
-            {"word": "meticulous", "zh": "adj. 细致入微的，一丝不苟的"},
-            {"word": "captive", "zh": "adj. 圈养的，捕获的"},
-            {"word": "falter", "zh": "v. 受挫，表现不佳"}
+            {
+                "word": "canopy",
+                "zh": "n. 森林树冠层"
+            },
+            {
+                "word": "irreplaceable",
+                "zh": "adj. 不可替代的"
+            },
+            {
+                "word": "understorey",
+                "zh": "n. 林下植被层"
+            }
         ]
     },
     {
         "sentenceId": "S033",
         "order": 33,
-        "category": "让步转折与条件对比",
-        "fullSentence": "While phonetic alphabets represent individual spoken consonants and vowels economically, logographic writing systems allow speakers of mutually unintelligible dialects to share identical written texts.",
+        "stageId": "stage_2",
+        "wordCount": 21,
+        "clauseDepth": 1,
+        "category": "非谓语分词浓缩结构",
+        "fullSentence": "Spanning four thousand kilometres along steep Andean ridges, Inca stone highways relied on braided grass suspension bridges rather than wheeled transport.",
         "segments": [
-            {"text": "While phonetic alphabets represent individual spoken consonants and vowels economically,", "grammarRole": "modifier"},
-            {"text": "logographic writing systems", "grammarRole": "subject"},
-            {"text": "allow", "grammarRole": "verb"},
-            {"text": "speakers of mutually unintelligible dialects", "grammarRole": "object"},
-            {"text": "to share identical written texts.", "grammarRole": "modifier"}
+            {
+                "text": "Spanning four thousand kilometres along steep Andean ridges,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "Inca stone highways",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "relied",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "on braided grass suspension bridges rather than wheeled transport.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "While phonetic alphabets",
-            "represent individual spoken consonants and vowels economically,",
-            "logographic writing systems",
-            "allow speakers",
-            "of mutually unintelligible dialects",
-            "to share identical written texts."
+            "spanning four thousand kilometres",
+            "along steep Andean ridges,",
+            "Inca stone highways",
+            "relied on braided grass suspension bridges",
+            "rather than wheeled transport"
         ],
-        "zhTranslation": "表音字母能经济高效地记录单个口语辅音和元音，而表意文字系统则让操着彼此无法听懂方言的人们能够共享完全相同的书面文本。",
-        "analysisTip": "语言学高频话题：While 对比表音文字（phonetic alphabets）与表意文字（logographic systems），主句核心：Logographic systems allow speakers to share texts。",
+        "zhTranslation": "印加石砌驿道沿着陡峭的安第斯山脊绵延四千公里，依靠编织草索吊桥而非轮式交通工具连接通行。",
+        "analysisTip": "句首 Spanning... 现在分词短语修饰逗号后的主语 Inca stone highways，主干 relied on A rather than B 直接锁定判断考点。",
         "keyVocab": [
-            {"word": "consonant", "zh": "n. 辅音"},
-            {"word": "unintelligible", "zh": "adj. 难以理解的，听不懂的"},
-            {"word": "dialect", "zh": "n. 方言"}
+            {
+                "word": "span",
+                "zh": "v. 横跨，绵延"
+            },
+            {
+                "word": "ridge",
+                "zh": "n. 山脊"
+            },
+            {
+                "word": "suspension bridge",
+                "zh": "n. 悬索吊桥"
+            }
         ]
     },
     {
         "sentenceId": "S034",
         "order": 34,
+        "stageId": "stage_2",
+        "wordCount": 21,
+        "clauseDepth": 1,
         "category": "让步转折与条件对比",
-        "fullSentence": "As long as municipal procurement rules evaluate construction tenders solely by upfront capital expenditure, contractors have scant incentive to incorporate durable low-carbon timber materials.",
+        "fullSentence": "Even though artificial lighting extends productive working hours inside modern factories, nocturnal blue-light exposure disrupts human melatonin secretion and circadian rhythms.",
         "segments": [
-            {"text": "As long as municipal procurement rules evaluate construction tenders solely by upfront capital expenditure,", "grammarRole": "modifier"},
-            {"text": "contractors", "grammarRole": "subject"},
-            {"text": "have", "grammarRole": "verb"},
-            {"text": "scant incentive", "grammarRole": "object"},
-            {"text": "to incorporate durable low-carbon timber materials.", "grammarRole": "modifier"}
+            {
+                "text": "Even though artificial lighting extends productive working hours inside modern factories,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "nocturnal blue-light exposure",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "disrupts",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "human melatonin secretion and circadian rhythms.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "As long as municipal procurement rules",
-            "evaluate construction tenders",
-            "solely by upfront capital expenditure,",
-            "contractors have scant incentive",
-            "to incorporate durable low-carbon timber materials."
+            "even though artificial lighting",
+            "extends productive working hours",
+            "inside modern factories,",
+            "nocturnal blue-light exposure",
+            "disrupts human melatonin secretion and circadian rhythms"
         ],
-        "zhTranslation": "只要市政采购规则仅仅依据前期资本支出来评估建筑招标，承包商就几乎没有动力去采用耐用的低碳木材原料。",
-        "analysisTip": "注意隐蔽否定词 scant（极少的，几乎没有 = little / hardly any）！As long as 条件句指出制度病根，主干：Contractors have scant incentive。",
+        "zhTranslation": "尽管人造照明延长了现代工厂内的有效工时，但夜间蓝光暴露会扰乱人体褪黑素分泌与昼夜节律。",
+        "analysisTip": "Even though 引导让步状语从句退居次位，逗号后主句才是结论重心：Blue-light exposure disrupts melatonin secretion and circadian rhythms。",
         "keyVocab": [
-            {"word": "procurement", "zh": "n. 政府或企业采购"},
-            {"word": "upfront", "zh": "adj. 前期的，预付的"},
-            {"word": "scant", "zh": "adj. 极少的，不足的"}
+            {
+                "word": "exposure",
+                "zh": "n. 暴露，接触"
+            },
+            {
+                "word": "secretion",
+                "zh": "n. 分泌"
+            },
+            {
+                "word": "circadian",
+                "zh": "adj. 昼夜节律的"
+            }
         ]
     },
     {
         "sentenceId": "S035",
         "order": 35,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Precision drip irrigation dramatically reduces agricultural water wastage per hectare; nevertheless, total basin consumption often rises when farmers expand cultivation onto previously fallow desert margins.",
+        "stageId": "stage_2",
+        "wordCount": 21,
+        "clauseDepth": 1,
+        "category": "非谓语分词浓缩结构",
+        "fullSentence": "Having exhausted easily accessible surface coal seams by 1750, British mine proprietors invested heavily in atmospheric steam pumps for deep shafts.",
         "segments": [
-            {"text": "Precision drip irrigation dramatically reduces agricultural water wastage per hectare;", "grammarRole": "modifier"},
-            {"text": "nevertheless,", "grammarRole": "connector"},
-            {"text": "total basin consumption", "grammarRole": "subject"},
-            {"text": "often", "grammarRole": "modifier"},
-            {"text": "rises", "grammarRole": "verb"},
-            {"text": "when farmers expand cultivation onto previously fallow desert margins.", "grammarRole": "modifier"}
+            {
+                "text": "Having exhausted easily accessible surface coal seams by 1750,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "British mine proprietors",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "invested",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "heavily in atmospheric steam pumps",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "for deep shafts.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Precision drip irrigation",
-            "dramatically reduces agricultural water wastage per hectare;",
-            "nevertheless, total basin consumption",
-            "often rises",
-            "when farmers expand cultivation",
-            "onto previously fallow desert margins."
+            "having exhausted easily accessible surface coal seams",
+            "by 1750,",
+            "British mine proprietors",
+            "invested heavily in atmospheric steam pumps",
+            "for deep shafts"
         ],
-        "zhTranslation": "精准滴灌技术大幅减少了每公顷农业用水浪费；然而，当农民将耕种面积扩大到原先休耕的沙漠边缘时，整个流域的总耗水量往往反而上升。",
-        "analysisTip": "分号 + nevertheless（然而）构成强转折，揭示著名的『节水反弹悖论』：前半句每公顷省水是真，后半句总耗水量上升（consumption rises）才是核心结论！",
+        "zhTranslation": "到 1750 年耗尽了易于开采的地表煤层之后，英国煤矿主大力投资用于深层竖井的大气蒸汽抽水泵。",
+        "analysisTip": "分词完成式『Having + 过去分词』明确标示『先耗尽浅层煤，后投资抽水机』的先后时间与因果关系！",
         "keyVocab": [
-            {"word": "irrigation", "zh": "n. 灌溉"},
-            {"word": "hectare", "zh": "n. 公顷"},
-            {"word": "fallow", "zh": "adj. 休耕的，未耕种的"}
+            {
+                "word": "exhaust",
+                "zh": "v. 耗尽，采空"
+            },
+            {
+                "word": "proprietor",
+                "zh": "n. 业主，矿主"
+            },
+            {
+                "word": "shaft",
+                "zh": "n. 矿井竖井"
+            }
         ]
     },
     {
         "sentenceId": "S036",
         "order": 36,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Although early steamships consumed prodigious quantities of coal compared with clipper sailing vessels, predictable arrival schedules quickly enabled steam liners to dominate perishable mail contracts.",
+        "stageId": "stage_2",
+        "wordCount": 22,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "The long-held assumption that hunter-gatherer communities lacked permanent ceremonial architecture collapsed completely when archaeologists excavated monumental carved limestone pillars across southeastern Anatolia.",
         "segments": [
-            {"text": "Although early steamships consumed prodigious quantities of coal compared with clipper sailing vessels,", "grammarRole": "modifier"},
-            {"text": "predictable arrival schedules", "grammarRole": "subject"},
-            {"text": "quickly", "grammarRole": "modifier"},
-            {"text": "enabled", "grammarRole": "verb"},
-            {"text": "steam liners", "grammarRole": "object"},
-            {"text": "to dominate perishable mail contracts.", "grammarRole": "modifier"}
+            {
+                "text": "The long-held assumption",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "that hunter-gatherer communities lacked permanent ceremonial architecture",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "collapsed",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "completely",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "when archaeologists excavated monumental carved limestone pillars across southeastern Anatolia.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Although early steamships",
-            "consumed prodigious quantities of coal",
-            "compared with clipper sailing vessels,",
-            "predictable arrival schedules",
-            "quickly enabled steam liners",
-            "to dominate perishable mail contracts."
+            "the long-held assumption",
+            "that hunter-gatherer communities",
+            "lacked permanent ceremonial architecture",
+            "collapsed completely",
+            "when archaeologists excavated",
+            "monumental carved limestone pillars across southeastern Anatolia"
         ],
-        "zhTranslation": "尽管与快速帆船相比，早期蒸汽船消耗惊人数量的煤炭，但可预测的到港时刻表很快就使蒸汽班轮垄断了时效性邮件与易腐货物合同。",
-        "analysisTip": "Although 承认蒸汽船耗煤巨大的缺点，主句立刻给出其胜出的真正王牌：Predictable arrival schedules enabled steam liners to dominate contracts。",
+        "zhTranslation": "认为狩猎采集部落缺乏永久性礼仪建筑这一长期假定，在考古学家于安纳托利亚东南部发掘出巨型雕刻石灰岩柱时彻底崩塌。",
+        "analysisTip": "双从句结构：主语 assumption 后嵌 that 同位语从句，句尾接 when 时间状语从句，夹在腰部的 collapsed 才是主句谓语！",
         "keyVocab": [
-            {"word": "prodigious", "zh": "adj. 巨大的，惊人的"},
-            {"word": "vessel", "zh": "n. 船只，舰艇"},
-            {"word": "perishable", "zh": "adj. 易腐烂的，时效性强的"}
+            {
+                "word": "assumption",
+                "zh": "n. 假定，设想"
+            },
+            {
+                "word": "ceremonial",
+                "zh": "adj. 礼仪的，宗教仪式的"
+            },
+            {
+                "word": "excavate",
+                "zh": "v. 发掘，挖掘"
+            }
         ]
     },
     {
         "sentenceId": "S037",
         "order": 37,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Unless clinical trials recruit participants across diverse demographic and genetic backgrounds, subtle adverse drug reactions affecting specific subpopulations may remain undetected until widespread prescription begins.",
+        "stageId": "stage_2",
+        "wordCount": 22,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "Bilingual infants raised in households where two distinct phonological systems coexist demonstrate heightened executive control long before they utter complete grammatical sentences.",
         "segments": [
-            {"text": "Unless clinical trials recruit participants across diverse demographic and genetic backgrounds,", "grammarRole": "modifier"},
-            {"text": "subtle adverse drug reactions", "grammarRole": "subject"},
-            {"text": "affecting specific subpopulations", "grammarRole": "modifier"},
-            {"text": "may remain", "grammarRole": "verb"},
-            {"text": "undetected", "grammarRole": "object"},
-            {"text": "until widespread prescription begins.", "grammarRole": "modifier"}
+            {
+                "text": "Bilingual infants",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "raised in households where two distinct phonological systems coexist",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "demonstrate",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "heightened executive control",
+                "grammarRole": "object"
+            },
+            {
+                "text": "long before they utter complete grammatical sentences.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Unless clinical trials recruit participants",
-            "across diverse demographic and genetic backgrounds,",
-            "subtle adverse drug reactions",
-            "affecting specific subpopulations",
-            "may remain undetected",
-            "until widespread prescription begins."
+            "bilingual infants",
+            "raised in households",
+            "where two distinct phonological systems coexist",
+            "demonstrate heightened executive control",
+            "long before they utter complete grammatical sentences"
         ],
-        "zhTranslation": "除非临床试验招募来自不同人口统计特征与遗传背景的受试者，否则影响特定亚群体的细微药物不良反应可能在广泛处方应用开始前一直未被察觉。",
-        "analysisTip": "Unless (= If...not) 引导反面条件，主句主语 reactions 后带 affecting... 分词修饰，核心系表主干：Adverse drug reactions may remain undetected。",
+        "zhTranslation": "在两种截然不同语音体系并存的家庭中长大的双语婴儿，早在说出完整合乎语法的句子之前就展现出更强的执行控制能力。",
+        "analysisTip": "分词短语 raised in households 内套 where 定语从句，句末再带 before 时间从句；剥开两层从句得主干：Infants demonstrate executive control。",
         "keyVocab": [
-            {"word": "demographic", "zh": "adj. 人口统计学的"},
-            {"word": "adverse", "zh": "adj. 不良的，有害的"},
-            {"word": "prescription", "zh": "n. 处方，开药"}
+            {
+                "word": "phonological",
+                "zh": "adj. 语音体系的"
+            },
+            {
+                "word": "coexist",
+                "zh": "v. 共存，并存"
+            },
+            {
+                "word": "utter",
+                "zh": "v. 说出，发出声音"
+            }
         ]
     },
     {
         "sentenceId": "S038",
         "order": 38,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Whereas adult learners typically analyse foreign grammar rules consciously before speaking, young children internalize complex syntactic patterns effortlessly through repetitive social interaction.",
+        "stageId": "stage_2",
+        "wordCount": 22,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "Nineteenth-century telegraph cables, the copper cores of which required natural gutta-percha insulation harvested from tropical forests, transformed diplomatic decision-making across distant continents.",
         "segments": [
-            {"text": "Whereas adult learners typically analyse foreign grammar rules consciously before speaking,", "grammarRole": "modifier"},
-            {"text": "young children", "grammarRole": "subject"},
-            {"text": "internalize", "grammarRole": "verb"},
-            {"text": "complex syntactic patterns", "grammarRole": "object"},
-            {"text": "effortlessly through repetitive social interaction.", "grammarRole": "modifier"}
+            {
+                "text": "Nineteenth-century telegraph cables,",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "the copper cores of which required natural gutta-percha insulation harvested from tropical forests,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "transformed",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "diplomatic decision-making",
+                "grammarRole": "object"
+            },
+            {
+                "text": "across distant continents.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Whereas adult learners",
-            "typically analyse foreign grammar rules",
-            "consciously before speaking,",
-            "young children internalize",
-            "complex syntactic patterns",
-            "effortlessly through repetitive social interaction."
+            "nineteenth-century telegraph cables,",
+            "the copper cores of which",
+            "required natural gutta-percha insulation",
+            "harvested from tropical forests,",
+            "transformed diplomatic decision-making across distant continents"
         ],
-        "zhTranslation": "成年学习者通常在开口前有意识地分析外语语法规则，而幼童则通过重复性的社交互动毫不费力地内化复杂的句法模式。",
-        "analysisTip": "Whereas 精准构建成人（consciously 有意识分析）与幼童（effortlessly 无意识内化）的二元对比，主干：Young children internalize syntactic patterns。",
+        "zhTranslation": "十九世纪的电报电缆——其铜芯需要从热带森林采集的天然古塔胶做绝缘层——彻底改变了遥远大陆之间的外交决策方式。",
+        "analysisTip": "双逗号间『名词 + of which』非限制性定语从句内再嵌 harvested... 分词；先跳读双逗号即可一眼连通主谓宾！",
         "keyVocab": [
-            {"word": "internalize", "zh": "v. 内化，吸收"},
-            {"word": "syntactic", "zh": "adj. 句法的"},
-            {"word": "effortlessly", "zh": "adv. 毫不费力地"}
+            {
+                "word": "insulation",
+                "zh": "n. 绝缘材料"
+            },
+            {
+                "word": "harvest",
+                "zh": "v. 采集，收割"
+            },
+            {
+                "word": "diplomatic",
+                "zh": "adj. 外交的"
+            }
         ]
     },
     {
         "sentenceId": "S039",
         "order": 39,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Albeit celebrated initially as miracle pest-control agents, persistent organochlorine insecticides gradually bioaccumulated up food chains until predatory raptors suffered catastrophic eggshell thinning.",
+        "stageId": "stage_2",
+        "wordCount": 22,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "Seed vaults constructed deep inside Arctic permafrost safeguard wild crop relatives whose genetic diversity could rescue staple harvests from emerging agricultural pathogens.",
         "segments": [
-            {"text": "Albeit celebrated initially as miracle pest-control agents,", "grammarRole": "modifier"},
-            {"text": "persistent organochlorine insecticides", "grammarRole": "subject"},
-            {"text": "gradually", "grammarRole": "modifier"},
-            {"text": "bioaccumulated", "grammarRole": "verb"},
-            {"text": "up food chains until predatory raptors suffered catastrophic eggshell thinning.", "grammarRole": "modifier"}
+            {
+                "text": "Seed vaults",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "constructed deep inside Arctic permafrost",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "safeguard",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "wild crop relatives",
+                "grammarRole": "object"
+            },
+            {
+                "text": "whose genetic diversity could rescue staple harvests from emerging agricultural pathogens.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Albeit celebrated initially",
-            "as miracle pest-control agents,",
-            "persistent organochlorine insecticides",
-            "gradually bioaccumulated up food chains",
-            "until predatory raptors",
-            "suffered catastrophic eggshell thinning."
+            "seed vaults",
+            "constructed deep inside Arctic permafrost",
+            "safeguard wild crop relatives",
+            "whose genetic diversity",
+            "could rescue staple harvests",
+            "from emerging agricultural pathogens"
         ],
-        "zhTranslation": "尽管最初被誉为神奇的害虫防治药剂，持久性有机氯杀虫剂却沿着食物链逐步生物富集，直至猛禽遭遇灾难性的蛋壳变薄危机。",
-        "analysisTip": "Albeit (= although) 常直接接过去分词短语（Albeit celebrated... = Although they were celebrated...）作浓缩让步状语，短小精悍、阅读极高频！",
+        "zhTranslation": "建在北极永久冻土层深处的种子库保护着野生作物近缘种，其基因多样性能够挽救主食作物免遭新兴农业病原体侵害。",
+        "analysisTip": "主语带 constructed... 分词定语，宾语带 whose 所属关系定语从句；两头削平后主干仅 5 词：Seed vaults safeguard crop relatives。",
         "keyVocab": [
-            {"word": "albeit", "zh": "conj. 尽管，虽然"},
-            {"word": "persistent", "zh": "adj. 持久残留的，持续的"},
-            {"word": "predatory", "zh": "adj. 捕食性的，食肉的"}
+            {
+                "word": "permafrost",
+                "zh": "n. 永久冻土层"
+            },
+            {
+                "word": "safeguard",
+                "zh": "v. 保护，捍卫"
+            },
+            {
+                "word": "pathogen",
+                "zh": "n. 病原体"
+            }
         ]
     },
     {
         "sentenceId": "S040",
         "order": 40,
-        "category": "让步转折与条件对比",
-        "fullSentence": "Remote sensing satellites measure canopy greenness across vast rainforest basins effortlessly, yet ground-based botanical transects remain irreplaceable for assessing understorey species richness.",
+        "stageId": "stage_2",
+        "wordCount": 22,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "High-altitude observatories situated on arid Chilean plateaus enjoy cloud-free night skies in which infrared telescopes detect faint exoplanets orbiting distant red-dwarf stars.",
         "segments": [
-            {"text": "Remote sensing satellites measure canopy greenness across vast rainforest basins effortlessly,", "grammarRole": "modifier"},
-            {"text": "yet", "grammarRole": "connector"},
-            {"text": "ground-based botanical transects", "grammarRole": "subject"},
-            {"text": "remain", "grammarRole": "verb"},
-            {"text": "irreplaceable", "grammarRole": "object"},
-            {"text": "for assessing understorey species richness.", "grammarRole": "modifier"}
+            {
+                "text": "High-altitude observatories",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "situated on arid Chilean plateaus",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "enjoy",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "cloud-free night skies",
+                "grammarRole": "object"
+            },
+            {
+                "text": "in which infrared telescopes detect faint exoplanets orbiting distant red-dwarf stars.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Remote sensing satellites",
-            "measure canopy greenness",
-            "across vast rainforest basins effortlessly,",
-            "yet ground-based botanical transects",
-            "remain irreplaceable",
-            "for assessing understorey species richness."
+            "high-altitude observatories",
+            "situated on arid Chilean plateaus",
+            "enjoy cloud-free night skies",
+            "in which infrared telescopes",
+            "detect faint exoplanets",
+            "orbiting distant red-dwarf stars"
         ],
-        "zhTranslation": "遥感卫星能够轻而易举地测量广阔雨林盆地的树冠绿度，然而在评估林下层物种丰富度方面，地面植物样带调查依然不可替代。",
-        "analysisTip": "句中逗号 + yet（然而 = but / nevertheless）是阅读最高频转折路标：前半句夸卫星厉害只是让步，yet 之后 transects remain irreplaceable 才是考点重心！",
+        "zhTranslation": "坐落于干旱智利高原上的高海拔天文台拥有无云夜空，红外望远镜得以在其中探测到围绕遥远红矮星运行的微弱系外行星。",
+        "analysisTip": "situated on... 修饰天文台，in which (= where) 修饰夜空，其内再嵌 orbiting... 分词修饰行星；主干：Observatories enjoy skies。",
         "keyVocab": [
-            {"word": "canopy", "zh": "n. 森林树冠层"},
-            {"word": "irreplaceable", "zh": "adj. 不可替代的"},
-            {"word": "understorey", "zh": "n. 林下植被层"}
+            {
+                "word": "observatory",
+                "zh": "n. 天文台，观测站"
+            },
+            {
+                "word": "plateau",
+                "zh": "n. 高原"
+            },
+            {
+                "word": "faint",
+                "zh": "adj. 微弱的，暗淡的"
+            }
         ]
     },
-
-    # ==================== 03. 非谓语分词浓缩结构 (S041 - S060) ====================
     {
         "sentenceId": "S041",
         "order": 41,
+        "stageId": "stage_2",
+        "wordCount": 22,
+        "clauseDepth": 2,
         "category": "非谓语分词浓缩结构",
-        "fullSentence": "Deprived of annual silt deposits once delivered by seasonal Nile inundations, coastal delta farmlands now require artificial phosphate fertilizers to sustain staple wheat yields.",
+        "fullSentence": "Prompted by catastrophic collapses in North Atlantic cod stocks, maritime nations established satellite-monitored marine exclusion zones that protect vital offshore spawning grounds.",
         "segments": [
-            {"text": "Deprived of annual silt deposits once delivered by seasonal Nile inundations,", "grammarRole": "modifier"},
-            {"text": "coastal delta farmlands", "grammarRole": "subject"},
-            {"text": "now", "grammarRole": "modifier"},
-            {"text": "require", "grammarRole": "verb"},
-            {"text": "artificial phosphate fertilizers", "grammarRole": "object"},
-            {"text": "to sustain staple wheat yields.", "grammarRole": "modifier"}
+            {
+                "text": "Prompted by catastrophic collapses in North Atlantic cod stocks,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "maritime nations",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "established",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "satellite-monitored marine exclusion zones",
+                "grammarRole": "object"
+            },
+            {
+                "text": "that protect vital offshore spawning grounds.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Deprived of annual silt deposits",
-            "once delivered by seasonal Nile inundations,",
-            "coastal delta farmlands",
-            "now require artificial phosphate fertilizers",
-            "to sustain staple wheat yields."
+            "prompted by catastrophic collapses",
+            "in North Atlantic cod stocks,",
+            "maritime nations established",
+            "satellite-monitored marine exclusion zones",
+            "that protect vital offshore spawning grounds"
         ],
-        "zhTranslation": "由于失去了曾由尼罗河季节性泛滥带来的年度淤泥沉积，沿海三角洲农田如今需要人工磷肥来维持主食小麦产量。",
-        "analysisTip": "句首过去分词短语 Deprived of...（被剥夺了……）表被动原因，逻辑主语即逗号后的 farmlands；其内部还嵌有 delivered by... 二级分词修饰 silt deposits！",
+        "zhTranslation": "受北大西洋鳕鱼种群灾难性崩溃的触动，各海洋国家建立了由卫星监控的海洋禁渔区，以保护重要的近海产卵场。",
+        "analysisTip": "句首 Prompted by... 过去分词表原因，句尾 that 定语从句说明禁渔区作用；主干：Maritime nations established exclusion zones。",
         "keyVocab": [
-            {"word": "deprive", "zh": "v. 剥夺，使丧失"},
-            {"word": "silt", "zh": "n. 淤泥，泥沙"},
-            {"word": "inundation", "zh": "n. 泛滥，洪水淹没"}
+            {
+                "word": "prompt",
+                "zh": "v. 促使，触发"
+            },
+            {
+                "word": "exclusion",
+                "zh": "n. 禁入，排除"
+            },
+            {
+                "word": "spawning",
+                "zh": "n. 产卵"
+            }
         ]
     },
     {
         "sentenceId": "S042",
         "order": 42,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Drawing upon more than three decades of tree-ring scar records across subarctic boreal spruce forests, dendrochronologists reconstructed historical wildfire frequencies with unprecedented regional precision.",
+        "stageId": "stage_2",
+        "wordCount": 23,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "Coral reefs whose symbiotic algae perish during prolonged marine heatwaves rapidly lose the calcium carbonate skeletons on which thousands of coastal species depend.",
         "segments": [
-            {"text": "Drawing upon more than three decades of tree-ring scar records across subarctic boreal spruce forests,", "grammarRole": "modifier"},
-            {"text": "dendrochronologists", "grammarRole": "subject"},
-            {"text": "reconstructed", "grammarRole": "verb"},
-            {"text": "historical wildfire frequencies", "grammarRole": "object"},
-            {"text": "with unprecedented regional precision.", "grammarRole": "modifier"}
+            {
+                "text": "Coral reefs",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "whose symbiotic algae perish during prolonged marine heatwaves",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "rapidly",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "lose",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "the calcium carbonate skeletons",
+                "grammarRole": "object"
+            },
+            {
+                "text": "on which thousands of coastal species depend.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Drawing upon more than three decades",
-            "of tree-ring scar records",
-            "across subarctic boreal spruce forests,",
-            "dendrochronologists reconstructed",
-            "historical wildfire frequencies",
-            "with unprecedented regional precision."
+            "coral reefs",
+            "whose symbiotic algae perish",
+            "during prolonged marine heatwaves",
+            "rapidly lose",
+            "the calcium carbonate skeletons",
+            "on which thousands of coastal species depend"
         ],
-        "zhTranslation": "凭借北方云杉林长达三十年的树皮年轮记录，树木年代学家以前所未有的区域精度重建了历史野火发生频率。",
-        "analysisTip": "句首现在分词短语 Drawing upon...（借助/利用……）表示主语主动采用的研究手段，读完逗号直奔核心：Dendrochronologists reconstructed wildfire frequencies。",
+        "zhTranslation": "共生藻类在持久海洋热浪中死亡的珊瑚礁，会迅速失去成千上万种沿海生物赖以生存的碳酸钙骨骼结构。",
+        "analysisTip": "前后双定语从句夹击：whose 修饰主语珊瑚礁，on which（depend on skeletons）修饰宾语骨骼，主干：Coral reefs lose skeletons。",
         "keyVocab": [
-            {"word": "draw upon", "zh": "phr. 利用，凭借"},
-            {"word": "boreal", "zh": "adj. 北方针叶林带的"},
-            {"word": "unprecedented", "zh": "adj. 史无前例的"}
+            {
+                "word": "symbiotic",
+                "zh": "adj. 共生的"
+            },
+            {
+                "word": "perish",
+                "zh": "v. 死亡，消亡"
+            },
+            {
+                "word": "skeleton",
+                "zh": "n. 骨骼，骨架"
+            }
         ]
     },
     {
         "sentenceId": "S043",
         "order": 43,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Bronze ingots salvaged from Late Bronze Age shipwrecks off southern Turkey bear Cypriot mining isotopes, confirming extensive maritime metal trade across eastern Mediterranean kingdoms.",
+        "stageId": "stage_2",
+        "wordCount": 23,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "Glaciologists studying deep Antarctic ice cores have identified abrupt atmospheric methane spikes that correspond precisely to ancient monsoon shifts across vast tropical wetlands.",
         "segments": [
-            {"text": "Bronze ingots", "grammarRole": "subject"},
-            {"text": "salvaged from Late Bronze Age shipwrecks off southern Turkey", "grammarRole": "modifier"},
-            {"text": "bear", "grammarRole": "verb"},
-            {"text": "Cypriot mining isotopes,", "grammarRole": "object"},
-            {"text": "confirming extensive maritime metal trade across eastern Mediterranean kingdoms.", "grammarRole": "modifier"}
+            {
+                "text": "Glaciologists",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "studying deep Antarctic ice cores",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "have identified",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "abrupt atmospheric methane spikes",
+                "grammarRole": "object"
+            },
+            {
+                "text": "that correspond precisely to ancient monsoon shifts across vast tropical wetlands.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Bronze ingots",
-            "salvaged from Late Bronze Age shipwrecks",
-            "off southern Turkey",
-            "bear Cypriot mining isotopes,",
-            "confirming extensive maritime metal trade",
-            "across eastern Mediterranean kingdoms."
+            "glaciologists studying deep Antarctic ice cores",
+            "have identified",
+            "abrupt atmospheric methane spikes",
+            "that correspond precisely",
+            "to ancient monsoon shifts",
+            "across vast tropical wetlands"
         ],
-        "zhTranslation": "从土耳其南部海域晚青铜时代沉船中打捞出的青铜锭带有塞浦路斯矿区同位素特征，从而证实了东地中海各王国之间广泛的海上金属贸易。",
-        "analysisTip": "千万别把 salvaged 当谓语（如果它是谓语后面就没有宾语了）！它是过去分词修饰青铜锭，真正的谓语是 bear（带有），句尾 confirming... 现在分词作结果状语。",
+        "zhTranslation": "研究南极深层冰芯的冰川学家识别出了大气甲烷骤增峰值，这些峰值与古代广阔热带湿地的季风变迁精确吻合。",
+        "analysisTip": "主语后接 studying... 现在分词定语，宾语 spikes 后接 that 定语从句说明科学关联；主干：Glaciologists have identified methane spikes。",
         "keyVocab": [
-            {"word": "ingot", "zh": "n. 金属锭，铸块"},
-            {"word": "salvage", "zh": "v. 打捞，抢救"},
-            {"word": "maritime", "zh": "adj. 海上的，海事的"}
+            {
+                "word": "abrupt",
+                "zh": "adj. 突然的，骤然的"
+            },
+            {
+                "word": "correspond",
+                "zh": "v. 相吻合，对应"
+            },
+            {
+                "word": "monsoon",
+                "zh": "n. 季风"
+            }
         ]
     },
     {
         "sentenceId": "S044",
         "order": 44,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Once dismissed by orthodox twentieth-century neurologists as structurally fixed after adolescence, adult mammalian brains continuously reorganize complex synaptic pathways following intensive sensorimotor skill training.",
+        "stageId": "stage_2",
+        "wordCount": 23,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "Paleobotanists examining fossilized amber droplets from northern Myanmar recovered microscopic fern spores whose cellular walls preserve delicate reproductive structures after ninety million years.",
         "segments": [
-            {"text": "Once dismissed by orthodox twentieth-century neurologists as structurally fixed after adolescence,", "grammarRole": "modifier"},
-            {"text": "adult mammalian brains", "grammarRole": "subject"},
-            {"text": "continuously", "grammarRole": "modifier"},
-            {"text": "reorganize", "grammarRole": "verb"},
-            {"text": "complex synaptic pathways", "grammarRole": "object"},
-            {"text": "following intensive sensorimotor skill training.", "grammarRole": "modifier"}
+            {
+                "text": "Paleobotanists",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "examining fossilized amber droplets from northern Myanmar",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "recovered",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "microscopic fern spores",
+                "grammarRole": "object"
+            },
+            {
+                "text": "whose cellular walls preserve delicate reproductive structures after ninety million years.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Once dismissed by orthodox twentieth-century neurologists",
-            "as structurally fixed after adolescence,",
-            "adult mammalian brains",
-            "continuously reorganize complex synaptic pathways",
-            "following intensive sensorimotor skill training."
+            "paleobotanists",
+            "examining fossilized amber droplets from northern Myanmar",
+            "recovered microscopic fern spores",
+            "whose cellular walls preserve",
+            "delicate reproductive structures",
+            "after ninety million years"
         ],
-        "zhTranslation": "成年哺乳动物的大脑曾被传统神经学家轻视为青春期后结构便固定不变，但实际上在经过高强度感觉运动训练后会持续重组突触通路。",
-        "analysisTip": "Once + 过去分词（Once dismissed as... 曾被认为/摒弃为……）是剑桥科普文最爱的『欲扬先抑』开篇模板，逗号后才是科学新真相！",
+        "zhTranslation": "研究缅甸北部石化琥珀水滴的古植物学家发现了微观蕨类孢子，其细胞壁在九千万年后依然保存着精细繁殖结构。",
+        "analysisTip": "examining... 现在分词修饰学者，whose 定语从句修饰孢子；抓准过去式动词 recovered 即得主干：Paleobotanists recovered fern spores。",
         "keyVocab": [
-            {"word": "orthodox", "zh": "adj. 传统的，正统的"},
-            {"word": "mammalian", "zh": "adj. 哺乳动物的"},
-            {"word": "synaptic", "zh": "adj. 神经突触的"}
+            {
+                "word": "fossilized",
+                "zh": "adj. 石化的"
+            },
+            {
+                "word": "spore",
+                "zh": "n. 孢子"
+            },
+            {
+                "word": "reproductive",
+                "zh": "adj. 繁殖的，生殖的"
+            }
         ]
     },
     {
         "sentenceId": "S045",
         "order": 45,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "With mountain glaciers retreating rapidly across the upper Indus catchment, downstream irrigation districts face erratic spring meltwater surges followed by acute late-summer shortages.",
+        "stageId": "stage_2",
+        "wordCount": 23,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "Periods during which solar magnetic activity declines markedly coincide with subtle shifts in stratospheric wind circulation that alter winter rainfall across western Europe.",
         "segments": [
-            {"text": "With mountain glaciers retreating rapidly across the upper Indus catchment,", "grammarRole": "modifier"},
-            {"text": "downstream irrigation districts", "grammarRole": "subject"},
-            {"text": "face", "grammarRole": "verb"},
-            {"text": "erratic spring meltwater surges", "grammarRole": "object"},
-            {"text": "followed by acute late-summer shortages.", "grammarRole": "modifier"}
+            {
+                "text": "Periods",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "during which solar magnetic activity declines markedly",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "coincide",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "with subtle shifts in stratospheric wind circulation that alter winter rainfall across western Europe.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "With mountain glaciers retreating rapidly",
-            "across the upper Indus catchment,",
-            "downstream irrigation districts",
-            "face erratic spring meltwater surges",
-            "followed by acute late-summer shortages."
+            "periods",
+            "during which solar magnetic activity declines markedly",
+            "coincide with subtle shifts",
+            "in stratospheric wind circulation",
+            "that alter winter rainfall across western Europe"
         ],
-        "zhTranslation": "随着印度河上游集水区的高山冰川迅速消退，下游灌区面临着春季融水激增无常、紧接着夏末严重缺水的双重困境。",
-        "analysisTip": "『With + 名词 + 现在分词』（With glaciers retreating...）独立主格结构表伴随原因，句末 followed by... 过去分词表先后衔接，也是图表小作文满分句型！",
+        "zhTranslation": "太阳磁活动显著减弱的时期，恰好与改变西欧冬季降雨格局的平流层风环流微妙变化相吻合。",
+        "analysisTip": "主语仅一词 Periods，紧跟 during which 定语从句（切勿把三单 declines 误当主句谓语），真正主句谓语是复数动词 coincide！",
         "keyVocab": [
-            {"word": "retreat", "zh": "v. 消退，后退"},
-            {"word": "catchment", "zh": "n. 集水区，流域"},
-            {"word": "erratic", "zh": "adj. 不稳定的，反常的"}
+            {
+                "word": "coincide",
+                "zh": "v. 同时发生，相吻合"
+            },
+            {
+                "word": "subtle",
+                "zh": "adj. 微妙的"
+            },
+            {
+                "word": "circulation",
+                "zh": "n. 环流，循环"
+            }
         ]
     },
     {
         "sentenceId": "S046",
         "order": 46,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Engineered from cross-laminated softwood panels prefabricated off-site, contemporary timber high-rises slash construction noise while locking atmospheric carbon inside structural beams for decades.",
+        "stageId": "stage_2",
+        "wordCount": 23,
+        "clauseDepth": 2,
+        "category": "让步转折与条件对比",
+        "fullSentence": "In spite of meticulous conservation efforts inside zoological breeding centres, captive-born predators frequently falter after release because they lack culturally transmitted hunting strategies.",
         "segments": [
-            {"text": "Engineered from cross-laminated softwood panels prefabricated off-site,", "grammarRole": "modifier"},
-            {"text": "contemporary timber high-rises", "grammarRole": "subject"},
-            {"text": "slash", "grammarRole": "verb"},
-            {"text": "construction noise", "grammarRole": "object"},
-            {"text": "while locking atmospheric carbon inside structural beams for decades.", "grammarRole": "modifier"}
+            {
+                "text": "In spite of meticulous conservation efforts inside zoological breeding centres,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "captive-born predators",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "frequently",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "falter",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "after release",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "because they lack culturally transmitted hunting strategies.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Engineered from cross-laminated softwood panels",
-            "prefabricated off-site,",
-            "contemporary timber high-rises",
-            "slash construction noise",
-            "while locking atmospheric carbon",
-            "inside structural beams for decades."
+            "in spite of meticulous conservation efforts",
+            "inside zoological breeding centres,",
+            "captive-born predators",
+            "frequently falter after release",
+            "because they lack",
+            "culturally transmitted hunting strategies"
         ],
-        "zhTranslation": "当代木结构高层建筑采用场外预制的交错层压软木板材建造而成，在大幅削减施工噪音的同时，还能将大气碳锁定在结构梁内长达数十年。",
-        "analysisTip": "句首 Engineered from... 与其内嵌的 prefabricated off-site 均为过去分词修饰主语 high-rises，句末 while locking... 分词表同步伴随优势。",
+        "zhTranslation": "尽管动物繁育中心付出了细致入微的保护努力，圈养出生的掠食者放归后仍屡屡受挫，因为它们缺乏群体文化传承的捕猎策略。",
+        "analysisTip": "In spite of 让步状语 + 主句（Captive-born predators falter）+ because 原因从句，三段式清晰揭示人工繁育放归瓶颈。",
         "keyVocab": [
-            {"word": "prefabricate", "zh": "v. 预制"},
-            {"word": "slash", "zh": "v. 大幅削减"},
-            {"word": "beam", "zh": "n. 横梁，结构梁"}
+            {
+                "word": "meticulous",
+                "zh": "adj. 细致入微的"
+            },
+            {
+                "word": "captive",
+                "zh": "adj. 圈养的"
+            },
+            {
+                "word": "falter",
+                "zh": "v. 受挫，表现不佳"
+            }
         ]
     },
     {
         "sentenceId": "S047",
         "order": 47,
+        "stageId": "stage_2",
+        "wordCount": 23,
+        "clauseDepth": 2,
         "category": "非谓语分词浓缩结构",
-        "fullSentence": "Confronted with acute labour shortages after fourteenth-century epidemic outbreaks, European estate owners replaced feudal serf obligations with cash wages and labour-saving watermills.",
+        "fullSentence": "Operating silently hundreds of metres beneath polar pack ice, autonomous profiling floats transmit real-time ocean salinity measurements whenever they surface between winter storms.",
         "segments": [
-            {"text": "Confronted with acute labour shortages after fourteenth-century epidemic outbreaks,", "grammarRole": "modifier"},
-            {"text": "European estate owners", "grammarRole": "subject"},
-            {"text": "replaced", "grammarRole": "verb"},
-            {"text": "feudal serf obligations", "grammarRole": "object"},
-            {"text": "with cash wages and labour-saving watermills.", "grammarRole": "modifier"}
+            {
+                "text": "Operating silently hundreds of metres beneath polar pack ice,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "autonomous profiling floats",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "transmit",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "real-time ocean salinity measurements",
+                "grammarRole": "object"
+            },
+            {
+                "text": "whenever they surface between winter storms.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Confronted with acute labour shortages",
-            "after fourteenth-century epidemic outbreaks,",
-            "European estate owners",
-            "replaced feudal serf obligations",
-            "with cash wages and labour-saving watermills."
+            "operating silently hundreds of metres",
+            "beneath polar pack ice,",
+            "autonomous profiling floats",
+            "transmit real-time ocean salinity measurements",
+            "whenever they surface between winter storms"
         ],
-        "zhTranslation": "面对十四世纪疫情爆发后的严重劳动力短缺，欧洲庄园主用现金工资和节省劳力的水磨取代了封建农奴劳役制度。",
-        "analysisTip": "Confronted with / Faced with（面对……）过去分词置于句首作背景原因状语，核心动作是 replace A with B（用 B 取代 A）。",
+        "zhTranslation": "在极地浮冰下方数百米处静默运行的自主剖面浮标，每当在冬季风暴间隙浮出水面时便传输实时海水盐度数据。",
+        "analysisTip": "句首 Operating... 现在分词描绘工作状态，句末 whenever 从句中 surface 活用作动词（浮出水面）；主干：Floats transmit measurements。",
         "keyVocab": [
-            {"word": "confronted with", "zh": "phr. 面临，面对"},
-            {"word": "epidemic", "zh": "n. 流行病，疫情"},
-            {"word": "obligation", "zh": "n. 义务，劳役"}
+            {
+                "word": "autonomous",
+                "zh": "adj. 自主运行的"
+            },
+            {
+                "word": "salinity",
+                "zh": "n. 盐度"
+            },
+            {
+                "word": "surface",
+                "zh": "v. 浮出水面"
+            }
         ]
     },
     {
         "sentenceId": "S048",
         "order": 48,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Subterranean African termites cultivate specialized symbiotic fungus gardens inside intricately ventilated mud mounds, maintaining remarkably constant interior temperatures despite scorching midday desert heat outside.",
+        "stageId": "stage_2",
+        "wordCount": 24,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "Desert beetles native to arid coastal Namibia harvest airborne moisture through microscopic shell bumps on which dense morning fog condenses into drinkable water droplets.",
         "segments": [
-            {"text": "Subterranean African termites", "grammarRole": "subject"},
-            {"text": "cultivate", "grammarRole": "verb"},
-            {"text": "specialized symbiotic fungus gardens", "grammarRole": "object"},
-            {"text": "inside intricately ventilated mud mounds,", "grammarRole": "modifier"},
-            {"text": "maintaining remarkably constant interior temperatures despite scorching midday desert heat outside.", "grammarRole": "modifier"}
+            {
+                "text": "Desert beetles",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "native to arid coastal Namibia",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "harvest",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "airborne moisture",
+                "grammarRole": "object"
+            },
+            {
+                "text": "through microscopic shell bumps on which dense morning fog condenses into drinkable water droplets.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Subterranean African termites",
-            "cultivate specialized symbiotic fungus gardens",
-            "inside intricately ventilated mud mounds,",
-            "maintaining remarkably constant interior temperatures",
-            "despite scorching midday desert heat outside."
+            "desert beetles",
+            "native to arid coastal Namibia",
+            "harvest airborne moisture",
+            "through microscopic shell bumps",
+            "on which dense morning fog condenses",
+            "into drinkable water droplets"
         ],
-        "zhTranslation": "地下白蚁在通风良好的泥土蚁丘内培育专门的真菌园，即便外部正午酷热难耐，也能维持恒定的内部温度。",
-        "analysisTip": "前半句 SVO 主干完整（Termites cultivate fungus gardens），逗号后 maintaining... 现在分词短语补充说明通风蚁丘带来的恒温效果。",
+        "zhTranslation": "原产于纳米比亚干旱海岸的沙漠甲虫通过甲壳上的微观凸起收集空气水分，浓密晨雾会在这些凸起上凝结成可饮用水滴。",
+        "analysisTip": "形容词短语 native to... 后置修饰甲虫，句尾 on which 修饰 bumps（雾在凸起上凝结）；主干：Desert beetles harvest airborne moisture。",
         "keyVocab": [
-            {"word": "cultivate", "zh": "v. 培育，耕作"},
-            {"word": "ventilated", "zh": "adj. 通风的"},
-            {"word": "scorching", "zh": "adj. 酷热的，灼热的"}
+            {
+                "word": "airborne",
+                "zh": "adj. 空气传播的，空中的"
+            },
+            {
+                "word": "microscopic",
+                "zh": "adj. 微观的，极微小的"
+            },
+            {
+                "word": "condense",
+                "zh": "v. 凝结，冷凝"
+            }
         ]
     },
     {
         "sentenceId": "S049",
         "order": 49,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Shielded from lethal solar ultraviolet radiation beneath thick layers of iron-rich regolith, ancient Martian subsurface brines could theoretically have harboured resilient extremophile microbial communities.",
+        "stageId": "stage_2",
+        "wordCount": 25,
+        "clauseDepth": 2,
+        "category": "让步转折与条件对比",
+        "fullSentence": "In contrast to rigid concrete seawalls that deflect wave energy onto neighbouring beaches, restored coastal mangrove belts dissipate destructive storm surges while trapping estuarine sediment.",
         "segments": [
-            {"text": "Shielded from lethal solar ultraviolet radiation beneath thick layers of iron-rich regolith,", "grammarRole": "modifier"},
-            {"text": "ancient Martian subsurface brines", "grammarRole": "subject"},
-            {"text": "could theoretically have harboured", "grammarRole": "verb"},
-            {"text": "resilient extremophile microbial communities.", "grammarRole": "object"}
+            {
+                "text": "In contrast to rigid concrete seawalls that deflect wave energy onto neighbouring beaches,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "restored coastal mangrove belts",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "dissipate",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "destructive storm surges",
+                "grammarRole": "object"
+            },
+            {
+                "text": "while trapping estuarine sediment.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Shielded from lethal solar ultraviolet radiation",
-            "beneath thick layers of iron-rich regolith,",
-            "ancient Martian subsurface brines",
-            "could theoretically have harboured",
-            "resilient extremophile microbial communities."
+            "in contrast to rigid concrete seawalls",
+            "that deflect wave energy onto neighbouring beaches,",
+            "restored coastal mangrove belts",
+            "dissipate destructive storm surges",
+            "while trapping estuarine sediment"
         ],
-        "zhTranslation": "在富含铁质的风化层厚层之下免受紫外线辐射侵害的古老火星地下卤水，理论上曾可能孕育过嗜极微生物群落。",
-        "analysisTip": "Shielded from...（受保护而免遭……）过去分词作原因/条件状语，谓语 could have harboured（过去本可能孕育过，注意 harbour 作动词意为『庇护/孕育』）！",
+        "zhTranslation": "与将波浪能量折射到邻近海滩的刚性混凝土海堤不同，修复后的沿海红树林带在截留河口泥沙的同时能消散破坏性风暴潮。",
+        "analysisTip": "In contrast to... 介词对比结构内套 that 定语从句，句尾加 while 分词状语；主句核心：Mangrove belts dissipate storm surges。",
         "keyVocab": [
-            {"word": "shield", "zh": "v. 遮挡，保护"},
-            {"word": "ultraviolet", "zh": "adj. 紫外线的"},
-            {"word": "harbour", "zh": "v. 孕育，藏有，庇护"}
+            {
+                "word": "deflect",
+                "zh": "v. 使偏转，折射"
+            },
+            {
+                "word": "dissipate",
+                "zh": "v. 消散，驱散"
+            },
+            {
+                "word": "sediment",
+                "zh": "n. 沉积物，泥沙"
+            }
         ]
     },
     {
         "sentenceId": "S050",
         "order": 50,
+        "stageId": "stage_2",
+        "wordCount": 25,
+        "clauseDepth": 2,
         "category": "非谓语分词浓缩结构",
-        "fullSentence": "Invasive zebra mussels introduced inadvertently via transoceanic ballast tanks clog municipal intake pipes, costing Great Lakes water utilities millions annually in mechanical clearing.",
+        "fullSentence": "Left unchecked by natural bark-beetle predators during mild winters, insect outbreaks sweep rapidly across drought-stressed pine forests, turning vast carbon sinks into net emission sources.",
         "segments": [
-            {"text": "Invasive zebra mussels", "grammarRole": "subject"},
-            {"text": "introduced inadvertently via transoceanic ballast tanks", "grammarRole": "modifier"},
-            {"text": "clog", "grammarRole": "verb"},
-            {"text": "municipal intake pipes,", "grammarRole": "object"},
-            {"text": "costing Great Lakes water utilities millions annually in mechanical clearing.", "grammarRole": "modifier"}
+            {
+                "text": "Left unchecked by natural bark-beetle predators during mild winters,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "insect outbreaks",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "sweep",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "rapidly across drought-stressed pine forests,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "turning vast carbon sinks into net emission sources.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Invasive zebra mussels",
-            "introduced inadvertently",
-            "via transoceanic ballast tanks",
-            "clog municipal intake pipes,",
-            "costing Great Lakes water utilities",
-            "millions annually in mechanical clearing."
+            "left unchecked by natural bark-beetle predators",
+            "during mild winters,",
+            "insect outbreaks sweep rapidly",
+            "across drought-stressed pine forests,",
+            "turning vast carbon sinks into net emission sources"
         ],
-        "zhTranslation": "通过远洋船舶压载水舱无意间引入的入侵斑马贻贝堵塞了市政取水管道，使五大湖区供水公司每年耗费数百万美元进行机械清淤。",
-        "analysisTip": "典型『前有 -ed 后置定语、后有 -ing 结果状语』三明治结构：括掉 introduced...tanks 和 costing...clearing，中间只剩 5 词核心：Zebra mussels clog intake pipes！",
+        "zhTranslation": "在暖冬失去天敌对树皮甲虫的天然制衡后，虫害迅速席卷受干旱胁迫的松林，将巨大的碳汇转变为净碳排放源。",
+        "analysisTip": "句首 Left unchecked... 过去分词表原因，句尾 turning A into B 现在分词表自然结果；主干：Insect outbreaks sweep across forests。",
         "keyVocab": [
-            {"word": "invasive", "zh": "adj. 入侵的"},
-            {"word": "inadvertently", "zh": "adv. 无意地，不经意间"},
-            {"word": "clog", "zh": "v. 堵塞，阻塞"}
+            {
+                "word": "unchecked",
+                "zh": "adj. 未受遏制的"
+            },
+            {
+                "word": "outbreak",
+                "zh": "n. （虫害或疫情）爆发"
+            },
+            {
+                "word": "carbon sink",
+                "zh": "n. 碳汇"
+            }
         ]
     },
     {
         "sentenceId": "S051",
         "order": 51,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Prompted by catastrophic collapses in North Atlantic cod stocks during the early nineties, maritime nations established satellite-monitored exclusion zones protecting offshore spawning grounds.",
+        "stageId": "stage_5",
+        "wordCount": 25,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "It is imperative for coastal megacities built atop subsiding river deltas to restrict unregulated deep groundwater extraction before irreversible saltwater intrusion contaminates municipal freshwater aquifers.",
         "segments": [
-            {"text": "Prompted by catastrophic collapses in North Atlantic cod stocks during the early nineties,", "grammarRole": "modifier"},
-            {"text": "maritime nations", "grammarRole": "subject"},
-            {"text": "established", "grammarRole": "verb"},
-            {"text": "satellite-monitored exclusion zones", "grammarRole": "object"},
-            {"text": "protecting offshore spawning grounds.", "grammarRole": "modifier"}
+            {
+                "text": "It",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "is",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "imperative",
+                "grammarRole": "object"
+            },
+            {
+                "text": "for coastal megacities built atop subsiding river deltas to restrict unregulated deep groundwater extraction before irreversible saltwater intrusion contaminates municipal freshwater aquifers.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Prompted by catastrophic collapses",
-            "in North Atlantic cod stocks",
-            "during the early nineties,",
-            "maritime nations established",
-            "satellite-monitored exclusion zones",
-            "protecting offshore spawning grounds."
+            "it is imperative",
+            "for coastal megacities",
+            "built atop subsiding river deltas",
+            "to restrict unregulated deep groundwater extraction",
+            "before irreversible saltwater intrusion",
+            "contaminates municipal freshwater aquifers"
         ],
-        "zhTranslation": "受九十年代初北大西洋鳕鱼种群灾难性崩溃的触动，各海洋国家建立了由卫星监控的禁渔区，以保护近海产卵场。",
-        "analysisTip": "句首 Prompted by...（受……促使/触发）是因果题高频同义替换锚点，句尾 protecting... 现在分词修饰禁渔区功能；主干：Maritime nations established exclusion zones。",
+        "zhTranslation": "对于建在下沉河流三角洲上的沿海特大城市而言，在不可逆的海水倒灌污染市政饮用含水层之前限制无序地下水开采已是当务之急。",
+        "analysisTip": "『It is imperative for sb. to do sth. before...』既是阅读政策倡议句常客，更是写作大作文结尾段提出对策的 7.5 分句式！",
         "keyVocab": [
-            {"word": "prompt", "zh": "v. 促使，触发"},
-            {"word": "exclusion", "zh": "n. 排除，禁入"},
-            {"word": "spawning", "zh": "n. 产卵"}
+            {
+                "word": "imperative",
+                "zh": "adj. 迫切必要的"
+            },
+            {
+                "word": "subside",
+                "zh": "v. 沉降，下陷"
+            },
+            {
+                "word": "contaminate",
+                "zh": "v. 污染"
+            }
         ]
     },
     {
         "sentenceId": "S052",
         "order": 52,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Operating silently hundreds of metres beneath polar pack ice, autonomous profiling floats transmit real-time salinity measurements whenever they surface briefly between winter storms.",
+        "stageId": "stage_5",
+        "wordCount": 25,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Standardized steel shipping containers made it economically feasible for electronics manufacturers dispersed across three continents to coordinate just-in-time assembly schedules with minimal regional warehouse inventory.",
         "segments": [
-            {"text": "Operating silently hundreds of metres beneath polar pack ice,", "grammarRole": "modifier"},
-            {"text": "autonomous profiling floats", "grammarRole": "subject"},
-            {"text": "transmit", "grammarRole": "verb"},
-            {"text": "real-time salinity measurements", "grammarRole": "object"},
-            {"text": "whenever they surface briefly between winter storms.", "grammarRole": "modifier"}
+            {
+                "text": "Standardized steel shipping containers",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "made",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "it",
+                "grammarRole": "object"
+            },
+            {
+                "text": "economically feasible for electronics manufacturers dispersed across three continents to coordinate just-in-time assembly schedules with minimal regional warehouse inventory.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Operating silently hundreds of metres",
-            "beneath polar pack ice,",
-            "autonomous profiling floats",
-            "transmit real-time salinity measurements",
-            "whenever they surface briefly",
-            "between winter storms."
+            "standardized steel shipping containers",
+            "made it economically feasible",
+            "for electronics manufacturers",
+            "dispersed across three continents",
+            "to coordinate just-in-time assembly schedules",
+            "with minimal regional warehouse inventory"
         ],
-        "zhTranslation": "在极地浮冰下方数百米处静默运行的自主剖面浮标，每当在冬季风暴间隙短暂浮出水面时，就会传输实时盐度测量数据。",
-        "analysisTip": "句首 Operating... 现在分词描绘主语浮标的工作状态，注意 whenever 从句里的 surface 此处作动词（浮出水面）！主干：Autonomous floats transmit salinity measurements。",
+        "zhTranslation": "标准化钢制货运集装箱使得分散在三大洲的电子制造商在保持极低区域仓库库存的同时协调准时制组装计划在经济上成为可能。",
+        "analysisTip": "高分写作必背形式宾语结构『make + it + adj. + for sb. to do sth.』：用 it 占住宾语位置，把冗长不定式从容后置。",
         "keyVocab": [
-            {"word": "autonomous", "zh": "adj. 自主运行的，自治的"},
-            {"word": "salinity", "zh": "n. 盐度"},
-            {"word": "surface", "zh": "v. 浮出水面"}
+            {
+                "word": "feasible",
+                "zh": "adj. 可行的"
+            },
+            {
+                "word": "dispersed",
+                "zh": "adj. 分散的，分布各处的"
+            },
+            {
+                "word": "inventory",
+                "zh": "n. 库存，存货"
+            }
         ]
     },
     {
         "sentenceId": "S053",
         "order": 53,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Ceramic amphorae unearthed along western Indian coastlines contain Mediterranean olive-oil residues, demonstrating direct monsoon-driven shipping routes connecting Roman Egypt with Malabar ports.",
+        "stageId": "stage_5",
+        "wordCount": 26,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Whereas conventional monoculture plantations exhaust topsoil nitrogen within several harvest cycles, agroforestry systems intercropping nitrogen-fixing legumes sustain long-term agricultural soil fertility without costly synthetic chemical fertilizers.",
         "segments": [
-            {"text": "Ceramic amphorae", "grammarRole": "subject"},
-            {"text": "unearthed along western Indian coastlines", "grammarRole": "modifier"},
-            {"text": "contain", "grammarRole": "verb"},
-            {"text": "Mediterranean olive-oil residues,", "grammarRole": "object"},
-            {"text": "demonstrating direct monsoon-driven shipping routes connecting Roman Egypt with Malabar ports.", "grammarRole": "modifier"}
+            {
+                "text": "Whereas conventional monoculture plantations exhaust topsoil nitrogen within several harvest cycles,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "agroforestry systems",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "intercropping nitrogen-fixing legumes",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "sustain",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "long-term agricultural soil fertility",
+                "grammarRole": "object"
+            },
+            {
+                "text": "without costly synthetic chemical fertilizers.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Ceramic amphorae",
-            "unearthed along western Indian coastlines",
-            "contain Mediterranean olive-oil residues,",
-            "demonstrating direct monsoon-driven shipping routes",
-            "connecting Roman Egypt with Malabar ports."
+            "whereas conventional monoculture plantations",
+            "exhaust topsoil nitrogen within several harvest cycles,",
+            "agroforestry systems",
+            "intercropping nitrogen-fixing legumes",
+            "sustain long-term agricultural soil fertility",
+            "without costly synthetic chemical fertilizers"
         ],
-        "zhTranslation": "在印度西海岸出土的陶制双耳瓶含有地中海橄榄油残留物，证实了连接罗马统治下的埃及与马拉巴尔港口的季风直航贸易航线。",
-        "analysisTip": "三处分词各司其职：unearthed... 过去分词修饰主语陶瓶，demonstrating... 现在分词表推论结果，connecting... 现在分词修饰航线；主干：Ceramic amphorae contain residues。",
+        "zhTranslation": "传统单一作物种植园在几个收获周期内便会耗尽表土氮素，而间作固氮豆科作物的农林复合系统无需昂贵合成化肥即可维持长期土壤肥力。",
+        "analysisTip": "大作文对比论证高分模板：Whereas 从句指出旧模式弊端，主句结合 intercropping... 分词后置定语突出可持续替代方案优势。",
         "keyVocab": [
-            {"word": "ceramic", "zh": "adj. 陶瓷的"},
-            {"word": "unearth", "zh": "v. 发掘，出土"},
-            {"word": "residue", "zh": "n. 残留物"}
+            {
+                "word": "monoculture",
+                "zh": "n. 单一作物种植"
+            },
+            {
+                "word": "fertility",
+                "zh": "n. 土壤肥力"
+            },
+            {
+                "word": "synthetic",
+                "zh": "adj. 人工合成的"
+            }
         ]
     },
     {
         "sentenceId": "S054",
         "order": 54,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Having exhausted easily accessible surface coal seams by the mid-eighteenth century, British colliery proprietors invested heavily in atmospheric steam pumps to drain flooded deep shafts.",
+        "stageId": "stage_5",
+        "wordCount": 26,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Short-term cereal productivity gains achieved through intensive mechanical deep-ploughing tillage must be weighed carefully against irreversible long-term topsoil compaction and accelerated organic carbon loss across drylands.",
         "segments": [
-            {"text": "Having exhausted easily accessible surface coal seams by the mid-eighteenth century,", "grammarRole": "modifier"},
-            {"text": "British colliery proprietors", "grammarRole": "subject"},
-            {"text": "invested", "grammarRole": "verb"},
-            {"text": "heavily", "grammarRole": "modifier"},
-            {"text": "in atmospheric steam pumps to drain flooded deep shafts.", "grammarRole": "modifier"}
+            {
+                "text": "Short-term cereal productivity gains",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "achieved through intensive mechanical deep-ploughing tillage",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "must be weighed",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "carefully",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "against irreversible long-term topsoil compaction and accelerated organic carbon loss across drylands.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Having exhausted easily accessible surface coal seams",
-            "by the mid-eighteenth century,",
-            "British colliery proprietors",
-            "invested heavily in atmospheric steam pumps",
-            "to drain flooded deep shafts."
+            "short-term cereal productivity gains",
+            "achieved through intensive mechanical deep-ploughing tillage",
+            "must be weighed carefully",
+            "against irreversible long-term topsoil compaction",
+            "and accelerated organic carbon loss across drylands"
         ],
-        "zhTranslation": "到十八世纪中叶耗尽了易于开采的地表煤层之后，英国煤矿主大力投资大气蒸汽抽水泵，以排干积水的深层矿井。",
-        "analysisTip": "『Having + 过去分词』（Having exhausted...）是现在分词的完成式，明确强调『先耗尽浅层煤，后投资抽水机』的时间先后与因果链条！",
+        "zhTranslation": "通过高强度机械深耕所取得的短期谷物增产收益，必须与旱地不可逆转的长期表土板结及有机碳加速流失加以审慎权衡。",
+        "analysisTip": "大作文利弊权衡段核心句式『short-term gains achieved through... must be weighed carefully against long-term...』，客观严密。",
         "keyVocab": [
-            {"word": "exhaust", "zh": "v. 耗尽，用光"},
-            {"word": "proprietor", "zh": "n. 业主，所有人"},
-            {"word": "shaft", "zh": "n. 矿井竖井"}
+            {
+                "word": "tillage",
+                "zh": "n. 耕作，犁地"
+            },
+            {
+                "word": "weigh against",
+                "zh": "phr. 与……相权衡"
+            },
+            {
+                "word": "compaction",
+                "zh": "n. 压实，土壤板结"
+            }
         ]
     },
     {
         "sentenceId": "S055",
         "order": 55,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Left unchecked by natural bark-beetle predators during mild winters, pest outbreaks sweep rapidly across drought-stressed pine plantations, turning vast carbon sinks into net emission sources.",
+        "stageId": "stage_5",
+        "wordCount": 26,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "It is increasingly recognized by geriatric health specialists that supervised resistance exercise preserves skeletal muscle density in older adults far more effectively than passive dietary supplements.",
         "segments": [
-            {"text": "Left unchecked by natural bark-beetle predators during mild winters,", "grammarRole": "modifier"},
-            {"text": "pest outbreaks", "grammarRole": "subject"},
-            {"text": "sweep", "grammarRole": "verb"},
-            {"text": "rapidly across drought-stressed pine plantations,", "grammarRole": "modifier"},
-            {"text": "turning vast carbon sinks into net emission sources.", "grammarRole": "modifier"}
+            {
+                "text": "It",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "is increasingly recognized",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "by geriatric health specialists",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "that supervised resistance exercise preserves skeletal muscle density in older adults far more effectively than passive dietary supplements.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "Left unchecked by natural bark-beetle predators",
-            "during mild winters,",
-            "pest outbreaks sweep rapidly",
-            "across drought-stressed pine plantations,",
-            "turning vast carbon sinks",
-            "into net emission sources."
+            "it is increasingly recognized",
+            "by geriatric health specialists",
+            "that supervised resistance exercise",
+            "preserves skeletal muscle density in older adults",
+            "far more effectively than passive dietary supplements"
         ],
-        "zhTranslation": "在暖冬期间失去了天敌对树皮甲虫的天然制衡后，虫害迅速席卷受干旱胁迫的松树林场，将巨大的碳汇转变为净碳排放源。",
-        "analysisTip": "句首 Left unchecked...（未受遏制）过去分词作条件/原因，句尾 turning A into B 现在分词作自然结果，主干简练有力：Pest outbreaks sweep across plantations。",
+        "zhTranslation": "老年医学专家越来越普遍地认识到，有指导的抗阻训练在维持老年人骨骼肌密度方面远比单纯补充营养剂有效得多。",
+        "analysisTip": "客观被动形式主语『It is increasingly recognized that...』避免主观武断的 I think，后接 far more effectively than 强对比。",
         "keyVocab": [
-            {"word": "unchecked", "zh": "adj. 未受遏制的，放任的"},
-            {"word": "outbreak", "zh": "n. （虫害、疫情）爆发"},
-            {"word": "carbon sink", "zh": "n. 碳汇"}
+            {
+                "word": "geriatric",
+                "zh": "adj. 老年医学的"
+            },
+            {
+                "word": "skeletal",
+                "zh": "adj. 骨骼的"
+            },
+            {
+                "word": "supplement",
+                "zh": "n. 补充剂，增补物"
+            }
         ]
     },
     {
         "sentenceId": "S056",
         "order": 56,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Equipped with upward-facing bioluminescent organs precisely matching faint downwelling ocean moonlight, mesopelagic hatchetfish effectively erase their own dark silhouettes from upward-looking deep-sea predators below.",
+        "stageId": "stage_5",
+        "wordCount": 26,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Precision drip irrigation dramatically reduces agricultural water wastage per hectare; nevertheless, overall basin water consumption frequently rises when commercial farms expand onto previously uncultivated desert margins.",
         "segments": [
-            {"text": "Equipped with upward-facing bioluminescent organs precisely matching faint downwelling ocean moonlight,", "grammarRole": "modifier"},
-            {"text": "mesopelagic hatchetfish", "grammarRole": "subject"},
-            {"text": "effectively", "grammarRole": "modifier"},
-            {"text": "erase", "grammarRole": "verb"},
-            {"text": "their own dark silhouettes", "grammarRole": "object"},
-            {"text": "from upward-looking deep-sea predators below.", "grammarRole": "modifier"}
+            {
+                "text": "Precision drip irrigation",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "dramatically",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "reduces",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "agricultural water wastage per hectare;",
+                "grammarRole": "object"
+            },
+            {
+                "text": "nevertheless,",
+                "grammarRole": "connector"
+            },
+            {
+                "text": "overall basin water consumption frequently rises when commercial farms expand onto previously uncultivated desert margins.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Equipped with upward-facing bioluminescent organs",
-            "precisely matching faint downwelling ocean moonlight,",
-            "mesopelagic hatchetfish",
-            "effectively erase their own dark silhouettes",
-            "from upward-looking deep-sea predators below."
+            "precision drip irrigation",
+            "dramatically reduces agricultural water wastage per hectare;",
+            "nevertheless, overall basin water consumption",
+            "frequently rises",
+            "when commercial farms expand",
+            "onto previously uncultivated desert margins"
         ],
-        "zhTranslation": "中层带斧头鱼长有与微弱下行月光亮度相匹配的生物发光器官，从而在向上窥视的深海掠食者眼中抹去自身的剪影轮廓。",
-        "analysisTip": "Equipped with...（配备有……）内嵌 matching... 现在分词修饰发光器官；生词 mesopelagic hatchetfish 只需认出 fish 即可抓稳主干：Hatchetfish erase their own silhouettes。",
+        "zhTranslation": "精准滴灌大幅减少了每公顷农业用水浪费；然而，当商业农场将种植面积扩大到原先未开垦的沙漠边缘时，全流域总耗水量往往反而上升。",
+        "analysisTip": "『分号 + nevertheless,』引导高阶学术转折，揭示技术政策常见的反弹效应（单位耗水降 vs 总体规模涨），Task 2 反驳段利器！",
         "keyVocab": [
-            {"word": "bioluminescent", "zh": "adj. 生物发光的"},
-            {"word": "faint", "zh": "adj. 微弱的"},
-            {"word": "silhouette", "zh": "n. 剪影，轮廓"}
+            {
+                "word": "wastage",
+                "zh": "n. 浪费，损耗"
+            },
+            {
+                "word": "hectare",
+                "zh": "n. 公顷"
+            },
+            {
+                "word": "uncultivated",
+                "zh": "adj. 未开垦耕种的"
+            }
         ]
     },
     {
         "sentenceId": "S057",
         "order": 57,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Spanning more than four thousand kilometres along steep Andean ridges, Inca stone highways relied on braided grass suspension bridges rather than wheeled transport.",
+        "stageId": "stage_5",
+        "wordCount": 26,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Dramatic declines in urban house-sparrow populations across western Europe over four decades cannot be attributed to a single agricultural pesticide or modern roof-insulation trend in isolation.",
         "segments": [
-            {"text": "Spanning more than four thousand kilometres along steep Andean ridges,", "grammarRole": "modifier"},
-            {"text": "Inca stone highways", "grammarRole": "subject"},
-            {"text": "relied", "grammarRole": "verb"},
-            {"text": "on braided grass suspension bridges rather than wheeled transport.", "grammarRole": "modifier"}
+            {
+                "text": "Dramatic declines",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "in urban house-sparrow populations across western Europe over four decades",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "cannot be attributed",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "to a single agricultural pesticide",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "or modern roof-insulation trend",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "in isolation.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Spanning more than four thousand kilometres",
-            "along steep Andean ridges,",
-            "Inca stone highways",
-            "relied on braided grass suspension bridges",
-            "rather than wheeled transport."
+            "dramatic declines in urban house-sparrow populations",
+            "across western Europe over four decades",
+            "cannot be attributed",
+            "to a single agricultural pesticide",
+            "or modern roof-insulation trend in isolation"
         ],
-        "zhTranslation": "印加石砌驿道沿着陡峭的安第斯山脊绵延四千多公里，依靠编织草索吊桥而非轮式交通工具连接通行。",
-        "analysisTip": "句首 Spanning...（横跨/绵延……）修饰逗号后的主语 Inca stone highways，主干动词短语 relied on...rather than... 直接锁定正误判断考点。",
+        "zhTranslation": "西欧城市家麻雀种群数量在四十年间的急剧下降，不能孤立地归因于某一种单一农用杀虫剂或现代屋顶保温改造趋势。",
+        "analysisTip": "学术归因论证经典句：cannot be attributed to A or B in isolation（不能孤立地归因于单一因素），拒绝片面结论，体现思辨深度。",
         "keyVocab": [
-            {"word": "span", "zh": "v. 横跨，绵延"},
-            {"word": "ridge", "zh": "n. 山脊"},
-            {"word": "suspension bridge", "zh": "n. 吊桥，悬索桥"}
+            {
+                "word": "attribute to",
+                "zh": "phr. 把……归因于"
+            },
+            {
+                "word": "pesticide",
+                "zh": "n. 杀虫剂，农药"
+            },
+            {
+                "word": "in isolation",
+                "zh": "phr. 孤立地，单独地"
+            }
         ]
     },
     {
         "sentenceId": "S058",
         "order": 58,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "With household refrigeration becoming affordable across post-war suburbs, daily neighbourhood shopping trips gave way to weekly bulk purchases stored inside domestic freezers.",
+        "stageId": "stage_5",
+        "wordCount": 27,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "As long as municipal procurement rules evaluate construction tenders solely by upfront capital expenditure, commercial building contractors will have scant financial incentive to adopt low-carbon timber materials.",
         "segments": [
-            {"text": "With household refrigeration becoming affordable across post-war suburbs,", "grammarRole": "modifier"},
-            {"text": "daily neighbourhood shopping trips", "grammarRole": "subject"},
-            {"text": "gave way to", "grammarRole": "verb"},
-            {"text": "weekly bulk purchases", "grammarRole": "object"},
-            {"text": "stored inside domestic freezers.", "grammarRole": "modifier"}
+            {
+                "text": "As long as municipal procurement rules evaluate construction tenders solely by upfront capital expenditure,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "commercial building contractors",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "will have",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "scant financial incentive",
+                "grammarRole": "object"
+            },
+            {
+                "text": "to adopt low-carbon timber materials.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "With household refrigeration becoming affordable",
-            "across post-war suburbs,",
-            "daily neighbourhood shopping trips",
-            "gave way to weekly bulk purchases",
-            "stored inside domestic freezers."
+            "as long as municipal procurement rules",
+            "evaluate construction tenders",
+            "solely by upfront capital expenditure,",
+            "commercial building contractors",
+            "will have scant financial incentive",
+            "to adopt low-carbon timber materials"
         ],
-        "zhTranslation": "随着家用制冷设备在战后郊区变得经济实惠，每日社区采购逐渐被储存在家用冰柜里的每周大宗采购所取代。",
-        "analysisTip": "With + 名词 + becoming... 作背景趋势状语，主句短语动词 gave way to（让位于/被……取代）注意方向：A gave way to B 意味着 B 取代了 A！",
+        "zhTranslation": "只要市政采购规则仅仅依据前期资本支出来评估建筑招标，商业建筑承包商就几乎没有经济动力去采用低碳木材原料。",
+        "analysisTip": "写作 Task 2 剖析制度根源金句：As long as 锁定政策漏洞，注意隐蔽半否定词 scant（极少/几乎没有 = hardly any）！",
         "keyVocab": [
-            {"word": "refrigeration", "zh": "n. 制冷，冷藏技术"},
-            {"word": "give way to", "zh": "phr. 让位于，被……取代"},
-            {"word": "bulk", "zh": "adj. 大宗的，批量的"}
+            {
+                "word": "procurement",
+                "zh": "n. 政府或机构采购"
+            },
+            {
+                "word": "upfront",
+                "zh": "adj. 前期的，预付的"
+            },
+            {
+                "word": "scant",
+                "zh": "adj. 极少的，不足的"
+            }
         ]
     },
     {
         "sentenceId": "S059",
         "order": 59,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Analysing microscopic phytoliths trapped inside calcified dental plaque on Neanderthal molars, paleoanthropologists proved that Ice Age hominins cooked starchy wild tubers alongside big-game meat.",
+        "stageId": "stage_5",
+        "wordCount": 27,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Notwithstanding substantial reductions in solar panel manufacturing costs over the past decade, utility-scale battery storage remains financially unviable unless electricity markets reward rapid peak-hour grid frequency stabilization.",
         "segments": [
-            {"text": "Analysing microscopic phytoliths trapped inside calcified dental plaque on Neanderthal molars,", "grammarRole": "modifier"},
-            {"text": "paleoanthropologists", "grammarRole": "subject"},
-            {"text": "proved", "grammarRole": "verb"},
-            {"text": "that Ice Age hominins cooked starchy wild tubers alongside big-game meat.", "grammarRole": "object"}
+            {
+                "text": "Notwithstanding substantial reductions in solar panel manufacturing costs over the past decade,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "utility-scale battery storage",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "remains",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "financially unviable",
+                "grammarRole": "object"
+            },
+            {
+                "text": "unless electricity markets reward rapid peak-hour grid frequency stabilization.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Analysing microscopic phytoliths",
-            "trapped inside calcified dental plaque",
-            "on Neanderthal molars,",
-            "paleoanthropologists proved",
-            "that Ice Age hominins cooked",
-            "starchy wild tubers alongside big-game meat."
+            "notwithstanding substantial reductions",
+            "in solar panel manufacturing costs over the past decade,",
+            "utility-scale battery storage",
+            "remains financially unviable",
+            "unless electricity markets reward",
+            "rapid peak-hour grid frequency stabilization"
         ],
-        "zhTranslation": "通过分析被困在尼安德特人臼齿钙化牙菌斑中的微观植硅体，古人类学家证实冰河时代的古人类除大型猎物肉类外还烹食富含淀粉的野生块茎。",
-        "analysisTip": "句首 Analysing... 现在分词内嵌 trapped inside... 过去分词，修饰研究证据；逗号后主句极清晰：Paleoanthropologists proved that...（宾语从句）。",
+        "zhTranslation": "尽管过去十年太阳能电池板制造成本大幅下降，但除非电力市场对用电高峰期的快速电网频率稳定服务给予回报，否则大型电池储能在财务上仍不可行。",
+        "analysisTip": "正式介词 Notwithstanding (= Despite) 置于句首彰显 C1 学术书面语格调，主干系表结构简明扼要：Battery storage remains financially unviable。",
         "keyVocab": [
-            {"word": "calcified", "zh": "adj. 钙化的"},
-            {"word": "plaque", "zh": "n. 牙菌斑；牌匾"},
-            {"word": "tuber", "zh": "n. 块茎作物（如薯类）"}
+            {
+                "word": "notwithstanding",
+                "zh": "prep. 尽管，虽然"
+            },
+            {
+                "word": "unviable",
+                "zh": "adj. 不可行的，难以维持的"
+            },
+            {
+                "word": "stabilization",
+                "zh": "n. 稳定化"
+            }
         ]
     },
     {
         "sentenceId": "S060",
         "order": 60,
-        "category": "非谓语分词浓缩结构",
-        "fullSentence": "Triggered by sudden undersea landslide displacements along continental shelves, tsunami waves travel imperceptibly across deep basins before towering violently over shallow coastal bays.",
+        "stageId": "stage_5",
+        "wordCount": 27,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Unless clinical trials recruit volunteers across diverse age and genetic backgrounds, subtle adverse drug reactions affecting vulnerable demographic subgroups may remain undetected until nationwide commercial prescription begins.",
         "segments": [
-            {"text": "Triggered by sudden undersea landslide displacements along continental shelves,", "grammarRole": "modifier"},
-            {"text": "tsunami waves", "grammarRole": "subject"},
-            {"text": "travel", "grammarRole": "verb"},
-            {"text": "imperceptibly across deep basins", "grammarRole": "modifier"},
-            {"text": "before towering violently over shallow coastal bays.", "grammarRole": "modifier"}
+            {
+                "text": "Unless clinical trials recruit volunteers across diverse age and genetic backgrounds,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "subtle adverse drug reactions",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "affecting vulnerable demographic subgroups",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "may remain",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "undetected",
+                "grammarRole": "object"
+            },
+            {
+                "text": "until nationwide commercial prescription begins.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Triggered by sudden undersea landslide displacements",
-            "along continental shelves,",
-            "tsunami waves travel imperceptibly",
-            "across deep basins",
-            "before towering violently",
-            "over shallow coastal bays."
+            "unless clinical trials recruit volunteers",
+            "across diverse age and genetic backgrounds,",
+            "subtle adverse drug reactions",
+            "affecting vulnerable demographic subgroups",
+            "may remain undetected",
+            "until nationwide commercial prescription begins"
         ],
-        "zhTranslation": "由大陆架突发海底滑坡位移触发的海啸波，在深海盆地中不易察觉地穿行，随后在浅水海湾上空猛烈掀起巨浪。",
-        "analysisTip": "句首 Triggered by... 交代海啸成因，句尾 before towering...（介词 + 动名词/分词）交代近岸剧变，注意 tower 此处作动词（高耸掀起）！",
+        "zhTranslation": "除非临床试验招募不同年龄与遗传背景的志愿者，否则影响脆弱人群亚组的细微药物不良反应可能在全国商业处方应用开始前一直未被察觉。",
+        "analysisTip": "Unless 反面假设论证后果，主语后接 affecting... 分词限定范围，句尾再接 until 时间下限；主干：Adverse reactions may remain undetected。",
         "keyVocab": [
-            {"word": "displacement", "zh": "n. 位移，排开"},
-            {"word": "imperceptibly", "zh": "adv. 不易察觉地"},
-            {"word": "continental shelf", "zh": "n. 大陆架"}
+            {
+                "word": "adverse",
+                "zh": "adj. 不良的，有害的"
+            },
+            {
+                "word": "demographic",
+                "zh": "adj. 人口统计群体的"
+            },
+            {
+                "word": "prescription",
+                "zh": "n. 处方药应用"
+            }
         ]
     },
-
-    # ==================== 04. 被动语态与客观形式主语 (S061 - S080) ====================
     {
         "sentenceId": "S061",
         "order": 61,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "It was long assumed by classical economists that individual consumers evaluate every purchasing decision through strictly rational cost-benefit calculations unaffected by social peer pressure.",
+        "stageId": "stage_5",
+        "wordCount": 27,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Disused Victorian brick railway viaducts cutting across post-industrial inner cities are increasingly being repurposed into elevated linear pedestrian parks planted with drought-tolerant native wildflowers and shade trees.",
         "segments": [
-            {"text": "It", "grammarRole": "subject"},
-            {"text": "was long assumed", "grammarRole": "verb"},
-            {"text": "by classical economists", "grammarRole": "modifier"},
-            {"text": "that individual consumers evaluate every purchasing decision through strictly rational cost-benefit calculations unaffected by social peer pressure.", "grammarRole": "object"}
+            {
+                "text": "Disused Victorian brick railway viaducts",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "cutting across post-industrial inner cities",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "are increasingly being repurposed",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "into elevated linear pedestrian parks",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "planted with drought-tolerant native wildflowers and shade trees.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "It was long assumed",
-            "by classical economists",
-            "that individual consumers",
-            "evaluate every purchasing decision",
-            "through strictly rational cost-benefit calculations",
-            "unaffected by social peer pressure."
+            "disused Victorian brick railway viaducts",
+            "cutting across post-industrial inner cities",
+            "are increasingly being repurposed",
+            "into elevated linear pedestrian parks",
+            "planted with drought-tolerant native wildflowers and shade trees"
         ],
-        "zhTranslation": "古典经济学家长期以来假定，个体消费者在评估每一项购买决策时都遵循严格理性的成本效益计算，而不受同伴社会压力影响。",
-        "analysisTip": "剑桥经典『靶子句』：凡见到 It was long assumed / thought / believed that...（过去人们长期以为……），下文 99% 会出现转折推翻这一旧假设！",
+        "zhTranslation": "横跨后工业时代内城区的废弃维多利亚砖石铁路高架桥，正越来越多地被改造成种植着耐旱本土野花与遮阴乔木的空中线性步行公园。",
+        "analysisTip": "城市规划话题高分进行时被动句：cutting across... 修饰高架桥，are increasingly being repurposed into... 精准描绘城市更新趋势。",
         "keyVocab": [
-            {"word": "assume", "zh": "v. 假定，想当然认为"},
-            {"word": "rational", "zh": "adj. 理性的"},
-            {"word": "unaffected", "zh": "adj. 不受影响的"}
+            {
+                "word": "disused",
+                "zh": "adj. 废弃不用的"
+            },
+            {
+                "word": "repurpose",
+                "zh": "v. 改造用途，重新利用"
+            },
+            {
+                "word": "elevated",
+                "zh": "adj. 高架的，抬升的"
+            }
         ]
     },
     {
         "sentenceId": "S062",
         "order": 62,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Vast tracts of lowland peat bog across northern Europe have been systematically drained since the seventeenth century to create arable pastures and commercial forestry plantations.",
+        "stageId": "stage_5",
+        "wordCount": 27,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "It was long assumed by orthodox nineteenth-century economists that household consumers evaluate every marketplace transaction through strictly rational cost-benefit calculations wholly unaffected by impulsive social status comparisons.",
         "segments": [
-            {"text": "Vast tracts of lowland peat bog", "grammarRole": "subject"},
-            {"text": "across northern Europe", "grammarRole": "modifier"},
-            {"text": "have been systematically drained", "grammarRole": "verb"},
-            {"text": "since the seventeenth century", "grammarRole": "modifier"},
-            {"text": "to create arable pastures and commercial forestry plantations.", "grammarRole": "modifier"}
+            {
+                "text": "It",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "was long assumed",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "by orthodox nineteenth-century economists",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "that household consumers evaluate every marketplace transaction through strictly rational cost-benefit calculations wholly unaffected by impulsive social status comparisons.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "Vast tracts of lowland peat bog",
-            "across northern Europe",
-            "have been systematically drained",
-            "since the seventeenth century",
-            "to create arable pastures",
-            "and commercial forestry plantations."
+            "it was long assumed",
+            "by orthodox nineteenth-century economists",
+            "that household consumers",
+            "evaluate every marketplace transaction",
+            "through strictly rational cost-benefit calculations",
+            "wholly unaffected by impulsive social status comparisons"
         ],
-        "zhTranslation": "自十七世纪以来，北欧大片低地泥炭沼泽被系统性地排干，以开辟可耕牧场和商业林业种植园。",
-        "analysisTip": "现在完成时被动语态 have been systematically drained 省去了宽泛施事者（人类/农户），凸显受事主语 peat bog 持续至今的改造状态与目的（to create...）。",
+        "zhTranslation": "十九世纪正统经济学家长期假定，家庭消费者在评估每一笔市场交易时都遵循严格理性的成本效益计算，完全不受冲动型社会地位攀比的影响。",
+        "analysisTip": "阅读与写作经典『靶子立论句』：It was long assumed that... 树起传统旧观念，下文必然笔锋一转引出新证据加以修正或推翻！",
         "keyVocab": [
-            {"word": "tract", "zh": "n. 大片土地"},
-            {"word": "peat bog", "zh": "n. 泥炭沼泽"},
-            {"word": "arable", "zh": "adj. 可耕种的"}
+            {
+                "word": "orthodox",
+                "zh": "adj. 正统的，传统的"
+            },
+            {
+                "word": "transaction",
+                "zh": "n. 交易，买卖"
+            },
+            {
+                "word": "rational",
+                "zh": "adj. 理性的"
+            }
         ]
     },
     {
         "sentenceId": "S063",
         "order": 63,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "It remains fiercely debated among evolutionary anthropologists whether symbolic cave painting emerged abruptly through genetic mutation or accumulated gradually across dispersed African populations.",
+        "stageId": "stage_5",
+        "wordCount": 28,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Countless vernacular dialects spoken across isolated mountain communities are projected to vanish within two generations unless regional bilingual school programmes and digital audio archives receive sustained public funding.",
         "segments": [
-            {"text": "It", "grammarRole": "subject"},
-            {"text": "remains fiercely debated", "grammarRole": "verb"},
-            {"text": "among evolutionary anthropologists", "grammarRole": "modifier"},
-            {"text": "whether symbolic cave painting emerged abruptly through genetic mutation or accumulated gradually across dispersed African populations.", "grammarRole": "object"}
+            {
+                "text": "Countless vernacular dialects",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "spoken across isolated mountain communities",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "are projected to vanish",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "within two generations",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "unless regional bilingual school programmes and digital audio archives receive sustained public funding.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "It remains fiercely debated",
-            "among evolutionary anthropologists",
-            "whether symbolic cave painting",
-            "emerged abruptly through genetic mutation",
-            "or accumulated gradually",
-            "across dispersed African populations."
+            "countless vernacular dialects",
+            "spoken across isolated mountain communities",
+            "are projected to vanish within two generations",
+            "unless regional bilingual school programmes",
+            "and digital audio archives",
+            "receive sustained public funding"
         ],
-        "zhTranslation": "进化人类学家之间仍在激烈争论：象征性洞穴壁画究竟是通过基因突变骤然涌现的，还是在分散的非洲人群中逐步积累演进而来的。",
-        "analysisTip": "形式主语 It 避免头重脚轻，真正的主语是后面 whether...or...（究竟是 A 还是 B）引导的名词性从句；遇到 debated 说明学界尚无定论（常对应 NOT GIVEN 陷阱）！",
+        "zhTranslation": "除非区域双语学校项目与数字语音档案获得持续公共资金支持，否则偏远山区社区使用的无数本土方言预计将在两代人之内消亡。",
+        "analysisTip": "文化保护类大作文经典预测句：『主语 + are projected to vanish + unless...』，spoken across... 为过去分词定语修饰方言。",
         "keyVocab": [
-            {"word": "symbolic", "zh": "adj. 象征性的，符号的"},
-            {"word": "mutation", "zh": "n. 基因突变"},
-            {"word": "dispersed", "zh": "adj. 分散的，散布的"}
+            {
+                "word": "vernacular",
+                "zh": "adj. 本土方言的"
+            },
+            {
+                "word": "project",
+                "zh": "v. 预测，预计"
+            },
+            {
+                "word": "sustained",
+                "zh": "adj. 持续稳定的"
+            }
         ]
     },
     {
         "sentenceId": "S064",
         "order": 64,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Submarine canyons incised deeply into continental margins are now known to funnel oxygen-rich surface currents and organic detritus down toward abyssal benthic ecosystems.",
+        "stageId": "stage_5",
+        "wordCount": 28,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "While early industrialists dismissed coastal marshes merely as unproductive wastelands awaiting agricultural drainage, contemporary urban hydrologists value these natural wetland sponges as indispensable buffers against extreme river flooding.",
         "segments": [
-            {"text": "Submarine canyons", "grammarRole": "subject"},
-            {"text": "incised deeply into continental margins", "grammarRole": "modifier"},
-            {"text": "are now known to funnel", "grammarRole": "verb"},
-            {"text": "oxygen-rich surface currents and organic detritus", "grammarRole": "object"},
-            {"text": "down toward abyssal benthic ecosystems.", "grammarRole": "modifier"}
+            {
+                "text": "While early industrialists dismissed coastal marshes merely as unproductive wastelands awaiting agricultural drainage,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "contemporary urban hydrologists",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "value",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "these natural wetland sponges",
+                "grammarRole": "object"
+            },
+            {
+                "text": "as indispensable buffers against extreme river flooding.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Submarine canyons",
-            "incised deeply into continental margins",
-            "are now known to funnel",
-            "oxygen-rich surface currents and organic detritus",
-            "down toward abyssal benthic ecosystems."
+            "while early industrialists dismissed coastal marshes",
+            "merely as unproductive wastelands awaiting agricultural drainage,",
+            "contemporary urban hydrologists",
+            "value these natural wetland sponges",
+            "as indispensable buffers against extreme river flooding"
         ],
-        "zhTranslation": "深深切入大陆边缘的海底峡谷，如今已知能够将富氧表层洋流与有机碎屑像漏斗一样向下输送至深海海底生态系统。",
-        "analysisTip": "『主语 + be known / thought / shown to do』（如今已知能够……）是英语最地道的客观学术被动结构，注意 funnel 此处名词活用作动词（像漏斗般汇聚输送）！",
+        "zhTranslation": "早期实业家仅将沿海沼泽视作等待排干垦殖的无产荒地，而当代城市水文学家则将这些天然湿地海绵体珍视为抵御极端洪水的不可或缺屏障。",
+        "analysisTip": "句首 While 构建『过去短视认知 vs 当代科学共识』纵深对比，dismiss A as... 与 value A as... 形成工整修辞呼应。",
         "keyVocab": [
-            {"word": "submarine", "zh": "adj. 海底的；n. 潜艇"},
-            {"word": "funnel", "zh": "v. 汇聚输送；n. 漏斗"},
-            {"word": "detritus", "zh": "n. 碎屑，残骸"}
+            {
+                "word": "dismiss",
+                "zh": "v. 轻视，对……不屑一顾"
+            },
+            {
+                "word": "indispensable",
+                "zh": "adj. 不可或缺的"
+            },
+            {
+                "word": "buffer",
+                "zh": "n. 缓冲屏障"
+            }
         ]
     },
     {
         "sentenceId": "S065",
         "order": 65,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Standardized shipping containers made it economically feasible for component manufacturers dispersed across three continents to coordinate just-in-time assembly schedules with minimal warehouse inventory.",
+        "stageId": "stage_5",
+        "wordCount": 28,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Nearly forty per cent of edible horticultural produce harvested on rural smallholder farms is estimated to spoil before reaching urban retail markets owing to inadequate refrigerated cold-chain logistics.",
         "segments": [
-            {"text": "Standardized shipping containers", "grammarRole": "subject"},
-            {"text": "made", "grammarRole": "verb"},
-            {"text": "it", "grammarRole": "object"},
-            {"text": "economically feasible for component manufacturers dispersed across three continents to coordinate just-in-time assembly schedules with minimal warehouse inventory.", "grammarRole": "modifier"}
+            {
+                "text": "Nearly forty per cent of edible horticultural produce",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "harvested on rural smallholder farms",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "is estimated to spoil",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "before reaching urban retail markets",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "owing to inadequate refrigerated cold-chain logistics.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Standardized shipping containers",
-            "made it economically feasible",
-            "for component manufacturers",
-            "dispersed across three continents",
-            "to coordinate just-in-time assembly schedules",
-            "with minimal warehouse inventory."
+            "nearly forty per cent of edible horticultural produce",
+            "harvested on rural smallholder farms",
+            "is estimated to spoil",
+            "before reaching urban retail markets",
+            "owing to inadequate refrigerated cold-chain logistics"
         ],
-        "zhTranslation": "标准化货运集装箱使得分散在三大洲的零部件制造商在保持极低仓库库存的同时协调准时制组装计划在经济上成为可能。",
-        "analysisTip": "高分写作必背『make + it（形式宾语）+ adj. + for sb. to do（真正宾语）』结构！因为 for manufacturers...to coordinate... 太长，先用 it 占住宾语位置。",
+        "zhTranslation": "据估计，农村小农户农场收获的可食用园艺农产品中，有近四成因冷藏冷链物流不足而在运抵城市零售市场之前腐烂损耗。",
+        "analysisTip": "小作文与报告类大作文引用估算数据标准模板：『比例主语 + 分词定语 + is estimated to do + owing to 原因短语』。",
         "keyVocab": [
-            {"word": "standardized", "zh": "adj. 标准化的"},
-            {"word": "feasible", "zh": "adj. 可行的"},
-            {"word": "inventory", "zh": "n. 库存，存货"}
+            {
+                "word": "edible",
+                "zh": "adj. 可食用的"
+            },
+            {
+                "word": "horticultural",
+                "zh": "adj. 园艺农产品的"
+            },
+            {
+                "word": "inadequate",
+                "zh": "adj. 不足的，落后的"
+            }
         ]
     },
     {
         "sentenceId": "S066",
         "order": 66,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Nearly forty per cent of edible horticultural produce harvested on smallholder farms is estimated to be lost before reaching urban retail markets owing to inadequate cold-chain transport.",
+        "stageId": "stage_5",
+        "wordCount": 28,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Even if global industrial carbon emissions plateau within the coming decade, immense thermal inertia accumulated across deep ocean layers will continue driving gradual sea-level expansion for several centuries.",
         "segments": [
-            {"text": "Nearly forty per cent of edible horticultural produce", "grammarRole": "subject"},
-            {"text": "harvested on smallholder farms", "grammarRole": "modifier"},
-            {"text": "is estimated to be lost", "grammarRole": "verb"},
-            {"text": "before reaching urban retail markets", "grammarRole": "modifier"},
-            {"text": "owing to inadequate cold-chain transport.", "grammarRole": "modifier"}
+            {
+                "text": "Even if global industrial carbon emissions plateau within the coming decade,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "immense thermal inertia",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "accumulated across deep ocean layers",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "will continue driving",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "gradual sea-level expansion",
+                "grammarRole": "object"
+            },
+            {
+                "text": "for several centuries.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Nearly forty per cent",
-            "of edible horticultural produce",
-            "harvested on smallholder farms",
-            "is estimated to be lost",
-            "before reaching urban retail markets",
-            "owing to inadequate cold-chain transport."
+            "even if global industrial carbon emissions",
+            "plateau within the coming decade,",
+            "immense thermal inertia",
+            "accumulated across deep ocean layers",
+            "will continue driving gradual sea-level expansion",
+            "for several centuries"
         ],
-        "zhTranslation": "据估计，小农户农场收获的可食用园艺农产品中，有近四成因冷链运输不足而在抵达城市零售市场之前损耗殆尽。",
-        "analysisTip": "双重被动浓缩谓语 is estimated to be lost（据估计被损耗），主语后带 harvested... 过去分词修饰，句末 owing to（由于）引出损耗根源。",
+        "zhTranslation": "即便全球工业碳排放在未来十年内趋于平稳，深海层中蓄积的巨大热惯性仍将在数个世纪内持续推动海平面缓慢扩张上升。",
+        "analysisTip": "Even if 极端退步让步（即便达成减排目标）进一步强化滞后效应的严峻性；注意 plateau 此处作不及物动词（趋于平缓）。",
         "keyVocab": [
-            {"word": "edible", "zh": "adj. 可食用的"},
-            {"word": "horticultural", "zh": "adj. 园艺学的"},
-            {"word": "inadequate", "zh": "adj. 不足的，不充分的"}
+            {
+                "word": "plateau",
+                "zh": "v. 趋于平稳"
+            },
+            {
+                "word": "thermal",
+                "zh": "adj. 热量的"
+            },
+            {
+                "word": "inertia",
+                "zh": "n. 惯性，滞后惰性"
+            }
         ]
     },
     {
         "sentenceId": "S067",
         "order": 67,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "It has been conclusively demonstrated through double-blind clinical trials that early dietary exposure to peanut proteins substantially lowers childhood allergy incidence among high-risk infants.",
+        "stageId": "stage_5",
+        "wordCount": 28,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Behavioural economists investigate subtle cognitive framing effects whereby identical financial or medical risks elicit starkly different public choices depending on whether policy messages emphasize potential losses or gains.",
         "segments": [
-            {"text": "It", "grammarRole": "subject"},
-            {"text": "has been conclusively demonstrated", "grammarRole": "verb"},
-            {"text": "through double-blind clinical trials", "grammarRole": "modifier"},
-            {"text": "that early dietary exposure to peanut proteins substantially lowers childhood allergy incidence among high-risk infants.", "grammarRole": "object"}
+            {
+                "text": "Behavioural economists",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "investigate",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "subtle cognitive framing effects",
+                "grammarRole": "object"
+            },
+            {
+                "text": "whereby identical financial or medical risks elicit starkly different public choices depending on whether policy messages emphasize potential losses or gains.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "It has been conclusively demonstrated",
-            "through double-blind clinical trials",
-            "that early dietary exposure",
-            "to peanut proteins",
-            "substantially lowers childhood allergy incidence",
-            "among high-risk infants."
+            "behavioural economists",
+            "investigate subtle cognitive framing effects",
+            "whereby identical financial or medical risks",
+            "elicit starkly different public choices",
+            "depending on whether policy messages",
+            "emphasize potential losses or gains"
         ],
-        "zhTranslation": "双盲临床试验已确凿证实，早期饮食接触花生蛋白能显著降低高危婴儿的儿童期过敏发病率。",
-        "analysisTip": "与 It was assumed 相反，It has been conclusively demonstrated that...（已被确凿证实……）标志着权威科学定论，that 从句内即为阅读核心事实考点！",
+        "zhTranslation": "行为经济学家研究微妙的认知框架效应——借此机制，完全相同的财务或医疗风险会因政策宣传强调潜在损失还是收益而引发截然不同的公众选择。",
+        "analysisTip": "whereby (= by which) 引导定语从句精密阐释机制，句尾再套 depending on whether... 分词+宾语从句，主干仅前 6 词！",
         "keyVocab": [
-            {"word": "conclusively", "zh": "adv. 确凿地，决定性地"},
-            {"word": "dietary", "zh": "adj. 饮食的"},
-            {"word": "incidence", "zh": "n. 发病率，发生率"}
+            {
+                "word": "whereby",
+                "zh": "adv. 凭此机制，借此"
+            },
+            {
+                "word": "identical",
+                "zh": "adj. 完全相同的"
+            },
+            {
+                "word": "elicit",
+                "zh": "v. 引发，诱发"
+            }
         ]
     },
     {
         "sentenceId": "S068",
         "order": 68,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Disused Victorian brick railway viaducts cutting across post-industrial inner cities are increasingly being repurposed into elevated linear public parks planted with drought-tolerant native perennials.",
+        "stageId": "stage_5",
+        "wordCount": 28,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "While alphabetic scripts represent individual spoken consonants and vowels economically, logographic writing systems enable communities speaking mutually unintelligible regional dialects to share unified administrative literature across vast territories.",
         "segments": [
-            {"text": "Disused Victorian brick railway viaducts", "grammarRole": "subject"},
-            {"text": "cutting across post-industrial inner cities", "grammarRole": "modifier"},
-            {"text": "are increasingly being repurposed", "grammarRole": "verb"},
-            {"text": "into elevated linear public parks planted with drought-tolerant native perennials.", "grammarRole": "modifier"}
+            {
+                "text": "While alphabetic scripts represent individual spoken consonants and vowels economically,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "logographic writing systems",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "enable",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "communities speaking mutually unintelligible regional dialects",
+                "grammarRole": "object"
+            },
+            {
+                "text": "to share unified administrative literature across vast territories.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Disused Victorian brick railway viaducts",
-            "cutting across post-industrial inner cities",
-            "are increasingly being repurposed",
-            "into elevated linear public parks",
-            "planted with drought-tolerant native perennials."
+            "while alphabetic scripts",
+            "represent individual spoken consonants and vowels economically,",
+            "logographic writing systems",
+            "enable communities",
+            "speaking mutually unintelligible regional dialects",
+            "to share unified administrative literature across vast territories"
         ],
-        "zhTranslation": "横跨后工业时代内城区的废弃铁路高架桥，正越来越多地被改造成种植着耐旱本土多年生植物的空中线性公园。",
-        "analysisTip": "现在进行时被动语态 are increasingly being repurposed (into...) 生动表达『正在被越来越多地改造为……』，听力地图题和建筑阅读均极高频！",
+        "zhTranslation": "表音文字能经济高效地记录单个口语辅音与元音，而表意文字系统则使操着彼此无法互通方言的群体能够在辽阔疆域内共享统一的行政与文学典籍。",
+        "analysisTip": "语言与文化类双边讨论典范句：While 承认表音文字优势，主句结合 speaking... 分词修饰 communities 论证表意文字的跨方言凝聚力。",
         "keyVocab": [
-            {"word": "disused", "zh": "adj. 废弃不用的"},
-            {"word": "repurpose", "zh": "v. 改变用途，重新利用"},
-            {"word": "elevated", "zh": "adj. 高架的，抬高的"}
+            {
+                "word": "consonant",
+                "zh": "n. 辅音"
+            },
+            {
+                "word": "unintelligible",
+                "zh": "adj. 无法听懂的"
+            },
+            {
+                "word": "unified",
+                "zh": "adj. 统一的"
+            }
         ]
     },
     {
         "sentenceId": "S069",
         "order": 69,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Dramatic declines in European house-sparrow populations over the past four decades cannot be attributed to a single agricultural chemical or urban architectural change alone.",
+        "stageId": "stage_5",
+        "wordCount": 28,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Rather than suppressing all woodland fires indiscriminately, indigenous land stewards historically ignited patchy low-intensity winter burns so that dry leaf litter could never accumulate into catastrophic canopy infernos.",
         "segments": [
-            {"text": "Dramatic declines", "grammarRole": "subject"},
-            {"text": "in European house-sparrow populations over the past four decades", "grammarRole": "modifier"},
-            {"text": "cannot be attributed", "grammarRole": "verb"},
-            {"text": "to a single agricultural chemical or urban architectural change alone.", "grammarRole": "modifier"}
+            {
+                "text": "Rather than suppressing all woodland fires indiscriminately,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "indigenous land stewards",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "historically",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "ignited",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "patchy low-intensity winter burns",
+                "grammarRole": "object"
+            },
+            {
+                "text": "so that dry leaf litter could never accumulate into catastrophic canopy infernos.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Dramatic declines",
-            "in European house-sparrow populations",
-            "over the past four decades",
-            "cannot be attributed",
-            "to a single agricultural chemical",
-            "or urban architectural change alone."
+            "rather than suppressing all woodland fires indiscriminately,",
+            "indigenous land stewards",
+            "historically ignited patchy low-intensity winter burns",
+            "so that dry leaf litter",
+            "could never accumulate",
+            "into catastrophic canopy infernos"
         ],
-        "zhTranslation": "过去四十年间欧洲家麻雀种群数量的急剧下降，不能仅仅归因于某一种单一的农用化学品或城市建筑形态变化。",
-        "analysisTip": "情态动词被动结构 cannot be attributed to...alone（不能仅仅归因于……）是雅思阅读多项原因题的经典结论句：排除单一归因，强调多因素共同作用。",
+        "zhTranslation": "原住民土地守护者历史上并非不加区分地扑灭一切林火，而是有计划地点燃低强度冬季斑块火烧，使干燥枯枝落叶永远无法堆积成毁灭性树冠大火。",
+        "analysisTip": "『Rather than doing A, 主句 did B so that...』集对比排除、具体举措与目的闭环于一身，阅读与写作双料核心句型。",
         "keyVocab": [
-            {"word": "dramatic", "zh": "adj. 急剧的，引人注目的"},
-            {"word": "attribute to", "zh": "phr. 把……归因于"},
-            {"word": "architectural", "zh": "adj. 建筑学的"}
+            {
+                "word": "indiscriminately",
+                "zh": "adv. 不加区分地，盲目地"
+            },
+            {
+                "word": "indigenous",
+                "zh": "adj. 原住民的，本土的"
+            },
+            {
+                "word": "accumulate",
+                "zh": "v. 堆积，蓄积"
+            }
         ]
     },
     {
         "sentenceId": "S070",
         "order": 70,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "It is imperative for coastal megacities built atop subsiding river deltas to restrict unregulated groundwater extraction before saltwater intrusion contaminates municipal drinking aquifers.",
+        "stageId": "stage_5",
+        "wordCount": 29,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "Wild vanilla orchids native to humid Mesoamerican cloud forests must be pollinated manually with wooden needles on overseas plantations because their specialized stingless-bee partners survive exclusively within native habitats.",
         "segments": [
-            {"text": "It", "grammarRole": "subject"},
-            {"text": "is", "grammarRole": "verb"},
-            {"text": "imperative", "grammarRole": "object"},
-            {"text": "for coastal megacities built atop subsiding river deltas to restrict unregulated groundwater extraction before saltwater intrusion contaminates municipal drinking aquifers.", "grammarRole": "modifier"}
+            {
+                "text": "Wild vanilla orchids",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "native to humid Mesoamerican cloud forests",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "must be pollinated",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "manually with wooden needles on overseas plantations",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "because their specialized stingless-bee partners survive exclusively within native habitats.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "It is imperative",
-            "for coastal megacities",
-            "built atop subsiding river deltas",
-            "to restrict unregulated groundwater extraction",
-            "before saltwater intrusion",
-            "contaminates municipal drinking aquifers."
+            "wild vanilla orchids",
+            "native to humid Mesoamerican cloud forests",
+            "must be pollinated manually with wooden needles",
+            "on overseas plantations",
+            "because their specialized stingless-bee partners",
+            "survive exclusively within native habitats"
         ],
-        "zhTranslation": "对于建在下沉河流三角洲之上的沿海特大城市而言，在海水倒灌污染市政饮用含水层之前限制无序地下水开采已是当务之急。",
-        "analysisTip": "『It is imperative for sb. to do sth.』（对某人而言做某事迫在眉睫）既是阅读政策建议句常客，也是写作 Task 2 提出解决方案的 7.5 分利器！",
+        "zhTranslation": "原产于湿润中美洲云雾林的野生香草兰，在海外种植园里必须用木针人工授粉，因为其专性无刺蜂传粉伙伴仅存于原生栖息地内。",
+        "analysisTip": "形容词短语 native to... 后置修饰主语兰花，情态被动谓语 must be pollinated 交代人工措施，句尾 because 从句点明生态专一性根源。",
         "keyVocab": [
-            {"word": "imperative", "zh": "adj. 迫切必要的"},
-            {"word": "subside", "zh": "v. 沉降，下陷"},
-            {"word": "contaminate", "zh": "v. 污染"}
+            {
+                "word": "pollinate",
+                "zh": "v. 给……授粉"
+            },
+            {
+                "word": "manually",
+                "zh": "adv. 手工地，人工地"
+            },
+            {
+                "word": "exclusively",
+                "zh": "adv. 唯一地，排他地"
+            }
         ]
     },
     {
         "sentenceId": "S071",
         "order": 71,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Medieval guild apprenticeships were rigidly regulated by municipal charters so that artisanal trade secrets and metallurgical quality standards could be preserved across generations.",
+        "stageId": "stage_3",
+        "wordCount": 29,
+        "clauseDepth": 2,
+        "category": "定语从句与同位语",
+        "fullSentence": "Acoustic marine ecologists actively monitor narrow coastal whale migration corridors where continuous low-frequency container-ship propeller noise masks the long-distance mating calls required for endangered baleen whale population recovery today.",
         "segments": [
-            {"text": "Medieval guild apprenticeships", "grammarRole": "subject"},
-            {"text": "were rigidly regulated", "grammarRole": "verb"},
-            {"text": "by municipal charters", "grammarRole": "modifier"},
-            {"text": "so that artisanal trade secrets and metallurgical quality standards could be preserved across generations.", "grammarRole": "modifier"}
+            {
+                "text": "Acoustic marine ecologists",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "actively",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "monitor",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "narrow coastal whale migration corridors",
+                "grammarRole": "object"
+            },
+            {
+                "text": "where continuous low-frequency container-ship propeller noise masks the long-distance mating calls required for endangered baleen whale population recovery today.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Medieval guild apprenticeships",
-            "were rigidly regulated",
-            "by municipal charters",
-            "so that artisanal trade secrets",
-            "and metallurgical quality standards",
-            "could be preserved across generations."
+            "acoustic marine ecologists",
+            "actively monitor narrow coastal whale migration corridors",
+            "where continuous low-frequency container-ship propeller noise",
+            "masks the long-distance mating calls",
+            "required for endangered baleen whale population recovery today"
         ],
-        "zhTranslation": "中世纪行会学徒制受市政特许状严格规管，以便手工艺商业机密与冶金质量标准能够世代得以保存传承。",
-        "analysisTip": "主句与 so that 目的状语从句双双采用被动语态（were regulated / could be preserved），客观严谨地呈现制度设计与工艺传承的因果闭环。",
+        "zhTranslation": "海洋声学生态学家积极监测狭窄的近海鲸类迁徙走廊，在这些区域，集装箱船螺旋桨持续的低频噪音掩盖了濒危须鲸种群恢复所需的远距离求偶鸣叫。",
+        "analysisTip": "前 9 词已交代完整主干 Ecologists monitor whale corridors，后面长达 20 词的 where 定语从句内再嵌 required for... 过去分词修饰 calls。",
         "keyVocab": [
-            {"word": "rigidly", "zh": "adv. 严格地，死板地"},
-            {"word": "charter", "zh": "n. 特许状，宪章"},
-            {"word": "artisanal", "zh": "adj. 手工艺的"}
+            {
+                "word": "acoustic",
+                "zh": "adj. 声学的，听觉的"
+            },
+            {
+                "word": "corridor",
+                "zh": "n. 生态走廊，通道"
+            },
+            {
+                "word": "mask",
+                "zh": "v. 掩盖（声音或气味）"
+            }
         ]
     },
     {
         "sentenceId": "S072",
         "order": 72,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Short-term cereal productivity gains achieved through intensive mechanical deep-ploughing tillage must be weighed carefully against irreversible long-term soil compaction and accelerated organic-carbon oxidation.",
+        "stageId": "stage_3",
+        "wordCount": 30,
+        "clauseDepth": 2,
+        "category": "非谓语分词浓缩结构",
+        "fullSentence": "Equipped with upward-facing bioluminescent belly organs matching faint downwelling ocean moonlight, mesopelagic hatchetfish effectively erase their dark body silhouettes against bright surface waters when hungry deep-sea predators stalk silently underneath.",
         "segments": [
-            {"text": "Short-term cereal productivity gains", "grammarRole": "subject"},
-            {"text": "achieved through intensive mechanical deep-ploughing tillage", "grammarRole": "modifier"},
-            {"text": "must be weighed", "grammarRole": "verb"},
-            {"text": "carefully", "grammarRole": "modifier"},
-            {"text": "against irreversible long-term soil compaction and accelerated organic-carbon oxidation.", "grammarRole": "modifier"}
+            {
+                "text": "Equipped with upward-facing bioluminescent belly organs matching faint downwelling ocean moonlight,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "mesopelagic hatchetfish",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "effectively",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "erase",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "their dark body silhouettes",
+                "grammarRole": "object"
+            },
+            {
+                "text": "against bright surface waters",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "when hungry deep-sea predators stalk silently underneath.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Short-term cereal productivity gains",
-            "achieved through intensive mechanical deep-ploughing tillage",
-            "must be weighed carefully",
-            "against irreversible long-term soil compaction",
-            "and accelerated organic-carbon oxidation."
+            "equipped with upward-facing bioluminescent belly organs",
+            "matching faint downwelling ocean moonlight,",
+            "mesopelagic hatchetfish",
+            "effectively erase their dark body silhouettes",
+            "against bright surface waters",
+            "when hungry deep-sea predators stalk silently underneath"
         ],
-        "zhTranslation": "通过高强度深耕作业所取得的短期生产力收益，必须与长期土壤板结及有机碳加速氧化的代价加以审慎权衡。",
-        "analysisTip": "be weighed against（与……相权衡）是雅思学术议论文与阅读评估段核心搭配，achieved through... 为过去分词修饰主语 gains。",
+        "zhTranslation": "中层带斧头鱼长有与微弱下行海洋月光相匹配的朝上生物发光腹部器官，当饥饿的深海掠食者在下方静默潜伏追猎时，能有效抹去自身映在明亮表层水体下的暗色剪影。",
+        "analysisTip": "句首 Equipped with... 内嵌 matching... 分词定语，句尾接 when 时间从句；生词 hatchetfish 认出词根 fish 即可稳抓主干：Hatchetfish erase silhouettes。",
         "keyVocab": [
-            {"word": "tillage", "zh": "n. 耕作，犁地"},
-            {"word": "weigh against", "zh": "phr. 与……权衡对比"},
-            {"word": "compaction", "zh": "n. 压实，板结"}
+            {
+                "word": "bioluminescent",
+                "zh": "adj. 生物发光的"
+            },
+            {
+                "word": "silhouette",
+                "zh": "n. 剪影，轮廓"
+            },
+            {
+                "word": "stalk",
+                "zh": "v. 潜近追踪（猎物）"
+            }
         ]
     },
     {
         "sentenceId": "S073",
         "order": 73,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Polynesian double-hulled voyaging canoes are believed to have navigated thousands of open-ocean miles using wave-refraction patterns, star compasses, and seabird flight paths.",
+        "stageId": "stage_3",
+        "wordCount": 30,
+        "clauseDepth": 2,
+        "category": "非谓语分词浓缩结构",
+        "fullSentence": "Analysing microscopic plant phytoliths trapped inside calcified dental plaque on fossil Neanderthal molars, paleoanthropologists demonstrated conclusively that Ice Age European hominins regularly boiled starchy wild tubers alongside roasted big-game venison.",
         "segments": [
-            {"text": "Polynesian double-hulled voyaging canoes", "grammarRole": "subject"},
-            {"text": "are believed to have navigated", "grammarRole": "verb"},
-            {"text": "thousands of open-ocean miles", "grammarRole": "object"},
-            {"text": "using wave-refraction patterns, star compasses, and seabird flight paths.", "grammarRole": "modifier"}
+            {
+                "text": "Analysing microscopic plant phytoliths trapped inside calcified dental plaque on fossil Neanderthal molars,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "paleoanthropologists",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "demonstrated",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "conclusively",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "that Ice Age European hominins regularly boiled starchy wild tubers alongside roasted big-game venison.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "Polynesian double-hulled voyaging canoes",
-            "are believed to have navigated",
-            "thousands of open-ocean miles",
-            "using wave-refraction patterns,",
-            "star compasses, and seabird flight paths."
+            "analysing microscopic plant phytoliths",
+            "trapped inside calcified dental plaque on fossil Neanderthal molars,",
+            "paleoanthropologists demonstrated conclusively",
+            "that Ice Age European hominins",
+            "regularly boiled starchy wild tubers",
+            "alongside roasted big-game venison"
         ],
-        "zhTranslation": "波利尼西亚双体远航独木舟被认为曾利用波浪折射规律、星盘方位与海鸟飞行路径，在远洋上航行了数千英里。",
-        "analysisTip": "注意不定式完成式『are believed to have navigated』：are believed 是现在的学界看法，to have navigated 表示远航动作发生在遥远的过去！",
+        "zhTranslation": "通过分析封存在尼安德特人臼齿化石钙化牙菌斑中的微观植物植硅体，古人类学家确凿证实冰河时代的欧洲古人类除烤制大型猎物鹿肉外还经常煮食富含淀粉的野生块茎。",
+        "analysisTip": "句首 13 词分词状语（Analysing... 内套 trapped...）交代实验手段，逗号后主句 Paleoanthropologists demonstrated that... 引出推翻旧认知的考古结论。",
         "keyVocab": [
-            {"word": "voyaging", "zh": "adj. 远航的"},
-            {"word": "navigate", "zh": "v. 航行，导航"},
-            {"word": "refraction", "zh": "n. 折射"}
+            {
+                "word": "calcified",
+                "zh": "adj. 钙化的"
+            },
+            {
+                "word": "conclusively",
+                "zh": "adv. 确凿地，决定性地"
+            },
+            {
+                "word": "tuber",
+                "zh": "n. 块茎植物"
+            }
         ]
     },
     {
         "sentenceId": "S074",
         "order": 74,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "It was not until high-resolution electron microscopy became widely available in the mid-twentieth century that viral capsid geometries could be visualized directly.",
+        "stageId": "stage_3",
+        "wordCount": 30,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "It remains fiercely debated among evolutionary anthropologists and cognitive archaeologists whether upper Palaeolithic symbolic cave painting emerged abruptly through neural mutation or accumulated gradually across geographically dispersed African hunter-gatherer bands.",
         "segments": [
-            {"text": "It", "grammarRole": "subject"},
-            {"text": "was", "grammarRole": "verb"},
-            {"text": "not until high-resolution electron microscopy became widely available in the mid-twentieth century", "grammarRole": "modifier"},
-            {"text": "that viral capsid geometries could be visualized directly.", "grammarRole": "object"}
+            {
+                "text": "It",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "remains fiercely debated",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "among evolutionary anthropologists and cognitive archaeologists",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "whether upper Palaeolithic symbolic cave painting emerged abruptly through neural mutation or accumulated gradually across geographically dispersed African hunter-gatherer bands.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "It was not until",
-            "high-resolution electron microscopy",
-            "became widely available",
-            "in the mid-twentieth century",
-            "that viral capsid geometries",
-            "could be visualized directly."
+            "it remains fiercely debated",
+            "among evolutionary anthropologists and cognitive archaeologists",
+            "whether upper Palaeolithic symbolic cave painting",
+            "emerged abruptly through neural mutation",
+            "or accumulated gradually",
+            "across geographically dispersed African hunter-gatherer bands"
         ],
-        "zhTranslation": "直到二十世纪中叶高分辨率电子显微镜广泛普及之后，病毒衣壳的几何结构才得以被直接可视化观测。",
-        "analysisTip": "『It was not until A that B』（直到 A 发生，B 才实现）融合了形式强调结构与被动语态：意味着在二十世纪中叶之前，人们无法直接看到病毒结构（时间分水岭必考）！",
+        "zhTranslation": "进化人类学家与认知考古学家之间仍在激烈争论：旧石器时代晚期的象征性洞穴壁画究竟是通过神经突变骤然涌现的，还是在地理分散的非洲狩猎采集部落间逐步积累演进的。",
+        "analysisTip": "形式主语 It 搭配 remains fiercely debated 标志『学界尚无定论』（阅读常设 NOT GIVEN 陷阱），真正主语是 whether A or B 双分支从句。",
         "keyVocab": [
-            {"word": "high-resolution", "zh": "adj. 高分辨率的"},
-            {"word": "geometry", "zh": "n. 几何结构"},
-            {"word": "visualize", "zh": "v. 使可视化，观测到"}
+            {
+                "word": "symbolic",
+                "zh": "adj. 象征符号的"
+            },
+            {
+                "word": "mutation",
+                "zh": "n. 突变，变异"
+            },
+            {
+                "word": "dispersed",
+                "zh": "adj. 散布各处的"
+            }
         ]
     },
     {
         "sentenceId": "S075",
         "order": 75,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Countless vernacular dialects spoken across isolated mountain valleys are projected to vanish within two generations unless bilingual community archives receive sustained institutional funding.",
+        "stageId": "stage_3",
+        "wordCount": 30,
+        "clauseDepth": 2,
+        "category": "被动语态与学术论证",
+        "fullSentence": "It has been conclusively demonstrated through multi-year randomized clinical trials that supervised dietary introduction of trace peanut proteins during infancy substantially lowers lifelong severe allergy incidence among genetically high-risk children.",
         "segments": [
-            {"text": "Countless vernacular dialects", "grammarRole": "subject"},
-            {"text": "spoken across isolated mountain valleys", "grammarRole": "modifier"},
-            {"text": "are projected to vanish", "grammarRole": "verb"},
-            {"text": "within two generations", "grammarRole": "modifier"},
-            {"text": "unless bilingual community archives receive sustained institutional funding.", "grammarRole": "modifier"}
+            {
+                "text": "It",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "has been conclusively demonstrated",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "through multi-year randomized clinical trials",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "that supervised dietary introduction of trace peanut proteins during infancy substantially lowers lifelong severe allergy incidence among genetically high-risk children.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "Countless vernacular dialects",
-            "spoken across isolated mountain valleys",
-            "are projected to vanish",
-            "within two generations",
-            "unless bilingual community archives",
-            "receive sustained institutional funding."
+            "it has been conclusively demonstrated",
+            "through multi-year randomized clinical trials",
+            "that supervised dietary introduction",
+            "of trace peanut proteins during infancy",
+            "substantially lowers lifelong severe allergy incidence",
+            "among genetically high-risk children"
         ],
-        "zhTranslation": "除非双语社区档案馆获得持续的机构资金支持，否则在偏远山谷中使用的无数本土方言预计将在两代人之内消亡。",
-        "analysisTip": "are projected to vanish（预计将消亡，project 作动词意为『预测/推算』），spoken across... 过去分词修饰方言，unless 引出挽救条件。",
+        "zhTranslation": "历时多年的随机临床试验已确凿证实，在婴儿期在指导下通过饮食引入微量花生蛋白，能大幅降低具有高遗传风险儿童的终身严重过敏发病率。",
+        "analysisTip": "It has been conclusively demonstrated that... 标志权威医学定论，that 从句内主干为：Supervised dietary introduction lowers allergy incidence。",
         "keyVocab": [
-            {"word": "vernacular", "zh": "adj. 本土方言的，白话的"},
-            {"word": "project", "zh": "v. 预测，推算"},
-            {"word": "sustained", "zh": "adj. 持续不断的"}
+            {
+                "word": "randomized",
+                "zh": "adj. 随机分组的"
+            },
+            {
+                "word": "infancy",
+                "zh": "n. 婴儿期"
+            },
+            {
+                "word": "incidence",
+                "zh": "n. 发病率，发生率"
+            }
         ]
     },
     {
         "sentenceId": "S076",
         "order": 76,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Microscopic plastic fibres shed from synthetic winter garments during domestic laundering have been detected inside remote alpine snowpacks thousands of kilometres from cities.",
+        "stageId": "stage_3",
+        "wordCount": 30,
+        "clauseDepth": 2,
+        "category": "让步转折与条件对比",
+        "fullSentence": "Regardless of how accurately meteorological supercomputers forecast cyclone trajectories days ahead, coastal storm casualties remain unacceptably high whenever emergency evacuation warnings fail to reach isolated estuarine fishing settlements in time.",
         "segments": [
-            {"text": "Microscopic plastic fibres", "grammarRole": "subject"},
-            {"text": "shed from synthetic winter garments during domestic laundering", "grammarRole": "modifier"},
-            {"text": "have been detected", "grammarRole": "verb"},
-            {"text": "inside remote alpine snowpacks thousands of kilometres from cities.", "grammarRole": "modifier"}
+            {
+                "text": "Regardless of how accurately meteorological supercomputers forecast cyclone trajectories days ahead,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "coastal storm casualties",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "remain",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "unacceptably high",
+                "grammarRole": "object"
+            },
+            {
+                "text": "whenever emergency evacuation warnings fail to reach isolated estuarine fishing settlements in time.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Microscopic plastic fibres",
-            "shed from synthetic winter garments",
-            "during domestic laundering",
-            "have been detected",
-            "inside remote alpine snowpacks",
-            "thousands of kilometres from cities."
+            "regardless of how accurately",
+            "meteorological supercomputers forecast cyclone trajectories days ahead,",
+            "coastal storm casualties remain unacceptably high",
+            "whenever emergency evacuation warnings",
+            "fail to reach isolated estuarine fishing settlements in time"
         ],
-        "zhTranslation": "家庭洗涤过程中从合成纤维冬衣上脱落的微塑料纤维，已在距离城市数千公里外的偏远高山积雪层中被检测出来。",
-        "analysisTip": "注意不规则动词 shed 的三态同形（shed-shed-shed）：此处 shed from... 是过去分词作后置定语（从冬衣上脱落的），真正谓语是 have been detected！",
+        "zhTranslation": "无论气象超级计算机提前数天预测热带气旋轨迹有多精准，只要紧急广播疏散警报未能及时传达到偏远河口渔村，沿海风暴伤亡人数依然居高不下。",
+        "analysisTip": "句首 Regardless of how... 让步从句 + 句尾 whenever... 时间条件从句两头包抄，核心主干夹在正中：Coastal storm casualties remain unacceptably high。",
         "keyVocab": [
-            {"word": "shed", "zh": "v. 脱落，散发"},
-            {"word": "garment", "zh": "n. 服装，衣物"},
-            {"word": "alpine", "zh": "adj. 高山的"}
+            {
+                "word": "meteorological",
+                "zh": "adj. 气象学的"
+            },
+            {
+                "word": "trajectory",
+                "zh": "n. 运行轨迹"
+            },
+            {
+                "word": "evacuation",
+                "zh": "n. 紧急疏散"
+            }
         ]
     },
     {
         "sentenceId": "S077",
         "order": 77,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "It is increasingly recognized by geriatric clinicians that regular resistance exercise preserves skeletal muscle density far more effectively than passive nutritional supplementation alone.",
+        "stageId": "stage_3",
+        "wordCount": 30,
+        "clauseDepth": 3,
+        "category": "倒装强调与多重嵌套",
+        "fullSentence": "It was not until high-resolution cryogenic electron microscopy became widely accessible across university structural biology laboratories in the late twentieth century that delicate viral capsid geometries could be visualized directly.",
         "segments": [
-            {"text": "It", "grammarRole": "subject"},
-            {"text": "is increasingly recognized", "grammarRole": "verb"},
-            {"text": "by geriatric clinicians", "grammarRole": "modifier"},
-            {"text": "that regular resistance exercise preserves skeletal muscle density far more effectively than passive nutritional supplementation alone.", "grammarRole": "object"}
+            {
+                "text": "It",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "was",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "not until high-resolution cryogenic electron microscopy became widely accessible across university structural biology laboratories in the late twentieth century",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "that",
+                "grammarRole": "connector"
+            },
+            {
+                "text": "delicate viral capsid geometries could be visualized directly.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "It is increasingly recognized",
-            "by geriatric clinicians",
-            "that regular resistance exercise",
-            "preserves skeletal muscle density",
-            "far more effectively",
-            "than passive nutritional supplementation alone."
+            "it was not until",
+            "high-resolution cryogenic electron microscopy",
+            "became widely accessible across university structural biology laboratories",
+            "in the late twentieth century",
+            "that delicate viral capsid geometries",
+            "could be visualized directly"
         ],
-        "zhTranslation": "老年医学临床医生越来越普遍地认识到，规律的抗阻运动在维持骨骼肌密度方面远比单纯依赖被动营养补充剂有效得多。",
-        "analysisTip": "It is increasingly recognized that...（人们日益认识到……）代表当代主流积极共识，that 从句内含比较级 far more effectively than...，直接锁定考点。",
+        "zhTranslation": "直到二十世纪末高分辨率冷冻电子显微镜在大学结构生物学实验室广泛普及之后，精细的病毒衣壳几何形态才得以被直接可视化观测。",
+        "analysisTip": "强调句型『It was not until A that B』确立时间分水岭：意味着二十世纪末之前无法直接观测病毒衣壳结构（阅读时间先后必考陷阱）！",
         "keyVocab": [
-            {"word": "geriatric", "zh": "adj. 老年医学的"},
-            {"word": "skeletal", "zh": "adj. 骨骼的"},
-            {"word": "supplementation", "zh": "n. 补充，增补剂"}
+            {
+                "word": "high-resolution",
+                "zh": "adj. 高分辨率的"
+            },
+            {
+                "word": "geometry",
+                "zh": "n. 几何构造"
+            },
+            {
+                "word": "visualize",
+                "zh": "v. 使可视化"
+            }
         ]
     },
     {
         "sentenceId": "S078",
         "order": 78,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Wild vanilla orchids native to Mesoamerican cloud forests must be pollinated manually on commercial overseas plantations because their specialized stingless-bee partners live exclusively in Mexico.",
+        "stageId": "stage_3",
+        "wordCount": 30,
+        "clauseDepth": 3,
+        "category": "倒装强调与多重嵌套",
+        "fullSentence": "Rarely had delicate painted silk funerary banners been preserved completely intact inside waterlogged underground timber tombs until airtight white-clay protective seals were uncovered during twentieth-century scientific archaeological excavations around Changsha.",
         "segments": [
-            {"text": "Wild vanilla orchids", "grammarRole": "subject"},
-            {"text": "native to Mesoamerican cloud forests", "grammarRole": "modifier"},
-            {"text": "must be pollinated", "grammarRole": "verb"},
-            {"text": "manually on commercial overseas plantations", "grammarRole": "modifier"},
-            {"text": "because their specialized stingless-bee partners live exclusively in Mexico.", "grammarRole": "modifier"}
+            {
+                "text": "Rarely",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "had",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "delicate painted silk funerary banners",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "been preserved",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "completely intact inside waterlogged underground timber tombs",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "until airtight white-clay protective seals were uncovered during twentieth-century scientific archaeological excavations around Changsha.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Wild vanilla orchids",
-            "native to Mesoamerican cloud forests",
-            "must be pollinated manually",
-            "on commercial overseas plantations",
-            "because their specialized stingless-bee partners",
-            "live exclusively in Mexico."
+            "rarely had delicate painted silk funerary banners",
+            "been preserved completely intact",
+            "inside waterlogged underground timber tombs",
+            "until airtight white-clay protective seals",
+            "were uncovered during twentieth-century scientific archaeological excavations around Changsha"
         ],
-        "zhTranslation": "原产于中美洲云雾林的野生香草兰在海外商业种植园里必须依靠人工授粉，因为它们专有的无刺蜂传粉伙伴仅生活在墨西哥。",
-        "analysisTip": "情态被动谓语 must be pollinated (manually) + because 原因从句（注意绝对限定副词 exclusively『仅仅/唯独』，是阅读判断题最经典的设题点）！",
+        "zhTranslation": "直到二十世纪长沙周边的考古发掘揭开密闭白膏泥保护封层之前，精美的彩绘丝绸随葬旌幡极少能在积水地下木椁墓中完好无损地保存下来。",
+        "analysisTip": "否定频度副词 Rarely 置首触发过去完成被动部分倒装（had...been preserved），还原正常语序即 Banners had rarely been preserved intact。",
         "keyVocab": [
-            {"word": "pollinate", "zh": "v. 给……授粉"},
-            {"word": "manually", "zh": "adv. 手工地，人工地"},
-            {"word": "exclusively", "zh": "adv. 唯独，专门地"}
+            {
+                "word": "intact",
+                "zh": "adj. 完好无损的"
+            },
+            {
+                "word": "waterlogged",
+                "zh": "adj. 饱水积水的"
+            },
+            {
+                "word": "airtight",
+                "zh": "adj. 密闭不透气的"
+            }
         ]
     },
     {
         "sentenceId": "S079",
         "order": 79,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Thermal energy wasted during industrial steel smelting can be captured through regenerative heat exchangers and piped directly into neighbouring residential district-heating networks.",
+        "stageId": "stage_3",
+        "wordCount": 30,
+        "clauseDepth": 3,
+        "category": "倒装强调与多重嵌套",
+        "fullSentence": "Not only do mature urban street trees intercept torrential summer rainwater before Victorian underground storm drains overflow, but their transpiring leafy canopies also lower surrounding asphalt pavement temperatures during heatwaves.",
         "segments": [
-            {"text": "Thermal energy", "grammarRole": "subject"},
-            {"text": "wasted during industrial steel smelting", "grammarRole": "modifier"},
-            {"text": "can be captured", "grammarRole": "verb"},
-            {"text": "through regenerative heat exchangers and piped directly into neighbouring residential district-heating networks.", "grammarRole": "modifier"}
+            {
+                "text": "Not only",
+                "grammarRole": "connector"
+            },
+            {
+                "text": "do",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "mature urban street trees",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "intercept",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "torrential summer rainwater",
+                "grammarRole": "object"
+            },
+            {
+                "text": "before Victorian underground storm drains overflow,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "but their transpiring leafy canopies also lower surrounding asphalt pavement temperatures during heatwaves.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Thermal energy",
-            "wasted during industrial steel smelting",
-            "can be captured",
-            "through regenerative heat exchangers",
-            "and piped directly",
-            "into neighbouring residential district-heating networks."
+            "not only do mature urban street trees",
+            "intercept torrential summer rainwater",
+            "before Victorian underground storm drains overflow,",
+            "but their transpiring leafy canopies",
+            "also lower surrounding asphalt pavement temperatures during heatwaves"
         ],
-        "zhTranslation": "工业炼钢过程中散失的热能可以通过蓄热式换热器加以捕获，并直接通过管道输送至邻近的居民区域供暖网络。",
-        "analysisTip": "wasted during... 是过去分词修饰能源（被浪费的热能），真正谓语是并列被动结构 can be captured...and (be) piped...（被捕获并通过管道输送）。",
+        "zhTranslation": "成年城市行道树不仅能在维多利亚时代地下雨水管道溢流前截留夏季暴雨雨水，而且其蒸腾茂密树冠还能在热浪期间降低周围沥青路面温度。",
+        "analysisTip": "Not only 置首触发助动词 do 提前与原形动词 intercept 构成部分倒装谓语；后半句 but...also... 恢复正常主谓宾语序。",
         "keyVocab": [
-            {"word": "smelting", "zh": "n. 冶炼，熔炼"},
-            {"word": "regenerative", "zh": "adj. 再生的，蓄热式的"},
-            {"word": "residential", "zh": "adj. 住宅的，居民区的"}
+            {
+                "word": "intercept",
+                "zh": "v. 截留，拦截"
+            },
+            {
+                "word": "torrential",
+                "zh": "adj. 倾盆大雨的"
+            },
+            {
+                "word": "canopy",
+                "zh": "n. 树冠层"
+            }
         ]
     },
     {
         "sentenceId": "S080",
         "order": 80,
-        "category": "被动语态与客观形式主语",
-        "fullSentence": "Rarely had delicate silk funerary banners been preserved intact inside waterlogged tombs until airtight white-clay seals were uncovered during twentieth-century excavations in Changsha.",
+        "stageId": "stage_3",
+        "wordCount": 30,
+        "clauseDepth": 3,
+        "category": "倒装强调与多重嵌套",
+        "fullSentence": "It was precisely the erratic year-to-year variability of summer monsoon rainfall — rather than inherent mineral soil infertility — that compelled medieval Deccan plateau kingdoms to engineer interconnected subterranean stone stepwell reservoirs.",
         "segments": [
-            {"text": "Rarely", "grammarRole": "modifier"},
-            {"text": "had", "grammarRole": "verb"},
-            {"text": "delicate silk funerary banners", "grammarRole": "subject"},
-            {"text": "been preserved intact", "grammarRole": "object"},
-            {"text": "inside waterlogged tombs until airtight white-clay seals were uncovered during twentieth-century excavations in Changsha.", "grammarRole": "modifier"}
+            {
+                "text": "It",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "was",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "precisely the erratic year-to-year variability of summer monsoon rainfall",
+                "grammarRole": "object"
+            },
+            {
+                "text": "— rather than inherent mineral soil infertility —",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "that",
+                "grammarRole": "connector"
+            },
+            {
+                "text": "compelled",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "medieval Deccan plateau kingdoms to engineer interconnected subterranean stone stepwell reservoirs.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Rarely had delicate silk funerary banners",
-            "been preserved intact",
-            "inside waterlogged tombs",
-            "until airtight white-clay seals",
-            "were uncovered",
-            "during twentieth-century excavations in Changsha."
+            "it was precisely",
+            "the erratic year-to-year variability of summer monsoon rainfall",
+            "— rather than inherent mineral soil infertility —",
+            "that compelled medieval Deccan plateau kingdoms",
+            "to engineer interconnected subterranean stone stepwell reservoirs"
         ],
-        "zhTranslation": "直到二十世纪长沙考古发掘揭开密封的白膏泥封层之前，精美的丝绸随葬旌幡极少能在积水墓葬中完好无损地保存下来。",
-        "analysisTip": "过去完成时被动语态 had been preserved 与否定副词 Rarely 结合提前助动词 had，自然衔接下一单元的倒装结构：还原语序即 Silk banners had rarely been preserved intact。",
+        "zhTranslation": "正是夏季季风降雨年际间反复无常的多变性——而非土壤固有的矿物质贫瘠——迫使中世纪德干高原各王国建造了彼此连通的地下阶梯井蓄水系统。",
+        "analysisTip": "『It was A — rather than B — that V...』强调句叠加双破折号排除项：阅读单选题必考真因 A（降雨多变）与干扰项 B（土壤贫瘠）！",
         "keyVocab": [
-            {"word": "intact", "zh": "adj. 完好无损的"},
-            {"word": "waterlogged", "zh": "adj. 积水的，水淹的"},
-            {"word": "airtight", "zh": "adj. 密闭不透气的"}
+            {
+                "word": "erratic",
+                "zh": "adj. 反复无常的，不稳定的"
+            },
+            {
+                "word": "variability",
+                "zh": "n. 变率，多变性"
+            },
+            {
+                "word": "compel",
+                "zh": "v. 迫使，强迫"
+            }
         ]
     },
-
-    # ==================== 05. 倒装强调与多重嵌套 (S081 - S100) ====================
     {
         "sentenceId": "S081",
         "order": 81,
+        "stageId": "stage_3",
+        "wordCount": 31,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Not only do urban street trees intercept torrential summer rainwater before storm drains overflow, but their transpiring canopies also lower surrounding pavement temperatures markedly.",
+        "fullSentence": "Little did nineteenth-century quarry workers unearthing giant fossilized reptilian vertebrae along windswept Dorset limestone cliffs suspect that their puzzling coastal discoveries would fundamentally overturn prevailing nineteenth-century assumptions regarding Earth's geological antiquity.",
         "segments": [
-            {"text": "Not only do", "grammarRole": "connector"},
-            {"text": "urban street trees", "grammarRole": "subject"},
-            {"text": "intercept", "grammarRole": "verb"},
-            {"text": "torrential summer rainwater", "grammarRole": "object"},
-            {"text": "before storm drains overflow,", "grammarRole": "modifier"},
-            {"text": "but their transpiring canopies also lower surrounding pavement temperatures markedly.", "grammarRole": "modifier"}
+            {
+                "text": "Little",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "did",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "nineteenth-century quarry workers",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "unearthing giant fossilized reptilian vertebrae along windswept Dorset limestone cliffs",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "suspect",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "that their puzzling coastal discoveries would fundamentally overturn prevailing nineteenth-century assumptions regarding Earth's geological antiquity.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "Not only do urban street trees",
-            "intercept torrential summer rainwater",
-            "before storm drains overflow,",
-            "but their transpiring canopies",
-            "also lower surrounding pavement temperatures markedly."
+            "little did nineteenth-century quarry workers",
+            "unearthing giant fossilized reptilian vertebrae",
+            "along windswept Dorset limestone cliffs",
+            "suspect that their puzzling coastal discoveries",
+            "would fundamentally overturn prevailing nineteenth-century assumptions",
+            "regarding Earth's geological antiquity"
         ],
-        "zhTranslation": "城市行道树不仅能在雨水管道溢流前截留夏季暴雨雨水，而且其蒸腾树冠还能显著降低周围人行道表面温度。",
-        "analysisTip": "Not only 置于句首触发部分倒装（助动词 do 提到主语 urban street trees 之前），后半句 but...also... 恢复正常主谓宾语序，也是写作大作文提分王牌句！",
+        "zhTranslation": "在寒风凛冽的多塞特石灰岩悬崖边发掘出巨大石化爬行动物脊椎骨的十九世纪采石场工人做梦也没想到，他们令人困惑的海岸发现竟会彻底颠覆十九世纪盛行的地球地质年代假定。",
+        "analysisTip": "否定副词 Little 置首表『毫不/根本没有』，助动词 did 提前与后面动词原形 suspect 共同构成谓语，主语 workers 后还嵌着 unearthing... 分词定语！",
         "keyVocab": [
-            {"word": "intercept", "zh": "v. 拦截，截留"},
-            {"word": "torrential", "zh": "adj. 倾盆大雨的，湍急的"},
-            {"word": "pavement", "zh": "n. 人行道，路面"}
+            {
+                "word": "quarry",
+                "zh": "n. 采石场"
+            },
+            {
+                "word": "suspect",
+                "zh": "v. 料想，猜想"
+            },
+            {
+                "word": "overturn",
+                "zh": "v. 推翻，颠覆"
+            }
         ]
     },
     {
         "sentenceId": "S082",
         "order": 82,
+        "stageId": "stage_3",
+        "wordCount": 31,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Only when high-altitude ice cores were cross-checked against Mediterranean tree rings did paleoclimatologists pinpoint the exact decade of the Bronze Age volcanic eruption.",
+        "fullSentence": "Only when high-altitude Greenland ice cores were systematically cross-checked against ancient Mediterranean oak tree rings did paleoclimatologists finally pinpoint the exact calendar decade of the catastrophic Bronze Age Aegean volcanic eruption.",
         "segments": [
-            {"text": "Only when high-altitude ice cores were cross-checked against Mediterranean tree rings", "grammarRole": "modifier"},
-            {"text": "did", "grammarRole": "modifier"},
-            {"text": "paleoclimatologists", "grammarRole": "subject"},
-            {"text": "pinpoint", "grammarRole": "verb"},
-            {"text": "the exact decade of the Bronze Age volcanic eruption.", "grammarRole": "object"}
+            {
+                "text": "Only when high-altitude Greenland ice cores were systematically cross-checked against ancient Mediterranean oak tree rings",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "did",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "paleoclimatologists",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "finally",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "pinpoint",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "the exact calendar decade of the catastrophic Bronze Age Aegean volcanic eruption.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "Only when high-altitude ice cores",
-            "were cross-checked",
-            "against Mediterranean tree rings",
-            "did paleoclimatologists pinpoint",
-            "the exact decade",
-            "of the Bronze Age volcanic eruption."
+            "only when high-altitude Greenland ice cores",
+            "were systematically cross-checked",
+            "against ancient Mediterranean oak tree rings",
+            "did paleoclimatologists finally pinpoint",
+            "the exact calendar decade",
+            "of the catastrophic Bronze Age Aegean volcanic eruption"
         ],
-        "zhTranslation": "直到将高海拔冰芯与地中海树木年轮进行交叉核对之后，古气候学家才精准锁定那场青铜时代火山喷发的确切年代。",
-        "analysisTip": "『Only when + 从句』放句首时，从句本身不倒装，真正倒装的是主句（did paleoclimatologists pinpoint...）！见到助动词 did 立刻定位主句开头！",
+        "zhTranslation": "直到将高海拔格陵兰冰芯与古老地中海橡树年轮进行系统交叉核对之后，古气候学家才最终精准锁定那场青铜时代爱琴海灾难性火山喷发的确切年代。",
+        "analysisTip": "『Only when + 从句』放句首时从句本身绝不倒装，读到助动词 did 才标志主句正式开始（did paleoclimatologists pinpoint...）！",
         "keyVocab": [
-            {"word": "cross-check", "zh": "v. 交叉核对"},
-            {"word": "pinpoint", "zh": "v. 精准确定，精确定位"},
-            {"word": "eruption", "zh": "n. 火山喷发"}
+            {
+                "word": "cross-check",
+                "zh": "v. 交叉核对"
+            },
+            {
+                "word": "pinpoint",
+                "zh": "v. 精准确定"
+            },
+            {
+                "word": "eruption",
+                "zh": "n. 火山喷发"
+            }
         ]
     },
     {
         "sentenceId": "S083",
         "order": 83,
+        "stageId": "stage_3",
+        "wordCount": 31,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "So sensitive are migratory songbirds to weak geomagnetic inclination angles that artificial radio-frequency interference around brightly lit cities can disorient nocturnal flocks completely.",
+        "fullSentence": "So exquisitely sensitive are nocturnal migratory songbirds to subtle geomagnetic inclination angles that weak broadband radio-frequency interference emitted around brightly illuminated coastal cities can disorient entire autumn flocks across overcast seas.",
         "segments": [
-            {"text": "So sensitive", "grammarRole": "modifier"},
-            {"text": "are", "grammarRole": "verb"},
-            {"text": "migratory songbirds", "grammarRole": "subject"},
-            {"text": "to weak geomagnetic inclination angles", "grammarRole": "modifier"},
-            {"text": "that artificial radio-frequency interference around brightly lit cities can disorient nocturnal flocks completely.", "grammarRole": "object"}
+            {
+                "text": "So exquisitely sensitive",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "are",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "nocturnal migratory songbirds",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "to subtle geomagnetic inclination angles",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "that weak broadband radio-frequency interference emitted around brightly illuminated coastal cities can disorient entire autumn flocks across overcast seas.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "So sensitive are migratory songbirds",
-            "to weak geomagnetic inclination angles",
-            "that artificial radio-frequency interference",
-            "around brightly lit cities",
-            "can disorient nocturnal flocks completely."
+            "so exquisitely sensitive are nocturnal migratory songbirds",
+            "to subtle geomagnetic inclination angles",
+            "that weak broadband radio-frequency interference",
+            "emitted around brightly illuminated coastal cities",
+            "can disorient entire autumn flocks across overcast seas"
         ],
-        "zhTranslation": "迁徙鸣禽对微弱的地磁倾角是如此敏感，以至于灯火通明城市周围的人造射频干扰就足以彻底打乱夜间迁徙鸟群的方向感。",
-        "analysisTip": "『So + 形容词 + be/助动词 + 主语 + that...』倒装强调结构：正常语序为 Migratory songbirds are so sensitive to... angles that...，把表语提前凸显极端程度。",
+        "zhTranslation": "夜间迁徙鸣禽对细微的地磁倾角是如此精妙敏感，以至于灯火通明沿海城市周围发出的微弱宽带射频干扰就足以在阴天海面上彻底打乱整群秋迁候鸟的方向。",
+        "analysisTip": "『So + 形容词表语 + be + 主语 + that...』倒装结构：把表语 sensitive 提前凸显程度之极，that 结果从句内再嵌 emitted... 分词定语。",
         "keyVocab": [
-            {"word": "migratory", "zh": "adj. 迁徙的，洄游的"},
-            {"word": "geomagnetic", "zh": "adj. 地磁的"},
-            {"word": "disorient", "zh": "v. 使迷失方向"}
+            {
+                "word": "geomagnetic",
+                "zh": "adj. 地磁的"
+            },
+            {
+                "word": "illuminated",
+                "zh": "adj. 灯火通明的"
+            },
+            {
+                "word": "disorient",
+                "zh": "v. 使迷失方向"
+            }
         ]
     },
     {
         "sentenceId": "S084",
         "order": 84,
+        "stageId": "stage_3",
+        "wordCount": 31,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Little did nineteenth-century quarry workers unearthing giant reptilian vertebrae along Dorset cliffs suspect that their coastal fossils would overturn prevailing biblical chronologies.",
+        "fullSentence": "Had mid-nineteenth-century metropolitan sanitation boards heeded physician John Snow's statistical mapping of Broad Street cholera fatalities earlier, tens of thousands of preventable waterborne deaths across Victorian London might have been averted.",
         "segments": [
-            {"text": "Little did", "grammarRole": "modifier"},
-            {"text": "nineteenth-century quarry workers", "grammarRole": "subject"},
-            {"text": "unearthing giant reptilian vertebrae along Dorset cliffs", "grammarRole": "modifier"},
-            {"text": "suspect", "grammarRole": "verb"},
-            {"text": "that their coastal fossils would overturn prevailing biblical chronologies.", "grammarRole": "object"}
+            {
+                "text": "Had mid-nineteenth-century metropolitan sanitation boards heeded physician John Snow's statistical mapping of Broad Street cholera fatalities earlier,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "tens of thousands of preventable waterborne deaths",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "across Victorian London",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "might have been averted.",
+                "grammarRole": "verb"
+            }
         ],
         "chunks": [
-            "Little did nineteenth-century quarry workers",
-            "unearthing giant reptilian vertebrae",
-            "along Dorset cliffs",
-            "suspect that their coastal fossils",
-            "would overturn prevailing biblical chronologies."
+            "had mid-nineteenth-century metropolitan sanitation boards",
+            "heeded physician John Snow's statistical mapping",
+            "of Broad Street cholera fatalities earlier,",
+            "tens of thousands of preventable waterborne deaths",
+            "across Victorian London",
+            "might have been averted"
         ],
-        "zhTranslation": "在多塞特悬崖边发掘出巨大爬行动物脊椎骨的十九世纪采石场工人做梦也没想到，他们发现的海岸化石竟会颠覆当时盛行的圣经纪年观。",
-        "analysisTip": "否定词 Little 放句首意为『毫不/根本没有』，触发 did...suspect 部分倒装；主语 workers 与谓语动词原形 suspect 之间还夹着 unearthing... 分词定语！",
+        "zhTranslation": "假使十九世纪中叶的大都市卫生委员会更早采纳约翰·斯诺医生对宽街霍乱死亡病例的统计地图分析，维多利亚时代伦敦成千上万本可预防的水源性疫病死亡或许就得以避免。",
+        "analysisTip": "句首 Had...heeded (= If boards had heeded...) 为与过去事实相反的虚拟倒装：暗示当年实际上并未及时采纳（判断题隐含否定高频考点）！",
         "keyVocab": [
-            {"word": "quarry", "zh": "n. 采石场"},
-            {"word": "suspect", "zh": "v. 猜想，料想"},
-            {"word": "overturn", "zh": "v. 推翻，颠覆"}
+            {
+                "word": "heed",
+                "zh": "v. 留心听从，采纳"
+            },
+            {
+                "word": "fatality",
+                "zh": "n. 死亡病例"
+            },
+            {
+                "word": "avert",
+                "zh": "v. 避免，防止"
+            }
         ]
     },
     {
         "sentenceId": "S085",
         "order": 85,
+        "stageId": "stage_3",
+        "wordCount": 31,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Were Arctic permafrost thawing to accelerate beyond current intermediate projections, microbial decomposition of ancient peat would release vast methane reserves that amplify global warming.",
+        "fullSentence": "Behind the apparent effortlessness of pre-verbal infant pointing gestures lies an intricate social-cognitive neural architecture capable of modelling whether an adult caregiver already shares visual attention toward a hidden object nearby.",
         "segments": [
-            {"text": "Were Arctic permafrost thawing to accelerate beyond current intermediate projections,", "grammarRole": "modifier"},
-            {"text": "microbial decomposition", "grammarRole": "subject"},
-            {"text": "of ancient peat", "grammarRole": "modifier"},
-            {"text": "would release", "grammarRole": "verb"},
-            {"text": "vast methane reserves", "grammarRole": "object"},
-            {"text": "that amplify global warming.", "grammarRole": "modifier"}
+            {
+                "text": "Behind the apparent effortlessness of pre-verbal infant pointing gestures",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "lies",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "an intricate social-cognitive neural architecture",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "capable of modelling whether an adult caregiver already shares visual attention toward a hidden object nearby.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Were Arctic permafrost thawing",
-            "to accelerate beyond current intermediate projections,",
-            "microbial decomposition of ancient peat",
-            "would release vast methane reserves",
-            "that amplify global warming."
+            "behind the apparent effortlessness",
+            "of pre-verbal infant pointing gestures",
+            "lies an intricate social-cognitive neural architecture",
+            "capable of modelling",
+            "whether an adult caregiver already shares visual attention",
+            "toward a hidden object nearby"
         ],
-        "zhTranslation": "假使北极永久冻土融化速度加快并超出当前的中等预测值，古老泥炭的微生物分解将释放出加剧全球变暖的巨量甲烷储藏。",
-        "analysisTip": "虚拟语气省略 if 倒装：句首 Were...to accelerate = If Arctic permafrost thawing were to accelerate...（如果未来发生……），主句核心：Decomposition would release methane reserves。",
+        "zhTranslation": "在尚不会说话的婴儿看似毫不费力的指物手势背后，潜藏着一套精密的社会认知神经架构，能够判断成年照料者是否已对附近某件隐藏物品共享视觉注意力。",
+        "analysisTip": "方位介词短语 Behind... 置首触发完全倒装：单数动词 lies 之后的名词 architecture 才是真主语，其后再套 capable of + whether 宾语从句。",
         "keyVocab": [
-            {"word": "thaw", "zh": "v./n. 融化，解冻"},
-            {"word": "decomposition", "zh": "n. 分解，腐烂"},
-            {"word": "amplify", "zh": "v. 放大，加剧"}
+            {
+                "word": "apparent",
+                "zh": "adj. 表面看似的"
+            },
+            {
+                "word": "intricate",
+                "zh": "adj. 错综精密的"
+            },
+            {
+                "word": "caregiver",
+                "zh": "n. 照料者，看护人"
+            }
         ]
     },
     {
         "sentenceId": "S086",
         "order": 86,
+        "stageId": "stage_3",
+        "wordCount": 31,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "It was precisely the unpredictable variability of monsoon rainfall — rather than chronic soil infertility — that compelled ancient Deccan kingdoms to construct interconnected stepwell reservoirs.",
+        "fullSentence": "Under no circumstances should ancient waterlogged oak hull timbers excavated from anaerobic estuarine shipwrecks be allowed to air-dry untreated, lest rapid uneven cellular shrinkage warp and shatter every mortise joint irreversibly.",
         "segments": [
-            {"text": "It was", "grammarRole": "modifier"},
-            {"text": "precisely the unpredictable variability of monsoon rainfall", "grammarRole": "subject"},
-            {"text": "— rather than chronic soil infertility —", "grammarRole": "modifier"},
-            {"text": "that", "grammarRole": "connector"},
-            {"text": "compelled", "grammarRole": "verb"},
-            {"text": "ancient Deccan kingdoms", "grammarRole": "object"},
-            {"text": "to construct interconnected stepwell reservoirs.", "grammarRole": "modifier"}
+            {
+                "text": "Under no circumstances",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "should",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "ancient waterlogged oak hull timbers",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "excavated from anaerobic estuarine shipwrecks",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "be allowed to air-dry untreated,",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "lest rapid uneven cellular shrinkage warp and shatter every mortise joint irreversibly.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "It was precisely",
-            "the unpredictable variability of monsoon rainfall",
-            "— rather than chronic soil infertility —",
-            "that compelled ancient Deccan kingdoms",
-            "to construct interconnected stepwell reservoirs."
+            "under no circumstances should",
+            "ancient waterlogged oak hull timbers",
+            "excavated from anaerobic estuarine shipwrecks",
+            "be allowed to air-dry untreated,",
+            "lest rapid uneven cellular shrinkage",
+            "warp and shatter every mortise joint irreversibly"
         ],
-        "zhTranslation": "正是季风降雨难以预测的多变性——而非长期的土壤贫瘠——迫使古代德干高原各王国修建了彼此连通的阶梯井蓄水池。",
-        "analysisTip": "『It was A — rather than B — that V...』是强调句型叠加双破折号排除项的巅峰结构：去壳（去掉 It was 和 that）并跳过双破折号，即 Variability compelled kingdoms to construct reservoirs！",
+        "zhTranslation": "在任何情况下都绝不允许将从厌氧河口沉船中发掘出的古老饱水橡木船体构件未经处理便直接风干，以免细胞急速不均匀收缩导致每一处榫卯接缝发生不可逆的翘曲与碎裂。",
+        "analysisTip": "否定短语 Under no circumstances 置首触发情态动词 should 提前倒装；句尾连词 lest（唯恐/以免）从句自带虚拟语气（warp and shatter 用原形）！",
         "keyVocab": [
-            {"word": "variability", "zh": "n. 多变性，变率"},
-            {"word": "infertility", "zh": "n. 贫瘠，不肥沃"},
-            {"word": "compel", "zh": "v. 迫使，强迫"}
+            {
+                "word": "anaerobic",
+                "zh": "adj. 厌氧缺氧的"
+            },
+            {
+                "word": "lest",
+                "zh": "conj. 以免，唯恐"
+            },
+            {
+                "word": "shrinkage",
+                "zh": "n. 收缩，干缩"
+            }
         ]
     },
     {
         "sentenceId": "S087",
         "order": 87,
+        "stageId": "stage_3",
+        "wordCount": 31,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Only by integrating real-time smart-meter pricing with decentralised rooftop solar storage can regional electricity grids absorb midday renewable surpluses without costly transmission upgrades.",
+        "fullSentence": "Seldom have metropolitan rescue archaeologists uncovered Roman riverfront stratigraphy as remarkably undisturbed as the waterlogged oak wharves sealed beneath modern commercial office foundations along the northern Thames embankment in central London.",
         "segments": [
-            {"text": "Only by integrating real-time smart-meter pricing with decentralised rooftop solar storage", "grammarRole": "modifier"},
-            {"text": "can", "grammarRole": "modifier"},
-            {"text": "regional electricity grids", "grammarRole": "subject"},
-            {"text": "absorb", "grammarRole": "verb"},
-            {"text": "midday renewable surpluses", "grammarRole": "object"},
-            {"text": "without costly transmission upgrades.", "grammarRole": "modifier"}
+            {
+                "text": "Seldom",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "have",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "metropolitan rescue archaeologists",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "uncovered",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "Roman riverfront stratigraphy",
+                "grammarRole": "object"
+            },
+            {
+                "text": "as remarkably undisturbed as the waterlogged oak wharves sealed beneath modern commercial office foundations along the northern Thames embankment in central London.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Only by integrating",
-            "real-time smart-meter pricing",
-            "with decentralised rooftop solar storage",
-            "can regional electricity grids",
-            "absorb midday renewable surpluses",
-            "without costly transmission upgrades."
+            "seldom have metropolitan rescue archaeologists",
+            "uncovered Roman riverfront stratigraphy",
+            "as remarkably undisturbed as",
+            "the waterlogged oak wharves",
+            "sealed beneath modern commercial office foundations",
+            "along the northern Thames embankment in central London"
         ],
-        "zhTranslation": "唯有将实时智能电表定价与分布式屋顶光伏储能结合起来，区域电网才能在不进行昂贵输电升级的情况下消纳正午的可再生能源盈余。",
-        "analysisTip": "『Only by doing sth. + can + 主语 + 动词原形』是阅读对策段与写作结论段通用黄金句：看到情态动词 can 提前，紧随其后的 regional electricity grids 就是主句主语！",
+        "zhTranslation": "大都市抢救性考古学家极少发掘出像伦敦市中心泰晤士河北岸堤坝沿线现代商业办公楼地基下封存的饱水橡木码头那样完好未受扰动的古罗马滨河地层。",
+        "analysisTip": "否定副词 Seldom 触发助动词 have 提前与 uncovered 构成部分倒装谓语，后接 as...as 同级比较及 sealed beneath... 过去分词修饰木码头。",
         "keyVocab": [
-            {"word": "integrate", "zh": "v. 整合，融合"},
-            {"word": "decentralised", "zh": "adj. 分散式的，去中心化的"},
-            {"word": "surplus", "zh": "n. 盈余，过剩电量"}
+            {
+                "word": "undisturbed",
+                "zh": "adj. 未受扰动的"
+            },
+            {
+                "word": "wharf",
+                "zh": "n. 码头（复数 wharves）"
+            },
+            {
+                "word": "embankment",
+                "zh": "n. 河堤，堤岸"
+            }
         ]
     },
     {
         "sentenceId": "S088",
         "order": 88,
+        "stageId": "stage_3",
+        "wordCount": 31,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Had mid-nineteenth-century municipal boards heeded John Snow's spatial mapping of Broad Street cholera cases earlier, thousands of preventable London deaths might have been averted.",
+        "fullSentence": "Such was the aristocratic obsession with translucent porcelain tableware across eighteenth-century European royal courts that state-sponsored Saxon alchemists spent years systematically testing mineral clays to replicate Chinese high-temperature kaolin kiln formulas.",
         "segments": [
-            {"text": "Had mid-nineteenth-century municipal boards heeded John Snow's spatial mapping of Broad Street cholera cases earlier,", "grammarRole": "modifier"},
-            {"text": "thousands of preventable London deaths", "grammarRole": "subject"},
-            {"text": "might have been averted.", "grammarRole": "verb"}
+            {
+                "text": "Such",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "was",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "the aristocratic obsession",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "with translucent porcelain tableware across eighteenth-century European royal courts",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "that state-sponsored Saxon alchemists spent years systematically testing mineral clays to replicate Chinese high-temperature kaolin kiln formulas.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "Had mid-nineteenth-century municipal boards",
-            "heeded John Snow's spatial mapping",
-            "of Broad Street cholera cases earlier,",
-            "thousands of preventable London deaths",
-            "might have been averted."
+            "such was the aristocratic obsession",
+            "with translucent porcelain tableware",
+            "across eighteenth-century European royal courts",
+            "that state-sponsored Saxon alchemists spent years",
+            "systematically testing mineral clays",
+            "to replicate Chinese high-temperature kaolin kiln formulas"
         ],
-        "zhTranslation": "假使十九世纪中叶的市政委员会更早采纳约翰·斯诺对宽街霍乱病例的空间地图分析，伦敦成千上万本可预防的死亡或许就得以避免。",
-        "analysisTip": "句首 Had...heeded (= If boards had heeded...) 是对过去事实相反的虚拟倒装（意味着当年实际上没有及早听取！），主句被动虚拟谓语 might have been averted。",
+        "zhTranslation": "十八世纪欧洲王室宫廷对半透明瓷器餐具的贵族式痴迷达到如此狂热的地步，以至于国家资助的萨克森炼金术士耗费数年系统测试矿物黏土，以复刻中国高温高岭土窑炉配方。",
+        "analysisTip": "『Such + be + 主语 + that...』强调程度倒装结构（= The obsession was so intense that...），主语 obsession 后带两个介词短语隔开结果从句。",
         "keyVocab": [
-            {"word": "heed", "zh": "v. 听从，留心采纳"},
-            {"word": "spatial", "zh": "adj. 空间的"},
-            {"word": "avert", "zh": "v. 避免，防止"}
+            {
+                "word": "obsession",
+                "zh": "n. 痴迷，狂热追求"
+            },
+            {
+                "word": "translucent",
+                "zh": "adj. 半透明的"
+            },
+            {
+                "word": "replicate",
+                "zh": "v. 复制，复刻"
+            }
         ]
     },
     {
         "sentenceId": "S089",
         "order": 89,
+        "stageId": "stage_3",
+        "wordCount": 31,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "What distinguishes human cumulative culture from chimpanzee tool traditions is our capacity to refine inherited innovations incrementally so that no single generation starts from scratch.",
+        "fullSentence": "Crucial to the genetic viability of fragmented woodland butterfly metapopulations across intensively farmed plains is an uninterrupted network of native hawthorn hedgerow corridors — however narrow — connecting otherwise isolated wildflower breeding meadows.",
         "segments": [
-            {"text": "What distinguishes human cumulative culture from chimpanzee tool traditions", "grammarRole": "subject"},
-            {"text": "is", "grammarRole": "verb"},
-            {"text": "our capacity", "grammarRole": "object"},
-            {"text": "to refine inherited innovations incrementally so that no single generation starts from scratch.", "grammarRole": "modifier"}
+            {
+                "text": "Crucial to the genetic viability of fragmented woodland butterfly metapopulations across intensively farmed plains",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "is",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "an uninterrupted network of native hawthorn hedgerow corridors",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "— however narrow —",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "connecting otherwise isolated wildflower breeding meadows.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "What distinguishes human cumulative culture",
-            "from chimpanzee tool traditions",
-            "is our capacity",
-            "to refine inherited innovations incrementally",
-            "so that no single generation",
-            "starts from scratch."
+            "crucial to the genetic viability",
+            "of fragmented woodland butterfly metapopulations across intensively farmed plains",
+            "is an uninterrupted network of native hawthorn hedgerow corridors",
+            "— however narrow —",
+            "connecting otherwise isolated wildflower breeding meadows"
         ],
-        "zhTranslation": "将人类累积性文化与黑猩猩工具传统区分开来的核心特质，是我们能够对继承而来的创新加以渐进式改良，从而使任何一代人都无需从零开始。",
-        "analysisTip": "What 引导的主语从句（……的东西/特质）一直延伸到系动词 is 之前！抓准腰部系动词 is，全句等式瞬间明朗：What distinguishes A from B = our capacity to refine innovations。",
+        "zhTranslation": "对集约化农耕平原上碎片化林地蝴蝶复合种群的基因存续力至关重要的，是一套连接原本孤立野花繁育草甸的不间断本土山楂树篱走廊网络——无论这些走廊有多狭窄。",
+        "analysisTip": "长达 14 词的形容词表语短语 Crucial to... 置首触发主系表完全倒装，单数动词 is 后的 a network 才是真主语，再夹双破折号让步插入语！",
         "keyVocab": [
-            {"word": "cumulative", "zh": "adj. 累积的"},
-            {"word": "incrementally", "zh": "adv. 渐进地，逐步增加地"},
-            {"word": "from scratch", "zh": "phr. 从零开始，白手起家"}
+            {
+                "word": "viability",
+                "zh": "n. 存续能力，生存力"
+            },
+            {
+                "word": "fragmented",
+                "zh": "adj. 碎片化的"
+            },
+            {
+                "word": "hedgerow",
+                "zh": "n. 树篱带"
+            }
         ]
     },
     {
         "sentenceId": "S090",
         "order": 90,
+        "stageId": "stage_3",
+        "wordCount": 32,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Under no circumstances should ancient waterlogged oak timbers recovered from estuarine shipwrecks be allowed to air-dry untreated, lest rapid cellular shrinkage shatter every carved joint.",
+        "fullSentence": "Were subarctic permafrost thawing to accelerate substantially beyond current intermediate climate projections, anaerobic microbial decomposition of ancient frozen peatlands would release immense methane reserves that further amplify atmospheric warming across northern latitudes.",
         "segments": [
-            {"text": "Under no circumstances should", "grammarRole": "modifier"},
-            {"text": "ancient waterlogged oak timbers", "grammarRole": "subject"},
-            {"text": "recovered from estuarine shipwrecks", "grammarRole": "modifier"},
-            {"text": "be allowed to air-dry untreated,", "grammarRole": "verb"},
-            {"text": "lest rapid cellular shrinkage shatter every carved joint.", "grammarRole": "modifier"}
+            {
+                "text": "Were subarctic permafrost thawing to accelerate substantially beyond current intermediate climate projections,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "anaerobic microbial decomposition",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "of ancient frozen peatlands",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "would release",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "immense methane reserves",
+                "grammarRole": "object"
+            },
+            {
+                "text": "that further amplify atmospheric warming across northern latitudes.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Under no circumstances should",
-            "ancient waterlogged oak timbers",
-            "recovered from estuarine shipwrecks",
-            "be allowed to air-dry untreated,",
-            "lest rapid cellular shrinkage",
-            "shatter every carved joint."
+            "were subarctic permafrost thawing",
+            "to accelerate substantially beyond current intermediate climate projections,",
+            "anaerobic microbial decomposition of ancient frozen peatlands",
+            "would release immense methane reserves",
+            "that further amplify atmospheric warming across northern latitudes"
         ],
-        "zhTranslation": "在任何情况下都绝不允许将从河口沉船中打捞出的古老饱水橡木构件未经处理便直接风干，以免细胞急速收缩震碎每一处雕刻榫接。",
-        "analysisTip": "否定介词短语 Under no circumstances（决不）触发情态动词 should 提前；注意句尾 lest（以免/唯恐）引导的目的状语从句自带虚拟语气（shatter 用动词原形）！",
+        "zhTranslation": "假使亚北极永久冻土融化大幅加快并超出当前中等气候预测值，古老冰冻泥炭地的厌氧微生物分解将释放巨量甲烷储藏，进一步加剧北半球高纬度地区的大气变暖。",
+        "analysisTip": "省略 if 的将来虚拟倒装：Were...to accelerate (= If thawing were to accelerate...) 表示低概率高风险科学推演，主句用 would release。",
         "keyVocab": [
-            {"word": "estuarine", "zh": "adj. 河口的"},
-            {"word": "lest", "zh": "conj. 唯恐，以免"},
-            {"word": "shrinkage", "zh": "n. 收缩，缩水"}
+            {
+                "word": "thaw",
+                "zh": "v./n. 融化，解冻"
+            },
+            {
+                "word": "decomposition",
+                "zh": "n. 微生物分解"
+            },
+            {
+                "word": "amplify",
+                "zh": "v. 放大，加剧"
+            }
         ]
     },
     {
         "sentenceId": "S091",
         "order": 91,
+        "stageId": "stage_3",
+        "wordCount": 32,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Behind the apparent simplicity of infant pointing gestures lies an intricate social-cognitive architecture capable of modelling what another person already knows or intends.",
+        "fullSentence": "Only by integrating dynamic smart-meter electricity tariffs with decentralised neighbourhood battery storage can regional distribution grids absorb midday rooftop solar surpluses without requiring prohibitively expensive high-voltage transmission corridor upgrades across rural landscapes.",
         "segments": [
-            {"text": "Behind the apparent simplicity of infant pointing gestures", "grammarRole": "modifier"},
-            {"text": "lies", "grammarRole": "verb"},
-            {"text": "an intricate social-cognitive architecture", "grammarRole": "subject"},
-            {"text": "capable of modelling what another person already knows or intends.", "grammarRole": "modifier"}
+            {
+                "text": "Only by integrating dynamic smart-meter electricity tariffs with decentralised neighbourhood battery storage",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "can",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "regional distribution grids",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "absorb",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "midday rooftop solar surpluses",
+                "grammarRole": "object"
+            },
+            {
+                "text": "without requiring prohibitively expensive high-voltage transmission corridor upgrades across rural landscapes.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Behind the apparent simplicity",
-            "of infant pointing gestures",
-            "lies an intricate social-cognitive architecture",
-            "capable of modelling",
-            "what another person already knows or intends."
+            "only by integrating dynamic smart-meter electricity tariffs",
+            "with decentralised neighbourhood battery storage",
+            "can regional distribution grids",
+            "absorb midday rooftop solar surpluses",
+            "without requiring prohibitively expensive",
+            "high-voltage transmission corridor upgrades across rural landscapes"
         ],
-        "zhTranslation": "在婴儿指物手势看似简单的表象背后，潜藏着一套能够模拟他人已知信息或意图的精密社会认知架构。",
-        "analysisTip": "方位介词短语 Behind... 置于句首触发『完全倒装』：单数谓语动词 lies 前置，真正的主语是它后面的 architecture（不是前面的复数 gestures）！",
+        "zhTranslation": "唯有将动态智能电表电价与分布式社区电池储能整合起来，区域配电网才能消纳正午屋顶光伏盈余电量，而无需穿越乡村地带建设造价高昂的高压输电走廊升级工程。",
+        "analysisTip": "『Only by doing sth. + can + 主语 + 动词原形』：情态助动词 can 提前标志倒装主句起点，与原形动词 absorb 合组谓语。",
         "keyVocab": [
-            {"word": "apparent", "zh": "adj. 表面上的；显而易见的"},
-            {"word": "intricate", "zh": "adj. 错综复杂的，精密的"},
-            {"word": "intend", "zh": "v. 打算，意图"}
+            {
+                "word": "decentralised",
+                "zh": "adj. 分布式的，去中心化的"
+            },
+            {
+                "word": "surplus",
+                "zh": "n. 过剩电量，盈余"
+            },
+            {
+                "word": "prohibitively",
+                "zh": "adv. （价格）高得令人望而却步地"
+            }
         ]
     },
     {
         "sentenceId": "S092",
         "order": 92,
+        "stageId": "stage_3",
+        "wordCount": 32,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "The more heavily agricultural lowlands rely on uniform high-yield hybrid seeds, the faster opportunistic fungal pathogens evolve virulence capable of devastating entire regional harvests.",
+        "fullSentence": "The more exclusively commercial agricultural lowlands rely upon genetically uniform hybrid cereal varieties, the more rapidly wind-borne fungal pathogens evolve specialized virulence capable of devastating uninterrupted monoculture harvests across entire continental plains.",
         "segments": [
-            {"text": "The more heavily agricultural lowlands rely on uniform high-yield hybrid seeds,", "grammarRole": "modifier"},
-            {"text": "the faster", "grammarRole": "modifier"},
-            {"text": "opportunistic fungal pathogens", "grammarRole": "subject"},
-            {"text": "evolve", "grammarRole": "verb"},
-            {"text": "virulence", "grammarRole": "object"},
-            {"text": "capable of devastating entire regional harvests.", "grammarRole": "modifier"}
+            {
+                "text": "The more exclusively commercial agricultural lowlands rely upon genetically uniform hybrid cereal varieties,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "the more rapidly",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "wind-borne fungal pathogens",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "evolve",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "specialized virulence",
+                "grammarRole": "object"
+            },
+            {
+                "text": "capable of devastating uninterrupted monoculture harvests across entire continental plains.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "The more heavily agricultural lowlands",
-            "rely on uniform high-yield hybrid seeds,",
-            "the faster opportunistic fungal pathogens",
-            "evolve virulence",
-            "capable of devastating entire regional harvests."
+            "the more exclusively commercial agricultural lowlands",
+            "rely upon genetically uniform hybrid cereal varieties,",
+            "the more rapidly wind-borne fungal pathogens",
+            "evolve specialized virulence",
+            "capable of devastating uninterrupted monoculture harvests",
+            "across entire continental plains"
         ],
-        "zhTranslation": "农业低地越是高度依赖单一同质的高产杂交种子，机会性真菌病原体就越快进化出足以摧毁整个地区收成的致命毒力。",
-        "analysisTip": "『The + 比较级..., the + 比较级...』（越……就越……）表正相关同步变化，阅读题常考两者之间的正反比例关系；后半句核心：Pathogens evolve virulence。",
+        "zhTranslation": "商业农业低地越是单一地依赖基因整齐划一的杂交谷物品种，风媒真菌病原体就越快进化出专门的强致病力，足以摧毁横跨整片大陆平原的连片单一种植收成。",
+        "analysisTip": "『The more..., the more...』双比较级句式锁定正相关因果链：种植单一化程度 ↑ → 病菌进化速度 ↑，阅读趋势填空与选择题高频考点。",
         "keyVocab": [
-            {"word": "uniform", "zh": "adj. 均一的，清一色的"},
-            {"word": "hybrid", "zh": "adj. 杂交的；混合的"},
-            {"word": "devastate", "zh": "v. 摧毁，毁灭"}
+            {
+                "word": "uniform",
+                "zh": "adj. 均一的，整齐划一的"
+            },
+            {
+                "word": "virulence",
+                "zh": "n. （病原体）毒力，致病力"
+            },
+            {
+                "word": "devastate",
+                "zh": "v. 摧毁，重创"
+            }
         ]
     },
     {
         "sentenceId": "S093",
         "order": 93,
+        "stageId": "stage_3",
+        "wordCount": 32,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Seldom have urban archaeologists uncovered stratigraphy as undisturbed as the waterlogged timber wharves sealed beneath modern London office foundations along the northern Thames embankment.",
+        "fullSentence": "That benthic coastal octopuses — soft-bodied molluscs whose evolutionary lineage diverged from vertebrates over five hundred million years ago — solve multi-stage mechanical latch puzzles fundamentally challenges traditional mammal-centred models of complex animal intelligence.",
         "segments": [
-            {"text": "Seldom have", "grammarRole": "modifier"},
-            {"text": "urban archaeologists", "grammarRole": "subject"},
-            {"text": "uncovered", "grammarRole": "verb"},
-            {"text": "stratigraphy", "grammarRole": "object"},
-            {"text": "as undisturbed as the waterlogged timber wharves sealed beneath modern London office foundations along the northern Thames embankment.", "grammarRole": "modifier"}
+            {
+                "text": "That benthic coastal octopuses",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "— soft-bodied molluscs whose evolutionary lineage diverged from vertebrates over five hundred million years ago —",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "solve multi-stage mechanical latch puzzles",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "fundamentally",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "challenges",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "traditional mammal-centred models of complex animal intelligence.",
+                "grammarRole": "object"
+            }
         ],
         "chunks": [
-            "Seldom have urban archaeologists",
-            "uncovered stratigraphy",
-            "as undisturbed as",
-            "the waterlogged timber wharves",
-            "sealed beneath modern London office foundations",
-            "along the northern Thames embankment."
+            "that benthic coastal octopuses",
+            "— soft-bodied molluscs whose evolutionary lineage",
+            "diverged from vertebrates over five hundred million years ago —",
+            "solve multi-stage mechanical latch puzzles",
+            "fundamentally challenges",
+            "traditional mammal-centred models of complex animal intelligence"
         ],
-        "zhTranslation": "城市考古学家极少发掘出像泰晤士河北岸堤坝沿线现代伦敦办公楼地基下封存的饱水木码头那样未受扰动的地层。",
-        "analysisTip": "否定频度副词 Seldom 置首触发 have...uncovered 部分倒装，后接 as undisturbed as... 同级比较，其内再嵌 sealed beneath... 过去分词修饰木码头。",
+        "zhTranslation": "底栖沿海章鱼——其进化谱系在五亿多年前便与脊椎动物分道扬镳的软体动物——能够解开多步机械插销谜题这一事实，从根本上挑战了传统的以哺乳动物为中心的复杂动物智力模型。",
+        "analysisTip": "句首 That 引导整句主语从句（章鱼能解开机关这一事实），腰部被长达 14 词的双破折号同位语+定语从句切开，整件事作单数对应三单谓语 challenges！",
         "keyVocab": [
-            {"word": "undisturbed", "zh": "adj. 未受扰动的，完好的"},
-            {"word": "wharf", "zh": "n. 码头（复数 wharves）"},
-            {"word": "embankment", "zh": "n. 堤岸，河堤"}
+            {
+                "word": "lineage",
+                "zh": "n. 进化谱系，血统"
+            },
+            {
+                "word": "diverge",
+                "zh": "v. 分化，分道扬镳"
+            },
+            {
+                "word": "vertebrate",
+                "zh": "n. 脊椎动物"
+            }
         ]
     },
     {
         "sentenceId": "S094",
         "order": 94,
+        "stageId": "stage_3",
+        "wordCount": 32,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Should North Atlantic thermohaline circulation weaken substantially due to Greenland meltwater influx, winter temperatures across northwestern Europe could drop despite rising global averages.",
+        "fullSentence": "Medieval Islamic astronomical treatises — many of which preserved Greek trigonometric tables while introducing original observational corrections — circulated widely through twelfth-century Toledo translation workshops before shaping Renaissance planetary navigation models across maritime Europe.",
         "segments": [
-            {"text": "Should North Atlantic thermohaline circulation weaken substantially due to Greenland meltwater influx,", "grammarRole": "modifier"},
-            {"text": "winter temperatures", "grammarRole": "subject"},
-            {"text": "across northwestern Europe", "grammarRole": "modifier"},
-            {"text": "could drop", "grammarRole": "verb"},
-            {"text": "despite rising global averages.", "grammarRole": "modifier"}
+            {
+                "text": "Medieval Islamic astronomical treatises",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "— many of which preserved Greek trigonometric tables while introducing original observational corrections —",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "circulated",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "widely through twelfth-century Toledo translation workshops",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "before shaping Renaissance planetary navigation models across maritime Europe.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Should North Atlantic thermohaline circulation",
-            "weaken substantially",
-            "due to Greenland meltwater influx,",
-            "winter temperatures across northwestern Europe",
-            "could drop despite rising global averages."
+            "medieval Islamic astronomical treatises",
+            "— many of which preserved Greek trigonometric tables",
+            "while introducing original observational corrections —",
+            "circulated widely through twelfth-century Toledo translation workshops",
+            "before shaping Renaissance planetary navigation models across maritime Europe"
         ],
-        "zhTranslation": "万一北大西洋温盐环流因格陵兰融水涌入而大幅减弱，尽管全球平均气温仍在上升，西北欧的冬季气温却可能反而下降。",
-        "analysisTip": "句首 Should...weaken 并非『应该减弱』，而是省略 if 的条件倒装（= If circulation should weaken... 万一环流减弱）！看清这一点才不会把科学假设误读为政策建议！",
+        "zhTranslation": "中世纪伊斯兰天文学专著——其中许多在引入原创观测修正的同时保存了古希腊三角学星表——在十二世纪托莱多翻译作坊中广泛流传，随后塑造了欧洲航海时代的文艺复兴行星导航模型。",
+        "analysisTip": "双破折号内嵌『代词 + of which』非限制性定语从句与 while 分词结构，跳出破折号后立刻接上主句过去式谓语 circulated！",
         "keyVocab": [
-            {"word": "circulation", "zh": "n. 环流，循环"},
-            {"word": "influx", "zh": "n. 涌入，汇集"},
-            {"word": "average", "zh": "n. 平均水平"}
+            {
+                "word": "treatise",
+                "zh": "n. 学术专著，论文"
+            },
+            {
+                "word": "observational",
+                "zh": "adj. 观测的"
+            },
+            {
+                "word": "circulate",
+                "zh": "v. 流传，传播"
+            }
         ]
     },
     {
         "sentenceId": "S095",
         "order": 95,
+        "stageId": "stage_3",
+        "wordCount": 33,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Such was the commercial appetite for porcelain tableware across eighteenth-century European courts that German alchemists spent years reverse-engineering Chinese kaolin kiln temperatures.",
+        "fullSentence": "What fundamentally distinguishes human cumulative technological culture from regional chimpanzee tool-using traditions is our species-unique capacity to transmit high-fidelity modifications socially so that successive generations refine inherited designs rather than starting from scratch.",
         "segments": [
-            {"text": "Such", "grammarRole": "modifier"},
-            {"text": "was", "grammarRole": "verb"},
-            {"text": "the commercial appetite", "grammarRole": "subject"},
-            {"text": "for porcelain tableware across eighteenth-century European courts", "grammarRole": "modifier"},
-            {"text": "that German alchemists spent years reverse-engineering Chinese kaolin kiln temperatures.", "grammarRole": "object"}
+            {
+                "text": "What fundamentally distinguishes human cumulative technological culture from regional chimpanzee tool-using traditions",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "is",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "our species-unique capacity",
+                "grammarRole": "object"
+            },
+            {
+                "text": "to transmit high-fidelity modifications socially so that successive generations refine inherited designs rather than starting from scratch.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Such was the commercial appetite",
-            "for porcelain tableware",
-            "across eighteenth-century European courts",
-            "that German alchemists spent years",
-            "reverse-engineering Chinese kaolin kiln temperatures."
+            "what fundamentally distinguishes",
+            "human cumulative technological culture",
+            "from regional chimpanzee tool-using traditions",
+            "is our species-unique capacity",
+            "to transmit high-fidelity modifications socially",
+            "so that successive generations refine inherited designs",
+            "rather than starting from scratch"
         ],
-        "zhTranslation": "十八世纪欧洲宫廷对瓷器餐具的商业渴求达到如此狂热的地步，以至于德国炼金术士耗费数年时间逆向破解中国高岭土窑炉烧制温度。",
-        "analysisTip": "『Such + be + 主语 + that...』倒装结构（= The commercial appetite was so great that...），appetite 在学术文中常作抽象比喻意为『强烈需求/渴求』。",
+        "zhTranslation": "将人类累积性技术文化与黑猩猩地域性工具使用传统从根本上区分开来的，是我们物种特有的社会化高保真传递改良方案的能力，从而使后代能不断精进继承而来的设计而无需从零开始。",
+        "analysisTip": "12 词的 What 主语从句直抵系动词 is，构成『A 的本质特征 = B 能力』天平等式，句尾再跟 to transmit... 不定式与 so that 结果从句。",
         "keyVocab": [
-            {"word": "appetite", "zh": "n. 强烈需求，欲望；胃口"},
-            {"word": "porcelain", "zh": "n. 瓷器"},
-            {"word": "kiln", "zh": "n. 窑炉"}
+            {
+                "word": "cumulative",
+                "zh": "adj. 累积演进的"
+            },
+            {
+                "word": "successive",
+                "zh": "adj. 连续相继的（后代）"
+            },
+            {
+                "word": "from scratch",
+                "zh": "phr. 从零开始"
+            }
         ]
     },
     {
         "sentenceId": "S096",
         "order": 96,
+        "stageId": "stage_3",
+        "wordCount": 34,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "No sooner had refrigerated steamships connected Argentine pampas ranches with British industrial cities in the 1880s than European upland livestock farmers faced unprecedented price competition.",
+        "fullSentence": "Should North Atlantic deep thermohaline circulation weaken markedly owing to accelerating freshwater meltwater influx off Greenland, seasonal winter temperatures across maritime northwestern Europe could paradoxically plummet even while mean global surface temperatures continue climbing.",
         "segments": [
-            {"text": "No sooner had refrigerated steamships connected Argentine pampas ranches with British industrial cities in the 1880s", "grammarRole": "modifier"},
-            {"text": "than", "grammarRole": "connector"},
-            {"text": "European upland livestock farmers", "grammarRole": "subject"},
-            {"text": "faced", "grammarRole": "verb"},
-            {"text": "unprecedented price competition.", "grammarRole": "object"}
+            {
+                "text": "Should North Atlantic deep thermohaline circulation weaken markedly owing to accelerating freshwater meltwater influx off Greenland,",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "seasonal winter temperatures",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "across maritime northwestern Europe",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "could paradoxically plummet",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "even while mean global surface temperatures continue climbing.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "No sooner had refrigerated steamships",
-            "connected Argentine pampas ranches",
-            "with British industrial cities in the 1880s",
-            "than European upland livestock farmers",
-            "faced unprecedented price competition."
+            "should North Atlantic deep thermohaline circulation",
+            "weaken markedly owing to accelerating freshwater meltwater influx off Greenland,",
+            "seasonal winter temperatures across maritime northwestern Europe",
+            "could paradoxically plummet",
+            "even while mean global surface temperatures continue climbing"
         ],
-        "zhTranslation": "十九世纪八十年代冷藏蒸汽船刚一将阿根廷潘帕斯牧场与英国工业城市连接起来，欧洲高地畜牧农户紧接着便面临史无前例的价格竞争。",
-        "analysisTip": "固定搭配『No sooner had A done... than B did...』（A 刚一发生，B 紧接着就发生），前半句用过去完成时部分倒装，than 引出紧随其后的连锁冲击。",
+        "zhTranslation": "万一北大西洋深层温盐环流因格陵兰冰盖加速融化的淡水涌入而显著减弱，即便全球平均地表温度仍在持续攀升，西北欧海洋性气候区的冬季气温却可能反常骤降。",
+        "analysisTip": "句首 Should...weaken 绝非『应该减弱』，而是省略 If 的条件虚拟倒装（= If circulation should weaken... 万一减弱），句尾再套 even while 让步对比！",
         "keyVocab": [
-            {"word": "refrigerated", "zh": "adj. 冷藏的，冷冻的"},
-            {"word": "ranch", "zh": "n. 大牧场"},
-            {"word": "livestock", "zh": "n. 牲畜，家畜"}
+            {
+                "word": "influx",
+                "zh": "n. 涌入，汇入"
+            },
+            {
+                "word": "paradoxically",
+                "zh": "adv. 看似矛盾地，反常地"
+            },
+            {
+                "word": "plummet",
+                "zh": "v. 骤降，暴跌"
+            }
         ]
     },
     {
         "sentenceId": "S097",
         "order": 97,
+        "stageId": "stage_3",
+        "wordCount": 34,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Crucial to the long-term survival of fragmented woodland butterfly populations is a network of hedgerow corridors — however narrow — linking otherwise isolated breeding meadows.",
+        "fullSentence": "No sooner had mechanically refrigerated steamships linked Argentine pampas cattle ranches with industrial British ports during the 1880s than traditional European upland livestock smallholders confronted severe import price competition that reshaped rural land-use patterns.",
         "segments": [
-            {"text": "Crucial to the long-term survival of fragmented woodland butterfly populations", "grammarRole": "modifier"},
-            {"text": "is", "grammarRole": "verb"},
-            {"text": "a network of hedgerow corridors", "grammarRole": "subject"},
-            {"text": "— however narrow —", "grammarRole": "modifier"},
-            {"text": "linking otherwise isolated breeding meadows.", "grammarRole": "modifier"}
+            {
+                "text": "No sooner",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "had",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "mechanically refrigerated steamships",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "linked",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "Argentine pampas cattle ranches with industrial British ports during the 1880s",
+                "grammarRole": "object"
+            },
+            {
+                "text": "than",
+                "grammarRole": "connector"
+            },
+            {
+                "text": "traditional European upland livestock smallholders confronted severe import price competition that reshaped rural land-use patterns.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Crucial to the long-term survival",
-            "of fragmented woodland butterfly populations",
-            "is a network of hedgerow corridors",
-            "— however narrow —",
-            "linking otherwise isolated breeding meadows."
+            "no sooner had mechanically refrigerated steamships",
+            "linked Argentine pampas cattle ranches",
+            "with industrial British ports during the 1880s",
+            "than traditional European upland livestock smallholders",
+            "confronted severe import price competition",
+            "that reshaped rural land-use patterns"
         ],
-        "zhTranslation": "对碎片化林地蝴蝶种群长期生存至关重要的，是一套连接原本孤立繁育草甸的树篱走廊网络——无论这些走廊有多狭窄。",
-        "analysisTip": "形容词表语短语 Crucial to... 置首触发主系表完全倒装！看到单数系动词 is，说明前面的复数 populations 绝非主语，is 后面的 a network 才是真主语！",
+        "zhTranslation": "十九世纪八十年代机械冷藏蒸汽船刚一将阿根廷潘帕斯养牛牧场与英国工业港口连接起来，传统欧洲高地畜牧小农紧接着便面临重塑农村土地利用格局的严峻进口价格竞争。",
+        "analysisTip": "时序连锁倒装『No sooner had A done... than B did...』（A 刚一发生，B 紧接着发生），than 从句末尾再嵌 that 定语从句说明深远影响。",
         "keyVocab": [
-            {"word": "fragmented", "zh": "adj. 碎片化的，分割的"},
-            {"word": "hedgerow", "zh": "n. 树篱"},
-            {"word": "otherwise", "zh": "adv. 原本会，否则"}
+            {
+                "word": "refrigerated",
+                "zh": "adj. 冷藏冷冻的"
+            },
+            {
+                "word": "ranch",
+                "zh": "n. 大牧场"
+            },
+            {
+                "word": "livestock",
+                "zh": "n. 牲畜，家畜"
+            }
         ]
     },
     {
         "sentenceId": "S098",
         "order": 98,
+        "stageId": "stage_3",
+        "wordCount": 34,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "That octopuses — molluscs diverged from vertebrate lineages over five hundred million years ago — solve multi-step puzzle boxes challenges simplistic linear models of cognitive evolution.",
+        "fullSentence": "Ancient Roman volcanic-ash harbour breakwaters — unlike modern steel-reinforced Portland cement piers that corrode within decades — have grown progressively stronger over two millennia because percolating seawater crystallizes rare interlocking mineral plates inside microscopic lime pores.",
         "segments": [
-            {"text": "That octopuses", "grammarRole": "subject"},
-            {"text": "— molluscs diverged from vertebrate lineages over five hundred million years ago —", "grammarRole": "modifier"},
-            {"text": "solve multi-step puzzle boxes", "grammarRole": "subject"},
-            {"text": "challenges", "grammarRole": "verb"},
-            {"text": "simplistic linear models of cognitive evolution.", "grammarRole": "object"}
+            {
+                "text": "Ancient Roman volcanic-ash harbour breakwaters",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "— unlike modern steel-reinforced Portland cement piers that corrode within decades —",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "have grown",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "progressively stronger over two millennia",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "because percolating seawater crystallizes rare interlocking mineral plates inside microscopic lime pores.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "That octopuses",
-            "— molluscs diverged from vertebrate lineages",
-            "over five hundred million years ago —",
-            "solve multi-step puzzle boxes",
-            "challenges simplistic linear models",
-            "of cognitive evolution."
+            "ancient Roman volcanic-ash harbour breakwaters",
+            "— unlike modern steel-reinforced Portland cement piers",
+            "that corrode within decades —",
+            "have grown progressively stronger over two millennia",
+            "because percolating seawater crystallizes",
+            "rare interlocking mineral plates inside microscopic lime pores"
         ],
-        "zhTranslation": "章鱼——五亿多年前便与脊椎动物谱系分道扬镳的软体动物——能够解开多步机关盒这一事实，挑战了关于认知进化的简单化线性模型。",
-        "analysisTip": "句首 That 引导整句主语从句（That octopuses solve puzzle boxes『章鱼能解开机关盒这件事』），中间被双破折号同位语切开，整件事作单数对待，主句谓语是第三人称单数 challenges！",
+        "zhTranslation": "古罗马火山灰港口防波堤——不同于几十年内就会锈蚀的现代钢筋波特兰水泥桥墩——在两千年间反而愈发坚固，因为渗透的海水会在微观石灰孔隙内结晶出罕见的交错矿物片层。",
+        "analysisTip": "主语与完成时谓语 have grown 之间被双破折号对比插入语（内套 that 定语从句）硬生生劈开 11 词；先跳过双破折号即可秒接主谓！",
         "keyVocab": [
-            {"word": "diverge", "zh": "v. 分化，分叉"},
-            {"word": "vertebrate", "zh": "n./adj. 脊椎动物（的）"},
-            {"word": "simplistic", "zh": "adj. 过于简单化的"}
+            {
+                "word": "breakwater",
+                "zh": "n. 防波堤"
+            },
+            {
+                "word": "corrode",
+                "zh": "v. 腐蚀，锈蚀"
+            },
+            {
+                "word": "crystallize",
+                "zh": "v. 结晶"
+            }
         ]
     },
     {
         "sentenceId": "S099",
         "order": 99,
+        "stageId": "stage_3",
+        "wordCount": 37,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Neither the sheer monumentality of Gothic cathedral vaults nor their luminous stained-glass clerestories could have been realized had twelfth-century masons not mastered exterior flying buttresses.",
+        "fullSentence": "Not until deep-ocean research submersibles discovered dense chemosynthetic tube-worm communities thriving around pitch-dark Pacific hydrothermal vents in 1977 did marine biologists finally abandon the centuries-old textbook dogma that every complex food web ultimately depends upon solar photosynthesis.",
         "segments": [
-            {"text": "Neither the sheer monumentality of Gothic cathedral vaults nor their luminous stained-glass clerestories", "grammarRole": "subject"},
-            {"text": "could have been realized", "grammarRole": "verb"},
-            {"text": "had twelfth-century masons not mastered exterior flying buttresses.", "grammarRole": "modifier"}
+            {
+                "text": "Not until deep-ocean research submersibles discovered dense chemosynthetic tube-worm communities thriving around pitch-dark Pacific hydrothermal vents in 1977",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "did",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "marine biologists",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "finally",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "abandon",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "the centuries-old textbook dogma",
+                "grammarRole": "object"
+            },
+            {
+                "text": "that every complex food web ultimately depends upon solar photosynthesis.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Neither the sheer monumentality",
-            "of Gothic cathedral vaults",
-            "nor their luminous stained-glass clerestories",
-            "could have been realized",
-            "had twelfth-century masons not mastered",
-            "exterior flying buttresses."
+            "not until deep-ocean research submersibles discovered",
+            "dense chemosynthetic tube-worm communities",
+            "thriving around pitch-dark Pacific hydrothermal vents in 1977",
+            "did marine biologists finally abandon",
+            "the centuries-old textbook dogma",
+            "that every complex food web ultimately depends upon solar photosynthesis"
         ],
-        "zhTranslation": "假使十二世纪的石匠没有掌握外部飞扶壁技术，哥特式大教堂拱顶的宏伟气势与流光溢彩的彩绘玻璃高窗都不可能得以实现。",
-        "analysisTip": "三重高阶结构合一：Neither A nor B 并列否定主语 + could have been realized 情态完成被动 + 句尾 had...not mastered 省略 if 的后置虚拟条件倒装（= if masons had not mastered...）！",
+        "zhTranslation": "直到 1977 年深海科研潜水器发现在漆黑太平洋热液喷口周围繁衍生息的密集化能合成管虫群落之后，海洋生物学家才最终摒弃了『一切复杂食物网归根结底都依赖太阳光合作用』这一延续数百年的教科书教条。",
+        "analysisTip": "37 词四重嵌套高难句：句首 Not until...1977 时间从句（内嵌 thriving... 分词）触发主句 did marine biologists abandon 部分倒装，句末再接 dogma 的 that 同位语从句！",
         "keyVocab": [
-            {"word": "vault", "zh": "n. 拱顶；金库"},
-            {"word": "luminous", "zh": "adj. 发光的，流光溢彩的"},
-            {"word": "mason", "zh": "n. 石匠"}
+            {
+                "word": "submersible",
+                "zh": "n. 深海潜水器"
+            },
+            {
+                "word": "thrive",
+                "zh": "v. 繁衍生息，茁壮成长"
+            },
+            {
+                "word": "dogma",
+                "zh": "n. 教条，信条"
+            }
         ]
     },
     {
         "sentenceId": "S100",
         "order": 100,
+        "stageId": "stage_3",
+        "wordCount": 38,
+        "clauseDepth": 3,
         "category": "倒装强调与多重嵌套",
-        "fullSentence": "Not until deep-sea submersibles discovered chemosynthetic tube-worm ecosystems thriving around sunless hydrothermal vents in 1977 did biologists abandon the dogma that all complex life requires photosynthesis.",
+        "fullSentence": "Neither the soaring verticality of twelfth-century French Gothic cathedral vaults nor their expansive stained-glass clerestory windows could ever have been structurally realized had medieval master masons not pioneered exterior arched flying buttresses to channel lateral roof thrust outward.",
         "segments": [
-            {"text": "Not until deep-sea submersibles discovered chemosynthetic tube-worm ecosystems thriving around sunless hydrothermal vents in 1977", "grammarRole": "modifier"},
-            {"text": "did", "grammarRole": "modifier"},
-            {"text": "biologists", "grammarRole": "subject"},
-            {"text": "abandon", "grammarRole": "verb"},
-            {"text": "the dogma", "grammarRole": "object"},
-            {"text": "that all complex life requires photosynthesis.", "grammarRole": "modifier"}
+            {
+                "text": "Neither the soaring verticality of twelfth-century French Gothic cathedral vaults nor their expansive stained-glass clerestory windows",
+                "grammarRole": "subject"
+            },
+            {
+                "text": "could ever have been structurally realized",
+                "grammarRole": "verb"
+            },
+            {
+                "text": "had medieval master masons not pioneered exterior arched flying buttresses",
+                "grammarRole": "modifier"
+            },
+            {
+                "text": "to channel lateral roof thrust outward.",
+                "grammarRole": "modifier"
+            }
         ],
         "chunks": [
-            "Not until deep-sea submersibles discovered",
-            "chemosynthetic tube-worm ecosystems",
-            "thriving around sunless hydrothermal vents in 1977",
-            "did biologists abandon the dogma",
-            "that all complex life requires photosynthesis."
+            "neither the soaring verticality",
+            "of twelfth-century French Gothic cathedral vaults",
+            "nor their expansive stained-glass clerestory windows",
+            "could ever have been structurally realized",
+            "had medieval master masons not pioneered",
+            "exterior arched flying buttresses to channel lateral roof thrust outward"
         ],
-        "zhTranslation": "直到 1977 年深海潜水器发现在不见阳光的热液喷口周围繁衍生息的化能合成管虫生态系统之后，生物学家才摒弃了『一切复杂生命皆需光合作用』的教条。",
-        "analysisTip": "百句压轴终极大招：句首 Not until...1977 时间状语从句（内嵌 thriving... 分词定语）触发主句 did biologists abandon 部分倒装，句尾 dogma 后再接 that 同位语从句！主干仅 4 词：Biologists abandoned the dogma！",
+        "zhTranslation": "假使中世纪建筑石匠大师没有首创将屋顶侧向推力向外导出的外部拱形飞扶壁，十二世纪法国哥特式大教堂石拱顶的高耸气势与宽幅彩绘玻璃高窗在结构上就绝无可能得以实现。",
+        "analysisTip": "三重 C1 语法巅峰组合：Neither A nor B 长并列否定主语 + could have been realized 情态完成被动 + 句尾 had...not pioneered 后置省略 if 虚拟倒装！",
         "keyVocab": [
-            {"word": "submersible", "zh": "n. 深海潜水器"},
-            {"word": "thrive", "zh": "v. 繁衍生息，茁壮成长"},
-            {"word": "dogma", "zh": "n. 教条，信条"}
+            {
+                "word": "vault",
+                "zh": "n. 拱顶"
+            },
+            {
+                "word": "expansive",
+                "zh": "adj. 宽阔宏大的"
+            },
+            {
+                "word": "mason",
+                "zh": "n. 石匠"
+            }
         ]
     }
 ]

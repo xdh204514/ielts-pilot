@@ -365,9 +365,13 @@ def build_all() -> tuple[dict, dict]:
 
     speaking_items = []
     for s_idx, raw in enumerate(SPEAKING_FRAMEWORKS, start=1):
+        part_kind = raw.get("part", "part2_3")
+        cat_kind = raw.get("category", "")
         entry = {
             "itemId": f"starter:speak:{s_idx:04d}",
             "module": "speaking",
+            "part": part_kind,
+            "category": cat_kind,
             "title": raw["title"],
             "linkedThemes": raw["linked_themes"],
             "cueCard": raw["cue_card"],
@@ -376,7 +380,7 @@ def build_all() -> tuple[dict, dict]:
             "hiddenStoryNotes": raw["hidden_story_notes"],
             "part3Questions": raw["part3_questions"],
             "collocations": raw["collocations"],
-            "tags": ["speaking", "part2_part3_chain"],
+            "tags": ["speaking", part_kind] + ([cat_kind] if cat_kind else []),
         }
         entry["contentHash"] = sha256_short(entry)
         speaking_items.append(entry)

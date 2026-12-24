@@ -8,9 +8,10 @@ import {
   recordPracticeActivity,
 } from '../db/db';
 import { playSuccessDing } from '../engine/soundEffects';
+import { runLocalWritingCheck } from '../engine/writingCheck';
 import {
   buildEssayReviewPromptForClipboard,
-  loadIsolatedVault,
+  isByokConfigured,
   parseDirtyEssayReviewText,
   runDirectApiEssayReview,
 } from '../providers/aiCoach';
@@ -195,10 +196,9 @@ export const WritingView: React.FC<WritingViewProps> = ({
       onNotify('请先写一段英文正文再提交考官批改');
       return;
     }
-    const vault = loadIsolatedVault();
-    if (!vault.apiKey && vault.vendor !== 'custom') {
+    if (!isByokConfigured()) {
       setShowClipboardDrawer(true);
-      onNotify('你还未填写个人模型密钥，已打开「网页 AI 辅助批改」面板');
+      onNotify('默认使用免 Key 网页 AI 辅助批改（已打开复制粘贴面板）');
       return;
     }
     setReviewLoading(true);
@@ -567,13 +567,50 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   )}
                 </div>
               </div>
+
+              {wordCount >= 20 && (() => {
+                const localCheck = runLocalWritingCheck({
+                  text: essayText,
+                  minWords: targetWords,
+                  maxWords: targetWords + 220,
+                  mustUse: [],
+                });
+                return (
+                  <div className="p-3 rounded-xl bg-slate-100/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] space-y-1">
+                    <div className="font-extrabold text-slate-700 dark:text-slate-200">
+                      🔍 纯本地离线自检：连接词 {localCheck.foundConnectors.length} 处 · 共 {localCheck.sentenceCount} 句（句长标准差 {localCheck.sentenceLengthStdDev}）
+                    </div>
+                    {!localCheck.connectorsOk && (
+                      <div className="text-amber-600 font-semibold">建议补充学术逻辑连接词（如 overall / whereas / consequently / furthermore）</div>
+                    )}
+                    {!localCheck.sentenceVarietyOk && (
+                      <div className="text-amber-600 font-semibold">当前所有句子均不足 10 词，建议尝试主从复合句或非谓语结构</div>
+                    )}
+                    {!localCheck.repetitionOk && (
+                      <div className="text-amber-600">
+                        高频重复实词：{localCheck.repeatedWords.slice(0, 4).map((r) => `${r.word}(${r.count})`).join(', ')}
+                      </div>
+                    )}
+                    {localCheck.mechanicsIssues.slice(0, 3).map((iss, idx) => (
+                      <div key={idx} className="text-rose-600 font-semibold">
+                        书写提示：{iss.message}
+                      </div>
+                    ))}
+                  </div>
+                );
+              })()}
             </div>
           </div>
 
           {review && (
             <div className="p-5 border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3 text-xs">
-              <div className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
-                📋 雅思考官四维精批报告 · 预估总分 Band {review.overallBand}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="text-sm font-extrabold text-emerald-600 dark:text-emerald-400">
+                  📋 四维写作诊断报告 · 预估总分 Band {review.overallBand}
+                </div>
+                <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold">
+                  ⚠️ AI 分数仅供参考，误差可能达到 ±1 分
+                </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -582,18 +619,30 @@ export const WritingView: React.FC<WritingViewProps> = ({
                     1. {taskType === 'task1' ? '任务完成度 (TA)' : '审题与任务回应 (TR)'}: Band {review.trOrTa.band}
                   </strong>
                   <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.trOrTa.comment}</p>
+                  {review.trOrTa.evidence && (
+                    <p className="text-[11px] font-serif italic text-slate-500">原文依据：“{review.trOrTa.evidence}”</p>
+                  )}
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
                   <strong>2. 连贯与衔接 (CC): Band {review.cc.band}</strong>
                   <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.cc.comment}</p>
+                  {review.cc.evidence && (
+                    <p className="text-[11px] font-serif italic text-slate-500">原文依据：“{review.cc.evidence}”</p>
+                  )}
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
                   <strong>3. 词汇丰富度 (LR): Band {review.lr.band}</strong>
                   <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.lr.comment}</p>
+                  {review.lr.evidence && (
+                    <p className="text-[11px] font-serif italic text-slate-500">原文依据：“{review.lr.evidence}”</p>
+                  )}
                 </div>
                 <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1">
                   <strong>4. 语法多样性与准确性 (GRA): Band {review.gra.band}</strong>
                   <p className="text-slate-600 dark:text-slate-400 leading-relaxed">{review.gra.comment}</p>
+                  {review.gra.evidence && (
+                    <p className="text-[11px] font-serif italic text-slate-500">原文依据：“{review.gra.evidence}”</p>
+                  )}
                 </div>
               </div>
 

@@ -2,7 +2,7 @@
 """IELTS Pilot V6 — Self-Contained Interactive Curriculum Data: Stage 1 (L1.1–L1.8) & Stage 2 (L2.1–L2.12).
 
 Stage 1 (order 1–8, stage_1): 语音、音节与简单句破冰期 ——「打通连读辨音、切碎长词、一眼揪出句子脊椎骨」
-Stage 2 (order 9–20, stage_2): 剑桥长难句全图谱与五大生活听力场景期 ——「剥穿 40 词嵌套长句、吃透五大高频生存场景」
+Stage 2 (order 9–20, stage_2): 学术复合句全图谱与五大生活听力场景期 ——「剥穿 20~30 词嵌套复合句、吃透五大高频生存场景」
 """
 
 from __future__ import annotations
@@ -178,6 +178,11 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "photography", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "photography"},
                 {"text": "in a British", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "accent.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "accent"},
+                {"text": "Then,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "every student", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "repeats", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "key phrases", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "in small practice pairs.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Instead of reading single words,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "students", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "mark", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
@@ -190,7 +195,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "until their speech sounds", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "fluent.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "fluent"}
             ],
-            "fullZhTranslation": "在校园语音中心，新学员们通过每日听力训练改善他们的英语发音。首先，导师会播放一段带有英式口音的关于城市摄影的简短对话。学生们不再逐个蹦读单词，而是标出每一个重读音节并模仿自然的句子节奏，直到自己的口语听起来流畅自然。",
+            "fullZhTranslation": "在校园语音中心，新学员们通过每日听力训练改善他们的英语发音。首先，导师会播放一段带有英式口音的关于城市摄影的简短对话。接着，每位学生在练习小组中跟读关键短语。学生们不再逐个蹦读单词，而是标出每一个重读音节并模仿自然的句子节奏，直到自己的口语听起来流畅自然。",
             "comprehensionCheck": {
                 "question": "根据短文，学员们是如何让口语变得流利自然（fluent）的？",
                 "options": [
@@ -448,9 +453,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "a practical", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "alternative", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "alternative"},
                 {"text": "for budget travelers", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "during summer terms.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "during summer terms.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Careful planning", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "helps", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "newcomers", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "settle into campus life smoothly.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "在大城市里，寻找价格实惠的住宿对国际学生来说是一项迫切要求。每年春天，提早申请的学生都会在五月前完成线上申请。许多现代化宿舍使用高效的太阳能供暖来建设可持续的校园环境。地铁线附近的合租公寓也在暑期学期为注重预算的出行者提供了一个实用的替代方案。",
+            "fullZhTranslation": "在大城市里，寻找价格实惠的住宿对国际学生来说是一项迫切要求。每年春天，提早申请的学生都会在五月前完成线上申请。许多现代化宿舍使用高效的太阳能供暖来建设可持续的校园环境。地铁线附近的合租公寓也在暑期学期为注重预算的出行者提供了一个实用的替代方案。周密的规划能帮助新生顺利安顿下来融入校园生活。",
             "comprehensionCheck": {
                 "question": "短文中现代学生宿舍采用太阳能供暖的目的是什么？",
                 "options": [
@@ -727,9 +736,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "expand", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "renewable", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "renewable"},
                 {"text": "wind power", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "across local hills.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "across local hills.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "These green projects", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "restore", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "healthy habitats", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "for wild birds.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "多年来，具有误导性的经济报告导致官员们低估了滥伐森林的危害。在过度拥挤的地区，在干旱夏季清洁水源供应很快变得不足以满足日常生活。如今，每位生态学家都建议不断发展的城镇种植能够自然净化受污染雨水的本土树木，并在当地山丘扩大可再生风力发电。",
+            "fullZhTranslation": "多年来，具有误导性的经济报告导致官员们低估了滥伐森林的危害。在过度拥挤的地区，在干旱夏季清洁水源供应很快变得不足以满足日常生活。如今，每位生态学家都建议不断发展的城镇种植能够自然净化受污染雨水的本土树木，并在当地山丘扩大可再生风力发电。这些环保工程为野生鸟类恢复了健康的栖息地。",
             "comprehensionCheck": {
                 "question": "根据短文第一句，是什么原因导致官员们低估（underestimate）了森林砍伐的破坏力？",
                 "options": [
@@ -994,9 +1007,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "submit", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "submit"},
                 {"text": "their first reading", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "assignment", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "assignment"},
-                {"text": "through the digital portal.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "through the digital portal.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Clear study habits", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "bring", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "steady progress", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "during autumn term.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "每年九月，兴奋的新生们都会和高年级学长一起探索新的大学校园。首先，他们在院系网站上注册四门核心课程。接着，一位耐心的学业导师会帮助每位学生确认均衡的每周课表。在周五下午之前，所有学生都必须通过数字门户提交他们的第一份阅读作业。",
+            "fullZhTranslation": "每年九月，兴奋的新生们都会和高年级学长一起探索新的大学校园。首先，他们在院系网站上注册四门核心课程。接着，一位耐心的学业导师会帮助每位学生确认均衡的每周课表。在周五下午之前，所有学生都必须通过数字门户提交他们的第一份阅读作业。清晰的学习习惯会在秋季学期带来稳步的进步。",
             "comprehensionCheck": {
                 "question": "根据短文，新生在学业导师（academic advisor）的帮助下完成了哪件事？",
                 "options": [
@@ -1243,9 +1260,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "protect", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "every", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "pedestrian", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "pedestrian"},
-                {"text": "from noisy vehicles.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "from noisy vehicles.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "At dusk,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "local families", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "relax", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "in riverside parks nearby.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "在工作日的早晨，居住在市郊和安静郊区的数千名居民乘坐快轨列车前往市中心金融区通勤，免受堵车延误之苦。在终点站附近，一座配有便利淋浴间的公共体育设施服务着忙碌的上班族。与此同时，穿过主广场的林荫步道保护每一位行人免受嘈杂车辆的干扰。",
+            "fullZhTranslation": "在工作日的早晨，居住在市郊和安静郊区的数千名居民乘坐快轨列车前往市中心金融区通勤，免受堵车延误之苦。在终点站附近，一座配有便利淋浴间的公共体育设施服务着忙碌的上班族。与此同时，穿过主广场的林荫步道保护每一位行人免受嘈杂车辆的干扰。黄昏时分，当地家庭在附近的河畔公园里放松休息。",
             "comprehensionCheck": {
                 "question": "把短文第二句 “Near the terminal, a public sports facility with convenient showers serves busy office workers.” 的介词挂件全剥掉后，真正的主谓宾主干是？",
                 "options": [
@@ -1491,9 +1512,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "still", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "maintain", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "maintain"},
                 {"text": "strong community popularity", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "among young readers.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "among young readers.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Weekend workshops", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "also attract", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "curious children", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "from neighboring schools.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "2012 年，全市各图书馆的纸质书借阅量逐渐下降，而电子下载量最终在 2018 年反超了纸质借阅。在过去十年间，公共图书馆扩大了有声档案库，并将安静的阅览室改造成了创意学习中心。如今，这些现代化中心在年轻读者中依然保持着很高的人气。",
+            "fullZhTranslation": "2012 年，全市各图书馆的纸质书借阅量逐渐下降，而电子下载量最终在 2018 年反超了纸质借阅。在过去十年间，公共图书馆扩大了有声档案库，并将安静的阅览室改造成了创意学习中心。如今，这些现代化中心在年轻读者中依然保持着很高的人气。周末工作坊也吸引着来自周边学校的好奇儿童。",
             "comprehensionCheck": {
                 "question": "为什么短文第一句用一般过去时 “overtook”，而第二句却改用现在完成时 “have expanded”？",
                 "options": [
@@ -1747,9 +1772,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "a fifteen percent", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "discount", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "discount"},
                 {"text": "with their online booking", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "reference.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "reference"}
+                {"text": "reference.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "reference"},
+                {"text": "Reception staff", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "answer", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "urgent phone calls", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "until midnight daily.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "在抵达之前，每位客人都要在前台的登记卡上清晰拼写出自己的姓氏。我们的河畔旅舍位于公园大道，邮政编码为 MK14 7PB。访客需支付最低 30 英镑的押金，大学生凭线上预订参考编号可享受 15% 的折扣。",
+            "fullZhTranslation": "在抵达之前，每位客人都要在前台的登记卡上清晰拼写出自己的姓氏。我们的河畔旅舍位于公园大道，邮政编码为 MK14 7PB。访客需支付最低 30 英镑的押金，大学生凭线上预订参考编号可享受 15% 的折扣。前台工作人员每天接听紧急电话直至午夜。",
             "comprehensionCheck": {
                 "question": "根据确认单，旅客需要支付的最低押金（minimum deposit）与大学生折扣（discount）分别是多少？",
                 "options": [
@@ -2001,9 +2030,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "equipment", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "equipment"},
                 {"text": "during the", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "October", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "October"},
-                {"text": "workshop.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "workshop.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Friendly curators", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "welcome", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "school groups", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "into the sunny courtyard.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "每年二月，市美术馆都会在中央大厅举办一场国际雕塑展览。每逢周三上午，访客可以在北入口领取一份纸质导览宣传册。出于安全原因，游客必须将沉重的行李寄存在地下室储物柜里，而业余摄影爱好者可以在十月工作坊期间借用照明设备。",
+            "fullZhTranslation": "每年二月，市美术馆都会在中央大厅举办一场国际雕塑展览。每逢周三上午，访客可以在北入口领取一份纸质导览宣传册。出于安全原因，游客必须将沉重的行李寄存在地下室储物柜里，而业余摄影爱好者可以在十月工作坊期间借用照明设备。热情的策展人员欢迎学校团体步入阳光充足的庭院。",
             "comprehensionCheck": {
                 "question": "观察短文第三句中的 luggage（行李）与 equipment（设备），它们在语法形式上遵守了哪条听力铁律？",
                 "options": [
@@ -2240,24 +2273,33 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "emissions", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "emission"},
                 {"text": "now pay", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "daily charges", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "in central streets.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "in central streets", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "where electronic sensors monitor traffic flow.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Consequently,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "urban", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "residents", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "resident"},
-                {"text": "who cycle to work", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "who cycle along dedicated lanes", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "breathe", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "cleaner air", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "with far less", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "pollution,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "pollution"},
-                {"text": "and", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "pollution", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "pollution"},
+                {"text": "during busy morning commutes.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "freight companies initially complained about extra costs,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "municipal funds", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "collected from congestion fees", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "now upgrade", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "electric bus routes.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Meanwhile,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "suburban rangers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "supported by local volunteers", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "successfully", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "preserve", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "preserve"},
                 {"text": "coastal wetland", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "habitats", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "habitat"},
-                {"text": "where rare birds nest.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "where migratory birds nest throughout cold winters.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "管理拥挤首都的城市当局出台了一项能限制严重道路拥堵的绿色交通政策。排放有毒尾气的旧卡车如今在中心街道需缴纳每日费用。因此，骑车上班的城市居民呼吸着污染少得多的洁净空气，城郊护林员也成功保护了珍稀鸟类筑巢的沿海湿地栖息地。",
+            "fullZhTranslation": "管理拥挤首都的城市当局出台了一项能限制严重道路拥堵的绿色交通政策。排放有毒尾气的旧卡车如今在电子传感器监测车流的中心街道需缴纳每日费用。因此，沿着专用车道骑行的城市居民在繁忙的早高峰通勤期间呼吸着污染少得多的洁净空气。尽管货运公司起初抱怨额外开支，但从拥堵费中筹集的市政资金如今正用于升级电动公交线路。与此同时，在当地志愿者支持下的城郊护林员也成功保护了候鸟在整个寒冬筑巢栖息的沿海湿地栖息地。",
             "comprehensionCheck": {
                 "question": "用定语从句剥离法看短文第二句 “Older trucks which release toxic emissions now pay daily charges...”，旧卡车（Older trucks）发出的主句核心动作是什么？",
                 "options": [
@@ -2508,22 +2550,25 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "In recent years,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "this classroom", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "phenomenon", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "phenomenon"},
+                {"text": "observed across secondary schools", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "has sparked", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "intense", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "controversy", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "controversy"},
-                {"text": "among educators.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "among digital curriculum educators.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Cognitive scientists", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "conducting controlled memory trials", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "now", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "investigate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "investigate"},
                 {"text": "whether", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "constant tablet notifications", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "weaken deep reading.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "weaken deep reading during evening study sessions.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Many experts", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "remain", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "skeptical", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "skeptical"},
                 {"text": "about the popular", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "assumption", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "assumption"},
-                {"text": "that teenagers process multiple screens effortlessly.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "that teenagers process multiple screens effortlessly,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "even though software vendors praise interactive apps.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Instead,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "researchers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "have reached", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
@@ -2533,11 +2578,15 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "uninterrupted focus", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "produces stronger academic", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "outcomes", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "outcome"},
-                {"text": "than old", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "than outdated", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "notions", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "notion"},
-                {"text": "of speed.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "of rapid multitasking.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Teachers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "who silence classroom alerts", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "also report", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "what motivates adolescents to complete demanding chapters without constant digital distractions.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "近年来，这种课堂现象在教育工作者中引发了激烈争议。认知科学家目前正在调查频繁的平板电脑通知是否会削弱深度阅读。许多专家对“青少年能毫不费力地同时处理多块屏幕”这一流行假设持怀疑态度。相反，研究人员已经达成明确共识，即不受打扰的专注比旧式的速度观念更能产出优异的学业成果。",
+            "fullZhTranslation": "近年来，在各中学观察到的这种课堂现象在数字化课程教育工作者中引发了激烈争议。开展受控记忆实验的认知科学家目前正在调查频繁的平板电脑通知是否会在晚间自习时段削弱深度阅读。尽管软件供应商大力赞扬互动应用程序，许多专家对“青少年能毫不费力地同时处理多块屏幕”这一流行假设依然持怀疑态度。相反，研究人员已经达成明确共识，即不受打扰的专注比过时的快速多任务观念更能产出优异的学业成果。关闭课堂弹窗提醒的教师们也报告了是什么激励青少年在没有持续数字干扰的情况下读完高难度章节。",
             "comprehensionCheck": {
                 "question": "根据短文第三句，专家们对 “teenagers process multiple screens effortlessly”（青少年能轻松同时处理多块屏幕）这一假设持什么态度？",
                 "options": [
@@ -2772,13 +2821,15 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "Although", "grammarRole": "connector", "isTargetVocab": True, "vocabWord": "although"},
                 {"text": "battery buses demand substantial", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "initial", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "initial"},
-                {"text": "investment,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "investment"},
+                {"text": "investment", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "investment"},
+                {"text": "from municipal budgets,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "clean public fleets", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "prove", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "highly", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "beneficial", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "beneficial"},
-                {"text": "for crowded capitals.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "for crowded metropolitan capitals.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Traditional diesel engines", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "operating in congested streets", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "require", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "expensive mechanical", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "maintenance,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "maintenance"},
@@ -2786,17 +2837,25 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "electric motors", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "contain", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "far fewer moving parts.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Some drivers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "still question", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "winter charging speed.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "While", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "some veteran drivers still question winter charging speed,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "depot engineers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "installing rapid chargers", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "have shortened", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "turnaround times significantly.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Passengers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "who commute along busy avenues", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "also appreciate", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "that quieter cabins reduce street noise near residential apartment blocks.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Nevertheless,", "grammarRole": "connector", "isTargetVocab": True, "vocabWord": "nevertheless"},
                 {"text": "urban air quality", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "across industrial basins", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "will", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "deteriorate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "deteriorate"},
                 {"text": "rapidly", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "without zero-emission transit.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "without zero-emission transit networks replacing aging diesel vehicles.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "虽然电池电动公交需要可观的初期投资，清洁公共交通车队对拥挤的首都而言依然证明极为有益。传统柴油发动机需要昂贵的机械维护，反观电动机包含的活动零件则少得多。一些司机仍然质疑冬季充电速度。然而，如果没有零排放公共交通，城市空气质量将会迅速恶化。",
+            "fullZhTranslation": "虽然电池电动公交需要市政预算提供可观的初期投资，清洁公共交通车队对拥挤的大都市首都而言依然证明极为有益。在拥堵街道运行的传统柴油发动机需要昂贵的机械维护，反观电动机包含的活动零件则少得多。尽管一些老司机仍然质疑冬季充电速度，但安装快速充电桩的场站工程师已大幅缩短了周转时间。沿着繁忙大道通勤的乘客也很赞赏更安静的车厢减少了居民公寓楼附近的街道噪音。然而，如果没有取代老旧柴油车辆的零排放公交网络，工业盆地的城市空气质量将会迅速恶化。",
             "comprehensionCheck": {
                 "question": "综合全文的 Although 与 Nevertheless 两大转折重心，作者对推广电动公交车的核心立场是？",
                 "options": [
@@ -3053,23 +3112,32 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "manufactured", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "manufacture"},
                 {"text": "in modern robotics plants", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "meet", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "strict international standards.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "strict international standards", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "required by global aviation clients.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Enterprises", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "adopting", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "innovative", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "innovative"},
-                {"text": "sensors", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "optical sensors", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "can", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "automate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "automate"},
                 {"text": "hazardous assembly lines,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "eliminating", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "eliminate"},
-                {"text": "costly human errors.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "costly human errors during overnight production shifts.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "some union representatives feared sudden layoffs,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "factories", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "introducing collaborative robots", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "actually reassigned", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "technicians", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "to higher-paid supervisory roles.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Consequently,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "operational", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "efficiency", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "efficiency"},
                 {"text": "rises", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "sharply,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "while", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "workshops", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "sharply", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "across regional branches that integrate automated warehouses with digital inventory tracking systems.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Meanwhile,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "practical workshops", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "led by senior engineers", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "help", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "the existing", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
@@ -3079,9 +3147,9 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "across every technical department", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "without losing jobs.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "在现代机器人制造厂里生产出的精密零部件符合严格的国际标准。采用创新传感器的企业能够使高危装配流水线实现自动化，从而消除代价高昂的人为失误。因此，运营效率大幅上升，同时由资深工程师带领的培训工坊也帮助现有员工队伍在各个技术部门在不失业的前提下实现更高的生产力。",
+            "fullZhTranslation": "在现代机器人制造厂里生产出的精密零部件符合全球航空客户所要求的严格国际标准。采用创新光学传感器的企业能够使高危装配流水线实现自动化，从而消除通宵生产班次中代价高昂的人为失误。尽管一些工会代表曾担心突然裁员，但引入协作机器人的工厂实际上将技术人员重新分配到了薪水更高的监管岗位。因此，在将自动化仓库与数字库存追踪系统整合起来的各区域分厂中，运营效率大幅上升。与此同时，由资深工程师带领的实操培训工坊也帮助现有员工队伍在各个技术部门在不失业的前提下实现更高的生产力。",
             "comprehensionCheck": {
-                "question": "在短文第一句 “Precision components manufactured in modern robotics plants meet strict international standards.” 中，整句话真正的谓语动词是哪个？",
+                "question": "在短文第一句 “Precision components manufactured in modern robotics plants meet strict international standards...” 中，整句话真正的谓语动词是哪个？",
                 "options": [
                     "meet — 跳过后置被动分词修饰语之后统领全句的主干谓语",
                     "manufactured — 紧跟主语核心词后表示生产动作的谓语",
@@ -3329,10 +3397,12 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "segments": [
                 {"text": "It is widely", "grammarRole": "normal", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "acknowledged", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "acknowledge"},
+                {"text": "by cognitive researchers", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "that", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "regular rest", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "regular nighttime rest", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "protects", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "human memory.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "human memory", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "consolidated during deep sleep.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "To test", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "a clinical", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "hypothesis,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "hypothesis"},
@@ -3343,21 +3413,30 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "laboratory", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "laboratory"},
                 {"text": "over six weeks.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "After brain scans", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "recorded from sixty volunteers", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "were carefully", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "analyzed", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "analyze"},
                 {"text": "by neurologists,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "significant", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "significant"},
                 {"text": "evidence", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "evidence"},
+                {"text": "linking blue light to fatigue", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "was obtained.", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "The findings", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "participants believed that brief social media checks were harmless,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "reaction tests", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "revealed", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "slower recall", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "during morning lectures.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "The published findings", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "clearly", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "demonstrate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "demonstrate"},
                 {"text": "that", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "late-night screen habits", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "reduce", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "daytime concentration.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "daytime concentration", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "among undergraduates preparing for demanding academic examinations.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "人们普遍公认，规律的休息能保护人类记忆力。为了验证一项临床假说，研究人员在六周时间里在一所大学实验室进行了三次对照实验。在脑部扫描结果由神经科专家仔细分析之后，获得了显著有力的证据。研究发现清晰地证明，深夜看屏幕的习惯会降低白天的注意力。",
+            "fullZhTranslation": "认知研究人员普遍公认，规律的夜间休息能保护在深度睡眠中得到巩固的人类记忆力。为了验证一项临床假说，研究人员在六周时间里在一所大学实验室进行了三次对照实验。在从六十名志愿者身上采集的脑部扫描结果由神经科专家仔细分析之后，获得了将蓝光与疲劳关联起来的显著证据。尽管参与者原本以为简短查看社交媒体并无害处，但反应测试显示早间讲座时的记忆提取速度变慢了。已发表的研究结果清晰地证明，深夜看屏幕的习惯会降低正在备战高难度学业考试的本科生白天的注意力。",
             "comprehensionCheck": {
                 "question": "短文第二句为了保持客观严谨的科研语体，是如何表达“为了验证临床假说，在大学实验室进行了三次对照实验”的？",
                 "options": [
@@ -3452,112 +3531,96 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "stageId": "stage_2",
         "order": 14,
         "skillTag": "grammar_vocab",
-        "title": "C1 压轴句法：否定词置首部分倒装、not only... but also 与多重从句嵌套剥洋葱",
-        "subtitle": "攻克 Seldom have... / Not only does... 部分倒装公式，像剥洋葱一样拆穿三层嵌套剑桥压轴长句",
+        "title": "多层复合句拆解综合课：定语从句 + 让步状从 + 分词伴随的 25 词长句嵌套",
+        "subtitle": "串联前五课语法利器，用“外切状从、中括定从、尾剥分词”三步法秒懂 20~30 词剑桥学术复合句",
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "sentences100",
-        "star3Homework": "完成百句长难句专库 #79~#100 否定倒装与三层嵌套压轴长句精拆",
+        "star3Homework": "完成百句长难句专库 #79~#100 多层从句与非谓语分词嵌套复合长句精拆",
         "slides": [
             {
                 "slideId": "L2.6_s1",
-                "badge": "C1 句法 1/3",
-                "headline": "为什么阅读陈述句长的像疑问句？揭秘「否定词置首部分倒装」！",
-                "explanation": "在剑桥阅读压轴段常看到：`Seldom have scientists witnessed...` 或 `Rarely does a single policy solve...`——末尾明明是句号，怎么把 `have / does` 提到主语前面了？！这就是 C1 级强调句法【部分倒装】：当否定/半否定词（**Seldom / Rarely / Never / Little / Under no circumstances**）放在句首强调“几乎从不/绝不”时，后面必须像一般疑问句一样写成 **【助动词 (do/does/did/have/can) + 主语 + 动词原形/分词】**！",
+                "badge": "多层嵌套 1/3",
+                "headline": "三步剥洋葱法：当「让步状语从句」撞上「主语后定语拖车」",
+                "explanation": "前五课我们分别攻克了定从、名从、让步状从和分词，而真实雅思阅读最爱把它们叠进同一句 20~25 词复合句！遇到【Although 让步状从 + 主语 + which/that 定从 + 主句谓语】时，牢记前两刀：① 先在逗号处一刀切掉句首 `Although / While / Even though` 让步外皮；② 在主句主语后给 `which / that / who` 定语从句打上括号跳过，紧随其后的动词才是统领全句的【主句真谓语】！",
                 "visualExample": {
-                    "sentence": "Seldom have ecologists witnessed such unprecedented shifts in marine biodiversity.",
+                    "sentence": "Although coastal wetlands face rapid urban expansion, regional policies which restrict commercial logging effectively protect fragile marine biodiversity.",
                     "highlights": [
-                        {"text": "Seldom", "role": "signal", "label": "否定副词置首(触发倒装!)"},
-                        {"text": "have", "role": "verb", "label": "提前的助动词"},
-                        {"text": "ecologists", "role": "subject", "label": "★真正主语(夹在中间!)"},
-                        {"text": "witnessed", "role": "verb", "label": "核心实义分词(目睹)"},
-                        {"text": "such unprecedented shifts in marine biodiversity", "role": "object", "label": "宾语"},
+                        {"text": "Although coastal wetlands face rapid urban expansion,", "role": "modifier", "label": "第1刀: 切掉句首让步状从"},
+                        {"text": "regional policies", "role": "subject", "label": "★主句核心主语"},
+                        {"text": "which restrict commercial logging", "role": "modifier", "label": "第2刀: 括起后置定语拖车"},
+                        {"text": "effectively protect", "role": "verb", "label": "★主句真谓语"},
+                        {"text": "fragile marine biodiversity", "role": "object", "label": "主句核心宾语"},
                     ],
-                    "zhTranslation": "生态学家极少目睹海洋生物多样性发生如此史无前例的剧变。（正常语序：Ecologists have seldom witnessed...）"
+                    "zhTranslation": "尽管沿海湿地面临快速的城市扩张，（限制商业伐木的）区域政策依然有效地保护了脆弱的海洋生物多样性。"
                 },
                 "quickCheck": {
-                    "question": "在阅读倒装句 “Rarely do urban planners anticipate such rapid population growth.” 中，谁是真正的主语和核心实义动作？",
+                    "question": "在复合句 “While older dams disrupt fish migration, modern turbines that monitor river flow preserve aquatic habitats.” 中，统领主句的核心主谓结构是哪一组？",
                     "options": [
-                        "Rarely 充当全句主语，提前的 do 则是表达执行动作的核心谓语",
-                        "urban planners 是主语，anticipate 是核心实义动作",
-                        "population growth 是主语，句首构成省略了问号的一般疑问句式"
+                        "older dams 与 disrupt 构成统领全句的主句核心主谓",
+                        "modern turbines 与 preserve 构成主句真主谓",
+                        "modern turbines 与 monitor 构成统领全句的主谓"
                     ],
                     "correctIndex": 1,
-                    "why": "否定副词 Rarely 置首触发部分倒装，do 只是提前的助动词；还原成正常语序即 Urban planners rarely anticipate...，因此主语是 urban planners，核心实义动作是 anticipate（预料）！"
+                    "why": "逗号前 While older dams disrupt... 是让步状语从句，that monitor river flow 是修饰 turbines 的定语从句；括起这两层修饰后，主句主谓即 modern turbines + preserve！"
                 }
             },
             {
                 "slideId": "L2.6_s2",
-                "badge": "写作核武 2/3",
-                "headline": "大作文 7.5 分加分金句：Not only does A + 原形..., but it also + 三单...",
-                "explanation": "想在大作文里递进论证两个好处或危害时，只要把 **Not only** 放到句首触发【前倒后不倒】，考官绝对眼前一亮！死记两条防错护栏：\n1. **前半句必须部分倒装**：`Not only does clean transit reduce...`（前面既然派出了助动词 `does`，后面的动词 `reduce` **必须变回原形**，严禁写 `does...reduces ❌`！）；\n2. **后半句恢复正常语序**：`, but it also mitigates...`（单数主语 `it` 配正常三单动词 `mitigates`）！",
+                "badge": "多层嵌套 2/3",
+                "headline": "叠加第三层挂件：句中 -ed 被动分词 + 句尾 , -ing 结果伴随状语",
+                "explanation": "剑桥学术复合句还常在主句内部塞进无连词的【非谓语分词】：① 名词后紧跟 `-ed` 过去分词短语（如 `treaties endorsed by coastal nations`），相当于省略了 `which were` 的被动定语；② 主句末尾用逗号挂上 `, mitigating... / , accelerating...` 现在分词短语，表示主句动作自然引发的**伴随结果**（译为“从而减轻了… / 进而加速了…”）。拆句时先把句中 `-ed` 括起来，读完主干再顺着逗号读句尾 `-ing` 结果！",
                 "visualExample": {
-                    "sentence": "Not only does unchecked logging accelerate soil erosion, but it also jeopardizes forest biodiversity.",
+                    "sentence": "Climate agreements endorsed by coastal nations strictly regulate industrial emissions, mitigating unprecedented threats across fragile coral reefs.",
                     "highlights": [
-                        {"text": "Not only does", "role": "signal", "label": "句首触发部分倒装(does提前)"},
-                        {"text": "unchecked logging", "role": "subject", "label": "前半句主语(无节制伐木)"},
-                        {"text": "accelerate", "role": "verb", "label": "★动词恢复原形!(有does不加s)"},
-                        {"text": "but it also", "role": "signal", "label": "后半句恢复正常语序"},
-                        {"text": "jeopardizes forest biodiversity", "role": "verb", "label": "正常三单谓语+宾语"},
+                        {"text": "Climate agreements", "role": "subject", "label": "主句核心主语"},
+                        {"text": "endorsed by coastal nations", "role": "modifier", "label": "句中 -ed 被动分词定语"},
+                        {"text": "strictly regulate", "role": "verb", "label": "★主句核心谓语"},
+                        {"text": "industrial emissions,", "role": "object", "label": "主句核心宾语"},
+                        {"text": "mitigating unprecedented threats across fragile coral reefs", "role": "modifier", "label": "句尾 -ing 分词表自然结果"},
                     ],
-                    "zhTranslation": "无节制的伐木不仅会加速水土流失，还会危及森林生物多样性。"
+                    "zhTranslation": "（由沿海国家签署认可的）气候协议严格监管工业排放，从而减轻了脆弱珊瑚礁面临的史无前例的威胁。"
                 },
                 "quickCheck": {
-                    "question": "下面哪一句 `Not only...` 句首倒装句 100% 语法零失误？",
+                    "question": "在长句 “Clean transit systems funded by municipal bonds reduce road traffic, lowering toxic exhaust in crowded suburbs.” 中，句尾 `, lowering...` 承担什么语法功能？",
                     "options": [
-                        "Not only does remote work save commuting time, but it also reduces traffic emissions.",
-                        "Not only remote work saves commuting time, but it also reduces urban traffic emissions.",
-                        "Not only does remote work saves commuting time, but it also reduces traffic emissions."
+                        "现在分词短语作伴随状语，补充说明主句动作带来的自然结果",
+                        "动名词短语作并列主语，与句首公共交通系统共同发出谓语动作",
+                        "过去分词短语作后置定语，就近修饰紧邻的名词短语道路交通"
                     ],
                     "correctIndex": 0,
-                    "why": "Not only 置首时前半句必须部分倒装为“助动词 does + 主语 + 动词原形 save”（漏写助动词 does 或在 does 后误加 -s 写成 saves 均属语法错误），后半句则恢复正常陈述语序 it also reduces！"
+                    "why": "funded by municipal bonds 是修饰 systems 的过去分词定语，reduce 是主句真谓语；逗号后的 lowering... 没有连词连接，是由主句事件自然引发的 -ing 结果伴随状语！"
                 }
             },
             {
                 "slideId": "L2.6_s3",
-                "badge": "终极拆句 3/3",
-                "headline": "三层嵌套长难句“剥洋葱总路线”：外切状语 ➔ 中锁主干 ➔ 内拆定同！",
-                "explanation": "当一句 40 词剑桥 C1 压轴长句同时叠了 3 层从句时，按三步剥洋葱绝不迷路：\n• **第 1 层（剥外皮）**：先切掉句首 `Although / When / If` 状语从句；\n• **第 2 层（锁果核）**：在主句里跳过主语后的 `which/who` 定语拖车或 `-ed/-ing` 分词，锁定唯一主句谓语；\n• **第 3 层（看内芯）**：若主句宾语是 `demonstrate that... / the notion that...`，再顺手读完里面的核心结论！",
+                "badge": "实战总装 3/3",
+                "headline": "25 词三层复合句满级合体：让步状从 + 定语从句 + 分词伴随一气呵成！",
+                "explanation": "把三大模块拼在一起，你就掌握了第二阶最高频的 25 词学术复合句全景模板——**【句首 Although/If 状从 + 主句主语 + which/that 定从（或 -ed 分词）+ 主句谓语宾语 + 句尾 , -ing 结果伴随】**！无论是阅读扫读还是写作造句，只要盯准“一个主句只能有一个真谓语，其余动词全靠连词或分词降级”，25 词嵌套复合句也能三秒拆穿！",
                 "visualExample": {
-                    "sentence": "Although climate shifts seem inevitable, policies that fund green energy demonstrate that nations can mitigate ecological risks.",
+                    "sentence": "Although rapid urban expansion seems inevitable in developing regions, metropolitan councils that upgrade electric rail networks can curb fuel consumption, preventing severe habitat degradation.",
                     "highlights": [
-                        {"text": "Although climate shifts seem inevitable,", "role": "modifier", "label": "第1层(外皮): 让步状语从句"},
-                        {"text": "policies", "role": "subject", "label": "★第2层(果核): 主句主语"},
-                        {"text": "that fund green energy", "role": "modifier", "label": "内嵌定语拖车(修饰 policies)"},
-                        {"text": "demonstrate", "role": "verb", "label": "★第2层(果核): 主句真谓语"},
-                        {"text": "that nations can mitigate ecological risks", "role": "object", "label": "第3层(内芯): that 宾语从句"},
+                        {"text": "Although rapid urban expansion seems inevitable in developing regions,", "role": "modifier", "label": "第1层: Although 让步状从"},
+                        {"text": "metropolitan councils", "role": "subject", "label": "★主句核心主语"},
+                        {"text": "that upgrade electric rail networks", "role": "modifier", "label": "第2层: that 定语从句"},
+                        {"text": "can curb fuel consumption,", "role": "verb", "label": "★主句核心谓语+宾语"},
+                        {"text": "preventing severe habitat degradation", "role": "modifier", "label": "第3层: -ing 结果伴随状语"},
                     ],
-                    "zhTranslation": "尽管气候变化看似不可避免，（资助绿色能源的）政策证明了各国能够减轻生态风险。"
+                    "zhTranslation": "尽管在发展中地区快速的城市扩张看似不可避免，（升级电动轨道网络的）大都市议会依然能够遏制燃料消耗，从而防止严重的栖息地退化。"
                 },
                 "quickCheck": {
-                    "question": "在上面这句三层嵌套长句中，总共出现了四个动词（seem / fund / demonstrate / can mitigate），哪一个才是统领全句的【主句顶层谓语】？",
+                    "question": "上面这句 24 词三层嵌套长句中一共出现了四个动词形式（seems / upgrade / can curb / preventing），哪一个才是统领全句的【主句顶层谓语】？",
                     "options": [
-                        "seem — 位于句首第一分句内最先出现的系动词谓语",
-                        "fund — 紧跟主句名词后面表资助动作的实义动词",
-                        "demonstrate — 跳过前两层从句后的主句顶层谓语"
+                        "seems — 位于句首第一分句内最先出现的系动词谓语结构",
+                        "upgrade — 紧跟主句名词后面表示升级轨道的实义动词",
+                        "can curb — 跳过前两层从句后统领全句的主句真谓语"
                     ],
                     "correctIndex": 2,
-                    "why": "seem 归 Although 管，fund 归第一个 that（定语从句）管，can mitigate 归第二个 that（宾语从句）管；唯有 demonstrate 是顶层主句谓语！"
+                    "why": "seems 归句首 Although 让步状从管辖，upgrade 归 that 定语从句管辖，preventing 是降级后的句尾现在分词伴随状语；唯有情态动词短语 can curb 是主句顶层谓语！"
                 }
             }
         ],
         "vocabWords": [
-            {
-                "word": "seldom",
-                "syllables": ["sel", "dom"],
-                "morphemeTip": "seld(稀少罕见) + om ➔ 很少、不常（半否定副词，置于句首立刻触发部分倒装！）",
-                "phonetic": "/ˈseldəm/",
-                "pos": "adv.",
-                "zh": "很少，不常，难得"
-            },
-            {
-                "word": "rarely",
-                "syllables": ["rare", "ly"],
-                "morphemeTip": "rare(稀有的) + ly(副词) ➔ 罕见地、极少（否定副词，阅读判断题极性反转高频词，置首必倒装！）",
-                "phonetic": "/ˈreəli/",
-                "pos": "adv.",
-                "zh": "罕见地，极少，难得"
-            },
             {
                 "word": "accelerate",
                 "syllables": ["ac", "cel", "er", "ate"],
@@ -3569,7 +3632,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             {
                 "word": "jeopardize",
                 "syllables": ["jeop", "ard", "ize"],
-                "morphemeTip": "jeopard(危险危局) + ize(动词后缀) ➔ 把…推入险境 ➔ 危及、损害（写作替换 harm / endanger 的 C1 王牌词！）",
+                "morphemeTip": "jeopard(危险危局) + ize(动词后缀) ➔ 把…推入险境 ➔ 危及、损害（写作替换 harm / endanger 的学术高分词！）",
                 "phonetic": "/ˈdʒepədaɪz/",
                 "pos": "v.",
                 "zh": "危及，危害，损害"
@@ -3601,120 +3664,175 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             {
                 "word": "mitigate",
                 "syllables": ["mit", "i", "gate"],
-                "morphemeTip": "mitig(使变温和轻缓) + ate(动词) ➔ 减轻、缓和（负面冲击、气候风险或污染，写作替换 reduce 的 7.5 分神词！）",
+                "morphemeTip": "mitig(使变温和轻缓) + ate(动词) ➔ 减轻、缓和（负面冲击、气候风险或污染，写作替换 reduce 的高分神词！）",
                 "phonetic": "/ˈmɪtɪɡeɪt/",
                 "pos": "v.",
                 "zh": "减轻，缓和（风险或危害）"
+            },
+            {
+                "word": "degradation",
+                "syllables": ["deg", "ra", "da", "tion"],
+                "morphemeTip": "de(向下走低) + grad(等级步阶 grade) + ation(名词) ➔ 土壤、森林或环境品质持续恶化 ➔ 退化、恶化",
+                "phonetic": "/ˌdeɡrəˈdeɪʃn/",
+                "pos": "n.",
+                "zh": "退化，恶化，降解"
+            },
+            {
+                "word": "fragile",
+                "syllables": ["frag", "ile"],
+                "morphemeTip": "frag(易碎折断 fragment) + ile(易于…的) ➔ 一碰就受损的 ➔ 脆弱的（黄金词伙 fragile ecosystems 脆弱的生态系统）",
+                "phonetic": "/ˈfrædʒaɪl/",
+                "pos": "adj.",
+                "zh": "脆弱的，易受损的"
             }
         ],
         "microReading": {
-            "title": "Confronting Unprecedented Ecological Shifts（应对史无前例的全球生态剧变）",
+            "title": "Confronting Unprecedented Ecological Shifts（多层拆解：应对史无前例的沿海生态退化）",
             "segments": [
-                {"text": "Seldom", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "seldom"},
-                {"text": "have", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "modern climatologists", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "recorded", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "such", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "unprecedented", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "unprecedented"},
-                {"text": "warming across polar oceans.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Not only does", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "rapid ice loss", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "accelerate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "accelerate"},
-                {"text": "coastal flooding,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "but it also", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "jeopardizes", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "jeopardize"},
-                {"text": "marine", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "biodiversity", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "biodiversity"},
-                {"text": "that sustains fishing towns.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "some pessimists", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "claim that habitat collapse is", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "inevitable,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "inevitable"},
-                {"text": "global treaties", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "which curb carbon output", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "show", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "coastal industrialization seems", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "inevitable", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "inevitable"},
+                {"text": "in developing regions,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "unchecked factory discharge", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "can", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "accelerate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "accelerate"},
+                {"text": "habitat", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "degradation", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "degradation"},
+                {"text": "across estuaries where migratory birds breed every winter.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Marine biologists", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "analyzing satellite data", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "warn", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "that", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "coordinated action", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "can", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "warming currents", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "facing", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "unprecedented", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "unprecedented"},
+                {"text": "heatwaves", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "seriously", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "jeopardize", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "jeopardize"},
+                {"text": "fragile", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "fragile"},
+                {"text": "coral ecosystems", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "that shelter thousands of reef species.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "If", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "municipal authorities enforce wetland treaties backed by independent scientists,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "coastal communities", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "can restore", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "natural mangrove buffers,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "protecting rich marine", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "biodiversity", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "biodiversity"},
+                {"text": "along vulnerable shorelines.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Even though", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "restoration budgets remain tight,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "regional initiatives", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "that reward clean manufacturing", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "demonstrate", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "that", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "coordinated policies effectively", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "mitigate", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "mitigate"},
-                {"text": "disasters", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "that", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "rarely", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "rarely"},
-                {"text": "respect national borders.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "long-term environmental risks for future generations.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "现代气候学家极少记录到极地海洋出现如此史无前例的变暖。海冰的快速消融不仅加速了沿海洪灾，还危及了养育渔业城镇的海洋生物多样性。尽管一些悲观主义者声称栖息地崩溃不可避免，但遏制碳排放的全球条约表明，协同行动能够减轻那些极少受国界限制的灾难。",
+            "fullZhTranslation": "尽管在发展中地区沿海工业化看似不可避免，但未经管控的工厂排污会加速候鸟每年冬季繁衍的河口地区的栖息地退化。分析卫星数据的海洋生物学家警告称，面临史无前例热浪的变暖洋流会严重危及庇护着数千种礁石物种的脆弱珊瑚生态系统。如果市政当局执行有独立科学家支持的湿地条约，沿海社区就能恢复天然红树林缓冲带，从而保护脆弱海岸线沿线丰富的海洋生物多样性。尽管生态修复预算依然紧张，但奖励清洁制造的区域举措证明，协同一致的政策能够为后代有效减轻长期环境风险。",
             "comprehensionCheck": {
-                "question": "用本课“三层嵌套剥洋葱法”解剖末句（“Although some pessimists claim that habitat collapse is inevitable, global treaties which curb carbon output show that...”），作者真正想表达的主句核心结论是？",
+                "question": "用本课“多层复合句拆解法”剖析末句（“Even though restoration budgets remain tight, regional initiatives that reward clean manufacturing demonstrate that...”），作者表达的主句核心结论是？",
                 "options": [
-                    "海洋栖息地崩溃已完全不可避免，各国签订的减排条约难以扭转极地变暖",
-                    "遏制碳排放的全球条约表明，各国协同行动能够有效减轻跨国蔓延的生态灾难",
-                    "极地海冰消融引发的洪灾严格受国界限制，仅对沿海渔业小镇造成局部冲击"
+                    "生态修复预算持续紧缺，奖励清洁制造的区域举措难以遏制沿海生态退化",
+                    "奖励清洁制造的区域举措证明，协同政策能够有效减轻长期的环境风险",
+                    "只有彻底关停沿海工业排污企业，才能恢复红树林缓冲带与珊瑚礁生态"
                 ],
                 "correctIndex": 1,
-                "explanation": "砍掉句首 Although 让步外皮，再括起 treaties 后面的 which curb carbon output 定语拖车，主句核心果核即 global treaties show that coordinated action can mitigate disasters！"
+                "explanation": "砍掉句首 Even though 让步状语从句，再括起 initiatives 后面的 that reward clean manufacturing 定语拖车，主句核心主谓宾即 regional initiatives demonstrate that coordinated policies effectively mitigate long-term environmental risks！"
             }
         },
         "scaffoldedDrills": [
             {
                 "kind": "svo_spotter",
-                "prompt": "【部分倒装破局】在否定词 Rarely 置首的倒装句中，点击找出夹在助动词后面的【真正主语核心名词】以及后面的【核心实义动词原形】（共点选 2 个词）：",
-                "tokens": ["Rarely", "do", "coastal", "cities", "experience", "such", "unprecedented", "winter", "storms."],
-                "targetIndices": [3, 4],
-                "explanation": "Rarely 置首触发部分倒装，助动词 do 跳到了主语前面；夹在中间的 cities 才是真正主语，后面的原形动词 experience（经历）是核心实义谓语！"
+                "prompt": "【三层嵌套剥洋葱 1】下面复合句同时包含 Although 让步状从、which 定语从句和句尾 -ing 分词伴随！请点击找出【主句核心主语名词】与【主句核心谓语动词】（共 2 个词）：",
+                "tokens": [
+                    "Although", "budgets", "remain", "tight,",
+                    "treaties", "which", "restrict", "logging", "protect", "fragile", "wetlands,",
+                    "mitigating", "coastal", "flood", "risks."
+                ],
+                "targetIndices": [4, 8],
+                "explanation": "剥掉逗号前 Although...tight 让步状语从句，括起 which restrict logging 定语拖车与句尾 mitigating... 分词伴随状语，主句核心主谓即 treaties + protect！"
             },
             {
                 "kind": "svo_spotter",
-                "prompt": "【三层嵌套剥洋葱】下面长句同时包含 Although 从句、which 定语从句和 that 宾语从句！请点击找出统领全句的【顶层主句核心主语】与【顶层主句谓语动词】（共 2 个词）：",
+                "prompt": "【三层嵌套剥洋葱 2】下面复合句叠加了 If 条件状从、-ed 被动分词定语与 that 宾语从句！请点击找出统领全句的【顶层主句核心主语】与【顶层主句谓语动词】（共 2 个词）：",
                 "tokens": [
-                    "Although", "warming", "seems", "inevitable,",
-                    "treaties", "which", "cut", "emissions", "prove",
-                    "that", "nations", "can", "mitigate", "risks."
+                    "If", "cities", "enforce", "clean", "rules,",
+                    "studies", "funded", "by", "universities", "show",
+                    "that", "transit", "upgrades", "mitigate", "pollution."
                 ],
-                "targetIndices": [4, 8],
-                "explanation": "剥掉逗号前 Although 外皮，再括起 which cut emissions 定语拖车，顶层主句主谓就是 treaties（条约）+ prove（证明）！"
+                "targetIndices": [5, 9],
+                "explanation": "逗号前 If...rules 是条件状语从句；主句主语 studies 后的 funded by universities 是 -ed 被动分词后置定语；show 才是顶层主句谓语，后面跟着 that 宾语从句！"
             },
             {
                 "kind": "dual_mode_sentence_builder",
-                "zhPrompt": "绿色公共交通不仅能减少碳排放，而且还能减轻城市空气污染。",
-                "grammarHint": "使用 C1 倒装公式：Not only does + 单数主语 green transit + 动词原形 reduce...! 后半句恢复正常语序 , but it also mitigates...!",
+                "zhPrompt": "尽管快速的城市扩张看似不可避免，但升级绿色公共交通的城市能够减少碳排放，从而减轻空气污染。",
+                "grammarHint": "三层嵌套组装：① 句首 although 让步状从（严禁加 but！）➔ ② 主语 cities + that 定语从句 + 谓语 can reduce... ➔ ③ 句尾逗号加 mitigating... 现在分词表伴随结果。",
                 "chunks": [
-                    "not only does",
-                    "green transit",
-                    "reduce",
-                    "carbon emissions,",
-                    "but it also",
-                    "mitigates",
-                    "urban air pollution"
+                    "although rapid urban expansion",
+                    "seems inevitable,",
+                    "cities that upgrade green transit",
+                    "can reduce carbon emissions,",
+                    "mitigating air pollution"
                 ],
-                "distractorChunks": ["reduces", "not only green transit"],
-                "fullSentence": "Not only does green transit reduce carbon emissions, but it also mitigates urban air pollution."
+                "distractorChunks": ["but cities that upgrade", "mitigate air pollution"],
+                "fullSentence": "Although rapid urban expansion seems inevitable, cities that upgrade green transit can reduce carbon emissions, mitigating air pollution."
             },
             {
                 "kind": "dual_mode_sentence_builder",
-                "zhPrompt": "城市规划者极少目睹生物多样性发生如此史无前例的变化。",
-                "grammarHint": "把否定词 Seldom 置于句首触发现在完成时部分倒装：Seldom + have + 复数主语 urban planners + 过去分词 witnessed...!",
+                "zhPrompt": "由沿海国家支持的保护政策限制工业污染，从而保护了脆弱的海洋生物多样性。",
+                "grammarHint": "在主语 conservation policies 后紧贴过去分词短语 backed by coastal nations 作后置定语，主句谓语用复数 restrict，句尾用 , protecting... 作结果伴随状语。",
                 "chunks": [
-                    "seldom",
-                    "have",
-                    "urban planners",
-                    "witnessed",
-                    "such unprecedented changes",
-                    "in biodiversity"
+                    "conservation policies",
+                    "backed by coastal nations",
+                    "restrict industrial pollution,",
+                    "protecting fragile",
+                    "marine biodiversity"
                 ],
-                "distractorChunks": ["urban planners have", "has"],
-                "fullSentence": "Seldom have urban planners witnessed such unprecedented changes in biodiversity."
+                "distractorChunks": ["restricts industrial pollution,", "backing by coastal nations"],
+                "fullSentence": "Conservation policies backed by coastal nations restrict industrial pollution, protecting fragile marine biodiversity."
             },
             {
                 "kind": "causal_chain_builder",
-                "theme": "C1 环境议论文“倒装递进危害 + 政策缓解风险”高分链",
-                "zhChain": ["森林滥伐不仅加速水土流失", "还严重危及本土生物多样性", "因此国际合作对于减轻不可避免的风险至关重要"],
-                "sentenceTemplate": "Not only does logging [0] erosion, but it also [1] wildlife, so nations must act to [2] climate risks.",
-                "wordBank": ["accelerate", "jeopardizes", "mitigate", "accelerates", "seldom"],
-                "expectedSlots": ["accelerate", "jeopardizes", "mitigate"],
-                "fullModelSentence": "Not only does logging accelerate erosion, but it also jeopardizes wildlife, so nations must act to mitigate climate risks."
+                "theme": "环境议论文“工业排污加速退化 + 协同政策减轻风险”多层复合句逻辑链",
+                "zhChain": ["尽管工业增长看似不可避免，但失控排污会加速栖息地退化", "进而严重危及脆弱的海洋生物多样性", "因此绿色监管政策对于减轻长期生态风险至关重要"],
+                "sentenceTemplate": "Although industrial growth seems inevitable, unchecked waste can [0] habitat loss and [1] marine wildlife, so green policies must [2] ecological risks.",
+                "wordBank": ["accelerate", "jeopardize", "mitigate", "accelerates", "fragile"],
+                "expectedSlots": ["accelerate", "jeopardize", "mitigate"],
+                "fullModelSentence": "Although industrial growth seems inevitable, unchecked waste can accelerate habitat loss and jeopardize marine wildlife, so green policies must mitigate ecological risks."
+            },
+            {
+                "kind": "paraphrase_reflex",
+                "pairs": [
+                    {
+                        "stem": "inevitable",
+                        "paraphrase": "bound to happen",
+                        "zh": "不可避免的 ⇄ 必然会发生的",
+                        "ruleType": "阅读高频同义替换"
+                    },
+                    {
+                        "stem": "mitigate ecological risks",
+                        "paraphrase": "alleviate environmental threats",
+                        "zh": "减轻生态风险 ⇄ 缓解环境威胁",
+                        "ruleType": "写作阅读高分词伙"
+                    },
+                    {
+                        "stem": "jeopardize biodiversity",
+                        "paraphrase": "endanger biological variety",
+                        "zh": "危及生物多样性 ⇄ 威胁物种多样性",
+                        "ruleType": "动词+名词双替换"
+                    },
+                    {
+                        "stem": "habitat degradation",
+                        "paraphrase": "ecosystem decline and damage",
+                        "zh": "栖息地退化 ⇄ 生态系统衰退与受损",
+                        "ruleType": "学术名词同义释义"
+                    }
+                ]
             }
         ],
-        "optionalSearchKeywords": ["雅思写作 Not only does 部分倒装句型", "剑桥雅思阅读 多重从句嵌套 拆解"]
+        "optionalSearchKeywords": ["剑桥雅思阅读 多层复合句 定语从句 分词伴随 拆解", "雅思写作 although 让步状语从句 现在分词伴随状语"]
     },
 
     {
@@ -3880,38 +3998,51 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "microReading": {
             "title": "Flat Inspection & Inventory Checklist（校外合租公寓看房与设施交接单）",
             "segments": [
-                {"text": "Before moving in,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Before moving into off-campus housing,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "every new", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "tenant", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "tenant"},
                 {"text": "meets", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "the", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "landlord", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "landlord"},
-                {"text": "to check", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "to inspect", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "all wooden", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "furniture", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "furniture"},
-                {"text": "in the shared flat.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "listed on the inventory.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Each upstairs bedroom", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "facing the quiet garden", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "includes", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "a firm", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "mattress", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "mattress"},
                 {"text": "and", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "glass doors", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "double glass doors", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "leading to a sunny", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "terrace.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "terrace"},
-                {"text": "In the kitchen,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "In the shared kitchen,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "modern electric", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "appliances", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "appliance"},
-                {"text": "and cooking", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "and stainless cooking", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "utensils", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "utensil"},
                 {"text": "are", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "clean,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "spotless,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "while", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "a cordless", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "vacuum", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "vacuum"},
                 {"text": "stands", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "inside the hall cupboard.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "inside the hall cupboard.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "monthly rent covers high-speed broadband,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "residents", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "who use electric heaters during winter", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "must split", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "quarterly utility bills.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "If", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "any leaking tap requires urgent repair,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "students", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "should submit", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "photos", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "through the agency portal before calling plumbers.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "在搬进来之前，每位新租客都会与房东碰面，检查合租公寓里的所有木制家具。楼上的每间卧室都配有一张结实的床垫以及通往阳光露台的玻璃门。在厨房里，现代化的电器和烹饪器皿干干净净，而一台无线吸尘器则立在门厅储物柜里。",
+            "fullZhTranslation": "在搬进校外住所之前，每位新租客都会与房东碰面，检查清单上列出的所有木制家具。楼上每间朝向安静花园的卧室都配有一张结实的床垫以及通往阳光露台的双层玻璃门。在共用厨房里，现代化的电器和不锈钢烹饪器皿一尘不染，而一台无线吸尘器则立在门厅储物柜里。虽然每月房租包含高速宽带，但在冬季使用电暖器的住户必须平摊每季度的水电账单。如果任何漏水的水龙头需要紧急维修，学生们在联系水管工之前应先通过中介门户网站提交照片。",
             "comprehensionCheck": {
                 "question": "对比短文中的 wooden furniture 与 electric appliances / cooking utensils，为什么只有后两者加了复数 -s？",
                 "options": [
@@ -4136,7 +4267,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "segments": [
                 {"text": "During autumn", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "orientation", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "orientation"},
-                {"text": "in the central", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "held in the central", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "auditorium,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "auditorium"},
                 {"text": "postgraduate students", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "download", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
@@ -4147,12 +4278,23 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "basic", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "stationery", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "stationery"},
                 {"text": "from the campus store.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "Course", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Academic librarians", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "leading afternoon tours", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "explain", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "how researchers reserve quiet study cubicles that remain open until midnight during exam weeks.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "introductory lectures are recorded online,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "course", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "assessment", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "assessment"},
                 {"text": "combines", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "lab reports", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "weekly laboratory reports", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "with a final research", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "dissertation.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "dissertation"},
+                {"text": "Supervisors", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "who review draft proposals", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "advise", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "students", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "to verify statistical sources early, preventing last-minute formatting errors before submission.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Every candidate", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "must upload", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "chapters", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
@@ -4164,7 +4306,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "is granted", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "for medical reasons.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "在中央大礼堂举行的秋季迎新周期间，研究生们下载研讨课教学大纲，并从校园商店购买基础文具。课程考核将实验报告与最终的研究学位论文结合在一起。每位候选人都必须在五月的截止日期前上传论文各章节，除非因医疗原因获批正式延期。",
+            "fullZhTranslation": "在中央大礼堂举行的秋季迎新周期间，研究生们下载研讨课教学大纲，并从校园商店购买基础文具。带领下午参观导览的学术图书馆员讲解研究人员如何预约在考试周期间开放至午夜的安静自习隔间。尽管导论讲座会在线录制，课程考核依然将每周实验报告与最终的研究学位论文结合在一起。审阅论文初稿开题报告的导师建议学生尽早核实统计资料来源，从而避免提交前临时出现格式错误。每位候选人都必须在五月的截止日期前上传论文各章节，除非因医疗原因获批正式延期。",
             "comprehensionCheck": {
                 "question": "根据研究生手册，在什么唯一例外情况下学生可以晚于五月截止日期（May deadline）提交学位论文？",
                 "options": [
@@ -4385,29 +4527,44 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "microReading": {
             "title": "Harbor Cruise & Botanical Tour Notice（海港游船与植物园一日游行前须知）",
             "segments": [
-                {"text": "Before departure,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Before morning departure,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "each", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "passenger", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "passenger"},
                 {"text": "arranges", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "personal travel", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "insurance", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "insurance"},
+                {"text": "online", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "and", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "leaves", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "oversized", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "baggage", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "baggage"},
-                {"text": "at hotel", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "tagged clearly at hotel", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "reception.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "reception"},
                 {"text": "According to our printed", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "itinerary,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "itinerary"},
-                {"text": "the morning ferry", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "itinerary", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "itinerary"},
+                {"text": "distributed at check-in,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "the harbor ferry", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "stops", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "near the glass", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "pavilion", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "pavilion"},
-                {"text": "for botanical walks.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "for guided botanical walks.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "coastal winds feel cool in April,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "sheltered viewing walkways", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "allow", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "visitors", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "who photograph seabirds", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "to enjoy panoramic ocean scenery.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "If", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "sudden rain interrupts outdoor activities,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "certified naturalists", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "host", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "indoor orchid workshops", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "inside the heated conservatory near the pier.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Complimentary", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "refreshments", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "refreshment"},
                 {"text": "are served", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "on the upper deck,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "on the upper deck during the return voyage,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "and", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "guests", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "can buy", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
@@ -4415,7 +4572,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "souvenir", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "souvenir"},
                 {"text": "before returning downtown.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "在出发前，每位乘客需自行安排个人旅游保险，并将超大件行李寄存在酒店前台。根据我们印制的旅行日程表，早班渡轮将停靠在玻璃展馆附近供大家漫步植物园。游船上层甲板提供免费茶点，客人们在返回市中心前还可以选购一件陶瓷纪念品。",
+            "fullZhTranslation": "在清晨出发前，每位乘客需在线自行安排个人旅游保险，并将贴好清晰标签的超大件行李寄存在酒店前台。根据入住时发放的纸质旅行日程表，海港渡轮将停靠在玻璃展馆附近供大家参加植物园导览漫步。尽管四月的海风略显清凉，有遮蔽的观景步道仍能让拍摄海鸟的游客欣赏全景海景。如果突如其来的降雨打断户外活动，持证自然导师会在码头附近的恒温温室里举办室内兰花工作坊。返程航行期间游船上层甲板提供免费茶点，客人们在返回市中心前还可以选购一件陶瓷纪念品。",
             "comprehensionCheck": {
                 "question": "根据行前须知，游船上层甲板为旅客免费（Complimentary）提供什么？",
                 "options": [
@@ -4424,7 +4581,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                     "植物园玻璃展馆周边的导览手册与手工陶瓷纪念品礼盒"
                 ],
                 "correctIndex": 1,
-                "explanation": "原文最后一句指出 “Complimentary refreshments are served on the upper deck”，其中 complimentary 是雅思听力核心核心替换词（= free of charge 免费的）！"
+                "explanation": "原文最后一句指出 “Complimentary refreshments are served on the upper deck”，其中 complimentary 是雅思听力高频核心替换词（= free of charge 免费的）！"
             }
         },
         "scaffoldedDrills": [
@@ -4640,12 +4797,13 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "Students", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "experiencing flu", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "symptoms", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "symptom"},
+                {"text": "that persist beyond two days", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "should book", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "an online", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "appointment", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "appointment"},
                 {"text": "at the campus medical center.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "During registration,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "patients", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "During clinic registration,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "new patients", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "report", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "any food", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "allergy", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "allergy"},
@@ -4654,8 +4812,16 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "prescription", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "prescription"},
                 {"text": "for the local", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "pharmacy.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "pharmacy"},
+                {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "mild seasonal colds usually resolve without antibiotics,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "nurses", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "monitoring recovery", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "advise", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "undergraduates", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "to rest in ventilated dormitory rooms.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "Meanwhile,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "fitness coaches", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "working at the sports complex", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "emphasize", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "strict kitchen", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "hygiene", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "hygiene"},
@@ -4664,9 +4830,14 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "recommending", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "steamed", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "broccoli", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "broccoli"},
-                {"text": "and lean protein after workouts.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "and lean protein after workouts.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Members", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "who attend evening swimming sessions", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "must also bring", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "clean towels", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "so that locker facilities remain safe for everyone.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "出现流感症状的学生应在校医疗中心预约线上挂号。在登记期间，患者在领取签字处方前往当地药房取药之前，需报告任何食物过敏史。与此同时，健身教练强调严格的厨房卫生与均衡营养，建议在锻炼后食用清蒸西兰花和瘦肉蛋白。",
+            "fullZhTranslation": "出现持续两天以上流感症状的学生应在校医疗中心预约线上挂号。在诊所登记期间，新患者在领取签字处方前往当地药房取药之前，需报告任何食物过敏史。虽然轻微的季节性感冒通常无需抗生素即可痊愈，但监测康复情况的护士仍建议本科生在通风良好的宿舍房间内休息。与此同时，在体育馆工作的健身教练强调严格的厨房卫生与均衡营养，建议在锻炼后食用清蒸西兰花和瘦肉蛋白。参加晚间游泳课程的会员还必须自带干净毛巾，以便储物柜设施对每个人而言都保持安全卫生。",
             "comprehensionCheck": {
                 "question": "根据校医院就诊指南，患者在领取医生签字处方（signed prescription）前需要向诊所报告什么信息？",
                 "options": [
@@ -4891,19 +5062,21 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "segments": [
                 {"text": "Every autumn,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "retail banks", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "expanding digital branches", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "advertise", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "graduate", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "vacancies", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "vacancy"},
                 {"text": "that attract", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "ambitious", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "applicants.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "applicant"},
-                {"text": "During training,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "applicants", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "applicant"},
+                {"text": "from economics departments.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "During induction training,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "senior", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "colleagues", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "colleague"},
                 {"text": "explain", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "how households apply for a home", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "how young households apply for a home", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "mortgage", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "mortgage"},
-                {"text": "within a realistic", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "within a realistic monthly", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "budget.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "budget"},
                 {"text": "Staff members", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "who purchase office laptops", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
@@ -4916,9 +5089,21 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "starting", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "salaries", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "salary"},
                 {"text": "rise", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "steadily after probation.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "steadily after six-month probation.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Although", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "online transfers process international payments instantly,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "clients", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "opening business accounts", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "still attend", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "branch interviews", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "to verify tax documents.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Managers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "reviewing quarterly surveys", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "also reward", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "service teams", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "whose clear explanations help elderly savers avoid fraudulent telephone schemes.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "每年秋天，零售银行都会发布应届生空缺职位，吸引雄心勃勃的求职者。在培训期间，资深同事会讲解家庭如何在切合实际的预算内申请房屋按揭贷款。采购办公笔记本电脑的员工必须将纸质收据和硬件保修单归档，而起薪则会在试用期后稳步上调。",
+            "fullZhTranslation": "每年秋天，拓展数字网点的零售银行都会发布应届生空缺职位，吸引来自经济院系雄心勃勃的求职者。在入职培训期间，资深同事会讲解年轻家庭如何在切合实际的月度预算内申请房屋按揭贷款。采购办公笔记本电脑的员工必须将纸质收据和硬件保修单归档，而起薪则会在六个月试用期后稳步上调。尽管线上转账能够即时处理国际付款，开设企业账户的客户仍需参加网点面谈以核验税务文件。审阅季度调研问卷的经理们还会奖励那些凭借清晰讲解帮助老年储户避开电话诈骗套路的服务团队。",
             "comprehensionCheck": {
                 "question": "根据财务报销规范，员工采购办公电脑后必须归档保存哪两样凭证？",
                 "options": [
@@ -4985,7 +5170,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "order": 20,
         "skillTag": "listening",
         "title": "干扰项排雷总决战 & 第二阶通关考：but / actually / sorry, I meant 自我修正与时态排除",
-        "subtitle": "识破剑桥听力三大“先喂毒饵、再改口翻盘”套路，并完成 40 词真题长难句拆解总验收",
+        "subtitle": "识破剑桥听力三大“先喂毒饵、再改口翻盘”套路，并完成 25 词复合长句拆解总验收",
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
@@ -5047,8 +5232,8 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             {
                 "slideId": "L2.12_s3",
                 "badge": "二阶总验收 3/3",
-                "headline": "第二阶双线会师封神榜：40 词长难句三刀剥穿 + 五大听力场景三秒封卷！",
-                "explanation": "恭喜迎来第二阶终极 BOSS 战！带走这两套肌肉记忆，正式进军第三阶阅读全题型与第四阶听力进阶：\n• **长难句三刀流**：① 切掉句首 `Although/While` 让步外皮 ➔ ② 括起 `which/that` 定语拖车与 `the notion that` 同位语 ➔ ③ 跳过 `-ing/-ed` 分词挂件直取主句真谓语（遇到 `Not only does` 认出助动词倒装）！\n• **听力封卷三查**：① 查改口后真词 ➔ ② 查不可数零复数（`infrastructure/equipment/luggage`）➔ ③ 查可数复数 `-s/-ies`（`subsidies/priorities/strategies`）！",
+                "headline": "第二阶双线会师封神榜：25 词复合长句三刀剥穿 + 五大听力场景三秒封卷！",
+                "explanation": "恭喜迎来第二阶终极 BOSS 战！带走这两套肌肉记忆，正式进军第三阶阅读全题型与第四阶听力进阶：\n• **复合句三刀流**：① 切掉句首 `Although/While/If` 状语外皮 ➔ ② 括起 `which/that` 定语拖车与 `the notion that` 同位语 ➔ ③ 跳过句中 `-ed` 被动分词与句尾 `, -ing` 结果伴随，直取主句真谓语！\n• **听力封卷三查**：① 查改口后真词 ➔ ② 查不可数零复数（`infrastructure/equipment/luggage`）➔ ③ 查可数复数 `-s/-ies`（`subsidies/priorities/strategies`）！",
                 "visualExample": {
                     "sentence": "While public subsidies funded by taxpayers face debate, transport strategies that upgrade rural infrastructure remain crucial.",
                     "highlights": [
@@ -5143,7 +5328,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             "segments": [
                 {"text": "Regional authorities", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "originally planned", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "luxury highway tunnels,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "luxury highway tunnels across coastal hills,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "but", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "actually", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "public rail", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
@@ -5159,19 +5344,33 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 {"text": "allocated to clean trains", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "strain", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "annual budgets,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "ministers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "recognize", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "that modernized railways reduce freight delays significantly.", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Therefore,", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "it remains", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "crucial", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "crucial"},
                 {"text": "that", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "ministers", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "transport departments", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "implement", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "implement"},
                 {"text": "a long-term", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "strategy", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "strategy"},
                 {"text": "backed by strict safety", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
                 {"text": "regulations", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "regulation"},
-                {"text": "to connect remote mountain towns", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
-                {"text": "with regional employment hubs.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
+                {"text": "across every provincial corridor.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "Commuters", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "who previously drove private cars", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "now prefer", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "express rail passes,", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "saving substantial fuel expenses during winter months.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "When", "grammarRole": "connector", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "rural stations connect remote mountain towns with regional employment hubs,", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "local small businesses", "grammarRole": "subject", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "gain", "grammarRole": "verb", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "reliable access", "grammarRole": "object", "isTargetVocab": False, "vocabWord": ""},
+                {"text": "to wider markets.", "grammarRole": "modifier", "isTargetVocab": False, "vocabWord": ""}
             ],
-            "fullZhTranslation": "区域当局原本规划修建豪华高速公路隧道，但实际上公共铁路基础设施反而成了他们的头号优先事项。尽管拨给清洁列车的慷慨财政补贴给年度预算带来了压力，但部长们实施一项有严格安全法规支撑的长期战略来将偏远山区城镇与区域就业中心连接起来，依然至关重要。",
+            "fullZhTranslation": "区域当局原本规划在沿海山丘修建豪华高速公路隧道，但实际上公共铁路基础设施反而成了他们的头号优先事项。尽管拨给清洁列车的慷慨财政补贴给年度预算带来了压力，但部长们认识到现代化铁路能显著减少货运延误。因此，交通部门在每条省级走廊实施一项有严格安全法规支撑的长期战略，依然至关重要。以前开私家车的通勤族如今更青睐快轨通票，在冬季月份节省了可观的燃油开支。当乡村车站将偏远山区城镇与区域就业中心连接起来时，当地小微企业便获得了通往更广阔市场的可靠渠道。",
             "comprehensionCheck": {
                 "question": "识破首句的 originally... but actually... instead 转折排雷结构！区域当局最终确定的头号优先事项（top priority）是什么？",
                 "options": [
@@ -5261,6 +5460,6 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 ]
             }
         ],
-        "optionalSearchKeywords": ["雅思听力 转折干扰项 sorry I meant actually used to", "剑桥雅思阅读 40词长难句三刀拆解法"]
+        "optionalSearchKeywords": ["雅思听力 转折干扰项 sorry I meant actually used to", "剑桥雅思阅读 25词复合长句三刀拆解法"]
     },
 ]

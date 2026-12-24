@@ -78,7 +78,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
   );
 
   if (loading || !pack || !currentSentence) {
-    return <div className="p-10 text-center text-xs text-slate-500">正在加载剑桥同构 100 句长难句精拆库...</div>;
+    return <div className="p-10 text-center text-xs text-slate-500">正在加载 100 句学术长难句精拆专库...</div>;
   }
 
   const solvedCount = Object.keys(solvedSet).length;
@@ -108,7 +108,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base font-extrabold">
-              🦴 剑桥同构 100 句长难句剥洋葱专库（已拆透 {solvedCount} / {pack.sentences.length} 句）
+              🦴 100 句学术长难句剥洋葱专库（按句长与从句层数循序渐进 · 已拆透 {solvedCount} / {pack.sentences.length} 句）
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
               先用「一键高亮主干」把 35 词复合句缩成 6 词简单句看懂结构，再切到「双模回译造句」亲手拼/敲出来，彻底打通阅读与大作文！
@@ -180,13 +180,23 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
         <div className="md:col-span-8 space-y-4">
           <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="px-2.5 py-0.5 rounded-md bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-mono text-xs font-extrabold">
                   {currentSentence.sentenceId}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-md bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-bold">
                   {currentSentence.category}
                 </span>
+                {currentSentence.stageId && (
+                  <span className="px-2 py-0.5 rounded-md bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                    对应 {currentSentence.stageId.replace('stage_', '第 ')} 阶
+                  </span>
+                )}
+                {currentSentence.wordCount && (
+                  <span className="text-[11px] font-mono text-slate-400">
+                    {currentSentence.wordCount} 词{currentSentence.clauseDepth !== undefined ? ` · 从句层数 ${currentSentence.clauseDepth}` : ''}
+                  </span>
+                )}
               </div>
 
               <div className="flex items-center gap-2 text-xs">

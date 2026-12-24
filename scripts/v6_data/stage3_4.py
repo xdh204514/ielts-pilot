@@ -110,32 +110,37 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "slideId": "L3.1_s3",
                 "badge": "考场避坑 3/3",
-                "headline": "变形四：反义词 + 否定词（正话反说，极性不变）",
+                "headline": "变形四：反义否定与部分倒装（Rarely did / Far from，极性不变）",
                 "explanation": (
-                    "很多同学一在原文看到 not / hardly / far from 就条件反射选 FALSE，结果正中圈套！"
-                    "考官最爱『否定词 + 反义词』正话反说：did not fluctuate（没有波动）= remained stable（保持稳定）；"
-                    "far from negligible（绝非微不足道）= considerable / substantial（相当显著）。负负得正，极性完全一致！"
+                    "进入第三阶真题长句，考官不仅爱用『否定词 + 反义词』正话反说（did not fluctuate = remained stable；"
+                    "far from negligible = substantial），更常把否定副词提到句首触发【部分倒装】（如 `Rarely did... fluctuate` / `Seldom do...`），"
+                    "甚至在主谓之间插入双破折号解释说明（`— even during fierce typhoons —`）。切记：部分倒装只是强调否定频率，负负得正后极性完全一致！"
                 ),
                 "visualExample": {
-                    "sentence": "Coastal mangrove coverage did not fluctuate despite fierce seasonal typhoons.",
+                    "sentence": "Rarely did coastal mangrove coverage fluctuate — even during fierce seasonal typhoons — across the protected delta.",
                     "highlights": [
                         {
-                            "text": "Coastal mangrove coverage",
+                            "text": "Rarely did",
+                            "role": "signal",
+                            "label": "否定副词句首部分倒装（几乎从未 = did not）",
+                        },
+                        {
+                            "text": "coastal mangrove coverage",
                             "role": "subject",
                             "label": "核心主语（沿海红树林覆盖面积）",
                         },
                         {
-                            "text": "did not fluctuate",
-                            "role": "signal",
-                            "label": "反义否定替换（负负得正 = remained stable 保持稳定）",
+                            "text": "fluctuate",
+                            "role": "verb",
+                            "label": "与 Rarely 构成反义否定替换（很少波动 = remained largely stable）",
                         },
                         {
-                            "text": "despite fierce seasonal typhoons",
+                            "text": "— even during fierce seasonal typhoons —",
                             "role": "modifier",
-                            "label": "让步状语挂件",
+                            "label": "双破折号插入让步状语（阅读定位时可先跳过抓主干）",
                         },
                     ],
-                    "zhTranslation": "尽管遭遇了猛烈的季节性台风，沿海红树林覆盖面积并未出现波动。",
+                    "zhTranslation": "在受保护的三角洲地区，即便遭遇猛烈的季节性台风，沿海红树林覆盖面积也几乎从未出现波动。",
                 },
                 "quickCheck": {
                     "question": "原文写某项生态损失『was far from negligible』，若题干写『had a minimal impact』，应作何判断？",
@@ -220,31 +225,47 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "segments": [
                 {"text": "For centuries,", "grammarRole": "modifier"},
                 {"text": "indigenous wildflowers", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "indigenous"},
-                {"text": "remained", "grammarRole": "verb"},
+                {"text": "remained remarkably", "grammarRole": "verb"},
                 {"text": "abundant", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "abundant"},
-                {"text": "across alpine valleys where herds grazed only in late summer.", "grammarRole": "modifier"},
-                {"text": "However,", "grammarRole": "connector"},
-                {"text": "when intensive livestock farming expanded,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "livestock"},
-                {"text": "pasture quality", "grammarRole": "subject"},
-                {"text": "began to deteriorate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "deteriorate"},
-                {"text": "rapidly.", "grammarRole": "modifier"},
-                {"text": "Heavy hooves", "grammarRole": "subject"},
-                {"text": "helped accelerate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "accelerate"},
-                {"text": "soil loss", "grammarRole": "object"},
-                {"text": "along steep slopes.", "grammarRole": "modifier"},
+                {"text": "across high alpine valleys where nomadic shepherds grazed small flocks only during late summer.", "grammarRole": "modifier"},
+                {"text": "Rarely did", "grammarRole": "connector"},
+                {"text": "seasonal plant density", "grammarRole": "subject"},
+                {"text": "fluctuate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "fluctuate"},
+                {"text": "under this low-intensity cycle, because deep perennial root networks anchored thin mountain soils against snowmelt runoff.", "grammarRole": "modifier"},
+                {"text": "It was", "grammarRole": "connector"},
+                {"text": "the rapid expansion of commercial livestock farming", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "livestock"},
+                {"text": "— rather than any measurable drop in regional precipitation —", "grammarRole": "modifier"},
+                {"text": "that caused fragile upland pastures to deteriorate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "deteriorate"},
+                {"text": "after 1980.", "grammarRole": "modifier"},
+                {"text": "Not only did", "grammarRole": "connector"},
+                {"text": "crowded cattle hooves", "grammarRole": "subject"},
+                {"text": "accelerate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "accelerate"},
+                {"text": "topsoil erosion along steep limestone ridges,", "grammarRole": "object"},
+                {"text": "but nitrogen-rich manure also allowed aggressive weeds to crowd out nectar-bearing herbs.", "grammarRole": "modifier"},
                 {"text": "Today,", "grammarRole": "modifier"},
-                {"text": "botanists", "grammarRole": "subject"},
+                {"text": "field botanists", "grammarRole": "subject"},
                 {"text": "warn", "grammarRole": "verb"},
-                {"text": "that pollinator declines are far from negligible,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "negligible"},
-                {"text": "because", "grammarRole": "connector"},
-                {"text": "rare mountain butterflies", "grammarRole": "subject"},
+                {"text": "that resulting pollinator losses — documented across forty survey plots — are far from negligible,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "negligible"},
+                {"text": "and", "grammarRole": "connector"},
+                {"text": "several endemic mountain butterflies", "grammarRole": "subject"},
                 {"text": "could vanish", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "vanish"},
-                {"text": "within a decade.", "grammarRole": "modifier"},
+                {"text": "altogether within a single decade unless rotational grazing quotas are restored.", "grammarRole": "modifier"},
+                {"text": "Consequently,", "grammarRole": "connector"},
+                {"text": "alpine conservation trusts", "grammarRole": "subject"},
+                {"text": "now compensate", "grammarRole": "verb"},
+                {"text": "local herders who fence off streamside flower corridors from June until mid-August,", "grammarRole": "object"},
+                {"text": "allowing perennial meadow seeds to mature before autumn hooves return.", "grammarRole": "modifier"},
+                {"text": "Preliminary three-year surveys", "grammarRole": "subject"},
+                {"text": "indicate", "grammarRole": "verb"},
+                {"text": "that native bumblebee visits rebound by nearly forty percent wherever late-season grazing rules are enforced.", "grammarRole": "object"},
             ],
             "fullZhTranslation": (
-                "几个世纪以来，在畜群仅于夏末放牧的高山河谷中，本土野花一直十分繁茂。然而，当集约化畜牧养殖扩大后，"
-                "草场质量开始迅速恶化。沉重的蹄子加速了陡坡上的水土流失。如今植物学家警告称，传粉昆虫的减少绝非微不足道，"
-                "因为珍稀高山蝴蝶可能在十年内绝迹。"
+                "几个世纪以来，在游牧牧民仅于夏末放牧小群牲畜的高山河谷中，本土野花一直十分繁茂。在这种低强度放牧周期下，"
+                "季节性植被密度几乎从未发生波动，因为深层多年生根系牢牢固住了浅薄的山地土壤以抵御融雪径流。正是 1980 年后商业化畜牧养殖的迅速扩张"
+                "——而非区域降水量的任何明显减少——导致脆弱的高山草场不断恶化。密集的牛蹄不仅加速了陡峭石灰岩山脊的表土流失，"
+                "富含氮素的粪便还让侵略性杂草挤占了蜜源草本植物的生存空间。如今，野外植物学家警告称，由此在四十个样地中记录到的传粉昆虫损失绝非微不足道；"
+                "除非恢复轮牧配额，否则数种高山特有蝴蝶可能在短短十年内彻底绝迹。因此，高山自然保护信托机构如今向每年六月至八月中旬围护溪畔野花廊道的当地牧民发放补贴，"
+                "让多年生草甸种子在秋季畜群返回前得以成熟。初步的三年调查表明，凡是严格执行晚季放牧规定的区域，本土熊蜂造访频次均回升了近四成。"
             ),
             "comprehensionCheck": {
                 "question": "根据短文同义替换逻辑，下列哪一项陈述与原文意思完全一致？",
@@ -324,31 +345,35 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "While seasonal rainfall in the basin did not fluctuate between 1990 and 2020, "
-                    "groundwater reserves deteriorated sharply due to unregulated agricultural pumping."
+                    "Hydrological records collected across forty weather stations reveal a striking contrast between surface weather and subterranean aquifers. "
+                    "While seasonal rainfall in the basin did not fluctuate between 1990 and 2020, deep groundwater reserves deteriorated sharply "
+                    "due to unregulated agricultural pumping for export orchards. Local wells that once flowed artesianally now require electric submersible pumps "
+                    "reaching eighty metres below the valley floor. Regional water boards have therefore proposed strict metering on commercial irrigation bores."
                 ),
                 "evidencePhrase": "seasonal rainfall in the basin did not fluctuate between 1990 and 2020",
                 "statement": "The amount of seasonal rain falling in the basin remained stable over the thirty-year period.",
                 "answer": "TRUE",
-                "step1Hint": "先借助句中的年份跨度定位前半句让步分句，再核对降雨量在这三十年间的变化状态描述。",
+                "step1Hint": "先在段落第二句借助起止年份锚点定位让步从句，再比对三十年间流域季节性降雨量的变化状态描述。",
                 "explanation": (
-                    "标准『反义双重否定 + 时间跨度归纳』同义替换！原文 did not fluctuate（没有波动）= 题干 remained stable（保持稳定）；"
-                    "between 1990 and 2020 = over the thirty-year period，意思 100% 吻合，选 TRUE！"
+                    "标准『反义双重否定 + 时间跨度归纳』同义替换！原文明确写道『While seasonal rainfall in the basin did not fluctuate between 1990 and 2020』，"
+                    "其中 did not fluctuate（未出现波动）等价于题干 remained stable（保持稳定），1990 至 2020 即三十年跨度，事实完全吻合！"
                 ),
             },
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Once invasive cane toads colonised the northern wetlands, native frogs, lizards, and small marsupials "
-                    "suffered far from negligible mortality rates."
+                    "Sugar-cane planters originally imported giant marine toads into northeastern Australia during the 1930s in a misguided attempt to control root beetles. "
+                    "Because the amphibians secrete potent cardiac toxins from shoulder glands, predators unfamiliar with the species lacked any natural evolutionary defence. "
+                    "Once invasive cane toads colonised the northern wetlands, native frogs, lizards, and small marsupials suffered far from negligible mortality rates. "
+                    "Wildlife sanctuaries now erect low perimeter fencing around breeding billabongs to keep adult toads out."
                 ),
                 "evidencePhrase": "suffered far from negligible mortality rates",
                 "statement": "Invasive cane toads caused only minimal deaths among indigenous wetland wildlife.",
                 "answer": "FALSE",
-                "step1Hint": "先定位主句列举本土湿地物种之后的结果谓语部分，再核对句末否定修饰语所表达的真实程度。",
+                "step1Hint": "先定位第三句蔗蟾蜍侵入北部湿地后的主句结果部分，再核对句末双重否定修饰语所表达的真实死亡率程度。",
                 "explanation": (
-                    "原文 native frogs, lizards, and small marsupials 上义归纳为 indigenous wetland wildlife，但关键考点写的是 "
-                    "far from negligible（绝非微不足道的，即死亡率很高），与题干 only minimal deaths（仅造成极少死亡）正面相反，选 FALSE！"
+                    "原文第三句指出『native frogs, lizards, and small marsupials suffered far from negligible mortality rates』：具体物种名单上义归纳为 indigenous wetland wildlife，"
+                    "而 far from negligible（绝非微不足道，即死亡率极高）与题干 only minimal deaths（仅造成极少死亡）正面冲突！"
                 ),
             },
             {
@@ -390,23 +415,28 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "slideId": "L3.2_s1",
                 "badge": "核心方法 1/3",
-                "headline": "三级定位锚点：专挑考官『改不掉』的硬骨头划！",
+                "headline": "三级定位锚点 + 强调句（It was ... that）三秒锁门牌！",
                 "explanation": (
-                    "为什么你拿着题干去扫读，扫了两遍还找不到在哪一段？因为你划错了定位词！"
-                    "【一级铁锚】年代数字（1858 / 35%）、大写专名（Brunel / Lloyds）——视觉跳出，极少改写；"
-                    "【二级铜锚】具体器物或带连字符专业名词（gutta-percha / telegraph apparatus）——难以换词；"
-                    "【三级废锚】全文主题词与普通动词（history / develop / trade）——满篇都是，拿它定位必迷路！"
+                    "为什么你拿着题干扫读两遍还找不到在哪一段？因为你划错了定位词，或者被第三阶长句外壳晃花了眼！"
+                    "【一级铁锚】年代数字（1858 / 35%）、大写专名（Cyrus Field / Lloyds）——视觉跳出，极少改写；"
+                    "【二级铜锚】具体器物或连字符专业名词（gutta-percha / telegraph apparatus）——难以换词；"
+                    "尤其注意剑桥长句常把铁锚放进【强调句 `It was ... that`】与【双破折号插入语】中聚光放大——跳过破折号背景，铁锚与核心谓语一眼锁定！"
                 ),
                 "visualExample": {
-                    "sentence": "In 1858, financier Cyrus Field funded the first transatlantic telegraph apparatus.",
+                    "sentence": "It was in 1858 — after three failed Atlantic voyages — that financier Cyrus Field funded the first transatlantic telegraph apparatus.",
                     "highlights": [
                         {
-                            "text": "1858",
+                            "text": "It was in 1858",
                             "role": "signal",
-                            "label": "一级铁锚（四位年份数字，扫读 1 秒锁定）",
+                            "label": "强调句聚光铁锚（四位年份数字，扫读 1 秒锁定）",
                         },
                         {
-                            "text": "Cyrus Field",
+                            "text": "— after three failed Atlantic voyages —",
+                            "role": "modifier",
+                            "label": "双破折号补充背景（先跳过，直接连向后面 that 从句！）",
+                        },
+                        {
+                            "text": "financier Cyrus Field",
                             "role": "subject",
                             "label": "一级铁锚（大写人名专名，原文绝不改写）",
                         },
@@ -415,13 +445,8 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                             "role": "verb",
                             "label": "考点动词（极易被替换为 financed / backed）",
                         },
-                        {
-                            "text": "telegraph apparatus",
-                            "role": "object",
-                            "label": "二级铜锚（具体技术装置名词）",
-                        },
                     ],
-                    "zhTranslation": "1858 年，金融家赛勒斯·菲尔德资助了第一套跨大西洋电报装置。",
+                    "zhTranslation": "正是在 1858 年——经历了三次失败的大西洋航行之后——金融家赛勒斯·菲尔德资助了第一套跨大西洋电报装置。",
                 },
                 "quickCheck": {
                     "question": "题干：『Maritime trade expanded rapidly after the Suez Canal opened in 1869.』哪组词是最优的一级铁锚？",
@@ -437,37 +462,38 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "slideId": "L3.2_s2",
                 "badge": "核心方法 2/3",
-                "headline": "顺序 vs 乱序题型总表：决定考场生死的做题优先级！",
+                "headline": "顺序 vs 乱序题型总表 + Not only 部分倒装句主干抓取！",
                 "explanation": (
                     "剑桥全 8 大阅读题型严格分为两大阵营，做错先后顺序会浪费 10 分钟以上："
-                    "【四大顺序题型（优先做，可用三明治夹逼定位）】① 填空题（局部绝大多数顺序）② T/F/NG 判断题 ③ 单选题 ④ 句首配句尾题；"
-                    "【四大乱序题型（捆绑平行做或最后收尾）】⑤ List of Headings（按段顺推）⑥ 人名观点配对（全篇圈人名）⑦ 多选题（局部集中）⑧ Which paragraph contains...（全篇乱序恶魔，必须最后做！）。"
+                    "【四大顺序题型（优先做，可用三明治夹逼定位）】① 填空题 ② T/F/NG 判断题 ③ 单选题 ④ 句首配句尾题；"
+                    "【四大乱序题型（捆绑平行做或最后收尾）】⑤ List of Headings ⑥ 人名观点配对 ⑦ 多选题 ⑧ Which paragraph contains...（最后做！）。"
+                    "定位到长句时，若遇到 `Not only did + 主语 + 动词原形` 部分倒装结构，记住助动词 `did` 只是倒装外壳，真正考点在后面的实义动词原形与 `but... also` 递进分句！"
                 ),
                 "visualExample": {
-                    "sentence": "Subsequent maritime trials between Bristol and Cork proved that copper cables outperformed iron wires.",
+                    "sentence": "Not only did maritime trials between Bristol and Cork prove that copper cables outperformed iron wires, but insurance rates also fell.",
                     "highlights": [
                         {
-                            "text": "Subsequent maritime trials",
-                            "role": "subject",
-                            "label": "主语",
+                            "text": "Not only did",
+                            "role": "signal",
+                            "label": "句首部分倒装信号（助动词 did 提前，后面还原动词原形 prove）",
                         },
                         {
                             "text": "Bristol and Cork",
                             "role": "signal",
-                            "label": "第 3 题铁锚（锁定下界后，倒推上方夹层即可抓出无铁锚的第 2 题）",
+                            "label": "一级地名铁锚（锁定下界后，倒推上方夹层即可抓出无铁锚的上一题）",
                         },
                         {
-                            "text": "proved",
+                            "text": "prove",
                             "role": "verb",
-                            "label": "核心谓语",
+                            "label": "核心实义谓语",
                         },
                         {
                             "text": "that copper cables outperformed iron wires",
                             "role": "object",
-                            "label": "宾语从句考点",
+                            "label": "宾语从句比较考点",
                         },
                     ],
-                    "zhTranslation": "随后在布里斯托尔与科克之间进行的航海试验表明，铜缆性能优于铁线。",
+                    "zhTranslation": "在布里斯托尔与科克之间进行的航海试验不仅证明了铜缆性能优于铁线，还使海运保险费率随之下降。",
                 },
                 "quickCheck": {
                     "question": "某篇文章同时配了『Q14-18 段落细节配对（Which paragraph contains...）』和『Q19-23 T/F/NG 判断题』，最高效的策略是？",
@@ -584,30 +610,49 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "title": "海底电报与远洋贸易革命（Submarine Telegraphy and Trade）",
             "segments": [
                 {"text": "Before 1850,", "grammarRole": "modifier"},
+                {"text": "seldom did", "grammarRole": "connector"},
                 {"text": "maritime merchants", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "maritime"},
-                {"text": "waited", "grammarRole": "verb"},
-                {"text": "months", "grammarRole": "object"},
-                {"text": "for price updates carried by wooden mail ships.", "grammarRole": "modifier"},
+                {"text": "receive", "grammarRole": "verb"},
+                {"text": "overseas commodity quotes", "grammarRole": "object"},
+                {"text": "in less than three months, because wooden mail packets remained at the mercy of winter gales.", "grammarRole": "modifier"},
                 {"text": "In 1851,", "grammarRole": "modifier"},
                 {"text": "British engineers", "grammarRole": "subject"},
                 {"text": "helped pioneer", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "pioneer"},
-                {"text": "an insulated undersea apparatus", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "apparatus"},
-                {"text": "across the English Channel.", "grammarRole": "modifier"},
-                {"text": "Once inventors secured", "grammarRole": "modifier"},
-                {"text": "crucial patent rights", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "patent"},
-                {"text": "for gutta-percha rubber,", "grammarRole": "modifier"},
+                {"text": "an armoured submarine telegraph apparatus", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "apparatus"},
+                {"text": "across the English Channel, linking London stockbrokers directly with Paris exchanges.", "grammarRole": "modifier"},
+                {"text": "It was", "grammarRole": "connector"},
+                {"text": "only after chemists secured crucial patent rights", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "patent"},
+                {"text": "for gutta-percha rubber — a natural Malaysian tree latex impervious to cold saltwater —", "grammarRole": "modifier"},
+                {"text": "that", "grammarRole": "connector"},
+                {"text": "deep-ocean copper wires", "grammarRole": "subject"},
+                {"text": "survived", "grammarRole": "verb"},
+                {"text": "crushing seabed pressures without short-circuiting.", "grammarRole": "modifier"},
+                {"text": "Not only did", "grammarRole": "connector"},
                 {"text": "instant cable dispatches", "grammarRole": "subject"},
-                {"text": "transformed", "grammarRole": "verb"},
-                {"text": "how ports traded perishable merchandise.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "merchandise"},
-                {"text": "As chronological shipping ledgers from Lloyds confirm,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "chronological"},
-                {"text": "visual coastal beacons", "grammarRole": "subject"},
+                {"text": "transform", "grammarRole": "verb"},
+                {"text": "how distant ports priced perishable merchandise", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "merchandise"},
+                {"text": "such as tea and grain, but idle warehouse inventories also shrank dramatically.", "grammarRole": "modifier"},
+                {"text": "As chronological shipping ledgers preserved at Lloyds confirm,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "chronological"},
+                {"text": "hilltop optical semaphore beacons", "grammarRole": "subject"},
                 {"text": "rapidly became", "grammarRole": "verb"},
-                {"text": "obsolete.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "obsolete"},
+                {"text": "obsolete", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "obsolete"},
+                {"text": "along major European coastlines within a single decade.", "grammarRole": "modifier"},
+                {"text": "By 1872,", "grammarRole": "modifier"},
+                {"text": "steamship underwriters in Liverpool and Amsterdam", "grammarRole": "subject"},
+                {"text": "could verify", "grammarRole": "verb"},
+                {"text": "distant harbour departures within twenty minutes,", "grammarRole": "object"},
+                {"text": "eliminating speculative grain hoarding whenever bad weather delayed Atlantic fleets.", "grammarRole": "modifier"},
+                {"text": "Global wholesale price gaps between exporting colonies and European mills", "grammarRole": "subject"},
+                {"text": "consequently narrowed", "grammarRole": "verb"},
+                {"text": "to historic lows across the late nineteenth century.", "grammarRole": "modifier"},
             ],
             "fullZhTranslation": (
-                "1850 年以前，海事商人们要苦等数月才能收到木制邮船捎来的价格动态。1851 年，英国工程师率先在英吉利海峡铺设了"
-                "一套绝缘海底电报装置。一旦发明家拿到了古塔胶的关键专利权，即时电缆电报便彻底改变了港口交易易腐货物的方式。"
-                "正如劳合社按时间顺序记载的航运账本所证实的那样，沿海视觉灯塔信号很快就淘汰了。"
+                "1850 年以前，由于木制邮船受制于冬季狂风，海事商人很少能在三个月内收到海外大宗商品报价。1851 年，英国工程师率先在英吉利海峡铺设了"
+                "一套装甲海底电报装置，将伦敦证券经纪人与巴黎交易所直接连通。正是直到化学家拿到了古塔胶——一种不透冰冷海水的马来西亚天然树胶——的关键专利权之后，"
+                "深海铜线才得以承受住海底的巨大水压而不发生短路。即时电缆电报不仅彻底改变了远洋港口为茶叶、谷物等易腐商品货物定价的方式，还使闲置仓库库存大幅缩减。"
+                "正如劳合社保存的按时间顺序记载的航运账本所证实的那样，欧洲主要海岸线上的山顶光学信号塔在短短十年内便被彻底淘汰了。"
+                "到 1872 年，利物浦与阿姆斯特丹的轮船保险商能在二十分钟内核实远方港口的启航动态，消除了恶劣天气延误大西洋船队时的投机性谷物囤积；"
+                "出口殖民地与欧洲加工厂之间的全球批发价差也因此在十九世纪后期收窄至历史最低水平。"
             ),
             "comprehensionCheck": {
                 "question": "假如题干问『gutta-percha rubber（古塔胶）』的作用，你在扫读时应该用什么策略最快锁死答案句？",
@@ -698,16 +743,18 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "In 1851, British engineers helped pioneer an insulated undersea apparatus across the English Channel, "
-                    "and visual coastal beacons rapidly became obsolete soon afterwards."
+                    "Before insulated copper conductors crossed narrow sea straits, coastal authorities maintained chains of wooden shutter towers on windswept headlands. "
+                    "Operators squinted through brass telescopes to relay brief shipping alerts whenever fog cleared. "
+                    "In 1851, British engineers helped pioneer an armoured undersea apparatus across the English Channel, transmitting market prices in minutes regardless of visibility. "
+                    "Consequently, visual coastal beacons rapidly became obsolete within a single decade as port authorities dismantled hilltop signal stations."
                 ),
-                "evidencePhrase": "visual coastal beacons rapidly became obsolete soon afterwards",
-                "statement": "Coastal signal beacons continued to replace undersea cables well after 1851.",
-                "answer": "FALSE",
-                "step1Hint": "先借助四位年份数字锁定对应复合句，再核对后半句关于沿海视觉信号塔后续命运的谓语表述。",
+                "evidencePhrase": "visual coastal beacons rapidly became obsolete within a single decade",
+                "statement": "Optical signal stations along the coast quickly fell out of use during the ten years following the 1851 cable crossing.",
+                "answer": "TRUE",
+                "step1Hint": "先利用第三句的四位年份锚点确定时间基准，再在末句因果副词之后核对沿海视觉信号设施随后十年的命运。",
                 "explanation": (
-                    "靠 1851 与 coastal beacons 3 秒敲对门牌号后，核对考点词：原文说沿海视觉信号塔『rapidly became obsolete（迅速被淘汰）』，"
-                    "题干却说它『继续取代海底电缆』，事实完全颠倒，必选 FALSE！"
+                    "铁锚定位 + 考点同义验证！由 1851 顺推至末句『Consequently, visual coastal beacons rapidly became obsolete within a single decade』："
+                    "visual coastal beacons 对应 Optical signal stations along the coast，rapidly became obsolete 等价于 quickly fell out of use，within a single decade 对应 during the ten years following，完全吻合！"
                 ),
             },
             {
@@ -961,23 +1008,43 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 {"text": "In 1996,", "grammarRole": "modifier"},
                 {"text": "regional archaeologists", "grammarRole": "subject"},
                 {"text": "began to excavate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "excavate"},
-                {"text": "deep limestone caves", "grammarRole": "object"},
-                {"text": "bordering an arid desert plateau.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "arid"},
-                {"text": "Inside tightly sealed clay jars,", "grammarRole": "modifier"},
-                {"text": "near-zero cave humidity", "grammarRole": "subject"},
-                {"text": "helped preserve", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "preserve"},
+                {"text": "a network of deep limestone caves", "grammarRole": "object"},
+                {"text": "bordering an arid desert plateau where annual rainfall scarcely exceeds two centimetres.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "arid"},
+                {"text": "It was", "grammarRole": "connector"},
+                {"text": "the near-zero cave humidity inside bitumen-sealed clay jars", "grammarRole": "subject"},
+                {"text": "— shielded from both ultraviolet light and burrowing insects —", "grammarRole": "modifier"},
+                {"text": "that helped preserve", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "preserve"},
                 {"text": "hundreds of fragile linen scroll fragments", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "fragment"},
-                {"text": "and", "grammarRole": "connector"},
-                {"text": "kept delicate mineral pigments", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "pigment"},
-                {"text": "remarkably intact across twenty centuries.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "intact"},
-                {"text": "One prized bronze artifact", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "artifact"},
+                {"text": "dating back to the third century BCE.", "grammarRole": "modifier"},
+                {"text": "Not only did", "grammarRole": "connector"},
+                {"text": "this stable microclimate", "grammarRole": "subject"},
+                {"text": "keep delicate mineral pigments", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "pigment"},
+                {"text": "such as lapis lazuli and cinnabar remarkably intact across twenty-two centuries,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "intact"},
+                {"text": "but organic reed bindings also retained their original tensile flexibility.", "grammarRole": "modifier"},
+                {"text": "Beneath the lowest stone bench,", "grammarRole": "modifier"},
+                {"text": "one prized bronze artifact", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "artifact"},
                 {"text": "even carried", "grammarRole": "verb"},
-                {"text": "a clear royal inscription", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "inscription"},
-                {"text": "recording ancient provincial grain taxes.", "grammarRole": "modifier"},
+                {"text": "a legible royal inscription", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "inscription"},
+                {"text": "recording provincial grain taxes, caravan customs duties, and oasis water rations.", "grammarRole": "modifier"},
+                {"text": "By contrast,", "grammarRole": "connector"},
+                {"text": "parchment sheets recovered from damp coastal marshes nearby", "grammarRole": "subject"},
+                {"text": "had disintegrated", "grammarRole": "verb"},
+                {"text": "almost completely because saline groundwater corroded their collagen fibres.", "grammarRole": "modifier"},
+                {"text": "To avoid shattering brittle dry linen during transport,", "grammarRole": "modifier"},
+                {"text": "museum conservators", "grammarRole": "subject"},
+                {"text": "constructed", "grammarRole": "verb"},
+                {"text": "nitrogen-filled acrylic chambers regulated at twelve percent relative humidity.", "grammarRole": "object"},
+                {"text": "Multispectral infrared cameras", "grammarRole": "subject"},
+                {"text": "subsequently revealed", "grammarRole": "verb"},
+                {"text": "faded carbon marginalia that remained invisible under ordinary museum spotlights.", "grammarRole": "object"},
             ],
             "fullZhTranslation": (
-                "1996 年，地区考古学家开始发掘毗邻干旱沙漠高原的深层石灰岩洞穴。在严密密封的陶罐内，接近零湿度的洞穴环境帮助保存了"
-                "数百块脆弱的亚麻卷轴残片，并使精细的矿物颜料在两千年间保持得惊人完好。一件珍贵的青铜文物甚至刻有清晰的皇家铭文，记载着古代行省谷物税。"
+                "1996 年，地区考古学家开始发掘毗邻干旱沙漠高原的一处深层石灰岩洞穴网，那里的年降雨量几乎不超过两厘米。正是沥青密封陶罐内"
+                "接近零湿度的洞穴环境——既隔绝了紫外线，又免受穴居昆虫啃噬——帮助保存了数百块可追溯至公元前 3 世纪的脆弱亚麻卷轴残片。"
+                "这种稳定的微气候不仅使青金石与朱砂等精细矿物颜料在二十二个世纪里保持得惊人完好，有机芦苇装订线也保留了原有的抗拉柔韧性。"
+                "在最底层的石凳下方，一件珍贵的青铜文物甚至刻有清晰可读的皇家铭文，记载着行省谷物税、商队关税与绿洲配水定额。"
+                "相比之下，在附近潮湿沿海沼泽出土的羊皮纸因含盐地下水腐蚀胶原纤维，几乎已彻底碎裂解体。为防止干燥脆化的亚麻残片在运输途中碎裂，"
+                "博物馆修复师建造了相对湿度恒定在 12% 的充氮亚克力保护舱；多光谱红外相机随后还显现出了在普通展馆射灯下肉眼不可见的褪色炭墨批注。"
             ),
             "comprehensionCheck": {
                 "question": "摘要填空题（ONE WORD ONLY）：『Sealed jars with no moisture kept delicate mineral colours ____, while a bronze object bore a tax ____.』依次应填？",
@@ -1047,67 +1114,73 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 ),
             },
             {
-                "kind": "multi_question_passage",
-                "title": "Summary 与笔记填空实战微靶场：冰川冻土考古（Frozen Steppe Tombs）",
-                "paragraphs": [
-                    {
-                        "label": "A",
-                        "text": (
-                            "High in the Altai Mountains, rainwater seeping into burial chambers froze into solid underground lenses of ice. "
-                            "Unlike humid lowland graves where organic textiles decayed within decades, this natural permafrost vault kept felt carpets, "
-                            "carved cedar saddles, and horse harnesses remarkably intact for over two thousand years. "
-                            "Russian archaeologists first excavated these frozen timber tombs during the late 1920s, recovering vivid blue dye pigments derived from wild woad plants."
-                        ),
-                    },
-                    {
-                        "label": "B",
-                        "text": (
-                            "In recent summers, however, rising alpine temperatures have begun to thaw shallow burial mounds across the high plateau. "
-                            "Once warm oxygen and seasonal meltwater penetrate the protective timber walls, soil bacteria rapidly destroy ancient leather and wool artifacts. "
-                            "To prevent irreversible cultural loss, international conservation teams now deploy solar-powered ground radar to locate threatened tombs "
-                            "before carefully extracting delicate wooden sculptures for climate-controlled museum storage."
-                        ),
-                    },
+                "kind": "gap_completion",
+                "title": "Summary 摘要原词浓缩填空（阿尔泰冰封冻土古墓）",
+                "variant": "summary",
+                "source": "reading",
+                "passage": (
+                    "High in the Altai Mountains, rainwater seeping into stone burial chambers froze into solid underground lenses of ice. "
+                    "Unlike humid lowland graves where organic textiles decayed within decades, this natural permafrost vault kept felt carpets, "
+                    "carved cedar saddles, and horse harnesses remarkably intact for over two thousand years. Russian archaeologists first excavated "
+                    "these frozen timber tombs during the late 1920s, recovering vivid blue dye pigments derived from wild woad plants. "
+                    "Today, because warming summers threaten shallow mounds, conservation teams deploy solar-powered ground radar to locate endangered chambers "
+                    "before bacterial rot can set in."
+                ),
+                "wordLimit": "ONE WORD ONLY",
+                "template": (
+                    "In the Altai Mountains, subterranean ice protected organic items like carpets and wooden saddles, whereas fabrics buried in damp lowland tombs rapidly [0]. "
+                    "Excavations conducted in the late 1920s revealed bright blue [1] extracted from woad plants, and modern teams now use solar-powered [2] to detect threatened graves."
+                ),
+                "answers": [["decayed"], ["pigments"], ["radar"]],
+                "explanation": (
+                    "第 1 空由对比连词 whereas 对齐原文第二句『Unlike humid lowland graves where organic textiles decayed within decades』，主语 fabrics 后填过去式动词原词 decayed；"
+                    "第 2 空靠 1920s 与 woad plants 锁定『vivid blue dye pigments』，填复数名词 pigments；"
+                    "第 3 空靠 solar-powered 连字符定语锁定末句『deploy solar-powered ground radar』，在 ONE WORD ONLY 限制下直取核心器械名词 radar！"
+                ),
+            },
+            {
+                "kind": "gap_completion",
+                "title": "Sentence 句子语法卡槽原词填空（赫库兰尼姆炭化纸莎草卷轴）",
+                "variant": "sentence",
+                "source": "reading",
+                "passage": (
+                    "When Mount Vesuvius erupted in 79 CE, blasts of superheated gas carbonised eighteen hundred papyrus scrolls stored inside a seaside villa at Herculaneum. "
+                    "Buried beneath twenty metres of solidified volcanic tuff, the brittle cylinders survived groundwater seepage that ruined ordinary manuscripts elsewhere in Italy. "
+                    "Early eighteenth-century curators attempted to slice open several rolls with knives, shattering delicate outer layers into illegible flakes. "
+                    "Recently, physicists have combined high-energy X-ray tomography with machine-learning algorithms to read trace carbon ink without unrolling a single fragile sheet."
+                ),
+                "wordLimit": "NO MORE THAN TWO WORDS",
+                "template": (
+                    "1. Thick layers of hardened [0] shielded the carbonised Herculaneum scrolls from underground moisture.\n"
+                    "2. Eighteenth-century attempts to cut the cylinders open reduced their fragile exteriors to [1].\n"
+                    "3. Modern researchers employ X-ray scanning alongside [2] to decipher hidden characters non-invasively."
+                ),
+                "answers": [
+                    ["volcanic tuff"],
+                    ["illegible flakes"],
+                    ["machine-learning algorithms", "algorithms"],
                 ],
-                "questions": [
-                    {
-                        "qId": "q1",
-                        "qTypeLabel": "Summary 摘要词性预判填空（ONE WORD ONLY）",
-                        "prompt": "In the Altai Mountains, underground ice preserved organic items such as carpets and wooden saddles, whereas textiles in damp lowland graves quickly ____.",
-                        "options": ["intact", "pigments", "excavated", "decayed"],
-                        "correctIndex": 3,
-                        "explanation": "whereas 对比路标对齐 A 段第二句 `Unlike humid lowland graves where organic textiles decayed within decades`，主语 textiles 后缺不及物动词过去式，直填原词 `decayed`！",
-                    },
-                    {
-                        "qId": "q2",
-                        "qTypeLabel": "Note 笔记名词槽位填空（ONE WORD ONLY）",
-                        "prompt": "1920s discoveries: tombs yielded bright blue ____ made from wild woad plants.",
-                        "options": ["pigments", "harnesses", "chambers", "sculptures"],
-                        "correctIndex": 0,
-                        "explanation": "靠一级铁锚 `1920s` 与 `wild woad plants` 锁死 A 段末句：`recovering vivid blue dye pigments derived from wild woad plants`，bright blue 后缺复数核心名词 `pigments`！",
-                    },
-                    {
-                        "qId": "q3",
-                        "qTypeLabel": "Sentence 因果逻辑填空（ONE WORD ONLY）",
-                        "prompt": "Today, conservation teams use solar-powered ____ to detect endangered burial mounds before bacteria ruin leather goods.",
-                        "options": ["oxygen", "timber", "radar", "storage"],
-                        "correctIndex": 2,
-                        "explanation": "靠 `solar-powered` 连字符合成定语锁死 B 段末句 `deploy solar-powered ground radar to locate threatened tombs`，在 ONE WORD ONLY 限制下填核心器械名词 `radar`！",
-                    },
-                ],
+                "explanation": (
+                    "第 1 空 hardened 替换 solidified，shielded... from underground moisture 对应 survived groundwater seepage，填二词名词短语 volcanic tuff；"
+                    "第 2 空 Eighteenth-century 与 cut... open 对齐第三句 slice open，reduced... to 对应 shattering... into illegible flakes，填 illegible flakes；"
+                    "第 3 空 alongside 对齐 combined... with，在 NO MORE THAN TWO WORDS 规则下带连字符合成词算 1 词，故 machine-learning algorithms（2 词）或单填核心词 algorithms 均满分通过！"
+                ),
             },
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Once oxygen and meltwater penetrate the timber walls, bacteria rapidly destroy ancient leather and wool artifacts."
+                    "Permafrost burial mounds across the high Eurasian steppe remained frozen year-round for more than twenty-four centuries. "
+                    "In recent summers, however, rising alpine air temperatures have begun to thaw shallow chambers dug into south-facing slopes. "
+                    "Once warm oxygen and seasonal meltwater penetrate the protective larch timber walls, soil bacteria rapidly destroy ancient leather and wool artifacts. "
+                    "Emergency excavation crews must therefore stabilise damp textiles in portable freeze-dryers within hours of opening a tomb."
                 ),
-                "evidencePhrase": "bacteria rapidly destroy ancient leather and wool artifacts",
+                "evidencePhrase": "soil bacteria rapidly destroy ancient leather and wool artifacts",
                 "statement": "Ancient leather and wool objects remain undamaged even after meltwater enters the timber tombs.",
                 "answer": "FALSE",
-                "step1Hint": "先定位由时间连词引导的条件从句，再核对融水渗入墓壁之后主句对皮革与羊毛文物状态的描述。",
+                "step1Hint": "先定位第三句关于暖氧与季节性融水渗入落叶松木墓壁的时间条件句，再核对主句中微生物对皮革与羊毛文物造成的后果。",
                 "explanation": (
-                    "原文明确指出一旦氧气和融水渗入木墓壁，细菌就会『rapidly destroy（迅速摧毁）』皮革和羊毛文物，"
-                    "与题干『remain undamaged（依然完好无损）』正面冲突，选 FALSE！"
+                    "原文第三句明确指出，一旦氧气和融水穿透木质墓壁，『soil bacteria rapidly destroy ancient leather and wool artifacts』（土壤细菌会迅速摧毁古代皮革与羊毛文物），"
+                    "与题干 remain undamaged（保持完好无损）正面冲突，判 FALSE！"
                 ),
             },
             {
@@ -1352,33 +1425,50 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "熬夜疲劳与大脑记忆修复（Sleep Loss and Brain Recovery）",
             "segments": [
-                {"text": "Clinical trials show that", "grammarRole": "modifier"},
+                {"text": "Controlled clinical trials demonstrate that", "grammarRole": "modifier"},
                 {"text": "chronic sleep deprivation", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "chronic"},
-                {"text": "can inhibit", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "inhibit"},
-                {"text": "the neural pathways responsible for short-term recall.", "grammarRole": "object"},
-                {"text": "Volunteers suffering from daytime fatigue", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "fatigue"},
-                {"text": "displayed", "grammarRole": "verb"},
-                {"text": "slower cognitive reaction speeds", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "cognitive"},
-                {"text": "during laboratory tests.", "grammarRole": "modifier"},
+                {"text": "— defined as obtaining fewer than five hours of rest per night across consecutive weeks —", "grammarRole": "modifier"},
+                {"text": "can severely inhibit", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "inhibit"},
+                {"text": "the hippocampal neural pathways responsible for short-term spatial recall.", "grammarRole": "object"},
+                {"text": "Volunteers suffering from cumulative daytime fatigue", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "fatigue"},
+                {"text": "consistently displayed", "grammarRole": "verb"},
+                {"text": "slower cognitive reaction speeds and higher error rates", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "cognitive"},
+                {"text": "during complex vigilance tasks in university laboratories.", "grammarRole": "modifier"},
                 {"text": "Fortunately,", "grammarRole": "modifier"},
-                {"text": "such deficits", "grammarRole": "subject"},
+                {"text": "brain imaging confirms that", "grammarRole": "modifier"},
+                {"text": "such functional deficits", "grammarRole": "subject"},
                 {"text": "prove", "grammarRole": "verb"},
-                {"text": "predominantly reversible", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "reversible"},
-                {"text": "when participants resume regular rest schedules.", "grammarRole": "modifier"},
-                {"text": "However,", "grammarRole": "connector"},
-                {"text": "neurologists note that", "grammarRole": "modifier"},
-                {"text": "recovery", "grammarRole": "subject"},
-                {"text": "does not occur", "grammarRole": "verb"},
-                {"text": "exclusively during night sleep,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "exclusively"},
-                {"text": "because", "grammarRole": "connector"},
-                {"text": "brief afternoon naps", "grammarRole": "subject"},
-                {"text": "also stimulate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "stimulate"},
-                {"text": "synaptic repair.", "grammarRole": "object"},
+                {"text": "predominantly", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "predominantly"},
+                {"text": "reversible", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "reversible"},
+                {"text": "once exhausted participants resume regular eight-hour rest schedules over several recovery nights.", "grammarRole": "modifier"},
+                {"text": "Rarely does", "grammarRole": "connector"},
+                {"text": "cellular restoration", "grammarRole": "subject"},
+                {"text": "occur", "grammarRole": "verb"},
+                {"text": "exclusively during uninterrupted overnight sleep,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "exclusively"},
+                {"text": "however, because", "grammarRole": "connector"},
+                {"text": "twenty-minute afternoon naps", "grammarRole": "subject"},
+                {"text": "can also stimulate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "stimulate"},
+                {"text": "synaptic repair and clear metabolic waste from fatigued cortical tissue.", "grammarRole": "object"},
+                {"text": "It is", "grammarRole": "connector"},
+                {"text": "nonetheless vital that daytime rest remains brief,", "grammarRole": "modifier"},
+                {"text": "since", "grammarRole": "connector"},
+                {"text": "slumber extending beyond forty-five minutes", "grammarRole": "subject"},
+                {"text": "induces", "grammarRole": "verb"},
+                {"text": "groggy sleep inertia and delays natural melatonin release later that evening.", "grammarRole": "object"},
+                {"text": "Aviation regulators", "grammarRole": "subject"},
+                {"text": "therefore restrict", "grammarRole": "verb"},
+                {"text": "long-haul cockpit recovery naps to twenty-five minutes paired with bright cabin lighting afterwards.", "grammarRole": "object"},
+                {"text": "Controlled hospital ward trials", "grammarRole": "subject"},
+                {"text": "confirm", "grammarRole": "verb"},
+                {"text": "that night-shift nurses following identical twenty-minute rest protocols commit thirty percent fewer medication charting errors.", "grammarRole": "object"},
             ],
             "fullZhTranslation": (
-                "临床试验表明，长期睡眠剥夺会抑制负责短期记忆提取的神经通路。饱受日间疲劳困扰的志愿者在实验室测试中表现出更慢的"
-                "认知反应速度。幸运的是，当参与者恢复规律作息时，这类损伤在绝大多数情况下被证明是可逆的。然而神经学家指出，"
-                "大脑恢复并非唯独在夜间睡眠中发生，因为短暂的午后小睡同样能刺激突触修复。"
+                "受控临床试验表明，长期睡眠剥夺——定义为连续数周每晚睡眠不足五小时——会严重抑制负责短期空间记忆提取的海马体神经通路。"
+                "饱受累积性日间疲劳困扰的志愿者在大学实验室的复杂警觉性任务中，一贯表现出更慢的认知反应速度与更高的出错率。"
+                "幸运的是，脑成像证实，一旦疲惫的参与者在连续几个恢复夜里重新回到规律的八小时作息，这类功能性损伤在绝大多数情况下被证明是可逆的。"
+                "然而，细胞层面的修复几乎并非唯独在连续不断的夜间睡眠中发生，因为二十分钟的午后小睡同样能刺激突触修复，并清除疲劳皮层组织中的代谢废物。"
+                "尽管如此，日间小睡保持简短依然至关重要，因为超过四十五分钟的沉睡会引发昏沉的睡眠惰性，并推迟当晚天然褪黑素的分泌。"
+                "航空监管机构因此将长途驾驶舱恢复性小睡严格限制在二十五分钟以内，并在醒后辅以明亮客舱照明；受控病房试验也证实，遵循同样二十分钟小睡规程的夜班护士在用药记录上的差错减少了三成。"
             ),
             "comprehensionCheck": {
                 "question": "针对短文内容，如果题干写『Brain synaptic recovery takes place solely during overnight sleep』，正确判断是？",
@@ -1428,45 +1518,52 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Fortunately, such memory deficits prove predominantly reversible when sleep-deprived participants "
-                    "resume regular rest schedules."
+                    "Shift workers who rotate between midnight hospital duties and daytime errands often worry that disrupted circadian rhythms inflict permanent brain harm. "
+                    "Longitudinal neuroimaging of medical residents did detect temporary reductions in working-memory accuracy after four consecutive night shifts. "
+                    "Fortunately, such memory deficits prove predominantly reversible when sleep-deprived participants resume regular rest schedules for at least one week. "
+                    "Researchers still advise wards to cap consecutive overnight duties at three shifts to minimise clinical mistakes."
                 ),
-                "evidencePhrase": "prove predominantly reversible",
+                "evidencePhrase": "such memory deficits prove predominantly reversible",
                 "statement": "In the majority of cases, memory impairments linked to sleep loss can be restored to normal.",
                 "answer": "TRUE",
-                "step1Hint": "先借助句首副词定位主句系表结构，再比对原文程度修饰词及表语形容词与题干表述的范围是否一致。",
+                "step1Hint": "先在段落第三句顺着正向评价副词定位主句系表结构，再核对程度副词及表语形容词与题干范围是否对等。",
                 "explanation": (
-                    "严丝合缝的同义复述！predominantly = in the majority of cases（在绝大多数情况下），"
-                    "reversible = can be restored to normal（可逆转恢复正常），范围与极性完全一致，选 TRUE！"
+                    "严丝合缝的范围对等同义复述！原文第三句指出『Fortunately, such memory deficits prove predominantly reversible when sleep-deprived participants resume regular rest schedules』："
+                    "predominantly 对应 in the majority of cases（在绝大多数情况下），reversible 对应 can be restored to normal（可恢复正常），选 TRUE！"
                 ),
             },
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Caffeine intake temporarily masks subjective fatigue, yet high evening doses actively inhibit "
-                    "deep restorative sleep stages."
+                    "Many university students rely on concentrated espresso shots during exam weeks to push through late-night revision sessions in brightly lit libraries. "
+                    "By blocking adenosine receptors in the forebrain, caffeine intake temporarily masks subjective fatigue for three to four hours without replacing lost rest. "
+                    "Yet electroencephalogram recordings confirm that high evening doses actively inhibit deep restorative sleep stages throughout the following night. "
+                    "Participants consequently wake feeling unrefreshed despite spending seven full hours in bed, showing impaired verbal recall the next morning."
                 ),
                 "evidencePhrase": "high evening doses actively inhibit deep restorative sleep stages",
                 "statement": "Consuming large amounts of caffeine in the evening helps stimulate deep restorative sleep.",
                 "answer": "FALSE",
-                "step1Hint": "先顺着转折连词定位后半句关于晚间高剂量摄入的分句，再核对谓语动词与题干动作的极性方向。",
+                "step1Hint": "先顺着第三句句首转折连词定位脑电图实验结论，再核对晚间高剂量咖啡因对深度睡眠阶段的作用动词极性。",
                 "explanation": (
-                    "典型的动词极性反义对撞！原文明确写晚间高剂量咖啡因会『actively inhibit（显著抑制）』深度睡眠，"
-                    "题干却偷换成『stimulate（刺激促进）』，正面矛盾，选 FALSE！"
+                    "典型的动作极性反义对撞！原文第三句明确写道『high evening doses actively inhibit deep restorative sleep stages』（晚间高剂量会显著抑制深度恢复性睡眠），"
+                    "题干偷换成 helps stimulate（有助于刺激促进），极性完全相反，选 FALSE！"
                 ),
             },
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Neurologists note that synaptic recovery does not occur exclusively during night sleep, "
-                    "because brief afternoon naps also stimulate neural repair."
+                    "Early sleep textbooks treated uninterrupted eight-hour nocturnal rest as the sole window for clearing metabolic toxins from human brain tissue. "
+                    "Modern polysomnography studies of Mediterranean and East Asian office cohorts have revised that rigid assumption. "
+                    "Neurologists note that synaptic recovery does not occur exclusively during night sleep, because brief afternoon naps also stimulate neural repair. "
+                    "Even a controlled twenty-minute rest before three o'clock measurably sharpens late-afternoon pattern recognition."
                 ),
-                "evidencePhrase": "does not occur exclusively during night sleep",
+                "evidencePhrase": "synaptic recovery does not occur exclusively during night sleep",
                 "statement": "Neural repair in the brain happens only when a person sleeps at night.",
                 "answer": "FALSE",
-                "step1Hint": "先定位神经学家指出的宾语从句与原因从句，再核对原文关于夜间睡眠排他性及午后小睡的表述。",
+                "step1Hint": "先定位第三句神经学家对现代多导睡眠监测研究的总结，再核查突触恢复是否被限定在夜间睡眠单一时段。",
                 "explanation": (
-                    "绝对词 only 正面撞上原文的否定 `does not occur exclusively during night sleep` 以及并列补充 `afternoon naps also stimulate`，必选 FALSE！"
+                    "绝对词 only 正面撞上原文第三句的明确否定『synaptic recovery does not occur exclusively during night sleep, because brief afternoon naps also stimulate neural repair』，"
+                    "原文既否定了夜间排他性，又列出了午后小睡这一并列修复途径，铁证判 FALSE！"
                 ),
             },
             {
@@ -1485,6 +1582,218 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "permanent mental deficits",
                 ],
                 "fullSentence": "Chronic sleep loss can inhibit short-term memory, yet such cognitive fatigue remains predominantly reversible with regular rest.",
+            },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "城市微气候建筑与通风廊道工程 (Urban Microclimate Architecture and Wind-Corridor Design)",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": (
+                            "During calm midsummer nights, dense metropolitan centres routinely remain four to seven degrees Celsius warmer than surrounding farmland, "
+                            "a thermal anomaly meteorologists term the urban heat-island effect. Conventional municipal responses over the past three decades have relied "
+                            "predominantly on mechanical air-conditioning inside sealed glass towers. Yet this energy-intensive strategy triggers a self-reinforcing feedback loop: "
+                            "rooftop chiller units pump waste heat directly into narrow street canyons, raising outdoor ambient temperatures further and straining regional electricity grids "
+                            "precisely when peak evening demand surges. Hospital emergency admissions for heat exhaustion climb sharply whenever nocturnal minimum temperatures fail "
+                            "to drop below twenty-five degrees across inner residential wards. Urban climatologists therefore argue that sustainable cooling requires redesigning "
+                            "the physical geometry and surface materials of neighbourhoods rather than merely upgrading indoor compressors."
+                        ),
+                    },
+                    {
+                        "label": "B",
+                        "text": (
+                            "For years, the prevailing assumption among commercial developers held that applying reflective white coatings to flat roofs was sufficient to solve "
+                            "neighbourhood overheating. High-albedo roof membranes do bounce up to eighty percent of incoming solar radiation back toward the sky, measurably lowering "
+                            "attic temperatures on top floors and trimming upper-storey cooling bills. Empirical pedestrian-level measurements across Tokyo and Phoenix, however, "
+                            "directly contradict the belief that rooftop paint alone cools sidewalks fifty metres below. When tall curtain-wall buildings stand shoulder to shoulder "
+                            "perpendicular to prevailing sea breezes, stagnant hot air and vehicle exhaust remain trapped at street level regardless of how brightly upper roofs gleam. "
+                            "Infrared drone thermography further shows that unshaded glass facades bounce shortwave radiation downward onto dark crosswalks throughout late afternoon."
+                        ),
+                    },
+                    {
+                        "label": "C",
+                        "text": (
+                            "To flush trapped thermal plumes out of dense districts, wind-engineering teams in Stuttgart and Singapore pioneered stepped urban ventilation corridors "
+                            "aligned with nocturnal valley winds or coastal land-sea breezes. Using scale models inside boundary-layer wind tunnels, architects discovered that staggering "
+                            "building heights — placing low podium blocks upwind of taller towers — creates pressure differentials that draw cool airflow down into pedestrian avenues. "
+                            "Where postwar zoning codes once permitted continuous slab blocks along riverfronts, revised planning ordinances now mandate thirty-metre open breezeways "
+                            "linking hillside forests directly to downtown squares. Continuous linear parkways along abandoned railway embankments perform a similar aerodynamic role, "
+                            "channelling crisp night air three kilometres inland without mechanical fans."
+                        ),
+                    },
+                    {
+                        "label": "D",
+                        "text": (
+                            "Airflow geometry works best when paired with porous, moisture-retaining ground surfaces that harness evaporative cooling. Traditional dark asphalt pavements "
+                            "absorb solar energy all afternoon and radiate stored heat well past midnight. By contrast, shaded courtyards paved with permeable pale granite blocks allow "
+                            "stored rainwater to evaporate slowly through mineral pores, drawing latent heat out of passing air currents like perspiration cooling human skin. "
+                            "Field sensors installed across twelve refurbished plazas in Seville recorded afternoon surface temperatures fourteen degrees lower than adjacent asphalt lanes, "
+                            "while overhead deciduous tree canopies reduced pedestrian radiant heat stress by nearly forty percent. Subsurface gravel reservoirs beneath these plazas "
+                            "capture winter storm runoff so evaporative cooling continues during dry July heatwaves without tapping municipal drinking-water mains."
+                        ),
+                    },
+                    {
+                        "label": "E",
+                        "text": (
+                            "Retrofitting historic city cores nevertheless confronts formidable economic and legal obstacles. Unlike greenfield satellite towns where planners can align "
+                            "avenues freely before laying utility pipes, medieval and nineteenth-century districts feature fragmented private land parcels and protected heritage facades. "
+                            "Demolishing commercial buildings to carve wide wind corridors entails prohibitive compensation expenditure that few municipal budgets can absorb. "
+                            "Consequently, heritage architects focus on micro-scale interventions: replacing dark slate roofs with pale terracotta tiles, unsealing paved schoolyards, "
+                            "and suspending lightweight seasonal fabric sails above narrow shopping alleys during July and August. Retractable canvas awnings mounted across limestone "
+                            "arcades allow trapped evening warmth to escape skyward after sunset once shopkeepers roll the fabric back."
+                        ),
+                    },
+                    {
+                        "label": "F",
+                        "text": (
+                            "Recent advances in high-resolution computational fluid dynamics now enable city councils to simulate street-by-street airflow before approving any major "
+                            "skyscraper permit. In Melbourne and Rotterdam, developers proposing towers above sixty metres must submit digital microclimate audits demonstrating that their "
+                            "designs neither block established nocturnal wind corridors nor cast turbulent downdrafts onto public plazas. Projects that fail initial wind-corridor thresholds "
+                            "must carve porous mid-level skygardens or rotate tower footprints before construction licences are granted. While environmental economist Dr. Henrik Lindqvist "
+                            "endorses mandatory microclimate modelling as cost-effective preventative planning, he cautions that computer simulations remain unreliable unless calibrated "
+                            "against long-term weather data from street-level sensor networks. Municipal transport departments have therefore mounted hundreds of ultrasonic anemometers "
+                            "and radiation thermometers onto tram poles across downtown intersections, publishing open-access microclimate maps every summer so architects can validate "
+                            "predicted breeze speeds against real heatwave observations."
+                        ),
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "Legal disputes over demolishing heritage buildings in older European quarters",
+                            "Evidence showing why reflective rooftops alone fail to cool street-level air",
+                            "How computational fluid simulations streamline high-rise building permits",
+                            "Financial incentives persuading tower owners to replace mechanical chillers",
+                            "Seasonal fabric shades deployed across historic Mediterranean shopping lanes",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "B 段是典型的『欲扬先抑』结构：首句摆出开发商以为屋顶刷反光白漆就够了的旧假设，第三句 however 后实证数据反驳指出高楼阻挡海风时底层人行道依然闷热，故第 2 项精准统领全段！",
+                    },
+                    {
+                        "qId": "q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "D",
+                        "options": [
+                            "Cooling street plazas through permeable paving stones and tree shade",
+                            "Why rooftop air-conditioning units overload regional electricity grids",
+                            "Wind-tunnel experiments comparing hillside forests with riverfront slabs",
+                            "Mandatory digital microclimate audits introduced in Rotterdam and Melbourne",
+                            "Rising compensation costs of acquiring fragmented private land parcels",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "D 段首句开门见山点明通风几何需配合透水保水地面与蒸发降温，随后对比吸热柏油路与塞维利亚透水浅色花岗岩及落叶乔木树冠的降温实测数据，锁定首项！",
+                    },
+                    {
+                        "qId": "q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "E",
+                        "options": [
+                            "How nocturnal valley breezes lower attic temperatures in Phoenix",
+                            "Public resistance to removing air-conditioning from glass office towers",
+                            "Comparing summer electricity tariffs across Stuttgart and Singapore",
+                            "Practical small-scale cooling adaptations for constrained historic districts",
+                            "Calibrating computer airflow models with street-level weather stations",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "E 段先指出历史老城区产权碎片化与拆迁赔偿高昂等限制，末句 Consequently 引出微尺度改造方案：换浅色陶瓦、拆封校园硬质铺装与悬挂夏季遮阳帆，精准对应第 4 项！",
+                    },
+                    {
+                        "qId": "q4",
+                        "subKind": "tfng",
+                        "statement": "Operating mechanical air-conditioners in glass towers can unintentionally make surrounding streets even hotter.",
+                        "answer": "TRUE",
+                        "explanation": "A 段第三句明确指出『rooftop chiller units pump waste heat directly into narrow street canyons, raising outdoor ambient temperatures further』，与题干完全吻合，判 TRUE！",
+                    },
+                    {
+                        "qId": "q5",
+                        "subKind": "tfng",
+                        "statement": "Reflective white roof membranes reflect no more than twenty percent of incoming sunlight.",
+                        "answer": "FALSE",
+                        "explanation": "B 段第二句写明『High-albedo roof membranes do bounce up to eighty percent of incoming solar radiation back toward the sky』（反射高达 80% 太阳辐射），与题干不超过 20% 正面冲突，判 FALSE！",
+                    },
+                    {
+                        "qId": "q6",
+                        "subKind": "tfng",
+                        "statement": "Stuttgart invested a larger municipal budget in wind-tunnel testing than Singapore did.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "C 段首句仅并列提及斯图加特与新加坡的风工程团队率先设计通风廊道，全文从未比较两座城市的风洞测试预算高低，属强加比较陷阱，判 NOT GIVEN！",
+                    },
+                    {
+                        "qId": "q7",
+                        "subKind": "tfng",
+                        "statement": "Developers planning skyscrapers taller than sixty metres in Rotterdam are required to provide microclimate assessments.",
+                        "answer": "TRUE",
+                        "explanation": "F 段第二句明确指出『In Melbourne and Rotterdam, developers proposing towers above sixty metres must submit digital microclimate audits』，must submit 对应 are required to provide，判 TRUE！",
+                    },
+                    {
+                        "qId": "q8",
+                        "subKind": "gap",
+                        "wordLimit": "NO MORE THAN TWO WORDS",
+                        "promptTemplate": "In wind-tunnel tests, arranging low upwind blocks in front of taller towers generates [0] that pull cool air down to street level.",
+                        "acceptedAnswers": ["pressure differentials"],
+                        "explanation": "定位 C 段第二句『staggering building heights — placing low podium blocks upwind of taller towers — creates pressure differentials that draw cool airflow down into pedestrian avenues』，creates 对应 generates，直填原词 pressure differentials！",
+                    },
+                    {
+                        "qId": "q9",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "In Seville, permeable pale [0] paving blocks allowed rainwater evaporation to cool plaza surfaces by fourteen degrees.",
+                        "acceptedAnswers": ["granite"],
+                        "explanation": "定位 D 段第三、四句『shaded courtyards paved with permeable pale granite blocks... in Seville recorded afternoon surface temperatures fourteen degrees lower』，空前已有 permeable pale、空后已有 blocks，限一词直填材质原词 granite！",
+                    },
+                    {
+                        "qId": "q10",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "During peak summer months, heritage architects hang lightweight fabric [0] over narrow shopping streets where demolition is unaffordable.",
+                        "acceptedAnswers": ["sails"],
+                        "explanation": "定位 E 段末句『suspending lightweight seasonal fabric sails above narrow shopping alleys during July and August』，hang 替换 suspending，fabric 后直填复数名词原词 sails！",
+                    },
+                    {
+                        "qId": "q11",
+                        "subKind": "mcq",
+                        "prompt": "Why did revised urban planning rules in Paragraph C restrict continuous slab buildings along riverfronts?",
+                        "options": [
+                            "They blocked natural breeze channels between forested hills and city squares.",
+                            "Their pale terracotta tiles reflected excessive glare toward passing river boats.",
+                            "Their porous stone foundations eroded rapidly during seasonal river flooding.",
+                            "They consumed far more municipal water than greenfield satellite developments.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "定位 C 段末句『Where postwar zoning codes once permitted continuous slab blocks along riverfronts, revised planning ordinances now mandate thirty-metre open breezeways linking hillside forests directly to downtown squares』，连续板楼阻断了山林至市中心广场的三十米通风廊道，故选第 1 项！",
+                    },
+                    {
+                        "qId": "q12",
+                        "subKind": "mcq",
+                        "prompt": "What obstacle prevents historic city centres from carving out wide new ventilation avenues?",
+                        "options": [
+                            "Local residents strongly oppose planting deciduous shade trees near shops.",
+                            "Divided ownership and heritage rules make demolition far too costly.",
+                            "Medieval street canyons already remain cooler than surrounding rural farms.",
+                            "High-resolution airflow software cannot model buildings below sixty metres.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "定位 E 段第二、三句：老城区存在『fragmented private land parcels and protected heritage facades』且拆迁商业楼宇涉及『prohibitive compensation expenditure』，第 2 项完美同义概括！",
+                    },
+                    {
+                        "qId": "q13",
+                        "subKind": "mcq",
+                        "prompt": "What reservation does Dr. Henrik Lindqvist express about digital microclimate simulations?",
+                        "options": [
+                            "They delay residential tower construction by more than five years on average.",
+                            "They routinely overestimate the cooling power of rooftop air-conditioning units.",
+                            "They remain unreliable unless verified against street-level sensor data.",
+                            "They work accurately in coastal Rotterdam yet fail across inland European valleys.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "定位 F 段学者观点：『he cautions that computer simulations remain unreliable unless calibrated against long-term weather data from street-level sensor networks』（若不用街道级传感器长期实测数据校准，计算机模拟仍不可靠），锁定第 3 项！",
+                    },
+                ],
             },
         ],
         "optionalSearchKeywords": ["雅思阅读 TRUE FALSE 绝对词陷阱", "exclusively solely predominantly 雅思判断"],
@@ -1712,33 +2021,47 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "segments": [
                 {"text": "When Stockholm", "grammarRole": "subject"},
                 {"text": "launched", "grammarRole": "verb"},
-                {"text": "automated congestion tolls", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "congestion"},
-                {"text": "in 2006,", "grammarRole": "modifier"},
-                {"text": "many suburban drivers", "grammarRole": "subject"},
+                {"text": "automated electronic congestion tolls", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "congestion"},
+                {"text": "across its inner island bridges in January 2006,", "grammarRole": "modifier"},
+                {"text": "many outer-ring motorists", "grammarRole": "subject"},
                 {"text": "were initially", "grammarRole": "verb"},
                 {"text": "reluctant", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "reluctant"},
-                {"text": "to abandon private cars.", "grammarRole": "modifier"},
-                {"text": "Within two years,", "grammarRole": "modifier"},
-                {"text": "however,", "grammarRole": "connector"},
-                {"text": "municipal transport planners", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "municipal"},
-                {"text": "used", "grammarRole": "verb"},
-                {"text": "annual toll revenue", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "revenue"},
-                {"text": "to subsidise twenty express bus routes.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "subsidise"},
-                {"text": "Daily rail commuter numbers", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "commuter"},
-                {"text": "climbed,", "grammarRole": "verb"},
-                {"text": "and", "grammarRole": "connector"},
-                {"text": "widened pedestrian plazas", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "pedestrian"},
-                {"text": "attracted", "grammarRole": "verb"},
-                {"text": "record weekend shoppers.", "grammarRole": "object"},
-                {"text": "Economists concluded that", "grammarRole": "modifier"},
-                {"text": "cleaner air benefits", "grammarRole": "subject"},
+                {"text": "to abandon private cars during freezing dark mornings.", "grammarRole": "modifier"},
+                {"text": "It was", "grammarRole": "connector"},
+                {"text": "the transparent reinvestment of annual toll revenue", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "revenue"},
+                {"text": "— ring-fenced by municipal transport planners", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "municipal"},
+                {"text": "to subsidise twenty high-frequency express bus routes —", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "subsidise"},
+                {"text": "that shifted", "grammarRole": "verb"},
+                {"text": "public opinion before the autumn referendum.", "grammarRole": "object"},
+                {"text": "Not only did", "grammarRole": "connector"},
+                {"text": "daily rail commuter numbers", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "commuter"},
+                {"text": "climb steadily", "grammarRole": "verb"},
+                {"text": "along radial suburban lines,", "grammarRole": "modifier"},
+                {"text": "but newly widened pedestrian plazas", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "pedestrian"},
+                {"text": "also attracted", "grammarRole": "verb"},
+                {"text": "record weekend shoppers without depressing waterfront retail leases.", "grammarRole": "object"},
+                {"text": "Five years later,", "grammarRole": "modifier"},
+                {"text": "independent transport economists concluded that", "grammarRole": "modifier"},
+                {"text": "reduced childhood asthma hospitalizations and shorter delivery times", "grammarRole": "subject"},
                 {"text": "clearly outweigh", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "outweigh"},
-                {"text": "camera operating costs.", "grammarRole": "object"},
+                {"text": "the administrative costs of maintaining overhead licence-plate cameras.", "grammarRole": "object"},
+                {"text": "Rarely has", "grammarRole": "connector"},
+                {"text": "any European congestion scheme", "grammarRole": "subject"},
+                {"text": "retained", "grammarRole": "verb"},
+                {"text": "over seventy percent voter approval once commuters witnessed tangible transit upgrades firsthand.", "grammarRole": "object"},
+                {"text": "Neighbouring Gothenburg", "grammarRole": "subject"},
+                {"text": "subsequently adopted", "grammarRole": "verb"},
+                {"text": "a comparable ring-toll framework tailored to port freight corridors and harbour ferries.", "grammarRole": "object"},
+                {"text": "Comparative air-quality gauges", "grammarRole": "subject"},
+                {"text": "confirmed", "grammarRole": "verb"},
+                {"text": "that nitrogen-dioxide concentrations along inner ring boulevards dropped by eighteen percent within twenty-four months of toll activation.", "grammarRole": "object"},
             ],
             "fullZhTranslation": (
-                "2006 年斯德哥尔摩推出自动拥堵收费时，许多郊区司机起初不情愿放弃私家车。然而不到两年，市政交通规划部门便利用"
-                "每年的过路费财政收入补贴了 20 条快速公交线路。每日铁路通勤人数攀升，拓宽的步行广场也吸引了创纪录的周末购物人群。"
-                "经济学家总结认为，空气净化带来的收益明显大于摄像头系统的运营成本。"
+                "2006 年 1 月斯德哥尔摩在其内城岛屿桥梁上推出自动电子拥堵收费时，许多外环驾车者起初不情愿在寒冷漆黑的清晨放弃私家车。"
+                "正是年度过路费财政收入的透明再投资——由市政交通规划部门专款专用，补贴二十条高频快速公交线路——在秋季公投前扭转了公众舆论。"
+                "不仅辐射状郊区线路的每日铁路通勤人数稳步攀升，新拓宽的步行广场也吸引了创纪录的周末购物客流，且并未压低滨水商铺租金。"
+                "五年后，独立交通经济学家总结认为，儿童哮喘住院率的下降与货运配送时间的缩短，明显大于维护高架车牌识别摄像头的行政成本。"
+                "在欧洲拥堵治理史上，很少有方案能在通勤者亲眼见证切实的公交升级后保持超过七成的选民支持率；邻近的哥德堡随后也采纳了针对港口货运走廊与海港渡轮量身定制的类似环城收费框架，对比空气监测仪证实内环林荫道的二氧化氮浓度在收费启用二十四个月内下降了 18%。"
             ),
             "comprehensionCheck": {
                 "question": "仔细核对短文证据，下列哪一道题属于典型的『NOT GIVEN（强加未提及的比较）』？",
@@ -1788,47 +2111,142 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Municipal transport planners used annual toll revenue to subsidise twenty express bus routes, "
-                    "while widened pedestrian plazas attracted record weekend shoppers."
+                    "Following the seven-month congestion trial, city auditors published a breakdown of downtown mobility upgrades across the island district. "
+                    "Municipal transport planners used annual toll revenue to subsidise twenty express bus routes linking outer housing estates to central hospitals. "
+                    "During the same budget cycle, separate urban-renewal grants funded widened pedestrian plazas that attracted record weekend shoppers. "
+                    "Peak-hour bridge delays dropped by nearly a third compared with pre-trial baselines."
                 ),
                 "evidencePhrase": "subsidise twenty express bus routes",
-                "statement": "More toll revenue was spent on widening pedestrian plazas than on subsidising express bus routes.",
+                "statement": "More municipal money was spent on widening pedestrian plazas than on subsidising express bus routes.",
                 "answer": "NOT GIVEN",
-                "step1Hint": "先分别定位句中关于快速公交线路与步行广场的两个分句，再核查原文是否对两者的资金投入做过大小对比。",
+                "step1Hint": "先分别定位第二句与第三句中快速公交补贴和步行广场拓宽的两项工程，再核查全文是否对比过两者的资金投入高低。",
                 "explanation": (
-                    "头号 NG 陷阱『强加比较级（More... than）』！原文只说用过路费收入补贴了快速公交，甚至都没提步行广场是不是用过路费建的，"
-                    "更没有对比两边谁花钱更多，零脑补必选 NOT GIVEN！"
+                    "头号未提及陷阱『强加比较级（More... than）』！原文第二句提及『Municipal transport planners used annual toll revenue to subsidise twenty express bus routes』，"
+                    "第三句提及由另一笔城市更新拨款资助拓宽步行广场，但全文从未比较两项工程哪一边花钱更多，零脑补必选 NOT GIVEN！"
                 ),
             },
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Early electric trams dramatically reduced urban coal soot levels, though daily ticket fares "
-                    "remained unaffordable for low-wage factory labourers."
+                    "When northern industrial towns replaced horse-drawn omnibuses with overhead electric trams in the 1890s, main avenues grew noticeably cleaner. "
+                    "Early electric trams dramatically reduced urban coal soot levels, though daily ticket fares remained unaffordable for low-wage factory labourers. "
+                    "Most dockworkers and textile weavers continued living in crowded tenement blocks within fifteen minutes' walk of mill gates. "
+                    "Suburban tramway extensions therefore catered primarily to clerical staff and shop proprietors."
                 ),
                 "evidencePhrase": "daily ticket fares remained unaffordable for low-wage factory labourers",
                 "statement": "Low-wage factory labourers preferred walking to work because they disliked crowded electric trams.",
                 "answer": "NOT GIVEN",
-                "step1Hint": "先定位让步连词之后的后半句，核查原文除陈述票价经济负担之外，是否提及工人的出行偏好或对车厢拥挤度的态度。",
+                "step1Hint": "先定位第二句让步连词之后的半句，核查原文除说明日常票价超出低薪工人负担能力外，是否提及工人的主观偏好或嫌弃车厢拥挤。",
                 "explanation": (
-                    "典型『无中生有主观偏好与因果』陷阱！坐不起电车（unaffordable）是客观经济条件，绝不等于心里更喜欢走路或嫌电车挤（preferred / disliked），"
-                    "两句话共存不打架，果断选 NOT GIVEN！"
+                    "典型『无中生有主观态度与因果』陷阱！原文第二句仅客观陈述『daily ticket fares remained unaffordable for low-wage factory labourers』（票价负担不起），"
+                    "从未提及工人内心更喜欢步行（preferred walking）或讨厌电车拥挤（disliked crowded electric trams），果断选 NOT GIVEN！"
                 ),
             },
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Independent audits confirmed that cleaner air and faster bus journeys clearly outweigh "
-                    "the administrative expenses of operating the toll cameras."
+                    "Critics of automated road pricing initially predicted that software maintenance and billing disputes would consume most of the collected fees. "
+                    "Five-year treasury ledgers from the Scandinavian scheme told a very different financial story once start-up hardware loans were repaid. "
+                    "Independent audits confirmed that cleaner air and faster bus journeys clearly outweigh the administrative expenses of operating the toll cameras. "
+                    "Several mid-sized port cities subsequently adopted similar gantry technology along harbour tunnels."
                 ),
                 "evidencePhrase": "clearly outweigh the administrative expenses of operating the toll cameras",
                 "statement": "The administrative costs of running the toll cameras were greater than the transport and environmental gains.",
                 "answer": "FALSE",
-                "step1Hint": "先定位独立审计结论的宾语从句，找出原文已明确给出的利弊衡量谓语，再核对题干比较方向是否一致。",
+                "step1Hint": "先定位第三句独立审计机构的结论从句，找出原文已明确摆出的利弊衡量谓语，再核对题干比较方向是否相反。",
                 "explanation": (
-                    "对比顿悟时刻！当原文【没有比较】题干硬比 ➔ NOT GIVEN；当原文【明确比了 A > B（收益 outweigh 成本）】，"
-                    "而题干非说 B > A（成本 greater than 收益）➔ 天平正面打脸，必选 FALSE！"
+                    "天平反向打脸必选 FALSE！原文第三句明确比较了利弊高低：『cleaner air and faster bus journeys clearly outweigh the administrative expenses of operating the toll cameras』（环境与公交收益明显大于行政开支），"
+                    "题干却声称行政成本大于收益，正面冲突判 FALSE！"
                 ),
+            },
+            {
+                "kind": "multi_question_passage",
+                "title": "六题连测 TFNG 四大未提及陷阱靶场：哥本哈根自行车高速路（Copenhagen Cycle Superhighways）",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": (
+                            "Since 2012, twenty-eight municipalities across Greater Copenhagen have collaborated to build regional cycle superhighways radiating up to "
+                            "thirty kilometres from the harbour core. Rather than laying isolated leisure trails through forests, engineers upgraded direct commuter arteries "
+                            "alongside main railway corridors. Intersections feature angled footrests for waiting cyclists, recessed LED path lighting, and coordinated green-wave "
+                            "traffic signals timed for an average pedalling speed of twenty kilometres per hour."
+                        ),
+                    },
+                    {
+                        "label": "B",
+                        "text": (
+                            "Annual sensor counts along the pioneering Albertslund route recorded a fifty-two percent rise in weekday bicycle trips within three years of opening. "
+                            "Notably, the average one-way journey length reached eleven kilometres, disproving older transport models that assumed commuters would cycle only short "
+                            "neighbourhood hops. Occupational health surveys of regular superhighway riders documented measurably fewer annual sick-leave days, while suburban rail "
+                            "stations installed complimentary high-pressure air pumps beside covered bike racks."
+                        ),
+                    },
+                    {
+                        "label": "C",
+                        "text": (
+                            "Socio-economic evaluations conducted in 2019 estimated that healthcare savings and reduced road congestion clearly outweighed initial asphalt and signal "
+                            "expenditure by nearly three to one. In the same year, downtown bakery and café revenues grew by eight percent across the historic canal quarter. "
+                            "Encouraged by metropolitan ridership figures, Greater Copenhagen planners approved twelve additional commuter corridors across northern Zealand "
+                            "for construction over the coming decade."
+                        ),
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "q1",
+                        "qType": "tfng",
+                        "qTypeLabel": "TFNG 判断",
+                        "prompt": "Municipal engineers spent more money installing recessed LED path lighting than building angled footrests at intersections.",
+                        "options": ["TRUE", "FALSE", "NOT GIVEN"],
+                        "correctIndex": 2,
+                        "explanation": "【NG 陷阱一：强加比较】A 段末句仅并列列出『angled footrests for waiting cyclists, recessed LED path lighting』，全文从未比较两项设施的造价高低，必选 NOT GIVEN！",
+                    },
+                    {
+                        "qId": "q2",
+                        "qType": "tfng",
+                        "qTypeLabel": "TFNG 判断",
+                        "prompt": "Regular commuters using the cycle superhighways took fewer days off work due to illness.",
+                        "options": ["TRUE", "FALSE", "NOT GIVEN"],
+                        "correctIndex": 0,
+                        "explanation": "【TRUE 同义复述】B 段末句明确指出『Occupational health surveys of regular superhighway riders documented measurably fewer annual sick-leave days』，sick-leave days 等价于 days off work due to illness，判 TRUE！",
+                    },
+                    {
+                        "qId": "q3",
+                        "qType": "tfng",
+                        "qTypeLabel": "TFNG 判断",
+                        "prompt": "Every suburban rail station along the Albertslund corridor staffs a free bicycle repair mechanic on weekday mornings.",
+                        "options": ["TRUE", "FALSE", "NOT GIVEN"],
+                        "correctIndex": 2,
+                        "explanation": "【NG 陷阱二：未提及频次与绝对量词】B 段末句仅提及火车站安装了免费高压打气筒『complimentary high-pressure air pumps』，至于是否每个车站都在工作日早晨配备免费修车技工，全文只字未提，判 NOT GIVEN！",
+                    },
+                    {
+                        "qId": "q4",
+                        "qType": "tfng",
+                        "qTypeLabel": "TFNG 判断",
+                        "prompt": "The upfront cost of paving and signalling the cycle superhighways exceeded the resulting medical and traffic benefits.",
+                        "options": ["TRUE", "FALSE", "NOT GIVEN"],
+                        "correctIndex": 1,
+                        "explanation": "【FALSE 正面冲突】C 段首句写明『healthcare savings and reduced road congestion clearly outweighed initial asphalt and signal expenditure by nearly three to one』（收益以近 3:1 远超初期建设支出），题干颠倒大小关系，判 FALSE！",
+                    },
+                    {
+                        "qId": "q5",
+                        "qType": "tfng",
+                        "qTypeLabel": "TFNG 判断",
+                        "prompt": "The expansion of cycle superhighways directly caused the eight percent rise in downtown café revenues in 2019.",
+                        "options": ["TRUE", "FALSE", "NOT GIVEN"],
+                        "correctIndex": 2,
+                        "explanation": "【NG 陷阱三：时间共存硬凑因果】C 段第二句仅用『In the same year, downtown bakery and café revenues grew by eight percent』陈述同年发生的客观数据，从未断言该增长由自行车高速路直接导致，判 NOT GIVEN！",
+                    },
+                    {
+                        "qId": "q6",
+                        "qType": "tfng",
+                        "qTypeLabel": "TFNG 判断",
+                        "prompt": "Provincial cities across mainland Jutland have adopted the same twenty-kilometre-per-hour green-wave signal standard.",
+                        "options": ["TRUE", "FALSE", "NOT GIVEN"],
+                        "correctIndex": 2,
+                        "explanation": "【NG 陷阱四：范围无端扩张】C 段末句仅说明大哥本哈根规划者在北西兰岛（northern Zealand）批准了另外十二条通勤走廊，全文从未提及日德兰半岛（mainland Jutland）各省城市是否采用同一绿波信号标准，判 NOT GIVEN！",
+                    },
+                ],
             },
             {
                 "kind": "dual_mode_sentence_builder",
@@ -2070,27 +2488,47 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "segments": [
                 {"text": "For decades,", "grammarRole": "modifier"},
                 {"text": "the prevailing assumption", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "prevailing"},
-                {"text": "in corporate sociology", "grammarRole": "modifier"},
+                {"text": "in organisational sociology", "grammarRole": "modifier"},
                 {"text": "held", "grammarRole": "verb"},
-                {"text": "that conventional office supervision and rigid hierarchy were essential for productivity.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "conventional"},
+                {"text": "that conventional desk-bound supervision and rigid corporate hierarchy were indispensable for sustained output.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "conventional"},
                 {"text": "However,", "grammarRole": "connector"},
-                {"text": "large-scale empirical findings", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "empirical"},
+                {"text": "multi-year empirical findings", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "empirical"},
+                {"text": "gathered across forty European technology firms", "grammarRole": "modifier"},
                 {"text": "now directly contradict", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "contradict"},
-                {"text": "this top-down hierarchy model.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "hierarchy"},
-                {"text": "When employees gain", "grammarRole": "modifier"},
-                {"text": "genuine scheduling autonomy,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "autonomy"},
+                {"text": "this command-and-control hierarchy model.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "hierarchy"},
+                {"text": "It is", "grammarRole": "connector"},
+                {"text": "when skilled specialists gain genuine scheduling autonomy", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "autonomy"},
+                {"text": "— choosing quiet morning blocks for deep coding without constant status meetings —", "grammarRole": "modifier"},
+                {"text": "that", "grammarRole": "connector"},
                 {"text": "collaborative project teams", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "collaborative"},
                 {"text": "consistently deliver", "grammarRole": "verb"},
-                {"text": "higher-quality outputs.", "grammarRole": "object"},
+                {"text": "fewer software defects and lower voluntary turnover.", "grammarRole": "object"},
                 {"text": "For example,", "grammarRole": "connector"},
-                {"text": "a three-year audit of Helsinki engineering firms", "grammarRole": "subject"},
+                {"text": "a three-year independent audit of twelve Helsinki engineering firms", "grammarRole": "subject"},
                 {"text": "recorded", "grammarRole": "verb"},
-                {"text": "twenty-four percent fewer patent delays after flexible hours began.", "grammarRole": "object"},
+                {"text": "twenty-four percent fewer patent delays after flexible core hours replaced fixed nine-to-five attendance.", "grammarRole": "object"},
+                {"text": "Seldom did", "grammarRole": "connector"},
+                {"text": "participating departments", "grammarRole": "subject"},
+                {"text": "report", "grammarRole": "verb"},
+                {"text": "any decline in client response speed once shared digital task boards were established.", "grammarRole": "object"},
+                {"text": "On the contrary,", "grammarRole": "connector"},
+                {"text": "quarterly staff surveys", "grammarRole": "subject"},
+                {"text": "revealed", "grammarRole": "verb"},
+                {"text": "that junior designers contributed far more bold architectural proposals when evaluated on weekly deliverables rather than desk hours.", "grammarRole": "object"},
+                {"text": "Senior executives", "grammarRole": "subject"},
+                {"text": "consequently redirected", "grammarRole": "verb"},
+                {"text": "unused floor-lease budgets toward acoustic brainstorming studios and cross-team mentorship retreats.", "grammarRole": "object"},
+                {"text": "Follow-up retention audits", "grammarRole": "subject"},
+                {"text": "demonstrated", "grammarRole": "verb"},
+                {"text": "that mid-career female engineers remained twice as likely to accept leadership promotions under flexible hybrid charters.", "grammarRole": "object"},
             ],
             "fullZhTranslation": (
-                "几十年来，企业社会学界盛行的假设一直认为，传统的办公室监督与森严的等级制度对生产力至关重要。然而，"
-                "大规模实证研究结果如今直接反驳了这种自上而下的层级模式。当员工获得真正的排班自主权时，协作项目团队能持续交付"
-                "更高质量的成果。例如，对赫尔辛基工程公司为期三年的审计显示，实行弹性工时后，专利延误减少了 24%。"
+                "几十年来，组织社会学界盛行的假设一直认为，传统的坐班监督与森严的企业等级制度对持续产出不可或缺。然而，"
+                "在四十家欧洲科技企业收集的多年实证研究结果，如今直接反驳了这种命令控制式的层级模式。正是当熟练专业人员获得真正的排班自主权"
+                "——选择安静的上午时段专注编写代码而免受频繁进度会议打扰——协作项目团队才能持续交付更少的软件缺陷并保持更低的自愿离职率。"
+                "例如，对赫尔辛基十二家工程公司为期三年的独立审计记录到，在弹性核心工时取代固定朝九晚五考勤后，专利延误减少了 24%。"
+                "一旦建立起共享数字任务看板，参与部门也几乎从未报告过客户响应速度出现任何下滑。恰恰相反，季度员工调查显示，"
+                "当以每周交付成果而非坐班时长进行考核时，初级设计师提出了多得多的创新架构方案；高管层也因此将省下的楼层租赁预算转投于隔音头脑风暴工作室与跨团队导师研习营，后续留任审计还表明处于职业中期的女性工程师在弹性混合办公章程下接受管理晋升的比例提高了整整一倍。"
             ),
             "comprehensionCheck": {
                 "question": "如果给上面这一整段配一个 List of Headings（段落标题），哪一项最精准？",
@@ -2217,17 +2655,65 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 ],
             },
             {
+                "kind": "matching_headings",
+                "title": "List of Headings 三段主旨配对实战（城市夜间人工照明与生物节律）",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": (
+                            "Municipal lighting engineers in the early twentieth century assumed that brighter streetlamps universally improved urban safety and civic prosperity. "
+                            "However, satellite radiance surveys and ecological field audits now contradict this prevailing view. Excessive blue-rich LED glare spills far beyond "
+                            "roadways into wetland reserves, disrupting nocturnal pollination networks without measurably reducing late-night traffic collisions."
+                        ),
+                    },
+                    {
+                        "label": "B",
+                        "text": (
+                            "Artificial skyglow interferes directly with seasonal navigation cues used by migratory songbirds crossing metropolitan coastlines. "
+                            "Drawn off course by illuminated glass skyscrapers during misty autumn nights, tens of thousands of exhausted warblers circle bright beacons until dawn. "
+                            "For instance, volunteer patrols in Chicago documented a sixty percent drop in bird collisions whenever waterfront towers dimmed decorative facade lights."
+                        ),
+                    },
+                    {
+                        "label": "C",
+                        "text": (
+                            "To evaluate smarter municipal lighting, optical physicists retrofitted twelve residential districts in Leiden with motion-adaptive amber streetlamps "
+                            "shielded to point strictly downward. Sensors dimmed unoccupied cycle lanes to twenty percent output after midnight while restoring full visibility "
+                            "the instant a pedestrian approached. Consequently, the two-year trial demonstrated that shielded adaptive fixtures cut electricity consumption in half "
+                            "while restoring dark nocturnal habitats."
+                        ),
+                    },
+                ],
+                "items": ["Paragraph A", "Paragraph B", "Paragraph C"],
+                "options": [
+                    "Field trial evidence supporting downward-shielded adaptive streetlamps",
+                    "Why twentieth-century engineers preferred gas lamps over modern LEDs",
+                    "Evidence overturning traditional assumptions about bright urban lighting",
+                    "How Chicago volunteers trained migratory warblers to avoid glass towers",
+                    "The disorienting impact of illuminated skylines on migrating night birds",
+                ],
+                "answer": [2, 4, 0],
+                "explanation": (
+                    "Paragraph A 为『欲扬先抑』结构，首句旧观念靶子后由 However 引出照明溢光破坏生态且未减少车祸，配第 3 项（索引 2）；"
+                    "Paragraph B 首句开门见山点明人工天光干扰迁徙鸣禽导航（末句芝加哥只是 For instance 局部例子，排除芝加哥细节毒饵），配第 5 项（索引 4）；"
+                    "Paragraph C 为『实验铺垫 + 段尾 Consequently 收束结论』，证实遮光自适应路灯节电一半并恢复暗夜栖息地，配第 1 项（索引 0）！"
+                ),
+            },
+            {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Large-scale empirical findings now directly contradict this top-down hierarchy model. "
-                    "For example, a three-year audit of Helsinki engineering firms recorded twenty-four percent fewer patent delays."
+                    "Critics of hybrid work once predicted that allowing research engineers to vary daily start times would slow cross-departmental handovers. "
+                    "Large-scale empirical findings across Nordic industrial clusters now directly contradict this top-down hierarchy model. "
+                    "For example, a three-year audit of Helsinki engineering firms recorded twenty-four percent fewer patent delays after flexible hours began. "
+                    "Project managers attributed the gain to uninterrupted morning design blocks and clearer written specifications."
                 ),
                 "evidencePhrase": "a three-year audit of Helsinki engineering firms recorded twenty-four percent fewer patent delays",
-                "statement": "Flexible working hours eliminated all patent delays across Helsinki engineering companies.",
-                "answer": "FALSE",
-                "step1Hint": "先借助大写城市专名定位举例句末尾，再比对原文统计的降幅比例与题干范围限定词是否吻合。",
+                "statement": "Patent delays at the audited Helsinki engineering firms dropped by nearly a quarter after flexible working hours were introduced.",
+                "answer": "TRUE",
+                "step1Hint": "先利用第三句的大写北欧城市专名锁定三年审计数据句，再比对原文统计降幅百分比与题干分数表述是否等价。",
                 "explanation": (
-                    "原文说专利延误『减少了 24%（仍有 76% 存在）』，题干用绝对词 eliminated all（消除全部 100% 延误）夸大事实，正面冲突选 FALSE！"
+                    "精准数字同义换算！原文第三句指出『a three-year audit of Helsinki engineering firms recorded twenty-four percent fewer patent delays after flexible hours began』："
+                    "twenty-four percent fewer（减少 24%）与题干 dropped by nearly a quarter（下降近四分之一，即近 25%）完全等价吻合，判 TRUE！"
                 ),
             },
             {
@@ -2477,32 +2963,46 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "深层地热发电的起源与技术瓶颈（Deep Geothermal Power Trials）",
             "segments": [
-                {"text": "Modern geothermal electricity", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "geothermal"},
+                {"text": "Commercial geothermal electricity", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "geothermal"},
                 {"text": "first began to originate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "originate"},
-                {"text": "in Tuscany in 1904,", "grammarRole": "modifier"},
-                {"text": "when Prince Conti", "grammarRole": "subject"},
-                {"text": "connected", "grammarRole": "verb"},
-                {"text": "a tiny steam prototype", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "prototype"},
-                {"text": "to five light bulbs.", "grammarRole": "modifier"},
+                {"text": "in Tuscany in July 1904,", "grammarRole": "modifier"},
+                {"text": "when Prince Piero Ginori Conti", "grammarRole": "subject"},
+                {"text": "coupled", "grammarRole": "verb"},
+                {"text": "a reciprocating steam prototype", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "prototype"},
+                {"text": "to a dynamo that illuminated five incandescent bulbs.", "grammarRole": "modifier"},
                 {"text": "Today,", "grammarRole": "modifier"},
-                {"text": "high-pressure underground steam", "grammarRole": "subject"},
+                {"text": "unlike intermittent solar arrays — which fall idle after sunset —", "grammarRole": "modifier"},
+                {"text": "superheated subterranean vapour", "grammarRole": "subject"},
                 {"text": "spins", "grammarRole": "verb"},
-                {"text": "industrial turbines", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "turbine"},
-                {"text": "around the clock.", "grammarRole": "modifier"},
+                {"text": "multi-megawatt industrial turbines", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "turbine"},
+                {"text": "continuously through winter blizzards and calm summer nights alike.", "grammarRole": "modifier"},
                 {"text": "Nevertheless,", "grammarRole": "connector"},
-                {"text": "one severe technical limitation", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "limitation"},
-                {"text": "is rapid steel corrosion", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "corrosion"},
-                {"text": "triggered by acidic minerals.", "grammarRole": "modifier"},
-                {"text": "Moreover,", "grammarRole": "connector"},
-                {"text": "massive drilling expenditure", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "expenditure"},
-                {"text": "remains", "grammarRole": "verb"},
-                {"text": "a major financial obstacle", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "obstacle"},
-                {"text": "for private investors.", "grammarRole": "modifier"},
+                {"text": "it is", "grammarRole": "connector"},
+                {"text": "the aggressive chemical composition of deep volcanic brine", "grammarRole": "subject"},
+                {"text": "that creates a severe operational limitation,", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "limitation"},
+                {"text": "triggering rapid steel casing corrosion", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "corrosion"},
+                {"text": "unless costly titanium liners are installed.", "grammarRole": "modifier"},
+                {"text": "Not only do", "grammarRole": "connector"},
+                {"text": "five-kilometre exploratory boreholes", "grammarRole": "subject"},
+                {"text": "demand", "grammarRole": "verb"},
+                {"text": "upfront drilling expenditure exceeding forty million pounds,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "expenditure"},
+                {"text": "but dry rock fractures also remain", "grammarRole": "verb"},
+                {"text": "a stubborn financial obstacle", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "obstacle"},
+                {"text": "deterring risk-averse private utility investors.", "grammarRole": "modifier"},
+                {"text": "To alleviate that geological uncertainty,", "grammarRole": "modifier"},
+                {"text": "several national energy ministries", "grammarRole": "subject"},
+                {"text": "now underwrite", "grammarRole": "verb"},
+                {"text": "public geological insurance pools that reimburse half of drilling costs whenever a test well fails to strike permeable steam zones.", "grammarRole": "object"},
+                {"text": "Meanwhile,", "grammarRole": "connector"},
+                {"text": "closed-loop binary heat exchangers", "grammarRole": "subject"},
+                {"text": "allow moderately warm granite basins outside volcanic belts to supply district heating for decades.", "grammarRole": "verb"},
             ],
             "fullZhTranslation": (
-                "现代地热发电最早于 1904 年起源于托斯卡纳，当时孔蒂亲王将一台微型蒸汽原型机连上了五盏电灯。如今，高压地下蒸汽"
-                "昼夜不停地驱动工业涡轮机旋转。然而，一个严重的技术局限是由酸性矿物质引发的钢材快速腐蚀。此外，庞大的钻探经费开支"
-                "依然是私人投资者面临的主要财务障碍。"
+                "商业地热发电最早于 1904 年 7 月起源于托斯卡纳，当时皮耶罗·吉诺里·孔蒂亲王将一台往复式蒸汽原型机连接到发电机上，点亮了五盏白炽灯泡。"
+                "如今，与日落后便闲置停工的间歇性太阳能阵列不同，过热的地下蒸汽无论在冬季暴风雪还是无风夏夜，都能昼夜不停地驱动数兆瓦级工业涡轮机旋转。"
+                "然而，正是深层火山卤水极具侵蚀性的化学成分构成了严峻的运行局限——除非加装昂贵的钛合金内衬，否则会引发钢制套管快速腐蚀。"
+                "五公里深的勘探钻孔不仅需要超过四千万英镑的前期钻探经费开支，干热岩裂隙风险也依然是令厌恶风险的私人电力投资者望而却步的顽固财务障碍。"
+                "为缓解这种地质不确定性，多个国家能源部如今设立了公共地质保险资金池，一旦测试井未能钻遇透水蒸汽层便赔付一半钻探费用；与此同时，闭环双工质换热器也让火山带以外的中温花岗岩盆地能够持续数十年提供区域供暖。"
             ),
             "comprehensionCheck": {
                 "question": "如果把上文拆成不同句子，哪一处细节直接对应抽象题干『an account of the earliest experimental demonstration』？",
@@ -2617,26 +3117,30 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     },
                     {
                         "qId": "q3",
+                        "qType": "tfng",
                         "qTypeLabel": "TRUE / FALSE / NOT GIVEN",
-                        "prompt": "Repair divers are able to inspect underwater tidal turbines at any hour of the day.",
+                        "prompt": "Submerged tidal turbines off northern Scotland generate electricity at a lower cost per kilowatt-hour than offshore wind farms.",
                         "options": ["TRUE", "FALSE", "NOT GIVEN"],
-                        "correctIndex": 1,
-                        "explanation": "B 段第二句明确限制了时间：`only during brief twenty-minute slack-water windows between tides`（仅能在潮汐间隙短短 20 分钟平潮期内检查），与 `at any hour of the day` 正面矛盾，选 FALSE！",
+                        "correctIndex": 2,
+                        "explanation": "A 段仅对比潮汐能与海上风电的出力可预测性（predictability），B 段仅对比潮汐阵列与陆上光伏园区的维修开支，全文从未对比潮汐能与海上风电的每度电发电成本，属强加比较，选 NOT GIVEN！",
                     },
                 ],
             },
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Lunar tidal currents surge through narrow straits on a mathematically predictable timetable, "
-                    "allowing grid operators to forecast electricity supply decades in advance."
+                    "Energy planners integrating wind and solar parks into national grids must maintain expensive gas reserve plants for windless winter evenings. "
+                    "Tidal stream generators anchored in narrow rocky channels behave very differently because gravitational pulls follow strict astronomical cycles. "
+                    "Lunar tidal currents surge through narrow straits on a mathematically predictable timetable, allowing grid operators to forecast electricity supply decades in advance. "
+                    "Such certainty helps coastal utilities schedule routine transformer maintenance without risking sudden voltage drops."
                 ),
                 "evidencePhrase": "allowing grid operators to forecast electricity supply decades in advance",
                 "statement": "Grid operators can accurately predict tidal power generation many years ahead of time.",
                 "answer": "TRUE",
-                "step1Hint": "先定位主句逗号后的分词结果状语，核对电网运营商对电力供应可提前预估的时间跨度。",
+                "step1Hint": "先定位第三句关于月球潮汐流遵循可计算时刻表的主句，再核对句末分词状语中电网调度员可提前预估供电量的时间跨度。",
                 "explanation": (
-                    "完美同义复述！forecast = predict（预测），decades in advance = many years ahead of time（提前数十年/多年），选 TRUE！"
+                    "完美同义复述！原文第三句指出『Lunar tidal currents surge through narrow straits on a mathematically predictable timetable, allowing grid operators to forecast electricity supply decades in advance』："
+                    "forecast 对应 predict，decades in advance 对应 many years ahead of time，事实完全一致，选 TRUE！"
                 ),
             },
             {
@@ -2878,32 +3382,45 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "学者交锋：海洋云层增亮降温工程（Debating Marine Cloud Brightening）",
             "segments": [
-                {"text": "Oceanographer Leo Vance", "grammarRole": "subject"},
+                {"text": "Facing record coral bleaching across tropical atolls,", "grammarRole": "modifier"},
+                {"text": "marine physicist Leo Vance", "grammarRole": "subject"},
                 {"text": "continues to advocate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "advocate"},
-                {"text": "spraying fine seawater mist", "grammarRole": "object"},
-                {"text": "to brighten low clouds over coral reefs.", "grammarRole": "modifier"},
-                {"text": "Several reef biologists", "grammarRole": "subject"},
+                {"text": "autonomous rotor vessels that spray microscopic seawater droplets", "grammarRole": "object"},
+                {"text": "to brighten low stratus clouds.", "grammarRole": "modifier"},
+                {"text": "Not only do", "grammarRole": "connector"},
+                {"text": "several Great Barrier Reef biologists", "grammarRole": "subject"},
                 {"text": "openly endorse", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "endorse"},
-                {"text": "his local cooling trials", "grammarRole": "object"},
-                {"text": "and", "grammarRole": "connector"},
-                {"text": "contend", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "contend"},
-                {"text": "that shading reefs buys vital decades.", "grammarRole": "object"},
+                {"text": "his localised summer cooling trials,", "grammarRole": "object"},
+                {"text": "but they also contend", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "contend"},
+                {"text": "that temporary cloud shading buys vital decades while nations decarbonise heavy industry.", "grammarRole": "object"},
                 {"text": "However,", "grammarRole": "connector"},
-                {"text": "climatologist Kenji Sato", "grammarRole": "subject"},
-                {"text": "remains deeply sceptical,", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "sceptical"},
+                {"text": "atmospheric modeller Kenji Sato", "grammarRole": "subject"},
+                {"text": "remains deeply sceptical", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "sceptical"},
+                {"text": "about altering marine reflectivity — even over limited lagoon zones —", "grammarRole": "modifier"},
                 {"text": "and", "grammarRole": "connector"},
-                {"text": "his simulations dispute", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "dispute"},
-                {"text": "whether regional misting stays harmless.", "grammarRole": "object"},
-                {"text": "Meanwhile,", "grammarRole": "modifier"},
-                {"text": "UN advisers refuse to dismiss", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "dismiss"},
-                {"text": "drought risks,", "grammarRole": "object"},
-                {"text": "so they caution", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "caution"},
-                {"text": "against scaling up before global consensus emerges.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "consensus"},
+                {"text": "his coupled ocean-atmosphere simulations dispute", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "dispute"},
+                {"text": "whether regional misting stays meteorologically harmless across neighbouring basins.", "grammarRole": "object"},
+                {"text": "It is", "grammarRole": "connector"},
+                {"text": "this potential shift in transboundary monsoon rainfall", "grammarRole": "subject"},
+                {"text": "that UN legal advisers refuse to dismiss", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "dismiss"},
+                {"text": "as mere theoretical speculation;", "grammarRole": "modifier"},
+                {"text": "consequently, they caution", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "caution"},
+                {"text": "against scaling up field deployments before binding global consensus", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "consensus"},
+                {"text": "on geoengineering governance emerges.", "grammarRole": "modifier"},
+                {"text": "Independent ethics panels", "grammarRole": "subject"},
+                {"text": "likewise insist", "grammarRole": "verb"},
+                {"text": "that coastal fishing communities bordering test zones must hold veto power over seasonal spraying permits.", "grammarRole": "object"},
+                {"text": "Until transparent satellite monitoring verifies regional cloud behaviour,", "grammarRole": "modifier"},
+                {"text": "funding agencies", "grammarRole": "subject"},
+                {"text": "restrict", "grammarRole": "verb"},
+                {"text": "outdoor experiments to reversible twenty-four-hour nozzle tests.", "grammarRole": "object"},
             ],
             "fullZhTranslation": (
-                "海洋学家利奥·万斯继续倡导喷洒细微海水雾滴，以增亮珊瑚礁上空的低云。多位珊瑚礁生物学家公开支持他的局部降温试验，"
-                "并坚决主张为珊瑚礁遮阴能争取宝贵的几十年时间。然而，气候学家佐藤健二仍深表怀疑，他的模拟结果对区域喷雾是否无害提出了异议。"
-                "与此同时，联合国顾问拒绝忽视干旱风险，因此警告在全球共识达成之前切勿盲目扩大规模。"
+                "面对热带环礁创纪录的珊瑚白化现象，海洋物理学家利奥·万斯继续倡导使用无人转子船喷洒微米级海水雾滴，以增亮低空层云。"
+                "多位大堡礁生物学家不仅公开支持他的局部夏季降温试验，还坚决主张在各国推动重工业脱碳期间，临时云层遮阴能争取宝贵的几十年缓冲期。"
+                "然而，大气建模专家佐藤健二对改变海洋反照率——哪怕仅限于有限的潟湖区域——仍深表怀疑，他的海气耦合模拟结果对区域喷雾在邻近流域是否保持气象无害提出了异议。"
+                "正是这种跨国季风降雨发生偏移的潜在风险，令联合国法律顾问拒绝将其当作纯理论臆测而不予理会；因此他们警告，在地球工程治理达成具有约束力的全球共识之前，切勿盲目扩大实地部署规模。"
+                "独立伦理委员会同样坚持认为，紧邻试验区的沿海渔业社区必须对季节性喷雾许可拥有否决权；在透明的卫星监测核实区域云层反应之前，资助机构将户外实验严格限制在可逆的二十四小时喷嘴测试之内。"
             ),
             "comprehensionCheck": {
                 "question": "按照人名观点配对规则，陈述『Temporary reef cooling can win precious time for marine ecosystems』应配给谁？",
@@ -3032,16 +3549,18 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "While she acknowledges small-scale human hunting around shrinking waterholes, Nair argues that relentless "
-                    "continental aridification starved herbivore herds first."
+                    "Debates over Late Pleistocene megafauna extinctions in Australia once split sharply between single-cause climate camps and blitzkrieg hunting models. "
+                    "Pollen cores recovered from inland lake beds by Melbourne botanist Professor Priya Nair shifted attention toward interacting ecological pressures. "
+                    "While she acknowledges small-scale human hunting around shrinking waterholes, Nair argues that relentless continental aridification starved herbivore herds first. "
+                    "Subsequent isotope analyses of wombat tooth enamel have largely supported her multi-factor timeline."
                 ),
                 "evidencePhrase": "she acknowledges small-scale human hunting around shrinking waterholes",
                 "statement": "Professor Nair completely denies that early humans hunted any megafauna near waterholes.",
                 "answer": "FALSE",
-                "step1Hint": "先定位句首让步从句中该学者所持的态度动词，再核对她对水坑周边早期人类捕猎活动的立场。",
+                "step1Hint": "先利用第二句的学者姓名铁锚锁定位置，再在第三句句首让步从句中核对该学者对水坑周边早期人类捕猎活动的态度动词。",
                 "explanation": (
-                    "精准识破极端态度偷换！Nair 明确 `acknowledges small-scale human hunting`（承认水坑周边存在小规模人类捕猎），"
-                    "题干说她 `completely denies`（彻底否认任何捕猎），正面打脸选 FALSE！"
+                    "精准识破极端态度篡改！原文第三句明确写道『While she acknowledges small-scale human hunting around shrinking waterholes』（她承认水坑周边存在小规模人类捕猎），"
+                    "题干声称她 completely denies（彻底否认任何捕猎），正面矛盾，选 FALSE！"
                 ),
             },
             {
@@ -3060,6 +3579,218 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "advocating without caution",
                 ],
                 "fullSentence": "While several biologists endorse local cooling trials, climatologists remain deeply sceptical about their long-term risks.",
+            },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "深海热液喷口生态系统与化能合成之争 (Deep-Sea Hydrothermal Vent Ecosystems and Chemosynthesis)",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": (
+                            "Until the late 1970s, marine textbooks treated the abyssal ocean floor below two thousand metres as a sparsely populated desert dependent entirely "
+                            "on organic detritus—dead plankton and whale carcasses—drifting slowly downward from sunlit surface waters. Because water temperatures at abyssal depths "
+                            "hover barely two degrees above freezing and sunlight vanishes completely below the photic zone, biologists assumed high-density animal communities "
+                            "were energetically impossible. That prevailing paradigm collapsed in February 1977 when geologists aboard the research submersible Alvin explored "
+                            "volcanic fissures along the Galápagos Rift. Surrounding chimneys belching mineral-laden water superheated above three hundred and fifty degrees Celsius, "
+                            "sensors revealed dense colonies of crimson-plumed tube worms, blind white crabs, and giant clams thriving in pitch darkness under crushing hydrostatic pressure."
+                        ),
+                    },
+                    {
+                        "label": "B",
+                        "text": (
+                            "Biochemical analysis soon uncovered the mechanism sustaining these oases without a single photon of sunlight. Microbiologist Dr. Colleen Cavanaugh "
+                            "demonstrated that adult Riftia tube worms lack mouths, stomachs, and digestive tracts altogether. Instead, an enlarged internal organ termed the "
+                            "trophosome houses billions of symbiotic bacteria per gram of tissue, accounting for nearly half of the worm's total body mass. Bright red haemoglobin "
+                            "plumes extending from the worm's chitinous tube capture both dissolved oxygen and volatile hydrogen sulfide from shimmering vent water without suffering "
+                            "chemical poisoning. As volcanic fluid mixes with cold oxygenated seawater, these internal microbes oxidise hydrogen sulfide to synthesise sugars, "
+                            "supplying their invertebrate hosts with steady metabolic nutrition through chemosynthesis rather than photosynthesis."
+                        ),
+                    },
+                    {
+                        "label": "C",
+                        "text": (
+                            "The discovery ignited a fierce debate over where cellular life first originated on early Earth. Geochemist Dr. Michael Russell contends that alkaline "
+                            "hydrothermal vents—cooler, porous mineral towers rich in iron-sulfur membranes—acted as natural electrochemical incubators four billion years ago, "
+                            "concentrating organic precursors before genetic molecules evolved. Natural proton gradients across microscopic mineral chamber walls, Russell notes, "
+                            "closely mirror the bioenergetic pumps still used by living bacterial cells today. Conversely, prebiotic chemist Professor Jeffrey Bada disputes the "
+                            "deep-vent origin hypothesis, arguing that intense thermal gradients near volcanic conduits would rapidly hydrolyse fragile RNA chains; Bada maintains "
+                            "that shallow volcanic tidal pools exposed to wet-dry evaporation cycles offered a far more plausible cradle. High-pressure laboratory reactors built "
+                            "in Tokyo and Munich continue testing both scenarios by injecting dissolved carbon dioxide through synthetic iron-nickel mineral chimneys."
+                        ),
+                    },
+                    {
+                        "label": "D",
+                        "text": (
+                            "Beyond evolutionary theory, ecologists have puzzled over how stationary vent animals colonise fresh lava eruptions hundreds of kilometres away when "
+                            "individual hydrothermal chimneys collapse or clog with mineral scale within mere decades. Plankton nets towed above mid-ocean ridges by Dr. Lauren Mullineaux "
+                            "captured microscopic tube-worm larvae riding buoyant warm-water plumes into deep geostrophic currents. Stored lipid droplets allow these drifting larvae "
+                            "to enter a low-metabolism arrest state for up to five weeks until chemical sensors detect dissolved sulfide rising from a newly formed vent field. "
+                            "Genetic barcoding across East Pacific vent fields confirms that stepping-stone seamounts help larval cohorts bridge gaps exceeding three hundred kilometres "
+                            "between active tectonic segments. Submersible time-lapse cameras placed over fresh basalt flows recorded pioneer bacterial mats establishing snowy carpets "
+                            "within weeks of an eruption, followed rapidly by grazing limpets and juvenile tube worms."
+                        ),
+                    },
+                    {
+                        "label": "E",
+                        "text": (
+                            "Industrial enzymes isolated from heat-loving vent archaea—known as extremophiles—have already transformed biotechnology on land. Because proteins from "
+                            "ordinary bacteria denature rapidly near boiling temperatures, early DNA amplification required technicians to replenish degraded catalysts manually after "
+                            "every single heating cycle. Thermostable polymerases harvested around deep-sea vents withstand repeated ninety-five-degree bursts intact, accelerating "
+                            "forensic diagnostics, viral screening, and ancient fossil sequencing worldwide. Once gene sequences for these resilient catalysts are cloned inside "
+                            "laboratory fermentation vats, manufacturers can brew industrial supplies indefinitely without harvesting additional wild organisms from fragile ridge habitats. "
+                            "Paper-pulp mills and biofuel refineries now test similar hyperthermophilic catalysts to break down tough plant cellulose without corrosive acid baths."
+                        ),
+                    },
+                    {
+                        "label": "F",
+                        "text": (
+                            "Today, however, polymetallic sulfide mounds deposited around inactive and active vents attract commercial deep-seabed mining consortia seeking copper, "
+                            "cobalt, and rare tellurium for battery manufacturing. Mining engineers argue that robotic cutters targeting extinct chimneys would leave active biological "
+                            "communities untouched while yielding higher ore grades than exhausted terrestrial pits. Marine conservationist Dr. Diva Amon strongly cautions against "
+                            "premature commercial extraction, pointing out that suspended sediment plumes discharged by collector vessels could drift across active vents miles downstream, "
+                            "smothering filter-feeding fauna long before baseline biodiversity catalogues are complete. Acoustic noise from twenty-four-hour seabed slurry pumps could "
+                            "further disrupt whale communication corridors and larval settlement cues across entire ocean basins. "
+                            "Several international marine commissions have therefore proposed a ten-year regulatory moratorium until independent deep-ocean environmental thresholds are established."
+                        ),
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "Competing chemical theories regarding where primeval life began",
+                            "An internal bacterial partnership replacing sunlight-driven feeding",
+                            "Commercial medical enzymes derived from heat-resistant vent microbes",
+                            "How drifting larvae locate distant volcanic fissures across ocean ridges",
+                            "Environmental warnings over sediment clouds from seabed ore cutters",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "B 段揭示无阳光深海绿洲的能量机理：管虫无口无胃，依靠体内营养体（trophosome）中共生的化能合成细菌氧化硫化氢制造养分，对应第 2 项！",
+                    },
+                    {
+                        "qId": "q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "C",
+                        "options": [
+                            "Unexpected animal abundance discovered along the Galápagos Rift",
+                            "Why individual hydrothermal chimneys collapse within a few decades",
+                            "Clashing scholarly views on whether vents cradled Earth's earliest life",
+                            "Robotic mining machinery designed for harvesting cobalt and copper",
+                            "How hydrostatic pressure strengthens tube-worm outer protective shells",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "C 段首句点明生命起源之争，随后展开 Russell（主张碱性热液喷口孵化原始生命）与 Bada（反驳称高温会水解脆弱 RNA，主张浅水潮汐池）的学术交锋，选第 3 项！",
+                    },
+                    {
+                        "qId": "q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "F",
+                        "options": [
+                            "Ecological risks posed by proposed deep-sea mineral harvesting",
+                            "International treaties banning research submersibles near active vents",
+                            "Using volcanic heat plumes to generate clean coastal electricity",
+                            "Why battery manufacturers are abandoning cobalt and rare tellurium",
+                            "Early nineteenth-century misconceptions about abyssal whale carcasses",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "F 段围绕多金属硫化物海底采矿展开：采矿方称只挖死烟囱，而学者 Dr. Diva Amon 警告泥沙羽流会漂向下游窒息活体群落，首项精准概括全段！",
+                    },
+                    {
+                        "qId": "q4",
+                        "subKind": "tfng",
+                        "statement": "Before 1977, oceanographers generally believed deep-seafloor life relied on organic matter sinking from upper ocean layers.",
+                        "answer": "TRUE",
+                        "explanation": "A 段首句明确写道『Until the late 1970s, marine textbooks treated the abyssal ocean floor... as a sparsely populated desert dependent entirely on organic detritus... drifting slowly downward from sunlit surface waters』，与题干完全一致，判 TRUE！",
+                    },
+                    {
+                        "qId": "q5",
+                        "subKind": "tfng",
+                        "statement": "Adult Riftia tube worms digest plankton directly inside a large muscular stomach.",
+                        "answer": "FALSE",
+                        "explanation": "B 段第二句明确指出『adult Riftia tube worms lack mouths, stomachs, and digestive tracts altogether』（完全没有口、胃和消化道），与题干正面冲突，判 FALSE！",
+                    },
+                    {
+                        "qId": "q6",
+                        "subKind": "tfng",
+                        "statement": "Professor Jeffrey Bada endorses the claim that high-temperature vent conduits protected fragile RNA strands.",
+                        "answer": "FALSE",
+                        "explanation": "C 段末句指出 Bada 教授『disputes the deep-vent origin hypothesis, arguing that intense thermal gradients near volcanic conduits would rapidly hydrolyse fragile RNA chains』（反驳该假说，认为高温梯度会迅速水解破坏 RNA 链），与 endorses... protected 彻底相反，判 FALSE！",
+                    },
+                    {
+                        "qId": "q7",
+                        "subKind": "tfng",
+                        "statement": "Pharmaceutical firms pay royalties to Pacific island nations when selling enzymes derived from vent archaea.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "E 段仅介绍极端微生物耐热聚合酶在法医诊断、病毒筛查与古化石测序中的生物技术应用，全文从未提及制药公司向太平洋岛国支付专利提成（royalties），判 NOT GIVEN！",
+                    },
+                    {
+                        "qId": "q8",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Inside adult tube worms, billions of symbiotic bacteria reside within a specialised organ called the [0].",
+                        "acceptedAnswers": ["trophosome"],
+                        "explanation": "定位 B 段第三句『an enlarged internal organ termed the trophosome houses billions of symbiotic bacteria』，called 替换 termed，直填单数专有名词原词 trophosome！",
+                    },
+                    {
+                        "qId": "q9",
+                        "subKind": "gap",
+                        "wordLimit": "NO MORE THAN TWO WORDS",
+                        "promptTemplate": "Drifting tube-worm larvae rely on internal [0] to survive for up to five weeks in a low-energy state between vent sites.",
+                        "acceptedAnswers": ["lipid droplets"],
+                        "explanation": "定位 D 段末句『Stored lipid droplets allow these drifting larvae to enter a low-metabolism arrest state for up to five weeks』，直填二词原词 lipid droplets！",
+                    },
+                    {
+                        "qId": "q10",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Heat-tolerant [0] extracted from deep-sea vent microbes remain undamaged during repeated ninety-five-degree DNA heating cycles.",
+                        "acceptedAnswers": ["polymerases"],
+                        "explanation": "定位 E 段末句『Thermostable polymerases harvested around deep-sea vents withstand repeated ninety-five-degree bursts intact』，Heat-tolerant 替换 Thermostable，直填复数原词 polymerases！",
+                    },
+                    {
+                        "qId": "q11",
+                        "subKind": "mcq",
+                        "prompt": "How do stationary vent invertebrates establish new colonies when older chimneys clog and fail?",
+                        "options": [
+                            "Adult crabs carry dormant bacterial spores across dry basalt plains.",
+                            "Research submersibles transplant juvenile clams between active rifts.",
+                            "Whale carcasses ferry mature tube worms along continental shelves.",
+                            "Microscopic larvae ride rising warm plumes into deep ocean currents.",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "定位 D 段第二句『captured microscopic tube-worm larvae riding buoyant warm-water plumes into deep geostrophic currents』，精准对应第 4 项！",
+                    },
+                    {
+                        "qId": "q12",
+                        "subKind": "mcq",
+                        "prompt": "Why were heat-loving vent archaea particularly valuable for laboratory DNA amplification?",
+                        "options": [
+                            "Their catalytic proteins survive near-boiling cycles without breaking down.",
+                            "They eliminate the need for chemical sensors in forensic blood screening.",
+                            "They multiply rapidly inside shallow sunlit tidal pools at room temperature.",
+                            "Their iron-sulfur membranes absorb toxic cobalt from industrial wastewater.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "定位 E 段第二、三句：普通细菌蛋白质在近沸腾温度下迅速变性失活，而深海喷口耐热聚合酶『withstand repeated ninety-five-degree bursts intact』，锁定第 1 项！",
+                    },
+                    {
+                        "qId": "q13",
+                        "subKind": "mcq",
+                        "prompt": "Why does Dr. Diva Amon oppose starting commercial seabed mining on inactive vent mounds right away?",
+                        "options": [
+                            "Extinct chimneys contain far less copper and tellurium than land mines.",
+                            "Drifting mud clouds from mining ships could suffocate living vents nearby.",
+                            "Robotic cutters trigger volcanic eruptions along fragile mid-ocean fissures.",
+                            "International treaties already prohibit battery firms from buying sea metals.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "定位 F 段末句学者警告：『suspended sediment plumes discharged by collector vessels could drift across active vents miles downstream, smothering filter-feeding fauna』（采矿船排放的悬浮泥沙羽流会漂向下游数英里外的活喷口，使滤食生物窒息），选第 2 项！",
+                    },
+                ],
             },
         ],
         "optionalSearchKeywords": ["雅思阅读 人名观点配对 态度词", "IELTS reading matching features researchers"],
@@ -3292,26 +4023,46 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "title": "古罗马海港混凝土千年自愈之谜（Self-Healing Roman Concrete）",
             "segments": [
                 {"text": "A popular misconception", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "misconception"},
-                {"text": "claims", "grammarRole": "verb"},
-                {"text": "that ancient Roman seawalls survived solely through volcanic ash.", "grammarRole": "object"},
+                {"text": "in civil engineering textbooks long maintained", "grammarRole": "verb"},
+                {"text": "that ancient Roman breakwaters survived crashing Mediterranean surf solely through pozzolanic volcanic ash.", "grammarRole": "object"},
                 {"text": "For decades,", "grammarRole": "modifier"},
-                {"text": "chemists", "grammarRole": "subject"},
+                {"text": "materials chemists", "grammarRole": "subject"},
                 {"text": "tended to overlook", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "overlook"},
-                {"text": "white lime speckles", "grammarRole": "object"},
-                {"text": "embedded inside harbour piers,", "grammarRole": "modifier"},
-                {"text": "assuming builders routinely mixed mortar poorly.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "routinely"},
-                {"text": "Without trying to exaggerate,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "exaggerate"},
+                {"text": "millimetre-scale white lime clasts", "grammarRole": "object"},
+                {"text": "embedded throughout two-thousand-year-old harbour piers,", "grammarRole": "modifier"},
+                {"text": "assuming imperial labourers routinely mixed wet mortar carelessly.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "routinely"},
+                {"text": "Seldom did", "grammarRole": "connector"},
+                {"text": "archaeological conservators", "grammarRole": "subject"},
+                {"text": "suspect", "grammarRole": "verb"},
+                {"text": "that those chalky inclusions — formed when quicklime reacted at fierce temperatures — served an active structural purpose.", "grammarRole": "object"},
+                {"text": "Without trying to exaggerate", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "exaggerate"},
+                {"text": "ancient craftsmanship,", "grammarRole": "object"},
                 {"text": "MIT researchers", "grammarRole": "subject"},
                 {"text": "now attribute", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "attribute"},
-                {"text": "this extreme longevity", "grammarRole": "object"},
-                {"text": "to a subtle hot-mixing mechanism", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "mechanism"},
-                {"text": "that heals sporadic wave cracks", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "sporadic"},
-                {"text": "through subtle mineral regrowth.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "subtle"},
+                {"text": "this extraordinary marine longevity", "grammarRole": "object"},
+                {"text": "to a self-healing hot-mixing mechanism", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "mechanism"},
+                {"text": "rather than sheer wall thickness.", "grammarRole": "modifier"},
+                {"text": "Whenever seawater infiltrates", "grammarRole": "modifier"},
+                {"text": "sporadic wave-induced micro-cracks,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "sporadic"},
+                {"text": "calcium-rich clasts dissolve and recrystallise along fracture walls", "grammarRole": "subject"},
+                {"text": "through subtle mineral regrowth", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "subtle"},
+                {"text": "that seals fissures before steel-free masonry can crumble.", "grammarRole": "modifier"},
+                {"text": "Modern coastal engineers", "grammarRole": "subject"},
+                {"text": "are now adapting", "grammarRole": "verb"},
+                {"text": "these quicklime formulations for offshore tidal seawalls where steel reinforcement bars normally rust within fifty years.", "grammarRole": "object"},
+                {"text": "Accelerated salt-spray tank trials", "grammarRole": "subject"},
+                {"text": "confirm", "grammarRole": "verb"},
+                {"text": "that hot-mixed blocks close zero-point-five-millimetre cracks autonomously within two weeks of seawater immersion.", "grammarRole": "object"},
+                {"text": "Port authorities in Naples and Rotterdam", "grammarRole": "subject"},
+                {"text": "have already commissioned", "grammarRole": "verb"},
+                {"text": "pilot breakwater blocks incorporating quicklime pellets to cut century-long harbour maintenance carbon footprints.", "grammarRole": "object"},
             ],
             "fullZhTranslation": (
-                "一种普遍的误解认为，古罗马海堤仅靠火山灰才得以留存至今。几十年来，化学家们往往忽视了嵌在海港桥墩内的白色石灰斑点，"
-                "以为工匠们惯常搅拌砂浆不均。毫不夸张地说，麻省理工学院的研究人员如今将这种超长寿命归因于一种精妙的热拌机制——"
-                "它能通过微妙的矿物再结晶修复零星的海浪裂纹。"
+                "土木工程教材中一种普遍的误解长期认为，古罗马防波堤仅靠火山灰活性成分便扛住了地中海巨浪的冲刷。几十年来，材料化学家往往忽视了"
+                "遍布两千年海港桥墩内部的毫米级白色石灰碎屑，以为帝国劳工惯常在搅拌湿砂浆时粗心大意。文物保护人员几乎从未怀疑过，那些在高温生石灰反应中形成的"
+                "白垩状夹杂物其实承担着主动的结构功能。在毫不夸大古代工艺的前提下，麻省理工学院研究人员如今将这种非凡的海洋耐久性归因于一种自愈式热拌机制，"
+                "而非单纯的墙体厚度。每当海水渗入海浪造成的零星微裂纹时，富含钙质的碎屑便会溶解，并通过微妙的矿物再结晶沿裂缝壁重新析出，在无钢筋砌体崩解前将缝隙封死。"
+                "现代海岸工程师如今正将这些生石灰配方改良用于近海潮汐海堤——普通钢筋在那种环境下通常五十年内便会锈蚀；加速盐雾水箱试验也证实，热拌砌块在浸泡海水两周内即可自主愈合零点五毫米宽的裂缝，那不勒斯与鹿特丹港务局已率先定制掺入生石灰颗粒的试验防波堤砌块以降低海港百年的维护碳足迹。"
             ),
             "comprehensionCheck": {
                 "question": "单选题：According to MIT researchers, what enables Roman harbour piers to endure for centuries?",
@@ -3447,15 +4198,18 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "While conventional nylon nets lost half their trapped mist to strong winds, "
-                    "the biomimetic coating tripled daily freshwater yields during sporadic autumn fogs."
+                    "Hillside farming villages along the arid Atacama margin have long erected vertical plastic curtains to intercept Pacific mist drifting inland. "
+                    "To boost collection efficiency, materials scientists coated test roof meshes in rural Chile with alternating water-loving and waxy polymers. "
+                    "While conventional nylon nets lost half their trapped mist to strong winds, the biomimetic coating tripled daily freshwater yields during sporadic autumn fogs. "
+                    "Engineers are now testing ultraviolet stabilisers so the surface layer lasts beyond two dry seasons."
                 ),
-                "evidencePhrase": "tripled daily freshwater yields during sporadic autumn fogs",
-                "statement": "Autumn fogs occur routinely every single morning at the Chilean test site.",
-                "answer": "FALSE",
-                "step1Hint": "先定位主句末尾的时间介词短语，核对原文修饰秋雾出现频次的形容词与题干日常频率表述是否相符。",
+                "evidencePhrase": "the biomimetic coating tripled daily freshwater yields during sporadic autumn fogs",
+                "statement": "During occasional autumn fog events, meshes treated with the biomimetic coating collected three times as much freshwater per day.",
+                "answer": "TRUE",
+                "step1Hint": "先利用第二句的大写南美国家专名定位试验背景，再在第三句让步从句之后核对仿生涂层在秋雾期间的日均集水增幅与频次修饰语。",
                 "explanation": (
-                    "单选与判断通用的频率偷换必杀技！原文明确限定是 `sporadic autumn fogs`（零星断续的秋雾），与 `routinely every single morning` 正面冲突，选 FALSE！"
+                    "精准同义换装！原文第三句写明『the biomimetic coating tripled daily freshwater yields during sporadic autumn fogs』："
+                    "sporadic 对应 occasional（偶发零星的），tripled daily freshwater yields 对应 collected three times as much freshwater per day，完全吻合，选 TRUE！"
                 ),
             },
             {
@@ -3688,31 +4442,52 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "城市微型密林生态工程（Urban Miyawaki Micro-Forests）",
             "segments": [
-                {"text": "Planting native shrubs alongside canopy trees", "grammarRole": "subject"},
-                {"text": "allows species", "grammarRole": "verb"},
+                {"text": "Developed by Japanese botanist Akira Miyawaki,", "grammarRole": "modifier"},
+                {"text": "close-spaced planting of native shrubs alongside multi-layered canopy trees", "grammarRole": "subject"},
+                {"text": "allows root systems and soil fungi", "grammarRole": "verb"},
                 {"text": "to complement one another", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "complement"},
-                {"text": "on tiny urban plots.", "grammarRole": "modifier"},
-                {"text": "These dense pockets", "grammarRole": "subject"},
+                {"text": "on derelict urban plots no wider than a tennis court.", "grammarRole": "modifier"},
+                {"text": "Within three growing seasons,", "grammarRole": "modifier"},
+                {"text": "these self-sustaining woodland pockets", "grammarRole": "subject"},
                 {"text": "deliver", "grammarRole": "verb"},
-                {"text": "simultaneous benefits:", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "simultaneous"},
-                {"text": "they help alleviate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "alleviate"},
-                {"text": "summer heat", "grammarRole": "object"},
-                {"text": "while thorny border bushes", "grammarRole": "modifier"},
-                {"text": "serve as a natural deterrent", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "deterrent"},
-                {"text": "against littering.", "grammarRole": "modifier"},
+                {"text": "simultaneous", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "simultaneous"},
+                {"text": "civic benefits:", "grammarRole": "object"},
+                {"text": "not only do", "grammarRole": "connector"},
+                {"text": "transpiring leaves", "grammarRole": "subject"},
+                {"text": "help alleviate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "alleviate"},
+                {"text": "localized summer heat islands near concrete bus depots,", "grammarRole": "object"},
+                {"text": "but thorny perimeter hawthorn bushes", "grammarRole": "subject"},
+                {"text": "also serve as a natural deterrent", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "deterrent"},
+                {"text": "against fly-tipping and littering.", "grammarRole": "modifier"},
                 {"text": "Conversely,", "grammarRole": "connector"},
-                {"text": "imported turf lawns", "grammarRole": "subject"},
-                {"text": "prove detrimental", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "detrimental"},
-                {"text": "to pollinators", "grammarRole": "modifier"},
+                {"text": "it is", "grammarRole": "connector"},
+                {"text": "monoculture imported turf lawns", "grammarRole": "subject"},
+                {"text": "— reliant on weekly mowing and synthetic herbicides —", "grammarRole": "modifier"},
+                {"text": "that prove", "grammarRole": "verb"},
+                {"text": "detrimental", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "detrimental"},
+                {"text": "to wild solitary bees", "grammarRole": "modifier"},
                 {"text": "and", "grammarRole": "connector"},
-                {"text": "can undermine", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "undermine"},
-                {"text": "soil health,", "grammarRole": "object"},
-                {"text": "making native micro-forests a far more viable option.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "viable"},
+                {"text": "gradually undermine", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "undermine"},
+                {"text": "subsoil water retention,", "grammarRole": "object"},
+                {"text": "making native micro-forests a far more viable municipal investment.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "viable"},
+                {"text": "Furthermore,", "grammarRole": "connector"},
+                {"text": "once canopy shade closes over the mulched forest floor after thirty-six months,", "grammarRole": "modifier"},
+                {"text": "municipal park crews", "grammarRole": "subject"},
+                {"text": "can cease", "grammarRole": "verb"},
+                {"text": "artificial summer watering and manual weeding altogether.", "grammarRole": "object"},
+                {"text": "Acoustic monitoring beside ring-road roundabouts", "grammarRole": "subject"},
+                {"text": "also shows", "grammarRole": "verb"},
+                {"text": "that multi-tiered foliage absorbs up to eight decibels of tyre and engine noise.", "grammarRole": "object"},
+                {"text": "Local primary schools bordering planting sites", "grammarRole": "subject"},
+                {"text": "additionally use", "grammarRole": "verb"},
+                {"text": "these pocket woodlands as outdoor living laboratories where pupils log seasonal songbird and beetle recovery.", "grammarRole": "object"},
             ],
             "fullZhTranslation": (
-                "在树冠乔木旁混种本土灌木，能让各物种在狭小的城市地块上相辅相成。这些密集的小树林能带来多重同步收益：它们有助于缓解"
-                "夏季酷暑，同时带刺的边界灌木能充当防止乱扔垃圾的天然屏障。相反，引进的草坪对传粉昆虫有害，还会削弱土壤健康，"
-                "这使得本土微型森林成为切实可行得多的选择。"
+                "由日本植物学家宫崎昭开创的密植法，在不超过网球场大小的废弃城市地块上将本土灌木与多层树冠乔木紧凑混种，使根系与土壤真菌得以相辅相成。"
+                "在三个生长季内，这些自我维持的小型林地便能带来多重同步的城市收益：蒸腾叶片不仅有助于缓解混凝土公交场站周边的局部夏季热岛效应，"
+                "带刺的外围山楂灌木还能充当防止非法倾倒垃圾与乱扔杂物的天然威慑屏障。相反，正是单一树种的引进草坪——依赖每周修剪与合成除草剂——"
+                "被证明对野生独居蜂有害，并逐渐削弱底土蓄水能力，这使得本土微型森林成为切实可行得多的市政投资选择。"
+                "此外，一旦树冠遮阴在三十六个月后覆盖铺有护根层的林地地表，市政园林人员便可完全停止夏季人工浇水与手工除草；环城公路环岛旁的声学监测还表明，多层枝叶能吸收高达八分贝的轮胎与引擎噪音，毗邻种植点的当地小学也将这些口袋林地用作户外活体实验室，让学生记录鸣禽与甲虫的季节性恢复情况。"
             ),
             "comprehensionCheck": {
                 "question": "句首配句尾测试：句首『Imported turf lawns in urban parks...』应匹配下列哪个句尾？",
@@ -3845,15 +4620,18 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Moreover, councils must vacuum the blocks twice a year, because winter sand left uncleaned clogs "
-                    "the tiny pores and renders drainage no longer viable."
+                    "Porous concrete paving blocks perform reliably in residential parking bays where vehicle speeds remain below thirty kilometres per hour. "
+                    "Heavy motorway lorries, by contrast, generate shear forces that rapidly crack open-cell stone aggregates. "
+                    "Moreover, councils must vacuum the blocks twice a year, because winter sand left uncleaned clogs the tiny pores and renders drainage no longer viable. "
+                    "Specially fitted suction sweepers pull trapped grit out of surface joints after spring snowmelt."
                 ),
                 "evidencePhrase": "councils must vacuum the blocks twice a year",
-                "statement": "Porous concrete pavements function permanently without requiring any routine cleaning.",
-                "answer": "FALSE",
-                "step1Hint": "先顺着递进连词定位句首主句关于市政养护职责的描述，再核对题干中关于常规清理频率的说法。",
+                "statement": "Vacuuming porous concrete pavements twice a year costs municipal councils more than maintaining conventional storm drains.",
+                "answer": "NOT GIVEN",
+                "step1Hint": "先顺着第三句句首递进副词定位市政抽吸养护要求，再核查全文是否对比过透水砖年度吸尘费用与传统雨水管道维护费用的高低。",
                 "explanation": (
-                    "原文明确指出市政必须每年两次真空吸尘清理，否则细孔堵塞失去排水功能，与『无需任何常规清理即可永久运行』正面矛盾，选 FALSE！"
+                    "经典强加比较陷阱！原文第三句仅说明市政养护频率与原因：『Moreover, councils must vacuum the blocks twice a year, because winter sand left uncleaned clogs the tiny pores』，"
+                    "全文从未提及该项清扫成本是否高于传统雨水管网维护费用，零脑补选 NOT GIVEN！"
                 ),
             },
             {
@@ -4102,31 +4880,46 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "沿海太阳能海水淡化温室（Solar Desalination Greenhouses）",
             "segments": [
-                {"text": "Conventional desalination plants", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "desalination"},
+                {"text": "Conventional reverse-osmosis desalination plants", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "desalination"},
                 {"text": "consume", "grammarRole": "verb"},
-                {"text": "vast electricity,", "grammarRole": "object"},
+                {"text": "vast quantities of high-voltage electricity,", "grammarRole": "object"},
                 {"text": "creating", "grammarRole": "modifier"},
-                {"text": "a costly bottleneck", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "bottleneck"},
-                {"text": "for remote desert coasts.", "grammarRole": "modifier"},
+                {"text": "a prohibitive financial bottleneck", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "bottleneck"},
+                {"text": "for remote fishing settlements along desert coastlines.", "grammarRole": "modifier"},
                 {"text": "To eliminate", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "eliminate"},
-                {"text": "redundant grid wiring,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "redundant"},
-                {"text": "engineers", "grammarRole": "subject"},
-                {"text": "designed", "grammarRole": "verb"},
-                {"text": "a systematic greenhouse loop", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "systematic"},
-                {"text": "that uses cardboard evaporators", "grammarRole": "modifier"},
-                {"text": "to extract pure vapour", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "extract"},
-                {"text": "from incoming sea breezes.", "grammarRole": "modifier"},
-                {"text": "Roof solar sensors", "grammarRole": "subject"},
+                {"text": "redundant grid wiring and imported diesel generators,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "redundant"},
+                {"text": "agricultural engineers", "grammarRole": "subject"},
+                {"text": "devised", "grammarRole": "verb"},
+                {"text": "a systematic seawater-greenhouse loop", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "systematic"},
+                {"text": "inspired by natural coastal water cycles.", "grammarRole": "modifier"},
+                {"text": "It is", "grammarRole": "connector"},
+                {"text": "a front wall of porous honeycomb cardboard evaporators", "grammarRole": "subject"},
+                {"text": "— moistened continuously by solar-pumped ocean water —", "grammarRole": "modifier"},
+                {"text": "that cools scorching desert gusts while allowing rear condensers to extract", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "extract"},
+                {"text": "pure vapour from humidified air currents.", "grammarRole": "object"},
+                {"text": "Not only do", "grammarRole": "connector"},
+                {"text": "rooftop optical sensors", "grammarRole": "subject"},
                 {"text": "synchronize", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "synchronize"},
-                {"text": "fan speeds with midday sunlight", "grammarRole": "object"},
-                {"text": "and", "grammarRole": "connector"},
-                {"text": "allocate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "allocate"},
-                {"text": "condensed water directly to tomato roots.", "grammarRole": "object"},
+                {"text": "ventilation fan speeds with peak midday radiation,", "grammarRole": "object"},
+                {"text": "but automated valves also allocate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "allocate"},
+                {"text": "distilled freshwater directly to tomato and pepper roots without wasting a single drop to surface evaporation.", "grammarRole": "object"},
+                {"text": "Surplus mineral brine", "grammarRole": "subject"},
+                {"text": "drains", "grammarRole": "verb"},
+                {"text": "into shallow outdoor evaporation pans where gourmet sea salt crystallises for sale to regional bakeries,", "grammarRole": "modifier"},
+                {"text": "turning potential marine waste into steady cooperative income.", "grammarRole": "modifier"},
+                {"text": "Even during forty-five-degree July heatwaves,", "grammarRole": "modifier"},
+                {"text": "shaded greenhouse aisles", "grammarRole": "subject"},
+                {"text": "remain cool enough for year-round vegetable harvesting.", "grammarRole": "verb"},
+                {"text": "Regional agricultural colleges", "grammarRole": "subject"},
+                {"text": "now train", "grammarRole": "verb"},
+                {"text": "coastal technicians to assemble replacement cardboard evaporator frames from recycled shipping cartons.", "grammarRole": "object"},
             ],
             "fullZhTranslation": (
-                "传统的海水淡化厂消耗大量电力，给偏远的沙漠海岸造成了昂贵的瓶颈。为了省去多余的电网布线，工程师设计了一套系统化的"
-                "温室循环系统，利用硬纸板蒸发器从吹入的海风中提取纯净水蒸气。屋顶太阳能传感器将风扇转速与正午阳光同步，"
-                "并将冷凝淡水直接分配给番茄根系。"
+                "传统的反渗透海水淡化厂消耗大量高压电力，给沙漠海岸线上的偏远渔村造成了高昂的资金瓶颈。为了彻底省去多余的电网布线与进口柴油发电机，"
+                "农业工程师受自然海岸水循环启发，设计了一套系统化的海水温室循环装置。正是一整面由太阳能抽吸海水持续润湿的多孔蜂窝硬纸板蒸发器前墙，"
+                "在给灼热沙漠阵风降温的同时，让后部冷凝管得以从加湿气流中提取纯净水蒸气。屋顶光学传感器不仅将通风风扇转速与正午峰值日照同步，"
+                "自动阀门还将蒸馏淡水直接精准分配给番茄与甜椒根系，不因地表蒸发浪费一滴水。多余的矿物质浓盐水流入室外浅蒸发池结晶成优质海盐售予地区烘焙坊，"
+                "将潜在海洋废料转化为稳定的合作社收入；即便在四十五摄氏度的七月热浪期间，遮阴温室过道也依然凉爽，足以支持全年蔬菜采收，地区农学院如今还培训沿海技术员利用回收货运纸箱组装替换式硬纸板蒸发框架。"
             ),
             "comprehensionCheck": {
                 "question": "假如你在平行阅读这段文字时，购物篮里同时装着『Heading 段落大意』和『Summary 填空：cardboard evaporators pull pure ____ from sea winds』，一趟读完的正确收获是？",
@@ -4243,11 +5036,15 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     },
                     {
                         "qId": "q2",
-                        "qTypeLabel": "Summary 摘要填空（平行收割 Paragraph B · ONE WORD ONLY）",
-                        "prompt": "Inside the front wall, hot wind blows across seawater-soaked ____ pads, lowering greenhouse temperatures by fifteen degrees.",
-                        "options": ["saltwater", "condenser", "polymer", "cardboard"],
-                        "correctIndex": 3,
-                        "explanation": "读完 B 段选出 Heading 后顺手扫第二句：`front honeycomb cardboard pads soaked in pumped seawater`，pads 前直取材质原词 `cardboard`！",
+                        "qTypeLabel": "Single MCQ — 内部物理降温机制（平行收割 Paragraph B）",
+                        "prompt": "How does the front wall of the Somaliland greenhouse keep sensitive vegetable crops from wilting?",
+                        "options": [
+                            "Chilled deep-ocean pipes freeze incoming desert winds before they reach plant leaves.",
+                            "Seawater-soaked honeycomb pads add moisture and lower incoming air temperatures.",
+                            "Diesel-powered mist blowers spray distilled freshwater continuously over roof glass.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "读完 B 段选出 Heading 后顺手核对第二句：『Hot coastal wind first passes through front honeycomb cardboard pads soaked in pumped seawater, humidifying and cooling the interior air by fifteen degrees so sensitive crops thrive without wilting』，第 2 项精准同义改写！",
                     },
                     {
                         "qId": "q3",
@@ -4263,26 +5060,53 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     },
                     {
                         "qId": "q4",
+                        "qType": "tfng",
                         "qTypeLabel": "TRUE / FALSE / NOT GIVEN（全局顺序核验）",
-                        "prompt": "Leftover salt from the Somaliland greenhouse is dumped back into the ocean near coral reefs.",
+                        "prompt": "Selling harvested evaporation-pond salt to regional food markets prevents harmful brine waste from reaching coral reefs.",
                         "options": ["TRUE", "FALSE", "NOT GIVEN"],
-                        "correctIndex": 1,
-                        "explanation": "C 段首句明确指出剩余盐分『is harvested and sold to regional food markets, eliminating redundant brine waste that typically harms coral reefs』（被收集出售给食品市场，消除了排海卤水废料），与 dumped back into the ocean 正面冲突，选 FALSE！",
+                        "correctIndex": 0,
+                        "explanation": "C 段首句明确指出『Surplus salt left behind on evaporation ponds is harvested and sold to regional food markets, eliminating redundant brine waste that typically harms coral reefs』，因果与动作完全吻合，选 TRUE！",
                     },
                 ],
             },
             {
+                "kind": "gap_completion",
+                "title": "平行阅读摘要原词收割（阿曼海岸太阳能淡化温室）",
+                "variant": "summary",
+                "source": "reading",
+                "passage": (
+                    "Along Oman's arid Batinah coast, over-pumping of coastal aquifers allowed salty seawater to seep inland and ruin date-palm orchards. "
+                    "In 2014, horticultural engineers erected a pilot solar desalination greenhouse powered entirely by rooftop photovoltaic panels. "
+                    "Daytime sea breezes pass through porous cardboard pads at the windward entrance, while a rear array of chilled titanium tubes condenses pure moisture "
+                    "for cucumber and basil beds. Excess mineral brine crystallises inside shallow solar basins into culinary seaflakes sold to Muscat restaurants."
+                ),
+                "wordLimit": "ONE WORD ONLY",
+                "template": (
+                    "After excessive groundwater pumping damaged coastal orchards in Oman, engineers built an off-grid greenhouse run by rooftop photovoltaic [0]. "
+                    "Inside, incoming winds cross wet [1] pads at the front, while chilled rear tubes collect freshwater and shallow basins turn leftover brine into edible [2]."
+                ),
+                "answers": [["panels"], ["cardboard"], ["seaflakes"]],
+                "explanation": (
+                    "平行扫读一次到位：第 1 空靠 2014 与 photovoltaic 锁定『rooftop photovoltaic panels』填 panels；"
+                    "第 2 空靠 wet... pads 对齐『porous cardboard pads』填材质原词 cardboard；"
+                    "第 3 空靠 edible 替换 culinary、shallow basins 锁定末句『culinary seaflakes』填 seaflakes！"
+                ),
+            },
+            {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Conventional reverse-osmosis desalination remains unaffordable in rural Somaliland "
-                    "because diesel generators create a crippling fuel bottleneck."
+                    "Along the scorching Horn of Africa coastline, annual precipitation rarely exceeds ten centimetres and pastoral settlements import most fresh produce. "
+                    "Conventional reverse-osmosis desalination remains unaffordable in rural Somaliland because diesel generators create a crippling fuel bottleneck. "
+                    "Transporting fuel drums over unpaved mountain tracks doubles the operating cost of each cubic metre of water. "
+                    "Low-energy solar evaporation houses therefore offer an attractive off-grid alternative for coastal co-operatives."
                 ),
                 "evidencePhrase": "remains unaffordable in rural Somaliland because diesel generators create a crippling fuel bottleneck",
                 "statement": "High diesel fuel expenses make traditional reverse-osmosis desalination too costly for rural Somaliland.",
                 "answer": "TRUE",
-                "step1Hint": "先定位主句表语形容词与原因状语从句，核对传统反渗透淡化技术在当地面临的燃料成本制约因果链。",
+                "step1Hint": "先定位第二句关于传统反渗透淡化设施在当地农村可行性的主系表结构，再核对原因从句中的柴油发电瓶颈因果链。",
                 "explanation": (
-                    "严丝合缝的因果倒装同义复述！`too costly` = `unaffordable`，`traditional` = `conventional`，`high diesel fuel expenses` = `diesel generators create a crippling fuel bottleneck`，选 TRUE！"
+                    "严丝合缝的因果倒装同义复述！原文第二句写明『Conventional reverse-osmosis desalination remains unaffordable in rural Somaliland because diesel generators create a crippling fuel bottleneck』："
+                    "too costly 对应 unaffordable，traditional 对应 conventional，柴油瓶颈因果完全一致，选 TRUE！"
                 ),
             },
             {
@@ -4535,30 +5359,41 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             "title": "安第斯干旱高原抗逆农业测评（Dryland Crop Resilience in the Andes）",
             "segments": [
                 {"text": "Facing unprecedented freshwater scarcity", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "unprecedented"},
-                {"text": "across the southern Andes in 2021,", "grammarRole": "modifier"},
-                {"text": "agronomists", "grammarRole": "subject"},
+                {"text": "across the southern Andes in 2021 — after glacier meltwater streams shrank to record lows —", "grammarRole": "modifier"},
+                {"text": "regional agronomists", "grammarRole": "subject"},
                 {"text": "tested", "grammarRole": "verb"},
-                {"text": "whether smallholder farms could avoid catastrophic harvest failures.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "catastrophic"},
-                {"text": "Instead of abandoning dry terraces,", "grammarRole": "modifier"},
-                {"text": "villagers", "grammarRole": "subject"},
+                {"text": "whether highland smallholder farms could avert catastrophic harvest failures.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "catastrophic"},
+                {"text": "Instead of abandoning sun-baked stone terraces,", "grammarRole": "modifier"},
+                {"text": "cooperative villagers", "grammarRole": "subject"},
                 {"text": "began to cultivate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "cultivate"},
-                {"text": "heat-tolerant quinoa strains", "grammarRole": "object"},
+                {"text": "deep-rooted heritage quinoa strains", "grammarRole": "object"},
                 {"text": "that remained remarkably resilient", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "resilient"},
-                {"text": "amid prolonged water scarcity.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "scarcity"},
-                {"text": "Engineers", "grammarRole": "subject"},
-                {"text": "also installed", "grammarRole": "verb"},
-                {"text": "buried clay pipes", "grammarRole": "object"},
+                {"text": "amid prolonged soil moisture scarcity and sharp nocturnal frosts.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "scarcity"},
+                {"text": "Not only did", "grammarRole": "connector"},
+                {"text": "hydraulic engineers", "grammarRole": "subject"},
+                {"text": "install", "grammarRole": "verb"},
+                {"text": "unfired porous clay pipes thirty centimetres underground", "grammarRole": "object"},
                 {"text": "to irrigate crop roots directly", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "irrigate"},
-                {"text": "alongside seasonal rainwater tanks.", "grammarRole": "modifier"},
-                {"text": "Two-year field data", "grammarRole": "subject"},
-                {"text": "now substantiate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "substantiate"},
-                {"text": "that clay-pipe systems represent an economically feasible solution", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "feasible"},
-                {"text": "for remote mountain communities.", "grammarRole": "modifier"},
+                {"text": "alongside covered seasonal rainwater tanks, but micro-seepage also cut midday evaporation by sixty percent.", "grammarRole": "modifier"},
+                {"text": "It is", "grammarRole": "connector"},
+                {"text": "this combination of indigenous seed diversity and low-cost subterranean delivery", "grammarRole": "subject"},
+                {"text": "that two-year field audits now substantiate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "substantiate"},
+                {"text": "as an economically feasible adaptation model", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "feasible"},
+                {"text": "for remote mountain communities worldwide.", "grammarRole": "modifier"},
+                {"text": "Because local potters fire the clay tubes in village kilns using agricultural husks,", "grammarRole": "modifier"},
+                {"text": "farming families", "grammarRole": "subject"},
+                {"text": "avoid", "grammarRole": "verb"},
+                {"text": "costly imported plastic drip tapes that crack under intense high-altitude ultraviolet radiation.", "grammarRole": "object"},
+                {"text": "Regional seed banks", "grammarRole": "subject"},
+                {"text": "have since distributed", "grammarRole": "verb"},
+                {"text": "drought-hardy grain lines to forty neighbouring highland parishes across Peru and Bolivia.", "grammarRole": "object"},
             ],
             "fullZhTranslation": (
-                "面对 2021 年安第斯山脉南部史无前例的淡水稀缺，农学家测试了小农户能否避免灾难性的绝收。村民们没有废弃干旱的梯田，"
-                "而是开始种植耐高温藜麦品系，这些品系在长期缺水的情况下依然表现出惊人的抗逆韧性。工程师们还铺设了地下陶土管，"
-                "配合季节性雨水收集罐直接灌溉作物根部。为期两年的田间数据如今证实，对偏远山区社区而言，陶土管系统是一种经济上可行的方案。"
+                "面对 2021 年安第斯山脉南部史无前例的淡水稀缺——当时冰川融水溪流萎缩至历史最低点——地区农学家测试了高原小农户能否避免灾难性的绝收。"
+                "合作社村民们没有废弃炙烤干裂的石砌梯田，而是开始种植深根系传统藜麦品系，这些品系在长期土壤水分匮乏与夜间严霜下依然表现出惊人的抗逆韧性。"
+                "水利工程师不仅在地下三十厘米处铺设了未上釉的多孔陶土管，配合加盖季节性雨水收集罐直接灌溉作物根部，微渗灌技术还将正午蒸发损失减少了 60%。"
+                "正是这种本土种子多样性与低成本地下输水技术的结合，如今被为期两年的田间审计证实为适用于全球偏远山区社区的经济可行适应模式。"
+                "由于当地陶匠利用农作物外壳在村窑中即可烧制这种陶管，农户无需购买在高海拔强紫外线照射下极易开裂的昂贵进口塑料滴灌带；地区种子银行此后已向秘鲁与玻利维亚四十个邻近高原教区分发了抗旱谷物品系。"
             ),
             "comprehensionCheck": {
                 "question": "综合运用第三阶全部阅读技能判断：下列哪一项完全符合上文事实（TRUE）？",
@@ -4639,11 +5474,15 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     },
                     {
                         "qId": "q3",
-                        "qTypeLabel": "Summary 摘要词性填空（Paragraph B · ONE WORD ONLY）",
-                        "prompt": "At night, sun-warmed canals release mist to shield crops from frost, while fertile canal ____ is spread over raised beds every spring.",
-                        "options": ["diesel", "silt", "frost", "plain"],
-                        "correctIndex": 1,
-                        "explanation": "顺着并列信号 `while` 对齐 B 段末句 `Simultaneously, nutrient-rich canal silt is scooped onto the beds each spring`，`fertile canal` 对应 `nutrient-rich canal`，直取不可数名词原词 `silt`（淤泥）！",
+                        "qTypeLabel": "Matching Sentence Endings — 句首配句尾（Paragraph B）",
+                        "prompt": "Complete the sentence: During sub-zero highland nights, solar heat absorbed by shallow waru-waru canal water...",
+                        "options": [
+                            "forces villagers to purchase synthetic chemical fertilisers every spring.",
+                            "accelerates soil salinity build-up across adjacent diesel-pumped plains.",
+                            "rises as warm mist after midnight to protect potato leaves from freezing.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "定位 B 段第二句：『the dark canal water absorbs intense solar radiation and slowly releases gentle thermal warmth as protective mist after midnight, blanketing delicate potato leaves against catastrophic sub-zero freeze damage』，精准对应第 3 项！",
                     },
                     {
                         "qId": "q4",
@@ -4692,30 +5531,35 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Engineers also installed buried clay pipes to irrigate crop roots directly alongside seasonal rainwater tanks, "
-                    "cutting evaporation losses by sixty percent."
+                    "Open irrigation ditches dug across windswept Andean plateaus often lose more than half their water to dry afternoon gusts before reaching crops. "
+                    "To conserve scarce snowmelt reserves, engineers also installed buried clay pipes to irrigate crop roots directly alongside seasonal rainwater tanks. "
+                    "Moisture seeps gradually through microscopic earthenware pores whenever surrounding root zones dry out. "
+                    "Field gauges showed that total water consumption fell by sixty percent without reducing grain weight."
                 ),
                 "evidencePhrase": "to irrigate crop roots directly alongside seasonal rainwater tanks",
                 "statement": "The highland irrigation trial depended solely on buried clay pipes to supply water to crop roots.",
                 "answer": "FALSE",
-                "step1Hint": "先定位工程师铺设地下陶土管的目的状语，再核查句末介词短语是否提及其他配套供水设施。",
+                "step1Hint": "先定位第二句工程师为节约融雪水而铺设地下陶土管的措施句，再核查句末介词短语是否包含其他并列蓄水设施。",
                 "explanation": (
-                    "一眼揪出绝对词杀手 solely（= exclusively / only）！原文明确指出地下陶土管是『配合季节性雨水收集罐共同使用』，"
-                    "与『唯独只靠陶土管』正面冲突，稳稳拿下 FALSE！"
+                    "一眼揪出绝对词杀手 solely（唯独只靠）！原文第二句明确写明『engineers also installed buried clay pipes to irrigate crop roots directly alongside seasonal rainwater tanks』（配合季节性雨水收集罐共同使用），"
+                    "与题干唯独依赖地下陶土管正面冲突，选 FALSE！"
                 ),
             },
             {
                 "kind": "tfng_guided",
                 "passageSnippet": (
-                    "Villagers began to cultivate heat-tolerant quinoa strains that remained remarkably resilient amid prolonged water scarcity, "
-                    "preventing catastrophic harvest failures."
+                    "Commercial lowland grain varieties introduced during previous agricultural campaigns wilted rapidly whenever mountain rains arrived three weeks late. "
+                    "Learning from those setbacks, villagers began to cultivate heat-tolerant quinoa strains that remained remarkably resilient amid prolonged water scarcity. "
+                    "Deep taproots enabled the native plants to draw residual moisture from rocky subsoil layers throughout dry spells. "
+                    "Harvest records confirmed stable household grain reserves across twelve participating hamlets."
                 ),
                 "evidencePhrase": "heat-tolerant quinoa strains that remained remarkably resilient amid prolonged water scarcity",
                 "statement": "Heat-tolerant quinoa strains required less fertiliser than conventional mountain potato crops.",
                 "answer": "NOT GIVEN",
-                "step1Hint": "先定位村民改种耐高温藜麦品系的定语从句，核查原文是否提及化肥用量或与马铃薯作物的对比。",
+                "step1Hint": "先定位第二句与第三句关于村民改种耐高温藜麦品系及其深主根吸水特性的描述，核查全文是否提及化肥用量或与马铃薯作物的对比。",
                 "explanation": (
-                    "教科书级 NOT GIVEN！原文只夸耐高温藜麦在缺水下抗逆性强（resilient），既没提化肥用量，也没提土豆对比，零脑补秒选 NOT GIVEN！"
+                    "教科书级『强加比较 + 未提及概念』NOT GIVEN！原文仅阐述『heat-tolerant quinoa strains that remained remarkably resilient amid prolonged water scarcity』及其深根吸水特性，"
+                    "全文既未提及化肥（fertiliser）用量，更未将其与山地马铃薯作物做任何对比，选 NOT GIVEN！"
                 ),
             },
             {
@@ -4734,6 +5578,215 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "unprecedented frosts",
                 ],
                 "fullSentence": "Two-year field data now substantiate that buried clay-pipe irrigation is an economically feasible solution for remote communities.",
+            },
+            {
+                "kind": "reading_endurance_sprint",
+                "title": "远洋经度测量之争与航海天文钟演进史 (The Quest for Maritime Longitude and Marine Chronometers)",
+                "timeLimitSeconds": 1200,
+                "attributionNote": "原创练习材料",
+                "paragraphs": [
+                    {
+                        "label": "A",
+                        "text": (
+                            "For centuries, ocean navigators could determine their north-south latitude with reasonable confidence by measuring the noon sun's altitude or the height "
+                            "of the Pole Star above the horizon. Calculating east-west longitude out of sight of land, however, defied Europe's finest mathematicians and cost thousands "
+                            "of sailors their lives. Because Earth rotates fifteen degrees every hour, pinpointing longitude at sea required knowing the exact time at a reference home "
+                            "port simultaneously with local solar noon aboard ship. Yet seventeenth-century pendulum clocks failed miserably on rolling wooden decks: ocean swells "
+                            "disrupted pendulum swings, humid salt air corroded iron gears, and tropical heat expanded brass pendulums enough to throw calculations off by dozens of "
+                            "nautical miles within days. Merchant captains were consequently forced to sail north or south to a target latitude first and then steer blindly east or west, "
+                            "exposing slow cargo vessels to uncharted reefs and pirate ambushes along predictable sea lanes."
+                        ),
+                    },
+                    {
+                        "label": "B",
+                        "text": (
+                            "Following a catastrophic 1707 naval wreck off the Isles of Scilly in which four warships struck coastal rocks through longitudinal error, the British "
+                            "Parliament passed the Longitude Act of 1714, offering an unprecedented £20,000 prize for any practical method accurate to within half a degree after a "
+                            "West Indies voyage. University astronomers on the reigning Board of Longitude overwhelmingly favoured a celestial solution known as the lunar-distance "
+                            "method. By charting the moon's rapid nightly motion against background stars and consulting exhaustive printed tables, a mathematically trained officer "
+                            "could deduce Greenwich time—provided skies remained cloud-free and four hours of tedious spherical trigonometry contained zero arithmetic slips. "
+                            "Whenever thick Atlantic overcast obscured the moon for a week at a stretch, even elite royal navigators reverted to guesswork with sandglasses and knotted log lines."
+                        ),
+                    },
+                    {
+                        "label": "C",
+                        "text": (
+                            "Self-taught Yorkshire carpenter John Harrison challenged this astronomical orthodoxy by insisting that a purely mechanical timekeeper could withstand "
+                            "violent ocean voyages. Completed in 1735, his first sea clock, H1, weighed thirty-four kilograms and replaced gravity pendulums with two linked bar "
+                            "balances connected by counter-oscillating helical springs so pitching ship motions cancelled each other out. To eliminate sticky lubricating oils that "
+                            "thickened in cold Atlantic fogs, Harrison carved critical gear rollers from lignum vitae, a dense tropical hardwood that secretes its own natural resinous "
+                            "grease. Sea trials to Lisbon impressed naval captains when Harrison corrected the flagship's dead-reckoning landfall by sixty miles, yet the perfectionist "
+                            "craftsman himself remained dissatisfied with the bulky frame's sensitivity to sudden yawing turns."
+                        ),
+                    },
+                    {
+                        "label": "D",
+                        "text": (
+                            "Across two subsequent decades of painstaking workshop experimentation, Harrison tackled temperature drift—the subtlest bottleneck sabotaging metal "
+                            "timekeepers. Warming weather lengthens steel balance springs and weakens their elasticity, causing ordinary watches to lose precious seconds each afternoon. "
+                            "Harrison solved this thermal flaw by inventing the bimetallic compensation curb, bonding strips of brass and steel whose unequal expansion rates bent "
+                            "automatically with temperature shifts to shorten or lengthen the active spring coil. Abandoning heavy clockwork altogether in 1759, he unveiled H4: "
+                            "a silver pocket-style marine watch measuring barely thirteen centimetres across, jewelled with diamond pallets to minimise friction and wound daily by "
+                            "a miniature maintaining-power spring that kept the escapement ticking steadily even while the key was turned."
+                        ),
+                    },
+                    {
+                        "label": "E",
+                        "text": (
+                            "When Harrison's son William sailed aboard HMS Deptford to Jamaica in November 1761 carrying H4, sceptics on the Board of Longitude predicted that "
+                            "tropical humidity would ruin the miniature mechanism. Upon arrival at Port Royal eighty-one days later, however, H4 had lost merely five seconds—equivalent "
+                            "to a longitudinal error of little more than one nautical mile across five thousand miles of open ocean. Astronomer Royal Nevil Maskelyne, an ardent champion "
+                            "of lunar-distance tables, nevertheless disputed whether a single trial disproved lucky coincidence, demanding that Harrison dismantle H4 before independent "
+                            "watchmakers and construct duplicate specimens before full prize money could be allocated. A second Barbados trial in 1764 confirmed accuracy three times "
+                            "finer than Parliament's statutory threshold, yet bureaucratic wrangling persisted for nearly another decade."
+                        ),
+                    },
+                    {
+                        "label": "F",
+                        "text": (
+                            "Although King George III eventually intervened in 1773 to secure Harrison's remaining financial reward, early hand-crafted chronometers still cost "
+                            "nearly a third as much as a small merchant brig. It was the streamlined escapement designs pioneered by watchmakers Thomas Earnshaw and John Arnold "
+                            "during the 1780s that transformed marine chronometers from bespoke curiosities into affordable, standardised deck instruments assembled across London "
+                            "and Liverpool workshops. By the mid-nineteenth century, ocean packets routinely carried three synchronized chronometers in gimballed mahogany boxes—allowing "
+                            "captains to spot a faulty timepiece immediately—while lunar-distance sightings gradually faded into a backup training exercise."
+                        ),
+                    },
+                ],
+                "questions": [
+                    {
+                        "qId": "q1",
+                        "subKind": "heading",
+                        "paragraphLabel": "B",
+                        "options": [
+                            "How tropical hardwood rollers eliminated sticky clockwork lubricants",
+                            "A parliamentary prize and the astronomers' preferred sky-based method",
+                            "Royal intervention resolving a bitter financial dispute in 1773",
+                            "Standardised workshop techniques lowering nineteenth-century watch prices",
+                            "Why diamond pallets outperformed brass pendulums in Lisbon sea trials",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "B 段前半段交代 1707 海难后英国议会设立 1714《经度法案》巨额奖金，后半段阐明经度委员会天文学家推崇的月距法及其阴天与繁琐计算局限，锁定第 2 项！",
+                    },
+                    {
+                        "qId": "q2",
+                        "subKind": "heading",
+                        "paragraphLabel": "D",
+                        "options": [
+                            "Overcoming thermal expansion errors inside a compact marine watch",
+                            "Why HMS Deptford lost its way approaching Port Royal in 1761",
+                            "Comparing seventeenth-century Pole Star sightings with solar noon",
+                            "Nevil Maskelyne's campaign to ban mechanical watches on warships",
+                            "Using three gimballed mahogany boxes to detect faulty compasses",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "D 段聚焦温度漂移这一最棘手瓶颈：哈里森发明黄铜与钢双金属温差补偿游丝夹，并于 1759 年制成仅 13 厘米宽、镶钻减摩的便携航海表 H4，精准对应第 1 项！",
+                    },
+                    {
+                        "qId": "q3",
+                        "subKind": "heading",
+                        "paragraphLabel": "F",
+                        "options": [
+                            "Early pendulum failures caused by damp salt air and rolling decks",
+                            "How Portuguese captains navigated to Lisbon without printed star tables",
+                            "Design simplifications enabling widespread commercial chronometer adoption",
+                            "Why merchant brigs abandoned Greenwich time during Pacific voyages",
+                            "Mathematical flaws uncovered in spherical trigonometry manuals",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "F 段先指出早期手工天文钟昂贵，随后强调 1780s Earnshaw 与 Arnold 的精简擒纵设计使其成为价格亲民的标准化航海仪器并在十九世纪商船普及，锁定第 3 项！",
+                    },
+                    {
+                        "qId": "q4",
+                        "subKind": "tfng",
+                        "statement": "Seventeenth-century pendulum clocks kept highly accurate time on ocean voyages despite tropical heat.",
+                        "answer": "FALSE",
+                        "explanation": "A 段末句明确写道『Yet seventeenth-century pendulum clocks failed miserably on rolling wooden decks... tropical heat expanded brass pendulums enough to throw calculations off by dozens of nautical miles』，与题干正面相反，判 FALSE！",
+                    },
+                    {
+                        "qId": "q5",
+                        "subKind": "tfng",
+                        "statement": "John Harrison earned a larger personal fortune from watch sales than Thomas Earnshaw did.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "F 段提及乔治三世协助哈里森拿到剩余奖金，也提及 Earnshaw 改良擒纵机构使天文钟普及，但全文从未比较两人个人商业财富高低，判 NOT GIVEN！",
+                    },
+                    {
+                        "qId": "q6",
+                        "subKind": "tfng",
+                        "statement": "During the 1761 voyage to Jamaica, H4 accumulated a time error of only five seconds over eighty-one days.",
+                        "answer": "TRUE",
+                        "explanation": "E 段第二句明确记录『Upon arrival at Port Royal eighty-one days later, however, H4 had lost merely five seconds』，数字与事实 100% 吻合，判 TRUE！",
+                    },
+                    {
+                        "qId": "q7",
+                        "subKind": "tfng",
+                        "statement": "Mid-nineteenth-century merchant captains were fined by port authorities if they sailed with fewer than three chronometers.",
+                        "answer": "NOT GIVEN",
+                        "explanation": "F 段末句仅说明十九世纪中叶远洋邮船通常携带三台同步天文钟以便及时识别故障表『routinely carried three synchronized chronometers』，全文从未提及少带会被港口当局罚款，判 NOT GIVEN！",
+                    },
+                    {
+                        "qId": "q8",
+                        "subKind": "gap",
+                        "wordLimit": "NO MORE THAN TWO WORDS",
+                        "promptTemplate": "To avoid using oils that thickened in cold weather, Harrison shaped H1 gear rollers out of self-greasing [0].",
+                        "acceptedAnswers": ["lignum vitae", "tropical hardwood"],
+                        "explanation": "定位 C 段第三句『To eliminate sticky lubricating oils... Harrison carved critical gear rollers from lignum vitae, a dense tropical hardwood that secretes its own natural resinous grease』，填 lignum vitae 或同位语 tropical hardwood 均为二词原文原词！",
+                    },
+                    {
+                        "qId": "q9",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Inside his compact 1759 marine watch H4, Harrison fitted [0] pallets to cut internal mechanical friction.",
+                        "acceptedAnswers": ["diamond"],
+                        "explanation": "定位 D 段末句『he unveiled H4: a silver pocket-style marine watch... jewelled with diamond pallets to minimise friction』，pallets 前直取材质原词 diamond！",
+                    },
+                    {
+                        "qId": "q10",
+                        "subKind": "gap",
+                        "wordLimit": "ONE WORD ONLY",
+                        "promptTemplate": "Nineteenth-century ocean ships stored three chronometers inside gimballed [0] cases to spot any defective instrument immediately.",
+                        "acceptedAnswers": ["mahogany"],
+                        "explanation": "定位 F 段末句『ocean packets routinely carried three synchronized chronometers in gimballed mahogany boxes』，cases 替换 boxes，gimballed 后直填木材原词 mahogany！",
+                    },
+                    {
+                        "qId": "q11",
+                        "subKind": "mcq",
+                        "prompt": "What practical limitation hampered the lunar-distance method favoured by university astronomers?",
+                        "options": [
+                            "It worked only in northern latitudes where the Pole Star remained visible.",
+                            "Printed star tables expired every month whenever ocean humidity rose.",
+                            "It needed clear night skies and long error-free mathematical steps.",
+                            "Naval officers refused to carry brass telescopes aboard wooden warships.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "定位 B 段『provided skies remained cloud-free and four hours of tedious spherical trigonometry contained zero arithmetic slips』（前提是夜空无云且四小时繁琐球面三角计算零失误），锁定第 3 项！",
+                    },
+                    {
+                        "qId": "q12",
+                        "subKind": "mcq",
+                        "prompt": "How did Harrison's bimetallic compensation curb counteract warmer weather at sea?",
+                        "options": [
+                            "It released natural hardwood resin to cool overheated iron gear teeth.",
+                            "It sealed the silver watch case against humid Caribbean salt breezes.",
+                            "It disconnected the balance spring whenever midday deck heat peaked.",
+                            "It used unequal metal expansion to adjust active spring length.",
+                        ],
+                        "correctIndex": 3,
+                        "explanation": "定位 D 段第三句『bonding strips of brass and steel whose unequal expansion rates bent automatically with temperature shifts to shorten or lengthen the active spring coil』，第 4 项完美同义改写！",
+                    },
+                    {
+                        "qId": "q13",
+                        "subKind": "mcq",
+                        "prompt": "How did Astronomer Royal Nevil Maskelyne react to H4's performance on the 1761 Jamaica voyage?",
+                        "options": [
+                            "He questioned whether one successful trip ruled out chance and demanded replicas.",
+                            "He immediately awarded Harrison the full twenty-thousand-pound parliamentary prize.",
+                            "He abandoned his lunar-distance tables and ordered chronometers for every brig.",
+                            "He accused William Harrison of altering Port Royal harbour logs after landing.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "定位 E 段末句：Maskelyne『disputed whether a single trial disproved lucky coincidence, demanding that Harrison dismantle H4... and construct duplicate specimens before full prize money could be allocated』，对应第 1 项！",
+                    },
+                ],
             },
         ],
         "optionalSearchKeywords": ["剑桥雅思阅读 全8大题型 总结", "IELTS reading 20 minute strategy"],
@@ -4964,32 +6017,42 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "河畔植物园改造导览录音稿（Botanical Park Audio Tour）",
             "segments": [
-                {"text": "Welcome to Riverside Gardens!", "grammarRole": "normal"},
-                {"text": "Right here inside the main entrance,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "entrance"},
-                {"text": "visitors", "grammarRole": "subject"},
+                {"text": "Welcome to Riverside Botanical Gardens, everyone, and thank you for joining our Saturday morning orientation walk!", "grammarRole": "normal"},
+                {"text": "Right here inside the south main entrance,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "entrance"},
+                {"text": "weekend visitors", "grammarRole": "subject"},
                 {"text": "can collect", "grammarRole": "verb"},
-                {"text": "maps", "grammarRole": "object"},
-                {"text": "at our renovated reception counter.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "reception"},
-                {"text": "If you walk straight down the glass corridor,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "corridor"},
+                {"text": "waterproof trail maps and audio headsets", "grammarRole": "object"},
+                {"text": "at our renovated timber reception counter", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "reception"},
+                {"text": "before heading outdoors.", "grammarRole": "modifier"},
+                {"text": "If you walk straight north down the covered glass corridor,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "corridor"},
                 {"text": "you", "grammarRole": "subject"},
                 {"text": "will emerge", "grammarRole": "verb"},
-                {"text": "beside a circular lily pond.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "circular"},
-                {"text": "The new orchid house", "grammarRole": "subject"},
+                {"text": "onto a sunlit gravel terrace beside our circular lily pond,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "circular"},
+                {"text": "which feeds rainwater gently into the lower reed beds.", "grammarRole": "modifier"},
+                {"text": "Look to your right first:", "grammarRole": "normal"},
+                {"text": "the heated tropical orchid house", "grammarRole": "subject"},
                 {"text": "sits", "grammarRole": "verb"},
-                {"text": "immediately adjacent to the tool shed", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "adjacent"},
-                {"text": "on your east side.", "grammarRole": "modifier"},
-                {"text": "Continue north", "grammarRole": "verb"},
+                {"text": "immediately adjacent to the stone tool shed", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "adjacent"},
+                {"text": "along the eastern boundary wall, so wheelchair users can enter without climbing any steps.", "grammarRole": "modifier"},
+                {"text": "From the lily pond, continue north along the chestnut avenue", "grammarRole": "verb"},
                 {"text": "until you reach the main junction", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "junction"},
-                {"text": "of the oak path and the stream,", "grammarRole": "modifier"},
-                {"text": "where", "grammarRole": "connector"},
-                {"text": "our bamboo tea pavilion", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "pavilion"},
+                {"text": "where the oak woodland trail crosses the millstream.", "grammarRole": "modifier"},
+                {"text": "Right there on the grassy bend,", "grammarRole": "modifier"},
+                {"text": "our open-sided bamboo tea pavilion", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "pavilion"},
                 {"text": "stands", "grammarRole": "verb"},
-                {"text": "directly opposite the old watermill.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "opposite"},
+                {"text": "directly opposite the restored eighteenth-century watermill", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "opposite"},
+                {"text": "across the footbridge.", "grammarRole": "modifier"},
+                {"text": "Now, if you return to the reception desk later this afternoon,", "grammarRole": "modifier"},
+                {"text": "a narrow cedar path branching west", "grammarRole": "subject"},
+                {"text": "leads", "grammarRole": "verb"},
+                {"text": "past the children's sensory lawn toward our quiet medicinal herb courtyard before the gates close at six.", "grammarRole": "modifier"},
             ],
             "fullZhTranslation": (
-                "欢迎来到河畔花园！就在正门入口里面，游客可以在我们翻新过的接待前台领取地图。如果您沿着玻璃长廊一直往前走，"
-                "出来就会看到一个圆形睡莲池。新建的兰花馆就在您东侧、紧挨着工具棚的隔壁。继续往北走，直到抵达橡树步道与溪流交汇的"
-                "主岔路口，我们的竹制茶亭就坐落在老水车的正对面。"
+                "欢迎各位来到河畔植物园，感谢参加我们周六上午的导览漫步！就在南侧正门入口里面，周末游客可以在我们翻新过的木质接待前台领取防水步道地图与语音导览耳机，然后再前往户外。"
+                "如果您沿着有顶棚的玻璃长廊一直往北走，出来就会踏上一处阳光充足的碎石露台，旁边是我们的圆形睡莲池，池水将雨水缓缓注入低处的芦苇湿地。"
+                "请先往右手边看：恒温热带兰花馆沿着东侧围墙紧挨着石砌工具棚隔壁，方便轮椅访客无需攀爬任何台阶即可入内。"
+                "从睡莲池出发，沿着栗树林荫道继续往北走，直到抵达橡树林步道横跨磨坊溪流的主岔路口；就在那片草坪弯道处，我们四面敞开的竹制茶亭隔着小木桥坐落在修复后的十八世纪老水车正对面。"
+                "此外，如果您今天下午晚些时候回到接待前台，向西分岔的一条狭窄雪松小径会经过儿童感官草坪通往安静的药用香草庭院，园区大门将于六点关闭。"
             ),
             "comprehensionCheck": {
                 "question": "根据导游的方位描述，『新建的兰花馆（new orchid house）』和『竹制茶亭（bamboo tea pavilion）』分别位于哪里？",
@@ -5057,6 +6120,130 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "contextAfter": "of the pine trail and the river path.",
                 "answers": ["junction"],
                 "speakText": "Walk past the circular lily pond until you reach the junction of the pine trail and the river path.",
+            },
+            {
+                "kind": "map_labelling",
+                "title": "Part 2 室外园区地图方位标注（河畔植物园改造导览）",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Good morning! Before you explore Riverside Gardens on your own, let's orient ourselves on your visitor map starting at the Main Entrance on the south edge.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "We're looking for the new Orchid House first—is that near the Reception desk just inside the south gate?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Very close! Step north from the Main Entrance to Reception, then look east past the Tool Shed: the glass Orchid House sits immediately adjacent to the Tool Shed on the eastern boundary.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Got it. And where did you relocate the Bamboo Tea Pavilion and the Medicinal Herb Garden?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "From Reception, walk straight north past the Circular Pond right to the northern edge of the park—the Bamboo Tea Pavilion stands directly north of the Circular Pond. Finally, back at the Main Entrance, follow the southern path all the way into the south-west corner for the Medicinal Herb Garden.",
+                    },
+                ],
+                "grid": {
+                    "cols": 5,
+                    "rows": 5,
+                    "landmarks": [
+                        {"label": "Main Entrance", "x": 2, "y": 4},
+                        {"label": "Reception", "x": 2, "y": 3},
+                        {"label": "Tool Shed", "x": 3, "y": 3},
+                        {"label": "Circular Pond", "x": 2, "y": 1},
+                        {"label": "Old Watermill", "x": 0, "y": 1},
+                    ],
+                },
+                "slots": [
+                    {"letter": "A", "x": 1, "y": 3},
+                    {"letter": "B", "x": 4, "y": 3},
+                    {"letter": "C", "x": 4, "y": 1},
+                    {"letter": "D", "x": 1, "y": 1},
+                    {"letter": "E", "x": 2, "y": 0},
+                    {"letter": "F", "x": 0, "y": 4},
+                ],
+                "questions": [
+                    {
+                        "place": "Orchid House",
+                        "answerLetter": "B",
+                        "explanation": "从南侧 Main Entrance (2,4) 往北走到 Reception (2,3)，向东越过 Tool Shed (3,3)，『immediately adjacent to the Tool Shed on the eastern boundary』精准锁定东侧紧邻槽位 [B] (4,3)！",
+                    },
+                    {
+                        "place": "Bamboo Tea Pavilion",
+                        "answerLetter": "E",
+                        "explanation": "从 Reception 一直往北走过 Circular Pond (2,1) 抵达最北端，『stands directly north of the Circular Pond』锁定正北顶格 [E] (2,0)！",
+                    },
+                    {
+                        "place": "Medicinal Herb Garden",
+                        "answerLetter": "F",
+                        "explanation": "听清起点重置口令『back at the Main Entrance』，沿南侧小路走到最西南角『into the south-west corner』，精准锁定左下角 [F] (0,4)！",
+                    },
+                ],
+            },
+            {
+                "kind": "map_labelling",
+                "title": "Part 2 室内展馆平面图听音锁位（大学自然历史馆一层）",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Welcome to the volunteer briefing for the Natural History Museum's reopened ground floor. Let's start right at the Main Entrance in the middle of the south wall.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Where should we direct school groups to leave their heavy backpacks and wet umbrellas when they arrive?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Just north of the Main Entrance is the Ticket Desk; the new Cloakroom is immediately adjacent to the Ticket Desk on its west side, before you enter the Central Corridor.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "That's convenient. What about the open-view Marine Fossil Lab and the Children's Discovery Room?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Walk straight north through the Central Corridor and head right into the far north-east corner of the floor for the Marine Fossil Lab. Then, back at the Main Entrance, go east past the Gift Shop—the Children's Discovery Room occupies the south-east corner right next door to the Gift Shop.",
+                    },
+                ],
+                "grid": {
+                    "cols": 5,
+                    "rows": 5,
+                    "landmarks": [
+                        {"label": "Main Entrance", "x": 2, "y": 4},
+                        {"label": "Ticket Desk", "x": 2, "y": 3},
+                        {"label": "Central Corridor", "x": 2, "y": 2},
+                        {"label": "Gift Shop", "x": 3, "y": 4},
+                        {"label": "Lecture Theatre", "x": 0, "y": 0},
+                    ],
+                },
+                "slots": [
+                    {"letter": "A", "x": 1, "y": 3},
+                    {"letter": "B", "x": 3, "y": 2},
+                    {"letter": "C", "x": 1, "y": 2},
+                    {"letter": "D", "x": 4, "y": 0},
+                    {"letter": "E", "x": 2, "y": 0},
+                    {"letter": "F", "x": 4, "y": 4},
+                ],
+                "questions": [
+                    {
+                        "place": "Cloakroom",
+                        "answerLetter": "A",
+                        "explanation": "由南门 Main Entrance (2,4) 北上一步到 Ticket Desk (2,3)，『immediately adjacent to the Ticket Desk on its west side』锁定西侧紧邻槽位 [A] (1,3)！",
+                    },
+                    {
+                        "place": "Marine Fossil Lab",
+                        "answerLetter": "D",
+                        "explanation": "穿过 Central Corridor (2,2) 向北并拐入东北角『the far north-east corner of the floor』，一秒锁死右上角 [D] (4,0)！",
+                    },
+                    {
+                        "place": "Children's Discovery Room",
+                        "answerLetter": "F",
+                        "explanation": "起点重置回 Main Entrance (2,4)，往东越过 Gift Shop (3,4) 进入东南角『occupies the south-east corner right next door to the Gift Shop』，锁定右下角 [F] (4,4)！",
+                    },
+                ],
             },
             {
                 "kind": "dual_mode_sentence_builder",
@@ -5297,28 +6484,40 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "玻璃回收厂工序流程图讲解（Glass Recycling Flow-Chart Briefing）",
             "segments": [
-                {"text": "Before delivery trucks arrive,", "grammarRole": "modifier"},
-                {"text": "suppliers", "grammarRole": "subject"},
+                {"text": "Good afternoon, engineering trainees, and welcome to our regional cullet recovery plant!", "grammarRole": "normal"},
+                {"text": "Before municipal collection trucks arrive at the loading bay,", "grammarRole": "modifier"},
+                {"text": "commercial suppliers", "grammarRole": "subject"},
                 {"text": "must register", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "register"},
-                {"text": "each container's exact dimension", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "dimension"},
-                {"text": "and pay a small crate deposit,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "deposit"},
-                {"text": "as listed in our factory brochure.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "brochure"},
-                {"text": "First,", "grammarRole": "connector"},
-                {"text": "optical cameras", "grammarRole": "subject"},
+                {"text": "each pallet container's exact dimension", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "dimension"},
+                {"text": "on our digital portal and pay a refundable twenty-pound crate deposit,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "deposit"},
+                {"text": "exactly as outlined in the safety brochure", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "brochure"},
+                {"text": "mailed out last Tuesday.", "grammarRole": "modifier"},
+                {"text": "Let's trace the five-step processing flow-chart on your clipboard.", "grammarRole": "normal"},
+                {"text": "First, once bottles tip onto the vibrating rubber belt,", "grammarRole": "modifier"},
+                {"text": "high-speed optical cameras", "grammarRole": "subject"},
                 {"text": "inspect", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "inspect"},
-                {"text": "incoming bottles", "grammarRole": "object"},
-                {"text": "to remove ceramics.", "grammarRole": "modifier"},
+                {"text": "incoming glass", "grammarRole": "object"},
+                {"text": "by colour and trigger air jets that blow opaque ceramic fragments off the line.", "grammarRole": "modifier"},
                 {"text": "In the subsequent stage,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "subsequent"},
-                {"text": "crushed glass", "grammarRole": "subject"},
-                {"text": "moves through", "grammarRole": "verb"},
-                {"text": "a rotating steel filter", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "filter"},
-                {"text": "that traps metal lids", "grammarRole": "modifier"},
-                {"text": "prior to protective cardboard packaging.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "packaging"},
+                {"text": "lightweight hammers", "grammarRole": "subject"},
+                {"text": "crush sorted bottles into smooth pea-sized cullet, which then tumbles through", "grammarRole": "verb"},
+                {"text": "a rotating magnetic steel filter", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "filter"},
+                {"text": "designed to trap aluminium rings and tin bottle lids.", "grammarRole": "modifier"},
+                {"text": "After a hot-water rinse removes paper glue,", "grammarRole": "modifier"},
+                {"text": "rotary kilns dry the granules completely", "grammarRole": "verb"},
+                {"text": "prior to moisture-proof cardboard packaging", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "packaging"},
+                {"text": "for shipment back to local beverage bottle furnaces.", "grammarRole": "modifier"},
+                {"text": "Finally, fork-lift crews stack sealed cartons onto barcoded wooden pallets in the south warehouse,", "grammarRole": "normal"},
+                {"text": "where quality supervisors weigh random samples every two hours to confirm zero moisture contamination.", "grammarRole": "modifier"},
+                {"text": "Any supplier whose load passes three consecutive monthly audits receives an automatic refund of the initial crate fee within five working days.", "grammarRole": "normal"},
             ],
             "fullZhTranslation": (
-                "在送货卡车抵达之前，供应商必须按照我们工厂手册中所列的规定，登记每个集装箱的精确尺寸并支付少量周转箱押金。"
-                "首先，光学摄像头会检查运入的瓶子以剔除陶瓷杂质。在随后的阶段中，碎玻璃会通过一个旋转钢制过滤器以拦截金属瓶盖，"
-                "最后再进入保护性纸板包装工序。"
+                "工程实训生们下午好，欢迎来到我们的区域碎玻璃回收厂！在市政收集卡车抵达装卸月台之前，商业供应商必须先在我们的数字门户网站上登记每个托盘箱的精确尺寸，"
+                "并按照上周二寄出的安全宣传册中所列的规定支付二十英镑的可退还周转箱押金。下面请顺着你们写字夹板上的五步工序流程图往下看："
+                "首先，一旦玻璃瓶倾倒在振动橡胶传送带上，高速光学摄像头便会按颜色检查运入的玻璃，并触发高压气喷嘴将不透明陶瓷碎片吹离流水线。"
+                "在随后的阶段中，轻型破碎锤将分选后的瓶子敲碎成豌豆大小的平滑碎玻璃，接着滚过一道专门用于拦截铝圈与马口铁瓶盖的旋转磁性钢制过滤器。"
+                "经热水漂洗去除纸标胶水后，回转窑会将颗粒彻底烘干，最后进入防潮纸板包装工序，运回本地饮料制瓶熔炉。"
+                "随后，叉车班组将密封纸箱码放到南库房带条形码的木托盘上，质检主管每两小时随机抽样称重以确认零水分污染；凡是连续三次通过月度抽检的供应商，均可在五个工作日内自动获退初期的周转箱押金。"
             ),
             "comprehensionCheck": {
                 "question": "流程图填空：Step 1『Optical cameras check bottles for ceramics』 ➔ Step 2『Metal lids caught by a rotating steel ____』 ➔ Step 3『Cardboard packaging』。Step 2 应填？",
@@ -5386,6 +6585,89 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "contextAfter": "stage of production.",
                 "answers": ["subsequent"],
                 "speakText": "Once the clay cools down, technicians glaze the tiles during the subsequent stage of production.",
+            },
+            {
+                "kind": "gap_completion",
+                "title": "Part 2/3 工序流程图原词听写（再生玻璃瓶分拣线）",
+                "variant": "flowchart",
+                "source": "listening",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Let's walk through the three core stages on your glass-recycling flow-chart before we put on ear defenders.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Right—Step 1 mentions optical cameras scanning the conveyor belt. What fault are they looking for?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "They inspect every bottle by transparency so compressed air jets can eject broken ceramics before crushing begins.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Makes sense. And once the bottles are crushed in the subsequent stage, how do you get rid of metal bottle caps?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "The crushed granules pass through a rotating magnetic filter that pulls out steel and tin lids, and finally warm air dries the clean glass prior to cardboard packaging.",
+                    },
+                ],
+                "wordLimit": "ONE WORD ONLY",
+                "template": (
+                    "Step 1: Optical scanners check incoming bottles and air jets remove broken [0].\n"
+                    "↓\n"
+                    "Step 2: Crushed granules pass through a rotating magnetic [1] to extract metal lids.\n"
+                    "↓\n"
+                    "Step 3: Warm air dries clean glass prior to cardboard [2]."
+                ),
+                "answers": [["ceramics"], ["filter"], ["packaging"]],
+                "explanation": (
+                    "第 1 空听 Step 1 动作『eject broken ceramics』对齐 remove broken ____，填复数名词 ceramics；"
+                    "第 2 空顺着推进路标『in the subsequent stage』抓『a rotating magnetic filter』，填单数器械名词 filter；"
+                    "第 3 空顺着收尾路标『finally... prior to cardboard packaging』，填不可数工序名词 packaging（注意中间是 a：pack-ag-ing）！"
+                ),
+            },
+            {
+                "kind": "gap_completion",
+                "title": "Part 1/2 表格横纵坐标听写（社区手工坊周末报名表）",
+                "variant": "table",
+                "source": "listening",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Hello, Community Craft Studios. Are you calling to register for our autumn weekend workshops?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Yes, please! I'm comparing the Weekend Pottery and Timber Carving rows on your website table. Is there an upfront fee for Pottery?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Tuition itself is covered by council grants, though Pottery learners must pay a refundable deposit of fifteen pounds for locker keys.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Fair enough. What about Timber Carving—if I register online by Friday, do I need to bring my own safety rules sheet?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "No need; everyone who books online collects a printed safety brochure at the studio gate. Just note on the bottom row for Kiln Firing that your maximum sculpture width is 40 centimetres so pieces fit safely onto our shelves.",
+                    },
+                ],
+                "wordLimit": "ONE WORD AND/OR A NUMBER",
+                "template": (
+                    "Workshop | Booking Requirement | Studio Note\n"
+                    "Weekend Pottery | Pay a refundable [0] of £15 | Locker key issued on arrival\n"
+                    "Timber Carving | Register online by Friday | Collect printed safety [1] at gate\n"
+                    "Kiln Firing | Check sculpture dimensions | Maximum width allowed: [2] cm"
+                ),
+                "answers": [["deposit"], ["brochure"], ["40", "forty"]],
+                "explanation": (
+                    "横向借助左列报幕词跳行锁位：第 1 空听到『Weekend Pottery』与『fifteen pounds』夹出单数名词 deposit（押金）；"
+                    "第 2 空听到『Timber Carving』与『printed safety』抓出高频易错拼写词 brochure（宣传册，ch 发 /ʃ/）；"
+                    "第 3 空跳到『Kiln Firing』行，空后已印单位 cm，直接填数字 40！"
+                ),
             },
             {
                 "kind": "dual_mode_sentence_builder",
@@ -5634,28 +6916,37 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "社区体育中心会员通知录音稿（Community Sports Centre Notice）",
             "segments": [
-                {"text": "Good morning, members!", "grammarRole": "normal"},
-                {"text": "Because contractors", "grammarRole": "connector"},
-                {"text": "need to renovate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "renovate"},
-                {"text": "our main pool roof,", "grammarRole": "object"},
-                {"text": "we must postpone", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "postpone"},
-                {"text": "the annual swimming gala", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "annual"},
-                {"text": "until November.", "grammarRole": "modifier"},
-                {"text": "We also face", "grammarRole": "verb"},
-                {"text": "a temporary lifeguard shortage,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "shortage"},
-                {"text": "leaving two evening posts vacant.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "vacant"},
+                {"text": "Good morning, Westside Leisure members, and welcome to our autumn facility update!", "grammarRole": "normal"},
+                {"text": "Because structural contractors", "grammarRole": "connector"},
+                {"text": "need six weeks to renovate", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "renovate"},
+                {"text": "the timber beams supporting our main pool roof,", "grammarRole": "object"},
+                {"text": "the committee has decided to postpone", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "postpone"},
+                {"text": "our popular annual swimming gala", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "annual"},
+                {"text": "from late September until the third weekend of November.", "grammarRole": "modifier"},
+                {"text": "Across the aquatics wing, we also face", "grammarRole": "verb"},
+                {"text": "a temporary qualified lifeguard shortage", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "shortage"},
+                {"text": "after university helpers returned to campus,", "grammarRole": "modifier"},
+                {"text": "leaving two weekday evening posts vacant", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "vacant"},
+                {"text": "until recruitment interviews conclude next Thursday.", "grammarRole": "modifier"},
                 {"text": "Meanwhile,", "grammarRole": "connector"},
-                {"text": "gym inductions", "grammarRole": "subject"},
-                {"text": "remain mandatory", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "mandatory"},
-                {"text": "for newcomers,", "grammarRole": "modifier"},
-                {"text": "though lockers are complimentary.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "complimentary"},
-                {"text": "Finally,", "grammarRole": "connector"},
-                {"text": "new rules strictly prohibit", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "prohibit"},
-                {"text": "outdoor shoes on wooden courts.", "grammarRole": "object"},
+                {"text": "fifteen-minute weight-room inductions", "grammarRole": "subject"},
+                {"text": "remain strictly mandatory", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "mandatory"},
+                {"text": "for all first-time newcomers before magnetic entry wristbands are activated,", "grammarRole": "modifier"},
+                {"text": "though digital hallway lockers and cotton hand towels are completely complimentary", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "complimentary"},
+                {"text": "during your first month.", "grammarRole": "modifier"},
+                {"text": "Finally, please note that updated safety bylaws", "grammarRole": "subject"},
+                {"text": "strictly prohibit", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "prohibit"},
+                {"text": "dark-soled outdoor running shoes and glass drink bottles anywhere on the maple badminton courts.", "grammarRole": "object"},
+                {"text": "Members who forgot non-marking indoor trainers", "grammarRole": "subject"},
+                {"text": "may borrow clean canvas shoes from the front desk at no extra charge upon showing a valid photo card.", "grammarRole": "verb"},
+                {"text": "During the six-week pool closure, your membership pass also grants unlimited off-peak lap swimming at Eastgate Municipal Baths two bus stops down River Road.", "grammarRole": "normal"},
             ],
             "fullZhTranslation": (
-                "会员们早上好！由于承包商需要翻新我们的主泳池屋顶，我们不得不将一年一度的游泳盛会推迟至十一月。我们还面临临时的救生员短缺，"
-                "导致两个晚班岗位空缺。与此同时，新会员仍必须强制参加健身房入门培训，不过储物柜是免费提供的。最后，新规严禁穿室外鞋进入木地板球场。"
+                "西区康体中心的会员们早上好，欢迎收听我们的秋季场馆动态更新！由于结构施工承包商需要六周时间翻新支撑主泳池屋顶的木梁，"
+                "委员会决定将备受欢迎的一年一度游泳盛会从九月下旬推迟至十一月第三个周末。在水上运动馆一侧，随着大学生兼职人员返校上课，"
+                "我们还面临持证救生员的临时短缺，导致两个工作日晚班岗位空缺，直至下周四招聘面试结束。与此同时，所有首次入会的新成员在激活磁吸门禁手环前，"
+                "仍必须强制参加十五分钟的力量房入门安全培训；不过首月内走廊电子储物柜与棉质擦手毛巾均完全免费提供。"
+                "最后请留意，更新后的安全管理细则严禁穿深色底室外跑鞋或携带玻璃饮料瓶进入枫木羽毛球场任何区域。忘带无痕室内球鞋的会员凭有效照片会员卡可在前台免费借用干净帆布鞋；在泳池闭馆施工的六周期间，您的会员卡还可在沿河路仅隔两站公交的东门市政泳池享受不限次错峰畅游。"
             ),
             "comprehensionCheck": {
                 "question": "假如卷面大纲印着：『Yearly swim competition put back to ____ due to roof refurbishment』，对应上文应填？",
@@ -5982,28 +7273,37 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "博物馆特展复盘对话（Museum Exhibition Review Dialogue）",
             "segments": [
-                {"text": "Curators initially feared", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "initially"},
-                {"text": "that planners might overestimate", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "overestimate"},
+                {"text": "Looking back at our spring oceanography exhibition,", "grammarRole": "modifier"},
+                {"text": "senior curators initially feared", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "initially"},
+                {"text": "that finance planners might overestimate", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "overestimate"},
                 {"text": "weekday ticket sales", "grammarRole": "object"},
-                {"text": "for the maritime gallery.", "grammarRole": "modifier"},
-                {"text": "As it turned out,", "grammarRole": "connector"},
+                {"text": "for the newly opened maritime gallery, especially during rainy March weeks.", "grammarRole": "modifier"},
+                {"text": "Advertising spending stayed comfortably within budget,", "grammarRole": "normal"},
+                {"text": "yet as it turned out,", "grammarRole": "connector"},
                 {"text": "an unexpected surge", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "unexpected"},
-                {"text": "in school bookings", "grammarRole": "modifier"},
-                {"text": "exposed", "grammarRole": "verb"},
+                {"text": "in regional primary-school coach bookings", "grammarRole": "modifier"},
+                {"text": "caught front-of-house staff off guard and exposed", "grammarRole": "verb"},
                 {"text": "insufficient cloakroom space", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "insufficient"},
-                {"text": "near the lobby.", "grammarRole": "modifier"},
-                {"text": "Meanwhile,", "grammarRole": "connector"},
-                {"text": "the real technical breakthrough", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "breakthrough"},
-                {"text": "came from hands-on sonar screens.", "grammarRole": "verb"},
-                {"text": "For next autumn,", "grammarRole": "modifier"},
-                {"text": "directors agreed to revise", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "revise"},
-                {"text": "group entry slots,", "grammarRole": "object"},
-                {"text": "making smoother crowd flow their top priority.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "priority"},
+                {"text": "for wet coats and lunch backpacks near the ground-floor lobby.", "grammarRole": "modifier"},
+                {"text": "Meanwhile, visitor exit polls showed that", "grammarRole": "modifier"},
+                {"text": "the real educational breakthrough", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "breakthrough"},
+                {"text": "came not from glass ship-model cases, but from hands-on acoustic sonar screens", "grammarRole": "verb"},
+                {"text": "letting teenagers map sunken reefs.", "grammarRole": "modifier"},
+                {"text": "Rather than raising admission charges for next autumn,", "grammarRole": "modifier"},
+                {"text": "trustees unanimously agreed to revise", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "revise"},
+                {"text": "staggered thirty-minute group entry slots,", "grammarRole": "object"},
+                {"text": "making smoother morning crowd flow their immediate operational priority", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "priority"},
+                {"text": "before winter school tours resume.", "grammarRole": "modifier"},
+                {"text": "To ease congestion further, carpenters are converting an unused archive storeroom beside the gift counter into forty extra coat cubbies for visiting pupils.", "grammarRole": "normal"},
+                {"text": "Teachers who book morning slots online will also receive downloadable pre-visit activity sheets so classes arrive knowing how sonar echoes measure ocean depth.", "grammarRole": "normal"},
+                {"text": "We expect these practical tweaks to double school satisfaction scores without adding a single penny to our staffing budget.", "grammarRole": "normal"},
             ],
             "fullZhTranslation": (
-                "策展人起初担心规划人员可能会高估海事展厅的工作日门票销量。然而事实证明，学校团体预约的意外激增暴露出了大厅附近"
-                "衣帽寄存空间的不足。与此同时，真正的技术突破来自互动声呐屏幕。针对明年秋季，馆方负责人同意修订团体入场时段，"
-                "将更顺畅的人流疏导列为头等要务。"
+                "回顾我们的春季海洋学特展，资深策展人起初担心财务规划人员可能会高估新开放海事展厅的工作日门票销量，尤其是在阴雨连绵的三月。"
+                "广告宣传开支稳稳控制在预算之内，然而事实证明，地区小学大巴团体预约量的意外激增让前台员工措手不及，暴露出了底层大厅附近存放湿外套与午餐背包的衣帽寄存空间严重不足。"
+                "与此同时，访客离场问卷显示，真正的教育突破并非来自玻璃船模展柜，而是来自让青少年亲手测绘沉没暗礁的互动声学声呐屏幕。"
+                "针对明年秋季，理事会一致同意不再提高门票价格，而是修订错峰三十分钟的团体入场时段，赶在冬季校园参观季重启前将更顺畅的上午人流疏导列为眼下的头等运营要务。"
+                "为进一步缓解拥堵，木工师傅正将礼品柜台旁一间闲置档案储藏室改造成四十个供来访小学生使用的额外衣帽格；在线预约上午时段的教师还将收到可下载的参观前活动单，方便班级在到馆前先了解声呐回波如何测量海洋深度。我们预计这些务实改进将在不增加一分钱人力预算的前提下使学校满意度翻倍。"
             ),
             "comprehensionCheck": {
                 "question": "听辨单选：What practical difficulty did the maritime gallery actually experience?",
@@ -6082,6 +7382,98 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "contextAfter": "before Saturday.",
                 "answers": ["priority"],
                 "speakText": "Instead of printing extra posters, fixing the audio guide app is our immediate priority before Saturday.",
+            },
+            {
+                "kind": "mcq_single",
+                "title": "Part 2 长选项单选排雷（海事博物馆秋季特展复盘）",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Joining us today is Clara Ross, senior curator of the Maritime Wing. Clara, were you worried about weekday ticket income before opening week?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "We initially feared our finance office had overestimated weekday demand, yet ticket revenue actually beat forecasts and our sonar touchscreens ran flawlessly.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "So what caused the morning bottlenecks near the main foyer?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "An unexpected wave of school coach tours arrived together at nine-thirty, and we simply had insufficient cloakroom racks for three hundred wet coats. Rather than hiring extra security or spending more on newspaper adverts next autumn, we've revised our booking system into staggered thirty-minute arrival slots.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "prompt": "What problem caught the maritime exhibition team off guard during opening week?",
+                        "options": [
+                            "Weekday ticket revenue fell far below their initial financial forecast.",
+                            "Storage space for visitors' coats near the lobby proved inadequate.",
+                            "Interactive sonar touchscreens crashed repeatedly during morning tours.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "排除 initially feared 假担忧（门票收入实际超预期）及声呐屏无故障干扰项；转折后『insufficient cloakroom racks for three hundred wet coats』同义替换为『Storage space for visitors' coats... proved inadequate』！",
+                    },
+                    {
+                        "prompt": "What change have the museum directors agreed to make for next autumn?",
+                        "options": [
+                            "Doubling the advertising budget for regional newspaper promotions.",
+                            "Hiring twelve additional security guards for the weekend galleries.",
+                            "Adjusting group arrival timetables to ease entrance crowd flow.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "『Rather than hiring extra security or spending more on newspaper adverts』直接淘汰前两项原词诱饵；『revised our booking system into staggered thirty-minute arrival slots』同义命中第 3 项！",
+                    },
+                ],
+            },
+            {
+                "kind": "mcq_single",
+                "title": "Part 3 双人科研讨论单选排雷（城市河岸夜间蝙蝠声学监测）",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Marcus, should we strap our ultrasonic bat detectors underneath the stone road bridges tonight? The council highway office already sent through our overnight permits.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Good news on the permits, and the waterproof battery packs stayed well under our equipment grant too. When I tested a bridge sensor last night, though, low-frequency rumble from freight lorries completely masked the bats' faint echolocation clicks.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Ah, we'd better shift the sensors downstream to the willow trees then. Shall we redraw the colour maps on our presentation slides before Friday's tutorial?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Actually, Dr. Evans said slides can wait until Week Eight—making our raw sound recordings searchable by timestamp is what we must tackle first.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Fair point. Let's index those audio files into the database this afternoon and leave the angler interviews out altogether.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "prompt": "Why did Hannah and Marcus decide against placing microphones under road bridges?",
+                        "options": [
+                            "Heavy lorry vibrations masked high-frequency bat echolocation calls.",
+                            "Municipal highway officers refused to issue overnight access permits.",
+                            "Waterproof battery packs exceeded their departmental equipment grant.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "许可已批出（排除第 2 项原词陷阱），防水电池组也在经费内（排除第 3 项）；转折词 though 后『rumble from freight lorries completely masked the bats' faint echolocation clicks』精准命中第 1 项！",
+                    },
+                    {
+                        "prompt": "What task do both students agree to prioritise before Friday's tutorial?",
+                        "options": [
+                            "Redrawing all the colour maps on their introductory slide deck.",
+                            "Indexing their raw audio recordings into a searchable database.",
+                            "Interviewing local canal anglers about dusk insect populations.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "Hannah 先提议重画幻灯片地图，但被 Marcus 用『Actually... slides can wait』否决，并明确『making our raw sound recordings searchable... is what we must tackle first』，两人最终拍板整理音频检索库，选第 2 项！",
+                    },
+                ],
             },
             {
                 "kind": "dual_mode_sentence_builder",
@@ -6330,28 +7722,36 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "环境系野外选修课与教材点评（Evaluating Fieldwork Modules）",
             "segments": [
-                {"text": "This semester,", "grammarRole": "modifier"},
-                {"text": "our department", "grammarRole": "subject"},
-                {"text": "decided to implement", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "implement"},
-                {"text": "new fieldwork rules.", "grammarRole": "object"},
-                {"text": "Soil Chemistry", "grammarRole": "subject"},
-                {"text": "used to be compulsory,", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "compulsory"},
-                {"text": "yet first-year students", "grammarRole": "subject"},
+                {"text": "Welcome back, second-year environmental science students!", "grammarRole": "normal"},
+                {"text": "Starting this semester,", "grammarRole": "modifier"},
+                {"text": "our undergraduate teaching committee", "grammarRole": "subject"},
+                {"text": "has voted to implement", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "implement"},
+                {"text": "several overdue fieldwork reforms based on last spring's student feedback.", "grammarRole": "object"},
+                {"text": "First, Intermediate Soil Chemistry", "grammarRole": "subject"},
+                {"text": "used to be compulsory", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "compulsory"},
+                {"text": "for every ecology major,", "grammarRole": "modifier"},
+                {"text": "yet incoming cohorts", "grammarRole": "subject"},
                 {"text": "may now omit", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "omit"},
-                {"text": "its outdated lab workbook.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "outdated"},
-                {"text": "Instead,", "grammarRole": "connector"},
-                {"text": "tutors recommend", "grammarRole": "verb"},
-                {"text": "Dr. Bell's concise river guide,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "concise"},
-                {"text": "which explains water testing in accessible language", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "accessible"},
-                {"text": "and offers practical checklists.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "practical"},
-                {"text": "Next summer,", "grammarRole": "modifier"},
+                {"text": "its bulky lab workbook altogether because half the titration tables were twenty years outdated.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "outdated"},
+                {"text": "Instead of assigning dense three-hundred-page monographs,", "grammarRole": "modifier"},
+                {"text": "field tutors now recommend", "grammarRole": "verb"},
+                {"text": "Dr. Bell's concise river-monitoring handbook,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "concise"},
+                {"text": "which explains turbidity and nitrate testing in genuinely accessible language", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "accessible"},
+                {"text": "for lab novices and offers waterproof, practical sampling checklists", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "practical"},
+                {"text": "you can clip straight onto waders.", "grammarRole": "modifier"},
+                {"text": "We have also launched an online equipment-booking portal so teams can reserve portable pH meters forty-eight hours ahead.", "grammarRole": "normal"},
+                {"text": "Finally, if departmental travel grants are renewed next summer,", "grammarRole": "modifier"},
                 {"text": "faculty might also extend", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "extend"},
-                {"text": "coastal camping trips to ten days.", "grammarRole": "object"},
+                {"text": "our residential coastal camping survey from seven days to ten, though nothing is finalised yet.", "grammarRole": "object"},
+                {"text": "In the meantime, every pair of students must upload raw stream-temperature logs to the shared cloud folder before Friday five o'clock.", "grammarRole": "normal"},
+                {"text": "Teaching assistants will hold optional thirty-minute drop-in clinics every Wednesday lunchtime in Room 204 for anyone unsure how to calibrate dissolved-oxygen probes.", "grammarRole": "normal"},
             ],
             "fullZhTranslation": (
-                "本学期，我们系决定实施新的野外实习规定。《土壤化学》过去曾是必修课，但大一新生如今可以略去它那本过时的实验练习册。"
-                "取而代之的是，导师们推荐贝尔博士编写的简明河流指南，该书用通俗易懂的语言讲解水质检测，并提供实用的核查清单。"
-                "明年夏天，院系还可能将海岸露营考察延长至十天。"
+                "欢迎回来，环境科学系大二的同学们！从本学期开始，我们的本科教学委员会根据去年春季的学生反馈，投票决定实施几项期待已久的野外实习改革。"
+                "首先，《中级土壤化学》过去曾是每位生态学专业学生的必修课，但新入学年级如今可以完全略去它那本厚重的实验练习册，因为里面一半的滴定数据表已过时二十年。"
+                "野外导师们不再指定晦涩的三百页学术专著，而是推荐贝尔博士编写的简明河流监测手册——该书用真正通俗易懂的语言向实验新手讲解浊度与硝酸盐检测，"
+                "并提供可直接夹在涉水裤上的防水实用采样核查清单。我们还上线了在线器材预约平台，方便各小组提前四十八小时预订便携式酸碱度测定仪。"
+                "最后，如果明年夏天院系差旅经费获批续期，学院还可能将住宿制海岸露营考察从七天延长至十天，不过目前尚未最终敲定。在此期间，每组搭档必须在周五下午五点前将原始溪流水温记录上传至共享云端文件夹；助教还将于每周三午休时间在 204 室开设三十分钟免预约答疑辅导，协助不确定如何校准溶解氧探头的同学。"
             ),
             "comprehensionCheck": {
                 "question": "配对与时态综合检测：根据上文，下列哪一项是【本学期已经确定推荐或执行】的事实？",
@@ -6430,6 +7830,95 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "contextAfter": "language for novices.",
                 "answers": ["accessible"],
                 "speakText": "Unlike dense academic journals, this manual explains statistical models in genuinely accessible language for novices.",
+            },
+            {
+                "kind": "mcq_multi",
+                "title": "Part 2/3 五选二时态卡尺多选（环境系本学期已落地实习改革）",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Dr. Bell, before we register for fieldwork groups, could you clarify which changes to the module are already in place this semester?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Certainly, Sam. You might have heard rumours about extending our coastal camping trip from seven days to ten, though the dean postponed that idea until next summer's budget review.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Right, so still one week this year. What about the Soil Chemistry workbook and the rain-jacket deposit?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "The Soil Chemistry workbook used to be compulsory, yet first-years can omit it now, and we dropped the proposal to charge a deposit for waterproof jackets.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Great! So the two reforms actually running right now are the new online booking portal for water-testing kits and switching to your concise river checklist guide?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Spot on—both of those went live on Monday morning.",
+                    },
+                ],
+                "prompt": "Which TWO reforms to the environmental fieldwork module have ALREADY been implemented this semester?",
+                "options": [
+                    "Extending coastal camping excursions from one week to ten days",
+                    "Introducing online reservation slots for water-testing equipment",
+                    "Making the Soil Chemistry laboratory workbook mandatory for all",
+                    "Replacing the dense river manual with a concise checklist guide",
+                    "Charging students an upfront deposit for borrowing rain jackets",
+                ],
+                "correctIndices": [1, 3],
+                "choose": 2,
+                "explanation": (
+                    "五个选项在对话中全部提及，靠『时态 + 态度卡尺』精准筛出真金：露营延长至十天被推迟到明年夏天（淘汰第 1 项）；"
+                    "土壤化学练习册是 used to be compulsory 且现在可免做（淘汰第 3 项）；雨衣押金提议已被放弃 dropped（淘汰第 5 项）；"
+                    "唯有『水质检测设备在线预约（索引 1）』与『改用简明河流核查指南（索引 3）』已于本周一正式上线！"
+                ),
+            },
+            {
+                "kind": "matching",
+                "title": "Part 3 阅读书单评价同义换血配对（河口生态调研参考书目）",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Owen, have you looked through the three background books on our estuary project reading list yet?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Yes, I started with the Coastal Geology Atlas. The cliff diagrams look neat, though almost all its tide tables and erosion figures are twenty years out of date.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Good to know. I read the Estuary Sampling Manual last night and loved how it avoids heavy jargon—even total beginners can follow the mud-core steps effortlessly.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Agreed! What did you make of the Wetland Policy Reader?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "The opening legal summary is useful, yet chapters four through seven just repeat the same drainage case studies over and over, so our tutor said we can safely leave those middle sections out.",
+                    },
+                ],
+                "items": [
+                    "Coastal Geology Atlas",
+                    "Estuary Sampling Manual",
+                    "Wetland Policy Reader",
+                ],
+                "options": [
+                    "explains complex procedures in beginner-friendly language",
+                    "requires strong background knowledge in advanced calculus",
+                    "has been removed from the university library reserve shelf",
+                    "relies on statistical charts that need updating",
+                    "contains repetitive chapters that students can skip",
+                ],
+                "answer": [3, 0, 4],
+                "explanation": (
+                    "题干书名 100% 原词报幕，选项箱高度同义换血：Q1 Coastal Geology Atlas 对应『figures are twenty years out of date』➔ 需要更新统计图表（索引 3）；"
+                    "Q2 Estuary Sampling Manual 对应『avoids heavy jargon—even total beginners can follow... effortlessly』➔ 语言对新手通俗友好（索引 0）；"
+                    "Q3 Wetland Policy Reader 对应『repeat the same... case studies... safely leave those middle sections out』➔ 含可跳过的重复章节（索引 4）！"
+                ),
             },
             {
                 "kind": "dual_mode_sentence_builder",
@@ -6673,34 +8162,43 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "毕业论文开题指导三人研讨（Dissertation Topic Supervision）",
             "segments": [
+                {"text": "For their final-year nursing dissertation,", "grammarRole": "modifier"},
                 {"text": "Leo", "grammarRole": "subject"},
                 {"text": "initially drafted", "grammarRole": "verb"},
-                {"text": "a fifty-item questionnaire", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "questionnaire"},
-                {"text": "covering twelve hospitals.", "grammarRole": "modifier"},
-                {"text": "However,", "grammarRole": "connector"},
+                {"text": "a fifty-item printed questionnaire", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "questionnaire"},
+                {"text": "covering shift fatigue across twelve regional teaching hospitals.", "grammarRole": "modifier"},
+                {"text": "At Tuesday's supervision seminar, however,", "grammarRole": "modifier"},
                 {"text": "Dr. Green", "grammarRole": "subject"},
-                {"text": "warned", "grammarRole": "verb"},
-                {"text": "that such a vast survey looked overly ambitious", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "ambitious"},
-                {"text": "for a six-week term.", "grammarRole": "modifier"},
-                {"text": "Maya", "grammarRole": "subject"},
+                {"text": "politely acknowledged his enthusiasm yet warned", "grammarRole": "verb"},
+                {"text": "that analysing six hundred paper booklets looked overly ambitious", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "ambitious"},
+                {"text": "given their strict six-week submission deadline.", "grammarRole": "modifier"},
+                {"text": "Research partner Maya", "grammarRole": "subject"},
                 {"text": "was not entirely convinced", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "convinced"},
                 {"text": "by hospital postal mailings either,", "grammarRole": "modifier"},
                 {"text": "remaining dubious", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "dubious"},
-                {"text": "about low nurse response rates.", "grammarRole": "modifier"},
-                {"text": "Accepting Maya's valid criticism,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "valid"},
+                {"text": "about whether exhausted night-ward nurses would post paper envelopes back without follow-up reminders.", "grammarRole": "modifier"},
+                {"text": "Wouldn't it be wiser, she asked, to test a ten-question tablet form during afternoon shift handovers instead?", "grammarRole": "normal"},
+                {"text": "Recognising Maya's valid methodological point,", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "valid"},
                 {"text": "Leo", "grammarRole": "subject"},
-                {"text": "agreed to narrow", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "narrow"},
-                {"text": "their focus to three local clinics.", "grammarRole": "object"},
+                {"text": "readily agreed to narrow", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "narrow"},
+                {"text": "their fieldwork scope down to three nearby community clinics.", "grammarRole": "object"},
                 {"text": "Once the pair reached", "grammarRole": "modifier"},
-                {"text": "this sensible compromise,", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "compromise"},
+                {"text": "this practical compromise", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "compromise"},
+                {"text": "and added a small ten-person pilot trial,", "grammarRole": "modifier"},
                 {"text": "Dr. Green", "grammarRole": "subject"},
                 {"text": "happily agreed to approve", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "approve"},
-                {"text": "their ethics form.", "grammarRole": "object"},
+                {"text": "their departmental ethics application before Friday noon.", "grammarRole": "object"},
+                {"text": "She also suggested pairing each numerical fatigue rating with one open-ended comment box so ward matrons could flag specific scheduling bottlenecks.", "grammarRole": "normal"},
+                {"text": "Leo offered to format the tablet interface tonight while Maya contacted the three clinic managers to book twenty-minute Tuesday afternoon briefing slots.", "grammarRole": "normal"},
+                {"text": "Both students left the seminar relieved that trimming their sample early saved weeks of wasted printing and data-entry stress.", "grammarRole": "normal"},
             ],
             "fullZhTranslation": (
-                "利奥起初起草了一份涵盖十二家医院的五十题调查问卷。然而格林博士提醒说，对于一个只有六周的学期而言，如此庞大的调查显得"
-                "过于激进庞杂了。玛雅对医院邮寄信件的方式也不太信服，对护士较低的回复率持怀疑态度。利奥接受了玛雅合理的批评意见，"
-                "同意将研究焦点缩小到三家本地诊所。一旦两人达成了这一明智的折中方案，格林博士便欣然同意批准他们的伦理审查表。"
+                "为了完成大四护理学毕业论文，利奥起初起草了一份涵盖十二家地区教学医院轮班疲劳情况的五十题纸质调查问卷。"
+                "然而在周二的导师研讨会上，格林博士客气地肯定了他的热情，却提醒说鉴于严格的六周提交期限，分析六百份纸质问卷显得过于庞大激进。"
+                "研究搭档玛雅对医院邮寄信件的方式也不太信服，怀疑疲惫的夜班护士在没有跟进提醒的情况下是否真的会把纸质信封寄回。"
+                "她反问道：改在下午交接班期间测试一份十道题的平板电脑表单，难道不是更明智吗？利奥认可玛雅站得住脚的方法论建议，"
+                "欣然同意将实地调研范围缩小到附近三家社区诊所。一旦两人达成了这一切实可行的折中方案并补充了十人小规模预测试，格林博士便愉快地同意在周五中午前批准他们的院系伦理审查申请。"
+                "她还建议在每项数字化疲劳评分旁配一个开放式留言框，方便病房护士长指出具体的排班瓶颈；利奥主动提出当晚排版平板界面，玛雅则联系三家诊所负责人预约周二下午二十分钟的说明时段，两人如释重负地离开研讨室，庆幸及早精简样本省去了数周无谓的印刷与录表压力。"
             ),
             "comprehensionCheck": {
                 "question": "Part 3 态度追踪：Why did Maya object to sending postal questionnaires to twelve hospitals?",
@@ -6767,6 +8265,110 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "contextAfter": "on twenty clinic patients first.",
                 "answers": ["questionnaire"],
                 "speakText": "Both students agreed to pilot their revised questionnaire on twenty clinic patients first.",
+            },
+            {
+                "kind": "mcq_single",
+                "title": "Part 3 三人开题指导研讨单选（医院轮班疲劳问卷调研）",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Come in, Leo and Maya. I've read your draft proposal on hospital shift fatigue. Leo, tell me about this twelve-hospital postal survey.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "I thought mailing fifty-item paper booklets to twelve regional teaching wards would give us an impressive dataset for publication, Dr. Green.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "I admire your thoroughness, Leo, yet coding hundreds of paper booklets in a six-week term sounds rather ambitious—ethics clearance alone went fine last month, so paperwork isn't the hurdle, time is.",
+                    },
+                    {
+                        "speaker": "C",
+                        "text": "I'm not entirely convinced by postal booklets either, Leo, and I'm dubious about telephone calls waking retired nurses. Wouldn't it be wiser to run a short digital form at three neighbourhood clinics?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "You make a valid point, Maya—let's reach a compromise and narrow our survey to three nearby clinics using tablets.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Much more realistic. Send me that revised clinic sheet and I'll sign off right away.",
+                    },
+                ],
+                "questions": [
+                    {
+                        "prompt": "What is Dr. Green's attitude toward Leo's plan to survey twelve hospitals?",
+                        "options": [
+                            "She praises the broad twelve-hospital sample as ideal for publication.",
+                            "She worries regional hospital managers will refuse ethics clearance.",
+                            "She considers the proposed scale unrealistic within a six-week term.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "听清英式委婉否定缓冲垫『I admire your thoroughness, Leo, yet... in a six-week term sounds rather ambitious』（伦理审批并非障碍，而是六周内规模太大不切实际），精准命中第 3 项！",
+                    },
+                    {
+                        "prompt": "What compromise do Leo and Maya finally agree on for data collection?",
+                        "options": [
+                            "Distributing a short digital form across three neighbourhood clinics.",
+                            "Conducting thirty-minute telephone interviews with retired ward nurses.",
+                            "Mailing printed fifty-item booklets to twelve regional teaching wards.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "Maya 既质疑邮寄纸质问卷也否定电话访谈（排除第 2、3 项），用反问句『Wouldn't it be wiser to run a short digital form at three neighbourhood clinics?』提议，随后 Leo 回应『You make a valid point... let's reach a compromise』拍板定案，选第 1 项！",
+                    },
+                ],
+            },
+            {
+                "kind": "mcq_single",
+                "title": "Part 3 三人文献与采样研讨单选（沿海盐沼碳汇调研）",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Liam, Chloe, let's review your coastal salt-marsh carbon report before Saturday's tide window. How is the literature chapter shaping up?",
+                    },
+                    {
+                        "speaker": "C",
+                        "text": "Honestly, Professor Clark, our draft feels dragged down by four pages on nineteenth-century shipping tariffs—I think we should cut that historical section altogether.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "I couldn't agree with you more, Chloe! Removing it leaves room for our core carbon data. Should we hire a commercial drone crew or trek across all four outer harbour islands this weekend?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Hold on—hiring commercial drones will blow your travel allowance, and four outer islands in winter gales is asking for trouble. Wouldn't it be wiser to pilot your hand-corer method on ten accessible estuary plots nearby first?",
+                    },
+                    {
+                        "speaker": "C",
+                        "text": "That's a fair call, Professor. If the ten estuary cores calibrate cleanly on Friday, we won't need engineering's heavy rig either.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Deal—ten local estuary plots first thing tomorrow morning!",
+                    },
+                ],
+                "questions": [
+                    {
+                        "prompt": "On which point do Liam and Chloe strongly agree right away?",
+                        "options": [
+                            "Hiring a commercial drone firm to photograph high-tide mudflats.",
+                            "Borrowing deep sediment corers from the civil engineering faculty.",
+                            "Cutting the nineteenth-century shipping section from their draft.",
+                        ],
+                        "correctIndex": 2,
+                        "explanation": "Chloe 提议删掉十九世纪航运关税历史章节，Liam 立刻回应最高级赞同口语『I couldn't agree with you more, Chloe!』（100% 完全同意），锁定第 3 项！",
+                    },
+                    {
+                        "prompt": "What action does Professor Clark persuade the students to take before Saturday?",
+                        "options": [
+                            "Testing their soil corer method on ten nearby estuary plots first.",
+                            "Submitting their unedited raw spreadsheet to the national archive.",
+                            "Expanding their winter fieldwork across four outer harbour islands.",
+                        ],
+                        "correctIndex": 0,
+                        "explanation": "导师否决昂贵无人机与冬季登四座外岛的冒险方案，用反问句建议『Wouldn't it be wiser to pilot your hand-corer method on ten accessible estuary plots nearby first?』，男女生以『fair call / Deal』一致拍板，选第 1 项！",
+                    },
+                ],
             },
             {
                 "kind": "dual_mode_sentence_builder",
@@ -7015,34 +8617,43 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "Part 4 生态讲座：海岸红树林与候鸟保护（Mangroves & Bird Migration）",
             "segments": [
-                {"text": "Turning now to coastal ecosystems,", "grammarRole": "modifier"},
-                {"text": "tangled mangrove roots", "grammarRole": "subject"},
-                {"text": "trap", "grammarRole": "verb"},
+                {"text": "Turning now to subtropical coastal ecosystems,", "grammarRole": "modifier"},
+                {"text": "let us examine why intertidal mangrove belts outperform artificial flood barriers along cyclone-prone deltas.", "grammarRole": "normal"},
+                {"text": "Beneath the waterline, densely tangled prop roots", "grammarRole": "subject"},
+                {"text": "slow incoming tidal surges and trap", "grammarRole": "verb"},
                 {"text": "nutrient-rich river sediment", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "sediment"},
-                {"text": "and", "grammarRole": "connector"},
-                {"text": "prevent", "grammarRole": "verb"},
-                {"text": "severe shoreline erosion", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "erosion"},
-                {"text": "during tropical cyclones.", "grammarRole": "modifier"},
-                {"text": "Furthermore,", "grammarRole": "connector"},
-                {"text": "these flooded forests", "grammarRole": "subject"},
+                {"text": "before fine silt can smother offshore seagrass meadows,", "grammarRole": "modifier"},
+                {"text": "while simultaneously preventing", "grammarRole": "connector"},
+                {"text": "catastrophic shoreline erosion", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "erosion"},
+                {"text": "during late-summer typhoons.", "grammarRole": "modifier"},
+                {"text": "Furthermore, moving on to avian biodiversity,", "grammarRole": "connector"},
+                {"text": "these sheltered brackish forests", "grammarRole": "subject"},
                 {"text": "provide", "grammarRole": "verb"},
-                {"text": "a sheltered habitat", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "habitat"},
-                {"text": "for shorebirds resting during annual winter migration.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "migration"},
+                {"text": "an irreplaceable feeding habitat", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "habitat"},
+                {"text": "for exhausted Arctic shorebirds refuelling during their ten-thousand-kilometre winter migration.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "migration"},
                 {"text": "By contrast,", "grammarRole": "connector"},
-                {"text": "concrete seawalls", "grammarRole": "subject"},
-                {"text": "cannot retain", "grammarRole": "verb"},
-                {"text": "soil moisture.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "moisture"},
+                {"text": "vertical concrete seawalls", "grammarRole": "subject"},
+                {"text": "deflect wave energy downward, scouring away sandflats, and cannot retain", "grammarRole": "verb"},
+                {"text": "subsurface soil moisture", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "moisture"},
+                {"text": "during prolonged dry seasons.", "grammarRole": "modifier"},
                 {"text": "However,", "grammarRole": "connector"},
-                {"text": "a major drawback", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "drawback"},
-                {"text": "of replanting young mangroves", "grammarRole": "modifier"},
+                {"text": "one significant drawback", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "drawback"},
+                {"text": "of single-species mangrove replanting schemes", "grammarRole": "modifier"},
                 {"text": "is", "grammarRole": "verb"},
-                {"text": "that tiny seedlings remain highly vulnerable", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "vulnerable"},
-                {"text": "to crab predators.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "predator"},
+                {"text": "that nursery-grown seedlings planted on exposed mudflats remain highly vulnerable", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "vulnerable"},
+                {"text": "to burrowing crab predators", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "predator"},
+                {"text": "unless bamboo sleeves protect tender stems throughout their first twelve months.", "grammarRole": "modifier"},
+                {"text": "Moving on to community restoration,", "grammarRole": "connector"},
+                {"text": "coastal villages in Vietnam and Queensland have overcome this bottleneck by mixing three native mangrove species alongside natural tidal creeks rather than planting straight rows.", "grammarRole": "normal"},
+                {"text": "Five-year survival rates consequently jumped from thirty percent to over eighty percent while reviving local mud-crab fisheries.", "grammarRole": "normal"},
             ],
             "fullZhTranslation": (
-                "现在转向海岸生态系统：盘根错节的红树林根系能拦截富含养分的河流泥沙沉积物，并在热带气旋期间防止严重的海岸线侵蚀。"
-                "此外，这些潮间森林为每年冬季迁徙途中停歇的水鸟提供了受庇护的栖息地。相比之下，混凝土防波堤无法锁住土壤水分。"
-                "然而，重新种植红树林幼苗的一个主要弊端是，微小的幼苗极易受到螃蟹等捕食者的侵害。"
+                "现在转向亚热带海岸生态系统，让我们探究为何在台风频发的三角洲沿岸，潮间带红树林带的表现优于人工防洪屏障。在水线以下，"
+                "盘根错节的支柱根能减缓涌入的潮汐风暴潮，并在细泥沙掩埋近海海草床之前拦截富含养分的河流泥沙沉积物，同时在夏末台风期间防止灾难性的海岸线侵蚀。"
+                "此外，推进到鸟类生物多样性方面，这些受庇护的咸淡水森林为完成一万公里冬季迁徙途中停歇补给的疲惫北极水鸟提供了不可替代的觅食栖息地。"
+                "相比之下，垂直的混凝土防波堤会将波浪能量向下反射从而掏空沙洲，且无法在漫长旱季锁住地下土壤水分。"
+                "然而，单一树种红树林补种计划的一项显著弊端是，种在裸露滩涂上的苗圃幼苗极易受到穴居螃蟹捕食者的啃食侵害，除非在首年全程用竹筒护住幼嫩茎干。"
+                "推进到社区生态修复方面，越南与昆士兰的沿海村落通过顺应天然潮汐水道混种三种本土红树植物而非呆板成排栽种，成功攻克了这一瓶颈；五年幼苗成活率因此从三成跃升至八成以上，同时带动了当地青蟹渔业的复苏。"
             ),
             "comprehensionCheck": {
                 "question": "如果 Part 4 卷面笔记写着：『Concrete seawalls — Disadvantage: fail to keep soil ____』，教授用哪个路标词引出了答案？",
@@ -7362,27 +8973,37 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "microReading": {
             "title": "Part 4 收官讲座：城市生态绿植屋顶（Urban Green Roofs Finale）",
             "segments": [
-                {"text": "Turning finally to urban architecture,", "grammarRole": "modifier"},
-                {"text": "a new municipal initiative", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "initiative"},
-                {"text": "encourages builders", "grammarRole": "verb"},
-                {"text": "to install sustainable sedum roofs", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "sustainable"},
-                {"text": "that accommodate native bees.", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "accommodate"},
-                {"text": "Five-year statistics", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "statistics"},
-                {"text": "compiled by my Berlin colleague", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "colleague"},
-                {"text": "reveal an intriguing cooling phenomenon", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "phenomenon"},
-                {"text": "during heatwaves.", "grammarRole": "modifier"},
-                {"text": "Furthermore,", "grammarRole": "connector"},
-                {"text": "soil layers shield waterproof membranes", "grammarRole": "subject"},
-                {"text": "from ultraviolet cracks,", "grammarRole": "modifier"},
-                {"text": "cutting annual maintenance expenses", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "maintenance"},
-                {"text": "in half", "grammarRole": "modifier"},
-                {"text": "while manufacturers offer", "grammarRole": "connector"},
-                {"text": "a twenty-year leak guarantee.", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "guarantee"},
+                {"text": "Turning finally to climate-resilient urban architecture,", "grammarRole": "modifier"},
+                {"text": "let us evaluate how planted rooftops perform across dense European commercial districts.", "grammarRole": "normal"},
+                {"text": "Under a flagship municipal initiative", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "initiative"},
+                {"text": "launched in Basel and Stuttgart,", "grammarRole": "modifier"},
+                {"text": "zoning bylaws require warehouse developers", "grammarRole": "subject"},
+                {"text": "to install sustainable drought-hardy sedum roofs", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "sustainable"},
+                {"text": "that accommodate native mason bees and ground-nesting lapwings", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "accommodate"},
+                {"text": "high above busy ring roads.", "grammarRole": "modifier"},
+                {"text": "Five-year microclimate statistics", "grammarRole": "subject", "isTargetVocab": True, "vocabWord": "statistics"},
+                {"text": "compiled by my Berlin research colleague", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "colleague"},
+                {"text": "across forty office blocks reveal an intriguing evaporative cooling phenomenon", "grammarRole": "verb", "isTargetVocab": True, "vocabWord": "phenomenon"},
+                {"text": "whenever July heatwaves exceed thirty-four degrees:", "grammarRole": "modifier"},
+                {"text": "rooftop air intake ducts stay six degrees cooler, trimming building air-conditioning loads by a quarter.", "grammarRole": "normal"},
+                {"text": "Furthermore, from a structural engineering standpoint,", "grammarRole": "connector"},
+                {"text": "volcanic gravel and succulent mats shield underlying bitumen membranes", "grammarRole": "subject"},
+                {"text": "from winter freeze-thaw stress and ultraviolet cracks,", "grammarRole": "modifier"},
+                {"text": "cutting annual roof maintenance expenses", "grammarRole": "modifier", "isTargetVocab": True, "vocabWord": "maintenance"},
+                {"text": "nearly in half over three decades", "grammarRole": "modifier"},
+                {"text": "while certified installers provide", "grammarRole": "connector"},
+                {"text": "a comprehensive twenty-year waterproof leak guarantee", "grammarRole": "object", "isTargetVocab": True, "vocabWord": "guarantee"},
+                {"text": "for participating property owners.", "grammarRole": "modifier"},
+                {"text": "During heavy autumn cloudbursts, lightweight porous lava substrates absorb up to seventy percent of incoming rainfall before releasing clean runoff gradually into storm drains.", "grammarRole": "normal"},
+                {"text": "Municipal tax rebates now cover forty percent of upfront planting costs whenever older logistics depots retrofit flat roofs above five hundred square metres.", "grammarRole": "normal"},
             ],
             "fullZhTranslation": (
-                "最后转向城市建筑领域：一项新的市政倡议鼓励建筑商安装可持续的景天科植物屋顶，为本土蜜蜂提供栖息空间。由我柏林的同事"
-                "汇总的五年统计数据揭示了热浪期间一种有趣的降温现象。此外，土壤层能保护防水膜免受紫外线开裂，将每年的维护保养费用减半，"
-                "同时制造商还提供长达二十年的防漏质保。"
+                "最后转向气候韧性城市建筑领域，让我们评估植草屋顶在稠密欧洲商业街区的实际表现。在巴塞尔与斯图加特推出的一项标志性市政倡议下，"
+                "分区法规要求仓库开发商安装可持续的耐旱景天科植物屋顶，在繁忙环城公路上空为本土壁蜂与地面筑巢的麦鸡提供栖身空间。"
+                "由我柏林的研究同事在四十栋办公楼汇总的五年微气候统计数据揭示，每当七月热浪超过三十四摄氏度时便会出现一种有趣的蒸发降温现象："
+                "屋顶进风管道温度低六度，使楼宇空调负荷削减四分之一。此外，从结构工程角度看，火山砾石与多肉植被垫能保护底层沥青防水膜免受冬季冻融应力与紫外线开裂，"
+                "在三十年周期内将每年的屋顶维护保养费用削减近一半，同时认证施工方还为参与业主提供全面的二十年防漏质保。"
+                "在秋季强暴雨期间，轻质多孔火山岩基质能先吸纳高达七成的降雨，再将洁净径流缓缓排入市政雨水管道；如今凡是屋顶面积超过五百平方米的老旧物流仓库进行绿植改造，市政税收返还政策均可补贴四成的前期栽种费用。"
             ),
             "comprehensionCheck": {
                 "question": "综合听辨验收：若 Part 4 卷面印着『Financial benefit: halves yearly ____ costs + comes with a 20-year warranty』，空格应填？",
@@ -7467,6 +9088,121 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "targetIndices": [5, 6],
                 "explanation": (
                     "抢读快刀！`green roofs` 是全文背景废词；划死情绪动作 `surprised`（出乎意料）和范围词 `both`（两人共同感到惊讶，单方惊讶不算！），播音时一剑封喉！"
+                ),
+            },
+            {
+                "kind": "gap_completion",
+                "title": "Part 4 学术讲座笔记连续听写（生态绿植屋顶降温与质保）",
+                "variant": "note",
+                "source": "listening",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Turning finally to our concluding lecture section on urban green roofs, let's review the five-year Berlin audit.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Could you remind us how local authorities persuaded commercial warehouse owners to plant rooftops in the first place?",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "It began under a municipal initiative that rewarded builders who accommodated native bees on flat commercial roofs.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Moving on to thermal performance, sensors documented a striking cooling phenomenon during July heatwaves as rooftop plants released stored moisture.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "By contrast with bare tar roofs, protective soil layers halved annual roof maintenance costs and came with a twenty-year leak warranty.",
+                    },
+                ],
+                "wordLimit": "ONE WORD ONLY",
+                "template": (
+                    "Urban Green Roofs — Five-Year Berlin Audit\n"
+                    "• Policy driver: a municipal [0] rewarded builders for creating rooftop bee habitats\n"
+                    "• Thermal finding: plant moisture release produced a clear cooling [1] in July\n"
+                    "• Financial gain: halved yearly [2] costs alongside a 20-year leak warranty"
+                ),
+                "answers": [["initiative"], ["phenomenon"], ["maintenance"]],
+                "explanation": (
+                    "第 1 空听辅元连读『a municipal_initiative』抓单数抽象名词 initiative（倡议/新方案）；"
+                    "第 2 空看准空前冠词『a clear cooling』锁定单数原形 phenomenon（切勿误写成复数 phenomena）；"
+                    "第 3 空 yearly 替换 annual，精准拼出高频易错词 maintenance（注意中间音节是 te 而非 tain）！"
+                ),
+            },
+            {
+                "kind": "mcq_single",
+                "title": "Part 3 跨区抢读三人单选压测（绿植屋顶建筑师复盘）",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Looking back at the airport cargo terminal green roof, Elena and Toby, which result surprised both of you most?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Well, I already knew crane installation fees would match tar roofs, and seeing wild bees arrive in the first week wasn't a shock to me.",
+                    },
+                    {
+                        "speaker": "C",
+                        "text": "Bees surprised me a bit, Elena, though I expected low crane costs too. What genuinely caught us both off guard was the acoustic data!",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Spot on, Toby—neither of us predicted the damp volcanic substrate would cut indoor aircraft noise on the top office floor by half!",
+                    },
+                ],
+                "questions": [
+                    {
+                        "prompt": "Which finding about sedum green roofs surprised both architects most?",
+                        "options": [
+                            "Installation cranes cost far less than conventional tar equipment.",
+                            "Acoustic insulation cut top-floor aircraft noise by half indoors.",
+                            "Wild pollinators colonised twenty-storey rooftops within one week.",
+                        ],
+                        "correctIndex": 1,
+                        "explanation": "紧盯题干范围词 both！吊装成本两人都不意外（排除第 1 项），蜜蜂首周到访仅让 Toby 略感意外而 Elena 并不惊讶（单方惊讶，排除第 3 项）；唯有『caught us both off guard / neither of us predicted... cut indoor aircraft noise... by half』双方共同震惊，选第 2 项！",
+                    },
+                ],
+            },
+            {
+                "kind": "matching",
+                "title": "Part 3 屋顶耐旱植被材料配对（三种绿化植物实测评估）",
+                "audioScript": [
+                    {
+                        "speaker": "A",
+                        "text": "Let's compare the three candidate plant species for the harbour library roof before we order trays.",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "Sedum Succulents came top in our summer trial—their fleshy leaves store rainwater so they stay lush through six-week droughts with zero irrigation pipes.",
+                    },
+                    {
+                        "speaker": "A",
+                        "text": "Impressive. What happened to the Wild Thyme Mats we planted on the seaward terrace?",
+                    },
+                    {
+                        "speaker": "B",
+                        "text": "They smelled lovely in May, yet salty sea spray scorched their leaves brown within a fortnight. And Tall Fescue Grass needs thirty centimetres of wet soil, which is far too heavy for the library's nineteenth-century timber beams.",
+                    },
+                ],
+                "items": [
+                    "Sedum Succulents",
+                    "Wild Thyme Mats",
+                    "Tall Fescue Grass",
+                ],
+                "options": [
+                    "thrives without artificial watering through summer droughts",
+                    "attracts nesting seagulls that damage solar skylight seals",
+                    "requires deep soil layers too heavy for older timber roofs",
+                    "releases fragrant oils that deter destructive roof beetles",
+                    "turns brown rapidly when exposed to salty coastal breezes",
+                ],
+                "answer": [0, 4, 2],
+                "explanation": (
+                    "Q1 Sedum Succulents 对应『stay lush through six-week droughts with zero irrigation pipes』➔ 夏旱无需人工浇水（索引 0）；"
+                    "Q2 Wild Thyme Mats 对应『salty sea spray scorched their leaves brown within a fortnight』➔ 遇含盐海风迅速变褐（索引 4）；"
+                    "Q3 Tall Fescue Grass 对应『needs thirty centimetres of wet soil... far too heavy for... nineteenth-century timber beams』➔ 需厚土层对老木屋顶过重（索引 2）！"
                 ),
             },
             {
