@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   buildPracticeHash,
@@ -7,10 +7,7 @@ import {
   type MeSectionId,
   type PracticeModuleId,
 } from './app/Router';
-import { CambridgeReflowModal } from './components/CambridgeReflowModal';
-import { ExemptionQuizModal } from './components/ExemptionQuizModal';
 import { IpadInstallBanner } from './components/IpadInstallBanner';
-import { StageZeroAndCatModal } from './components/StageZeroAndCatModal';
 import {
   applyRoadmapAndExemptions,
   bootstrapStarterPackIfNeeded,
@@ -22,16 +19,6 @@ import {
 import { buildOrUpdateDailyPlan } from './engine/localPlannerL0';
 import { playMilestoneChord, setSoundEnabled } from './engine/soundEffects';
 import { computeStreakDays } from './engine/streak';
-import { CurriculumMapView } from './modules/CurriculumMapView';
-import { FlowRunnerView } from './modules/FlowRunnerView';
-import { FsrsView } from './modules/FsrsView';
-import { HundredSentencesView } from './modules/HundredSentencesView';
-import { ListeningView } from './modules/ListeningView';
-import { MeHubView } from './modules/MeHubView';
-import { ParaphraseReflexView } from './modules/ParaphraseReflexView';
-import { ReadingView } from './modules/ReadingView';
-import { SpeakingView } from './modules/SpeakingView';
-import { WritingView } from './modules/WritingView';
 import type {
   CurriculumManifestV6,
   InteractiveLesson,
@@ -39,6 +26,47 @@ import type {
   StageId,
 } from './types/curriculum';
 import type { PlaylistStep, StudyPlanRecord, UserProfileRecord } from './types/pack';
+
+// I2: Route-level React.lazy code splitting across Today, Course, Me, and all 7 practice arenas!
+const FlowRunnerView = lazy(() =>
+  import('./modules/FlowRunnerView').then((m) => ({ default: m.FlowRunnerView }))
+);
+const CurriculumMapView = lazy(() =>
+  import('./modules/CurriculumMapView').then((m) => ({ default: m.CurriculumMapView }))
+);
+const MeHubView = lazy(() =>
+  import('./modules/MeHubView').then((m) => ({ default: m.MeHubView }))
+);
+const FsrsView = lazy(() =>
+  import('./modules/FsrsView').then((m) => ({ default: m.FsrsView }))
+);
+const ListeningView = lazy(() =>
+  import('./modules/ListeningView').then((m) => ({ default: m.ListeningView }))
+);
+const ReadingView = lazy(() =>
+  import('./modules/ReadingView').then((m) => ({ default: m.ReadingView }))
+);
+const WritingView = lazy(() =>
+  import('./modules/WritingView').then((m) => ({ default: m.WritingView }))
+);
+const SpeakingView = lazy(() =>
+  import('./modules/SpeakingView').then((m) => ({ default: m.SpeakingView }))
+);
+const ParaphraseReflexView = lazy(() =>
+  import('./modules/ParaphraseReflexView').then((m) => ({ default: m.ParaphraseReflexView }))
+);
+const HundredSentencesView = lazy(() =>
+  import('./modules/HundredSentencesView').then((m) => ({ default: m.HundredSentencesView }))
+);
+const StageZeroAndCatModal = lazy(() =>
+  import('./components/StageZeroAndCatModal').then((m) => ({ default: m.StageZeroAndCatModal }))
+);
+const ExemptionQuizModal = lazy(() =>
+  import('./components/ExemptionQuizModal').then((m) => ({ default: m.ExemptionQuizModal }))
+);
+const CambridgeReflowModal = lazy(() =>
+  import('./components/CambridgeReflowModal').then((m) => ({ default: m.CambridgeReflowModal }))
+);
 
 function detectTouchTablet(): boolean {
   if (typeof window === 'undefined') return false;
@@ -70,6 +98,7 @@ export const App: React.FC = () => {
   const [plan, setPlan] = useState<StudyPlanRecord | null>(null);
   const [activeFlowStepId, setActiveFlowStepId] = useState<string | null>(null);
   const [exemptQuizStageId, setExemptQuizStageId] = useState<StageId | null>(null);
+  const [swUpdateAvailable, setSwUpdateAvailable] = useState(false);
 
   const [stageZeroModal, setStageZeroModal] = useState<{
     open: boolean;
@@ -97,9 +126,36 @@ export const App: React.FC = () => {
 
   const soundOn = profile?.soundEnabled !== false;
 
-  // F2 #5: Mark boot ready inside App's first effect so module/render errors trigger ErrorBoundary or self-heal
+  // F2 #5 + I2 SW Update Prompt + G4 iPad Soft Keyboard Scroll-Into-View
   useEffect(() => {
-    (window as unknown as { __IELTS_PILOT_READY__?: boolean }).__IELTS_PILOT_READY__ = true;
+    const win = window as unknown as {
+      __IELTS_PILOT_READY__?: boolean;
+      __IELTS_APPLY_SW_UPDATE__?: () => Promise<void>;
+    };
+    win.__IELTS_PILOT_READY__ = true;
+    if (typeof win.__IELTS_APPLY_SW_UPDATE__ === 'function') {
+      setSwUpdateAvailable(true);
+    }
+
+    const onSwReady = () => setSwUpdateAvailable(true);
+    window.addEventListener('ielts-sw-update-ready', onSwReady);
+
+    const scrollActiveInputIntoView = () => {
+      const el = document.activeElement as HTMLElement | null;
+      if (el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) {
+        window.setTimeout(() => {
+          el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }, 120);
+      }
+    };
+    window.visualViewport?.addEventListener('resize', scrollActiveInputIntoView);
+    document.addEventListener('focusin', scrollActiveInputIntoView);
+
+    return () => {
+      window.removeEventListener('ielts-sw-update-ready', onSwReady);
+      window.visualViewport?.removeEventListener('resize', scrollActiveInputIntoView);
+      document.removeEventListener('focusin', scrollActiveInputIntoView);
+    };
   }, []);
 
   useEffect(() => {
@@ -160,7 +216,6 @@ export const App: React.FC = () => {
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // C6: First-time un-onboarded users see Stage 0 guide; otherwise stay consistently on #/today (never hijack preferredTrack!)
   useEffect(() => {
     if (booting || !profile) return;
     if (profile.roadmap?.entryStageId && route.top === 'today') {
@@ -314,6 +369,37 @@ export const App: React.FC = () => {
 
   return (
     <div className="h-screen overflow-hidden bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
+      {swUpdateAvailable && (
+        <div className="bg-blue-600 text-white px-4 py-2 text-xs flex flex-wrap items-center justify-between gap-2 shrink-0">
+          <span className="font-bold">✨ 新版本可用！题库或功能已更新（你的本地学习进度与录音不会受影响）</span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                const win = window as unknown as {
+                  __IELTS_APPLY_SW_UPDATE__?: () => Promise<void>;
+                };
+                if (win.__IELTS_APPLY_SW_UPDATE__) {
+                  void win.__IELTS_APPLY_SW_UPDATE__();
+                } else {
+                  window.location.reload();
+                }
+              }}
+              className="px-3 py-1 rounded-lg bg-white text-blue-700 font-extrabold"
+            >
+              点击刷新升级
+            </button>
+            <button
+              type="button"
+              onClick={() => setSwUpdateAvailable(false)}
+              className="px-2 py-1 text-blue-100 hover:text-white"
+            >
+              稍后
+            </button>
+          </div>
+        </div>
+      )}
+
       <IpadInstallBanner
         isTouchTablet={isTouchDevice}
         isStandalone={isStandalone}
@@ -362,7 +448,6 @@ export const App: React.FC = () => {
       )}
 
       <div className="flex-1 min-h-0 flex">
-        {/* C7: Landscape / Desktop Narrow 3-Icon Rail */}
         {route.top !== 'practice' && (
           <aside className="hidden md:flex w-20 h-full bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex-col items-center justify-between py-4 shrink-0 select-none">
             <div className="space-y-4 flex flex-col items-center w-full px-2">
@@ -408,7 +493,6 @@ export const App: React.FC = () => {
           </aside>
         )}
 
-        {/* Main Content Viewport */}
         <div className="flex-1 min-w-0 h-full flex flex-col">
           {route.top === 'practice' && (
             <header className="h-13 px-4 sm:px-6 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 text-xs shrink-0">
@@ -444,147 +528,154 @@ export const App: React.FC = () => {
 
           <main className="flex-1 overflow-y-auto pb-20 md:pb-6">
             <div className="max-w-5xl mx-auto p-4 sm:p-7">
-              {route.top === 'today' && (
-                <FlowRunnerView
-                  plan={plan}
-                  profile={profile}
-                  streakDays={liveStreakDays}
-                  onStartStep={(step) => handleStartTodayStep(step)}
-                  onGoCourse={() => navigateHash('#/course')}
-                  onGoMe={(sec) => navigateHash(sec ? `#/me/${sec}` : '#/me')}
-                  onRefreshL0Plan={() => void refreshPlan(true)}
-                />
-              )}
+              <Suspense
+                fallback={
+                  <div className="py-16 text-center text-xs text-slate-400">
+                    正在加载训练模块...
+                  </div>
+                }
+              >
+                {route.top === 'today' && (
+                  <FlowRunnerView
+                    plan={plan}
+                    profile={profile}
+                    streakDays={liveStreakDays}
+                    onStartStep={(step) => handleStartTodayStep(step)}
+                    onGoCourse={() => navigateHash('#/course')}
+                    onGoMe={(sec) => navigateHash(sec ? `#/me/${sec}` : '#/me')}
+                    onRefreshL0Plan={() => void refreshPlan(true)}
+                  />
+                )}
 
-              {route.top === 'course' && curriculum && (
-                <CurriculumMapView
-                  curriculum={curriculum}
-                  profile={profile}
-                  selectedStageId={route.stageId || selectedStageId}
-                  onSelectStageId={(sid) => {
-                    setSelectedStageId(sid);
-                    navigateHash(`#/course/${sid}`);
-                  }}
-                  activeLessonId={route.lessonId || null}
-                  onSetActiveLessonId={(lid) => {
-                    const sid = route.stageId || selectedStageId;
-                    navigateHash(lid ? `#/course/${sid}/${encodeURIComponent(lid)}` : `#/course/${sid}`);
-                  }}
-                  externalKeyboardDetected={externalKeyboardDetected}
-                  onOpenStageZeroGuide={(mode) => setStageZeroModal({ open: true, mode })}
-                  onJumpArenaModule={handleJumpFromCourseToPractice}
-                  onRoadmapUpdated={() => void refreshPlan(true)}
-                  onLessonCompleted={() => {
-                    if (activeFlowStepId) {
-                      void markFlowStepDone(activeFlowStepId);
-                      setActiveFlowStepId(null);
-                    }
-                    void refreshPlan(true);
-                  }}
-                  onNotify={notify}
-                />
-              )}
+                {route.top === 'course' && curriculum && (
+                  <CurriculumMapView
+                    curriculum={curriculum}
+                    profile={profile}
+                    selectedStageId={route.stageId || selectedStageId}
+                    onSelectStageId={(sid) => {
+                      setSelectedStageId(sid);
+                      navigateHash(`#/course/${sid}`);
+                    }}
+                    activeLessonId={route.lessonId || null}
+                    onSetActiveLessonId={(lid) => {
+                      const sid = route.stageId || selectedStageId;
+                      navigateHash(lid ? `#/course/${sid}/${encodeURIComponent(lid)}` : `#/course/${sid}`);
+                    }}
+                    externalKeyboardDetected={externalKeyboardDetected}
+                    onOpenStageZeroGuide={(mode) => setStageZeroModal({ open: true, mode })}
+                    onJumpArenaModule={handleJumpFromCourseToPractice}
+                    onRoadmapUpdated={() => void refreshPlan(true)}
+                    onLessonCompleted={() => {
+                      if (activeFlowStepId) {
+                        void markFlowStepDone(activeFlowStepId);
+                        setActiveFlowStepId(null);
+                      }
+                      void refreshPlan(true);
+                    }}
+                    onNotify={notify}
+                  />
+                )}
 
-              {route.top === 'me' && (
-                <MeHubView
-                  section={route.section}
-                  onSelectSection={(sec: MeSectionId) => navigateHash(`#/me/${sec}`)}
-                  profile={profile}
-                  curriculum={curriculum}
-                  streakDays={liveStreakDays}
-                  soundOn={soundOn}
-                  useSoftKeyboard={useSoftKeyboard}
-                  onToggleSound={async () => {
-                    const next = !soundOn;
-                    setSoundEnabled(next);
-                    if (profile) await db.profile.update('singleton', { soundEnabled: next });
-                  }}
-                  onToggleSoftKeyboard={() => setUseSoftKeyboard((v) => !v)}
-                  onTargetPresetChange={async (preset: UserProfileRecord['targetPreset']) => {
-                    const speed: 1.0 | 1.2 = preset === '6.0' ? 1.0 : 1.2;
-                    if (profile) {
-                      await db.profile.update('singleton', { targetPreset: preset, defaultSpeed: speed });
-                    }
-                    await refreshPlan(true);
-                    notify(`目标总分已切换为 ${preset}`);
-                  }}
-                  onUpdateExamDate={async (dateStr: string) => {
-                    if (profile) {
-                      await db.profile.update('singleton', { examDate: dateStr });
-                      notify(`已设定考试日期：${dateStr}`);
-                    }
-                  }}
-                  onOpenStageZero={(mode) => setStageZeroModal({ open: true, mode })}
-                  onOpenCambridgeModal={() => setCambridgeOpen(true)}
-                  onPlanUpdated={() => void refreshPlan(true)}
-                  onNotify={notify}
-                />
-              )}
+                {route.top === 'me' && (
+                  <MeHubView
+                    section={route.section}
+                    onSelectSection={(sec: MeSectionId) => navigateHash(`#/me/${sec}`)}
+                    profile={profile}
+                    curriculum={curriculum}
+                    streakDays={liveStreakDays}
+                    soundOn={soundOn}
+                    useSoftKeyboard={useSoftKeyboard}
+                    onToggleSound={async () => {
+                      const next = !soundOn;
+                      setSoundEnabled(next);
+                      if (profile) await db.profile.update('singleton', { soundEnabled: next });
+                    }}
+                    onToggleSoftKeyboard={() => setUseSoftKeyboard((v) => !v)}
+                    onTargetPresetChange={async (preset: UserProfileRecord['targetPreset']) => {
+                      const speed: 1.0 | 1.2 = preset === '6.0' ? 1.0 : 1.2;
+                      if (profile) {
+                        await db.profile.update('singleton', { targetPreset: preset, defaultSpeed: speed });
+                      }
+                      await refreshPlan(true);
+                      notify(`目标总分已切换为 ${preset}`);
+                    }}
+                    onUpdateExamDate={async (dateStr: string) => {
+                      if (profile) {
+                        await db.profile.update('singleton', { examDate: dateStr });
+                        notify(`已设定考试日期：${dateStr}`);
+                      }
+                    }}
+                    onOpenStageZero={(mode) => setStageZeroModal({ open: true, mode })}
+                    onOpenCambridgeModal={() => setCambridgeOpen(true)}
+                    onPlanUpdated={() => void refreshPlan(true)}
+                    onNotify={notify}
+                  />
+                )}
 
-              {route.top === 'practice' && route.module === 'fsrs' && (
-                <FsrsView
-                  profile={profile}
-                  initialSubView={route.subView || 'review'}
-                  activeLessonId={route.lessonId}
-                  useSoftKeyboard={useSoftKeyboard}
-                  onNotify={notify}
-                  onAdvanceFlow={() => void handleCompleteActivePractice()}
-                />
-              )}
+                {route.top === 'practice' && route.module === 'fsrs' && (
+                  <FsrsView
+                    profile={profile}
+                    initialSubView={route.subView || 'review'}
+                    activeLessonId={route.lessonId}
+                    useSoftKeyboard={useSoftKeyboard}
+                    onNotify={notify}
+                    onAdvanceFlow={() => void handleCompleteActivePractice()}
+                  />
+                )}
 
-              {route.top === 'practice' && route.module === 'listening' && (
-                <ListeningView
-                  profile={profile}
-                  initialFilterTag={route.filterTag}
-                  initialItemIds={route.itemIds}
-                  activeLessonId={route.lessonId}
-                  useSoftKeyboard={useSoftKeyboard}
-                  onNotify={notify}
-                  onAdvanceFlow={() => void handleCompleteActivePractice()}
-                />
-              )}
+                {route.top === 'practice' && route.module === 'listening' && (
+                  <ListeningView
+                    profile={profile}
+                    initialFilterTag={route.filterTag}
+                    initialItemIds={route.itemIds}
+                    activeLessonId={route.lessonId}
+                    useSoftKeyboard={useSoftKeyboard}
+                    onNotify={notify}
+                    onAdvanceFlow={() => void handleCompleteActivePractice()}
+                  />
+                )}
 
-              {route.top === 'practice' && route.module === 'reading' && (
-                <ReadingView
-                  initialTrapFilter={route.filterTag}
-                  initialItemIds={route.itemIds}
-                  activeLessonId={route.lessonId}
-                  useSoftKeyboard={useSoftKeyboard}
-                  onNotify={notify}
-                  onAdvanceFlow={() => void handleCompleteActivePractice()}
-                />
-              )}
+                {route.top === 'practice' && route.module === 'reading' && (
+                  <ReadingView
+                    initialTrapFilter={route.filterTag}
+                    initialItemIds={route.itemIds}
+                    activeLessonId={route.lessonId}
+                    useSoftKeyboard={useSoftKeyboard}
+                    onNotify={notify}
+                    onAdvanceFlow={() => void handleCompleteActivePractice()}
+                  />
+                )}
 
-              {route.top === 'practice' && route.module === 'writing' && (
-                <WritingView
-                  initialTaskType={route.filterTag === 'task2' ? 'task2' : 'task1'}
-                  activeLessonId={route.lessonId}
-                  onNotify={notify}
-                  onCompleteFlow={() => void handleCompleteActivePractice()}
-                />
-              )}
+                {route.top === 'practice' && route.module === 'writing' && (
+                  <WritingView
+                    initialTaskType={route.filterTag === 'task2' ? 'task2' : 'task1'}
+                    activeLessonId={route.lessonId}
+                    onNotify={notify}
+                    onCompleteFlow={() => void handleCompleteActivePractice()}
+                  />
+                )}
 
-              {route.top === 'practice' && route.module === 'speaking' && (
-                <SpeakingView
-                  activeLessonId={route.lessonId}
-                  onNotify={notify}
-                  onCompleteFlow={() => void handleCompleteActivePractice()}
-                />
-              )}
+                {route.top === 'practice' && route.module === 'speaking' && (
+                  <SpeakingView
+                    activeLessonId={route.lessonId}
+                    onNotify={notify}
+                    onCompleteFlow={() => void handleCompleteActivePractice()}
+                  />
+                )}
 
-              {route.top === 'practice' && route.module === 'paraphrase' && (
-                <ParaphraseReflexView activeLessonId={route.lessonId} onNotify={notify} />
-              )}
+                {route.top === 'practice' && route.module === 'paraphrase' && (
+                  <ParaphraseReflexView activeLessonId={route.lessonId} onNotify={notify} />
+                )}
 
-              {route.top === 'practice' && route.module === 'sentences100' && (
-                <HundredSentencesView activeLessonId={route.lessonId} />
-              )}
+                {route.top === 'practice' && route.module === 'sentences100' && (
+                  <HundredSentencesView activeLessonId={route.lessonId} />
+                )}
+              </Suspense>
             </div>
           </main>
         </div>
       </div>
 
-      {/* C7: Portrait / Mobile Bottom 3-Tab Bar */}
       {route.top !== 'practice' && (
         <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 px-2 pb-[env(safe-area-inset-bottom)]">
           {TOP_DESTINATIONS.map((dest) => {
@@ -606,47 +697,51 @@ export const App: React.FC = () => {
         </nav>
       )}
 
-      {curriculum && (
-        <StageZeroAndCatModal
-          open={stageZeroModal.open}
-          initialMode={stageZeroModal.mode}
-          curriculum={curriculum}
-          onClose={() => {
-            setStageZeroModal((p) => ({ ...p, open: false }));
-            if (profile && !profile.onboardingDone) {
-              void db.profile.update('singleton', { onboardingDone: true });
-            }
-          }}
-          onApplyRoadmap={handleApplyRoadmap}
-        />
-      )}
+      <Suspense fallback={null}>
+        {curriculum && stageZeroModal.open && (
+          <StageZeroAndCatModal
+            open={stageZeroModal.open}
+            initialMode={stageZeroModal.mode}
+            curriculum={curriculum}
+            onClose={() => {
+              setStageZeroModal((p) => ({ ...p, open: false }));
+              if (profile && !profile.onboardingDone) {
+                void db.profile.update('singleton', { onboardingDone: true });
+              }
+            }}
+            onApplyRoadmap={handleApplyRoadmap}
+          />
+        )}
 
-      {curriculum && profile?.roadmap && (
-        <ExemptionQuizModal
-          open={Boolean(exemptQuizStageId)}
-          stageId={exemptQuizStageId}
-          curriculum={curriculum}
-          roadmap={profile.roadmap}
-          onClose={() => setExemptQuizStageId(null)}
-          onRoadmapUpdated={(_updated, passed, ratio) => {
-            void refreshPlan(true);
-            notify(
-              passed
-                ? `🎉 免修验证通过（${Math.round(ratio * 100)}%）！今日主线已刷新`
-                : `📌 免修验证正确率 ${Math.round(ratio * 100)}%（未达 80%），已为你保留本阶系统课程`
-            );
-          }}
-        />
-      )}
+        {curriculum && profile?.roadmap && Boolean(exemptQuizStageId) && (
+          <ExemptionQuizModal
+            open={Boolean(exemptQuizStageId)}
+            stageId={exemptQuizStageId}
+            curriculum={curriculum}
+            roadmap={profile.roadmap}
+            onClose={() => setExemptQuizStageId(null)}
+            onRoadmapUpdated={(_updated, passed, ratio) => {
+              void refreshPlan(true);
+              notify(
+                passed
+                  ? `🎉 免修验证通过（${Math.round(ratio * 100)}%）！今日主线已刷新`
+                  : `📌 免修验证正确率 ${Math.round(ratio * 100)}%（未达 80%），已为你保留本阶系统课程`
+              );
+            }}
+          />
+        )}
 
-      <CambridgeReflowModal
-        open={cambridgeOpen}
-        onClose={() => setCambridgeOpen(false)}
-        onSuccess={(msg) => {
-          notify(msg);
-          void refreshPlan(true);
-        }}
-      />
+        {cambridgeOpen && (
+          <CambridgeReflowModal
+            open={cambridgeOpen}
+            onClose={() => setCambridgeOpen(false)}
+            onSuccess={(msg) => {
+              notify(msg);
+              void refreshPlan(true);
+            }}
+          />
+        )}
+      </Suspense>
     </div>
   );
 };

@@ -30,7 +30,7 @@ export const ParaphraseDrill: React.FC<DrillComponentProps<'paraphrase_reflex'>>
 
   const maxAllowedAttempts = drill.pairs.length + 2;
   const allMatched = drill.pairs.every((_, i) => matchedSet[i]);
-  const cleanTitle = (drill.title || '核心英英同义改写快反配对').replace(/538\s*\/\s*179\s*/g, '');
+  const cleanTitle = drill.title || '核心英英同义改写快反配对';
 
   return (
     <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">

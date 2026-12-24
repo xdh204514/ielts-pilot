@@ -2319,7 +2319,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                         "stem": "preserve habitats",
                         "paraphrase": "protect natural homes from damage",
                         "zh": "保护栖息地 ⇄ 守护自然家园免遭破坏",
-                        "ruleType": "阅读538核心替换"
+                        "ruleType": "阅读高频核心替换"
                     },
                     {
                         "stem": "toxic emissions",
@@ -2862,7 +2862,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                         "stem": "deteriorate",
                         "paraphrase": "become progressively worse",
                         "zh": "恶化 ⇄ 状况持续变糟",
-                        "ruleType": "阅读538核心替换"
+                        "ruleType": "阅读高频核心替换"
                     },
                     {
                         "stem": "beneficial",
@@ -3143,7 +3143,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                         "stem": "eliminate",
                         "paraphrase": "completely remove",
                         "zh": "消除/根除 ⇄ 彻底移除",
-                        "ruleType": "阅读538核心替换"
+                        "ruleType": "阅读高频核心替换"
                     },
                     {
                         "stem": "innovative",
@@ -3421,7 +3421,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                         "stem": "demonstrate",
                         "paraphrase": "clearly prove or show",
                         "zh": "证明/证实 ⇄ 清晰地证实或展示",
-                        "ruleType": "阅读538核心替换"
+                        "ruleType": "阅读高频核心替换"
                     },
                     {
                         "stem": "conduct experiments",
@@ -3593,7 +3593,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
             {
                 "word": "inevitable",
                 "syllables": ["in", "ev", "i", "ta", "ble"],
-                "morphemeTip": "in(无法) + evit(躲避 evade) + able(能…的) ➔ 躲不掉的 ➔ 不可避免的、必然发生的（538替换 bound to happen！）",
+                "morphemeTip": "in(无法) + evit(躲避 evade) + able(能…的) ➔ 躲不掉的 ➔ 不可避免的、必然发生的（同义替换 bound to happen！）",
                 "phonetic": "/ɪnˈevɪtəbl/",
                 "pos": "adj.",
                 "zh": "不可避免的，必然发生的"
@@ -4424,7 +4424,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                     "植物园玻璃展馆周边的导览手册与手工陶瓷纪念品礼盒"
                 ],
                 "correctIndex": 1,
-                "explanation": "原文最后一句指出 “Complimentary refreshments are served on the upper deck”，其中 complimentary 是雅思听力 179 核心替换词（= free of charge 免费的）！"
+                "explanation": "原文最后一句指出 “Complimentary refreshments are served on the upper deck”，其中 complimentary 是雅思听力核心核心替换词（= free of charge 免费的）！"
             }
         },
         "scaffoldedDrills": [
@@ -5238,7 +5238,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                         "stem": "top priority",
                         "paraphrase": "the most important issue",
                         "zh": "头号优先事项 ⇄ 最重要核心的议题",
-                        "ruleType": "听力179/阅读538共考"
+                        "ruleType": "听说读写高频共考"
                     },
                     {
                         "stem": "implement regulations",

@@ -2,7 +2,7 @@
 """IELTS Pilot V6 Specialized Open-Source-Inspired Training Banks.
 
 Exports:
-- PARAPHRASE_BANK_V6: 12 structured units (8 Reading 538 + 4 Listening 179, 336 unique E-E pairs)
+- PARAPHRASE_BANK_V6: 12 structured units (8 Reading Core + 4 Listening Core, 336 unique E-E pairs)
 - HUNDRED_SENTENCES_V6: 100 Cambridge-isomorphic 22-42 word academic sentences across 5 categories
 """
 
@@ -10,7 +10,7 @@ PARAPHRASE_BANK_V6: dict = {
     "units": [
         {
             "unitId": "para_r01",
-            "category": "reading_538",
+            "category": "reading_core",
             "title": "阅读同义 01 · 趋势增减、恶化与激增",
             "subtitle": "考场最高频的动词/名词词性转换与趋势短语映射",
             "pairs": [
@@ -250,7 +250,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_r02",
-            "category": "reading_538",
+            "category": "reading_core",
             "title": "阅读同义 02 · 因果导致、触发与抑制促进",
             "subtitle": "锁定 TRUE/FALSE 因果链条与催化、遏制类动词替换",
             "pairs": [
@@ -490,7 +490,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_r03",
-            "category": "reading_538",
+            "category": "reading_core",
             "title": "阅读同义 03 · 核心重要、必然性与普遍存在",
             "subtitle": "识别剑桥学术文中表示至关重要、不可或缺与普遍流行的表达",
             "pairs": [
@@ -730,7 +730,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_r04",
-            "category": "reading_538",
+            "category": "reading_core",
             "title": "阅读同义 04 · 限制阻碍、脆弱易损与濒危消亡",
             "subtitle": "生态、历史与工程类篇章高频的瓶颈、易受伤害与灭绝替换",
             "pairs": [
@@ -970,7 +970,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_r05",
-            "category": "reading_538",
+            "category": "reading_core",
             "title": "阅读同义 05 · 学者认知、观点主张与质疑反驳",
             "subtitle": "Matching 学者观点配对题必考的赞同、怀疑、归因与反驳动词",
             "pairs": [
@@ -1210,7 +1210,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_r06",
-            "category": "reading_538",
+            "category": "reading_core",
             "title": "阅读同义 06 · 时间先后、起源演变与古老现代",
             "subtitle": "历史发展线与考古科技篇章中的年代、最初、随后与当代替换",
             "pairs": [
@@ -1450,7 +1450,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_r07",
-            "category": "reading_538",
+            "category": "reading_core",
             "title": "阅读同义 07 · 数量规模、占比充足与微不足道",
             "subtitle": "精准区分大量、占主导、稀缺不足与可忽略不计的程度词",
             "pairs": [
@@ -1690,7 +1690,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_r08",
-            "category": "reading_538",
+            "category": "reading_core",
             "title": "阅读同义 08 · 上下义学科概括与反义双重否定",
             "subtitle": "剑桥高阶难题必考的具体到抽象上下义归纳及双重否定等值改写",
             "pairs": [
@@ -1930,7 +1930,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_l01",
-            "category": "listening_179",
+            "category": "listening_core",
             "title": "听力同义 01 · 费用免费、折扣预算与预订押金",
             "subtitle": "Part 1/2 租房旅游购票必考的价格、免单、退改与提前预订替换",
             "pairs": [
@@ -2146,7 +2146,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_l02",
-            "category": "listening_179",
+            "category": "listening_core",
             "title": "听力同义 02 · 时间推迟、取消改期与频率周期",
             "subtitle": "识破音频中先说原定时间再用 put back / fortnightly 改口的时间陷阱",
             "pairs": [
@@ -2362,7 +2362,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_l03",
-            "category": "listening_179",
+            "category": "listening_core",
             "title": "听力同义 03 · 方位邻近、扩建改造与设施容量",
             "subtitle": "地图题与场馆导览高频的位置毗邻、翻新改建与满员限流表达",
             "pairs": [
@@ -2578,7 +2578,7 @@ PARAPHRASE_BANK_V6: dict = {
         },
         {
             "unitId": "para_l04",
-            "category": "listening_179",
+            "category": "listening_core",
             "title": "听力同义 04 · Part 3/4 学术态度、必修规定与优缺点",
             "subtitle": "攻克双人学术讨论与教授讲座中的赞成保留、强制要求与利弊评估",
             "pairs": [

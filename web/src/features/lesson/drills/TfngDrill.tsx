@@ -169,8 +169,20 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
         </div>
       )}
 
-      {/* Tokenized Evidence Highlighter (Pointer Drag + 2-Click Start/End) */}
+      {/* Tokenized Evidence Highlighter (Pointer Drag + Touch Move + 2-Click Start/End) */}
       <div
+        onPointerMove={(e) => {
+          if (evidenceLocked || !isDraggingRef.current || dragStartRef.current === null) return;
+          const el = document.elementFromPoint(e.clientX, e.clientY);
+          const rawIdx = el?.getAttribute?.('data-token-idx');
+          if (rawIdx !== null && rawIdx !== undefined) {
+            const hovered = Number(rawIdx);
+            if (hovered !== dragStartRef.current) {
+              setAnchorClickIdx(null);
+              setSelectedIndices(makeRange(dragStartRef.current, hovered));
+            }
+          }
+        }}
         onPointerUp={() => {
           isDraggingRef.current = false;
           dragStartRef.current = null;
@@ -190,12 +202,10 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
             <span
               key={`${tok}_${idx}`}
               data-token-idx={idx}
-              onPointerDown={(e) => {
+              onPointerDown={() => {
                 if (evidenceLocked) return;
-                if (e.pointerType === 'mouse' || e.pointerType === 'pen') {
-                  isDraggingRef.current = true;
-                  dragStartRef.current = idx;
-                }
+                isDraggingRef.current = true;
+                dragStartRef.current = idx;
               }}
               onPointerEnter={() => {
                 if (evidenceLocked || !isDraggingRef.current || dragStartRef.current === null) {

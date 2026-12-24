@@ -115,7 +115,7 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
     distractorChunks: z.array(z.string()).default([]),
     fullSentence: z.string(),
   }),
-  // V6 New #2: my-ielts Reading 538 / Listening 179 English <-> English Rapid Paraphrase Reflex
+  // V7 Core #2: Reading & Listening English <-> English Rapid Paraphrase Reflex
   z.object({
     kind: z.literal('paraphrase_reflex'),
     title: z.string().default('核心英英同义改写四连配'),
@@ -354,7 +354,7 @@ export const StagePackV6Schema = z.object({
 });
 export type StagePackV6 = z.infer<typeof StagePackV6Schema>;
 
-// ==================== 3. Special Banks: Paraphrase 538/179 & 100 Long Sentences ====================
+// ==================== 3. Special Banks: Paraphrase Core & 100 Long Sentences ====================
 export const ParaphrasePairEntrySchema = z.object({
   pairId: z.string(),
   stem: z.string(),
@@ -367,7 +367,7 @@ export type ParaphrasePairEntry = z.infer<typeof ParaphrasePairEntrySchema>;
 
 export const ParaphraseUnitSchema = z.object({
   unitId: z.string(),
-  category: z.enum(['reading_538', 'listening_179']),
+  category: z.enum(['reading_core', 'listening_core']),
   title: z.string(),
   subtitle: z.string(),
   pairs: z.array(ParaphrasePairEntrySchema).min(5),

@@ -391,7 +391,18 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
             </span>
           </div>
 
-          <div className="no-touch-callout font-academic-serif text-base sm:text-[17px] leading-9 text-slate-800 dark:text-slate-100 flex flex-wrap gap-x-1.5 gap-y-1 py-2">
+          <div
+            style={{ touchAction: settlement ? 'auto' : 'none' }}
+            onPointerMove={(e) => {
+              if (!isDragging || anchorIdx === null || settlement) return;
+              const el = document.elementFromPoint(e.clientX, e.clientY);
+              const rawIdx = el?.getAttribute?.('data-read-token');
+              if (rawIdx !== null && rawIdx !== undefined) {
+                handleTokenPointerEnter(Number(rawIdx));
+              }
+            }}
+            className="no-touch-callout font-academic-serif text-base sm:text-[17px] leading-9 text-slate-800 dark:text-slate-100 flex flex-wrap gap-x-1.5 gap-y-1 py-2"
+          >
             {item.tokens.map((tok, wIdx) => {
               const isAnchor = anchorIdx === wIdx;
               const inRange = rStart !== -1 && wIdx >= rStart && wIdx <= rEnd;
@@ -411,6 +422,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
               return (
                 <span
                   key={wIdx}
+                  data-read-token={wIdx}
                   onPointerDown={(e) => handleTokenPointerDown(e, wIdx)}
                   onPointerEnter={() => handleTokenPointerEnter(wIdx)}
                   className={tokenCls}

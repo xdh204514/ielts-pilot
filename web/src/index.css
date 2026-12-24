@@ -10,6 +10,21 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* G1: Prevent double-tap zoom on interactive controls while allowing pinch-to-zoom on page */
+button,
+[role="button"],
+a,
+label {
+  touch-action: manipulation;
+}
+
+/* G1: Ensure >=16px font size on form inputs so iOS Safari never auto-zooms on focus */
+input,
+textarea,
+select {
+  font-size: max(16px, 1em);
+}
+
 .font-academic-serif {
   font-family: Georgia, Cambria, "Charter", "Times New Roman", Times, serif;
 }

@@ -107,7 +107,7 @@ const KEYWORD_RULES: Array<{
     reason: '识别到被动语态/倒装关键词 ➔ 推荐挂载 L2.5 客观学术腔',
   },
   {
-    keywords: ['租房', '王陆', '语料库', '场景词', '住宿', 'part1', 'part 1'],
+    keywords: ['租房', '语料库', '场景词', '住宿', 'part1', 'part 1'],
     stageId: 'stage_2',
     lessonId: 'L2.7',
     skillTag: 'listening',
@@ -121,11 +121,11 @@ const KEYWORD_RULES: Array<{
     reason: '识别到听力干扰项关键词 ➔ 推荐挂载 L2.12 干扰项排雷总决战',
   },
   {
-    keywords: ['同义替换', '538', '考点词', '刘洪波'],
+    keywords: ['同义替换', '考点词', '同义改写'],
     stageId: 'stage_3',
     lessonId: 'L3.1',
     skillTag: 'reading',
-    reason: '识别到阅读538同义替换关键词 ➔ 推荐挂载 L3.1 四大同义替换套路',
+    reason: '识别到阅读同义替换关键词 ➔ 推荐挂载 L3.1 四大同义替换套路',
   },
   {
     keywords: ['summary', '阅读填空', '摘要填空'],
@@ -170,11 +170,11 @@ const KEYWORD_RULES: Array<{
     reason: '识别到听力地图题关键词 ➔ 推荐挂载第四阶 L4.1 听力地图方位课',
   },
   {
-    keywords: ['179', '听力同义', '听力选择', '听力单选', '听力多选', '听力配对'],
+    keywords: ['听力同义', '听力转换', '听力选择', '听力单选', '听力多选', '听力配对'],
     stageId: 'stage_4',
     lessonId: 'L4.4',
     skillTag: 'listening',
-    reason: '识别到听力选择/179考点关键词 ➔ 推荐挂载第四阶 L4.4 听力单多选破局',
+    reason: '识别到听力选择与同义转换关键词 ➔ 推荐挂载第四阶 L4.4 听力单多选破局',
   },
   {
     keywords: ['part4', 'part 4', 'part3', '学术听力', '路标词', '信号词'],
@@ -198,7 +198,7 @@ const KEYWORD_RULES: Array<{
     reason: '识别到地图/流程图小作文关键词 ➔ 推荐挂载第五阶 L5.4 地图与流程图',
   },
   {
-    keywords: ['审题', '跑题', 'task2', 'task 2', '大作文', 'simon', '顾家北', '词伙', '逻辑链'],
+    keywords: ['审题', '跑题', 'task2', 'task 2', '大作文', '学术写作', '词伙', '逻辑链'],
     stageId: 'stage_5',
     lessonId: 'L5.7',
     skillTag: 'writing',

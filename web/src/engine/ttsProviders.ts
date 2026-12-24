@@ -1,0 +1,127 @@
+// H1 & H2: Multi-Provider TTS Abstraction with 2-Strike 10-Minute Circuit Breaker & System-Only Mode
+
+export type TtsSourceMode = 'auto' | 'system_only';
+
+export interface TtsCandidateSource {
+  providerId: string;
+  url: string;
+  corsFetchable: boolean;
+}
+
+interface ProviderHealthRecord {
+  consecutiveFailures: number;
+  cooldownUntil: number;
+}
+
+const FAILURE_THRESHOLD = 2;
+const COOLDOWN_MS = 10 * 60 * 1000; // 10 minutes (H1 #3)
+
+const healthMap = new Map<string, ProviderHealthRecord>();
+
+export function resetTtsProviderHealthForTests(): void {
+  healthMap.clear();
+}
+
+export function getTtsSourceMode(): TtsSourceMode {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      const saved = localStorage.getItem('ielts_tts_source_mode');
+      if (saved === 'system_only') return 'system_only';
+    }
+  } catch {
+    // Ignore storage restriction
+  }
+  return 'auto';
+}
+
+export function isProviderHealthy(providerId: string, nowMs: number = Date.now()): boolean {
+  const rec = healthMap.get(providerId);
+  if (!rec) return true;
+  if (rec.cooldownUntil > nowMs) return false;
+  return true;
+}
+
+export function markProviderSuccess(providerId: string): void {
+  healthMap.set(providerId, { consecutiveFailures: 0, cooldownUntil: 0 });
+}
+
+export function markProviderFailure(providerId: string, nowMs: number = Date.now()): void {
+  const prev = healthMap.get(providerId) ?? { consecutiveFailures: 0, cooldownUntil: 0 };
+  const nextFailures = prev.consecutiveFailures + 1;
+  const cooldownUntil = nextFailures >= FAILURE_THRESHOLD ? nowMs + COOLDOWN_MS : 0;
+  healthMap.set(providerId, {
+    consecutiveFailures: nextFailures,
+    cooldownUntil,
+  });
+}
+
+export function getConfiguredTtsEndpoints(rawEnv?: string): string[] {
+  const envStr =
+    rawEnv ??
+    (typeof import.meta !== 'undefined' && import.meta.env?.VITE_TTS_ENDPOINTS
+      ? String(import.meta.env.VITE_TTS_ENDPOINTS)
+      : './api/tts');
+
+  return envStr
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/**
+ * H1 #4 Playback Chain:
+ *  - Single word: Youdao -> Baidu -> Configured Custom TTS Endpoints -> System Speech
+ *  - Multi-word phrase / sentence: Baidu -> Configured Custom TTS Endpoints -> System Speech
+ */
+export function buildHealthyTtsCandidates(
+  chunk: string,
+  accent: 'en-GB' | 'en-AU',
+  options?: {
+    nowMs?: number;
+    rawEndpointsEnv?: string;
+    sourceMode?: TtsSourceMode;
+  }
+): TtsCandidateSource[] {
+  const mode = options?.sourceMode ?? getTtsSourceMode();
+  if (mode === 'system_only') {
+    return [];
+  }
+
+  const nowMs = options?.nowMs ?? Date.now();
+  const encoded = encodeURIComponent(chunk);
+  const isSingleWord = !/\s/.test(chunk) && /^[a-zA-Z][a-zA-Z'-]{0,34}$/.test(chunk);
+  const youdaoType = accent === 'en-GB' ? 1 : 2;
+  const baiduLan = accent === 'en-GB' ? 'uk' : 'en';
+
+  const candidates: TtsCandidateSource[] = [];
+
+  if (isSingleWord && isProviderHealthy('youdao', nowMs)) {
+    candidates.push({
+      providerId: 'youdao',
+      url: `https://dict.youdao.com/dictvoice?audio=${encoded}&type=${youdaoType}`,
+      corsFetchable: false, // Opaque response: NEVER cache in Service Worker (G5)
+    });
+  }
+
+  if (isProviderHealthy('baidu', nowMs)) {
+    candidates.push({
+      providerId: 'baidu',
+      url: `https://fanyi.baidu.com/gettts?lan=${baiduLan}&text=${encoded}&spd=4&source=web`,
+      corsFetchable: false, // Opaque response: NEVER cache in Service Worker (G5)
+    });
+  }
+
+  const endpoints = getConfiguredTtsEndpoints(options?.rawEndpointsEnv);
+  endpoints.forEach((ep, idx) => {
+    const providerId = `edge_tts_${idx}:${ep}`;
+    if (!isProviderHealthy(providerId, nowMs)) return;
+    const sep = ep.includes('?') ? '&' : '?';
+    candidates.push({
+      providerId,
+      url: `${ep}${sep}text=${encoded}&accent=${accent}`,
+      corsFetchable: true, // Supports CORS + SW CacheFirst via fetch -> blob -> objectURL (G5)
+    });
+  });
+
+  return candidates;
+}

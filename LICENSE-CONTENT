@@ -1,0 +1,35 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 Dehui Xu and IELTS Pilot Contributors
+
+Scope of Content License:
+This license governs all original educational content, lessons, reading
+passages, listening scripts, writing prompts, speaking cue cards, paraphrase
+collections, annotated sentences, and vocabulary datasets located in:
+  - `web/public/packs/**`
+  - `scripts/v6_data/**`
+  - `scripts/corpus_data/**`
+
+You are free to:
+  1. Share — copy and redistribute the material in any medium or format.
+  2. Adapt — remix, transform, and build upon the material.
+
+Under the following terms:
+  - Attribution (BY) — You must give appropriate credit to IELTS Pilot,
+    provide a link to the license, and indicate if changes were made.
+  - NonCommercial (NC) — You may not use the material for commercial purposes.
+  - ShareAlike (SA) — If you remix, transform, or build upon the material,
+    you must distribute your contributions under the same license
+    (CC BY-NC-SA 4.0) as the original.
+
+Full legal code:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+Trademark & Independence Notice:
+IELTS is a registered trademark of University of Cambridge ESOL, the British
+Council, and IDP Education Australia. IELTS Pilot is an independent,
+non-commercial study tool and is not affiliated with, endorsed by, or
+approved by any official examination body or commercial textbook publisher.
+All passages, practice questions, and lexical explanations in this repository
+are originally authored practice materials.

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-IELTS Pilot V6 — Stage-Chunked 60-Lesson Curriculum, 538/179 Paraphrase Bank & 100 Long Sentences Builder.
+IELTS Pilot V7 — Stage-Chunked 60-Lesson Curriculum, Paraphrase Core Bank & 100 Long Sentences Builder.
 Outputs into `web/public/packs/v6/`:
-  - manifest.json         (~55KB fast-boot directory: 6 stages + 180h ledger + Stage 0 + 40 CAT + 60 lesson index)
+  - manifest.json         (~55KB fast-boot directory: 6 stages + computed ledger + Stage 0 + 48 CAT + 60 lesson index)
   - stage_1.json .. stage_6.json (6 lazy-loaded stage lesson bundles, precached offline by Workbox)
-  - paraphrase_bank.json  (320+ curated Reading 538 & Listening 179 English <-> English synonym pairs)
-  - sentences_100.json    (100 Cambridge-isomorphic annotated long sentences with SVO & Dual-Mode chunks)
+  - paraphrase_bank.json  (320+ curated Reading & Listening English <-> English synonym pairs)
+  - sentences_100.json    (100 original annotated long sentences with SVO & Dual-Mode chunks)
 """
 
 import hashlib
@@ -246,7 +246,7 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
     for sid, exp_cnt in expected_stage_counts.items():
         assert len(stage_buckets[sid]) == exp_cnt, f"{sid} has {len(stage_buckets[sid])} != {exp_cnt}"
 
-    # Validate Paraphrase Bank (Reading 538 + Listening 179 core pairs)
+    # Validate Paraphrase Bank (Reading & Listening core pairs)
     para_units = PARAPHRASE_BANK_V6["units"]
     assert len(para_units) >= 12, f"Expected >=12 paraphrase units, got {len(para_units)}"
     total_para_pairs = sum(len(u["pairs"]) for u in para_units)
@@ -281,7 +281,7 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
         stage_packs[sid] = sp_payload
 
     paraphrase_pack: dict = {
-        "packId": "paraphrase_538_179_v6",
+        "packId": "paraphrase_core_v7",
         "totalPairs": total_para_pairs,
         "units": para_units,
     }
@@ -332,7 +332,7 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
     print(f"   └─ 🪜 High-Density Progressive Drills: {total_drills:4d}  (avg {total_drills/len(lesson_index):.1f}/lesson)")
     for dk, dcnt in sorted(drill_type_counts.items()):
         print(f"        • {dk:28s}: {dcnt:4d}")
-    print(f"⚡ Reading 538 & Listening 179 Pairs  : {total_para_pairs:4d}  ({len(para_units)} units)")
+    print(f"⚡ Reading & Listening Paraphrases    : {total_para_pairs:4d}  ({len(para_units)} units)")
     print(f"🦴 Cambridge 100 Long Sentences       : {len(HUNDRED_SENTENCES_V6):4d}  (SVO + Dual-Mode Chunks)")
     print(f"🧭 Pure-Local CAT Placement Questions : {len(CAT_PLACEMENT_BANK_V6):4d}")
     print("=========================================================================")

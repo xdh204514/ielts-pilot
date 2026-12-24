@@ -1,7 +1,9 @@
-name: Deploy IELTS Pilot PWA to GitHub Pages
+name: Verify, Test & Deploy IELTS Pilot V7 PWA
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
@@ -21,10 +23,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Verify & build starter_public.json and V6 stage-chunked curriculum packs
+      - name: Build starter_public.json, reading_vocab_core.json & V7 curriculum packs
         run: |
           python3 scripts/build_starter_pack.py
           python3 scripts/build_v6_curriculum.py
+
+      - name: Run full A2 content linter
+        run: |
+          python3 scripts/lint_content.py
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -33,20 +39,29 @@ jobs:
           cache: npm
           cache-dependency-path: web/package-lock.json
 
-      - name: Install dependencies & build static PWA
+      - name: Install dependencies, typecheck, run Vitest suite & build PWA
         working-directory: ./web
         run: |
-          npm install
+          npm ci
+          npm run typecheck
+          npm test
           npm run build
 
+      - name: Check V7 JS bundle size budgets (I2)
+        run: |
+          python3 scripts/check_bundle_budget.py
+
       - name: Configure GitHub Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
 
       - name: Upload static artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./web/dist
 
       - name: Deploy to GitHub Pages
+        if: github.event_name != 'pull_request'
         id: deployment
         uses: actions/deploy-pages@v4

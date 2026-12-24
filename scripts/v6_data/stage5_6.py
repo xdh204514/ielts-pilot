@@ -4515,7 +4515,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                     "音频给你的读题间隙千万别发呆只看中文意思！飞速完成三步预判：\n"
                     "1. 看清 **`ONE WORD AND/OR A NUMBER`**（超字数直接判零分）；\n"
                     "2. 圈出空前限定词：看到 `a / an / each` 锁死**单数可数名词**；看到 `various / free of` 预判复数或不可数；\n"
-                    "3. 在脑海里**默念一遍题干锚点词的英文读音**（只看字形不激活声音记忆，耳朵抓不住连读与 179 同义改写！）。"
+                    "3. 在脑海里**默念一遍题干锚点词的英文读音**（只看字形不激活声音记忆，耳朵抓不住连读与 同义改写！）。"
                 ),
                 "visualExample": {
                     "sentence": "Completing an introductory statistics module is a mandatory prerequisite before accessing confidential survey archives.",
@@ -4545,7 +4545,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "explanation": (
                     "**机考听力结束后只有 2 分钟检查时间**（没有纸笔考的 10 分钟）！必须边听边直接把词敲进框里：\n"
                     "- **最后 120 秒只查三件事**：① 填空统一用标准首字母大写或 **全大写（ALL CAPS）** 规避专名漏大写；② 无冠词可数名词查漏 `-s`；③ 双写字母手滑检查；\n"
-                    "- **考后四步精听 SOP**：① 原速模考 ➔ ② 不看文本重听错题句抓漏音 ➔ ③ 对照文本标出**连读吞音**与 **179 同义替换对** ➔ ④ 调至 `1.2x` 跟读盲打入错词库！"
+                    "- **考后四步精听 SOP**：① 原速模考 ➔ ② 不看文本重听错题句抓漏音 ➔ ③ 对照文本标出**连读吞音**与 **同义替换对** ➔ ④ 调至 `1.2x` 跟读盲打入错词库！"
                 ),
                 "visualExample": {
                     "sentence": "Actually, the keynote venue shifted from the main library to the central auditorium near the east gate.",
@@ -4692,10 +4692,10 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "paraphrase_reflex",
                 "pairs": [
-                    {"stem": "compulsory prior requirement", "paraphrase": "mandatory prerequisite", "zh": "强制性的先决条件", "ruleType": "听力179替换"},
-                    {"stem": "detailed travel schedule", "paraphrase": "updated itinerary", "zh": "更新后的行程单", "ruleType": "听力179替换"},
-                    {"stem": "kept strictly private", "paraphrase": "kept confidential", "zh": "严格保密", "ruleType": "听力179替换"},
-                    {"stem": "claiming travel money back", "paraphrase": "travel reimbursement", "zh": "差旅费用报销", "ruleType": "听力179替换"},
+                    {"stem": "compulsory prior requirement", "paraphrase": "mandatory prerequisite", "zh": "强制性的先决条件", "ruleType": "听力核心替换"},
+                    {"stem": "detailed travel schedule", "paraphrase": "updated itinerary", "zh": "更新后的行程单", "ruleType": "听力核心替换"},
+                    {"stem": "kept strictly private", "paraphrase": "kept confidential", "zh": "严格保密", "ruleType": "听力核心替换"},
+                    {"stem": "claiming travel money back", "paraphrase": "travel reimbursement", "zh": "差旅费用报销", "ruleType": "听力核心替换"},
                 ],
             },
             {
@@ -4783,7 +4783,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                     "highlights": [
                         {"text": "While early historians voiced strong skepticism,", "role": "modifier", "label": "让步从句旧质疑(常设诱饵选项!)"},
                         {"text": "recent empirical ice-core data", "role": "subject", "label": "核心实证主语"},
-                        {"text": "corroborate", "role": "verb", "label": "538核心同义词(证实/印证)"},
+                        {"text": "corroborate", "role": "verb", "label": "高频核心同义词(证实/印证)"},
                         {"text": "the abrupt warming hypothesis", "role": "object", "label": "被证实的核心假说"},
                     ],
                     "zhTranslation": "尽管早期历史学家曾表达强烈质疑，但近期冰芯实证数据印证了气候骤变假说。",
@@ -4842,7 +4842,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "word": "corroborate",
                 "syllables": ["cor", "rob", "o", "rate"],
-                "morphemeTip": "cor + robor(力量) + ate ➔ 用新实证数据证实、印证（阅读 538 高频替换 confirm / back up）",
+                "morphemeTip": "cor + robor(力量) + ate ➔ 用新实证数据证实、印证（阅读高频高频替换 confirm / back up）",
                 "phonetic": "/kəˈrɒbəreɪt/",
                 "pos": "v.",
                 "zh": "（用新证据）证实，印证",
@@ -4934,10 +4934,10 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "kind": "paraphrase_reflex",
                 "pairs": [
-                    {"stem": "confirm with solid new data", "paraphrase": "corroborate", "zh": "（用实证）证实，印证", "ruleType": "阅读538替换"},
-                    {"stem": "prove the exact opposite of", "paraphrase": "directly contradict", "zh": "直接反驳，与…相矛盾", "ruleType": "阅读538替换"},
-                    {"stem": "open to unclear interpretations", "paraphrase": "ambiguous", "zh": "模棱两可的，含糊的", "ruleType": "阅读538替换"},
-                    {"stem": "based on real observation tests", "paraphrase": "empirical", "zh": "实证的，基于实验观察的", "ruleType": "阅读538替换"},
+                    {"stem": "confirm with solid new data", "paraphrase": "corroborate", "zh": "（用实证）证实，印证", "ruleType": "阅读高频替换"},
+                    {"stem": "prove the exact opposite of", "paraphrase": "directly contradict", "zh": "直接反驳，与…相矛盾", "ruleType": "阅读高频替换"},
+                    {"stem": "open to unclear interpretations", "paraphrase": "ambiguous", "zh": "模棱两可的，含糊的", "ruleType": "阅读高频替换"},
+                    {"stem": "based on real observation tests", "paraphrase": "empirical", "zh": "实证的，基于实验观察的", "ruleType": "阅读高频替换"},
                 ],
             },
             {
@@ -5319,7 +5319,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "explanation": (
                     "对完答案后，用系统化诊断复盘（`methodical diagnostic review`）给每道错题贴上唯一病根标签：\n"
                     "1. **`[拼写/语法槽失误]`**：听到了词但双写漏字母，或忽视空前冠词漏加复数 `-s`（回盲打舱 `1.2x` 消灭）；\n"
-                    "2. **`[538/179 同义替换盲区]`**：定位到了原文句，但没认出题干与原文是一对同义改写（`synonymous`）；\n"
+                    "2. **`[同义替换盲区]`**：定位到了原文句，但没认出题干与原文是一对同义改写（`synonymous`）；\n"
                     "3. **`[百句长难句主干看反]`**：被 `Although / -ed 后置分词` 绕晕搞反了极性（回百句精拆舱强化）；\n"
                     "4. **`[NG 过度脑补]`**：原文根本没出现比较词，自己替作者强行推理。"
                 ),

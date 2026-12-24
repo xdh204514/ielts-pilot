@@ -2,8 +2,8 @@
 """Stage 3 (L3.1 - L3.12, orders 21 - 32) & Stage 4 (L4.1 - L4.8, orders 33 - 40)
 interactive lessons for IELTS Pilot V6 (20 complete lessons).
 
-Stage 3: ALL 8 IELTS Reading Question Types + 538 Synonym Reflex + Parallel Reading.
-Stage 4: Listening Part 2 Maps, Flowcharts/Tables, 179 Paraphrase Reflex, Single MCQ,
+Stage 3: ALL 8 IELTS Reading Question Types + Core Synonym Reflex + Parallel Reading.
+Stage 4: Listening Part 2 Maps, Flowcharts/Tables, Core Paraphrase Reflex, Single MCQ,
          Multi-MCQ & Matching, Part 3 Discussion Attitude, Part 4 Signposts & Connected-Speech Boss Exam.
 """
 
@@ -63,7 +63,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "deteriorated rapidly",
                     ],
                     "correctIndex": 2,
-                    "why": "动词 deteriorated（恶化）近义替换名词 decline（下降），副词 rapidly 同根词性转换对应形容词 rapid——这是剑桥 538 考点词最高频的『近义 + 词性转换』组合拳；其余两项分别为致污物名词与时间从句动作。",
+                    "why": "动词 deteriorated（恶化）近义替换名词 decline（下降），副词 rapidly 同根词性转换对应形容词 rapid——这是高频考点词最高频的『近义 + 词性转换』组合拳；其余两项分别为致污物名词与时间从句动作。",
                 },
             },
             {
@@ -153,7 +153,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "word": "deteriorate",
                 "syllables": ["de", "te", "ri", "o", "rate"],
-                "morphemeTip": "de(向下/变坏) + terior(更差) + ate(动词) ➔ 情况一路恶化（阅读 538 常替换 worsen / decline）",
+                "morphemeTip": "de(向下/变坏) + terior(更差) + ate(动词) ➔ 情况一路恶化（阅读高频常替换 worsen / decline）",
                 "phonetic": "/dɪˈtɪəriəreɪt/",
                 "pos": "v.",
                 "zh": "恶化，变坏",
@@ -263,7 +263,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 核心英英同义改写四连配（四大变形总览）",
+                "title": "阅读高频核心英英同义改写四连配（四大变形总览）",
                 "pairs": [
                     {
                         "stem": "indigenous species",
@@ -293,7 +293,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 高频生态与程度同义快反（进阶组）",
+                "title": "阅读高频高频生态与程度同义快反（进阶组）",
                 "pairs": [
                     {
                         "stem": "abundant resources",
@@ -369,7 +369,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "fullSentence": "Although seasonal rainfall did not fluctuate, intensive livestock farming accelerated pasture deterioration along steep slopes.",
             },
         ],
-        "optionalSearchKeywords": ["雅思阅读 538 同义替换 四大套路", "IELTS reading paraphrase hypernym"],
+        "optionalSearchKeywords": ["雅思阅读高频同义替换 四大套路", "IELTS reading paraphrase hypernym"],
     },
 
     # =========================================================================
@@ -667,7 +667,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 定位后考点词改写四连配（科技航运篇）",
+                "title": "阅读高频定位后考点词改写四连配（科技航运篇）",
                 "pairs": [
                     {
                         "stem": "became obsolete",
@@ -996,7 +996,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 摘要填空高频同义浓缩四连配",
+                "title": "阅读高频摘要填空高频同义浓缩四连配",
                 "pairs": [
                     {
                         "stem": "unearthed by researchers",
@@ -1397,7 +1397,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 判断题程度与极性同义四连配",
+                "title": "阅读高频判断题程度与极性同义四连配",
                 "pairs": [
                     {
                         "stem": "predominantly relies on",
@@ -1757,7 +1757,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 比较天平与市政经济同义四连配",
+                "title": "阅读高频比较天平与市政经济同义四连配",
                 "pairs": [
                     {
                         "stem": "reluctant to abandon",
@@ -2129,7 +2129,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 Heading 抽象概括词四连配",
+                "title": "阅读高频Heading 抽象概括词四连配",
                 "pairs": [
                     {
                         "stem": "prevailing belief",
@@ -2520,7 +2520,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 抽象概括题干 ⇄ 原文具象画面四连配",
+                "title": "阅读高频抽象概括题干 ⇄ 原文具象画面四连配",
                 "pairs": [
                     {
                         "stem": "initial capital expenditure",
@@ -2921,7 +2921,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 学者态度极性动词四连配",
+                "title": "阅读高频学者态度极性动词四连配",
                 "pairs": [
                     {
                         "stem": "publicly endorse the plan",
@@ -3330,7 +3330,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 单选题正确项同义换装四连配",
+                "title": "阅读高频单选题正确项同义换装四连配",
                 "pairs": [
                     {
                         "stem": "tended to overlook",
@@ -3731,7 +3731,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 多选与句尾配对核心四连配",
+                "title": "阅读高频多选与句尾配对核心四连配",
                 "pairs": [
                     {
                         "stem": "detrimental to wildlife",
@@ -4144,7 +4144,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "阅读 538 平行阅读跨题型高频四连配",
+                "title": "阅读高频平行阅读跨题型高频四连配",
                 "pairs": [
                     {
                         "stem": "a major energy bottleneck",
@@ -4315,7 +4315,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "order": 32,
         "skillTag": "reading",
         "title": "第三阶阅读全题型通关大考：260 词三自然段混合题型实战",
-        "subtitle": "集结全 8 大题型核心剑法与 538 同义反射，四步 SOP 零返工通关三段式学术长文",
+        "subtitle": "集结全 8 大题型核心剑法与 高频同义反射，四步 SOP 零返工通关三段式学术长文",
         "estimatedMinutes": 35,
         "practiceMinutes": 110,
         "arenaJumpModule": "reading",
@@ -4425,7 +4425,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "盲目刷完 20 套剑桥真题却从不复盘同义替换的人，分数永远卡在 5.5~6.0！"
                     "从今天起，每在双栏阅读舱或剑桥真题集做完一篇阅读，必须花 **5 分钟填一张同义对账单**："
                     "左边抄题干词（如 `acute shortage / financially viable`），右边抄让你找到答案的原文词（如 `severe scarcity / economically feasible`）。"
-                    "攒满 300 组 538 核心映射后，你上考场看题干就能预判原文长什么样，正式迈入阅读 7.5+ 降维打击区！"
+                    "攒满 300 组 高频核心映射后，你上考场看题干就能预判原文长什么样，正式迈入阅读 7.5+ 降维打击区！"
                 ),
                 "visualExample": {
                     "sentence": "Severe water scarcity forced dryland farmers to cultivate hardy grains and irrigate roots underground.",
@@ -4433,7 +4433,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         {
                             "text": "Severe water scarcity",
                             "role": "subject",
-                            "label": "538 黄金词伙（严重水资源短缺 ⇄ acute freshwater shortage）",
+                            "label": "高频黄金词伙（严重水资源短缺 ⇄ acute freshwater shortage）",
                         },
                         {
                             "text": "forced",
@@ -4661,7 +4661,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "paraphrase_reflex",
-                "title": "第三阶收官验收：阅读 538 C1 高阶同义四连配",
+                "title": "第三阶收官验收：阅读高频C1 高阶同义四连配",
                 "pairs": [
                     {
                         "stem": "substantiate the claim",
@@ -5008,7 +5008,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "听力 179 地图题方位描述同义四连配",
+                "title": "听力核心地图题方位描述同义四连配",
                 "pairs": [
                     {
                         "stem": "immediately adjacent to",
@@ -5336,7 +5336,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "听力 179 流程图与表格表头同义四连配",
+                "title": "听力核心流程图与表格表头同义四连配",
                 "pairs": [
                     {
                         "stem": "in the next step",
@@ -5409,19 +5409,19 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
     },
 
     # =========================================================================
-    # L4.3 (Order 35) — 听力 179 核心密码：题干与原音的「同义改写」与「释义解释」
+    # L4.3 (Order 35) — 听力同义转换核心密码：题干与原音的「同义改写」与「释义解释」
     # =========================================================================
     {
         "lessonId": "L4.3",
         "stageId": "stage_4",
         "order": 35,
         "skillTag": "listening",
-        "title": "听力 179 核心密码：题干与原音的「同义改写」与「释义解释」",
+        "title": "听力同义转换核心密码：题干与原音的「同义改写」与「释义解释」",
         "subtitle": "为什么每个音都听清了却填不出空？建立『卷面书面词 ⇄ 耳机口语大白话』0.3 秒听辨反射",
         "estimatedMinutes": 30,
         "practiceMinutes": 95,
         "arenaJumpModule": "paraphrase",
-        "star3Homework": "通关同义替换快反舱：听力 179 单元 1~2 + 盲听跟打 30 组题干-原音转换句",
+        "star3Homework": "通关同义替换快反舱：听力核心单元 1~2 + 盲听跟打 30 组题干-原音转换句",
         "slides": [
             {
                 "slideId": "L4.3_s1",
@@ -5429,7 +5429,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "headline": "揭开听力漏填真相：你死等卷面那个词，录音却换了一句大白话！",
                 "explanation": (
                     "新手做听力填空最大的痛苦：『我一直在等卷面上的 `a lack of ____`，结果整段播完了也没听见 `lack`！』"
-                    "因为剑桥听力 **179 核心考点词铁律**是：卷面印书面浓缩词，录音故意说口语同义词或整句解释！"
+                    "因为剑桥听力 **核心考点词铁律**是：卷面印书面浓缩词，录音故意说口语同义词或整句解释！"
                     "卷面印 `due to a lack of ____` ➔ 耳机里读的是 `because we're facing a severe shortage of instructors`！"
                     "只有提前知道 `lack` 在耳机里可能变成 `shortage / not enough`，你才能瞬间扑住后面的答案 `instructors`！"
                 ),
@@ -5439,7 +5439,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         {
                             "text": "were postponed",
                             "role": "verb",
-                            "label": "179 高频转换 1（被推迟延期 ⇄ 音频常说 were put back / delayed）",
+                            "label": "高频转换 1（被推迟延期 ⇄ 音频常说 were put back / delayed）",
                         },
                         {
                             "text": "because",
@@ -5449,7 +5449,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         {
                             "text": "an unexpected shortage of",
                             "role": "object",
-                            "label": "179 高频转换 2（意料之外的短缺 ⇄ 卷面常印 a sudden lack of）",
+                            "label": "高频转换 2（意料之外的短缺 ⇄ 卷面常印 a sudden lack of）",
                         },
                         {
                             "text": "certified coaches",
@@ -5467,13 +5467,13 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "unexpected",
                     ],
                     "correctIndex": 0,
-                    "why": "一句短短的听力原音连埋三处 179 同义转换：`postponed ⇄ delayed`（推迟延期）、`shortage ⇄ lack`（短缺）、`certified ⇄ qualified`（有资质的），看穿这三层外壳，答案 `coaches` 手到擒来！",
+                    "why": "一句短短的听力原音连埋三处 同义转换：`postponed ⇄ delayed`（推迟延期）、`shortage ⇄ lack`（短缺）、`certified ⇄ qualified`（有资质的），看穿这三层外壳，答案 `coaches` 手到擒来！",
                 },
             },
             {
                 "slideId": "L4.3_s2",
                 "badge": "核心方法 2/3",
-                "headline": "听力 179 头号变形：『一个高冷形容词 ⇄ 一整句口语大白话释义』！",
+                "headline": "听力核心头号变形：『一个高冷形容词 ⇄ 一整句口语大白话释义』！",
                 "explanation": (
                     "阅读是『书面词换书面词』，而听力 Part 1–3 是活人对话，最爱用**口语长句去解释卷面上的单个词**！必背四大高频对："
                     "① 卷面印 `annual`（年度的）⇄ 耳机读 `held once every twelve months`；"
@@ -5492,7 +5492,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         {
                             "text": "are complimentary",
                             "role": "verb",
-                            "label": "179 免费王牌词（免费赠送的 ⇄ 卷面印 provided free of charge / no extra fee）",
+                            "label": "核心免费王牌词（免费赠送的 ⇄ 卷面印 provided free of charge / no extra fee）",
                         },
                         {
                             "text": "whereas",
@@ -5502,7 +5502,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         {
                             "text": "is mandatory",
                             "role": "signal",
-                            "label": "179 强制王牌词（强制性的 ⇄ 音频常解释为 everyone has to take part）",
+                            "label": "核心强制王牌词（强制性的 ⇄ 音频常解释为 everyone has to take part）",
                         },
                     ],
                     "zhTranslation": "初学者的安全头盔是免费提供的，而参加十分钟的安全简报则是强制性的。",
@@ -5521,7 +5521,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "slideId": "L4.3_s3",
                 "badge": "考场避坑 3/3",
-                "headline": "听力 179 二号变形：主动变被动 & 否定词换禁止动词！",
+                "headline": "听力核心二号变形：主动变被动 & 否定词换禁止动词！",
                 "explanation": (
                     "审题预判时还要防备两种句式翻转："
                     "①【语态翻转】卷面写 `The main hall is being renovated`（正在被翻新），耳机读主动句 `Builders are refurbishing the main hall`；"
@@ -5533,7 +5533,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         {
                             "text": "strictly prohibit",
                             "role": "verb",
-                            "label": "179 禁止动词（严格禁止 ⇄ 卷面常印 are not permitted / no... allowed）",
+                            "label": "核心禁止动词（严格禁止 ⇄ 卷面常印 are not permitted / no... allowed）",
                         },
                         {
                             "text": "glass bottles",
@@ -5543,7 +5543,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         {
                             "text": "crews renovate",
                             "role": "verb",
-                            "label": "179 翻新动词（施工队翻新整修 ⇄ refurbish / upgrade）",
+                            "label": "核心翻新动词（施工队翻新整修 ⇄ refurbish / upgrade）",
                         },
                         {
                             "text": "the indoor changing rooms",
@@ -5666,14 +5666,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 ],
                 "correctIndex": 0,
                 "explanation": (
-                    "一句话连环四组听力 179 同义转换：`Yearly ⇄ annual`、`swim competition ⇄ swimming gala`、`put back ⇄ postpone`、`refurbishment ⇄ renovate`，月份专名 `November` 稳稳入袋！"
+                    "一句话连环四组听力核心同义转换：`Yearly ⇄ annual`、`swim competition ⇄ swimming gala`、`put back ⇄ postpone`、`refurbishment ⇄ renovate`，月份专名 `November` 稳稳入袋！"
                 ),
             },
         },
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "听力 179 卷面题干 ⇄ 耳机口语释义四连配（第一组）",
+                "title": "听力核心卷面题干 ⇄ 耳机口语释义四连配（第一组）",
                 "pairs": [
                     {
                         "stem": "complimentary refreshments",
@@ -5703,7 +5703,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             },
             {
                 "kind": "paraphrase_reflex",
-                "title": "听力 179 卷面题干 ⇄ 耳机口语释义四连配（第二组）",
+                "title": "听力核心卷面题干 ⇄ 耳机口语释义四连配（第二组）",
                 "pairs": [
                     {
                         "stem": "postpone the opening ceremony",
@@ -5764,7 +5764,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "fullSentence": "We must postpone the annual swimming gala while contractors renovate the indoor changing rooms.",
             },
         ],
-        "optionalSearchKeywords": ["雅思听力 179 同义替换词表", "complimentary mandatory postpone 雅思听力"],
+        "optionalSearchKeywords": ["雅思听力核心同义替换词表", "complimentary mandatory postpone 雅思听力"],
     },
 
     # =========================================================================
@@ -5780,7 +5780,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 95,
         "arenaJumpModule": "paraphrase",
-        "star3Homework": "通关同义替换快反舱：听力 179 单元 3 + 完成单选原词诱饵排雷特训",
+        "star3Homework": "通关同义替换快反舱：听力核心单元 3 + 完成单选原词诱饵排雷特训",
         "slides": [
             {
                 "slideId": "L4.4_s1",
@@ -5835,7 +5835,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "headline": "为什么『原词一字不差重现』的选项往往是死坑？",
                 "explanation": (
                     "很多基础薄弱的同学做听力单选靠『抓耳熟原词』——听到耳机里清清楚楚念出了 B 选项里的 `advertising budget`，大喜过望秒选 B，结果全错！"
-                    "考官的设计逻辑是：**错误选项故意原词重现 + 配上否定/过去时/假假设（`wasn't an issue / had we not...`）；正确选项绝不读卷面原词，而是换一身 179 同义马甲**（卷面写 `unexpected popularity`，音频读 `visitor numbers caught everyone completely off guard`）！"
+                    "考官的设计逻辑是：**错误选项故意原词重现 + 配上否定/过去时/假假设（`wasn't an issue / had we not...`）；正确选项绝不读卷面原词，而是换一身 同义马甲**（卷面写 `unexpected popularity`，音频读 `visitor numbers caught everyone completely off guard`）！"
                 ),
                 "visualExample": {
                     "sentence": "Our advertising budget stayed within limits, whereas family attendance exceeded every forecast, catching staff off guard.",
@@ -5853,7 +5853,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         {
                             "text": "family attendance exceeded every forecast",
                             "role": "verb",
-                            "label": "179 释义转换（家庭参观人数超出所有预期）",
+                            "label": "释义转换（家庭参观人数超出所有预期）",
                         },
                         {
                             "text": "catching staff off guard",
@@ -6022,7 +6022,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "听力 179 单选题正确项同义换装四连配",
+                "title": "听力核心单选题正确项同义换装四连配",
                 "pairs": [
                     {
                         "stem": "our immediate priority",
@@ -6117,7 +6117,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 95,
         "arenaJumpModule": "paraphrase",
-        "star3Homework": "通关同义替换快反舱：听力 179 单元 4 + 完成配对题速记符号实操 3 套",
+        "star3Homework": "通关同义替换快反舱：听力核心单元 4 + 完成配对题速记符号实操 3 套",
         "slides": [
             {
                 "slideId": "L4.5_s1",
@@ -6174,7 +6174,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "听力配对题长这样：上面是一个有 6~7 个评价/行动的选项箱（A–G），下面是 4~5 个具体项目（如 Q21 `Coastal Geology book`、Q22 `Field Trip Guide`）。"
                     "记住它的黄金分工律："
                     "① **下面题号 Q21–Q25 的书名/地名是铁锚，录音按顺序 100% 原词报幕不改写**（让你绝不会跟丢题号！）；"
-                    "② **上面选项箱 A–G 绝对不会读原词，100% 发生剧烈 179 同义释义**（箱里印 `A. contains outdated data`，耳机里读 `most of its figures are fifteen years old`）！"
+                    "② **上面选项箱 A–G 绝对不会读原词，100% 发生剧烈 同义释义**（箱里印 `A. contains outdated data`，耳机里读 `most of its figures are fifteen years old`）！"
                 ),
                 "visualExample": {
                     "sentence": "As for the Coastal Geology textbook, its chapters are concise, though the map figures are sadly outdated.",
@@ -6257,7 +6257,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "该书已开放校园网电子版权，所有选课学生均可免费在线下载",
                     ],
                     "correctIndex": 1,
-                    "why": "`accessible` 在建筑交通场景指『交通便利/无障碍通行』，但在 Part 3 书籍、讲座评价场景是超高频 179 考点词，专指『内容通俗易懂、平易近人的（= easy to understand）』！",
+                    "why": "`accessible` 在建筑交通场景指『交通便利/无障碍通行』，但在 Part 3 书籍、讲座评价场景是超高频 核心考点词，专指『内容通俗易懂、平易近人的（= easy to understand）』！",
                 },
             },
         ],
@@ -6369,7 +6369,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "听力 179 配对题选项箱 A–G 高度改写四连配",
+                "title": "听力核心配对题选项箱 A–G 高度改写四连配",
                 "pairs": [
                     {
                         "stem": "written in accessible language",
@@ -6718,7 +6718,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "听力 179 Part 3 学术语气与潜台词四连配",
+                "title": "听力核心Part 3 学术语气与潜台词四连配",
                 "pairs": [
                     {
                         "stem": "sounds overly ambitious",
@@ -7061,7 +7061,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "听力 179 Part 4 卷面大纲 ⇄ 教授独白四连配",
+                "title": "听力核心Part 4 卷面大纲 ⇄ 教授独白四连配",
                 "pairs": [
                     {
                         "stem": "a major disadvantage",
@@ -7142,7 +7142,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "order": 40,
         "skillTag": "listening",
         "title": "第四阶听力全题型 & 连读精听通关考",
-        "subtitle": "攻克高语速辅元连读、失爆与虚词弱读盲区，全四部分抢读时间轴与 179 同义转换终极验收",
+        "subtitle": "攻克高语速辅元连读、失爆与虚词弱读盲区，全四部分抢读时间轴与 同义转换终极验收",
         "estimatedMinutes": 35,
         "practiceMinutes": 110,
         "arenaJumpModule": "listening",
@@ -7227,7 +7227,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         {
                             "text": "sustainable green roofs",
                             "role": "object",
-                            "label": "179 环保核心词（可持续的生态绿色屋顶 ⇄ environmentally friendly）",
+                            "label": "环保核心词（可持续的生态绿色屋顶 ⇄ environmentally friendly）",
                         },
                     ],
                     "zhTranslation": "我同事提供的最新统计数据保证，可持续绿色屋顶的使用寿命比传统沥青屋顶更长。",
@@ -7251,8 +7251,8 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                     "刷完一套剑桥听力只对个分数（比如对 26 个 = 6.0 分）就扔掉，再刷十套还是 6.0！"
                     "每一篇错超 2 题的 Section，按这四步吃干榨净："
                     "①【盲测打分】原速 `1.0x` 一遍过，不暂停；"
-                    "②【卡壳处三遍盲听重抓】不看原文录音稿，只倒回错题前后两句重听 3 遍，看是生词、连读吞音还是没反应出 179 同义改写；"
-                    "③【对照文本标双色】荧光笔标出题干-原音 179 改写对，红笔圈出连读弱读点与拼错字母；"
+                    "②【卡壳处三遍盲听重抓】不看原文录音稿，只倒回错题前后两句重听 3 遍，看是生词、连读吞音还是没反应出 同义改写；"
+                    "③【对照文本标双色】荧光笔标出题干-原音 同义改写对，红笔圈出连读弱读点与拼错字母；"
                     "④【1.1x 影子跟读】看着稿子跟读两遍，直到嘴巴能跟上它的连读节奏——嘴巴能发出来的连读，耳朵一辈子不会再漏听！"
                 ),
                 "visualExample": {
@@ -7393,14 +7393,14 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 ],
                 "correctIndex": 1,
                 "explanation": (
-                    "完美串联 179 同义转换与拼写铁律：`cutting annual maintenance expenses in half` 对齐 `halves yearly ____ costs`（warranty 替换 guarantee），正确拼写中间是 `te`（`maintenance`，而非错误拼写 maintainance）！"
+                    "完美串联 同义转换与拼写铁律：`cutting annual maintenance expenses in half` 对齐 `halves yearly ____ costs`（warranty 替换 guarantee），正确拼写中间是 `te`（`maintenance`，而非错误拼写 maintainance）！"
                 ),
             },
         },
         "scaffoldedDrills": [
             {
                 "kind": "paraphrase_reflex",
-                "title": "第四阶通关大考：听力 179 高频必考四连配",
+                "title": "第四阶通关大考：听力核心高频必考四连配",
                 "pairs": [
                     {
                         "stem": "a municipal government scheme",

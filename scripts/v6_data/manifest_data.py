@@ -43,7 +43,7 @@ STAGE_META_V6 = [
         "stageId": "stage_3",
         "order": 3,
         "icon": "🔍",
-        "badge": "第三阶 · 阅读全 8 题型与 538 同义快反",
+        "badge": "第三阶 · 阅读全 8 题型与同义替换快反",
         "title": "全题型零盲区定位 + 英英同义改写反射 + 平行阅读法",
         "subtitle": "完整覆盖 Summary填空、T/F/NG、Heading主旨、段落细节乱序配对、人名观点、单多选及多段混合平行阅读实战",
         "recommendedPeriod": "共 12 课 · 正课 ~6h + 三星实操 ~28h",
@@ -55,7 +55,7 @@ STAGE_META_V6 = [
         "stageId": "stage_4",
         "order": 4,
         "icon": "🎧",
-        "badge": "第四阶 · 听力进阶题型与 179 考点转换",
+        "badge": "第四阶 · 听力进阶题型与题干-原音转换",
         "title": "攻克地图/单多选/配对难题 + 学术连读逐句精听",
         "subtitle": "突破 Part 2/3 长选项单多选、流程配对、双人讨论态度倾向与 Part 4 学术路标词，建立题干-音频同义反射",
         "recommendedPeriod": "共 8 课 · 正课 ~4h + 三星实操 ~20h",
@@ -94,7 +94,7 @@ STUDY_HOURS_LEDGER_V6 = {
     "coreLessonsHours": 31,
     "deliberatePracticeHours": 100,
     "fsrsAndMockHours": 49,
-    "cefrNote": "依据剑桥官方 CEFR 学时指南，从 B1 (4.5分) 扎实跃升至 B2 (6.5分) 约需 180~200 小时有效投入：其中 31 小时完成 60 节方法与句型互动课，100 小时完成三星词库/同义快反/百句拆解/四科刻意练习，49 小时用于遗忘曲线滚动复习与真题模考复盘。",
+    "cefrNote": "B1 ≈ 4.0~5.0，B2 ≈ 5.5~6.5（通行参考口径，仅供参考，实际因单项差异有所不同）",
 }
 
 STAGE_ZERO_GUIDE_V6 = {

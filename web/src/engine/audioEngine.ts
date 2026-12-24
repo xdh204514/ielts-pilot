@@ -1,13 +1,13 @@
-// Safe 3-Tier Audio Playback Engine (V6.1 China/Overseas + Electron WebView Bulletproof)
-// Root cause solved:
-//   - `dict.youdao.com/dictvoice` returns HTTP 200 audio/mpeg ONLY for single dictionary words,
-//     and returns HTTP 500 {"msg":"returned null audio"} for ANY 2+ word phrase or sentence!
-//   - Embedded Electron/Chromium WebViews often have 0 bound OS voices in `window.speechSynthesis`.
-//   - `fanyi.baidu.com/gettts` returns 50ms low-latency British (`lan=uk`) / General (`lan=en`) MP3
-//     for full sentences & paragraphs in China WHEN no cross-origin Referer header is sent (`no-referrer`).
-//   - Cloudflare Pages Edge Function `/api/tts` provides a zero-cost neural MP3 second tier globally.
+import {
+  buildHealthyTtsCandidates,
+  getTtsSourceMode,
+  markProviderFailure,
+  markProviderSuccess,
+  type TtsCandidateSource,
+} from './ttsProviders';
 
 let sharedAudio: HTMLAudioElement | null = null;
+let activeObjectUrl: string | null = null;
 let activePlaySeq = 0;
 let ttsTimer: number | null = null;
 
@@ -43,6 +43,17 @@ function ensureNoReferrerMeta(): void {
   }
 }
 
+function revokeActiveObjectUrl(): void {
+  if (activeObjectUrl) {
+    try {
+      URL.revokeObjectURL(activeObjectUrl);
+    } catch {
+      // Ignore
+    }
+    activeObjectUrl = null;
+  }
+}
+
 function getAudioElement(): HTMLAudioElement {
   ensureNoReferrerMeta();
   if (!sharedAudio) {
@@ -64,6 +75,7 @@ export function stopAllAudio(): void {
     sharedAudio.onplaying = null;
     sharedAudio.pause();
   }
+  revokeActiveObjectUrl();
   if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
     if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
       window.speechSynthesis.cancel();
@@ -71,8 +83,16 @@ export function stopAllAudio(): void {
   }
 }
 
-export function speakViaTts(text: string, rate = 1.0, accent: 'en-GB' | 'en-AU' = 'en-GB'): void {
-  if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+export function speakViaTts(
+  text: string,
+  rate = 1.0,
+  accent: 'en-GB' | 'en-AU' = 'en-GB',
+  options?: { voiceIndexOffset?: number; pitch?: number; onEnd?: () => void }
+): void {
+  if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+    options?.onEnd?.();
+    return;
+  }
   updateAudioDebug({ lastText: text, lastUrl: 'speechSynthesis', lastStatus: 'fallback_tts' });
   const synth = window.speechSynthesis;
   const wasBusy = synth.speaking || synth.pending;
@@ -86,15 +106,23 @@ export function speakViaTts(text: string, rate = 1.0, accent: 'en-GB' | 'en-AU' 
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = accent;
       utter.rate = rate;
+      if (options?.pitch) utter.pitch = options.pitch;
       const voices = synth.getVoices();
-      const preferred =
-        voices.find((v) => v.lang === accent) ||
-        voices.find((v) => v.lang.startsWith('en-GB')) ||
-        voices.find((v) => v.lang.startsWith('en'));
-      if (preferred) utter.voice = preferred;
+      const enVoices = voices.filter((v) => v.lang.startsWith('en'));
+      const exactMatches = enVoices.filter((v) => v.lang === accent);
+      const offset = options?.voiceIndexOffset ?? 0;
+      const chosen =
+        exactMatches.length > 0
+          ? exactMatches[offset % exactMatches.length]
+          : enVoices.length > 0
+            ? enVoices[offset % enVoices.length]
+            : undefined;
+      if (chosen) utter.voice = chosen;
+      utter.onend = () => options?.onEnd?.();
+      utter.onerror = () => options?.onEnd?.();
       synth.speak(utter);
     } catch {
-      // Ignore if host WebView disables OS TTS
+      options?.onEnd?.();
     }
   };
 
@@ -131,35 +159,63 @@ function splitIntoPlayableSentences(text: string, maxLen = 240): string[] {
   return chunks;
 }
 
-function buildChunkStreamUrls(chunk: string, accent: 'en-GB' | 'en-AU'): string[] {
-  const encoded = encodeURIComponent(chunk);
-  const isSingleWord = !/\s/.test(chunk) && /^[a-zA-Z][a-zA-Z'-]{0,34}$/.test(chunk);
-  const youdaoType = accent === 'en-GB' ? 1 : 2;
-  const baiduLan = accent === 'en-GB' ? 'uk' : 'en';
+// G5: Play CORS-enabled URLs (/api/tts & audio.204514.xyz) via fetch -> blob -> objectURL
+// so Safari Service Worker CacheFirst replays offline cleanly without Range-request failures!
+async function playCorsFetchBlob(
+  url: string,
+  rate: number,
+  seq: number,
+  onSuccessEnd: () => void,
+  onFail: () => void
+): Promise<void> {
+  try {
+    const resp = await fetch(url, { mode: 'cors' });
+    if (seq !== activePlaySeq) return;
+    if (!resp.ok) {
+      onFail();
+      return;
+    }
+    const blob = await resp.blob();
+    if (seq !== activePlaySeq) return;
+    if (blob.size < 128) {
+      onFail();
+      return;
+    }
+    revokeActiveObjectUrl();
+    const objUrl = URL.createObjectURL(blob);
+    activeObjectUrl = objUrl;
 
-  const isPagesOrigin =
-    typeof window !== 'undefined' &&
-    (window.location.hostname === 'ielts.204514.xyz' ||
-      window.location.hostname.endsWith('.pages.dev'));
-  const edgeTtsUrl = isPagesOrigin
-    ? `./api/tts?text=${encoded}&accent=${accent}`
-    : `https://ielts.204514.xyz/api/tts?text=${encoded}&accent=${accent}`;
-
-  const baiduUrl = `https://fanyi.baidu.com/gettts?lan=${baiduLan}&text=${encoded}&spd=4&source=web`;
-
-  if (isSingleWord) {
-    // Single dictionary word: Youdao human lexicographer recording -> Baidu neural -> Cloudflare Edge TTS
-    return [
-      `https://dict.youdao.com/dictvoice?audio=${encoded}&type=${youdaoType}`,
-      baiduUrl,
-      edgeTtsUrl,
-    ];
+    const audio = getAudioElement();
+    audio.removeAttribute('crossorigin');
+    audio.onplaying = () => {
+      if (seq === activePlaySeq) {
+        updateAudioDebug({
+          lastUrl: url,
+          lastStatus: 'playing',
+          duration: Number.isFinite(audio.duration) ? audio.duration : 0,
+        });
+      }
+    };
+    audio.onended = () => {
+      if (seq !== activePlaySeq) return;
+      revokeActiveObjectUrl();
+      updateAudioDebug({ lastStatus: 'ended' });
+      onSuccessEnd();
+    };
+    audio.onerror = () => {
+      if (seq !== activePlaySeq) return;
+      revokeActiveObjectUrl();
+      onFail();
+    };
+    audio.src = objUrl;
+    audio.preservesPitch = true;
+    audio.playbackRate = rate;
+    await audio.play();
+  } catch (err) {
+    if (seq !== activePlaySeq) return;
+    if ((err as { name?: string })?.name === 'AbortError') return;
+    onFail();
   }
-
-  // Multi-word collocation, example sentence, or paragraph:
-  // Never call dict.youdao.com/dictvoice (returns HTTP 500 on multi-word strings!).
-  // Tier 1: Baidu UK/EN MP3 (50ms in China with no-referrer) -> Tier 2: Cloudflare Edge Neural MP3
-  return [baiduUrl, edgeTtsUrl];
 }
 
 export function playPronunciation(params: {
@@ -168,103 +224,193 @@ export function playPronunciation(params: {
   audioUrl?: string;
   rate?: number;
   accent?: 'en-GB' | 'en-AU';
+  voiceIndexOffset?: number;
+  pitch?: number;
+  onEnd?: () => void;
 }): void {
-  const { text, wordOnly, audioUrl, rate = 1.0, accent = 'en-GB' } = params;
+  const {
+    text,
+    wordOnly,
+    audioUrl,
+    rate = 1.0,
+    accent = 'en-GB',
+    voiceIndexOffset,
+    pitch,
+    onEnd,
+  } = params;
   stopAllAudio();
   const seq = activePlaySeq;
 
   const cleanTarget = (text || wordOnly || '').replace(/^\([^)]+\)\s*/, '').trim();
-  if (!cleanTarget) return;
-
-  const isOnline = typeof navigator === 'undefined' ? true : navigator.onLine;
-
-  // Case 1: Explicit CORS R2 audioUrl
-  if (audioUrl && isOnline) {
-    const audio = getAudioElement();
-    audio.crossOrigin = 'anonymous';
-    audio.src = audioUrl;
-    audio.preservesPitch = true;
-    audio.playbackRate = rate;
-    let failed = false;
-    const onFail = () => {
-      if (failed || seq !== activePlaySeq) return;
-      failed = true;
-      playPronunciation({ text: cleanTarget, rate, accent });
-    };
-    audio.onerror = onFail;
-    audio.play().catch((err: unknown) => {
-      if ((err as { name?: string })?.name === 'AbortError') return;
-      onFail();
-    });
+  if (!cleanTarget) {
+    onEnd?.();
     return;
   }
 
-  // Case 2: Online 3-Tier HTML5 <audio> streaming for words, phrases, sentences & paragraphs
-  if (isOnline) {
-    const chunks = splitIntoPlayableSentences(cleanTarget, 240);
-    if (chunks.length === 0) return;
-    const audio = getAudioElement();
-    audio.removeAttribute('crossorigin');
+  // H2: Pure offline system voice mode bypasses all external endpoints
+  if (getTtsSourceMode() === 'system_only') {
+    speakViaTts(cleanTarget, rate, accent, { voiceIndexOffset, pitch, onEnd });
+    return;
+  }
 
-    const playChunkCandidate = (chunkIdx: number, candidateIdx: number) => {
-      if (seq !== activePlaySeq || chunkIdx >= chunks.length) return;
-      const chunk = chunks[chunkIdx];
-      const candidates = buildChunkStreamUrls(chunk, accent);
+  // Case 1: Explicit CORS R2 audioUrl (also tries offline SW CacheFirst via fetch -> blob!)
+  if (audioUrl) {
+    void playCorsFetchBlob(
+      audioUrl,
+      rate,
+      seq,
+      () => onEnd?.(),
+      () => {
+        if (seq === activePlaySeq) {
+          playPronunciation({ text: cleanTarget, rate, accent, voiceIndexOffset, pitch, onEnd });
+        }
+      }
+    );
+    return;
+  }
 
-      if (candidateIdx >= candidates.length) {
-        // All online MP3 streams failed for this chunk -> fall back to Web Speech API
-        speakViaTts(chunk, rate, accent);
+  const chunks = splitIntoPlayableSentences(cleanTarget, 240);
+  if (chunks.length === 0) {
+    onEnd?.();
+    return;
+  }
+
+  const isOnline = typeof navigator === 'undefined' ? true : navigator.onLine;
+
+  const playChunkAt = (chunkIdx: number) => {
+    if (seq !== activePlaySeq) return;
+    if (chunkIdx >= chunks.length) {
+      onEnd?.();
+      return;
+    }
+    const chunk = chunks[chunkIdx];
+    const allCandidates = buildHealthyTtsCandidates(chunk, accent);
+    // When offline, still try CORS-fetchable `/api/tts` endpoints because Workbox CacheFirst may hold them!
+    const candidates: TtsCandidateSource[] = isOnline
+      ? allCandidates
+      : allCandidates.filter((c) => c.corsFetchable);
+
+    const tryCandidate = (candIdx: number) => {
+      if (seq !== activePlaySeq) return;
+      if (candIdx >= candidates.length) {
+        speakViaTts(chunk, rate, accent, {
+          voiceIndexOffset,
+          pitch,
+          onEnd: () => {
+            if (seq === activePlaySeq) playChunkAt(chunkIdx + 1);
+          },
+        });
         return;
       }
 
-      const url = candidates[candidateIdx];
-      updateAudioDebug({ lastText: chunk, lastUrl: url, lastStatus: 'loading', duration: 0 });
+      const cand = candidates[candIdx];
+      updateAudioDebug({ lastText: chunk, lastUrl: cand.url, lastStatus: 'loading', duration: 0 });
 
-      let failed = false;
-      const advanceToNextCandidate = () => {
-        if (failed || seq !== activePlaySeq) return;
-        failed = true;
-        playChunkCandidate(chunkIdx, candidateIdx + 1);
+      if (cand.corsFetchable) {
+        void playCorsFetchBlob(
+          cand.url,
+          rate,
+          seq,
+          () => {
+            markProviderSuccess(cand.providerId);
+            playChunkAt(chunkIdx + 1);
+          },
+          () => {
+            if (isOnline) markProviderFailure(cand.providerId);
+            tryCandidate(candIdx + 1);
+          }
+        );
+        return;
+      }
+
+      // Opaque stream (Youdao / Baidu)
+      const audio = getAudioElement();
+      audio.removeAttribute('crossorigin');
+      let settled = false;
+      const failOnce = () => {
+        if (settled || seq !== activePlaySeq) return;
+        settled = true;
+        markProviderFailure(cand.providerId);
+        tryCandidate(candIdx + 1);
       };
 
       audio.onplaying = () => {
         if (seq === activePlaySeq) {
+          markProviderSuccess(cand.providerId);
           updateAudioDebug({
             lastText: chunk,
-            lastUrl: url,
+            lastUrl: cand.url,
             lastStatus: 'playing',
             duration: Number.isFinite(audio.duration) ? audio.duration : 0,
           });
         }
       };
-
       audio.onended = () => {
-        if (seq !== activePlaySeq) return;
-        updateAudioDebug({
-          lastStatus: 'ended',
-          duration: Number.isFinite(audio.duration) ? audio.duration : 0,
-        });
-        if (chunkIdx + 1 < chunks.length) {
-          playChunkCandidate(chunkIdx + 1, 0);
-        }
+        if (settled || seq !== activePlaySeq) return;
+        settled = true;
+        updateAudioDebug({ lastStatus: 'ended' });
+        playChunkAt(chunkIdx + 1);
       };
-
-      audio.onerror = advanceToNextCandidate;
-      audio.src = url;
+      audio.onerror = failOnce;
+      audio.src = cand.url;
       audio.preservesPitch = true;
       audio.playbackRate = rate;
-
       audio.play().catch((err: unknown) => {
         if (seq !== activePlaySeq) return;
         if ((err as { name?: string })?.name === 'AbortError') return;
-        advanceToNextCandidate();
+        failOnce();
       });
     };
 
-    playChunkCandidate(0, 0);
-    return;
-  }
+    tryCandidate(0);
+  };
 
-  // Case 3: Offline fallback -> local Web Speech API
-  speakViaTts(cleanTarget, rate, accent);
+  playChunkAt(0);
+}
+
+// D2: Multi-Speaker Dialogue Playback (Speaker A -> en-GB, Speaker B -> en-AU, Speaker C -> en-GB distinct voice/pitch, 300ms pause)
+export function playDialogueScript(
+  script: ReadonlyArray<{ speaker: 'A' | 'B' | 'C'; text: string }>,
+  rate = 1.0,
+  onComplete?: () => void
+): void {
+  stopAllAudio();
+  const seq = activePlaySeq;
+
+  const playTurn = (idx: number) => {
+    if (seq !== activePlaySeq) return;
+    if (idx >= script.length) {
+      onComplete?.();
+      return;
+    }
+    const turn = script[idx];
+    const accent: 'en-GB' | 'en-AU' = turn.speaker === 'B' ? 'en-AU' : 'en-GB';
+    const voiceIndexOffset = turn.speaker === 'C' ? 1 : 0;
+    const pitch = turn.speaker === 'C' ? 0.9 : 1.0;
+
+    playPronunciation({
+      text: turn.text,
+      rate,
+      accent,
+      voiceIndexOffset,
+      pitch,
+      onEnd: () => {
+        // Note: playPronunciation increments activePlaySeq on entry, so capture current activePlaySeq
+        const afterSeq = activePlaySeq;
+        if (idx + 1 < script.length) {
+          ttsTimer = window.setTimeout(() => {
+            if (activePlaySeq === afterSeq) {
+              playTurn(idx + 1);
+            }
+          }, 300);
+        } else {
+          onComplete?.();
+        }
+      },
+    });
+  };
+
+  if (script.length > 0) {
+    playTurn(0);
+  }
 }

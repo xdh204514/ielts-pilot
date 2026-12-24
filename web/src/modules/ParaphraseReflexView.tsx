@@ -23,7 +23,7 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
 }) => {
   const [bank, setBank] = useState<ParaphraseBankV6 | null>(null);
   const [loading, setLoading] = useState(true);
-  const [categoryTab, setCategoryTab] = useState<'reading_538' | 'listening_179'>('reading_538');
+  const [categoryTab, setCategoryTab] = useState<'reading_core' | 'listening_core'>('reading_core');
   const [selectedUnitId, setSelectedUnitId] = useState<string>('');
   const [mode, setMode] = useState<'arena' | 'table'>('arena');
 
@@ -41,7 +41,7 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
       .then((b) => {
         if (!mounted) return;
         setBank(b);
-        const firstUnit = b.units.find((u) => u.category === 'reading_538') || b.units[0];
+        const firstUnit = b.units.find((u) => u.category === 'reading_core') || b.units[0];
         if (firstUnit) setSelectedUnitId(firstUnit.unitId);
       })
       .finally(() => {
@@ -89,7 +89,7 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
   );
 
   if (loading || !bank || !activeUnit) {
-    return <div className="p-10 text-center text-xs text-slate-500">正在加载阅读 538 与听力 179 同义替换快反库...</div>;
+    return <div className="p-10 text-center text-xs text-slate-500">正在加载阅读与听力核心同义替换快反库...</div>;
   }
 
   const allBatchMatched =
@@ -115,7 +115,7 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
           lessonId: activeLessonId,
         });
         await recordPracticeActivity({
-          field: categoryTab === 'reading_538' ? 'readingCount' : 'listeningCount',
+          field: categoryTab === 'reading_core' ? 'readingCount' : 'listeningCount',
           delta: 1,
         });
       }
@@ -130,7 +130,7 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
   const handleAddPairToFsrs = async (p: ParaphrasePairEntry) => {
     const res = await addOrGetFsrsCard({
       itemId: `para:${p.pairId}`,
-      source: categoryTab === 'reading_538' ? '阅读538同义替换' : '听力179考点转换',
+      source: categoryTab === 'reading_core' ? '阅读高频同义替换' : '听力核心考点转换',
       snapshot: {
         word: p.paraphrase,
         cardKind: 'reading_synonym',
@@ -155,34 +155,34 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  setCategoryTab('reading_538');
+                  setCategoryTab('reading_core');
                   setBatchPage(0);
                   setMatchedIds({});
                   setSelectedStemId(null);
                 }}
                 className={`px-3 py-1.5 rounded-lg font-extrabold transition ${
-                  categoryTab === 'reading_538'
+                  categoryTab === 'reading_core'
                     ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
                     : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
-                📖 阅读 538 核心同义对
+                📖 阅读高频同义对
               </button>
               <button
                 type="button"
                 onClick={() => {
-                  setCategoryTab('listening_179');
+                  setCategoryTab('listening_core');
                   setBatchPage(0);
                   setMatchedIds({});
                   setSelectedStemId(null);
                 }}
                 className={`px-3 py-1.5 rounded-lg font-extrabold transition ${
-                  categoryTab === 'listening_179'
+                  categoryTab === 'listening_core'
                     ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
                     : 'text-slate-600 dark:text-slate-300'
                 }`}
               >
-                🎧 听力 179 题干-原音对
+                🎧 听力题干-原音对
               </button>
             </div>
             <span className="text-xs font-mono text-slate-400">全库 {bank.totalPairs} 组</span>

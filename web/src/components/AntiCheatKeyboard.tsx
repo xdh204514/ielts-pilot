@@ -109,7 +109,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                           key={k}
                           type="button"
                           onPointerDown={(e) => handleKeyTap(e, k)}
-                          className="flex-1 max-w-[54px] py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 active:scale-95 active:bg-blue-600 active:text-white text-sm sm:text-base font-mono font-bold transition-transform"
+                          className="flex-1 max-w-[54px] min-h-[44px] py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 active:scale-95 active:bg-blue-600 active:text-white text-sm sm:text-base font-mono font-bold transition-transform"
                         >
                           {shift ? k.toUpperCase() : k}
                         </button>
@@ -122,7 +122,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                           key={k}
                           type="button"
                           onPointerDown={(e) => handleKeyTap(e, k)}
-                          className="flex-1 max-w-[54px] py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 active:scale-95 active:bg-blue-600 active:text-white text-sm sm:text-base font-mono font-bold transition-transform"
+                          className="flex-1 max-w-[54px] min-h-[44px] py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 active:scale-95 active:bg-blue-600 active:text-white text-sm sm:text-base font-mono font-bold transition-transform"
                         >
                           {shift ? k.toUpperCase() : k}
                         </button>
@@ -167,7 +167,7 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
                       key={k}
                       type="button"
                       onPointerDown={(e) => handleKeyTap(e, k)}
-                      className="flex-1 max-w-[56px] py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 active:scale-95 active:bg-blue-600 active:text-white text-sm sm:text-base font-mono font-bold transition-transform"
+                      className="flex-1 max-w-[56px] min-h-[44px] py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-300/80 dark:border-slate-700 active:scale-95 active:bg-blue-600 active:text-white text-sm sm:text-base font-mono font-bold transition-transform"
                     >
                       {shift ? k.toUpperCase() : k}
                     </button>
