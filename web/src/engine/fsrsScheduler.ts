@@ -1,6 +1,27 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs';
 import { db, generateUuidV7 } from '../db/db';
-import type { FsrsCardRecord, ReviewLogRecord } from '../types/pack';
+import type { CardKind, FsrsCardRecord, ReviewLogRecord } from '../types/pack';
+
+export function requiresMandatoryTyping(cardKind: CardKind): boolean {
+  return cardKind === 'listening_spell' || cardKind === 'sentence_build';
+}
+
+export function getAllowedFsrsRatings(params: {
+  spellOk: boolean;
+  firstKeyLatencyMs?: number | null;
+}): Array<1 | 2 | 3 | 4> {
+  if (!params.spellOk) {
+    return [1, 2];
+  }
+  if (
+    typeof params.firstKeyLatencyMs === 'number' &&
+    Number.isFinite(params.firstKeyLatencyMs) &&
+    params.firstKeyLatencyMs > 8000
+  ) {
+    return [1, 2, 3];
+  }
+  return [1, 2, 3, 4];
+}
 
 const scheduler = fsrs({
   enable_fuzz: false,
@@ -82,14 +103,57 @@ export interface FsrsUndoToken {
   previousCard: FsrsCardRecord;
   reviewEventId: string;
   mistakeEventId?: string;
+  practiceOnly?: boolean;
+}
+
+export interface GradeFsrsOptions {
+  spellOk?: boolean;
+  firstKeyLatencyMs?: number | null;
+  isPracticeAhead?: boolean;
+  lessonId?: string;
+  now?: Date;
 }
 
 export async function gradeFsrsCard(
   rec: FsrsCardRecord,
   ratingNum: 1 | 2 | 3 | 4,
-  mistakeEventId?: string
+  mistakeEventId?: string,
+  options?: GradeFsrsOptions
 ): Promise<FsrsUndoToken> {
-  const now = new Date();
+  const allowed = getAllowedFsrsRatings({
+    spellOk: options?.spellOk ?? true,
+    firstKeyLatencyMs: options?.firstKeyLatencyMs,
+  });
+  if (!allowed.includes(ratingNum)) {
+    throw new Error(
+      `FSRS rating ${ratingNum} is not permitted (allowed: ${allowed.join(',')})`
+    );
+  }
+
+  const now = options?.now ?? new Date();
+  const nowMs = now.getTime();
+  const reviewEventId = generateUuidV7(nowMs);
+  const isPracticeOnly = Boolean(options?.isPracticeAhead && rec.due > nowMs);
+
+  if (isPracticeOnly) {
+    // B8: Unexpired practice-ahead cards MUST NOT mutate FSRS scheduling fields!
+    await db.reviewLogs.put({
+      eventId: reviewEventId,
+      cardId: rec.cardId,
+      rating: ratingNum,
+      lessonId: options?.lessonId,
+      practiceOnly: true,
+      clientTs: nowMs,
+      synced: 0,
+    });
+    return {
+      previousCard: rec,
+      reviewEventId,
+      mistakeEventId,
+      practiceOnly: true,
+    };
+  }
+
   const gradeMap: Record<1 | 2 | 3 | 4, Grade> = {
     1: Rating.Again,
     2: Rating.Hard,
@@ -97,7 +161,6 @@ export async function gradeFsrsCard(
     4: Rating.Easy,
   };
   const next = scheduler.next(toTsFsrsCard(rec), now, gradeMap[ratingNum]).card;
-  const reviewEventId = generateUuidV7(now.getTime());
 
   const updatedRecord: FsrsCardRecord = {
     ...rec,
@@ -111,7 +174,7 @@ export async function gradeFsrsCard(
     reps: next.reps,
     lapses: next.lapses,
     state: next.state,
-    last_review: next.last_review ? next.last_review.getTime() : now.getTime(),
+    last_review: next.last_review ? next.last_review.getTime() : nowMs,
   };
 
   await db.transaction('rw', [db.fsrsCards, db.reviewLogs], async () => {
@@ -120,7 +183,8 @@ export async function gradeFsrsCard(
       eventId: reviewEventId,
       cardId: rec.cardId,
       rating: ratingNum,
-      clientTs: now.getTime(),
+      lessonId: options?.lessonId,
+      clientTs: nowMs,
       synced: 0,
     });
   });
@@ -129,6 +193,7 @@ export async function gradeFsrsCard(
     previousCard: rec,
     reviewEventId,
     mistakeEventId,
+    practiceOnly: false,
   };
 }
 
@@ -145,8 +210,9 @@ export async function undoFsrsGrade(token: FsrsUndoToken): Promise<void> {
 
 // Multi-device Event-Sourced Monotonic Replay (clamps clock skew via Math.max(lastTs + 1, log.clientTs))
 export function replayCardFromLogs(baseRec: FsrsCardRecord, logs: ReviewLogRecord[]): FsrsCardRecord {
-  if (logs.length === 0) return baseRec;
-  const sorted = [...logs].sort((a, b) => a.clientTs - b.clientTs);
+  const scheduledLogs = logs.filter((l) => !l.practiceOnly);
+  if (scheduledLogs.length === 0) return baseRec;
+  const sorted = [...scheduledLogs].sort((a, b) => a.clientTs - b.clientTs);
   let card = createEmptyCard(new Date(sorted[0].clientTs));
   let lastTs = sorted[0].clientTs - 1;
 

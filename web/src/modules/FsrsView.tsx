@@ -10,7 +10,14 @@ import {
   recordPracticeActivity,
 } from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
-import { gradeFsrsCard, previewCardGrades, undoFsrsGrade, type FsrsUndoToken } from '../engine/fsrsScheduler';
+import {
+  getAllowedFsrsRatings,
+  gradeFsrsCard,
+  previewCardGrades,
+  requiresMandatoryTyping,
+  undoFsrsGrade,
+  type FsrsUndoToken,
+} from '../engine/fsrsScheduler';
 import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
 import { computePureCharDiff, isAnswerAccepted, type PureSpellDiffResult } from '../engine/spellDiff';
 import type { UserProfileRecord } from '../types/pack';
@@ -66,8 +73,12 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const [batchCorrect, setBatchCorrect] = useState(0);
   const [showBatchSummary, setShowBatchSummary] = useState(false);
   const [undoStack, setUndoStack] = useState<FsrsUndoToken[]>([]);
+  const [aheadDoneIds, setAheadDoneIds] = useState<string[]>([]);
+  const [firstKeyLatencyMs, setFirstKeyLatencyMs] = useState<number | null>(null);
 
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const cardShownAtRef = useRef<number>(Date.now());
+  const firstKeyAtRef = useRef<number | null>(null);
 
   const enrolledItemIds = useMemo(() => new Set((allCards || []).map((c) => c.itemId)), [allCards]);
 
@@ -149,11 +160,18 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     if (!allCards) return [];
     const due = allCards.filter((c) => c.due <= nowCutoff);
     if (due.length > 0) return due;
-    return practiceAhead ? allCards.slice(0, 15) : [];
-  }, [allCards, nowCutoff, practiceAhead]);
+    if (!practiceAhead) return [];
+    const doneSet = new Set(aheadDoneIds);
+    return allCards.filter((c) => !doneSet.has(c.cardId)).slice(0, 15);
+  }, [aheadDoneIds, allCards, nowCutoff, practiceAhead]);
 
   const currentCard = activeQueue[0] ?? null;
-  const isSpellCard = currentCard?.snapshot.cardKind === 'listening_spell';
+  const isSpellCard = currentCard ? requiresMandatoryTyping(currentCard.snapshot.cardKind) : false;
+  const isUnexpiredAheadCard = Boolean(currentCard && practiceAhead && currentCard.due > nowCutoff);
+  const allowedRatings = useMemo(
+    () => getAllowedFsrsRatings({ spellOk, firstKeyLatencyMs }),
+    [firstKeyLatencyMs, spellOk]
+  );
 
   const speakCurrent = useCallback(() => {
     if (!currentCard) return;
@@ -167,8 +185,13 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
   useEffect(() => {
     if (subTab !== 'review' || !currentCard || flipped || showBatchSummary) return;
-    if (currentCard.snapshot.cardKind === 'listening_spell') {
-      speakCurrent();
+    cardShownAtRef.current = Date.now();
+    firstKeyAtRef.current = null;
+    setFirstKeyLatencyMs(null);
+    if (requiresMandatoryTyping(currentCard.snapshot.cardKind)) {
+      if (currentCard.snapshot.cardKind === 'listening_spell') {
+        speakCurrent();
+      }
       if (!useSoftKeyboard) {
         window.setTimeout(() => inputRef.current?.focus(), 30);
       }
@@ -177,7 +200,19 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
   const handleCheckSpelling = useCallback(async () => {
     if (!currentCard || flipped) return;
-    const ok = isAnswerAccepted(currentCard.snapshot.answers, typed);
+    const latency =
+      firstKeyAtRef.current !== null ? firstKeyAtRef.current - cardShownAtRef.current : null;
+    setFirstKeyLatencyMs(latency);
+    const normalizeSentence = (s: string) =>
+      s
+        .trim()
+        .replace(/[.?!]+$/, '')
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
+    const ok =
+      currentCard.snapshot.cardKind === 'sentence_build'
+        ? currentCard.snapshot.answers.some((a) => normalizeSentence(a) === normalizeSentence(typed))
+        : isAnswerAccepted(currentCard.snapshot.answers, typed);
     if (ok) {
       playSuccessDing();
       speakCurrent();
@@ -208,9 +243,12 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
   const handleFlipRecall = useCallback(() => {
     if (!currentCard || flipped) return;
+    // B8: Mandatory-typing cards (listening_spell / sentence_build) cannot bypass typing via flip
+    if (requiresMandatoryTyping(currentCard.snapshot.cardKind)) return;
     playKeyClick();
     speakCurrent();
     setSpellOk(true);
+    setFirstKeyLatencyMs(null);
     setDiffResult(null);
     setPendingMistakeId(undefined);
     setFlipped(true);
@@ -219,8 +257,16 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const handleGrade = useCallback(
     async (ratingNum: 1 | 2 | 3 | 4) => {
       if (!currentCard) return;
+      if (!allowedRatings.includes(ratingNum)) return;
       playKeyClick();
-      const token = await gradeFsrsCard(currentCard, ratingNum, pendingMistakeId);
+      const token = await gradeFsrsCard(currentCard, ratingNum, pendingMistakeId, {
+        spellOk,
+        firstKeyLatencyMs,
+        isPracticeAhead: isUnexpiredAheadCard,
+      });
+      if (isUnexpiredAheadCard) {
+        setAheadDoneIds((prev) => [...prev, currentCard.cardId]);
+      }
       const nextBatchDone = batchDone + 1;
       await recordPracticeActivity({
         field: 'reviewsCount',
@@ -244,13 +290,25 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
         setBatchDone(nextBatchDone);
       }
     },
-    [activeQueue.length, batchDone, currentCard, pendingMistakeId, spellOk]
+    [
+      activeQueue.length,
+      allowedRatings,
+      batchDone,
+      currentCard,
+      firstKeyLatencyMs,
+      isUnexpiredAheadCard,
+      pendingMistakeId,
+      spellOk,
+    ]
   );
 
   const handleUndo = useCallback(async () => {
     const last = undoStack[undoStack.length - 1];
     if (!last) return;
     await undoFsrsGrade(last);
+    if (last.practiceOnly) {
+      setAheadDoneIds((prev) => prev.filter((id) => id !== last.previousCard.cardId));
+    }
     setUndoStack((prev) => prev.slice(0, -1));
     setBatchDone((d) => Math.max(0, d - 1));
     setShowBatchSummary(false);
@@ -541,6 +599,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                             placeholder="听音敲出英文拼写，按 Enter 核对..."
                             onChange={(e) => {
                               playKeyClick();
+                              if (firstKeyAtRef.current === null && e.target.value.trim()) {
+                                firstKeyAtRef.current = Date.now();
+                              }
                               setTyped(e.target.value);
                             }}
                             onKeyDown={(e) => {
@@ -562,7 +623,12 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                             )}
                           </div>
                           <AntiCheatKeyboard
-                            onChar={(ch) => setTyped((prev) => prev + ch)}
+                            onChar={(ch) => {
+                              if (firstKeyAtRef.current === null) {
+                                firstKeyAtRef.current = Date.now();
+                              }
+                              setTyped((prev) => prev + ch);
+                            }}
                             onBackspace={() => setTyped((prev) => prev.slice(0, -1))}
                             onReplayAudio={speakCurrent}
                             onSubmit={() => void handleCheckSpelling()}
@@ -656,37 +722,53 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                   </button>
                 )
               ) : (
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                  {previewCardGrades(currentCard).map((opt) => {
-                    const isRec = opt.ratingNum === (spellOk ? 3 : 1);
-                    const colorCls =
-                      opt.ratingNum === 1
-                        ? 'text-red-600 dark:text-red-400'
-                        : opt.ratingNum === 2
-                          ? 'text-amber-600 dark:text-amber-400'
-                          : opt.ratingNum === 3
-                            ? 'text-blue-600 dark:text-blue-400'
-                            : 'text-emerald-600 dark:text-emerald-400';
-                    return (
-                      <button
-                        key={opt.ratingNum}
-                        type="button"
-                        onClick={() => void handleGrade(opt.ratingNum)}
-                        className={`p-3.5 rounded-2xl bg-white dark:bg-slate-900 flex flex-col items-center gap-1 text-xs transition ${
-                          isRec
-                            ? 'border-2 border-blue-600 bg-blue-50/50 dark:bg-blue-950/30'
-                            : 'border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
-                        }`}
-                      >
-                        <span className="font-mono text-slate-500">
-                          {opt.intervalText} {isRec ? '· 推荐' : ''}
-                        </span>
-                        <span className={`font-bold text-sm ${colorCls}`}>
-                          [{opt.keyHint}] {opt.label}
-                        </span>
-                      </button>
-                    );
-                  })}
+                <div className="space-y-2">
+                  {(!spellOk || (firstKeyLatencyMs !== null && firstKeyLatencyMs > 8000) || isUnexpiredAheadCard) && (
+                    <div className="text-[11px] text-center text-slate-500">
+                      {!spellOk
+                        ? '⚠️ 本题拼写有误，为防止虚假熟练度，仅开放「忘了重来」或「有点吃力」'
+                        : firstKeyLatencyMs !== null && firstKeyLatencyMs > 8000
+                          ? '⏱️ 首键反应超过 8 秒，最高可评为「记得良好」'
+                          : ''}
+                      {isUnexpiredAheadCard ? ' · 当前为提前练习（不改动正式到期记忆曲线）' : ''}
+                    </div>
+                  )}
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {previewCardGrades(currentCard).map((opt) => {
+                      const isAllowed = allowedRatings.includes(opt.ratingNum);
+                      const isRec = opt.ratingNum === (spellOk ? 3 : 1);
+                      const colorCls =
+                        opt.ratingNum === 1
+                          ? 'text-red-600 dark:text-red-400'
+                          : opt.ratingNum === 2
+                            ? 'text-amber-600 dark:text-amber-400'
+                            : opt.ratingNum === 3
+                              ? 'text-blue-600 dark:text-blue-400'
+                              : 'text-emerald-600 dark:text-emerald-400';
+                      return (
+                        <button
+                          key={opt.ratingNum}
+                          type="button"
+                          disabled={!isAllowed}
+                          onClick={() => void handleGrade(opt.ratingNum)}
+                          className={`p-3.5 rounded-2xl bg-white dark:bg-slate-900 flex flex-col items-center gap-1 text-xs transition ${
+                            !isAllowed
+                              ? 'border border-slate-200 dark:border-slate-800 opacity-35 cursor-not-allowed'
+                              : isRec
+                                ? 'border-2 border-blue-600 bg-blue-50/50 dark:bg-blue-950/30'
+                                : 'border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800'
+                          }`}
+                        >
+                          <span className="font-mono text-slate-500">
+                            {isUnexpiredAheadCard ? '练习不改期' : opt.intervalText} {isRec && isAllowed ? '· 推荐' : ''}
+                          </span>
+                          <span className={`font-bold text-sm ${colorCls}`}>
+                            [{opt.keyHint}] {opt.label}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </div>

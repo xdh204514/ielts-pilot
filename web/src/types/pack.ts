@@ -191,6 +191,7 @@ export interface ReviewLogRecord {
   cardId: string;
   rating: 1 | 2 | 3 | 4;
   lessonId?: string;
+  practiceOnly?: boolean;
   clientTs: number;
   synced: 0 | 1;
 }

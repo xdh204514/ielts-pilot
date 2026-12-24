@@ -13,6 +13,7 @@ import {
 } from './db/db';
 import { buildOrUpdateDailyPlan } from './engine/localPlannerL0';
 import { playMilestoneChord, setSoundEnabled } from './engine/soundEffects';
+import { computeStreakDays } from './engine/streak';
 import { BookmarkVaultView } from './modules/BookmarkVaultView';
 import { CurriculumMapView } from './modules/CurriculumMapView';
 import { FlowRunnerView } from './modules/FlowRunnerView';
@@ -159,6 +160,11 @@ export const App: React.FC = () => {
   const fsrsTotal = useLiveQuery(() => db.fsrsCards.count(), []) ?? 0;
   const dueCount = useLiveQuery(() => db.fsrsCards.where('due').belowOrEqual(Date.now()).count(), [activeTab]) ?? 0;
   const bookmarkCount = useLiveQuery(() => db.resourceBookmarks.count(), []) ?? 0;
+  const allDailyActivities = useLiveQuery(() => db.dailyActivity.toArray(), []) ?? [];
+  const liveStreakDays = useMemo(
+    () => computeStreakDays(allDailyActivities),
+    [allDailyActivities]
+  );
 
   const soundOn = profile?.soundEnabled !== false;
 
@@ -709,7 +715,7 @@ export const App: React.FC = () => {
             </div>
 
             <div className="flex items-center justify-between px-1 text-slate-500">
-              <span>🔥 打卡 {profile?.streakDays || 1} 天</span>
+              <span>🔥 打卡 {liveStreakDays} 天</span>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
