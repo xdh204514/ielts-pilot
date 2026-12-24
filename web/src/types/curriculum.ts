@@ -315,9 +315,24 @@ export const StageZeroGuideSchema = z.object({
 });
 export type StageZeroGuide = z.infer<typeof StageZeroGuideSchema>;
 
+export const ContentVersionsMapSchema = z.object({
+  starter_public: z.string().min(1),
+  reading_vocab_core: z.string().min(1),
+  stage_1: z.string().min(1),
+  stage_2: z.string().min(1),
+  stage_3: z.string().min(1),
+  stage_4: z.string().min(1),
+  stage_5: z.string().min(1),
+  stage_6: z.string().min(1),
+  paraphrase_bank: z.string().min(1),
+  sentences_100: z.string().min(1),
+});
+export type ContentVersionsMap = z.infer<typeof ContentVersionsMapSchema>;
+
 export const CurriculumManifestV6Schema = z.object({
   packId: z.string(),
   version: z.string(),
+  contentVersions: ContentVersionsMapSchema,
   studyHoursLedger: StudyHoursLedgerSchema,
   stages: z.array(StageMetaSchema),
   stageZeroGuide: StageZeroGuideSchema,

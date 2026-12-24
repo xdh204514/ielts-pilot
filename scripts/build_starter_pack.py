@@ -395,8 +395,7 @@ def build_all() -> tuple[dict, dict]:
 
     starter_pack = {
         "packId": "starter_public_v4_0",
-        "packName": "IELTS Pilot 四千词三层分仓与四科实战全库 v4.0",
-        "version": "4.0.0",
+        "packName": "IELTS Pilot 四千词三层分仓与四科实战全库 v7.0",
         "stats": {
             "totalLexicalCount": len(listening_items) + len(reading_vocab_items) + len(collocation_items),
             "listeningTotal": len(listening_items),
@@ -418,13 +417,14 @@ def build_all() -> tuple[dict, dict]:
         "writing": writing_items,
         "speaking": speaking_items,
     }
+    starter_pack["version"] = f"7.0.0-{sha256_short(starter_pack)}"
 
     reading_vocab_pack = {
         "packId": "reading_vocab_core_v4_0",
-        "version": "4.0.0",
         "units": reading_units_meta,
         "items": reading_vocab_items,
     }
+    reading_vocab_pack["version"] = f"7.0.0-{sha256_short(reading_vocab_pack)}"
 
     return starter_pack, reading_vocab_pack
 
@@ -471,8 +471,8 @@ def main() -> None:
     with open(p2, "w", encoding="utf-8") as f:
         json.dump(rvocab, f, ensure_ascii=False, separators=(",", ":"))
 
-    print(f"📦 Wrote {p1.name}: {os.path.getsize(p1)/1024:.1f} KB (minified)")
-    print(f"📦 Wrote {p2.name}: {os.path.getsize(p2)/1024:.1f} KB (minified)")
+    print(f"📦 Wrote {p1.name}: {os.path.getsize(p1)/1024:.1f} KB (version={starter['version']})")
+    print(f"📦 Wrote {p2.name}: {os.path.getsize(p2)/1024:.1f} KB (version={rvocab['version']})")
 
 
 if __name__ == "__main__":

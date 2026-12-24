@@ -9,6 +9,7 @@ Outputs into `web/public/packs/v6/`:
   - sentences_100.json    (100 Cambridge-isomorphic annotated long sentences with SVO & Dual-Mode chunks)
 """
 
+import hashlib
 import json
 import os
 import subprocess
@@ -30,14 +31,22 @@ from v6_data.stage5_6 import LESSONS_STAGE_5_6_V6
 from v6_data.special_banks import HUNDRED_SENTENCES_V6, PARAPHRASE_BANK_V6
 
 
-def load_existing_word_id_map() -> dict[str, dict]:
+def sha256_short(payload: object) -> str:
+    raw = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()[:16]
+
+
+def load_existing_word_id_map() -> tuple[dict[str, dict], str, str]:
     word_map: dict[str, dict] = {}
     packs_dir = ROOT / "web" / "public" / "packs"
     starter_path = packs_dir / "starter_public.json"
     rvocab_path = packs_dir / "reading_vocab_core.json"
+    starter_ver = ""
+    rvocab_ver = ""
 
     if starter_path.exists():
         starter = json.loads(starter_path.read_text(encoding="utf-8"))
+        starter_ver = starter.get("version", "")
         for item in starter.get("listening", []):
             primary = item["answers"][0].replace("(a) ", "").replace("(the) ", "").strip().lower()
             if primary and " " not in primary:
@@ -48,6 +57,7 @@ def load_existing_word_id_map() -> dict[str, dict]:
                 }
     if rvocab_path.exists():
         rvocab = json.loads(rvocab_path.read_text(encoding="utf-8"))
+        rvocab_ver = rvocab.get("version", "")
         for item in rvocab.get("items", []):
             w = item["word"].strip().lower()
             if w and w not in word_map:
@@ -56,7 +66,10 @@ def load_existing_word_id_map() -> dict[str, dict]:
                     "phonetic": item.get("phonetic", ""),
                     "pos": item.get("pos", "n."),
                 }
-    return word_map
+    assert starter_ver and rvocab_ver, (
+        "Missing version in starter_public.json or reading_vocab_core.json — run build_starter_pack.py first!"
+    )
+    return word_map, starter_ver, rvocab_ver
 
 
 def validate_drill(lid: str, d: dict) -> None:
@@ -105,7 +118,7 @@ def validate_drill(lid: str, d: dict) -> None:
 
 
 def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
-    word_id_map = load_existing_word_id_map()
+    word_id_map, starter_ver, rvocab_ver = load_existing_word_id_map()
     raw_lessons = LESSONS_STAGE_1_2_V6 + LESSONS_STAGE_3_4_V6 + LESSONS_STAGE_5_6_V6
     raw_lessons.sort(key=lambda x: x["order"])
 
@@ -253,9 +266,45 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
             f"CAT diagnosticTag {q['diagnosticTag']} not in 60 V6 lessonIds"
         )
 
-    manifest = {
+    stage_packs: dict[str, dict] = {}
+    for sid, lessons in stage_buckets.items():
+        sp_payload = {
+            "packId": f"curriculum_v6_{sid}",
+            "stageId": sid,
+            "lessons": lessons,
+        }
+        sp_payload["version"] = f"7.0.0-{sha256_short(sp_payload)}"
+        stage_packs[sid] = sp_payload
+
+    paraphrase_pack: dict = {
+        "packId": "paraphrase_538_179_v6",
+        "totalPairs": total_para_pairs,
+        "units": para_units,
+    }
+    paraphrase_pack["version"] = f"7.0.0-{sha256_short(paraphrase_pack)}"
+
+    sentences_pack: dict = {
+        "packId": "hundred_long_sentences_v6",
+        "sentences": HUNDRED_SENTENCES_V6,
+    }
+    sentences_pack["version"] = f"7.0.0-{sha256_short(sentences_pack)}"
+
+    content_versions = {
+        "starter_public": starter_ver,
+        "reading_vocab_core": rvocab_ver,
+        "stage_1": stage_packs["stage_1"]["version"],
+        "stage_2": stage_packs["stage_2"]["version"],
+        "stage_3": stage_packs["stage_3"]["version"],
+        "stage_4": stage_packs["stage_4"]["version"],
+        "stage_5": stage_packs["stage_5"]["version"],
+        "stage_6": stage_packs["stage_6"]["version"],
+        "paraphrase_bank": paraphrase_pack["version"],
+        "sentences_100": sentences_pack["version"],
+    }
+
+    manifest: dict = {
         "packId": "curriculum_v6_manifest",
-        "version": "6.0.0",
+        "contentVersions": content_versions,
         "studyHoursLedger": STUDY_HOURS_LEDGER_V6,
         "stages": STAGE_META_V6,
         "stageZeroGuide": STAGE_ZERO_GUIDE_V6,
@@ -267,29 +316,7 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
             "hundredSentencesCount": len(HUNDRED_SENTENCES_V6),
         },
     }
-
-    stage_packs = {
-        sid: {
-            "packId": f"curriculum_v6_{sid}",
-            "version": "6.0.0",
-            "stageId": sid,
-            "lessons": lessons,
-        }
-        for sid, lessons in stage_buckets.items()
-    }
-
-    paraphrase_pack = {
-        "packId": "paraphrase_538_179_v6",
-        "version": "6.0.0",
-        "totalPairs": total_para_pairs,
-        "units": para_units,
-    }
-
-    sentences_pack = {
-        "packId": "hundred_long_sentences_v6",
-        "version": "6.0.0",
-        "sentences": HUNDRED_SENTENCES_V6,
-    }
+    manifest["version"] = f"7.0.0-{sha256_short(manifest)}"
 
     print("=========================================================================")
     print("✅ IELTS Pilot V6 (8-Open-Source Fusion · 180-Hour System) Assertions PASSED!")
