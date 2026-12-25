@@ -1,13 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Keyboard, RotateCcw } from 'lucide-react';
 import { Tooltip } from '../../../components/Tooltip';
+import { stopAllAudio } from '../../../engine/audioEngine';
 import type {
   DrillResult,
   InteractiveLesson,
   LessonIndexEntry,
   ScaffoldedDrill,
 } from '../../../types/curriculum';
-import { ScaffoldedDrillRenderer } from '../drills/registry';
+import { DRILL_KIND_LABELS, ScaffoldedDrillRenderer } from '../drills/registry';
 import { isDrillSolved, type LessonStarsComputation } from '../grading';
 import type { BlindRetypeEntry, RetryQueueEntry } from '../useLessonAttempt';
 import { Step4SettleCard } from './Step4SettleCard';
@@ -47,27 +48,6 @@ type StageQueueItem =
   | { key: string; phase: 'blind'; entry: BlindRetypeEntry; label: string }
   | { key: 'settle'; phase: 'settle'; label: string };
 
-const DRILL_KIND_LABELS: Record<ScaffoldedDrill['kind'], string> = {
-  dual_mode_sentence_builder: '连词成句',
-  minimal_pair: '最小对立组辨音',
-  paraphrase_reflex: '同义替换配对',
-  sentence_dictation: '听力整句精听',
-  multi_question_passage: '综合篇章理解',
-  svo_spotter: '句子主干定位',
-  guided_listening_cloze: '听力语境填空',
-  tfng_guided: 'TFNG 定位判断',
-  causal_chain_builder: '因果论证链',
-  speaking_short_shadow: '口语跟读录音',
-  map_labelling: '听力地图方位',
-  mcq_single: '听力单选题',
-  mcq_multi: '听力多选题',
-  matching: '分类配对题',
-  matching_headings: '段落标题配对',
-  gap_completion: '阅读原词填空',
-  reading_endurance_sprint: '20分钟长篇冲刺',
-  paragraph_writing: '段落写作自检',
-};
-
 function isPrimaryDrillFinished(res?: DrillResult): boolean {
   if (!res) return false;
   return Boolean(res.correct || res.revealed || res.skipped);
@@ -96,10 +76,18 @@ export const Step4Drills: React.FC<Step4DrillsProps> = ({
   onBackToMap,
 }) => {
   const [cursorKey, setCursorKey] = useState<string>('primary_0');
+  const [visitedPrimary, setVisitedPrimary] = useState<Record<number, boolean>>({ 0: true });
+  const [attemptEpoch, setAttemptEpoch] = useState(0);
 
   useEffect(() => {
     setCursorKey('primary_0');
+    setVisitedPrimary({ 0: true });
+    setAttemptEpoch((e) => e + 1);
   }, [lesson.lessonId]);
+
+  useEffect(() => {
+    stopAllAudio();
+  }, [cursorKey]);
 
   const queue: StageQueueItem[] = useMemo(() => {
     const list: StageQueueItem[] = lesson.scaffoldedDrills.map((_, idx) => ({
@@ -141,6 +129,14 @@ export const Step4Drills: React.FC<Step4DrillsProps> = ({
       : activeItem.phase === 'retry' || activeItem.phase === 'blind'
         ? lesson.scaffoldedDrills[activeItem.entry.drillIndex]
         : null;
+
+  useEffect(() => {
+    if (activeItem.phase === 'primary') {
+      setVisitedPrimary((prev) =>
+        prev[activeItem.drillIndex] ? prev : { ...prev, [activeItem.drillIndex]: true }
+      );
+    }
+  }, [activeItem]);
 
   useEffect(() => {
     onWideDrillChange?.(activeDrill?.kind === 'reading_endurance_sprint');
@@ -270,18 +266,27 @@ export const Step4Drills: React.FC<Step4DrillsProps> = ({
         </div>
       </div>
 
-      {/* Single Active Stage Render */}
-      {activeItem.phase === 'primary' && activeDrill && (
-        <ScaffoldedDrillRenderer
-          key={`${lesson.lessonId}_primary_${activeItem.drillIndex}`}
-          drill={activeDrill}
-          drillIndex={activeItem.drillIndex}
-          lessonId={lesson.lessonId}
-          attemptNumber={1}
-          externalKeyboardDetected={externalKeyboardDetected}
-          onResult={(res) => onDrillResult(activeItem.drillIndex, res)}
-        />
-      )}
+      {/* Keep-Alive Primary Drills (preserves selections & explanations on prev/next review) */}
+      {lesson.scaffoldedDrills.map((drill, idx) => {
+        const isCurrentPrimary = activeItem.phase === 'primary' && activeItem.drillIndex === idx;
+        if (!isCurrentPrimary && !visitedPrimary[idx]) return null;
+        return (
+          <div
+            key={`${lesson.lessonId}_primary_${idx}_ep_${attemptEpoch}`}
+            className={isCurrentPrimary ? 'block' : 'hidden'}
+          >
+            <ScaffoldedDrillRenderer
+              drill={drill}
+              drillIndex={idx}
+              lessonId={lesson.lessonId}
+              attemptNumber={1}
+              isActive={isCurrentPrimary}
+              externalKeyboardDetected={externalKeyboardDetected}
+              onResult={(res) => onDrillResult(idx, res)}
+            />
+          </div>
+        );
+      })}
 
       {activeItem.phase === 'retry' && activeDrill && (
         <div className="space-y-3">
@@ -337,6 +342,8 @@ export const Step4Drills: React.FC<Step4DrillsProps> = ({
           onSettleLesson={onSettleLesson}
           onRestartAndResetCursor={() => {
             onRestartAttempt();
+            setVisitedPrimary({ 0: true });
+            setAttemptEpoch((e) => e + 1);
             setCursorKey('primary_0');
           }}
           onJumpArenaModule={onJumpArenaModule}

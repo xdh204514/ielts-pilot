@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { stopAllAudio } from '../../../engine/audioEngine';
 import { stopSpriteAudio } from '../../../engine/spriteAudio';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
@@ -245,7 +246,7 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
                 </button>
                 {isFinal && q.explanation && (
                   <p className="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed pt-1 border-t border-slate-200/70 dark:border-slate-800">
-                    💡 {q.explanation}
+                    💡 <LookupText text={q.explanation} />
                   </p>
                 )}
               </div>
@@ -260,7 +261,8 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
           <div className="mt-2 space-y-1 font-serif text-slate-600 dark:text-slate-300">
             {drill.audioScript.map((line, i) => (
               <p key={i}>
-                <strong className="font-sans">Speaker {line.speaker}:</strong> {line.text}
+                <strong className="font-sans">Speaker {line.speaker}:</strong>{' '}
+                <LookupText text={line.text} />
               </p>
             ))}
           </div>

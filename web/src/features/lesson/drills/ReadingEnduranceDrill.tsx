@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { db, generateUuidV7, getStudyDayKey, recordItemOutcome } from '../../../db/db';
 import { shuffleOptions } from '../../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
@@ -7,16 +8,11 @@ import type { ErrorTag } from '../../../types/pack';
 import { checkGapWordLimit } from '../grading';
 import type { DrillComponentProps } from './types';
 
-const SUBKIND_LABELS: Record<string, string> = {
-  heading: '标题配对',
-  tfng: 'TFNG 判断',
-  gap: '原词填空',
-  mcq: '单选细节',
-};
+const SUBKIND_LABELS: Record<string, string> = { heading: '标题配对', tfng: 'TFNG 判断', gap: '原词填空', mcq: '单选细节' };
 
 export const ReadingEnduranceDrill: React.FC<
   DrillComponentProps<'reading_endurance_sprint'>
-> = ({ drill, drillIndex, lessonId, attemptNumber = 1, onResult }) => {
+> = ({ drill, drillIndex, lessonId, attemptNumber = 1, isActive = true, onResult }) => {
   const [secondsLeft, setSecondsLeft] = useState(drill.timeLimitSeconds || 1200);
   const [paused, setPaused] = useState(false);
   const [pauseCount, setPauseCount] = useState(0);
@@ -40,12 +36,10 @@ export const ReadingEnduranceDrill: React.FC<
   const isFinal = status === 'solved' || status === 'revealed';
 
   useEffect(() => {
-    if (isFinal || paused) return;
-    const t = window.setInterval(() => {
-      setSecondsLeft((s) => (s > 0 ? s - 1 : 0));
-    }, 1000);
+    if (isFinal || paused || !isActive) return;
+    const t = window.setInterval(() => setSecondsLeft((s) => (s > 0 ? s - 1 : 0)), 1000);
     return () => window.clearInterval(t);
-  }, [isFinal, paused]);
+  }, [isFinal, paused, isActive]);
 
   const preparedQuestions = useMemo(() => {
     return drill.questions.map((q) => {
@@ -239,7 +233,7 @@ export const ReadingEnduranceDrill: React.FC<
                 <strong className="inline-block px-1.5 py-0.2 mr-2 rounded bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-sans text-xs">
                   [{p.label}]
                 </strong>
-                {p.text}
+                <LookupText text={p.text} />
               </p>
             ))}
             <div className="pt-2 border-t border-slate-200 dark:border-slate-800 text-xs font-sans text-slate-400 text-right">
@@ -272,7 +266,7 @@ export const ReadingEnduranceDrill: React.FC<
 
                   {q.subKind === 'tfng' && (
                     <>
-                      <div className="font-bold">{q.statement}</div>
+                      <div className="font-bold"><LookupText text={q.statement} /></div>
                       <div className="flex gap-1.5">
                         {(['TRUE', 'FALSE', 'NOT GIVEN'] as const).map((opt) => (
                           <button
@@ -299,7 +293,7 @@ export const ReadingEnduranceDrill: React.FC<
                   {q.subKind === 'gap' && (
                     <div className="space-y-1.5">
                       <div className="text-[11px] font-mono text-rose-600 font-bold">{q.wordLimit}</div>
-                      <div className="font-serif">{q.promptTemplate.replace('[0]', ' ________ ')}</div>
+                      <div className="font-serif"><LookupText text={q.promptTemplate.replace('[0]', ' ________ ')} /></div>
                       <input
                         type="text"
                         disabled={locked}
@@ -323,9 +317,11 @@ export const ReadingEnduranceDrill: React.FC<
                   {(q.subKind === 'mcq' || q.subKind === 'heading') && 'displayOptions' in q && (
                     <div className="space-y-1.5">
                       <div className="font-bold">
-                        {q.subKind === 'heading'
-                          ? `为段落 [${q.paragraphLabel}] 选择最恰当的主旨标题：`
-                          : q.prompt}
+                        {q.subKind === 'heading' ? (
+                          `为段落 [${q.paragraphLabel}] 选择最恰当的主旨标题：`
+                        ) : (
+                          <LookupText text={q.prompt} />
+                        )}
                       </div>
                       {q.displayOptions.map((opt, oIdx) => (
                         <button
@@ -352,7 +348,7 @@ export const ReadingEnduranceDrill: React.FC<
 
                   {isFinal && (
                     <div className="p-2 rounded-lg bg-emerald-500/10 text-slate-700 dark:text-slate-200">
-                      💡 {q.explanation}
+                      💡 <LookupText text={q.explanation} />
                     </div>
                   )}
                 </div>

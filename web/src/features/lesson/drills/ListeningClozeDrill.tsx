@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { playErrorThud, playSuccessDing } from '../../../engine/soundEffects';
 import {
   computePureCharDiff,
@@ -82,7 +83,7 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
       </div>
 
       <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-serif leading-loose flex flex-wrap items-center gap-2">
-        <span>{drill.contextBefore}</span>
+        <span><LookupText text={drill.contextBefore} /></span>
         <input
           type="text"
           value={input}
@@ -110,7 +111,7 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
                 : 'border-blue-500/50 bg-white dark:bg-slate-900 focus:border-blue-600'
           }`}
         />
-        <span>{drill.contextAfter}</span>
+        <span><LookupText text={drill.contextAfter} /></span>
       </div>
 
       <div className="flex items-center justify-between gap-2">
@@ -143,14 +144,14 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
 
       {status === 'solved' && (
         <div className="p-3.5 rounded-xl border bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-extrabold">
-          ✅ 拼写完全准确！标准答案：{drill.answers[0]}
+          ✅ 拼写完全准确！标准答案：<LookupText text={drill.answers[0]} />
         </div>
       )}
 
       {status === 'revealed' && (
         <div className="p-3.5 rounded-xl border bg-rose-500/10 border-rose-500/30 text-rose-800 dark:text-rose-200 text-xs space-y-1.5">
           <div className="font-extrabold">
-            💡 标准拼写揭晓（已排入课末重练）：{drill.answers[0]}
+            💡 标准拼写揭晓（已排入课末重练）：<LookupText text={drill.answers[0]} />
           </div>
           {diff && (
             <div className="font-mono text-sm tracking-wide">

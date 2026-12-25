@@ -223,7 +223,14 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
                   setSelectedIndices(makeRange(dragStartRef.current, idx));
                 }
               }}
-              onClick={() => handleTapWord(idx)}
+              onClick={(e) => {
+                if (evidenceLocked) {
+                  e.stopPropagation();
+                  openGlobalWordLookup(tok, e.currentTarget.getBoundingClientRect());
+                  return;
+                }
+                handleTapWord(idx);
+              }}
               className={`px-1 py-0.5 rounded-md cursor-pointer transition ${
                 showTarget
                   ? 'bg-emerald-400/35 dark:bg-emerald-500/30 text-slate-900 dark:text-emerald-100 font-bold'
@@ -338,7 +345,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
                   ? `🎯 逻辑零脑补！正确答案：${drill.answer}`
                   : `💡 正确答案是 ${drill.answer}（已排入课末重练）：`}
               </strong>{' '}
-              {drill.explanation}
+              <LookupText text={drill.explanation} />
             </div>
           )}
         </div>

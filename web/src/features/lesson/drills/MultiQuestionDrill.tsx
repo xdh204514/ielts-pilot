@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { shuffleOptions } from '../../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
 import type { DrillComponentProps } from './types';
@@ -121,7 +122,7 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
             <strong className="inline-block px-1.5 py-0.2 mr-2 rounded bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-sans text-xs">
               [{para.label}]
             </strong>
-            {para.text}
+            <LookupText text={para.text} />
           </p>
         ))}
       </div>
@@ -152,7 +153,7 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
                   </span>
                 )}
               </div>
-              <div className="font-bold text-xs sm:text-sm">{q.prompt}</div>
+              <div className="font-bold text-xs sm:text-sm"><LookupText text={q.prompt} /></div>
 
               <div className="space-y-1.5">
                 {q.displayOptions.map((opt, oIdx) => {
@@ -199,7 +200,7 @@ export const MultiQuestionDrill: React.FC<DrillComponentProps<'multi_question_pa
 
               {isFinal && (
                 <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-slate-700 dark:text-slate-200 leading-relaxed">
-                  💡 {q.explanation}
+                  💡 <LookupText text={q.explanation} />
                 </div>
               )}
             </div>

@@ -6,12 +6,14 @@ import {
   Calendar,
   Check,
   Clock,
+  Compass,
   Flame,
   ListChecks,
   Play,
   RefreshCw,
   Sparkles,
   User,
+  X,
 } from 'lucide-react';
 import { db, getStudyDayKey } from '../db/db';
 import { humanizePlannerText } from '../engine/localPlannerL0';
@@ -21,20 +23,26 @@ interface FlowRunnerViewProps {
   plan: StudyPlanRecord | null;
   profile?: UserProfileRecord;
   streakDays?: number;
+  liveDueCount?: number;
   onStartStep: (step: PlaylistStep, stepIndex: number) => void;
   onGoCourse: () => void;
   onGoMe: (section?: 'overview' | 'coach') => void;
   onRefreshL0Plan: () => void;
+  onOpenStageZero?: (mode: 'guide' | 'cat_quiz') => void;
+  onDismissOnboarding?: () => void;
 }
 
 export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   plan,
   profile,
   streakDays = 0,
+  liveDueCount = 0,
   onStartStep,
   onGoCourse,
   onGoMe,
   onRefreshL0Plan,
+  onOpenStageZero,
+  onDismissOnboarding,
 }) => {
   const activityRows = useLiveQuery(() => db.dailyActivity.toArray(), []);
   const lessonRows = useLiveQuery(() => db.lessonProgress.toArray(), []);
@@ -66,8 +74,58 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   const nextStepIdx = firstUnfinishedIdx === -1 ? 0 : firstUnfinishedIdx;
   const progressPct = Math.round((doneStepsCount / Math.max(1, plan.playlist.length)) * 100);
 
+  const showNewcomerBanner = Boolean(
+    profile && !profile.roadmap && !profile.onboardingDone && onOpenStageZero
+  );
+
   return (
     <div className="w-full max-w-5xl xl:max-w-6xl mx-auto space-y-5">
+      {showNewcomerBanner && (
+        <div className="p-4 sm:p-5 rounded-2xl border border-blue-500/30 bg-gradient-to-r from-blue-600/8 via-indigo-500/6 to-transparent dark:from-blue-500/12 dark:via-indigo-500/8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-start gap-3 max-w-2xl">
+            <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+              <Compass className="w-5 h-5" />
+            </div>
+            <div className="space-y-1">
+              <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                第一次接触雅思？无需焦虑，先选最舒服的起步方式
+              </div>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                零基础可直接点下方「开始今日学习」从第 1 阶语音与简单句起步；也可花 1 分钟了解雅思算分规则，或用 3 分钟摸底测出你的跳级起点。
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onOpenStageZero?.('guide')}
+              className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-xs font-bold text-slate-800 dark:text-slate-100 shadow-2xs transition"
+            >
+              📖 1分钟了解雅思与路线
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenStageZero?.('cat_quiz')}
+              className="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-2xs transition"
+            >
+              🧭 3分钟测起点定级
+            </button>
+            {onDismissOnboarding && (
+              <button
+                type="button"
+                onClick={onDismissOnboarding}
+                aria-label="关闭起点引导，直接从零基础第一课开始"
+                className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+                title="我直接从零基础第1课开始"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
       {/* Primary Focus Header Card */}
       <div className="p-6 sm:p-7 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-2xs">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -82,6 +140,11 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
                 <span>连续 {streakDays} 天</span>
               </span>
               <span>· 已完成 {completedLessonsCount} 课</span>
+              {liveDueCount > 0 && (
+                <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 font-bold">
+                  · 待复习 {liveDueCount} 词
+                </span>
+              )}
               {daysUntilExam !== null && daysUntilExam >= 0 && (
                 <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 font-bold">
                   <Calendar className="w-3.5 h-3.5" />

@@ -7,6 +7,7 @@ export interface DrillComponentProps<K extends DrillKind = DrillKind> {
   drillIndex: number;
   lessonId: string;
   attemptNumber?: number;
+  isActive?: boolean;
   externalKeyboardDetected?: boolean;
   forceKeyboardOnly?: boolean;
   onResult: (result: DrillResult) => void;

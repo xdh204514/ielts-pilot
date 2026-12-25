@@ -17,11 +17,33 @@ import { ShadowDrill } from './ShadowDrill';
 import { SvoSpotterDrill } from './SvoSpotterDrill';
 import { TfngDrill } from './TfngDrill';
 
+export const DRILL_KIND_LABELS: Record<ScaffoldedDrill['kind'], string> = {
+  dual_mode_sentence_builder: '连词成句',
+  minimal_pair: '最小对立组辨音',
+  paraphrase_reflex: '同义替换配对',
+  sentence_dictation: '听力整句精听',
+  multi_question_passage: '综合篇章理解',
+  svo_spotter: '句子主干定位',
+  guided_listening_cloze: '听力语境填空',
+  tfng_guided: 'TFNG 定位判断',
+  causal_chain_builder: '因果论证链',
+  speaking_short_shadow: '口语跟读录音',
+  map_labelling: '听力地图方位',
+  mcq_single: '听力单选题',
+  mcq_multi: '听力多选题',
+  matching: '分类配对题',
+  matching_headings: '段落标题配对',
+  gap_completion: '阅读原词填空',
+  reading_endurance_sprint: '20分钟长篇冲刺',
+  paragraph_writing: '段落写作自检',
+};
+
 export interface RenderScaffoldedDrillProps {
   drill: ScaffoldedDrill;
   drillIndex: number;
   lessonId: string;
   attemptNumber?: number;
+  isActive?: boolean;
   externalKeyboardDetected?: boolean;
   forceKeyboardOnly?: boolean;
   onResult: (result: DrillResult) => void;

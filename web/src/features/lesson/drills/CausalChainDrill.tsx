@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { playPronunciation } from '../../../engine/audioEngine';
 import { shuffleArray } from '../../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
@@ -112,7 +113,7 @@ export const CausalChainDrill: React.FC<DrillComponentProps<'causal_chain_builde
       <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-serif leading-loose">
         {templateChunks.map((chunk, i) => {
           const m = chunk.match(/^\[(\d+)\]$/);
-          if (!m) return <span key={i}>{chunk}</span>;
+          if (!m) return <LookupText key={i} text={chunk} />;
           const slotIdx = Number(m[1]);
           const val = filledSlots[slotIdx];
           const evaluated = status !== 'idle';
@@ -204,7 +205,7 @@ export const CausalChainDrill: React.FC<DrillComponentProps<'causal_chain_builde
               : '💡 标准高分示范句揭晓（已排入课末重练）：'}
           </div>
           <div className="font-serif text-sm text-slate-800 dark:text-slate-100">
-            {drill.fullModelSentence}
+            <LookupText text={drill.fullModelSentence} />
           </div>
         </div>
       )}

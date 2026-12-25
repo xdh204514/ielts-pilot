@@ -7,7 +7,7 @@
  *   0.8x / 1.0x / 1.2x speed, single-sentence loop, and show/hide transcript.
  */
 
-import { stopAllAudio } from './audioEngine';
+import { registerAudioStopHook, stopAllAudio } from './audioEngine';
 
 export interface SpriteCue {
   cueId: string;
@@ -129,6 +129,8 @@ export function stopSpriteAudio(): void {
     spriteAudioEl.pause();
   }
 }
+
+registerAudioStopHook(stopSpriteAudio);
 
 export async function playSpriteCueRange(params: {
   meta: LessonAudioSpriteMeta;

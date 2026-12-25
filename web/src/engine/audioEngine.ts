@@ -88,9 +88,25 @@ function getAudioElement(): HTMLAudioElement {
   return sharedAudio;
 }
 
+const audioStopHooks = new Set<() => void>();
+
+export function registerAudioStopHook(fn: () => void): () => void {
+  audioStopHooks.add(fn);
+  return () => {
+    audioStopHooks.delete(fn);
+  };
+}
+
 export function stopAllAudio(): void {
   activePlaySeq++;
   clearCandidateWatchdog();
+  for (const hook of audioStopHooks) {
+    try {
+      hook();
+    } catch {
+      // Ignore cleanup hook errors
+    }
+  }
   if (ttsTimer !== null && typeof window !== 'undefined') {
     window.clearTimeout(ttsTimer);
     ttsTimer = null;

@@ -32,6 +32,7 @@ import {
   markFlowStepDone,
 } from './db/db';
 import { buildOrUpdateDailyPlan } from './engine/localPlannerL0';
+import { stopAllAudio } from './engine/audioEngine';
 import { playMilestoneChord, setSoundEnabled } from './engine/soundEffects';
 import { computeStreakDays } from './engine/streak';
 import { cycleThemeMode, THEME_OPTIONS, useThemeMode, type ThemeMode } from './engine/theme';
@@ -139,7 +140,6 @@ export const App: React.FC = () => {
     open: boolean;
     mode: 'guide' | 'cat_quiz';
   }>({ open: false, mode: 'guide' });
-  const [autoPromptedOnboarding, setAutoPromptedOnboarding] = useState(false);
 
   const [cambridgeOpen, setCambridgeOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
@@ -256,13 +256,10 @@ export const App: React.FC = () => {
     if (profile.roadmap?.entryStageId && route.top === 'today') {
       setSelectedStageId(profile.roadmap.entryStageId);
     }
-    if (!profile.onboardingDone && !autoPromptedOnboarding) {
-      setAutoPromptedOnboarding(true);
-      setStageZeroModal({ open: true, mode: 'guide' });
-    }
-  }, [booting, profile, autoPromptedOnboarding, route.top]);
+  }, [booting, profile, route.top]);
 
   useEffect(() => {
+    stopAllAudio();
     if (route.top === 'course' && route.stageId) {
       setSelectedStageId(route.stageId);
     }
@@ -463,7 +460,11 @@ export const App: React.FC = () => {
         />
       )}
 
-      <GlobalWordLookupLayer accent={profile?.accent || 'en-GB'} onNotify={notify} />
+      <GlobalWordLookupLayer
+        accent={profile?.accent || 'en-GB'}
+        onNotify={notify}
+        onCardEnrolled={() => void refreshPlan(true)}
+      />
 
       {profile &&
         !profile.backupReminderDisabled &&
@@ -723,10 +724,18 @@ export const App: React.FC = () => {
                     plan={plan}
                     profile={profile}
                     streakDays={liveStreakDays}
+                    liveDueCount={dueCount}
                     onStartStep={(step) => handleStartTodayStep(step)}
                     onGoCourse={() => navigateHash('#/course')}
                     onGoMe={(sec) => navigateHash(sec ? `#/me/${sec}` : '#/me')}
                     onRefreshL0Plan={() => void refreshPlan(true)}
+                    onOpenStageZero={(mode) => setStageZeroModal({ open: true, mode })}
+                    onDismissOnboarding={() => {
+                      if (profile) {
+                        void db.profile.update('singleton', { onboardingDone: true });
+                        notify('已开启零基础第 1 阶主线！随时可在「课程」或「我的」重开雅思导览与定级');
+                      }
+                    }}
                   />
                 )}
 
@@ -896,9 +905,6 @@ export const App: React.FC = () => {
             curriculum={curriculum}
             onClose={() => {
               setStageZeroModal((p) => ({ ...p, open: false }));
-              if (profile && !profile.onboardingDone) {
-                void db.profile.update('singleton', { onboardingDone: true });
-              }
             }}
             onApplyRoadmap={handleApplyRoadmap}
           />

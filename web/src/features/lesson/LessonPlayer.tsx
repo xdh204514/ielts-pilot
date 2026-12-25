@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Check, Lock, Monitor, Moon, Paperclip, Star, Sun } from 'lucide-react';
 import { Tooltip } from '../../components/Tooltip';
+import { stopAllAudio } from '../../engine/audioEngine';
 import { playErrorThud, playMilestoneChord } from '../../engine/soundEffects';
 import type { ThemeMode } from '../../engine/theme';
 import type { InteractiveLesson, LessonIndexEntry } from '../../types/curriculum';
@@ -82,6 +83,11 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
     stars: 0 | 1 | 2 | 3;
   } | null>(null);
   const [isWideDrillActive, setIsWideDrillActive] = useState(false);
+
+  useEffect(() => {
+    stopAllAudio();
+    return () => stopAllAudio();
+  }, [step, lesson.lessonId]);
 
   const handleSelectStepTab = (target: 1 | 2 | 3 | 4) => {
     if (isLessonStepUnlocked(target, stepsDoneMask, freeNavigation)) {

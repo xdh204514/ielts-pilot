@@ -90,7 +90,10 @@ export function injectLookupDictForTests(pack: LookupDictPack | null): void {
 export async function loadLookupDictionary(): Promise<LookupDictPack> {
   if (cachedDict) return cachedDict;
   if (inflightLoad) return inflightLoad;
-  inflightLoad = fetch('./packs/lookup_dict.json')
+  const baseUrl =
+    (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
+  const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/lookup_dict.json`;
+  inflightLoad = fetch(packUrl)
     .then(async (res) => {
       if (!res.ok) throw new Error(`词典包加载失败 (${res.status})`);
       const data = (await res.json()) as LookupDictPack;

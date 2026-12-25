@@ -1,4 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import { registerAudioStopHook, stopAllAudio } from '../src/engine/audioEngine';
+import { resolveDefaultEdgeApiOrigin } from '../src/engine/ttsProviders';
 import {
   injectLookupDictForTests,
   lookupEnglishWord,
@@ -125,6 +129,8 @@ describe('Word Lookup Engine & Grounded Slide Tutor', () => {
 
   it('enforces Origin allowlist and returns graceful 503 when /api/tutor has no backend key', async () => {
     expect(isAllowedOrigin('https://ielts.204514.xyz')).toBe(true);
+    expect(isAllowedOrigin('https://xdh204514.github.io')).toBe(true);
+    expect(isAllowedOrigin('https://ielts-pilot.pages.dev')).toBe(true);
     expect(isAllowedOrigin('https://evil.example.com')).toBe(false);
 
     const badOpt = await onRequestOptions({
@@ -151,5 +157,38 @@ describe('Word Lookup Engine & Grounded Slide Tutor', () => {
     });
     expect(goodPost.status).toBe(503);
     expect(goodPost.headers.get('Access-Control-Allow-Origin')).toBe('https://ielts.204514.xyz');
+  });
+
+  it('validates production lookup_dict.json data hygiene, mirror API routing, and audio stop hooks', () => {
+    const dictPath = path.resolve(__dirname, '../public/packs/lookup_dict.json');
+    const realPack = JSON.parse(fs.readFileSync(dictPath, 'utf-8')) as LookupDictPack;
+    const keys = Object.keys(realPack.entries);
+    expect(keys.length).toBeGreaterThan(8000);
+
+    for (const [k, row] of Object.entries(realPack.entries)) {
+      expect(/^[a-z]/.test(k)).toBe(true);
+      expect(Boolean(row.pos && row.pos.trim())).toBe(true);
+      if (row.p) {
+        expect(row.p.includes('ә')).toBe(false);
+        expect(row.p.includes(':')).toBe(false);
+      }
+    }
+
+    const rec = resolveWordSync('recorded', realPack);
+    expect(rec?.headword).toBe('record');
+    expect(rec?.pos).toContain('v.');
+    expect(rec?.zh).toContain('录制');
+
+    const oct = resolveWordSync('octopuses', realPack);
+    expect(oct?.headword).toBe('octopus');
+
+    expect(resolveDefaultEdgeApiOrigin('xdh204514.github.io')).toBe('https://ielts.204514.xyz');
+    expect(resolveDefaultEdgeApiOrigin('ielts.204514.xyz')).toBe('.');
+
+    const hook = vi.fn();
+    const unsub = registerAudioStopHook(hook);
+    stopAllAudio();
+    expect(hook).toHaveBeenCalledTimes(1);
+    unsub();
   });
 });

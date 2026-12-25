@@ -575,11 +575,19 @@ export async function askSlideTutor(
     return { answer: answer.trim(), sourceLabel: '个人直连模型' };
   }
 
-  // 2. Try zero-config Cloudflare Pages Edge Function (/api/tutor)
+  // 2. Try zero-config Cloudflare Pages Edge Function (/api/tutor; cross-origin fallback on github.io mirror)
+  const edgeOrigin =
+    typeof window !== 'undefined' && window.location?.hostname?.toLowerCase().endsWith('github.io')
+      ? 'https://ielts.204514.xyz'
+      : '';
+  const tutorUrl = `${edgeOrigin}/api/tutor`;
+  const ac = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const timer = ac ? setTimeout(() => ac.abort(), 9000) : null;
   try {
-    const resp = await fetch('/api/tutor', {
+    const resp = await fetch(tutorUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
+      signal: ac?.signal,
       body: JSON.stringify({
         question: params.question,
         slideContext,
@@ -593,6 +601,8 @@ export async function askSlideTutor(
     }
   } catch {
     // Fall through to copy/BYOK guidance
+  } finally {
+    if (timer !== null) clearTimeout(timer);
   }
 
   throw new Error('TUTOR_FALLBACK_COPY');

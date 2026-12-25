@@ -63,7 +63,10 @@ export const AntiCheatKeyboard: React.FC<AntiCheatKeyboardProps> = memo(
     };
 
     return (
-      <div className="no-touch-callout rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/95 dark:bg-slate-900/95 p-2.5 sm:p-3.5 space-y-2 shadow-inner">
+      <div
+        data-no-lookup="true"
+        className="no-touch-callout rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100/95 dark:bg-slate-900/95 p-2.5 sm:p-3.5 space-y-2 shadow-inner"
+      >
         <div className="flex items-center justify-between px-1 text-[11px] text-slate-500 dark:text-slate-400">
           <span>纯净拼写键盘 · 无候选词干扰</span>
           <button

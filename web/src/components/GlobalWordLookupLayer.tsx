@@ -16,6 +16,7 @@ import {
 interface GlobalWordLookupLayerProps {
   accent?: 'en-GB' | 'en-AU';
   onNotify: (msg: string) => void;
+  onCardEnrolled?: () => void;
 }
 
 function isInsideForbiddenLookupZone(node: Node | null): boolean {
@@ -89,6 +90,7 @@ function extractWordAtPoint(clientX: number, clientY: number): {
 export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   accent = 'en-GB',
   onNotify,
+  onCardEnrolled,
 }) => {
   const [activeQuery, setActiveQuery] = useState<GlobalWordLookupPayload | null>(null);
   const [loading, setLoading] = useState(false);
@@ -282,7 +284,8 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       },
     });
     playSuccessDing();
-    onNotify(`已将「${word}」加入我的 FSRS 记忆复习库`);
+    onCardEnrolled?.();
+    onNotify(`已将「${word}」加入我的背词复习库（今日待复习已同步更新）`);
   };
 
   if (typeof document === 'undefined') return null;

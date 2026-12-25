@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { stopAllAudio } from '../../../engine/audioEngine';
 import { stopSpriteAudio } from '../../../engine/spriteAudio';
 import { shuffleArray, shuffleOptions } from '../../../engine/shuffle';
@@ -178,7 +179,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
               >
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-bold text-xs sm:text-sm">
-                    Q{qIdx + 1}. {q.prompt}
+                    Q{qIdx + 1}. <LookupText text={q.prompt} />
                   </span>
                   {status === 'retry' && (
                     <span className={`font-extrabold ${wasRight ? 'text-emerald-600' : 'text-rose-600'}`}>
@@ -220,7 +221,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
                 </div>
                 {isFinal && (
                   <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-slate-700 dark:text-slate-200 leading-relaxed">
-                    💡 {q.explanation}
+                    💡 <LookupText text={q.explanation} />
                   </div>
                 )}
               </div>
@@ -231,7 +232,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
         preparedMulti && (
           <div className="space-y-2.5 text-xs">
             <div className="flex items-center justify-between gap-2">
-              <div className="font-bold text-xs sm:text-sm">{drill.prompt}</div>
+              <div className="font-bold text-xs sm:text-sm"><LookupText text={drill.prompt} /></div>
               <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 font-extrabold shrink-0">
                 已选 {multiPicked.length} / {drill.choose} 项
               </span>
@@ -279,7 +280,7 @@ export const McqDrill: React.FC<McqDrillProps> = ({
             )}
             {isFinal && drill.explanation && (
               <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-slate-700 dark:text-slate-200 leading-relaxed">
-                💡 {drill.explanation}
+                💡 <LookupText text={drill.explanation} />
               </div>
             )}
           </div>
@@ -292,7 +293,8 @@ export const McqDrill: React.FC<McqDrillProps> = ({
           <div className="mt-2 space-y-1 font-serif text-slate-600 dark:text-slate-300">
             {drill.audioScript.map((line, i) => (
               <p key={i}>
-                <strong className="font-sans">Speaker {line.speaker}:</strong> {line.text}
+                <strong className="font-sans">Speaker {line.speaker}:</strong>{' '}
+                <LookupText text={line.text} />
               </p>
             ))}
           </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { stopAllAudio } from '../../../engine/audioEngine';
 import { stopSpriteAudio } from '../../../engine/spriteAudio';
 import { playErrorThud, playSuccessDing } from '../../../engine/soundEffects';
@@ -110,7 +111,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
         <div key={lIdx} className="leading-loose">
           {parts.map((part, pIdx) => {
             const m = part.match(/^\[(\d+)\]$/);
-            if (!m) return <span key={pIdx}>{part}</span>;
+            if (!m) return <LookupText key={pIdx} text={part} />;
             const slotIdx = Number(m[1]);
             const locked = isFinal || status === 'retry' || Boolean(lockedRight[slotIdx]);
             const wasRight = lockedRight[slotIdx];
@@ -187,7 +188,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
 
       {drill.source === 'reading' && drill.passage && (
         <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-serif text-xs sm:text-sm leading-relaxed">
-          {drill.passage}
+          <LookupText text={drill.passage} />
         </div>
       )}
 
@@ -203,7 +204,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
 
       {isFinal && drill.explanation && (
         <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
-          💡 {drill.explanation}
+          💡 <LookupText text={drill.explanation} />
         </div>
       )}
 
@@ -213,7 +214,8 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
           <div className="mt-2 space-y-1 font-serif text-slate-600 dark:text-slate-300">
             {drill.audioScript.map((line, i) => (
               <p key={i}>
-                <strong className="font-sans">Speaker {line.speaker}:</strong> {line.text}
+                <strong className="font-sans">Speaker {line.speaker}:</strong>{' '}
+                <LookupText text={line.text} />
               </p>
             ))}
           </div>

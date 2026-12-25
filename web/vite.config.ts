@@ -88,7 +88,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
+        // Keep atomic precache ultra-lean (~210KB gzipped app shell + curriculum manifest);
+        // large lesson/dictionary/vocabulary packs use StaleWhileRevalidate runtimeCaching below!
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}', 'packs/v6/manifest.json'],
         globIgnores: ['**/404.html', '**/wasm/**', '**/audio/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
@@ -107,6 +109,21 @@ export default defineConfig({
         ],
         // G5 + V7.1: Cache local pre-generated audio sprites, on-demand Harper WASM & CORS-enabled audio sources; NEVER cache opaque Youdao/Baidu!
         runtimeCaching: [
+          {
+            urlPattern: /\/packs\/.*\.json$/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'ielts-data-packs-v7',
+              expiration: {
+                maxEntries: 32,
+                maxAgeSeconds: 60 * 60 * 24 * 90,
+                purgeOnQuotaError: true,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
           {
             urlPattern: /\/wasm\/.*\.wasm$/i,
             handler: 'CacheFirst',
@@ -138,7 +155,7 @@ export default defineConfig({
             },
           },
           {
-            urlPattern: /\/api\/tts(?:\?.*)?$/i,
+            urlPattern: /^(?:https:\/\/ielts\.204514\.xyz)?\/api\/tts(?:\?.*)?$/i,
             handler: 'CacheFirst',
             options: {
               cacheName: 'ielts-tts-cors-v7',

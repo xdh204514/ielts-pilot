@@ -29,6 +29,7 @@ export function isAllowedOrigin(origin) {
   if (!origin || typeof origin !== 'string') return false;
   const clean = origin.trim().replace(/\/+$/, '');
   if (ALLOWED_EXACT_ORIGINS.has(clean)) return true;
+  if (/^https:\/\/([a-z0-9-]+\.)?ielts-pilot\.pages\.dev$/i.test(clean)) return true;
   if (/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(clean)) return true;
   return false;
 }
@@ -58,7 +59,10 @@ function authorizeRequest(request, reqUrl) {
 
   // Same-origin fetch with `<meta name="referrer" content="no-referrer">` sends Sec-Fetch-Site: same-origin
   const secFetchSite = (request.headers.get('Sec-Fetch-Site') || '').toLowerCase();
-  if (secFetchSite === 'same-origin' && SELF_HOSTNAMES.has(reqUrl.hostname)) {
+  const isSelfHost =
+    SELF_HOSTNAMES.has(reqUrl.hostname) ||
+    /^([a-z0-9-]+\.)?ielts-pilot\.pages\.dev$/i.test(reqUrl.hostname);
+  if (secFetchSite === 'same-origin' && isSelfHost) {
     return { allowed: true, corsOrigin: reqUrl.origin };
   }
 

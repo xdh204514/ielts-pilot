@@ -55,12 +55,23 @@ export function markProviderFailure(providerId: string, nowMs: number = Date.now
   });
 }
 
+export function resolveDefaultEdgeApiOrigin(hostnameOverride?: string): string {
+  const host =
+    hostnameOverride ??
+    (typeof window !== 'undefined' && window.location?.hostname ? window.location.hostname : '');
+  if (host && host.toLowerCase().endsWith('github.io')) {
+    return 'https://ielts.204514.xyz';
+  }
+  return '.';
+}
+
 export function getConfiguredTtsEndpoints(rawEnv?: string): string[] {
+  const defaultEndpoint = `${resolveDefaultEdgeApiOrigin()}/api/tts`;
   const envStr =
     rawEnv ??
     (typeof import.meta !== 'undefined' && import.meta.env?.VITE_TTS_ENDPOINTS
       ? String(import.meta.env.VITE_TTS_ENDPOINTS)
-      : './api/tts');
+      : defaultEndpoint);
 
   return envStr
     .split(',')

@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { playErrorThud, playSuccessDing } from '../../../engine/soundEffects';
 import { isAnswerAccepted } from '../../../engine/spellDiff';
 import { DrillAudioBar } from './DrillAudioBar';
@@ -91,7 +92,7 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
       <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-serif leading-[2.3]">
         {chunks.map((c, idx) => {
           const m = c.match(/^\[(\d+)\]$/);
-          if (!m) return <span key={idx}>{c}</span>;
+          if (!m) return <LookupText key={idx} text={c} />;
           const sIdx = Number(m[1]);
           const val = inputs[sIdx] || '';
           const evaluated = checkedStatus !== 'idle';
@@ -162,16 +163,20 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
           <div className="font-extrabold text-emerald-700 dark:text-emerald-300">
             ✅ 连贯语流精听全对！
           </div>
-          <div className="font-serif text-slate-600 dark:text-slate-300">原文：{drill.speakText}</div>
+          <div className="font-serif text-slate-600 dark:text-slate-300">
+            原文：<LookupText text={drill.speakText} />
+          </div>
         </div>
       )}
 
       {checkedStatus === 'revealed' && (
         <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs space-y-1">
           <div className="font-extrabold text-rose-700 dark:text-rose-300">
-            💡 标准填词（本题已排入本课末尾重练队列）：{drill.expectedWords.join(' / ')}
+            💡 标准填词（本题已排入本课末尾重练队列）：<LookupText text={drill.expectedWords.join(' / ')} />
           </div>
-          <div className="font-serif text-slate-600 dark:text-slate-300">原文：{drill.speakText}</div>
+          <div className="font-serif text-slate-600 dark:text-slate-300">
+            原文：<LookupText text={drill.speakText} />
+          </div>
         </div>
       )}
     </div>

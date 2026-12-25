@@ -95,7 +95,10 @@ export const ExemptionQuizModal: React.FC<ExemptionQuizModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto flex items-start justify-center">
-      <div className="my-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full p-5 sm:p-7 space-y-5 shadow-2xl">
+      <div
+        data-no-lookup="true"
+        className="my-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full p-5 sm:p-7 space-y-5 shadow-2xl"
+      >
         <div className="flex items-start justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4">
           <div className="space-y-1">
             <span className="px-2.5 py-0.5 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 text-xs font-extrabold">

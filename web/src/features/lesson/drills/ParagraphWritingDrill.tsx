@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { LocalGrammarHintsPanel } from '../../../components/LocalGrammarHintsPanel';
+import { LookupText } from '../../../components/LookupText';
 import { db, evaluateStar3, recordPracticeActivity } from '../../../db/db';
 import { playErrorThud, playSuccessDing } from '../../../engine/soundEffects';
 import { runLocalWritingCheck } from '../../../engine/writingCheck';
@@ -130,7 +131,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
       </div>
 
       <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2">
-        <div className="font-bold text-sm leading-relaxed">{drill.prompt}</div>
+        <div className="font-bold text-sm leading-relaxed"><LookupText text={drill.prompt} /></div>
 
         {drill.chartSpec && (
           <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
@@ -141,7 +142,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
               <div className="flex flex-wrap items-center gap-1.5">
                 {drill.chartSpec.steps.map((st, idx) => (
                   <span key={idx} className="px-2.5 py-1 rounded-lg bg-blue-500/10 font-mono">
-                    {idx + 1}. {st}
+                    {idx + 1}. <LookupText text={st} />
                   </span>
                 ))}
               </div>

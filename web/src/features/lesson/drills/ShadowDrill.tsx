@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { db, generateUuidV7 } from '../../../db/db';
 import { playPronunciation } from '../../../engine/audioEngine';
 import { playErrorThud, playSuccessDing } from '../../../engine/soundEffects';
@@ -188,7 +189,7 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
           >
             <div className="space-y-0.5">
               <div className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100">
-                {idx + 1}. {s.en}
+                {idx + 1}. <LookupText text={s.en} />
               </div>
               <div className="text-[11px] text-slate-500">{s.zh}</div>
             </div>

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { stopAllAudio } from '../../../engine/audioEngine';
 import { stopSpriteAudio } from '../../../engine/spriteAudio';
 import { shuffleArray } from '../../../engine/shuffle';
@@ -144,7 +145,7 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
               <strong className="inline-block px-1.5 py-0.2 mr-2 rounded bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-sans text-xs">
                 [{p.label}]
               </strong>
-              {p.text}
+              <LookupText text={p.text} />
             </p>
           ))}
         </div>
@@ -229,7 +230,7 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
 
       {isFinal && drill.explanation && (
         <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
-          💡 {drill.explanation}
+          💡 <LookupText text={drill.explanation} />
         </div>
       )}
 

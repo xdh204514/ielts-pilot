@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
 import type { DrillComponentProps } from './types';
 
@@ -166,7 +167,7 @@ export const SvoSpotterDrill: React.FC<DrillComponentProps<'svo_spotter'>> = ({
           }`}
         >
           <strong>{status === 'solved' ? '🎯 一眼命中脊椎骨！' : '💡 主干揭晓（已排入课末重练）：'}</strong>{' '}
-          {drill.explanation}
+          <LookupText text={drill.explanation} />
         </div>
       )}
     </div>

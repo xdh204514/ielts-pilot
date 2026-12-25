@@ -544,7 +544,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
 
         {/* ==================== MODE 2: PURE-LOCAL CAT ADAPTIVE QUIZ ==================== */}
         {mode === 'cat_quiz' && currentQuestion && (
-          <div className="p-5 sm:p-7 space-y-5">
+          <div data-no-lookup="true" className="p-5 sm:p-7 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <div className="flex items-center gap-2">
                 <span className="px-2.5 py-1 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold">

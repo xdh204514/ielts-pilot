@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { playPronunciation } from '../../../engine/audioEngine';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
+import { playPronunciation, stopAllAudio } from '../../../engine/audioEngine';
 import { shuffleArray } from '../../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
 import type { InteractiveLesson, SyllableVocabDrill } from '../../../types/curriculum';
@@ -68,10 +69,13 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
     return sh;
   }, [lesson.lessonId, currentVocab, currentEntry?.pass, attemptSeed]);
 
+  const nextBtnRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
-    if (currentVocab) {
+    if (cursor > 0 && currentVocab) {
       playPronunciation({ text: currentVocab.word, wordOnly: currentVocab.word, rate: 0.96 });
     }
+    return () => stopAllAudio();
   }, [cursor, currentVocab]);
 
   if (!currentVocab) return null;
@@ -87,6 +91,7 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
     playSuccessDing();
     playPronunciation({ text: currentVocab.word, wordOnly: currentVocab.word, rate: 1.0 });
     setCompletedKeys((prev) => ({ ...prev, [entryKey]: true }));
+    window.setTimeout(() => nextBtnRef.current?.focus(), 60);
 
     // B4: Words using hints on > 50% of syllables are re-queued at the end of Step 2!
     if (hintsForThisWord > currentVocab.syllables.length / 2) {
@@ -253,7 +258,10 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
         </div>
 
         {!isCurrentWordComplete ? (
-          <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <div
+            data-no-lookup="true"
+            className="flex flex-wrap items-center justify-center gap-2.5 pt-1"
+          >
             {shuffledSyllables.map((blk, bIdx) => {
               const used = pickedBlockIndices.includes(bIdx);
               return (
@@ -276,12 +284,13 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
         ) : (
           <div className="p-3.5 rounded-2xl bg-emerald-500/12 border border-emerald-500/30 text-xs sm:text-sm space-y-1 max-w-xl mx-auto">
             <div className="font-extrabold text-emerald-700 dark:text-emerald-300">
-              🎉 音节拼装成功：{currentVocab.syllables.join(' · ')} ➔ {currentVocab.word}
+              🎉 音节拼装成功：{currentVocab.syllables.join(' · ')} ➔{' '}
+              <LookupText text={currentVocab.word} />
             </div>
             {currentVocab.morphemeTip && (
               <div className="text-slate-700 dark:text-slate-200 leading-relaxed">
                 🧬 <strong>词根词缀助记：</strong>
-                {currentVocab.morphemeTip}
+                <LookupText text={currentVocab.morphemeTip} />
               </div>
             )}
           </div>
@@ -312,11 +321,12 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
         </button>
 
         <button
+          ref={nextBtnRef}
           type="button"
           onClick={handleAdvanceNext}
-          className={`px-5 py-2.5 rounded-xl text-white text-xs font-extrabold shadow-xs ${
+          className={`px-5 py-2.5 rounded-xl text-white text-xs font-extrabold shadow-xs transition ${
             cursor + 1 < queue.length ? 'bg-blue-600' : 'bg-emerald-600'
-          }`}
+          } ${isCurrentWordComplete ? 'ring-2 ring-blue-400/60' : 'opacity-80'}`}
         >
           {cursor + 1 < queue.length
             ? `下一个词 (${cursor + 1}/${queue.length}) →`

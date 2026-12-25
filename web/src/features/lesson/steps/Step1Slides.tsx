@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { LookupText } from '../../../components/LookupText';
-import { playPronunciation } from '../../../engine/audioEngine';
+import { playPronunciation, stopAllAudio } from '../../../engine/audioEngine';
 import { shuffleOptions } from '../../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
 import type { InteractiveLesson } from '../../../types/curriculum';
@@ -33,6 +33,24 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
   const [passedSlides, setPassedSlides] = useState<Record<string, boolean>>({});
   const [wrongPicks, setWrongPicks] = useState<Record<string, number[]>>({});
   const [retryCounter, setRetryCounter] = useState<Record<string, number>>({});
+  const [shakeQuickCheck, setShakeQuickCheck] = useState(false);
+  const quickCheckRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    stopAllAudio();
+    setShakeQuickCheck(false);
+  }, [slideIdx, lesson.lessonId]);
+
+  const spotlightUnansweredQuickCheck = (msg: string) => {
+    playErrorThud();
+    onNotify(msg);
+    setShakeQuickCheck(false);
+    window.requestAnimationFrame(() => {
+      setShakeQuickCheck(true);
+      quickCheckRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    window.setTimeout(() => setShakeQuickCheck(false), 750);
+  };
 
   useEffect(() => {
     setSlideIdx(0);
@@ -66,9 +84,12 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
       (s) => s.quickCheck && !passedSlides[s.slideId]
     );
     if (firstUnpassedIdx >= 0) {
-      playErrorThud();
-      setSlideIdx(firstUnpassedIdx);
-      onNotify(`请先答对第 ${firstUnpassedIdx + 1} 张教案卡的快问快答，再进入第 2 步`);
+      if (firstUnpassedIdx !== slideIdx) {
+        setSlideIdx(firstUnpassedIdx);
+      }
+      spotlightUnansweredQuickCheck(
+        `请先答对第 ${firstUnpassedIdx + 1} 张教案卡的快问快答，再进入第 2 步`
+      );
       return;
     }
     playSuccessDing();
@@ -172,10 +193,17 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
       )}
 
       {currentSlide.quickCheck && shuffledQuickCheck && (
-        <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950 space-y-3">
+        <div
+          ref={quickCheckRef}
+          className={`p-4 sm:p-5 rounded-2xl border bg-slate-50/70 dark:bg-slate-950 space-y-3 transition-shadow ${
+            shakeQuickCheck
+              ? 'animate-shake border-amber-500 ring-2 ring-amber-400/50'
+              : 'border-slate-200 dark:border-slate-800'
+          }`}
+        >
           <div className="flex items-center justify-between gap-2">
             <div className="text-xs sm:text-sm font-extrabold">
-              ❓ 10 秒快问快答：{currentSlide.quickCheck.question}
+              ❓ 10 秒快问快答：<LookupText text={currentSlide.quickCheck.question} />
             </div>
             {slidePassed && (
               <span className="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 shrink-0">
@@ -263,8 +291,7 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
             type="button"
             onClick={() => {
               if (currentSlide.quickCheck && !slidePassed) {
-                playErrorThud();
-                onNotify('请先答对当前卡片的 10 秒快问快答，再翻到下一张');
+                spotlightUnansweredQuickCheck('请先答对上方「10 秒快问快答」，再翻到下一张卡片');
                 return;
               }
               playKeyClick();
