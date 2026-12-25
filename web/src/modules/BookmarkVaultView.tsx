@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { BookmarkDrawerModal } from '../components/BookmarkDrawerModal';
+import { Tooltip } from '../components/Tooltip';
 import {
   db,
   exportExternalResourcePack,
@@ -156,8 +157,12 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
           )}
         </div>
 
-        <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-          <span className="truncate max-w-[200px] font-mono">{bm.cleanUrl}</span>
+        <div className="pt-2 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+          <Tooltip side="top" maxWidthClass="max-w-md" content={bm.cleanUrl}>
+            <span className="truncate max-w-[220px] xl:max-w-[300px] font-mono cursor-default">
+              {bm.cleanUrl}
+            </span>
+          </Tooltip>
           <button
             type="button"
             onClick={() => {

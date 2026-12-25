@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { DualModeSentenceBuilder } from '../components/DualModeSentenceBuilder';
+import { Tooltip } from '../components/Tooltip';
 import {
   loadHundredSentencesV6,
   recordItemOutcome,
@@ -145,32 +146,45 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
               const active = s.sentenceId === currentSentence.sentenceId;
               const done = solvedSet[s.sentenceId];
               return (
-                <button
+                <Tooltip
                   key={s.sentenceId}
-                  type="button"
-                  onClick={() => {
-                    setSelectedId(s.sentenceId);
-                    setShowBuilder(false);
-                  }}
-                  className={`w-full px-4 py-3 text-left flex items-center justify-between gap-2 transition ${
-                    active
-                      ? 'bg-blue-600/8 dark:bg-blue-500/12 border-l-4 border-l-blue-600'
-                      : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
-                  }`}
+                  side="right"
+                  maxWidthClass="max-w-md"
+                  content={
+                    <div className="space-y-1">
+                      <div className="text-[11px] text-blue-300 font-semibold">
+                        #{s.sentenceId} · {s.category}
+                      </div>
+                      <div className="font-serif text-white leading-relaxed">{s.fullSentence}</div>
+                    </div>
+                  }
                 >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
-                        #{s.sentenceId}
-                      </span>
-                      <span className="text-[10px] text-slate-400 truncate">{s.category}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedId(s.sentenceId);
+                      setShowBuilder(false);
+                    }}
+                    className={`w-full px-4 py-3 text-left flex items-center justify-between gap-2 transition ${
+                      active
+                        ? 'bg-blue-600/8 dark:bg-blue-500/12 border-l-4 border-l-blue-600'
+                        : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="font-mono text-[11px] font-extrabold text-blue-600 dark:text-blue-400">
+                          #{s.sentenceId}
+                        </span>
+                        <span className="text-[11px] text-slate-400 truncate">{s.category}</span>
+                      </div>
+                      <div className="text-xs sm:text-sm font-serif text-slate-700 dark:text-slate-200 line-clamp-2 leading-snug mt-0.5">
+                        {s.fullSentence}
+                      </div>
                     </div>
-                    <div className="text-xs font-serif text-slate-700 dark:text-slate-200 truncate mt-0.5">
-                      {s.fullSentence}
-                    </div>
-                  </div>
-                  {done && <span className="text-xs font-extrabold text-emerald-500 shrink-0">✓</span>}
-                </button>
+                    {done && <span className="text-xs font-extrabold text-emerald-500 shrink-0">✓</span>}
+                  </button>
+                </Tooltip>
               );
             })}
           </div>

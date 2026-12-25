@@ -67,11 +67,11 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   const progressPct = Math.round((doneStepsCount / Math.max(1, plan.playlist.length)) * 100);
 
   return (
-    <div className="max-w-3xl mx-auto space-y-5">
+    <div className="w-full max-w-5xl xl:max-w-6xl mx-auto space-y-5">
       {/* Primary Focus Header Card */}
       <div className="p-6 sm:p-7 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 shadow-2xs">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="space-y-2 max-w-xl">
+          <div className="space-y-2 max-w-3xl">
             <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold">
                 <Clock className="w-3.5 h-3.5" />
@@ -238,7 +238,9 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
                   }`}
                 >
                   <span>{isDone ? '已完成' : `${step.estimatedMinutes} 分钟`}</span>
-                  {!isDone && <ArrowRight className="w-3.5 h-3.5" />}
+                  {!isDone && (
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                  )}
                 </span>
               </button>
             );

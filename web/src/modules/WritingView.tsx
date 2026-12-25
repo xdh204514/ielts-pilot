@@ -8,6 +8,7 @@ import {
   recordPracticeActivity,
 } from '../db/db';
 import { LocalGrammarHintsPanel } from '../components/LocalGrammarHintsPanel';
+import { Tooltip } from '../components/Tooltip';
 import { playSuccessDing } from '../engine/soundEffects';
 import { runLocalWritingCheck } from '../engine/writingCheck';
 import {
@@ -395,24 +396,39 @@ export const WritingView: React.FC<WritingViewProps> = ({
         <div className="lg:flex-1 lg:min-h-0 lg:flex lg:flex-col rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden shadow-xs">
           {/* Topic Pill Strip & Exam Timer */}
           <div className="px-4 py-2.5 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm shrink-0">
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5 min-w-0">
               {promptsByType.map((p, i) => (
-                <button
+                <Tooltip
                   key={p.itemId}
-                  type="button"
-                  onClick={() => setSelectedIdx(i)}
-                  className={`px-3 py-1.5 rounded-xl font-bold transition ${
-                    i === selectedIdx
-                      ? 'bg-blue-600 text-white'
-                      : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400'
-                  }`}
+                  side="bottom"
+                  maxWidthClass="max-w-sm"
+                  content={
+                    <div className="space-y-0.5">
+                      <div className="font-bold">
+                        题 {i + 1} · {p.title}
+                      </div>
+                      <div className="text-slate-300 line-clamp-2">{p.prompt}</div>
+                    </div>
+                  }
                 >
-                  题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.topicTag] || p.topicTag}
-                </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedIdx(i)}
+                    className={`px-3 py-1.5 rounded-xl font-bold transition ${
+                      i === selectedIdx
+                        ? 'bg-blue-600 text-white'
+                        : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400'
+                    }`}
+                  >
+                    题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.topicTag] || p.topicTag}
+                  </button>
+                </Tooltip>
               ))}
-              <span className="ml-1 font-bold text-slate-700 dark:text-slate-200 truncate max-w-[240px]">
-                {currentPrompt.title}
-              </span>
+              <Tooltip side="bottom" maxWidthClass="max-w-md" content={currentPrompt.title}>
+                <span className="ml-1 font-bold text-slate-700 dark:text-slate-200 truncate max-w-[220px] sm:max-w-md xl:max-w-xl cursor-default">
+                  {currentPrompt.title}
+                </span>
+              </Tooltip>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -529,9 +545,9 @@ export const WritingView: React.FC<WritingViewProps> = ({
                         key={col.phrase}
                         className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800"
                       >
-                        <div className="min-w-0">
-                          <div className="font-mono font-semibold truncate">{col.phrase}</div>
-                          <div className="text-slate-500 truncate">{col.zh}</div>
+                        <div className="min-w-0 space-y-0.5">
+                          <div className="font-mono font-semibold leading-snug break-words">{col.phrase}</div>
+                          <div className="text-slate-500 dark:text-slate-400 leading-snug">{col.zh}</div>
                         </div>
                         <button
                           type="button"

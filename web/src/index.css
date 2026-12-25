@@ -23,6 +23,19 @@ label {
   touch-action: manipulation;
 }
 
+/* Restore pointer & disabled cursors removed by Tailwind CSS v4 preflight */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href],
+summary {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
 /* G1: Ensure >=16px font size on form inputs so iOS Safari never auto-zooms on focus */
 input,
 textarea,

@@ -23,6 +23,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import type { MeSectionId } from '../app/Router';
+import { Tooltip } from '../components/Tooltip';
 import { db, getRecentDayKeys, getStudyDayKey } from '../db/db';
 import { THEME_OPTIONS, type ThemeMode } from '../engine/theme';
 import type { CurriculumManifestV6 } from '../types/curriculum';
@@ -103,14 +104,14 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   const lessonRows = useLiveQuery(() => db.lessonProgress.toArray(), []) ?? [];
 
   const activityMap = useMemo(() => {
-    const m = new Map<string, number>();
+    const m = new Map<string, { score: number; row: (typeof activityRows)[number] }>();
     for (const row of activityRows) {
       const score =
         (row.reviewsCount || 0) +
         (row.listeningCount || 0) +
         (row.readingCount || 0) * 3 +
         (row.outputCount || 0) * 10;
-      m.set(row.dayKey, score);
+      m.set(row.dayKey, { score, row });
     }
     return m;
   }, [activityRows]);
@@ -202,7 +203,9 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               </div>
               <div className="grid grid-cols-7 gap-2">
                 {recent28Keys.map((dk) => {
-                  const score = activityMap.get(dk) || 0;
+                  const entry = activityMap.get(dk);
+                  const score = entry?.score || 0;
+                  const row = entry?.row;
                   const isToday = dk === todayKey;
                   let bgCls = 'bg-slate-100 dark:bg-slate-800/80 text-slate-400';
                   if (score >= 40) bgCls = 'bg-emerald-600 text-white';
@@ -210,15 +213,33 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                   else if (score >= 8) bgCls = 'bg-emerald-400/60';
                   else if (score > 0) bgCls = 'bg-emerald-300/40';
                   return (
-                    <div
+                    <Tooltip
                       key={dk}
-                      title={`${dk}: 练习热度 ${score}`}
-                      className={`h-8 rounded-lg flex items-center justify-center text-xs font-mono ${bgCls} ${
-                        isToday ? 'ring-2 ring-blue-500 font-extrabold' : ''
-                      }`}
+                      side="top"
+                      content={
+                        <div className="space-y-0.5">
+                          <div className="font-bold">
+                            {dk} {isToday ? '（今天）' : ''}
+                          </div>
+                          {row && score > 0 ? (
+                            <div className="text-slate-200">
+                              记忆复习 {row.reviewsCount || 0} 词 · 听力 {row.listeningCount || 0} 题 · 阅读{' '}
+                              {row.readingCount || 0} 篇 · 说写输出 {row.outputCount || 0} 次
+                            </div>
+                          ) : (
+                            <div className="text-slate-400">当日暂无有效训练记录</div>
+                          )}
+                        </div>
+                      }
                     >
-                      {dk.slice(5)}
-                    </div>
+                      <div
+                        className={`h-9 rounded-lg flex items-center justify-center text-xs font-mono cursor-default transition hover:scale-105 hover:ring-2 hover:ring-blue-400 ${bgCls} ${
+                          isToday ? 'ring-2 ring-blue-500 font-extrabold' : ''
+                        }`}
+                      >
+                        {dk.slice(5)}
+                      </div>
+                    </Tooltip>
                   );
                 })}
               </div>
@@ -356,7 +377,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
 
       {/* 6. SETTINGS */}
       {section === 'settings' && (
-        <div className="max-w-2xl p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5 text-sm shadow-2xs">
+        <div className="max-w-3xl xl:max-w-4xl p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-5 text-sm shadow-2xs">
           <div className="text-base sm:text-lg font-extrabold">训练偏好与系统设置</div>
 
           <div className="space-y-4 divide-y divide-slate-100 dark:divide-slate-800">
@@ -562,7 +583,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
 
       {/* 7. ABOUT & LICENSES */}
       {section === 'about' && (
-        <div className="max-w-2xl p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 text-sm leading-relaxed shadow-2xs">
+        <div className="max-w-3xl xl:max-w-4xl p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4 text-sm leading-relaxed shadow-2xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-base sm:text-lg font-extrabold inline-flex items-center gap-2">
               <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" />

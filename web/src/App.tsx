@@ -21,6 +21,7 @@ import {
   type PracticeModuleId,
 } from './app/Router';
 import { IpadInstallBanner } from './components/IpadInstallBanner';
+import { Tooltip } from './components/Tooltip';
 import {
   applyRoadmapAndExemptions,
   bootstrapStarterPackIfNeeded,
@@ -97,9 +98,27 @@ function detectStandalonePwa(): boolean {
 }
 
 const TOP_DESTINATIONS = [
-  { id: 'today' as const, hash: '#/today', Icon: ListChecks, label: '今天' },
-  { id: 'course' as const, hash: '#/course', Icon: BookOpen, label: '课程' },
-  { id: 'me' as const, hash: '#/me', Icon: User, label: '我的' },
+  {
+    id: 'today' as const,
+    hash: '#/today',
+    Icon: ListChecks,
+    label: '今天',
+    hint: '每日自适应任务清单与待复习执行',
+  },
+  {
+    id: 'course' as const,
+    hash: '#/course',
+    Icon: BookOpen,
+    label: '课程',
+    hint: '六阶 60 课互动教案与专项训练入口',
+  },
+  {
+    id: 'me' as const,
+    hash: '#/me',
+    Icon: User,
+    label: '我的',
+    hint: '四千词库、错题本、热力图与设置备份',
+  },
 ];
 
 export const App: React.FC = () => {
@@ -483,60 +502,109 @@ export const App: React.FC = () => {
 
       <div className="flex-1 min-h-0 flex">
         {!isImmersiveShell && (
-          <aside className="hidden md:flex w-20 h-full bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex-col items-center justify-between py-4 shrink-0 select-none">
-            <div className="space-y-4 flex flex-col items-center w-full px-2.5">
-              <button
-                type="button"
-                onClick={() => navigateHash('#/today')}
-                title="IELTS Pilot · 雅思领航舱 V7"
-                className="w-11 h-11 rounded-2xl bg-blue-600/10 text-blue-600 dark:text-blue-400 flex items-center justify-center hover:bg-blue-600/15 transition"
-              >
-                <Compass className="w-5 h-5" strokeWidth={2} />
-              </button>
+          <aside className="hidden md:flex md:w-20 xl:w-56 h-full bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex-col items-center xl:items-stretch justify-between py-4 shrink-0 select-none transition-[width] duration-200">
+            <div className="space-y-4 flex flex-col items-center xl:items-stretch w-full px-2.5 xl:px-3.5">
+              <Tooltip side="right" content="返回今日学习主线 (IELTS Pilot V7)">
+                <button
+                  type="button"
+                  onClick={() => navigateHash('#/today')}
+                  className="w-11 h-11 xl:w-full xl:h-auto xl:px-3 xl:py-2.5 rounded-2xl bg-blue-600/10 hover:bg-blue-600/15 text-blue-600 dark:text-blue-400 flex items-center justify-center xl:justify-start gap-2.5 transition"
+                >
+                  <Compass className="w-5 h-5 shrink-0" strokeWidth={2.1} />
+                  <div className="hidden xl:block text-left min-w-0">
+                    <div className="text-sm font-extrabold text-slate-900 dark:text-white leading-tight">
+                      IELTS Pilot
+                    </div>
+                    <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      雅思领航舱 V7
+                    </div>
+                  </div>
+                </button>
+              </Tooltip>
 
-              <nav className="w-full space-y-1.5 pt-2">
+              <nav className="w-full space-y-1.5 pt-1">
                 {TOP_DESTINATIONS.map((dest) => {
                   const active = activeTopTab === dest.id;
                   const NavIcon = dest.Icon;
+                  const tipText =
+                    dest.id === 'today' && dueCount > 0
+                      ? `${dest.label} · ${dest.hint}（当前 ${dueCount} 张待复习）`
+                      : `${dest.label} · ${dest.hint}`;
                   return (
-                    <button
-                      key={dest.id}
-                      type="button"
-                      onClick={() => navigateHash(dest.hash)}
-                      className={`relative w-full py-2.5 px-1 rounded-2xl flex flex-col items-center gap-1 text-xs font-bold transition ${
-                        active
-                          ? 'bg-blue-600 text-white shadow-xs'
-                          : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-                      }`}
-                    >
-                      <NavIcon className="w-5 h-5" strokeWidth={active ? 2.2 : 1.8} />
-                      <span>{dest.label}</span>
-                      {dest.id === 'today' && dueCount > 0 && !active && (
-                        <span className="absolute top-2 right-2.5 w-2 h-2 rounded-full bg-blue-600" />
-                      )}
-                    </button>
+                    <Tooltip key={dest.id} side="right" content={tipText}>
+                      <button
+                        type="button"
+                        onClick={() => navigateHash(dest.hash)}
+                        className={`relative w-full py-2.5 px-1 xl:px-3.5 rounded-2xl xl:rounded-xl flex flex-col xl:flex-row items-center justify-center xl:justify-between gap-1 xl:gap-2.5 text-xs xl:text-sm font-bold transition ${
+                          active
+                            ? 'bg-blue-600 text-white shadow-xs'
+                            : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100'
+                        }`}
+                      >
+                        <span className="flex flex-col xl:flex-row items-center gap-1 xl:gap-2.5">
+                          <NavIcon className="w-5 h-5 shrink-0" strokeWidth={active ? 2.2 : 1.8} />
+                          <span>{dest.label}</span>
+                        </span>
+                        {dest.id === 'today' && dueCount > 0 && (
+                          <>
+                            {!active && (
+                              <span className="xl:hidden absolute top-2 right-2.5 w-2 h-2 rounded-full bg-blue-600" />
+                            )}
+                            <span
+                              className={`hidden xl:inline-flex px-2 py-0.5 rounded-full text-[11px] font-mono font-bold ${
+                                active
+                                  ? 'bg-white/20 text-white'
+                                  : 'bg-blue-600/12 text-blue-600 dark:text-blue-400'
+                              }`}
+                            >
+                              {dueCount}
+                            </span>
+                          </>
+                        )}
+                      </button>
+                    </Tooltip>
                   );
                 })}
               </nav>
             </div>
 
-            <div className="w-full px-2.5 flex flex-col items-center gap-2.5 text-xs text-slate-500 dark:text-slate-400">
-              <button
-                type="button"
-                onClick={handleCycleTheme}
-                title={`当前主题：${currentThemeOpt.label}（点击切换 白天 / 黑夜 / 跟随系统）`}
-                className="w-full py-2 px-1 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 flex flex-col items-center gap-1 font-bold transition"
+            <div className="w-full px-2.5 xl:px-3.5 flex flex-col items-center xl:items-stretch gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <Tooltip
+                side="right"
+                content={`连续有效训练 ${liveStreakDays} 天（凌晨 04:00 换日，完成真实练习自动计入）`}
               >
-                <ThemeIcon className="w-4 h-4" strokeWidth={1.9} />
-                <span className="text-[11px]">{currentThemeOpt.shortLabel}</span>
-              </button>
-              <span
-                title="连续打卡天数"
-                className="inline-flex items-center gap-1 font-mono font-bold text-slate-500 dark:text-slate-400"
+                <div className="w-full py-2 px-1 xl:px-3 rounded-xl bg-slate-100/70 dark:bg-slate-800/60 flex items-center justify-center xl:justify-between font-semibold">
+                  <span className="hidden xl:inline text-slate-500 dark:text-slate-400">连续打卡</span>
+                  <span className="inline-flex items-center gap-1 font-mono font-bold text-slate-700 dark:text-slate-200">
+                    <Flame className="w-3.5 h-3.5 text-amber-500" />
+                    <span>{liveStreakDays}</span>
+                    <span className="hidden xl:inline text-xs font-sans font-normal text-slate-400">
+                      天
+                    </span>
+                  </span>
+                </div>
+              </Tooltip>
+
+              <Tooltip
+                side="right"
+                content={`当前外观：${currentThemeOpt.label}（点击循环切换 白天 / 黑夜 / 跟随系统）`}
               >
-                <Flame className="w-3.5 h-3.5 text-amber-500" />
-                {liveStreakDays}
-              </span>
+                <button
+                  type="button"
+                  onClick={handleCycleTheme}
+                  className="w-full py-2 px-1 xl:px-3 rounded-2xl xl:rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 flex flex-col xl:flex-row items-center justify-center xl:justify-between gap-1 font-bold transition"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <ThemeIcon className="w-4 h-4" strokeWidth={1.9} />
+                    <span className="hidden xl:inline text-slate-700 dark:text-slate-200">
+                      外观主题
+                    </span>
+                  </span>
+                  <span className="text-[11px] xl:text-xs text-slate-500 dark:text-slate-400">
+                    {currentThemeOpt.shortLabel}
+                  </span>
+                </button>
+              </Tooltip>
             </div>
           </aside>
         )}
@@ -634,8 +702,8 @@ export const App: React.FC = () => {
                 isImmersiveLesson
                   ? 'w-full'
                   : isSplitExamWorkspace
-                    ? 'max-w-[1440px] mx-auto p-3 sm:p-5 lg:h-full'
-                    : 'max-w-5xl mx-auto p-4 sm:p-7'
+                    ? 'w-full max-w-[1600px] 2xl:max-w-[1800px] mx-auto p-3 sm:p-5 lg:h-full'
+                    : 'w-full max-w-[1440px] 2xl:max-w-[1680px] mx-auto px-4 py-5 sm:px-7 sm:py-7 xl:px-10'
               }
             >
               <Suspense

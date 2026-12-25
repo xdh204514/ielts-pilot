@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { AntiCheatKeyboard } from '../components/AntiCheatKeyboard';
+import { Tooltip } from '../components/Tooltip';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -929,25 +930,28 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                         : 'border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60'
                     }`}
                   >
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSearchQuery('');
-                        setSelectedUnitId(ch.chapterId);
-                      }}
-                      className="text-left flex-1 min-w-0"
-                    >
-                      <div className="font-bold truncate">{ch.title}</div>
-                      <div className="text-[11px] text-slate-500">{ch.itemCount} 词条</div>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void handleEnrollUnit(ch.chapterId)}
-                      className="px-2.5 py-1 rounded-lg bg-blue-600/10 hover:bg-blue-600 text-blue-600 hover:text-white font-bold shrink-0 transition"
-                      title="从本单元抽取 20 个新词加入今日复习卡片"
-                    >
-                      + 加 20 词
-                    </button>
+                    <Tooltip side="right" content={`${ch.title}（共 ${ch.itemCount} 个词条）`}>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSearchQuery('');
+                          setSelectedUnitId(ch.chapterId);
+                        }}
+                        className="text-left flex-1 min-w-0"
+                      >
+                        <div className="font-bold line-clamp-2 leading-snug">{ch.title}</div>
+                        <div className="text-[11px] text-slate-500 mt-0.5">{ch.itemCount} 词条</div>
+                      </button>
+                    </Tooltip>
+                    <Tooltip side="top" content="从本单元抽取前 20 个未学新词加入今日复习卡片">
+                      <button
+                        type="button"
+                        onClick={() => void handleEnrollUnit(ch.chapterId)}
+                        className="px-2.5 py-1 rounded-lg bg-blue-600/10 hover:bg-blue-600 text-blue-600 hover:text-white font-bold shrink-0 transition"
+                      >
+                        + 加 20 词
+                      </button>
+                    </Tooltip>
                   </div>
                 );
               })}
@@ -976,29 +980,42 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                 {(catalogRows || []).map((row) => {
                   const inDeck = enrolledItemIds.has(row.itemId);
                   return (
-                    <div key={row.itemId} className="py-2.5 flex items-center justify-between gap-3 text-xs">
+                    <div
+                      key={row.itemId}
+                      className="py-2.5 px-2.5 -mx-2.5 rounded-xl hover:bg-slate-50/90 dark:hover:bg-slate-800/40 flex items-center justify-between gap-3 text-xs sm:text-sm transition"
+                    >
                       <div className="min-w-0 flex-1 space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              playPronunciation({
-                                text: row.head.split(' / ')[0],
-                                accent: profile?.accent || 'en-GB',
-                              })
-                            }
-                            className="text-sm font-bold font-mono hover:text-blue-600 text-left"
-                          >
-                            🔊 {row.head}
-                          </button>
-                          {row.phonetic && <span className="text-slate-400 font-mono">{row.phonetic}</span>}
+                          <Tooltip side="top" content={`点击朗读「${row.head.split(' / ')[0]}」发音`}>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                playPronunciation({
+                                  text: row.head.split(' / ')[0],
+                                  accent: profile?.accent || 'en-GB',
+                                })
+                              }
+                              className="text-sm sm:text-base font-bold font-mono hover:text-blue-600 dark:hover:text-blue-400 text-left transition-colors"
+                            >
+                              🔊 {row.head}
+                            </button>
+                          </Tooltip>
+                          {row.phonetic && <span className="text-slate-400 font-mono text-xs">{row.phonetic}</span>}
                           {row.badge && (
-                            <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[10px] font-semibold">
+                            <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 text-[11px] font-semibold">
                               {row.badge}
                             </span>
                           )}
                         </div>
-                        <div className="text-slate-600 dark:text-slate-400 truncate">{row.zh}</div>
+                        <Tooltip
+                          side="top"
+                          maxWidthClass="max-w-md"
+                          content={`${row.head}${row.phonetic ? ` ${row.phonetic}` : ''} — ${row.zh}`}
+                        >
+                          <div className="text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed cursor-default">
+                            {row.zh}
+                          </div>
+                        </Tooltip>
                       </div>
 
                       <button

@@ -23,6 +23,7 @@ import {
 import { BookmarkDrawerModal } from '../components/BookmarkDrawerModal';
 import { ExemptionQuizModal } from '../components/ExemptionQuizModal';
 import { LessonPlayerView } from '../components/LessonPlayerView';
+import { Tooltip } from '../components/Tooltip';
 import {
   completeInteractiveLesson,
   db,
@@ -458,16 +459,28 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
             <div className="text-xs font-bold text-slate-500">已挂载的外部辅助视频 / 文章</div>
             <div className="flex flex-col gap-1.5">
               {previewBookmarks.map((bm) => (
-                <a
+                <Tooltip
                   key={bm.bookmarkId}
-                  href={bm.cleanUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 flex items-center justify-between text-blue-600 dark:text-blue-400 font-semibold text-xs sm:text-sm"
+                  side="top"
+                  maxWidthClass="max-w-md"
+                  content={
+                    <div className="space-y-0.5">
+                      <div className="font-bold">{bm.title}</div>
+                      {bm.takeawayNote && <div className="text-amber-300">笔记：{bm.takeawayNote}</div>}
+                      <div className="font-mono text-[11px] text-slate-300 break-all">{bm.cleanUrl}</div>
+                    </div>
+                  }
                 >
-                  <span className="truncate">{bm.title}</span>
-                  <ExternalLink className="w-3.5 h-3.5 shrink-0 ml-2" />
-                </a>
+                  <a
+                    href={bm.cleanUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 flex items-center justify-between text-blue-600 dark:text-blue-400 font-semibold text-xs sm:text-sm"
+                  >
+                    <span className="truncate">{bm.title}</span>
+                    <ExternalLink className="w-3.5 h-3.5 shrink-0 ml-2" />
+                  </a>
+                </Tooltip>
               ))}
             </div>
           </div>
@@ -559,22 +572,42 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
               : stLessons.filter((l) => (starsMap.get(l.lessonId) || 0) > 0).length;
 
             return (
-              <button
+              <Tooltip
                 key={st.stageId}
-                type="button"
-                onClick={() => onSelectStageId(st.stageId)}
-                className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5 transition ${
-                  active
-                    ? 'bg-blue-600 text-white shadow-2xs'
-                    : 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-slate-400'
-                }`}
+                side="bottom"
+                maxWidthClass="max-w-sm"
+                content={
+                  <div className="space-y-1">
+                    <div className="font-bold">
+                      第 {st.order} 阶 · {st.title}
+                    </div>
+                    <div className="text-slate-300">{st.subtitle}</div>
+                    <div className="text-[11px] text-blue-300 font-medium">
+                      {exemptStages.has(st.stageId)
+                        ? `已通过免修验证（共 ${stLessons.length} 课，可自由复习）`
+                        : stUnlocked
+                          ? `当前进度：已完成 ${stDone} / ${stLessons.length} 课 · ${st.recommendedPeriod}`
+                          : `尚未解锁计星：上一阶 ≥70% 课程达 1★ 后解锁（当前可自由预览）`}
+                    </div>
+                  </div>
+                }
               >
-                {!stUnlocked && <Lock className="w-3.5 h-3.5 opacity-75" />}
-                <span>第 {st.order} 阶</span>
-                <span className="font-mono text-xs opacity-75">
-                  {stDone}/{stLessons.length}
-                </span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => onSelectStageId(st.stageId)}
+                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5 transition ${
+                    active
+                      ? 'bg-blue-600 text-white shadow-2xs'
+                      : 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-blue-400'
+                  }`}
+                >
+                  {!stUnlocked && <Lock className="w-3.5 h-3.5 opacity-75" />}
+                  <span>第 {st.order} 阶</span>
+                  <span className="font-mono text-xs opacity-75">
+                    {stDone}/{stLessons.length}
+                  </span>
+                </button>
+              </Tooltip>
             );
           })}
         </div>
@@ -617,7 +650,7 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
 
       {/* Single-Stage Header Card */}
       <div className="p-5 sm:p-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-wrap items-center justify-between gap-4 shadow-2xs">
-        <div className="space-y-1.5 max-w-2xl">
+        <div className="space-y-1.5 max-w-4xl">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             <span className="font-bold text-blue-600 dark:text-blue-400">{activeStage.badge}</span>
             <span className="text-slate-400">· {activeStage.recommendedPeriod}</span>
@@ -675,113 +708,144 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
               const isDiag = highlightedLessons.has(les.lessonId);
               const lesUnlocked = unlockState.unlockedLessons.has(les.lessonId);
 
-              return (
-                <div
-                  key={les.lessonId}
-                  onClick={() => {
-                    setPreviewLessonId(les.lessonId);
-                    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-                      setMobileSheetOpen(true);
-                    }
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault();
-                      setPreviewLessonId(les.lessonId);
-                    }
-                  }}
-                  className={`w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 cursor-pointer transition ${
-                    isSelected
-                      ? 'lg:bg-blue-600/8 lg:dark:bg-blue-500/12 lg:border-l-4 lg:border-l-blue-600 hover:bg-slate-50 dark:hover:bg-slate-800/40'
-                      : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
-                  }`}
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <span
-                      className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold shrink-0 ${
-                        stars > 0
-                          ? 'bg-emerald-600 text-white'
-                          : !lesUnlocked
-                            ? 'bg-slate-100 dark:bg-slate-800 text-slate-400'
-                            : isSelected
-                              ? 'bg-blue-600 text-white'
-                              : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                      }`}
-                    >
-                      {stars > 0 ? (
-                        <Check className="w-3.5 h-3.5" />
-                      ) : !lesUnlocked ? (
-                        <Lock className="w-3.5 h-3.5" />
-                      ) : (
-                        les.lessonId.split('.')[1]
-                      )}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
-                          {les.lessonId}
-                        </span>
-                        <span className="text-xs text-slate-400">· {les.estimatedMinutes}m</span>
-                        {stars > 0 && (
-                          <span className="inline-flex items-center gap-0.5 text-amber-500">
-                            {Array.from({ length: 3 }).map((_, sIdx) => (
-                              <Star
-                                key={sIdx}
-                                className={`w-3 h-3 ${
-                                  sIdx < stars
-                                    ? 'fill-amber-400 text-amber-400'
-                                    : 'text-slate-300 dark:text-slate-700'
-                                }`}
-                              />
-                            ))}
-                          </span>
-                        )}
-                        {prog?.status === 'in_progress' && stars === 0 && (
-                          <span className="px-1.5 py-0.5 rounded bg-blue-600/12 text-blue-600 dark:text-blue-400 text-[11px] font-bold">
-                            学习中
-                          </span>
-                        )}
-                        {isDiag && stars === 0 && (
-                          <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold">
-                            重点补强
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-sm font-bold text-slate-900 dark:text-slate-100 truncate mt-0.5">
-                        {les.title}
-                      </div>
-                    </div>
-                  </div>
+              const starTip =
+                stars >= 3
+                  ? '已满 3★（懂方法 + 熟句型 + 专项运用全部达成）'
+                  : stars === 2
+                    ? `已获 2★ · 完成本课归属专项任务即可点亮第 3★`
+                    : stars === 1
+                      ? '已获 1★ · 随堂微练首轮答对 ≥80% 且清空错题复现可升至 2★'
+                      : lesUnlocked
+                        ? '尚未取星 · 完成前三步且随堂微练首轮 ≥50% 即可点亮 1★'
+                        : '预览状态 · 上一课达到 ≥1★ 后解锁本课正式计星';
 
-                  {/* Direct 1-Tap Lesson Entry Button (Eliminates Portrait/Touch Dead-End) */}
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      openLesson(les.lessonId, !lesUnlocked);
+              return (
+                <Tooltip
+                  key={les.lessonId}
+                  side="top"
+                  maxWidthClass="max-w-md"
+                  content={
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2 text-[11px] text-blue-300 font-semibold">
+                        <span className="font-mono font-bold">{les.lessonId}</span>
+                        <span>· {SKILL_LABELS[les.skillTag] || '核心课'}</span>
+                        <span>
+                          · 正课 {les.estimatedMinutes}m + 实操 {les.practiceMinutes}m
+                        </span>
+                      </div>
+                      <div className="font-bold text-[13px] text-white leading-snug">{les.title}</div>
+                      <div className="text-slate-300 leading-relaxed">{les.subtitle}</div>
+                      <div className="text-[11px] text-amber-300/95 pt-0.5">{starTip}</div>
+                    </div>
+                  }
+                >
+                  <div
+                    title={`${les.lessonId} ${les.title}`}
+                    onClick={() => {
+                      setPreviewLessonId(les.lessonId);
+                      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                        setMobileSheetOpen(true);
+                      }
                     }}
-                    className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 inline-flex items-center gap-1 transition ${
-                      !lesUnlocked
-                        ? 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400'
-                        : stars > 0
-                          ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-blue-600 hover:text-white'
-                          : 'bg-blue-600/10 text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white'
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setPreviewLessonId(les.lessonId);
+                      }
+                    }}
+                    className={`group w-full px-4 py-3.5 text-left flex items-center justify-between gap-3 cursor-pointer transition ${
+                      isSelected
+                        ? 'lg:bg-blue-600/8 lg:dark:bg-blue-500/12 lg:border-l-4 lg:border-l-blue-600 hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                        : 'hover:bg-slate-50/90 dark:hover:bg-slate-800/40'
                     }`}
                   >
-                    <span>
-                      {!lesUnlocked
-                        ? '预览'
-                        : stars > 0
-                          ? '复习'
-                          : prog?.status === 'in_progress'
-                            ? '继续'
-                            : '开始'}
-                    </span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
+                    <div className="flex items-center gap-3 min-w-0">
+                      <span
+                        className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-mono font-bold shrink-0 ${
+                          stars > 0
+                            ? 'bg-emerald-600 text-white'
+                            : !lesUnlocked
+                              ? 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                              : isSelected
+                                ? 'bg-blue-600 text-white'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                        }`}
+                      >
+                        {stars > 0 ? (
+                          <Check className="w-3.5 h-3.5" />
+                        ) : !lesUnlocked ? (
+                          <Lock className="w-3.5 h-3.5" />
+                        ) : (
+                          les.lessonId.split('.')[1]
+                        )}
+                      </span>
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400">
+                            {les.lessonId}
+                          </span>
+                          <span className="text-xs text-slate-400">· {les.estimatedMinutes}m</span>
+                          {stars > 0 && (
+                            <span className="inline-flex items-center gap-0.5 text-amber-500">
+                              {Array.from({ length: 3 }).map((_, sIdx) => (
+                                <Star
+                                  key={sIdx}
+                                  className={`w-3 h-3 ${
+                                    sIdx < stars
+                                      ? 'fill-amber-400 text-amber-400'
+                                      : 'text-slate-300 dark:text-slate-700'
+                                  }`}
+                                />
+                              ))}
+                            </span>
+                          )}
+                          {prog?.status === 'in_progress' && stars === 0 && (
+                            <span className="px-1.5 py-0.5 rounded bg-blue-600/12 text-blue-600 dark:text-blue-400 text-[11px] font-bold">
+                              学习中
+                            </span>
+                          )}
+                          {isDiag && stars === 0 && (
+                            <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[11px] font-bold">
+                              重点补强
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-sm font-bold text-slate-900 dark:text-slate-100 line-clamp-2 leading-snug mt-0.5 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                          {les.title}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Direct 1-Tap Lesson Entry Button (Eliminates Portrait/Touch Dead-End) */}
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        openLesson(les.lessonId, !lesUnlocked);
+                      }}
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 inline-flex items-center gap-1 transition ${
+                        !lesUnlocked
+                          ? 'border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-blue-400'
+                          : stars > 0
+                            ? 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-blue-600 hover:text-white'
+                            : 'bg-blue-600/10 text-blue-700 dark:text-blue-300 hover:bg-blue-600 hover:text-white'
+                      }`}
+                    >
+                      <span>
+                        {!lesUnlocked
+                          ? '预览'
+                          : stars > 0
+                            ? '复习'
+                            : prog?.status === 'in_progress'
+                              ? '继续'
+                              : '开始'}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </button>
+                  </div>
+                </Tooltip>
               );
             })}
           </div>

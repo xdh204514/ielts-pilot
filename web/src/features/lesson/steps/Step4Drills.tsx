@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, Keyboard, RotateCcw } from 'lucide-react';
+import { Tooltip } from '../../../components/Tooltip';
 import type {
   DrillResult,
   InteractiveLesson,
@@ -45,6 +46,27 @@ type StageQueueItem =
   | { key: string; phase: 'retry'; entry: RetryQueueEntry; label: string }
   | { key: string; phase: 'blind'; entry: BlindRetypeEntry; label: string }
   | { key: 'settle'; phase: 'settle'; label: string };
+
+const DRILL_KIND_LABELS: Record<ScaffoldedDrill['kind'], string> = {
+  dual_mode_sentence_builder: '连词成句',
+  minimal_pair: '最小对立组辨音',
+  paraphrase_reflex: '同义替换配对',
+  sentence_dictation: '听力整句精听',
+  multi_question_passage: '综合篇章理解',
+  svo_spotter: '句子主干定位',
+  guided_listening_cloze: '听力语境填空',
+  tfng_guided: 'TFNG 定位判断',
+  causal_chain_builder: '因果论证链',
+  speaking_short_shadow: '口语跟读录音',
+  map_labelling: '听力地图方位',
+  mcq_single: '听力单选题',
+  mcq_multi: '听力多选题',
+  matching: '分类配对题',
+  matching_headings: '段落标题配对',
+  gap_completion: '阅读原词填空',
+  reading_endurance_sprint: '20分钟长篇冲刺',
+  paragraph_writing: '段落写作自检',
+};
 
 function isPrimaryDrillFinished(res?: DrillResult): boolean {
   if (!res) return false;
@@ -208,16 +230,41 @@ export const Step4Drills: React.FC<Step4DrillsProps> = ({
                   : 'border-emerald-500/35 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold';
             }
 
+            const pillDrill =
+              item.phase === 'primary'
+                ? lesson.scaffoldedDrills[item.drillIndex]
+                : item.phase === 'retry' || item.phase === 'blind'
+                  ? lesson.scaffoldedDrills[item.entry.drillIndex]
+                  : null;
+            const kindLabel = pillDrill ? DRILL_KIND_LABELS[pillDrill.kind] : '本课掌握度结算';
+            const statusText =
+              item.phase === 'settle'
+                ? completionInfo
+                  ? `已结算（${completionInfo.stars}★）`
+                  : '点击查看星级掌握度并提交'
+                : !done
+                  ? '尚未完成'
+                  : item.phase === 'primary'
+                    ? solvedClean
+                      ? '首轮独立答对'
+                      : '已揭晓/曾用提示（需完成复现）'
+                    : '已完成复现';
+
             return (
-              <button
+              <Tooltip
                 key={item.key}
-                type="button"
-                onClick={() => setCursorKey(item.key)}
-                className={`px-2.5 py-1 rounded-lg border text-xs transition inline-flex items-center gap-1 ${cls}`}
+                side="top"
+                content={`${item.phase === 'primary' ? `第 ${item.drillIndex + 1} 题` : item.label} · ${kindLabel}（${statusText}）`}
               >
-                {done && !isCurrent && <Check className="w-3 h-3" />}
-                <span>{item.label}</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setCursorKey(item.key)}
+                  className={`px-2.5 py-1 rounded-lg border text-xs transition inline-flex items-center gap-1 ${cls}`}
+                >
+                  {done && !isCurrent && <Check className="w-3 h-3" />}
+                  <span>{item.label}</span>
+                </button>
+              </Tooltip>
             );
           })}
         </div>

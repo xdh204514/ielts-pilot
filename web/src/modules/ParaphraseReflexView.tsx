@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Tooltip } from '../components/Tooltip';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -223,27 +224,38 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
           {filteredUnits.map((u) => {
             const active = u.unitId === activeUnit.unitId;
             return (
-              <button
+              <Tooltip
                 key={u.unitId}
-                type="button"
-                onClick={() => {
-                  setSelectedUnitId(u.unitId);
-                  setBatchPage(0);
-                  setMatchedIds({});
-                  setSelectedStemId(null);
-                }}
-                className={`w-full px-4 py-3 text-left flex items-center justify-between gap-2 transition ${
-                  active
-                    ? 'bg-blue-600/8 dark:bg-blue-500/12 border-l-4 border-l-blue-600'
-                    : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
-                }`}
+                side="right"
+                maxWidthClass="max-w-sm"
+                content={
+                  <div className="space-y-0.5">
+                    <div className="font-bold">{u.title}</div>
+                    <div className="text-slate-300">{u.subtitle}</div>
+                  </div>
+                }
               >
-                <div className="min-w-0">
-                  <div className="text-xs font-extrabold truncate">{u.title}</div>
-                  <div className="text-[11px] text-slate-400 truncate mt-0.5">{u.subtitle}</div>
-                </div>
-                <span className="text-[11px] font-mono text-slate-400 shrink-0">{u.pairs.length}组</span>
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedUnitId(u.unitId);
+                    setBatchPage(0);
+                    setMatchedIds({});
+                    setSelectedStemId(null);
+                  }}
+                  className={`w-full px-4 py-3 text-left flex items-center justify-between gap-2 transition ${
+                    active
+                      ? 'bg-blue-600/8 dark:bg-blue-500/12 border-l-4 border-l-blue-600'
+                      : 'hover:bg-slate-50 dark:hover:bg-slate-800/40'
+                  }`}
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs sm:text-sm font-extrabold line-clamp-2 leading-snug">{u.title}</div>
+                    <div className="text-[11px] text-slate-400 truncate mt-0.5">{u.subtitle}</div>
+                  </div>
+                  <span className="text-[11px] font-mono text-slate-400 shrink-0">{u.pairs.length}组</span>
+                </button>
+              </Tooltip>
             );
           })}
         </div>
