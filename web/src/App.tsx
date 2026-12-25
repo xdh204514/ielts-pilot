@@ -36,6 +36,12 @@ import { stopAllAudio } from './engine/audioEngine';
 import { playMilestoneChord, setSoundEnabled } from './engine/soundEffects';
 import { computeStreakDays } from './engine/streak';
 import { cycleThemeMode, THEME_OPTIONS, useThemeMode, type ThemeMode } from './engine/theme';
+import {
+  APP_BUILD_SUMMARY,
+  APP_GIT_HASH,
+  APP_VERSION_TAG,
+  checkAndTriggerAppUpdate,
+} from './engine/version';
 import type {
   CurriculumManifestV6,
   InteractiveLesson,
@@ -510,7 +516,7 @@ export const App: React.FC = () => {
         {!isImmersiveShell && (
           <aside className="hidden md:flex md:w-20 xl:w-56 h-full bg-white dark:bg-slate-900 border-r border-slate-200/80 dark:border-slate-800 flex-col items-center xl:items-stretch justify-between py-4 shrink-0 select-none transition-[width] duration-200">
             <div className="space-y-4 flex flex-col items-center xl:items-stretch w-full px-2.5 xl:px-3.5">
-              <Tooltip side="right" content="返回今日学习主线 (IELTS Pilot V7)">
+              <Tooltip side="right" content={`返回今日学习主线（${APP_BUILD_SUMMARY}）`}>
                 <button
                   type="button"
                   onClick={() => navigateHash('#/today')}
@@ -522,7 +528,7 @@ export const App: React.FC = () => {
                       IELTS Pilot
                     </div>
                     <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                      雅思领航舱 V7
+                      雅思领航舱 {APP_VERSION_TAG}
                     </div>
                   </div>
                 </button>
@@ -611,6 +617,20 @@ export const App: React.FC = () => {
                   </span>
                 </button>
               </Tooltip>
+
+              <Tooltip
+                side="right"
+                content={`当前运行版本：${APP_BUILD_SUMMARY}（点击检查是否有新版本）`}
+              >
+                <button
+                  type="button"
+                  onClick={() => void checkAndTriggerAppUpdate(notify)}
+                  className="w-full py-1.5 px-1 xl:px-3 rounded-xl text-[11px] font-mono text-slate-400 dark:text-slate-500 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100/80 dark:hover:bg-slate-800/70 flex items-center justify-center xl:justify-between transition"
+                >
+                  <span>{APP_VERSION_TAG}</span>
+                  <span className="hidden xl:inline text-[10px] opacity-80">#{APP_GIT_HASH}</span>
+                </button>
+              </Tooltip>
             </div>
           </aside>
         )}
@@ -618,14 +638,24 @@ export const App: React.FC = () => {
         <div className="flex-1 min-w-0 h-full flex flex-col">
           {!isImmersiveShell && (
             <header className="md:hidden h-12 px-4 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() => navigateHash('#/today')}
-                className="flex items-center gap-2 font-extrabold text-sm text-slate-900 dark:text-white"
-              >
-                <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" strokeWidth={2} />
-                <span>IELTS Pilot</span>
-              </button>
+              <div className="flex items-center gap-2 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => navigateHash('#/today')}
+                  className="flex items-center gap-2 font-extrabold text-sm text-slate-900 dark:text-white shrink-0"
+                >
+                  <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" strokeWidth={2} />
+                  <span>IELTS Pilot</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void checkAndTriggerAppUpdate(notify)}
+                  title={`当前版本：${APP_BUILD_SUMMARY}（点击检查更新）`}
+                  className="px-1.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-[10px] font-mono font-bold text-slate-500 dark:text-slate-400"
+                >
+                  {APP_VERSION_TAG}
+                </button>
+              </div>
 
               <div className="flex items-center gap-2 text-xs">
                 <span

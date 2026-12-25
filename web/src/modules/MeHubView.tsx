@@ -26,6 +26,12 @@ import type { MeSectionId } from '../app/Router';
 import { Tooltip } from '../components/Tooltip';
 import { db, getRecentDayKeys, getStudyDayKey } from '../db/db';
 import { THEME_OPTIONS, type ThemeMode } from '../engine/theme';
+import {
+  APP_BUILD_TIME,
+  APP_GIT_HASH,
+  APP_VERSION_TAG,
+  checkAndTriggerAppUpdate,
+} from '../engine/version';
 import type { CurriculumManifestV6 } from '../types/curriculum';
 import type { UserProfileRecord } from '../types/pack';
 import { BookmarkVaultView } from './BookmarkVaultView';
@@ -587,11 +593,23 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-base sm:text-lg font-extrabold inline-flex items-center gap-2">
               <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <span>IELTS Pilot（雅思领航舱）V7.0.0</span>
+              <span>IELTS Pilot（雅思领航舱）{APP_VERSION_TAG}</span>
             </div>
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
-              纯本地离线优先 PWA
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono font-bold">
+                #{APP_GIT_HASH} · {APP_BUILD_TIME}
+              </span>
+              <button
+                type="button"
+                onClick={() => void checkAndTriggerAppUpdate(onNotify)}
+                className="px-2.5 py-0.5 rounded-full bg-blue-600/12 hover:bg-blue-600/20 text-blue-600 dark:text-blue-400 text-xs font-bold transition"
+              >
+                检查新版本
+              </button>
+              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                纯本地离线优先 PWA
+              </span>
+            </div>
           </div>
           <p className="text-slate-600 dark:text-slate-300">
             零付费服务器依赖、零商业教材侵权照搬的雅思系统学习与刻意练习工具。全部学习进度、记忆调度参数与录音均存储于用户本地浏览器 IndexedDB（IeltsPilotDB_V7）。

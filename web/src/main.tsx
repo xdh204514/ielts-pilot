@@ -22,6 +22,14 @@ if (typeof window !== 'undefined') {
 
   const updateSW = registerSW({
     immediate: true,
+    onRegisteredSW(_swUrl, registration) {
+      if (registration) {
+        const win = window as unknown as {
+          __IELTS_SW_REGISTRATION__?: ServiceWorkerRegistration;
+        };
+        win.__IELTS_SW_REGISTRATION__ = registration;
+      }
+    },
     onNeedRefresh() {
       const win = window as unknown as { __IELTS_APPLY_SW_UPDATE__?: () => Promise<void> };
       win.__IELTS_APPLY_SW_UPDATE__ = () => updateSW(true);
