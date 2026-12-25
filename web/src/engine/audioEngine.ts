@@ -10,6 +10,29 @@ let sharedAudio: HTMLAudioElement | null = null;
 let activeObjectUrl: string | null = null;
 let activePlaySeq = 0;
 let ttsTimer: number | null = null;
+let candidateWatchdogTimer: number | null = null;
+
+const CANDIDATE_STALL_TIMEOUT_MS = 2800;
+
+function activatePlaybackAudioSession(): void {
+  if (typeof navigator === 'undefined') return;
+  try {
+    // iOS 17+ Safari / WKWebView: play explicit user-requested pronunciation even when iPhone Ring/Silent switch is on
+    const nav = navigator as Navigator & { audioSession?: { type: string } };
+    if (nav.audioSession && nav.audioSession.type !== 'playback') {
+      nav.audioSession.type = 'playback';
+    }
+  } catch {
+    // Ignore unsupported browsers
+  }
+}
+
+function clearCandidateWatchdog(): void {
+  if (candidateWatchdogTimer !== null && typeof window !== 'undefined') {
+    window.clearTimeout(candidateWatchdogTimer);
+    candidateWatchdogTimer = null;
+  }
+}
 
 interface AudioDebugState {
   lastText: string;
@@ -60,11 +83,14 @@ function getAudioElement(): HTMLAudioElement {
     sharedAudio = new Audio();
     sharedAudio.preload = 'auto';
   }
+  sharedAudio.muted = false;
+  sharedAudio.volume = 1.0;
   return sharedAudio;
 }
 
 export function stopAllAudio(): void {
   activePlaySeq++;
+  clearCandidateWatchdog();
   if (ttsTimer !== null && typeof window !== 'undefined') {
     window.clearTimeout(ttsTimer);
     ttsTimer = null;
@@ -73,6 +99,7 @@ export function stopAllAudio(): void {
     sharedAudio.onended = null;
     sharedAudio.onerror = null;
     sharedAudio.onplaying = null;
+    sharedAudio.onloadedmetadata = null;
     sharedAudio.pause();
   }
   revokeActiveObjectUrl();
@@ -118,8 +145,20 @@ export function speakViaTts(
             ? enVoices[offset % enVoices.length]
             : undefined;
       if (chosen) utter.voice = chosen;
-      utter.onend = () => options?.onEnd?.();
-      utter.onerror = () => options?.onEnd?.();
+      let ended = false;
+      const finishOnce = () => {
+        if (ended) return;
+        ended = true;
+        clearCandidateWatchdog();
+        options?.onEnd?.();
+      };
+      clearCandidateWatchdog();
+      candidateWatchdogTimer = window.setTimeout(
+        finishOnce,
+        Math.max(2500, Math.min(18000, text.length * 110))
+      );
+      utter.onend = finishOnce;
+      utter.onerror = finishOnce;
       synth.speak(utter);
     } catch {
       options?.onEnd?.();
@@ -168,16 +207,30 @@ async function playCorsFetchBlob(
   onSuccessEnd: () => void,
   onFail: () => void
 ): Promise<void> {
+  const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  const fetchTimeout =
+    typeof window !== 'undefined' && ctrl
+      ? window.setTimeout(() => ctrl.abort(), CANDIDATE_STALL_TIMEOUT_MS)
+      : null;
   try {
-    const resp = await fetch(url, { mode: 'cors' });
+    const resp = await fetch(url, {
+      mode: 'cors',
+      signal: ctrl ? ctrl.signal : undefined,
+    });
+    if (fetchTimeout !== null) window.clearTimeout(fetchTimeout);
     if (seq !== activePlaySeq) return;
     if (!resp.ok) {
       onFail();
       return;
     }
+    const ct = (resp.headers.get('content-type') || '').toLowerCase();
+    if (ct && !ct.includes('audio') && !ct.includes('octet-stream')) {
+      onFail();
+      return;
+    }
     const blob = await resp.blob();
     if (seq !== activePlaySeq) return;
-    if (blob.size < 128) {
+    if (blob.size < 128 || (blob.type && blob.type.includes('text/html'))) {
       onFail();
       return;
     }
@@ -187,8 +240,16 @@ async function playCorsFetchBlob(
 
     const audio = getAudioElement();
     audio.removeAttribute('crossorigin');
+    audio.onloadedmetadata = () => {
+      if (seq === activePlaySeq) {
+        audio.defaultPlaybackRate = rate;
+        audio.playbackRate = rate;
+      }
+    };
     audio.onplaying = () => {
       if (seq === activePlaySeq) {
+        clearCandidateWatchdog();
+        audio.playbackRate = rate;
         updateAudioDebug({
           lastUrl: url,
           lastStatus: 'playing',
@@ -198,22 +259,29 @@ async function playCorsFetchBlob(
     };
     audio.onended = () => {
       if (seq !== activePlaySeq) return;
+      clearCandidateWatchdog();
       revokeActiveObjectUrl();
       updateAudioDebug({ lastStatus: 'ended' });
       onSuccessEnd();
     };
     audio.onerror = () => {
       if (seq !== activePlaySeq) return;
+      clearCandidateWatchdog();
       revokeActiveObjectUrl();
       onFail();
     };
     audio.src = objUrl;
     audio.preservesPitch = true;
+    audio.defaultPlaybackRate = rate;
     audio.playbackRate = rate;
     await audio.play();
   } catch (err) {
+    if (fetchTimeout !== null && typeof window !== 'undefined') {
+      window.clearTimeout(fetchTimeout);
+    }
     if (seq !== activePlaySeq) return;
-    if ((err as { name?: string })?.name === 'AbortError') return;
+    // Note: if our own stall AbortController fired, fail over to next candidate!
+    if ((err as { name?: string })?.name === 'AbortError' && !ctrl?.signal.aborted) return;
     onFail();
   }
 }
@@ -239,6 +307,7 @@ export function playPronunciation(params: {
     onEnd,
   } = params;
   stopAllAudio();
+  activatePlaybackAudioSession();
   const seq = activePlaySeq;
 
   const cleanTarget = (text || wordOnly || '').replace(/^\([^)]+\)\s*/, '').trim();
@@ -323,19 +392,35 @@ export function playPronunciation(params: {
         return;
       }
 
-      // Opaque stream (Youdao / Baidu)
+      // Opaque stream (Youdao / Baidu) with 2.8s stall watchdog so proxy/tracker blocks fail over fast
       const audio = getAudioElement();
       audio.removeAttribute('crossorigin');
       let settled = false;
       const failOnce = () => {
         if (settled || seq !== activePlaySeq) return;
         settled = true;
+        clearCandidateWatchdog();
         markProviderFailure(cand.providerId);
         tryCandidate(candIdx + 1);
       };
 
+      clearCandidateWatchdog();
+      if (typeof window !== 'undefined') {
+        candidateWatchdogTimer = window.setTimeout(() => {
+          failOnce();
+        }, CANDIDATE_STALL_TIMEOUT_MS);
+      }
+
+      audio.onloadedmetadata = () => {
+        if (seq === activePlaySeq) {
+          audio.defaultPlaybackRate = rate;
+          audio.playbackRate = rate;
+        }
+      };
       audio.onplaying = () => {
         if (seq === activePlaySeq) {
+          clearCandidateWatchdog();
+          audio.playbackRate = rate;
           markProviderSuccess(cand.providerId);
           updateAudioDebug({
             lastText: chunk,
@@ -348,12 +433,14 @@ export function playPronunciation(params: {
       audio.onended = () => {
         if (settled || seq !== activePlaySeq) return;
         settled = true;
+        clearCandidateWatchdog();
         updateAudioDebug({ lastStatus: 'ended' });
         playChunkAt(chunkIdx + 1);
       };
       audio.onerror = failOnce;
       audio.src = cand.url;
       audio.preservesPitch = true;
+      audio.defaultPlaybackRate = rate;
       audio.playbackRate = rate;
       audio.play().catch((err: unknown) => {
         if (seq !== activePlaySeq) return;

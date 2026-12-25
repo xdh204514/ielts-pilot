@@ -93,6 +93,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   const [activeQuery, setActiveQuery] = useState<GlobalWordLookupPayload | null>(null);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<WordLookupResult | null>(null);
+  const [playingSpeed, setPlayingSpeed] = useState<'normal' | 'slow' | null>(null);
   const [selectionChip, setSelectionChip] = useState<{
     word: string;
     top: number;
@@ -121,6 +122,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
 
   const openCardForWord = useCallback((payload: GlobalWordLookupPayload) => {
     setSelectionChip(null);
+    setPlayingSpeed(null);
     setActiveQuery(payload);
     setLoading(true);
     void lookupEnglishWord(payload.word)
@@ -368,33 +370,47 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
-                onClick={() =>
+                onClick={() => {
+                  const wordToSpeak = (result?.headword || activeQuery.word).replace(/·/g, '').trim();
+                  setPlayingSpeed('normal');
                   playPronunciation({
-                    text: result?.headword || activeQuery.word,
-                    wordOnly: result?.headword || activeQuery.word,
+                    text: wordToSpeak,
+                    wordOnly: wordToSpeak,
                     rate: 1.0,
                     accent,
-                  })
-                }
-                className="px-3 py-1.5 rounded-xl bg-blue-600/10 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white text-xs font-bold inline-flex items-center gap-1.5 transition"
+                    onEnd: () => setPlayingSpeed((cur) => (cur === 'normal' ? null : cur)),
+                  });
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                  playingSpeed === 'normal'
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'bg-blue-600/10 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white'
+                }`}
               >
-                <Volume2 className="w-3.5 h-3.5" />
-                <span>正常朗读</span>
+                <Volume2 className={`w-3.5 h-3.5 ${playingSpeed === 'normal' ? 'animate-pulse' : ''}`} />
+                <span>{playingSpeed === 'normal' ? '正在朗读...' : '正常朗读'}</span>
               </button>
               <button
                 type="button"
-                onClick={() =>
+                onClick={() => {
+                  const wordToSpeak = (result?.headword || activeQuery.word).replace(/·/g, '').trim();
+                  setPlayingSpeed('slow');
                   playPronunciation({
-                    text: result?.headword || activeQuery.word,
-                    wordOnly: result?.headword || activeQuery.word,
+                    text: wordToSpeak,
+                    wordOnly: wordToSpeak,
                     rate: 0.72,
                     accent,
-                  })
-                }
-                className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-300 text-xs font-bold inline-flex items-center gap-1.5 transition"
+                    onEnd: () => setPlayingSpeed((cur) => (cur === 'slow' ? null : cur)),
+                  });
+                }}
+                className={`px-3 py-1.5 rounded-xl border text-xs font-bold inline-flex items-center gap-1.5 transition ${
+                  playingSpeed === 'slow'
+                    ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
+                    : 'border-slate-200 dark:border-slate-700 hover:border-blue-500 text-slate-700 dark:text-slate-300'
+                }`}
               >
-                <Turtle className="w-3.5 h-3.5" />
-                <span>0.7x 慢读跟读</span>
+                <Turtle className={`w-3.5 h-3.5 ${playingSpeed === 'slow' ? 'animate-pulse' : ''}`} />
+                <span>{playingSpeed === 'slow' ? '慢读中...' : '0.7x 慢读跟读'}</span>
               </button>
             </div>
 
