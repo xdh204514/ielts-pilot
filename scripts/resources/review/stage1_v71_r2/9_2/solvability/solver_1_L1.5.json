@@ -1,0 +1,64 @@
+{
+  "solver": 1,
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "① in 用于大空间或封闭区域（in the city、in a quiet suburb）",
+        "note": "",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "但“步行”固定用 on foot。",
+        "note": "",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "① at 接具体钟点（at eight o'clock、at noon）",
+        "note": "",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Every weekday, his morning journey to the business district takes only twenty minutes by train.",
+        "note": "",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "answer": "1,4,6",
+        "evidence": "句法主干：journey (主语核心名词, 1) + takes (谓语动词, 4) + minutes (宾语核心名词, 6)；剥离介词短语 to town 与 by bus.，不含冠词 The 与数词 twenty。",
+        "note": "",
+        "unitKey": "L1.5/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "We go to school by bus.",
+        "evidence": "中文要求：我们乘公共汽车去上学。主干与词块：we + go + to school + by bus。",
+        "note": "",
+        "unitKey": "L1.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "This sports facility opens at seven in the morning.",
+        "evidence": "中文要求：这座体育场馆早上七点开门。主干与词块：this sports facility + opens + at seven + in the morning。",
+        "note": "",
+        "unitKey": "L1.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "suburb",
+        "evidence": "从郊区进城的直达火车 -> Direct trains from the [0] into town",
+        "note": "",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "journey",
+        "evidence": "让晨间通勤行程十分方便 -> make the morning [1] convenient.",
+        "note": "",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

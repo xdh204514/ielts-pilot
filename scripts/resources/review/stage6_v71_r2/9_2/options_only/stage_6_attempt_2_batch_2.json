@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思高频拼写",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "听力单复数考点",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "雅思核心同义替换",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "图书馆分类常识",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "档案馆常见要求",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "听力常见班车信息",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "段落首段引入问题",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "核心概念阐述",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与后文细节呼应",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应标题母语迁移",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "阐述练习目的",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "语调句尾重音特征",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思阅读单篇时长",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "学术高频词汇",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "易混题型NG判定",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数值直觉",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "首段定义主题",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "历史沿革过渡",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "公共借阅服务",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应公共使命",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "选项语义对比突出",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应历史段细节",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "大作文建议时长",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "写作高频语法错",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见搭配narrow",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数值直觉",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "首段宏观对比",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "风能发展与农地",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "太阳能追踪技术",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应农地双重利用",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "呼应电网调度标题",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "具体比例数据特征",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "词汇复现线索",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "考前冲刺避坑",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "冲刺模板资料",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "居中时长直觉",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "电池与风电线索",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "关联校准脚本问题",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "逻辑后续行动",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      }
+    ]
+  }
+}

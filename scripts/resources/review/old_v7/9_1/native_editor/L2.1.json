@@ -1,0 +1,208 @@
+{
+  "unitId": "L2.1",
+  "stageId": "stage_2",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L2.1/slide/L2.1_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析称非限制定从逗号后“只能用, which或, who”过于绝对，漏了本页所讲的, where及, whose。",
+        "itemId": "L2.1/slide/L2.1_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "介词短语\"from air pollution\"误标为object，应标为modifier。",
+        "itemId": "L2.1/slide/L2.1_s3",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.1/vocab/v6:vocab:L2.1:01",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.1/vocab/starter:rvocab:0592",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.1/vocab/v6:vocab:L2.1:03",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标音节正确，但con-本义“共同”、gest本义“搬运”，释为“全挤在一起+堆积”略牵强。",
+        "itemId": "L2.1/vocab/starter:rvocab:1852",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标音节正确，但将author释为“制定规则者”略偏离原义（作者/创立者）。",
+        "itemId": "L2.1/vocab/v6:vocab:L2.1:05",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "polic并非公认词根，该词源自希腊语polis/politeia，强拆为polic+y不规范。",
+        "itemId": "L2.1/vocab/v6:vocab:L2.1:06",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "-at并非公认英语后缀；habitat整词借自拉丁语动词三单“它栖息”，拆为habit+at不准确。",
+        "itemId": "L2.1/vocab/starter:listen:0301",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.1/vocab/starter:rvocab:0262",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "funds upgrade主谓搭配错，suburban rangers中式；now pay/upgrade误含副词。",
+        "itemId": "L2.1/microReading",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.1/drill/0:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.1/drill/1:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "limits severe road congestion搭配略生硬，地道用法宜用reduces或eases。",
+        "itemId": "L2.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.1/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "heavy road jams中式；city council缺复数且误译市政厅，government缺local。",
+        "itemId": "L2.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 2
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      }
+    ]
+  }
+}

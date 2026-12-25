@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.2",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "三级锚点概念清晰，例句带译文与标注，检测题与解析把三类锚点区分得很清楚。",
+        "itemId": "L3.2/slide/L3.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "顺序与乱序题型总表分类清楚，例句短且有译文标注，检测题与解析易于理解。",
+        "itemId": "L3.2/slide/L3.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位词与考点词区分清楚；选项把句首句尾词拼成“词组”略生硬，但不影响作答。",
+        "itemId": "L3.2/slide/L3.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根助记清楚，并顺带点出与 rural 的反义对，好记。",
+        "itemId": "L3.2/vocab/lex:read:urban",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与中文释义准确，结合城市道路场景解释沥青含义，简单易懂。",
+        "itemId": "L3.2/vocab/v6:vocab:L3.2:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与音节标注清楚，结合建筑墙体路面说明“混凝土”义项，贴合本课。",
+        "itemId": "L3.2/vocab/lex:read:concrete",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四音节拆分与重音提示清晰，用生活化语言解释“蒸发”过程，容易记住。",
+        "itemId": "L3.2/vocab/v6:vocab:L3.2:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注不可数与重音，并衔接上节上下义归纳，点明它是树木草地的上义词。",
+        "itemId": "L3.2/vocab/lex:read:vegetation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "按词根词缀拆解清晰，还贴心注明英式拼写 -isation，很适合雅思备考。",
+        "itemId": "L3.2/vocab/v6:vocab:L3.2:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清楚，顺带给出常替换短语 take in，衔接同义替换很实用。",
+        "itemId": "L3.2/vocab/lex:read:absorb",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "发音与中文释义清晰，补充常见替换 countryside，帮助阅读定位。",
+        "itemId": "L3.2/vocab/lex:read:rural",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "有全文译文和成分标注，理解题解析清晰；但个别长句偏长且 moist/paving 等词未单注。",
+        "itemId": "L3.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，短句坡度稳；intense 未注释，解析若说明 asphalt 作修饰词会更防错。",
+        "itemId": "L3.2/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，生词均已覆盖，解析清楚点出三中心词并排除 with 介词状语，很易懂。",
+        "itemId": "L3.2/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配指令与中英对照清楚，紧扣上节变形；第4组标“反义否定”若加一句说明更好。",
+        "itemId": "L3.2/drill/2:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示和解析很清楚，一眼看懂未提及陷阱；但段内 greenery/moisture 等词无注释。",
+        "itemId": "L3.2/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与结构提示清楚，词汇全覆盖；缺少干扰项解析，且“动词比较级”说法略不严谨。",
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四题指令明确、解析详尽；但四段无译文，stems from/damp/councils 等词无注释略吃力。",
+        "itemId": "L3.2/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦雅思阅读扫读定位与题型顺序策略，未引入新语法点，承接 L3.1 同义替换自然。整体指令清晰、解析扎实，仅微阅读及后半段练习（尤其是四段实战题）存在少量 B2 词（如 stems from、damp、moisture、greenery、councils、restores、pavements）未单独注释，略增 A2–B1 阅读负担。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

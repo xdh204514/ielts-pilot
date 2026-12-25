@@ -1,0 +1,147 @@
+{
+  "stageId": "stage_3",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection.",
+        "evidence": "睡眠不足不仅会削弱专注力，还会降低身体对抗感染的能力。",
+        "note": "not only ... but also ... 并列结构；排除干扰项 only weakens concentration 和 during deep hibernation。",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "When ripe seeds drop at low tide, they develop roots as soon as they touch soft coastal soil.",
+        "note": "选项 1 对应 \"They grow roots right away in soft soil where they drop.\"",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "answer": "[2, 3, 5]",
+        "evidence": "主语核心名词 roots (2)，谓语动词 hold (3)，宾语核心名词 soil (5)，句干为 roots hold soil。",
+        "note": "Deep (0) 和 tree (1) 为定语修饰语，surface (4) 为定语修饰语，均不选。",
+        "unitKey": "L3.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "minerals",
+        "evidence": "Desalination refers to any industrial process that removes excess salt and other minerals from water to make it suitable for drinking, animal use, or crop irrigation.",
+        "note": "ONE WORD ONLY，原词摘抄 minerals。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap0"
+      },
+      {
+        "answer": "brine",
+        "evidence": "During daily operations, remaining salt is usually pumped away as liquid brine, although a few plants extract solid salt instead.",
+        "note": "ONE WORD ONLY，原词摘抄 brine。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap1"
+      },
+      {
+        "answer": "brackish",
+        "evidence": "In the United States, engineers treat brackish river water to meet official water agreements before the river flows into Mexico.",
+        "note": "ONE WORD ONLY，原词摘抄 brackish。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap2"
+      },
+      {
+        "answer": "fuel",
+        "evidence": "Traditional vacuum distillation boils seawater at reduced pressure, saving considerable fuel while supplying reliable water to growing coastal populations.",
+        "note": "ONE WORD ONLY，原词摘抄 fuel。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Because concrete walls and dark roofs release stored warmth much more slowly than living trees do, urban centres can remain around three degrees Celsius warmer than nearby countryside after sunset.",
+        "note": "选项 1 为 FALSE；原文是 release stored warmth much more slowly，与题干 faster 矛盾。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Weather experts observe that this temperature gap becomes most obvious at night when wind speeds drop.",
+        "note": "选项 0 为 TRUE；calm nights 对应 at night when wind speeds drop。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "urban centres can remain around three degrees Celsius warmer than nearby countryside after sunset.",
+        "note": "选项 0 为 Paragraph A。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "3",
+        "evidence": "Across rural valleys, much of the sun's energy evaporates moisture from crops, grass, and damp soil, creating steady natural cooling.",
+        "note": "选项 3 对应 \"Evaporation from living plants and damp soil uses up solar energy.\"",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "daily commuting and shopping <-> everyday city travel",
+        "note": "选项 0 为 \"everyday city travel\"。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "sit closer to the ground <-> lower the rider's seat height",
+        "note": "选项 2 为 \"lower the rider's seat height\"。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "do not need to get off fully <-> stay partly seated when stopping",
+        "note": "选项 3 为 \"stay partly seated when stopping\"。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "far lighter than mountain bikes <-> weigh much less than off-road bikes",
+        "note": "选项 1 为 \"weigh much less than off-road bikes\"。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Road bicycles have lighter frames than mountain bicycles, while mountain bicycles feature wider tyres.",
+        "note": "选项 2 比较造价（cost more to build），原文未比较价格维度，属于强加比较（NOT GIVEN）。",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "From the seventeenth century onward, canal boats offered regular passenger journeys, while public buses appeared in Paris as early as 1662. Horse-drawn rail cars began carrying riders along the Swansea and Mumbles Railway in 1806",
+        "note": "选项 0 为 Paragraph A。",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because daily public fares remain affordable, even many car owners choose buses or rail lines for routine journeys into busy centres.",
+        "note": "选项 2 对应 \"Daily public transport fares remain affordable for city trips.\"",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "proof-of-payment networks let riders board freely and rely on random ticket controllers who fine travellers lacking valid tickets.",
+        "note": "选项 3 对应 \"by running random checks and fining riders without valid passes.\"",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Passenger ships represent the oldest form, having carried travellers across rivers and seas since prehistoric times. ... steam railways started linking English towns in 1825",
+        "note": "选项 0 为 TRUE。",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q4"
+      },
+      {
+        "answer": "Green roofs not only absorb rainwater but also help lower urban air temperatures.",
+        "evidence": "绿色屋顶不仅能吸收雨水，还能帮助降低城市空气温度。",
+        "note": "not only ... but also ... 结构；排除干扰项 along steep hillsides 和 only absorbs rainwater。",
+        "unitKey": "L3.6/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rather than shrinking, periods of rapid eye movement sleep actually grow longer during the second half of the night.",
+        "note": "按标准 TFNG 选项顺序 [TRUE, FALSE, NOT GIVEN]，题干 become shorter 与原文 grow longer 矛盾，选 1 (FALSE)。",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Today, conservation teams apply these three levels to tackle urgent problems in fragile habitats, including species loss, climate change, heavy resource use, and the spread of invasive species that harm native wildlife.",
+        "note": "选项 2 对应 \"说明三层生物多样性模型当前如何服务于脆弱栖息地保护\"。",
+        "unitKey": "L3.9/microReading::cc"
+      }
+    ]
+  }
+}

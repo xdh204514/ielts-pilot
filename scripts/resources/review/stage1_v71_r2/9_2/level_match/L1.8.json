@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.8",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "note": "选择 Wednesday。教学讲解清楚说明 Wednesday 中间有不发音的 d，例句里的 art、museum、opens、every 等都是 A2 基础词或本课目标词，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s2",
+        "note": "选择 luggage。板书例句中的 visitors、leave、heavy、near、main 等均为已学基础词，entrance 为本课目标词，能直接定位到不可数名词 luggage。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s3",
+        "note": "选择 price。讲解中明确区分了 price (/s/) 与 prize (/z/)，且题干和例句中的 low、ticket、pleased、visitors 都在 A2 词汇范围内，作答无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/microReading",
+        "note": "选择“北入口”。短文长度适中，主要实词（museum、gallery、February、October、Wednesday、luggage、entrance、advice）均属于本课目标词，其余（city、visitors、free、local、guests、guides、useful、quiet、hall）为 A2 常见词，语法为一般现在时和 before going inside，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/0:minimal_pair",
+        "note": "三组对立词辨音练习中，long/wrong、play/pray、price/prize 均配有音标和中文释义（如 pray 标注了“祈祷”），/l/ vs /r/ 与 /s/ vs /z/ 提示清晰，能够顺利完成跟读与辨音。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/1:sentence_dictation",
+        "note": "听写填入 Wednesday 和 February。句中 tour、runs 等词在 A2 可理解，核心考查星期月份首字母大写及不发音字母拼写，符合本课教学目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/2:sentence_dictation",
+        "note": "听写填入 luggage 和 advice。全句都是高频基础词与本课目标词，主要考验听写时记得不可数名词词尾不加 -s，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/3:guided_listening_cloze",
+        "note": "填入 entrance。空前后的 guide、north、before ten o'clock 均为 A2 基础表达，提示也明确指向以 -ance 结尾表示“入口”的单数名词，作答无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "note": "拼出 “I need some good advice”。能借助不可数名词规则排除干扰项 some good advices，并根据主语 I 选择 need，语序和词汇都处于 A2 掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/5:dual_mode_sentence_builder",
+        "note": "拼出 “Visitors leave heavy luggage at the north entrance”。能排除干扰项 heavy luggages 和单数动词 leaves，句型与本课例句和微阅读一致，作答顺畅。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

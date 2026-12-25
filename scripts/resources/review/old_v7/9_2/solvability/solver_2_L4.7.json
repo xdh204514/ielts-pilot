@@ -1,0 +1,64 @@
+{
+  "solver": 2,
+  "unitId": "L4.7",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "一旦听到教授放慢语速说出 `Turning now to... / Moving on to the next aspect... / Let us now examine...`，不管上一题填没填出来，笔尖**立刻空降到下一个加粗小标题**，绝不因 1 分陪葬 8 分！",
+        "note": "",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "卷面印 `Disadvantage / Problem:` ➔ 教授一念 `However, a major drawback is... / One fatal limitation lies in...`，后面那个名词必是答案！",
+        "note": "",
+        "unitKey": "L4.7/slide/L4.7_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "如果没有 `a/an`，而你填的又是可数名词（如 `predator / habitat / farmer`），语法上单数裸奔必错，95% 必须补上复数 `-s`！",
+        "note": "",
+        "unitKey": "L4.7/slide/L4.7_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, vertical concrete seawalls deflect wave energy downward, scouring away sandflats, and cannot retain subsurface soil moisture during prolonged dry seasons.",
+        "note": "",
+        "unitKey": "L4.7/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"a major disadvantage\" 与 \"one significant drawback\" 为同义改写（major ↔ significant, disadvantage ↔ drawback）。",
+        "note": "",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "\"seasonal bird movement\" 与 \"shorebirds migrate every winter\" 为同义改写（seasonal movement ↔ migrate every winter, bird ↔ shorebirds）。",
+        "note": "",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"fail to keep soil damp\" 与 \"cannot retain underground moisture\" 为同义改写（fail to keep ↔ cannot retain, soil damp ↔ underground moisture）。",
+        "note": "",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "\"rats, feral cats, and crabs\" 对应其上位同义改写 \"natural and introduced predators\"。",
+        "note": "",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "However, a major drawback of replanting mangroves is that young seedlings remain highly vulnerable to crab predators.",
+        "evidence": "中文要求：然而，重新种植红树林的一个主要弊端是幼苗极易受到螃蟹捕食者的侵害。句法主干：However, [主语 a major drawback of replanting mangroves] + [系动词 is] + [表语从句 that young seedlings remain highly vulnerable to crab predators].",
+        "note": "",
+        "unitKey": "L4.7/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

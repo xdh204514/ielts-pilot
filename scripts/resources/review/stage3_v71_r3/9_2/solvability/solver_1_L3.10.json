@@ -1,0 +1,106 @@
+{
+  "solver": 1,
+  "unitId": "L3.10",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Two nineteenth-century ideas transformed printing: first, steam engines powered the press, and second, rotating cylinders replaced the flatbed.",
+        "note": "Option 2 matches both steam engines and rotating cylinders.",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "many rare handwritten volumes moved east to Byzantium after the western empire declined.",
+        "note": "Option 1 accurately paraphrases 'moved east to Byzantium' and fits grammatically.",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Unlike public libraries open to local residents, a private corporate library restricts entry to its own staff.",
+        "note": "Option 0 matches the subject 'private corporate library' restricting entry to its own staff.",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Later, cheaper paper made from wood and hot-metal machines made page preparation much faster than hand work.",
+        "note": "Option 2 matches 'cheaper paper made from wood' and 'hot-metal machines'.",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "protect cultural records for future readers -> preserve knowledge for coming generations",
+        "note": "Paraphrase match for pair0.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "deliver books to remote villages -> take reading materials to rural areas",
+        "note": "Paraphrase match for pair1.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "borrow materials without paying membership fees -> obtain a free public library card to borrow books",
+        "note": "Paraphrase match for pair2.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "list storybooks in alphabetical order of authors -> arrange fiction alphabetically by the writer's surname",
+        "note": "Paraphrase match for pair3.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0,1,3",
+        "evidence": "句法主干：主语核心名词 Gutenberg (0) + 谓语动词 improved (1) + 宾语核心名词 presses (3)。",
+        "note": "Excludes modifier 'wooden' (2) and prepositional phrase 'with separate metal letters.' (4-7).",
+        "unitKey": "L3.10/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "while factual reference books receive subject numbers under systems such as the Dewey decimal system.",
+        "note": "Option 3 matches how public libraries organise factual reference books.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "The earliest known library was uncovered in Iraq and belonged to the ancient Sumerian civilisation, whose early writers pressed signs onto hardened tablets rather than paper sheets.",
+        "note": "Option 2 matches how early writers in ancient Iraq created library records.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "With the steady rise of literacy, libraries have become essential centres for both personal hobbies and public research.",
+        "note": "Option 0 matches 'both personal hobbies and public research'.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "In 2020, global health restrictions forced libraries worldwide to rethink which in-person services to pause and which digital offerings to expand.",
+        "note": "Option 1 matches 'global health restrictions'.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Unlike local public libraries, academic libraries usually do not keep general fiction or children's books unless those works are being studied in a course.",
+        "note": "Assuming standard TFNG option order (0: TRUE, 1: FALSE, 2: NOT GIVEN); statement directly contradicts the passage (FALSE).",
+        "unitKey": "L3.10/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the 1400s, Johannes Gutenberg developed separate metal letters fixed inside a frame for rapid page printing. During the early 1800s, a German printer moved to London, obtained financial support in 1807, and patented a steam-powered press in 1810.",
+        "note": "Assuming standard TFNG option order (0: TRUE, 1: FALSE, 2: NOT GIVEN); personal fortune comparison is not mentioned in the snippet (NOT GIVEN).",
+        "unitKey": "L3.10/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Public libraries help students build good reading habits and preserve valuable cultural records for future generations.",
+        "evidence": "中文要求：公共图书馆帮助学生养成良好的阅读习惯，并为后代保存宝贵的文化记录。句法主干：Public libraries help students build ... and preserve ... for future generations.",
+        "note": "Assembled from 6 valid chunks excluding distractors 'patented private commodities' and 'carved wooden cylinders'.",
+        "unitKey": "L3.10/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

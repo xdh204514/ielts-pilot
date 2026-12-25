@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.5",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s1",
+        "note": "顺畅作答（选 accommodation）。讲解、例句与选项用词均在 B2 水平及本课 targetVocab 范围内，无超纲词或理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s2",
+        "note": "顺畅作答（选“单数可数名词或不可数名词”）。例句中的 prerequisite 与 confidential 为本课目标词，其余词汇与语法均符合 B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s3",
+        "note": "顺畅作答（选“对照原文摘录同义替换对”）。中文讲解与选项清晰明确，例句句意清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/microReading",
+        "note": "顺畅作答（选“刻写文字的黏土泥板”）。短文虽较长，但句式与词汇符合 B2 水平，本课 7 个目标词在语境中自然呈现，个别专业词（如 clay tablets、vault）可通过上下文直接理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/0:gap_completion",
+        "note": "顺畅完成 4 空填空（accommodation / deposit / itinerary / receipt）。对话语境贴近校园会议报到，字数要求 ONE WORD ONLY 明确，词汇难度符合 B2。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/1:mcq_single",
+        "note": "顺畅完成 3 道单选题（main auditorium / ten-minute handling workshop / evening shuttle buses）。转折干扰信息清晰，B2 水平可以无障碍定位并作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/2:sentence_dictation",
+        "note": "顺畅完成句子听写（maintenance / auditorium）。考查本课核心目标词拼写，句意与语音提示均清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/3:guided_listening_cloze",
+        "note": "顺畅完成填空（prerequisite）。语法提示与上下文搭配清楚，考查本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/4:paraphrase_reflex",
+        "note": "顺畅完成同义改写配对。题干与选项对应关系明确，聚焦本课目标词的同义替换。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/5:dual_mode_sentence_builder",
+        "note": "顺畅拼出完整句子（Keeping your original hotel receipt remains a strict prerequisite for travel reimbursement.）。动名词作主语配单数谓语及单复数干扰项均符合 B2 语法范围。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/6:reading_endurance_sprint",
+        "note": "顺畅完成段落配对、判断题、填空题及选择题共 13 小题。文章关于语音韵律与影子跟读，个别术语（如 intonation、monotone、end-focus）在文中均有直接释义或上下文说明，长难句（如 Only after... 倒装句）也在 B2 阅读能力范围内，题干指令清晰。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

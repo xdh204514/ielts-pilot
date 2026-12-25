@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.6",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s1",
+        "note": "已顺畅理解绝对词破题公式并选出第3项（同时提及停车费的局部抑制作用与外围换乘枢纽、轨道交通等治本方案，精准扣住城市停车难）。题干与选项中词汇（如 shortages、discourage、transit hubs）均在 B2 水平范围内，superficial/viable/holistic 为本课目标词且有中文注释。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s2",
+        "note": "已顺畅理解 A rather than B 双边同框要求并选出第2项（对比户外运动场与现代计算机房）。shortcomings 与 exceed 为本课目标词且前文有解释，其余词汇及句式均符合 B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s3",
+        "note": "已顺畅理解三步画圈法并选出第1项（同时锁定 teenage pupils、unpaid weekend gardening 与 forcing/mandate）。mandate 为本课目标词，其余表达清晰无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/microReading",
+        "note": "通读示范文无障碍，能根据最后一句准确选出“维也纳与东京”（Vienna and Tokyo）。文中出现的 exclusive、superficial、viable、mandate、holistic、shortcomings、exceed 均为本课 targetVocab，其余词汇（如 shift workers、dependable、voluntarily）在 B2 考生可理解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/0:dual_mode_sentence_builder",
+        "note": "可顺利拼出句子：Raising fuel taxes offers only a superficial fix, whereas expanding affordable rail networks provides a more viable solution. 并识别出语法错误干扰项（viably solutions、offer superficial）。superficial 与 viable 为本课目标词，句型为已掌握的 B2 对比状语从句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/1:dual_mode_sentence_builder",
+        "note": "可顺利拼出句子：Funding public museums through general taxes rather than admission fees ensures fair cultural access for low-income families. 并排除干扰项（rather of admission fees、ensure fair access）。动名词作主语接单数谓语及词汇均符合 B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/2:dual_mode_sentence_builder",
+        "note": "可顺利拼出句子：While volunteering builds social empathy, high schools should not mandate unpaid work for every teenager. 并排除词性错误干扰项（should not mandatory）。mandate 为本课目标词，empathy 等词在 B2 词汇范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/3:causal_chain_builder",
+        "note": "能根据中文因果链顺利完成填空：[0] 填 viable，[1] 填 shortcomings。句中的定语从句（whose...）与状语从句（Where...）均为 B2 常见语法，词库词汇均为本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/4:paraphrase_reflex",
+        "note": "可准确完成四组同义改写配对：only treats surface symptoms -> offers only a superficial fix；choose public taxes instead of ticket fees -> use taxes rather than admission fees；comprehensive and all-round -> holistic；officially require unpaid service -> mandate unpaid service。指令与词汇均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/5:paragraph_writing",
+        "note": "能够按要求写出 50–75 词且包含 superficial 与 holistic 的开头段（例如：It is often argued that imposing hefty fines on littering is the sole effective measure to maintain urban cleanliness. While strict penalties offer a superficial deterrent, I believe a holistic approach combining public education and accessible waste facilities is far more sustainable.）。题目中 littering 已附中文注释，其余要求与词汇均适合 B2 水平考生。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

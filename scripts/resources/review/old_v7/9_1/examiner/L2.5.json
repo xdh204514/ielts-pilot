@@ -1,0 +1,229 @@
+{
+  "unitId": "L2.5",
+  "stageId": "stage_2",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L2.5/slide/L2.5_s1",
+        "objectiveIds": [
+          "L2.5_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示阅读直接跳过外壳略简略，雅思TFNG/人物配对仍需留意观点归属与语气词（often argued）",
+        "itemId": "L2.5/slide/L2.5_s2",
+        "objectiveIds": [
+          "L2.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.5/slide/L2.5_s3",
+        "objectiveIds": [
+          "L2.5_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.5/vocab/starter:rvocab:0009",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.5/vocab/v6:vocab:L2.5:02",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.5/vocab/v6:vocab:L2.5:03",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.5/vocab/starter:rvocab:0093",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.5/vocab/v6:vocab:L2.5:05",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.5/vocab/starter:listen:0317",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.5/vocab/v6:vocab:L2.5:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.5/vocab/v6:vocab:L2.5:08",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题直接照抄原文第二句作正确项，凭字面比对即可作答，未真正考查理解或语法",
+        "itemId": "L2.5/microReading",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.5/drill/0:svo_spotter",
+        "objectiveIds": [
+          "L2.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "范句is...after...were衔接略生硬；无口语原句，且evidences放evidence前无效",
+        "itemId": "L2.5/drill/1:causal_chain_builder",
+        "objectiveIds": [
+          "L2.5_s1",
+          "L2.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "grammarHint直接给出完整英文答案，削弱干扰项对被动形式与主谓一致的考查效度",
+        "itemId": "L2.5/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L2.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "grammarHint直接给出完整英文答案与were conducted，削弱主被动及单复数干扰项效度",
+        "itemId": "L2.5/drill/3:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L2.5_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "雅思精确度上evidence不等同确凿proof，widely也未必等于most people，释义略宽",
+        "itemId": "L2.5/drill/4:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

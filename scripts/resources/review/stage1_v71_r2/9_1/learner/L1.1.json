@@ -1,0 +1,202 @@
+{
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解清晰，但例句 book at 也满足辅元连读，选项无 4 处且解析未说明为何排除，学完易困惑。",
+        "itemId": "L1.1/slide/L1.1_s1",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "最小对立词例词均有中文释义，题目直观，解析逐一说明三个选项元音差异，很容易看懂。",
+        "itemId": "L1.1/slide/L1.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "规则分三类清晰，例句适中；解析说明了 worked，若补全另两项原因会更有帮助。",
+        "itemId": "L1.1/slide/L1.1_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分、重音位置和易错拼写 nun 提示都很实用，适合 A2/B1 记读音和拼写。",
+        "itemId": "L1.1/vocab/L1.1_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、双音节拆分与双写 c 拼写提示准确清晰，难度符合本课起点。",
+        "itemId": "L1.1/vocab/L1.1_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分、首音节重音及双写 l 提示到位，配合语音主题很好理解。",
+        "itemId": "L1.1/vocab/L1.1_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "易错拼写词给出了 rh 与 y 的记忆提示和准确音标，注释充分。",
+        "itemId": "L1.1/vocab/L1.1_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节划分、英式拼写 -logue 提示和英式音标都很清楚，无理解障碍。",
+        "itemId": "L1.1/vocab/L1.1_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音在第 2 音节和长元音 /iː/ 的提示与本课辨音目标呼应，实用清晰。",
+        "itemId": "L1.1/vocab/L1.1_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确区分英式名词 practice 与动词 practise，为后续拼句题提前扫清障碍。",
+        "itemId": "L1.1/vocab/L1.1_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅短小无超纲生词，自然覆盖全部 7 个目标词并附全文翻译；理解题引原文解析清楚。",
+        "itemId": "L1.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词对全部带音标和中文注释，发音口型提示具体实用，紧扣板书长短元音对比。",
+        "itemId": "L1.1/drill/0:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三组 /θ/ 与 /s/ 对立词均有音标释义，咬舌发音提示直击中国学生常见痛点。",
+        "itemId": "L1.1/drill/1:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子简短基础且复用板书短语；提示点出了辅元连读，但“不定冠词”表述略偏术语化。",
+        "itemId": "L1.1/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子难度适中并复现 worked/needed 与 practice，提示精准对应两空尾音规则。",
+        "itemId": "L1.1/drill/3:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "直接复用板书例句，中英文提示清楚；若说明复数干扰项为何错，错题帮助会更完整。",
+        "itemId": "L1.1/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长增至 9 词但词汇已学；提示直接透出答案短语，却未解释主谓一致和 by+doing 原因。",
+        "itemId": "L1.1/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为语音基础课，聚焦辅元连读、最小对立词与 -ed 尾音三项发音规则，未引入新语法点；整体难度贴合 A2–B1 起点，仅板书 1 遗漏 book at 连读且拼句 5 未解释干扰项语法原因。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

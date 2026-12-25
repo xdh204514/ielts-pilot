@@ -1,0 +1,27 @@
+{
+  "stageId": "stage_5",
+  "seed": 2026,
+  "sampleIds": [
+    "L5.8/drill/5:paragraph_writing",
+    "L5.9/microReading",
+    "L5.6/vocab/lex:read:exceed",
+    "L5.2/slide/L5.2_s1",
+    "L5.4/slide/L5.4_s3",
+    "L5.3/vocab/v6:vocab:L5.3:05",
+    "L5.8/slide/L5.8_s2",
+    "L5.9/drill/4:paraphrase_reflex",
+    "L5.7/vocab/v6:vocab:L5.7:05",
+    "L5.1/vocab/v6:vocab:L5.1:06",
+    "L5.4/drill/1:dual_mode_sentence_builder",
+    "L5.10/drill/4:paraphrase_reflex",
+    "L5.3/vocab/lex:read:constitute",
+    "L5.11/drill/0:dual_mode_sentence_builder",
+    "L5.3/vocab/lex:read:marginal",
+    "L5.12/vocab/lex:listen:scene_business_economics:sustainable",
+    "L5.7/vocab/v6:vocab:L5.7:04",
+    "L5.12/drill/3:causal_chain_builder",
+    "L5.12/vocab/v6:vocab:L5.12:06",
+    "L5.3/drill/5:paragraph_writing",
+    "L5.8/vocab/v6:vocab:L5.8:02"
+  ]
+}

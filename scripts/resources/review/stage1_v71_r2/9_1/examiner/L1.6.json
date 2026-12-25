@@ -1,0 +1,242 @@
+{
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L1.6/slide/L1.6_s1",
+        "objectiveIds": [
+          "L1.6_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "objectiveIds": [
+          "L1.6_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "objectiveIds": [
+          "L1.6_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v1",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v2",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v3",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v4",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v5",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v6",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v7",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文贴合雅思变化类话题，但理解题仅扫读文中唯一年份，干扰项未出自原文且未考查时态区分。",
+        "itemId": "L1.6/microReading",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型为 svo_spotter 却排除宾语，且题干写出“助动词 has”泄露目标词。",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "objectiveIds": [
+          "L1.6_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "因果链题仅用 and 连接缺显性因果，中文“显著”漏译，且词库无时态干扰项。",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L1.6_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“过去十年里”宜用 over the past decade，缺 past 弱化完成时语境；首块 the 未大写。",
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L1.6_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 4,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/drill/4:guided_listening_cloze",
+        "objectiveIds": [
+          "L1.6_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/drill/5:speaking_short_shadow",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示语直接写出 every week，泄露第 2 空答案 every，削弱听写考查效果。",
+        "itemId": "L1.6/drill/6:sentence_dictation",
+        "objectiveIds": [
+          "L1.6_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 3
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

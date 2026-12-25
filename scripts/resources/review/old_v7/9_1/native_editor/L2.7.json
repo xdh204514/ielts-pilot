@@ -1,0 +1,211 @@
+{
+  "unitId": "L2.7",
+  "stageId": "stage_2",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L2.7/slide/L2.7_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干a broken cleaner用词有误(不单指吸尘器)；两处并列宾语标为signal欠妥。",
+        "itemId": "L2.7/slide/L2.7_s2",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 4,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "例句fix central heating缺定冠词the且时态生硬；该从句谓宾被误标为modifier。",
+        "itemId": "L2.7/slide/L2.7_s3",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.7/vocab/starter:listen:0336",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.7/vocab/starter:listen:0005",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.7/vocab/starter:listen:0036",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根提示把pli单独释为apply欠准(应为apply+-ance)，音标音节正确。",
+        "itemId": "L2.7/vocab/v6:vocab:L2.7:04",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "mattress源于阿拉伯语/古法语，与mat(垫子)无关，拆成mat+tress属民间词源。",
+        "itemId": "L2.7/vocab/starter:listen:0111",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.7/vocab/starter:listen:0132",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "terrace词根为terr(土地)+-ace，拆成ter+race切碎词根属非公认拆分；“阳台”释义略宽。",
+        "itemId": "L2.7/vocab/starter:listen:0127",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "utensil源于拉丁语ut-(使用)+-ens-+-il，拆成u(使用)+ten+sil切碎词根属非公认拆分。",
+        "itemId": "L2.7/vocab/v6:vocab:L2.7:08",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "spotless误标object；double glass doors错译双层玻璃门；stainless漏steel",
+        "itemId": "L2.7/microReading",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 2
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.7/drill/0:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语境略生硬（在露台旁清洗厨房电器不甚自然），语法与语音提示准确。",
+        "itemId": "L2.7/drill/1:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "grammarTip称uu为“双元音连缀”术语欠准（应为双写元音字母u），英文地道正确。",
+        "itemId": "L2.7/drill/2:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.7/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

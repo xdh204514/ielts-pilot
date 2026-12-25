@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.1",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/slide/L3.1_s1",
+        "note": "作答：Protect nearby coral reefs。题干中的 protection（名词）对应例句中的 protect（动词），coastal reefs 对应 nearby coral reefs，属于词性转换与近义替换，讲解清楚，无生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/slide/L3.1_s2",
+        "note": "作答：saltwater marine wildlife。coral-reef fish, shrimp, and crabs 都是海洋动物，可以归纳为海洋生物（marine wildlife），指令和词汇都在B1可理解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/slide/L3.1_s3",
+        "note": "作答：Water levels stayed quite stable. 原句 did not vary noticeably（没有明显变化）通过“否定+反义”对应 stayed quite stable（保持相当稳定），句意和选项均能顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/microReading",
+        "note": "作答：They grow roots right away in soft soil where they drop. 定位到退潮时（at low tide）种子一碰到松软海岸泥土就生根（develop roots as soon as they touch soft coastal soil）。本课目标词（mangrove, shrub, sediment, shoreline, aerial, pore, runoff, erode）结合上下文均可理解，其余词汇在B1能力范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/0:paraphrase_reflex",
+        "note": "作答配对：collect loose sediment -> trap drifting mud；extend the shoreline -> coastal land expansion；fish, shrimp, and crabs -> coastal marine creatures；do not stay near the tree -> float far away in water。词汇为本课目标词或基础B1词汇，可顺利完成配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/1:paraphrase_reflex",
+        "note": "作答配对：filter land runoff -> clean dirty surface water；erode the sandy shore -> gradual shoreline erosion；coastal trees and shrubs -> shoreline woody plants；far from uncommon -> quite widespread。词性转换（erode -> erosion）和否定替换（far from uncommon -> quite widespread）均可识别，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/2:tfng_guided",
+        "note": "作答：TRUE。原文提到 thick coastal woods form a safe home where many coral-reef fish, shrimp, and crabs grow，与题干 provide a safe growing area for several kinds of marine wildlife 形成上下义和近义同义替换，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/3:tfng_guided",
+        "note": "作答：FALSE。原文明确指出涨潮时（When water levels are high）落下的种子不会立刻生根，而是漂离母树（do not take root immediately and instead drift far from the parent tree），与题干 always remain beside the parent tree and root right away 直接矛盾。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/4:dual_mode_sentence_builder",
+        "note": "作答拼句：Mangrove roots trap drifting mud that slowly builds small coastal islands. 依据主谓一致（roots 配 trap，mud 配 that slowly builds）及句意排除干扰项 traps 和 which quickly erode，定语从句和词块均符合B1-B2衔接水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/5:multi_question_passage",
+        "note": "作答：q1 TRUE（nearly a third / floods 对应 almost one third / covers）；q2 Their tall breathing tubes grow over three metres above the mud.（A段明确说明某些物种长出超过3米高的呼吸管）；q3 To protect sandy beaches from heavy ocean storm waves（B段末尾 protect sandy shores from heavy storm waves）；q4 NOT GIVEN（全文未对比种子在冷洋流与热带河流中的存活时间）。双段文章句式和词汇均在本阶段合理范围内，可顺畅完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "solver": 2,
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Students pick up an old book from the desk.（pick + up、up + an、an + old 共 3 处紧邻的“前词尾辅音 + 后词首元音”连读）",
+        "note": "前3处紧邻词为 pick(/k/)+up(/ʌ/)、up(/p/)+an(/ə/)、an(/n/)+old(/oʊ/)，其余相邻词均为辅辅或元辅组合。",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "短元音 /ɪ/ 与长元音 /iː/（ship 船 vs sheep 绵羊，sit 坐 vs seat 座位）",
+        "note": "sit 发音为 /sɪt/，元音与 ship (/ʃɪp/) 同为短元音 /ɪ/；bed 为 /e/，cat 为 /æ/。",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "① 清辅音后读轻促的 /t/（如 worked、helped）",
+        "note": "work 词尾为清辅音 /k/，加 -ed 读 /t/；played 读 /d/，needed 读 /ɪd/。",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "First, all students mark each first syllable with a pencil.",
+        "note": "原文明确提到学生使用 pencil（铅笔）标出每个词的第一个音节。",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "answer": "The school needed a new teacher.",
+        "evidence": "中文提示：那所学校当时需要一位新老师。（主语 the school + 过去式谓语 needed + 单数宾语 a new teacher）",
+        "note": "“当时”对应过去式 needed，“一位新老师”对应单数 a new teacher；need 与 new teachers 为干扰项。",
+        "unitKey": "L1.1/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Students repeat short dialogues together in class every day.",
+        "evidence": "中文提示：学生们每天在课堂上一起重复简短的对话。（主语 students + 谓语 repeat + 宾语 short dialogues + 状语 together in class + 时间状语 every day）",
+        "note": "主语 students 为复数，动词用原形 repeat；可数名词复数泛指用 short dialogues；repeats 与无冠词单数 short dialogue 为干扰项。",
+        "unitKey": "L1.1/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.7",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s1",
+        "note": "选择 Seed Moisture。听到路标词 Moving on to how desert seeds retain moisture 后，对应加粗小标题 Seed Moisture。题目与选项词汇清晰，无超纲生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s2",
+        "note": "选择 moisture。听到对比路标词 by contrast 后接 coastal wetlands trap river sediment and keep soil moisture，对应笔记空格 keep soil moisture。目标词与语法均在 B1–B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s3",
+        "note": "选择 predators。空前无冠词且指代外来老鼠、野猫等可数名词捕食者，需用复数 predators；括号已提示中文释义，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/microReading",
+        "note": "填入 moisture。原文 By contrast 句提到 concrete walls... cannot hold soil moisture during dry seasons，与笔记 Disadvantage: cannot keep soil ____ 对应，生词均在 B1–B2 范围或本课目标词内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/0:paraphrase_reflex",
+        "note": "配对完成：a major disadvantage -> one clear drawback；seasonal bird movement -> birds migrate every winter；fail to keep soil damp -> cannot hold soil moisture；rats, wild cats, and crabs -> natural and introduced predators。无超纲词汇阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/1:sentence_dictation",
+        "note": "答案：[0] erosion，[1] sediment。两词均为本课 targetVocab 中的不可数名词，句型和其余词汇符合 B1–B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/2:sentence_dictation",
+        "note": "答案：[0] largest，[1] city。词汇和现在完成时句型均为基础 A2–B1 水平，发音提示明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/3:guided_listening_cloze",
+        "note": "填入 predators。空前有 introduced 且无不定冠词，后接列举 rats and wild cats，顺畅判定为可数名词复数 predators。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/4:guided_listening_cloze",
+        "note": "填入 moisture。听到 By contrast 对比句中 fail to keep soil moisture，且 moisture 为不可数名词不加 -s，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/5:gap_completion",
+        "note": "答案：[0] sediment，[1] moisture，[2] predators。三条小标题与音频路标词（Turning now to / By contrast / Moving on to）一一对应，空格均考查本课目标词及单复数规则，无超纲词或语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/6:dual_mode_sentence_builder",
+        "note": "拼句：One major drawback of concrete walls is that they fail to retain soil moisture.（排除干扰项 winter migrations、hungry predators）。表语从句结构与本课例句一致，retain 在中文提示“留住”语境下可顺利理解。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

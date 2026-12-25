@@ -1,0 +1,238 @@
+{
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L3.11/slide/L3.11_s1",
+        "objectiveIds": [
+          "L3.11_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/slide/L3.11_s2",
+        "objectiveIds": [
+          "L3.11_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/slide/L3.11_s3",
+        "objectiveIds": [
+          "L3.11_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:01",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:02",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/lex:read:circulate",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/lex:read:variable",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/lex:read:emission",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:06",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/lex:read:gravity",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/microReading",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案与主干划分准确，但例句仅8词、结构偏简单，距雅思阅读长难句实战难度有差距。",
+        "itemId": "L3.11/drill/1:svo_spotter",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/drill/2:gap_completion",
+        "objectiveIds": [
+          "L3.11_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/drill/3:tfng_guided",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/drill/4:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "15题答案键均准确；仅q2标题space trials略超E段原文（仅提NASA兴趣，未提试验）。",
+        "itemId": "L3.11/drill/5:reading_endurance_sprint",
+        "objectiveIds": [
+          "L3.11_s1",
+          "L3.11_s2",
+          "L3.11_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

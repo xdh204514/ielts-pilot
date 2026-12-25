@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "教学要点：“只写宏观大趋势与极值反超，绝对不写具体百分比或年份碎数字”；选项0为“Overall, renewable power expanded across all four nations, with Norway maintaining the largest share throughout.”，仅写宏观趋势与最大值，无具体百分比和年份，也未脑补原因。",
+        "note": "选项1包含具体百分比和年份，选项2臆测原因，故唯一正确答案为0。",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "教学要点：“between 2000 and 2020 ➔ over a two-decade period from 2000 to 2020”；选项1“over a twenty-year period from 1995 to 2015”连字符复合形容词 twenty-year 用法正确且时间跨度表达准确。",
+        "note": "选项0中 twenty-years 和 of 1995 and 2015 有语法错误；选项2“recent twenty years since 1995”改变原意。",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "教学要点：“图表没给原因，多写半句主观猜测都会扣 Task Achievement 分！”选项2“Air passenger numbers dropped sharply in 2020 due to international travel restrictions.”添加了图表中未给出的原因“due to international travel restrictions”。",
+        "note": "选项0和选项1均为客观趋势描述，只有选项2脑补了原因会被扣分。",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "范文第二、三句（Overall段）：“Overall, rail ridership maintained a sustained upward trajectory, eventually outstripping private motoring to emerge as the predominant transport mode by the end of the timeframe. Conversely, both automobile dependence and daily bus usage experienced persistent downward trends throughout the twenty-year interval.”（无具体数字）；第四、五句细节段：“In 2000, private cars accounted for just over half of all daily journeys at 52%... reach 58% in 2020, while car and bus shares contracted to 29% and 11%.”（具体年份与百分比放在细节段）。",
+        "note": "与选项0完全一致。",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "answer": "The line graph illustrates shifts in the proportion of households using renewable energy across three European nations over two decades.",
+        "evidence": "中文要求：“该折线图展示了二十年间三个欧洲国家使用可再生能源的家庭比例变化。” 句法主干：主语(The line graph) + 谓语(illustrates shifts in) + 宾语(the proportion of households using renewable energy) + 地点状语(across three European nations) + 时间状语(over two decades)。干扰项为“was illustrated”和“during twenty years ago”。",
+        "note": "语序及词块选用唯一确定。",
+        "unitKey": "L5.1/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Overall, solar power generation followed a consistent upward trajectory, whereas coal reliance declined steadily.",
+        "evidence": "中文要求：“总体而言，太阳能发电呈持续上升轨迹，而煤炭依赖度则稳步下降。” 句法主干：话语标记(Overall,) + 主句(solar power generation followed a consistent upward trajectory,) + 对比从句(whereas coal reliance declined steadily.)。干扰项为“upwardly trajectories”和“by 48.5% because of tax”。",
+        "note": "语序及词块选用唯一确定。",
+        "unitKey": "L5.1/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, online shopping expanded rapidly, eventually outstripping physical stores to become the predominant retail channel.",
+        "evidence": "中文要求：“相反，线上购物迅速扩张，最终超越实体店成为主导零售渠道。”句法主干：话语标记(Conversely,) + 主句(online shopping expanded rapidly,) + 现在分词结果状语(eventually outstripping physical stores to become the predominant retail channel.)。干扰项为“predominantly channel”和“eventually outstripped”。",
+        "note": "语序及词块选用唯一确定。",
+        "unitKey": "L5.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "trajectory",
+        "evidence": "zhChain第2步“概括可再生能源整体呈上升轨迹”，对应模板“followed an upward [0]”及词库中的“trajectory”。",
+        "note": "搭配 upward trajectory 唯一匹配。",
+        "unitKey": "L5.1/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "predominant",
+        "evidence": "zhChain第3步“点明水电在全周期稳居主导地位”，对应模板“remaining the [1] energy source throughout”及词库中的“predominant”。",
+        "note": "搭配 the predominant energy source 唯一匹配。",
+        "unitKey": "L5.1/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "原词“shows changes in”对应paraphraseOptions索引3“illustrates shifts in”。",
+        "note": "同义改写一对一匹配。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "原词“the percentage of”对应paraphraseOptions索引0“the proportion of”。",
+        "note": "同义改写一对一匹配。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "原词“between 2000 and 2020”对应paraphraseOptions索引2“over a two-decade period”。",
+        "note": "同义改写一对一匹配。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "原词“the biggest category”对应paraphraseOptions索引1“the predominant category”。",
+        "note": "同义改写一对一匹配。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "solver": 1,
+  "unitId": "L3.12",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Although unprecedented droughts struck the Atacama plateau in 2019, drip-irrigated quinoa crops remained resilient.",
+        "note": "让步状语从句引导次要背景，逗号后的主句才是句意核心与段落主旨考点。",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Agronomists could not substantiate claims that fog nets alone make desert farming economically feasible.",
+        "note": "题干 Researchers have proven 与原文 could not substantiate 直接矛盾，判 FALSE。",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "逐题定位证据句提取题干与原文的同义替换对，并复盘自己掉进了绝对词、强加比较还是杂糅陷阱",
+        "note": "对应教学卡片中攒『英英同义账本』及高频失分点自检的复盘方法。",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "It is this combination of indigenous seed diversity and low-cost subterranean delivery that two-year field audits now substantiate as an economically feasible adaptation model for remote mountain communities worldwide.",
+        "note": "选项0与 alongside covered seasonal rainwater tanks 矛盾；选项2中 barley 原文未提及；选项1与 two-year field audits substantiate... economically feasible... remote mountain communities 一致。",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "During the early 1970s, international development agencies heavily promoted imported diesel water pumps and synthetic chemical fertilisers... Yet within a single decade, acute fuel scarcity and rising soil salinity forced local villagers to abandon most mechanised plots, exposing a costly foreign misconception about fragile high-altitude ecology.",
+        "note": "Paragraph A 核心讲述引进的现代柴油水泵和化肥在高海拔地区失败。",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "restored waru-waru plots yielded an impressive ten tonnes of potatoes per hectare, compared with barely two tonnes harvested on adjacent conventional ploughed fields.",
+        "note": "Paragraph C 给出了每公顷 10 吨与 2 吨的直接产量数字对比。",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "During bright sunny afternoons, the dark canal water absorbs intense solar radiation and slowly releases gentle thermal warmth as protective mist after midnight, blanketing delicate potato leaves against catastrophic sub-zero freeze damage.",
+        "note": "直接对应 Paragraph B 中午夜后释放温热保护雾气防止马铃薯叶片冻伤。",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "While rural sociologist Dr. Elena Morales strongly endorses waru-waru canal restoration as ecologically and financially feasible, she cautions that initial manual earth-moving labour remains highly strenuous unless neighbouring villages pool communal workforces.",
+        "note": "对应 Dr. Elena Morales 指出初期手工挖土劳动强度大，需要邻近村落集中集体劳动力。",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q4"
+      },
+      {
+        "answer": "3",
+        "evidence": "substantiate the claim <-> back up the assertion with evidence",
+        "note": "substantiate = back up with evidence; claim = assertion。",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "acute freshwater scarcity <-> freshwater supplies became severely scarce",
+        "note": "acute scarcity = severely scarce。",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "quinoa, barley, and potatoes <-> high-altitude staple crops",
+        "note": "具体谷物与块茎作物列举归类为高海拔主粮作物。",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "on an unprecedented scale <-> at a magnitude never witnessed before",
+        "note": "unprecedented = never witnessed before; scale = magnitude。",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "To conserve scarce snowmelt reserves, engineers also installed buried clay pipes to irrigate crop roots directly alongside seasonal rainwater tanks.",
+        "note": "按 TRUE(0)/FALSE(1)/NOT GIVEN(2) 顺序选 1 (FALSE)：题干的 depended solely on 与原文 alongside seasonal rainwater tanks 矛盾。",
+        "unitKey": "L3.12/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Learning from those setbacks, villagers began to cultivate heat-tolerant quinoa strains that remained remarkably resilient amid prolonged water scarcity. Deep taproots enabled the native plants to draw residual moisture from rocky subsoil layers throughout dry spells. Harvest records confirmed stable household grain reserves across twelve participating hamlets.",
+        "note": "按 TRUE(0)/FALSE(1)/NOT GIVEN(2) 顺序选 2 (NOT GIVEN)：原文未提及所需肥料量，也未与传统山地马铃薯作物作比较。",
+        "unitKey": "L3.12/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Two-year field data now substantiate that buried clay-pipe irrigation is an economically feasible solution for remote communities.",
+        "evidence": "中文要求：两年田间数据如今证实，地下陶土管灌溉对偏远社区而言是一种经济上可行的方案。",
+        "note": "剔除干扰词块 catastrophic scarcity 与 unprecedented frosts，按主谓宾从句语序拼接并加句首大写与句末句号。",
+        "unitKey": "L3.12/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "the British Parliament passed the Longitude Act of 1714, offering an unprecedented £20,000 prize... University astronomers on the reigning Board of Longitude overwhelmingly favoured a celestial solution known as the lunar-distance method.",
+        "note": "Paragraph B 主要讲 1714 年议会悬赏与天文学家偏爱的月距法。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Harrison tackled temperature drift... inventing the bimetallic compensation curb... unveiling H4: a silver pocket-style marine watch measuring barely thirteen centimetres across",
+        "note": "Paragraph D 主要讲克服金属热胀冷缩误差并造出袖珍型航海表 H4。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "It was the streamlined escapement designs pioneered by watchmakers Thomas Earnshaw and John Arnold during the 1780s that transformed marine chronometers from bespoke curiosities into affordable, standardised deck instruments assembled across London and Liverpool workshops.",
+        "note": "Paragraph F 讲述简化擒纵机构设计使航海天文钟得以标准化并实现广泛商业应用。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Yet seventeenth-century pendulum clocks failed miserably on rolling wooden decks: ocean swells disrupted pendulum swings, humid salt air corroded iron gears, and tropical heat expanded brass pendulums enough to throw calculations off by dozens of nautical miles within days.",
+        "note": "按 TRUE(0)/FALSE(1)/NOT GIVEN(2) 顺序选 1 (FALSE)：原文明确指出 17 世纪摆钟在海上失败且受热带高温膨胀影响误差巨大。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "early hand-crafted chronometers still cost nearly a third as much as a small merchant brig. It was the streamlined escapement designs pioneered by watchmakers Thomas Earnshaw and John Arnold during the 1780s that transformed marine chronometers from bespoke curiosities into affordable, standardised deck instruments",
+        "note": "按 TRUE(0)/FALSE(1)/NOT GIVEN(2) 顺序选 2 (NOT GIVEN)：原文未比较 Harrison 与 Earnshaw 两人通过售表获得的个人财富高低。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "When Harrison's son William sailed aboard HMS Deptford to Jamaica in November 1761 carrying H4... Upon arrival at Port Royal eighty-one days later, however, H4 had lost merely five seconds",
+        "note": "按 TRUE(0)/FALSE(1)/NOT GIVEN(2) 顺序选 0 (TRUE)：81 天仅慢 5 秒与题干完全吻合。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "By the mid-nineteenth century, ocean packets routinely carried three synchronized chronometers in gimballed mahogany boxes—allowing captains to spot a faulty timepiece immediately",
+        "note": "按 TRUE(0)/FALSE(1)/NOT GIVEN(2) 顺序选 2 (NOT GIVEN)：原文只说船只常配备三台天文钟，未提及少于三台会被港口当局罚款。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "answer": "lignum vitae",
+        "evidence": "To eliminate sticky lubricating oils that thickened in cold Atlantic fogs, Harrison carved critical gear rollers from lignum vitae, a dense tropical hardwood that secretes its own natural resinous grease.",
+        "note": "不超过两词，直接摘抄原文材料名称 lignum vitae。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "answer": "diamond",
+        "evidence": "he unveiled H4: a silver pocket-style marine watch measuring barely thirteen centimetres across, jewelled with diamond pallets to minimise friction",
+        "note": "限填一词，原文原词 diamond。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "answer": "mahogany",
+        "evidence": "ocean packets routinely carried three synchronized chronometers in gimballed mahogany boxes—allowing captains to spot a faulty timepiece immediately",
+        "note": "限填一词，原文原词 mahogany（cases 同义替换 boxes）。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "answer": "2",
+        "evidence": "provided skies remained cloud-free and four hours of tedious spherical trigonometry contained zero arithmetic slips. Whenever thick Atlantic overcast obscured the moon for a week at a stretch, even elite royal navigators reverted to guesswork",
+        "note": "对应需要晴朗夜空和漫长无误的数学计算步骤。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "answer": "3",
+        "evidence": "Harrison solved this thermal flaw by inventing the bimetallic compensation curb, bonding strips of brass and steel whose unequal expansion rates bent automatically with temperature shifts to shorten or lengthen the active spring coil.",
+        "note": "对应利用不同金属膨胀率差异来调节游丝有效长度。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "answer": "0",
+        "evidence": "Astronomer Royal Nevil Maskelyne, an ardent champion of lunar-distance tables, nevertheless disputed whether a single trial disproved lucky coincidence, demanding that Harrison dismantle H4 before independent watchmakers and construct duplicate specimens before full prize money could be allocated.",
+        "note": "对应质疑单次航行是否只是巧合并要求拆解与制作复制品。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      }
+    ]
+  }
+}

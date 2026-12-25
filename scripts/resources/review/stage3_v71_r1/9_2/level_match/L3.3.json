@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.3",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s1",
+        "note": "答案选 tunnels。空格前为并列复数名词 stone channels, bridges, and ____，根据语法卡槽和例句中的 tunnels，可以直接锁定复数名词 tunnels。词汇和句式都在 B1→B2 水平内，没有障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s2",
+        "note": "答案选 pressure。摘要中的 due to reduced ____ 对应例句中的因果表达 because water is heated under reduced pressure，词义和语法都很清晰，vacuum 和 distillation 是本课目标词，做题顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s3",
+        "note": "答案选 minerals。题目要求 ONE WORD ONLY，排除两个词的 other minerals；空格前有 salt and，结合例句 salt and minerals，应照抄复数原词 minerals。指令明确，无超纲词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/microReading",
+        "note": "答案选第三项（Lower air pressure lets salty water boil at a reduced temperature.）。原文因果句明确指出在传统真空蒸馏中降低气压会降低沸点温度从而节省燃料能源；本课目标词外其余词汇（如 livestock, coastal, extract, treaty, capacity 等）均在 B1→B2 可理解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/0:paraphrase_reflex",
+        "note": "配对结果：man-made water channel -> artificial aqueduct；water used for crops -> agricultural irrigation；pipes, canals, and tunnels -> water transport structures；less than normal air pressure -> reduced atmospheric pressure。aqueduct 与 irrigation 为本课目标词，其余改写表达符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/1:svo_spotter",
+        "note": "依次点选：aqueducts（主语核心名词）、carried（谓语动词）、water（宾语核心名词）。题目要求明确，句子结构简单清晰，可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/2:gap_completion",
+        "note": "答案依次为：[0] irrigation、[1] tunnels、[2] ships、[3] Latin。利用本课的语法卡槽和逻辑定位法，对应原文 farm irrigation、underground tunnels、cargo ships 和 two Latin roots 即可准确填入且符合 ONE WORD ONLY 要求。原文中 classified、cargo、arches、continuous 等词汇在 B1→B2 水平下均可读懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/3:gap_completion",
+        "note": "答案依次为：[0] minerals、[1] brine、[2] brackish、[3] fuel。可结合 note 标题、逻辑词及上下文定位到原文对应词；desalination、distillation、membranes、brine、brackish、vacuum 等均为本课目标词，其余词汇（thermal, dissolved, treaty, vast, considerable 等）符合阶段阅读水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/4:tfng_guided",
+        "note": "判断为 TRUE。原文提到墨西哥中部的石砌引水渠建于 1726 至 1738 年（历时 12 年），并有 seventy-four stone arches（超过 70 个拱门），与题干完全一致。无超纲词汇或复杂语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "note": "拼句结果：Vacuum distillation saves energy by heating seawater under reduced pressure. 能够区分单三动词 saves energy 与干扰项 save energy，并排除多余词块 for farm irrigation，指令和词块均清晰易懂。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

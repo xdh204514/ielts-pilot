@@ -1,0 +1,235 @@
+{
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "答案唯一且考点贴合，但选项和解析补充了例句未明说的“深水/海平面上升”，略有外推。",
+        "itemId": "L3.9/slide/L3.9_s1",
+        "objectiveIds": [
+          "L3.9_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书方法准确，但小测正确项几乎照抄原句，干扰项未实际体现本页所讲三大陷阱。",
+        "itemId": "L3.9/slide/L3.9_s2",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "方法与答案准确；若小测干扰项能设为“以偏概全”而非完全离题项，会更贴合本页避坑点。",
+        "itemId": "L3.9/slide/L3.9_s3",
+        "objectiveIds": [
+          "L3.9_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/lex:read:biodiversity",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:02",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:03",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:04",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:05",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:06",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与释义准确，属海洋生物专业词，雅思阅读中多作特定话题词而非高频通识词。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:08",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/microReading",
+        "objectiveIds": [
+          "L3.9_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组配对唯一且贴合雅思改写，但第3组标“词性转换”偏宽泛，主要为学术同义替换。",
+        "itemId": "L3.9/drill/0:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主谓宾标注准确无歧义，但例句结构过简，与雅思学术阅读长难句难度尚有差距。",
+        "itemId": "L3.9/drill/1:svo_spotter",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4题答案与引文均准确，但q1/q4干扰项全来自他段偏易，且q4只考细节未考全文意图。",
+        "itemId": "L3.9/drill/2:multi_question_passage",
+        "objectiveIds": [
+          "L3.9_s1",
+          "L3.9_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "FALSE判定无误，但evidencePhrase仅含首句，未涵盖次句“深水淹没”矛盾点。",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/drill/4:tfng_guided",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语块拼接唯一，但release pollution onto搭配略生硬，“污染物”宜用pollutants。",
+        "itemId": "L3.9/drill/5:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

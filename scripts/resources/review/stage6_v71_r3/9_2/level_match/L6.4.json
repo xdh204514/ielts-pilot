@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.4",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s1",
+        "note": "作答：this social phenomenon。板书讲解和例句用词均在本课目标词（phenomenon、disposable）及 B2 词汇范围内，语法清晰，题目要求明确，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s2",
+        "note": "作答：seeking novelty during their travels。例句中的 generational、nostalgic 为本课目标词，novelty 结合板书中文“新鲜感”及 B2 词基容易理解，题目清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s3",
+        "note": "作答：Off the top of my head,。该缓冲短语在板书中有明确中文释义，其余词汇（interactive、tangible、obsolete）均为本课目标词，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/microReading",
+        "note": "作答：第一阶的具体细节提问。文章结合 Suzanne Meyer 的三步提问法讲解 Part 2 到 Part 3 的抽象过渡，融入了本课全部目标词，其余词句（如 critical thinking、active inquiry、concrete-to-abstract）符合 B2 学术阅读水平，语法和题干无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/0:speaking_short_shadow",
+        "note": "三句短句均配有完整中文对照，词汇属于 B2 水平或本课目标词（generational、nostalgic），句式清晰，可以顺畅跟读。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/1:speaking_short_shadow",
+        "note": "三句短句配有中文翻译，目标词 interactive、tangible 及缓冲短语 Off the top of my head 均在前面讲解过，可顺畅完成跟读。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "note": "拼句答案：This social phenomenon largely stems from rising disposable income and heavy work pressure among young urban commuters.（排除干扰项 stem from、disposables income）。中文提示与词块设计清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "note": "拼句答案：Off the top of my head, virtual tours offer interactive previews, yet tangible historic objects will never become obsolete.（排除干扰项 offers interactive preview、never becoming obsolete）。句意与结构清晰，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/4:paraphrase_reflex",
+        "note": "配对答案：money left to spend freely after tax -> disposable income；a difference in attitudes between age groups -> generational divide；real and able to be touched -> tangible；no longer used because newer tools exist -> obsolete。题干释义简单明确，选项均为本课目标表达。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/5:sentence_dictation",
+        "note": "听写答案：[0] phenomenon，[1] nostalgic。两处填空均为本课目标词，且发音提示明确，句子其余词汇均在 B2 掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/6:reading_endurance_sprint",
+        "note": "逐题作答：q1=Biological age limits on acquiring a native accent；q2=Why an accent does not indicate weak language skill；q3=Evaluating commercial claims about rapid accent change；q4=TRUE；q5=FALSE；q6=NOT GIVEN；q7=TRUE；q8=maturation；q9=intelligibility；q10=diet；q11=It can be a pleasant bonus for the small minority who happen to achieve it.；q12=Plans demanding instant perfection usually collapse under daily pressure.；q13=Decades of fixed mouth habits cannot shift in a week.。文章较有耐力长度，但难度贴合 B2，且关键偏难词（如 persistence、maturation、authority、intelligibility、contrasts、adverts、gradual）均已在 keyVocab 中给出中文注释，未出现超纲卡点。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

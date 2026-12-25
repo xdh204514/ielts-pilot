@@ -1,0 +1,239 @@
+{
+  "unitId": "L6.8",
+  "stageId": "stage_6",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L6.8/slide/L6.8_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/slide/L6.8_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "例句'steady habits culminate in'搭配略生硬，主语常为effort等。",
+        "itemId": "L6.8/slide/L6.8_s3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/vocab/lex:read:diagnostic",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:02",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:03",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/vocab/lex:listen:scene_health_psychology:stamina",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/vocab/lex:listen:scene_science_technology:calibrate",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:06",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:07",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "'and supports...'属并列谓语却误标modifier；'careless mistake'缺引号。",
+        "itemId": "L6.8/microReading",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 3,
+          "naturalness": 3,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR",
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "'our strongest gap is measuring'用词不当，'spotless'修饰图表欠自然。",
+        "itemId": "L6.8/drill/0:mcq_single",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 3,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/drill/1:gap_completion",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/drill/2:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/drill/3:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "并列动名词主语(Logging...and sleeping...)配单数helps主谓不一致，应改help。",
+        "itemId": "L6.8/drill/4:tfng_guided",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "'capture missed...expressions'略显直译，用catch/identify更地道。",
+        "itemId": "L6.8/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.8/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "C段undergoing cancer medicine误搭；q11 after discovering悬垂分词。",
+        "itemId": "L6.8/drill/7:reading_endurance_sprint",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 3,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "整体地道，但eye tiredness、alongside causing等个别搭配略欠自然。",
+        "itemId": "L6.8/drill/8:paragraph_writing",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "unitId": "L6.7",
+  "stageId": "stage_6",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "across each main paragraph 欠自然，宜用复数 the main paragraphs。",
+        "itemId": "L6.7/slide/L6.7_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/slide/L6.7_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主句过去时 narrowed 错配将来从句 before...stabilises，标“主将从现”矛盾。",
+        "itemId": "L6.7/slide/L6.7_s3",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 1,
+          "naturalness": 2,
+          "translation_accuracy": 3
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/lex:listen:scene_campus_research:concise",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/lex:listen:scene_campus_research:coherent",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/lex:read:eliminate",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/lex:listen:scene_employment:rectify",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:05",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:06",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:07",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "and reduces 属并列谓语却标 modifier；burial sites/burning plants误用。",
+        "itemId": "L6.7/microReading",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR",
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "solar 本属 clean power，且 coal 重复，主语与搭配略显生硬。",
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/drill/3:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "rectify 偏正式，与 spelling slips 语域微违和，宜作 spelling errors。",
+        "itemId": "L6.7/drill/4:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "误用 public solar panels、743 large units、spin steam engines等。",
+        "itemId": "L6.7/drill/5:reading_endurance_sprint",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "同句重复 by 2035 且 begins to stabilise by 2035 欠自然。",
+        "itemId": "L6.7/drill/6:paragraph_writing",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英美混用(downtown/prioritise)；rectify bottlenecks 等搭配微生硬。",
+        "itemId": "L6.7/drill/7:paragraph_writing",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/1:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/2:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/2:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/2:gap_completion::gap2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/3:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "Inside a closed hydroponics system, an electric motor continuously circulates nutrient-rich water through a fine filter.",
+        "ambiguous": true,
+        "counterArgument": "将地点介词短语 inside a closed hydroponics system 前置作句首状语，在英语语法上完全正确且非常自然（还可避免 8 词重主语），语义上同样忠实于中文提示“封闭水培系统中的电动机通过细滤网持续循环富含营养的水”（中译英中将“X中的Y做Z”译为“Inside X, Y does Z”属标准等价译法）。在未依赖剧透式 grammarHint 的自由输入模式（或双模式句子构建）下，考生写出该语序完全站得住脚，但标准答案仅收录了后置定语语序。",
+        "unitKey": "L3.11/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "alternativeAnswer": "NOT GIVEN (index 2)",
+        "ambiguous": true,
+        "counterArgument": "B段原文仅说“workers steady each plant stem inside marble-sized porous stone pebbles baked at high heat strictly for physical support”，这只交代了工人使用石粒的“意图/功能定位”（仅用于物理支撑），并未说明石粒本身是否呈化学惰性或是否会向水中释放矿物质。题干问的是客观物理化学行为（“release extra mineral nutrients directly into the water”），而非“workers add pebbles to supply nutrients”。按雅思严格 TFNG 规则，用途限定并不逻辑等同于“不会释放矿物质”，因此 FALSE（基于语用推论）与 NOT GIVEN（基于原文未提石粒是否释放矿物质）之间存在真实的判定边界模糊。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q15"
+      }
+    ]
+  }
+}

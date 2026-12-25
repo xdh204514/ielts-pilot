@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.11",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s1",
+        "note": "作答：第1项（风机之间土地是否允许农业耕作与风电场的规模）。板书例句中的 cultivate 和 turbines 在农场与风机语境下易于理解，未超出 B1→B2 水平，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s2",
+        "note": "作答：第2项（1983, Berkeley, NASA, Francis Bacon）。题干与例句词汇（如 enclosed、mist、absorb、abundant）均符合本阶段水平，能够理解“锚点篮”的选词原则。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s3",
+        "note": "作答：第3项（在 Q3 答案句与 E 段首句之间的短短几行内）。例句中的 variable 为本课目标词，fluctuate 结合天气语境可顺畅理解，双锚点夹逼定位逻辑清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/microReading",
+        "note": "作答：第3项（依靠更强大的电网连接与灵活的用电需求管理）。文中 emissions、photovoltaic、variable、hydroponics、circulate 均为本课 targetVocab，其余词汇和长难句均在 B1→B2 掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "note": "作答：zero fuel cost while operating ↔ no running fuel expenses during generation；follow the Sun across the sky ↔ use tracking systems to face daylight；stop light from reaching roots ↔ block sunlight to slow algae growth；achieve full oil independence ↔ reach complete domestic self-sufficiency in oil。algae 为本课目标词，同义改写均可顺畅识别。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/1:svo_spotter",
+        "note": "作答：依次点选 panels（主语核心名词）、generate（谓语动词）、electricity（宾语核心名词）。指令明确，词汇简单，无障碍完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/2:gap_completion",
+        "note": "作答：[0] tracking；[1] crops；[2] Denmark。photovoltaic 与 emissions 为本课目标词，其余如 automatic tracking frames、onshore/offshore 均符合 B1→B2 水平，ONE WORD ONLY 要求清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/3:tfng_guided",
+        "note": "作答：TRUE。非限制性定语从句及 formerly、domestic、independence 等词汇均在 Stage 3 已学范围内，能直接完成同义对照判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/4:dual_mode_sentence_builder",
+        "note": "作答：In an enclosed hydroponics system, a motor continuously circulates nutrient-rich water through a filtered tank. 干扰项中的 variable、gravity、emissions 与句中的 hydroponics、circulates 均为本课目标词，语序清晰，无语法或指令障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/5:reading_endurance_sprint",
+        "note": "作答：q1 第2项；q2 第4项；q3 TRUE；q4 FALSE；q5 NOT GIVEN；q6 TRUE；q7 NOT GIVEN；q8 filter；q9 foil；q10 gravity；q11 oxygen；q12 第1项；q13 第2项；q14 第3项；q15 第4项。文中 hydroponics、algae、porous、gravity 为本课目标词，static solution、wick、flood-and-drain、pebbles 等均通过上下文给出了明确解释，整体词汇与从句结构贴合 B1→B2 水平，可按平行阅读法顺畅完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L4.6",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "导师（Tutor / Supervisor）说话从不直接骂『你错了』，而是用极度客气的英式委婉语把学生的不成熟方案推翻——听不出弦外之音就会把批评误判成表扬！... I see your point, Leo, yet interviewing twelve hospitals in two weeks sounds overly ambitious.",
+        "note": "Solvable directly from the teaching explanation and example.",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "【🟢 拍板真赞同（= Strongly Agree）】... `I couldn't agree more`（注意否定比较级 = 100% 极度赞同！）",
+        "note": "Solvable directly from the teaching explanation.",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "`Wouldn't it be wiser to...`（反问句 = 劝你别这么干，改用我的办法！）... 女生反问男生：『Wouldn't it be wiser to pilot the survey on ten classmates first?』男生答『Good call!』",
+        "note": "Solvable directly from the teaching explanation and question prompt.",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Research partner Maya was not entirely convinced by hospital postal mailings either, remaining dubious about whether exhausted night-ward nurses would post paper envelopes back without follow-up reminders.",
+        "note": "Solvable directly from the micro_reading passage.",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "sounds overly ambitious <-> the scope is too broad to finish in time (from slide L4.6_s1: overly ambitious given our deadline / 调研摊子铺得太大、期限内做不完)",
+        "note": "Solvable via semantic equivalence and lesson teaching.",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "remain dubious about <-> express doubt over reliability (from slide L4.6_s2: `I remain dubious whether...`（我怀疑是否）)",
+        "note": "Solvable via semantic equivalence.",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "I couldn't agree more <-> completely share the same view (from slide L4.6_s2: `I couldn't agree more` = 100% 极度赞同)",
+        "note": "Solvable via semantic equivalence.",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "make a valid argument <-> raise a well-founded point (from slide L4.6_s2: `You make a valid point`（你说得很有道理）)",
+        "note": "Solvable via semantic equivalence.",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "I admire your thoroughness, Leo, yet coding hundreds of paper booklets in a six-week term sounds rather ambitious—ethics clearance alone went fine last month, so paperwork isn't the hurdle, time is.",
+        "note": "Solvable directly from Speaker A (Dr. Green) in the audioScript.",
+        "unitKey": "L4.6/drill/4:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "C: Wouldn't it be wiser to run a short digital form at three neighbourhood clinics? B: You make a valid point, Maya—let's reach a compromise and narrow our survey to three nearby clinics using tablets.",
+        "note": "Solvable directly from Speakers C and B in the audioScript.",
+        "unitKey": "L4.6/drill/4:mcq_single::mcq1"
+      },
+      {
+        "answer": "2",
+        "evidence": "C: ...I think we should cut that historical section altogether. B: I couldn't agree with you more, Chloe! Removing it leaves room for our core carbon data.",
+        "note": "Solvable directly from Speakers C (Chloe) and B (Liam) in the audioScript.",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "A: Wouldn't it be wiser to pilot your hand-corer method on ten accessible estuary plots nearby first? ... B: Deal—ten local estuary plots first thing tomorrow morning!",
+        "note": "Solvable directly from Speakers A (Professor Clark), C, and B in the audioScript.",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "answer": "I am not entirely convinced by this overly ambitious plan unless we narrow the scope of our questionnaire.",
+        "evidence": "中文要求：「除非我们缩小问卷范围，否则我并不完全信服这个过于庞大的计划。」；句法主干：主句 I am not entirely convinced by this overly ambitious plan + 条件状语从句 unless we narrow the scope of our questionnaire（剔除干扰词块 valid compromises 与 happily approved）。",
+        "note": "Solvable directly from zhPrompt and chunkPool.",
+        "unitKey": "L4.6/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

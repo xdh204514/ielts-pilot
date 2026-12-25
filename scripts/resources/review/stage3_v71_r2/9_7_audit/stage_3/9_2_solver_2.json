@@ -1,0 +1,207 @@
+{
+  "stageId": "stage_3",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "The word itself originates from two Greek terms meaning earth and heat. ... Roughly twenty per cent derives from the original formation of Earth, while eighty per cent results from the radioactive decay of minerals.",
+        "note": "Paragraph A explains the Greek origin of 'geothermal' and how internal heat is produced (20% original formation, 80% radioactive decay).",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "In 2007, geothermal plants across the world generated roughly ten gigawatts of power, representing about 0.3% of total global electricity use.",
+        "note": "Paragraph B gives the 2007 global electricity share (about 0.3%).",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "At present, no company operates this deep hot-rock method on a commercial basis. Likewise, current equipment cannot yet recover heat directly from extremely hot underground magma, even though it represents the most powerful geothermal reserve on the planet.",
+        "note": "Paragraph D describes deep hot-rock and magma methods not yet in commercial operation.",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Engineers drill wells into these underground reservoirs and use rising steam to turn a turbine, or pump hot water to boil a secondary liquid that drives the power generator.",
+        "note": "Paragraph B describes the two generator-driving methods from drilled reservoirs.",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "In 1888, a Scottish inventor introduced air-filled tyres once again, making safety bicycles much smoother on rough stone streets.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). The passage mentions smoother riding on rough stone streets, with no mention of bicycle racers or European road events.",
+        "unitKey": "L3.5/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Public libraries help students build good reading habits and preserve valuable cultural records for future generations.",
+        "evidence": "中文要求：公共图书馆帮助学生养成良好的阅读习惯，并为后代保存宝贵的文化记录。",
+        "note": "Excluded distractors 'patented private commodities' and 'carved wooden cylinders'.",
+        "unitKey": "L3.10/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "the majority of animals -> most animal species",
+        "note": "Direct paraphrase match between 'the majority of animals' and 'most animal species'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "lack sufficient sleep -> suffer sleep deprivation",
+        "note": "Direct paraphrase match between 'lack sufficient sleep' and 'suffer sleep deprivation'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "man-made dust samples -> synthetic laboratory dust",
+        "note": "Direct paraphrase match between 'man-made dust samples' and 'synthetic laboratory dust'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "confirm a scientific theory -> verify a proposed explanation",
+        "note": "Direct paraphrase match between 'confirm a scientific theory' and 'verify a proposed explanation'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "并列复数名词结构（如 channels, bridges, and ____）必填复数名词；例句：Ancient engineers built stone channels, bridges, and tunnels to supply cities with clean water.",
+        "note": "'tunnels' matches the plural noun grammatical slot.",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "answer": "gliders",
+        "evidence": "There, repeated trials with unpowered gliders helped them master steering, balance, and control in strong coastal winds.",
+        "note": "Exact word from passage matching ONE WORD ONLY and 'unpowered [0]'.",
+        "unitKey": "L3.8/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "pilots",
+        "evidence": "Instead, they returned to Dayton to refine their aircraft and train new pilots.",
+        "note": "Exact word from passage matching ONE WORD ONLY and 'teach new [1]'.",
+        "unitKey": "L3.8/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "museum",
+        "evidence": "Today, visitors to a famous national museum in Washington can examine their historic machine alongside spacecraft.",
+        "note": "Exact noun from passage matching ONE WORD ONLY and 'a famous [2] in Washington'.",
+        "unitKey": "L3.8/drill/5:gap_completion::gap2"
+      },
+      {
+        "answer": "3",
+        "evidence": "where the term originally came from -> two Greek words meaning earth and heat",
+        "note": "Paraphrase match describing etymology.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "a constant electrical supply -> continuous electricity output from plants",
+        "note": "Paraphrase match for constant/continuous electricity supply.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "a current commercial limitation -> a method nobody uses commercially yet",
+        "note": "Paraphrase match for current commercial limitation.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "direct agricultural applications -> growing greenhouse crops and drying harvests",
+        "note": "Paraphrase match for agricultural applications.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "[1, 2, 4]",
+        "evidence": "句法主干：aqueducts (1, 主语核心名词) + carried (2, 谓语动词) + water (4, 宾语核心名词)。",
+        "note": "Tokens: 1='aqueducts', 2='carried', 4='water'.",
+        "unitKey": "L3.3/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because computerised presses lowered production expenses sharply, marketing factors now play a larger role in setting book prices.",
+        "note": "Option 2 accurately paraphrases the result clause of the example sentence.",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "answer": "[2, 3, 5]",
+        "evidence": "句法主干：surfaces (2, 主语核心名词) + absorb (3, 谓语动词) + sunlight (5, 宾语核心名词)。",
+        "note": "Tokens: 2='surfaces', 3='absorb', 5='sunlight'.",
+        "unitKey": "L3.2/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "zero fuel cost while operating -> no ongoing fuel costs during generation",
+        "note": "Direct paraphrase match.",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "follow the Sun across the sky -> use frames that track the Sun's path",
+        "note": "Direct paraphrase match.",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "stop light from reaching roots -> block sunlight to slow algae growth",
+        "note": "Direct paraphrase match.",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "become completely independent in oil -> reach full self-sufficiency in oil",
+        "note": "Direct paraphrase match.",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "The Smithsonian Institution published several reports that described Goddard's mathematical theories for rocket flight.",
+        "evidence": "中文要求：史密森学会出版了数份描述戈达德火箭飞行数学理论的报告。",
+        "note": "Excluded distractors 'flew a wooden glider' and 'disputed his altitude'.",
+        "unitKey": "L3.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "Because wet sea mud holds almost no air, these trees grow special aerial roots that rise straight out of the soil. Covered in tiny pores, these breathing tubes absorb oxygen directly from the open air.",
+        "note": "Matches option 0: 'To draw oxygen from open air above wet coastal mud'.",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "While most upright roots reach up to thirty centimetres in height, certain mangrove species produce tall tubes over three metres high.",
+        "note": "TRUE (0): 'certain mangrove species produce tall tubes over three metres high' matches 'taller than three metres'.",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "As twisted roots slow passing ocean currents, fine sediment and plant matter settle steadily between the stems. Gradually, these small piles of trapped soil rise above the water surface and create firm ground where other island plants can take hold.",
+        "note": "Matches option 1: 'Their twisted roots slow passing currents so trapped soil piles up.'",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "When seeds drop at low tide, they hit bare mud and grow roots quickly in the exact spot where they fall.",
+        "note": "NOT GIVEN (2): The passage neither mentions cold ocean currents vs warm tropical rivers nor compares seed survival times.",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "During high tides, however, moving water carries floating seeds far away to new shores.",
+        "note": "Matches option 1: 'They drift away on moving tides toward distant shores.'",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Although the Sun warms the surface of Earth every day, internal geothermal heat inside the crust is not produced by solar radiation. Roughly twenty per cent of this underground energy comes from the original formation of the planet, while eighty per cent comes from the radioactive decay of minerals.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). Directly contradicted by the passage ('not produced by solar radiation').",
+        "unitKey": "L3.7/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Most present-day coral reefs began growing after the last ice age, when melting ice caused sea levels to rise and cover continental shelves. Reefs that kept pace with rising water survived, whereas reefs that grew too slowly became drowned reefs beneath deep water with insufficient sunlight.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). Contradicted by the passage: drowned reefs formed when sea levels rose and slow-growing reefs ended up beneath deep water, not from falling sea levels exposing them to dry air.",
+        "unitKey": "L3.9/drill/3:tfng_guided::tfng"
+      }
+    ]
+  }
+}

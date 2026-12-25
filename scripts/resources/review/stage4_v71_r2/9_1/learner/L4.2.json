@@ -1,0 +1,224 @@
+{
+  "unitId": "L4.2",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句与表格对应直观，解析点明 an initial 的陷阱；仅“首字母限制”略简略，整体易懂。",
+        "itemId": "L4.2/slide/L4.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清楚，但讲解中 Once sorted、Prior to 无中文注释，例句较长，略增理解负担。",
+        "itemId": "L4.2/slide/L4.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "断尾换行策略实用好懂，生词均有中文标注，例句长度适中，解析直接说明了听见下一行路标为何要立刻跳过。",
+        "itemId": "L4.2/slide/L4.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、释义和流程图场景提示都很清楚，方便记住跳框路标词的读音与用法。",
+        "itemId": "L4.2/vocab/lex:listen:scene_campus_research:subsequent",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和名动两用提示清晰明了，紧贴回收与净水流程图场景，难度适中。",
+        "itemId": "L4.2/vocab/lex:listen:scene_science_technology:filter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别点出不可数名词及中间字母 a 的易错拼写，对听写避坑很有帮助。",
+        "itemId": "L4.2/vocab/lex:listen:scene_business_economics:packaging",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置和复数 dimensions 表头用法提示到位，释义清晰易懂。",
+        "itemId": "L4.2/vocab/lex:read:dimension",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分、重音与高频考场场景交代清楚，词义明确，契合当前水平。",
+        "itemId": "L4.2/vocab/lex:listen:scene_accommodation:deposit",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "专门提醒不发音字母 p 必须拼写，直击中国考生常见听写痛点，非常实用。",
+        "itemId": "L4.2/vocab/lex:listen:scene_business_economics:receipt",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "动名词性、重音和派生词 registration 交代清晰，容易掌握。",
+        "itemId": "L4.2/vocab/lex:read:register",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分直观好记，还补充了与 check 的同义替换提示，学习负担轻。",
+        "itemId": "L4.2/vocab/v6:vocab:L4.2:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "译文与解析清楚，点明了 traps 对应 caught；但多个工业生词缺单独注释，信息略密。",
+        "itemId": "L4.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对直观且紧扣核心词，但 refundable、permanently 略超纲，第 4 组“反义否定”标签稍抽象。",
+        "itemId": "L4.2/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写目标明确，连读弱读提示实用；但句首 Once crushed 省略结构未解释，也缺少整句中文参考。",
+        "itemId": "L4.2/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子简短，复用本课词汇与板书语境，提示明确点出单数名词和不发音字母 p，好上手。",
+        "itemId": "L4.2/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与语境清晰，生词量低，提示清楚说明 the 与 stage 间需填形容词，坡度顺滑。",
+        "itemId": "L4.2/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，但 prior to、incoming 未注释，且首空考非词卡词 pottery 拼写，解析漏讲替换词。",
+        "itemId": "L4.2/drill/4:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "表格演练贴近真题并附词汇提示；但 Wood Carving 未注，且解析未说明为何排除干扰词 charge。",
+        "itemId": "L4.2/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示、结构模板与词块都很清晰，干扰项易辨别，作为收尾巩固练习难度刚好。",
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为听力表格与流程图策略课，未引入新语法点（主要复用词性预判、被动语态及先后顺序并列句），承接上一课地图题的坡度整体平稳，8 个核心词与场景衔接紧密。主要可改进处：1）prior to、Once sorted/crushed 等偏超纲表达全课缺中文释义或简注；2）微阅读及听写中部分工业/手工词（如 pottery、cardboard、incoming、Wood Carving）缺单词注释，且流程图听写首空考查了不在词卡中的 pottery 拼写；3）表格听写解析可补充说明为何排除对话中的干扰词 charge。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

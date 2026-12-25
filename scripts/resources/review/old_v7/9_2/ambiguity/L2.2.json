@@ -1,0 +1,75 @@
+{
+  "unitId": "L2.2",
+  "stageId": "stage_2",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/slide/L2.2_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/slide/L2.2_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/slide/L2.2_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/drill/0:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/drill/1:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.2/drill/4:causal_chain_builder::slot2"
+      }
+    ]
+  }
+}

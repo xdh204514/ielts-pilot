@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.2",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s1",
+        "note": "选 deposit。根据板书例句 pay an initial deposit of fifteen pounds 以及横表头/修饰语提示（an initial ____ of £15），可顺利锁定单数名词 deposit（本课目标词），词汇与指令均清晰无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s2",
+        "note": "选 tin caps。例句中 filter that removes tin caps before entering the packaging line 与流程图 Step 3/Step 4 对应明确，目标词 subsequent、filter、packaging 都在本课范围内，语法为常规定语从句与介词+动名词，无理解卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s3",
+        "note": "选 Studio hours。第 1 行是 Payment receipt，第 2 行左列路标是 Studio hours，例句中听到 checking studio hours 时说明第 1 行已结束、必须立刻换行。所有词汇与要求均能看懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/microReading",
+        "note": "选 filter。原文提到 a steel filter that traps metal rings and tin bottle lids，与题干 Metal lids caught by a steel ____ 为被动同义改写，且随后出现 cardboard packaging 对应 Step 3。词汇如 trainee、pottery、shipment、briefing 等均符合 B1→B2 水平或可由语境理解，无超纲生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/0:paraphrase_reflex",
+        "note": "可顺利完成四组配对：in the next step → during the subsequent stage；safety inspection of bottles → cameras inspect each bottle；length, width, and height → maximum parcel dimensions；not permanently charged → a refundable deposit。均围绕本课目标词展开，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/1:sentence_dictation",
+        "note": "听写填空：[0] filter，[1] packaging。句型 Once crushed, ... before entering ... 为常见非谓语结构，符合 B1→B2 水平，目标词在可控范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/2:guided_listening_cloze",
+        "note": "填空答案为 receipt。根据空前 a printed payment 与拼写提示（含不发音字母 p），可顺利写出本课目标词 receipt，句法与词义均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/3:guided_listening_cloze",
+        "note": "填空答案为 subsequent。空位于定冠词 the 与名词 stage 之间，结合提示与发音可锁定本课目标词 subsequent，无其他生词或语法难点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/4:gap_completion",
+        "note": "填空答案：[0] pottery，[1] filter，[2] packaging（均满足 ONE WORD ONLY）。对话衔接词（once ... in the subsequent stage、prior to）在板书与前文已有铺垫，词汇与句式均在 B1→B2 水平内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/5:gap_completion",
+        "note": "填空答案：[0] deposit，[1] receipt，[2] 40（均满足 ONE WORD AND/OR A NUMBER）。能结合左列课程名（Weekend Pottery / Wood Carving / Clay Firing）跟随换行并听出 returnable deposit、printed payment receipt 与 maximum piece width is 40 centimetres，无超纲卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "note": "拼句结果：Digital cameras inspect each glass bottle and then steel filters remove metal lids.（排除干扰项 printed receipts、initial deposits）。句意与中文提示一致，词汇与语序均符合当前水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

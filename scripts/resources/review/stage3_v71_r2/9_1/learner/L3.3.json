@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，用已学单复数和并列知识讲填空预判，例句带全译，解析能说明错项原因，坡度平缓。",
+        "itemId": "L3.3/slide/L3.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "逻辑词定位自然承接上节，例句含中译与拆解，解析清楚说明因果对齐及干扰项排除依据。",
+        "itemId": "L3.3/slide/L3.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "红线规则与指令明确，解析直击超字数与改复数错因；快检句中 plants 表“水厂”未注，略易误解。",
+        "itemId": "L3.3/slide/L3.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与拉丁词源提示清楚，帮助记忆专有名词，与后续阅读主题衔接自然。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义与音节重音清晰，特别标注不可数名词属性，直接服务于本课语法卡槽填空。",
+        "itemId": "L3.3/vocab/lex:listen:scene_environment_wildlife:irrigation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "5 音节专业词对 A2/B1 略长，释义和音节清楚；若补充 de-+sal 词根拆解会更好记。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:03",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "专业词难度稍高，但音节重音标明，并用“蒸发凝结”通俗解释词义，易于理解记忆。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "虽属偏专业低频词，但单音节好拼，标明了不可数名词及淡化语境释义，易于掌握。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词频偏低，音标与词性清楚；提示语末尾写成“微咸水”略像名词，好在中文释义准确。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:06",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义准确，专门提醒“单 c 双 u”易错拼写，对原词填空题非常实用。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与发音清楚，结合过滤盐分场景说明“渗透膜”词义，能顺利读懂后续短文。",
+        "itemId": "L3.3/vocab/lex:read:membrane",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全标注且有全译，解析引原文清晰；但 concentrated、multistage 等词未单注。",
+        "itemId": "L3.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配题型清楚，铺垫后续填空改写；配对带译文与规则标签，但第 4 组“反义否定”略牵强。",
+        "itemId": "L3.3/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确指出只选 3 个中心词，生词仅含本课词 aqueducts，难度适中，解析对主谓宾与状语拆解清晰。",
+        "itemId": "L3.3/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与字数明确，但无译文且 classified、broad 等词未注，末句较长；解析较清但第 4 空略简。",
+        "itemId": "L3.3/drill/2:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "沿用微阅读话题坡度较顺，指令明确；extract、considerable 等未注，第 4 空解析可说明删形容词原因。",
+        "itemId": "L3.3/drill/3:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示明确，篇幅短且衔接上节锚点法，解析对照原文与 74>70 很清楚；仅 spanning 未注词义。",
+        "itemId": "L3.3/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序框架清晰，词汇均已学过，难度合适；但缺少错项解析，未单独说明 pressure 为不可数名词。",
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课属阅读题型策略课，未引入新语法点，仅复用已学单复数、不定式、主谓一致及 that 定语从句做填空预判；整体指令清晰、坡度合理，但两篇原词填空练习缺少部分 B2 词汇注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

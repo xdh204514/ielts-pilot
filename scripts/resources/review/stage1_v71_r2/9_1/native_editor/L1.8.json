@@ -1,0 +1,208 @@
+{
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "例句 leave heavy luggage near... 略生硬，补 their 更自然。",
+        "itemId": "L1.8/slide/L1.8_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析把均为名词的 price/prize 放入“名词/s/与动词/z/”括号内不严谨；例句略生硬。",
+        "itemId": "L1.8/slide/L1.8_s3",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/L1.8_v1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/L1.8_v2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/L1.8_v3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/L1.8_v4",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示将首音节标为 /ˈɡæ/，与拆分 gal 及英式音节 /ˈɡæl/ 不一致。",
+        "itemId": "L1.8/vocab/L1.8_v5",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/L1.8_v6",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/L1.8_v7",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/L1.8_v8",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "Kind guides、guests 及 advice about quiet hall 生硬；译文与标词略粗。",
+        "itemId": "L1.8/microReading",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/drill/0:minimal_pair",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/drill/1:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "leave your luggage here 与 ask for some advice 拼合略显生硬。",
+        "itemId": "L1.8/drill/2:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/drill/3:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "leave heavy luggage 略显教科书腔，加 their 更自然。",
+        "itemId": "L1.8/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

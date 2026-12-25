@@ -1,0 +1,204 @@
+{
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "dismissing...as sloppy mixing略欠自然；initially为副词却并入verb。",
+        "itemId": "L3.9/slide/L3.9_s1",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "sporadic micro-cracks为从句宾语，label标为“频率限定词”仅对应sporadic。",
+        "itemId": "L3.9/slide/L3.9_s2",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "this subtle self-healing mechanism缺to，实为介词宾语而非modifier。",
+        "itemId": "L3.9/slide/L3.9_s3",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:01",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "动词音标正确，但释义附带n.属性未标注名词重音移位/ˈætrɪbjuːt/。",
+        "itemId": "L3.9/vocab/starter:rvocab:0029",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:03",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/starter:rvocab:0511",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/starter:rvocab:0246",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/starter:rvocab:2060",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/starter:listen:0228",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/vocab/starter:listen:0104",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注错(整句标subject、介短入verb)；suspect误译怀疑过(反义)；piers误译桥墩。",
+        "itemId": "L3.9/microReading",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 2
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR",
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "第3组lime(石灰)与calcium(钙)并非严格同义，中文未体现calcium。",
+        "itemId": "L3.9/drill/0:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/drill/1:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "B段caution not to exaggerate缺宾语，应改against exaggerating。",
+        "itemId": "L3.9/drill/2:multi_question_passage",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 3,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "题干three times as much freshwater缺少比较对象as...，略显省略，其余自然准确。",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.9/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

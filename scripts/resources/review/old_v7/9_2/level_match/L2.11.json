@@ -1,0 +1,67 @@
+{
+  "lessonId": "L2.11",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.11/slide/L2.11_s1",
+        "note": "作答：receipt。题干结合中文翻译提示，考查本课目标词 receipt 的拼写及不发音字母 p 和 ei 组合，句子其余词汇（attach, paper, taxi fare）在 A2+→B1 水平下清晰易懂，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.11/slide/L2.11_s2",
+        "note": "作答：填入词项 vacancies。题干考查本课目标词 vacancy 结合左右语法线索（All + 复数谓语 are listed）变复数 vacancies（去 y 变 ies），虽然 portal 略偏职场 IT，但不妨碍理解题意和准确作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.11/slide/L2.11_s3",
+        "note": "作答：mortgage, colleagues, salaries。三词均为本课核心目标词，选项直接对比拼写正误（t 哑音、gue 哑音与双写 ll、辅音+y 变复数），无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.11/microReading",
+        "note": "作答：选第 3 项（采购电脑开具的纸质付款收据与配套的硬件质量保修单）。虽然通过定位 office laptops、receipt 和 guarantee 可以做对题目，但短文中出现多处未注释的 B2+/C1 超纲词汇（如 induction、probation、fraudulent），会妨碍 A2+→B1 水平学习者完整理解原文语境。",
+        "stuckWords": [
+          "induction",
+          "probation",
+          "fraudulent"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.11/drill/0:sentence_dictation",
+        "note": "作答：[0]=vacancies, [1]=applicants, [2]=salaries。三个空均为本课目标词的复数形式，句中其余词汇（current, attract, skilled, competitive）处于 A2+→B1 合理范围，指令与语境清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.11/drill/1:sentence_dictation",
+        "note": "作答：[0]=receipt, [1]=guarantee, [2]=budget。三个空均为本课目标词，其余词汇（keep, product, stay within）均属基础/B1 核心词，哑音及重音提示辅助听辨，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.11/drill/2:guided_listening_cloze",
+        "note": "作答：mortgage。句中 first-time home buyers, low-interest, over twenty years 均为 A2+→B1 可理解内容，结合不定冠词 a 及金融按揭语境可直接锁定本课目标词 mortgage。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.11/drill/3:guided_listening_cloze",
+        "note": "作答：colleagues。空前无冠词且空后为复数谓语 share，语法线索明确，句中 experienced, practical financial advice 等表达符合 A2+→B1 水平，考查本课目标词的复数拼写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.11/drill/4:dual_mode_sentence_builder",
+        "note": "作答：senior colleagues teach new applicants how to manage a strict department budget。词块语法（teach sb how to do sth）为 A2/B1 基础结构，干扰项精准考查本课目标词 colleagues 与 budget 的拼写，题意与指令均清楚。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

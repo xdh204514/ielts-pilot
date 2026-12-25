@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解与快检清晰，例句带逐块标注和译文，解析明确点出转折主旨与旧靶子干扰。",
+        "itemId": "L3.6/slide/L3.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "段尾收束法清楚易懂，目标词有注释；讲解中 Consequently 若补中文更友好。",
+        "itemId": "L3.6/slide/L3.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "覆盖范围检查法很实用，词汇在水平内或已注，解析切中局部例证陷阱。",
+        "itemId": "L3.6/slide/L3.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分和重音提示清晰，词性释义准确，贴合本课主题。",
+        "itemId": "L3.6/vocab/L3.6_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "de+forest+ation 词根词缀拆解直观好记，释义与音节准确。",
+        "itemId": "L3.6/vocab/L3.6_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和山坡阶梯农田场景说明明确，便于阅读中快速识别。",
+        "itemId": "L3.6/vocab/L3.6_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词偏专业但词卡给出音节重音和等高线语境解释，易于理解记忆。",
+        "itemId": "L3.6/vocab/L3.6_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与主重音清楚，结合建筑屋顶隔热语境释义，贴合后文阅读。",
+        "itemId": "L3.6/vocab/L3.6_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "drain+age 构词拆解明了，释义贴合绿顶排水层语境，好记好用。",
+        "itemId": "L3.6/vocab/L3.6_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "con+serve 词源助记清晰，释义准确，适合作为环保高频动词掌握。",
+        "itemId": "L3.6/vocab/L3.6_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音和搭配提示（buildings/services）实用，降低阅读陌生感。",
+        "itemId": "L3.6/vocab/L3.6_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "成分切分与全文译文帮助大，解析清楚；但 paved、fragile、carve 等 B2 词未单独注。",
+        "itemId": "L3.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令精确到词数与顺序，词汇简单且承接微阅读，解析关联主旨题很自然。",
+        "itemId": "L3.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配较直观，但 soak up/versus 未注且提前考绿顶分类，第2组标签略牵强。",
+        "itemId": "L3.6/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接微阅读坡度稳，解析到位；但 driver、shield 及答案词 accelerates 偏难未注。",
+        "itemId": "L3.6/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "全新绿顶文未注生词过多（irrigation/thermal/upkeep/shrubs等），坡度偏陡。",
+        "itemId": "L3.6/drill/3:matching_headings",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导清晰，但核心考点词 upkeep（C1）及 intensive/extensive 未注，解析也未译。",
+        "itemId": "L3.6/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与结构提示清楚，词汇友好；若补充说明 only absorbs 的主谓一致错因更好。",
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦 List of Headings 段落结构策略，未引入新语法点（造句仅复用基础结构 not only...but also...），承接 L3.5 坡度总体合理；主要短板是后半段绿顶阅读（drill/3、drill/4）未注 B2/C1 生词偏多（如 irrigation、thermal、upkeep、intensive/extensive），建议补充词汇注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

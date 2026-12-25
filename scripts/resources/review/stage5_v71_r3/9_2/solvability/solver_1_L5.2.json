@@ -1,0 +1,82 @@
+{
+  "solver": 1,
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "某市绿茶消费占比从 48% 急剧跌至 19%；句型要求「experience/show + 形容词 + 趋势名词」，对应 Green tea consumption experienced a sharp decline over the fifteen-year period.",
+        "note": "",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "某市有声书（audio book）销售额持续攀升并在 2016 年反超电子书（digital）销售额；句型要求 `, surpassing B in [交叉年份]`，对应 Audio book sales climbed steadily over the decade, surpassing digital sales in 2016.",
+        "note": "",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "水电（hydro power）将升至 45% 并超过风电（wind power）；句型要求 `is projected to surpass...`，对应 Hydro power is projected to surpass wind power by 2035.",
+        "note": "",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Looking ahead to the forecast period, the rail travel share is projected to climb modestly and then stabilise near 65% between 2030 and 2035.",
+        "note": "",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "answer": "Between 2010 and 2020, the share of urban rail travel experienced a sharp rise, eventually surpassing private car usage to reach 64%.",
+        "evidence": "中文提示：2010 年至 2020 年间，城市铁路出行的份额经历了急剧上升，最终超过私家车使用率并达到 64%。",
+        "note": "",
+        "unitKey": "L5.2/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "After fluctuating mildly for five years, print newspaper sales plummeted and eventually stabilised at roughly 15%.",
+        "evidence": "中文提示：在温和波动五年后，纸质报刊销量骤降，并最终在 15% 左右趋于平稳。",
+        "note": "",
+        "unitKey": "L5.2/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Offshore wind output doubled before 2024 and is projected to surpass coal power before 2035.",
+        "evidence": "中文提示：海上风电产量在 2024 年前翻了一番，并预计在 2035 年前超过燃煤发电。",
+        "note": "",
+        "unitKey": "L5.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "6,7,10",
+        "evidence": "主句主干为 travel (6, 主语中心名词) experienced (7, 核心谓语动词) surge (10, 宾语中心名词)，其余为时间状语及修饰词。",
+        "note": "",
+        "unitKey": "L5.2/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "原词 increased sharply 对应同义改写 experienced a dramatic rise；教学页明确指出将平淡的 `increased sharply` 升级为 `experienced a dramatic rise`。",
+        "note": "",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "原词 fell very suddenly 对应同义改写 plummeted；教学页明确指出 `plummet` 替换 `fell very suddenly`。",
+        "note": "",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "原词 levelled off after rising 对应同义改写 stabilised；教学页明确指出 `stabilise` 替换 `levelled off after rising`。",
+        "note": "",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "原词 is expected to overtake coal by 2035 对应同义改写 is projected to surpass coal by 2035。",
+        "note": "",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

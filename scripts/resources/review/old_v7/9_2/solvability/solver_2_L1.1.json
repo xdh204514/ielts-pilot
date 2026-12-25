@@ -1,0 +1,40 @@
+{
+  "solver": 2,
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "①【辅元连读】：前词以辅音结尾、后词以元音开头时，直接拼成一个音节（如 pick an option 读作 pi-ka-nop-tion）",
+        "note": "an 以辅音 /n/ 结尾与元音开头的 English 连读，English 以辅音 /ʃ/ 结尾与元音开头的 advisor 连读，连读为 a-nEng-li-shad-vi-sor。",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "听力词汇 pronunciation（发音）不仅重音后移，拼写更是高频陷阱！",
+        "note": "正确拼写为 pronunciation，其中间为 -nun- 而非 -noun-。",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "② 浊辅音或元音后读 **/d/**（如 stayed / confirmed）；③ 只有遇到 **/t/ 或 /d/ 结尾**时，才会多读出一个清晰音节 **/ɪd/**（如 `rented / guided / recorded`——听力考 a guided tour 时，这个 /ɪd/ 绝对听得见，千万别漏写 ed）！",
+        "note": "join 以浊辅音 /n/ 结尾，-ed 读 /d/；guide 以 /d/ 结尾，-ed 读 /ɪd/。",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Instead of reading single words, students mark every stressed syllable and copy the natural sentence rhythm until their speech sounds fluent.",
+        "note": "原文明确指出学生标出每个重读音节并模仿自然句子节奏以达到流利。",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "answer": "New learners improve their English pronunciation by repeating short dialogues.",
+        "evidence": "中文要求：“新学员通过跟读简短对话来改善他们的英语发音。”；句法主干：主语(New learners) + 谓语(improve) + 宾语(their English pronunciation) + 方式状语(by repeating short dialogues)",
+        "note": "排除拼写错误的干扰项 their English pronounciation 及语法不匹配的 repeat short dialogues。",
+        "unitKey": "L1.1/drill/3:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

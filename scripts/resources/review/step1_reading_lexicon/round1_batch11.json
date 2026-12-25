@@ -1,0 +1,26 @@
+{
+  "round": 1,
+  "batch": 11,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "zh (\"分裂，分摊\") does not match the meaning of \"split\" in exampleEn (\"split the funding between two labs\") and exampleZh (\"平分\"). \"分摊\" refers to sharing costs or burdens, and \"分裂\" refers to breaking into parts/factions, neither of which conveys dividing/allocating funding (\"平分，分配\").",
+        "word": "split"
+      },
+      {
+        "reason": "Unnatural Chinglish collocation and singular usage in exampleEn (\"Graduates face a bright employment prospect\"). In natural English, one has/enjoys \"bright employment prospects\" (plural), while \"face\" typically collocates with challenges or negative prospects rather than \"a bright employment prospect\".",
+        "word": "prospect"
+      },
+      {
+        "reason": "Unnatural number agreement in exampleEn (\"Different historians offer a distinct interpretation of medieval charters.\"). With plural \"Different historians\" and the intended meaning \"各自不同的解释\", English requires plural \"distinct interpretations\" rather than singular \"a distinct interpretation\".",
+        "word": "interpretation"
+      },
+      {
+        "reason": "zh (\"州长，总督，理事\") is inconsistent with how \"governor\" is used in exampleEn (\"The central bank governor\") and translated in exampleZh (\"央行行长\"), omitting the \"(央行)行长/总裁\" sense.",
+        "word": "governor"
+      }
+    ],
+    "summary": "Reviewed 120 bilingual lexicon entries against criteria (1)-(3). 116 entries passed; 4 entries were rejected for zh/example semantic mismatches (split, governor) or unnatural English/Chinglish phrasing (prospect, interpretation)."
+  }
+}

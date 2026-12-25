@@ -1,0 +1,87 @@
+{
+  "stageId": "stage_5",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "This is because cutting two hours of daily travel allows staff to get regular rest and begin tasks with sharper focus.",
+        "note": "该句以 This is because 引出减少每日两小时通勤后员工获得规律休息、精力更集中的时间分配与行为变化机制；选项 1 为主题句，选项 2 为 For instance 例证句。",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "While higher parking fees discourage long car visits, easing urban parking shortages also requires outer transit hubs and rail links.",
+        "note": "题干话题为 Raising city-centre parking fees 与 ease urban parking shortages；选项 2 先用 While 承认停车费的局部效用，再补充 outer transit hubs and rail links，紧扣“城市停车难”。选项 0、1 分别偏题至交通拥堵和空气质量。",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Looking ahead to the forecast period, the rail travel share is projected to climb modestly and then stabilise near 65% between 2030 and 2035.",
+        "note": "原文明确指出预计 2030 至 2035 年间在 65% 附近趋于平稳的是 the rail travel share（城市铁路份额）。",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "公共图书馆（public library）46%、公共博物馆（public museum）33%、公共剧院（public theatre）21%。；例句：Housing spending dominates urban family budgets at 44%",
+        "note": "2023 年预算占比榜首为公共图书馆（public library）46%，套用静态主导句型应为 Public library funding dominated the cultural budget at 46%.",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 2000, private cars accounted for just over half of daily journeys at 52%, whereas train travel stood at roughly 24% and local buses carried 21% of passengers.",
+        "note": "2000 年私家车占比 52%，高于火车的 24% 与当地公交的 21%。",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "answer": "[2, 3, 4]",
+        "evidence": "主谓宾句法主干：graph（主语中心名词，索引 2）+ illustrates（核心谓语动词，索引 3）+ shifts（宾语中心名词，索引 4）。",
+        "note": "The (0) 和修饰名词 line (1) 不计入中心词，主语中心名词为 graph (2)，谓语动词为 illustrates (3)，宾语中心名词为 shifts (4)。",
+        "unitKey": "L5.1/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "[5, 6, 8]",
+        "evidence": "主谓宾句法主干：spending（主语中心名词，索引 5）+ dominated（核心谓语动词，索引 6）+ budgets（宾语中心名词，索引 8）。",
+        "note": "Across all three cities, 为状语；housing (4) 修饰 spending (5)，family (7) 修饰 budgets (8)，故三个中心词索引为 [5, 6, 8]。",
+        "unitKey": "L5.3/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "only treats surface symptoms ↔ offers only a superficial fix",
+        "note": "superficial fix 对应 only treats surface symptoms（治标不治本）。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "choose public taxes instead of ticket fees ↔ use taxes rather than admission fees",
+        "note": "use taxes rather than admission fees 与 choose public taxes instead of ticket fees 同义对应。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "comprehensive and all-round ↔ holistic",
+        "note": "holistic 意为“全面的、整体的”，对应 comprehensive and all-round。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "officially require unpaid service ↔ mandate unpaid service",
+        "note": "mandate 对应 officially require（强制要求）。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Nevertheless, these transitional concerns pale in comparison with the transformative speed of instant digital payments.",
+        "note": "题干明确要求主打「即时数字支付的变革性速度（transformative speed）」，选项 2 精准匹配。",
+        "unitKey": "L5.10/slide/L5.10_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Furthermore, clear digital sales records help small family shopkeepers qualify for low-interest business loans without using property as security",
+        "note": "low-interest business loans 对应“低息商业营运贷款”。",
+        "unitKey": "L5.10/microReading::cc"
+      }
+    ]
+  }
+}

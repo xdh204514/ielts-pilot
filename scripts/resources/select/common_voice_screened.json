@@ -1,0 +1,488 @@
+{
+  "australia": {
+    "total": 16,
+    "passed": 6,
+    "selected": [
+      {
+        "clipId": "common_voice_en_19032692",
+        "bucket": "australia",
+        "accent": "Australian English",
+        "gender": "male_masculine",
+        "sentence": "The area of doubt surrounding a position fix is called an error ellipse.",
+        "wordCount": 13,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/australia_common_voice_en_19032692.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_19032692",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "The area of doubt surrounding a position fix is called an error ellipse.",
+        "wer": 0.0,
+        "utmos": 3.969,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_111596",
+        "bucket": "australia",
+        "accent": "Australian English",
+        "gender": "male_masculine",
+        "sentence": "His internet connection was too slow.",
+        "wordCount": 6,
+        "upVotes": 3,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/australia_common_voice_en_111596.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_111596",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "His internet connection was too slow.",
+        "wer": 0.0,
+        "utmos": 3.93,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_26977302",
+        "bucket": "australia",
+        "accent": "Australian English",
+        "gender": "male_masculine",
+        "sentence": "The qualification process was divided in three stages.",
+        "wordCount": 8,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/australia_common_voice_en_26977302.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_26977302",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "The qualification process was divided in three stages.",
+        "wer": 0.0,
+        "utmos": 3.852,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_19851514",
+        "bucket": "australia",
+        "accent": "Australian English",
+        "gender": "male_masculine",
+        "sentence": "The Secretary of State can give directions to the Executive.",
+        "wordCount": 10,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/australia_common_voice_en_19851514.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_19851514",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "The Secretary of State can give directions to the executive.",
+        "wer": 0.0,
+        "utmos": 3.812,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_19100236",
+        "bucket": "australia",
+        "accent": "Australian English",
+        "gender": "male_masculine",
+        "sentence": "Blood stains are still visible on the pews.",
+        "wordCount": 8,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/australia_common_voice_en_19100236.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_19100236",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "Blood stains are still visible on the pews.",
+        "wer": 0.0,
+        "utmos": 3.758,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_24839841",
+        "bucket": "australia",
+        "accent": "Australian English",
+        "gender": "male_masculine",
+        "sentence": "With a degree in Law from the University of Veracruz.",
+        "wordCount": 10,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/australia_common_voice_en_24839841.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_24839841",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "with a degree in law from the University of Veracruz.",
+        "wer": 0.0,
+        "utmos": 3.539,
+        "passedQc": true
+      }
+    ]
+  },
+  "canada_nz": {
+    "total": 16,
+    "passed": 8,
+    "selected": [
+      {
+        "clipId": "common_voice_en_107308",
+        "bucket": "canada_nz",
+        "accent": "Canadian English",
+        "gender": "male_masculine",
+        "sentence": "When he emerged, it was with a young Arab, dressed in white and gold.",
+        "wordCount": 14,
+        "upVotes": 3,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/canada_nz_common_voice_en_107308.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_107308",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "When he emerged, it was with a young Arab, dressed in white and gold.",
+        "wer": 0.0,
+        "utmos": 4.357,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_35301174",
+        "bucket": "canada_nz",
+        "accent": "Canadian English",
+        "gender": "male_masculine",
+        "sentence": "It was named after the Bethany Church.",
+        "wordCount": 7,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/canada_nz_common_voice_en_35301174.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_35301174",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "It was named after the Bethany Church.",
+        "wer": 0.0,
+        "utmos": 4.207,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_18697647",
+        "bucket": "canada_nz",
+        "accent": "Canadian English",
+        "gender": "female_feminine",
+        "sentence": "Carl Long, Tim Schendel and John Jackson all drove one race each.",
+        "wordCount": 12,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/canada_nz_common_voice_en_18697647.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_18697647",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "Carl Long, Tim Schendel, and John Jackson all drove one race each.",
+        "wer": 0.0,
+        "utmos": 4.146,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_25380513",
+        "bucket": "canada_nz",
+        "accent": "Canadian English",
+        "gender": "male_masculine",
+        "sentence": "But at all times it's a platform for Trivium's own crazed talent.",
+        "wordCount": 12,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/canada_nz_common_voice_en_25380513.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_25380513",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "But at all times, it's a platform for Trivium's own crazed talent.",
+        "wer": 0.0,
+        "utmos": 4.07,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_29741919",
+        "bucket": "canada_nz",
+        "accent": "New Zealand English",
+        "gender": "female_feminine",
+        "sentence": "Since then numerous high profile national campaigns have contested various environmental issues.",
+        "wordCount": 12,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/canada_nz_common_voice_en_29741919.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_29741919",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "Since then, numerous high-profile national campaigns have contested various environmental issues.",
+        "wer": 0.0,
+        "utmos": 3.862,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_27425243",
+        "bucket": "canada_nz",
+        "accent": "Canadian English",
+        "gender": "female_feminine",
+        "sentence": "Many princely states other than Hyderabad had Muslim rulers.",
+        "wordCount": 9,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/canada_nz_common_voice_en_27425243.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_27425243",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "Many princely states other than Hyderabad had Muslim rulers.",
+        "wer": 0.0,
+        "utmos": 3.647,
+        "passedQc": true
+      }
+    ]
+  },
+  "india": {
+    "total": 16,
+    "passed": 3,
+    "selected": [
+      {
+        "clipId": "common_voice_en_214296",
+        "bucket": "india",
+        "accent": "India and South Asia (India, Pakistan, Sri Lanka)",
+        "gender": "male_masculine",
+        "sentence": "Group of Asians recording some video.",
+        "wordCount": 6,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/india_common_voice_en_214296.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_214296",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "group of asians recording some video",
+        "wer": 0.0,
+        "utmos": 3.82,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_19760915",
+        "bucket": "india",
+        "accent": "India and South Asia (India, Pakistan, Sri Lanka)",
+        "gender": "male_masculine",
+        "sentence": "Since then it has been the largest city in Northwestern Ontario.",
+        "wordCount": 11,
+        "upVotes": 3,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/india_common_voice_en_19760915.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_19760915",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "Since then, it has been the largest city in Northwestern Ontario.",
+        "wer": 0.0,
+        "utmos": 3.576,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_21721570",
+        "bucket": "india",
+        "accent": "India and South Asia (India, Pakistan, Sri Lanka)",
+        "gender": "female_feminine",
+        "sentence": "Hill was born in Scarborough, North Yorkshire.",
+        "wordCount": 7,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/india_common_voice_en_21721570.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_21721570",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "Hill was born in Scarborough, North Yorkshire.",
+        "wer": 0.0,
+        "utmos": 3.514,
+        "passedQc": true
+      }
+    ]
+  },
+  "uk": {
+    "total": 16,
+    "passed": 6,
+    "selected": [
+      {
+        "clipId": "common_voice_en_23409917",
+        "bucket": "uk",
+        "accent": "England English",
+        "gender": "male_masculine",
+        "sentence": "Part of the site is now used by the local Air Training Corps squadron.",
+        "wordCount": 14,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/uk_common_voice_en_23409917.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_23409917",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "Part of the site is now used by the local air training corps squadron.",
+        "wer": 0.0,
+        "utmos": 4.183,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_533048",
+        "bucket": "uk",
+        "accent": "England English",
+        "gender": "male_masculine",
+        "sentence": "I definitely had moments where I questioned whether I would ever become efficient.",
+        "wordCount": 13,
+        "upVotes": 3,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/uk_common_voice_en_533048.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_533048",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "I definitely had moments where I questioned whether I would ever become efficient.",
+        "wer": 0.0,
+        "utmos": 4.081,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_18401608",
+        "bucket": "uk",
+        "accent": "England English",
+        "gender": "male_masculine",
+        "sentence": "I think a sequential model can solve this problem.",
+        "wordCount": 9,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/uk_common_voice_en_18401608.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_18401608",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "I think a sequential model can solve this problem.",
+        "wer": 0.0,
+        "utmos": 4.009,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_97012",
+        "bucket": "uk",
+        "accent": "Scottish English",
+        "gender": "male_masculine",
+        "sentence": "They raised their glasses in the old bar.",
+        "wordCount": 8,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/uk_common_voice_en_97012.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_97012",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "They raised their glasses in the old bar.",
+        "wer": 0.0,
+        "utmos": 3.848,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_18962634",
+        "bucket": "uk",
+        "accent": "England English",
+        "gender": "",
+        "sentence": "He claims that Karma comes from serving other people instead of serving yourself.",
+        "wordCount": 13,
+        "upVotes": 2,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/uk_common_voice_en_18962634.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_18962634",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "He claims that karma comes from serving other people instead of serving yourself.",
+        "wer": 0.0,
+        "utmos": 3.718,
+        "passedQc": true
+      },
+      {
+        "clipId": "common_voice_en_18189675",
+        "bucket": "uk",
+        "accent": "Irish English",
+        "gender": "male_masculine",
+        "sentence": "Fill your pack with bright trinkets for the poor.",
+        "wordCount": 9,
+        "upVotes": 3,
+        "localAudio": "scripts/resources/fetch/cache/common_voice/clips/uk_common_voice_en_18189675.wav",
+        "source": {
+          "origin": "common_voice_17",
+          "id": "common_voice_en_18189675",
+          "url": "https://commonvoice.mozilla.org/en/datasets",
+          "license": "CC0-1.0",
+          "attribution": "Mozilla Common Voice 17.0 (CC0-1.0)",
+          "audioType": "human"
+        },
+        "asrTranscript": "Fill your pack with bright trinkets for the poor.",
+        "wer": 0.0,
+        "utmos": 3.521,
+        "passedQc": true
+      }
+    ]
+  }
+}

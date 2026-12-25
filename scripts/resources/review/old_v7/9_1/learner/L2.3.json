@@ -1,0 +1,204 @@
+{
+  "unitId": "L2.3",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "规则清晰、坡度合理。解析突然提到“无分号隔开的副词 however”，前文未铺垫分号用法，易让初阶学习者困惑。",
+        "itemId": "L2.3/slide/L2.3_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "老板比喻很直观，指令与解析清楚。例句 boosts、fragile 等词无单独注释，需靠译文推断。",
+        "itemId": "L2.3/slide/L2.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "whereas 讲解和练习很清楚，但 nevertheless 缺少英文例句与针对性小测，影响后续辨析。",
+        "itemId": "L2.3/slide/L2.3_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和助记清楚，顺带强化了不能配 but 的核心语法规则。",
+        "itemId": "L2.3/vocab/v6:vocab:L2.3:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分直观，明确标注了用于前后对称对比的雅思小作文高频用法。",
+        "itemId": "L2.3/vocab/v6:vocab:L2.3:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 never+the+less 拆词助记很实用，并提醒句首加逗号的用法。",
+        "itemId": "L2.3/vocab/v6:vocab:L2.3:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分通俗好记，音标释义准确，符合当前阶段词汇难度。",
+        "itemId": "L2.3/vocab/v6:vocab:L2.3:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重点提醒 main·te·nance 拼写陷阱，很切中中国考生痛点，助记有效。",
+        "itemId": "L2.3/vocab/starter:listen:0275",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "虽为五音节高阶词，但音节切分清晰且锚定 get worse，容易记住。",
+        "itemId": "L2.3/vocab/starter:rvocab:0102",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合 benefit 与常见搭配 be beneficial to 讲解，实用易懂。",
+        "itemId": "L2.3/vocab/starter:rvocab:0371",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拆解自然，并直接给出本课高频搭配 initial investment，衔接紧密。",
+        "itemId": "L2.3/vocab/v6:vocab:L2.3:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文含 municipal、depot、basins 等十余个未注释超纲词，长句和生词量突然跳升，阅读吃力。",
+        "itemId": "L2.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，能按结构找主句主谓；但 expansion、severe、congestion 无注释也无整句译文。",
+        "itemId": "L2.3/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇贴合本课，坡度友好；但中文链与英文句略不一一对应，且缺针对干扰词 whereas 的错因解析。",
+        "itemId": "L2.3/drill/1:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣例句与核心词汇，指令和语法提示清楚；但提示直接剧透了后半句答案与拼写。",
+        "itemId": "L2.3/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣 whereas 句型且词义清晰；但未解释干扰项 nevertheless 和 relies 为何错误。",
+        "itemId": "L2.3/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组替换紧扣本课核心词，中文释义和替换类型清晰；progressively 略超纲但可借上下文理解。",
+        "itemId": "L2.3/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课核心新语法点仅 1 个（让步与对比状语从句 Although / While / Whereas）；Nevertheless 作为已学 However 的高分句首替换词引入，不构成第二个独立语法体系。整体讲解和词汇卡对 A2–B1 很友好，但微阅读存在严重的未注释超纲词堆砌与难度跳升，且部分练习缺少对干扰项（如 whereas / nevertheless）的错因解析。",
+      "newGrammarPoints": [
+        "让步与对比状语从句（Although / While / Whereas）"
+      ],
+      "vetoes": []
+    }
+  }
+}

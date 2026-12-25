@@ -1,0 +1,106 @@
+{
+  "solver": 2,
+  "unitId": "L3.10",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Two nineteenth-century ideas transformed printing: first, steam engines powered the press, and second, rotating cylinders replaced the flatbed.",
+        "note": "Matched both parallel innovations signaled by 'first ... and second ...'.",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because computerised presses lowered production expenses sharply, marketing factors now play a larger role in setting book prices.",
+        "note": "Matches the causal result that marketing expenses have a heavier impact on book prices.",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Unlike public libraries open to local residents, a company special library restricts entry to its own staff.",
+        "note": "Matches subject 'a company special library' with 'allows access only to company employees'.",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "In the fifteenth century, Johannes Gutenberg introduced movable metal letters fixed inside a frame. This typesetting method allowed one set of letters to print almost any page.",
+        "note": "Directly paraphrased by option 1.",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "protect cultural records for future readers -> preserve knowledge for coming generations",
+        "note": "Paraphrase match for preserving records/knowledge for future readers/generations.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "deliver books to remote villages -> take reading materials to rural areas",
+        "note": "Paraphrase match for delivering books/reading materials to remote villages/rural areas.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "cost nothing to join locally -> provide free public library cards",
+        "note": "Paraphrase match for free local membership.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "arrange stories alphabetically -> sort fiction by the writer's surname",
+        "note": "Paraphrase match for sorting fiction alphabetically.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0,1,3",
+        "evidence": "句法主干：Gutenberg (0, 主语核心名词) + improved (1, 谓语动词) + presses (3, 宾语核心名词)，不含修饰词 wooden (2) 及介词短语 with separate metal letters.",
+        "note": "0-based sorted token indices for Subject, Verb, and Object head nouns.",
+        "unitKey": "L3.10/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "Inside public branches, storybooks are arranged in alphabetical order by the writer's surname, while factual reference books receive subject numbers under systems such as the Dewey decimal system.",
+        "note": "Carefully distinguished factual reference books from storybooks.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "The earliest known library was uncovered in Iraq and belonged to the ancient Sumerian civilisation, whose scribes pressed writing onto baked tablets rather than paper.",
+        "note": "Paraphrased as recording texts on baked tablets instead of paper sheets.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Christian monks and Islamic libraries even exchanged manuscripts so both sides could make copies and preserve rare knowledge.",
+        "note": "Matches option 1 directly.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Most towns operate a public library where local residents can obtain a free membership card to borrow books and language materials. ... Meanwhile, small special libraries focus on one narrow field or belong to private companies solely for employee use.",
+        "note": "Business-owned special libraries serve employees only rather than local residents.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Unlike local public libraries, academic libraries usually do not keep general fiction or children's books unless those works are being studied in a course.",
+        "note": "Standard IELTS TFNG option order assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). Statement contradicts the passage, so FALSE (1).",
+        "unitKey": "L3.10/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the 1400s, Johannes Gutenberg developed separate metal letters fixed inside a frame for rapid page printing. During the early 1800s, a German printer moved to London, obtained financial support in 1807, and patented a steam-powered press in 1810.",
+        "note": "Standard IELTS TFNG option order assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). The passage contains no information comparing the personal fortunes of the two printers, so NOT GIVEN (2).",
+        "unitKey": "L3.10/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Public libraries help students build good reading habits and preserve valuable cultural records for future generations.",
+        "evidence": "中文要求：公共图书馆帮助学生养成良好的阅读习惯，并为后代保存宝贵的文化记录。句法主干：Public libraries (S) + help students build (V1) good reading habits (O1) + and preserve (V2) valuable cultural records (O2) for future generations (状语).",
+        "note": "Excluded distractors 'patented private commodities' and 'carved wooden cylinders'.",
+        "unitKey": "L3.10/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

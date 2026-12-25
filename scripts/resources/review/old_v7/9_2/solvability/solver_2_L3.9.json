@@ -1,0 +1,94 @@
+{
+  "solver": 2,
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Modern engineers initially overlooked tiny white lime clasts in Roman concrete, dismissing them as sloppy mixing.",
+        "note": "\"sloppy mixing\" corresponds to \"careless preparation\"; \"dismissing them as\" corresponds to \"assumed ... resulted from\".",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "When seawater enters sporadic micro-cracks, these lime clasts dissolve and recrystallise, sealing the gap automatically.",
+        "note": "The distractor exaggerates \"sporadic micro-cracks\" into \"routinely ... wide cracks\" and grafts \"dissolve\" onto \"entire Roman piers\" instead of \"lime clasts\".",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Researchers now attribute the endurance of Roman harbours to this subtle self-healing mechanism rather than sheer wall thickness.",
+        "note": "Matches the neutral informative tone and main scope of the passage; options 0 and 2 are extreme/off-topic.",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "MIT researchers now attribute this extraordinary marine longevity to a self-healing hot-mixing mechanism rather than sheer wall thickness. Whenever seawater infiltrates sporadic wave-induced micro-cracks, calcium-rich clasts dissolve and recrystallise along fracture walls through subtle mineral regrowth that seals fissures before steel-free masonry can crumble.",
+        "note": "\"self-healing hot-mixing mechanism\" and \"seals fissures\" paraphrase \"A chemical process formed during hot mixing allows minor cracks to repair themselves.\"",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "tended to overlook -> failed to pay attention to",
+        "note": "Direct paraphrase match.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "popular misconception -> widespread mistaken belief",
+        "note": "Direct paraphrase match.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "attribute durability to lime -> the attribution of longevity to calcium",
+        "note": "Direct paraphrase match (\"durability\" -> \"longevity\", \"lime\" -> \"calcium\").",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "sporadic hairline fractures -> occasional minor cracks",
+        "note": "Direct paraphrase match (\"sporadic\" -> \"occasional\", \"hairline fractures\" -> \"minor cracks\").",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3,5",
+        "evidence": "题干要求找出『1 个大写机构铁锚』(MIT, index 3) 和『1 个归因核心动词』(attribute, index 5)。",
+        "note": "Token 3 is \"MIT\" and token 5 is \"attribute\".",
+        "unitKey": "L3.9/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "1",
+        "evidence": "Under electron microscopes, however, zoologist Andrew Parker discovered a subtle patchwork mechanism: microscopic hydrophilic bumps attract tiny fog droplets until they grow heavy enough to roll down waxy, water-repellent channels straight into the insect's mouth.",
+        "note": "\"hydrophilic bumps\" + \"waxy, water-repellent channels\" corresponds to \"combines contrasting surface textures to capture and guide water.\"",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Nevertheless, researchers caution not to exaggerate immediate commercial prospects, because intense ultraviolet sunlight gradually degrades the waxy polymer layer within eighteen months.",
+        "note": "\"intense ultraviolet sunlight\" -> \"Harsh solar radiation\"; \"gradually degrades ... within eighteen months\" -> \"breaks down the special coating in less than two years.\"",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Across the rainless Namib Desert, darkling beetles survive by harvesting dawn coastal fog on their wing shells... Inspired by Parker's findings, materials scientists coated roof meshes in rural Chile with alternating water-loving and waxy polymers.",
+        "note": "Paragraph A explains the natural mechanism and Paragraph B covers its engineering adaptation; options 1 and 2 have extreme/unsupported claims.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "While conventional nylon nets lost half their trapped mist to strong winds, the biomimetic coating tripled daily freshwater yields during sporadic autumn fogs.",
+        "note": "Assumes standard TFNG option order (0 = TRUE, 1 = FALSE, 2 = NOT GIVEN) as explicit option labels are not listed in the item JSON. \"sporadic autumn fogs\" matches \"occasional autumn fog events\" and \"tripled daily freshwater yields\" matches \"collected three times as much freshwater per day.\"",
+        "unitKey": "L3.9/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Researchers attribute the harbour's remarkable durability to a subtle mechanism that heals sporadic cracks.",
+        "evidence": "中文提示：研究人员将该海港的非凡耐久性归因于一种能修复零星裂纹的精妙机制。句法主干：Researchers (主语) + attribute (谓语) + the harbour's remarkable durability (宾语) + to a subtle mechanism (介词短语补语) + that heals sporadic cracks (定语从句)。",
+        "note": "Excluded distractors \"popular misconceptions\" and \"routinely overlooked\".",
+        "unitKey": "L3.9/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

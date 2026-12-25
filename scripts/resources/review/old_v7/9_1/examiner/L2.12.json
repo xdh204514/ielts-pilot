@@ -1,0 +1,242 @@
+{
+  "unitId": "L2.12",
+  "stageId": "stage_2",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L2.12/slide/L2.12_s1",
+        "objectiveIds": [
+          "L2.12_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干模拟空写 rural，但所指例句为 rail infrastructure，空位与例句错位。",
+        "itemId": "L2.12/slide/L2.12_s2",
+        "objectiveIds": [
+          "L2.12_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 2
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“听到 priority”易误导成改词形；雅思听力录音原词应为复数，借 are 核验吞音更准确。",
+        "itemId": "L2.12/slide/L2.12_s3",
+        "objectiveIds": [
+          "L2.12_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/vocab/starter:listen:0331",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/vocab/v6:vocab:L2.12:02",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/vocab/starter:listen:0060",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/vocab/v6:vocab:L2.12:04",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/vocab/v6:vocab:L2.12:05",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/vocab/starter:rvocab:0189",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词源拆解 strat+e+gy 略不准确（源自希腊语 strat+eg+y），其余音标释义及复数考点准确。",
+        "itemId": "L2.12/vocab/v6:vocab:L2.12:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/vocab/starter:rvocab:0393",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/microReading",
+        "objectiveIds": [
+          "L2.12_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "模板已印出改口句式，未实际考查干扰排除；语音提示标题“次重音”与正文“主重音”不一致。",
+        "itemId": "L2.12/drill/0:sentence_dictation",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 4,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "模板已印出 used to...but actually，未考时态排雷，仅考词汇听写与复数 -ies 拼写。",
+        "itemId": "L2.12/drill/1:sentence_dictation",
+        "objectiveIds": [
+          "L2.12_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "未标明字数限制，且录音与题干几乎逐词照搬、前置干扰项不与空位冲突，仅考查复数拼写。",
+        "itemId": "L2.12/drill/2:guided_listening_cloze",
+        "objectiveIds": [
+          "L2.12_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/drill/3:svo_spotter",
+        "objectiveIds": [
+          "L2.12_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/drill/4:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L2.12_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.12/drill/5:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

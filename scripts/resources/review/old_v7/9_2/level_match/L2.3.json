@@ -1,0 +1,73 @@
+{
+  "lessonId": "L2.3",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.3/slide/L2.3_s1",
+        "note": "作答：选第 2 项“Although remote work is flexible, teamwork may suffer.”。考查本课铁律 Although 后主句不加 but，题干、选项中的 remote work、flexible、teamwork、suffer 均在 A2+→B1 合理范围内，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.3/slide/L2.3_s2",
+        "note": "作答：选第 1 项“担忧与警示，论述重心落在逗号后主句‘脆弱生态系统正在迅速恶化’”。例句中的 deteriorate 为本课目标词，其余如 fragile、ecosystems 在选项中已有完整中文对应翻译，不妨碍作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.3/slide/L2.3_s3",
+        "note": "作答：选第 3 项“whereas — 在句中连接两类对象的对称反差对比”。教学与题目指令清晰，词汇难度匹配 A2+→B1 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.3/microReading",
+        "note": "作答倾向选第 2 项“坚定支持推广，认为电动公交维护成本更低且能防止城市空气质量迅速恶化”（依靠 Although、Nevertheless 与选项中文反推）。但阅读文本中出现大量未注释的 B2/C1 超纲词汇（如 municipal、fleets、metropolitan、congested、veteran、depot、turnaround、basins、substantial），严重影响对各句具体细节的直接理解。",
+        "stuckWords": [
+          "substantial",
+          "municipal",
+          "fleets",
+          "metropolitan",
+          "congested",
+          "veteran",
+          "depot",
+          "turnaround",
+          "basins"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.3/drill/0:svo_spotter",
+        "note": "作答：点击主句核心主语 networks 和主句谓语动词 prevent。跳过 While 引导的让步从句，题目指令明确，句中核心词汇在可理解范围内（investment 为本课目标词）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.3/drill/1:causal_chain_builder",
+        "note": "作答：[0] Although, [1] initial, [2] beneficial。中文逻辑链提示清晰，考查本课目标词与让步句结构，句子其余词汇（facilities、require、cut、prove 等）符合阶段水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.3/drill/2:dual_mode_sentence_builder",
+        "note": "作答：although electric buses require high initial investment, cities save long-term maintenance costs（避开干扰项 but cities save 与拼写错误项 maintainance）。词块与指令清晰，考查本课目标语法与目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.3/drill/3:dual_mode_sentence_builder",
+        "note": "作答：older citizens prefer printed newspapers, whereas young adults rely on digital news feeds（避开单复数错误项 relies on... 与干扰词 nevertheless）。词汇与语序难度适中。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.3/drill/4:paraphrase_reflex",
+        "note": "作答：deteriorate — become progressively worse；beneficial — have a positive effect；initial — at the very beginning；nevertheless — despite this fact。4 个词干均为本课目标词，同义改写短语表达清晰易懂。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

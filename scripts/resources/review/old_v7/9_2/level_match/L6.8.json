@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.8",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/slide/L6.8_s1",
+        "note": "作答：选第 3 项（上午 9:00–11:40 严格限时零暂停完成听读写三科连考，下午逐题做四维错因诊断并将核心同义对回流至间隔复习队列）。讲解页中已用中文清晰解释目标词 stamina 和 calibrate，例句及选项均处于 B2 可理解范围内，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/slide/L6.8_s2",
+        "note": "作答：选第 1 项（贴上同义替换盲区标签，立即将 corroborate 与 confirm、empirical 与 experimental 成对录入回流舱交由系统排期巩固）。目标词 methodical、diagnostic、synonymous 已在中文讲解中说明，题干本身正是假设不认识 corroborated 并考查如何归因处理，其余词汇和中文指令清晰，无超纲卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/slide/L6.8_s3",
+        "note": "作答：选第 2 项（清空记忆库到期个人错词与同义快反卡，默写复盘大小作文四段骨架并开口热身四张口语母题卡，调准上午九点清醒生物钟）。目标词 retention、culminate in 已在中文讲解中给出，例句及选项均顺畅理解，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/microReading",
+        "note": "作答：选第 2 项（上午按九点生物钟三科连考锻造耐力与配速，下午做四维错因诊断剥离盲区，再喂入间隔重复稳固长期留存）。短文虽然出现个别学术化表达（如 circadian、orthographic、prefrontal、cadence 等），但均紧扣前文知识卡片的中文概念并配有具体时间点或例证（如 09:00 sharp、plural suffix or double consonant、FSRS），不影响 B2 水平对三步飞轮主旨与细节的理解，顺畅完成作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/0:sentence_dictation",
+        "note": "作答：[0] stamina，[1] calibrate。挖空处均为本课 targetVocab，句型和发音提示清楚，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/1:paraphrase_reflex",
+        "note": "作答：carrying the exact same meaning -> synonymous；fine-tune and adjust accurately -> calibrate；systematic and well-organised -> methodical；eventually reach a triumphant peak in -> culminate in。选项均为本课 targetVocab，英文释义清晰易懂，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/2:tfng_guided",
+        "note": "作答：FALSE（原文明确指出并非追求刷题数量，而是靠 methodical diagnostic checks 捕捉漏认的同义替换并加入间隔复习）。段中 trajectories、stagnant 可结合分数曲线语境理解，句法为 B2 常见结构，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/3:dual_mode_sentence_builder",
+        "note": "作答：Successful candidates conduct methodical diagnostic reviews to capture missed synonymous expressions. 词块使用本课 targetVocab（methodical、diagnostic、synonymous），干扰项（单三 conducts methodically 与副词搭配错误 synonymously expression）区分明确，语法属于已学主谓宾+不定式目的状语结构，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Feeding genuine exam errors into spaced-repetition schedules maximises long-term retention and culminates in target-band success. 动名词作主语配单三并列谓语（maximises... and culminates in...）符合 B2 语法范围，目标词 retention、culminate 运用清楚，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/5:reading_endurance_sprint",
+        "note": "作答：q1 选 Driverless electric port shuttles coordinated by central terminal software；q2 选 Bridge stress, asphalt rutting, and merging friction from truck platoons；q3 选 Integrating automated short-haul shuttles with energy-efficient freight rail；q4 TRUE；q5 NOT GIVEN；q6 FALSE；q7 TRUE；q8 platooning；q9 spoofing；q10 drayage；q11 选 Predictable highway layouts and driver shortages favour freight routes.；q12 选 Tightly spaced axles deepened road ruts and stressed older bridges.；q13 选 Cheap unmanned trucks may pull freight away from cleaner railways. 篇章虽含少量交通工程术语（如 quay、kinematic、lidar、actuators、viaducts、spoofing、drayage），但 platooning 与 drayage 均有破折号上下文释义，其余术语不影响段落主旨归纳、同义定位和 ONE WORD ONLY 精准抓词，符合第 6 阶 B2 冲刺阅读要求，可顺畅完成全部 13 题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/6:paragraph_writing",
+        "note": "作答思路：同意利大于弊（advantages outweigh disadvantages）。主体段一可论述平板与 AI 学习平台支持有条理的复习规划（methodical）并借助间隔复习提升知识长期留存率（retention）；主体段二承认减少手写记笔记与屏幕分心的弊端，但指出只要做好时间与自律管理，技术辅助最终能水到渠成地带来更高效的学习成果（culminate in）。题干指令、字数要求（250–360 词）及必用词（methodical、retention、culminate）清晰，无超纲词或理解障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

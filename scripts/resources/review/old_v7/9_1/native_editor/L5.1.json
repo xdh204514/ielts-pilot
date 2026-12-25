@@ -1,0 +1,205 @@
+{
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L5.1/slide/L5.1_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.1/slide/L5.1_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "例句 reliance/public transit 比较错配；downward plunge 语义重复。",
+        "itemId": "L5.1/slide/L5.1_s3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.1/vocab/starter:rvocab:0184",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.1/vocab/starter:rvocab:1934",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.1/vocab/starter:rvocab:0483",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:04",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“趋势线”释义略偏，trajectory 指“轨迹/走势”，非统计趋势线。",
+        "itemId": "L5.1/vocab/starter:rvocab:1659",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "strip 误释为“大步跨过”（混淆 stride）；原为来源不明古义“疾行”，非公认词根。",
+        "itemId": "L5.1/vocab/starter:rvocab:0242",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "词根提示 con- 在此表“完全/彻底”而非“共同”，释义略欠准确。",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:07",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "crossed above...curve 中式错配；rail ridership 与 mode 主补不搭。",
+        "itemId": "L5.1/microReading",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 4,
+          "naturalness": 2,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.1/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.1/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.1/drill/3:causal_chain_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "predominant user 用词不当：占比最高国非“主导用户”，宜用 leading adopter。",
+        "itemId": "L5.1/drill/5:paragraph_writing",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L6.4",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s1",
+        "note": "作答：选第2项（\"I think this phenomenon reflects a growing desire among stressed city dwellers to escape fast-paced digital routines.\"）。题干与选项中英文清晰，phenomenon 与 disposable 为本课 targetVocab，其余词汇与句型均在 B2 水平范围内，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s2",
+        "note": "作答：选第3项（切出代际与场景差异：年轻通勤族偏爱电子书便携检索，而年长读者与深度阅读者仍珍视纸质书真实可触的质感与专注感）。generational、nostalgic 为本课 targetVocab，中文选项表达清楚，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s3",
+        "note": "作答：选第1项（自然接话 That's an intriguing angle — off the top of my head, I'd say... 赢得三秒构思缓冲，再从经济或代际切口展开）。immersive、tangible、obsolete 为本课 targetVocab，off the top of my head 在本页教学中已解释，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/microReading",
+        "note": "作答：选第1项（先用即兴救场短语自然缓冲开篇，再做数字沉浸与实体可触的辩证让步对比，最后切入可支配收入与代际差异升维收尾）。全文为 B2 级别学术议论文体，三大框架逻辑明确，少数语言学名词（如 prosodic flow、nominalisations）可通过上下文理解，不影响主旨抓取与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/0:speaking_short_shadow",
+        "note": "作答：完成 3 句代际对比模板跟读练习（phenomenon、generational、nostalgic、disposable 均为本课 targetVocab，且附完整中文对照）。指令清楚，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/1:speaking_short_shadow",
+        "note": "作答：完成 3 句冷门预测救场模板跟读练习（obsolete、immersive、tangible 均为本课 targetVocab，且附完整中文对照）。指令清楚，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "note": "作答：拼出 \"This phenomenon largely stems from rising disposable income and intense workplace pressure among young urban commuters.\"（排除干扰项 phenomena stems、is stemmed from）。中文提示与词块设计清晰，词汇均在 B2 及本课目标词范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "note": "作答：拼出 \"Off the top of my head, virtual tours offer immersive previews, yet tangible historic artefacts will never become obsolete.\"（排除干扰项 never obsolete、on top of my head）。结构对应本课例句，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/4:paraphrase_reflex",
+        "note": "作答：money left to spend freely -> disposable income；attitude gap between age groups -> generational divide；physical and able to be touched -> tangible；outdated and replaced by new tech -> obsolete。全部考查本课目标词同义改写，表述直白清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/5:reading_endurance_sprint",
+        "note": "作答：q1 选 Why industrial-compost bioplastics persist intact in cool seawater；q2 选 Bacterial storage polymers that ocean enzymes digest at cold temperatures；q3 选 Production cost barriers and contamination risks in recycling streams；q4 TRUE；q5 NOT GIVEN；q6 TRUE；q7 FALSE；q8 granules；q9 halophilic；q10 ghost fishing；q11 B；q12 C；q13 D。文中专业科普词（如 PLA、PHA、halophilic、ghost fishing）均通过缩写展开、同位解释或上下文语境给出线索，其余句法与词汇符合 B2 阶段雅思学术阅读耐力训练要求，可顺畅定位作答。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "unitId": "L6.6",
+  "stageId": "stage_6",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L6.6/slide/L6.6_s1",
+        "objectiveIds": [
+          "L6.6_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "选项补入了题干引文未明示的“冰芯/气候”背景词，略不够严谨，但不影响唯一正解。",
+        "itemId": "L6.6/slide/L6.6_s2",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/slide/L6.6_s3",
+        "objectiveIds": [
+          "L6.6_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/vocab/starter:rvocab:0979",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义与音标准确，但词根提示语有重复错字“高频高频”。",
+        "itemId": "L6.6/vocab/starter:rvocab:0082",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/vocab/starter:rvocab:0074",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/vocab/starter:rvocab:0361",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/vocab/starter:rvocab:0411",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:06",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/vocab/starter:rvocab:0526",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "阅读理解判断题准确无误，但中文全译漏译了后半段冰层变薄及平行阅读配速策略内容。",
+        "itemId": "L6.6/microReading",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对唯一且贴合考点，但部分英文题干略生硬，且contradict侧重“矛盾”非必然证伪。",
+        "itemId": "L6.6/drill/0:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/drill/1:tfng_guided",
+        "objectiveIds": [
+          "L6.6_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/drill/2:tfng_guided",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/drill/3:svo_spotter",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "q7原文称等离子钻仍为实验原型，与商业项目已替代矛盾，应判FALSE非NG；q5/8/11/13解析句序小误。",
+        "itemId": "L6.6/drill/5:reading_endurance_sprint",
+        "objectiveIds": [
+          "L6.6_s1",
+          "L6.6_s2",
+          "L6.6_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 3,
+          "ielts_relevance": 5,
+          "key_correctness": 2,
+          "task_fidelity": 5
+        },
+        "vetoes": [
+          "E-TFNG-UNSOUND",
+          "E-WRONG-KEY"
+        ]
+      }
+    ]
+  }
+}

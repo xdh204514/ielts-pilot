@@ -1,0 +1,199 @@
+{
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "witness 宜以时间/地点作主语，配指标词略生硬；rail travel 配百分比宜补 share of。",
+        "itemId": "L5.2/slide/L5.2_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "revenue 为金额不可配 at 64%；fluctuate mildly 欠地道；high-street 宜译实体店。",
+        "itemId": "L5.2/slide/L5.2_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 2,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/slide/L5.2_s3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:01",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/lex:read:dramatic",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:03",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:04",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "fluctuate mildly 搭配欠地道，母语常用 slightly / moderately。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:05",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:06",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:07",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "fluctuated mildly 欠自然；末句 meet 宜改预期结构；whereas 标 modifier 较粗。",
+        "itemId": "L5.2/microReading",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "witness 宜以时间/地点作主语，urban rail travel 配 64% 宜补 share of。",
+        "itemId": "L5.2/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "fluctuating mildly 欠地道（宜用 slightly）；sales 配 15% 宜补 share。",
+        "itemId": "L5.2/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "整体自然；doubled before 2024 用 by 更地道，coal power 补 output 更对称。",
+        "itemId": "L5.2/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主谓宾标注准确；urban rail travel 作 witnessed 主语略偏套话。",
+        "itemId": "L5.2/drill/3:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英式拼写规范；witnessed a dramatic surge 略偏套话且语义微重。",
+        "itemId": "L5.2/drill/4:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "diesel usage 易指油耗，宜改 diesel van share；fluctuated mildly 欠佳。",
+        "itemId": "L5.2/drill/5:paragraph_writing",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

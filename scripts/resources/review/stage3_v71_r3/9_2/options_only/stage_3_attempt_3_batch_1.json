@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "红树林固泥线索",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "红树林属植物",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "潮汐变化较折中",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "表面微孔细节",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "因果机制较完整",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼吸管功能匹配",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "数字专名定位词",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "含单选与段配",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "核心动作替换",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中定位稳妥",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "C段居中概率高",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "夜间放热呼应",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "压力词高频",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "单词数限制",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "膜过滤呼应s3",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "科学常识较合理",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "反义对立选常识",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "NG教学重点",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "免疫机制具体",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "氧化铁含水新知",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "无真实采样选模拟",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "1817无脚踏木车",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "反义对立合常识",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "1885安全自行车",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "紧承安全自行车",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正向生态主旨",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "概括性大于细节",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "梯田等高线耕作",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应下题主旨",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "结构概括主旨",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "首段常讲构造定义",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "中段常做类型对比",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "末段常总结益处",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "开篇常述古代历史",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "浅层土壤呼应",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "主句核心信息",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "夏季反转细节多",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "B段居中猜测",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      }
+    ]
+  }
+}

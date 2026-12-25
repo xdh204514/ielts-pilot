@@ -1,0 +1,227 @@
+{
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书准确贴合Task 1，但随堂题三项句型相同、仅替换名词，核对46%即可作答，未考查静态铁律。",
+        "itemId": "L5.3/slide/L5.3_s1",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书与答案准确，但三项均以At 28%开头，仅核对Oslo=28%即可秒选，无需算倍数或辨析句型。",
+        "itemId": "L5.3/slide/L5.3_s2",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书与答案准确，但干扰项均含18%的health，排除即可作答，未设置倒序项来真考respectively顺序。",
+        "itemId": "L5.3/slide/L5.3_s3",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/lex:read:constitute",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/lex:read:dominate",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:03",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/lex:read:marginal",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:05",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:06",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/lex:read:respectively",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "末句spending混作income；原文未给二号国住房占比，“三号国最高”略超原文（靠42%可唯一作答）。",
+        "itemId": "L5.3/microReading",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/drill/0:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L5.3_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/drill/1:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L5.3_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L5.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与答案键准确唯一；偏通用句法主干识别，未直接考查静态禁用涨跌词或主谓错位辨析。",
+        "itemId": "L5.3/drill/3:svo_spotter",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/drill/4:paraphrase_reflex",
+        "objectiveIds": [
+          "L5.3_s2",
+          "L5.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/drill/5:paragraph_writing",
+        "objectiveIds": [
+          "L5.3_s1",
+          "L5.3_s2",
+          "L5.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

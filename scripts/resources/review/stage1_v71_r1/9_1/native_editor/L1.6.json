@@ -1,0 +1,201 @@
+{
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "例句 every season 略生硬（用 all year round 更地道），其余准确。",
+        "itemId": "L1.6/slide/L1.6_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "expanded its rooms 略生硬，rooms 译“阅览室”偏增译。",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "morphemeTip 误将第2音节标为 /ˈpænd/，漏了 /s/，应为 /ˈspænd/。",
+        "itemId": "L1.6/vocab/L1.6_v1",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v4",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v5",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/vocab/L1.6_v6",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示误将首音节标为 /ˈde/，漏了 /k/，与 dec-ade 不符，应为 /ˈdek/。",
+        "itemId": "L1.6/vocab/L1.6_v7",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "book room 偏中式，free classes 宜加 its；英式 second floor 指三楼。",
+        "itemId": "L1.6/microReading",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "expanded its rooms 略生硬；完整主语为 The library，宜注明核心词。",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "the room has improved reading comfort 偏中式生硬，与“扩建”有偏差。",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 2,
+          "translation_accuracy": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "over the decade 漏译“过去”，单句配现在完成时略欠自然，宜加 past。",
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/drill/4:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.6/drill/5:speaking_short_shadow",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

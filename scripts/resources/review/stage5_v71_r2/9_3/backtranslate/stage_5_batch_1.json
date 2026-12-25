@@ -1,0 +1,218 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "The line chart shows changes in the percentage of households using clean energy in three European countries over a twenty-year period.",
+        "consistent": true,
+        "itemId": "L5.1/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Overall, solar power generation followed a steady upward path, while coal consumption declined continuously.",
+        "consistent": true,
+        "itemId": "L5.1/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "In contrast, online shopping grew rapidly, eventually overtaking brick-and-mortar stores to become the dominant retail channel.",
+        "consistent": true,
+        "itemId": "L5.1/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "From 2010 to 2020, urban rail travel experienced a sharp increase, overtaking private car usage to reach 64%.",
+        "consistent": true,
+        "itemId": "L5.2/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Following five years of mild fluctuation, print newspaper sales plunged and eventually leveled off at around 15%.",
+        "consistent": true,
+        "itemId": "L5.2/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Offshore wind power generation doubled prior to 2024 and is forecast to overtake coal-fired electricity before 2035.",
+        "consistent": true,
+        "itemId": "L5.2/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Housing expenditure dominates urban household budgets at 44%, while entertainment accounts for only a tiny 5% of total spending.",
+        "consistent": true,
+        "itemId": "L5.3/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "At 82%, the share of water used for agriculture in India was more than double that of France.",
+        "consistent": true,
+        "itemId": "L5.3/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Healthcare and education accounted for moderate shares of public expenditure at 18% and 15%, respectively, whereas defence spending was minimal.",
+        "consistent": true,
+        "itemId": "L5.3/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The old factories in the northeast corner were torn down to make room for new residential apartments and recreational facilities.",
+        "consistent": true,
+        "itemId": "L5.4/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "At the same time, the historic warehouse right next to the harbour has been converted into a modern art museum.",
+        "consistent": true,
+        "itemId": "L5.4/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The central station is planned for redevelopment next year, whereas the public library will remain as it is.",
+        "consistent": true,
+        "itemId": "L5.4/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Overall, the diagram shows a linear manufacturing process consisting of seven main stages, starting with clay extraction.",
+        "consistent": true,
+        "itemId": "L5.5/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Once the recycled plastic is sorted by colour and shredded into fragments, it is thoroughly washed to purify the raw material.",
+        "consistent": true,
+        "itemId": "L5.5/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Next, the finished bottles are labelled before being packed and delivered to local supermarkets.",
+        "consistent": true,
+        "itemId": "L5.5/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Increasing fuel taxes offers only a stopgap measure that treats the symptoms rather than the root cause, whereas expanding affordable rail networks provides a more practical solution.",
+        "consistent": true,
+        "itemId": "L5.6/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Financing museums through public taxation rather than admission charges ensures that low-income families have fair access to culture.",
+        "consistent": true,
+        "itemId": "L5.6/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Although volunteering fosters social empathy, high schools should not compel every teenager to perform unpaid work.",
+        "consistent": true,
+        "itemId": "L5.6/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Subsidising public transit fares encourages private car drivers to switch to public rail, thereby easing rush-hour traffic congestion.",
+        "consistent": true,
+        "itemId": "L5.7/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Over-watching algorithmically recommended short videos worsens sedentary habits and gradually erodes teenagers' attention spans.",
+        "consistent": true,
+        "itemId": "L5.7/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "For example, municipal bike-share programmes near subway stations allow commuters to complete their short final leg effortlessly.",
+        "consistent": true,
+        "itemId": "L5.7/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Although I recognise the practical worth of vocational training, I strongly argue that universities must foster independent critical thinking.",
+        "consistent": true,
+        "itemId": "L5.8/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Granted, narrowly focused skills courses speed up entry-level employment; however, this argument overlooks how quickly specific technologies become obsolete.",
+        "consistent": true,
+        "itemId": "L5.8/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "To sum up, even though online tools provide convenient shortcuts, in-person guidance from teachers remains an essential prerequisite for deep learning.",
+        "consistent": true,
+        "itemId": "L5.8/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Supporters of remote work argue that flexible schedules give employees greater autonomy and eliminate daily commuting.",
+        "consistent": true,
+        "itemId": "L5.9/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "By contrast, advocates of traditional offices emphasise that direct in-person collaboration stimulates team innovation.",
+        "consistent": true,
+        "itemId": "L5.9/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "In my opinion, hybrid work arrangements best balance both sides' demands by protecting team cohesion and individual autonomy.",
+        "consistent": true,
+        "itemId": "L5.9/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Even though cashless payments pose transitional risks for elderly citizens, community training keeps these downsides under control.",
+        "consistent": true,
+        "itemId": "L5.10/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "However, these minor shortcomings pale significantly when compared with the transformative efficiency of mobile finance.",
+        "consistent": true,
+        "itemId": "L5.10/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Overall, the long-term economic prosperity created by international tourism greatly outweighs its manageable environmental costs.",
+        "consistent": true,
+        "itemId": "L5.10/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "This alarming trend stems primarily from commercial shifts, yet coordinated policy initiatives can curb it effectively.",
+        "consistent": true,
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The rise in childhood obesity is mainly caused by aggressive fast-food advertising, a trend worsened by cutbacks in school sports.",
+        "consistent": true,
+        "itemId": "L5.11/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "To address these underlying causes, legislators ought to pass laws restricting junk-food advertising while subsidising fresh fruit for low-income households.",
+        "consistent": true,
+        "itemId": "L5.11/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Directing more public tax revenue towards preventive healthcare can ease hospital overcrowding and promote equitable community health.",
+        "consistent": true,
+        "itemId": "L5.12/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "False health rumours spread rapidly online; if left unchecked, such misinformation is deeply harmful to public trust.",
+        "consistent": true,
+        "itemId": "L5.12/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      }
+    ]
+  }
+}

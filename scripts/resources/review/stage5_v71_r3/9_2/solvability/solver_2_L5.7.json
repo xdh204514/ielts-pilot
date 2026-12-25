@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.7",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "This is because cutting two hours of daily travel allows staff to get regular rest and begin tasks with sharper focus.",
+        "note": "选项 0 以 \"This is because...\" 引导，解释远程办公如何通过减少通勤时间改变时间分配与作息状态，承担 Mechanism 槽位；选项 1 为中心句，选项 2 为微例。",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "For instance, weekday congestion fees in major European capitals have clearly reduced private car use in city centres.",
+        "note": "选项 1 以 \"For instance, ...\" 开头，给出欧洲主要首都工作日拥堵费的普遍可验证现实微例；选项 0 为结果句，选项 2 为中心句/机制启动句。",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "exacerbate（使原本存在的负面问题雪上加霜） -> exacerbate urban housing inequality",
+        "note": "exacerbate 意为使原本存在的负面问题雪上加霜，搭配 urban housing inequality 对应“使原本存在的城市住房不平等雪上加霜”。",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "For instance, technology and engineering companies that arrange thirty-minute midday walking or swimming sessions consistently foster stronger team spirit and better problem-solving skills across all departments.",
+        "note": "原文明确提到 thirty-minute midday walking or swimming sessions，对应“健走或游泳”。",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "answer": "Subsidising public transport fares incentivises private motorists to switch to public rail travel, thereby alleviating peak-hour road congestion.",
+        "evidence": "中文要求：补贴公共交通票价能激励私家车主改乘公共铁路，从而缓解高峰期道路拥堵。句法主干：动名词短语主语 Subsidising public transport fares + 单数谓语动词 incentivises + 宾语及不定式补语 private motorists to switch to public rail travel + 结果分词短语 thereby alleviating peak-hour road congestion。",
+        "note": "排除语法错误的干扰项 incentivise motorists 与 thereby alleviated。",
+        "unitKey": "L5.7/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Excessive viewing of algorithm-recommended short videos exacerbates sedentary habits and gradually erodes adolescents' capacity for deep focus.",
+        "evidence": "中文要求：过度观看算法推荐的短视频会加剧久坐习惯，并逐渐侵蚀青少年的专注力。句法主干：名词短语主语 Excessive viewing of algorithm-recommended short videos + 并列谓语动词 exacerbates sedentary habits and gradually erodes + 宾语 adolescents' capacity for deep focus。",
+        "note": "排除语义相反或句法不并列的干扰项 fosters sedentary habits 与 gradually eroding。",
+        "unitKey": "L5.7/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "For instance, public bike-sharing schemes near underground stations enable commuters to complete short final journeys effortlessly.",
+        "evidence": "中文要求：例如，地铁站附近的市政共享单车项目让通勤者能够轻松完成最后一段短途出行。句法主干：连接词 For instance, + 复数主语 public bike-sharing schemes near underground stations + 复数谓语 enable + 宾语及补语 commuters to complete short final journeys effortlessly。",
+        "note": "排除主谓不一致的 enables commuter 及虚假数据的干扰项 a 93% survey claims。",
+        "unitKey": "L5.7/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "alleviate",
+        "evidence": "帮助中学生有效缓解考试压力 -> helps secondary pupils [0] exam stress",
+        "note": "对应中文因果链“缓解考试压力”，从 wordBank 选用 alleviate。",
+        "unitKey": "L5.7/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "foster",
+        "evidence": "同时助力学校培养稳固的团队合作精神 -> while allowing schools to [1] strong teamwork",
+        "note": "对应中文因果链“培养稳固的团队合作精神”，从 wordBank 选用 foster。",
+        "unitKey": "L5.7/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "1",
+        "evidence": "reduce heavy pressure <-> alleviate the burden",
+        "note": "alleviate the burden（缓解负担）与 reduce heavy pressure（减轻沉重压力）同义。",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "develop positive habits <-> foster positive habits",
+        "note": "foster positive habits（培养积极习惯）与 develop positive habits（养成积极习惯）同义。",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "make a severe problem worse <-> exacerbate the problem",
+        "note": "exacerbate the problem（使问题恶化）与 make a severe problem worse 同义。",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "slowly weaken social trust <-> gradually erode social trust",
+        "note": "gradually erode social trust（逐渐侵蚀社会信任）与 slowly weaken social trust 同义。",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

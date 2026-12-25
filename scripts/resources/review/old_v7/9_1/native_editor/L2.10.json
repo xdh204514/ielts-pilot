@@ -1,0 +1,208 @@
+{
+  "unitId": "L2.10",
+  "stageId": "stage_2",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "例句“prescription for the pharmacy”用词错误，应为to take to；高亮含逗号。",
+        "itemId": "L2.10/slide/L2.10_s1",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 3
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "例句将kitchen hygiene与improve nutrition搭配略生硬，卫生关乎安全而非营养。",
+        "itemId": "L2.10/slide/L2.10_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "nutrition check略生硬；assessment多译“免费”；用美式Sports Center。",
+        "itemId": "L2.10/slide/L2.10_s3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词宜作appoint+ment，将point释为“约定时间点”略牵强；其余音节音标准确。",
+        "itemId": "L2.10/vocab/v6:vocab:L2.10:01",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.10/vocab/v6:vocab:L2.10:02",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.10/vocab/starter:listen:0289",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.10/vocab/starter:listen:0134",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.10/vocab/starter:listen:0776",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.10/vocab/starter:listen:0312",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.10/vocab/starter:listen:0091",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.10/vocab/starter:listen:0282",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“for the local pharmacy”搭配误用；“online appointment at”表达矛盾。",
+        "itemId": "L2.10/microReading",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "将/pr-/与/-ʃn/误标为“清辅音簇”，/r/与/n/均为浊辅音（/-ʃn/非清辅音簇）。",
+        "itemId": "L2.10/drill/0:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "例句拼凑感较强，“enjoy...for balanced nutrition”搭配略显生硬。",
+        "itemId": "L2.10/drill/1:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英文地道自然；仅grammarTip中the在语法上并非“必填单数”，属语境预判。",
+        "itemId": "L2.10/drill/2:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "pass a...certificate搭配错误，应改为obtain/get或pass a test。",
+        "itemId": "L2.10/drill/3:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "“prescription for...pharmacy”误用for（应to take to）；误标为“方向”。",
+        "itemId": "L2.10/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 3
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      }
+    ]
+  }
+}

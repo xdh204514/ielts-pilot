@@ -1,0 +1,226 @@
+{
+  "unitId": "L4.7",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和例句中文都很清楚，解析直接点明路标与主题词；仅检测题中的 retain 为超纲词且未加注释。",
+        "itemId": "L4.7/slide/L4.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与预警逻辑清晰，例句有译文；但题干里的 concrete、wetlands 等 B2 词未提前注释。",
+        "itemId": "L4.7/slide/L4.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单复数双保险讲得直观，解析兼顾语义与语法；检测题中 Flightless 未加注释，但不影响看懂题意。",
+        "itemId": "L4.7/slide/L4.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分与重音明确，还提醒了可数词性和 -tor 拼写及复数形式，非常实用。",
+        "itemId": "L4.7/vocab/L4.7_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音标与重音标注清楚，易于记忆；若能和前词一样注明可数名词会更贴合本课重点。",
+        "itemId": "L4.7/vocab/L4.7_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清晰，重点标出不可数名词且绝不加 -s，直接呼应本课听力避坑点。",
+        "itemId": "L4.7/vocab/L4.7_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四音节拆分与首音节重音清楚，补充了高频搭配 vulnerable to，对做题很有帮助。",
+        "itemId": "L4.7/vocab/L4.7_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 draw+back 拆词好记，还点出同义词 disadvantage 和 Part 4 路标用法。",
+        "itemId": "L4.7/vocab/L4.7_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根后缀拆解清晰，并给出动词 migrate，帮我顺手记住后面的词性转换题。",
+        "itemId": "L4.7/vocab/L4.7_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与重音清楚，明确标出不可数名词且不加 -s，结合土壤水分语境很好记。",
+        "itemId": "L4.7/vocab/L4.7_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分及不可数属性清晰，泥沙沉积物释义准确，贴合生态讲座场景。",
+        "itemId": "L4.7/vocab/L4.7_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且译文和解析清楚；但文中 mangrove、sheltered 等超纲词较多，个别句子略长。",
+        "itemId": "L4.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换紧扣课文，坡度平顺；但 damp 未提前注释，且第 3 组标为“反义否定”略容易让人困惑。",
+        "itemId": "L4.7/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "停顿和不可数不加 -s 的提示很实用，难度合适；但句中 scatters 未注释，也缺少整句中文释义。",
+        "itemId": "L4.7/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空词很简单降低了南亚口音的难度，但口音和主题切换较突兀，提示未细讲具体连读或发音特点。",
+        "itemId": "L4.7/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语境和词汇都已在前面铺垫，语法提示结合空前无冠词和空后举例，能清楚明白为何必加 -s。",
+        "itemId": "L4.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子和词汇承接自然；提示里把“无不定冠词”直接等同于锁定不可数名词，略容易和复数规则混淆。",
+        "itemId": "L4.7/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "小标题和解析逐空对应路标与单复数规则，很实用；但 reeds、shallow、drains、bare 未加注释。",
+        "itemId": "L4.7/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示覆盖全部生词，语块难度平顺；但语法提示几乎直接给出答案语序，未讲清 fail to 结构及干扰项。",
+        "itemId": "L4.7/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课承接 L4.6 从 Part 3 过渡到 Part 4 听力，坡度整体合理，仅引入 1 个名词单复数与不可数检查语法点（前两节为听力路标策略），未超负荷；部分练习存在少量未单独注释的 B2/C1 生态词（如 retain、scatters、reeds、shallow），但不影响完成核心任务。",
+      "newGrammarPoints": [
+        "无冠词可数名词泛指复数与不可数名词零复数"
+      ],
+      "vetoes": []
+    }
+  }
+}

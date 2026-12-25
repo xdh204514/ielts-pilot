@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.7",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s1",
+        "note": "作为 B1→B2 阶段的考生可以顺畅作答。例句中的 geothermal 属于本课目标词，gigawatts 结合后面的 of electricity 很容易理解为发电功率单位；据此能直接对应第一项“A figure showing the global share of geothermal electricity”（对应 0.3 per cent of global demand）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s2",
+        "note": "可以顺畅作答。例句中的 does not yet allow 对应选项中的 present technical limitation，deep molten magma（结合目标词 magma 与已知词 melt 的词族关系）对应 deepest heat source，因此明确选第二项“A present technical limitation on using the deepest heat source”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s3",
+        "note": "可以顺畅作答。例句句意清晰（尽管太阳温暖地表，但内部地热并非来自阳光），能够准确排除错误选项并选出第三项“Heat found inside Earth originates from sources other than sunlight.”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/microReading",
+        "note": "可以顺畅完成阅读并作答。本课目标词（geothermal、renewable、crust、radioactive、geyser、reservoirs、turbine、magma）外的其余词汇（如 decay、minerals、core、reverse、reliable 等）均在 B1→B2 词汇范围内；由“eighty per cent comes from the radioactive decay of natural minerals”可直接选出第二项“天然矿物发生的放射性衰变过程”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/0:paraphrase_reflex",
+        "note": "可以顺畅完成配对：linguistic origin -> two Greek words；constant electrical supply -> uninterrupted power output；current commercial limitation -> nobody uses commercially yet；direct agricultural applications -> growing greenhouse crops and drying harvests。词义和同义改写关系都清晰可懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/1:svo_spotter",
+        "note": "指令清楚，句子结构简单明了。能准确识别主语核心名词 Engineers、谓语动词 drill 和宾语核心名词 wells（into underground reservoirs 为介词短语修饰）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/2:multi_question_passage",
+        "note": "可以顺畅完成全部 4 道段落细节配对题（q1 选 Paragraph A，q2 选 Paragraph B，q3 选 Paragraph D，q4 选 Paragraph B，且体会到 B 段被复选的 NB 特点）。文章和题干的词汇及长难句均符合 B1→B2 水平，没有未注释超纲生词或超纲语法阻断理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/3:tfng_guided",
+        "note": "可以顺畅判断为 FALSE。原文明确指出内部地热 is not produced by solar radiation，且说明了 20% 与 80% 的真实来源，与题干“主要由阳光加热产生”直接矛盾。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/4:tfng_guided",
+        "note": "可以顺畅判断为 NOT GIVEN。原文分别提到了冰岛使用地热区域供暖以及美国地热储层分布，但完全没有比较供暖价格，也未提及 gas heating。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/5:dual_mode_sentence_builder",
+        "note": "指令清楚，词块与中文提示对应明确，排除两个干扰项后可顺利拼出“although heat pumps require outside power to run, they can supply free hot water to homes in summer”。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

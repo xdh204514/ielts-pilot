@@ -1,0 +1,187 @@
+{
+  "stageId": "stage_1",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "音节划分、重音与 br 拼写提醒清晰实用，难度贴合 A2–B1 水平。",
+        "itemId": "L1.4/vocab/L1.4_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复合词拆解直观，并补充英美用法差异，贴合雅思听力信息填表场景。",
+        "itemId": "L1.7/vocab/L1.7_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "at/on/in三档时间规律清楚，例句配有中文翻译，检测题与解析简洁明了。",
+        "itemId": "L1.5/slide/L1.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、首音节重音及词义清晰明确，适合本阶段拓展雅思场景词汇。",
+        "itemId": "L1.5/vocab/L1.5_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用本词自身演示三音节并提示双写 l，重音与释义清楚，入门友好。",
+        "itemId": "L1.1/vocab/L1.1_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "后缀规律讲解清晰，例句简单易懂，解析兼顾构词与句法位置，很有帮助。",
+        "itemId": "L1.2/slide/L1.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英对应和语序提示清晰，承接本课介词规律；若补充三单 opens 提示会更好。",
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与释义准确，点出英式 centre 与美式 center 拼写差异，很实用。",
+        "itemId": "L1.5/vocab/L1.5_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音清楚，补充高频搭配 on campus 及中文释义，便于直接运用。",
+        "itemId": "L1.4/vocab/L1.4_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示点明了语序和不可数名词要点，难度适中；若补充复数主语配 leave 更佳。",
+        "itemId": "L1.8/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "规则与例句清晰，解析直击一般过去时与现在完成时易混点；expanded 可补释义。",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书例词 pick up an apple，词汇零障碍，语音提示有助定位连读难点。",
+        "itemId": "L1.1/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书讲解易懂，但检测题漏算 book at（/k/+/ə/）这第 4 处连读，选项与解析有误导。",
+        "itemId": "L1.1/slide/L1.1_s1",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆解与“两个 r”的拼写提醒切中雅思听力高频易错点，清晰好用。",
+        "itemId": "L1.8/vocab/L1.8_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空任务清楚，但中文“新自习室/显著”与 hall/improved 偏差，且缺时态解析。",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批为 stage_1 跨课抽检，整体词汇卡与难度坡度友好；但单课 L1.6（时态核心）内同时引入并操练“一般过去时”与“现在完成时”两个新时态语法点，对 A2–B1 学习者偏重，触发课级 L-TWO-NEW-GRAMMAR；另需修正 L1.1_s1 检测题漏算 book at 连读的错误，并对齐 L1.6_d1 中英文与补全解析。",
+      "newGrammarPoints": [
+        "L1.2：形容词常见后缀（-able/-ible/-ive）",
+        "L1.5：时间介词 at/on/in",
+        "L1.6：一般过去时",
+        "L1.6：现在完成时",
+        "L1.8：不可数名词"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

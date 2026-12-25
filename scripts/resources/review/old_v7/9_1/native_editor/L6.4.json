@@ -1,0 +1,204 @@
+{
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "解析将stressed city dwellers泛译为“都市通勤族”（应为“城市居民”），其余良好。",
+        "itemId": "L6.4/slide/L6.4_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "highlights标错：seek novelty含宾语却标verb；whereas后完整分句标modifier。",
+        "itemId": "L6.4/slide/L6.4_s2",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "offer immersive previews含谓语却标object；yet后并列主句标modifier。",
+        "itemId": "L6.4/slide/L6.4_s3",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "音节音标准确；morphemeTip中-omenon未释义且非英语常用词缀，整体尚可。",
+        "itemId": "L6.4/vocab/starter:rvocab:2350",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:02",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根释义有误：希腊词根alg-本义为“痛/苦痛”（如analgesic），而非“思念”。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:03",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "dispose单用常指处置/处理，“自由支配”义见at one's disposal，注释略宽泛。",
+        "itemId": "L6.4/vocab/starter:listen:1342",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词素注释错位：im-意为“进入/向内”而非“浸入”，真正意为“浸/沉”的词根mers未加注释。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:05",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.4/vocab/starter:rvocab:0520",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英式音标与音节准确；solete非英语公认能产词根且词源尚有争议，仅作参考。",
+        "itemId": "L6.4/vocab/starter:rvocab:0467",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "grammarRole多处错标（immersive标object等）；doubt误译“怀疑会”且漏译后半段。",
+        "itemId": "L6.4/microReading",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 2
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR",
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.4/drill/0:speaking_short_shadow",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第3句creates awe略生硬，宜用inspires awe或creates a sense of awe。",
+        "itemId": "L6.4/drill/1:speaking_short_shadow",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "Off the top of my head后缺I'd say略突兀；grammarHint漏写historic。",
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "整体地道；q9 salt-loving halophilic语意重复，q2 cold与原文ambient/常温略有出入。",
+        "itemId": "L6.4/drill/5:reading_endurance_sprint",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

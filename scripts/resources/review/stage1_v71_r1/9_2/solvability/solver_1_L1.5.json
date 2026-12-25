@@ -1,0 +1,70 @@
+{
+  "solver": 1,
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "at 用于具体点位（at the bus stop、at the gate）",
+        "note": "bus stop 为具体点位，应填 at（选项 0）。",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "用 by 直接接交通工具单数名词，中间不加 a 或 the：by bus（乘公交）",
+        "note": "乘公交车用 by bus，不加冠词（选项 2）。",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "① at 接具体钟点（at eight o'clock、at noon）",
+        "note": "seven thirty 为具体钟点，应填 at（选项 1）。",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Every weekday, his morning journey to the business district takes only twenty minutes by train.",
+        "note": "原文明确指出乘火车去商业区需要 twenty minutes（二十分钟，选项 2）。",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "answer": "1,4,6",
+        "evidence": "句子主干（剥离地点介词短语 to town 与方式介词短语 by bus.）：[主语核心] journey (1) + [谓语动词] takes (4) + [宾语核心] minutes (6)。",
+        "note": "选取主语、谓语、宾语的核心实词（不含限定词 The 与数词 twenty）。",
+        "unitKey": "L1.5/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "1,2,5",
+        "evidence": "句子核心（剥离时间介词短语 in the morning.）：[主语核心] people (1) + [动词] meet (2) + [地点名词] centre (5)。",
+        "note": "选取主语核心名词 people、动词 meet 与地点名词 centre（不含修饰词 Many 与介词短语部分 at the）。",
+        "unitKey": "L1.5/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "We go to school by bus.",
+        "evidence": "中文要求“我们乘公共汽车去上学。”；句法主干：主语 we + 谓语 go + 地点状语 to school + 方式状语 by bus。",
+        "note": "排除第三人称单数 goes 和带冠词的干扰项 by a bus。",
+        "unitKey": "L1.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "This sports facility opens at seven in the morning.",
+        "evidence": "中文要求“这座体育场馆早上七点开门。”；句法主干：主语 this sports facility + 谓语 opens + 钟点时间 at seven + 时段 in the morning。",
+        "note": "排除时间介词误用 on seven 和动词原形 open。",
+        "unitKey": "L1.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "suburb",
+        "evidence": "因果链第一环“郊区有直达公交”对应模板中的 “Direct trains from the [0]”，从 wordBank 选 suburb。",
+        "note": "注：题干中文链条及主题写“公交”，英文模板写“Direct trains”，存在轻微词义不一致，但不影响唯一填入 suburb。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "journey",
+        "evidence": "因果链第二环“让进城行程更方便”及主题“晨间出行”对应模板中的 “make the morning [1] convenient”，从 wordBank 选 journey。",
+        "note": "“晨间行程”对应 morning journey。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "solver": 2,
+  "unitId": "L4.4",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "We initially worried about ticket prices, yet the real issue turned out to be insufficient visitor parking.",
+        "note": "insufficient visitor parking 对应选项 visitor parking（索引 2），ticket prices 为先担忧但非真正问题的干扰项。",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Our advertising budget stayed within limits, whereas family attendance exceeded every forecast.",
+        "note": "family attendance exceeded every forecast 同义改写为 The unexpected rise in family visitors（索引 0）。",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Instead of revising the slides today, making the audio files easy to search is our immediate priority.",
+        "note": "making the audio files easy to search is our immediate priority 对应 Organising the audio files（索引 1）。",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Yet an unexpected rise in school bus visits surprised the reception team. It quickly revealed insufficient coat storage near the ground-floor entrance.",
+        "note": "insufficient coat storage near the ground-floor entrance 同义改写为 Storage room for coats near the entrance was too small（索引 2）。",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "our immediate priority = what we must handle first",
+        "note": "immediate priority（当务之急）对应 what we must handle first（索引 3）。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "an unexpected rise in visits = visitor numbers rose unexpectedly",
+        "note": "名词短语同义改写为动词短语结构（索引 1）。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "insufficient parking spaces = not enough room for cars",
+        "note": "insufficient 对应 not enough，parking spaces 对应 room for cars（索引 2）。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "coats, umbrellas, and bags = items left at the cloakroom",
+        "note": "衣帽间寄存物品的上义词同义替换（索引 0）。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3,4",
+        "evidence": "题干要求在“The museum staff seriously overestimated the exhibition costs.”中选出表示程度的副词（seriously，索引 3）和表示动作的谓语动词（overestimated，索引 4）。",
+        "note": "主干为 The museum staff seriously overestimated...，索引 3 和 4 分别为副词与谓语动词。",
+        "unitKey": "L4.4/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "1",
+        "evidence": "An unexpected surge of regional visitors drove into town on Saturday, and we simply had insufficient parking near the harbour stage.",
+        "note": "insufficient parking near the harbour stage 对应 Car parking spaces near the harbour stage were far too limited（索引 1）。",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "Instead of moving the stage indoors or increasing ticket prices, we have revised our transport plan to run free shuttle buses from the north station.",
+        "note": "Instead of 排除前两项，最终方案对应 Running free shuttle buses from the north railway station（索引 2）。",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "answer": "0",
+        "evidence": "When I tested a roadside microphone last night, though, constant lorry noise completely drowned out the soft night bird calls.",
+        "note": "constant lorry noise completely drowned out the soft night bird calls 对应 Passing traffic noise covered up the quiet bird calls（索引 0）。",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "answer": "1",
+        "evidence": "Organising our raw audio recordings by date and time is what we must tackle first. / Let us sort those sound files into the shared folder this afternoon and skip the visitor interviews for now.",
+        "note": "双方最终共同确认先按日期时间整理原始音频文件（索引 1）。",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "answer": "We initially overestimated the ticket income, yet the real issue was insufficient parking space.",
+        "evidence": "对应中文提示“我们起初高估了门票收入，但真正的问题却是停车空间不足。”，句法主干为 We initially overestimated the ticket income, yet the real issue was insufficient parking space.",
+        "note": "排除干扰词块 revised breakthroughs 与 unexpected priority，按首字母大写与句末句号拼出完整句子。",
+        "unitKey": "L4.4/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

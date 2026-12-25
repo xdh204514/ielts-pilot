@@ -1,0 +1,215 @@
+{
+  "unitId": "L6.1",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书和例句通俗易懂，题目与解析清楚；从写长难句切到口语短句坡度轻松，唯独例句15词略超8~14词。",
+        "itemId": "L6.1/slide/L6.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三类口语路标分类清晰，例句复用动名词主语且有翻译，解析逐一区分三个选项，非常好懂。",
+        "itemId": "L6.1/slide/L6.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "过去时纠偏贴合中国学生痛点，指令和例句清晰，解析按时间顺序解释三个动词，易于理解。",
+        "itemId": "L6.1/slide/L6.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节重音和中文释义齐全，词义提示贴合口语即兴表达场景，好理解。",
+        "itemId": "L6.1/vocab/lex:read:spontaneous",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4音节划分与主重音标注清楚，中文释义和语调说明直观，适合A2-B1记忆。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重点提醒了panicked/panicking加k的拼写变化，直接帮到后续练习，很实用。",
+        "itemId": "L6.1/vocab/lex:read:panic",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清晰，专门提醒ie拼写顺序，对易拼错的A2-B1学习者很有帮助。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出an awkward pause/spot高频搭配，与本课造句题衔接紧密，清楚实用。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标出易读错的尾音/ɪn/并对比real/true，发音与用法一次讲透。",
+        "itemId": "L6.1/vocab/lex:read:genuine",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用reward+-ing拆解词形，词义直白有画面感，便于理解和记忆。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干解析清楚且有译文，但约840词长句较密，pitch、consonants等十余个B2及语音术语未注释。",
+        "itemId": "L6.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，三句约10词短句直接复用板书和微阅读核心词与过去时，坡度很顺。",
+        "itemId": "L6.1/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，将To be fair和spontaneous自然迁移到周末话题，配译文易跟读。",
+        "itemId": "L6.1/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与结构提示清楚，但16词含which从句略长，且未解释干扰项a/an和时态错因。",
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "综合操练板书二三要点，提示清晰，但未单独解释instead of后为何要接动名词。",
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对形式直观，紧扣本课核心表达；唯独第4组vocal pitch未注释，需结合中文理解。",
+        "itemId": "L6.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语音提示给出了词义和音节数，精准听写本课两个核心形容词，坡度贴合词汇卡要点。",
+        "itemId": "L6.1/drill/5:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "13题指令清晰、解析定位精准，9个专业词有注；但无译文，impairs、yawning等B2词未注略吃力。",
+        "itemId": "L6.1/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课从第5阶写作平滑切入第6阶口语，仅新引入1项核心表达点（口语自然路标短语/句首话语标记语）；过去时口语监控与自纠属于对已学一般过去时的复习纠偏，不构成第二项新语法。全课指令清楚、词汇卡和解析实用，但微阅读篇幅约840词且含不少未注释的语音及B2词汇，耐力阅读也有部分未注B2词，建议适当精简或补注。",
+      "newGrammarPoints": [
+        "口语自然路标短语（句首话语标记语）"
+      ],
+      "vetoes": []
+    }
+  }
+}

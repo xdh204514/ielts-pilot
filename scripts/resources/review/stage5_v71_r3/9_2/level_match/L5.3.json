@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.3",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/slide/L5.3_s1",
+        "note": "顺畅完成。教学讲解清晰，题干与选项词汇均在 B2 及本课目标词（dominate）范围内，选出 C（Public library funding dominated the cultural budget at 46%.）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/slide/L5.3_s2",
+        "note": "顺畅完成。句型对比与倍数计算要求明确，选出 A（At 28%, the share in Oslo was more than twice as high as that in Milan.）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/slide/L5.3_s3",
+        "note": "顺畅完成。考察本课目标词 respectively 的按序对应规则，词汇与指令均无障碍，选出 B（Transport and education accounted for 22% and 14% of public spending respectively.）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/microReading",
+        "note": "顺畅完成。短文中的新词均在本课 targetVocab 内，其余表达符合 B2 水平，可准确定位三号国（Nation Three）为 42%。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/0:dual_mode_sentence_builder",
+        "note": "顺畅完成。词块与中文提示明确，可顺利拼出 Housing spending dominates urban family budgets at 44%, whereas entertainment constitutes only a marginal 5% of spending.并排除干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/1:dual_mode_sentence_builder",
+        "note": "顺畅完成。考察本课倍数比较及单数指代 that 的用法，词块语义清楚，可拼出 At 82%, the proportion of water used for farming in India was more than twice as high as that in France。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/2:dual_mode_sentence_builder",
+        "note": "顺畅完成。考察本课目标词 constitute、respectively 与 negligible，中文提示与词块清晰，可拼出 Health and education constituted moderate shares of public spending at 18% and 15% respectively, while defence spending was negligible。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/3:svo_spotter",
+        "note": "顺畅完成。题目对中心词的要求明确，句子结构简洁，主谓宾中心词可准确识别为 spending、dominated、budgets。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/4:paraphrase_reflex",
+        "note": "顺畅完成。四组同义改写均直接对应本课目标词（constitute、disparity、negligible、respectively），B2 水平下可无障碍完成配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/5:paragraph_writing",
+        "note": "顺畅完成。表格类目与指令清晰，字数与必用词要求合理，能够用一般过去时完成极值、倍数对比和 respectively 聚类写作。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

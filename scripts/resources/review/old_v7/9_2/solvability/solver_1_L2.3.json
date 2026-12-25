@@ -1,0 +1,94 @@
+{
+  "solver": 1,
+  "unitId": "L2.3",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "前半句既然用了 **Although / While / Even though**，逗号后面直接摆干净的主句，严禁画蛇添足加 `but`！",
+        "note": "Although 与 but/however 不可连用，选项 1 为正确无冗余连词的让步句。",
+        "unitKey": "L2.3/slide/L2.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "While tourism boosts local income, fragile ecosystems deteriorate rapidly. / 逗号后面的主句 B 才是作者真正的底牌！",
+        "note": "While 让步从句后的主句强调脆弱生态系统迅速恶化，体现担忧与警示态度。",
+        "unitKey": "L2.3/slide/L2.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "**`, whereas`**（然而/反观）：专门在句中连接两个截然相反的对比群体（小作文静态对比神词：甲方偏爱 X，`, whereas` 乙方依赖 Y）",
+        "note": "句中对比法国核电与德国风光能源的反差，选用 whereas。",
+        "unitKey": "L2.3/slide/L2.3_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Traditional diesel engines operating in congested streets require expensive mechanical maintenance, whereas electric motors contain far fewer moving parts. / Nevertheless, urban air quality across industrial basins will deteriorate rapidly without zero-emission transit networks replacing aging diesel vehicles.",
+        "note": "结合 Although 主句、whereas 对比及 Nevertheless 结尾重心，作者坚定支持推广电动公交。",
+        "unitKey": "L2.3/microReading::cc"
+      },
+      {
+        "answer": "7,8",
+        "evidence": "主句为 'rail networks prevent severe congestion.'，其中主句核心主语为 networks (index 7)，主句谓语动词为 prevent (index 8)。",
+        "note": "跳过 While 引导的从句，主句核心主语中心词与谓语动词共 2 个词，索引为 7,8。",
+        "unitKey": "L2.3/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "Although",
+        "evidence": "退一步承认：绿色设施需要高昂初期投资 / [0] green facilities require high [1] investment",
+        "note": "句首让步连词对应 wordBank 中的 Although。",
+        "unitKey": "L2.3/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "initial",
+        "evidence": "退一步承认：绿色设施需要高昂初期投资 / require high [1] investment",
+        "note": "初期投资对应 wordBank 中的 initial。",
+        "unitKey": "L2.3/drill/1:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "beneficial",
+        "evidence": "最终定性：对城市可持续发展极为有益 / prove highly [2].",
+        "note": "极为有益对应 wordBank 中的 beneficial。",
+        "unitKey": "L2.3/drill/1:causal_chain_builder::slot2"
+      },
+      {
+        "answer": "Although electric buses require high initial investment, cities save long-term maintenance costs.",
+        "evidence": "虽然电动公交车需要高昂的初期投资，但城市能省下长期的维护成本。 / 句法主干：Although + 从句, + 主句（不用 but，选用拼写正确的 maintenance）。",
+        "note": "排除错误干扰项 but cities save 与拼写错误的 long-term maintainance costs。",
+        "unitKey": "L2.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Older citizens prefer printed newspapers, whereas young adults rely on digital news feeds.",
+        "evidence": "年长市民偏爱纸质报纸，反观年轻人则依赖数字新闻信息流。 / 句法主干：主句1, whereas 主句2（复数主语 young adults 搭配 rely）。",
+        "note": "排除句首强转折词 nevertheless 与主谓不一致的 relies on digital news feeds。",
+        "unitKey": "L2.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "deteriorate -> become progressively worse",
+        "note": "deteriorate 意为逐渐恶化，对应选项索引 2。",
+        "unitKey": "L2.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "beneficial -> have a positive effect",
+        "note": "beneficial 意为有益的，对应选项索引 0。",
+        "unitKey": "L2.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "initial -> at the very beginning",
+        "note": "initial 意为最初的，对应选项索引 3。",
+        "unitKey": "L2.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "nevertheless -> despite this fact",
+        "note": "nevertheless 意为尽管如此，对应选项索引 1。",
+        "unitKey": "L2.3/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

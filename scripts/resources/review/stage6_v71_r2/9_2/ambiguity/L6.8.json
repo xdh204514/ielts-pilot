@@ -1,0 +1,213 @@
+{
+  "unitId": "L6.8",
+  "stageId": "stage_6",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/1:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/1:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/1:gap_completion::gap2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/1:gap_completion::gap3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/4:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "NOT GIVEN",
+        "ambiguous": true,
+        "counterArgument": "原文（passageSnippet）仅客观描述有条理的考生（methodical candidates）的实际做法——即用四类诊断标签而非笼统写 'careless mistake'，全文从未提及任何人向他们提出过何种建议（'are advised to'），也从未提及'为了节省复盘时间（to save review time）'。在严格的雅思阅读 TFNG 逻辑下，'某群体实际做 A 而非 B' 并不能直接证伪'某群体被建议做 B（以实现 C）'，因为题干核心谓语（are advised to）与目的状语（to save review time）在原文中均无信息依据，因此判 NOT GIVEN 在语言逻辑与雅思标准下同样站得住脚。",
+        "unitKey": "L6.8/drill/5:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/6:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/7:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/8:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q7"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q8"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q9"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q13"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q14"
+      }
+    ]
+  }
+}

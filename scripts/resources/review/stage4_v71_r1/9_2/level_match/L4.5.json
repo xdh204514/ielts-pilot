@@ -1,0 +1,81 @@
+{
+  "lessonId": "L4.5",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s1",
+        "note": "可以顺畅作答：选 River Ecology。Soil Chemistry 是 used to be compulsory（过去时且现在可 skip），Data Mapping 是 will start next autumn（将来时），只有 River Ecology 是 is compulsory this term。词汇与本课目标词 compulsory 均在 B1→B2 水平内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s2",
+        "note": "可以顺畅作答：选“地图数据有误”。例句中提到 several map figures are inaccurate，对应选项箱的同义概括，concise 和 inaccurate 为本课目标词，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s3",
+        "note": "可以顺畅作答：选“通俗易懂”。avoids heavy terms 和 genuinely accessible for beginners 清楚指向“通俗易懂”，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/microReading",
+        "note": "可以顺畅作答：选“Teams can book water kits online two days in advance.”。文中明确提到已开通线上预约页面，而延长时间是下学期可能计划（might extend next summer），工作簿后三章已允许省略（may omit）。本课目标词 implement、compulsory、omit、inaccurate、concise、accessible、practical、extend 均在语境中自然复现，其余词汇符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/0:paraphrase_reflex",
+        "note": "可以顺畅完成四组同义改写配对：written in accessible language ↔ easy for beginners to understand；decided to omit chapter four ↔ the omission of section four；contains inaccurate figures ↔ numbers are not reliable；checklists, maps, and water kits ↔ practical fieldwork tools。目标词及其派生词 omission 均能借助上下文理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/1:svo_spotter",
+        "note": "可以顺畅作答：点选 currently 和 compulsory。中文指令明确要求两个单个词（不含冠词与名词），对应 B1→B2 词汇水平及本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/2:sentence_dictation",
+        "note": "可以顺畅作答：依次填入 compulsory 和 omit。两个空均考查本课目标词，语境与语音提示清晰，其余词汇均为基础词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/3:sentence_dictation",
+        "note": "可以顺畅作答：填入 internet 和 connection。两个词均为常见基础词汇，澳式发音提示明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/4:guided_listening_cloze",
+        "note": "可以顺畅作答：填入 accessible。句意对比（Unlike dense academic articles）和语法槽位提示（genuinely + adj. + language）清晰锁定本课目标词 accessible，无超纲生词阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/5:mcq_multi",
+        "note": "可以顺畅作答：选“Launching an online booking page for study rooms”和“Providing a concise two-page reading leaflet”。音频中明确用时态和态度排除法排除了延期（postponed until next spring）、过去曾必修现可省略（used to be... omit it now）和放弃收费（dropped the plan），词汇符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/6:matching",
+        "note": "可以顺畅完成三本书与评价选项的配对：Urban Weather Atlas ↔ contains clear errors（对应 rainfall tables are inaccurate）；Field Survey Handbook ↔ beginner-friendly language（对应 avoids complex terms, total beginners can follow）；City Planning Reader ↔ repeated sections that readers can skip（对应 repeat... omit those middle sections）。无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/7:dual_mode_sentence_builder",
+        "note": "可以顺畅拼出句子：The old textbook contains inaccurate figures, so tutors now recommend this concise and accessible guide. 干扰项（extended next summer / compulsory omissions）区分明确，语法结构为常见并列句，无障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "solver": 2,
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "In 1817, a German professor built a wooden two-wheeled bicycle that had no pedals.",
+        "note": "原句仅说明1817年制造了无踏板木质双轮自行车，未提及是否高价销往欧洲，二者可和平共存且无从证实，故判 NOT GIVEN（选项1）。",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "City bicycles have mudguards for commuting, while mountain bicycles carry wide tyres for rough hills.",
+        "note": "原文仅并列介绍城市自行车和山地自行车的配置，未比较两者制造成本高低，属于强加未提比较，故判 NG（选项2）。",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 1885, a British engineer invented the safety bicycle, and in 1888 a Scottish inventor introduced air-filled tyres.",
+        "note": "原文只按时间先后提及两项发明，未提及苏格兰发明家与英国工程师有过合作，故判 NG（选项0）。",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "A major breakthrough arrived in 1885 when a British engineer built the safety bicycle with two equal wheels and a rear chain.",
+        "note": "选项0的利润比较与选项1的公路赛用途原文均未提及；选项2与1885年安全自行车原文完全相符。",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "everyday commuting and errands <-> utility cycling",
+        "note": "日常通勤与办事（everyday commuting and errands）对应实用骑行（utility cycling）。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "sit at a lower height <-> reduce the rider's seat level",
+        "note": "以更低高度坐姿对应降低骑行者座椅高度（reduce the rider's seat level）。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "put a foot on the ground <-> stop without getting off fully",
+        "note": "将一只脚放到地上对应无需完全下车即可停下（stop without getting off fully）。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "store in a small space <-> compact folding storage",
+        "note": "存放在小空间中对应紧凑折叠收纳（compact folding storage）。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the 1860s, French inventors attached pedals directly to the front wheel of early bicycles. Later designers switched to all-metal frames and enlarged the front wheel dramatically to achieve higher speeds, creating the penny-farthing bicycle.",
+        "note": "材料未列出选项文本，按标准 TFNG 选项顺序 [TRUE=0, FALSE=1, NOT GIVEN=2] 作答。原文未提及英国与法国的受欢迎程度比较，属强加比较，判 NOT GIVEN（2）。",
+        "unitKey": "L3.5/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Instead of both steering and pedalling with the front wheel, the safety bicycle steered at the front while turning the rear wheel through a metal chain.",
+        "note": "材料未列出选项文本，按标准 TFNG 选项顺序 [TRUE=0, FALSE=1, NOT GIVEN=2] 作答。原文明确指出安全自行车通过金属链条驱动后轮，与题干“不通过链条直接驱动前轮”矛盾，判 FALSE（1）。",
+        "unitKey": "L3.5/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "In 1888, a Scottish inventor introduced air-filled tyres once again, making safety bicycles much smoother on rough stone streets.",
+        "note": "材料未列出选项文本，按标准 TFNG 选项顺序 [TRUE=0, FALSE=1, NOT GIVEN=2] 作答。原文未提及发明充气轮胎是为了让车手赢得欧洲公路赛事，属脑补意图，判 NOT GIVEN（2）。",
+        "unitKey": "L3.5/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Public bike-share schemes commonly supply city-style models that residents and tourists can rent for a few hours.",
+        "note": "原文仅提到居民和游客都可租借，未比较两者租借频率，属强加比较陷阱，判 NOT GIVEN（2）。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Off-road cyclists usually choose mountain bicycles equipped with wide tyres, strong wheels, and a broad range of gears for climbing steep hills and crossing rough grass. Road bicycles take the opposite approach: they feature narrow tyres under twenty-five millimetres wide and much lighter frames built for efficient long-distance travel.",
+        "note": "原文对比山地自行车后指出公路自行车采用相反设计，拥有更轻的车架用于高效长途骑行，与题干等价，判 TRUE（0）。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Folding bicycles collapse neatly so commuters can carry them onto trains or aircraft.",
+        "note": "原文未提及折叠自行车与山地自行车在欧洲的销量比较，属强加比较陷阱，判 NOT GIVEN（2）。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Tandem bicycles carry two riders seated one behind the other, with the front cyclist controlling the handlebar.",
+        "note": "原文明确说明由前方骑手控制车把，与题干“后座骑手操控方向”直接冲突，判 FALSE（1）。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Electric bicycles place a small motor inside a wheel hub, letting riders choose between pedalling alone, using electric power, or combining both.",
+        "note": "原文明确指出骑行者可选择将人力踩踏与轮毂电机电力结合（combining both），判 TRUE（0）。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "In the United States, federal rules set a limit of 750 watts for electric bikes so riders do not need a vehicle licence.",
+        "note": "原文说明设定750瓦上限是为了让骑行者无需机动车驾照，未提及摩托车制造商投诉，属脑补因果与意图，判 NOT GIVEN（2）。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q6"
+      },
+      {
+        "answer": "On a tandem bicycle, the front cyclist steers the handlebar while both riders push the pedals.",
+        "evidence": "中文要求：在双人自行车上，前方骑手在两人共同踩踏板时操控车把。句法主干：On a tandem bicycle (地点状语), the front cyclist (主语) steers (谓语) the handlebar (宾语) while both riders push the pedals (时间状语从句).",
+        "note": "已排除干扰词块 'than mountain bicycles' 与复数动词 'steer the handlebar'，单数主语 'the front cyclist' 匹配 'steers the handlebar'。",
+        "unitKey": "L3.5/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

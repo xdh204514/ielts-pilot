@@ -1,0 +1,226 @@
+{
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与例句清晰，拆解拼写与发音音节差异很直观，解析直接点明易混原因，衔接上课拼写很顺畅。",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "不可数名词规则清晰，例词均有中文释义，解析逐一说明正确项与两项干扰项错误原因，很好懂。",
+        "itemId": "L1.8/slide/L1.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚；但讲解把名词prize归在动词浊尾音括号内略易误解，解析若补声带震动提示会更佳。",
+        "itemId": "L1.8/slide/L1.8_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与中文释义齐全，明确提醒d不发音但拼写不能漏，记忆点精准。",
+        "itemId": "L1.8/vocab/L1.8_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4音节拆分与重音标注清晰，双r拼写提醒很实用，符合本课难度。",
+        "itemId": "L1.8/vocab/L1.8_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音在第2音节及首字母大写提示到位，音标与释义清楚，易吸收。",
+        "itemId": "L1.8/vocab/L1.8_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提醒eu元音顺序很贴合中国学生易错点，重音与音标清晰易懂。",
+        "itemId": "L1.8/vocab/L1.8_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分与首音节重音清楚，双写l提醒精准实用，无超纲障碍。",
+        "itemId": "L1.8/vocab/L1.8_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点出后缀-ance而非-ence这一高频拼写坑，音标与释义清楚。",
+        "itemId": "L1.8/vocab/L1.8_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注双写g与不可数不加-s铁律，紧扣本课语法要点，实用好记。",
+        "itemId": "L1.8/vocab/L1.8_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同时串联不可数属性与词尾/s/对比动词advise，一卡多效很清晰。",
+        "itemId": "L1.8/vocab/L1.8_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4句短文自然融入全部8个目标词，配有全文译文，理解题指令与定位解析清晰，坡度很舒适。",
+        "itemId": "L1.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词对均附音标与中文；/l/与/r/舌位提示到位，若补上/s/与/z/声带清浊辨别法会更助学。",
+        "itemId": "L1.8/drill/0:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写挖空紧扣周三与二月拼写，句长适中，提示直接点明大写与不发音字母要点。",
+        "itemId": "L1.8/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子简短无生词障碍，直接操练luggage与advice，提示精准防加-s错误。",
+        "itemId": "L1.8/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语境与词性、后缀-ance提示清楚，能帮学生定位entrance并避免拼错。",
+        "itemId": "L1.8/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序清晰，结构短小易上手，并明确提醒不可数名词不加-s。",
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示能帮避开中式语序，难度承接上一题合理；若补明干扰项不加-s及主谓一致原因会更好。",
+        "itemId": "L1.8/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确标出月份大写、时间介词in与限填1词，指令清晰，巩固October拼写很到位。",
+        "itemId": "L1.8/drill/6:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课仅引入不可数名词一个新语法点，其余为星期月份拼写与第一阶语音收官；整体指令清晰、词汇注释充分、难度承接L1.7平缓顺畅。仅第3页辨音说明措辞和个别练习解析可略微细化。",
+      "newGrammarPoints": [
+        "不可数名词用法（不接 a/an、不加 -s、搭单数动词）"
+      ],
+      "vetoes": []
+    }
+  }
+}

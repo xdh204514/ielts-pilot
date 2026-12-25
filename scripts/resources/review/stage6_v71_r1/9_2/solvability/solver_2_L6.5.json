@@ -1,0 +1,184 @@
+{
+  "solver": 2,
+  "unitId": "L6.5",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "高频校园、住宿与会议词汇（如 `accommodation`、`maintenance`、`itinerary`、`auditorium`）",
+        "note": "accommodation contains both cc and mm",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "按空前冠词与修饰词预判词性单复数（如 `a valid ____` 锁定单数可数名词，`several ____` 锁定复数名词）",
+        "note": "'their original ____ for' takes a singular countable or uncountable noun slot",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "课后复盘执行四步精听 SOP：第一步脱稿重听错句找语音盲区；第二步对照原文摘录同义替换；第三步盲拼易错答案词；第四步 1.2x 跟读定型。",
+        "note": "Step 2 extracts paraphrase pairs against the transcript",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Historically, organised libraries began more than five thousand years ago in ancient Iraq, where writers stored official and literary records pressed onto clay tablets rather than paper sheets.",
+        "note": "clay tablets corresponds to 刻写文字的黏土泥板",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "answer": "accommodation",
+        "evidence": "Yes, your seminar pass is active, and we have reserved your campus accommodation in North Hall from Tuesday to Friday.",
+        "note": "ONE WORD ONLY verbatim from audioScript",
+        "unitKey": "L6.5/drill/0:gap_completion::gap0"
+      },
+      {
+        "answer": "deposit",
+        "evidence": "No, we only ask for a refundable deposit of forty pounds when you collect your key at reception.",
+        "note": "ONE WORD ONLY verbatim from audioScript",
+        "unitKey": "L6.5/drill/0:gap_completion::gap1"
+      },
+      {
+        "answer": "itinerary",
+        "evidence": "We have printed a full conference itinerary that will be inside your welcome pack at the main desk.",
+        "note": "ONE WORD ONLY verbatim from audioScript",
+        "unitKey": "L6.5/drill/0:gap_completion::gap2"
+      },
+      {
+        "answer": "receipt",
+        "evidence": "Make sure you keep your original rail receipt because our finance office requires it for every claim.",
+        "note": "ONE WORD ONLY verbatim from audioScript",
+        "unitKey": "L6.5/drill/0:gap_completion::gap3"
+      },
+      {
+        "answer": "0",
+        "evidence": "We originally booked the Old Reading Room, and we also considered the West Pavilion, but routine heating maintenance forced us to move Friday's keynote into the main auditorium near the east gate.",
+        "note": "moved to the main auditorium near the east gate",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq0"
+      },
+      {
+        "answer": "1",
+        "evidence": "However, completing our ten-minute handling workshop is a mandatory prerequisite before staff unlock the archive room.",
+        "note": "must complete a ten-minute handling workshop",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq1"
+      },
+      {
+        "answer": "2",
+        "evidence": "This summer, we are extending evening shuttle buses to the station while keeping the cafe on standard daytime hours and pausing weekend printing workshops until autumn.",
+        "note": "extending evening shuttle buses to the station",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq2"
+      },
+      {
+        "answer": "0",
+        "evidence": "required condition before starting <-> mandatory prerequisite",
+        "note": "paraphraseOptions[0]",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "planned travel schedule <-> travel itinerary",
+        "note": "paraphraseOptions[2]",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "kept strictly private <-> confidential",
+        "note": "paraphraseOptions[3]",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "repaying approved travel costs <-> travel reimbursement",
+        "note": "paraphraseOptions[1]",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "Keeping your original hotel receipt remains a strict prerequisite for travel reimbursement.",
+        "evidence": "中文要求：保留你的原始酒店收据依然是差旅报销的严格先决条件。句法主干：Gerund subject (Keeping your original hotel receipt) + singular linking verb (remains) + predicative NP (a strict prerequisite) + prepositional complement (for travel reimbursement).",
+        "note": "excludes plural distractors 'remain' and 'strict prerequisites'",
+        "unitKey": "L6.5/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "To move beyond that automatic native-language filter, learners need to train their ears to notice three specific musical elements in natural speech. The first element is pausing and breathing... The second element is sentence emphasis... The third element is intonation...",
+        "note": "Paragraph C matches heading 'Three melodic features that shape clear English speech'",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "answer": "5",
+        "evidence": "Printing out a short passage, underlining stressed syllables while listening, and speaking alongside the recording for ten minutes a day turns passive listening into active vocal training. Educators working in Japan, including university teacher Tim Murphy, have also expanded the technique by pairing shadowing with brief spoken summaries...",
+        "note": "Paragraph F matches heading 'Combining self-study transcripts with spoken summaries'",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "As incoming English sounds enter the brain, the listener's mind automatically filters them through the familiar sound system of their native tongue. Consequently, when learners repeat a line passively, they rarely hear every subtle rise in pitch or brief pause that the original speaker produced.",
+        "note": "Paragraph B matches heading 'How the native-language filter weakens passive repetition'",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "a learner who pronounces every individual consonant correctly can still sound difficult to understand if their overall rhythm feels flat or misplaced.",
+        "note": "FALSE (assuming standard TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN)",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph D mentions 'a short audio or video clip' and Paragraph F mentions 'Educators working in Japan, including university teacher Tim Murphy, have also expanded the technique by pairing shadowing with brief spoken summaries', with no comparison of improvement speed between video clips and audio-only news broadcasts.",
+        "note": "NOT GIVEN (assuming standard TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN)",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "English speakers normally place already known background information early in a sentence and reserve the final position for fresh information that the listener most needs to notice.",
+        "note": "TRUE (assuming standard TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN)",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "During the first stage, the learner does not speak at all; instead, they listen to the recording two or three times to grasp the message fully. ... Only after listening several additional times—allowing those genuine speech patterns to settle deeply into auditory memory—does the learner begin speaking along with the clip",
+        "note": "FALSE (assuming standard TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN)",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q7"
+      },
+      {
+        "answer": "native",
+        "evidence": "As incoming English sounds enter the brain, the listener's mind automatically filters them through the familiar sound system of their native tongue.",
+        "note": "ONE WORD ONLY from Paragraph B",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q8"
+      },
+      {
+        "answer": "pitch",
+        "evidence": "English speakers typically employ a comparatively wide pitch range when speaking naturally.",
+        "note": "ONE WORD ONLY from Paragraph C",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q9"
+      },
+      {
+        "answer": "summaries",
+        "evidence": "Educators working in Japan, including university teacher Tim Murphy, have also expanded the technique by pairing shadowing with brief spoken summaries, asking students to imitate a short clip first and then retell the main points in their own words.",
+        "note": "ONE WORD ONLY from Paragraph F",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "When learners restrict their voice to a narrow monotone band or apply unfamiliar pitch patterns, native listeners must work considerably harder to decode the speaker's attitude and main point during a busy conversation.",
+        "note": "Paragraph C MCQ",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "Only after listening several additional times—allowing those genuine speech patterns to settle deeply into auditory memory—does the learner begin speaking along with the clip, trying to match the speaker's exact timing and expression.",
+        "note": "Paragraph D MCQ",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "While routine grammar words such as articles and prepositions stay quick and lightly stressed, key content words placed near the final boundary typically receive strong emphasis followed by a clear falling tone.",
+        "note": "Paragraph E MCQ",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q13"
+      }
+    ]
+  }
+}

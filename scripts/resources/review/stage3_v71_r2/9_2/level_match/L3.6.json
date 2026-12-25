@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s1",
+        "note": "作答：How coastal marshes benefit water and wildlife。通过板书例句中的转折词 yet 可以定位转折后的主旨（湿地蓄洪、庇护幼鱼），结合题干“净化雨水并吸引候鸟”，对应对水体和野生动物的好处。句式和词汇（marshes 在语境中对应 wetlands）均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s2",
+        "note": "作答：Practical methods for storing seasonal rain。段尾句用 Together 总结屋顶水箱、石池和地下管道共同帮助干旱城镇储存季节性雨水，因此抽象主旨是储水的实用方法。词汇与指令清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s3",
+        "note": "作答：River flood damage across rural Asian towns。1998年三个稻谷山谷受灾只是局部细节例子，不能覆盖全段对道路、农田和民居破坏的论述。题目逻辑与词汇都在 B1→B2 水平内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/microReading",
+        "note": "作答：Deep underground holes carved by erosion can weaken nearby buildings. 原文 However 之前明确提到除了影响农作物（food crops）外，Erosion can also carve deep underground holes that weaken nearby buildings。本课新词 erosion、deforestation、conserve、terraces、contour 结合语境均可理解，其余词汇符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/0:svo_spotter",
+        "note": "作答：依次点选 roots（主语核心名词）、hold（谓语动词）、soil（宾语核心名词）。句子结构简单清晰，无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/1:paraphrase_reflex",
+        "note": "作答：rows of bushes beside fields -> natural wind protection；clearing forest trees -> widespread deforestation；soak up rain and cool the air -> environmental benefits；thin versus thick soil layers -> two main roof categories。所有词组和同义改写均可在 B1→B2 水平下顺畅完成配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/2:multi_question_passage",
+        "note": "作答：q1 选 Rapid soil erosion caused by removing forest cover（B段用 However 转折点出 deforestation 是主因）；q2 选 How planting methods and coastal barriers conserve soil（C段段尾 Consequently 总结植物与地形设计结合保土）；q3 选 FALSE（原文是 along contour lines rather than straight up and down）；q4 选 NOT GIVEN（原文未比较梯田和海岸屏障的小麦亩产量）。文本词汇与语法均契合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/3:matching_headings",
+        "note": "作答：Paragraph A -> Comparing thick and shallow green roof designs；Paragraph B -> The structural layers that form a true green roof；Paragraph C -> Environmental and human benefits of living roofs。专业术语 intensive/extensive 在语境中已直接用深/浅土层解释，drainage、insulation、municipal 为本课目标词，整体理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/4:tfng_guided",
+        "note": "作答：TRUE。原文指出 Extensive roofs 更浅、making them lighter and easier to maintain，而 Intensive roofs 会 add extra weight and need frequent care，与题干陈述完全一致。词汇和句式无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "note": "作答：green roofs + not only absorb rainwater + but also help lower + urban air temperatures。排除干扰项 only absorbs rainwater（主谓单复数不匹配）和 along steep hillsides（语义无关），not only... but also... 属于 B1 常见句型，能够顺畅拼出。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

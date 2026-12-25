@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.4",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s1",
+        "note": "作答：The old market is scheduled to be redeveloped into a student hub. 题干明确给出 Now 与 Proposed Redevelopment for 2030，对应本页教的未来规划被动句式，词汇与指令均清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s2",
+        "note": "作答：the old market in the north-western corner of the town. 对应本页所学的内部角落介词 in 与连字符方位形容词用法，无超纲词或理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s3",
+        "note": "作答：The northern brick hall was repurposed into a design studio. 对应保留原有建筑结构、改变内部用途的被动表达，中文提示也给出了 design studio，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/microReading",
+        "note": "作答：艺术博物馆（对应文中 the old brick warehouse has been repurposed into an art museum）。文中词汇多为本课目标词或 B2 阶段常规词汇，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/0:dual_mode_sentence_builder",
+        "note": "拼句：The old factories in the north-eastern corner were demolished to make way for new residential apartments and leisure amenities. 词块和语序与本课方位及拆除被动句式完全匹配，干扰项区分明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/1:dual_mode_sentence_builder",
+        "note": "拼句：Meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum. 考查紧邻介词搭配与现在完成被动语态，表达清晰无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/2:dual_mode_sentence_builder",
+        "note": "拼句：The central station is scheduled to be redeveloped next year, while the public library will remain intact. 对应未来规划被动与保持原貌搭配，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/3:svo_spotter",
+        "note": "作答：依次点选 harbour、features、amenities. 句子结构清晰，features（以……为特色）与 amenities（本课目标词）均在 B2 水平可理解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/4:paraphrase_reflex",
+        "note": "配对：knocked down completely -> demolished；converted for a new function -> repurposed；located right next to -> adjacent to；underwent no changes -> remained intact。均对应本课核心词汇，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/5:paragraph_writing",
+        "note": "试写（74词）：Between 2005 and the present, the riverside area has undergone major changes. In the north-western corner, two coal warehouses have been demolished to make way for new residential flats. Directly adjacent to the eastern bridge, the old timber mill has been repurposed into a community science museum. Along the river, the former freight road has become a tree-lined pedestrian walkway with cafes. Meanwhile, in the south-western corner, the historic brick clock tower has remained intact. 要点、字数与必用词要求清晰，生僻事物词均已用英文括注。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "solver": 1,
+  "unitId": "L3.8",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "如果某位学者在 B 段和 E 段出现了两次，**第二次出现（尤其是带 `However, Sato cautions...` 处）往往才是真考点**！",
+        "note": "F 段带有转折信号 Yet 的观点句才是核心考点。",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Atmospheric chemist Clara Lin dismissed claims that sea-salt spraying could permanently replace carbon cuts.",
+        "note": "dismissed 表示否定/驳回，意为不能作为持久替代方案。",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Although early models achieved broad consensus, Dr. Patel cautions against deploying reflectors without international treaties.",
+        "note": "cautions against deploying without international treaties 对应 Global legal agreements are essential before...",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Not only do several Great Barrier Reef biologists openly endorse his localised summer cooling trials, but they also contend that temporary cloud shading buys vital decades while nations decarbonise heavy industry.",
+        "note": "buys vital decades 对应 win precious time。",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "publicly endorse the plan -> express official support for the scheme",
+        "note": "同义改写配对：publicly endorse 对应 express official support for。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "remain sceptical about -> voice lingering scepticism over",
+        "note": "同义改写配对：remain sceptical about 对应 voice lingering scepticism over。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "dismiss the hypothesis -> reject the theory as unconvincing",
+        "note": "同义改写配对：dismiss the hypothesis 对应 reject the theory as unconvincing。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "droughts, floods, and monsoon shifts -> unintended climatic disruptions",
+        "note": "同义改写配对：干旱、洪水与季风偏移属于意外气候扰动。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3,4",
+        "evidence": "tokens: [\"Professor\", \"Novak\", \"firmly\", \"dismissed\", \"assertions\", \"that\", \"artificial\", \"reefs\", \"restore\", \"deep-sea\", \"biodiversity.\"]",
+        "note": "核心否定态度动词为 dismissed (3)，被否定的名词外壳为 assertions (4)。",
+        "unitKey": "L3.8/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "1",
+        "evidence": "By contrast, geologist Dr. Hannah Cole disputes this overkill thesis, noting that fossil sites contain remarkably few spear-marked bones to prove widespread hunting.",
+        "note": "Dr. Hannah Cole 指出化石遗址中带矛痕的骨骼极少，不足以证明大规模捕猎。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "A third perspective comes from Melbourne botanist Professor Priya Nair, who strongly cautions against blaming any single historical culprit.",
+        "note": "Prof. Priya Nair 强烈警告不要将灭绝归咎于单一历史原因。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Today, growing international archaeological consensus openly endorses Nair's combined climate-and-human pressure model over older single-cause explanations.",
+        "note": "当前考古学界共识支持 Nair 的气候+人类复合模型，而非 Webb 的单一狩猎成因理论，故为 FALSE。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "While she acknowledges small-scale human hunting around shrinking waterholes, Nair argues that relentless continental aridification starved herbivore herds first.",
+        "note": "她承认水坑周边存在小规模人类捕猎，因此题干说她完全否认(completely denies)为 FALSE。",
+        "unitKey": "L3.8/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "While several biologists endorse local cooling trials, climatologists remain deeply sceptical about their long-term risks.",
+        "evidence": "中文要求：尽管数位生物学家支持局部降温试验，气候学家仍对其长期风险深表怀疑。句法主干：While + 让步状语从句 (several biologists endorse local cooling trials), 主句 (climatologists remain deeply sceptical about their long-term risks).",
+        "note": "排除干扰词块 advocating without caution 和 dismissed consensus，按语序拼接并补全句首大写及句末句号。",
+        "unitKey": "L3.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "Instead, an enlarged internal organ termed the trophosome houses billions of symbiotic bacteria per gram of tissue... these internal microbes oxidise hydrogen sulfide to synthesise sugars, supplying their invertebrate hosts with steady metabolic nutrition through chemosynthesis rather than photosynthesis.",
+        "note": "B 段主旨为管虫体内共生细菌通过化能合成替代光合作用供能。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "The discovery ignited a fierce debate over where cellular life first originated on early Earth. Geochemist Dr. Michael Russell contends... Conversely, prebiotic chemist Professor Jeffrey Bada disputes the deep-vent origin hypothesis...",
+        "note": "C 段主旨为学者围绕热液喷口是否为地球早期生命摇篮的激烈争论。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Today, however, polymetallic sulfide mounds deposited around inactive and active vents attract commercial deep-seabed mining consortia... Marine conservationist Dr. Diva Amon strongly cautions against premature commercial extraction, pointing out that suspended sediment plumes discharged by collector vessels could drift across active vents miles downstream, smothering filter-feeding fauna...",
+        "note": "F 段主旨为商业深海采矿拟议活动带来的生态风险。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Until the late 1970s, marine textbooks treated the abyssal ocean floor below two thousand metres as a sparsely populated desert dependent entirely on organic detritus—dead plankton and whale carcasses—drifting slowly downward from sunlit surface waters. That prevailing paradigm collapsed in February 1977...",
+        "note": "1977 年前学界普遍认为深海生物依赖上层水域沉降的有机碎屑，与原文一致，为 TRUE。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Microbiologist Dr. Colleen Cavanaugh demonstrated that adult Riftia tube worms lack mouths, stomachs, and digestive tracts altogether.",
+        "note": "成年管虫完全没有口、胃和消化道，与题干矛盾，为 FALSE。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "answer": "1",
+        "evidence": "Conversely, prebiotic chemist Professor Jeffrey Bada disputes the deep-vent origin hypothesis, arguing that intense thermal gradients near volcanic conduits would rapidly hydrolyse fragile RNA chains;",
+        "note": "Bada 反对深海喷口假说，认为高温梯度会迅速水解脆弱的 RNA 链，而非保护它们，故为 FALSE。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E discusses industrial enzymes and thermostable polymerases cloned in laboratory fermentation vats, with no mention of pharmaceutical firms paying royalties to Pacific island nations.",
+        "note": "原文未提及制药公司向太平洋岛国支付版税，为 NOT GIVEN。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "answer": "trophosome",
+        "evidence": "Instead, an enlarged internal organ termed the trophosome houses billions of symbiotic bacteria per gram of tissue, accounting for nearly half of the worm's total body mass.",
+        "note": "符合 ONE WORD ONLY 限制，原文原词。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "answer": "lipid droplets",
+        "evidence": "Stored lipid droplets allow these drifting larvae to enter a low-metabolism arrest state for up to five weeks until chemical sensors detect dissolved sulfide rising from a newly formed vent field.",
+        "note": "符合 NO MORE THAN TWO WORDS 限制，internal 对应 Stored。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "answer": "polymerases",
+        "evidence": "Thermostable polymerases harvested around deep-sea vents withstand repeated ninety-five-degree bursts intact, accelerating forensic diagnostics, viral screening, and ancient fossil sequencing worldwide.",
+        "note": "符合 ONE WORD ONLY 限制，且与句中复数谓语 remain undamaged 一致。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "answer": "3",
+        "evidence": "Plankton nets towed above mid-ocean ridges by Dr. Lauren Mullineaux captured microscopic tube-worm larvae riding buoyant warm-water plumes into deep geostrophic currents.",
+        "note": "微小幼体借助上升的暖水羽流进入深海洋流扩散定殖。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "Because proteins from ordinary bacteria denature rapidly near boiling temperatures, early DNA amplification required technicians to replenish degraded catalysts manually after every single heating cycle. Thermostable polymerases harvested around deep-sea vents withstand repeated ninety-five-degree bursts intact...",
+        "note": "耐热酶蛋白在接近沸点的高温循环中不会分解变性。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "answer": "1",
+        "evidence": "Marine conservationist Dr. Diva Amon strongly cautions against premature commercial extraction, pointing out that suspended sediment plumes discharged by collector vessels could drift across active vents miles downstream, smothering filter-feeding fauna long before baseline biodiversity catalogues are complete.",
+        "note": "采矿船排出的悬浮沉积物羽流可能漂移至下游活跃喷口并窒息滤食性动物。",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q13"
+      }
+    ]
+  }
+}

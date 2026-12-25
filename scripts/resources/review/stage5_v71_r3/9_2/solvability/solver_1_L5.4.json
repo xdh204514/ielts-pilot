@@ -1,0 +1,82 @@
+{
+  "solver": 1,
+  "unitId": "L5.4",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Present vs Proposed Plan（未来规划图）：规划改动用 is scheduled / planned to be redeveloped！",
+        "note": "描写2030年未来规划图的变化应使用一般现在时被动+计划结构 is scheduled to be redeveloped。",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "位于内部角落：in the north-western corner of the town（内部用 in，注意连字符方位形容词 north-western）",
+        "note": "in the north-western corner of the town 准确对应“小镇版图内部的西北角”。",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "扩建、延伸与再开发：be expanded / extended eastward（面积扩建或道路延伸）",
+        "note": "未被拆除且向东扩建占地面积，对应 expanded eastward beside a design studio。",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Along the southern coast, the old brick warehouse has been repurposed into an art museum for local visitors and coastal tourists.",
+        "note": "原文明确指出旧砖砌仓库被改造成 art museum（艺术博物馆）。",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "answer": "The old factories in the north-eastern corner were demolished to make way for new residential apartments and leisure amenities.",
+        "evidence": "东北角的旧工厂被拆除，以便为新的住宅公寓和休闲设施腾出空间。",
+        "note": "排除干扰项 on north-east corner 与 demolished themselves，按主语+被动谓语+目的状语拼出完整句子。",
+        "unitKey": "L5.4/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum.",
+        "evidence": "与此同时，紧邻港口的历史仓库已被改造成一座现代艺术博物馆。",
+        "note": "排除干扰项 adjacent with 与 has repurposed，使用现在完成时被动语态 has been repurposed。",
+        "unitKey": "L5.4/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "The central station is scheduled to be redeveloped next year, while the public library will remain intact.",
+        "evidence": "中央车站计划于明年重新开发，而公共图书馆将保留原貌。",
+        "note": "排除干扰项 will be remained intact 与 was redeveloped tomorrow，注意 remain 为系动词无被动语态。",
+        "unitKey": "L5.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "4,6,9",
+        "evidence": "tokens[4]=\"harbour\"（主语中心名词），tokens[6]=\"features\"（核心谓语动词），tokens[9]=\"amenities.\"（宾语中心名词）",
+        "note": "In the north 为地点状语，now 为时间副词，the/modern/leisure 为冠词与修饰词，三个中心词索引为 4,6,9。",
+        "unitKey": "L5.4/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "knocked down completely 对应 demolished（拆毁）",
+        "note": "paraphraseOptions 索引 0 为 demolished。",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "converted for a new function 对应 repurposed（改作新用途）",
+        "note": "paraphraseOptions 索引 1 为 repurposed。",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "located right next to 对应 adjacent to（紧邻）",
+        "note": "paraphraseOptions 索引 3 为 adjacent to。",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "underwent no changes 对应 remained intact（保持原貌）",
+        "note": "paraphraseOptions 索引 2 为 remained intact。",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

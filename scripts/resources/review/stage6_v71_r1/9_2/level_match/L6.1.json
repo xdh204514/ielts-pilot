@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.1",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s1",
+        "note": "答案：froze。中文讲解与例句清晰，froze 为常见的不规则过去式动词，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s2",
+        "note": "答案：Looking back,。讲解明确说明了三类口语路标短语的用法，能够直接选出结尾回忆收获的短语。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s3",
+        "note": "答案：checked。例句中从句动作“查看指南”对应 checked，relieved 为本课 targetVocab，其余词汇均为基础词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/microReading",
+        "note": "答案：30 秒至 2 分钟（对应原文 between thirty seconds and two minutes）。文章围绕语调、影子跟读与短句表达展开，shadowing 在上下文有明确解释，intonation/spontaneous/panic/relieved/awkward/genuine/rewarding 均属于本课 targetVocab，glitch 可通过上下文（old laptop stopped working）轻松推断，无阅读障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/0:speaking_short_shadow",
+        "note": "可顺畅跟读三句：Honestly, my old laptop froze... / Instead of panicking, I checked... / Looking back, fixing it myself felt genuinely rewarding. 句型简短且附有中文释义，词汇均为基础词或本课 targetVocab。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/1:speaking_short_shadow",
+        "note": "可顺畅跟读三句：To be fair, my weekdays... / So on weekends, I prefer keeping my plans spontaneous and light. / Walking into a quiet bookshop... 句式和词汇均符合第 6 阶 B2 水平，spontaneous 为本课 targetVocab。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果：honestly, my old laptop froze before the final talk, which left me in an awkward spot（排除干扰项 freezes yesterday 与 in a awkward spot）。非限制性定语从句及过去时辨析符合 B2 水平，awkward 为本课 targetVocab。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "note": "拼句结果：instead of panicking, I checked a short guide and felt hugely relieved after restarting the laptop（排除干扰项 instead of panic 与 feel hugely relieved）。考查本课介词后动名词及过去时并列动词自控，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/4:paraphrase_reflex",
+        "note": "配对结果：when I reflect on that memory -> looking back；staying calm under sudden stress -> instead of panicking；unplanned and natural -> spontaneous；the rise and fall of voice pitch -> intonation。题干和选项均对应本课核心词汇与路标短语，语义清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/5:sentence_dictation",
+        "note": "听写填空：[0] genuine，[1] relieved。两个空均为本课 targetVocab，且音节提示明确，句子结构容易理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/6:reading_endurance_sprint",
+        "note": "全部 13 题均顺利完成：q1 选 Cognitive and physical consequences of sleep shortage；q2 选 Timing and mental benefits of rapid eye movement sleep；q3 选 Recommended nap lengths and midday rest traditions；q4 TRUE；q5 FALSE；q6 NOT GIVEN；q7 TRUE；q8 nocturnal；q9 appetite；q10 yawning；q11 选 The immune system needs sleep to release protective proteins.；q12 选 Large delta waves appear and sleepwalking is more likely to occur.；q13 选 It causes grogginess on waking and makes night sleep harder. 原文中 nocturnal、siesta 等专有或低频词均已通过上下文解释；q13 选项中的 grogginess 虽略生僻，但结合原文 confused and heavy-headed 及后半句 makes night sleep harder 可准确作答，未造成做题卡顿。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

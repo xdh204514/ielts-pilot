@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.8",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s1",
+        "note": "顺畅完成。根据板书例句中的大写锚点定位到 Robert Goddard 与 Smithsonian（答案选第3项）。生词如 altitude 属于本课目标词，其余词汇和中文指令清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s2",
+        "note": "顺畅完成。例句主谓结构清晰，rank 的主语是 Many engineering historians，对应第1项（Historians evaluating early twentieth-century rocket tests）。无超纲生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s3",
+        "note": "顺畅完成。利用 whereas 对比关系区分兄弟俩事迹，Orville Wright 在美国国内试飞以说服美国陆军（答案选第2项）。词汇与指令均在B1→B2范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/microReading",
+        "note": "顺畅完成。短文中的 inventor、pioneer、aviation、propulsion、demonstration、institution、altitude、dispute 均为本课目标词，其余词汇（如 solid/liquid fuel、weather instruments）与句式符合B1→B2水平。史密森学会负责提供资金与出版技术报告（答案选第1项）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/0:paraphrase_reflex",
+        "note": "顺畅完成。配对结果：finance early scientific research work ↔ provide steady money and institutional support；publicly dispute a bold claim ↔ criticise a proposal as foolish in the press；gain little immediate attention ↔ few newspapers noted the historic event；stay away from public publicity ↔ return home quietly without chasing fame。词汇难度适中。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/1:svo_spotter",
+        "note": "顺畅完成。中文要求明确，依次点选主语核心名词 Orville、谓语动词 flew、宾语核心名词 machine。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/2:multi_question_passage",
+        "note": "顺畅完成。配对作答：q1 选 NASA Officials，q2 选 Orville Wright，q3 选 Robert Goddard，q4 选 Wilbur Wright。段落中部分专业或背景词（如 gliders、witnesses、manufacturing agreement）均可结合上下文顺利理解，语法以一般过去时、过去完成时和常见分词作状语为主，符合B1→B2水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/3:tfng_guided",
+        "note": "顺畅完成。判断为 TRUE，原文 very few newspapers reported the historic achievement at the time 与题干 received very little coverage from newspapers at the time 形成同义改写，词句清晰无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "note": "顺畅完成。排除干扰项 flew a wooden glider 与 disputed his altitude 后，拼接为：the Smithsonian Institution published several reports that described Goddard's mathematical theories for rocket flight。定语从句结构清楚，无超纲词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/5:gap_completion",
+        "note": "顺畅完成。按 ONE WORD ONLY 要求填入：[0] gliders，[1] army，[2] museum。文章生词（如 sandy ridge、refine）结合上下文不构成理解障碍，指令与句子结构均符合B1→B2水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

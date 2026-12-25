@@ -1,0 +1,64 @@
+{
+  "solver": 1,
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "描述经常重复的习惯（every day、usually）或长期成立的事实，使用一般现在时。复数主语用动词原形，单数第三人称主语动词加 -s。遇到时间词 “every week” 表示固定习惯时，句子 “Our club ___ new books every week.” 应填哪项？",
+        "note": "主语 Our club 为第三人称单数，时间状语 every week 表示习惯性动作，故用一般现在时单三形式 buys（索引 0）。",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "只要句子里出现明确的过去时间点（yesterday、last year、in 2018），动作已经结束在过去，必须使用一般过去时（动词过去式，如 travelled、expanded、built）。句子 “They ___ to London in 2019.” 中带有过去年份 in 2019，空白处应选哪一项？",
+        "note": "时间状语 in 2019 表示明确的过去时间点，需用一般过去时 travelled（索引 1）。",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "当动作从过去持续到现在，或已完成且对现在仍有结果时（常见信号词：already、since 2020、over the past decade），使用现在完成时 have / has + 过去分词。句子 “The city ___ three parks since 2020.” 中有持续至今的信号词 since 2020，空白处应选哪一项？",
+        "note": "信号词 since 2020 表示持续至今，主语 The city 为单数，故用现在完成时 has opened（索引 2）。",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 2019, local workers finished a bright new study hall on the second floor.",
+        "note": "原文明确指出当地工人在 2019 年建成了明亮的新自习室，对应选项 2019 年（索引 0）。",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "answer": "1,2,3",
+        "evidence": "请仅点选 3 个单个词（不含冠词 The 与宾语），依次对应【主语核心名词】【助动词 has】【过去分词核心动词】：；tokens 为 [\"The\", \"library\", \"has\", \"expanded\", \"its\", \"rooms\", \"since\", \"2020.\"]",
+        "note": "按 0 起索引：1 为主语核心名词 library，2 为助动词 has，3 为过去分词核心动词 expanded。",
+        "unitKey": "L1.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "finished",
+        "evidence": "工人在 2019 年建成新自习室；Workers [0] the hall in 2019；wordBank: [\"finished\", \"improved\", \"travel\"]",
+        "note": "in 2019 为明确过去时间，动词需用过去式 finished。",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "improved",
+        "evidence": "小镇如今显著改善了图书馆服务；and the town has [1] library services.；wordBank: [\"finished\", \"improved\", \"travel\"]",
+        "note": "has 后接过去分词构成现在完成时，匹配词义“改善”应填 improved。",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "I have finished my homework.",
+        "evidence": "我已经完成了我的家庭作业。；chunkPool: [\"I\", \"have finish\", \"has finished\", \"my homework\", \"have finished\"]",
+        "note": "主语 I 搭配现在完成时 have finished，宾语为 my homework，句末加句号。",
+        "unitKey": "L1.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "The town has slowly improved its roads over the decade.",
+        "evidence": "这座小镇过去十年里缓慢地改善了道路。；chunkPool: [\"has slowly improved\", \"its roads\", \"the town\", \"over the decade\", \"improved slowly\", \"have slowly improved\"]",
+        "note": "主语 the town 为第三人称单数，时间状语 over the decade 对应现在完成时 has slowly improved，接宾语 its roads，句首大写并加句号。",
+        "unitKey": "L1.6/drill/3:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "lessonId": "L1.2",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s1",
+        "note": "选择 en · vi · ron · ment。教学讲解清晰，environment 为本课目标词，按元音切音节方法可顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s2",
+        "note": "选择“名词，带 -tion 后缀且常在句首充当主语核心词”。题目明确将 implementation 作为未知词来考查 -tion 词性判断，题干与选项无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s3",
+        "note": "选择“带 -ment 后缀位于短语末尾的 requirement”。effective 与 requirement 均为本课目标词，讲解与题目表述清楚，可顺利选出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/microReading",
+        "note": "选择“通过高效清洁能源供暖来建设可持续的环保校园环境”。文中其他句子虽有 urgent、practical、budget、newcomers、settle into 等偏 B1 词汇，但题干对应关键句（modern dormitories use effective solar heating to build a sustainable campus environment）可借助本课目标词及中文题干中的“现代学生宿舍”“太阳能供暖”顺畅理解并作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L1.2/drill/0:guided_listening_cloze",
+        "note": "答案应为 accommodation。虽然能靠音频和语法提示（表示住宿空间的不可数名词）猜出填空词，但句干中未注释的动词 guarantees（B2）与 overseas（B1/B2）超出 A2 词汇范围，妨碍完整理解句意。",
+        "stuckWords": [
+          "guarantees",
+          "overseas"
+        ]
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L1.2/drill/1:svo_spotter",
+        "note": "需找出 application 与 secures。主语核心名词 application 可通过 -tion 后缀判断，但核心谓语动词 secures 作“确保/获得”讲属于未注释的 B2 词汇，A2 水平难以确认其词义与动词属性（仅能勉强凭位置和 -s 词尾猜测）。",
+        "stuckWords": [
+          "secures"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/2:dual_mode_sentence_builder",
+        "note": "拼句为 Campus accommodation requires an early online application. 所用词块为本课目标词或前面幻灯片例句已出现的词，结合不可数名词与三单规则可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/3:dual_mode_sentence_builder",
+        "note": "拼句为 Shared flats provide an affordable alternative for international students. 词块均为 A2 基础词或本课目标词，复数主语配 provide 与形容词修饰名词的考点清晰明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L1.2/drill/4:paraphrase_reflex",
+        "note": "配对为 affordable→reasonably priced、sustainable→environmentally friendly、alternative→another option、requirement→compulsory condition。其中选项里的 compulsory（B2/C1，“强制的”）和 reasonably（B1/B2，“适度地/合理地”）为未注释超纲词，直接妨碍 A2 考生理解并完成配对。",
+        "stuckWords": [
+          "compulsory",
+          "reasonably"
+        ]
+      }
+    ]
+  }
+}

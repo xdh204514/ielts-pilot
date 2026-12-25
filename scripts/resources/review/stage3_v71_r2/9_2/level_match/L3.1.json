@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.1",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/slide/L3.1_s1",
+        "note": "作答：Protect nearby coral reefs。题干中的 protection of coastal reefs 与例句动词短语 protect nearby coral reefs 对应（词性转换 protection→protect，近义替换 coastal→nearby），词汇（coral reefs, filter 等）结合上下文可顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/slide/L3.1_s2",
+        "note": "作答：saltwater marine wildlife。coral-reef fish, shrimp, and crabs 均属于海洋生物，对应板书讲解的上义词 marine wildlife；shrimp 和 crabs 虽偏具体但教学文本已交代其为常见水生动物举例，不影响作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/slide/L3.1_s3",
+        "note": "作答：Water levels changed over time.。did not remain steady（没有保持稳定）通过“否定+反义词”等价于 changed over time，词汇与极性判断都很清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/microReading",
+        "note": "作答：They drift away on moving tides toward distant shores.。原文 During high tides, however, moving water carries floating seeds far away to new shores 清晰对应选项 B；目标词（mangrove, shrub, sediment, shoreline, aerial, pore, runoff, erode）均有上下文支撑，长句结构（如 when/where/because/before 从句及 protected by 过去分词作定语）在第二阶已学过，阅读顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/0:paraphrase_reflex",
+        "note": "作答：collect loose sediment→trap drifting mud；extend the shoreline→coastal land expansion；fish, shrimp, and crabs→coastal marine creatures；do not stay near the tree→float far away in water。配对明确，目标词 sediment 与 shoreline 已在微阅读中见过。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/1:paraphrase_reflex",
+        "note": "作答：filter land runoff→clean dirty surface water；erode the sandy shore→gradual shoreline erosion；coastal trees and shrubs→shoreline woody plants；far from uncommon→quite widespread。考查近义替换、同根词性转换（erode→erosion）及反义否定（far from uncommon→quite widespread），均紧扣本课目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/2:tfng_guided",
+        "note": "作答：TRUE。原文 thick coastal woods form a safe home where many coral-reef fish, shrimp, and crabs grow 对应题干的 Mangrove habitats provide a safe growing area for several kinds of marine wildlife，上下义归纳明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/3:tfng_guided",
+        "note": "作答：FALSE。原文明确说明 When water levels are high, however, fallen seeds do not take root immediately and instead drift far from the parent tree，与题干 always remain beside the parent tree and root right away 直接矛盾。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Mangrove roots trap drifting mud that slowly builds small coastal islands.。词块与中文提示对应清楚，主谓一致（roots trap / mud that... builds）和干扰项（traps / which quickly erode）在 B1 语法范围内可准确分辨。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/5:multi_question_passage",
+        "note": "作答：q1 选 To draw oxygen from open air above wet coastal mud；q2 选 TRUE；q3 选 Their twisted roots slow passing currents so trapped soil piles up.；q4 选 NOT GIVEN。双段词汇与长句难度适中，四道题均围绕本课的同义改写与信息定位展开，无超纲障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

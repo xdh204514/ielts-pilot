@@ -1,0 +1,233 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "辅元连读常识",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正确拼写",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "ed尾音规则",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "合理学法描述",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正确音节划分",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "词缀词性常识",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "名词短语核心词",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应环保主题",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "高频生态词汇义",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "对比项偏低估",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "动词词性语义",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "生态代价主旨",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "唯一动词词性",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "分词定语语法",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "真谓语动词定位",
+        "unitKey": "L1.4/slide/L1.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应确认且非独立",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "正确主谓句型",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "介词短语作定语",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正确英语语序",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "同构对比单数主语",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "三单动词语法",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "过去时间点用过去时",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "Since配现在完成时",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "时态时间轴规律",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "听力常考15/50",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "双写数字听写套路",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "标准英国邮编格式",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "互换数值合理项",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "正确拼写与大写",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "不可数名词拼写",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "限一词填空规则",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "不可数名词语法",
+        "unitKey": "L1.8/microReading::cc"
+      }
+    ]
+  }
+}

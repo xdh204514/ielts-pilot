@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "泥沙核心词",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "植物定义特征",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "表述概括客观",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "细节具体准确",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "因果逻辑完整",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "目的状语考点",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "数字专名定位",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "题型组合吻合",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "核心机制替换",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中段核心成因",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应夜温线索",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "供水高频词",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "物理高频词",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "单数符合字数",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应膜过滤",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "科学常识合理",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常识逻辑对比",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常考NG辨析",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "免疫机制详实",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "矿物新发现",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "实验符合现实",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "自行车史实",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常识重量对比",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "安全车史实",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "结构特征精确",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "生态主旨常见",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "水土保持主题",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "排除细节陷阱",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "梯田典型考点",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "护土核心主题",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "植保措施总结",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "首段定义结构",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "中段类型对比",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "末段综合益处",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "首段历史引入",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应浅层土壤",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "主句核心信息",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "机制细节具体",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      }
+    ]
+  }
+}

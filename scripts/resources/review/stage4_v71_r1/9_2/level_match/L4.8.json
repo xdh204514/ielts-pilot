@@ -1,0 +1,93 @@
+{
+  "lessonId": "L4.8",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/slide/L4.8_s1",
+        "note": "选择 local initiative。local 词尾 /l/ 与 initiative 词首元音 /ɪ/ 发生辅元连读，板书讲解和例句中的目标词（initiative, accommodate, maintenance）均有对应语境，B1→B2 水平可顺畅理解作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/slide/L4.8_s2",
+        "note": "选择 Part 3 长单选题。根据板书中的跨区抢读时间轴，Part 2 结束后的 30 秒应全部用于抢读选项最长的 Part 3。例句中的 statistics, colleague, sustainable 均为本课目标词，其余词汇在阶段范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/slide/L4.8_s3",
+        "note": "选择第 3 步：对照文本双色标注。题干清楚对应四步精听流程中的同义改写标注步骤，例句目标词为 phenomenon，整体理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/microReading",
+        "note": "选择 maintenance。原文提到 cuts annual roof maintenance costs nearly in half 与题干 halves yearly ____ costs + comes with a 20-year warranty 精准对应（后文有 twenty-year waterproof guarantee 提示 warranty 含义），词汇和长难句均符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/0:paraphrase_reflex",
+        "note": "配对：a municipal government scheme ↔ a new city-wide initiative；routine building upkeep ↔ maintain the roof annually；twenty-year leak warranty ↔ guaranteed not to leak for twenty years；bees, butterflies, and songbirds ↔ urban rooftop wildlife。municipal 已在前文 slide 出现，upkeep/warranty 可结合语境与对应项顺利完成配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/1:sentence_dictation",
+        "note": "填入 [0]=initiative, [1]=accommodate。两空均为本课核心目标词，提示中清楚说明了 local 与 initiative 的辅元连读以及 to 在元音前的弱读 /tu/，符合本课连读训练目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/2:sentence_dictation",
+        "note": "填入 [0]=statistics, [1]=maintenance。两空均为本课目标词，句中其余词汇（confirm, routine, prevents, leaks, storms）均在 B1→B2 范围内，音变提示清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/3:sentence_dictation",
+        "note": "填入 [0]=named, [1]=Church。两空均为基础高频词，专有名词 Bethany 已在题干模板中给出，重点考查加拿大英语口音及 named after 的辅元连读。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/4:guided_listening_cloze",
+        "note": "填入 phenomenon。本课目标词，空前有 a clear cooling 提示单数，衔接上一课 L4.7 的单复数双保险规则，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/5:svo_spotter",
+        "note": "依次点选 surprised（谓语动词）和 both（范围限定词）。中文指令明确，句子结构简单清晰，词汇均在基础范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/6:gap_completion",
+        "note": "填入 [0]=initiative, [1]=phenomenon, [2]=maintenance（均为 ONE WORD ONLY 且为本课目标词）。音频文本配有上一课教过的路标词（Turning finally to, Moving on to, By contrast with），衔接自然。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/7:mcq_single",
+        "note": "选择 The soil layer cut top-floor traffic noise by half. 题干限定 surprised both architects，音频中两人依次排除 crane prices 与 garden birds，最后达成共识（Neither of us expected...），crane 与 spot on 均可从上下文轻松推断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/8:matching",
+        "note": "配对：Rock Stonecrop ↔ It stays healthy through summer dry spells without watering.；Wild Thyme ↔ It turns brown quickly when exposed to salty coastal winds.；Tall Meadow Grass ↔ It needs deep soil layers too heavy for old wooden roofs. 植物名称作为专有名词无需预先认识，描述与同义替换均在 B1→B2 能力范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/9:dual_mode_sentence_builder",
+        "note": "拼出：Recent statistics from my colleague confirm that sustainable roofs greatly reduce annual maintenance costs. 干扰项 initial drawbacks 中的 drawback 来自上一课 L4.7，目标词块组合清晰无语法或指令障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

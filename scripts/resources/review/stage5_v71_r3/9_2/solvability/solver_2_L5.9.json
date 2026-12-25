@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.9",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "题目要求第 2 段“公允阐明甲方合理顾虑”，甲方观点为“动物园限制动物天性并增加压力，应当关闭”，选项 2 原文为：“Critics of modern zoos maintain that confined enclosures restrict wild animals' natural behaviour and raise stress.”",
+        "note": "",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "教学讲解指出第三方客观归因主语格式为“proponents / advocates of X maintain that...”，选项 0 原文为：“Advocates of free university tuition maintain that removing fees opens higher education to talented pupils from modest homes.”",
+        "note": "",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "题干明确作者主张“错峰晨间上班制度（staggered morning start times）来缓解高峰通勤同时保留每日团队会议”，选项 1 原文为：“In my view, staggered morning start times best reconcile both priorities by easing rush-hour travel while keeping team meetings.”",
+        "note": "",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "原文第二句：“...regular face-to-face collaboration speeds up creative problem solving and helps young staff learn practical habits from senior colleagues.”（young staff 对应“职场新人”）。",
+        "note": "",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "answer": "Proponents of remote working maintain that flexible schedules grant employees greater autonomy and eliminate daily commutes.",
+        "evidence": "中文提示：远程办公的支持者认为，弹性时间表赋予了员工更大的自主权并消除了日常通勤。句法主干：Proponents of remote working (S) + maintain that (V+conj) + flexible schedules grant employees greater autonomy and eliminate daily commutes (宾语从句).",
+        "note": "",
+        "unitKey": "L5.9/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, advocates of traditional offices stress that direct face-to-face collaboration sparks team innovation.",
+        "evidence": "中文提示：相反，传统办公室的拥护者强调，直接的面对面协作能激发团队创新。句法主干：Conversely, (状语) + advocates of traditional offices (S) + stress that (V+conj) + direct face-to-face collaboration sparks team innovation (宾语从句).",
+        "note": "",
+        "unitKey": "L5.9/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "In my view, hybrid work models best reconcile both priorities by safeguarding team unity and personal autonomy.",
+        "evidence": "中文提示：在我看来，混合办公模式通过保障团队凝聚力与个人自主权，最能调和双方诉求。句法主干：In my view, (插入语) + hybrid work models (S) + best reconcile (V) + both priorities (O) + by safeguarding team unity and personal autonomy (方式状语).",
+        "note": "",
+        "unitKey": "L5.9/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "sceptical",
+        "evidence": "中文逻辑链第 1 步：“首先公允承认甲方规划者对老建筑高昂维护成本的合理担忧”；英文模板：“While some planners remain [0] of high maintenance costs”，搭配 wordBank 中的“sceptical”。",
+        "note": "",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "reconcile",
+        "evidence": "中文逻辑链第 3 步：“因此在我看来这种方法能有效调和城市发展与文化遗产”；英文模板：“and in my view this approach can [1] urban growth with heritage.”，搭配 wordBank 中的“reconcile”。",
+        "note": "",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "0",
+        "evidence": "词干“people who support”与选项 0“proponents of”（……的支持者）同义。",
+        "note": "",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "词干“independence in daily choices”与选项 3“personal autonomy”（个人自主权）同义。",
+        "note": "",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "词干“working closely together”与选项 2“collaboration”（协作/合作）同义。",
+        "note": "",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "词干“harmonise two competing goals”与选项 1“reconcile both priorities”（调和双方诉求/两个优先目标）同义。",
+        "note": "",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

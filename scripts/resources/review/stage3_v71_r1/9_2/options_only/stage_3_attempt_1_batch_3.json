@@ -1,0 +1,79 @@
+{
+  "attempt": 1,
+  "batchIdx": 3,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "1和2过于绝对",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常识合理无绝对词",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "现实可行无绝对词",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "概括性强似段意",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "全局概述似段意",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "生物常识符合事实",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "植物繁殖科学常识",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "含保留限定合常识",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "甲虫授粉常识合理",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q15"
+      }
+    ]
+  }
+}

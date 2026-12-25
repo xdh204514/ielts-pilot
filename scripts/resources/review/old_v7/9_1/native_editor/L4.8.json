@@ -1,0 +1,256 @@
+{
+  "unitId": "L4.8",
+  "stageId": "stage_4",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "/əˈnɪnɪʃətɪv/重音位错；元音前to应读/tu/；\"costs\"短语作宾语误标modifier",
+        "itemId": "L4.8/slide/L4.8_s1",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "statistics误配guarantee且tar缺roofs；-gue中g发音；从句主语误标object",
+        "itemId": "L4.8/slide/L4.8_s2",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "解析称英语绝无phenomenons略绝对（指奇才时可用），其余语言与标注均准确",
+        "itemId": "L4.8/slide/L4.8_s3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "morphemeTip仅按音节切分，非词素拆分（实为ac-+com-+mod+-ate）",
+        "itemId": "L4.8/vocab/starter:rvocab:0005",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/vocab/starter:rvocab:0519",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词素切分宜作initi-+ative或initiat+-ive，-iative非独立后缀",
+        "itemId": "L4.8/vocab/v6:vocab:L4.8:03",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/vocab/starter:rvocab:2350",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "maintain变名词是元音ai缩为e，称“元音缩为te”表述略不严谨，其余准确",
+        "itemId": "L4.8/vocab/starter:listen:0275",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "将colleague拆为col+league(联盟)属民间词源，实源自com-+legare(委派)",
+        "itemId": "L4.8/vocab/starter:listen:0093",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "guar+an+tee非公认词素拆分（实为guarant-+-ee）；另pos仅标n.与zh中v.不一致",
+        "itemId": "L4.8/vocab/starter:listen:0107",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "词根stat本义为“状态/国家”而非“数据”，-istics实为-ist+-ic+-s",
+        "itemId": "L4.8/vocab/starter:listen:0175",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "多处grammarRole误标：含主谓宾句段标subject，连词+主谓标connector，状语+谓宾标verb",
+        "itemId": "L4.8/microReading",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "英文地道；第2对中文略漏“屋顶/每年”，第3对属否定改写而非严格反义",
+        "itemId": "L4.8/drill/0:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "元音开头的accommodate前，英式弱读to应为/tu/（常带/w/连音），标/tə/有误",
+        "itemId": "L4.8/drill/1:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "/-ks/中/k/为清爆破音非擦音，不宜称“清擦音簇”；/t/遇/r/亦非典型失爆",
+        "itemId": "L4.8/drill/2:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/drill/3:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英文地道无误；题干将动词surprised统称“限定词”略不严谨",
+        "itemId": "L4.8/drill/4:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "\"protective soil layers...came with a warranty\"主谓搭配略生硬",
+        "itemId": "L4.8/drill/5:gap_completion",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "\"fees would match tar roofs\"比较对象略欠对等，正确项末尾indoors语序稍别扭",
+        "itemId": "L4.8/drill/6:mcq_single",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/drill/7:matching",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "statistics与guarantee搭配不当（数据可confirm/show，不能guarantee事实）",
+        "itemId": "L4.8/drill/8:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "unitId": "L4.1",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "方法讲解和快测题干都很清楚，起点重置口令举例直观，解析说明了为何回移笔尖。",
+        "itemId": "L4.1/slide/L4.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "相邻与正对的对比清晰，例句和图示词均带中文标注，解析同时讲清了干扰项区别。",
+        "itemId": "L4.1/slide/L4.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "弯道与岔路口讲解清楚，但 west bank 和 lily 无中文注释，解析未排除干扰项。",
+        "itemId": "L4.1/slide/L4.1_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根助记清楚，附带 adjacent to 高频搭配，便于 A2/B1 记忆。",
+        "itemId": "L4.1/vocab/starter:rvocab:0359",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确，标明了介词和形容词词性，词根提示强调隔路正对，很贴合地图题场景。",
+        "itemId": "L4.1/vocab/v6:vocab:L4.1:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "通过熟悉的 join 联想记忆 junct 词根，音节划分与释义清晰易懂。",
+        "itemId": "L4.1/vocab/starter:listen:0620",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词卡释义清晰，特意提醒双写 r 和结尾 -dor 拼写易错点，对听力拼写很实用。",
+        "itemId": "L4.1/vocab/starter:listen:0099",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义补充了公园凉亭与球场看台楼等常见语境，虽然词根拆解仅按音节，仍较易记。",
+        "itemId": "L4.1/vocab/starter:listen:0206",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、词根与中文释义明了，并点出它是地图题核心基准点，实用性强。",
+        "itemId": "L4.1/vocab/starter:listen:0204",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解自然，配了 circular pond/path 两个地图高频搭配，易学易用。",
+        "itemId": "L4.1/vocab/starter:listen:1327",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义清楚，提醒 tr 中间没有 e 的拼写坑，对 A2/B1 听力填空很有帮助。",
+        "itemId": "L4.1/vocab/starter:listen:0694",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "二十余超纲词(gravel/cedar/millstream等)无词注，且题干“新建”及解析引文与原文不符。",
+        "itemId": "L4.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "前3组同义替换清晰实用，第4组 not stopping until 略拗口且中文未解释为何属反义否定。",
+        "itemId": "L4.1/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子简短、生词均已学过，连读与失爆语音提示具体实用，难度承接顺畅。",
+        "itemId": "L4.1/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心词复现到位，词尾 /t/ 与 to 合并弱读提醒精准，适合 A2/B1 听写训练。",
+        "itemId": "L4.1/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法槽位预判清楚地说明了为何填单数地形名词，语境生词少，听填坡度合理。",
+        "itemId": "L4.1/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "路线逻辑清晰，但 orient/relocate 无注释，解析中 (2,4) 等内部坐标对学生不够直观。",
+        "itemId": "L4.1/drill/4:map_labelling",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "室内图难度平稳，但 Cloakroom/briefing 无注释，解析中的内部坐标对学习者不够友好。",
+        "itemId": "L4.1/drill/5:map_labelling",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英提示与语块拆分清楚，复现全部目标词；但提示提到的“分词起点短语”在本课前面未作讲解。",
+        "itemId": "L4.1/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦地图方位策略与空间方位介词短语，仅引入1个新语法/用法焦点，未触发多语法点否决。整体指令清晰、词汇卡与听写练习坡度平稳，主要短板在微阅读堆砌了二十余个无词注的B2–C2景物词且题干“新建”与解析引文和原文不一致；两道地图题含少量未注B2词且解析暴露内部网格坐标，建议精简并补齐注释。",
+      "newGrammarPoints": [
+        "空间方位介词与位置短语"
+      ],
+      "vetoes": []
+    }
+  }
+}

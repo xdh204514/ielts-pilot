@@ -1,0 +1,46 @@
+{
+  "solver": 1,
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "② -ty 结尾重音一定在前、尾巴短促轻读 /ti/（THIR-ty）。",
+        "note": "\"forty\" 以 -ty 结尾，英式读音重音在第一音节；\"fourteen\" 以 -teen 结尾，重读尾音节。",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "数字 0 常读作 oh（/əʊ/）；两个相同数字连着出现会读 double（如 double seven = 77）",
+        "note": "\"double eight\" 为 88，\"oh three\" 为 03，合起来是 8803。",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "英式邮编由字母和数字交替组成，中间留空格（如 SW4 8NP）",
+        "note": "\"NW6 4BT\" 符合字母和数字交替、中间留空格的两段式英式邮编格式。",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "The city bike needed a small deposit of fifteen dollars",
+        "note": "fifteen dollars 即十五美元。",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "answer": "The buses run every ten minutes.",
+        "evidence": "中文提示：“公共汽车每十分钟一班。”；句法主干：The buses (复数主语) + run (复数动词) + every ten minutes (时间频率状语)。",
+        "note": "主语 the buses 为复数，匹配动词原形 run；ten 后接复数名词 minutes，排除干扰项 runs 和 every ten minute。",
+        "unitKey": "L1.7/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Please write your surname and phone number on this form.",
+        "evidence": "中文提示：“请把你的姓氏和电话号码写在这张表格上。”；句法主干：Please write (祈使句谓语) + your surname and phone number (并列宾语) + on this form (地点状语)。",
+        "note": "祈使句用动词原形 please write，排除干扰项 please writes 和复数 phone numbers。",
+        "unitKey": "L1.7/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "highlights 将整句并列分句标为 signal 略宽；译文“随之”略增原文 and 未明言的顺承意味。",
+        "itemId": "L3.5/slide/L3.5_s1",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英式拼写 subsidise/revitalised 与美式词 downtown 混用，余皆准确。",
+        "itemId": "L3.5/slide/L3.5_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "highlights 误标：含 rose 的短语标 subject，后一并列主句标 modifier。",
+        "itemId": "L3.5/slide/L3.5_s3",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "词根释义有误：cip 源自 capere（拿/承担，如 participate），非“管理”；音标音节正确。",
+        "itemId": "L3.5/vocab/starter:rvocab:1460",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "词根释义编造：sid 意为“坐”（源自 sedere，原指后备支援），并非“托住”；音节与英音标正确。",
+        "itemId": "L3.5/vocab/starter:rvocab:1504",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "词根释义略偏：con- 意为“一起”，gest 意为“搬运/带来”，合用才引申为堆积。",
+        "itemId": "L3.5/vocab/starter:rvocab:1852",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.5/vocab/starter:rvocab:0500",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.5/vocab/starter:listen:0329",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与英音标正确；构词后缀规范写法应为 commute + -er（去 e 加 -er），非 + r。",
+        "itemId": "L3.5/vocab/starter:listen:0613",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节音标正确；pos 仅标 n. 而中文含 adj. 释义，estrian 实为 -estr- + -ian。",
+        "itemId": "L3.5/vocab/starter:listen:0623",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.5/vocab/starter:rvocab:0243",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "reluctant 误标 object，主句误标 modifier；英美拼写混用，gauges 用词不当。",
+        "itemId": "L3.5/microReading",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 3,
+          "naturalness": 3,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR",
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "第4组 smaller than gains 略生硬；第2组英美混用，第3组漏译 daily。",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "整体准确；record weekend shoppers 略生硬，downtown 偏美式。",
+        "itemId": "L3.5/drill/1:tfng_guided",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "overhead electric trams 略歧义，daily ticket fares 略重复。",
+        "itemId": "L3.5/drill/2:tfng_guided",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "confirmed 后接 outweigh 时态略跳，along harbour tunnels 搭配略生硬。",
+        "itemId": "L3.5/drill/3:tfng_guided",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "q3 动词误用：staff 宾语应为场所非员工（staffs a mechanic 宜改 employs）。",
+        "itemId": "L3.5/drill/4:multi_question_passage",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "used 与 outweigh 时态衔接生硬（宜统一或加 now）；提示“并列从句”应为“并列分句”。",
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

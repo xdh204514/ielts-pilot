@@ -1,0 +1,246 @@
+{
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L1.2/slide/L1.2_s1",
+        "objectiveIds": [
+          "L1.2_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.2/slide/L1.2_s2",
+        "objectiveIds": [
+          "L1.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.2/slide/L1.2_s3",
+        "objectiveIds": [
+          "L1.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.2/vocab/L1.2_v1",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.2/vocab/L1.2_v2",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.2/vocab/L1.2_v3",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.2/vocab/L1.2_v4",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "syllables 切 4 块但音标 /ˈkʌmftəbəl/ 仅 3 音节，未提示省音，与按发音切音节略冲突。",
+        "itemId": "L1.2/vocab/L1.2_v5",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.2/vocab/L1.2_v6",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.2/vocab/L1.2_v7",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.2/vocab/L1.2_v8",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题为纯中文直查细节、无同义替换；文中 daily movement 搭配略生硬，答案与原文准确。",
+        "itemId": "L1.2/microReading",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与释义准确，属前置课 L1.1 辨音复习；为基础辨音练习而非雅思真题题型。",
+        "itemId": "L1.2/drill/0:minimal_pair",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "grammarTip 直接拼出答案 a·part·ment 严重泄题，且缺明确字数限制指令。",
+        "itemId": "L1.2/drill/1:guided_listening_cloze",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 2
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案与解析准确，属基础句干练习非雅思真题；题干排除提示几乎排空干扰词。",
+        "itemId": "L1.2/drill/2:svo_spotter",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案唯一且词性干扰项有效，属基础造句练习；但 grammarHint 写出 is 削弱了 are 干扰。",
+        "itemId": "L1.2/drill/3:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L1.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案唯一、语法干扰项有效，属基础造句练习；但干扰项测情态动词与单复数，未测 -tion 后缀。",
+        "itemId": "L1.2/drill/4:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对唯一且贴合雅思同义替换；comfortable 释作 pleasant to use 略窄。",
+        "itemId": "L1.2/drill/5:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "phoneticTip 直接给出答案 a·part·ment 与 sta·tion，严重泄题，失去听写意义。",
+        "itemId": "L1.2/drill/6:sentence_dictation",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 2
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

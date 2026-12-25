@@ -1,0 +1,37 @@
+{
+  "totalTargets": 2955,
+  "totalApproved": 2953,
+  "droppedAfterMaxRounds": [
+    "ex",
+    "amino"
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "attempted": 2955,
+      "objPassed": 2953,
+      "objFailed": 2,
+      "revRejected": 52,
+      "newlyApproved": 2901,
+      "firstPassRate": 0.9817
+    },
+    {
+      "round": 2,
+      "attempted": 54,
+      "objPassed": 54,
+      "objFailed": 0,
+      "revRejected": 3,
+      "newlyApproved": 51,
+      "firstPassRate": 0.9444
+    },
+    {
+      "round": 3,
+      "attempted": 3,
+      "objPassed": 2,
+      "objFailed": 1,
+      "revRejected": 1,
+      "newlyApproved": 1,
+      "firstPassRate": 0.3333
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "solver": 1,
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "例如 apartment 切成 a · part · ment 三拍，重音落在第 2 拍 part 上",
+        "note": "",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "以 -tion（如 station、question）或 -ment（如 movement、apartment）结尾的英文词绝大多数是名词，在句子中常站在冠词 a/an/the 后面，充当主语或宾语。",
+        "note": "",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "以 -able / -ible（如 comfortable、possible）或 -ive（如 active、effective）结尾的词通常是形容词，专门用来修饰名词或跟在 be 动词后面描述事物特征。",
+        "note": "",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "My sister lives in a quiet apartment near the south station with two old friends.",
+        "note": "",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "主语核心词 train (1) + 谓语动词 leaves (2) + 核心宾语 station (4)，对应句法主干 The train leaves the station (at noon).",
+        "note": "",
+        "unitKey": "L1.2/drill/2:svo_spotter::indices"
+      },
+      {
+        "answer": "This chair is very comfortable.",
+        "evidence": "中文提示：这张椅子非常舒适。主语 this chair（单数）配系动词 is 与表语 very comfortable。",
+        "note": "",
+        "unitKey": "L1.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Any student can answer that simple question.",
+        "evidence": "中文提示：任何学生都可以回答那个简单的问题。主语 any student + 情态动词及谓语动词原形 can answer + 单数宾语 that simple question。",
+        "note": "",
+        "unitKey": "L1.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "原词 effective（有效的、起作用的）对应同义改写 working well。",
+        "note": "",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "原词 comfortable（舒适的）对应同义改写 pleasant to use。",
+        "note": "",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "原词 possible（可能的）对应同义改写 able to happen。",
+        "note": "",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "原词 movement（移动、运动）对应同义改写 change of position。",
+        "note": "",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

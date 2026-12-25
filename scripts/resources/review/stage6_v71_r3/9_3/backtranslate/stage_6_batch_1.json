@@ -1,0 +1,62 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "To be honest, my old laptop crashed before the final presentation, which put me in an awkward situation.",
+        "consistent": true,
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Rather than panicking, I looked up a brief guide and felt very relieved after rebooting my laptop.",
+        "consistent": true,
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Sitting in a cozy cafe after a busy, packed day is my favorite way to unwind.",
+        "consistent": true,
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Of course, picking up an iced coffee before the morning commute helps a busy workday get off to a smooth start.",
+        "consistent": true,
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "I used to watch movies late at night, while nowadays I make it a priority to go to bed early for my morning commute.",
+        "consistent": true,
+        "itemId": "L6.2/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "I used to read paper magazines on weekends, while nowadays I prioritize listening to podcasts during my commute.",
+        "consistent": true,
+        "itemId": "L6.2/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "It was raining heavily at the time, so we exited the highway, found a quiet teahouse, and shared some hot tea.",
+        "consistent": true,
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": "},{backTranslation:"
+      },
+      {
+        "backTranslation": "If there is a chance next summer, I would really like to take my mentor back to that peaceful riverside village.",
+        "consistent": true,
+        "itemId": "L6.3/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "This social phenomenon largely originates from the growing disposable income and heavy work pressure of young urban commuters.",
+        "consistent": true,
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": "},{backTranslation:"
+      }
+    ]
+  }
+}

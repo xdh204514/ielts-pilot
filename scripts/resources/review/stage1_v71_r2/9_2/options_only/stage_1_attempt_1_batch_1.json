@@ -1,0 +1,233 @@
+{
+  "attempt": 1,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "长元音突出",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "-ed发/ɪd/音",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "考试常见用笔",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "后缀常考形容词",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一非否定前缀",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "词根最透明",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "反义对立项",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一动词",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "三单常见考点",
+        "unitKey": "L1.4/slide/L1.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "唯一用on搭配",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "一般过去时",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "现在完成时",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "-teen重读尾音节",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "数字重叠度最高",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "-teen易混淆项",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一星期词",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见不可数名词",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "尾音/z/常考",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.8/microReading::cc"
+      }
+    ]
+  }
+}

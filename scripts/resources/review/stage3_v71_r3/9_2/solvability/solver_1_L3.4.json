@@ -1,0 +1,112 @@
+{
+  "solver": 1,
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Most animals and birds follow regular sleep cycles that help their brains function properly.",
+        "note": "Option 2 ('have regular sleep cycles that assist their brains') preserves the scope ('Most animals and birds') and paraphrases 'follow regular sleep cycles that help their brains function properly'.",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Waking up from normal sleep is much easier than waking up from hibernation or a coma.",
+        "note": "Option 0 reverses the comparative polarity ('with more difficulty' vs. 'much easier').",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "The Mars research team gathered data from NASA satellites, European Space Agency orbiters, and surface exploring vehicles.",
+        "note": "'exclusively from NASA satellites' directly contradicts the multiple data sources listed in the example, so it is FALSE.",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In deep sleep, most active muscles stay relaxed so the body can recover lost energy for the coming day.",
+        "note": "Option 0 directly paraphrases what happens during deep sleep. Options 1 and 2 refer to rest/immune system and afternoon naps respectively.",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "the majority of animals -> most animal species",
+        "note": "'the majority of' paraphrases 'most', and 'animals' corresponds to 'animal species'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "lack sufficient sleep -> suffer sleep deprivation",
+        "note": "'lack sufficient sleep' paraphrases 'suffer sleep deprivation'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "man-made dust samples -> synthetic laboratory dust",
+        "note": "'man-made' paraphrases 'synthetic'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "confirm a scientific theory -> verify a proposed explanation",
+        "note": "'confirm' paraphrases 'verify' and 'a scientific theory' paraphrases 'a proposed explanation'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "By contrast, sleeping for forty-five to sixty minutes during the day can leave a person feeling confused and less focused, and it may also make falling asleep at night harder.",
+        "note": "Assuming standard IELTS TFNG option ordering [TRUE, FALSE, NOT GIVEN] (options array omitted in tfng_guided material). Statement matches 'less focused' for 45-60 minute daytime naps, so TRUE (0).",
+        "unitKey": "L3.4/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rather than shrinking, periods of rapid eye movement sleep actually grow longer during the second half of the night.",
+        "note": "Assuming standard IELTS TFNG option ordering [TRUE, FALSE, NOT GIVEN] (options array omitted in tfng_guided material). 'become shorter' directly contradicts 'Rather than shrinking... actually grow longer', so FALSE (1).",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Their study combined observations gathered by several space missions rather than a single agency. Information came from an orbiting NASA satellite alongside instruments aboard two European Space Agency satellites, as well as surface exploring vehicles operating directly on the planet.",
+        "note": "Assuming standard IELTS TFNG option ordering [TRUE, FALSE, NOT GIVEN] (options array omitted in tfng_guided material). 'only on measurements collected by American satellites' contradicts the use of European Space Agency satellites and surface vehicles, so FALSE (1).",
+        "unitKey": "L3.4/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection.",
+        "evidence": "中文提示：睡眠不足不仅会削弱专注力，还会降低身体对抗感染的能力。句法主干：Sleep deprivation (主语) + not only weakens concentration but also reduces (并列谓语) + the body's ability to fight infection (宾语及后置定语).",
+        "note": "Excluded distractors 'only weakens concentration' and 'during deep hibernation'.",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "For decades, earlier studies suggested that a dry iron mineral called hematite explained the planet's famous red colour.",
+        "note": "TRUE: directly supported by Paragraph A.",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "An international team led by Brown University in the United States and the University of Bern in Switzerland published the findings in Nature Communications.",
+        "note": "NOT GIVEN: Paragraph B names both universities as leaders of the team, with no mention of project funding or who provided more funding.",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Fellow author John Mustard called the work a promising opportunity for future research, yet stressed that further study is essential. Final confirmation must wait until NASA's Perseverance vehicle returns real rock samples to Earth so scientists can verify the theory directly.",
+        "note": "FALSE: John Mustard stressed further study is essential and final confirmation must wait for returned rock samples, contradicting 'laboratory tests alone have already provided final confirmation'.",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "For decades, earlier studies suggested that a dry iron mineral called hematite explained the planet's famous red colour.",
+        "note": "Option 2 ('A dry iron mineral known to scientists as hematite') directly matches Paragraph A.",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "In their laboratories, the team also created synthetic dust designed to look and feel like real Martian material.",
+        "note": "Option 1 ('Laboratory mixtures of synthetic dust matching Martian material') directly paraphrases Paragraph B.",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      }
+    ]
+  }
+}

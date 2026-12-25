@@ -1,0 +1,81 @@
+{
+  "lessonId": "L6.7",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s1",
+        "note": "选择“20 分钟”。讲解中的折算公式和倒计时 40:00 切换规则非常清楚，例句中的 concise 和 coherent 均为本课 targetVocab，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s2",
+        "note": "选择“动名词主语单复数错误”。讲解清晰列出四大语法硬伤，例句中的 rectify 为本课 targetVocab，comma splices 已在中文讲解中对应“逗号粘连”，题干中的 Drafting...help 漏单三 -s 很容易识别。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s3",
+        "note": "选择“stabilises”。板书明确说明了 before 引导的时间状语从句要用一般现在时，disparity 和 stabilise 为本课 targetVocab，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/microReading",
+        "note": "选择“约百分之七”（原文第二段：around seven percent of which consists of recyclable plastic）。全文词汇处于 B2 阶段考生可理解范围内，targetVocab 词汇也在语境中自然呈现，无未注释超纲词阻断理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "note": "作答：Urban housing prices have risen sharply; consequently, young graduates face heavy financial pressure. 词块难度符合 B2 水平，考查本课逗号粘连修正（分号+consequently）与主谓一致。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "note": "作答：Rectifying comma splices and singular noun errors before submission significantly improves your grammatical accuracy. 考查本课 targetVocab（rectify）及动名词作主语用单数谓语 improves，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "note": "作答：Clean power narrowed the disparity with coal and is projected to surpass it before demand stabilises in 2035. 考查本课 targetVocab（disparity, surpass, stabilise）与预测句型及时间从句主将从现。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/3:paraphrase_reflex",
+        "note": "配对：brief and free of extra words -> concise；logically connected and clear -> coherent；correct a flaw or mistake -> rectify；remove completely -> eliminate。四个选项均为本课 targetVocab，释义词干为常规 B1/B2 词汇。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/4:sentence_dictation",
+        "note": "听写填空：[0] concise, [1] coherent, [2] rectify。三空均为本课 targetVocab，语音提示清晰，其余词汇符合 B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/5:reading_endurance_sprint",
+        "note": "作答：q1-3 Heading 分别为 E: Managing fluctuating wind and solar output on grids / D: Mirror-based solar thermal plants across sunny regions / B: Global wind capacity and dual use of farmland；q4-7 TFNG 为 FALSE / TRUE / NOT GIVEN / FALSE；q8-10 填空为 tracking / mirrors / ethanol；q11-13 单选为 C (Continuing to feed...) / D (How widely neighbouring...) / A (Achieving complete domestic...)。专业词（如 gigawatts, turbines, variable, fluctuating, sugarcane, ethanol, self-sufficiency 等）均已在 keyVocab 中给出中文注释，其余词汇符合 B2 阶段阅读水平，无阻断理解的超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/6:paragraph_writing",
+        "note": "可按 20 分钟限时要求完成四段式 Task 1 折线图写作（概括 Solar & Wind 上升与 Coal 下降趋势，分组对比 2010-2024 历史数据与 2035 预测，并在时间从句中使用一般现在时，融入 disparity, surpass, stabilise）。指令明确，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/7:paragraph_writing",
+        "note": "可按 40 分钟（5 分钟提纲 + 31 分钟写作 + 4 分钟倒序排雷）完成 Task 2 双边讨论大作文，合理融入 coherent, eliminate, rectify 三个目标词。题目要求与词汇均在 B2 能力范围内，无超纲障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

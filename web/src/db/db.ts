@@ -44,6 +44,7 @@ import {
   type StagePackV6,
 } from '../types/curriculum';
 import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
+import { advanceSpellingRamp } from '../engine/spellingRamp';
 import { computeStreakDays, getStudyDayKey } from '../engine/streak';
 import type { LessonAttemptSummary } from '../features/lesson/useLessonAttempt';
 import {
@@ -195,10 +196,12 @@ export function serializeEmptyFsrsCard(params: {
     itemId: params.itemId,
     source: params.source,
     snapshot: params.snapshot,
+    spellingTier: 1,
+    spellingStreak: 0,
     due: base.due.getTime(),
     stability: base.stability,
     difficulty: base.difficulty,
-    elapsed_days: base.elapsed_days,
+    elapsed_days: 0,
     scheduled_days: base.scheduled_days,
     learning_steps: base.learning_steps ?? 0,
     reps: base.reps,
@@ -402,6 +405,11 @@ export async function recordItemOutcome(params: {
     nextLessonOutcomes[params.lessonId] = params.isCorrect;
   }
 
+  const nextRamp = advanceSpellingRamp(
+    { tier: prev?.spellingTier, consecutiveCorrect: prev?.spellingStreak },
+    params.isCorrect
+  );
+
   await db.itemProgress.put({
     itemId: params.itemId,
     module: params.module,
@@ -413,6 +421,8 @@ export async function recordItemOutcome(params: {
     attempts,
     correctCount,
     bestLatencyMs,
+    spellingTier: nextRamp.tier,
+    spellingStreak: nextRamp.consecutiveCorrect,
     updatedAt: Date.now(),
   });
 
@@ -470,6 +480,15 @@ export async function upsertCorpusPack(pack: CorpusPack): Promise<{
     ],
     async () => {
       if (pack.chapters) {
+        if (pack.chapters.listening.length > 0) {
+          await db.chapterMeta.where('tier').equals('listening_spell').delete();
+        }
+        if (pack.chapters.readingVocab.length > 0) {
+          await db.chapterMeta.where('tier').equals('reading_vocab').delete();
+        }
+        if (pack.chapters.collocations.length > 0) {
+          await db.chapterMeta.where('tier').equals('collocation').delete();
+        }
         const allCh = [
           ...pack.chapters.listening,
           ...pack.chapters.readingVocab,
@@ -479,9 +498,11 @@ export async function upsertCorpusPack(pack: CorpusPack): Promise<{
       }
 
       if (pack.listening.length > 0) {
+        await db.listeningItems.clear();
         await db.listeningItems.bulkPut(pack.listening);
       }
       if (pack.collocations.length > 0) {
+        await db.collocationItems.clear();
         await db.collocationItems.bulkPut(pack.collocations);
       }
       if (pack.reading.length > 0) await db.readingItems.bulkPut(pack.reading);
@@ -594,7 +615,13 @@ export async function upsertReadingVocabPack(
     'rw',
     [db.chapterMeta, db.readingVocabItems, db.fsrsCards, db.profile],
     async () => {
-      if (parsed.units.length > 0) await db.chapterMeta.bulkPut(parsed.units);
+      if (parsed.units.length > 0) {
+        await db.chapterMeta.where('tier').equals('reading_vocab').delete();
+        await db.chapterMeta.bulkPut(parsed.units);
+      }
+      if (parsed.items.length > 0) {
+        await db.readingVocabItems.clear();
+      }
       for (let i = 0; i < parsed.items.length; i += 600) {
         await db.readingVocabItems.bulkPut(parsed.items.slice(i, i + 600));
       }
@@ -819,9 +846,15 @@ export async function bootstrapStarterPackIfNeeded(
     if (existingCards === 0) {
       const seedCards: FsrsCardRecord[] = [];
       const listenSeeds = [
-        ...validated.listening.filter((x) => x.chapterId === 'listen_ch08').slice(0, 5),
-        ...validated.listening.filter((x) => x.chapterId === 'listen_ch01').slice(0, 5),
+        ...validated.listening.filter((x) => x.tags.includes('double_consonant')).slice(0, 5),
+        ...validated.listening.filter((x) => x.tags.includes('context_cloze')).slice(0, 5),
       ];
+      if (listenSeeds.length < 10) {
+        for (const item of validated.listening) {
+          if (listenSeeds.length >= 10) break;
+          if (!listenSeeds.some((x) => x.itemId === item.itemId)) listenSeeds.push(item);
+        }
+      }
       for (const item of listenSeeds) {
         seedCards.push(
           serializeEmptyFsrsCard({
@@ -1604,7 +1637,7 @@ export async function sampleExemptSurvivalWordsToFsrs(): Promise<number> {
 
   const basicPool = await db.listeningItems
     .where('chapterId')
-    .anyOf(['listen_ch02', 'listen_ch08', 'listen_ch09'])
+    .anyOf(['scene_accommodation', 'scene_travel_transport', 'scene_campus_research'])
     .limit(18)
     .toArray();
   for (const item of basicPool.slice(0, 14)) {

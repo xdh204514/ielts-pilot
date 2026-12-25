@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "batch": 18,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "In standard English, `ex-` meaning 'former' is a hyphenated prefix (`ex-pupils`), not a standalone adjective; as a standalone word `ex` is a noun ('former partner') or preposition. Writing `\"Several ex pupils\"` without a hyphen is non-standard/ungrammatical, and tagging standalone `ex` as `adj.` is inaccurate.",
+        "word": "ex"
+      }
+    ],
+    "summary": "Reviewed 120 lexicon entries against POS accuracy, zh-example semantic alignment, and English naturalness/grammar. 119 entries passed and 1 entry (`ex`) was rejected because `ex-` is a hyphenated prefix rather than a standalone adjective, making unhyphenated `\"Several ex pupils\"` ungrammatical/non-standard."
+  }
+}

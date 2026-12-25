@@ -1,0 +1,258 @@
+{
+  "unitId": "L4.8",
+  "stageId": "stage_4",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "of/for/and 应为元音弱化；aims to accommodate 含不定式，标谓语略简。",
+        "itemId": "L4.8/slide/L4.8_s1",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "sustainable green roofs 的 role 误标为 signal，与其“从句主语”标签矛盾。",
+        "itemId": "L4.8/slide/L4.8_s2",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/slide/L4.8_s3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "morphemeTip 重读音节写作 /ˈkɒ/，英式闭音节宜标 /ˈkɒm/ 与 com 一致。",
+        "itemId": "L4.8/vocab/L4.8_v1",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文释义“环保的”偏语境引申，核心词义应突出“可持续的”。",
+        "itemId": "L4.8/vocab/L4.8_v2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英式词典第 2 音节闭音节标为 /ˈnɪʃ/，morphemeTip 的 /ˈnɪ/ 略省尾辅音。",
+        "itemId": "L4.8/vocab/L4.8_v3",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重读音节宜作 /ˈnɒm/（对应 nom）；中文“奇观”略偏，引申义多为“非凡事物/奇才”。",
+        "itemId": "L4.8/vocab/L4.8_v4",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/vocab/L4.8_v5",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "morphemeTip 首音节写作 /ˈkɒ/，英式闭音节宜标 /ˈkɒl/ 与 col 一致。",
+        "itemId": "L4.8/vocab/L4.8_v6",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "morphemeTip“开头字母 u”易误解，宜改作“词首 gu- 中的字母 u”。",
+        "itemId": "L4.8/vocab/L4.8_v7",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "morphemeTip 第 2 音节写作 /ˈtɪ/，英式闭音节宜标 /ˈtɪs/ 与 tis 一致。",
+        "itemId": "L4.8/vocab/L4.8_v8",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "waterproof guarantee、tax discounts 误用，buildings upgrade 失配",
+        "itemId": "L4.8/microReading",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "第 2 组 building/roof 略有义差；第 3 组为否定改写，标“反义否定”略宽。",
+        "itemId": "L4.8/drill/0:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/drill/1:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "phoneticTip 将 /-ks/ 误称为“清擦音簇”，/k/ 是清塞音非擦音，应改“清辅音簇”。",
+        "itemId": "L4.8/drill/2:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/drill/3:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/drill/4:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/drill/5:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "meters 测温不地道（宜 sensors）；解析误将 a clear cooling 统称冠词。",
+        "itemId": "L4.8/drill/6:gap_completion",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "整体地道（含英式 Spot on/crane hire），唯 standard roof prices 略口语。",
+        "itemId": "L4.8/drill/7:mcq_single",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "选项 D“spreads fast roots”搭配不当，watering pipes 宜作 irrigation。",
+        "itemId": "L4.8/drill/8:matching",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.8/drill/9:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

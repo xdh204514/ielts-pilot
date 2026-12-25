@@ -1,0 +1,290 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "入口常见功能",
+        "unitKey": "L4.1/slide/L4.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L4.1/slide/L4.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "口语定位表达",
+        "unitKey": "L4.1/slide/L4.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "共享stone词",
+        "unitKey": "L4.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频核心词",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "后文词汇重叠",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "后文词汇重叠",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "表单高频考点",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "日程变动高频",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "同义替换高频",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "公告语境常见",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间月份选项",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应停车主题",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见原因表达",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应音频主题",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "销售预期考点",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与班车方案配对",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "解决停车问题",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应鸟鸣录音",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与整理音频呼应",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应Soil词",
+        "unitKey": "L4.5/slide/L4.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应过长需精简",
+        "unitKey": "L4.5/slide/L4.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正面评价常见",
+        "unitKey": "L4.5/slide/L4.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除绝对词",
+        "unitKey": "L4.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1,
+          3
+        ],
+        "cue": "实用改进方案",
+        "unitKey": "L4.5/drill/5:mcq_multi::multi"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应通俗易懂",
+        "unitKey": "L4.5/drill/6:matching::item0"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "呼应数据有误",
+        "unitKey": "L4.5/drill/6:matching::item1"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "呼应删节冗长",
+        "unitKey": "L4.5/drill/6:matching::item2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "导师建议缩规模",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "学生倾向保留",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "线上简表更合理",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "排除不合理项",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应范围过大",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "缩范围+线上问卷",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应删历史节",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "小范围试点调查",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "核心词高频重复",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "后文词汇重叠",
+        "unitKey": "L4.7/slide/L4.7_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "后文词汇重叠",
+        "unitKey": "L4.7/slide/L4.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "全节核心高频词",
+        "unitKey": "L4.7/microReading::cc"
+      }
+    ]
+  }
+}

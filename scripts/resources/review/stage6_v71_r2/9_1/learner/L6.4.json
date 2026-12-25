@@ -1,0 +1,213 @@
+{
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰；commuters/stems from仅靠整句译文覆盖；解析未点明群体词在例句中作状语而非主语。",
+        "itemId": "L6.4/slide/L6.4_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与代际对比清楚，解析点出两代对照；例句中novelty/seek仅靠整句译文覆盖，可补注释。",
+        "itemId": "L6.4/slide/L6.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "缓冲短语讲解清晰；单句含3个高阶词略密，干扰项standpoint未注，解析未说明干扰项错因。",
+        "itemId": "L6.4/slide/L6.4_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分与不规则复数phenomena提示清楚，有助于A2-B1学习者准确拼读记忆。",
+        "itemId": "L6.4/vocab/lex:listen:scene_environment_wildlife:phenomenon",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根后缀拆解直观，搭配generational divide紧扣板书，对A2-B1学习者十分友好。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和搭配feel nostalgic for实用；属C1词稍难记，nos-tal拆分与/ˈstæl/略错位。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清晰，兼顾disposable income与“一次性”两层高频义，易于理解掌握。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由常见词根act与前后缀构成，音节和词义标注清晰，A2-B1学习者可轻松掌握。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根tang（触碰）+ -ible拆解很助记，语境对比明确；属C1词，需在练习中巩固。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与技术淘汰语境提示清楚；属C1抽象词且缺词根助记，对A2-B1学习者记忆坡度略陡。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目解析清晰且有全文译文；但篇幅约830词且长句多，accelerates/narrate等词未注。",
+        "itemId": "L6.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "跟读任务明确，3句长度适中且逐句配译文，紧扣代际对比板书；commuters/intense未单注。",
+        "itemId": "L6.4/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "即兴救场跟读指令清楚，三句节奏平稳且逐句配译文，有效复现缓冲短语与tangible/interactive。",
+        "itemId": "L6.4/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现板书例句，语块划分合理；grammarHint明确指出三单主谓一致和形容词无复数，纠错很有帮助。",
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼句与语块坡度合理；但grammarHint只给正解顺序，未解释offers与becoming干扰项错因。",
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义改写英文释义通俗易懂，紧扣本课核心词并附中文对照与改写类型，巩固效果好。",
+        "itemId": "L6.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写句长适中，phoneticTip清楚提示音节数、词性与中文词义，聚焦两核心词，坡度友好。",
+        "itemId": "L6.4/drill/5:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "13题指令与定位解析清晰；无译文下breed/retain/delivery等词未注，叠加微阅读总量偏大。",
+        "itemId": "L6.4/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦雅思口语 Part 3 语域升维、代际对比与缓冲救场策略及 7 个核心词，未引入新的核心语法点（仅复现主谓一致、there be 及 because/while/yet 等已学语法）。全课指令清晰、跟读与基础练习坡度平稳；主要需注意微阅读（约830词）偏长且与耐力阅读（约778词）叠加后阅读负荷偏重，部分 B2/C1 词（如 accelerates、narrate、breed、retain、delivery）未加注释，以及拼句题3解析缺少对干扰项错因的说明。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

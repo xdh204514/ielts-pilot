@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "A2高频校园词",
+        "unitKey": "placement/cat_voc_a2_1::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "租房高频词汇",
+        "unitKey": "placement/cat_voc_a2_2::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "图书馆续借词",
+        "unitKey": "placement/cat_voc_a2_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "常见正面动作",
+        "unitKey": "placement/cat_voc_b1_1::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "强制要求高频词",
+        "unitKey": "placement/cat_voc_b1_2::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "扩建延伸常见词",
+        "unitKey": "placement/cat_voc_b1_3::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "恶化词高频考点",
+        "unitKey": "placement/cat_voc_b2_1::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "缓解减轻高频词",
+        "unitKey": "placement/cat_voc_b2_2::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "紧邻常见方位词",
+        "unitKey": "placement/cat_voc_b2_3::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "无处不在高频词",
+        "unitKey": "placement/cat_voc_c1_1::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "两项含差距取其一",
+        "unitKey": "placement/cat_voc_c1_2::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "转瞬即逝经典词",
+        "unitKey": "placement/cat_voc_c1_3::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "主谓搭配最合理",
+        "unitKey": "placement/cat_gra_a2_1::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见一般过去时",
+        "unitKey": "placement/cat_gra_a2_2::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "唯一语法正确句",
+        "unitKey": "placement/cat_gra_a2_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "让步转折常见句",
+        "unitKey": "placement/cat_gra_b1_1::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "指代前面整件事",
+        "unitKey": "placement/cat_gra_b1_2::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见过去分词项",
+        "unitKey": "placement/cat_gra_b1_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "指代出行方式",
+        "unitKey": "placement/cat_gra_b2_1::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "唯一分词状语正确",
+        "unitKey": "placement/cat_gra_b2_2::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "学术客观句式",
+        "unitKey": "placement/cat_gra_b2_3::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "含极少且表述严谨",
+        "unitKey": "placement/cat_gra_c1_1::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "placement/cat_gra_c1_2::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "学术发现句意完整",
+        "unitKey": "placement/cat_gra_c1_3::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "十三三十听音干扰",
+        "unitKey": "placement/cat_lis_a2_2::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "选项交叉重合最多",
+        "unitKey": "placement/cat_lis_a2_3::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "复数形式常见考点",
+        "unitKey": "placement/cat_lis_b1_2::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中折扣票价常见",
+        "unitKey": "placement/cat_lis_b1_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "两特征交叉重叠",
+        "unitKey": "placement/cat_lis_b2_3::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "学术讨论常见妥协",
+        "unitKey": "placement/cat_lis_c1_3::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "明确限定常对应假",
+        "unitKey": "placement/cat_log_a2_1::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "小作文概述原则",
+        "unitKey": "placement/cat_log_a2_2::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "专名年份定位词",
+        "unitKey": "placement/cat_log_a2_3::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "未比高低属未提及",
+        "unitKey": "placement/cat_log_b1_1::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "因果链条最直接",
+        "unitKey": "placement/cat_log_b1_2::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "段落主旨客观平衡",
+        "unitKey": "placement/cat_log_b1_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "并非唯一破绝对词",
+        "unitKey": "placement/cat_log_b2_1::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "大作文首段亮立场",
+        "unitKey": "placement/cat_log_b2_2::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "口语多维客观分析",
+        "unitKey": "placement/cat_log_b2_3::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "先后发生非因果",
+        "unitKey": "placement/cat_log_c1_1::cat"
+      }
+    ]
+  }
+}

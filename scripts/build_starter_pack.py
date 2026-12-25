@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-IELTS Pilot V4 — 4,500+ Word 3-Tier Corpus Builder & Hard-Metric Verifier.
-Outputs:
+IELTS Pilot V7.1 — Open-Resource 3-Tier Corpus Builder & Verifier.
+
+Replaces legacy lexical_pool.json / Ch.01~Ch.15 with 100% license-clean, §9.1-reviewed datasets:
   1. web/public/packs/starter_public.json
-     - Tier 1 Listening Must-Spell: 1,400+ unique items across 15 structured chapters (incl. 76 micro-context cloze)
-     - Tier 3 Writing & Speaking Collocations: 310 Band 7+ collocations across 10 mother-themes
-     - Academic Reading TFNG: 32 60+ word passages
+     - Tier 1 Listening Spelling Core: 10 Examiner-approved scenarios x 11 spelling rules (100% matrix coverage)
+     - Tier 3 Writing & Speaking Collocations: 304 self_generated collocations across 8 original IELTS writing domains
+     - Academic Reading TFNG: 32 self_generated passages
      - Writing Exam Desk: 14 Task 1 & Task 2 prompts
-     - Speaking Chain Studio: 8 universal story frameworks + Part 3 follow-ups
+     - Speaking Chain Studio: 32 Part 1 / Part 2+3 sets
   2. web/public/packs/reading_vocab_core.json
-     - Tier 2 Reading Recognition & Synonym Core: 2,800+ unique academic words across 26 units
-Total Unique Lexical & Collocation Items: 4,500+!
+     - Tier 2 Academic & Core Reading Vocabulary: NGSL 1.01 + NAWL 1.0 (CC BY-SA 4.0) + CEFR-J 1.5 +
+       ipa-dict en_UK (MIT) + ECDICT freq/POS metadata (MIT) + §9.1-reviewed self_generated definitions.
+     - `ieltsFocus`: true iff word is in NAWL AND appears in this project's own reading texts.
 """
+
+from __future__ import annotations
 
 import hashlib
 import json
@@ -24,37 +28,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from corpus_data.listening_data import CORE_WORD_TUPLES, MICRO_CONTEXT_TUPLES
+from corpus_data.collocations_data import COLLOCATIONS_SOURCE_META, WRITING_COLLOCATION_DOMAINS
 from corpus_data.reading_data import READING_PASSAGES
-from corpus_data.writing_data import WRITING_PROMPTS
 from corpus_data.speaking_data import SPEAKING_FRAMEWORKS
-from corpus_data.collocations_data import TEN_THEME_COLLOCATIONS
+from corpus_data.writing_data import WRITING_PROMPTS
 
-UK_US_VARIANTS = {
-    "center": ["centre", "center"],
-    "centre": ["centre", "center"],
-    "theater": ["theatre", "theater"],
-    "theatre": ["theatre", "theater"],
-    "color": ["colour", "color"],
-    "colour": ["colour", "color"],
-    "favor": ["favour", "favor"],
-    "favour": ["favour", "favor"],
-    "honor": ["honour", "honor"],
-    "honour": ["honour", "honor"],
-    "organize": ["organise", "organize"],
-    "organise": ["organise", "organize"],
-    "realize": ["realise", "realize"],
-    "realise": ["realise", "realize"],
-    "recognize": ["recognise", "recognize"],
-    "recognise": ["recognise", "recognize"],
-    "analyze": ["analyse", "analyze"],
-    "analyse": ["analyse", "analyze"],
-    "specialize": ["specialise", "specialize"],
-    "specialise": ["specialise", "specialize"],
-    "defense": ["defence", "defense"],
-    "defence": ["defence", "defense"],
-    "gray": ["grey", "gray"],
-    "grey": ["grey", "gray"],
+BUILD_DIR = ROOT / "scripts" / "resources" / "build"
+
+SELF_GEN_SOURCE = {
+    "origin": "self_generated",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "IELTS Pilot Project (self_generated)",
 }
 
 
@@ -63,11 +47,8 @@ def sha256_short(payload: object) -> str:
     return hashlib.sha256(raw).hexdigest()[:16]
 
 
-def infer_pos_from_zh(zh: str) -> str:
-    m = re.match(r"^([a-z]{1,4}\.)", zh.strip())
-    if m:
-        return m.group(1)
-    return "n./v."
+def slug_word(w: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", w.strip().lower()).strip("_") or "item"
 
 
 def find_anchor_indices(passage_tokens: list, anchor_phrase: str) -> list:
@@ -87,241 +68,136 @@ def find_anchor_indices(passage_tokens: list, anchor_phrase: str) -> list:
     raise ValueError(f"Anchor phrase not found verbatim in passage tokens: {anchor_phrase!r}")
 
 
-LISTEN_CHAPTER_DEFS = [
-    ("listen_ch01", "Ch.01 微语境语法与冠词预判填空", "根据空前冠词、量词与主谓一致预判单复数及词性"),
-    ("listen_ch02", "Ch.02 租房住宿与生活设施场景", "Part 1 租房押金、家具家电、水电维修核心必拼词"),
-    ("listen_ch03", "Ch.03 校园注册、图书馆与论文导师", "Part 1/3 选课迎新、文献检索、学位论文讨论高频词"),
-    ("listen_ch04", "Ch.04 旅游交通、酒店与地图方位", "Part 1/2 订票入住、景区导览、公园建筑方位词"),
-    ("listen_ch05", "Ch.05 医疗健康、饮食营养与运动", "诊所挂号、过敏症状、膳食结构与健身场馆词汇"),
-    ("listen_ch06", "Ch.06 银行金融、求职职场与商业", "开户支票、简历面试、企业人员流动与市场运营"),
-    ("listen_ch07", "Ch.07 星期月份、地理科目与邮编数字", "专有名词大小写、月份洲洋、英式邮编与日期混报"),
-    ("listen_ch08", "Ch.08 双写辅音与不发音字母杀手", "攻克 accommodation / committee / Wednesday 等拼写重灾区"),
-    ("listen_ch09", "Ch.09 复数变形 -s/-ies 与不可数陷阱", "攻克尾音弱读漏 s 与 luggage / equipment 不可数误加 s"),
-    ("listen_ch10", "Ch.10 听力高频场景核心词精练 (一)", "生活与社会服务高频填空词快反盲打"),
-    ("listen_ch11", "Ch.11 听力高频场景核心词精练 (二)", "日常交际与公共设施高频填空词快反盲打"),
-    ("listen_ch12", "Ch.12 听力高频场景核心词精练 (三)", "校园与城市生活进阶填空词快反盲打"),
-    ("listen_ch13", "Ch.13 听力高频场景核心词精练 (四)", "调研访谈与日常事务高频词快反盲打"),
-    ("listen_ch14", "Ch.14 Part 4 动植物生态与环境地理", "学术讲座自然生态、气候地质高频答案词"),
-    ("listen_ch15", "Ch.15 Part 4 历史建筑、科技与社科", "学术讲座历史考古、工程材料与商业心理答案词"),
-]
+def build_all() -> tuple[dict, dict, dict]:
+    listen_data = json.loads((BUILD_DIR / "listening_lexicon_approved.json").read_text(encoding="utf-8"))
+    reading_approved = json.loads((BUILD_DIR / "reading_lexicon_approved.json").read_text(encoding="utf-8"))
 
-
-def assign_curated_chapter(tags: list, has_context: bool) -> str:
-    if has_context:
-        return "listen_ch01"
-    if "proper_calendar_geo" in tags or "number_postcode" in tags:
-        return "listen_ch07"
-    if "accommodation_rent" in tags and "double_consonant" not in tags:
-        return "listen_ch02"
-    if "campus_life" in tags and "double_consonant" not in tags and "plural_trap" not in tags:
-        return "listen_ch03"
-    if "travel_tourism" in tags and "double_consonant" not in tags:
-        return "listen_ch04"
-    if "medical_health" in tags and "double_consonant" not in tags:
-        return "listen_ch05"
-    if "finance_work" in tags and "double_consonant" not in tags:
-        return "listen_ch06"
-    if "double_consonant" in tags:
-        return "listen_ch08"
-    if "plural_trap" in tags:
-        return "listen_ch09"
-    return "listen_ch14"
-
-
-def build_all() -> tuple[dict, dict]:
-    pool_path = ROOT / "scripts" / "corpus_data" / "lexical_pool.json"
-    lexical_pool = json.loads(pool_path.read_text(encoding="utf-8"))
-
-    chapter_title_map = {cid: title for cid, title, _ in LISTEN_CHAPTER_DEFS}
-
-    # ==================== 1. Tier 1: Listening Must-Spell (1,400+ unique items) ====================
+    # ==================== 1. Tier 1: Listening Spelling Core (§9.6 Scenario x 11-Rule Matrix) ====================
     listening_items = []
-    seen_listen_keys = set()
-    idx = 1
+    listen_chapters_meta = []
+    seen_item_ids: set[str] = set()
 
-    # 1A. 76 Micro-context cloze items -> listen_ch01
-    for word, answers, pos, phonetic, zh, ctx_before, ctx_after, word_limit, tags in MICRO_CONTEXT_TUPLES:
-        norm_key = answers[0].replace("(a) ", "").replace("(the) ", "").strip().lower()
-        seen_listen_keys.add(norm_key)
-        seen_listen_keys.add(word.strip().lower())
-        for a in answers:
-            seen_listen_keys.add(a.strip().lower())
+    for sc in listen_data["scenes"]:
+        sid = sc["sceneId"]
+        title = f"{sc['titleZh']}（{' / '.join(sc['ieltsParts'])}）"
+        sub = sc["subtitleZh"]
+        scene_items = sc["items"]
 
-        cid = "listen_ch01"
-        entry = {
-            "itemId": f"starter:listen:{idx:04d}",
-            "module": "listening",
-            "chapterId": cid,
-            "chapterTitle": chapter_title_map[cid],
-            "word": word,
-            "answers": answers,
-            "pos": pos,
-            "phonetic": phonetic,
-            "zh": zh,
-            "contextBefore": ctx_before.strip(),
-            "contextAfter": ctx_after.strip(),
-            "wordLimit": word_limit,
-            "speakText": f"{ctx_before.strip()} {answers[0].replace('(a) ', 'a ').replace('(the) ', 'the ')} {ctx_after.strip()}".strip(),
-            "tags": sorted(list(set(tags + [cid]))),
-        }
-        entry["contentHash"] = sha256_short(entry)
-        listening_items.append(entry)
-        idx += 1
+        listen_chapters_meta.append({
+            "chapterId": sid,
+            "tier": "listening_spell",
+            "title": title,
+            "subtitle": sub,
+            "itemCount": len(scene_items),
+        })
 
-    # 1B. 255 Curated scene & trap core items
-    for word, answers, pos, phonetic, zh, tags in CORE_WORD_TUPLES:
-        norm_key = answers[0].replace("(a) ", "").replace("(the) ", "").strip().lower()
-        if norm_key in seen_listen_keys:
-            continue
-        seen_listen_keys.add(norm_key)
-        seen_listen_keys.add(word.strip().lower())
-        for a in answers:
-            seen_listen_keys.add(a.strip().lower())
+        for idx_in_scene, raw in enumerate(scene_items, start=1):
+            base_id = f"lex:listen:{sid}:{slug_word(raw['word'])}"
+            item_id = base_id if base_id not in seen_item_ids else f"{base_id}_{idx_in_scene:02d}"
+            seen_item_ids.add(item_id)
 
-        cid = assign_curated_chapter(tags, False)
-        clean_speak = answers[0].replace("(a) ", "a ").replace("(the) ", "the ")
-        entry = {
-            "itemId": f"starter:listen:{idx:04d}",
-            "module": "listening",
-            "chapterId": cid,
-            "chapterTitle": chapter_title_map[cid],
-            "word": word,
-            "answers": answers,
-            "pos": pos,
-            "phonetic": phonetic,
-            "zh": zh,
-            "contextBefore": "",
-            "contextAfter": "",
-            "wordLimit": "NO MORE THAN TWO WORDS",
-            "speakText": clean_speak,
-            "tags": sorted(list(set(tags + [cid]))),
-        }
-        entry["contentHash"] = sha256_short(entry)
-        listening_items.append(entry)
-        idx += 1
+            tags = sorted(set(list(raw.get("rules", [])) + [sid] + (["context_cloze"] if (raw.get("contextBefore") or raw.get("contextAfter")) else [])))
+            entry = {
+                "itemId": item_id,
+                "module": "listening",
+                "chapterId": sid,
+                "chapterTitle": title,
+                "word": raw["word"],
+                "answers": raw["answers"],
+                "pos": raw["pos"],
+                "phonetic": raw.get("phonetic", ""),
+                "zh": raw["zh"],
+                "contextBefore": raw.get("contextBefore", ""),
+                "contextAfter": raw.get("contextAfter", ""),
+                "wordLimit": raw.get("wordLimit", "NO MORE THAN TWO WORDS"),
+                "speakText": raw.get("speakText", raw["answers"][0]),
+                "rules": raw.get("rules", []),
+                "tags": tags,
+                "source": raw["source"],
+            }
+            entry["contentHash"] = sha256_short(entry)
+            listening_items.append(entry)
 
-    # 1C. Expand Tier 1 Listening to ~1,400 unique items across listen_ch02..listen_ch15
-    expansion_chapters = [
-        "listen_ch02", "listen_ch03", "listen_ch04", "listen_ch05", "listen_ch06",
-        "listen_ch10", "listen_ch10", "listen_ch11", "listen_ch11",
-        "listen_ch12", "listen_ch12", "listen_ch13", "listen_ch13",
-        "listen_ch14", "listen_ch15", "listen_ch15",
+    # ==================== 2. Tier 2: Academic & Core Reading Vocabulary (NGSL + NAWL) ====================
+    # Group organically into ~100-word units by thematic band: NAWL Focus -> NAWL Academic -> NGSL A2 -> NGSL B1 -> NGSL B2+
+    buckets = [
+        ("nawl_focus", "学术聚焦词（NAWL × 课内阅读）", "NAWL 学术词表中在本项目阅读文本高频复现的核心认知词",
+         [x for x in reading_approved if x["ieltsFocus"]]),
+        ("nawl_ext", "学术阅读扩展词（NAWL）", "NAWL 学术词表扩展高频词，眼见速认词义与语境",
+         [x for x in reading_approved if not x["ieltsFocus"] and x["wordlist"] == "nawl_1.0"]),
+        ("ngsl_a2", "通用阅读基石词（NGSL · A2）", "NGSL 通用核心词表 CEFR-J A2 级高频阅读词",
+         [x for x in reading_approved if x["wordlist"] != "nawl_1.0" and x["cefr"] == "A2"]),
+        ("ngsl_b1", "通用阅读进阶词（NGSL · B1）", "NGSL 通用核心词表 CEFR-J B1 级高频阅读词",
+         [x for x in reading_approved if x["wordlist"] != "nawl_1.0" and x["cefr"] == "B1"]),
+        ("ngsl_b2", "通用阅读高阶词（NGSL · B2+）", "NGSL 通用核心词表 CEFR-J B2 及以上高阶词",
+         [x for x in reading_approved if x["wordlist"] != "nawl_1.0" and x["cefr"] not in ("A1", "A2", "B1")]),
     ]
-    exp_counter = 0
-    for row in lexical_pool["listeningPool"]:
-        w = row["word"].strip()
-        wl = w.lower()
-        if wl in seen_listen_keys:
-            continue
-        seen_listen_keys.add(wl)
-        answers = UK_US_VARIANTS.get(wl, [w])
-        for a in answers:
-            seen_listen_keys.add(a.lower())
 
-        # Route double-letter or plural words or scene buckets cleanly
-        tags = []
-        if re.search(r"([a-z])\1", wl):
-            tags.append("double_consonant")
-        if wl.endswith("ies") or (wl.endswith("s") and not wl.endswith("ss") and not wl.endswith("us") and not wl.endswith("is")):
-            tags.append("plural_trap")
-
-        cid = expansion_chapters[exp_counter % len(expansion_chapters)]
-        exp_counter += 1
-
-        entry = {
-            "itemId": f"starter:listen:{idx:04d}",
-            "module": "listening",
-            "chapterId": cid,
-            "chapterTitle": chapter_title_map[cid],
-            "word": w if len(answers) == 1 else " / ".join(answers),
-            "answers": answers,
-            "pos": infer_pos_from_zh(row["zh"]),
-            "phonetic": row["phonetic"],
-            "zh": row["zh"],
-            "contextBefore": "",
-            "contextAfter": "",
-            "wordLimit": "NO MORE THAN TWO WORDS",
-            "speakText": answers[0],
-            "tags": sorted(list(set(tags + [cid]))),
-        }
-        entry["contentHash"] = sha256_short(entry)
-        listening_items.append(entry)
-        idx += 1
-        if len(listening_items) >= 1420:
-            break
-
-    # ==================== 2. Tier 2: Reading Recognition & Synonym Core (2,700+ unique items) ====================
     reading_vocab_items = []
     reading_units_meta = []
-    r_pool_clean = []
-    for row in lexical_pool["readingPool"]:
-        w = row["word"].strip()
-        wl = w.lower()
-        if wl in seen_listen_keys:
-            continue
-        seen_listen_keys.add(wl)
-        r_pool_clean.append(row)
-        if len(r_pool_clean) >= 2750:
-            break
-
     unit_size = 110
-    total_units = (len(r_pool_clean) + unit_size - 1) // unit_size
-    for u_idx in range(total_units):
-        uid = f"read_u{u_idx + 1:02d}"
-        chunk = r_pool_clean[u_idx * unit_size : (u_idx + 1) * unit_size]
-        has_syn = sum(1 for x in chunk if x.get("isTestPoint")) > 25
-        u_title = (
-            f"Unit {u_idx + 1:02d} · 阅读高频考点与同义替换词 ({u_idx + 1})"
-            if has_syn
-            else f"Unit {u_idx + 1:02d} · 学术阅读核心认知词汇 ({u_idx + 1})"
-        )
-        reading_units_meta.append({
-            "chapterId": uid,
-            "tier": "reading_vocab",
-            "title": u_title,
-            "subtitle": "眼见秒认中文词义与同义改写，无需死磕盲打拼写",
-            "itemCount": len(chunk),
-        })
-        for c_off, row in enumerate(chunk, start=1):
-            global_num = u_idx * unit_size + c_off
-            v_entry = {
-                "itemId": f"starter:rvocab:{global_num:04d}",
-                "tier": "reading_vocab",
-                "chapterId": uid,
-                "chapterTitle": u_title,
-                "word": row["word"].strip(),
-                "phonetic": row["phonetic"],
-                "pos": infer_pos_from_zh(row["zh"]),
-                "zh": row["zh"],
-                "isTestPoint": bool(row.get("isTestPoint")),
-            }
-            reading_vocab_items.append(v_entry)
+    unit_seq = 1
 
-    # ==================== 3. Tier 3: Writing & Speaking Collocations (310 items across 10 themes) ====================
+    for b_key, b_title, b_sub, rows in buckets:
+        if not rows:
+            continue
+        n_chunks = (len(rows) + unit_size - 1) // unit_size
+        for c_i in range(n_chunks):
+            chunk = rows[c_i * unit_size : (c_i + 1) * unit_size]
+            uid = f"rv_{b_key}_{c_i + 1:02d}"
+            u_title = f"Unit {unit_seq:02d} · {b_title}" + (f" ({c_i + 1}/{n_chunks})" if n_chunks > 1 else "")
+            reading_units_meta.append({
+                "chapterId": uid,
+                "tier": "reading_vocab",
+                "title": u_title,
+                "subtitle": b_sub,
+                "itemCount": len(chunk),
+            })
+            for row in chunk:
+                v_entry = {
+                    "itemId": f"lex:read:{slug_word(row['word'])}",
+                    "tier": "reading_vocab",
+                    "chapterId": uid,
+                    "chapterTitle": u_title,
+                    "word": row["word"],
+                    "phonetic": row.get("phonetic", ""),
+                    "pos": row["pos"],
+                    "zh": row["zh"],
+                    "cefr": row["cefr"],
+                    "exampleEn": row.get("exampleEn", ""),
+                    "exampleZh": row.get("exampleZh", ""),
+                    "ieltsFocus": bool(row.get("ieltsFocus")),
+                    "source": row["source"],
+                }
+                reading_vocab_items.append(v_entry)
+            unit_seq += 1
+
+    # ==================== 3. Tier 3: Writing & Speaking Collocations ====================
     collocation_items = []
     collocation_themes_meta = []
     col_idx = 1
-    for theme_id, theme_title, pairs in TEN_THEME_COLLOCATIONS:
+    for theme_id, theme_title, pairs in WRITING_COLLOCATION_DOMAINS:
         collocation_themes_meta.append({
             "chapterId": theme_id,
             "tier": "collocation",
             "title": theme_title,
-            "subtitle": "写作 Task 2 与口语 Part 3 高分地道动宾/偏正词伙",
+            "subtitle": "雅思写作 Task 1/2 与口语 Part 3 高分地道英式词伙",
             "itemCount": len(pairs),
         })
         for phrase, zh in pairs:
             c_entry = {
-                "itemId": f"starter:colloc:{col_idx:04d}",
+                "itemId": f"lex:colloc:{col_idx:04d}",
                 "tier": "collocation",
                 "chapterId": theme_id,
                 "chapterTitle": theme_title,
                 "phrase": phrase.strip(),
                 "zh": zh.strip(),
+                "source": dict(COLLOCATIONS_SOURCE_META),
             }
             collocation_items.append(c_entry)
             col_idx += 1
 
-    # ==================== 4. Academic Reading TFNG Passages (32 items) ====================
+    # ==================== 4. Academic Reading TFNG Passages ====================
     reading_items = []
     for r_idx, raw in enumerate(READING_PASSAGES, start=1):
         tokens = [tok for tok in raw["passage"].strip().split(" ") if tok]
@@ -339,11 +215,12 @@ def build_all() -> tuple[dict, dict]:
             "explanation": raw["explanation"],
             "paraphrases": raw["paraphrases"],
             "tags": ["reading_tfng", raw["trap_type"]],
+            "source": dict(SELF_GEN_SOURCE),
         }
         entry["contentHash"] = sha256_short(entry)
         reading_items.append(entry)
 
-    # ==================== 5. Writing Prompts (14 sets) & Speaking Frameworks (8 sets) ====================
+    # ==================== 5. Writing Prompts & Speaking Frameworks ====================
     writing_items = []
     for w_idx, raw in enumerate(WRITING_PROMPTS, start=1):
         entry = {
@@ -359,6 +236,7 @@ def build_all() -> tuple[dict, dict]:
             "scaffold": raw["scaffold"],
             "collocations": raw["collocations"],
             "tags": ["writing", raw["task_type"], raw["topic_tag"]],
+            "source": dict(SELF_GEN_SOURCE),
         }
         entry["contentHash"] = sha256_short(entry)
         writing_items.append(entry)
@@ -381,30 +259,20 @@ def build_all() -> tuple[dict, dict]:
             "part3Questions": raw["part3_questions"],
             "collocations": raw["collocations"],
             "tags": ["speaking", part_kind] + ([cat_kind] if cat_kind else []),
+            "source": dict(SELF_GEN_SOURCE),
         }
         entry["contentHash"] = sha256_short(entry)
         speaking_items.append(entry)
 
-    listen_chapters_meta = []
-    for cid, title, sub in LISTEN_CHAPTER_DEFS:
-        cnt = sum(1 for x in listening_items if x["chapterId"] == cid)
-        if cnt > 0:
-            listen_chapters_meta.append({
-                "chapterId": cid,
-                "tier": "listening_spell",
-                "title": title,
-                "subtitle": sub,
-                "itemCount": cnt,
-            })
-
     starter_pack = {
         "packId": "starter_public_v4_0",
-        "packName": "IELTS Pilot 四千词三层分仓与四科实战全库 v7.0",
+        "packName": "IELTS Pilot 开源融合分仓词库与四科实战全库 v7.1",
         "stats": {
             "totalLexicalCount": len(listening_items) + len(reading_vocab_items) + len(collocation_items),
             "listeningTotal": len(listening_items),
             "listeningMicroContext": sum(1 for x in listening_items if x["contextBefore"] or x["contextAfter"]),
             "readingVocabTotal": len(reading_vocab_items),
+            "ieltsFocusTotal": sum(1 for x in reading_vocab_items if x["ieltsFocus"]),
             "collocationsTotal": len(collocation_items),
             "readingTfngTotal": len(reading_items),
             "writingTotal": len(writing_items),
@@ -421,48 +289,50 @@ def build_all() -> tuple[dict, dict]:
         "writing": writing_items,
         "speaking": speaking_items,
     }
-    starter_pack["version"] = f"7.0.0-{sha256_short(starter_pack)}"
+    starter_pack["version"] = f"7.1.0-{sha256_short(starter_pack)}"
 
     reading_vocab_pack = {
         "packId": "reading_vocab_core_v4_0",
         "units": reading_units_meta,
         "items": reading_vocab_items,
     }
-    reading_vocab_pack["version"] = f"7.0.0-{sha256_short(reading_vocab_pack)}"
+    reading_vocab_pack["version"] = f"7.1.0-{sha256_short(reading_vocab_pack)}"
 
-    return starter_pack, reading_vocab_pack
+    return starter_pack, reading_vocab_pack, listen_data
 
 
-def run_v4_assertions(starter: dict, rvocab: dict) -> None:
+def run_assertions(starter: dict, rvocab: dict, listen_data: dict) -> None:
     l_cnt = len(starter["listening"])
     rv_cnt = len(rvocab["items"])
     col_cnt = len(starter["collocations"])
     total_lex = l_cnt + rv_cnt + col_cnt
 
-    assert l_cnt >= 1200, f"Listening must-spell count {l_cnt} < 1200"
+    mc = listen_data["matrixCoverage"]
+    s46 = listen_data["stage46BackVerification"]
+    assert mc["coverageRate"] == 1.0, f"Listening matrix coverage {mc['coveredCells']}/{mc['totalCells']} < 100%"
+    assert len(s46["missing"]) == 0, f"Stage 4/6 listening gap answers missing: {s46['missing']}"
     assert rv_cnt >= 2500, f"Reading recognition vocab count {rv_cnt} < 2500"
-    assert col_cnt >= 300, f"Collocations count {col_cnt} >= 300"
-    assert total_lex >= 4000, f"Total lexical count {total_lex} < 4000"
+    assert col_cnt >= 300, f"Collocations count {col_cnt} < 300"
     assert len(starter["reading"]) >= 30
     assert len(starter["writing"]) >= 12
     assert len(starter["speaking"]) >= 6
 
     print("==================================================================")
-    print("✅ IELTS Pilot V4 4,000+ Word 3-Tier System Assertions PASSED!")
+    print("✅ IELTS Pilot V7.1 Open-Resource Corpus Assertions PASSED!")
     print("------------------------------------------------------------------")
-    print(f"🌟 GRAND TOTAL LEXICAL & COLLOCATIONS : {total_lex:5d}  (Target >= 4,000)")
-    print(f"   ├─ 🎧 Tier 1 Listening Must-Spell  : {l_cnt:5d}  ({len(starter['chapters']['listening'])} chapters, incl. {starter['stats']['listeningMicroContext']} sentence clozes)")
-    print(f"   ├─ 📖 Tier 2 Reading Fast-Recog    : {rv_cnt:5d}  ({len(rvocab['units'])} academic units)")
-    print(f"   └─ ✍️  Tier 3 Ten-Theme Collocations: {col_cnt:5d}  ({len(starter['chapters']['collocations'])} themes)")
+    print(f"🌟 GRAND TOTAL LEXICAL & COLLOCATIONS : {total_lex:5d}")
+    print(f"   ├─ 🎧 Tier 1 Listening Spelling    : {l_cnt:5d}  ({len(starter['chapters']['listening'])} scenes, matrix {mc['coveredCells']}/{mc['totalCells']} = 100%, Stage4/6={s46['coveredCount']}/{s46['totalRequired']})")
+    print(f"   ├─ 📖 Tier 2 Academic Reading      : {rv_cnt:5d}  ({len(rvocab['units'])} units, ieltsFocus={starter['stats']['ieltsFocusTotal']})")
+    print(f"   └─ ✍️  Tier 3 Topic Collocations   : {col_cnt:5d}  ({len(starter['chapters']['collocations'])} themes)")
     print(f"📄 Academic Reading TFNG Passages     : {len(starter['reading']):5d}")
     print(f"🖥️  Writing Task 1 & Task 2 Sets       : {len(starter['writing']):5d}")
-    print(f"🎙️  Speaking Part 2 + Part 3 Sets      : {len(starter['speaking']):5d}")
+    print(f"🎙️  Speaking Part 1/2/3 Sets           : {len(starter['speaking']):5d}")
     print("==================================================================")
 
 
 def main() -> None:
-    starter, rvocab = build_all()
-    run_v4_assertions(starter, rvocab)
+    starter, rvocab, listen_data = build_all()
+    run_assertions(starter, rvocab, listen_data)
 
     packs_dir = ROOT / "web" / "public" / "packs"
     packs_dir.mkdir(parents=True, exist_ok=True)

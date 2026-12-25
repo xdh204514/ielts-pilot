@@ -1,0 +1,100 @@
+{
+  "solver": 1,
+  "unitId": "L4.2",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Visitors booking the weekend pottery workshop must pay an initial deposit online and settle the remaining balance on arrival.",
+        "note": "例句中“settle the remaining balance on arrival”对应题目中的“Pay the remaining ____ on arrival”。",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In the subsequent stage, crushed glass passes through a fine metal filter that removes tin caps before entering the packaging line.",
+        "note": "例句中“a fine metal filter that removes tin caps”对应“A metal filter removes ____”。",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Applicants must register online by Friday to collect a printed payment receipt before checking studio hours.",
+        "note": "第 2 行左列路标词为“Studio hours”，例句中出现“before checking studio hours”时应立即换行接第 2 行。",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "After hot water removes paper labels, warm dryers dry the clean glass before cardboard packaging for shipment.",
+        "note": "原文明确说明在 cardboard packaging 之前由 warm dryers 烘干水分。",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "in the next step <-> during the subsequent stage",
+        "note": "“in the next step”（在下一步）同义替换为“during the subsequent stage”（在随后的阶段）。",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "safety inspection of bottles <-> cameras inspect each bottle",
+        "note": "“safety inspection of bottles”（对瓶子的检查）同义替换为“cameras inspect each bottle”。",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "length, width, and height <-> maximum parcel dimensions",
+        "note": "“length, width, and height”（长宽高）对应“maximum parcel dimensions”（包裹最大尺寸）。",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "not permanently charged <-> a refundable deposit",
+        "note": "“not permanently charged”（非永久扣费）同义替换为“a refundable deposit”（可退还押金）。",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "pottery",
+        "evidence": "They inspect every bottle by colour so air jets can remove broken pottery before crushing begins.",
+        "note": "符合 ONE WORD ONLY 要求，原文原词为 pottery。",
+        "unitKey": "L4.2/drill/4:gap_completion::gap0"
+      },
+      {
+        "answer": "filter",
+        "evidence": "The crushed glass passes through a steel filter that removes metal lids.",
+        "note": "符合 ONE WORD ONLY 要求，原文原词为 filter。",
+        "unitKey": "L4.2/drill/4:gap_completion::gap1"
+      },
+      {
+        "answer": "packaging",
+        "evidence": "Finally, warm air dries the clean glass prior to cardboard packaging.",
+        "note": "符合 ONE WORD ONLY 要求，原文原词为 packaging。",
+        "unitKey": "L4.2/drill/4:gap_completion::gap2"
+      },
+      {
+        "answer": "deposit",
+        "evidence": "Classes are covered by local grants, though Pottery learners must pay a returnable deposit of fifteen pounds for locker keys.",
+        "note": "符合 ONE WORD AND/OR A NUMBER 要求，原文原词为 deposit。",
+        "unitKey": "L4.2/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "receipt",
+        "evidence": "Everyone who books online collects a printed payment receipt at the front gate.",
+        "note": "符合 ONE WORD AND/OR A NUMBER 要求，原文原词为 receipt。",
+        "unitKey": "L4.2/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "40",
+        "evidence": "And on the bottom row for Clay Firing, please note that the maximum piece width is 40 centimetres so items fit safely onto our shelves.",
+        "note": "空格后已有单位 cm，符合 ONE WORD AND/OR A NUMBER 要求，填 40。",
+        "unitKey": "L4.2/drill/5:gap_completion::gap2"
+      },
+      {
+        "answer": "Digital cameras inspect each glass bottle and then steel filters remove metal lids.",
+        "evidence": "中文提示：数码摄像头会检查每个玻璃瓶，随后钢制过滤器会去除金属瓶盖；句法主干：[Digital cameras] + [inspect each glass bottle] + [and then] + [steel filters] + [remove metal lids]。",
+        "note": "剔除干扰词块 printed receipts 和 initial deposits，按主谓宾与并列时间连词组装。",
+        "unitKey": "L4.2/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

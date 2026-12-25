@@ -1,0 +1,76 @@
+{
+  "solver": 1,
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "“station”（/ˈsteɪʃən/）",
+        "note": "音标 /ˈsteɪʃən/ 包含两个元音音节核 /eɪ/ 和 /ə/，共 2 个音节（sta · tion）。",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "以 -tion（如 station、question）或 -ment（如 movement、apartment）结尾的英文词绝大多数是名词，在句子中常站在冠词 a/an/the 后面，充当主语或宾语。",
+        "note": "后缀 -ment 是名词后缀，且短语中位于不定冠词 a 和形容词 quick 之后作核心名词。",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "以 -able / -ible（如 comfortable、possible）或 -ive（如 active、effective）结尾的词通常是形容词，专门用来修饰名词或跟在 be 动词后面描述事物特征。",
+        "note": "后缀 -able 为形容词后缀，在此句中位于 be 动词 is 之后作表语描述主语特征。",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "My sister lives in a quiet apartment near the south station with two old friends.",
+        "note": "原文明确提到位于 south station（南站）附近。",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "句法主干：主语核心名词 train (1) + 谓语动词 leaves (2) + 宾语核心名词 station (4)",
+        "note": "tokens 为 [\"The\", \"train\", \"leaves\", \"the\", \"station\", \"at\", \"noon.\"]，不含冠词与时间状语的 3 个中心词索引分别为 1, 2, 4。",
+        "unitKey": "L1.2/drill/2:svo_spotter::indices"
+      },
+      {
+        "answer": "This chair is very comfortable.",
+        "evidence": "中文要求：这张椅子非常舒适。主语 this chair + 单数系动词 is + 表语 very comfortable",
+        "note": "排除复数干扰项 are 和名词形式干扰项 very comfort。",
+        "unitKey": "L1.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Any student can answer that simple question.",
+        "evidence": "中文要求：任何学生都可以回答那个简单的问题。主语 any student + 谓语 can answer + 宾语 that simple question",
+        "note": "排除情态动词后接动词单三的干扰项 can answers 及数词搭配错误的干扰项 those simple question。",
+        "unitKey": "L1.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "effective 对应同义改写 working well",
+        "note": "effective 意为“有效的、管用的”，与 working well 语义匹配。",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "comfortable 对应同义改写 pleasant to use",
+        "note": "comfortable 意为“舒适的”，与 pleasant to use 语义匹配。",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "possible 对应同义改写 able to happen",
+        "note": "possible 意为“可能的”，与 able to happen 语义匹配。",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "movement 对应同义改写 change of position",
+        "note": "movement 意为“移动、运动”，与 change of position 语义匹配。",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

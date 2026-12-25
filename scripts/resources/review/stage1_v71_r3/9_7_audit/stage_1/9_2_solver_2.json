@@ -1,0 +1,63 @@
+{
+  "stageId": "stage_1",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Wednesday（中间藏着不发音的 d，可按 Wed-nes-day 记形、读两拍 /ˈwenzdeɪ/）",
+        "note": "/ˈwenzdeɪ/ 包含 2 个音节，对应选项 0（2 个音节）。",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "当动作从过去持续到现在，或已完成且对现在仍有结果时（常见信号词：already、since 2020、over the past decade），使用现在完成时 have / has + 过去分词。",
+        "note": "主语 The city 为第三人称单数，配合 since 2020 用现在完成时 has opened，对应选项 2。",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "The first morning lesson starts at half past eight in Building Two.",
+        "note": "half past eight 即八点半，对应选项 0。",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "主语 + 系动词（be / feel / look / become）+ 表语（名词或形容词）",
+        "note": "系动词 is 后面的形容词短语 bright and quiet 充当表语，对应选项 1。",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "answer": "suburb",
+        "evidence": "zhChain: 从郊区进城的直达火车; sentenceTemplate: Direct trains from the [0] into town ...",
+        "note": "词库中对应“郊区”的词为 suburb。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "journey",
+        "evidence": "zhChain: 让晨间通勤行程十分方便; sentenceTemplate: ... make the morning [1] convenient.",
+        "note": "词库中对应“通勤行程”的词为 journey。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "2",
+        "evidence": "英语最核心的动作句骨架是【主语 + 实义动词 + 宾语】... 在句子 “The advisor checks our weekly schedule.” 中",
+        "note": "checks 为实义动词，our weekly schedule 为宾语，核心宾语名词为 schedule，对应选项 2。",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "answer": "[1, 2, 3]",
+        "evidence": "主语核心名词 library（索引 1）+ 助动词 has（索引 2）+ 过去分词核心动词 expanded（索引 3），原句 tokens: [\"The\", \"library\", \"has\", \"expanded\", \"its\", \"rooms\", \"since\", \"2020.\"]",
+        "note": "不包含冠词 The（0）与宾语 its rooms，点选索引 1, 2, 3。",
+        "unitKey": "L1.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "数字 0 常读作 oh（/əʊ/）；两个相同数字连着出现会读 double（如 double seven = 77）",
+        "note": "oh=0, eight=8, double three=33，组合为 0833，对应选项 2。",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      }
+    ]
+  }
+}

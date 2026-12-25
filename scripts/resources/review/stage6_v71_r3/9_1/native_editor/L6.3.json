@@ -1,0 +1,223 @@
+{
+  "unitId": "L6.3",
+  "stageId": "stage_6",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "pure serendipity 为表语，label 正确但 role 标为 object 略有冲突；其余地道准确。",
+        "itemId": "L6.3/slide/L6.3_s1",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "notepaper 英式多指信纸，宜用 note paper；on notepaper 拆离主语短语略欠精确。",
+        "itemId": "L6.3/slide/L6.3_s2",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "例句自然准确；主句为 would love to（愿望）而非 will，标“主将从现”略宽泛。",
+        "itemId": "L6.3/slide/L6.3_s3",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:01",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:02",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:03",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:04",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:05",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.3/vocab/lex:read:mentor",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根宜标 memor- + -able（写 mem 略去 -or-）；音节、英式音标与重音准确。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:07",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "整体地道、标注准确；“topic card feel calm”搭配欠自然，游戏名及 milk 缺引号。",
+        "itemId": "L6.3/microReading",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "首句“To describe..., a rainstorm...”为悬垂不定式语病，主语错位且偏中式。",
+        "itemId": "L6.3/drill/0:speaking_short_shadow",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "bring my parents back there、quiet river breeze 搭配略欠地道。",
+        "itemId": "L6.3/drill/1:speaking_short_shadow",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法无误；“热茶”译 warm tea 偏温（宜 hot tea），highway 偏美式。",
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“To describe..., taking...”为悬垂不定式语病且偏中式，主句主语非说话人。",
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "例句地道无误；解析称 if + would love to 为“主将从现”表述略宽泛。",
+        "itemId": "L6.3/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "patient supportive 缺逗号；riverside country village 略显冗长。",
+        "itemId": "L6.3/drill/5:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法与听写提示准确；past-tense keywords 搭配略生硬（关键词无时态，宜用 verbs）。",
+        "itemId": "L6.3/drill/6:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英式拼写与语法准确；仅 smooth marked 缺逗号、q12 末尾状语略显生硬。",
+        "itemId": "L6.3/drill/7:reading_endurance_sprint",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

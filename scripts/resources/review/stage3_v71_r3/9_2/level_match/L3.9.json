@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.9",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s1",
+        "note": "答案选 A（Slow upward growth left reefs beneath deep, dark water.）。题干与例句因果对应清晰，选项中的 polyps 属于本课目标词，其余词汇与语法（where 定语从句）均符合 B1→B2 水平，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s2",
+        "note": "答案选 C（Rich variety aids recovery after storms, while invasive species threaten native animals.）。例句中 invasive 为本课目标词，其余词汇与转折结构均在 B1→B2 范围内，能通过排查无端比较与因果拼贴选出正确答案。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s3",
+        "note": "答案选 B（To explain how three biodiversity levels guide modern wildlife conservation）。biodiversity 为本课目标词，选项中的 coined 可结合语境（coined modern biology terms）理解，整体不存在未注释超纲词或复杂语法阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/microReading",
+        "note": "答案选 C（说明三层生物多样性模型当前如何服务于脆弱栖息地保护）。短文中的 biodiversity、ecosystems、volcanic、polyp、fragile、invasive 均为本课目标词，其余词汇与长句结构均符合第 3 阶 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/0:paraphrase_reflex",
+        "note": "四组配对依次为：1-3（easily damaged ↔ highly fragile underwater ecosystems）、2-1（not enough clear sunlight ↔ insufficient daylight）、3-4（slow movements of Earth's crust ↔ gradual tectonic uplift）、4-2（reduce new construction projects ↔ restrict coastal building）。涉及的 fragile、ecosystems、tectonic 均为本课目标词，其余词汇在 B1→B2 合理范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/1:svo_spotter",
+        "note": "作答：oceans, support, reefs。句子结构为主谓宾加介词短语状语，fragile 为本课目标词，词汇与句子结构简单清晰，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/2:multi_question_passage",
+        "note": "四题作答分别为：q1 选 C（Holiday divers drawn by wildlife bring seasonal jobs and income.）；q2 选 A（To explain how rising sea levels after melting ice formed today's reefs）；q3 选 B（Volcanic peaks rising from the ocean floor in open waters）；q4 选 D（Shallow reefs near the surface are hard for ship crews to spot.）。文中及题干涉及的 biodiversity、ecosystem、fragile、volcanic、tectonic、polyp、carbonate 均为本课目标词，其余词汇（如 continental shelves、penetrate、bleach 等）结合上下文均符合 B1→B2 水平，指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "note": "判断为 FALSE（原文为冰期后海平面上升淹没浅水珊瑚礁，生长过慢导致被深水淹没，而非题干所说海平面下降使其暴露在干燥空气中）。句中 whereas、insufficient 等均属 B1→B2 常规词汇，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/4:tfng_guided",
+        "note": "判断为 TRUE（原文明确指出 natural heritage 比 biodiversity 更古老且含义更广）。biodiversity 为本课目标词，其余词汇和语法均处于 B1→B2 掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/5:dual_mode_sentence_builder",
+        "note": "拼句结果：National governments are limiting coastal projects that release harmful pollutants near fragile coral reefs.（排除干扰词块 volcanic ocean floors 和 invasive carbonate species）。语法为现在进行时加 that 引导的定语从句，目标词及常规词汇均符合 B1→B2 水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

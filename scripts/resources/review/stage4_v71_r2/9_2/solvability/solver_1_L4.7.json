@@ -1,0 +1,82 @@
+{
+  "solver": 1,
+  "unitId": "L4.7",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Moving on to how river valleys store rainwater...",
+        "note": "教授使用换行路标词 Moving on to 引出 river valleys，对应第三个小标题 River Valleys（索引 2）。",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Concrete walls block waves quickly; by contrast, coastal wetlands trap river sediment and keep soil moisture.",
+        "note": "原文中 wetlands 对应 keep soil moisture，因此空格填 moisture（索引 1）。",
+        "unitKey": "L4.7/slide/L4.7_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "（空前无冠词，指代外来老鼠与野猫等捕食者）",
+        "note": "语义指捕食者，且空前无冠词，可数名词需用复数形式 predators（索引 0）。",
+        "unitKey": "L4.7/slide/L4.7_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "At the same time, these strong roots prevent serious shoreline erosion during late-summer storms.",
+        "note": "prevent serious shoreline erosion 与笔记 stop severe shoreline ____ 同义对应，填 erosion（索引 0）。",
+        "unitKey": "L4.7/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "题干 \"a major disadvantage\" 与选项 \"one clear drawback\" 同义。",
+        "note": "disadvantage 对应 drawback（索引 0）。",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "题干 \"seasonal bird movement\" 与选项 \"birds migrate every winter\" 同义。",
+        "note": "seasonal bird movement 对应 birds migrate every winter（索引 3）。",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "题干 \"soil dries out quickly\" 与选项 \"soil cannot hold moisture\" 同义。",
+        "note": "soil dries out quickly 对应 soil cannot hold moisture（索引 2）。",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "题干 \"rats, wild cats, and crabs\" 与选项 \"natural and introduced predators\" 同义。",
+        "note": "列举的捕食者对应 natural and introduced predators（索引 1）。",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "sediment",
+        "evidence": "Turning now to natural flood control, dense reeds slow fast river water and trap heavy sediment before it blocks narrow farm drains.",
+        "note": "原词摘抄 sediment，符合 ONE WORD ONLY 要求。",
+        "unitKey": "L4.7/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "moisture",
+        "evidence": "By contrast, straight concrete channels carry water away too quickly and cannot store underground moisture for nearby crops in July.",
+        "note": "原词摘抄 moisture，符合 ONE WORD ONLY 要求。",
+        "unitKey": "L4.7/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "predators",
+        "evidence": "Moving on to wildlife recovery, one clear drawback of newly cleared mud banks is that young wild birds face hungry predators unless tall reeds grow back quickly.",
+        "note": "原词摘抄 predators，符合 ONE WORD ONLY 要求。",
+        "unitKey": "L4.7/drill/5:gap_completion::gap2"
+      },
+      {
+        "answer": "One major drawback of concrete walls is that they fail to retain soil moisture.",
+        "evidence": "中文要求：混凝土墙的一个主要弊端是它们无法留住土壤水分。句法主干：主语 One major drawback of concrete walls + 系动词 is + 表语从句 that they fail to retain soil moisture.",
+        "note": "剔除干扰项 winter migrations 与 hungry predators，按正确语序拼接并规范首字母大写及句号。",
+        "unitKey": "L4.7/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

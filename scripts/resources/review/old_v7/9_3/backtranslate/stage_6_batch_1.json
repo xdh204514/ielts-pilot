@@ -1,0 +1,98 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "To be honest, my old laptop crashed right before the deadline, putting me in quite an awkward and tricky situation.",
+        "consistent": true,
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Instead of panicking, I followed a repair tutorial on my phone step by step and finally felt completely relieved.",
+        "consistent": true,
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "After a busy and packed day, visiting a cozy corner café is my top choice for unwinding.",
+        "consistent": true,
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "I used to stay up late playing video games, whereas now I prioritize getting enough sleep before my morning rush-hour commute.",
+        "consistent": true,
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "That unexpected detour turned into a stroke of serendipity because we avoided the overly commercialized tourist crowds.",
+        "consistent": true,
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Quickly jotting down ten past-tense action words on a whiteboard enables you to improvise smoothly for two full minutes.",
+        "consistent": false,
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": "referenceEn 漏译了中文原句中的关键地点信息“在白板上”（on a whiteboard）。"
+      },
+      {
+        "backTranslation": "This phenomenon largely stems from the growing disposable income and immense workplace pressure among young urban commuters.",
+        "consistent": true,
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Off the top of my head, virtual tours can provide immersive previews, but tangible cultural relics will never go out of style.",
+        "consistent": true,
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Keeping the original hotel invoice remains a strict prerequisite for applying for travel reimbursement.",
+        "consistent": true,
+        "itemId": "L6.5/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Although early historians expressed strong skepticism, recent empirical data clearly corroborate the rapid warming hypothesis.",
+        "consistent": true,
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Urban housing prices have surged sharply; therefore, young graduates face heavy financial pressure.",
+        "consistent": true,
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Correcting comma splices and bare singular nouns before handing in your paper can significantly improve your grammar score.",
+        "consistent": true,
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Solar power narrowed its historical gap with coal and is projected to overtake coal before demand stabilizes in 2035.",
+        "consistent": true,
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Successful candidates conduct systematic diagnostic reviews to catch missed paraphrased expressions.",
+        "consistent": true,
+        "itemId": "L6.8/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Feeding authentic exam mistakes into spaced-repetition schedules maximizes long-term retention and ultimately leads naturally to achieving your target band score.",
+        "consistent": true,
+        "itemId": "L6.8/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      }
+    ]
+  }
+}

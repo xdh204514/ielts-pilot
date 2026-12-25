@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.12",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "紧承上课平行阅读法，20分钟四步流程清晰，例句带全译与标注，填空解析点明定位和复数要求。",
+        "itemId": "L3.12/slide/L3.12_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "自检清单实用易懂，例句含完整译文与转折标注，解析直击All绝对词与10%风水的直接矛盾。",
+        "itemId": "L3.12/slide/L3.12_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同义账本方法清晰，例句全译覆盖生词；小问题：板书里subsidised未单注，但不影响理解。",
+        "itemId": "L3.12/slide/L3.12_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、词性与释义齐全，主重音和学科语境说明清楚，A2-B1学习者容易掌握。",
+        "itemId": "L3.12/vocab/L3.12_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和重音清晰，特别标明“不可数名词”，对雅思填空避免误加复数很有帮助。",
+        "itemId": "L3.12/vocab/L3.12_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与pollen、pollination成组记忆，减轻负担，音标与动词释义清晰明了。",
+        "itemId": "L3.12/vocab/L3.12_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特意提醒英式拼写-sation，呼应板书自检清单，音节拆分和重音标注都很实用。",
+        "itemId": "L3.12/vocab/L3.12_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注高频场景并特别给出复数subsidies，直接对应板书和阅读原词，非常贴心。",
+        "itemId": "L3.12/vocab/L3.12_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根val+后缀-ate拆解直观，且给出“检票验票”的交通考场义，记忆效果很好。",
+        "itemId": "L3.12/vocab/L3.12_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "生物高频词，音节与首音节重音清晰，释义准确简洁，贴合压轴长文内容。",
+        "itemId": "L3.12/vocab/L3.12_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节词难度亲民，音标释义清楚；“鞘翅目”略偏专业但后接“甲虫”完全不影响理解。",
+        "itemId": "L3.12/vocab/L3.12_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅句长适中且带全译和成分标注，理解题解析精准；substantial等B2词未单注需查译文。",
+        "itemId": "L3.12/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用微阅读话题坡度顺滑，指令清晰；但q3题干fare evasion及文中个别B2词未注且解析未释。",
+        "itemId": "L3.12/drill/0:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接双主题铺垫长文很顺手，带双语反馈；配对前showy、grants略超纲，首组未细释small。",
+        "itemId": "L3.12/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用前文公交语境，提示语指明定位方向，解析清楚拆解less than full cost的矛盾。",
+        "itemId": "L3.12/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "预热番茄传粉话题，提示间接释义了nectar，解析点明强加比较陷阱；仅wavelengths未注。",
+        "itemId": "L3.12/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中译和语法结构提示清晰，干扰项易辨，坡度友好；abundant虽未单注但可对照“大量”推出。",
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "15题指令清楚、解析逐题精准定位，术语改写贴心；但850词无生词注，decaying/jaws等略超纲。",
+        "itemId": "L3.12/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为第三阶全题型结业实战，未引入新语法点（造句练习的过去分词后置修饰与定语从句均为旧知复现）。整体由20分钟策略、微阅读、370词热身平稳过渡到850词15题冲刺，指令清晰、解析扎实；主要改进点是练习篇（尤其q3的fare evasion及压轴长文中的B2/C1词汇如decaying、clumsily、shield、jaws、blossom等）缺少随文词注。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

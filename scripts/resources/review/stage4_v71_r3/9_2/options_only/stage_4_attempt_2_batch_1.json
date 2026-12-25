@@ -1,0 +1,290 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间方位",
+        "unitKey": "L4.1/slide/L4.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间选项",
+        "unitKey": "L4.1/slide/L4.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "right偏具体",
+        "unitKey": "L4.1/slide/L4.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "old特征词",
+        "unitKey": "L4.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "押金常见",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "日常容器",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "物品匹配",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见耗材",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "改期常见",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正面评价",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "公告类",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间月份",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "服务扩展",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "学校团常见",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见安排",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "设施痛点",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "物流延迟",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "新增设施",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "天气影响",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "预算修订",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "生态专题",
+        "unitKey": "L4.5/slide/L4.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见反馈",
+        "unitKey": "L4.5/slide/L4.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见优点",
+        "unitKey": "L4.5/slide/L4.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "时间细节",
+        "unitKey": "L4.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0,
+          3
+        ],
+        "cue": "学习相关",
+        "unitKey": "L4.5/drill/5:mcq_multi::multi"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "方法清晰",
+        "unitKey": "L4.5/drill/6:matching::item0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "城乡对比",
+        "unitKey": "L4.5/drill/6:matching::item1"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "预算示例",
+        "unitKey": "L4.5/drill/6:matching::item2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "折中态度",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见地点",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "回收率低",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "变量干扰",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "追踪方法",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "结构调整",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "问卷试测",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "沙丘常见",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "学术词",
+        "unitKey": "L4.7/slide/L4.7_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "范围词",
+        "unitKey": "L4.7/slide/L4.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "地质常见",
+        "unitKey": "L4.7/microReading::cc"
+      }
+    ]
+  }
+}

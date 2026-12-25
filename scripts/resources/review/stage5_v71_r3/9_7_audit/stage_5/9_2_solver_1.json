@@ -1,0 +1,105 @@
+{
+  "stageId": "stage_5",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "On the other hand, managers sceptical of fully remote teams, along with advocates of traditional workplaces, emphasise that regular face-to-face collaboration speeds up creative problem solving and helps young staff learn practical habits from senior colleagues.",
+        "note": "young staff 对应“职场新人”（选项索引 2）。",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "2005–2020 年间，某市绿茶消费占比从 48% 急剧跌至 19%；句式 B：experience/show + 形容词 + 趋势名词（如 experienced a sharp rise）。",
+        "note": "“急剧跌至”对应 sharp decline（选项索引 1）。",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "旧图北侧的砖砌礼堂在新图中未被拆除，而是紧邻设计工作室（design studio）向东扩建了建筑占地面积；扩建、延伸与再开发：be expanded / extended eastward。",
+        "note": "对应 was expanded eastward beside a design studio（选项索引 1）。",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Admittedly, narrow skills courses accelerate early employment; however, this view disregards how rapidly specific technologies become outdated.",
+        "note": "紧扣“窄口径实用技能、助力早期就业、忽视特定技术工具快速过时”（选项索引 2）。",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "people who support ↔ proponents of",
+        "note": "support 与 proponents of 同义。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "independence in daily choices ↔ personal autonomy",
+        "note": "independence 与 personal autonomy 同义。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "working closely together ↔ collaboration",
+        "note": "working closely together 与 collaboration 同义。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "harmonise two competing goals ↔ reconcile both priorities",
+        "note": "harmonise two competing goals 与 reconcile both priorities 同义。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "Meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum.",
+        "evidence": "与此同时，紧邻港口的历史仓库已被改造成一座现代艺术博物馆。",
+        "note": "排除干扰项 adjacent with 和主动语态 has repurposed，按被动语态“主语 + has been repurposed into + 宾语”组句。",
+        "unitKey": "L5.4/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "inevitably involve extra expenses ↔ entail certain costs",
+        "note": "involve extra expenses 与 entail certain costs 同义。",
+        "unitKey": "L5.10/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "temporary during a shift ↔ transitional",
+        "note": "temporary during a shift 与 transitional 同义。",
+        "unitKey": "L5.10/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "make small problems look unimportant ↔ eclipse minor drawbacks",
+        "note": "make small problems look unimportant 与 eclipse minor drawbacks 同义。",
+        "unitKey": "L5.10/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "economic wealth and growth ↔ economic prosperity",
+        "note": "economic wealth and growth 与 economic prosperity 同义。",
+        "unitKey": "L5.10/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "This worrying trend is primarily attributable to commercial shifts, yet concerted policy measures can effectively curb it.",
+        "evidence": "这一令人担忧的趋势主要归因于商业转变，但多方协同的政策举措能够有效加以遏制。",
+        "note": "排除干扰项 attributable for commercial 和 I strongly agree with，按“主语 + is primarily attributable to + 原因, yet + 主语 + can effectively curb it.”组句。",
+        "unitKey": "L5.11/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "allocate",
+        "evidence": "选择将公共资金划拨给偏远乡村数字课堂；Choosing to [0] public funds to rural digital classrooms",
+        "note": "allocate ... to 意为“将……划拨给……”。",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "equitable",
+        "evidence": "从而确保偏远乡村儿童享有更加公平合理的学习机会；ensures more [1] learning opportunities for children in remote villages.",
+        "note": "equitable 意为“公平合理的”。",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

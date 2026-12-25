@@ -1,0 +1,239 @@
+{
+  "unitId": "L4.6",
+  "stageId": "stage_4",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "interviewing twelve hospitals 搭配误（访谈对象应为人）；sounds...含表语",
+        "itemId": "L4.6/slide/L4.6_s1",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "we should narrow含主语却标verb；narrow our questionnaire to 搭配不当",
+        "itemId": "L4.6/slide/L4.6_s2",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR",
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "they reached a compromise 误标verb；从句谓语误标modifier，using 修饰略歧义",
+        "itemId": "L4.6/slide/L4.6_s3",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "ambi(四处奔走求取)+tious 为错拆，实为 amb-(周围)+it-(走)+-ious",
+        "itemId": "L4.6/vocab/starter:rvocab:2574",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.6/vocab/v6:vocab:L4.6:02",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.6/vocab/starter:rvocab:2711",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.6/vocab/v6:vocab:L4.6:04",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.6/vocab/starter:rvocab:0053",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.6/vocab/starter:rvocab:0528",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.6/vocab/v6:vocab:L4.6:07",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "法语后缀实为 -aire（前双写 n），标作 naire 略不严谨，其余准确",
+        "itemId": "L4.6/vocab/starter:listen:0030",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "过去叙事误用tonight；numerical误译数字化；Once the pair reached等角色错标",
+        "itemId": "L4.6/microReading",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 3,
+          "naturalness": 4,
+          "translation_accuracy": 2
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "express doubt over reliability 略缺限定词且与 remain 语义略异",
+        "itemId": "L4.6/drill/0:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "interviewing twelve hospitals 搭配误；sounds...unless 条件句式搭配不当",
+        "itemId": "L4.6/drill/1:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "I happily approve 口语略生硬（I'm happy to approve 更自然），余可",
+        "itemId": "L4.6/drill/2:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "grammarTip称their revised锁定单数有误，their后单复数皆可；例句准确",
+        "itemId": "L4.6/drill/3:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "ethics clearance alone went fine误用alone；teaching wards搭配不当",
+        "itemId": "L4.6/drill/4:mcq_single",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 3,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "cores calibrate cleanly 搭配略生硬（通常校准仪器而非岩芯），其余地道准确",
+        "itemId": "L4.6/drill/5:mcq_single",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "I am not convinced 与 unless 将来条件时态失配（应作 won't be convinced）",
+        "itemId": "L4.6/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      }
+    ]
+  }
+}

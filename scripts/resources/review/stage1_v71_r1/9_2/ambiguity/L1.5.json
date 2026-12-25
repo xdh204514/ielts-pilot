@@ -1,0 +1,69 @@
+{
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "1 (by)",
+        "ambiguous": true,
+        "counterArgument": "选项 by 构成的句子 \"We wait by the bus stop.\" 在英语语法上完全正确且非常地道。题干情景是“在公共汽车站等朋友”（以公交站为汇合地标而非排队候车），母语者在表达于街边公交站等朋友时完全常说 \"wait by the bus stop\"（与 \"wait at the bus stop\" 在实际空间位置与交际含义上高度重合，类似“在门口等”可译作 wait at/by the gate）。此外，题干仅问“应填哪个介词”，并未限定在课件所讲的 in/on/at 范围内（选项中也未放 in/on，反而放入了同样可作地点介词的 by），导致 at 与 by 均站得住脚。",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "[0, 1, 4, 5, 6]",
+        "ambiguous": true,
+        "counterArgument": "题干要求“剥离地点与方式介词短语，点选句子核心【主语】【谓语动词】【宾语】”，仅要求剥离 to town 和 by bus.，并未限定每个成分只点选 1 个中心词或必须排除冠词 The 与数词 twenty。按英语语法，剥离两个介词短语后的完整主语是名词短语 The journey ([0, 1])，谓语是 takes ([4])，宾语（时长补语）是 twenty minutes ([5, 6])——事实上漏掉 twenty 后 \"journey takes minutes\" 在英语中语义会变成“只需要几分钟”，偏离原意。而且同一课程的示范也均将含限定词/数词的完整短语标为主语或宾语（如 L1.5_s3 将 \"The sports facility\" 标为主语，microReading 将 \"only twenty minutes\" 标为 object），因此点选 [0, 1, 4, 5, 6]（或保留数词的 [1, 4, 5, 6]）在语法和题干规则下同样完全成立。",
+        "unitKey": "L1.5/drill/0:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "[0, 1, 2, 5]",
+        "ambiguous": true,
+        "counterArgument": "题干要求“剥离时间介词短语，点选句子的核心【主语】【动词】【地点名词】”。其中【动词】(meet) 和【地点名词】(centre) 限定了词性（单个词），但【主语】是句法成分而非词性，题干未说明“仅选主语中心词、不选限定词 Many”。在英语语法中，本句的完整主语是名词短语 Many people ([0, 1])，且同课第一张幻灯片 L1.5_s1 明确将 \"Many families\"（包含 Many）标注为“主语”。因此点选 [0, 1, 2, 5]（Many people / meet / centre）在英语语法与本课自身体例下均完全成立。",
+        "unitKey": "L1.5/drill/1:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

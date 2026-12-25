@@ -1,0 +1,87 @@
+{
+  "unitId": "L4.3",
+  "stageId": "stage_4",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "While contractors renovate the indoor changing rooms, we must postpone the annual swimming gala.",
+        "ambiguous": true,
+        "counterArgument": "给定的5个有效词块（\"while contractors\" + \"renovate\" + \"the indoor changing rooms\" + \"we must postpone\" + \"the annual swimming gala\"）均采用全小写且不含标点，完全可以在不拆分词块的情况下将 while 时间状语从句前置，拼出 \"While contractors renovate the indoor changing rooms, we must postpone the annual swimming gala.\"。该语序在英语语法和雅思评分标准下完全自然地道，且更直接贴合中文提示「在承包商翻新室内更衣室期间，我们必须将一年一度的游泳盛会推迟。」的从句前置顺序；尽管 grammarHint 给出了“主句 + while 从句”的提示，但中文题干本身并未强制限定主从句先后顺序，在双模式（拼块或自主拼写）作答中仅接受主句在前的唯一标准答案存在真实歧义。",
+        "unitKey": "L4.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

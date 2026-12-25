@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.6",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "选项 2：\"Raising city-centre parking fees lowers daily car entries and encourages drivers to avoid solo trips into central shopping streets.\"（对应教学红线：\"全篇只写“涨油价能减少开车”（完全没回应最高级 best！不与其他方案对比，无法论证“最佳”）\"）",
+        "note": "选项 0 有与其他方案对比，选项 1 完全偏离到测速摄像头，选项 2 只夸提高停车费有效而未横向对比其他方案。",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "选项 1：\"Investing school funds in outdoor sports fields builds physical stamina and teaches teenagers teamwork through weekly class matches.\"（对应教学红线：\"若只夸 A（税收资助）好，全文只字未提 B（门票收费）的局限或短板（shortcomings），就会被判只回应了一半题目（partial response）\"）",
+        "note": "选项 0 同时对比了 sports fields 和 computer rooms，选项 2 偏离到社区企业赞助青少年体育，选项 1 只写运动场 A、完全漏写电脑室 B。",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "选项 0：\"Offering optional after-school gardening clubs allows curious teenagers to explore plant science at their own relaxed weekend pace.\"（对应教学法则：\"动作强度：schools should mandate unpaid service（争论焦点是该不该强制 mandate，只夸志愿服务有益却不回应“强制”依然偏题）\"）",
+        "note": "选项 0 用 optional（自愿选修）偷换了题干的 mandate（强制要求）。",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"In practice, cities such as Vienna and Tokyo show that dependable, affordable rail networks attract drivers voluntarily rather than punishing ordinary working families.\"",
+        "note": "原文明确提及 Vienna（维也纳）与 Tokyo（东京）。",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "answer": "Raising fuel taxes offers only a superficial fix, whereas expanding affordable rail networks provides a more viable solution.",
+        "evidence": "中文要求：\"提高燃油税仅能提供治标不治本的权宜之计，而扩建平价铁路网络才提供了更可行的解决方案。\" 句法主干：Raising fuel taxes offers only a superficial fix, whereas expanding affordable rail networks provides a more viable solution.",
+        "note": "排除错误干扰词块 viably solutions 与 offer superficial。",
+        "unitKey": "L5.6/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Funding public museums through general taxes rather than admission fees ensures fair cultural access for low-income families.",
+        "evidence": "中文要求：\"（双边比较 A rather than B）通过公共税收而非门票收费来资助博物馆，能确保低收入家庭享有公平的文化获取机会。\" 句法主干：Funding public museums through general taxes rather than admission fees ensures fair cultural access for low-income families.",
+        "note": "排除主谓不一致及搭配错误干扰项 ensure fair access 与 rather of admission fees。",
+        "unitKey": "L5.6/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "While volunteering builds social empathy, high schools should not mandate unpaid work for every teenager.",
+        "evidence": "中文要求：\"（范围锁定：高中生 + 无偿劳动 + 强制）虽然志愿服务能培养社会同理心，但高中不应强制要求每位青少年参加无偿工作。\" 句法主干：While volunteering builds social empathy, high schools should not mandate unpaid work for every teenager.",
+        "note": "英语让步状语从句 While 不与 but 连用，且应使用动词原形 mandate 而非形容词 mandatory，因此排除 but high schools 与 should not mandatory。",
+        "unitKey": "L5.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "viable",
+        "evidence": "zhChain 第一环：\"在远郊缺乏切实可行的公共交通线路时\"，对应 sentenceTemplate 中 \"Where outer suburbs lack [0] public transport\" 及 wordBank 词条 \"viable\"。",
+        "note": "viable 对应“切实可行的”。",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "shortcomings",
+        "evidence": "zhChain 第二环：\"单独加税本身存在明显的政策短板\"，对应 sentenceTemplate 中 \"fuel taxes alone have clear [1]\" 及 wordBank 词条 \"shortcomings\"。",
+        "note": "shortcomings 对应“短板”。",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem \"only treats surface symptoms\" 对应 paraphraseOptions[3] \"offers only a superficial fix\"。",
+        "note": "仅处理表面症状即只提供治标不治本的表面方案。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem \"choose public taxes instead of ticket fees\" 对应 paraphraseOptions[1] \"use taxes rather than admission fees\"。",
+        "note": "instead of ticket fees 同义改写为 rather than admission fees。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem \"comprehensive and all-round\" 对应 paraphraseOptions[0] \"holistic\"。",
+        "note": "全面综合即 holistic。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem \"officially require unpaid service\" 对应 paraphraseOptions[2] \"mandate unpaid service\"。",
+        "note": "officially require 同义改写为 mandate。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

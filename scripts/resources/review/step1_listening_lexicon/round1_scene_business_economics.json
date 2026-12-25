@@ -1,0 +1,38 @@
+{
+  "round": 1,
+  "sceneId": "scene_business_economics",
+  "result": {
+    "checkedCount": 68,
+    "rejected": [
+      {
+        "reason": "POS mismatch: `pos` is `adj.` but `zh` (\"细微隐蔽的变化\") translates the noun phrase \"subtle shifts\" instead of an adjective gloss (e.g. \"细微隐蔽的\").",
+        "word": "subtle"
+      },
+      {
+        "reason": "POS mismatch: `pos` is `adj.` but `zh` (\"灵活机动的条款\") translates the noun phrase \"flexible ... terms\" instead of an adjective gloss (e.g. \"灵活机动的\").",
+        "word": "flexible"
+      },
+      {
+        "reason": "Wrong answer variant: `answers` includes `\"17.5%\"`, which duplicates `\"per cent\"` in `contextAfter` (\" per cent of total revenue\"), yielding an ungrammatical/redundant phrase (\"17.5% per cent\").",
+        "word": "17.5"
+      },
+      {
+        "reason": "Inaccurate Chinese gloss: `zh` (\"二百五十万或亿级数字\") is malformed/inaccurate for `250` in \"Secured 250 million euros in funding\" (which is 250 million / 两亿五千万, not \"二百五十万或亿级数字\").",
+        "word": "250"
+      },
+      {
+        "reason": "Inaccurate Chinese gloss: `zh` (\"三点二亿出口额\") is off by a factor of 10 for \"Exports reached 3.2 billion pounds last year\" (`3.2 billion` is 32亿, not 3.2亿).",
+        "word": "3.2"
+      },
+      {
+        "reason": "Wrong answer variant: `answers` includes `\"£45.5\"`, which is invalid GBP currency formatting (pounds and pence must retain two decimal places, i.e., `£45.50`).",
+        "word": "£45.50"
+      },
+      {
+        "reason": "Context/audio mismatch: `contextBefore` states \"Minimum order price: \", whereas `speakText` (\"After applying the seasonal discount, the unit price drops to eighteen pounds seventy-five wholesale.\") mentions a seasonal discounted unit price and makes no reference to a minimum order price.",
+        "word": "£18.75"
+      }
+    ],
+    "summary": "Reviewed all 68 items for scene_business_economics; rejected 7 items due to POS mismatches in Chinese glosses (subtle, flexible), inaccurate numeric Chinese glosses (250, 3.2), invalid answer variants (17.5%, £45.5), and a context-to-audio mismatch (£18.75)."
+  }
+}

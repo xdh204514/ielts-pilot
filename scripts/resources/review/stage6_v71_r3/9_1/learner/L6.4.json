@@ -1,0 +1,213 @@
+{
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清楚，例句有译文和成分标注；commuters等词未单注，解析未点明为何不选第三项。",
+        "itemId": "L6.4/slide/L6.4_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，代际对比易懂；选项中heritage未注词，解析对比了两项但未说明第三干扰项。",
+        "itemId": "L6.4/slide/L6.4_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，缓冲短语有中文注解；单句含三个新词略密，选项standpoint未注词，解析未排除前两项。",
+        "itemId": "L6.4/slide/L6.4_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词义清晰，补充不规则复数phenomena很实用；属B2高频词，难度适中。",
+        "itemId": "L6.4/vocab/lex:listen:scene_environment_wildlife:phenomenon",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用generation+-al拆解易记，搭配generational divide紧扣板书，释义清楚。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与常搭feel nostalgic for注释清晰，虽属偏高阶词但讲解到位，容易上手。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚，同时区分可自由支配与一次性两义并给搭配disposable income，很实用。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "inter-+act+-ive词根直观易记，音标音节清楚，属于较平滑的进阶词汇。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "tang+-ible词根好记，并提示与虚拟体验对比的使用场景，虽偏高阶但支架充分。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注英式首音节重音并点明“因新技术而淘汰”的语境义，虽为高阶词但释义准确易懂。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目指令与解析清楚，但全文约840词且长难句偏多，accelerates等超纲词未注，全译文略删末段。",
+        "itemId": "L6.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "跟读任务清楚，3句短句复现本课词汇与代际对比结构，逐句配译文，坡度平滑。",
+        "itemId": "L6.4/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "跟读指令清楚，短句复现缓冲起手与让步转折并配逐句译文，练习自然顺手。",
+        "itemId": "L6.4/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现板书核心句，提示明确且点明三单与不可数名词等排除理由，能帮我弄懂错因。",
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼句任务与词汇清楚，但语法提示只列出正确语序，未解释两个干扰项为何语法错误。",
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组同义改写紧扣本课核心词，英文释义简明易懂且配中文与规则标签，坡度合适。",
+        "itemId": "L6.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写挖空与音节提示清晰，精准巩固phenomenon和nostalgic拼写，难度适中。",
+        "itemId": "L6.4/drill/5:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "13题指令清晰、解析定位精准；但780词无译文且含breed/retaining等未注词，叠加微阅读负荷偏重。",
+        "itemId": "L6.4/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦雅思口语 Part 3 表达策略（宏观社会主语、代际对比、即兴缓冲与让步）与7个高阶词汇，所用一般现在时三单、There be、because/while 及 yet 转折均属前期已学语法，未引入全新语法点。整课指令清晰，但微阅读与耐力阅读合计超1600词且含部分未注 B2/C1 词，对 A2/B1 学习者阅读负荷偏重。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

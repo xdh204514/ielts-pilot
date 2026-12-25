@@ -1,0 +1,94 @@
+{
+  "solver": 1,
+  "unitId": "L4.4",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Our volunteer team grew quickly, though our kitchen ovens broke down twice.",
+        "note": "转折词 though 后引出真正的问题（ovens broke down twice），对应选项 2（faced kitchen breakdowns）。",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Our print adverts stayed within budget, whereas school bookings rose well beyond our target.",
+        "note": "school bookings rose well beyond our target 同义改写为 Higher school group attendance（选项 0）。",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Instead of printing new leaflets today, updating the online timetable is our immediate priority.",
+        "note": "Instead of 否定印刷传单，immediate priority 对应选项 1（Updating the timetable）。",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Yet an unexpected rise in school bus visits surprised the reception team. It quickly revealed insufficient coat storage near the ground-floor entrance.",
+        "note": "insufficient coat storage near the ground-floor entrance 对应选项 2（Storage room for coats near the entrance was too small.）。",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "our immediate priority <-> what we must handle first",
+        "note": "immediate priority（当务之急）同义改写为 what we must handle first（必须最先处理的事项）。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "an unexpected rise in visits <-> visitor numbers rose unexpectedly",
+        "note": "名词短语同义改写为动词短语结构。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "insufficient parking spaces <-> not enough room for cars",
+        "note": "insufficient 同义改写为 not enough，parking spaces 同义改写为 room for cars。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "coats, umbrellas, and bags <-> items left at the cloakroom",
+        "note": "具体随身物品（外套、雨伞、包）上位概括为寄存在衣帽间的物品。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3,4",
+        "evidence": "句子为 The(0) museum(1) staff(2) seriously(3) overestimated(4) the(5) exhibition(6) costs.(7)，其中程度副词为 seriously（3），谓语动词为 overestimated（4）。",
+        "note": "不含冠词与名词，按顺序点选程度副词和谓语动词共 2 个词。",
+        "unitKey": "L4.4/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "1",
+        "evidence": "An unexpected delivery delay meant our stage lighting equipment arrived forty minutes late from the hire company.",
+        "note": "暴雨和检票机均未造成延误，舞台灯光设备送达迟到 40 分钟对应选项 1。",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "Instead of moving the stage into the indoor sports hall or changing ticket prices, we have revised our park layout to create a shaded picnic lawn for visiting families.",
+        "note": "Instead of 排除室内体育馆和门票调价，最终新举措为辟出阴凉野餐草坪（选项 2）。",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "answer": "0",
+        "evidence": "When I checked the back path after Tuesday's rain, though, it was very narrow and covered in deep mud.",
+        "note": "照明充足且无送货卡车通行，否定原因是雨后狭窄的后路泥泞不堪（选项 0）。",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "answer": "1",
+        "evidence": "Revising the annual repair budget is our top priority before Thursday. / Let us revise the repair budget this afternoon and leave the posters and bike-shop meetings until next week.",
+        "note": "双方一致同意今天下午先修订年度维修预算，海报和修车行会面推迟到下周，对应选项 1。",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "answer": "We initially overestimated the ticket income, yet the real issue was insufficient parking space.",
+        "evidence": "中文要求：“我们起初高估了门票收入，但真正的问题却是停车空间不足。”；句法主干：We initially overestimated the ticket income (主谓宾) + , yet the real issue was insufficient parking space. (转折并列分句)。",
+        "note": "排除干扰词块 revised breakthroughs 与 unexpected priority，按正确语序组句并规范大小写和句末标点。",
+        "unitKey": "L4.4/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "solver": 1,
+  "unitId": "L4.2",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Visitors booking the weekend pottery workshop must pay an initial deposit of fifteen pounds.",
+        "note": "例句中 an initial deposit 对应表格空格，限填一词且选项 0 为 deposit。",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In the subsequent stage, crushed glass passes through a fine metal filter before entering the packaging line.",
+        "note": "例句中 a fine metal filter 对应空格前的 a metal ____，选项 2 为 filter。",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Applicants must register online by Friday to collect a printed safety catalogue before checking parcel dimensions.",
+        "note": "第 2 行左列已知路标为 Parcel dimensions，例句中出现 parcel dimensions 时须 0.5 秒内换行，对应选项 1 dimensions。",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "These clean pieces pass through a steel filter that traps metal rings and tin bottle lids.",
+        "note": "原文 steel filter that traps ... bottle lids 对应题干 Metal lids caught by a steel ____，选项 1 为 filter。",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "in the next step -> during the subsequent stage",
+        "note": "next step 与 subsequent stage 同义替换。",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "safety inspection of bottles -> cameras inspect each bottle",
+        "note": "inspection of bottles 对应动词短语 cameras inspect each bottle。",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "length, width, and height -> maximum parcel dimensions",
+        "note": "长宽高对应 dimensions（尺寸）。",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "not permanently charged -> a refundable deposit",
+        "note": "不会永久收取费用对应可退还押金 a refundable deposit。",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "pottery",
+        "evidence": "They inspect every bottle by colour so air jets can remove broken pottery before crushing begins.",
+        "note": "原词听写，ONE WORD ONLY。",
+        "unitKey": "L4.2/drill/4:gap_completion::gap0"
+      },
+      {
+        "answer": "filter",
+        "evidence": "The crushed glass passes through a steel filter that pulls out metal lids.",
+        "note": "原词听写，pulls out 对应 to catch，ONE WORD ONLY。",
+        "unitKey": "L4.2/drill/4:gap_completion::gap1"
+      },
+      {
+        "answer": "packaging",
+        "evidence": "Finally, warm air dries the clean glass prior to cardboard packaging.",
+        "note": "原词听写，ONE WORD ONLY。",
+        "unitKey": "L4.2/drill/4:gap_completion::gap2"
+      },
+      {
+        "answer": "deposit",
+        "evidence": "Classes are covered by local funding, though Pottery learners must pay a refundable deposit of fifteen pounds for locker keys.",
+        "note": "原词听写，符合 ONE WORD AND/OR A NUMBER。",
+        "unitKey": "L4.2/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "catalogue",
+        "evidence": "Everyone who books online collects a printed safety catalogue at the front gate.",
+        "note": "原词听写，符合 ONE WORD AND/OR A NUMBER。",
+        "unitKey": "L4.2/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "40",
+        "evidence": "And on the bottom row for Clay Firing, please note that the maximum piece width is 40 centimetres so items fit safely onto our shelves.",
+        "note": "空后已有单位 cm，填入数字 40，符合 ONE WORD AND/OR A NUMBER。",
+        "unitKey": "L4.2/drill/5:gap_completion::gap2"
+      },
+      {
+        "answer": "Digital cameras inspect each glass bottle and then steel filters remove metal lids.",
+        "evidence": "中文要求：数码摄像头会检查每个玻璃瓶，随后钢制过滤器会去除金属瓶盖。句法主干：主语(digital cameras) + 谓语宾语(inspect each glass bottle) + 并列连接(and then) + 主语(steel filters) + 谓语宾语(remove metal lids)。",
+        "note": "排除干扰词块 printed catalogues 与 initial deposits，按语序拼接并首字母大写、句末加句号。",
+        "unitKey": "L4.2/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段图表改写句",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "份额占比更符合",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "纯数据客观趋势",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "衔接s2公交主题",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "典型趋势描述",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "分词状语高亮",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "历史图表过去时",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见对比项",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "静态占比描述",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "62%不可能是一半",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "18%与15%高频序",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "地图现在完成时",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "adjacent方位准",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "典型拆建表达",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "砖块制造经典题",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "流程图被动语态",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "让步平衡论点句",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "经典早学外语",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "经典强制义工题",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见例证城市",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "段落主题句Point",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "段落主题句Point",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "衔接交通拥堵",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "明确观点主旨句",
+        "unitKey": "L5.8/slide/L5.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "让步反驳句型",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "结论段标准句",
+        "unitKey": "L5.8/slide/L5.8_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "AI影响典型行业",
+        "unitKey": "L5.8/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "客观引出反方",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "折中立场表达",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "折中立场表达",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "对应s3员工指导",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "利弊权衡主旨",
+        "unitKey": "L5.10/slide/L5.10_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "利大于弊表达",
+        "unitKey": "L5.10/slide/L5.10_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "衔接农村小微商",
+        "unitKey": "L5.10/slide/L5.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "契合数字金融",
+        "unitKey": "L5.10/microReading::cc"
+      }
+    ]
+  }
+}

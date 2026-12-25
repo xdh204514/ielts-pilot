@@ -1,0 +1,22 @@
+{
+  "stageId": "stage_6",
+  "seed": 2026,
+  "sampleIds": [
+    "L6.8/drill/0:mcq_single",
+    "L6.5/slide/L6.5_s2",
+    "L6.1/drill/6:reading_endurance_sprint",
+    "L6.4/drill/1:speaking_short_shadow",
+    "L6.4/slide/L6.4_s2",
+    "L6.8/drill/3:paraphrase_reflex",
+    "L6.4/drill/4:paraphrase_reflex",
+    "L6.3/microReading",
+    "L6.4/vocab/v6:vocab:L6.4:05",
+    "L6.3/slide/L6.3_s3",
+    "L6.8/vocab/lex:listen:scene_health_psychology:stamina",
+    "L6.1/vocab/v6:vocab:L6.1:07",
+    "L6.1/drill/2:dual_mode_sentence_builder",
+    "L6.3/slide/L6.3_s2",
+    "L6.4/vocab/v6:vocab:L6.4:06",
+    "L6.3/drill/4:dual_mode_sentence_builder"
+  ]
+}

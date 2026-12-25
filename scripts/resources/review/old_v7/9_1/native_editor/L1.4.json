@@ -1,0 +1,199 @@
+{
+  "unitId": "L1.4",
+  "stageId": "stage_1",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "“register online courses”缺介词for（应为register for），属中式误用。",
+        "itemId": "L1.4/slide/L1.4_s1",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/slide/L1.4_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "submit essays宜作their essays；their email宜作email addresses。",
+        "itemId": "L1.4/slide/L1.4_s3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "民间词源：register源自re-+gerere，非reg(规则)+is+ter；选课须配for。",
+        "itemId": "L1.4/vocab/v6:vocab:L1.4:01",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/vocab/starter:rvocab:0063",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/vocab/v6:vocab:L1.4:03",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "非公认词源拆分：sched并非表“时间清单”的词根（原义为纸片scheda+指小后缀-ule）。",
+        "itemId": "L1.4/vocab/starter:listen:0227",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "campus源于拉丁语“田野/场地”，-us为拉丁名词尾缀而非英语词缀，建议注明；余无误。",
+        "itemId": "L1.4/vocab/starter:listen:0466",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/vocab/starter:listen:0084",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/vocab/v6:vocab:L1.4:07",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "register缺for，Clear study habits生硬；to标normal、confirm标宾语有误。",
+        "itemId": "L1.4/microReading",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "every student schedule略生硬，用every student's schedule更自然。",
+        "itemId": "L1.4/drill/0:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复数主语配their assignment宜作assignments；一般现在时decide略生硬。",
+        "itemId": "L1.4/drill/1:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "register their core courses缺介词for（须用register for），属中式误用。",
+        "itemId": "L1.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "register core courses缺for；中文“首份作业”与every assignment不符且漏译。",
+        "itemId": "L1.4/drill/4:causal_chain_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 2,
+          "translation_accuracy": 2
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      }
+    ]
+  }
+}

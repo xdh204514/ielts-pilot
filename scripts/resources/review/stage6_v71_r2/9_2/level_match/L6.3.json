@@ -1,0 +1,81 @@
+{
+  "lessonId": "L6.3",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s1",
+        "note": "中文讲解清晰，例句中仅包含本课目标词 detour、serendipity 和 tranquil，能准确选出“开头首句与结尾总结扣题”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s2",
+        "note": "十字四格分工说明清楚，例句中的目标词 improvise 符合本课要求，能顺利选出“过去式核心动词”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s3",
+        "note": "续航钩用法解释明确，例句含目标词 mentor、memorable，三个英文选项均为 B2 常见表达，能准确识别未来展望句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/microReading",
+        "note": "短文词汇和句式处于 B2 合理范围，第四段集中复现本课目标词，能从第三段迅速定位到 60 秒的限时规则。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/0:speaking_short_shadow",
+        "note": "三句跟读短句围绕 detour、serendipity、tranquil 和 commercialised 展开，配有中文释义，理解与跟读无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/1:speaking_short_shadow",
+        "note": "三句收尾示范运用了本课目标词 mentor 和 memorable，句式自然、中英对照清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "note": "中文提示与词块干扰项设计明确，利用动名词主语与目标词 improvise 可顺利拼出完整句子。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "note": "考查本课目标词 detour、serendipity 与过去分词形容词 commercialised，能够识别干扰项并完成拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/4:dual_mode_sentence_builder",
+        "note": "结合本课“未来展望钩”句型与目标词 mentor、tranquil，能够区分条件句时态干扰项并正确组句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/5:paraphrase_reflex",
+        "note": "四组英文释义直接对应本课目标词 pure serendipity、tranquil、improvise 与 a mentor，词义对应清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/6:sentence_dictation",
+        "note": "语音提示明确指向本课目标词 improvise 和 memorable，其余语境词均为 B1/B2 基础词汇，听写定位顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/7:reading_endurance_sprint",
+        "note": "冰川主题的学科词（如 glacier、gravity、icebergs、bedrock 等）已在 keyVocab 中给出中文注释，其余词汇与长难句符合 B2 阅读耐力要求，13 道小题指令清楚。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

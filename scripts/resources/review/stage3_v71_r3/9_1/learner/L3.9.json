@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清楚、例句有译文；干扰项 stony、currents 缺注释，解析略简未点出同义替换。",
+        "itemId": "L3.9/slide/L3.9_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三大干扰项讲解清楚，解析逐项拆解很实用；选项中 genetic、aids 缺注释但不影响判断。",
+        "itemId": "L3.9/slide/L3.9_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主旨排雷指令清晰；选项 coined 较超纲无注释，解析称其以偏概全略显牵强（例句未提术语）。",
+        "itemId": "L3.9/slide/L3.9_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心高频词，词根词缀拆解清晰，音节与音标准确，易记好用。",
+        "itemId": "L3.9/vocab/lex:read:biodiversity",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "常见生态核心词，构词提示直观，音标释义清晰，难度适中。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "雅思常考词，词根 frag 提示有助记忆，释义与音标清楚。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "关联熟词 volcano 并标明重音位置，便于拼读与词性转换。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "地质专业词对 A2/B1 略偏难，但给了 tectonic plates 搭配注释，很助理解。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出重音和高频搭配 invasive species，贴合阅读语境，记忆负担低。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "学科专词较生僻，但卡片直白解释为“构成珊瑚礁的珊瑚虫”，能看懂。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "化学术语略偏专，但用 carbon 构词并补充了碳酸钙，直接帮读后续文章。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅适中、配完整译文和目标词高亮；geology、organisms 等词未单独注释，解析略简。",
+        "itemId": "L3.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "铺垫后续阅读改写很实用，中英对照清楚；crust、uplift 等词配对前无注释，标签说明略简。",
+        "itemId": "L3.9/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主谓宾任务和解析都很清楚、无生词；但括号内“作答证据请仅按顺序列出”偏机审口吻，略突兀。",
+        "itemId": "L3.9/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定段清晰、解析紧扣排雷法；但 bleach、colonial、vessels 等较多超纲词无注释。",
+        "itemId": "L3.9/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导清晰、双矛盾解析很到位，衔接上文自然；仅 shelves、exposed 缺注释，不碍作答。",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用微阅读内容无生词障碍，引导直指核查要点，解析逐一列出同义对应，清楚好懂。",
+        "itemId": "L3.9/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和句型结构拆解清晰，词块紧扣本课词汇、干扰项易分辨，拼句坡度合适。",
+        "itemId": "L3.9/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦雅思阅读单选题做题策略与排雷方法，未引入新的语法点（仅复现主谓宾、现在进行时与 that 定语从句等已学语法）。整体承接 L3.8 坡度平稳，指令清晰、解析贴合方法；主要改进空间在于长阅读实战题中少量 B2/C1 学术词（如 colonial、bleach、vessels、continental shelves）缺少行内注释，以及 SVO 练习题干尾部带有机审口吻提示。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

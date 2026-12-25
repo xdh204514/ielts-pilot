@@ -1,0 +1,54 @@
+{
+  "lessonId": "L6.8",
+  "stageId": "stage_6",
+  "audioFile": "L6.8.mp3",
+  "audioUrl": "audio/stage_6/L6.8.mp3",
+  "format": "mp3",
+  "bitrateKbps": 96,
+  "durationSec": 8.05,
+  "audioType": "synthetic",
+  "synthesisLabel": "合成语音（Kokoro）",
+  "voicesUsed": [
+    "bf_isabella"
+  ],
+  "source": {
+    "origin": "kokoro_82m",
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "license": "Apache-2.0",
+    "attribution": "Kokoro-82M (hexgrad, Apache-2.0)",
+    "audioType": "synthetic"
+  },
+  "answerWords": [
+    "stamina",
+    "calibrate"
+  ],
+  "cues": [
+    {
+      "cueId": "L6.8_d0_s0",
+      "drillIndex": 0,
+      "drillKind": "sentence_dictation",
+      "turnIndex": 0,
+      "speaker": "A",
+      "voice": "bf_isabella",
+      "text": "Simulating full morning exams builds mental stamina and helps candidates calibrate their exam-day pacing.",
+      "startSec": 0.2,
+      "endSec": 7.85,
+      "audioType": "synthetic"
+    }
+  ],
+  "qc": {
+    "sprite": "scripts/resources/fetch/cache/old_v7_stage6_audio/stage_6/L6.8.json",
+    "audioFile": "L6.8.mp3",
+    "sizeKB": 95.4,
+    "durationSec": 8.05,
+    "cueCount": 1,
+    "wer": 0.0,
+    "answerWordsTotal": 2,
+    "answerWordsMissed": [],
+    "answerWordAccuracy": 1.0,
+    "utmos": 4.4,
+    "minCueUtmos": 4.4,
+    "boundaryCuts": [],
+    "passed": true
+  }
+}

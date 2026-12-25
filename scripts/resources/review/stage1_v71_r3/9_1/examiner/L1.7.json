@@ -1,0 +1,252 @@
+{
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L1.7/slide/L1.7_s1",
+        "objectiveIds": [
+          "L1.7_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "objectiveIds": [
+          "L1.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/slide/L1.7_s3",
+        "objectiveIds": [
+          "L1.7_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v1",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v2",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v3",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v4",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v5",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v6",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v7",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/microReading",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "后两组词尾爆破音主要靠元音时长辨析而非送气，且未直接测字母名 P/B、T/D 拼读。",
+        "itemId": "L1.7/drill/0:minimal_pair",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "未限定填单词或数字，按雅思规范填 15/30 同样成立，答案键仅认英文单词导致答案不唯一。",
+        "itemId": "L1.7/drill/1:sentence_dictation",
+        "objectiveIds": [
+          "L1.7_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 2,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 3
+        },
+        "vetoes": [
+          "E-AMBIGUOUS"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/drill/2:sentence_dictation",
+        "objectiveIds": [
+          "L1.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示“英式两段格式地址项”过度剧透答案；仅听写词汇 postcode 本身，未考查真实邮编拼写。",
+        "itemId": "L1.7/drill/3:guided_listening_cloze",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基础组句题非雅思真实题型，侧重单复数与一般现在时语法，未涉及本课核心听力数字考点。",
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基础组句题非雅思真实题型，仅复现 surname/postcode 词汇，未考查姓氏拼读或邮编格式。",
+        "itemId": "L1.7/drill/5:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/drill/6:sentence_dictation",
+        "objectiveIds": [
+          "L1.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "仅听写词项 surname/postcode 本身而非真实拼读的姓氏与两段邮编，贴合真题考法有限且提示偏剧透。",
+        "itemId": "L1.7/drill/7:sentence_dictation",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 3,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

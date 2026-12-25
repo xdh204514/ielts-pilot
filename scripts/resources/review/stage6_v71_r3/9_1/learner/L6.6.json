@@ -1,0 +1,224 @@
+{
+  "unitId": "L6.6",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "配速规则与中文指令清晰，生词chronological有词汇卡注释并附译文，自测题解析到位。",
+        "itemId": "L6.6/slide/L6.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "让步句抓主句策略易懂，核心词均有注释和译文，自测解析逐项辨析了三个动词词义。",
+        "itemId": "L6.6/slide/L6.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "TFNG三项界线清楚，ambiguous和contradict有注释与译文，解析直指反义冲突。",
+        "itemId": "L6.6/slide/L6.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解清晰，音节划分、音标和中文释义完整，便于A2-B1学习者记忆。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置、词性与语境释义清楚，虽无词根拆解但说明简洁，符合阶段六学术词难度。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解与“唱反调”类比生动好记，音标、音节和释义清晰，难度适中。",
+        "itemId": "L6.6/vocab/lex:read:contradict",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与重音提示明确，中文释义贴合阅读判断题语境，难度符合冲刺阶段。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "发音重音与学术释义清楚，区分“实证观测”与“纯推测”，易于理解。",
+        "itemId": "L6.6/vocab/lex:read:empirical",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "贴心注明英美拼写差异及重音，音标与释义准确，记忆负担适中。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "兼顾英式两种常见读音与场景提示，词义直观，适合作为背景话题词。",
+        "itemId": "L6.6/vocab/lex:listen:scene_environment_wildlife:glacier",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词与7个重点词有注并附全文译文，但近870词且部分B2词未单注，篇幅偏长；理解题解析清晰。",
+        "itemId": "L6.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课四个核心词做同义改写，中文和规则类型清楚；第三组readings作“解读”略偏熟词僻义。",
+        "itemId": "L6.6/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示明确，片段简短易读，生词均有注释或上下文支撑，解析清楚点明未作比较故判NG。",
+        "itemId": "L6.6/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与提示清楚，紧扣让步句主句谓语判FALSE，解析直击反义冲突；个别B2词未单注但不影响理解。",
+        "itemId": "L6.6/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令写明点选3个中心词且不含修饰词，非常清楚；解析准确，但“索引7/9/13”表述略偏技术化。",
+        "itemId": "L6.6/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和分块清楚，语法提示明确解释了时态、复数data主谓一致及非谓语干扰项，非常实用。",
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课配速知识点，句子结构清晰无生词障碍，语法提示明确排除了两处主谓一致干扰项。",
+        "itemId": "L6.6/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写模板与音节词义提示明确，聚焦本课两个核心词，句长适中无额外词汇障碍。",
+        "itemId": "L6.6/drill/6:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与字数要求清晰，13题解析精准定位并辨析干扰项；scrolls/aisles等未注，四题型限时略紧。",
+        "itemId": "L6.6/drill/7:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为阶段六考前冲刺阅读策略课，聚焦18+20+22配速、平行扫读与TFNG核验，未引入全新语法点（让步从句、过去分词定状语、主谓一致均为前序课程旧知复现）。整体指令清晰、解析详实，微阅读与限时模考两篇合计阅读量较大且含少量未单注B2词，但在考前冲刺阶段仍属可接受的耐力训练坡度。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

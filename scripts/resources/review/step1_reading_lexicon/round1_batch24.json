@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "batch": 24,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "Wrong POS in zh: '有偿债能力的' is an adjective sense of 'solvent', whereas the declared pos is 'n.'.",
+        "word": "solvent"
+      },
+      {
+        "reason": "Unnatural/semantically incoherent English in exampleEn ('Temporary barriers helped plug the funding gap...': barriers are obstacles and cannot plug a funding gap) and mismatched translation in exampleZh ('临时措施' translates 'measures', not 'barriers').",
+        "word": "plug"
+      }
+    ],
+    "summary": "Reviewed 120 entries for POS/meaning accuracy in zh, semantic consistency with examples, and naturalness/grammar of exampleEn. Rejected 2 entries (solvent, plug); 118 entries passed."
+  }
+}

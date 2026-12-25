@@ -1,0 +1,76 @@
+{
+  "lessonId": "L5.5",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/slide/L5.5_s1",
+        "note": "选 B（The process comprises eight distinct stages.）。教学区明确强调 comprise 直接接宾语、不加 of，且不能用被动 be consisted of，能够顺利作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/slide/L5.5_s2",
+        "note": "选 A（After two weeks, a tiny caterpillar hatches from the egg and feeds on milkweed leaves.）。自然生命周期用一般现在时主动语态，milkweed leaves 可从上下文推测为一种植物叶子，不影响判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/slide/L5.5_s3",
+        "note": "选 C（Once withered, the tea leaves are rolled to release natural enzymes.）。题干已给出 withered，选项 C 符合“Once + 过去分词”且主从句主语一致（the tea leaves）的规则。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L5.5/microReading",
+        "note": "虽然能通过中文选项和本课知识点猜出选 B，但英文范文出现大量未注释的 C2/专业地质与电力工程词汇（如 baseload、subterranean、permeable、fissures、borehole、mineral scaling），导致 B2 水平难以顺畅读懂原文细节。",
+        "stuckWords": [
+          "baseload",
+          "subterranean",
+          "scaling",
+          "permeable",
+          "fissures",
+          "borehole"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/0:dual_mode_sentence_builder",
+        "note": "拼出：Overall, the diagram illustrates a linear manufacturing process comprising seven main stages, beginning with raw clay extraction. 词块与本课模板完全对应，可顺利排除 comprising of 等干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/1:dual_mode_sentence_builder",
+        "note": "拼出：Once sorted by colour and crushed into shreds, the recycled plastic is thoroughly washed to purify the raw material. 运用本课目标词 purify 与“Once + 过去分词”结构，无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/2:dual_mode_sentence_builder",
+        "note": "拼出：Subsequently, the finished bottles are labelled prior to being packaged and distributed to retail supermarkets. 考查 subsequently、distributed 与 prior to being，可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/3:causal_chain_builder",
+        "note": "填入 [0] condense、[1] distributed。题干与词库均在本课目标词和 B2 词汇范围内，能准确区分主动（condense）与被动（is purified and distributed）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/4:paraphrase_reflex",
+        "note": "配对为：consists of eight stages -> comprises eight stages；after that step -> subsequently；before it is packed -> prior to being packaged；sent out to shops -> distributed to retailers。全部为本课核心替换，顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/5:paragraph_writing",
+        "note": "可按流程图步骤与必用词写出合规段落（如：Overall, glass bottle recycling is a cyclical process comprising six main stages, beginning with bottle collection and ending with retail distribution. Once washed and purified by high-pressure water jets, the glass is ground into cullet. Subsequently, the cullet is melted in a furnace at 1,500°C with silica sand prior to being shaped by automated moulds and distributed to supermarkets.）。步骤中的 cullet 可通过 grinds glass into cullet 上下文推断为碎玻璃料且可直接照抄作图词，不构成理解阻塞。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

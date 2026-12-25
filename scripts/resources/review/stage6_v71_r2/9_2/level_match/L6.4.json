@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.4",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s1",
+        "note": "B2水平顺畅完成。板书清晰说明了Part 3语域升维，targetVocab中的phenomenon和disposable在语境中可理解，正确选出this social phenomenon。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s2",
+        "note": "B2水平顺畅完成。理解generational divide与nostalgic（本课目标词），选出feeling nostalgic for historic streets。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s3",
+        "note": "B2水平顺畅完成。缓冲短语Off the top of my head,已在讲解中给出中文释义，interactive、tangible、obsolete为本课目标词，正确选出Off the top of my head,。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/microReading",
+        "note": "B2水平顺畅读懂短文。全文围绕批判性提问与Part 3语域迁移展开，词汇均在B2范围或本课targetVocab内，根据第三段细节正确选出“第一阶的具体细节提问”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/0:speaking_short_shadow",
+        "note": "B2水平顺畅跟读。三句均有中英文对照，包含本课目标词generational与nostalgic，其余词汇（commuters、intense、residents等）均在B2掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/1:speaking_short_shadow",
+        "note": "B2水平顺畅跟读。句意清晰且附中文翻译，包含本课目标词interactive与tangible，无超纲生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "note": "B2水平顺畅完成拼句：This social phenomenon largely stems from rising disposable income and heavy work pressure among young urban commuters. 干扰项易于辨识。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "note": "B2水平顺畅完成拼句：Off the top of my head, virtual tours offer interactive previews, yet tangible historic objects will never become obsolete. 语法和指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/4:paraphrase_reflex",
+        "note": "B2水平顺畅完成配对。四个选项均直接对应本课targetVocab（disposable income、generational divide、tangible、obsolete），题干解释简洁明了。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/5:sentence_dictation",
+        "note": "B2水平顺畅完成听写填空。两处空缺均为本课核心目标词phenomenon和nostalgic，提示清晰，其余句子成分简单明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/6:reading_endurance_sprint",
+        "note": "B2水平顺畅完成A–F段长阅读及全部13道题（标题匹配、TFNG、单字填空与选择题）。较难词汇（persistence、maturation、authority、intelligibility、contrasts、adverts、gradual）已在keyVocab中给出中文注释，未出现妨碍理解的未注释超纲词或超纲语法。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

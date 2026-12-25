@@ -1,0 +1,39 @@
+{
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "By repeating short dialogues, new learners improve their English pronunciation.",
+        "ambiguous": true,
+        "counterArgument": "使用完全相同的 5 个正确词块（by repeating + short dialogues + new learners + improve + their English pronunciation），将表方式/手段的介词短语前置构成“By repeating short dialogues, new learners improve their English pronunciation.”在英语语法和雅思评分标准下完全地道自然（且该句式在雅思写作中属于常见高分句式变化），语义也完全忠实于中文提示“新学员通过跟读简短对话来改善他们的英语发音。”。词块本身均未大写（new learners 为小写）且不包含标点，题干（zhPrompt）未限定方式状语必须置后；虽然 grammarHint 建议将介词短语放句尾，但提示属于辅助提示而非作答限制（正常做题时学生可能不展开提示，且在双模式拼写输入中可直接加逗号写出该前置语序），仅接受句尾语序作为唯一标准答案存在真实歧义。",
+        "unitKey": "L1.1/drill/3:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

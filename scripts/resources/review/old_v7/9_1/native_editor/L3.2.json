@@ -1,0 +1,201 @@
+{
+  "unitId": "L3.2",
+  "stageId": "stage_3",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "telegraph apparatus 略生硬（常用 cable）；Lloyds 指劳合社应作 Lloyd's。",
+        "itemId": "L3.2/slide/L3.2_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "maritime trials 不如 sea trials 地道；中译增译了因果“使”与“海运”。",
+        "itemId": "L3.2/slide/L3.2_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "became obsolete 标为 verb 略宽泛，实为系动词 became 加表语形容词 obsolete。",
+        "itemId": "L3.2/slide/L3.2_s3",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.2/vocab/starter:rvocab:0979",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "morphemeTip 把拉丁词根 pat-（敞开/公开）错释为“公开特许状”，系倒推词义的民间词源。",
+        "itemId": "L3.2/vocab/starter:rvocab:1468",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "+ time 未标明为拉丁后缀，易误解为时间；naval 指海军的，作 maritime 替换词略偏。",
+        "itemId": "L3.2/vocab/starter:rvocab:1065",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "ob- 并不表“不再”，solete 亦非公认英语词根（-ete 为拉丁分词尾），属于牵强拆词。",
+        "itemId": "L3.2/vocab/starter:rvocab:0467",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "morphemeTip 将拉丁名词后缀 -atus 杜撰释为“器械”，属于非公认的倒推式词缀拆分。",
+        "itemId": "L3.2/vocab/v6:vocab:L3.2:05",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "“开路先锋 + eer”未拆出真实词源 pion（步兵），且 -eer 表“人”而非动词，属不规范拆分。",
+        "itemId": "L3.2/vocab/starter:rvocab:0253",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "英语中并无 -dise 后缀，merchandise 实际源自法语 marchand + 名词后缀 -ise。",
+        "itemId": "L3.2/vocab/starter:listen:1131",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "劳合社缺撇号应作 Lloyd's；obsolete 错标 object，多处宾语与并列主句错标 modifier。",
+        "itemId": "L3.2/microReading",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 3,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "engineer Brunel 缺冠词 the（职业名词配单姓不可省），应作 the engineer Brunel。",
+        "itemId": "L3.2/drill/0:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "copper telegraphs 搭配略生硬（通常为 copper telegraph cables），其余无误。",
+        "itemId": "L3.2/drill/1:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "arranged randomly across time 属中式生造，语义偏离；helped 漏译。",
+        "itemId": "L3.2/drill/2:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 2,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "undersea apparatus 跨越海峡搭配略生硬（常用 cable），narrow sea straits 略重复。",
+        "itemId": "L3.2/drill/3:tfng_guided",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

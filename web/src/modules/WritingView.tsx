@@ -7,6 +7,7 @@ import {
   evaluateStar3,
   recordPracticeActivity,
 } from '../db/db';
+import { LocalGrammarHintsPanel } from '../components/LocalGrammarHintsPanel';
 import { playSuccessDing } from '../engine/soundEffects';
 import { runLocalWritingCheck } from '../engine/writingCheck';
 import {
@@ -16,6 +17,23 @@ import {
   runDirectApiEssayReview,
 } from '../providers/aiCoach';
 import type { AiEssayReview } from '../types/pack';
+
+const WRITING_ARCHETYPE_LABELS: Record<string, string> = {
+  transport_trends: '折线图',
+  energy_comparison: '柱状图',
+  household_spending: '静态表格',
+  education_digital: '混合图表',
+  media_demographics: '年龄分层表',
+  process_diagram: '流程图',
+  map_redevelopment: '地图变迁',
+  government_spending: '同意与否',
+  work_technology: '利弊权衡',
+  higher_education: '双边讨论',
+  environment_policy: '政策评估',
+  urban_heritage: '价值权衡',
+  crime_justice: '原因与方案',
+  media_algorithms: '影响与对策',
+};
 
 interface WritingViewProps {
   initialTaskType?: 'task1' | 'task2';
@@ -389,7 +407,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                       : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400'
                   }`}
                 >
-                  题 {i + 1}
+                  题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.topicTag] || p.topicTag}
                 </button>
               ))}
               <span className="ml-1 font-bold text-slate-700 dark:text-slate-200 truncate max-w-[240px]">
@@ -599,6 +617,8 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   </div>
                 );
               })()}
+
+              {wordCount >= 12 && <LocalGrammarHintsPanel text={essayText} />}
 
               {review && (
                 <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3 text-xs sm:text-sm">

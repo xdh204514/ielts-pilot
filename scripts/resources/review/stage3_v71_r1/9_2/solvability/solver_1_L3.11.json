@@ -1,0 +1,184 @@
+{
+  "solver": 1,
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "A large wind farm spreads hundreds of turbines across wide countryside, yet farmers still cultivate crops on the land between them.",
+        "note": "",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "把每种顺序题（判断、填空、单选）前两题的醒目锚点（年份、国名、专名、数据）装进『锚点篮』",
+        "note": "",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "一旦你在 C 段撞见了 Q5 的醒目锚点（如 `Denmark` 或 `1930`），就能 100% 确定 Q4 一定夹在 Q3 结束位置与 C 段该锚点之间，立即三明治回查即可秒杀。",
+        "note": "",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "However, the International Energy Agency notes that stronger grids and flexible demand manage fluctuating output effectively.",
+        "note": "",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "zero fuel cost while operating <-> no running fuel expenses during generation",
+        "note": "",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "follow the Sun across the sky <-> use tracking systems to face daylight",
+        "note": "",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "stop light from reaching roots <-> block sunlight to slow algae growth",
+        "note": "",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "achieve full oil independence <-> reach complete domestic self-sufficiency in oil",
+        "note": "",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "句法主干：panels（主语核心名词，index 1）+ generate（谓语动词，index 2）+ electricity（宾语核心名词，index 4）",
+        "note": "",
+        "unitKey": "L3.11/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "tracking",
+        "evidence": "some sites install automatic tracking frames that follow the Sun's daily path across the sky to produce more electricity than fixed panels.",
+        "note": "ONE WORD ONLY; 'tracking' directly corresponds to following the Sun.",
+        "unitKey": "L3.11/drill/2:gap_completion::gap0"
+      },
+      {
+        "answer": "crops",
+        "evidence": "yet farmers continue raising animals or planting crops on the ground between towers.",
+        "note": "",
+        "unitKey": "L3.11/drill/2:gap_completion::gap1"
+      },
+      {
+        "answer": "Denmark",
+        "evidence": "By 2020, wind energy generated about nineteen percent of national electricity in Denmark, eleven percent in Spain and Portugal, and nine percent in Ireland.",
+        "note": "",
+        "unitKey": "L3.11/drill/2:gap_completion::gap2"
+      },
+      {
+        "answer": "0",
+        "evidence": "As a result, Brazil, which formerly imported a major share of its domestic oil, reached full independence in oil supplies.",
+        "note": "TRUE (index 0)",
+        "unitKey": "L3.11/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "In an enclosed hydroponics system, a motor continuously circulates nutrient-rich water through a filtered tank.",
+        "evidence": "中文要求：在封闭的水培系统中，电动机通过过滤后的水箱持续循环富含营养的水。",
+        "note": "",
+        "unitKey": "L3.11/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "A standard closed unit relies on several linked mechanical parts working together smoothly. A central tank holds the nutrient solution, while an electric motor pumps the liquid steadily... Farmers also install a fine filter...",
+        "note": "",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "this mist-based method gives hanging roots direct access to oxygen... Space scientists at NASA take a strong interest in mist farming... Nevertheless, mist units remain clearly more expensive to build and maintain than standard water-based hydroponics setups.",
+        "note": "",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "The earliest published book examining land plants grown without soil was written by Francis Bacon and printed in 1627, one year after his death.",
+        "note": "TRUE (index 0)",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "and workers steady each plant stem inside marble-sized porous stone pebbles baked at high heat strictly for physical support.",
+        "note": "FALSE (index 1)",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "More than three centuries later, in 1930, a scientist at the University of California, Berkeley, announced that water-solution culture could support commercial crop production on a meaningful farming scale. (No comparison of vegetable sales against soil farms is stated.)",
+        "note": "NOT GIVEN (index 2)",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "and any breakdown in the water pump leaves exposed roots with very little reserve water until repairs finish.",
+        "note": "TRUE (index 0)",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E notes mist systems have grown tomatoes; Paragraph F describes flood-and-drain units without any comparison of tomato harvest weight between the two methods.",
+        "note": "NOT GIVEN (index 2)",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "answer": "filter",
+        "evidence": "Farmers also install a fine filter along the return path to capture loose particles and collected waste before the liquid returns to the main tank.",
+        "note": "",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "answer": "foil",
+        "evidence": "staff wrap containers in black plastic or metal foil to keep daylight away from the solution.",
+        "note": "",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "answer": "gravity",
+        "evidence": "A storage tank sits slightly higher than the crop beds so gravity pulls the liquid gently downward past the plants into a lower basin",
+        "note": "",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "answer": "oxygen",
+        "evidence": "Invented in 1983, this mist-based method gives hanging roots direct access to oxygen",
+        "note": "",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "and farmers replace the entire batch every week or two to keep nutrient levels balanced.",
+        "note": "",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "answer": "1",
+        "evidence": "However, its channels must maintain an even slope so water never pools in flat spots",
+        "note": "",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "answer": "2",
+        "evidence": "Space scientists at NASA take a strong interest in mist farming because controlling a fine spray is much easier than managing open liquids floating in zero gravity.",
+        "note": "",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "answer": "3",
+        "evidence": "Meanwhile, gravity-fed wick setups position a high water tank above potted plants so water moves downward in a controlled flow and rises softly into pots without using electricity.",
+        "note": "",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q15"
+      }
+    ]
+  }
+}

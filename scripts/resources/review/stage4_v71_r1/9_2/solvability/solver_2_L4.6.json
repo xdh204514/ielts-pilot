@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L4.6",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "I see your point, Leo, yet interviewing staff at twelve hospitals in two weeks sounds overly ambitious. (overly ambitious 意指“摊子铺太大，期限内做不完”)",
+        "note": "solvable",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "最高级赞同 I couldn't agree more（否定比较级 = 100% 完全赞成！）。 / I could not agree with you more.",
+        "note": "solvable",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Since Maya remained dubious about phone calls, both students reached a compromise and chose short online forms.",
+        "note": "solvable",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Research partner Maya was not fully convinced by postal forms either. She remained dubious about whether tired night-shift nurses would post envelopes back without reminders.",
+        "note": "solvable",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "make a valid argument <-> raise a well-founded point",
+        "note": "solvable",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "remain dubious about <-> express doubt over reliability",
+        "note": "solvable",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "I could not agree more <-> completely share the same view",
+        "note": "solvable",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "phone calls, mail, and tablet forms <-> survey collection methods",
+        "note": "solvable",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "I appreciate your enthusiasm, Ben, yet analysing five hundred interviews in a six-week term sounds rather ambitious. The ethics form itself passed smoothly last week, so time is the real hurdle.",
+        "note": "solvable",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "What if we meet halfway and run a ten-question mobile survey along three busy cycle lanes? / You make a valid point, Sarah. Let us reach a compromise and narrow the survey to three local cycle lanes using mobile phones.",
+        "note": "solvable",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "answer": "2",
+        "evidence": "I think we should remove that historical section completely. / I could not agree with you more, Chloe! Cutting it gives us room for our shopper data.",
+        "note": "solvable",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Wouldn't it be wiser to test your short questionnaire at one local market nearby first? / Deal. One local market trial first thing on Saturday morning.",
+        "note": "solvable",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq1"
+      },
+      {
+        "answer": "Both students reached a practical compromise and agreed to narrow the scope of their clinic survey.",
+        "evidence": "中文要求：两名学生达成了切实可行的折中方案，并同意缩小诊所调研的范围。句法主干：Both students (主语) reached (谓语1) a practical compromise (宾语1) and agreed to narrow (并列谓语2) the scope of their clinic survey (宾语2).",
+        "note": "solvable",
+        "unitKey": "L4.6/drill/7:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

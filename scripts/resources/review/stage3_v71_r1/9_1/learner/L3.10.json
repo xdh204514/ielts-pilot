@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.10",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和板书例句清晰，生词有中文对照，坡度平顺；解析点出并列信号与正解，若简述干扰项排除会更好。",
+        "itemId": "L3.10/slide/L3.10_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚，例句配中文译文，衔接L3.9自然；解析讲明同义等价，但选项是整句，提“语法衔接”略显生硬。",
+        "itemId": "L3.10/slide/L3.10_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，坡度合理，解析讲清正解与移花接木陷阱；仅选项B的exclusively、corporate未注释。",
+        "itemId": "L3.10/slide/L3.10_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、词根提示和中文释义均清晰准确，贴合本课阅读主题，难度适合A2–B1进阶。",
+        "itemId": "L3.10/vocab/L3.10_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词缀拆分（pre-+serv）直观易记，音标和释义清楚，适合当前水平掌握。",
+        "itemId": "L3.10/vocab/L3.10_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与重音标注清晰，释义结合机械滚筒语境，便于理解印刷机主题阅读。",
+        "itemId": "L3.10/vocab/L3.10_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心雅思高频词，重音提示明确，中文释义清楚，符合本课难度坡度。",
+        "itemId": "L3.10/vocab/L3.10_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音和词义说明清楚，作为B2阅读高频词提前配卡注释很贴心。",
+        "itemId": "L3.10/vocab/L3.10_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词拆解（type+setting）直观好懂，能有效降低印刷主题微阅读生词阻力。",
+        "itemId": "L3.10/vocab/L3.10_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音与中文释义清晰，举例关联下文阅读，若顺带注明Dewey为“杜威”更贴心。",
+        "itemId": "L3.10/vocab/L3.10_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确标注动词与名词双词性及重音，精准对应微阅读中的patented用法，很实用。",
+        "itemId": "L3.10/vocab/L3.10_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干和解析清晰，篇幅句长坡度合理；虽有全文译文，但carved、flatbed等B2词未单注。",
+        "itemId": "L3.10/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标题“四连配”易懂，坡度合适；有中译对照，但第3、4组标签（反义否定/上下义归纳）偏抽象，缺说明。",
+        "itemId": "L3.10/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文指令具体到词数与顺序，句子短且词汇熟悉，解析把主干和修饰成分都交代得很清楚。",
+        "itemId": "L3.10/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，解析定位准；但长文缺注释，scribes、baked tablets、manuscripts等超纲词未注。",
+        "itemId": "L3.10/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示步骤清晰，生词基本已覆盖，片断短小坡度好，解析明确对比原文与题干矛盾。",
+        "itemId": "L3.10/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示已顺带释义资助与财富，衔接上节无端比较考点，解析清晰说明为何判NOT GIVEN。",
+        "itemId": "L3.10/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和句型结构说明直观，词块全源自本课已学词汇，难度适中且干扰块区分明显。",
+        "itemId": "L3.10/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为阅读题型策略课（并列信息题与句首配句尾），未引入新语法点，主要复用已学的SVO主干、并列谓语与主谓一致等知识。整体指令清晰、词汇卡和微阅读坡度衔接L3.9顺畅，TFNG与造句练习解析实用；主要短板在实战长文（Libraries）近400词且缺少keyVocab注释，存在较多未注B2–C1超纲词（如scribes、baked tablets、manuscripts、monasteries、lieutenant、solely等），易给A2–B1学习者带来阅读卡顿。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

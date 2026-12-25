@@ -1,0 +1,82 @@
+{
+  "solver": 2,
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "某市绿茶消费占比从 48% 急剧跌至 19%。结合本页「experience/show + 形容词 + 趋势名词」句型 -> Green tea consumption experienced a sharp decline over the fifteen-year period.",
+        "note": "",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "某市有声书（audio book）销售额持续攀升并在 2016 年反超电子书（digital）销售额；结合反超分词句型「, surpassing B in [交叉年份]」-> Audio book sales climbed steadily over the decade, surpassing digital sales in 2016.",
+        "note": "",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "水电（hydro power）将升至 45% 并超过风电（wind power）；结合未来预测结构「is projected to surpass...」-> Hydro power is projected to surpass wind power by 2035.",
+        "note": "",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Looking ahead to the forecast period, the rail travel share is projected to climb modestly and then stabilise near 65% between 2030 and 2035.",
+        "note": "",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "answer": "Between 2010 and 2020, the share of urban rail travel experienced a sharp rise, eventually surpassing private car usage to reach 64%.",
+        "evidence": "中文要求：2010 年至 2020 年间，城市铁路出行的份额经历了急剧上升，最终超过私家车使用率并达到 64%。（时间状语 Between 2010 and 2020, + 主语 the share of urban rail travel + 谓语宾语 experienced a sharp rise, + 分词伴随结果 eventually surpassing private car usage to reach 64%.）",
+        "note": "",
+        "unitKey": "L5.2/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "After fluctuating mildly for five years, print newspaper sales plummeted and eventually stabilised at roughly 15%.",
+        "evidence": "中文要求：在温和波动五年后，纸质报刊销量骤降，并最终在 15% 左右趋于平稳。（时间状语 after fluctuating mildly for five years, + 主语 print newspaper sales + 并列谓语 plummeted and eventually stabilised at roughly 15%.）",
+        "note": "",
+        "unitKey": "L5.2/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Offshore wind output doubled before 2024 and is projected to surpass coal power before 2035.",
+        "evidence": "中文要求：海上风电产量在 2024 年前翻了一番，并预计在 2035 年前超过燃煤发电。（主语 offshore wind output + 过去时谓语 doubled before 2024 + 并列未来预测谓语 and is projected to surpass coal power before 2035.）",
+        "note": "",
+        "unitKey": "L5.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "6,7,10",
+        "evidence": "句法主干：主语中心名词 travel (index 6) + 核心谓语动词 experienced (index 7) + 宾语中心名词 surge (index 10)，对应原句 Between 2010 and 2024, urban rail travel experienced a dramatic surge before stabilising.",
+        "note": "",
+        "unitKey": "L5.2/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "teaching 说明「将平淡的 increased sharply 升级为 experienced a dramatic rise」，对应选项 0: experienced a dramatic rise。",
+        "note": "",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "teaching 说明「plummet（垂直暴跌，替换 fell very suddenly）」，对应选项 3: plummeted。",
+        "note": "",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "teaching 说明「stabilise at + 数值（在某数值企稳走平，替换 levelled off after rising）」，对应选项 2: stabilised。",
+        "note": "",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "teaching 说明未来预测被动结构「is projected to surpass...」，与 stem「is expected to overtake coal by 2035」同义，对应选项 1: is projected to surpass coal by 2035。",
+        "note": "",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

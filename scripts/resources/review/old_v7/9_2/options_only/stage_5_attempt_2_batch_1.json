@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "综述无具体数字与原因",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "语法及介词搭配正确",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "无语义重复或臆测原因",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "总体段留白细节段展开",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "名词化搭配语法正确",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "主动分词伴随表反超",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "未来预测被动语态正确",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "句式丰富且含未来预测",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "静态占比突出主导极值",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "that指代单数名词",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "并列项与数值一一对应",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "静态图分层与倍数打包",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "未来地图规划表达规范",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "方位介词搭配规范",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "单数建筑拆除搭配准确",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "地图题空间推进与被动",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "主动态用法语法正确",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "生物周期一般现在主动",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "分词主语一致且被动",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "流程图总步数语态切换",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "反驳绝对词多维论证",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "扣题对比小学与中学",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "紧扣强制无偿与高中生",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "让步转折引出综合方案",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "因果链条清晰推结论",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "避免伪造数据个人轶事",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "负向词搭配语感准确",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "主题句机制结果微例",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "让步加明确立场无套话",
+        "unitKey": "L5.8/slide/L5.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "让步拆穿盲区扳回立场",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "结论段同义重申收束",
+        "unitKey": "L5.8/slide/L5.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "限定优势后反驳立立场",
+        "unitKey": "L5.8/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "第三方归因公允述反方",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "归因壳剥离他人与己方",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "四段式首尾呼应表态",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "双边归因加个人裁决",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "先抑后扬突出优势压倒",
+        "unitKey": "L5.10/slide/L5.10_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "让步表面红利论深远弊",
+        "unitKey": "L5.10/slide/L5.10_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "深挖因果机制递进微例",
+        "unitKey": "L5.10/slide/L5.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "减重弊端加码优势对比",
+        "unitKey": "L5.10/microReading::cc"
+      }
+    ]
+  }
+}

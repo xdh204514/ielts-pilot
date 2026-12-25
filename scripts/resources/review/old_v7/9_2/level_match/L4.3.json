@@ -1,0 +1,63 @@
+{
+  "lessonId": "L4.3",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s1",
+        "note": "选 postponed。通过例句语境能直接看出 postponed 替换了题干中的 delayed，shortage 对应 a lack of，生词都在本课目标词或 B1-B2 可理解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s2",
+        "note": "选 helmets are complimentary。例句结合讲解说明很清晰，complimentary 对应题干的 at no extra cost，没有超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s3",
+        "note": "选 bottles（注意题干要求 ONE WORD ONLY）。prohibit 对应 are not permitted，glass 已在题干中给出，规则和词义都很明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/microReading",
+        "note": "选 November。文中明确提到 postpone our popular annual swimming gala ... until the third weekend of November，虽然个别细节词（如 timber beams、aquatics wing、bylaws）偏书面，但不影响整体理解和定位答案；refurbishment 在前面幻灯片刚出现过 refurbishing，也能顺利对应。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/0:paraphrase_reflex",
+        "note": "配对完成：complimentary refreshments ↔ snacks provided free of charge；roof renovation work ↔ contractors renovate the roof；mandatory safety briefing ↔ no one may skip the induction；held once every twelve months ↔ an annual tournament。均为本课目标词及刚出现过的场景词，指令清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/1:paraphrase_reflex",
+        "note": "配对完成：postpone the opening ceremony ↔ put the launch back by a week；due to a lack of staff ↔ facing an acute staff shortage；two unfilled job openings ↔ two positions remain vacant；cameras, tripods, and flashlights ↔ prohibited photography gear。即便 tripods 或 acute 不算高频，也能通过同组其他常见词顺利完成配对，没有卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/2:sentence_dictation",
+        "note": "两空分别填 mandatory 和 complimentary。重音与弱读提示准确，两个空考的都是本课 targetVocab，句型简单易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/3:guided_listening_cloze",
+        "note": "空缺处填 shortage。语法提示（an unexpected ___ of + 复数名词）和上下文 owing to 对应题干 lack of 很直观，顺利锁定目标词 shortage。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/4:dual_mode_sentence_builder",
+        "note": "拼句为：While contractors renovate the indoor changing rooms, we must postpone the annual swimming gala.（排除干扰项 vacant shortages 和 strictly prohibited）。时间状语从句和本课目标词都符合 B1→B2 水平，作答顺畅。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

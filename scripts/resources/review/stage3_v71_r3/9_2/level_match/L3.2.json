@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.2",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s1",
+        "note": "选 B（asphalt 与 concrete）。中文讲解清晰，例句词汇在 A2–B1 及本课 targetVocab 范围内，能直接区分一级数字专名锚点与二级具体材料铜锚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s2",
+        "note": "选 C（句子填空题、判断题与句首配句尾）。根据板书对顺序题型与乱序题型的分类可顺利作答，无生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s3",
+        "note": "选 A（词组 in Tokyo after sunset）。能顺利区分由专名与时间构成的定位锚点和谓语动词核心考点，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/microReading",
+        "note": "选 A（The closing section about cars, factories, and new shade trees）。通过定位句末 planners 与 plant more shade trees to slow urban warming 可快速匹配答案；短文生词均为本课 targetVocab 或 B1 常见词（moist 等可通过上下文 water evaporate 理解），句法清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/0:svo_spotter",
+        "note": "点选 surfaces、absorb、sunlight。asphalt 与 absorb 为本课目标词，其余为常见基础词，主谓宾结构直观。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/1:svo_spotter",
+        "note": "点选 urbanisation、replaces、vegetation。核心词均为本课 targetVocab 或常见 B1 词，指令清楚，能准确剥离修饰语找出主干。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/2:paraphrase_reflex",
+        "note": "配对：give off extra heat ↔ release additional warmth；nearby countryside ↔ surrounding rural areas；trees, grass, and wild plants ↔ natural vegetation；when there is little wind ↔ during calm weather。结合 L3.1 同义替换与本课词汇可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/3:tfng_guided",
+        "note": "判断为 NOT GIVEN。原文仅对比城乡地表吸热与蒸发降温，未提及市政维修道路与公园的花费比较；生词均在 targetVocab 及 B1 合理范围内（greenery、moisture 可由上下文推出）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "note": "拼句：rural soil cools faster than dark asphalt that absorbs strong sunlight。能识别主谓一致与干扰项（cool faster、which releases snow），比较级和定语从句符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/5:multi_question_passage",
+        "note": "作答：q1 FALSE（A 段为 release stored warmth much more slowly）；q2 TRUE（A 段 most obvious at night when wind speeds drop）；q3 Paragraph A（提及 three degrees Celsius warmer）；q4 D（B 段蒸发水分消耗太阳能）。短文词汇与从句结构契合第 3 阶 B1→B2 水平，虽有 stems from 等偏 B2 短语但不影响因果主线理解，顺序与乱序定位均顺畅完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

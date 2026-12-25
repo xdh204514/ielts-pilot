@@ -1,0 +1,112 @@
+{
+  "solver": 1,
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Most animals and birds follow regular sleep cycles that help their brains function properly.",
+        "note": "范围（Most <-> The majority of）与语义（regular sleep cycles <-> regular sleep patterns; help their brains function properly <-> support healthy brain activity）均等价，判定为 TRUE。",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Waking up from normal sleep is much easier than waking up from hibernation or a coma.",
+        "note": "例句为 easier，题干改为 harder，构成比较极性正面冲突，应判定为 FALSE。",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Martian data came from NASA satellites, European space missions, and exploring vehicles on the surface.",
+        "note": "题干使用绝对词 exclusively（仅靠美国轨道器），与原文包含欧洲空间任务及火星表面探测车直接冲突，应判定为 FALSE。",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In addition, the immune system releases protective compounds during rest to fight infection.",
+        "note": "选项 0 与原文原句完全一致；选项 1 与 nocturnal animals rest during daylight hours and hunt after dark 冲突；选项 2 与 experts recommend a brief afternoon nap of fifteen to thirty minutes 冲突。",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "lack sufficient sleep -> experience sleep deprivation",
+        "note": "缺乏足够睡眠（lack sufficient sleep）同义改写为经历睡眠剥夺（experience sleep deprivation）。",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "man-made dust samples -> synthetic laboratory material",
+        "note": "人造尘埃样本（man-made dust samples）同义改写为人工合成实验室材料（synthetic laboratory material）。",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "check whether a theory is correct -> verify scientific findings",
+        "note": "检验理论是否正确（check whether a theory is correct）同义改写为验证科学发现（verify scientific findings）。",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "active after sunset -> nocturnal behaviour",
+        "note": "日落后活跃（active after sunset）同义改写为夜行性行为（nocturnal behaviour）。",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Sleeping for thirty to sixty minutes during the day can leave a person feeling dazed and less focused, and it may also make falling asleep at night harder.",
+        "note": "对应 TRUE（按标准顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN）：原文指出白天睡 30-60 分钟（不超过一小时）会让人迷糊且专注力下降（less focused），与题干 can reduce mental focus afterwards 一致。",
+        "unitKey": "L3.4/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rather than shrinking, periods of rapid eye movement sleep actually grow longer during the second half of the night.",
+        "note": "对应 FALSE（按标准顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN）：原文为 grow longer（变长）且明确否定 shrinking，与题干 become shorter（变短）正面冲突。",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Their study combined observations gathered by several space missions rather than a single agency. Information came from an orbiting NASA satellite alongside instruments aboard two European Space Agency satellites, as well as surface exploring vehicles operating directly on the planet.",
+        "note": "对应 FALSE（按标准顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN）：题干用绝对词 only 限定仅靠美国卫星测量，与原文合并了 NASA 卫星、两颗欧洲航天局卫星及表面探测车的数据直接冲突。",
+        "unitKey": "L3.4/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection.",
+        "evidence": "中文提示：睡眠不足不仅会削弱专注力，还会降低身体对抗感染的能力。句法主干：Sleep deprivation (主语) + not only weakens concentration but also reduces (并列谓语) + the body's ability to fight infection (宾语及后置不定式定语)。",
+        "note": "排除干扰项 only weakens concentration 与 during deep hibernation，按 not only... but also... 并列谓语结构连接。",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "For decades, earlier studies suggested that a dry iron mineral called hematite explained the planet's famous red colour.",
+        "note": "TRUE：Earlier scientific studies proposed <-> earlier studies suggested；hematite as a likely cause of Mars's red appearance <-> hematite explained the planet's famous red colour。",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "An international team led by Brown University in the United States and the University of Bern in Switzerland published the findings in Nature Communications.",
+        "note": "NOT GIVEN：原文仅提及两所大学共同领导研究团队，全文未提及两校的经费或资金投入对比。",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Fellow author John Mustard called the work a promising opportunity for future research, yet stressed that further study is essential. Final confirmation must wait until NASA's Perseverance rover returns real rock samples to Earth so scientists can verify the theory directly.",
+        "note": "FALSE：题干称 John Mustard 认为仅凭实验室测试已提供最终确认（final confirmation），与原文必须等待进一步研究及毅力号带回真实岩石样本才能最终确认正面冲突。",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "In their laboratories, the team also created synthetic dust designed to look and feel similar to real Martian material.",
+        "note": "选项 2（Synthetic dust created to resemble Martian material）直接对应 B 段实验室制作人工合成尘埃的描述。",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "One lead researcher at Brown University noted that forming this iron oxide required both oxygen and liquid water reacting with iron, conditions very different from the cold, dry planet seen today.",
+        "note": "选项 1（It indicates that oxygen and liquid water once existed there.）直接对应 C 段形成该氧化铁需要氧气和液态水参与反应，揭示了火星过去的湿润环境。",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      }
+    ]
+  }
+}

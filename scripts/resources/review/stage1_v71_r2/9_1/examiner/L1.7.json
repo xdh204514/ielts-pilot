@@ -1,0 +1,220 @@
+{
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L1.7/slide/L1.7_s1",
+        "objectiveIds": [
+          "L1.7_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "objectiveIds": [
+          "L1.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "仅考查 surname 词义，未涉及姓氏拼读或英式两段邮编格式。",
+        "itemId": "L1.7/slide/L1.7_s3",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v1",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v2",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v3",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v4",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v5",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v6",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/vocab/L1.7_v7",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.7/microReading",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "后两组 cap/cab、bat/bad 为词尾爆破音，辨音靠元音长短而非提示所言送气，与字母拼读场景略有脱节。",
+        "itemId": "L1.7/drill/0:minimal_pair",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 4,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "未注明仅填英文单词，雅思听力中填数字 15/30 同样合理，建议兼容数字或标明拼写要求。",
+        "itemId": "L1.7/drill/1:sentence_dictation",
+        "objectiveIds": [
+          "L1.7_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 3,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示直接泄露答案 oh/double；且雅思听力须转写为数字 0744，填空抄写单词不符合真题规范。",
+        "itemId": "L1.7/drill/2:sentence_dictation",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 3,
+          "ielts_relevance": 3,
+          "key_correctness": 4,
+          "task_fidelity": 2
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示直接给出词义“邮政编码”，削弱听力辨音必要性；且仅考单词拼写，未考真实英式邮编格式。",
+        "itemId": "L1.7/drill/3:guided_listening_cloze",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法提示直接给出 every ten minutes，削弱干扰项效果；未考查本课三大听力数字目标。",
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法提示几乎逐词泄露整句语序及干扰项正误，使排序练习失效；且未考姓氏拼读或英式邮编格式。",
+        "itemId": "L1.7/drill/5:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 3,
+          "key_correctness": 5,
+          "task_fidelity": 2
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

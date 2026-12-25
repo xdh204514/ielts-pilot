@@ -1,0 +1,256 @@
+{
+  "stageId": "stage_3",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "音标、音节拆分、重音提示与中文释义均清晰准确，适合备考词汇记忆。",
+        "itemId": "L3.8/vocab/lex:read:institution",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "NB复选指令与定位解析很清楚，但4段科普文含较多地热术语，若补少量行内注释会更友好。",
+        "itemId": "L3.7/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示清楚，解析点明脑补主观意图陷阱，帮我区分NG与FALSE；rear hub等词略生僻但不影响作答。",
+        "itemId": "L3.5/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和场景含义交代清晰，结合山坡种植行的说明让等高线更好理解。",
+        "itemId": "L3.6/vocab/lex:read:contour",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和并列谓语骨架清晰，组句坡度合适；干扰块中patented/commodities略难，若有简析更好。",
+        "itemId": "L3.10/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解直观好记，音标、音节和释义都很清楚，难度贴合当前阶段。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换均配双语对照与规则标签，生词有释义；若词性转换项再标明具体词性变化会更清晰。",
+        "itemId": "L3.4/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法卡槽讲法直观易懂，例句带翻译与成分标注，快检解析也说明了错误选项原因。",
+        "itemId": "L3.3/slide/L3.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数限制明确，传记篇幅和难度适合A2/B1，解析精准定位原句并点出teach与train替换。",
+        "itemId": "L3.8/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "抽象题干与原文具象表达对照直观，生词都有中文释义，能很好衔接后续段落配对。",
+        "itemId": "L3.7/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根后缀拆解清楚，还顺带给出反义词rural，非常利于雅思阅读成对记忆。",
+        "itemId": "L3.2/vocab/lex:read:urban",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "长专业词配有音节拆分、重音与中文解释，若补photo(光)+volt(电)词根提示会更好记。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:02",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点选规则明确说明不含冠词和修饰词，句长合适，解析给出三词释义和状语说明。",
+        "itemId": "L3.3/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "两步解题法清楚，例句带完整翻译与成分标注，快检解析说明了两个干扰项为何无关。",
+        "itemId": "L3.10/slide/L3.10_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点选要求清楚、句子难度适中；解析若补充asphalt作定语修饰surfaces及中文释义会更有帮助。",
+        "itemId": "L3.2/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写均有完整中文对照，包括algae等生词释义，且第4组明确标出词性转换。",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和定语从句语法骨架很清楚，难度衔接自然；若补充干扰项辨析或disputed释义会更佳。",
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双段篇幅适中，核心词已在微阅读覆盖，指令清晰且4题解析均精准定位并排除干扰项。",
+        "itemId": "L3.1/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词高亮、语法成分标注和全文翻译齐全，理解题解析对比涨退潮与气生根，非常易懂。",
+        "itemId": "L3.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "两句篇幅友好，引导步骤明确，解析直接点破与太阳辐射的正面矛盾；少数术语略偏科学。",
+        "itemId": "L3.7/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和生物语境释义简洁明了，帮助扫清珊瑚礁阅读中的专业词障碍。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导定位准确，解析点明升降方向与淹没原因双重矛盾；kept pace with等表达若加注更好。",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批次为 Stage 3（L3.1–L3.11）10% 阶段抽检，聚焦雅思阅读题型技巧、词汇与同义替换，板书与练习均复用已有基础语法（单复数并列、不定式、原因状语从句、that 定语从句），未引入新语法点，无否决项；整体指令清晰、难度坡度合理、解析实用，仅 L3.7 四段地热实战题等少数条目科普词稍密，可按需补充少量行内注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

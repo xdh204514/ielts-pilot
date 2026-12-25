@@ -1,0 +1,106 @@
+{
+  "solver": 1,
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "After the last ice age, rising seas drowned slow-growing reefs beneath deep, dark water where too little sunlight reached them.",
+        "note": "'slow-growing reefs' corresponds to 'Slow upward growth left reefs beneath deep, dark water.'",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Healthy biological variety helps natural communities recover after storms, yet spreading invasive species continue to threaten native wildlife.",
+        "note": "Option 0 adds an unsupported comparison ('heavier losses ... than'), and Option 1 fabricates a causal link ('reducing genetic variety'). Option 2 accurately paraphrases both clauses.",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Since 1988, conservation teams have studied genetic, species, and habitat levels to address climate shifts and protect threatened wildlife.",
+        "note": "Option 1 covers both the three biodiversity levels and wildlife conservation without cherry-picking a single detail.",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Today, conservation teams apply these three levels to tackle urgent problems in fragile habitats, including species loss, climate change, heavy resource use, and the spread of invasive species that harm native wildlife.",
+        "note": "The final sentence lists urgent ecological problems to illustrate how the three-level biodiversity model is currently applied to protect fragile habitats.",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "coastal marine habitats that are easily damaged -> highly fragile underwater ecosystems near shallow beaches",
+        "note": "coastal marine habitats = underwater ecosystems near shallow beaches; easily damaged = highly fragile.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "not enough clear sunlight for reef survival -> insufficient daylight to allow corals to grow",
+        "note": "not enough clear sunlight = insufficient daylight; for reef survival = to allow corals to grow.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "pushed upward by slow movements of Earth's crust -> formed through gradual tectonic uplift beneath open oceans",
+        "note": "slow movements of Earth's crust + pushed upward = gradual tectonic uplift.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "reduce new construction projects along coastlines -> restrict coastal building near shallow reef beaches",
+        "note": "reduce new construction projects along coastlines = restrict coastal building near shallow reef beaches.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "oceans, support, reefs",
+        "note": "Token indices: 1='oceans' (subject head noun), 2='support' (predicate verb), 4='reefs' (object head noun).",
+        "unitKey": "L3.9/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "Their bright colours and rich wildlife also attract divers and holidaymakers to famous sites such as Australia's Great Barrier Reef and tropical islands surrounded by clear water off the east coast of Malaysia. Local coastal towns often depend heavily on these visitors for seasonal jobs and steady tourism income.",
+        "note": "Holidaymakers and divers attracted by wildlife provide seasonal jobs and tourism income to coastal towns.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Most modern coral reefs are less than ten thousand years old. They began forming after the last ice age, when melting ice caused sea levels to rise and flood flat continental shelves.",
+        "note": "Paragraph B focuses on how modern reefs formed after the last ice age as melting ice raised sea levels, with some keeping pace and others drowning.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "The vast majority of these distant coral islands have volcanic origins, growing in wide rings around volcanic peaks rising from the ocean floor.",
+        "note": "Option 1 matches 'volcanic origins ... volcanic peaks rising from the ocean floor' for the vast majority, whereas Option 2 refers to 'A much smaller number' with tectonic origins.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "3",
+        "evidence": "Shallow reefs are also difficult for ship crews to spot, so ships frequently strike them, damaging both ship bottoms and coral walls.",
+        "note": "Direct causal statement explaining why ships frequently strike shallow reefs.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Most present-day coral reefs began growing after the last ice age, when melting ice caused sea levels to rise and cover continental shelves. Reefs that kept pace with rising water survived, whereas reefs that grew too slowly became drowned reefs beneath deep water with insufficient sunlight.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). The statement directly contradicts the passage ('falling sea levels' and 'exposed to dry air' vs 'sea levels to rise' and 'beneath deep water').",
+        "unitKey": "L3.9/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "0",
+        "evidence": "The term 'biodiversity' appeared in print in 1988 when scientist Edward Wilson used it as a publication title. A related phrase in the United States, 'natural heritage', is older than biodiversity and is broader in meaning because it also includes geology and physical land features.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). Both 'existed before' ('older than') and 'covers a broader range of features' ('broader in meaning because it also includes geology and physical land features') are directly supported.",
+        "unitKey": "L3.9/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "National governments are limiting coastal projects that release harmful pollutants near fragile coral reefs.",
+        "evidence": "中文提示：各国政府正在限制那些会向脆弱珊瑚礁附近排放有害污染物的沿海项目。句法主干：National governments (S) + are limiting (V) + coastal projects (O) + that release harmful pollutants near fragile coral reefs (定语从句修饰 coastal projects)。",
+        "note": "Excluded distractors 'volcanic ocean floors' and 'invasive carbonate species'.",
+        "unitKey": "L3.9/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

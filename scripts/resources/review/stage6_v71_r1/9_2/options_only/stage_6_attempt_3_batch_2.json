@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思高频拼写词",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "词性语法提示特征",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "正确学习策略表述",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常识材质特征",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体地点表述",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "细节最具体",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "段落逻辑顺延",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "段落逻辑顺延",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "段落逻辑顺延",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "语言学常识合理",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "语音学习常识",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "英语弱读常识+最简短",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思阅读单篇均时",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "判断对错高频词",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "选项提及具体比较",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "冰川呈蓝光物理常识",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段定义后接历史",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "历史发展段落",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "社区借阅发展",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "匹配标题乡村流动书车",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一合理学术情景",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "史实合理且呼应标题",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "小作文图表词汇推断",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "写作高频语法错误",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "高分表达词汇",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见清洗工艺常识",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "能源文章总分顺序",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "风能段落承接",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "太阳能段落承接",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "丹麦风电比例最高",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "地热稳定供电常识",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应标题且无绝对词",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "模拟冲刺主题词",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "冲刺阶段时间控制",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "居中数值范围",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与下题风速主题一致",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与校准脚本数据呼应",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "技术实验步骤连贯",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      }
+    ]
+  }
+}

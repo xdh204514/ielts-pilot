@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.7",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解与题干清楚，解析区分了三句功能；subsidising、thereby等词仅靠译文理解，未单列注释。",
+        "itemId": "L5.7/slide/L5.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四句公式和快测指令明确，解析清楚；但选项中 punctual、reconsider 等超纲词无注释。",
+        "itemId": "L5.7/slide/L5.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正负动词分组清晰，解析对比了干扰项；例句含 prolonged exposure 等词，单页词汇略密。",
+        "itemId": "L5.7/slide/L5.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与辨析（区别于 solve）实用；四音节 C1 动词对 A2–B1 有一定拼记难度。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节词好读好记，中文释义与积极宾语限制说明清楚，搭配 teamwork/trust 易懂。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分与重音提示清晰，释义准确并说明常见抽象宾语，坡度友好。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "注释与重音提示明确，强调仅接负面宾语很实用；但词形较长属高阶词，拼记有挑战。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根后缀拆解、英式拼写及 sb. to do 句型标注实用；四音节词需多练拼写。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由 productive + ity 构词易懂，标注不可数与重音，对写作主谓一致很有帮助。",
+        "itemId": "L5.7/vocab/lex:read:productivity",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与常搭 a sedentary lifestyle 清晰；但词较生僻，记忆难度稍高。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题与解析清晰，目标词均标注且有译文；但多句长达 26–33 词坡度偏陡，Conversely 等未单注。",
+        "itemId": "L5.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语块清晰，语法提示明确排除两个干扰项；subsidising、thereby 无词卡。",
+        "itemId": "L5.7/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "延续第 3 页例句易上手，但 excessive、capacity 未注，提示也未解释为何排除干扰项。",
+        "itemId": "L5.7/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与第 2 页例句呼应，坡度平顺，提示讲清两个干扰项；effortlessly 未单列词卡。",
+        "itemId": "L5.7/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文链与词库清晰，词均在水平内，坡度合适；缺错因解析（如为何不选 erode）。",
+        "itemId": "L5.7/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由简单表达升级到本课四个推进动词，配中文与规则标签，过渡自然易记。",
+        "itemId": "L5.7/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务与清单清晰，复用本课话题；但范文无译文，含 substantially、hubs 等未注词。",
+        "itemId": "L5.7/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦 Task 2 主体段四步因果结构与 5 个推进动词，仅新引入 1 个语法结构（thereby + 现在分词表结果），动名词主语、主谓一致和定语从句均属前期复习，未出现双新语法过载。整体指令清晰、从 L5.6 审题自然过渡到段落论证，但微阅读多句达 26–33 词且扩展为 5 句，坡度略陡；部分例句、微阅读及写作范文含未单列注释的 B2–C1 词，且写作范文缺少译文。",
+      "newGrammarPoints": [
+        "thereby + 现在分词（-ing）结果状语"
+      ],
+      "vetoes": []
+    }
+  }
+}

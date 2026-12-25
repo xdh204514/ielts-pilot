@@ -1,0 +1,200 @@
+{
+  "unitId": "L5.7",
+  "stageId": "stage_5",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "allowing regular rest略生硬；object标含补语与逗号；why多译“锻炼”",
+        "itemId": "L5.7/slide/L5.7_s1",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "private car entries略生硬；schemes/subway英美混用；object含补语",
+        "itemId": "L5.7/slide/L5.7_s2",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.7/slide/L5.7_s3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "al-源于拉丁语ad-(趋向/加强)，释为“去”略易误解为去掉",
+        "itemId": "L5.7/vocab/starter:rvocab:0015",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.7/vocab/starter:rvocab:0172",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.7/vocab/starter:rvocab:0150",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.7/vocab/starter:rvocab:0156",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.7/vocab/starter:rvocab:0193",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分宜作productive+-ity或product+-ive+-ity，写iv略省",
+        "itemId": "L5.7/vocab/starter:rvocab:1479",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英音/ˈsedntri/为三音节缩读，与四音节切分sed-en-ta-ry略有出入",
+        "itemId": "L5.7/vocab/starter:rvocab:1124",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "末两句漏译；foster错搭absenteeism；medical turnover生造；美拼；postures标错",
+        "itemId": "L5.7/microReading",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 2
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "Subsidising与public transit略显英美混用，metro networks稍生硬",
+        "itemId": "L5.7/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "short-video algorithms搭配略生硬，字面偏“短视频算法”而非“算法推荐短视频”",
+        "itemId": "L5.7/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "schemes与subway略显英美混用，daily commuters稍有语义重复",
+        "itemId": "L5.7/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "helps…while helping略重复；英文略去一小时/高中生且增译resilience，对应较松",
+        "itemId": "L5.7/drill/3:causal_chain_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "bad crisis语义略赘，foster desirable traits搭配略生硬",
+        "itemId": "L5.7/drill/4:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "citizen health、reducing habits及leave private cars略生硬，英美混用",
+        "itemId": "L5.7/drill/5:paragraph_writing",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

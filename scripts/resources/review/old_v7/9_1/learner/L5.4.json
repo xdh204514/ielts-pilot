@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.4",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚，未来规划被动公式明确；例句有整句译文，但题干中Redevelopment等B2词未单独注释。",
+        "itemId": "L5.4/slide/L5.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，三个方位挂件较实用；例句中promenade缺单独注释，解析未说明B项on/above错在哪。",
+        "itemId": "L5.4/slide/L5.4_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析很清晰，精准点破demolish搭配误区；但outskirts与felled缺中文注释。",
+        "itemId": "L5.4/slide/L5.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标词根清晰，明确限定仅用于人工建筑并给出搭配to make way for，非常实用。",
+        "itemId": "L5.4/vocab/starter:rvocab:1858",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用re+purpose拆解直观易记，清晰说明“保留外观改用途”及be repurposed into搭配。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与词根讲解清晰，重点标出固定介词搭配adjacent to，能有效避免误用介词。",
+        "itemId": "L5.4/vocab/starter:rvocab:0359",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借助熟词local记词根loc很友好，清楚给出be relocated to搭配，坡度合适。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借pedal助记好懂，但词性只标n.且释义写“步行区（作定语）”易误导，本课多作“步行的”用。",
+        "itemId": "L5.4/vocab/starter:listen:0623",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用熟词contact联想词根tact直观好记，明确给出remain intact高频搭配。",
+        "itemId": "L5.4/vocab/starter:rvocab:0449",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清楚标注复数形态及Overall概括用途，举出商店球场等具体例子，易于A2/B1理解。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "坡度陡升：末句46词且含configuration等十余个未注C1词，译文还漏译最后分句。",
+        "itemId": "L5.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法支架清晰，词块与干扰项直击被动和方位介词考点，坡度平稳合理。",
+        "itemId": "L5.4/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与提示清楚，干扰项adjacent with和has repurposed直击易错点，坡度适中。",
+        "itemId": "L5.4/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "规划被动贴合讲解，干扰项will be remained intact很好，但课上未说明remain无被动。",
+        "itemId": "L5.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文链有3点但英文模板漏掉第3点“市政花园保留原貌”且仅2空，略困惑；混用完成与过去被动也未说明。",
+        "itemId": "L5.4/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课4组核心同义替换，配中文释义与改写类型很清楚；仅第4组题干alteration略超纲。",
+        "itemId": "L5.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、字数与清单清楚，范文坡度合适；但要点中Precinct、timber mill、freight缺注释。",
+        "itemId": "L5.4/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课仅引入1个新语法点（未来规划被动结构 be scheduled/planned/proposed to be + 过去分词；一般过去被动、现在完成被动及方位介词属旧知迁移，八大被动词与方位挂件属词伙搭配），未触发双新语法否决。整体指令清楚、支架合理，但主要短板集中在微阅读难度陡升（46词长句、十余个未注C1词且漏译末句分句）、衔接填空题中英文要点不匹配（中文3点、英文仅2点），以及段落写作要点中若干工业词汇（Precinct、timber mill、freight）缺少注释。",
+      "newGrammarPoints": [
+        "未来规划被动结构（be scheduled/planned/proposed to be + 过去分词）"
+      ],
+      "vetoes": []
+    }
+  }
+}

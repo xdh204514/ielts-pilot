@@ -1,0 +1,56 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "The wooden tea pavilion is located directly across from the old stone mill and right next to the rose garden.",
+        "consistent": true,
+        "itemId": "L4.1/drill/6:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Digital cameras inspect every glass bottle, and then steel filters remove the metal caps.",
+        "consistent": true,
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Construction workers have to renovate the swimming pool roof, so the club postponed the annual swimming competition.",
+        "consistent": true,
+        "itemId": "L4.3/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "We initially overestimated ticket revenue, but the real problem was a lack of parking space.",
+        "consistent": true,
+        "itemId": "L4.4/drill/6:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The old textbook contains inaccurate data, so tutors now recommend this concise and easy-to-understand guide.",
+        "consistent": true,
+        "itemId": "L4.5/drill/7:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The two students reached a practical compromise and agreed to narrow the scope of the clinic survey.",
+        "consistent": true,
+        "itemId": "L4.6/drill/7:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "A major drawback of concrete walls is that they cannot retain soil moisture.",
+        "consistent": true,
+        "itemId": "L4.7/drill/6:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The latest statistics provided by my colleague confirm that sustainable roofs can significantly reduce annual maintenance costs.",
+        "consistent": true,
+        "itemId": "L4.8/drill/9:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      }
+    ]
+  }
+}

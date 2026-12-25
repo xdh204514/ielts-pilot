@@ -1,0 +1,40 @@
+{
+  "solver": 2,
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "① 星期三 Wed·nes·day... ② 二月 Feb·ru·ar·y... 所有星期和月份首字母必须大写！Example: The annual photography exhibition opens on Wednesday, 14 February.",
+        "note": "Option 0 (\"Wednesday, February\") has correct spelling and initial capitalization for both the weekday and the month.",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "equipment（设备器材）... 全部是【抽象总称不可数名词】！... 它们前面永远不加 a / an，词尾永远不加 -s！Example: Visitors leave heavy luggage in lockers and rent audio equipment at the entrance.",
+        "note": "Option 1 (\"equipment\") is spelled correctly and has no plural -s since equipment is uncountable.",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "同时盯紧题头：ONE WORD ONLY 遇到 main entrance 时必须砍掉修饰词，只填核心灵魂名词 entrance！",
+        "note": "With a ONE WORD ONLY limit and \"the\" already printed before the blank, only the single core noun \"entrance\" (Option 2) fits.",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "For safety reasons, tourists must store heavy luggage in basement lockers, and amateur photographers can borrow lighting equipment during the October workshop.",
+        "note": "In the third sentence, both \"heavy luggage\" and \"lighting equipment\" appear without a/an and without plural -s, demonstrating that both are uncountable nouns (Option 1).",
+        "unitKey": "L1.8/microReading::cc"
+      },
+      {
+        "answer": "On Wednesday mornings, tourists must store heavy luggage at the north entrance.",
+        "evidence": "中文要求：在周三上午，游客必须在美术馆北入口寄存沉重的行李。句法主干：时间状语 (On Wednesday mornings,) + 主语 (tourists) + 谓语 (must store) + 宾语 (heavy luggage) + 地点状语 (at the north entrance)。",
+        "note": "Selected correctly spelled \"on Wednesday mornings,\" (placed initially due to the trailing comma) and uncountable \"heavy luggage\", excluding distractors \"on Wensday mornings,\" and \"heavy luggages\". Note that \"美术馆\" in zhPrompt has no separate chunk in chunkPool, while \"at the north entrance\" is the provided location chunk.",
+        "unitKey": "L1.8/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

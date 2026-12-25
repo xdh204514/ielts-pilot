@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.4",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/slide/L4.4_s1",
+        "note": "作答：had kitchen equipment failures。能看懂题干要求与例句中的目标词 initially、insufficient，转折词 though 后的 broke down twice 准确对应 had kitchen equipment failures，无超纲词或理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/slide/L4.4_s2",
+        "note": "作答：Longer museum opening times。板书例句中的 print adverts stayed within budget 是原词复现陷阱，whereas 后的 stayed open two extra hours every evening 同义改写为 Longer museum opening times，表达清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/slide/L4.4_s3",
+        "note": "作答：Printing new leaflets。例句中的 Instead of 否决了更新在线时间表，immediate priority（核心目标词）明确指向 printing new visitor leaflets，指令和选项均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/microReading",
+        "note": "作答：Weekday ticket sales fell below the spring forecast. 短文中的七个本课目标词（initially, insufficient, overestimate, unexpected, breakthrough, revise, priority）及其余 B1→B2 词汇（如 cloakroom 结合上文 coat storage 也可直接理解）均不妨碍阅读，能顺畅排除另外两项与原文相反的干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/0:paraphrase_reflex",
+        "note": "作答配对：our immediate priority ↔ what we must handle first；an unexpected rise in visits ↔ visitor numbers rose unexpectedly；insufficient parking spaces ↔ not enough room for cars；coats, umbrellas, and bags ↔ items left at the cloakroom。词汇难度符合 B1→B2 阶段。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/1:svo_spotter",
+        "note": "作答：seriously overestimated。中文提示清楚说明只需点选副词和谓语动词 2 个连续原词，不含冠词与名词，overestimated 属于本课目标词 overestimate，能准确完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/2:sentence_dictation",
+        "note": "作答：[0] initially，[1] insufficient。两个空均为本课核心目标词，句子结构与连读弱读提示清晰明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/3:guided_listening_cloze",
+        "note": "作答：priority。结合 Instead of 的否决逻辑以及语法提示“空前形容词 immediate 修饰的单数核心名词”，可直接定位本课目标词 priority。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/4:mcq_single",
+        "note": "作答：第 1 题选 Ticket scanners failed briefly at the south entrance.；第 2 题选 Creating a shaded picnic lawn for visiting families. 两题中的干扰项分别用了原词重现（rain、lights、indoor sports hall、ticket prices）与否定/转折设置陷阱，文本词汇和逻辑均在 B1→B2 水平内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/5:mcq_single",
+        "note": "作答：第 1 题选 Delivery vans regularly block the narrow side entrance.；第 2 题选 Designing colour posters for the student union board. 对话中的提议—否决（Actually...）—共同拍板流程清晰，词汇无超纲卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/6:dual_mode_sentence_builder",
+        "note": "作答：we initially overestimated the ticket income, yet the real issue was insufficient parking space。成功剔除干扰词块（revised breakthroughs、unexpected priority），句型与目标词均已掌握。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

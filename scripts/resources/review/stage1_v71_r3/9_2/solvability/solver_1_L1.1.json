@@ -1,0 +1,46 @@
+{
+  "solver": 1,
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "例句“Students pick up an old book from the desk.”中紧邻且前词尾辅音+后词首元音的组合共有3处：pick up、up an、an old。",
+        "note": "",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "讲解部分给出短元音 /ɪ/ 示例“ship 船 vs sheep 绵羊，sit 坐 vs seat 座位”，sit 含短元音 /ɪ/。",
+        "note": "",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "讲解部分明确指出：“① 清辅音后读轻促的 /t/（如 worked、helped）”。",
+        "note": "",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "First, all students mark each first syllable with a pencil.",
+        "note": "",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "answer": "The school needed a new teacher.",
+        "evidence": "中文要求“那所学校当时需要一位新老师。”，句法主干：The school + needed + a new teacher。",
+        "note": "",
+        "unitKey": "L1.1/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Students repeat short dialogues together in class every day.",
+        "evidence": "中文要求“学生们每天在课堂上一起重复简短的对话。”，句法主干：Students + repeat + short dialogues + together in class + every day。",
+        "note": "",
+        "unitKey": "L1.1/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

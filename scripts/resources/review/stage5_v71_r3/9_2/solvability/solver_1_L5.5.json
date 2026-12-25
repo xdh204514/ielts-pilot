@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "第 1 步按色分拣（bottle sorting）➔ ... ➔ 第 6 步配送至超市（supermarket delivery）。选项 1 为：Overall, glass recycling is a process comprising six main stages, starting with bottle sorting and ending with supermarket delivery.",
+        "note": "匹配三要素中的总阶段数（six main stages）与起止环节（bottle sorting 到 supermarket delivery）。",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "太阳照射下海水蒸发升空成云的自然阶段；选项 0 为：Surface seawater evaporates under sunlight and rises into cooler air to form rain clouds.",
+        "note": "自然水循环使用一般现在时主动语态（evaporates / rises），且内容与题干“太阳照射下海水蒸发升空成云”一致。",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "第 1 步测量厚度（measured for thickness）➔ 第 2 步耐热冲击测试（tested for heat resistance）➔ 第 3 步检查热冲击后是否出现表面裂纹（checked for surface cracks）。选项 2 为：Once measured for thickness, the glass panels are tested for heat resistance prior to being checked for surface cracks.",
+        "note": "符合“Once 步骤1 + 主句步骤2 + prior to being 步骤3”的顺序与被动结构法则。",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "At the first stage, ocean water is pumped through fine sand screens to extract solid waste prior to being warmed inside a dark glass solar tank.",
+        "note": "fine sand screens 对应选项 1“细砂过滤滤网”。",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "answer": "Overall, the diagram illustrates a linear manufacturing process comprising seven main stages, beginning with raw clay extraction.",
+        "evidence": "中文提示：总体而言，该图展示了一个包含七个主要阶段的线性制造流程，始于黏土开采。主干：Overall, + 主语 + 谓语(illustrates) + 宾语(a linear manufacturing process comprising seven main stages), + 伴随状语(beginning with raw clay extraction).",
+        "note": "排除干扰项 comprising of seven（comprise 为及物动词不加 of）和 began with clay（时态与搭配不符）。",
+        "unitKey": "L5.5/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Once sorted by colour and crushed into pieces, the recycled plastic is thoroughly washed to purify the raw material.",
+        "evidence": "中文提示：回收塑料一旦按颜色分拣并粉碎成碎片，就会被彻底清洗以提纯原料。主干：Once + 过去分词短语(sorted by colour and crushed into pieces), + 主语(the recycled plastic) + 被动谓语(is thoroughly washed) + 目的状语(to purify the raw material).",
+        "note": "排除干扰项 once sorting（主语塑料是被分拣，需用过去分词）和 washes thoroughly（主动语态错误）。",
+        "unitKey": "L5.5/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "The finished bottles are subsequently labelled and sealed in crates, which are then distributed to local supermarkets.",
+        "evidence": "中文提示：随后，成品瓶子会被贴上标签并封装进货箱，这些货箱接着会被配送至当地超市。主干：The finished bottles + 被动并列谓语(are subsequently labelled and sealed in crates), + 非限制性定语从句(which are then distributed to local supermarkets).",
+        "note": "排除干扰项 are distributing 与 which then distributing（被动语态缺失）。",
+        "unitKey": "L5.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "condenses",
+        "evidence": "上升的水蒸气遇冷并凝结成细小雨滴；After rising water vapour cools and [0] into rain droplets",
+        "note": "“凝结”对应 condenses，与 cools 并列作一般现在时主动语态单数谓语。",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "distributed",
+        "evidence": "最终洁净水被配送至城市千家万户；collected reservoir water is purified and [1] to urban households.",
+        "note": "“被配送”对应 is purified and distributed（一般现在时被动语态过去分词）。",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "consists of eight stages 对应 comprises eight stages（选项索引 3）。",
+        "note": "consist of 与及物动词 comprise 为同义改写。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "after that step 对应 subsequently（选项索引 1）。",
+        "note": "表示“随后、在那一步之后”。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "before it is packed 对应 prior to being packaged（选项索引 2）。",
+        "note": "before + 被动从句改写为 prior to being + 过去分词。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "sent out to shops 对应 distributed to local retailers（选项索引 0）。",
+        "note": "send out to shops 同义改写为 distributed to local retailers。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

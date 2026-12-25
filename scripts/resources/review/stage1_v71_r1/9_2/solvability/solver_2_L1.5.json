@@ -1,0 +1,70 @@
+{
+  "solver": 2,
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "② at 用于具体点位（at the bus stop、at the gate）",
+        "note": "“at the bus stop”表示在公交站这个具体点位，对应选项 0（\"at\"）。",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "用 by 直接接交通工具单数名词，中间不加 a 或 the：by bus（乘公交）",
+        "note": "by 后直接接交通工具单数名词且不加冠词，“by bus”对应选项 2。",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "① at 接具体钟点（at eight o'clock、at noon）",
+        "note": "“seven thirty”是具体钟点，前面应填“at”，对应选项 1。",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Every weekday, his morning journey to the business district takes only twenty minutes by train.",
+        "note": "原文明确说明乘火车去商业区需要 twenty minutes（二十分钟），对应选项 2。",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "answer": "0,1,4,5,6",
+        "evidence": "剥离地点介词短语“to town”和方式介词短语“by bus.”后，句子核心主谓宾为：主语“The journey”（0,1）+ 谓语动词“takes”（4）+ 宾语“twenty minutes”（5,6）。",
+        "note": "按核心短语选取主语、谓语动词与宾语；若仅取中心词则为 journey(1), takes(4), minutes(6)。",
+        "unitKey": "L1.5/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "0,1,2,5",
+        "evidence": "剥离时间介词短语“in the morning.”后，句子的核心【主语】为“Many people”（0,1），【动词】为“meet”（2），【地点名词】为“centre”（5）。",
+        "note": "地点介词短语“at the centre”中仅取地点名词“centre”（5）；主语取完整名词短语“Many people”（0,1）。",
+        "unitKey": "L1.5/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "We go to school by bus.",
+        "evidence": "中文提示：“我们乘公共汽车去上学。” 句法主干：主语 We + 谓语 go + 地点状语 to school + 方式状语 by bus。",
+        "note": "排除三单干扰项 goes 和冠词干扰项 by a bus，首字母大写并加句号。",
+        "unitKey": "L1.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "This sports facility opens at seven in the morning.",
+        "evidence": "中文提示：“这座体育场馆早上七点开门。” 句法主干：主语 This sports facility + 三单谓语 opens + 具体钟点 at seven + 时段 in the morning。",
+        "note": "排除原形干扰项 open 和介词干扰项 on seven，首字母大写并加句号。",
+        "unitKey": "L1.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "suburb",
+        "evidence": "zhChain 第一环：“郊区有直达公交”；sentenceTemplate：“Direct trains from the [0] ...”；wordBank：[\"suburb\", \"journey\", \"facility\"]。",
+        "note": "“郊区”对应 wordBank 中的 suburb（注意中文提示写“直达公交”，英文模板写 Direct trains，不影响槽位词汇选择）。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "journey",
+        "evidence": "zhChain 第二环：“让进城行程更方便”；sentenceTemplate：“... make the morning [1] convenient.”；wordBank：[\"suburb\", \"journey\", \"facility\"]。",
+        "note": "“行程”对应 wordBank 中的 journey，排除干扰项 facility。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

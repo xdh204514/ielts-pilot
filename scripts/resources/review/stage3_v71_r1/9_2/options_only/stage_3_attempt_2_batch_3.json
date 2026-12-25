@@ -1,0 +1,79 @@
+{
+  "attempt": 2,
+  "batchIdx": 3,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "语气合理无绝对词",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "合理且呼应微阅读",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "符合现实检票机制",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "主旨概括且呼应后题",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "总览各类授粉比例",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "符合蜜蜂授粉常识",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "植物胚胎营养常识",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "措辞严谨含具体例外",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "甲虫咀嚼口器常识",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q15"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "stageId": "stage_6",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "After I checked a short guide online, I restarted the laptop and felt relieved.",
+        "note": "option 2 (\"checked\") is the past-tense verb appearing in the opening adverbial clause (\"After I checked...\") meaning viewing a guide.",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "answer": "I used to watch films late at night, whereas nowadays I prioritise going to bed early for my morning commute.",
+        "evidence": "中文提示：我以前常在深夜看电影，而如今我会优先保证早睡以应对早间通勤。",
+        "note": "Selected valid chunks (\"I used to watch films\", \"late at night,\", \"whereas nowadays I prioritise\", \"going to bed early\", \"for my morning commute\") and excluded ungrammatical distractors (\"I use to watching\", \"whereas nowadays I prioritising\").",
+        "unitKey": "L6.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "Although initial shallow observations looked ambiguous, modern empirical readings from deep ice cores directly contradict older textbook assumptions that ancient temperatures always shifted gradually.",
+        "note": "FALSE (index 1 in standard TRUE/FALSE/NOT GIVEN order): the passage states modern readings \"directly contradict\" the older assumption, whereas the statement claims they \"support\" it.",
+        "unitKey": "L6.6/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Each pair races against a sixty-second clock to solve as many slips as possible before the other two teammates take their turn, and the team with the highest score wins.",
+        "note": "option 2 (\"60 秒\") matches \"a sixty-second clock\".",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Simulating full morning exams builds mental stamina and helps candidates calibrate their pacing across three modules. / 同时精准校准（`calibrate`）每一篇阅读与大小作文的真实配速。",
+        "note": "option 1 (\"calibrate\") means adjusting pacing precisely.",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Although early critics remained sceptical, deep ice measurements clearly corroborate rapid warming. / 直接锁死主句实证（`empirical`）谓语动词（`corroborate` 证实 / `contradict` 反驳）",
+        "note": "option 0 (\"corroborate\") is the main clause verb expressing confirmation/support in the example sentence.",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "answer": "Honestly, my old laptop froze before the final talk, which left me in an awkward spot.",
+        "evidence": "中文提示：说实话，我的旧笔记本在最终汇报前死机了，这让我陷入了尴尬的境地。",
+        "note": "Selected valid chunks (\"honestly,\", \"my old laptop froze\", \"before the final talk,\", \"which left me\", \"in an awkward spot\") and excluded distractors (\"freezes yesterday\", \"in a awkward spot\").",
+        "unitKey": "L6.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Keeping your original hotel receipt remains a strict prerequisite for travel reimbursement.",
+        "evidence": "中文提示：保留你的原始酒店收据依然是差旅报销的严格先决条件。",
+        "note": "Selected singular verb \"remains\" and singular noun phrase \"a strict prerequisite\" matching the gerund subject \"keeping your original hotel receipt\", excluding \"remain\" and \"strict prerequisites\".",
+        "unitKey": "L6.5/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "建议分配 **Passage 1 用 18 分钟、Passage 2 用 20 分钟、Passage 3 用 22 分钟**。",
+        "note": "option 2 (\"22 分钟\") is the recommended target time for Passage 3.",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "1. 坦诚开篇表态：**`Honestly,`**；客观让步评价：**`To be fair,`**",
+        "note": "option 2 (\"To be fair,\") corresponds to \"客观让步评价\".",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      }
+    ]
+  }
+}

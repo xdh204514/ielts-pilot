@@ -1,0 +1,257 @@
+{
+  "unitId": "L6.7",
+  "stageId": "stage_6",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L6.7/slide/L6.7_s1",
+        "objectiveIds": [
+          "L6.7_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "徽章与题干称“五大抓虫清单”，但板书标题与正文仅列四大语法硬伤，措辞前后不一；答案与解析无误。",
+        "itemId": "L6.7/slide/L6.7_s2",
+        "objectiveIds": [
+          "L6.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "例句主句用过去时 narrowed 却接 2035 年从句 stabilises，属严重时态病句，与“主将从现”矛盾。",
+        "itemId": "L6.7/slide/L6.7_s3",
+        "objectiveIds": [
+          "L6.7_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 2,
+          "task_fidelity": 2
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/lex:listen:scene_campus_research:concise",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/lex:listen:scene_campus_research:coherent",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/lex:read:eliminate",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/lex:listen:scene_employment:rectify",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:05",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:06",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "微阅读与理解题答案无误，但解析将原文 soap 增译为“工业肥皂”，且首句并列谓语误标为 modifier。",
+        "itemId": "L6.7/microReading",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L6.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L6.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句法与答案键正确，但主语 clean power 包含 solar 却称其缩小 solar 与 coal 差距，语义略别扭。",
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L6.7_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/drill/3:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.7/drill/4:sentence_dictation",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "13 题答案与解析均准确，但 TFNG Q4/Q5 乱序、标题题未按段序且 Q11/Q12 选项提示偏强。",
+        "itemId": "L6.7/drill/5:reading_endurance_sprint",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "范文捏造图表未提的“总需求趋稳”，且将 22→21→21 误作 fluctuated，违背小作文数据准确原则。",
+        "itemId": "L6.7/drill/6:paragraph_writing",
+        "objectiveIds": [
+          "L6.7_s1",
+          "L6.7_s2",
+          "L6.7_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 2,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与范文内容、语言均达高分标准，但题干要求四段式且本课强调空行分段，范文文本未做换行分段。",
+        "itemId": "L6.7/drill/7:paragraph_writing",
+        "objectiveIds": [
+          "L6.7_s1",
+          "L6.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

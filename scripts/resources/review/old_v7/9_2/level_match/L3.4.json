@@ -1,0 +1,96 @@
+{
+  "lessonId": "L3.4",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/slide/L3.4_s1",
+        "note": "作答：选第1项（判 TRUE，句中程度范围、恢复状态与时间跨度均与原文实现了严谨同义复述）。In most cases 对应 predominantly，mental tiredness + recover from 对应 cognitive fatigue + reversible，within two days 对应 within forty-eight hours，均为本课教学重点或 B1–B2 基础表达，无超纲生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/slide/L3.4_s2",
+        "note": "作答：选第2项（判 FALSE，可逆恢复与永久不可逆属于互斥状态，正面冲突）。reversible 为本课目标词，permanent 在讲解中已给出中文“永久的”，例句中 melatonin secretion 虽未注中文，但不影响完成本题作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/slide/L3.4_s3",
+        "note": "作答：选第3项（原文明确指出主要靠慢波睡眠且同时需要日间有氧运动配合，直接推翻了题干唯一排他的说法）。选项已提供中文翻译辅助理解，依靠 predominantly ... alongside 与 exclusively 的对比即可顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.4/microReading",
+        "note": "作答：倾向选第2项（判 FALSE，原文明确否定了唯独在夜间恢复的说法，并指出午后小睡也能刺激修复）。虽然结合中文选项和 naps can also stimulate 可猜出答案，但短文和英文题干本身包含多处未注释的 C1–C2 医学/学术词（如题干中的 synaptic，以及短文中的 hippocampal、vigilance、metabolic、cortical、slumber、inertia），且核心否定句使用了倒装结构（Rarely does cellular restoration occur...），以 B1→B2 水平阅读原文和题干时会明显卡顿。",
+        "stuckWords": [
+          "synaptic",
+          "hippocampal",
+          "vigilance",
+          "metabolic",
+          "cortical",
+          "slumber",
+          "inertia"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/0:paraphrase_reflex",
+        "note": "作答：predominantly relies on → depends mainly on；inhibit hormone release → inhibition of secretion；exclusively and solely → without any other contributing factor；memory, attention, and reasoning → cognitive functions。secretion 虽偏学术，但结合 inhibition of 与排除法可顺畅完成配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.4/drill/1:tfng_guided",
+        "note": "作答：判断 TRUE（依靠 In the majority of cases 对应 predominantly、restored to normal 对应 reversible 推测）。但本题没有中文选项辅助，题干中的 impairments 与原文关键句中的 deficits 均为未注释的 C1 词，加上前两句连续出现 circadian rhythms、inflict、longitudinal neuroimaging 等超纲专业词，以 B1→B2 水平很难确定 memory impairments 与 memory deficits 是否存在属性或范围偏差。",
+        "stuckWords": [
+          "impairments",
+          "deficits",
+          "circadian",
+          "neuroimaging",
+          "inflict"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/2:tfng_guided",
+        "note": "作答：判断 FALSE。原文 high evening doses actively inhibit deep restorative sleep stages 与题干 helps stimulate deep restorative sleep 正面反义对撞。原文中的 adenosine receptors、forebrain、electroencephalogram 虽未注释，但仅作为背景/实验工具出现，不妨碍理解核心判断句与题干。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/3:tfng_guided",
+        "note": "作答：判断 FALSE。原文 does not occur exclusively during night sleep, because brief afternoon naps also stimulate neural repair 直接推翻题干 only when a person sleeps at night。前两句中的 polysomnography、cohorts、nocturnal 等词较难，但不妨碍定位并理解核心证据句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Chronic sleep loss can inhibit short-term memory, yet such cognitive fatigue remains predominantly reversible.（排除干扰项 with regular rest、stimulates exclusively、permanent mental deficits）。词块均为本课目标词或 B1–B2 基础词汇，指令与中文提示清晰，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.4/drill/5:reading_endurance_sprint",
+        "note": "作答：q1选2，q2选1，q3选4，q4判TRUE，q5判FALSE，q6判NOT GIVEN，q7判TRUE，q8填 pressure differentials，q9填 granite，q10填 sails，q11选1，q12选2，q13选3。但作为第3阶段（B1→B2）耐力冲刺篇，整篇6段包含大量未注释的 C1–C2 建筑、物理与城市规划词汇，且多处直接落在题干、选项或答案句上（如 q2/q9 的 permeable、q9 答案词 granite、q8 答案词 differentials、q12 关键同意改写 fragmented/parcels/prohibitive、q13 题干词 reservation 与原文 calibrated，以及 ordinances、deciduous、albedo、thermography 等），实际做题时多处需靠词槽或上下文硬猜。",
+        "stuckWords": [
+          "permeable",
+          "granite",
+          "differentials",
+          "fragmented",
+          "parcels",
+          "prohibitive",
+          "calibrated",
+          "reservation",
+          "ordinances",
+          "deciduous",
+          "albedo",
+          "thermography"
+        ]
+      }
+    ]
+  }
+}

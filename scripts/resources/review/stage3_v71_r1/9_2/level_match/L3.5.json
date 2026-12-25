@@ -1,0 +1,72 @@
+{
+  "lessonId": "L3.5",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s1",
+        "note": "作答：选「与原文和平共存且无据，应判定为 NG」。板书与题干词汇均为基础词及本课目标词 pedal，能够顺畅理解共存测试法。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s2",
+        "note": "作答：选「属于强加未提比较，应判定为 NG」。例句与题干词汇在 B1→B2 水平范围内（mudguards 可由 mud+guard 及语境推断），无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s3",
+        "note": "作答：选「原文未提两人合作，应判定为 NG」。词汇和句式清晰，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/microReading",
+        "note": "作答：选「A British engineer built the 1885 safety bicycle with two equal wheels.」。文中的专业部件词均属于本课 targetVocab（pedal, cog, commute, handlebar, steer, lever, hub, tandem），其余词汇符合 B1→B2 水平，阅读顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "note": "配对大致为：everyday commuting and errands -> utility cycling（其余三组可明确对应：sit at a lower height -> reduce the rider's seat level；put a foot on the ground -> stop without getting off fully；store in a small space -> compact folding storage）。但本题无上下文语境，utility（此处作「日常实用/代步」而非熟悉的「水电公用事业」）和 errands（日常差事）属于未注释的超纲生词，直接理解该组同义改写时会被卡住，只能靠排除法猜测。",
+        "stuckWords": [
+          "utility",
+          "errands"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/1:tfng_guided",
+        "note": "作答：NOT GIVEN（原文仅提及法国与提速，未比较在英国和法国的受欢迎程度）。penny-farthing bicycle 在文中作为专有车型名称出现且有形态描述，不影响做题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/2:tfng_guided",
+        "note": "作答：FALSE（原文明确说明通过链条驱动后轮，而非直接无链条驱动前轮）。词汇及目标词均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/3:tfng_guided",
+        "note": "作答：NOT GIVEN（原文未提及发明者设计充气轮胎是为了让赛车手赢得欧洲公路赛，属于脑补主观意图）。目标词 hub、pedals、levers 及其余词汇均可理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/4:multi_question_passage",
+        "note": "作答：q1 NOT GIVEN（强加比较）；q2 TRUE（公路车比山地车车架更轻、适合长距离高效骑行）；q3 NOT GIVEN（强加数量比较）；q4 FALSE（前排骑手操控车把，非后排）；q5 TRUE（可结合人力踩踏与轮毂电机辅助）；q6 NOT GIVEN（原文只写联邦规定 750 瓦上限以便无需驾照，未提摩托车厂商投诉）。文中 mudguards、tandem 等均有语境解释或属于目标词，daily errands 在语境中也能大致推测，整体可读性顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "note": "作答：On a tandem bicycle, the front cyclist steers the handlebar while both riders push the pedals. 指令清晰，词块与语法结构符合当前水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "stageId": "stage_5",
+  "seed": 2026,
+  "sampleIds": [
+    "L5.7/slide/L5.7_s1",
+    "L5.4/vocab/v6:vocab:L5.4:01",
+    "L5.6/slide/L5.6_s1",
+    "L5.2/microReading",
+    "L5.3/slide/L5.3_s1",
+    "L5.2/vocab/lex:read:dramatic",
+    "L5.1/microReading",
+    "L5.1/drill/3:svo_spotter",
+    "L5.5/vocab/lex:read:extract",
+    "L5.3/drill/3:svo_spotter",
+    "L5.3/vocab/v6:vocab:L5.3:03",
+    "L5.5/vocab/lex:read:subsequently",
+    "L5.9/vocab/v6:vocab:L5.9:05",
+    "L5.7/vocab/v6:vocab:L5.7:03",
+    "L5.12/vocab/lex:read:allocate",
+    "L5.2/vocab/v6:vocab:L5.2:01",
+    "L5.6/drill/4:paraphrase_reflex",
+    "L5.2/vocab/v6:vocab:L5.2:06",
+    "L5.10/slide/L5.10_s2",
+    "L5.12/drill/5:paragraph_writing",
+    "L5.10/microReading"
+  ]
+}

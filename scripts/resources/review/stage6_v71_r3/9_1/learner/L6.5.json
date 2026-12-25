@@ -1,0 +1,224 @@
+{
+  "unitId": "L6.5",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书策略清晰，例句配中译且目标词有词汇卡；解析点明ten与tain拼写陷阱，一目了然。",
+        "itemId": "L6.5/slide/L6.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三步抢读法明确，解析清楚说明冠词锁定单数；小测例句delegate等词未注，但不影响作答。",
+        "itemId": "L6.5/slide/L6.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "排查重点与大小写评分规则讲得清楚，例句难度适中且全词有注，小测解析直接解惑。",
+        "itemId": "L6.5/slide/L6.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、不可数属性及双c双m提示很实用，适合冲刺期攻克高频易错听力词。",
+        "itemId": "L6.5/vocab/lex:listen:scene_travel_transport:accommodation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与音节拆分准确，明确提醒中间ten非tain及-ance后缀，避坑效果很好。",
+        "itemId": "L6.5/vocab/lex:listen:scene_business_economics:maintenance",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五音节划分与主重音标注清楚，结合旅游和会议听力场景释义，易于记忆。",
+        "itemId": "L6.5/vocab/lex:listen:scene_travel_transport:itinerary",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借助熟词confident联记同源词，重音和释义清晰，A2/B1学生能轻松掌握。",
+        "itemId": "L6.5/vocab/v6:vocab:L6.5:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用pre-+requisite拆解词根并给中文释义，把较难长词讲透，场景贴合校园听力。",
+        "itemId": "L6.5/vocab/lex:listen:scene_campus_research:prerequisite",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根reimburse附中文释义再加-ment后缀拆解，降低生词门槛，实用性强。",
+        "itemId": "L6.5/vocab/v6:vocab:L6.5:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "通过熟词audio联记aud词根，音节和主重音明确，贴合学术报告厅听力场景。",
+        "itemId": "L6.5/vocab/lex:listen:scene_leisure_community:auditorium",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配全译文与解析，但微阅读逾800词且多长难句，delegates、auditory等词未入注。",
+        "itemId": "L6.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数限制与填空清楚，坡度贴合Part1；refundable等词未注，解析可补充rail/train替换。",
+        "itemId": "L6.5/drill/0:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清晰，解析逐一排除全部干扰项很有帮助；keynote、Pavilion等超纲词未加注释。",
+        "itemId": "L6.5/drill/1:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写提示明确音节数与词义，目标词均已学；句中keynote未注但不影响定位填空。",
+        "itemId": "L6.5/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法提示清楚指向单数可数名词，目标词已学，难度适中；mandatory未再注义但有前文铺垫。",
+        "itemId": "L6.5/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示精准点出复数-s与不发音p，很贴合排查主题；句中delegates等词未注义。",
+        "itemId": "L6.5/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对紧扣本课目标词并附中文和替换类型，篇幅轻快；题干中restricted等词无单注，缺操作说明。",
+        "itemId": "L6.5/drill/5:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与组块清晰，语法提示直接说明为何排除两个干扰项，复盘主谓单复数很有效。",
+        "itemId": "L6.5/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "13题解析定位精准且拆解干扰项；但pitch、clause、articles等关键术语未注，接在长微阅读后较重。",
+        "itemId": "L6.5/drill/7:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为考前冲刺听力策略与演练课，未引入新语法点（动名词主语、不可数名词、冠词单复数与现在完成时被动均为旧知复盘应用）。整体指令与解析扎实，但微阅读与长阅读冲刺双篇叠加且部分B2/C1学术及语音术语（如pitch、clause、delegates、keynote）缺少注释，对A2/B1学生阅读负荷偏高。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

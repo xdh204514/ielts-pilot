@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.12",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s1",
+        "note": "顺畅完成，选第3项（让步段调财政民生引擎、主力段调科技可持续引擎）。讲义中 allocate、equitable、cohesive、mitigate、sustainable 为本课目标词，其余词汇均在 B2 范围内，题目理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s2",
+        "note": "顺畅完成，选第2项（Such green infrastructure investment not only mitigates...）。题干与选项中的 municipal、infrastructure、commuting 等均为 B2 常见城市交通话题词，proliferate 与 detrimental 为本课目标词，衔接逻辑清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s3",
+        "note": "顺畅完成，选第1项（Allocating... bridges... and fosters...）。第2项有 are proliferated 误用被动及逗号粘连错误，第3项 preserve 未用第三人称单数，完全符合本课考查的三大句法规则，无超纲词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/microReading",
+        "note": "顺畅完成，选第3项（借分号与概括性指代主语回扣上文，并在动名词及概括主语后保持单数谓语一致）。示范段中 metabolic、cardiovascular、hypertension 属于偏学术医疗词，但结合前后的 sedentary lifestyles、poor diets、blood-pressure clinics 和 diabetes 等语境可推断为慢性生活方式疾病，不影响段落主旨理解与做题判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/0:dual_mode_sentence_builder",
+        "note": "顺畅完成，拼出：Allocating more public tax revenue toward preventive healthcare mitigates hospital overcrowding and fosters equitable community wellbeing. 干扰词块 equitably community 与 mitigate hospital 辨析清晰，无词汇或指令障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/1:dual_mode_sentence_builder",
+        "note": "顺畅完成，拼出：Unverified rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public trust. 干扰词块 are proliferated 与 detrimentally to 考点明确，词汇均在本课及 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/2:dual_mode_sentence_builder",
+        "note": "顺畅完成，拼出：Funding free local museums preserves cultural heritage and builds a more cohesive and sustainable city. 词块意思和语序要求清晰，能排除 preserve cultural 和 cohesively city 干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/3:causal_chain_builder",
+        "note": "顺畅完成，[0] 填 allocate，[1] 填 equitable。中文因果链与英文模板句对应明确，词库中的干扰词容易排除。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/4:paraphrase_reflex",
+        "note": "顺畅完成配对：assign government money to -> allocate public funds toward；reduce severe disaster risks -> mitigate disaster risks；harmful and damaging to -> detrimental to；multiply and spread wildly -> proliferate rapidly。原词短语均属基础 B1/B2 词汇。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/5:paragraph_writing",
+        "note": "审题清晰，可以动笔写出符合字数（55–120词）的主体段，使用 allocate 与 cohesive，包含动名词单数主语（如 Allocating cultural budgets toward... strengthens...）及 Such + 概括名词指代（如 Such inclusive investment...），无超纲词或审题障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

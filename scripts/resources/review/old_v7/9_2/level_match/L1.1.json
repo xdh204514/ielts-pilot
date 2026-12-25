@@ -1,0 +1,63 @@
+{
+  "lessonId": "L1.1",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s1",
+        "note": "作答：选第1项「a-nEng-li-shad-vi-sor 辅元连读成顺滑语流」。讲解中的辅元连读与失爆规则清楚，例句和题干词汇（front desk, application, advisor）不影响理解题意与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s2",
+        "note": "作答：选第3项「pronunciation」。pronunciation 为本课 targetVocab 且题干已给出中文注释（发音），重音移位和拼写陷阱解释清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s3",
+        "note": "作答：选第2项「joined 尾音读 /d/，guided 多读一拍 /ɪd/」。-ed 三种变音规则在讲解中已明确说明，例句与题干词汇均在 A2 范围内（accents 为本课目标词），作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/microReading",
+        "note": "作答：选第1项「标出每个重读音节并跟读模仿整句的自然说话节奏」。短文生词主要为本课 targetVocab（pronunciation, dialogue, photography, accent, syllable, rhythm, fluent），其余如 campus、tutor、urban、drills 可结合上下文或选项中文对应（如“城市摄影”）理解，不构成做题阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/0:sentence_dictation",
+        "note": "作答：[0] an，[1] photography（Students pick up an entry form for the photography club.）。连读提示与四音节重音提示明确，vocabulary 属于基础词或本课目标词，无超纲阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/1:sentence_dictation",
+        "note": "作答：[0] booked，[1] guided，[2] accents（Visitors booked a guided tour and recorded local accents.）。词汇已在前面幻灯片或本课 targetVocab 中覆盖，-ed 与 -s 尾音提示清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/2:guided_listening_cloze",
+        "note": "作答：pronunciation。空前 Clear 与并列短语 natural rhythm 及语法提示清晰指向本课目标词 pronunciation；句尾 candidates（考生）虽偏 B1 但属雅思高频场景词且不影响判断填空词，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/3:dual_mode_sentence_builder",
+        "note": "作答：New learners improve their English pronunciation by repeating short dialogues. 中文指令与提示清楚，by doing 为初中/A2 已学结构，干扰项（pronounciation 与 repeat）紧扣本课教学目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/4:speaking_short_shadow",
+        "note": "作答：完成三句跟读（picked_up_an_audio 连读；joined /d/ 与 guided /ɪd/ 对比；Copying sentence rhythm... 实词重读）。三句均附完整中文翻译与语音标注，无超纲词或语法阻碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

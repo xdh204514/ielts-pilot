@@ -1,0 +1,70 @@
+{
+  "solver": 1,
+  "unitId": "L1.4",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "在句子 “The advisor checks our weekly schedule.” 中，checks 为核心谓语动词，符合教学讲解“英语最核心的动作句骨架是【主语 + 实义动词 + 宾语】”。",
+        "note": "选项索引1对应 \"checks\"。",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "教学讲解：“当句子不是讲‘做某个动作’，而是讲‘是什么’或‘怎么样’时，要用【主语 + 系动词（be / feel / look / become）+ 表语（名词或形容词）】”。选项0 “Today's lesson ___ very clear.” 意为“今天这节课非常清晰”，需要系动词 is 连接主语和形容词表语。",
+        "note": "选项索引0对应 \"Today's lesson ___ very clear.\"。",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "教学讲解：“在一般现在时里，只要主语是单数第三人称（he / she / it / a student / the library），后面的实义动词必须加 -s 或 -es（如 opens、studies、finishes）”。句子主语 “Every student” 为第三人称单数，因此空白处应填 finishes。",
+        "note": "选项索引2对应 \"finishes\"。",
+        "unitKey": "L1.4/slide/L1.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "The first morning lesson starts at half past eight in Building Two.",
+        "note": "\"half past eight\" 即八点半，对应选项索引0。",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "句法主干（Tokens: [\"The\", \"advisor\", \"explains\", \"the\", \"schedule\", \"clearly.\"]）：主语核心词 advisor (1) + 谓语动词 explains (2) + 宾语核心词 schedule (4)。",
+        "note": "分别对应主语 advisor、动词 explains、宾语 schedule。",
+        "unitKey": "L1.4/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2,3,5",
+        "evidence": "句法主干（Tokens: [\"The\", \"campus\", \"library\", \"is\", \"very\", \"quiet.\"]）：主语核心词 library (2) + 系动词 is (3) + 形容词表语 quiet. (5)。",
+        "note": "分别对应主语核心词 library、系动词 is、形容词表语 quiet.。",
+        "unitKey": "L1.4/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Many people make similar mistakes.",
+        "evidence": "中文要求：“许多人会犯相似的错误。” 句法主干：复数主语 Many people + 原形谓语动词 make + 复数宾语 similar mistakes。",
+        "note": "排除三单干扰项 makes 和单数干扰项 similar mistake。",
+        "unitKey": "L1.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "That student finishes her homework every day.",
+        "evidence": "中文要求：“那位学生每天完成她的家庭作业。” 句法主干：第三人称单数主语 That student + 三单谓语动词 finishes + 不可数名词宾语 her homework + 时间状语 every day。",
+        "note": "排除原形干扰项 finish 和误加复数的 her homeworks。",
+        "unitKey": "L1.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "schedule",
+        "evidence": "因果链：“清晰的每周课表” -> 模板 “A clear [0] helps each student finish [1] on time.”，结合词库 [\"schedule\", \"homework\", \"campus\"]，[0] 对应 schedule。",
+        "note": "从 wordBank 中选词填入 [0]。",
+        "unitKey": "L1.4/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "homework",
+        "evidence": "因果链：“帮助学生按时完成作业” -> 模板 “A clear [0] helps each student finish [1] on time.”，结合词库 [\"schedule\", \"homework\", \"campus\"]，[1] 对应 homework。",
+        "note": "从 wordBank 中选词填入 [1]。",
+        "unitKey": "L1.4/drill/4:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

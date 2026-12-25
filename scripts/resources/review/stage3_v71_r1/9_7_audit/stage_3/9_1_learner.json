@@ -1,0 +1,258 @@
+{
+  "stageId": "stage_3",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "清单与快测指令清晰，解析直击 All 与 10% 矛盾；题干 pollen 未单注但可由例句推断。",
+        "itemId": "L3.12/slide/L3.12_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节重音与航空语境释义清楚，符合本课话题难度。",
+        "itemId": "L3.8/vocab/L3.8_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音与蒸发过程解释直观，贴合热岛主题阅读需求。",
+        "itemId": "L3.2/vocab/L3.2_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对附中文但缺解析；第3组语境跳跃且“反义否定”标签牵强，第4组凭空多出 folding，标题略抽象。",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音准确，用加热蒸发再凝结解释“蒸馏”通俗易懂。",
+        "itemId": "L3.3/vocab/L3.3_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示与解析精准，短文难度适中；题干 coverage（报道）略超纲，若补充词义注释更佳。",
+        "itemId": "L3.8/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀清晰，顺带点出反义词 rural，非常利于搭配记忆。",
+        "itemId": "L3.2/vocab/L3.2_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音清晰，给出高频搭配 immune system，实用好记。",
+        "itemId": "L3.4/vocab/L3.4_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四类同义替换示范典型且附中文变形提示，很适合入门；sediment 等词略难需配合词汇卡。",
+        "itemId": "L3.1/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确排除冠词与修饰词，句式简短清晰，成分拆解解析到位。",
+        "itemId": "L3.8/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与语法提示清晰，词汇与本课及提示一一对应；若补充三单干扰项错因说明会更完善。",
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 drain 加后缀 -age 拆解明晰，紧扣绿色屋顶阅读场景。",
+        "itemId": "L3.6/vocab/L3.6_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根后缀清楚，补充风光波动发电语境提示，利于雅思能源类阅读。",
+        "itemId": "L3.11/vocab/L3.11_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "读音与科学语境释义明确，提示常替换 confirm，贴合雅思考点。",
+        "itemId": "L3.4/vocab/L3.4_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "段落骨架讲解直观，例句标注与译文齐全，解析同时说明干扰项如何设坑。",
+        "itemId": "L3.6/slide/L3.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型指令与四题解析清楚；但 contour、terraces、accelerates 等词未注。",
+        "itemId": "L3.6/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "8 个核心专业词均已标目标词并附全文译文与成分标注，篇幅坡度自然，理解题解析精准。",
+        "itemId": "L3.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "简洁准确，明确点出地质阅读中的“地壳”义项，贴合本课微阅读。",
+        "itemId": "L3.7/vocab/L3.7_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "de + forest + ation 构词拆解一目了然，精准支撑本课水土流失短文。",
+        "itemId": "L3.6/vocab/L3.6_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "否定前缀 un- 拆解清晰，音标词性准确，贴合睡眠主题。",
+        "itemId": "L3.4/vocab/L3.4_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "读音释义清楚，并列出 man-made/artificial 常见同义替换，很实用。",
+        "itemId": "L3.4/vocab/L3.4_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与并列结构提示清晰，目标词义可由题干对应；干扰项 hibernation 未注，且缺错因解析。",
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "Stage 3 抽检 22 项整体指令清晰、词汇脚手架扎实、难度坡度对 A2/B1 学习者友好，各课以雅思阅读策略（同义替换、TFNG、段落主旨、考前自检）和基础语法复现为主，未发现单课引入两个及以上新语法点的情况。小幅优化空间：L3.5 同义配对的规则标签与解析偏弱，L3.6 短文练习中少量农业/学术超纲词（如 contour、terraces、accelerates）缺少即时注释。",
+      "newGrammarPoints": [
+        "not only... but also... 并列结构（L3.4 造句练习出现）"
+      ],
+      "vetoes": []
+    }
+  }
+}

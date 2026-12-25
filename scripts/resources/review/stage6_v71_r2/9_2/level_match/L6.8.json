@@ -1,0 +1,99 @@
+{
+  "lessonId": "L6.8",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/slide/L6.8_s1",
+        "note": "答案：calibrate。板书明确解释了 stamina（耐力）与 calibrate（精准校准配速），题目指令和选项词汇均在 B2 水平内，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/slide/L6.8_s2",
+        "note": "答案：审题或字数越界。板书四维标签清晰，例句中的同义替换词 corroborate 已由 confirm 释义，题干明确指向忽略 ONE WORD ONLY 限制，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/slide/L6.8_s3",
+        "note": "答案：大小作文四段骨架与四张口语卡。与板书第 2 条完全对应，目标词 retention 与例句中的 culminate 均符合 B2 及本课范围。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/microReading",
+        "note": "答案：30 至 60 分钟。短文结构清晰，siesta 等生词已在文中解释，本课 7 个目标词在语境中自然复现，B2 水平可顺畅通读并定位第三段信息作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/0:mcq_single",
+        "note": "答案：1. Comparing regional grid-upgrade costs across five northern ports. 2. Annual maintenance records from 2021 lacked equipment dates. 3. Interviewing two harbour technicians about cable replacement delays. 词汇与句式均属常规雅思 Part 3 B2 水平，转折与优先指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/1:gap_completion",
+        "note": "答案：[0] turbines, [1] batteries, [2] sensors, [3] subsidies。题干与独白均为 B2 常见环保能源话题词汇，遵循 ONE WORD ONLY 即可准确提取原词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/2:sentence_dictation",
+        "note": "答案：[0] stamina, [1] calibrate。两空均为本课核心 targetVocab，音节提示与句意清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/3:paraphrase_reflex",
+        "note": "答案：carrying the exact same meaning -> synonymous; adjust and fine-tune accurately -> calibrate; systematic and carefully organised -> methodical; eventually lead to a final outcome -> culminate in。全部考查本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/4:tfng_guided",
+        "note": "答案：TRUE。题干与原文在间隔复盘、充足睡眠和长期记忆留存（retention）上同义对应，B2 词汇无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/5:tfng_guided",
+        "note": "答案：FALSE。原文明确反对笼统写 careless mistake，要求使用四类精准诊断标签，指令与逻辑清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/6:tfng_guided",
+        "note": "答案：NOT GIVEN。原文未对比早晚复习记忆卡对听力分数的高低影响，词汇在 B2 范围内，可准确判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/7:dual_mode_sentence_builder",
+        "note": "答案：Methodical diagnostic reviews help candidates accurately capture missed synonymous expressions. 主谓一致（reviews -> help）和 help sb do 结构均在 B2 语法范围内，词块均为本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/8:dual_mode_sentence_builder",
+        "note": "答案：Feeding real mock-exam mistakes into spaced review strengthens long-term retention and helps steady practice culminate in target scores. 动名词作主语接单数谓语 strengthens 及并列 helps...culminate 结构清晰，无超纲语法。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/9:reading_endurance_sprint",
+        "note": "答案：q1: Government risk warnings and global prevention priorities; q2: Why modern surgery and cancer care depend on antibiotics; q3: Returning hospital infections and resistant lung disease; q4: NOT GIVEN; q5: TRUE; q6: FALSE; q7: NOT GIVEN; q8: malaria; q9: mutations; q10: transplant; q11: prescribe; q12: They take daily drugs that prevent the body from rejecting the new organ.; q13: Hospitals hold brand-new drugs in emergency reserve, restricting sales income.; q14: Even minor routine operations could turn into high-risk surgical procedures. 专业医学词汇已在 keyVocab 给出中文释义，其余行文与题型符合 B2 冲刺水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/10:paragraph_writing",
+        "note": "已完成构思与作答方向规划（支持数字化平台提高整理效率与个性化间隔复习，同时指出屏幕分心与手写记忆留存优势，结论认为合理配合纸笔与规律复盘才使优势占优），按要求融入 methodical、retention、culminate 三个本课目标词。题目要求明确，无超纲词或指令障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

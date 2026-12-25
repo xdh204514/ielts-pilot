@@ -1,0 +1,190 @@
+{
+  "solver": 1,
+  "unitId": "L3.12",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Most urban transit networks combine ticket revenue, government subsidies, and station advertising to cover daily operating expenses.",
+        "note": "Solvable directly from the example sentence; 'subsidies' fits ONE WORD ONLY and plural noun requirement after 'government'.",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "About 90% of flowering plants rely on animals for pollination, whereas 10% depend on wind or water.",
+        "note": "Solvable; 90% vs 10% directly contradicts 'All flowering plant species', so FALSE (index 1).",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Under a proof-of-payment system, passengers board vehicles without inspection, yet controllers may fine anyone lacking a valid ticket.",
+        "note": "Solvable; 'Being unable to show accepted proof of payment' is semantically equivalent to 'lacking a valid ticket'.",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Because high fares discourage daily commuters, most operators keep ticket prices below the full building and running cost.",
+        "note": "Solvable directly from the causal clause in the passage.",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Early trams in the late 1860s were pulled by horses along iron tracks, whereas modern trams draw electricity from overhead cables.",
+        "note": "Solvable; located in Paragraph B (index 1).",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because daily public fares remain affordable, even many car owners choose buses or rail lines for routine journeys into busy centres.",
+        "note": "Solvable from Paragraph C; option index 2 matches.",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "While some services inspect every ticket at platform gates, proof-of-payment networks let riders board freely and rely on random ticket controllers who fine travellers lacking valid tickets.",
+        "note": "Solvable from Paragraph D; option index 3 matches.",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Passenger ships represent the oldest form, having carried travellers across rivers and seas since prehistoric times. ... steam railways started linking English towns in 1825",
+        "note": "Solvable from Paragraph A; prehistoric times is long before 1825, so TRUE (index 0).",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q4"
+      },
+      {
+        "answer": "3",
+        "evidence": "同义改写配对：not showy or brightly coloured ⇄ small and plain in appearance",
+        "note": "Solvable paraphrase match.",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "同义改写配对：carry grains between separate flowers ⇄ transfer pollen from male to female parts",
+        "note": "Solvable paraphrase match.",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "同义改写配对：financial help from public funds ⇄ state grants and government subsidies",
+        "note": "Solvable paraphrase match.",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "同义改写配对：stamp a ticket before boarding ⇄ validate a paper pass at the start",
+        "note": "Solvable paraphrase match.",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Building and operating a public transport system requires large funds drawn from ticket sales, government subsidies, and advertising. Because overly high ticket prices would drive passengers away, most public transit systems charge riders less than the full cost of building and running the network.",
+        "note": "Solvable; 'recover 100% ... purely from passenger ticket sales' directly contradicts charging less than full cost and relying on subsidies/advertising, so FALSE (index 1).",
+        "unitKey": "L3.12/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Bees pollinate tomato flowers while gathering sweet nectar and pollen for their nests.",
+        "note": "Solvable; no comparison is made between tomato flower nectar sweetness and that of other garden flowers, so NOT GIVEN (index 2).",
+        "unitKey": "L3.12/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Flowers pollinated by wind usually remain small and plain and produce abundant light pollen that floats easily through the air.",
+        "evidence": "中文要求：由风传粉的花朵通常保持小巧朴素，并产生大量能够随空气漂浮的轻质花粉。句法主干：主语 Flowers pollinated by wind + 并列谓语 usually remain small and plain and produce abundant light pollen + 定语从句 that floats easily through the air。",
+        "note": "Solvable; excluded distractors 'subsidised government timetables' and 'validated beetle embryos'.",
+        "unitKey": "L3.12/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "Tomato plants follow a very different strategy that depends closely on visiting bees. ... sticky groups of pollen attach firmly to their hairy bodies, aided by tiny natural electric charges on the insects. ... To attract bees efficiently, tomato flowers open flat and look white to human eyes, although bees can also see light patterns completely invisible to people.",
+        "note": "Solvable heading match for Paragraph C.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Scientists use the term pollination syndrome to describe the set of flower traits shaped by a plant's main pollen helper. Flowers pollinated by wind are typically small and plain... By contrast, flowers pollinated by beetles tend to be large, pale green or cream-coloured...",
+        "note": "Solvable heading match for Paragraph F.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rather than carrying both male and female structures inside a single flower, a corn plant normally grows separate male flowers and female flowers on the same plant stem.",
+        "note": "Solvable; statement directly contradicts Paragraph B, so FALSE (index 1).",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "As bees move from flower to flower collecting sweet nectar, sticky groups of pollen attach firmly to their hairy bodies, aided by tiny natural electric charges on the insects.",
+        "note": "Solvable; Paragraph C does not compare nectar production across mornings and afternoons, so NOT GIVEN (index 2).",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "roughly 90% of flowering species are pollinated by animals, while only 10% rely on natural forces like wind or water. Within that smaller share, wind accounts for 98% and water for just 2%.",
+        "note": "Solvable; 98% vs 2% confirms wind is far more common than water, so TRUE (index 0).",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "answer": "1",
+        "evidence": "Most dramatically, the mulberry family shifted widely from wind to insects even though every closely related plant family stayed pollinated by wind.",
+        "note": "Solvable; related families stayed pollinated by wind rather than insects, contradicting the statement, so FALSE (index 1).",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, flowers pollinated by beetles tend to be large, pale green or cream-coloured, and strongly scented with spicy, sweet, or strong earthy smells.",
+        "note": "Solvable; Paragraph F gives no information about opening only at night or evening temperatures, so NOT GIVEN (index 2).",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "answer": "protein",
+        "evidence": "Honeybees brush much of this gathered pollen into special pockets on their rear legs and carry it back home, where growing young bees rely on pollen as an essential source of protein.",
+        "note": "Solvable; ONE WORD ONLY exact word from Paragraph C.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "answer": "tube",
+        "evidence": "The pollen grain grows a long tube downward into the flower's central seed shell and delivers two male cells.",
+        "note": "Solvable; ONE WORD ONLY exact word from Paragraph D.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "answer": "fruit",
+        "evidence": "Meanwhile, the second male cell joins two other cell centres to create an internal food store that feeds the embryo as the outer seed shell grows into a fruit and each inner seed develops.",
+        "note": "Solvable; ONE WORD ONLY exact word from Paragraph D.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "answer": "traps",
+        "evidence": "Their open, dish-shaped centres provide easy access to pollen, and some even hold visiting beetles briefly inside temporary traps so pollen transfer succeeds.",
+        "note": "Solvable; ONE WORD ONLY exact word from Paragraph F.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "answer": "2",
+        "evidence": "As bees move from flower to flower collecting sweet nectar, sticky groups of pollen attach firmly to their hairy bodies, aided by tiny natural electric charges on the insects.",
+        "note": "Solvable from Paragraph C; option index 2 matches.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "answer": "3",
+        "evidence": "Meanwhile, the second male cell joins two other cell centres to create an internal food store that feeds the embryo as the outer seed shell grows into a fruit and each inner seed develops.",
+        "note": "Solvable from Paragraph D; option index 3 matches.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "answer": "0",
+        "evidence": "whereas the grass family shows extreme features for wind pollination with merely two subgroups switching to insects.",
+        "note": "Solvable from Paragraph E; option index 0 matches.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "answer": "1",
+        "evidence": "Because beetles chew clumsily while feeding, these flowers carefully shield their developing seed shells against sharp biting mouths.",
+        "note": "Solvable from Paragraph F; option index 1 matches.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q15"
+      }
+    ]
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "重音辨音法清晰实用，指令与解析清楚；例句 tenants 略超纲未单独注词，但有整句译文可理解。",
+        "itemId": "L1.7/slide/L1.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和分步解析清楚，例句好懂；讲解中 pence 未加中文注释，A2 学习者可能略感陌生。",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "邮编结构对比清晰，例句易懂；解析未明确指出干扰项连字符错误，且提及阿拉伯数字略偏题。",
+        "itemId": "L1.7/slide/L1.7_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词卡释义与合成词拆解清楚，特别提示连写无空格非常实用。",
+        "itemId": "L1.7/vocab/v6:vocab:L1.7:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解与租房场景联想自然，音标和中文释义清楚易记。",
+        "itemId": "L1.7/vocab/starter:listen:0002",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借熟悉的 last name 类比非常直观，考频提示贴合备考需求。",
+        "itemId": "L1.7/vocab/v6:vocab:L1.7:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拆解清晰，补充反义词 maximum（已注释）及形容词用法很实用。",
+        "itemId": "L1.7/vocab/v6:vocab:L1.7:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词缀拆解直观，附带高频搭配 student/group discount 便于记忆。",
+        "itemId": "L1.7/vocab/starter:listen:1063",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分和首字母大写提示实用，但拆解仅重复音节，缺乏词义助记。",
+        "itemId": "L1.7/vocab/starter:listen:0768",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由 refer 引出名词词义清晰，补充 booking reference 搭配与多义很实用。",
+        "itemId": "L1.7/vocab/starter:listen:0025",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅句长适中，7 个目标词均复现且解析清楚；registration、claim、urgent 略超纲但有全译。",
+        "itemId": "L1.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "未说明数字须填英文 forty 而非 40，易按雅思习惯填错；提示把名词短语称作“连读”略易误解。",
+        "itemId": "L1.7/drill/0:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "未明示须填英文 fifteen 而非 15（前文 ten 有暗示）；句长适中，音节术语略抽象。",
+        "itemId": "L1.7/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，贴心注释了 refundable，词性与语境提示到位；upon 对 A2 略正式未注。",
+        "itemId": "L1.7/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确说明可填数字或英文，指令与辨音提示都很清楚；railcards 为英式词未注释，但不影响答题。",
+        "itemId": "L1.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用微阅读句型坡度平稳，中文提示与结构拆解清晰，干扰项精准对应语法和拼写易错点。",
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦雅思听力 Part 1 数字辨音、电话/金额读法与英式邮编格式，未引入新语法点（句型复用上节课的一般现在时及基础句式）。整体坡度平稳、词卡和微阅读衔接自然；主要小瑕疵是两道听写题未明示数字需拼写英文单词而非阿拉伯数字，且个别超纲/英式词（如 pence、railcards、tenants）缺单字注释，另练习区未覆盖电话号码与小数金额听写。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

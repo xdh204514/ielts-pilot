@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L4.3",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Weekend climbing classes were shortened from two hours to ninety minutes because the centre faced a serious shortage of trained coaches.",
+        "note": "shortened 对应题干中的 cut from two hours to ninety minutes。",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Equipment hire is affordable for beginners, whereas attending the ten-minute briefing is mandatory.",
+        "note": "affordable 对应题干中的 reasonably low（价格实惠）。",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Club rules strictly prohibit glass bottles near the pool, and builders plan to renovate the indoor changing rooms.",
+        "note": "prohibit glass bottles 对应 glass bottles are not permitted。",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because builders need six weeks to renovate the wooden roof above our main pool, the committee has decided to postpone our annual swimming contest until the third weekend of November.",
+        "note": "postpone our annual swimming contest until the third weekend of November 对应 put back to November。",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "reasonably priced passes ⇄ affordable membership tickets",
+        "note": "reasonably priced 对应 affordable，passes 对应 membership tickets。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "complete roof repair work ⇄ builders renovate the roof",
+        "note": "roof repair work 对应 renovate the roof。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "mandatory safety induction ⇄ no member is permitted to skip it",
+        "note": "mandatory（强制的）对应不允许任何成员跳过。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "helmets, gloves, and knee pads ⇄ protective climbing gear",
+        "note": "头盔、手套和护膝属于攀岩防护装备（protective climbing gear）的下义词列举。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "postpone the opening event ⇄ put the launch back by a week",
+        "note": "postpone 对应 put back，opening event 对应 launch。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "a severe staff shortage ⇄ too few trained staff are available",
+        "note": "staff shortage 对应可用员工过少。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "items are not permitted ⇄ rules strictly prohibit those items",
+        "note": "not permitted 对应 strictly prohibit。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "cameras, tripods, and flash units ⇄ photography equipment",
+        "note": "相机、三脚架和闪光灯属于摄影器材（photography equipment）。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "Builders must renovate the pool roof, so the club has postponed the annual swimming contest.",
+        "evidence": "中文要求：施工人员必须翻新泳池屋顶，因此俱乐部推迟了年度游泳赛。句法主干：Builders must renovate the pool roof (原因分句), so the club has postponed the annual swimming contest (结果分句)。",
+        "note": "排除干扰项 strictly prohibited 和 vacant shortages，按“原因 + , so + 结果”拼接。",
+        "unitKey": "L4.3/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

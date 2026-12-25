@@ -1,0 +1,82 @@
+{
+  "solver": 2,
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "\"Overall, clean power expanded across all four nations, with Norway leading throughout.\" — 符合教学要点：\"2. 只概括宏观趋势与极值反超，不塞具体百分比或具体中间年份\"。",
+        "note": "Option 0 starts with Overall and summarizes macro trend and leader without specific numbers or years.",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "\"`the percentage of` ➔ `the proportion of` / `the share of`\" — Option 1: \"the share of adult residents travelling by public bus\" accurately paraphrases \"the percentage of adults using public buses\".",
+        "note": "Options 0 and 2 alter the metric to number of bus routes and average ticket price.",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"遇到相反走势时，只需用客观对比副词 `Conversely,`（相反地）或 `By contrast,` 连接两组对称指标，绝不加入“因为油价上涨”或“政府应当投资”等图外推断。\" — Option 2: \"Conversely, private car usage declined steadily over the same twenty-year period.\"",
+        "note": "Options 0 and 1 introduce out-of-chart causation (fuel taxes) and subjective policy advice (city councils should invest).",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"In 2000, private cars accounted for just over half of daily journeys at 52%, whereas train travel stood at roughly 24% and local buses carried 21% of passengers.\"",
+        "note": "Private cars (52%) had the highest share in 2000 compared with train travel (24%) and local buses (21%).",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "answer": "The line graph illustrates shifts in the proportion of households using clean energy across three European nations over two decades.",
+        "evidence": "中文要求：\"该折线图展示了二十年间三个欧洲国家使用清洁能源的家庭比例变化。\" 句法主干：The line graph (S) + illustrates (V) + shifts in the proportion of households using clean energy (O) + across three European nations over two decades (Adv).",
+        "note": "Excluded distractors \"was illustrated\" and \"during twenty years ago\".",
+        "unitKey": "L5.1/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Overall, solar power generation followed a steady upward trajectory, whereas coal usage declined steadily.",
+        "evidence": "中文要求：\"总体而言，太阳能发电呈稳步上升轨迹，而煤炭使用率则持续下降。\" 句法主干：Overall, solar power generation (S) + followed (V) + a steady upward trajectory (O), whereas coal usage (S) + declined (V) + steadily (Adv).",
+        "note": "Excluded distractors \"upwardly trajectories\" and \"by 48.5% because of tax\".",
+        "unitKey": "L5.1/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, online shopping expanded rapidly, eventually outstripping physical shops to become the predominant sales channel.",
+        "evidence": "中文要求：\"相反，线上购物迅速扩张，最终超越实体商店成为主导零售渠道。\" 句法主干：Conversely, online shopping (S) + expanded (V) + rapidly (Adv), eventually outstripping physical shops to become the predominant sales channel (Participle result clause).",
+        "note": "Excluded distractors \"eventually outstripped\" and \"predominantly channel\".",
+        "unitKey": "L5.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2,3,4",
+        "evidence": "tokens: [\"The\"(0), \"line\"(1), \"graph\"(2), \"illustrates\"(3), \"shifts\"(4), \"in\"(5), \"the\"(6), \"proportion\"(7), \"of\"(8), \"rail\"(9), \"passengers\"(10), \"over\"(11), \"two\"(12), \"decades.\"(13)] — 主语中心名词 \"graph\" (2)、核心谓语动词 \"illustrates\" (3)、宾语中心名词 \"shifts\" (4)。",
+        "note": "Selected head noun of subject (\"graph\"), main verb (\"illustrates\"), and head noun of object (\"shifts\"), excluding determiners and modifiers.",
+        "unitKey": "L5.1/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "\"shows changes in\" 对应同义改写 \"illustrates shifts in\" (paraphraseOptions[3])；教学提示 \"`The graph below shows` ➔ `The line graph illustrates`\" 及示范句 \"illustrates clear shifts in\"。",
+        "note": "Matched stem \"shows changes in\" to paraphraseOptions index 3.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"the percentage of\" 对应同义改写 \"the proportion of\" (paraphraseOptions[0])；教学提示 \"`the percentage of` ➔ `the proportion of` / `the share of`\"。",
+        "note": "Matched stem \"the percentage of\" to paraphraseOptions index 0.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"between 2000 and 2020\" 对应同义改写 \"over a twenty-year period\" (paraphraseOptions[2])；教学提示 \"`between 2000 and 2020` ➔ `over a twenty-year period from 2000 to 2020`\"。",
+        "note": "Matched stem \"between 2000 and 2020\" to paraphraseOptions index 2.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "\"the largest category\" 对应同义改写 \"the predominant category\" (paraphraseOptions[1])；示范句 \"predominant mode\" / \"predominant transport option\"。",
+        "note": "Matched stem \"the largest category\" to paraphraseOptions index 1.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

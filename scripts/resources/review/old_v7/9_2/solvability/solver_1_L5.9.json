@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.9",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "在双边讨论题中，考官要求你公允解释为什么社会上有一群聪明人支持甲方、另一群人支持乙方！",
+        "note": "第2段写甲方时应使用第三方客观归因视角公允阐明其合理顾虑，而非立即批驳或以第一人称与后文立场相撞。",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "为什么新手写双边讨论像“左右互搏精神分裂”（第 2 段说远程办公好，第 3 段说远程办公坏，都是以自己的口吻说的）？因为漏了归因主语！",
+        "note": "第三方归因句将某群体的观点与作者自身立场剥离，避免出现左右互搏。",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "首段末句 + 结论段首句双保险亮立场",
+        "note": "首段末句预示个人倾向，第四段结论用明确第一人称标记总结裁决，既点明己见又保持四段式结构紧凑。",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "On the one hand, proponents of permanent telecommuting maintain that... On the other hand, executives skeptical of fully virtual teams, together with advocates of conventional workplaces, emphasise that... In my view, structured hybrid arrangements best reconcile both organisational imperatives...",
+        "note": "示范段落依次用第三方归因呈现远程办公与传统办公双方理由，随后用 'In my view' 给出混合办公融合裁决。",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "answer": "Proponents of remote working maintain that flexible schedules grant employees greater autonomy and eliminate daily commutes.",
+        "evidence": "远程办公的支持者认为，弹性时间表赋予了员工更大的自主权并省去了通勤。",
+        "note": "主语为复数 'Proponents of remote working'，搭配 'maintain that'、复数谓语 'flexible schedules grant' 及并列动宾 'and eliminate daily commutes'，排除干扰项 'proponents for' 和 'grants employee'。",
+        "unitKey": "L5.9/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, advocates of traditional offices stress that spontaneous face-to-face collaboration sparks team innovation.",
+        "evidence": "相反，传统办公室的拥护者强调，即兴的面对面协作能激发团队创新。",
+        "note": "从句主语 'spontaneous face-to-face collaboration' 为单数概念，需搭配第三人称单数谓语 'sparks team innovation'，固定搭配为 'advocates of'，排除 'advocates to' 和 'sparking team innovation'。",
+        "unitKey": "L5.9/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "In my view, hybrid work models best reconcile both priorities by safeguarding team cohesion and personal autonomy.",
+        "evidence": "在我看来，混合办公模式通过兼顾团队凝聚力与个人自主权，最能调和双方诉求。",
+        "note": "复数主语 'hybrid work models' 搭配原形动词 'best reconcile'，介词 'by' 后接动名词短语 'safeguarding team cohesion'，排除 'reconciles both' 和 'by safeguard'。",
+        "unitKey": "L5.9/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "skeptical",
+        "evidence": "一方面部分城市规划者对保留破旧老街区的高昂维护费持怀疑态度",
+        "note": "对应 'remain skeptical of'（对……持怀疑态度），选词自 wordBank。",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "reconcile",
+        "evidence": "我认为适度改造老建筑内部设施能最有效地调和商业活力与遗产保护",
+        "note": "对应 'reconcile ... with ...'（调和……与……），选词自 wordBank。",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "0",
+        "evidence": "people who support -> proponents of",
+        "note": "支持某事物的人即 proponents of。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "freedom to manage oneself -> personal autonomy",
+        "note": "自我管理的自由即 personal autonomy（个人自主权）。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "working closely together -> collaboration",
+        "note": "紧密合作即 collaboration（协作）。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "harmonise two competing goals -> reconcile both priorities",
+        "note": "协调两个相互竞争的目标即 reconcile both priorities（调和双方诉求/优先事项）。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

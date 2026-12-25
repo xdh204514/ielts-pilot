@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清晰；但选项含未注释的 expanded、stood at 及未讲的 with 结构，例句偏难。",
+        "itemId": "L5.1/slide/L5.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四槽位公式与解析清晰；但 commuters、residents 等未注释，例句较槽位表多出分词定语。",
+        "itemId": "L5.1/slide/L5.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "客观红线与解析清楚，坡度自然；选项中 Consequently、councils、suburbs 无注释。",
+        "itemId": "L5.1/slide/L5.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "图表首段高频核心词，音节拆分、重音及双写 l 提示清晰实用，难度贴合。",
+        "itemId": "L5.1/vocab/L5.1_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心替换词，词根拆解直观并附高频搭配 the proportion of，好记实用。",
+        "itemId": "L5.1/vocab/L5.1_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "C1 级四音节词，对写作首课略偏高；场景明确，但提示未拆词根，记忆偏重。",
+        "itemId": "L5.1/vocab/L5.1_v3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词直观（up+-ward），难度适中，搭配说明清晰，容易掌握。",
+        "itemId": "L5.1/vocab/L5.1_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "C1 级四音节长词，拼写发音对 A2-B1 跨度偏大，且缺少词根助记。",
+        "itemId": "L5.1/vocab/L5.1_v5",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "偏 C1 但仅两音节，提示过去式双写 p 很实用，建议补上现在分词 outstripping。",
+        "itemId": "L5.1/vocab/L5.1_v6",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "虽偏高阶但场景聚焦，明确指出句首位置和逗号用法，实战帮助大。",
+        "itemId": "L5.1/vocab/L5.1_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "译文与理解题解析清晰，但全篇长句偏多且混入主体段，surpassed、accounted for 未单注。",
+        "itemId": "L5.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧贴四槽位公式，坡度顺畅；提示点明主动单三，但缺干扰项错因解析，households 未单注。",
+        "itemId": "L5.1/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现 Overall 对比句式，坡度平缓；中文提示覆盖词义，但缺干扰项 upwardly 词性错因解析。",
+        "itemId": "L5.1/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "突然考未教的分词结果状语，仅丢术语未解释为何不能选刚学过的 outstripped，缺错因解析。",
+        "itemId": "L5.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确限定 3 个中心词，词汇均已前置覆盖，坡度平缓，解析清楚说明修饰语排除逻辑。",
+        "itemId": "L5.1/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写均紧扣首段公式与目标词，附中文释义与改写类型标签，清晰易懂、坡度友好。",
+        "itemId": "L5.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与自查清单清楚；但范文无译文，含未注熟词僻义 adoption、claim 及未教的 with 结构。",
+        "itemId": "L5.1/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦小作文首段四槽位改写与 Overall 宏观段规则，整体指令清晰、从知识卡到拼句再到段落产出的脚手架设计合理。全课明确引入并考查的新语法点仅 1 个（drill/2 的「现在分词作结果状语」），未触发一课多语法否决；但该语法点在前面知识卡未讲解，且 drill/2 仅给术语未解释干扰项 outstripped 错因。此外，slide/1 选项与写作范文隐含使用了未教过的 with+宾+doing 结构，目标词含多个 C1 词（如 trajectory、predominant），微阅读长句及主体段超纲词较多，建议补足分词结果状语简解与范文译注。",
+      "newGrammarPoints": [
+        "现在分词作结果状语"
+      ],
+      "vetoes": []
+    }
+  }
+}

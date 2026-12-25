@@ -21,7 +21,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "完成听力语料库 Ch.01 语境冠词、连读弱读与 -s/-ed 尾音初识 25 词跟打/听写",
+        "star3Homework": "完成听力拼写核心词：微语境冠词、连读弱读与 -s/-ed 尾音初识 25 词跟打/听写",
         "slides": [
             {
                 "slideId": "L1.1_s1",
@@ -588,7 +588,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
                 "slideId": "L1.3_s2",
                 "badge": "倍增密码 2/3",
                 "headline": "程度与方向四兄弟：over- vs under-，re- vs de-",
-                "explanation": "剑桥真题最爱考“过度”与“低估”的精准对比：\n• **over-（超过/过度）** vs **under-（在下面/不足）**：如 `overcrowded`（过度拥挤的）vs `underestimate`（低估，等于 fail to recognize the true scale）；\n• **re-（重新/再次）** vs **de-（向下/去掉）**：如 `renewable`（可再生的：re 再 + new 新 + able）vs `deforestation`（滥伐森林：de 砍掉去除 + forest 森林 + ation）！",
+                "explanation": "雅思高频考点最爱考“过度”与“低估”的精准对比：\n• **over-（超过/过度）** vs **under-（在下面/不足）**：如 `overcrowded`（过度拥挤的）vs `underestimate`（低估，等于 fail to recognize the true scale）；\n• **re-（重新/再次）** vs **de-（向下/去掉）**：如 `renewable`（可再生的：re 再 + new 新 + able）vs `deforestation`（滥伐森林：de 砍掉去除 + forest 森林 + ation）！",
                 "visualExample": {
                     "sentence": "Planners must not underestimate severe deforestation near overcrowded cities.",
                     "highlights": [
@@ -1606,7 +1606,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "完成听力语料库 Ch.07 数字日期、金额电话与英式邮编 25 组专项听写",
+        "star3Homework": "完成听力拼写核心词：数字日期、金额电话与英式邮编 25 组专项听写",
         "slides": [
             {
                 "slideId": "L1.7_s1",
@@ -1849,7 +1849,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "完成听力语料库 Ch.08~09 星期月份、双写词与不可数必拼词 30 词满星通关",
+        "star3Homework": "完成听力拼写核心词：星期月份、双写辅音与复数规则 30 词满星通关",
         "slides": [
             {
                 "slideId": "L1.8_s1",
@@ -3845,7 +3845,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "完成听力语料库 Ch.02 租房住宿与家具家电必拼词 30 词盲打通关",
+        "star3Homework": "完成听力拼写「租房与住宿」场景核心词 30 词盲打通关",
         "slides": [
             {
                 "slideId": "L2.7_s1",
@@ -4113,7 +4113,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "完成听力语料库 Ch.03 校园注册、图书馆借阅与学术导师场景 30 词盲打通关",
+        "star3Homework": "完成听力拼写「校园学习与学术研究」场景核心词 30 词盲打通关",
         "slides": [
             {
                 "slideId": "L2.8_s1",
@@ -4377,7 +4377,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "完成听力语料库 Ch.04 旅游交通、酒店预订与景区导览场景 30 词盲打通关",
+        "star3Homework": "完成听力拼写「旅游与交通出行」场景核心词 30 词盲打通关",
         "slides": [
             {
                 "slideId": "L2.9_s1",
@@ -4642,7 +4642,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "完成听力语料库 Ch.05 医疗健康、膳食营养与运动场馆场景 30 词盲打通关",
+        "star3Homework": "完成听力拼写「医疗健康与心理营养」场景核心词 30 词盲打通关",
         "slides": [
             {
                 "slideId": "L2.10_s1",
@@ -4909,7 +4909,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "完成听力语料库 Ch.06 银行金融、求职面试与商业调研场景 30 词盲打通关",
+        "star3Homework": "完成听力拼写「求职与志愿服务 / 商业经济」场景核心词 30 词盲打通关",
         "slides": [
             {
                 "slideId": "L2.11_s1",
@@ -5174,7 +5174,7 @@ LESSONS_STAGE_1_2_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "完成听力语料库 Ch.10~11 综合干扰项排雷听写与百句长难句第二阶综合抽测",
+        "star3Homework": "完成听力拼写多场景综合干扰项排雷听写与百句长难句第二阶综合抽测",
         "slides": [
             {
                 "slideId": "L2.12_s1",

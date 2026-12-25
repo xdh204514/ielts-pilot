@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "跨题共现词汇",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "生态定义特征",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "表述最概括中性",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼吸孔特征共现",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首题聚焦根部固泥",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "递进设问透气根",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "数字专名定位词",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "题型与后文呼应",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "同义替换核心短语",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "核心机制段落一致",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "中段常考信息定位",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "前文高频词重现",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "供水主题高频词",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "海水淡化核心词",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "单复数与一词限制",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与薄膜词呼应",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "科学常识与概括性",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正反项与常识吻合",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "判断题教学重点NG",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "睡眠免疫功能考点",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "含水氧化铁新发现",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "实验室模拟合成尘",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "自行车史实无踏板",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "对立项与常识一致",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "安全自行车1885史实",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "承接s3安全自行车",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "标题配对常见主旨",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雨水收集常见话题",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "排除细节干扰项",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "梯田等高线水土保持",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与q2选项高度同义",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "水土保持核心主题",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段常见益处综述",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "中段结构层次说明",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "末段厚薄类型对比",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "开篇常见历史引入",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "浅层地热原理呼应",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "长难句主干识别",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与s2浅层土壤呼应",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "随机猜常见中段B",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      }
+    ]
+  }
+}

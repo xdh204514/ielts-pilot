@@ -1,0 +1,237 @@
+{
+  "unitId": "L6.2",
+  "stageId": "stage_6",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L6.2/slide/L6.2_s1",
+        "objectiveIds": [
+          "L6.2_s1",
+          "L6.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/slide/L6.2_s2",
+        "objectiveIds": [
+          "L6.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书讲今昔多时态对比，但自测题考未铺垫的纯现在时场景分层法，题板脱节；选项1本身亦较自然，干扰略强。",
+        "itemId": "L6.2/slide/L6.2_s3",
+        "objectiveIds": [
+          "L6.2_s1",
+          "L6.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 4,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:01",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:02",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:03",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:04",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 mute 本义为“交换/改变”而非“往返移动”；pos 仅标 n.，与中文释义含 v. 略不一致。",
+        "itemId": "L6.2/vocab/starter:rvocab:1848",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/vocab/starter:rvocab:0265",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/microReading",
+        "objectiveIds": [
+          "L6.2_s1",
+          "L6.2_s2",
+          "L6.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "a cosy park 搭配略生硬，cosy 多形容室内温馨空间，户外公园宜用 peaceful 等词。",
+        "itemId": "L6.2/drill/0:speaking_short_shadow",
+        "objectiveIds": [
+          "L6.2_s1",
+          "L6.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "sleeping early 略带中式直译，地道口语宜用 going to bed early。",
+        "itemId": "L6.2/drill/1:speaking_short_shadow",
+        "objectiveIds": [
+          "L6.2_s1",
+          "L6.2_s2",
+          "L6.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L6.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L6.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L6.2/drill/4:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "13题答案键与TFNG/填空均准确，但q6/q11/q12解析句位标注偏一位（实为D第3句及A/D倒数第2句）。",
+        "itemId": "L6.2/drill/5:reading_endurance_sprint",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

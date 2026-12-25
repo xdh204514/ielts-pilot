@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "mud特征与后文呼应",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "coastal高频复现",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "表述更中性概括",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "细节词pores具体",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "细节更具体",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "因果结构且最长",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "数字加专有名词定位",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "同属顺序题型",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "动词短语表同义替换",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "核心原因在中间段",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与前文高频词呼应",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见填空名词",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "后文微阅读复现",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "单数名词避超词数",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与上题术语呼应",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "教学常先讲TRUE",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "教学常对比FALSE",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "教学常收尾讲NG",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "学术细节较具体",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常识排除实地采样",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与上题互补表未来验证",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见陷阱判FALSE",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "符合常识比较方向",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "符合史实与下文呼应",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与上题安全车呼应",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "段落主旨偏生态益处",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "含methods契合主题",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "避免过窄细节例证",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "细节最丰富专业",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "涵盖双主题较全面",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与微阅读句式呼应",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "首段常讲定义与结构",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "中段常做类型对比",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "末段常总结益处",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "信息配对常考数据",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "浅层土壤与微阅读呼应",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "长难句抓主句主语",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "机制细节最具体",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      }
+    ]
+  }
+}

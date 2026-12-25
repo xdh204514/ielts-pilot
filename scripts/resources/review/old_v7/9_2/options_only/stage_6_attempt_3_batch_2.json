@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "拼写完全正确",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "语法逻辑最合理",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思全大写策略",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "符合一词与改口",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段引出核心现象",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "承接现象探成因",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "顺接低频求偶代价",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与小标题呼应",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与低频求偶呼应",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与路面降噪呼应",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "机考标记跳过策略",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与后文微阅读互证",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "两温和一绝对规律",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与前题互证合逻辑",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "早期压裂诱发地震",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "闭环管道规避断层",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "导热受限低温改善",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "地质常识无火山层",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与导热受限呼应",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与无风冬季稳定呼应",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "大作文占分高保时",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "消除逗号粘连正解",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "时间从句主将从现",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "列提纲防卡顿留查",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段引入酸化原因",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "早期气相试错遇火",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "改用惰性液浴缓冲",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "明矾水解生成硫酸",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "水会泡胀溶解墨水",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "低温显著减缓水解",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "全真模考加复盘",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "同义对入间隔复习",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "考前巩固调生物钟",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "模拟耐力诊断留存",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段引出人机接力",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "编队压损路桥呼应",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "接天气与网络安全",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "高速路况缺司机",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q11"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与路桥损耗呼应",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "与铁路衔接呼应",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q13"
+      }
+    ]
+  }
+}

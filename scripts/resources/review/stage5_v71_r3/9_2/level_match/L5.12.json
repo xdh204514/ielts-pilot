@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.12",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s1",
+        "note": "第5阶B2考生可顺畅理解。题干与选项中仅有equitable等本课目标词，其余词汇（如municipal、stadiums、regional）均在B2词汇范围内或可由语境推断，能选出第3项（public schools + equitable tax funding + national sports stadiums + youth exercise + unite regional communities）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s2",
+        "note": "第5阶B2考生可顺畅理解。能根据前句中的career workshops识别第2项Such early career workshops为准确的无痕指代回指，题干与选项无超纲生词或超纲语法。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s3",
+        "note": "第5阶B2考生可顺畅理解。能识别第1项中proliferate主动语态用法以及分号连接两个独立句的规范，选项中broadband、digital divide、commuters等属B2雅思常见词汇，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/microReading",
+        "note": "第5阶B2考生可顺畅读懂短文，生词主要为本课目标词（allocating、sustainable、proliferate、detrimental、mitigate、equitable、cohesive），句法符合第5阶动名词主语、分号及分词状语水平，能定位末句preserving hospital beds for sudden accidents从而选出“突发意外事故”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/0:dual_mode_sentence_builder",
+        "note": "中文提示与词块清晰，考生可排除干扰项（如mitigate hospital、equitably community），拼出Allocating more public tax revenue to preventive healthcare mitigates hospital crowding and supports equitable community health.，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/1:dual_mode_sentence_builder",
+        "note": "中文提示与词块清晰，考生可利用“proliferate不及物不用被动”与“分号连接”规律排除are proliferated和detrimentally to，拼出False health rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public trust.。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/2:dual_mode_sentence_builder",
+        "note": "中文提示与词块清晰，考生可根据动名词主语配单数谓语规律选出preserves cultural heritage并排除preserve cultural与cohesively city，拼出Funding free local museums preserves cultural heritage and builds a more cohesive and sustainable city.。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/3:causal_chain_builder",
+        "note": "句型模板与中文因果链清晰，B2考生可结合搭配allocate ... to与equitable learning opportunities准确填入[0]=allocate、[1]=equitable，无超纲生词或语法阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/4:paraphrase_reflex",
+        "note": "原短语均使用B1-B2基础表达（assign、reduce severe、harmful and damaging、multiply and spread wildly），能顺利与本课目标词短语allocate public funds to、mitigate disaster risks、detrimental to、proliferate rapidly完成配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/5:paragraph_writing",
+        "note": "写作指令明确，要求撰写60-115词主体段并使用allocate与cohesive，考查内容完全落在本课四大价值引擎、Such无痕指代及第5阶句法铁律范围内，无超纲障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

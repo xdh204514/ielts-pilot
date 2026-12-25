@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.9",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s1",
+        "note": "作答：选第 3 项（用第三方反对者归因句站在动保者视角，公允阐明其合理顾虑）。题干和例句中的 proponents 属于本课 targetVocab，historic preservation / civic identity 等词在 B2 阶段均可理解，无超纲词汇或语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s2",
+        "note": "作答：选第 1 项（用第三方归因壳把某群体的看法与作者本人裁决清晰剥离，防止立场左右互搏）。advocates / skeptical / collaboration 均为本课 targetVocab，tuition / spontaneous / Conversely 处于 B2 合理范围，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s3",
+        "note": "作答：选第 2 项（在首段末句简要预示个人倾向，并在第四段结论用鲜明第一人称标记总结裁决）。reconcile / safeguard / autonomy 均为本课 targetVocab，题目表述清晰，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/microReading",
+        "note": "作答：选第 3 项（首句借支持者归因阐明远程自主优势，次句借传统派归因点出坐班带教价值，末句用个人视角标记给出混合办公融合裁决）。本课核心词（proponents / autonomy / skeptical / advocates / collaboration / reconcile / safeguarding）和“一方—另一方—个人调和裁决”的三段式逻辑都很清晰，能够顺畅作答。注：文中个别高阶商业/学术词（如 tacit、organisational imperatives、overheads）偏 C1/C2，但不妨碍理解句意与判断段落结构。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/0:dual_mode_sentence_builder",
+        "note": "作答：Proponents of remote working maintain that flexible schedules grant employees greater autonomy and eliminate daily commutes. 词块中的 proponents / autonomy 为本课 targetVocab，语法为常规复数主谓一致与 that 宾语从句，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/1:dual_mode_sentence_builder",
+        "note": "作答：Conversely, advocates of traditional offices stress that spontaneous face-to-face collaboration sparks team innovation. 词块中的 advocates / collaboration 为本课 targetVocab，spontaneous 在前文例句出现过且属于 B2 常见词，拼句顺利。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/2:dual_mode_sentence_builder",
+        "note": "作答：In my view, hybrid work models best reconcile both priorities by safeguarding team cohesion and personal autonomy. 词块中的 reconcile / safeguarding / autonomy 为本课 targetVocab，by + V-ing 表方式状语在 B2 阶段已掌握，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/3:causal_chain_builder",
+        "note": "作答：[0] skeptical，[1] reconcile。两空均为本课 targetVocab，句中 adaptive reuse 可结合中文提示“适度改造”与词根理解，While 引导让步状语从句为 B2 常规语法，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/4:paraphrase_reflex",
+        "note": "作答：people who support -> proponents of；freedom to manage oneself -> personal autonomy；working closely together -> collaboration；harmonise two competing goals -> reconcile both priorities。均直接对应本课 targetVocab，词义清晰，无超纲词汇障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/5:paragraph_writing",
+        "note": "作答示例（78词）：On the other hand, advocates of preserving heritage architecture maintain that historic buildings embody unique civic identity and attract sustainable cultural tourism that modern apartments cannot replicate. In my view, municipal authorities can best reconcile urban housing demand with cultural preservation by safeguarding the historic facades of old structures while upgrading their interiors into modern residences. Doing so honours local history without halting practical metropolitan development. 指令、字数要求与必用词（advocates / reconcile）均清晰明确，无超纲障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

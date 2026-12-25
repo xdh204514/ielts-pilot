@@ -1,0 +1,249 @@
+{
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书例句含were故不能填不可数名词；pigment可作不可数，漏-s主要违背原词零变形而非必错语法。",
+        "itemId": "L3.3/slide/L3.3_s1",
+        "objectiveIds": [
+          "L3.3_s1",
+          "L3.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "例句标注称可提取moisture，但原文只有damp无此词，违背原词直抄规范；快测题及解析本身无误。",
+        "itemId": "L3.3/slide/L3.3_s2",
+        "objectiveIds": [
+          "L3.3_s2",
+          "L3.3_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 3,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/slide/L3.3_s3",
+        "objectiveIds": [
+          "L3.3_s3",
+          "L3.3_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/vocab/starter:rvocab:1023",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:02",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/vocab/starter:rvocab:0262",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/vocab/starter:rvocab:0541",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:05",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/vocab/starter:rvocab:0449",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/vocab/starter:rvocab:0897",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/vocab/starter:rvocab:1053",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析误引原文：原文为keep和legible，解析错作kept，且引用了原文不存在的clear与ancient。",
+        "itemId": "L3.3/microReading",
+        "objectiveIds": [
+          "L3.3_s1",
+          "L3.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 2,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/drill/0:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/drill/1:svo_spotter",
+        "objectiveIds": [
+          "L3.3_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第2空对应vivid blue dye pigments，限1词且无单复数限定，填不可数dye亦通顺准确，存在双解。",
+        "itemId": "L3.3/drill/2:gap_completion",
+        "objectiveIds": [
+          "L3.3_s1",
+          "L3.3_s2",
+          "L3.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 2,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": [
+          "E-AMBIGUOUS"
+        ]
+      },
+      {
+        "comment": "限填两词内，第1空tuff和第2空flakes作为单核心词亦通顺准确，与第3空兼容algorithms的标准不一。",
+        "itemId": "L3.3/drill/3:gap_completion",
+        "objectiveIds": [
+          "L3.3_s1",
+          "L3.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 3,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.3/drill/4:tfng_guided",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中译英拼句贴合因果表达与本课词汇，答案唯一，但属基础造句练习，与雅思阅读真题题型关联稍间接。",
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

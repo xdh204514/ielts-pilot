@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思高频拼写坑",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "填空词性常规考点",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一正向学习建议",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "古老载体常规常识",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "专有名词位置具体",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "含具体时长细节",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "结尾常考交通安排",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段破题提出问题",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "承接前段分析原因",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "引出核心语音特征",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一合乎常理表述",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "简短且无极端限定词",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "明显短于其余干扰项",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思阅读单篇建议时长",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "TFNG核心辨析词",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "选项含具体比较陷阱",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "冰川呈蓝色的物理常识",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段区分图书馆与书店",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "次段社区借阅与流动车",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "第三段大学与版权馆藏",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "长度明显较短且合常理",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "逻辑唯一合理无荒谬感",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "符合历史常识与标题4",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "大作文建议时长40分",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "经典逗号粘连语法坑",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一名词且为高分词汇",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见去污清洗科学常识",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段总述现代清洁能源",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "次段介绍全球风电发展",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "第三段转入沙漠光伏",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "丹麦风电占比常识突出",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "唯一稳定基荷且最短",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "最短且无极端限定词",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "模考核心动作模拟",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "雅思核心能力同义替换",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "非押韵高分准确词",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "数值居中选项",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与后题风电数据呼应",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "风速数据缺失呼应采样",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与技术建模主线一致",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.11",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s1",
+        "note": "顺畅完成。例句与题干词汇（turbines、cultivate、crops 等）符合 B1→B2 水平，结合平行阅读概念可直接选出『风机之间土地用途与大型风电场的风机数量』。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s2",
+        "note": "顺畅完成。例句词汇（agricultural、inventor、enclosed、mist、absorb、oxygen）均在当前水平范围内，锚点提取清晰，可选出『1983, mist system, oxygen』。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s3",
+        "note": "顺畅完成。例句包含本课目标词 variable，句式为常见的 Although 让步状语从句，双锚点区间定位清楚，可选出『C 段末句与 E 段首句之间的区间内』。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/microReading",
+        "note": "顺畅完成。短文包含本课目标词 emissions、photovoltaic、variable、hydroponics、circulate，其余词汇和句法均在 B1→B2 范围内，可准确选出『依靠更强大的电网连接与灵活的用电需求管理』。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "note": "顺畅完成。配对指令清晰，涉及本课目标词 algae，同义改写表达（如 self-sufficiency 对应 independent）符合 B1→B2 阅读水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/1:svo_spotter",
+        "note": "顺畅完成。指令明确，8 个词块简单清晰，能准确点选出主语中心词 panels、谓语动词 generate、宾语中心词 electricity。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/2:gap_completion",
+        "note": "顺畅完成。短文含本课目标词 photovoltaic、emissions，其余词汇符合 B1→B2 水平，字数限制 ONE WORD ONLY 清晰，可依次填入 tracking、crops、Denmark。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/3:tfng_guided",
+        "note": "顺畅完成。语料与陈述句均为 B1→B2 常见词汇与结构（含非限制性定语从句），可顺利判断为 TRUE。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/4:dual_mode_sentence_builder",
+        "note": "顺畅完成。中文提示与词块清晰，主要围绕本课目标词 hydroponics、circulate、variable、gravity、emissions 考查，可排除干扰项拼出正确句子：an electric motor continuously circulates nutrient-rich water through a fine filter inside a closed hydroponics system。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/5:reading_endurance_sprint",
+        "note": "顺畅完成。6 段文章（A–F）围绕本课目标词 hydroponics、algae、porous、gravity 展开，高阶概念（如 static solution system、porous materials）均有上下文解释，句式为 B1→B2 标准学术说明文。15 道混合题（q1–q2 标题配对、q3–q7 TFNG、q8–q11 单词填空、q12–q15 单选）题干明确，适合用来演练平行阅读法（q1:B段结构、q2:E段雾培、q3:TRUE、q4:NOT GIVEN、q5:FALSE、q6:TRUE、q7:NOT GIVEN、q8:filter、q9:foil、q10:gravity、q11:oxygen、q12:A、q13:B、q14:C、q15:D）。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

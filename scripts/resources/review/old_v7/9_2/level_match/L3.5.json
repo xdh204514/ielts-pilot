@@ -1,0 +1,80 @@
+{
+  "lessonId": "L3.5",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s1",
+        "note": "作答：选第 2 项（判 NOT GIVEN，原文未提公交票价与主观偏好，两句话并存完全不冲突）。目标词 municipal、congestion、commuter 均已列出，例句与中文解析对应清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s2",
+        "note": "作答：选第 3 项（判 NOT GIVEN，两项措施虽均被提及，但原文从未将两者的经济效益做高低对比）。例句中的 Toll 和 revitalised 在上方中文讲解里均有对应解释（过路费、重振了商铺），理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s3",
+        "note": "作答：选第 1 项（原文仅用并列连词陈述先后发生的两件事，并未说明票价上涨导致了写字楼空置率上升）。例句与选项用词贴合 B1→B2 水平，vacancies 等词也可通过选项中文对照直接理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.5/microReading",
+        "note": "作答：选第 2 项（Express buses carried more daily commuters than suburban rail lines did. 原文分别提到补贴 20 条快速公交线以及郊区铁路通勤人数稳步上升，但未对比两者运量）。卡点：短文中出现多个未注释的 C1/C2 词（如 ring-fenced、asthma、leases、tangible、gauges），其中 ring-fenced 影响理解资金如何专款用于公交，asthma 出现在第 3 选项对应的收益对比关键句中，导致 B1→B2 水平难以确认其是否属于环境健康收益。",
+        "stuckWords": [
+          "ring-fenced",
+          "asthma",
+          "leases",
+          "tangible",
+          "gauges"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "note": "作答：reluctant to abandon → unwilling to give up；subsidise public transit → government subsidies for transport；drivers, cyclists, and walkers → daily urban commuters；benefits clearly outweigh costs → expenses are far smaller than gains。词汇均在目标词与 B1→B2 范围内，配对清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/1:tfng_guided",
+        "note": "作答：NOT GIVEN（原文分别提到用过路费收入补贴快速公交、用城市更新拨款拓宽步行广场，但并未比较两者花了多少市政资金）。整段词汇处于 B1→B2 合理范围，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.5/drill/2:tfng_guided",
+        "note": "作答：NOT GIVEN（原文只提到车票对低薪工人来说负担不起且他们住在离厂门步行 15 分钟内，并未提及他们是因为“讨厌拥挤的电车”才更喜欢步行）。卡点：短短四句中密集出现未注释的 C1/C2 或偏僻旧词（omnibuses、soot、tenement、proprietors），尤其是 tenement 出现在干扰点 crowded tenement blocks 中，妨碍 B1→B2 考生准确理解工人居住条件与拥挤电车的对比。",
+        "stuckWords": [
+          "omnibuses",
+          "soot",
+          "tenement",
+          "proprietors"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/3:tfng_guided",
+        "note": "作答：FALSE（原文明确说明更清洁的空气和更快的公交出行明显超过摄像头运营的行政费用，题干把大小关系说反了）。注：ledgers 和 gantry 较为生僻，但不影响理解核心证据句与完成判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/4:multi_question_passage",
+        "note": "作答：q1 NOT GIVEN（未对比照明与脚踏板花费）；q2 TRUE（病假天数更少）；q3 NOT GIVEN（原文只提安装了高压气泵，未提每站配备免费修车技师）；q4 FALSE（医疗与减堵收益以近 3:1 明显大于初始建造和信号支出）；q5 NOT GIVEN（仅同年发生，未提直接因果）；q6 NOT GIVEN（未提及 Jutland 内陆城市）。注：recessed、complimentary、asphalt 略偏高阶，但结合上下文与题干定位词不阻断作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "note": "作答：Municipal planners used annual toll revenue to subsidise express buses, and environmental benefits clearly outweigh operating costs.（排除干扰项 more commuters than rail、reluctant pedestrians）。指令清楚，词块与本课目标词匹配良好。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

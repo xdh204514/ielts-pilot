@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "batch": 7,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "Criterion 2 mismatch: `zh` (\"公民的，民用的，文明的，国内的\") does not include the \"土木（工程）的\" sense used in `exampleEn` (\"Civil engineers...\") and `exampleZh` (\"土木工程师...\").",
+        "word": "civil"
+      },
+      {
+        "reason": "Criterion 2 mismatch: `zh` (\"部队，军队，一群人\") specifies \"一群人\" (a group of people), whereas `exampleEn` (\"A noisy troop of monkeys...\") and `exampleZh` (\"一群吵闹的猴子...\") use `troop` for a group of animals.",
+        "word": "troop"
+      }
+    ],
+    "summary": "Audited 120 bilingual lexicon entries. 118 entries passed all three criteria; 2 entries (`civil`, `troop`) were rejected due to semantic mismatch between `zh` and their usage in `exampleEn`/`exampleZh`."
+  }
+}

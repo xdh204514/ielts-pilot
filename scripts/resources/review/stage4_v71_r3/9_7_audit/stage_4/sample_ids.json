@@ -1,0 +1,22 @@
+{
+  "stageId": "stage_4",
+  "seed": 2026,
+  "sampleIds": [
+    "L4.8/drill/6:gap_completion",
+    "L4.8/microReading",
+    "L4.8/drill/4:guided_listening_cloze",
+    "L4.8/vocab/lex:listen:scene_business_economics:maintenance",
+    "L4.5/vocab/lex:listen:scene_campus_research:concise",
+    "L4.8/drill/0:paraphrase_reflex",
+    "L4.6/vocab/lex:listen:scene_campus_research:questionnaire",
+    "L4.5/vocab/lex:read:implement",
+    "L4.5/drill/5:mcq_multi",
+    "L4.5/vocab/lex:listen:scene_environment_wildlife:accessible",
+    "L4.6/drill/1:sentence_dictation",
+    "L4.2/drill/6:dual_mode_sentence_builder",
+    "L4.6/drill/3:sentence_dictation",
+    "L4.3/vocab/lex:listen:scene_business_economics:shortage",
+    "L4.7/slide/L4.7_s1",
+    "L4.4/drill/4:mcq_single"
+  ]
+}

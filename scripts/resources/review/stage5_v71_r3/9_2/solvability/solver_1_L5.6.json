@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.6",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "教学讲解指出跑题陷阱为「全篇只写“涨油价能减少开车”（完全没回应最高级 best！不与其他方案对比，无法论证“最佳”）」，选项 2（\"Raising city-centre parking fees lowers daily car entries and encourages drivers to avoid solo trips into central shopping streets.\"）仅论证提高停车费有效，未对比其他方案。",
+        "note": "",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "教学讲解指出「若只夸 A（税收资助）好，全文只字未提 B（门票收费）的局限或短板（shortcomings），就会被判只回应了一半题目（partial response）」，选项 1（\"Investing school funds in outdoor sports fields builds physical stamina and teaches teenagers teamwork through weekly class matches.\"）只写运动场（A），未提及电脑室（B）。",
+        "note": "",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "教学讲解指出「争论焦点是该不该强制 mandate」，选项 0（\"Offering optional after-school gardening clubs allows curious teenagers to explore plant science at their own relaxed weekend pace.\"）使用 \"optional\" 将题干中的 \"mandate\"（强制）偷换为自愿选修。",
+        "note": "",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In practice, cities such as Vienna and Tokyo show that dependable, affordable rail networks attract drivers voluntarily rather than punishing ordinary working families.",
+        "note": "",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "answer": "Raising fuel taxes offers only a superficial fix, whereas expanding affordable rail networks provides a more viable solution.",
+        "evidence": "对应中文要求：提高燃油税仅能提供治标不治本的权宜之计，而扩建平价铁路网络才提供了更可行的解决方案。（排除干扰词块 \"viably solutions\"、\"offer superficial\"）",
+        "note": "",
+        "unitKey": "L5.6/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Funding public museums through general taxes rather than admission fees ensures fair cultural access for low-income families.",
+        "evidence": "对应中文要求：（双边比较 A rather than B）通过公共税收而非门票收费来资助博物馆，能确保低收入家庭享有公平的文化获取机会。（排除干扰词块 \"ensure fair access\"、\"rather of admission fees\"）",
+        "note": "",
+        "unitKey": "L5.6/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "While volunteering builds social empathy, high schools should not mandate unpaid work for every teenager.",
+        "evidence": "对应中文要求：（范围锁定：高中生 + 无偿劳动 + 强制）虽然志愿服务能培养社会同理心，但高中不应强制要求每位青少年参加无偿工作。（排除干扰词块 \"should not mandatory\" 及中式连词重复干扰项 \"but high schools\"）",
+        "note": "",
+        "unitKey": "L5.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "viable",
+        "evidence": "中文因果链首句「在远郊缺乏切实可行的公共交通线路时」及模板 \"Where outer suburbs lack [0] public transport\"（并对照示范文 \"Where outer suburbs lack viable train or express bus routes\"）。",
+        "note": "",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "shortcomings",
+        "evidence": "中文因果链次句「单独加税本身存在明显的政策短板」及模板 \"fuel taxes alone have clear [1]\"（并对照 L5.6_s2「短板（shortcomings）」）。",
+        "note": "",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "\"only treats surface symptoms\" 对应 \"offers only a superficial fix\"（对照 L5.6_s1「治标不治本（superficial）」及例句）。",
+        "note": "",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "\"choose public taxes instead of ticket fees\" 对应 \"use taxes rather than admission fees\"（对照 L5.6_s2「A rather than B 或 instead of B」）。",
+        "note": "",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"comprehensive and all-round\" 对应 \"holistic\"（对照 L5.6_s1「更综合（viable and holistic）」）。",
+        "note": "",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"officially require unpaid service\" 对应 \"mandate unpaid service\"（对照 L5.6_s3「schools should mandate unpaid service」）。",
+        "note": "",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

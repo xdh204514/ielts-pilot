@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "无具体数字与外部归因",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一语法搭配正确",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "无语义重复与外部归因",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "总体不写具体数据",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一语法正确名词化",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "主动分词伴随反超",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "正确未来预测被动句",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "高分句式且无外部归因",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "凸显主导且无动态词",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "单数代词that搭配",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "并列与数值一一对应",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "静态对比倍数与分别",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "拆除与搬迁语义不矛盾",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "方位介词in搭配",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "经典地图被动句式",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "空间推进与多样被动",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "comprise及物",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "自然过程一般现在主动",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "分词主语一致不悬垂",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "闭环框架与主被动切换",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "破绝对词的让步转折",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "紧扣小中阶段横向对比",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "紧扣强制无偿高中生",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "让步后指治标局限",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "因果链清晰无空洞口号",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "宏观例证避编造与私例",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "典型高分动宾搭配",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "符合PEEL因果微例",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "让步加立意避开套话",
+        "unitKey": "L5.8/slide/L5.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "拆穿盲区扳回主立场",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "连接词加同义重申收束",
+        "unitKey": "L5.8/slide/L5.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "限定让步后立主立场",
+        "unitKey": "L5.8/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "第三方归因公允阐述",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "剥离他人与个人立场",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "四段式首尾亮倾向",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "双方归因加个人裁决",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "先轻写弊端再压倒优势",
+        "unitKey": "L5.10/slide/L5.10_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "先轻写短期再凸显弊端",
+        "unitKey": "L5.10/slide/L5.10_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "深挖因果加递进微例",
+        "unitKey": "L5.10/slide/L5.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "显式压过体现利大于弊",
+        "unitKey": "L5.10/microReading::cc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "solver": 1,
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "In 1817, a German professor built a wooden two-wheeled bicycle that had no pedals.",
+        "note": "The statement about selling the bicycle at a high price across Europe adds unmentioned information that neither confirms nor contradicts the sentence, so it coexists peacefully (NOT GIVEN).",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "City bicycles have mudguards for commuting, while mountain bicycles carry wide tyres for rough hills.",
+        "note": "The original sentence only contrasts features side by side without comparing manufacturing costs, so the comparative claim is NOT GIVEN.",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 1885, a British engineer invented the safety bicycle, and in 1888 a Scottish inventor introduced air-filled tyres.",
+        "note": "The sentence states two inventions in sequence without mentioning collaboration between the two inventors, so it is NOT GIVEN.",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "A major breakthrough arrived in 1885 when a British engineer built the safety bicycle with two equal wheels and a rear chain.",
+        "note": "Option 2 is directly confirmed by the text; options 0 and 1 introduce unmentioned profit comparisons and racing intent.",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "everyday commuting and errands <-> utility cycling",
+        "note": "'utility cycling' refers to cycling for everyday practical transport such as commuting and errands.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "sit at a lower height <-> reduce the rider's seat level",
+        "note": "'reduce the rider's seat level' directly paraphrases sitting at a lower height.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "put a foot on the ground <-> stop without getting off fully",
+        "note": "'stop without getting off fully' corresponds to placing a foot on the ground while remaining on the bike.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "store in a small space <-> compact folding storage",
+        "note": "'compact folding storage' paraphrases storing in a small space.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the 1860s, French inventors attached pedals directly to the front wheel of early bicycles. Later designers switched to all-metal frames and enlarged the front wheel dramatically to achieve higher speeds, creating the penny-farthing bicycle.",
+        "note": "NOT GIVEN: The snippet does not mention Britain or compare popularity between Britain and France. Note: options array is omitted in tfng_guided JSON; assumed standard order [TRUE, FALSE, NOT GIVEN].",
+        "unitKey": "L3.5/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Instead of both steering and pedalling with the front wheel, the safety bicycle steered at the front while turning the rear wheel through a metal chain.",
+        "note": "FALSE: The statement directly contradicts the passage, which states the rear wheel was turned through a metal chain rather than the pedals driving the front wheel directly without a chain. Note: options array is omitted in tfng_guided JSON; assumed standard order [TRUE, FALSE, NOT GIVEN].",
+        "unitKey": "L3.5/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "In 1888, a Scottish inventor introduced air-filled tyres once again, making safety bicycles much smoother on rough stone streets.",
+        "note": "NOT GIVEN: The passage mentions smoother rides on rough stone streets, with no mention of bicycle racers or European road events. Note: options array is omitted in tfng_guided JSON; assumed standard order [TRUE, FALSE, NOT GIVEN].",
+        "unitKey": "L3.5/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Public bike-share schemes commonly supply city-style models that residents and tourists can rent for a few hours.",
+        "note": "NOT GIVEN: Paragraph A states both residents and tourists can rent them, without comparing who rents them more frequently.",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Off-road cyclists usually choose mountain bicycles equipped with wide tyres, strong wheels, and a broad range of gears for climbing steep hills and crossing rough grass. Road bicycles take the opposite approach: they feature narrow tyres under twenty-five millimetres wide and much lighter frames built for efficient long-distance travel.",
+        "note": "TRUE: Paragraph B explicitly contrasts road bicycles with mountain bicycles as having much lighter frames built for efficient long-distance travel.",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Folding bicycles collapse neatly so commuters can carry them onto trains or aircraft.",
+        "note": "NOT GIVEN: Neither Paragraph B nor Paragraph C mentions sales numbers or Europe.",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Tandem bicycles carry two riders seated one behind the other, with the front cyclist controlling the handlebar.",
+        "note": "FALSE: Paragraph C states the front cyclist controls the handlebar, contradicting the claim that the rider at the back steers.",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Electric bicycles place a small motor inside a wheel hub, letting riders choose between pedalling alone, using electric power, or combining both.",
+        "note": "TRUE: Directly supported by Paragraph C ('combining both' pedal power and electric hub motor).",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "In the United States, federal rules set a limit of 750 watts for electric bikes so riders do not need a vehicle licence.",
+        "note": "NOT GIVEN: Paragraph C mentions the 750-watt limit in relation to not needing a vehicle licence, with no mention of complaints from motorcycle manufacturers.",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q6"
+      },
+      {
+        "answer": "On a tandem bicycle, the front cyclist steers the handlebar while both riders push the pedals.",
+        "evidence": "中文要求：在双人自行车上，前方骑手在两人共同踩踏板时操控车把。句法主干：On a tandem bicycle (地点状语), the front cyclist (主语) steers (谓语) the handlebar (宾语) while both riders push the pedals (时间状语从句).",
+        "note": "Excluded distractors 'than mountain bicycles' and 'steer the handlebar' (plural verb mismatch with singular subject 'the front cyclist').",
+        "unitKey": "L3.5/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

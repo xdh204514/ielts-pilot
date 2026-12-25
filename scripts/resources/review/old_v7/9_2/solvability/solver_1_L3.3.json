@@ -1,0 +1,112 @@
+{
+  "solver": 1,
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Dry cave air helped preserve fragile papyrus fragments and vivid mineral pigments for millennia.",
+        "note": "One word only; plural noun 'pigments' fits after 'bright mineral' without modifying the original word.",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Scrolls buried near coastal marshes rotted quickly because damp salt corroded the parchment.",
+        "note": "After the adjective 'corrosive' following 'owing to', the noun 'salt' matches 'because damp salt corroded...'.",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Archaeologists excavated an intact bronze seal bearing a royal inscription in 1998.",
+        "note": "One word only; singular noun 'inscription' fits after 'a royal'.",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Not only did this stable microclimate keep delicate mineral pigments such as lapis lazuli and cinnabar remarkably intact across twenty-two centuries... Beneath the lowest stone bench, one prized bronze artifact even carried a legible royal inscription recording provincial grain taxes, caravan customs duties, and oasis water rations.",
+        "note": "'intact' completes 'kept delicate mineral colours ____' and 'inscription' completes 'bore a tax ____'.",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "unearthed by researchers <-> excavated by archaeologists",
+        "note": "Synonymous passive verb phrases for archaeological digging.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "corrosive salt damage <-> damp salt corroded the surface",
+        "note": "Noun phrase paraphrased as a clause describing salt corrosion.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "coins, pottery, and bronze seals <-> ancient artifacts",
+        "note": "Specific examples mapped to the superordinate category 'ancient artifacts'.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "remained completely intact <-> escaped any structural damage",
+        "note": "Equivalent expressions meaning undamaged.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "8",
+        "evidence": "Inside sealed jars, dry air preserved fragile linen fragments for centuries.",
+        "note": "Token index 8 ('fragments') is the plural noun fitting the slot 'fragile linen ____'.",
+        "unitKey": "L3.3/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "decayed",
+        "evidence": "Unlike humid lowland graves where organic textiles decayed within decades...",
+        "note": "One word only; past-tense verb following 'rapidly'.",
+        "unitKey": "L3.3/drill/2:gap_completion::gap0"
+      },
+      {
+        "answer": "pigments",
+        "evidence": "...recovering vivid blue dye pigments derived from wild woad plants.",
+        "note": "One word only; plural head noun 'pigments' after 'bright blue'.",
+        "unitKey": "L3.3/drill/2:gap_completion::gap1"
+      },
+      {
+        "answer": "radar",
+        "evidence": "...conservation teams deploy solar-powered ground radar to locate endangered chambers...",
+        "note": "One word only; head noun 'radar' after 'solar-powered'.",
+        "unitKey": "L3.3/drill/2:gap_completion::gap2"
+      },
+      {
+        "answer": "volcanic tuff",
+        "evidence": "Buried beneath twenty metres of solidified volcanic tuff, the brittle cylinders survived groundwater seepage that ruined ordinary manuscripts elsewhere in Italy.",
+        "note": "No more than two words; 'hardened' paraphrases 'solidified', leaving 'volcanic tuff'.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap0"
+      },
+      {
+        "answer": "illegible flakes",
+        "evidence": "Early eighteenth-century curators attempted to slice open several rolls with knives, shattering delicate outer layers into illegible flakes.",
+        "note": "No more than two words; object of 'reduced ... to'.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap1"
+      },
+      {
+        "answer": "machine-learning algorithms",
+        "evidence": "Recently, physicists have combined high-energy X-ray tomography with machine-learning algorithms to read trace carbon ink without unrolling a single fragile sheet.",
+        "note": "Hyphenated 'machine-learning' counts as one word in IELTS, so 'machine-learning algorithms' is two words.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Once warm oxygen and seasonal meltwater penetrate the protective larch timber walls, soil bacteria rapidly destroy ancient leather and wool artifacts.",
+        "note": "Statement claims objects remain undamaged after meltwater enters, contradicting 'rapidly destroy'. Assumes standard IELTS TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN) since option labels are omitted in material.",
+        "unitKey": "L3.3/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Owing to minimal moisture inside the arid caves, fragile linen fragments were preserved intact.",
+        "evidence": "由于干旱的洞穴内几乎没有湿气，脆弱的亚麻残片得以完好无损地保存下来。",
+        "note": "Selected the 5 matching chunks and excluded the 2 distractors ('excavated pigments', 'although royal inscriptions').",
+        "unitKey": "L3.3/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

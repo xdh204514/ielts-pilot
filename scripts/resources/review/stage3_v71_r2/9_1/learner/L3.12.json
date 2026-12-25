@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.12",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "四步时间轴指令清晰，紧承上课平行阅读法；例句配全译与核心词表，解析讲清正确项与干扰项排除理由。",
+        "itemId": "L3.12/slide/L3.12_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "自检清单条目清楚，例句与题干生词均在词表或译文中覆盖；解析点明绝对词 All 与原文比例的矛盾。",
+        "itemId": "L3.12/slide/L3.12_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同义账本方法清晰实用，解析逐项对应原文改写；仅干扰项中 penalty 等偏难词未单列注释，整体易懂。",
+        "itemId": "L3.12/slide/L3.12_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、词性与中文释义完整清晰，提示重音位置与学术语境，贴合本课生物阅读主题。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和不可数名词属性标注准确，与 pollination 同族成组记忆，学习坡度平稳。",
+        "itemId": "L3.12/vocab/lex:listen:scene_environment_wildlife:pollen",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "动词词性、重音和释义明确，承接 pollen 与 pollination 构成词族，易于 A2/B1 学员掌握。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆解与英式拼写 -sation 提示非常实用，呼应板书自检清单，帮助规避填空拼写失分。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义简明准确，贴心提示复数变形 subsidies，直接服务本课板书、微阅读及交通类真题。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 valid + -ate 词根拆解并点出“检票验票”场景义，记忆高效且紧扣交通票务阅读。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和生物学术义标注准确，覆盖冲刺长文双受精段落核心词，降低阅读障碍。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼读与词义清楚直观，直接对应微阅读及冲刺长文甲虫传粉段落，难度适中。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清晰且有全译辅助，但 leasing 等超纲词未单列注释，末句切到甲虫传粉略显突兀。",
+        "itemId": "L3.12/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四段混合题型热身坡度合适，题型指令明确；但缺词汇注释，q3题干deter及文中lease等超纲，解析未译英文引句。",
+        "itemId": "L3.12/drill/0:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义连配紧扣本课双主题，规则标签与中英对照有助复盘；仅showy、grants等偏难词作答前未作注释。",
+        "itemId": "L3.12/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示清楚，解析直指“低于成本”与“100%回收”的正面矛盾；仅overly、recover等词略超纲无注。",
+        "itemId": "L3.12/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与解析点透“强加比较”的NG陷阱，易懂实用；nectar已在提示中点出花蜜义，仅wavelengths未注。",
+        "itemId": "L3.12/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法拆解清楚，词块与目标词高度复现；但abundant未单注，长句含三层结构且缺少错因解析。",
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "六段15题贴合大考，定位精准；但缺词注，Triassic、mulberry、traits等超纲，个别引句未译。",
+        "itemId": "L3.12/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为第三阶阅读全题型通关大考，未引入新语法点，紧承 L3.11 平行阅读法整合成 20 分钟四步流程与多题型实战，坡度合理、指令清楚；主要可改进处在于两篇综合长文练习缺少 keyVocab，deter、Triassic、mulberry、traits 等超纲词未作注释，且部分解析引用英文原句未配中文释义。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

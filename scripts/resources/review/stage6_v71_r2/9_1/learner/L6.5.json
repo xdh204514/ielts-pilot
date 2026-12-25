@@ -1,0 +1,235 @@
+{
+  "unitId": "L6.5",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句有译文且高频词均在词卡有注；解析讲清了 maintenance 拼写陷阱，若简释干扰项更佳。",
+        "itemId": "L6.5/slide/L6.5_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三步抢读指令清楚，解析把 several 接复数讲透；快测 submit、finance 未注但不影响理解。",
+        "itemId": "L6.5/slide/L6.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "最后两分钟排查与四步复盘指令清晰，例句难度适中，解析列出完整四步顺序，能一眼看懂错选原因。",
+        "itemId": "L6.5/slide/L6.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分、不可数属性与双 c 双 m 拼写提醒都很清楚，贴合雅思听力高频考点。",
+        "itemId": "L6.5/vocab/lex:listen:scene_travel_transport:accommodation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与 ten/tain、-ance 易错提示精准直观，A2/B1 也能迅速抓住拼写要点。",
+        "itemId": "L6.5/vocab/lex:listen:scene_business_economics:maintenance",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音节与场景说明清楚，但五音节词对 A2/B1 较难拼，若补充词尾拼写助记会更有帮助。",
+        "itemId": "L6.5/vocab/lex:listen:scene_travel_transport:itinerary",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与词义清晰；提示提到与 confident 同源，若顺带说明“信任”如何引申为“保密”更易记。",
+        "itemId": "L6.5/vocab/v6:vocab:L6.5:04",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇偏高阶，但 pre- 与 requisite 拆解加中文注释很清楚，大大降低了长词记忆门槛。",
+        "itemId": "L6.5/vocab/lex:listen:scene_campus_research:prerequisite",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇对 A2/B1 略难，但通过 reimburse 加 -ment 构词拆解与场景说明，理解起来较顺畅。",
+        "itemId": "L6.5/vocab/v6:vocab:L6.5:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五音节切分、重音位置与 audio 同源词根提示都非常清晰，容易记住拼写与含义。",
+        "itemId": "L6.5/vocab/lex:listen:scene_leisure_community:auditorium",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目清楚且附全译，但约840词、段落偏密，比本课长阅读还长，delegates、auditory 等词缺注释。",
+        "itemId": "L6.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空要求明确，对话坡度自然；deposit 等未前置注释，解析若补充 rail=train 同义替换更好。",
+        "itemId": "L6.5/drill/0:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单选指令明确、干扰项设置贴近真题，三题解析均逐项排除错因；pavilion、shuttle 等个别词未注。",
+        "itemId": "L6.5/drill/1:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写指令清晰，复用前题语境坡度很顺；提示标明了音节和词义，若错后补充 ten/-ance 易错提醒更好。",
+        "itemId": "L6.5/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法提示清楚，精准衔接板书二槽位预判且坡度平顺；若拼错后能附 pre-+requisite 拆解提示更佳。",
+        "itemId": "L6.5/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换短小精炼，均附中文释义与改写类型，紧扣本课核心词，难度坡度非常友好。",
+        "itemId": "L6.5/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与组句任务清晰，紧扣单复数考点；语法提示把两个干扰项错因都讲透了，很实用。",
+        "itemId": "L6.5/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示明确，复现最后两分钟排查要点；语法提示清晰指出主谓一致、动词原形及漏 -s 错因。",
+        "itemId": "L6.5/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句型承接上题顺畅，synonymous 偏难但有译文；提示未解释单数干扰项错因，略可惜。",
+        "itemId": "L6.5/drill/7:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与13题解析都很清晰；775词全真冲刺对 A2/B1 偏难，且 pitch、clause、vowel 等词缺注释。",
+        "itemId": "L6.5/drill/8:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦考前听力策略、高频拼写与精听复盘，未引入新语法点（仅复现主谓单复数、动名词主语、help sb do 等旧知）。全课指令清楚、听力与组句练习坡度自然且解析详实；主要不足在于微阅读篇幅约840词且段落偏密，以及微阅读和长阅读中仍有少量超纲词（如 pitch、clause、delegates、auditory）缺少注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

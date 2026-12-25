@@ -1,0 +1,106 @@
+{
+  "solver": 1,
+  "unitId": "L3.7",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Geothermal plants worldwide generated about ten gigawatts of electricity in 2007, supplying 0.3% of global demand.",
+        "note": "0.3% of global demand 对应 A figure showing the global share of geothermal electricity。",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Existing technology does not yet allow engineers to recover heat directly from deep molten magma.",
+        "note": "does not yet allow... from deep molten magma 对应 A technical limit on using the planet's deepest heat reserve。",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Although the Sun warms the surface of Earth, internal geothermal heat does not come from sunlight.",
+        "note": "Although 引导的句首让步从句说明太阳加热地表，属于容易干扰定位的背景信息。",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "In Iceland, district heating networks warm homes and offices directly from local geothermal sites.",
+        "note": "冰岛通过区域供热管网直接为住宅与办公室供暖，对应选项 1。",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "where the term originally came from -> two Greek words meaning earth and heat",
+        "note": "term originally came from 对应词源描述 two Greek words meaning earth and heat。",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "a constant electrical supply -> continuous electricity output from plants",
+        "note": "constant electrical supply 同义替换为 continuous electricity output from plants。",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "a current commercial limitation -> a method nobody uses commercially yet",
+        "note": "current commercial limitation 同义替换为 a method nobody uses commercially yet。",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "direct agricultural applications -> growing greenhouse crops and drying harvests",
+        "note": "agricultural applications 具象对应种植温室作物与烘干收成。",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0,1,3",
+        "evidence": "句法主干：主语核心名词 Engineers (0) + 谓语动词 drill (1) + 宾语核心名词 wells (3)（deep 为修饰词，into underground reservoirs 为介词状语）。",
+        "note": "按要求仅选取不含冠词与修饰词的主谓宾中心词。",
+        "unitKey": "L3.7/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "The word itself originates from two Greek terms meaning earth and heat. ... Roughly twenty per cent derives from the original formation of Earth, while eighty per cent results from the radioactive decay of minerals.",
+        "note": "Paragraph A 解释了 geothermal 的词义并说明地下热能的两个来源。",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "In 2007, geothermal plants across the world generated roughly ten gigawatts of power, representing about 0.3% of total global electricity use.",
+        "note": "Paragraph B 给出了 2007 年地热发电占全球用电量约 0.3% 的数据。",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "At present, no company operates this deep hot-rock method on a commercial basis. Likewise, current equipment cannot yet recover heat directly from extremely hot underground magma, even though it represents the most powerful geothermal reserve on the planet.",
+        "note": "Paragraph D 描述了干热岩与深层岩浆两种尚未投入商业运营的深层地热利用方式。",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Engineers drill wells into these underground reservoirs and use rising steam to turn a turbine, or pump hot water to boil a secondary liquid that drives the power generator.",
+        "note": "Paragraph B 说明了钻探储层后驱动发电机的两种方式（蒸汽直接推动涡轮机，或热水沸腾次级液体）。",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Although the Sun warms the surface of Earth every day, internal geothermal heat inside the crust is not produced by solar radiation.",
+        "note": "原文明确指出地壳内部地热并非由太阳辐射产生（80%来自矿物放射性衰变，20%来自地球早期形成），与题干矛盾，故为 FALSE（按标准雅思顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN 计为 1）。",
+        "unitKey": "L3.7/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Many buildings across Iceland are warmed in this way using heat piped from the country's numerous geothermal sites. In the United States, most underground hot-water reservoirs are located in the western states, Alaska, and Hawaii.",
+        "note": "原文仅提到冰岛使用地热区域供暖以及美国地热储层的分布，未提及两地供暖费用高低或美国天然气供暖，故为 NOT GIVEN（按标准雅思顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN 计为 2）。",
+        "unitKey": "L3.7/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Although heat pumps require outside power to run, they can supply free hot water to homes in summer.",
+        "evidence": "中文要求：尽管热泵需要外部电力运行，它们在夏季能为住宅提供免费热水。；句法结构：Although + 主语(heat pumps) + 谓语(require outside power to run), 主句主语(they) + 谓语(can supply) + 宾语(free hot water) + 状语(to homes in summer).",
+        "note": "排除干扰词块 inside deep magma 与 from ancient springs 后按正确语序拼接并规范首字母大写与句末标点。",
+        "unitKey": "L3.7/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

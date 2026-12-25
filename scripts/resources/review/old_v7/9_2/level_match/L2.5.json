@@ -1,0 +1,69 @@
+{
+  "lessonId": "L2.5",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.5/slide/L2.5_s1",
+        "note": "作答：选项 1（Waste glass is first sorted and cleaned in the plant.）。题干已给出“被分类和清洗”和“在工厂里”的中文提示，对应被动结构 is sorted and cleaned 和 in the plant，A2+→B1 水平可以顺畅理解并作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.5/slide/L2.5_s2",
+        "note": "作答：选项 3（认出形式主语固定外壳，目光直接跳到 that 后面抓主谓宾命题）。本课讲解清晰，题干中的 urban economists 结合选项上下文可理解（“学者头衔”），能顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.5/slide/L2.5_s3",
+        "note": "作答：选项 2（Significant evidence was collected to test the hypothesis.）。选项均由本课 targetVocab 与基础词构成，能直接应用 evidence 不可数与 happen 无被动的规则选出正确答案。（注：讲解例句中的 impairs 略超 A2/B1，但不影响理解规则与作答题干。）",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.5/microReading",
+        "note": "作答：选项 3（To test a clinical hypothesis, three controlled trials were conducted in a university laboratory.）。虽然本题选项只考第二句且题干给出了中文翻译，能够比对选出答案，但完整阅读短文原文时，第 1、3、4、5 句出现多个未注释的 B2–C1 学术与医学词（cognitive, consolidated, neurologists, fatigue, undergraduates），超出了 A2+→B1 阶段词汇范围，导致理解全文受阻。",
+        "stuckWords": [
+          "cognitive",
+          "consolidated",
+          "neurologists",
+          "fatigue",
+          "undergraduates"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.5/drill/0:svo_spotter",
+        "note": "作答：diets, prevent。通过形式主语结构提示可以定位到 that 从句中的主语名词 diets 和谓语动词 prevent；句末 chronic 虽偏 B2 且未注释，但后面的 illness 为基础词，不影响识别核心主谓结构。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.5/drill/1:causal_chain_builder",
+        "note": "作答：[0] acknowledged, [1] conducted, [2] significant。空格所需词与干扰项均为本课 targetVocab，模板中的其余词汇（daily, reading, benefits, national, surveys, gathered）结合中文链条提示均可顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.5/drill/2:dual_mode_sentence_builder",
+        "note": "作答：It is widely acknowledged that sufficient rest protects brain health. 词块中的 sufficient 结合中文提示“充足的休息”可直接对应理解，能按本课形式主语句型正确拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.5/drill/3:dual_mode_sentence_builder",
+        "note": "作答：To test this hypothesis, three memory trials were conducted in a university laboratory. 结合中文提示“三次记忆实验”可对应 three memory trials，且核心词汇均为本课 targetVocab，能正确完成主谓一致与被动语态拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.5/drill/4:paraphrase_reflex",
+        "note": "作答：demonstrate -> clearly prove or show；conduct experiments -> carry out scientific trials；widely acknowledged -> generally accepted by most people；significant evidence -> strong and meaningful proof。原词均为本课 targetVocab 或基础词，同义改写项中的 trials 和 proof 结合上下文可以判断并顺利配对。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

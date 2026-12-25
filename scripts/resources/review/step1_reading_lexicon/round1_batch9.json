@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "batch": 9,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [],
+    "summary": "Reviewed all 120 bilingual lexicon entries against POS accuracy, semantic consistency between zh/exampleEn/exampleZh, and naturalness/grammaticality of exampleEn. All 120 entries passed with 0 rejections."
+  }
+}

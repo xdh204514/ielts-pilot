@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { db } from '../../db/db';
 import { playPronunciation } from '../../engine/audioEngine';
+import { analyzeSpeakingTranscript } from '../../engine/speakingMetrics';
 import {
   buildSpeakingReviewPromptForClipboard,
   isByokConfigured,
@@ -149,6 +150,10 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
   const firstWords = countTranscriptWords(firstTake?.transcript);
   const latestWords = countTranscriptWords(transcriptDraft || latestTake?.transcript);
   const wordDelta = hasComparison && firstWords > 0 && latestWords > 0 ? latestWords - firstWords : null;
+  const localDiagnostics = useMemo(
+    () => analyzeSpeakingTranscript(transcriptDraft || latestTake?.transcript || '', latestTake?.durationSec),
+    [transcriptDraft, latestTake?.transcript, latestTake?.durationSec]
+  );
 
   return (
     <div
@@ -290,9 +295,30 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
                 rows={3}
                 value={transcriptDraft}
                 onChange={(e) => void handleSaveTranscript(e.target.value)}
-                placeholder="录音转写英文文本（用于分析流利衔接、词伙与过去时语法；文字无法评估发音）..."
+                placeholder="录音转写英文文本（优先浏览器语音识别；若设备不支持可手动粘贴或使用 iOS 键盘麦克风听写，文字无法评估发音）..."
                 className="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-2.5 font-serif text-base"
               />
+              {localDiagnostics.wordCount > 0 && (
+                <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-3 font-mono font-bold text-slate-700 dark:text-slate-200">
+                    <span>词数：{localDiagnostics.wordCount}</span>
+                    {localDiagnostics.wpm !== null && <span>语速：约 {localDiagnostics.wpm} 词/分</span>}
+                    <span>填充词：{localDiagnostics.fillerTotal} 次</span>
+                  </div>
+                  {localDiagnostics.fillersFound.length > 0 && (
+                    <div className="text-amber-700 dark:text-amber-300">
+                      高频填充词：
+                      {localDiagnostics.fillersFound.map((f) => `${f.phrase}×${f.count}`).join(' · ')}
+                    </div>
+                  )}
+                  {localDiagnostics.repeatedContentWords.length > 0 && (
+                    <div className="text-slate-600 dark:text-slate-300">
+                      重复实词（可尝试同义替换）：
+                      {localDiagnostics.repeatedContentWords.map((r) => `${r.word}×${r.count}`).join(' · ')}
+                    </div>
+                  )}
+                </div>
+              )}
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-[11px] text-amber-700 dark:text-amber-300 font-bold">
                   ⚠️ 基于文字无法评估发音（Pronunciation 不打分）· AI 分数仅供参考，误差可达 ±1 分

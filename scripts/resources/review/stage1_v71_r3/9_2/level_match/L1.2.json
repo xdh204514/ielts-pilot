@@ -1,0 +1,75 @@
+{
+  "lessonId": "L1.2",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s1",
+        "note": "能看懂教学讲解与题干，例句单词（small, near, train）均为基础词汇，apartment 和 station 为本课目标词；音节数判别为 2 个音节（/ˈsteɪ/ + /ʃən/），作答无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s2",
+        "note": "题干与选项（动词/名词/副词）清晰，例句词汇（any, student, answer, simple, quick）均在 A2 范围内；根据 -ment 后缀和冠词 a 的位置可顺利判断 movement 为名词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s3",
+        "note": "例句和题干表达清晰，study, plan, simple 为基础词，选项均为本课目标词；能顺利选出以 -ive 结尾且意为“有效的”形容词 effective。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/microReading",
+        "note": "短文句式为简单现在时和基本状语从句，词汇（如 wooden, hall, daily, success 等）均在 A2 合理范围内，本课目标词也能结合语境理解；能顺利定位 south station 并选出“南站附近”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/0:minimal_pair",
+        "note": "最小对立词辨音已在 L1.1 学过，练习词汇（bed/bad, head/had, beg/bag）为 A1/A2 基础词且附有音标与中文释义，指令和发音提示清晰，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/1:guided_listening_cloze",
+        "note": "句中 rented（L1.1 已复习 -ed 尾音）、quiet、south 为 A2 基础词，目标词 station 与需填入的 apartment 均为本课 targetVocab，音节拆拼与 -ment 提示明确，能顺利拼出 apartment。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/2:svo_spotter",
+        "note": "句子 The train leaves the station at noon. 词汇简单、主谓宾结构清晰，中文指令明确要求不含冠词与时间短语，能顺利依次点选 train、leaves、station。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/3:dual_mode_sentence_builder",
+        "note": "中文提示和词块均易懂，干扰项（are, very comfort）考查主谓一致与本课形容词后缀 -able 辨析，可顺利拼出 This chair is very comfortable.。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/4:dual_mode_sentence_builder",
+        "note": "词块均为基础词汇与本课目标词 question，干扰项（those simple question, can answers）属于基础语法辨析，能顺利拼出 Any student can answer that simple question.。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/5:paraphrase_reflex",
+        "note": "四个原词均为本课 targetVocab，四个同义改写短语（able to happen, nice to sit on, change of position, working well）用词均为 A1/A2 基础词，能顺利完成一对一配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/6:sentence_dictation",
+        "note": "题干结构简单（Her [0] is near the south [1].），提示清晰指明 3 音节名词与 2 音节名词及 -ment/-tion 后缀，能顺利拼写目标词 apartment 与 station。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

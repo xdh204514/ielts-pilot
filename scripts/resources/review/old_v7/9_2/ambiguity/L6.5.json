@@ -1,0 +1,141 @@
+{
+  "unitId": "L6.5",
+  "stageId": "stage_6",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "alternativeAnswer": "选项 0（不论普通名词还是月份、星期与城市专有名词，一律统一采用全小写字母输入，阅卷系统会自动忽略大小写差异）",
+        "ambiguous": true,
+        "counterArgument": "根据雅思官方（British Council / IDP / Cambridge）现行听力与阅读评分标准，大小写不属于听力与阅读的考查维度，无论普通名词还是月份、星期、城市等专有名词，未大写均不扣分；机考听力填空阅卷系统确实对大小写不敏感（case-insensitive），全小写、首字母大写或全大写只要拼写准确即判满分。本题题干直接问“机考听力填空时，关于大小写最省心且雅思官方 100% 认可的做法”而未限定“根据讲义内容”，选项 0 陈述的规则完全符合真实雅思官方评分标准，且全小写无需按 Caps Lock 或 Shift，同样甚至更省心。原解析所称“专名漏大写的失分风险”实为常见误区，因此选项 0 与标准答案选项 1 在雅思评分标准下同样站得住脚。",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/2:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/2:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/2:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/2:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q7"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q8"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q9"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q13"
+      }
+    ]
+  }
+}

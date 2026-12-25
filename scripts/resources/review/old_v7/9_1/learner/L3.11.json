@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解与自测清晰，目标词及例句短语均有中文注释，自然衔接上一课，解析简明到位。",
+        "itemId": "L3.11/slide/L3.11_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四步微操清楚易懂，例句注释完整，坡度平稳；选项“相同极性”略偏术语但可理解。",
+        "itemId": "L3.11/slide/L3.11_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "防脱轨策略清晰实用，解析到位；例句中 crippled、arid 仅靠整句译文覆盖，未单独标注。",
+        "itemId": "L3.11/slide/L3.11_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分与词根记忆清晰，还提示了英式拼写，对备考很有帮助。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词形象易记，释义准确并给出高频替换词 constraint，实用性强。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分直观，中文释义和常见替换表达清楚，便于理解记忆。",
+        "itemId": "L3.11/vocab/starter:rvocab:0130",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根提示生动，兼顾“多余”与“裁员”两层常考义项，注释到位。",
+        "itemId": "L3.11/vocab/starter:rvocab:0498",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词简单明了，补充反义词对照有助阅读辨义，难度合适。",
+        "itemId": "L3.11/vocab/starter:rvocab:2394",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根助记清楚，标注适用语境与近义替换词，A2–B1 易掌握。",
+        "itemId": "L3.11/vocab/starter:rvocab:0016",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，并点明雅思海水淡化等高频语境，注释很清晰。",
+        "itemId": "L3.11/vocab/starter:rvocab:0165",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合熟词 salt 拆解专业长词，音节划分清楚，有效降低畏难感。",
+        "itemId": "L3.11/vocab/starter:rvocab:0577",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清晰，但未注 C1/C2 科技术语约25个且连现35词强调/倒装长句，仅靠整段译文难对应，坡度过陡。",
+        "itemId": "L3.11/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课词汇且中文和规律标注完整，坡度合适；唯标题“高频”“阅读”重复略拗口。",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干称形容词 salt-crusted 为“器物铜锚”略不准且答题前未注词义；解析未说明为何排除他词。",
+        "itemId": "L3.11/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "全篇无注释，含大量超纲词及熟词僻义 reservation，跨四题型坡度陡；解析照搬英文未译难点词。",
+        "itemId": "L3.11/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "90词塞入近20个未注生僻词，第3空依赖未注词 culinary；解析误引题干没有的2014且未释义生词。",
+        "itemId": "L3.11/drill/3:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "分步提示清晰，短段坡度较顺，解析精准对齐考点词；但 precipitation/pastoral 等超纲词未注。",
+        "itemId": "L3.11/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英文提示清楚，词汇全覆盖本课目标词与板书表达，难度平滑友好。",
+        "itemId": "L3.11/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦平行阅读考场策略，未引入新语法点（0 个）。方法讲解与词汇卡清晰友好，但微阅读、多题精练和摘要填空集中出现大量未注释的 C1/C2 科技词汇（如 reverse-osmosis、prohibitive、pastoral、wilting、culinary、seaflakes 及熟词僻义 reservation），且微阅读叠加强调句与倒装长难句，对 A2–B1 学习者词汇注释不足、阅读坡度偏陡，部分解析也未翻译关键难点词。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

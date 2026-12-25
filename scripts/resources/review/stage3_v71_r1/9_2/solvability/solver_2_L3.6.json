@@ -1,0 +1,118 @@
+{
+  "solver": 2,
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Many residents assume green roofs are simple potted gardens, yet true green roofs rely on built-in soil and drainage layers. (题干补充后文依次介绍防水层、防根膜与灌溉管网)",
+        "note": "首句转折“yet true green roofs rely on built-in soil and drainage layers”点明主旨，后文介绍各结构层，对应选项0。",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Together, thick bushes, hillside terraces, and contour rows help farmers conserve soil against wind and rain.",
+        "note": "段尾收束句将防风灌木带、梯田与等高种植概括为保护土壤的实用农耕技术，对应选项1。",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Soil erosion damages farmland worldwide; for instance, severe dust storms ruined Midwestern American farms in the 1930s. (题干说明通篇论述对农作物产量与建筑地基的危害)",
+        "note": "1930年代美国中西部沙尘暴仅为局部例证，全段核心是水土流失对农场与建筑造成的严重破坏，对应选项2。",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Soil erosion occurs when strong wind or flowing water removes the rich top layer of earth. ... Deforestation is one major cause of rapid land loss ... However, local communities can conserve fragile soils in several practical ways.",
+        "note": "全文前半段讲水土流失的成因与危害，后半段讲实际防护方法，选项1覆盖全篇主旨，选项0与2仅为局部细节。",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "answer": "2,3,5",
+        "evidence": "主语核心名词: roots (2), 谓语动词: hold (3), 宾语核心名词: soil (5) — tokens: [\"Deep\"(0), \"tree\"(1), \"roots\"(2), \"hold\"(3), \"surface\"(4), \"soil\"(5), \"against\"(6), \"heavy\"(7), \"rain.\"(8)]",
+        "note": "去除修饰词 Deep/tree 与 surface 后，SVO 三个核心词索引为 2,3,5。",
+        "unitKey": "L3.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "rows of bushes beside fields <-> natural wind protection",
+        "note": "田边灌木带用于挡风防蚀，同义改写为 natural wind protection（索引2）。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "clearing forest trees <-> widespread deforestation",
+        "note": "砍伐森林树木对应大规模毁林（widespread deforestation，索引0）。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "soak up rain and cool air <-> environmental benefits",
+        "note": "吸收雨水与降温属于绿色屋顶的环境效益（environmental benefits，索引3）。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "thin versus thick soil layers <-> two main roof categories",
+        "note": "薄土层与厚土层的对比划分出绿色屋顶的两大类别（two main roof categories，索引1）。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "However, environmental scientists stress that deforestation is a primary driver behind rapid erosion. ... Once hills are cleared of trees, bare earth washes down slopes quickly during every storm.",
+        "note": "Paragraph B 先提出许多人误以为只是暴雨导致水土流失，随后用 However 转折指出毁林才是主因，对应选项0。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Consequently, combining living plants with careful landscape design remains the most reliable way to conserve soil.",
+        "note": "Paragraph C 介绍灌木带、梯田、等高种植与海岸防护工程，段尾收束于结合植被与景观设计来固土，对应选项2。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "On steep hills, workers cut flat terraces into the land or plant rows across the slope along contour lines rather than straight up and down.",
+        "note": "原文明确表示是沿等高线横向种植“rather than straight up and down”，与题干矛盾，故为 FALSE（索引1）。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "On steep hills, workers cut flat terraces into the land ... Along exposed coasts, wooden barriers and stone walls shield soft cliffs from ocean waves.",
+        "note": "原文未提及小麦产量（wheat harvests），也未将梯田耕作与海岸防护工程的产量作比较，故为 NOT GIVEN（索引2）。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "3",
+        "evidence": "A genuine green roof is built as a connected system made up of a protective roof barrier, a drainage layer, soil, living plants, and an irrigation network.",
+        "note": "Paragraph A 重点说明真正绿色屋顶由多层结构组件构成，对应选项3（选项4仅为末句局部细节）。",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Cities and building owners install green roofs for a wide range of environmental and human benefits.",
+        "note": "Paragraph B 首句总起阐述绿色屋顶对城市环境和建筑使用者的多种益处，对应选项0。",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Engineers divide green roofs into two distinct categories based on soil thickness and upkeep.",
+        "note": "Paragraph C 首句点明按土层厚度与维护需求将绿色屋顶分为两类（intensive 与 extensive）并比较差异，对应选项2。",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Intensive roofs require soil at least twelve point eight centimetres deep and can support a rich variety of plants, though they add extra weight and need frequent care. Extensive roofs use shallower soil layers ranging from two to twelve point seven centimetres, making them lighter and easier to maintain across broad commercial roofs.",
+        "note": "依据标准 TFNG 选项顺序 [TRUE, FALSE, NOT GIVEN]，题干与原文“lighter and easier to maintain”完全一致，选 TRUE（索引0）。",
+        "unitKey": "L3.6/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Green roofs not only absorb rainwater but also help lower urban air temperatures.",
+        "evidence": "中文要求：绿色屋顶不仅能吸收雨水，还能帮助降低城市空气温度。句法主干：Green roofs (主语) + not only absorb rainwater (并列谓语1) + but also help lower urban air temperatures (并列谓语2)。",
+        "note": "排除干扰词块 along steep hillsides 与单数错误形式 only absorbs rainwater，使用复数主语 green roofs 搭配原形动词构成完整句子。",
+        "unitKey": "L3.6/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

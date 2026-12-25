@@ -1,0 +1,148 @@
+{
+  "solver": 1,
+  "unitId": "L6.1",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Honestly, my old computer froze before the final talk, so I borrowed a spare laptop.",
+        "note": "borrowed 表示随后借用备用设备应对故障的过去时动词。",
+        "unitKey": "L6.1/slide/L6.1_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "1. 坦诚开篇表态：**Honestly,**；客观让步评价：**To be fair,**",
+        "note": "To be fair, 用于表达平心而论/客观让步评价。",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "After I checked a short guide online, I restarted the laptop and felt relieved.",
+        "note": "checked 在 After 引导的时间状语从句中出现，表示查看指南。",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In a practical shadowing routine, learners choose a short audio or video recording that lasts between thirty seconds and two minutes on a topic they genuinely enjoy.",
+        "note": "thirty seconds and two minutes 对应 30 秒至 2 分钟。",
+        "unitKey": "L6.1/microReading::cc"
+      },
+      {
+        "answer": "Honestly, my old laptop froze before the final talk, which left me in an awkward spot.",
+        "evidence": "中文提示：说实话，我的旧笔记本在最终汇报前死机了，这让我陷入了尴尬的境地。句法主干：Honestly, my old laptop froze [time: before the final talk,] [relative clause: which left me in an awkward spot].",
+        "note": "排除时态错误的 freezes yesterday 与冠词错误的 in a awkward spot。",
+        "unitKey": "L6.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Instead of panicking, I checked a short guide and felt hugely relieved after restarting the laptop.",
+        "evidence": "中文提示：我并没有惊慌，而是查看了一篇简短指南，并在重启笔记本后感到非常放心。句法主干：Instead of panicking, I checked a short guide [coordinated predicate: and felt hugely relieved] [time: after restarting the laptop].",
+        "note": "排除词性错误的 instead of panic 与缺少并列连词且时态不对的 feel hugely relieved。",
+        "unitKey": "L6.1/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "thinking back on a past event ↔ looking back",
+        "note": "looking back 意为回顾过去，对应 thinking back on a past event。",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "avoiding sudden fear under stress ↔ instead of panicking",
+        "note": "instead of panicking 意为没有惊慌，对应 avoiding sudden fear under stress。",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "natural and unplanned ↔ spontaneous",
+        "note": "spontaneous 意为自发的、自然的、未经预先计划的。",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "the rise and fall of vocal pitch ↔ intonation",
+        "note": "intonation 指语调，即声音音高的起伏变化。",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "medical evidence proves that missing regular rest quickly impairs daily performance... Extended lack of sleep can also cause physical discomfort such as headaches, sore shoulders, and heightened irritability. Inside the body, insufficient rest disrupts vital repair work...",
+        "note": "B段主要阐述睡眠不足对认知表现与身体健康的负面影响。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "answer": "4",
+        "evidence": "Most vivid dreaming takes place during this stage... A healthy adult normally enters the first rapid eye movement phase roughly ninety minutes after falling asleep... supporting creative problem-solving, emotional regulation, and smooth procedural skills.",
+        "note": "D段介绍快速眼动（做梦）睡眠的时间周期及心理/技能益处。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Sleep specialists observe that a brief early-afternoon nap lasting between fifteen and thirty minutes refreshes attention... In warmer regions such as Spain and parts of Latin America, a traditional afternoon rest called a siesta developed as a practical response to fierce midday heat.",
+        "note": "E段介绍午间小睡时长规律及 siesta 传统午休习俗。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "sleep differs sharply from hibernation or a medical coma because a sleeper can be woken rapidly by a loud sound or gentle shake.",
+        "note": "TRUE (index 0). Note: tfng options are not explicitly listed in the JSON item, using standard IELTS TFNG order [TRUE, FALSE, NOT GIVEN].",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Notably, these dreaming periods grow progressively longer during the second half of the night, supporting creative problem-solving, emotional regulation, and smooth procedural skills.",
+        "note": "FALSE (index 1); text states REM periods grow progressively longer, contradicting shorter. Standard TFNG order [TRUE, FALSE, NOT GIVEN].",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Unlike humans who usually sleep once every twenty-four hours, domestic cats take multiple brief rest periods spread throughout day and night, totalling fifteen hours or more in a single day.",
+        "note": "NOT GIVEN (index 2); text makes no comparison of slow-wave sleep depth with wild mammals of similar body weight. Standard TFNG order [TRUE, FALSE, NOT GIVEN].",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "In warmer regions such as Spain and parts of Latin America, a traditional afternoon rest called a siesta developed as a practical response to fierce midday heat. Local shops and offices historically closed during the hottest hours so residents could finish work in the cooler morning and early evening.",
+        "note": "TRUE (index 0). Standard TFNG order [TRUE, FALSE, NOT GIVEN].",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q7"
+      },
+      {
+        "answer": "nocturnal",
+        "evidence": "some species rest during daylight and stay alert after sunset, a pattern known as nocturnal behaviour that early mammals used widely to avoid daytime predators.",
+        "note": "ONE WORD ONLY，原词摘抄 nocturnal。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q8"
+      },
+      {
+        "answer": "appetite",
+        "evidence": "and hormone signals that guide physical growth and daily appetite become unstable.",
+        "note": "ONE WORD ONLY，原词摘抄 appetite。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q9"
+      },
+      {
+        "answer": "yawning",
+        "evidence": "Many social animals also display clear behavioural cues before resting; yawning, for example, often signals to nearby group members that a shift towards rest is approaching.",
+        "note": "ONE WORD ONLY，原词摘抄 yawning。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "In addition, the immune system relies on sleep to release protective proteins that help fight inflammation and defend organs against infection.",
+        "note": "对应 B 段免疫系统释放保护性蛋白。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "The third stage brings deep slow-wave rest characterised by large delta waves on brain monitors. Waking someone during this deep phase is unusually difficult, and common nighttime events such as talking aloud or walking while asleep tend to happen here.",
+        "note": "对应 C 段第三阶段出现 delta waves 及梦游等现象。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, sleeping for thirty to sixty minutes in the afternoon often leaves people feeling confused and heavy-headed upon waking, and it can reduce sleep pressure enough to make falling asleep at night harder.",
+        "note": "45分钟处于30至60分钟区间，醒后头重脚轻且影响夜间入睡。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q13"
+      }
+    ]
+  }
+}

@@ -34,6 +34,9 @@ export default defineConfig({
             if (id.includes('zod') || id.includes('jsonrepair') || id.includes('ts-fsrs')) {
               return 'vendor-core';
             }
+            if (id.includes('harper.js')) {
+              return 'vendor-harper';
+            }
           }
           return undefined;
         },
@@ -86,7 +89,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,json}'],
-        globIgnores: ['**/404.html'],
+        globIgnores: ['**/404.html', '**/wasm/**', '**/audio/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',
@@ -94,14 +97,46 @@ export default defineConfig({
           /\/api\//,
           /\/assets\//,
           /\/packs\//,
+          /\/audio\//,
+          /\/wasm\//,
           /\/icons\//,
           /\/sw\.js$/,
           /\/registerSW\.js$/,
           /\/workbox-.*\.js$/,
           /\.[a-z0-9]{2,5}(?:\?.*)?$/i,
         ],
-        // G5: Only cache CORS-enabled audio sources (/api/tts & R2 audio.204514.xyz); NEVER cache opaque Youdao/Baidu!
+        // G5 + V7.1: Cache local pre-generated audio sprites, on-demand Harper WASM & CORS-enabled audio sources; NEVER cache opaque Youdao/Baidu!
         runtimeCaching: [
+          {
+            urlPattern: /\/wasm\/.*\.wasm$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'ielts-harper-wasm-v7',
+              expiration: {
+                maxEntries: 4,
+                maxAgeSeconds: 60 * 60 * 24 * 180,
+                purgeOnQuotaError: true,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
+          {
+            urlPattern: /\/audio\/.*\.(?:mp3|opus|json)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'ielts-local-sprites-v7',
+              expiration: {
+                maxEntries: 500,
+                maxAgeSeconds: 60 * 60 * 24 * 180,
+                purgeOnQuotaError: true,
+              },
+              cacheableResponse: {
+                statuses: [200],
+              },
+            },
+          },
           {
             urlPattern: /\/api\/tts(?:\?.*)?$/i,
             handler: 'CacheFirst',

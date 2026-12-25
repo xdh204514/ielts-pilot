@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.9",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "在双边讨论中，考官要求你公允解释为什么支持甲方的人有其道理、支持乙方的人也有其道理；选项 2：Critics of zoos maintain that confined enclosures restrict wild animals' natural behaviour and increase long-term stress.",
+        "note": "",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "第 2 段（转述甲方）：On the one hand, proponents / advocates of X maintain that...；选项 0：Advocates of free university tuition maintain that removing fees opens higher education to talented pupils from modest homes.",
+        "note": "",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "务必在首段末句预示倾向 + 结论段首句显式亮明 In my view / In my opinion：既可明确站定一方，也可给出调和双方核心诉求的平衡方案（best reconcile both priorities by safeguarding...）。选项 1：In my view, structured hybrid schedules best reconcile both needs by safeguarding office mentorship and personal autonomy.",
+        "note": "",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "When teams meet at the office two days each week for design reviews and staff coaching while working quietly at home for three days, companies keep strong unity and lower rent costs.",
+        "note": "",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "answer": "Proponents of remote working maintain that flexible schedules grant employees greater autonomy and eliminate daily commutes.",
+        "evidence": "中文提示：远程办公的支持者认为，弹性时间表赋予了员工更大的自主权并消除了日常通勤。句法主干：Proponents of remote working (主语) + maintain that (谓语+引导词) + flexible schedules grant employees greater autonomy and eliminate daily commutes (宾语从句).",
+        "note": "",
+        "unitKey": "L5.9/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, advocates of traditional offices stress that direct face-to-face collaboration sparks team innovation.",
+        "evidence": "中文提示：相反，传统办公室的拥护者强调，直接的面对面协作能激发团队创新。句法主干：Conversely, (状语) + advocates of traditional offices (主语) + stress that (谓语+引导词) + direct face-to-face collaboration sparks team innovation (宾语从句).",
+        "note": "",
+        "unitKey": "L5.9/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "In my view, hybrid work models best reconcile both priorities by safeguarding team unity and personal autonomy.",
+        "evidence": "中文提示：在我看来，混合办公模式通过保障团队凝聚力与个人自主权，最能调和双方诉求。句法主干：In my view, (插入语) + hybrid work models (主语) + best reconcile both priorities (谓语+宾语) + by safeguarding team unity and personal autonomy (方式状语).",
+        "note": "",
+        "unitKey": "L5.9/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "sceptical",
+        "evidence": "部分规划者对高昂的老建筑维护费用持怀疑态度；While some planners remain [0] of costly upkeep",
+        "note": "",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "reconcile",
+        "evidence": "因此在我看来这种方法能够调和城市发展与文化遗产；which in my view can [1] urban growth with heritage.",
+        "note": "",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: \"people who support\" 对应 paraphraseOptions[0]: \"proponents of\"",
+        "note": "",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: \"independence in daily choices\" 对应 paraphraseOptions[3]: \"personal autonomy\"",
+        "note": "",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: \"working closely together\" 对应 paraphraseOptions[2]: \"collaboration\"",
+        "note": "",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: \"harmonise two competing goals\" 对应 paraphraseOptions[1]: \"reconcile both priorities\"",
+        "note": "",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

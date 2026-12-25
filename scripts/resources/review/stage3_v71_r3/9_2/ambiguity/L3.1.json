@@ -1,0 +1,123 @@
+{
+  "unitId": "L3.1",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/2:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/3:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "NOT GIVEN",
+        "ambiguous": true,
+        "counterArgument": "原文句“Mangroves occupy nearly a third of all tropical coastlines, where salt water floods the ground twice a day”中，“nearly a third”量化的是红树林占据的热带海岸线比例，而非“海水每日两次淹没地面”这一潮汐现象的总覆盖比例；非限制性定语从句“where...”仅说明红树林所在海岸（或泛指热带海岸）存在每日两次海水淹没现象。题干删去主语“Mangroves occupy”后，写成“Salt water covers the ground twice a day along almost one third of tropical coastlines”，在英语语用中“almost one third”带有明确的比例上限含义（约略少于三分之一），而非仅表示“至少三分之一”。原文并未说明其余约三分之二没有红树林的热带海岸线是否也会每日被海水淹没两次（现实中其他海滩、泥滩等同样受潮汐影响），因此按雅思 TFNG 严格范围核对标准，无法从原文证实“每日两次被海水淹没的热带海岸线比例为将近三分之一”，判 NOT GIVEN 同样站得住脚。",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "solver": 2,
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Most animals and birds follow regular sleep cycles that help their brains function properly.",
+        "note": "Scope matches ('Most animals and birds' -> 'The majority of birds and animals') and core meaning is paraphrased ('follow regular sleep cycles that help their brains function properly' -> 'rely on regular sleep patterns to support healthy brain activity'), so TRUE (index 2).",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Waking up from normal sleep is much easier than waking up from hibernation or a coma.",
+        "note": "Direct polarity contradiction ('much easier' vs. 'harder'), so FALSE (index 0).",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Martian data came from NASA satellites, European space missions, and exploring vehicles on the surface.",
+        "note": "Contradicts 'exclusively on data gathered by American orbiting spacecraft' because European space missions and surface vehicles also provided data, so FALSE (index 1).",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In addition, the immune system releases protective compounds during rest to fight infection.",
+        "note": "Matches option 0 verbatim in meaning.",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "the majority of animals -> most animal species",
+        "note": "Synonym paraphrase match for 'the majority of animals'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "lack sufficient sleep -> suffer sleep deprivation",
+        "note": "Synonym paraphrase match for 'lack sufficient sleep'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "man-made dust samples -> synthetic laboratory dust",
+        "note": "Synonym paraphrase match for 'man-made dust samples'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "confirm a scientific theory -> verify a proposed explanation",
+        "note": "Synonym paraphrase match for 'confirm a scientific theory'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "By contrast, sleeping for forty-five to sixty minutes during the day can leave a person feeling confused and less focused, and it may also make falling asleep at night harder.",
+        "note": "Assumed standard TFNG option order ['TRUE', 'FALSE', 'NOT GIVEN'] (0=TRUE, 1=FALSE, 2=NOT GIVEN). Statement is TRUE because 45-60 minute daytime naps can leave a person 'less focused'.",
+        "unitKey": "L3.4/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rather than shrinking, periods of rapid eye movement sleep actually grow longer during the second half of the night.",
+        "note": "Assumed standard TFNG option order ['TRUE', 'FALSE', 'NOT GIVEN'] (0=TRUE, 1=FALSE, 2=NOT GIVEN). Statement is FALSE because REM periods 'grow longer' rather than becoming shorter.",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Their study combined observations gathered by several space missions rather than a single agency. Information came from an orbiting NASA satellite alongside instruments aboard two European Space Agency satellites, as well as surface exploring vehicles operating directly on the planet.",
+        "note": "Assumed standard TFNG option order ['TRUE', 'FALSE', 'NOT GIVEN'] (0=TRUE, 1=FALSE, 2=NOT GIVEN). Statement is FALSE because the study used ESA satellites and surface vehicles as well, not only American satellites.",
+        "unitKey": "L3.4/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection.",
+        "evidence": "睡眠不足不仅会削弱专注力，还会降低身体对抗感染的能力。",
+        "note": "Uses 'not only ... but also ...' structure and excludes the distractors ('only weakens concentration' and 'during deep hibernation').",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "For decades, earlier studies suggested that a dry iron mineral called hematite explained the planet's famous red colour.",
+        "note": "Matches Paragraph A directly, so TRUE (index 0).",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "An international team led by Brown University in the United States and the University of Bern in Switzerland published the findings in Nature Communications.",
+        "note": "The passage mentions both universities co-leading the team, with no mention of funding amounts or comparison, so NOT GIVEN (index 2).",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Fellow author John Mustard called the work a promising opportunity for future research, yet stressed that further study is essential. Final confirmation must wait until NASA's Perseverance vehicle returns real rock samples to Earth so scientists can verify the theory directly.",
+        "note": "Directly contradicts the claim that lab tests alone have already provided final confirmation, so FALSE (index 1).",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "In their laboratories, the team also created synthetic dust designed to look and feel like real Martian material.",
+        "note": "Matches option 2 ('Synthetic dust designed to match real Martian surface material').",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Final confirmation must wait until NASA's Perseverance vehicle returns real rock samples to Earth so scientists can verify the theory directly.",
+        "note": "Matches option 1 ('Direct testing of real Martian rock samples brought back to Earth').",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      }
+    ]
+  }
+}

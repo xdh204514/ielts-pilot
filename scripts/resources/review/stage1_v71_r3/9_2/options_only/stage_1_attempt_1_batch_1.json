@@ -1,0 +1,233 @@
+{
+  "attempt": 1,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中最稳",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中元音",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "音节增加",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见考试词",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中最稳",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中词性",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "音节重音典型",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "下题全含re",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "词根最透明",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见后缀-ful",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一动词",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见句法成分",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "三单一致考点",
+        "unitKey": "L1.4/slide/L1.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中最稳",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中介词",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频通勤词",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与前题互补",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "过去时高频",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "完成时典型",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中最稳",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "重音在-teen",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数字",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中结构",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中最稳",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "单数主谓",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "清浊音辨析",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.8/microReading::cc"
+      }
+    ]
+  }
+}

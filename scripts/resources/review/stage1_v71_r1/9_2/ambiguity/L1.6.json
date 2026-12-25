@@ -1,0 +1,63 @@
+{
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "[0, 1, 2, 3] (\"The\", \"library\", \"has\", \"expanded\")",
+        "ambiguous": true,
+        "counterArgument": "题干要求点选“【主语】【助动词 has】【过去分词核心动词】”，并未限定只选“主语核心名词”或限制只能点选 3 个词。在英语语法中，句子 “The library has expanded its rooms since 2020.” 的完整主语是名词短语 “The library”（单数可数名词 library 离开限定词 The 不能独立作主语）；而且本课 L1.6_s3 的例句正是同一句话，并明确将 “The library” 整体标注为单数主语（role: subject）。因此 [0, 1, 2, 3] 在语法规则与本课教学内容下均完全成立，甚至比标准答案 [1, 2, 3] 更严谨。",
+        "unitKey": "L1.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/drill/3:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

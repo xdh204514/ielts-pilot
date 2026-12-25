@@ -31,6 +31,25 @@ from v6_data.stage5_6 import LESSONS_STAGE_5_6_V6
 from v6_data.special_banks import HUNDRED_SENTENCES_V6, PARAPHRASE_BANK_V6
 
 
+SELF_GEN_SOURCE = {
+    "origin": "self_generated",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "IELTS Pilot Project (self_generated)",
+}
+
+
+def ensure_source(obj: dict) -> dict:
+    """Attach default self_generated source provenance without clobbering gap_completion's string `source`."""
+    if isinstance(obj.get("source"), dict):
+        return obj
+    if isinstance(obj.get("source"), str):
+        # e.g. gap_completion uses source='reading'|'listening'
+        if not isinstance(obj.get("contentSource"), dict):
+            return {**obj, "contentSource": dict(SELF_GEN_SOURCE)}
+        return obj
+    return {**obj, "source": dict(SELF_GEN_SOURCE)}
+
+
 def sha256_short(payload: object) -> str:
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
     return hashlib.sha256(raw).hexdigest()[:16]
@@ -257,7 +276,7 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
         )
         assert sum(1 for seg in segs if seg.get("isTargetVocab")) >= 3, f"{lid} <3 target vocab in microReading"
 
-        drills = raw["scaffoldedDrills"]
+        drills = [ensure_source(d) for d in raw["scaffoldedDrills"]]
         assert len(drills) >= 5, f"{lid} has fewer than 5 drills ({len(drills)})"
         for d in drills:
             validate_drill(lid, d)
@@ -269,7 +288,7 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
         star3_hw = raw.get("star3Homework", "完成本课关联专项词库或真题靶场训练任务")
         jump_mod = raw.get("arenaJumpModule")
 
-        compiled = {
+        compiled = ensure_source({
             "lessonId": lid,
             "stageId": sid,
             "order": raw["order"],
@@ -282,10 +301,11 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
             "arenaJumpModule": jump_mod,
             "slides": slides,
             "vocabDrills": vocab_drills,
-            "microReading": mr,
+            "microReading": ensure_source(mr),
             "scaffoldedDrills": drills,
             "optionalSearchKeywords": raw.get("optionalSearchKeywords", []),
-        }
+            **({"source": raw["source"]} if isinstance(raw.get("source"), dict) else {}),
+        })
         stage_buckets[sid].append(compiled)
 
         lesson_index.append({
@@ -310,14 +330,18 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
         assert len(stage_buckets[sid]) == exp_cnt, f"{sid} has {len(stage_buckets[sid])} != {exp_cnt}"
 
     # Validate Paraphrase Bank (Reading & Listening core pairs)
-    para_units = PARAPHRASE_BANK_V6["units"]
+    para_units = [
+        {**u, "pairs": [ensure_source(p) for p in u["pairs"]]}
+        for u in PARAPHRASE_BANK_V6["units"]
+    ]
     assert len(para_units) >= 12, f"Expected >=12 paraphrase units, got {len(para_units)}"
     total_para_pairs = sum(len(u["pairs"]) for u in para_units)
     assert total_para_pairs >= 300, f"Expected >=300 paraphrase pairs, got {total_para_pairs}"
 
     # Validate 100 Long Sentences Bank
-    assert len(HUNDRED_SENTENCES_V6) == 100, f"Expected 100 sentences, got {len(HUNDRED_SENTENCES_V6)}"
-    for idx, sent in enumerate(HUNDRED_SENTENCES_V6, start=1):
+    hundred_sentences = [ensure_source(s) for s in HUNDRED_SENTENCES_V6]
+    assert len(hundred_sentences) == 100, f"Expected 100 sentences, got {len(hundred_sentences)}"
+    for idx, sent in enumerate(hundred_sentences, start=1):
         assert sent["sentenceId"] == f"S{idx:03d}"
         assert " ".join(s["text"] for s in sent["segments"]) == sent["fullSentence"], (
             f"{sent['sentenceId']} segments join mismatch"
@@ -328,7 +352,8 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
         assert 4 <= len(sent["chunks"]) <= 9
 
     valid_ids_set = {x["lessonId"] for x in lesson_index}
-    for q in CAT_PLACEMENT_BANK_V6:
+    placement_bank = [ensure_source(q) for q in CAT_PLACEMENT_BANK_V6]
+    for q in placement_bank:
         assert q["diagnosticTag"] in valid_ids_set, (
             f"CAT diagnosticTag {q['diagnosticTag']} not in 60 V6 lessonIds"
         )
@@ -352,7 +377,7 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
 
     sentences_pack: dict = {
         "packId": "hundred_long_sentences_v6",
-        "sentences": HUNDRED_SENTENCES_V6,
+        "sentences": hundred_sentences,
     }
     sentences_pack["version"] = f"7.0.0-{sha256_short(sentences_pack)}"
 
@@ -417,7 +442,7 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
         "studyHoursLedger": computed_ledger,
         "stages": computed_stages,
         "stageZeroGuide": computed_guide,
-        "placementBank": CAT_PLACEMENT_BANK_V6,
+        "placementBank": placement_bank,
         "lessonIndex": lesson_index,
         "specialBanksMeta": {
             "paraphraseTotalPairs": total_para_pairs,
@@ -438,7 +463,7 @@ def compile_all_v6() -> tuple[dict, dict[str, dict], dict, dict]:
     for dk, dcnt in sorted(drill_type_counts.items()):
         print(f"        • {dk:28s}: {dcnt:4d}")
     print(f"⚡ Reading & Listening Paraphrases    : {total_para_pairs:4d}  ({len(para_units)} units)")
-    print(f"🦴 Cambridge 100 Long Sentences       : {len(HUNDRED_SENTENCES_V6):4d}  (SVO + Dual-Mode Chunks)")
+    print(f"🦴 Academic 100 Long Sentences        : {len(hundred_sentences):4d}  (SVO + Dual-Mode Chunks)")
     print(f"🧭 Pure-Local CAT Placement Questions : {len(CAT_PLACEMENT_BANK_V6):4d}")
     print("=========================================================================")
 

@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.8",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "高分稳健策略（80% 鲜明倾向 + 20% 辩证让步）：首段第 2 句用 `While I acknowledge that..., I firmly contend that...` 亮明主心骨；选项 1 \"While I acknowledge the convenience of light tablets, I firmly contend that printed textbooks remain essential in secondary classrooms.\" 既承认平板轻便，又坚定主张纸质课本不可或缺。",
+        "note": "",
+        "unitKey": "L5.8/slide/L5.8_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "例句 \"Admittedly, narrow skills courses accelerate early employment; however, this view disregards how rapidly specific technologies become outdated.\" 及选项 2 \"Admittedly, narrow courses help university students find early jobs; however, this view disregards how fast specific tools become outdated.\"",
+        "note": "",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "讲解 \"善用高分表语词伙 `remains an indispensable prerequisite for...`\" 及选项 0 \"In conclusion, although diagnostic tools raise screening speed, sound human judgement remains an indispensable prerequisite for safe patient care.\" 准确对应医疗诊断软件与安全诊疗。",
+        "note": "",
+        "unitKey": "L5.8/slide/L5.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Admittedly, educators should acknowledge that practical courses such as coding, accounting, or hotel management give students useful job skills to find entry-level roles soon after graduation.",
+        "note": "",
+        "unitKey": "L5.8/microReading::cc"
+      },
+      {
+        "answer": "While I acknowledge the practical value of vocational training, I firmly contend that universities must cultivate independent critical thinking.",
+        "evidence": "中文要求：“尽管我承认职业培训的实用价值，但我坚定主张大学必须培养批判性独立思考能力。” 句法主干：While I acknowledge [让步宾语], I firmly contend that [主句主张]。",
+        "note": "",
+        "unitKey": "L5.8/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Admittedly, narrow skills courses accelerate initial employment; however, this view disregards how rapidly specific technologies become outdated.",
+        "evidence": "中文要求：“诚然，窄口径技能课程能加快初次就业；然而，这一观点忽视了特定技术过时的速度。” 句法主干：Admittedly, [让步分句]; however, this view disregards [how rapidly... 宾语从句]。",
+        "note": "",
+        "unitKey": "L5.8/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "In conclusion, although online tools offer convenient shortcuts, face-to-face guidance from teachers remains an indispensable prerequisite for deep learning.",
+        "evidence": "中文要求：“总之，尽管线上工具提供了便捷捷径，来自教师的面对面指导依然是深度学习不可或缺的前提。” 句法主干：In conclusion, although [让步从句], [主语] remains an indispensable prerequisite for [名词短语]。",
+        "note": "",
+        "unitKey": "L5.8/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Admittedly",
+        "evidence": "中文因果链[0]：“诚然街头监控摄像头有助于减少轻微盗窃行为”；模板 \"[0], street cameras reduce minor theft...\"；词库选项 \"Admittedly\"。",
+        "note": "",
+        "unitKey": "L5.8/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "disregard",
+        "evidence": "中文因果链[1]：“但忽视个人数据隐私风险会削弱公众信任”；模板 \"...policies that [1] data privacy risks weaken public trust...\"；词库选项 \"disregard\"。",
+        "note": "",
+        "unitKey": "L5.8/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem \"I strongly believe that\" 同义改写对应 paraphraseOptions[3] \"I firmly contend that\"。",
+        "note": "",
+        "unitKey": "L5.8/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem \"fails to consider\" 同义改写对应 paraphraseOptions[2] \"disregards\"。",
+        "note": "",
+        "unitKey": "L5.8/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem \"impossible to do without\" 同义改写对应 paraphraseOptions[1] \"indispensable\"。",
+        "note": "",
+        "unitKey": "L5.8/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem \"required prior condition\" 同义改写对应 paraphraseOptions[0] \"prerequisite\"。",
+        "note": "",
+        "unitKey": "L5.8/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

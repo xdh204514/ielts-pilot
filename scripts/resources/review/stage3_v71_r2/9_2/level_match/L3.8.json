@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.8",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s1",
+        "note": "选 Wilbur Wright 与 France。板书讲解和例句清晰，demonstration 为本课目标词，句子结构简单，能够顺利定位。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s2",
+        "note": "选 Writers at newspapers responding to the published claim。dispute 为本课目标词且讲解已给出中文释义，主谓关系明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s3",
+        "note": "选 首次动力飞行的水平距离与飞机停留在空中的时长。例句中的 thirty-six metres 和 twelve-second flight 对应清晰，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/microReading",
+        "note": "选 测试了一台由液体燃料驱动的新型火箭发动机。文中新词均在 targetVocab 范围内或符合 B1→B2 水平，时间线清楚，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/0:paraphrase_reflex",
+        "note": "配对：finance early research work -> provide money and institutional support；publicly dispute a bold claim -> criticise a proposal as foolish in the press；gain little immediate attention -> few newspapers noted the historic event；refuse to chase personal fame -> return home quietly to refine designs。最后一组偏语境联想但通过排除与词义可顺利完成，词汇在 B1→B2 合理范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/1:svo_spotter",
+        "note": "依次点选 Orville、flew、machine。中文指令明确，词汇简单，主谓宾结构一目了然。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/2:multi_question_passage",
+        "note": "作答：q1 Robert Goddard，q2 Wilbur Wright，q3 NASA Officials，q4 Robert Goddard。文章脉络清晰，targetVocab 在上下文中均可理解，其余词汇和长难句符合 B1→B2 阶段水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/3:tfng_guided",
+        "note": "判断为 TRUE（few newspapers noted the event 对应 received very little coverage from newspapers at the time）。词汇和语法均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "note": "组句：the Smithsonian Institution published several reports that described Goddard's mathematical theories for rocket flight。中文提示和词块清晰，定语从句为本阶段常见语法。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/5:gap_completion",
+        "note": "填空：[0] gliders，[1] pilots，[2] museum。字数限制明确，上下文线索清楚，虽有个别画面词如 ridge 可结合语境理解，不影响做题。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

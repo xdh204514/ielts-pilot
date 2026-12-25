@@ -1,0 +1,129 @@
+{
+  "stageId": "stage_5",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "This worrying trend is primarily attributable to commercial shifts, yet concerted policy measures can effectively curb it.",
+        "evidence": "zhPrompt: \"这一令人担忧的趋势主要归因于商业转变，但多方协同的政策举措能够有效加以遏制。\"；所需词块：this worrying trend + is primarily attributable to + commercial shifts, + yet concerted policy measures + can effectively curb it（排除干扰项 attributable for commercial、I strongly agree with）。",
+        "note": "",
+        "unitKey": "L5.11/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "选项 0 为 \"Allocating public funds to rural broadband bridges the digital divide and fosters equitable learning.\"，其中动名词短语 \"Allocating public funds to rural broadband\" 作主语，搭配第三人称单数并列谓语 \"bridges ... and fosters ...\"。",
+        "note": "",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "answer": "Conversely, online shopping expanded rapidly, eventually outstripping physical shops to become the predominant sales channel.",
+        "evidence": "zhPrompt: \"相反，线上购物迅速扩张，最终超越实体商店成为主导零售渠道。\"；所需词块：conversely, + online shopping + expanded rapidly, + eventually outstripping physical shops + to become the predominant sales channel（排除干扰项 eventually outstripped、predominantly channel）。",
+        "note": "",
+        "unitKey": "L5.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "题干两大成因分别是「平台免费提供一次性塑料餐具」与「住宅区缺少便捷分类回收桶」，选项 2 \"Lawmakers should tax single-use plastic cutlery as a financial deterrent while councils install sorting bins in housing estates.\" 对两个成因及施策主体逐一精准对应。",
+        "note": "",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "answer": "3",
+        "evidence": "\"shows changes in\" 对应 paraphraseOptions[3] \"illustrates shifts in\"。",
+        "note": "",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"the percentage of\" 对应 paraphraseOptions[0] \"the proportion of\"。",
+        "note": "",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"between 2000 and 2020\" 对应 paraphraseOptions[2] \"over a twenty-year period\"。",
+        "note": "",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "\"the largest category\" 对应 paraphraseOptions[1] \"the predominant category\"。",
+        "note": "",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"knocked down completely\" 对应 paraphraseOptions[0] \"demolished\"。",
+        "note": "",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "\"converted for a new function\" 对应 paraphraseOptions[1] \"repurposed\"。",
+        "note": "",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "\"located right next to\" 对应 paraphraseOptions[3] \"adjacent to\"。",
+        "note": "",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"underwent no changes\" 对应 paraphraseOptions[2] \"remained intact\"。",
+        "note": "",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "alleviate",
+        "evidence": "zhChain 第 2 步为 \"帮助中学生有效缓解考试压力\"，模板为 \"helps secondary pupils [0] exam stress\"，wordBank 中对应「缓解」的词为 \"alleviate\"。",
+        "note": "",
+        "unitKey": "L5.7/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "foster",
+        "evidence": "zhChain 第 3 步为 \"同时助力学校培养稳固的团队合作精神\"，模板为 \"while allowing schools to [1] strong teamwork\"，wordBank 中对应「培养」的词为 \"foster\"。",
+        "note": "",
+        "unitKey": "L5.7/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "[6, 7, 10]",
+        "evidence": "句法主干：主语中心名词 tokens[6]=\"travel\"（urban rail travel），核心谓语动词 tokens[7]=\"witnessed\"，宾语中心名词 tokens[10]=\"surge\"（a dramatic surge）。",
+        "note": "",
+        "unitKey": "L5.2/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "题目要求表达「住房成本飙升使原本存在的城市住房不平等雪上加霜」，teaching 说明 \"exacerbate\" 意为「使原本存在的负面问题雪上加霜」，选项 2 为 \"exacerbate urban housing inequality\"。",
+        "note": "",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "answer": "In conclusion, although online tools offer convenient shortcuts, face-to-face guidance from teachers remains an indispensable prerequisite for deep learning.",
+        "evidence": "zhPrompt: \"总之，尽管线上工具提供了便捷捷径，来自教师的面对面指导依然是深度学习不可或缺的前提。\"；所需词块：in conclusion, + although online tools + offer convenient shortcuts, + face-to-face guidance from teachers + remains an indispensable prerequisite for deep learning（排除干扰项 prerequisite to deeply、remains indispensably）。",
+        "note": "",
+        "unitKey": "L5.8/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "[5, 6, 8]",
+        "evidence": "句法主干：主语中心名词 tokens[5]=\"spending\"（housing spending），核心谓语动词 tokens[6]=\"dominated\"，宾语中心名词 tokens[8]=\"budgets\"（family budgets）。",
+        "note": "",
+        "unitKey": "L5.3/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "1",
+        "evidence": "题干给出「医疗占 18%，教育占 15%，国防占 2%」，主语顺序为 \"Health and education\"，按 respectively 一一对应原则应为 \"18% and 15%\"，对应选项 1。",
+        "note": "",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "answer": "Admittedly, narrow skills courses accelerate initial employment; however, this view disregards how rapidly specific technologies become outdated.",
+        "evidence": "zhPrompt: \"诚然，窄口径技能课程能加快初次就业；然而，这一观点忽视了特定技术过时的速度。\"；所需词块：admittedly, + narrow skills courses + accelerate initial employment; + however, this view disregards + how rapidly specific technologies become outdated（排除干扰项 disregards how rapid、however this view,）。",
+        "note": "",
+        "unitKey": "L5.8/drill/1:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

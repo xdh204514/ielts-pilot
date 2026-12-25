@@ -1,0 +1,202 @@
+{
+  "unitId": "L2.7",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "场景词汇归类清晰、例句适中，解析到位；题干 covers 作“支付”讲未单独注释。",
+        "itemId": "L2.7/slide/L2.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "不可数与双写拼写坑讲解直击痛点，音节拆分记忆法很实用，干扰项解释清楚。",
+        "itemId": "L2.7/slide/L2.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "报修与空间词汇注释完整、坡度合适；解析说明了双写 r，但未解释为何不选 terrasse。",
+        "itemId": "L2.7/slide/L2.7_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根拆解清晰易懂，贴合租房核心高频词，无理解障碍。",
+        "itemId": "L2.7/vocab/starter:listen:0336",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词拆解直观，还补充了 landlady 及连写提醒，非常实用。",
+        "itemId": "L2.7/vocab/starter:listen:0005",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根关联 furnish 并标明中文，突出“不可数不加 s”考点，清楚好记。",
+        "itemId": "L2.7/vocab/starter:listen:0036",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借 apply 联想词义自然，同时提示双写 p 与常考复数，记忆点明确。",
+        "itemId": "L2.7/vocab/v6:vocab:L2.7:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由 mat 联想到床垫并强调 tt+ss 双写难点，适合 A2–B1 备考记忆。",
+        "itemId": "L2.7/vocab/starter:listen:0111",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节拆分配合单 c 双 u 警示，能有效避开高频拼写错误。",
+        "itemId": "L2.7/vocab/starter:listen:0132",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义与双写 rr 提醒清楚；但 ter+race 未说明词根义，不如板书 3 的 terr 直观。",
+        "itemId": "L2.7/vocab/starter:listen:0127",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由 use 联想词义自然，例举厨房用具并强调复数用法，易于掌握。",
+        "itemId": "L2.7/vocab/v6:vocab:L2.7:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句式承接自然，但 spotless、cordless、portal、plumbers 等超纲词均未注释，生词偏密。",
+        "itemId": "L2.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空指令和目标词都清晰，坡度合理；但听音提示里“失去爆破”略学术，可更通俗。",
+        "itemId": "L2.7/drill/0:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "全句无超纲词，复数听辨设计贴合本课；提示中“央元音弱读”较生僻，建议标 /ə/。",
+        "itemId": "L2.7/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语境预判提示清晰、难度适中；但“双元音连缀”表述偏绕，不如直接提双写 uu。",
+        "itemId": "L2.7/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与语境明确，空前空后单数并列预判提示直观易懂，无超纲词。",
+        "itemId": "L2.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "组句指令和干扰项设计贴合本课；提示直接透出整句答案，未点明 furnitures 错因。",
+        "itemId": "L2.7/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为租房听力场景与核心词精听课，未引入新语法点（微阅读中的让步从句、定语从句与分词修饰均复习自 L2.6，furniture 不可数属基础词法强化）。整体指令清晰、词汇卡与练习坡度平缓；最明显的短板在微阅读（L2.7/microReading），在 8 个目标词外还集中出现 stainless、spotless、cordless、broadband、quarterly、portal、plumbers 等较多 B2/C1 未注释词，建议补充 keyVocab 注释；另外部分听写/填空提示术语偏学术（如失去爆破、央元音弱读、双元音连缀），改用更直观的表述会更友好。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

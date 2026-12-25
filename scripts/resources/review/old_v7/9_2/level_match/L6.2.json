@@ -1,0 +1,93 @@
+{
+  "lessonId": "L6.2",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s1",
+        "note": "选第 2 项（\"Quite a lot, actually. It's a vibrant area near a metro station, though the night market gets a bit noisy.\"）。第一项原词复读且太简单，第三项是书面学术腔，只有第二项用了本课目标词 vibrant 且长度和自然度符合 20 秒规则。做题很顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s2",
+        "note": "选第 3 项（\"Not really — racket sports aren't quite my thing, so I usually go jogging along the river to unwind instead.\"）。第一项直接复读题干，第二项跑题成大作文议论，第三项用否定缓冲表达并结合目标词 unwind 给出替代活动，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s3",
+        "note": "选第 1 项（\"It depends — for bulky daily groceries I rely on delivery apps, whereas I browse vibrant weekend markets for clothes.\"）。结合刚学的 whereas 对比结构和目标词 vibrant 区分了不同购物场景，没有卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L6.2/microReading",
+        "note": "题目本身是中文，结合前面的讲解能猜出选第 2 项；但英文短文里出现大量未加注释的 C1–C2 及语言学专业词，如 monosyllabic、verbatim、archaic、morphology、subordinators、rapport、encyclopaedic、cadence、impromptu 等，在 B2 水平下阅读原文时多处句子看不懂、只能跳读猜测。",
+        "stuckWords": [
+          "monosyllabic",
+          "verbatim",
+          "archaic",
+          "morphology",
+          "subordinators",
+          "rapport",
+          "encyclopaedic",
+          "cadence",
+          "impromptu"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/0:speaking_short_shadow",
+        "note": "三句跟读都配备了完整中文翻译，重点词 hectic、commute、cosy、unwind 均属于本课目标词，句子长度和语法都在 B2 掌握范围内，可以顺畅完成跟读。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/1:speaking_short_shadow",
+        "note": "三句今昔对比跟读有中文对照，结合本课句型 I used to... / Nowadays, I prioritise... 以及目标词 prioritise、occasionally，语法和词汇均无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果：\"After a hectic day, visiting a cosy corner cafe is my go-to way to unwind\"（避开干扰词块 to unwinding 和 visit cosy）。中文提示明确，词块均为本课目标词和基础动名词/不定式结构，顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "note": "拼句结果：\"I used to stay up late gaming, whereas nowadays I prioritise getting enough sleep before my morning commute\"（避开干扰词块 I am used to stay 和 prioritises sleep）。考查的是本课刚学的 used to / whereas nowadays / prioritise 与 commute，可以顺畅拼出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/4:paraphrase_reflex",
+        "note": "配对结果为：very busy and fast-paced → hectic；relax after tiring work → unwind after work；warm and comfortable → cosy；full of life and energy → vibrant。词干都是基础词，选项全部是本课目标词，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L6.2/drill/5:reading_endurance_sprint",
+        "note": "通篇水文学与市政工程专业词密度极高且没有上下文释义，直接影响理解段落与做题（尤其是填空和选择题）：例如 q8 的 aquifers 和答案词 subsidence、q9 的 bioswales 和答案词 biochar、q10 的答案词 evapotranspiration，以及选项和原文中频繁出现的 watersheds、culverts、inundating、loam、potable、sluice、subterranean、telemetry 等，B2 水平下无法看懂关键信息来准确定位和填词。",
+        "stuckWords": [
+          "watersheds",
+          "culverts",
+          "inundating",
+          "aquifers",
+          "subsidence",
+          "bioswales",
+          "loam",
+          "biochar",
+          "sluice",
+          "potable",
+          "evapotranspiration",
+          "telemetry",
+          "subterranean"
+        ]
+      }
+    ]
+  }
+}

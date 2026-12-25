@@ -1,0 +1,81 @@
+{
+  "lessonId": "L6.7",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s1",
+        "note": "作答：20 分钟。指令清晰，目标词 concise 与 coherent 均在上下文中自然呈现，难度符合 B2 阶段。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s2",
+        "note": "作答：动名词主语单复数错误（Drafting... 应搭配单数谓语 helps）。目标词 rectify 及语法排雷概念讲解明确，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s3",
+        "note": "作答：stabilises（before 引导的未来时间状语从句遵循主将从现）。目标词 disparity、stabilise 与指令均清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/microReading",
+        "note": "作答：约百分之七（对应原文 around seven percent of which consists of recyclable plastic）。全文串联回收流程与 60 分钟写作策略，词汇与长难句均在 B2 水平范围内，本课目标词自然融入语境。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "note": "作答：Urban housing prices have risen sharply; consequently, young graduates face heavy financial pressure. 考查分号与副词连接消除逗号粘连及主谓一致，词块与中文提示完全匹配。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "note": "作答：Rectifying comma splices and singular noun errors before submission significantly improves your grammatical accuracy. 考查目标词 rectify 与动名词主语单数谓语，指令清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "note": "作答：Clean power narrowed the disparity with coal and is projected to surpass it before demand stabilises in 2035. 考查目标词 disparity、surpass、stabilise 及时间从句主将从现，表达清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/3:paraphrase_reflex",
+        "note": "作答：brief and free of extra words -> concise；logically connected and clear -> coherent；correct a flaw or mistake -> rectify；remove completely -> eliminate。均为本课核心目标词，释义准确无歧义。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/4:sentence_dictation",
+        "note": "作答：[0] concise, [1] coherent, [2] rectify。语音提示与语境清晰，直接巩固本课三个核心目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/5:reading_endurance_sprint",
+        "note": "作答：Q1-Q3 选 Global wind capacity and dual use of farmland / Mirror-based solar thermal plants across sunny regions / Managing fluctuating wind and solar output on grids；Q4-Q7 为 TRUE / FALSE / NOT GIVEN / FALSE；Q8-Q10 为 tracking / mirrors / ethanol；Q11-Q13 为 C / D / A。专业词已由 keyVocab 注释，其余词汇及长难句均符合 B2 阅读模考水平，题目指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/6:paragraph_writing",
+        "note": "可在 20 分钟内按四段式框架完成图表对比与预测，自然融入 disparity、surpass、stabilise 并预留 3 分钟执行倒序排雷。图表数据与写作要求清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/7:paragraph_writing",
+        "note": "可按 5+31+4 分钟节奏完成双边讨论大作文，使用 coherent、eliminate、rectify。题干为标准雅思话题，指令明确，无理解障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

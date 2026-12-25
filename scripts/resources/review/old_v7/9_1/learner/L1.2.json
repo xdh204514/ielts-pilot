@@ -1,0 +1,204 @@
+{
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "元音切音节讲解生动，例句与题干生词均配中文；解析给出了防漏写 n 的技巧，但未点明干扰项错在哪。",
+        "itemId": "L1.2/slide/L1.2_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "名词后缀规则与题干清晰，用生词 implementation 测词性很贴切；解析明确，若顺带排错并给词义更佳。",
+        "itemId": "L1.2/slide/L1.2_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "形容词后缀及 alternative 特例说明清楚，例句配译文，小测串联名词与形容词后缀，解析直击要点。",
+        "itemId": "L1.2/slide/L1.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分与词素拆解清晰，特意提醒双写 c、m 及不可数属性，紧扣雅思高频易错点，非常好记。",
+        "itemId": "L1.2/vocab/starter:listen:0077",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节和释义清晰，词素拆解可用；但前缀 ap 未注义，若直接关联熟词 apply 对 A2/B1 更直觉。",
+        "itemId": "L1.2/vocab/v6:vocab:L1.2:02",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与板书切音节练习首尾呼应，词素均有中文释义，并再次强调别漏写中间字母 n，记忆效果很好。",
+        "itemId": "L1.2/vocab/starter:listen:0213",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用熟词 require 加 -ment 拆解非常直观，音标、音节与词性释义完整，A2/B1 零负担掌握。",
+        "itemId": "L1.2/vocab/v6:vocab:L1.2:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "afford 加 -able 构词逻辑一目了然，音节切分好读，贴合本课形容词后缀主题，易于吸收。",
+        "itemId": "L1.2/vocab/starter:rvocab:2567",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "sus + tain + able 的画面感拆解很巧妙，能帮基础学习者快速理解“可持续的”核心含义。",
+        "itemId": "L1.2/vocab/starter:rvocab:0519",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由常见词 effect 推导 effective 十分顺畅，音节与词性标注清晰，符合本课难度坡度。",
+        "itemId": "L1.2/vocab/v6:vocab:L1.2:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标出可作名词和形容词并与 native 划清界限很严谨，但“拉丁语 alternus”略偏学术，稍显拗口。",
+        "itemId": "L1.2/vocab/starter:rvocab:2573",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文复现全部目标词且配全译，坡度合理；urgent、settle into 等未单注，解析略简未排错。",
+        "itemId": "L1.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空提示清楚，但 guarantees 与 overseas 未注义；讲清了不可数不加 -s，缺拼写纠错。",
+        "itemId": "L1.2/drill/0:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确写出选主语和谓语共2词，但 secures 作动词偏难且答题前未注义；解析清楚说明核心词与修饰语。",
+        "itemId": "L1.2/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "在板书例句上微调组句，坡度极平滑，词汇全学过；提示完整覆盖不可数、三单 requires 及形容词词序。",
+        "itemId": "L1.2/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与词块清晰，紧扣微阅读词汇；提示讲清了词性与语序，但未说明干扰项 provides 为何错。",
+        "itemId": "L1.2/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换均带中文对照，贴合雅思；但 compulsory 偏难，且“词性/上下义改写”术语较晦涩，缺简析。",
+        "itemId": "L1.2/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧承 L1.1 语音基础，以元音切音节法（拼读技巧）搭配 1 个核心新语法点（四大词性后缀及其主宾/修饰功能），未超载；不可数名词与主谓一致属初中基础复现。整体坡度平缓、8 个目标词循环扎实，仅个别练习中 guarantees、secures（动词）、compulsory 超纲未前置注义，部分解析可补充干扰项排错。",
+      "newGrammarPoints": [
+        "四大词性后缀与词性判别（名词后缀 -tion/-ment 作主/宾语，形容词后缀 -able/-ive 修饰名词）"
+      ],
+      "vetoes": []
+    }
+  }
+}

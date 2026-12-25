@@ -1,0 +1,213 @@
+{
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解与例句清晰，un- 词缀直观易懂，词汇均在 A2 范围内且有中文标注，解析直接明了。",
+        "itemId": "L1.3/slide/L1.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "re- 的两种常见义项分点清晰，例句简短常见，题干与解析都很好懂，难度平稳。",
+        "itemId": "L1.3/slide/L1.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用正反对比讲 -ful/-less 很直观，搭配熟悉的 teacher 不觉吃力，解析对比清晰。",
+        "itemId": "L1.3/slide/L1.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇卡音节、音标、词性和构词提示完整，unhappy 属基础词，衔接上一课音节切分。",
+        "itemId": "L1.3/vocab/L1.3_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四音节切分清楚，音标与释义完整，构词提示点明否定前缀 un-，易读好记。",
+        "itemId": "L1.3/vocab/L1.3_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词卡要素齐全，re + write 构词透明，音标标注次重音与主重音，便于跟读记忆。",
+        "itemId": "L1.3/vocab/L1.3_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标和词义清晰，属 A2 常用词；构词提示若补上“re- 表回到原处”会更直观。",
+        "itemId": "L1.3/vocab/L1.3_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇卡信息完整，音节拆分和 -ful 后缀提示清楚，符合 A2/B1 学习起点。",
+        "itemId": "L1.3/vocab/L1.3_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、词性与后缀 -ful 构词提示齐全，常用高频词，学习负担轻。",
+        "itemId": "L1.3/vocab/L1.3_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与 careful 形成正反对照，词卡标注完整，否定后缀 -less 提示清晰。",
+        "itemId": "L1.3/vocab/L1.3_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "极熟悉的基础词，用于巩固动词加 -er 变人物名词的规律非常轻松，标注完整。",
+        "itemId": "L1.3/vocab/L1.3_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文四句约55词，自然串起全部8个目标词并附全文译文，理解题干清晰，解析直引原句。",
+        "itemId": "L1.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰并提示了 re- 动词；但 paragraph 缺注释，解析仅报答案，未说明为何不选 must。",
+        "itemId": "L1.3/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对直观且附词缀规则与中文；仅缺显式操作提示，in practice 对 A2 略生疏。",
+        "itemId": "L1.3/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双空选词难度合适，但缺少显式题干指令与错题解析，仅给参考句；avoids 未注词义。",
+        "itemId": "L1.3/drill/2:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法结构清晰，句短词简，能练到 useful 词性；若补充干扰项解析会更好。",
+        "itemId": "L1.3/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示能帮避开中式语序，坡度合理；但无错题解析，未说明为何不能选 must returns。",
+        "itemId": "L1.3/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空提示清楚；但全句无译文，warned/coast 略生疏，且缺解析区分 unusual 与 unhappy。",
+        "itemId": "L1.3/drill/5:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦高频词缀构词（前缀 un-/re- 与后缀 -ful/-less/-er），承接 L1.2 的构词基础，未引入新的句法语法点；例句与练习中的主系表、SVO、情态动词 must 等均属 A2 基础。整体难度平稳、选词友好，主要改进空间是部分练习缺少错题解析及个别词句缺少注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

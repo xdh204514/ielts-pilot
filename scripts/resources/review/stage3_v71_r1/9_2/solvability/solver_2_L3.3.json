@@ -1,0 +1,124 @@
+{
+  "solver": 2,
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Ancient engineers built stone channels, bridges, and tunnels to supply cities with clean water.",
+        "note": "Plural noun 'tunnels' matches parallel structure with 'channels, bridges, and ____' and satisfies the one-word limit.",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Vacuum distillation lowers boiling temperatures because water is heated under reduced pressure.",
+        "note": "Cause-effect cue 'due to reduced ____' aligns with 'under reduced pressure'.",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Desalination removes excess salt and minerals from seawater to produce drinking water for irrigation.",
+        "note": "'minerals' matches the exact plural form in the example and obeys ONE WORD ONLY.",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In traditional vacuum distillation, engineers boil salty water below normal air pressure. Because lower pressure reduces the boiling temperature, coastal plants save valuable fuel energy during daily operations.",
+        "note": "Option 2 accurately paraphrases the causal chain in the passage.",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "man-made water channel <-> artificial aqueduct",
+        "note": "'artificial' paraphrases 'man-made' and 'aqueduct' refers to a water channel.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "water used for crops <-> agricultural irrigation",
+        "note": "'agricultural irrigation' paraphrases supplying water for crops.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "pipes, canals, and tunnels <-> water transport structures",
+        "note": "Pipes, canals, and tunnels are concrete examples of water transport structures.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "less than normal air pressure <-> reduced atmospheric pressure",
+        "note": "'reduced' = less than normal, 'atmospheric' = air.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "主语核心名词: aqueducts (index 1); 谓语动词: carried (index 2); 宾语核心名词: water (index 4)。原句: Ancient aqueducts carried clean water into growing Roman towns.",
+        "note": "Excludes modifiers 'Ancient' (0) and 'clean' (3) and prepositional phrase 'into growing Roman towns.' (5-8).",
+        "unitKey": "L3.3/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "irrigation",
+        "evidence": "Engineers also design these structures to deliver water for farm irrigation or to generate electrical power.",
+        "note": "Verbatim singular noun from passage; 'agricultural' paraphrases 'farm'.",
+        "unitKey": "L3.3/drill/2:gap_completion::gap0"
+      },
+      {
+        "answer": "tunnels",
+        "evidence": "pipes, canals, and underground tunnels that transport water are all classified as aqueducts.",
+        "note": "Verbatim plural noun from passage following 'underground'.",
+        "unitKey": "L3.3/drill/2:gap_completion::gap1"
+      },
+      {
+        "answer": "ships",
+        "evidence": "Some especially wide channels even carry small boats and cargo ships over roads and low valleys.",
+        "note": "Verbatim plural noun from passage following 'cargo'.",
+        "unitKey": "L3.3/drill/2:gap_completion::gap2"
+      },
+      {
+        "answer": "Latin",
+        "evidence": "The English word comes from two Latin roots meaning water and to lead",
+        "note": "Verbatim proper adjective from passage; 'words' paraphrases 'roots'.",
+        "unitKey": "L3.3/drill/2:gap_completion::gap3"
+      },
+      {
+        "answer": "minerals",
+        "evidence": "Desalination refers to any industrial process that removes excess salt and other minerals from water to make it suitable for drinking, animal use, or crop irrigation.",
+        "note": "Verbatim plural noun from passage; obeys ONE WORD ONLY.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap0"
+      },
+      {
+        "answer": "brine",
+        "evidence": "During daily operations, remaining salt is usually pumped away as liquid brine, although a few plants extract solid salt instead.",
+        "note": "Verbatim noun from passage following 'liquid'.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap1"
+      },
+      {
+        "answer": "brackish",
+        "evidence": "In the United States, engineers treat brackish river water to fulfil treaty agreements before the river flows into Mexico.",
+        "note": "Verbatim adjective from passage modifying 'river water'.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap2"
+      },
+      {
+        "answer": "fuel",
+        "evidence": "Traditional vacuum distillation boils seawater at reduced pressure, saving considerable fuel while supplying reliable water to growing coastal populations.",
+        "note": "Verbatim noun from passage following 'saves'.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Around the same period, builders in central Mexico completed a historic stone aqueduct between 1726 and 1738, spanning over one kilometre with seventy-four stone arches.",
+        "note": "1726 to 1738 is 12 years and 74 arches is more than 70, so the statement is TRUE. Assumed standard TFNG option ordering [TRUE, FALSE, NOT GIVEN] (0 = TRUE), as the options array is omitted in material.",
+        "unitKey": "L3.3/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Vacuum distillation saves energy by heating seawater under reduced pressure.",
+        "evidence": "中文提示：真空蒸馏通过在降低的气压下加热海水来节省能源。句法主干：Vacuum distillation (S) + saves energy (V+O) + by heating seawater (方式) + under reduced pressure (条件)。",
+        "note": "Selected 3rd-person singular 'saves energy' and discarded distractors 'save energy' and 'for farm irrigation'.",
+        "unitKey": "L3.3/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

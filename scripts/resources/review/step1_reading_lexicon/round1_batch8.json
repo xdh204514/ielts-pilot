@@ -1,0 +1,26 @@
+{
+  "round": 1,
+  "batch": 8,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "`zh` includes '环保的', which is only a meaning of compounds like 'eco-friendly' or 'environmentally friendly', not of the standalone adjective `friendly`.",
+        "word": "friendly"
+      },
+      {
+        "reason": "`exampleEn` uses the unidiomatic/ungrammatical bare singular 'Agricultural export remains...'; standard English requires 'Agricultural exports remain...' or 'The export of agricultural goods...'.",
+        "word": "export"
+      },
+      {
+        "reason": "`exampleEn` says 'a renewable firm', which is unnatural/Chinglish (a firm is not renewable; it should be 'a renewable energy firm' or 'a renewables firm').",
+        "word": "graduate"
+      },
+      {
+        "reason": "`exampleEn` uses the unidiomatic/ungrammatical bare singular 'reliance on timber import'; standard English requires 'timber imports' or 'the import of timber'.",
+        "word": "import"
+      }
+    ],
+    "summary": "Reviewed all 120 lexicon entries for POS/translation accuracy, example semantic consistency, and English naturalness. Found 4 rejected entries (friendly, export, graduate, import); the remaining 116 entries passed all checks."
+  }
+}

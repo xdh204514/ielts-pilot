@@ -1,0 +1,79 @@
+{
+  "attempt": 3,
+  "batchIdx": 3,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "细节具体跨题重复",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "具体细节交叉",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "商铺租金交叉",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段常讲总述比例",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "次段展开具体特征",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "静电细节独特",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "同义改写特征",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正反对称选项",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "具体机制描述",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q15"
+      }
+    ]
+  }
+}

@@ -186,7 +186,7 @@ describe('M2 (C1~C7) Learning Closed-Loop, Item Rotation, Mistake Decay, Output 
             await recordItemOutcome({
               itemId: id,
               module: 'listening',
-              chapterId: 'listen_ch01',
+              chapterId: 'scene_accommodation',
               isCorrect: true,
             });
           }

@@ -1,0 +1,147 @@
+{
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q7"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q8"
+      },
+      {
+        "alternativeAnswer": "clarity",
+        "ambiguous": true,
+        "counterArgument": "Paragraph D uses 'clarity' and 'intelligibility' as direct co-referential synonyms for the exact same pronunciation standard advocated by the California teacher: sentence 2 states 'Rather than chasing native-like imitation, the California teacher urges adult learners to aim for easy clarity', sentence 3 defines successful pronunciation as speaking clearly enough to be understood smoothly, and sentence 5 parallels sentence 2 by stating 'While sounding native can be a pleasant bonus..., she emphasises that intelligibility is the essential standard every adult learner can genuinely reach'. Substituting 'clarity' into the prompt ('The California teacher emphasises that clarity is the essential pronunciation standard every adult can reach.') uses a single word directly from Paragraph D, satisfies the ONE WORD ONLY limit, is grammatically sound (uncountable noun matching 'is'), and is completely true to the passage without any distinction drawn between clarity and intelligibility; yet 'clarity' is missing from acceptedAnswers.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q9"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.9",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s1",
+        "note": "作答：选第1项（Slow upward growth left reefs beneath deep, dark water.）。用题干中的 drowned 和 after the last ice age 定位板书例句，failed to grow upward quickly enough 对应 slow upward growth，too little sunlight reached them 对应 beneath deep, dark water。生词 polyp 属于本课 targetVocab，其余词汇与定语/原因状语从句均在 B1→B2 水平内，无超纲卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s2",
+        "note": "作答：选第2项（Muddy runoff clouds coastal water and blocks needed sunlight.）。依据板书例句可看出泥水径流使海水浑浊并阻挡阳光，cuts off 对应 blocks，与第1、3项无关。句中 cloud 作动词表“使浑浊”可结合后半句阻挡阳光推测，选项2原词复现清晰，不存在理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s3",
+        "note": "作答：选第3项（To explain coral reef value, coastal threats, and building limits）。例句中的 support rich marine biodiversity 对应 reef value，coastal pollution and ship damage 对应 coastal threats，limit shoreline building 对应 building limits。biodiversity 与 volcanic 为本课 targetVocab，其余表达均符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/microReading",
+        "note": "作答：选第1项（它除生物体之外还涵盖地质与地表物理特征）。定位到文中 In the United States, an older phrase called 'natural heritage' is even broader, because it covers geology and physical features as well as living organisms. 即可直接作答。文中 biodiversity、ecosystems、volcanic、polyps、fragile、invasive 均为本课 targetVocab，其余词汇和语法均可顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/0:paraphrase_reflex",
+        "note": "作答：easily damaged natural environments → fragile marine ecosystems；not enough sunlight for survival → insufficient light to keep growing；formed by Earth's plate movements → created through tectonic uplift；reduce coastal construction projects → limit building near beaches with reefs。涉及的 fragile、ecosystems、tectonic 均为本课 targetVocab，其余词汇可结合语境顺利配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/1:svo_spotter",
+        "note": "作答：主语核心词 oceans，谓语动词 support，宾语核心词 reefs。句型为简单的“形容词+主语+谓语+形容词+宾语+地点状语”，fragile 为本课 targetVocab，无理解困难。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/2:multi_question_passage",
+        "note": "作答：q1 选第1项（A段：colonial polyps build hard outer skeletons from calcium carbonate）；q2 选第2项（C段：vast majority... volcanic origins, growing in wide rings around volcanic peaks rising from the ocean floor）；q3 选第3项（D段：difficult for ship crews to spot, so ships frequently strike them）；q4 选第4项（D段尾句：restrict coastal building near reef beaches and enforce stricter rules for boats operating nearby）。文中 polyps、carbonate、biodiversity、volcanic、tectonic、fragile、ecosystems 均为本课 targetVocab，bleach/penetrate/collisions 等词在上下文中意思明确，且题目考查的正是按段定位与排除干扰项，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "note": "作答：FALSE。原文说明海平面上升（sea levels to rise）且生长太慢的珊瑚礁淹没在深水下（beneath deep water），与题干中的 falling sea levels 和 exposed to dry air 直接矛盾。词汇和让步/时间状语从句均符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/4:tfng_guided",
+        "note": "作答：TRUE。原文明确指出 natural heritage is older than biodiversity（对应 existed before）且 is broader in meaning（对应 covers a broader range of features）。biodiversity 为本课 targetVocab，语句清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/5:dual_mode_sentence_builder",
+        "note": "作答：National governments are limiting coastal projects that release pollution onto fragile coral reefs.（排除干扰词块 volcanic ocean floors 和 invasive carbonate species）。所用词汇 fragile、volcanic、invasive、carbonate 均为本课 targetVocab，定语从句语序清晰，拼句顺畅。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

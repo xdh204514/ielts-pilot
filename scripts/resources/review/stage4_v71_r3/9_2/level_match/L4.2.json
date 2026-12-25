@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.2",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s1",
+        "note": "作为B1→B2水平考生可以顺畅理解题干和板书例句（deposit为本课目标词，balance、remaining、on arrival均为常见基础词）。根据例句中“settle the remaining balance on arrival”以及“款项名词”提示，可确定答案为 balance。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s2",
+        "note": "题干与例句清晰，subsequent、filter、packaging均为本课目标词，crushed、metal、tin caps等词汇在B1→B2范围内易于理解。结合“a fine metal filter that removes tin caps”，可直接选出答案 tin caps。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s3",
+        "note": "例句中的register、receipt为本课目标词，其余词汇均在掌握范围内。结合第2行左列路标词“Studio hours”与例句末尾“before checking studio hours”，可明确应选 Studio hours。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/microReading",
+        "note": "短文整体为B1→B2日常与科普工厂流程用语（包含本课目标词register、dimension、deposit、receipt、inspect、subsequent、filter、packaging），长难句不多，语义连贯。定位到“warm dryers dry the clean glass before cardboard packaging”，即可顺利选出 dryer。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/0:paraphrase_reflex",
+        "note": "指令明确，考查本课目标词subsequent、inspect、dimension、deposit的同义改写，搭配refundable、parcel等B1→B2常见词，可以顺利完成配对（in the next step -> during the subsequent stage；safety inspection of bottles -> cameras inspect each bottle；length, width, and height -> maximum parcel dimensions；not permanently charged -> a refundable deposit）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/1:sentence_dictation",
+        "note": "句子结构（Once crushed 过去分词短语作状语）符合B1→B2语法水平，所填两个空[0] filter 和[1] packaging均为本课目标词，语音提示清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/2:guided_listening_cloze",
+        "note": "定语从句who registers online和before checking结构清晰，填入本课目标词[0] receipt，拼写提示明确提醒了不发音字母p，可以顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/3:guided_listening_cloze",
+        "note": "语法提示清楚锁定形容词槽位，填入本课目标词[0] subsequent，句意和结构均无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/4:gap_completion",
+        "note": "流程图格式和ONE WORD ONLY指令明确，对话文本与流程步骤对应清晰（prior to在本课前面已出现，inspect、subsequent、filter、packaging为目标词）。可顺畅听写/定位出 [0] pottery、[1] filter、[2] packaging。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/5:gap_completion",
+        "note": "表格横纵坐标及ONE WORD AND/OR A NUMBER指令清晰，对话中的returnable deposit、proof of payment、dimensions等在B1→B2水平内可理解，register、deposit、receipt、dimensions为本课目标词。可准确填入 [0] deposit、[1] receipt、[2] 40。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "note": "中文提示与词块拼句指令明确，词块均为本课及常见词汇（含inspect、filter目标词），可排除干扰项并正确拼出“Digital cameras inspect each glass bottle and then steel filters remove metal lids.”。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

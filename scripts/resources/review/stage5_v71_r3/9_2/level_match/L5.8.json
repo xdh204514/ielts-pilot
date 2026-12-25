@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.8",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/slide/L5.8_s1",
+        "note": "选第2项（While I acknowledge the value of printed pages, I firmly contend that digital tablets should serve as the main medium in high schools.）。题干和选项词汇都在 B2 范围内，直接套用本页 80/20 立场句型即可顺畅选出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/slide/L5.8_s2",
+        "note": "选第3项（Admittedly, narrow courses help university students find early jobs; however, this view disregards how fast specific tools become outdated.）。对应中文提示的“助力早期就业”和“忽视特定技术工具快速过时”，语言障碍无。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/slide/L5.8_s3",
+        "note": "选第1项（...cities should also cut property taxes to help young builders buy first homes.）。该项在结尾引入了全新的房产税和买房论点，违背结论段不节外生枝的要求；选项中的 drafting、spatial 可结合建筑设计语境理解，不影响作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/microReading",
+        "note": "选第2项（编程、会计与酒店管理），对应首句 practical courses such as coding, accounting, or hotel management。段落虽有定语从句和对比连词 whereas，但都在 B2 语法和词汇范围内，targetVocab 在前几页已接触，阅读顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/0:dual_mode_sentence_builder",
+        "note": "拼接为：while I acknowledge the practical value of vocational training, I firmly contend that universities must cultivate independent critical thinking。排除干扰项 but I contend（while 不与 but 连用）和 cultivating independent 后可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/1:dual_mode_sentence_builder",
+        "note": "拼接为：admittedly, narrow skills courses accelerate initial employment; however, this view disregards how rapidly specific technologies become outdated。能辨别 however 后的标点及副词 rapidly 修饰动词的干扰项，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/2:dual_mode_sentence_builder",
+        "note": "拼接为：in conclusion, although online tools offer convenient shortcuts, face-to-face guidance from teachers remains an indispensable prerequisite for deep learning。词汇和从句结构符合 B2 水平，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/3:causal_chain_builder",
+        "note": "填入 [0] Admittedly、[1] disregard。句中 policies that disregard data privacy risks 与后半句分词结构 making clear legal limits indispensable 逻辑清晰，在 B2 语法掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/4:paraphrase_reflex",
+        "note": "配对结果：I strongly believe that → I firmly contend that；fails to consider → disregards；impossible to do without → indispensable；required prior condition → prerequisite。题干解释清晰，能够准确对应本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/5:paragraph_writing",
+        "note": "可按要求写出约85词的让步反驳段：Admittedly, AI translation apps make basic tourist communication convenient when people order food or ask for directions abroad. However, claiming that school language study is unnecessary disregards how deeply language learning builds cultural awareness and authentic interpersonal trust. Relying only on screens slows real dialogue and misses subtle tone in cross-cultural teamwork. Therefore, structured foreign language education in schools remains an indispensable prerequisite for meaningful global communication. 中文指令明确，可结合前课因果链与本课句型顺利完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

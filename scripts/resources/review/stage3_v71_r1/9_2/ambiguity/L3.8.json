@@ -1,0 +1,117 @@
+{
+  "unitId": "L3.8",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/1:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/3:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "During Goddard's early research, the Smithsonian Institution funded his experiments and published his reports.",
+        "ambiguous": true,
+        "counterArgument": "给定 4 个正确词块完全可以将时间状语 `during Goddard's early research` 前置，组成 `During Goddard's early research, the Smithsonian Institution funded his experiments and published his reports.`（即使按词块无逗号直接拼接，短介词时间状语后不加逗号在英语中也属可接受用法；而在双模式打字作答时学生更会自然使用逗号前置）。该语序完全符合英语语法与中文提示语义，且在指代衔接上甚至比标准答案更自然：标准答案中两次出现 `his` 后才出现先行词 `Goddard's`（逆向指代较生硬），前置时间状语则先确立 `Goddard's` 再以 `his` 回指，并与本课微阅读及阅读正文中的 `During those studies / During his early career, the Smithsonian Institution ...` 句式完全一致。`grammarHint` 仅说明句子成分，并未构成必须把时间状语置尾的语法规则，标准答案仅接受单一语序存在真实歧义。",
+        "unitKey": "L3.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/5:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/5:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.8/drill/5:gap_completion::gap2"
+      }
+    ]
+  }
+}

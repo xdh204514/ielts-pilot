@@ -1,0 +1,78 @@
+{
+  "lessonId": "L3.2",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s1",
+        "note": "作答：选「Suez Canal 与 1869」。Suez Canal 为大写专名，1869 为年份数字，符合一级铁锚特征；题干中的 maritime 为本课目标词，其余词汇均在 B1→B2 范围内，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s2",
+        "note": "作答：选「先做按原文顺序且带铁锚的 Q19-23 判断题，摸清各段内容后再回头收割乱序的 Q14-18」。题干与选项均为清晰中文，例句中的 Not only 部分倒装属于本课教学目标，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s3",
+        "note": "作答：选「定位门牌号全对，但原文谓语表示迅速被时代淘汰，与题干仍被广泛使用形成正面冲突」。虽然题干中的 semaphore 较生僻，但选项已给出「光学信号塔」的中文对应，且核心判断词 obsolete 与 patent 均为本课目标词，不影响理解与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.2/microReading",
+        "note": "作答：选「先借助 1851 与 English Channel 定位前文，再顺势锁定连字符专有材料词 gutta-percha」。虽然该策略单选题本身可通过扫读 1851 和已解释的 gutta-percha 作答，但微阅读原文中存在较多未注释的 C1/C2 超纲词汇（如 gales、impervious、dispatches、ledgers、beacons、underwriters、speculative、hoarding），导致 B1→B2 水平在通读理解原文多个句子时受阻。",
+        "stuckWords": [
+          "gales",
+          "impervious",
+          "dispatches",
+          "ledgers",
+          "beacons",
+          "underwriters",
+          "speculative",
+          "hoarding"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/0:svo_spotter",
+        "note": "作答：点选「1866,」与「Brunel」（1 个年份数字 + 1 个大写人名）。题干其余词汇均为 B1→B2 可理解词汇，指令清晰，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/1:svo_spotter",
+        "note": "作答：点选「copper」与「telegraphs」（具体技术器物名词）。题干词汇在 B1→B2 合理范围内，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/2:paraphrase_reflex",
+        "note": "作答：became obsolete ➔ fell out of use；helped pioneer ➔ the pioneering introduction of；tea, grain, and fresh fruit ➔ perishable merchandise；without chronological order ➔ arranged randomly across time。虽然 perishable 偏高阶，但借助本课目标词 merchandise 与排除法即可准确配对，未妨碍完成题目。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.2/drill/3:tfng_guided",
+        "note": "作答：TRUE。可凭借 1851、obsolete（本课目标词）、within a single decade 与 hilltop signal stations 推断题干与原文一致；但这段短文中包含 windswept、headlands、squinted、beacons、dismantled 等未注释超纲生词，妨碍了对前两句背景及末尾关键从句（beacons 与 dismantled）的准确理解。",
+        "stuckWords": [
+          "windswept",
+          "headlands",
+          "squinted",
+          "beacons",
+          "dismantled"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Once inventors secured patent rights for gutta-percha rubber, visual coastal beacons rapidly became obsolete. 中文提示已明确对应「沿海视觉信号塔」，gutta-percha rubber 在前文已介绍，其余均为本课目标词与基础语法结构，可顺畅拼句。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

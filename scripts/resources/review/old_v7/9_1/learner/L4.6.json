@@ -1,0 +1,226 @@
+{
+  "unitId": "L4.6",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解与解析清晰透彻；但题干 given/deadline 及 sample size 缺注释。",
+        "itemId": "L4.6/slide/L4.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "红黑榜分类清晰且全带释义，负负得正解析直观；单页8个短语信息量偏密。",
+        "itemId": "L4.6/slide/L4.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析有帮助，但小测含未注的 pilot(试测)与 Good call!，讲解 meet halfway 缺释义。",
+        "itemId": "L4.6/slide/L4.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词根助记清晰，点出 Part 3 特指计划过于庞大的考场语境。",
+        "itemId": "L4.6/vocab/starter:rvocab:2574",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确，词根拆分直观，附带高频搭配 not entirely convinced 很实用。",
+        "itemId": "L4.6/vocab/v6:vocab:L4.6:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "dubious 属偏高阶词，但借 doubt 词根联想与清晰中文释义可顺利掌握。",
+        "itemId": "L4.6/vocab/starter:rvocab:2711",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义、音标与词根提示清楚，并补充名词形式 approval，坡度友好。",
+        "itemId": "L4.6/vocab/v6:vocab:L4.6:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 com+promise 助记形象易懂，搭配 reach a compromise 贴合本课重点。",
+        "itemId": "L4.6/vocab/starter:rvocab:0053",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "关联熟词 value 易于记忆，核心搭配 a valid point 直接对接听力场景。",
+        "itemId": "L4.6/vocab/starter:rvocab:0528",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "从熟义“狭窄的”自然引申到动词“缩小范围”，搭配提示实用好懂。",
+        "itemId": "L4.6/vocab/v6:vocab:L4.6:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分清楚，特意提醒双写 n 和 -aire 拼写易错点，非常贴心。",
+        "itemId": "L4.6/vocab/starter:listen:0030",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "205词长句密集，含 ward matrons、bottlenecks 等大量未注超纲词；解析引文与原文不符。",
+        "itemId": "L4.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组同义替换紧扣本课，但 reliability 未译出，well-founded 偏难，标签略抽象。",
+        "itemId": "L4.6/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用首屏例句并考查 ambitious/narrow，坡度平滑；连读与重音提示实用，音标辅助直观。",
+        "itemId": "L4.6/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短句听写聚焦 valid/approve，连读分界提醒很到位；仅句中 revised 未作注释，整体友好。",
+        "itemId": "L4.6/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "巩固必拼词 questionnaire，槽位预判清晰；但术语略书面，pilot/revised 未注。",
+        "itemId": "L4.6/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "沿用微阅读语境，解析清楚；但含 thoroughness、hurdle 等未注高阶词。",
+        "itemId": "L4.6/drill/4:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "突换冷门盐沼话题，充斥 corer、estuary、mudflats 等未注专业词，坡度过陡。",
+        "itemId": "L4.6/drill/5:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "整合本课4个核心词与委婉质疑句型，中文原句与主从句提示清晰，收尾难度刚好。",
+        "itemId": "L4.6/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课主打 Part 3 态度与委婉语气策略，无多语法点堆叠（仅涉 couldn't agree more 否定比较级考点，unless 与分词修饰属前课复习）；整体指令清楚、板书与词汇卡设计友好，但微阅读与第 2 篇听力单选密集出现未注 C1/C2 专业词且坡度突升，建议精简生词或补充注释。",
+      "newGrammarPoints": [
+        "否定+比较级表最高级赞同（couldn't agree more）"
+      ],
+      "vetoes": []
+    }
+  }
+}

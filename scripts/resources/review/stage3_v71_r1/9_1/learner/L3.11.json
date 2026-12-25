@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书思路清晰，例句附完整译文，turbines和cultivate易看懂，随堂测与解析配合紧密。",
+        "itemId": "L3.11/slide/L3.11_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四步流程清楚，但解析把选项里的Berkeley误写成未出现的Richard Spooner，易让人困惑。",
+        "itemId": "L3.11/slide/L3.11_s2",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双锚点夹逼法讲得很直观，例句含译文便于理解，随堂测与解析准确呼应核心技巧。",
+        "itemId": "L3.11/slide/L3.11_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、hydro-词根和中文释义齐全，能快速记住本课核心主题词。",
+        "itemId": "L3.11/vocab/L3.11_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和重音清晰，但该词为5音节专业长词，若补充photo+volt词根拆解会更好记。",
+        "itemId": "L3.11/vocab/L3.11_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节高频动词，音标、重音和语境释义清楚，难度适合当前阶段。",
+        "itemId": "L3.11/vocab/L3.11_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解清晰，并结合能源阅读场景说明含义，非常容易记。",
+        "itemId": "L3.11/vocab/L3.11_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "e-+miss+-ion构词提示直观，音标与释义准确，贴合环保能源主题。",
+        "itemId": "L3.11/vocab/L3.11_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "贴心标明了复数名词属性和首音节重音，对阅读水培文章很有帮助。",
+        "itemId": "L3.11/vocab/L3.11_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分和材料场景解释清楚，读到多孔陶粒时能立刻反应词义。",
+        "itemId": "L3.11/vocab/L3.11_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "常见科普词，音标、音节和中文释义准确，记忆负担轻。",
+        "itemId": "L3.11/vocab/L3.11_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅适中且附全文译文，但fluctuating等B2词无单注，解析误将倒数第三句写成倒数第二句。",
+        "itemId": "L3.11/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对紧扣本课主题，但self-sufficiency等词较超纲，且第4组两个名词标“词性转换”不够准确。",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确限定3个核心词，词汇简单无障碍，解析清楚区分了主干和修饰成分。",
+        "itemId": "L3.11/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词数限制和定位清楚，但onshore、exhaust等词未注释，且第1空未说明为何不填automatic。",
+        "itemId": "L3.11/drill/2:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示和解析很到位，但作答前sugar cane、formerly无注释，A2/B1读起来略卡顿。",
+        "itemId": "L3.11/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英文提示与语序指引非常清晰，复用本课核心词，干扰项设计合理。",
+        "itemId": "L3.11/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "wick、pebbles等农技词无注释；TFNG的q4(B段)与q5(A段)乱序违背本课夹逼法则，q12句序标错。",
+        "itemId": "L3.11/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课专注平行阅读策略训练，未引入新语法点，衔接L3.10坡度整体合理。全课指令清楚、词汇卡实用，但存在几处影响学习体验的细节：板书2解析误写未出现的人名Richard Spooner；长阅读冲刺中TFNG的q4（B段）与q5（A段）顺序颠倒，与本课所教双锚点顺序回查法矛盾；微阅读及长阅读存在个别句序标注失误，且长阅读及部分练习中少量B2专业词缺少注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

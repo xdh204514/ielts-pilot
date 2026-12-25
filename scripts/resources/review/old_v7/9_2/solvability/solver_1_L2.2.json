@@ -1,0 +1,76 @@
+{
+  "solver": 1,
+  "unitId": "L2.2",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "what + 残缺句：等于 the thing that，自带成分，翻译成“所…的东西/发现”（如 What scientists found shocked the public.）",
+        "note": "",
+        "unitKey": "L2.2/slide/L2.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Recent trials challenge the assumption that multitasking improves study outcomes.",
+        "note": "",
+        "unitKey": "L2.2/slide/L2.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "同位语从句：that 只当纯打包袋，去掉 that 后面的句子依然主谓宾齐全；the notion that AI will replace human translators",
+        "note": "",
+        "unitKey": "L2.2/slide/L2.2_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Many experts remain skeptical about the popular assumption that teenagers process multiple screens effortlessly, even though software vendors praise interactive apps. Instead, researchers have reached a clear consensus that uninterrupted focus produces stronger academic outcomes than outdated notions of rapid multitasking.",
+        "note": "",
+        "unitKey": "L2.2/microReading::cc"
+      },
+      {
+        "answer": "2,7",
+        "evidence": "句法主干：主句核心主语名词 notion（索引 2）+ 主句谓语动词 ignores（索引 7），剥离同位语从句 that smartphones boost multitasking。",
+        "note": "",
+        "unitKey": "L2.2/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "6",
+        "evidence": "句法主干：What scientists observed in the lab（主语从句）+ challenged（主句核心谓语动词，索引 6）。",
+        "note": "",
+        "unitKey": "L2.2/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Researchers investigated whether early music training improves learning outcomes.",
+        "evidence": "中文要求：研究人员调查了早期的音乐训练是否能改善学习成果。主句 Researchers investigated + whether 引导宾语从句，单数主语 early music training 搭配 improves。",
+        "note": "",
+        "unitKey": "L2.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Scientists reached a clear consensus that sufficient sleep protects memory.",
+        "evidence": "中文要求：科学家们达成了一项明确共识，即充足的睡眠能保护记忆力。主句 Scientists reached a clear consensus + that 同位语从句，不可数主语 sufficient sleep 搭配 protects memory。",
+        "note": "",
+        "unitKey": "L2.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "skeptical",
+        "evidence": "学者对未经证实的旧假设持怀疑态度；Scholars remain [0] about the old [1]",
+        "note": "",
+        "unitKey": "L2.2/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "assumption",
+        "evidence": "学者对未经证实的旧假设持怀疑态度；Scholars remain [0] about the old [1]",
+        "note": "",
+        "unitKey": "L2.2/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "consensus",
+        "evidence": "最终达成限制课堂通知的明确共识；and reach a new [2].",
+        "note": "",
+        "unitKey": "L2.2/drill/4:causal_chain_builder::slot2"
+      }
+    ]
+  }
+}

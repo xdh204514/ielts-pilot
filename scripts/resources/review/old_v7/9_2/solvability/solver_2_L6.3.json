@@ -1,0 +1,148 @@
+{
+  "solver": 2,
+  "unitId": "L6.3",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "中间 85 秒真实感官故事完全复用，只改开头第 1 句与结尾最后 1 句扣题钩（Hook）",
+        "note": "Solvable from slide teaching: keep the core sensory story and adapt opening/closing hooks to highlight free admission and under-10-yuan jasmine tea.",
+        "unitKey": "L6.3/slide/L6.3_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "画「十字四格 10 个过去式关键词」... Jotting down ten past-tense action keywords lets you improvise smoothly for two full minutes without awkward pauses.",
+        "note": "Solvable directly from slide 2 teaching and example.",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Part 2 上限硬卡 120 秒，到点必须打断进入 Part 3！能说到被考官打断，恰恰证明你没有在 1 分 10 秒时词穷冷场；对应 microReading 原文：attaching a natural future-projection coda—'If I get a free weekend next spring, I would love to bring my parents back to that exact teahouse'—effortlessly bridges the final twenty-five seconds",
+        "note": "Option 1 uses a natural future-projection hook to bridge to the 2-minute mark, whereas option 0 stops early and option 2 repeats the opening verbatim.",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Examine how one versatile riverside story embeds overlapping anchors capable of addressing at least six distinct cue cards... Deconstructing this core narrative reveals why 'same story kernel, tailored outer hooks' satisfies strict Task Relevance criteria without sounding canned.",
+        "note": "The narrative embeds multiple anchors (mentor, rainstorm detour, tranquil village, inexpensive tea) while changing only the outer hooks.",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "answer": "Taking that unexpected detour turned into pure serendipity because we escaped commercialised tourist crowds.",
+        "evidence": "中文提示：那次意料之外的改道变成了一场机缘巧合，因为我们避开了过度商业化的游客人潮。主干：Taking that unexpected detour (S) + turned into (V) + pure serendipity (O) + because we escaped commercialised tourist crowds (Adverbial clause).",
+        "note": "Excluded distractor chunks 'turn into' and 'commercialise crowd'.",
+        "unitKey": "L6.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Jotting down ten past-tense action words lets you improvise smoothly for two full minutes.",
+        "evidence": "中文提示：在白板上快速记下十个过去式动作词，能让你顺畅即兴讲满两分钟。主干：Jotting down ten past-tense action words (S) + lets (V) + you (O) + improvise smoothly (OC) + for two full minutes (Adv).",
+        "note": "Excluded distractor chunks 'let you' and 'improvising smooth'.",
+        "unitKey": "L6.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "a lucky unexpected discovery <-> pure serendipity",
+        "note": "Paraphrase match index 2 ('pure serendipity').",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "calm, peaceful and quiet <-> wonderfully tranquil",
+        "note": "Paraphrase match index 3 ('wonderfully tranquil').",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "spoiled by tourist souvenir shops <-> overly commercialised",
+        "note": "Paraphrase match index 0 ('overly commercialised').",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "speak naturally without a script <-> improvise smoothly",
+        "note": "Paraphrase match index 1 ('improvise smoothly').",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph B: Unlike dynamic valley glaciers that grind downhill and pulverise everything trapped beneath their basal ice, high-altitude stationary ice patches accumulate snow without flowing laterally... Yet that preservation window vanishes rapidly once warming summers melt an ice margin: exposed leather and fragile plant fibres shrivel, crack, and decay into unrecognizable dust within two or three snow-free seasons.",
+        "note": "Heading match for Paragraph B.",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q1"
+      },
+      {
+        "answer": "4",
+        "evidence": "Paragraph D: Chemical provenance analyses of artefacts recovered along glacial saddles confirm remarkably cosmopolitan trade linkages... Baltic amber beads, Northern Italian flint daggers, copper ingots... Rather than desperate wanderers lost in blizzards, high-pass travellers were skilled mountain specialists carrying standardized repair kits, spare bowstrings, and insulated grass-stuffed footwear tailored to sub-zero ridge crossings.",
+        "note": "Heading match for Paragraph D.",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph E: alpine cantons have developed predictive satellite-GIS models to guide rescue surveys... Trained mountain hikers and hut wardens also photograph newly thawed wood or textiles in situ with GPS coordinates without disturbing surrounding ice strata, alerting heritage conservators before autumn blizzards bury the site again.",
+        "note": "Heading match for Paragraph E.",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph A & C: From western Swiss saddles to Austrian and Norwegian mountain divides, glacial archaeology has emerged as one of the fastest-moving frontiers in prehistoric research... Clusters of shoe fragments, bow staves, and Bronze Age cloak pins coincide closely with warm centuries...",
+        "note": "NOT GIVEN (index 2 assuming standard 0=TRUE, 1=FALSE, 2=NOT GIVEN). The passage never compares total counts of cloak pins between Schnidejoch and Scandinavian ice patches.",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: Unlike dynamic valley glaciers that grind downhill and pulverise everything trapped beneath their basal ice, high-altitude stationary ice patches accumulate snow without flowing laterally. Objects dropped by ancient herders or merchants... remained encased in motionless ice layers free from oxygen, bacteria, and scavenging animals.",
+        "note": "TRUE (index 0 assuming standard 0=TRUE, 1=FALSE, 2=NOT GIVEN).",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q5"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: Radiocarbon curves compiled from passes such as Schnidejoch in Switzerland reveal that trans-Alpine mobility was neither accidental nor continuous, but pulsed in rhythm with Holocene climate oscillations... Conversely, century-scale cooling advances sealed those cols beneath thick perennial snowfields, forcing exchange networks to shift temporarily toward lower river gorges until milder summers returned.",
+        "note": "FALSE (index 1 assuming standard 0=TRUE, 1=FALSE, 2=NOT GIVEN). Mobility was neither continuous nor constant across warm and cold centuries.",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: Trained mountain hikers and hut wardens also photograph newly thawed wood or textiles in situ with GPS coordinates without disturbing surrounding ice strata, alerting heritage conservators before autumn blizzards bury the site again.",
+        "note": "NOT GIVEN (index 2 assuming standard 0=TRUE, 1=FALSE, 2=NOT GIVEN). Financial rewards for hut wardens are never mentioned.",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q7"
+      },
+      {
+        "answer": "melt",
+        "evidence": "Paragraph B: Yet that preservation window vanishes rapidly once warming summers melt an ice margin: exposed leather and fragile plant fibres shrivel, crack, and decay into unrecognizable dust within two or three snow-free seasons.",
+        "note": "ONE WORD ONLY, exact word from passage fitting 'begins to [0]'.",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q8"
+      },
+      {
+        "answer": "pollen",
+        "evidence": "Paragraph D: Baltic amber beads, Northern Italian flint daggers, copper ingots smelted from eastern Alpine sulphide ores, and cereal pollen clinging to woven packs demonstrate bidirectional commerce alongside seasonal vertical transhumance.",
+        "note": "ONE WORD ONLY, exact word from passage.",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q9"
+      },
+      {
+        "answer": "polyethylene glycol",
+        "evidence": "Paragraph F: Conservators therefore immerse wooden objects in polyethylene glycol baths to replace trapped water molecule by molecule prior to controlled vacuum freeze-drying, ensuring these fragile witnesses of prehistoric mountain ingenuity survive for future isotopic and ancient-DNA investigation.",
+        "note": "NO MORE THAN TWO WORDS, exact phrase from passage.",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q10"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph C: Clusters of shoe fragments, bow staves, and Bronze Age cloak pins coincide closely with warm centuries when summer snowlines receded, opening direct high-ridge shortcuts that shaved three days off roundabout valley detours.",
+        "note": "Matches option 2 ('Summit shortcuts saved three days compared with valley detours.').",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q11"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph E: Trained mountain hikers and hut wardens also photograph newly thawed wood or textiles in situ with GPS coordinates without disturbing surrounding ice strata, alerting heritage conservators before autumn blizzards bury the site again.",
+        "note": "Matches option 3 ('Photograph finds with GPS coordinates without disturbing nearby ice.').",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q12"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph F: Allowing a five-thousand-year-old wooden bowl or leather legging to air-dry at room temperature causes collapsed cell walls to warp irreversibly within hours.",
+        "note": "Matches option 0 ('Its weakened cellular structure collapses and warps permanently.').",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q13"
+      }
+    ]
+  }
+}

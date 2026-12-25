@@ -1,0 +1,214 @@
+{
+  "solver": 2,
+  "unitId": "L6.8",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "同时精准校准（`calibrate`）每一篇阅读与大小作文的真实配速。 / Simulating full morning exams builds mental stamina and helps candidates calibrate their pacing across three modules.",
+        "note": "calibrate 表示“校准、精确调整”，对应选项索引 1。",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "3. **审题或字数越界**（忽视 `ONE WORD ONLY` 或过度脑补把 NG 判成 FALSE）；",
+        "note": "忽视 ONE WORD ONLY 限制多写词属于“审题或字数越界”，对应选项索引 0。",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "2. 复习大小作文四段骨架与 4 张口语母题关键词卡；",
+        "note": "对应选项索引 1“大小作文四段骨架与四张口语卡”。",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "By contrast, napping for thirty to sixty minutes frequently leaves learners feeling confused and less alert upon waking and can make falling asleep on time that night much harder.",
+        "note": "30 至 60 分钟的午睡容易让人醒来后昏沉困惑并影响夜间入睡，对应选项索引 1。",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "C: \"So we chose to compare regional grid-upgrade costs across five northern ports instead.\" / A: \"Comparing regional grid-upgrade costs across five northern ports is far sharper and more original for a twelve-week project.\"",
+        "note": "两人最终选定的研究方向是“Comparing regional grid-upgrade costs across five northern ports.”，对应索引 1。",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "B: \"However, the annual maintenance records from 2021 lacked equipment dates after a database update.\"",
+        "note": "2021 年年度维护记录缺少设备日期，对应选项索引 2。",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "answer": "0",
+        "evidence": "A: \"Your immediate priority is interviewing two harbour technicians about cable replacement delays.\"",
+        "note": "Dr Evans 要求优先采访两位港口技术员，对应选项索引 0。",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      },
+      {
+        "answer": "turbines",
+        "evidence": "In the first generation of clean power projects, engineers concentrated mainly on building taller offshore turbines capable of capturing stronger coastal winds throughout winter.",
+        "note": "符合 ONE WORD ONLY 与原文原词。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap0"
+      },
+      {
+        "answer": "batteries",
+        "evidence": "Modern utility plants therefore install large industrial batteries alongside solar parks to release power after sunset.",
+        "note": "符合 ONE WORD ONLY 与原文原词。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap1"
+      },
+      {
+        "answer": "sensors",
+        "evidence": "Across transmission cables and substations, thousands of digital sensors track voltage changes every second so software can reroute electricity before a local fault spreads.",
+        "note": "符合 ONE WORD ONLY 与原文原词。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap2"
+      },
+      {
+        "answer": "subsidies",
+        "evidence": "While construction costs have fallen sharply over the past decade, targeted government subsidies still encourage smaller regional utilities to upgrade older distribution equipment.",
+        "note": "符合 ONE WORD ONLY 与原文原词。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap3"
+      },
+      {
+        "answer": "2",
+        "evidence": "carrying the exact same meaning ⇄ synonymous (options: [\"calibrate\", \"culminate in\", \"synonymous\", \"methodical\"])",
+        "note": "synonymous 位于选项索引 2。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "adjust and fine-tune accurately ⇄ calibrate (options: [\"calibrate\", \"culminate in\", \"synonymous\", \"methodical\"])",
+        "note": "calibrate 位于选项索引 0。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "systematic and carefully organised ⇄ methodical (options: [\"calibrate\", \"culminate in\", \"synonymous\", \"methodical\"])",
+        "note": "methodical 位于选项索引 3。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "eventually lead to a final outcome ⇄ culminate in (options: [\"calibrate\", \"culminate in\", \"synonymous\", \"methodical\"])",
+        "note": "culminate in 位于选项索引 1。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Logging real exam mistakes into a spaced-repetition schedule and sleeping a full seven to eight hours afterwards help the brain consolidate missed synonym pairs into reliable long-term retention.",
+        "note": "按标准雅思 TFNG 顺序 [TRUE, FALSE, NOT GIVEN]，题干与原文一致，选 TRUE (0)。",
+        "unitKey": "L6.8/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rather than writing vague notes such as 'careless mistake' after a mock test, methodical candidates assign each error one of four diagnostic labels: a missed synonymous phrase, a spelling slip, an ignored word limit, or a ninety-second stall.",
+        "note": "按标准雅思 TFNG 顺序 [TRUE, FALSE, NOT GIVEN]，原文明确反对笼统写 careless mistake，选 FALSE (1)。",
+        "unitKey": "L6.8/drill/5:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the final forty-eight hours before exam day, disciplined candidates stop memorising unfamiliar vocabulary lists, clear their due spaced-review cards calmly, and protect seven to eight hours of nightly sleep.",
+        "note": "按标准雅思 TFNG 顺序 [TRUE, FALSE, NOT GIVEN]，原文未对比早晚刷卡与听力成绩高低，选 NOT GIVEN (2)。",
+        "unitKey": "L6.8/drill/6:tfng_guided::tfng"
+      },
+      {
+        "answer": "Methodical diagnostic reviews help candidates accurately capture missed synonymous expressions.",
+        "evidence": "中文要求：“有条不紊的诊断式复盘能帮助考生准确捕捉漏认的同义表达。”；句法主干：Methodical diagnostic reviews (复数主语) + help candidates (复数谓语+宾语) + accurately capture (不带 to 不定式补语) + missed synonymous expressions (宾语)。",
+        "note": "排除单数谓语 helps candidates 与分词短语 accurately capturing。",
+        "unitKey": "L6.8/drill/7:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Feeding real mock-exam mistakes into spaced review strengthens long-term retention and helps steady practice culminate in target scores.",
+        "evidence": "中文要求：“把真实模考错题录入间隔复习能强化长期记忆留存，并帮助稳健练习最终导向目标分数。”；句法主干：Feeding real mock-exam mistakes into spaced review (动名词短语单数主语) + strengthens long-term retention + and helps steady practice + culminate in target scores。",
+        "note": "排除复数动词 strengthen long-term retention 与分词 culminating in target scores。",
+        "unitKey": "L6.8/drill/8:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph F: \"Official risk reports issued by the British Cabinet Office warn that... Similarly, World Health Organisation reviews stress... Protecting modern medicine therefore requires pairing fresh funding rewards for new drug research with strict prescribing rules, complete patient treatment courses, and cleaner hospital wards worldwide.\"",
+        "note": "F 段核心为政府风险警告与全球预防优先事项，对应索引 2。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: \"Modern hospital surgery depends quietly on effective medicines every single day... Equally at risk are cancer patients receiving strong cancer drugs or radiation treatment... The same danger faces organ transplant patients...\"",
+        "note": "C 段说明现代外科手术及癌症、器官移植治疗均依赖抗生素，对应索引 1。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "answer": "4",
+        "evidence": "Paragraph D: \"Public health laboratories across Britain and abroad report troubling climbs in resistant hospital infections... Severe resistant lung disease now fails to respond to the two strongest first-choice treatments in many clinics... elderly patients face rising danger from common stomach germs...\"",
+        "note": "D 段聚焦回升的院内感染与耐药肺病，对应索引 4。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph A mentions 1.2 million deaths worldwide in 2019; no comparison between doctors in Asia and European hospitals regarding emergency drug prescriptions appears anywhere in the passage.",
+        "note": "按标准雅思 TFNG 顺序 [TRUE, FALSE, NOT GIVEN]，选 NOT GIVEN (2)。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: \"In his 1945 Nobel Prize lecture, Fleming clearly warned that exposing tiny germs to weak doses of penicillin in clinics or shops would train resistant types rapidly.\"",
+        "note": "按标准雅思 TFNG 顺序 [TRUE, FALSE, NOT GIVEN]，与原文完全一致，选 TRUE (0)。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q5"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph E: \"Britain's National Health Service launched a new fixed annual payment scheme paying medicine firms up to twenty million pounds each year for vital new drugs regardless of how many packs are ordered.\"",
+        "note": "按标准雅思 TFNG 顺序 [TRUE, FALSE, NOT GIVEN]，原文为“固定年付，无论订购多少包”，与题干“严格按医院订购包数付费”矛盾，选 FALSE (1)。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph C mentions radiation treatment and Paragraph E discusses antibiotic research spending, but no comparison of research budgets between cancer radiation machines and new antibiotics appears in the text.",
+        "note": "按标准雅思 TFNG 顺序 [TRUE, FALSE, NOT GIVEN]，原文未提及二者研发预算对比，选 NOT GIVEN (2)。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q7"
+      },
+      {
+        "answer": "malaria",
+        "evidence": "Paragraph A: \"According to global health research published in The Lancet, resistant infections directly caused at least 1.2 million deaths worldwide in 2019, passing annual deaths recorded from either HIV or malaria.\"",
+        "note": "符合 ONE WORD ONLY 与原文原词。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q8"
+      },
+      {
+        "answer": "mutations",
+        "evidence": "Paragraph B: \"Because any large group of germs contains wide natural variety caused by random mutations, a small share of cells may survive slightly stronger drug doses than their neighbours.\"",
+        "note": "符合 ONE WORD ONLY 与原文原词。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q9"
+      },
+      {
+        "answer": "transplant",
+        "evidence": "Paragraph C: \"The same danger faces organ transplant patients who must take daily drugs that prevent the body from rejecting the new organ.\"",
+        "note": "符合 ONE WORD ONLY 与原文原词。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q10"
+      },
+      {
+        "answer": "prescribe",
+        "evidence": "Paragraph E: \"Even when laboratory teams find a promising new medicine, strict safety trials, government checks, and factory expansion create an average delay of roughly eight years before doctors can prescribe it widely, at huge financial cost.\"",
+        "note": "符合 ONE WORD ONLY 与原文原词。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: \"The same danger faces organ transplant patients who must take daily drugs that prevent the body from rejecting the new organ. Without dependable medicines acting as a protective shield, minor hospital infections could quickly turn life-threatening for both groups of patients.\"",
+        "note": "器官移植患者需每日服用防排异药物，对应选项索引 1。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: \"Because hospitals rightly keep brand-new drugs locked in emergency reserve to slow further resistance, medicine makers are unable to recover research spending through high sales volumes.\"",
+        "note": "医院将新药作为应急储备限制了销量收入，对应选项索引 2。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q13"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph F: \"Official risk reports issued by the British Cabinet Office warn that without effective medicines, even minor routine operations could turn into high-risk procedures, lengthening hospital stays and raising early deaths over the next twenty years.\"",
+        "note": "英国内阁办公室警告即使常规小手术也可能变成高风险手术，对应选项索引 3。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q14"
+      }
+    ]
+  }
+}

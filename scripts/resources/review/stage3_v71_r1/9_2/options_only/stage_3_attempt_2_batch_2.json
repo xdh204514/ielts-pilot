@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "人物与地点常识",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "真实历史事件",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "历史事实12秒",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与上题设想呼应",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "时间顺序偏前",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "兄弟配对猜测",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "中段人物分布",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "末段现代机构",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "科学因果逻辑",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "珊瑚生态常识",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "主旨概括全面",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "排除绝对词选全",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "珊瑚骨骼常识",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "环礁形成常识",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "浅礁撞击合理",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "全面总结主旨",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "工业印刷常识",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "现实与下文呼应",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "定义合理无矛盾",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "活字印刷常识",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "图书馆分类常识",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "历史细节具体",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中世纪史常识",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与前题信息一致",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "主题内部一致",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "数字专名定位词",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "题序夹缝定位",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "方案合理无绝对",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应水培设备",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "三段式主旨概括",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "水培营养液常识",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "水培坡度原理",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "太空失重呼应",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除重复干扰词",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q15"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "名词更宜填空",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体反例支撑",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正式规则表述",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      }
+    ]
+  }
+}

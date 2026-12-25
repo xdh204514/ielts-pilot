@@ -1,0 +1,204 @@
+{
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和词汇注释清楚，但解析说“两个r缺一不可”，而干扰项Feburary有两个r（错在ru写成ur），排错略偏差。",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，例词与例句注释完整，不可数规则紧贴考点，解析准确点出加s和双写p两个错因。",
+        "itemId": "L1.8/slide/L1.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "审题与冠词预判指令明确，例句配有翻译和标注，解析清楚说明了超字数与重复抄写the的扣分点。",
+        "itemId": "L1.8/slide/L1.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分和哑音d记忆提示直观实用，中文释义准确，符合A2/B1学习者需求。",
+        "itemId": "L1.8/vocab/starter:listen:0182",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四音节切分和双r对称提示很好记，音标释义清楚，直击常见拼写错误。",
+        "itemId": "L1.8/vocab/starter:listen:0183",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词源记忆提示有趣易懂，音节划分和释义清晰，难度适合当前阶段。",
+        "itemId": "L1.8/vocab/v6:vocab:L1.8:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解、哑音h提醒与an搭配提示非常实用，释义清晰，无理解障碍。",
+        "itemId": "L1.8/vocab/starter:listen:0720",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提醒ch发/ʃ/不写成sh很贴合听力痛点，释义具体，适合本阶学习。",
+        "itemId": "L1.8/vocab/v6:vocab:L1.8:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "关联enter记忆轻松好懂，并补充entrance fee搭配，音标与释义完整。",
+        "itemId": "L1.8/vocab/starter:listen:0694",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双写g与不可数零复数提醒醒目，音节与释义清楚，与板书规则紧密呼应。",
+        "itemId": "L1.8/vocab/starter:listen:0016",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清晰，突出不可数不加s的红线，音标和场景释义明确易懂。",
+        "itemId": "L1.8/vocab/starter:listen:0035",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提问清楚，但含municipal、curators、amateur、courtyard等未注超纲词，生词略陡。",
+        "itemId": "L1.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写空格清楚、难度平稳，但提示中“法语借词、摩擦音、弱读元音”等术语对A2/B1偏专业。",
+        "itemId": "L1.8/drill/0:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写内容紧扣板书、词汇易懂，但提示中“集合不可数名词、复数摩擦音”略晦涩，建议更口语化。",
+        "itemId": "L1.8/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空任务清晰，句长与词汇难度适中，an预判与哑音提示直白实用。",
+        "itemId": "L1.8/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空指令明确，但overseas未注且提示用“塞音字母”过于专业，A2/B1学生不易看懂该术语。",
+        "itemId": "L1.8/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示有“美术馆”但英文词块与答案缺失，输入模式易误译；另句首词块on未大写，提示略剧透。",
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课仅引入1个新语法点（不可数名词零冠词与零复数规则），其余为听力拼写/审题策略、基础a/an预判及第一阶句型复习，无语法超载。主要待改点：微阅读包含多个未注释的B2/C1词（municipal、curators、amateur、sculpture、courtyard），部分练习语音提示术语偏学术，造句题中英文提示未完全对应。",
+      "newGrammarPoints": [
+        "不可数名词零冠词与零复数规则"
+      ],
+      "vetoes": []
+    }
+  }
+}

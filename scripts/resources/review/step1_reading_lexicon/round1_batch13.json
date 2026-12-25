@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "batch": 13,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "exampleEn ('Every flat should contain a working smoke alarm in hallways.') is unnatural: 'contain' is an awkward collocation for a flat having an alarm, and the bare plural 'in hallways' clashes with singular 'Every flat' (should be e.g. 'Every flat should have a working smoke alarm in its hallway.').",
+        "word": "alarm"
+      },
+      {
+        "reason": "exampleEn ('Rough estimates suggest the coastal repair will cost two million.') is incomplete/unnatural in standalone English because 'two million' lacks a currency unit (e.g., 'two million pounds/dollars').",
+        "word": "rough"
+      }
+    ],
+    "summary": "Reviewed 120 entries for POS/zh accuracy, semantic alignment across zh/exampleEn/exampleZh, and natural grammatical English. 118 entries passed; 2 entries (alarm, rough) were rejected for unnatural/incomplete English in exampleEn."
+  }
+}

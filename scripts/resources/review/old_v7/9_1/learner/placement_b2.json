@@ -1,0 +1,279 @@
+{
+  "unitId": "placement_b2",
+  "stageId": "placement",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，拼写Wednesday符合A2；句中orientation未注但不影响听写，定级题无解析适用。",
+        "itemId": "placement/cat_lis_a2_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，租房改期符合A2难度；put me down for略偏口语但语境易懂，定级题无解析。",
+        "itemId": "placement/cat_lis_a2_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，邮编纠错贴合A2水平，词汇简单无生词障碍，定级题无需逐题解析。",
+        "itemId": "placement/cat_lis_a2_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确并给出“押金”词义，符合B1听写坡度；句中refundable未注但不影响拼写。",
+        "itemId": "placement/cat_lis_b1_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干问“拼写正确”实测复数语法且无音频；干扰项apparatus属C1未注，略干扰B1判断。",
+        "itemId": "placement/cat_lis_b1_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标为B1但解题关键词waived与alike属C1且无注，不认识waived无法判票价，难度突升。",
+        "itemId": "placement/cat_lis_b1_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚并提示“住宿”词义，贴合B2听写定级；undergraduates等未注属B2题正常范围。",
+        "itemId": "placement/cat_lis_b2_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确并提示“调查问卷”，符合B2拼写梯度；Participants等词契合B2定级测试。",
+        "itemId": "placement/cat_lis_b2_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，方位句简短自然，fountain与bend可借中文选项理解，B2难度过渡平滑。",
+        "itemId": "placement/cat_lis_b2_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确并标明复数及“市政当局”；句中offshore tidal barriers偏难，属C1定级范畴。",
+        "itemId": "placement/cat_lis_c1_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰并标明不可数及“维护保养”；句中turbines/vessels未注但契合C1定级且不影响拼写。",
+        "itemId": "placement/cat_lis_c1_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "属听力维度但缺少音频，仅能阅读作答；spectrometer等C1词未注但有选项呼应，契合C1分层。",
+        "itemId": "placement/cat_lis_c1_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与中文选项清晰直观，excluding略偏B1但易懂，整体贴合A2阅读判断入门坡度。",
+        "itemId": "placement/cat_log_a2_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "全中文指令清晰，Overall旁已注“概述段”，无英文生词障碍，A2坡度自然。",
+        "itemId": "placement/cat_log_a2_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“扫读下面题干”表述略拗口但能懂；relocate未注但不影响选专名与年份，符合A2定位基础。",
+        "itemId": "placement/cat_log_a2_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚；原文cargo barges/freight/delta等偏难未注，好在中文选项有提示，B1勉强可做。",
+        "itemId": "placement/cat_log_b1_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "全中文且配箭头因果链，指令一目了然，无生词压力，符合B1逻辑衔接难度。",
+        "itemId": "placement/cat_log_b1_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标为B1却堆砌hailed/ruinous/transoceanic等C1-C2词且无注，难度突升且句末多句号。",
+        "itemId": "placement/cat_log_b1_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚；专业词未注但中文选项有对应，核心辨析predominantly与exclusively，符合B2。",
+        "itemId": "placement/cat_log_b2_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，outweigh已通过“利弊权重比较题”释义，审题逻辑清楚，符合B2坡度。",
+        "itemId": "placement/cat_log_b2_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，mend虽未单注但中文选项“修/拆修”已点明，Part 3社会视角梯度合理。",
+        "itemId": "placement/cat_log_b2_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，拥堵费与空置率等C1词在中文选项中均有对应，有效聚焦因果逻辑辨析。",
+        "itemId": "placement/cat_log_c1_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，Admittedly旁即说明“退一步承认”，全中文反驳选项直观，符合C1逻辑。",
+        "itemId": "placement/cat_log_c1_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，题干词汇较基础且与中文选项呼应，无生词障碍，审题要点明确。",
+        "itemId": "placement/cat_log_c1_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批次为CAT定级测试题库，不引入新语法点，逐题解析不适用。整体中文指令清晰、A2至C1分层基本合理，但两道B1题（cat_lis_b1_3的waived/alike、cat_log_b1_3的hailed/ruinous/transoceanic/clippers）出现明显超纲的C1-C2生词且无注释，导致B1阶段难度突升；另cat_lis_c1_3作为听力题缺少音频，cat_lis_b1_2题干措辞与干扰项apparatus略偏难，建议优化。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

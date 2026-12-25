@@ -1,0 +1,224 @@
+{
+  "unitId": "L4.5",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "方法清晰、解析到位，衔接上节课自然；仅快测中 modules、Statistics 未加中文注释，略影响扫读。",
+        "itemId": "L4.5/slide/L4.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对分工清楚，但选项与解析里的 illustrations 未注中文，且 map figures 前后译法不一致。",
+        "itemId": "L4.5/slide/L4.5_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "3字中文标签法实用，例句难词 jargon、novices 均有标注，解析把 accessible 两义区分透彻。",
+        "itemId": "L4.5/slide/L4.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，搭配同义表达清晰，贴合听力过时数据场景，容易记住。",
+        "itemId": "L4.5/vocab/v6:vocab:L4.5:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借 scissors 记词根很巧妙，反义词 lengthy/wordy 带中文注释，记忆轻松。",
+        "itemId": "L4.5/vocab/starter:rvocab:0380",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义紧扣书评“通俗易懂”考点，双写 c、s 拼写提醒对听力拼写很实用。",
+        "itemId": "L4.5/vocab/starter:rvocab:0355",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与词根清楚，标注选课高频同义词 mandatory/required，实用好记。",
+        "itemId": "L4.5/vocab/starter:rvocab:0379",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确，附常见听力替换词 leave out/skip/exclude，助记清晰。",
+        "itemId": "L4.5/vocab/starter:rvocab:0238",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词直观，明确点出延长截止期和扩建场地两种常考语境，易掌握。",
+        "itemId": "L4.5/vocab/v6:vocab:L4.5:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联系“实践动手”好记，对比 purely theoretical 语义更清晰。",
+        "itemId": "L4.5/vocab/v6:vocab:L4.5:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确给出实施政策的语境及同义短语 put into practice/carry out，实用。",
+        "itemId": "L4.5/vocab/starter:rvocab:0189",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "含40词长句，cohorts、titration、turbidity等大量超纲专业词无注释，坡度过陡。",
+        "itemId": "L4.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课目标词并附中文和规则类型，但配对前 numerical、hands-on 对A2略生。",
+        "itemId": "L4.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“当前时间词”易误导选 semester 而非 this，“完成态副词”偏术语化，解析未说明为何不选它词。",
+        "itemId": "L4.5/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写聚焦本课两核心词，连读与对比重音提示很实用；仅句中 repetitive 未注中文。",
+        "itemId": "L4.5/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "槽位预判清楚，单空难度合适；但句中 dense、statistical 未注中文，语境学术味偏重。",
+        "itemId": "L4.5/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "对话贴近真题，但 excursions、upfront 未注释；解析混用“第1/3项”与“索引1/3”易看晕。",
+        "itemId": "L4.5/drill/4:mcq_multi",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "3配5梯度合理，但 calculus、erosion 等词未注；缺明确指令，解析用“索引0/3/4”反直觉。",
+        "itemId": "L4.5/drill/5:matching",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现本课4个核心词且句长友好，但语法提示写了词块里没有的 explains...，略造成小困惑。",
+        "itemId": "L4.5/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课属听力题型技巧课，未引入新语法点（复用已学时态与转折词做筛选），核心策略与 8 张词汇卡清晰实用。主要问题：一是微阅读突然出现 40 词长句及大量未注 C2 专业词，对 A2–B1 学生坡度过陡；二是多选与配对题解析混用程序员“索引 0/1/3/4”编号，易与日常题号混淆；三是审题点词题“当前时间词”指向不够直观。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

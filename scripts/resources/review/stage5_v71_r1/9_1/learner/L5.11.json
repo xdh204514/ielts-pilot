@@ -1,0 +1,202 @@
+{
+  "unitId": "L5.11",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和首段公式清晰，衔接自然；快测选项含 humanities、enrich 等词无注释，解析宜补中文。",
+        "itemId": "L5.11/slide/L5.11_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清楚，能区分成因和对策；例句同位语结构比讲解略难，快测选项 rigid、grants 无注释。",
+        "itemId": "L5.11/slide/L5.11_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“一锁配一匙”直观易懂，解析精准；仅快测选项含 bursaries、cutlery 等词缺少注释。",
+        "itemId": "L5.11/slide/L5.11_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词性和高频搭配清晰，符合本阶段大作文难度，易于记忆运用。",
+        "itemId": "L5.11/vocab/L5.11_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点明动词重音位置与被动搭配 be compounded by，能避免和名词混淆。",
+        "itemId": "L5.11/vocab/L5.11_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确提醒作不及物动词搭 legislate against、不直接接宾语，防错非常实用。",
+        "itemId": "L5.11/vocab/L5.11_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了及物动词与英式拼写，清晰易懂；若像其他词卡那样补一句英文搭配短语会更实用。",
+        "itemId": "L5.11/vocab/L5.11_v4",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "读音、释义和 implement policies/reforms 搭配都很明确，贴合本课对策写作。",
+        "itemId": "L5.11/vocab/L5.11_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了可数名词属性和 act as a strong deterrent 高频搭配，方便直接套用。",
+        "itemId": "L5.11/vocab/L5.11_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音提示能避免误读成 concert，搭配 concerted efforts/action 清晰实用。",
+        "itemId": "L5.11/vocab/L5.11_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7个目标词全覆盖且配全文译文，解析定位准；第1、3句略长，vague、slogans 无单独词注。",
+        "itemId": "L5.11/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "直接复现第1页例句，指令清晰、坡度友好；提示给出了正确骨架，但未明说干扰项错因。",
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚且紧扣第2页例句；提示标出了同位语骨架，但缺少对 compounding with 错因说明。",
+        "itemId": "L5.11/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，词汇全覆盖；但干扰项 while subsidised 未配解析，难懂为何须用 -ing。",
+        "itemId": "L5.11/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "新话题迁移自然，中文链对照清晰；词库干扰项 shortcoming 未注释，也无单独错因解析。",
+        "itemId": "L5.11/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用基础表达过渡到本课学术词，配中文与替换类型标注，坡度平滑且一目了然。",
+        "itemId": "L5.11/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "自查表实用，但标题“双主体”与题干三方主体不符；范文无译文且含 revenue、rinsing 等超纲词。",
+        "itemId": "L5.11/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课属大作文报告题谋篇与词汇搭配课，所用同位语、过去分词后置定语、目的状语及 while 省略结构均为前序已学语法复现，未引入新语法点（仅补充 legislate 不及物搭配）。整体衔接 L5.10 平滑、指令清楚、目标词复现充分；可优化点包括：为快测选项及写作范文中的少量超纲词（如 bursaries、revenue、Simultaneously、rinsing、shortcoming）补充注释或范文译文，统一写作题“双主体”与“三方主体”表述，以及在造句题中补充 while subsidised 等干扰项的简短错因提示。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

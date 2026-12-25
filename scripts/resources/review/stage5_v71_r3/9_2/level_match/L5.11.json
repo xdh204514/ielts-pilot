@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.11",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s1",
+        "note": "答案：B（\"While I acknowledge the appeal of arts degrees, I strongly disagree with young students avoiding science courses in college.\"）。题干要求找出错套同意与否模板的句子，B 项使用了 strongly disagree，违背报告题首段严禁表态同意与否的规则。词汇与语法均在 Stage 5 (B2) 可理解范围内，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s2",
+        "note": "答案：A（\"This urban travel delay is further compounded by outdated railway signals along busy commuter routes.\"）。与前句城郊通勤耗时及成因 2“繁忙干线铁路信号老化”精准对应，且复用了本页核心句式 further compounded by。无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s3",
+        "note": "答案：C（\"Lawmakers should fund marine research centres while secondary schools add ocean pollution lessons to science courses.\"）。分别精准对应“科研经费短缺”和“中学理科缺少海洋污染教学”两把锁，施策主体明确（Lawmakers 和 secondary schools）。词汇均属 B2 常见范围，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/microReading",
+        "note": "答案：B（安排每天一小时的必修校园体育课）。文中明确写出 \"school boards must implement one required hour of daily campus sport\"，A 项的免费水果与均衡午餐是国家立法者通过税收补贴实现的。全文主要生词均在本课 targetVocab 中，其余为 B2 常规词汇，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "note": "拼句结果：\"This worrying trend is primarily attributable to commercial shifts, yet concerted policy measures can effectively curb it.\" 排除了语法错误项 \"attributable for commercial\" 和错模板项 \"I strongly agree with\"。指令清晰，目标词刚在幻灯片学过，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/1:dual_mode_sentence_builder",
+        "note": "拼句结果：\"Rising childhood obesity is largely attributable to aggressive fast-food advertising, a trend further compounded by reduced school sport.\" 排除了错误搭配 \"attributable for\" 和 \"compounding with\"。同位语结构 \"a trend further compounded by...\" 在第 2 页例句中已展示，B2 水平可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果：\"To tackle these root causes, lawmakers should legislate against junk-food adverts while subsidising fresh fruit for low-income families.\" 排除了冗余搭配 \"legislate laws\" 与错误分词 \"while subsidised\"。本课已明确提示 legislate 作不及物动词常搭 legislate against，无障碍完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/3:causal_chain_builder",
+        "note": "填空答案：[0] attributable, [1] compounded。完整句子为 \"Online financial fraud is largely attributable to weak data protection and further compounded by low public awareness, so lawmakers must pass clear privacy rules as a strong legal deterrent.\" 词库词汇与语境均清晰，B2 水平无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/4:paraphrase_reflex",
+        "note": "配对结果：is mainly caused by -> is primarily attributable to；made even worse by -> further compounded by；put new policies into practice -> implement new policies；joint action by multiple groups -> concerted efforts。四组改写均紧扣本课 targetVocab，理解与匹配均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/5:paragraph_writing",
+        "note": "作答示例（76 词）：\"To tackle these root causes, concerted action is needed from lawmakers, delivery platforms, and property managers. First, lawmakers should legislate against free default plastic cutlery and require platforms to charge a small fee as a financial deterrent. Platforms can then use this revenue to subsidise biodegradable packaging for local restaurants. Meanwhile, municipal property managers must implement convenient, clearly labelled sorting stations inside office buildings and residential communities so workers and residents can recycle takeaway boxes easily.\" 题干中文明确、参考词汇已给出释义、必用词属于本课 targetVocab，B2 学生可顺畅写出符合字数与“一锁配一匙”要求的段落。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

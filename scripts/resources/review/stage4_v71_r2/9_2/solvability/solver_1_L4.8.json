@@ -1,0 +1,112 @@
+{
+  "solver": 1,
+  "unitId": "L4.8",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "① 辅元连读：前词尾辅音直接滑向后词首元音（如 municipal initiative 中 /l/ 连向 /ɪ/）；例句中 local (/l/ 结尾) + initiative (/ɪ/ 开头) 发生辅元连读。",
+        "note": "Solvable directly from teaching explanation and phonetic boundary of local initiative.",
+        "unitKey": "L4.8/slide/L4.8_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "② Part 2 结束后的 30 秒全部借给选项最长的 Part 3，提前划出差异谓语与范围限定词（如 both）",
+        "note": "Solvable directly from the cross-section preview timeline explanation.",
+        "unitKey": "L4.8/slide/L4.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "③ 第 3 步：对照文本双色标注——荧光笔标出题干与原音的同义改写对，红笔圈出连读与易错拼写",
+        "note": "Solvable directly from the 4-step intensive listening process explanation.",
+        "unitKey": "L4.8/slide/L4.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rooftop air vents stay six degrees cooler, cutting building cooling power use by a quarter.",
+        "note": "'by a quarter' corresponds to 'by 25%', and the missing word before 'use' is 'power'.",
+        "unitKey": "L4.8/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "a municipal government scheme ↔ a new city-wide initiative (both refer to a city/municipal government program/plan).",
+        "note": "Exact semantic paraphrase match.",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "routine building upkeep ↔ maintain the roof annually ('upkeep' paraphrases 'maintain', and 'routine' aligns with 'annually').",
+        "note": "Exact semantic paraphrase match.",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "twenty-year leak warranty ↔ guaranteed not to leak for twenty years ('warranty' paraphrases 'guaranteed').",
+        "note": "Exact semantic paraphrase match.",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "bees, butterflies, and songbirds ↔ urban rooftop wildlife (specific insects/birds generalized as wildlife).",
+        "note": "Exact semantic paraphrase match.",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "5,6",
+        "evidence": "句法主干：Which feature of green roofs [主语] surprised [谓语动词: 令人惊讶, index 5] both [范围限定词: 两人都, index 6] architects? [宾语]",
+        "note": "Tokens 5 ('surprised') and 6 ('both') match the two requested single words in order.",
+        "unitKey": "L4.8/drill/5:svo_spotter::indices"
+      },
+      {
+        "answer": "initiative",
+        "evidence": "It began under a local initiative that rewarded builders who accommodated native bees on flat roofs.",
+        "note": "ONE WORD ONLY; exact word from audioScript.",
+        "unitKey": "L4.8/drill/6:gap_completion::gap0"
+      },
+      {
+        "answer": "phenomenon",
+        "evidence": "Moving on to summer cooling, electronic sensors recorded a clear cooling phenomenon during hot July weeks as roof plants released stored moisture.",
+        "note": "ONE WORD ONLY; exact word from audioScript.",
+        "unitKey": "L4.8/drill/6:gap_completion::gap1"
+      },
+      {
+        "answer": "maintenance",
+        "evidence": "By contrast with bare flat roofs, protective soil layers cut annual maintenance costs by half and came with a twenty-year leak warranty.",
+        "note": "ONE WORD ONLY; 'annual' is paraphrased as 'yearly' in the template.",
+        "unitKey": "L4.8/drill/6:gap_completion::gap2"
+      },
+      {
+        "answer": "1",
+        "evidence": "C: \"What genuinely surprised us both was the indoor sound reading.\" B: \"Spot on, Toby. Neither of us expected the damp soil layer to cut street traffic noise on the top reading floor by half.\"",
+        "note": "Both speakers agreed the noise reduction surprised them, ruling out crane hire and birds.",
+        "unitKey": "L4.8/drill/7:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Rock Stonecrop came top in our summer trial. Its thick leaves store rainwater, so it stays healthy through six dry weeks without irrigation pipes.",
+        "note": "Matches option 0 ('stays healthy through summer dry spells without irrigation').",
+        "unitKey": "L4.8/drill/8:matching::item0"
+      },
+      {
+        "answer": "4",
+        "evidence": "It smelled pleasant in May, yet salty coastal winds turned its leaves brown within two weeks.",
+        "note": "Matches option 4 ('turns brown quickly when exposed to salty coastal winds').",
+        "unitKey": "L4.8/drill/8:matching::item1"
+      },
+      {
+        "answer": "2",
+        "evidence": "And Tall Meadow Grass needs thirty centimetres of wet soil, which is far too heavy for the library's old wooden roof beams.",
+        "note": "Matches option 2 ('needs deep soil layers too heavy for old wooden roofs').",
+        "unitKey": "L4.8/drill/8:matching::item2"
+      },
+      {
+        "answer": "Recent statistics from my colleague confirm that sustainable roofs greatly reduce annual maintenance costs.",
+        "evidence": "中文要求：我同事提供的最新统计数据(Recent statistics from my colleague) 证实(confirm that)，可持续屋顶(sustainable roofs) 能大幅降低年度维护成本(greatly reduce annual maintenance costs)。句法主干：Subject + confirm that + Subject + Verb + Object.",
+        "note": "Excludes distractors 'initial drawbacks' and 'accommodated phenomenon'.",
+        "unitKey": "L4.8/drill/9:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

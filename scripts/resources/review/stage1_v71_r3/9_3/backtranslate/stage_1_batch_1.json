@@ -1,0 +1,104 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "That school needed a new teacher at that time.",
+        "consistent": true,
+        "itemId": "L1.1/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The students repeat short dialogues together in class every day.",
+        "consistent": true,
+        "itemId": "L1.1/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "This chair is really comfortable.",
+        "consistent": true,
+        "itemId": "L1.2/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Any student can answer that easy question.",
+        "consistent": true,
+        "itemId": "L1.2/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "My dictionary is really helpful.",
+        "consistent": true,
+        "itemId": "L1.3/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Students have to return the books they borrowed to the library.",
+        "consistent": true,
+        "itemId": "L1.3/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Many people make similar errors.",
+        "consistent": true,
+        "itemId": "L1.4/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "That student completes her homework every day.",
+        "consistent": true,
+        "itemId": "L1.4/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "We take the bus to school.",
+        "consistent": true,
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "This sports venue opens at 7 a.m.",
+        "consistent": true,
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "I have already finished my homework.",
+        "consistent": true,
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "This small town has gradually improved its roads over the last ten years.",
+        "consistent": true,
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The bus comes every ten minutes.",
+        "consistent": true,
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Please write your last name and home postal code on this form.",
+        "consistent": true,
+        "itemId": "L1.7/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "I need some helpful advice.",
+        "consistent": true,
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Tourists store heavy luggage at the north entrance.",
+        "consistent": true,
+        "itemId": "L1.8/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      }
+    ]
+  }
+}

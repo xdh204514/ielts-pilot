@@ -25,6 +25,9 @@ export const SentenceBuilderDrill: React.FC<DrillComponentProps<'dual_mode_sente
       chunks={drill.chunks}
       distractorChunks={drill.distractorChunks}
       fullSentence={drill.fullSentence}
+      pattern={drill.pattern}
+      length={drill.length}
+      source={drill.source}
       externalKeyboardDetected={externalKeyboardDetected}
       forceKeyboardOnly={forceKeyboardOnly}
       onResult={onResult}

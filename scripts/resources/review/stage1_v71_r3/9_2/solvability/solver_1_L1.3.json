@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "前缀 un- 是英语里最透明的否定前缀，加在常见形容词前表示“不……”，例如 happy → unhappy（不开心的），usual → unusual（不寻常的）。",
+        "note": "Solvable directly from teaching explanation.",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "② 表示“返回、归还”，如 return（返回、归还图书）。例句：Please rewrite the short note and return the book.",
+        "note": "Solvable directly from teaching explanation and example sentence.",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "加上 -less 变成“缺乏……的”（如 careless 粗心的）",
+        "note": "Solvable directly from teaching explanation.",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Last week, my friend felt unhappy because his teacher found three careless mistakes on his short paper.",
+        "note": "Solvable directly from the micro-reading passage.",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "tokens = [\"The\", \"student\", \"rewrites\", \"the\", \"paragraph\", \"every\", \"Friday.\"]；主语核心名词 student (1)，谓语动词 rewrites (2)，宾语核心名词 paragraph (4)。",
+        "note": "Solvable directly from prompt and tokens.",
+        "unitKey": "L1.3/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "unfair 与 not fair 同义（否定前缀 un- 表示“不……”）。",
+        "note": "Solvable from lexical knowledge and slide L1.3_s1 teaching.",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "rebuild 与 build again 同义（前缀 re- 表示“重新、再做一遍”）。",
+        "note": "Solvable from lexical knowledge and slide L1.3_s2 teaching.",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "helpless 与 without help 同义（后缀 -less 表示“缺乏……的”）。",
+        "note": "Solvable from lexical knowledge and slide L1.3_s3 teaching.",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "helpful 与 giving help 同义（后缀 -ful 表示“充满……的 / 有帮助的”）。",
+        "note": "Solvable from lexical knowledge and slide L1.3_s3 teaching.",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "careful",
+        "evidence": "中文因果链：学生写完后仔细检查 -> 英文模板：A [0] student checks every line",
+        "note": "Solvable from zhChain and wordBank.",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "careless",
+        "evidence": "中文因果链：从而减少粗心错误 -> 英文模板：and avoids [1] mistakes.",
+        "note": "Solvable from zhChain and wordBank.",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "My dictionary is very useful.",
+        "evidence": "中文提示：我的词典非常有用。主系表结构：My dictionary + is + very useful.",
+        "note": "Solvable from zhPrompt and chunkPool.",
+        "unitKey": "L1.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Students must return borrowed books to the library.",
+        "evidence": "中文提示：学生们必须向图书馆归还借来的书。句法主干：Students + must return + borrowed books + to the library.",
+        "note": "Solvable from zhPrompt and chunkPool.",
+        "unitKey": "L1.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

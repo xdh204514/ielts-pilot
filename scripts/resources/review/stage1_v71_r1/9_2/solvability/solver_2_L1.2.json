@@ -1,0 +1,76 @@
+{
+  "solver": 2,
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "例如 apartment 切成 a · part · ment 三拍，重音落在第 2 拍 part 上",
+        "note": "明确指出 apartment 切成三拍（3 个音节）。",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "以 -tion（如 station、question）或 -ment（如 movement、apartment）结尾的英文词绝大多数是名词，在句子中常站在冠词 a/an/the 后面，充当主语或宾语。",
+        "note": "后缀 -ment 与前面冠词 a 均表明 movement 为名词。",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "以 -able / -ible（如 comfortable、possible）或 -ive（如 active、effective）结尾的词通常是形容词，专门用来修饰名词或跟在 be 动词后面描述事物特征。",
+        "note": "后缀 -able 及跟在 be 动词 is 后均表明 comfortable 为形容词。",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "My sister lives in a quiet apartment near the south station with two old friends.",
+        "note": "原文 south station 对应选项“南站附近”。",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "请点选下面句子中充当【主语】【谓语动词】【核心宾语】的三个核心成分（注意 -tion 名词位置）：主语核心名词 train (1)、谓语动词 leaves (2)、核心宾语 -tion 名词 station (4)。",
+        "note": "句子 tokens 为 [\"The\", \"train\", \"leaves\", \"the\", \"station\", \"at\", \"noon.\"]；三个核心成分对应索引 1, 2, 4。",
+        "unitKey": "L1.2/drill/2:svo_spotter::indices"
+      },
+      {
+        "answer": "This chair is very comfortable.",
+        "evidence": "中文提示：这张椅子非常舒适。句法主干：主语(this chair) + 系动词(is) + 表语(very comfortable)。",
+        "note": "从词块池选取 this chair、is、very comfortable，排除干扰项 are、very comfort。",
+        "unitKey": "L1.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Any student can answer that simple question.",
+        "evidence": "中文提示：任何学生都可以回答那个简单的问题。句法主干：主语(any student) + 情态动词与谓语(can answer) + 宾语(that simple question)。",
+        "note": "从词块池选取 any student、can answer、that simple question，排除干扰项 those simple question、can answers。",
+        "unitKey": "L1.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "paraphraseOptions[3] \"working well\" 对应 effective（有效的）。",
+        "note": "四项唯一配对，effective 匹配 working well。",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "paraphraseOptions[1] \"pleasant to use\" 对应 comfortable（舒适的）。",
+        "note": "comfortable 匹配 pleasant to use。",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "paraphraseOptions[0] \"able to happen\" 对应 possible（可能的）。",
+        "note": "possible 匹配 able to happen。",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "paraphraseOptions[2] \"change of position\" 对应 movement（移动）。",
+        "note": "movement 匹配 change of position。",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

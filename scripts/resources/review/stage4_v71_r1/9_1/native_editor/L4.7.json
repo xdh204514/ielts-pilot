@@ -1,0 +1,225 @@
+{
+  "unitId": "L4.7",
+  "stageId": "stage_4",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "faster beach erosion、sand beaches 搭配略生硬，宜用 rapid/sandy。",
+        "itemId": "L4.7/slide/L4.7_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "block waves quickly 与 keep soil moisture 搭配略生硬。",
+        "itemId": "L4.7/slide/L4.7_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "sediment 兼作可数名词(如 marine sediments)，称绝对不加 -s 过于绝对。",
+        "itemId": "L4.7/slide/L4.7_s3",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 4,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "首音节标 /ˈpre/ 缺尾辅音，宜作 /ˈpred/ 以匹配 syllables 与英式音节。",
+        "itemId": "L4.7/vocab/L4.7_v1",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "首音节标 /ˈhæ/ 缺尾辅音，宜作 /ˈhæb/ 以匹配 syllables 与英式音节。",
+        "itemId": "L4.7/vocab/L4.7_v2",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.7/vocab/L4.7_v3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.7/vocab/L4.7_v4",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.7/vocab/L4.7_v5",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.7/vocab/L4.7_v6",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "首音节标 /ˈmɔɪ/ 漏掉 /s/，应为 /ˈmɔɪs/（/stʃ/ 不能作次音节声母，且与 mois 矛盾）。",
+        "itemId": "L4.7/vocab/L4.7_v7",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "首音节标 /ˈse/ 宜作 /ˈsed/ 以匹配 sed；且 sediment 兼可数(sediments)。",
+        "itemId": "L4.7/vocab/L4.7_v8",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 4,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "wave power 宜作 wave energy；soil 未与 moisture 同标 object。",
+        "itemId": "L4.7/microReading",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第 3 组两侧均否定且 damp/moisture 为同义词性转换，标“反义否定”不准确。",
+        "itemId": "L4.7/drill/0:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "scatters river sediment 搭配略生硬（宜用 disperses），coastal 重复。",
+        "itemId": "L4.7/drill/1:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.7/drill/2:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "固定介词误用：a serious threat for 应改为 a serious threat to。",
+        "itemId": "L4.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "keep soil moisture 略口语，学术语境宜用 retain soil moisture。",
+        "itemId": "L4.7/drill/4:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用词错误：shallow reeds 不成立（水浅非芦苇浅，宜改 dense）；push water 略生硬。",
+        "itemId": "L4.7/drill/5:gap_completion",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.7/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

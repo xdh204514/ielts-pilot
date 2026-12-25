@@ -1,0 +1,81 @@
+{
+  "lessonId": "L6.5",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s1",
+        "note": "题干与例句均为 B2 水平常见校园表达，所考目标词 maintenance 属于本课 targetVocab，可顺利作答（maintenance）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s2",
+        "note": "说明与题干清晰，delegate、valid、reception desk 等均在 B2 范围内，例句中的 prerequisite 与 confidential 为本课 targetVocab，可判断空格需填“单数可数名词”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s3",
+        "note": "中文解析明确指出官方不考查大小写格式，例句中 auditorium 为本课 targetVocab，可顺利选出“答案字母的大小写格式”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/microReading",
+        "note": "短文关于图书馆历史与校园听力场景，词汇符合 B2 阅读水平，核心专业词（如 accommodation、itinerary、prerequisite、confidential、reimbursement、auditorium、maintenance）均为本课 targetVocab；可准确定位古罗马开设了“二十八座分馆”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/0:gap_completion",
+        "note": "Part 1 对话语境日常（住宿预订、押金、行程单、火车票收据），refundable deposit、receipt 等属 B2 高频听力词，accommodation 与 itinerary 为本课 targetVocab，可完成四个空（accommodation / deposit / itinerary / receipt）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/1:mcq_single",
+        "note": "Part 2 导览对话中转折改口（Old Reading Room -> main auditorium）、prerequisite 及延伸服务（late-night opening hours for the library cafe）信息清晰，无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/2:sentence_dictation",
+        "note": "考查本课目标词 maintenance 与 auditorium 的听音拼写，句式简单明了，属于本课教学目标范围。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/3:guided_listening_cloze",
+        "note": "结合语法槽位提示与读音即可填入本课目标词 prerequisite，句中其余词汇均为 B2 常见词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/4:guided_listening_cloze",
+        "note": "考查复数词尾 -s 与不发音字母 p 的拼写（receipts），对应本课最后两分钟排查目标，句子结构与词汇符合 B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/5:paraphrase_reflex",
+        "note": "四组同义改写均围绕本课 targetVocab（itinerary、confidential、reimbursement、prerequisite）展开，释义用词浅显准确，配对顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/6:dual_mode_sentence_builder",
+        "note": "动名词短语作主语搭配单数谓语 remains 属于 B2 常规语法，目标词 prerequisite、reimbursement 与高频词 receipt 均已熟悉，可顺利拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/7:reading_endurance_sprint",
+        "note": "长阅读话题为语音语调与影子跟读训练，关键专业词（melodic、monotone、imitation、shadowing、auditory、rhythmic、prepositions、transcripts）已在 keyVocab 中给出中文注释，intonation 也在 C 段有上下文定义；其余词汇与 13 道题型（段落标题、TFNG、填空、单选）均符合 B2 阶段雅思考生水平，可顺畅完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

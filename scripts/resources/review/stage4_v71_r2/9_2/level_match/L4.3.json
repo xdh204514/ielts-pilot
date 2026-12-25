@@ -1,0 +1,69 @@
+{
+  "lessonId": "L4.3",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s1",
+        "note": "题目和板书例句都很清晰，delayed 对应例句中的 postponed，没有生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s2",
+        "note": "题干的 reasonably low 对应板书讲解与例句中的目标词 affordable，选项和解释都能看懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s3",
+        "note": "结合板书例句“prohibit glass bottles near the pool”，很容易判断空格填 bottles，指令和词汇都无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/microReading",
+        "note": "短文把本课目标词都自然融入语境中，能顺利定位到 postpone our annual swimming contest until the third weekend of November，故填 November。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/0:paraphrase_reflex",
+        "note": "四组同义改写配对清晰，可借助本课目标词（renovate、mandatory、affordable）及上下文顺利完成配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/1:paraphrase_reflex",
+        "note": "四组配对都能看懂（postpone↔put back、shortage↔too few available、not permitted↔prohibit、cameras/flash units↔photography equipment），无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/2:sentence_dictation",
+        "note": "句子结构简单，结合语音提示和“价格实惠”语境可顺利拼写本课目标词 mandatory 和 affordable。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/3:guided_listening_cloze",
+        "note": "题干提示明确，能听出并填入本课目标词 shortage，其余词汇均在 B1–B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/4:guided_listening_cloze",
+        "note": "语境和提示清楚，对应“not permitted”填出目标词 prohibit，无超纲词或语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/5:dual_mode_sentence_builder",
+        "note": "中文提示和词块清晰，排除干扰项后可顺利拼出 Builders must renovate the pool roof, so the club has postponed the annual swimming contest.",
+        "stuckWords": []
+      }
+    ]
+  }
+}

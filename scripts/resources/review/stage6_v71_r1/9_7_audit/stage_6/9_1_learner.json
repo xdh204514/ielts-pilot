@@ -1,0 +1,179 @@
+{
+  "stageId": "stage_6",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和字数限制清晰，贴近Part 1真题；但解析仅列词义，未说明rail/train等同义替换与拼写易错点。",
+        "itemId": "L6.5/drill/0:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解（contra-+dict）直观好记，音标音节准确，契合阅读判断题高频考点。",
+        "itemId": "L6.6/vocab/lex:read:contradict",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出culminate in搭配与中性词提示很实用，但属C1高阶词，缺例句展示具体句中用法。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:07",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "贴近口语日常场景，清晰提示英美拼写差异（cosy/cozy）与适用语境，易学好用。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "口语高频形容词，音标重音准确，给出a hectic schedule/week搭配非常实用。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根sur-+pass拆分清晰，音标准确，直接点明小作文数据超越高频场景，坡度合适。",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书清晰、测验解析逐项辨析三个短语；仅Instead of panicking等短语缺直接中文释义。",
+        "itemId": "L6.1/slide/L6.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和feel nostalgic for搭配清晰实用，契合Part 3怀旧话题，难度适合Stage 6。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示直接给出完整答案，却未解释动名词作主语须配三单remains的原因，难助理解错因；且高阶词较重。",
+        "itemId": "L6.5/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀（inter-+act+-ive）拆解清楚，音标准确，与本课微阅读及板书自然衔接。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "示范句与中文译文清晰，紧扣Part 3救场技巧；但测验未注释也未辨析另两个英文干扰项。",
+        "itemId": "L6.4/slide/L6.4_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与科技语境清晰；但标准英式主重音常在末音节/ˌɒbsəˈliːt/，标注首音节重音易有小误导。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:07",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借熟词audio引出词根aud（听），五音节与重音标注清楚，贴合听力校园场景。",
+        "itemId": "L6.5/vocab/lex:listen:scene_leisure_community:auditorium",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "约825词无分段且B2/C1生词多未注，译文仅缩略摘要并漏译末尾约225词及考点食物例证，仅题解定位清晰。",
+        "itemId": "L6.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音准确，点明乡村湖畔等适用语境，适合口语Part 2地点描述，易于掌握。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批为 stage_6 跨课抽检，内容聚焦雅思词汇、口语话语路标及听读模考综合演练，未在单课内引入两个及以上新语法点（动名词作主语与 yet 让步均属已有语法的复习应用）；主要短板在 L6.4 微阅读过长、生词欠注且译文删减过多，以及 L6.5 造句题提示泄露答案却缺错因规则解释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

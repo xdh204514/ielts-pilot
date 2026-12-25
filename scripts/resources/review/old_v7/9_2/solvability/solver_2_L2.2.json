@@ -1,0 +1,76 @@
+{
+  "solver": 2,
+  "unitId": "L2.2",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "what + 残缺句：等于 the thing that，自带成分，翻译成“所…的东西/发现”；句中 researchers discovered ___ in the ice core 缺少宾语，对应中文“所发现的东西”。",
+        "note": "",
+        "unitKey": "L2.2/slide/L2.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Recent trials challenge the assumption that multitasking improves study outcomes.（主句动词 challenge 意为“质疑/挑战”，表明实验结果反对该假设）",
+        "note": "",
+        "unitKey": "L2.2/slide/L2.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Many linguists remain skeptical about the notion that AI will replace human translators.（that 后 AI will replace human translators 主谓宾完整，揭示抽象名词 notion 的具体内容，符合同位语从句定义）",
+        "note": "",
+        "unitKey": "L2.2/slide/L2.2_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Many experts remain skeptical about the popular assumption that teenagers process multiple screens effortlessly... Instead, researchers have reached a clear consensus that uninterrupted focus produces stronger academic outcomes than outdated notions of rapid multitasking.",
+        "note": "",
+        "unitKey": "L2.2/microReading::cc"
+      },
+      {
+        "answer": "2,7",
+        "evidence": "主句主干：The widespread notion [that smartphones boost multitasking] ignores clinical facts. 核心主语名词为 notion（索引 2），核心谓语动词为 ignores（索引 7）。",
+        "note": "",
+        "unitKey": "L2.2/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "6",
+        "evidence": "主句主干：[What scientists observed in the lab] challenged traditional assumptions. 主句核心谓语动词为 challenged（索引 6）。",
+        "note": "",
+        "unitKey": "L2.2/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Researchers investigated whether early music training improves learning outcomes.",
+        "evidence": "中文要求：“研究人员调查了早期的音乐训练是否能改善学习成果。” 主干为 Researchers investigated + whether 宾语从句（early music training 单数主语配 improves）。",
+        "note": "",
+        "unitKey": "L2.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Scientists reached a clear consensus that sufficient sleep protects memory.",
+        "evidence": "中文要求：“科学家们达成了一项明确共识，即充足的睡眠能保护记忆力。” 主干为 Scientists reached a clear consensus + that 同位语从句（sufficient sleep 单数主语配 protects memory）。",
+        "note": "",
+        "unitKey": "L2.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "skeptical",
+        "evidence": "学者对未经证实的旧假设持怀疑态度 / Scholars remain [0] about the old [1]（对应 wordBank 中的 skeptical）",
+        "note": "",
+        "unitKey": "L2.2/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "assumption",
+        "evidence": "学者对未经证实的旧假设持怀疑态度 / Scholars remain [0] about the old [1]（对应 wordBank 中的 assumption）",
+        "note": "",
+        "unitKey": "L2.2/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "consensus",
+        "evidence": "最终达成限制课堂通知的明确共识 / reach a new [2]（对应 wordBank 中的 consensus）",
+        "note": "",
+        "unitKey": "L2.2/drill/4:causal_chain_builder::slot2"
+      }
+    ]
+  }
+}

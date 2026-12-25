@@ -1,0 +1,112 @@
+{
+  "solver": 2,
+  "unitId": "L4.8",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "① 辅元连读：前词尾辅音直接滑向后词首元音（如 municipal initiative 中 /l/ 连向 /ɪ/）；例句：This local initiative aims to accommodate urban wildlife while cutting roof maintenance costs.",
+        "note": "local (/l/) + initiative (/ɪ/) exhibits consonant-to-vowel linking.",
+        "unitKey": "L4.8/slide/L4.8_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "② Part 2 结束后的 30 秒全部借给选项最长的 Part 3，提前划出差异谓语与范围限定词（如 both）",
+        "note": "Use the 30-second check time after Part 2 to preview Part 3 long multiple-choice items.",
+        "unitKey": "L4.8/slide/L4.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "③ 第 3 步：对照文本双色标注——荧光笔标出题干与原音的同义改写对，红笔圈出连读与易错拼写",
+        "note": "Step 3 specifically uses two-color annotation on the transcript to highlight paraphrase pairs.",
+        "unitKey": "L4.8/slide/L4.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "This protection cuts annual roof maintenance costs nearly in half over thirty years.",
+        "note": "\"yearly ____ costs\" paraphrases \"annual roof maintenance costs\".",
+        "unitKey": "L4.8/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "a municipal government scheme ↔ a new city-wide initiative",
+        "note": "Both refer to a local/city-level government program.",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "routine building upkeep ↔ maintain the roof annually",
+        "note": "\"routine ... upkeep\" paraphrases \"maintain ... annually\".",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "twenty-year leak warranty ↔ guaranteed not to leak for twenty years",
+        "note": "Direct paraphrase of 20-year leak guarantee/warranty.",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "bees, butterflies, and songbirds ↔ urban rooftop wildlife",
+        "note": "Concrete wildlife examples correspond to \"urban rooftop wildlife\".",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "5,6",
+        "evidence": "请仅点选 2 个单个词（不含名词与介词），依次对应表示“令人惊讶”的谓语动词和表示“两人都”的范围限定词：tokens[5]=\"surprised\", tokens[6]=\"both\"",
+        "note": "Predicate verb \"surprised\" (index 5) and scope determiner \"both\" (index 6).",
+        "unitKey": "L4.8/drill/5:svo_spotter::indices"
+      },
+      {
+        "answer": "initiative",
+        "evidence": "It began under a local initiative that rewarded builders who accommodated native bees on flat roofs.",
+        "note": "Exact word from audioScript, fits ONE WORD ONLY and \"a local [0]\".",
+        "unitKey": "L4.8/drill/6:gap_completion::gap0"
+      },
+      {
+        "answer": "phenomenon",
+        "evidence": "Moving on to summer cooling, meters recorded a clear cooling phenomenon during hot July weeks as roof plants released stored moisture.",
+        "note": "Exact word from audioScript, fits ONE WORD ONLY and \"a clear cooling [1]\".",
+        "unitKey": "L4.8/drill/6:gap_completion::gap1"
+      },
+      {
+        "answer": "maintenance",
+        "evidence": "By contrast with bare flat roofs, protective soil layers cut annual roof maintenance costs by half and came with a twenty-year leak warranty.",
+        "note": "Exact word from audioScript, fits ONE WORD ONLY and \"yearly [2] costs\".",
+        "unitKey": "L4.8/drill/6:gap_completion::gap2"
+      },
+      {
+        "answer": "1",
+        "evidence": "What genuinely surprised us both was the indoor sound reading. / Neither of us expected the damp soil layer to cut street traffic noise on the top reading floor by half.",
+        "note": "Elena was not surprised by crane prices or birds; Toby expected crane prices and was only slightly surprised by birds; both were surprised by the noise reduction.",
+        "unitKey": "L4.8/drill/7:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Rock Stonecrop came top in our summer trial. Its thick leaves store rainwater, so it stays healthy through six dry weeks without watering pipes.",
+        "note": "Matches option 0: stays healthy through summer dry spells without watering.",
+        "unitKey": "L4.8/drill/8:matching::item0"
+      },
+      {
+        "answer": "4",
+        "evidence": "It smelled pleasant in May, yet salty coastal winds turned its leaves brown within two weeks.",
+        "note": "Matches option 4: turns brown quickly when exposed to salty coastal winds.",
+        "unitKey": "L4.8/drill/8:matching::item1"
+      },
+      {
+        "answer": "2",
+        "evidence": "And Tall Meadow Grass needs thirty centimetres of wet soil, which is far too heavy for the library's old wooden roof beams.",
+        "note": "Matches option 2: needs deep soil layers too heavy for old wooden roofs.",
+        "unitKey": "L4.8/drill/8:matching::item2"
+      },
+      {
+        "answer": "Recent statistics from my colleague confirm that sustainable roofs greatly reduce annual maintenance costs.",
+        "evidence": "中文要求：“我同事提供的最新统计数据证实，可持续屋顶能大幅降低年度维护成本。”；句法主干：Recent statistics from my colleague (主语) + confirm (谓语) + that sustainable roofs greatly reduce annual maintenance costs (宾语从句)。",
+        "note": "Excludes distractors \"initial drawbacks\" and \"accommodated phenomenon\".",
+        "unitKey": "L4.8/drill/9:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

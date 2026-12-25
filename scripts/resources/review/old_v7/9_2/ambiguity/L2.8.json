@@ -1,0 +1,39 @@
+{
+  "unitId": "L2.8",
+  "stageId": "stage_2",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.8/slide/L2.8_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.8/slide/L2.8_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.8/slide/L2.8_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.8/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "Before the Friday deadline, postgraduate students discuss their dissertation outline with a tutor.",
+        "ambiguous": true,
+        "counterArgument": "仅使用给定的 5 个正确词块，可以将时间状语介词短语 before the Friday deadline 前置，拼出 \"Before the Friday deadline, postgraduate students discuss their dissertation outline with a tutor.\"（在纯词块拼接无逗号模式下为 \"Before the Friday deadline postgraduate students discuss their dissertation outline with a tutor.\"，英式英语中无误读风险的短时间状语前置时逗号可省；而在双模式的输入模式下更可直接带逗号）。词块中的 \"postgraduate students\" 为全小写，并未通过大写锁定句首；时间状语前置在英语语法和雅思表达中完全自然规范，且忠实于中文提示“研究生在周五截止日期前与导师讨论他们的学位论文提纲。”。虽然 grammarHint 给出了时间状语置尾的语序，但提示内容（包含全部正确拼写）在作答阶段属于辅助提示而非强制语序限定，仅接受单一 standardKey 会误判该合法替代语序。",
+        "unitKey": "L2.8/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.4",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/slide/L1.4_s1",
+        "note": "答案：schedule。讲解和例句很清楚，“advisor”和“schedule”是本课目标词，“checks”和“weekly”都是基础词，能顺利看出主语 The advisor、谓语 checks、宾语 schedule。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/slide/L1.4_s2",
+        "note": "答案：表语。板书讲解直接给出了“系动词 + 表语（名词或形容词）”的规则，例句词汇也都是学过的和本课新词，一眼就能选出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/slide/L1.4_s3",
+        "note": "答案：finish。题目明确提示主语“Many students”为复数且为一般现在时，按照刚学的第三人称单数规则，复数主语用动词原形 finish。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/microReading",
+        "note": "答案：八点半。短文用词都在 A2 基础范围或本课目标词内，句型都是简单的主谓宾和主系表，“half past eight”也能顺利看懂并对应到“八点半”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/0:svo_spotter",
+        "note": "答案：依次点选 advisor、explains、schedule。题目要求很明确，特意排除了冠词和副词，单词也都认识，能直接对应主谓宾中心词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/1:svo_spotter",
+        "note": "答案：依次点选 library、is、quiet.。题目提示清楚地说明排除 The、campus 和 very，目标成分清晰，词汇无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/2:dual_mode_sentence_builder",
+        "note": "答案：Many people make similar mistakes. 结合中文提示“许多人会犯相似的错误”，所有词块意思都能看懂，主要考查复数主语配动词原形 make 及名词复数 mistakes。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/3:dual_mode_sentence_builder",
+        "note": "答案：That student finishes her homework every day. 词汇都是基础词和本课目标词，重点区分单数主语配 finishes 以及 homework 不可数，能顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/4:causal_chain_builder",
+        "note": "答案：[0] schedule，[1] homework。中文因果链和英文模板对应很直接，选词库里三个都是本课目标词，没有生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/5:guided_listening_cloze",
+        "note": "答案：opens。语法提示清楚说明单数主语后接带 -s 的一般现在时动词，听音内容也是常用基础词，没有卡点。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

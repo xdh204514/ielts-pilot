@@ -1,0 +1,94 @@
+{
+  "solver": 2,
+  "unitId": "L4.4",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Our volunteer team grew quickly, though our kitchen equipment broke down twice.",
+        "note": "though 引出转折后的实际问题，“kitchen equipment broke down twice”同义对应“had kitchen equipment failures”。",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Our print adverts stayed within budget, whereas museum doors stayed open two extra hours every evening.",
+        "note": "“museum doors stayed open two extra hours every evening”同义改写为“Longer museum opening times”。",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Instead of updating the online timetable today, printing new visitor leaflets is our immediate priority.",
+        "note": "Instead of 否定“updating the online timetable”，确认“printing new visitor leaflets”为 immediate priority。",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Yet finance planners did overestimate weekday ticket sales, which dropped below our spring forecast during rainy March weeks.",
+        "note": "外套存放和太阳能模型均正常运转，只有工作日门票销售低于春季预测。",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "our immediate priority <-> what we must handle first",
+        "note": "immediate priority 意为当前最先需要处理的事项。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "an unexpected rise in visits <-> visitor numbers rose unexpectedly",
+        "note": "名词短语 an unexpected rise in visits 改写为动宾/主谓结构 visitor numbers rose unexpectedly。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "insufficient parking spaces <-> not enough room for cars",
+        "note": "insufficient 对应 not enough，parking spaces 对应 room for cars。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "coats, umbrellas, and bags <-> items left at the cloakroom",
+        "note": "外衣、雨伞、包对应寄存在衣帽间的物品。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3,4",
+        "evidence": "seriously overestimated",
+        "note": "索引 3 为表示程度的副词 seriously，索引 4 为表示动作的谓语动词 overestimated。",
+        "unitKey": "L4.4/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "An unexpected power fault meant our ticket scanners stopped working for twenty minutes at the south entrance, leaving queues outside.",
+        "note": "雨天未发生且灯光提前到达，实际延误原因为南入口验票机故障。",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "Instead of moving the stage into the indoor sports hall or changing ticket prices, we have revised our park layout to create a shaded picnic lawn for visiting families.",
+        "note": "Instead of 排除搬入室内体育馆和调整票价，确定新增遮阳野餐草坪。",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "answer": "1",
+        "evidence": "When I checked that lane on Tuesday morning, though, delivery vans parked right across the narrow side entrance for hours. / Right, blocked access is a real headache, so let us drop that site.",
+        "note": "小路在雨后保持干燥且夜间照明良好，被否决的原因是送货车堵塞狭窄侧门通道。",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Designing colour posters for the student union board is our top priority before Thursday. / Let us design those colour posters this afternoon and call the bicycle mechanics next week.",
+        "note": "预算已获 Dr. Evans 批准，联系修理工在下周，周四前最先处理的任务是设计彩色海报。",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "answer": "We initially overestimated the ticket income, yet the real issue was insufficient parking space.",
+        "evidence": "中文要求：我们起初高估了门票收入，但真正的问题却是停车空间不足。",
+        "note": "剔除干扰词块 revised breakthroughs 和 unexpected priority 后按主句与转折分句语序拼接。",
+        "unitKey": "L4.4/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

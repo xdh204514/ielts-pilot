@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.6",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "While higher parking fees discourage long car visits, easing urban parking shortages also requires outer transit hubs and rail links.",
+        "note": "唯一紧扣题干「urban parking shortages」和「parking fees」的选项，且满足先承认局部作用再补充其他治本方案的破题公式。",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Comparing outdoor sports fields with modern computer rooms shows how balanced budgets support both physical health and digital skills.",
+        "note": "准确对应题干比较双方「sports fields」与「computer rooms」。",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Forcing teenage pupils to join unpaid weekend gardening may turn voluntary care for green spaces into a tiring school duty.",
+        "note": "同时满足目标人群（teenage pupils）、细分场景（unpaid weekend gardening）与强制动作（Forcing / mandate）。",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In practice, cities such as Vienna and Tokyo show that dependable, affordable rail networks attract drivers voluntarily rather than punishing ordinary working families.",
+        "note": "原文明确提到 Vienna and Tokyo（维也纳与东京）。",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "answer": "Raising fuel taxes offers only a superficial fix, whereas expanding affordable rail networks provides a more viable solution.",
+        "evidence": "中文提示：提高燃油税仅能提供治标不治本的权宜之计，而扩建平价铁路网络才提供了更可行的解决方案。主干：Raising fuel taxes offers..., whereas expanding... provides...",
+        "note": "剔除干扰项 \"viably solutions\" 与 \"offer superficial\"。",
+        "unitKey": "L5.6/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Funding public museums through general taxes rather than admission fees ensures fair cultural access for low-income families.",
+        "evidence": "中文提示：（双边比较 A rather than B）通过公共税收而非门票收费来资助博物馆，能确保低收入家庭享有公平的文化获取机会。主干：Funding public museums... ensures fair cultural access...",
+        "note": "剔除干扰项 \"ensure fair access\"（主谓单复数不匹配且缺 cultural）与 \"rather of admission fees\"。",
+        "unitKey": "L5.6/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "While volunteering builds social empathy, high schools should not mandate unpaid work for every teenager.",
+        "evidence": "中文提示：（范围锁定：高中生 + 无偿劳动 + 强制）虽然志愿服务能培养社会同理心，但高中不应强制要求每位青少年参加无偿工作。主干：While volunteering builds..., high schools should not mandate...",
+        "note": "剔除干扰项 \"should not mandatory\" 与 \"but high schools\"（英语中 while 与 but 不连用）。",
+        "unitKey": "L5.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "viable",
+        "evidence": "中文因果链第1段：在远郊缺乏切实可行的公共交通线路时；句型模板：Where outer suburbs lack [0] public transport",
+        "note": "词库中 \"viable\" 对应“切实可行的”。",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "shortcomings",
+        "evidence": "中文因果链第2段：单独加税本身存在明显的政策短板；句型模板：fuel taxes alone have clear [1]",
+        "note": "词库中 \"shortcomings\" 对应“政策短板”。",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: \"only treats surface symptoms\" -> paraphraseOptions[3]: \"offers only a superficial fix\"",
+        "note": "surface symptoms 与 superficial fix 同义改写。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: \"choose public taxes instead of ticket fees\" -> paraphraseOptions[1]: \"use taxes rather than admission fees\"",
+        "note": "instead of ticket fees 与 rather than admission fees 同义改写。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: \"comprehensive and all-round\" -> paraphraseOptions[0]: \"holistic\"",
+        "note": "comprehensive and all-round 与 holistic 同义改写。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: \"officially require unpaid service\" -> paraphraseOptions[2]: \"mandate unpaid service\"",
+        "note": "officially require 与 mandate 同义改写。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

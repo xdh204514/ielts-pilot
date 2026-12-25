@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.6",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "绝对词陷阱（the best / the only way）：只顺着夸它有用 = 漏掉核心比较！……破题公式：承认涨油价短期有一定抑制作用，但单靠加税治标不治本（superficial），扩建平价轨道交通与改善城市规划才是更可行、更综合（viable and holistic）的治本之策。",
+        "note": "选项 2 既承认严格处罚的威慑作用，又指出道路安全还需要更好的驾驶员培训和更安全的街道设计，直接反驳了“the only effective way”。",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "看到 A rather than B（选 A 而非 B）必须双边同框，漏写 B 直接扣 TR 分！……标准解法：对比呈现 B 的局限性，再论证 A 的公共普惠价值远超 B（exceed）。",
+        "note": "选项 1 同时对比了小学阶段语音模仿（A）与中学繁重考试日程（B），精准锁定“primary school rather than secondary school”。",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "动笔前圈出三类窄化词：1. 目标人群：high-school teenagers……2. 细分场景：unpaid community work……3. 动作强度：schools should mandate unpaid service",
+        "note": "选项 0 中的 Forcing 对应 mandate，secondary pupils 对应 high-school teenagers，unpaid community service 对应 unpaid community work。",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In practice, cities such as Vienna and Tokyo show that dependable, affordable rail networks attract drivers willingly rather than punishing ordinary working families.",
+        "note": "原文明确提到 Vienna and Tokyo（维也纳与东京）。",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "answer": "Raising fuel taxes offers only a superficial fix, whereas expanding affordable rail networks provides a more viable solution.",
+        "evidence": "中文要求：提高燃油税仅能提供治标不治本的权宜之计，而扩建平价铁路网络才提供了更可行的解决方案。句法主干：Raising fuel taxes (主语) offers only a superficial fix (谓宾), whereas expanding affordable rail networks (对比从句主语) provides a more viable solution (谓宾).",
+        "note": "排除语法错误干扰项 viably solutions 和 offer superficial。",
+        "unitKey": "L5.6/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Funding public museums through general taxes rather than admission fees ensures fair cultural access for low-income families.",
+        "evidence": "中文要求：通过公共税收而非门票收费来资助博物馆，能确保低收入家庭享有公平的文化获取机会。句法主干：Funding public museums through general taxes rather than admission fees (动名词主语短语) ensures fair cultural access for low-income families (谓宾及对象).",
+        "note": "排除语法/搭配错误干扰项 ensure fair access 和 rather of admission fees。",
+        "unitKey": "L5.6/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "While volunteering builds civic empathy, high schools should not mandate unpaid work for every teenager.",
+        "evidence": "中文要求：虽然志愿服务能培养公民同理心，但高中不应强制要求每位青少年参加无偿工作。句法主干：While volunteering builds civic empathy (让步状语从句), high schools should not mandate unpaid work for every teenager (主句).",
+        "note": "英文中 while 引导让步状语从句不可与 but 连用，故排除干扰项 but high schools 及语法错误干扰项 should not mandatory。",
+        "unitKey": "L5.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "viable",
+        "evidence": "zhChain[0]：在远郊缺乏切实可行的公共交通线路时；sentenceTemplate：Where outer suburbs lack [0] public transport...",
+        "note": "从 wordBank 中选用符合“切实可行的”且修饰 public transport 的形容词 viable。",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "shortcomings",
+        "evidence": "zhChain[1]：单独加税会暴露出明显的政策短板；sentenceTemplate：...fuel taxes alone expose clear [1]...",
+        "note": "从 wordBank 中选用符合“短板”且作 expose 宾语的名词 shortcomings。",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "only treats surface symptoms ↔ offers only a superficial fix",
+        "note": "superficial fix（表面修补/治标不治本）对应 only treats surface symptoms。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "practical and workable ↔ viable",
+        "note": "viable（切实可行的）对应 practical and workable。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "comprehensive and all-round ↔ holistic",
+        "note": "holistic（全面的/整体的）对应 comprehensive and all-round。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "officially require unpaid service ↔ mandate unpaid service",
+        "note": "mandate（强制要求）对应 officially require。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

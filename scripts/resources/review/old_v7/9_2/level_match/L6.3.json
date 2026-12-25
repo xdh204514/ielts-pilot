@@ -1,0 +1,84 @@
+{
+  "lessonId": "L6.3",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s1",
+        "note": "选第一项（保留中间暴雨改道与临江听雨的感官故事核，首尾点明古镇免门票、一壶茉莉花茶人均不到十元）。题目和选项主要为中文，英文题干和目标词（detour, serendipity, tranquil, commercialised, mentor）均已在本页讲解中出现，B2水平可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s2",
+        "note": "选第三项（按十字四格写下约十个英文过去式动作词、五感画面短语与结尾扣题形容词）。题干和选项清晰，目标词（commercialised, serendipity, memorable, improvise）及示例句子在B2可理解范围内，无额外障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s3",
+        "note": "选第二项（顺势接上 If I get another chance next summer... 未来展望钩）。教学解释与问题明确，例句中的目标词（mentor, memorable）及 B2 词汇均可顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/microReading",
+        "note": "选第三项（故事核兼具导师、暴雨改道、静谧古村与平价花茶四重锚点，中间复用五感细节而首尾显式换壳扣题）。虽然文中出现少量偏高阶词如 verbatim、coda、articulators，但均可通过上下文推测含义，且本课目标词已覆盖核心表达，不影响整体阅读与准确作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/0:speaking_short_shadow",
+        "note": "三句跟读短句均配有完整中文翻译，重点考察本课目标词（detour, serendipity, tranquil, commercialised, memorable）的口语输出，B2水平可顺畅理解与跟读。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/1:speaking_short_shadow",
+        "note": "三句跟读短句均有完整中文对照，主要巩固本课目标词（mentor, improvise），其余词汇（如 admire, patient, sketches, encouragement）均在B2水平范围内，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果为：Taking that unexpected detour turned into pure serendipity because we escaped commercialised tourist crowds. 核心词汇均为本课目标词及B2常见词，中文指令与提示清晰，能够顺利排除干扰项完成拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "note": "拼句结果为：Jotting down ten past-tense action words lets you improvise smoothly for two full minutes. 其中 jotting down 已在前面教学例句中见过，improvise 为本课目标词，语序与主谓一致考查清楚，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/4:paraphrase_reflex",
+        "note": "配对结果：a lucky unexpected discovery -> pure serendipity；calm, peaceful and quiet -> wonderfully tranquil；spoiled by tourist souvenir shops -> overly commercialised；speak naturally without a script -> improvise smoothly。题干与选项均为B2常用解释与本课目标词，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L6.3/drill/5:reading_endurance_sprint",
+        "note": "能够借助关键词定位完成部分题目（如 q1 选 B 段对应冰层保存与融化破坏、q4 为 NG、q5 为 True、q6 为 False、q7 为 NG、q8 填 melt、q11 选省三天路程、q12 选拍照记录 GPS），但原文及部分题干选项中存在大量未作注释的 C1/C2 级专业与罕见词汇：例如 A–C 段的 historiography, cols, pulverise, shrivel, scree, perennial 导致对地形和保存/风化机制的理解卡顿；D 段的 provenance, ingots, smelted, transhumance, cairns 影响对贸易证据与题干 q9（ingots）的把握；E 段的 in situ 影响 q12 对应句精读；A/F 段及 q10、q13 题干与选项直接考查的 waterlogged 和 warp 也未提供注释，导致判断 q13 选项 A 及理解 q10 句意时被生词卡住。",
+        "stuckWords": [
+          "historiography",
+          "cols",
+          "waterlogged",
+          "pulverise",
+          "shrivel",
+          "scree",
+          "perennial",
+          "provenance",
+          "ingots",
+          "smelted",
+          "transhumance",
+          "cairns",
+          "in situ",
+          "warp"
+        ]
+      }
+    ]
+  }
+}

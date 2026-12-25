@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常识直觉",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见考题题材",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一上升趋势",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常识直觉",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常识直觉",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常识直觉",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "完成时高频结构",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "经典地图题表达",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "流程首尾最合理",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "自然水循环常见",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "工序逻辑最顺",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "同主题且含让步",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "聚焦同主题论证",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思经典强制题",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频城市组合",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "主题句无连接词",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "因果结果连接词",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "雅思高频搭配",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "让步转折立场",
+        "unitKey": "L5.8/slide/L5.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "经典专才通才题",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "高分词汇紧扣题",
+        "unitKey": "L5.8/slide/L5.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "契合建筑设计主题",
+        "unitKey": "L5.8/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "动物园经典反方",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "明确表达个人观点",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "混合办公契合平衡",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见受益群体",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "无现金经典弱势群",
+        "unitKey": "L5.10/slide/L5.10_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "无现金核心优势",
+        "unitKey": "L5.10/slide/L5.10_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "递进高级句式",
+        "unitKey": "L5.10/slide/L5.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.10/microReading::cc"
+      }
+    ]
+  }
+}

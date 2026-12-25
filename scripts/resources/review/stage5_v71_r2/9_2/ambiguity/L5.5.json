@@ -1,0 +1,87 @@
+{
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "The finished bottles are labelled subsequently, prior to being packaged and distributed to local supermarkets.",
+        "ambiguous": true,
+        "counterArgument": "给定词块均为小写且完整使用全部五个正确词块，不依赖干扰项；英语语法中时间/顺序副词 subsequently 完全允许置于被动谓语后的句末/分句末位置（are labelled subsequently），词块自带的逗号也恰好自然地隔开后续补充时间状语 prior to being packaged and distributed to local supermarkets，无悬垂逗号或残缺标点；语义与中文提示“随后，成品瓶子在被包装并配送到当地超市之前，会贴上标签”及 grammarHint 的语法要求完全一致，在雅思写作评分标准下同样成立。",
+        "unitKey": "L5.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

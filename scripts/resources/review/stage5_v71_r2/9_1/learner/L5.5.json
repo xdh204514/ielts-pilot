@@ -1,0 +1,207 @@
+{
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和三要素公式很清楚；但干扰项 kerbside/restocking 未注词义，解析也未说明错项偏差。",
+        "itemId": "L5.5/slide/L5.5_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主被动对比清晰，解析逐一说明了三个选项对错；仅选项里 chambers、lowland 略超纲未注。",
+        "itemId": "L5.5/slide/L5.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与三步顺序解析清楚，生词有注释；但单页同时引入两个非谓语被动结构及悬垂分词，坡度偏陡。",
+        "itemId": "L5.5/slide/L5.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解、音标、搭配及与 linear 的对比都很清晰，好记实用。",
+        "itemId": "L5.5/vocab/v6:vocab:L5.5:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点出不加 of 的易错点并对照熟悉的 consist of，重音标注清楚，实用性强。",
+        "itemId": "L5.5/vocab/lex:read:comprise",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "ex+tract 词根直观好记，释义与工业流程起始场景贴合，难度合适。",
+        "itemId": "L5.5/vocab/lex:read:extract",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和场景释义清楚；若提示 pure+-ify 构词法，对 A2/B1 会更好记。",
+        "itemId": "L5.5/vocab/v6:vocab:L5.5:04",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "con+dense 词根拆解形象，释义与水循环场景对应明确，便于记忆。",
+        "itemId": "L5.5/vocab/v6:vocab:L5.5:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分到位，明确给出替换 and then/next 的用法，过渡自然。",
+        "itemId": "L5.5/vocab/lex:read:subsequently",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "专门标出第 2 音节主重音并结合收尾场景释义，能帮学生避开常见读音错处。",
+        "itemId": "L5.5/vocab/lex:read:distribute",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7 个目标词全覆盖且配全文翻译，理解题解析定位精准；但 coils/screens 无行内注且长句略密。",
+        "itemId": "L5.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣第 1 页公式、生词全覆盖；提示解释了两个干扰项，但“一般现在时分词”术语略有不准确。",
+        "itemId": "L5.5/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "把 Once+过去分词与被动语态单独拆分操练，中英文对应清楚，解析精准排除了两个主动干扰项。",
+        "itemId": "L5.5/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单独操练 prior to being 坡度合理，解析排除了错项；若点明后接并列省略 being 会更清晰。",
+        "itemId": "L5.5/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、中文链和词汇对应都很清楚，复习主被动与目标词很顺滑；但缺少错因解析，仅给参考句对照。",
+        "itemId": "L5.5/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课核心词和结构，难度顺滑；有中文和类型标签，但未简述词性转换的具体变形依据。",
+        "itemId": "L5.5/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "关键工艺词有注释且给步骤脚手架与自查清单；但题干要求比清单略宽，且同时产出两个新非谓语结构偏难。",
+        "itemId": "L5.5/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课指令清晰，7 个目标词与脚手架设计扎实，一般现在时主被动分工属于对前课语态的复习应用；但第 3 页同课引入两个全新且偏 B2 的非谓语被动语法点（Once+过去分词省略及防悬垂分词、prior to+being+过去分词被动动名词），并在后续练习与写作中同时要求掌握，对 A2/B1 学习者一次消化负荷偏重，触发 L-TWO-NEW-GRAMMAR。",
+      "newGrammarPoints": [
+        "Once + 过去分词（时间状语从句省略与主语一致/防悬垂分词）",
+        "prior to + being + 过去分词（介词短语后接被动动名词）"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

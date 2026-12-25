@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.4",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s1",
+        "note": "选择 'The old market is scheduled to be redeveloped into a student hub.'。根据本页讲解，'Campus Layout Now' 与 'Proposed Redevelopment for 2030' 属于今昔对比中的未来规划图，应使用 'is scheduled / planned to be redeveloped'，题干与选项中仅有本课目标词 redeveloped，无超纲生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s2",
+        "note": "选择 'the old market in the north-western corner of the town'。讲解已明确位于版图内部角落用介词 in 及连字符形容词 north-western，选项词汇均为 B2 常规词及本课目标词 adjacent，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s3",
+        "note": "选择 'The eastern woodland was cleared to make way for public tennis courts.'。题干已对 woodland 标注中文「树林」，且讲解区分了拆除建筑（demolished）与清除林地（cleared），各选项均可结合本课内容顺利判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/microReading",
+        "note": "选择「艺术博物馆」（对应文中 'the old brick warehouse has been repurposed into an art museum'）。短文主体词汇处于 B2 阶段合理范围内，其余关键词（redevelopment, amenities, intact, demolished, adjacent, repurposed, pedestrian）均为本课 targetVocab，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/0:dual_mode_sentence_builder",
+        "note": "可拼出：'The old factories in the north-eastern corner were demolished to make way for new residential apartments and leisure amenities.' 干扰项（on north-east corner, demolished themselves）紧扣本课方位介词和被动语态考点，词块语义清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/1:dual_mode_sentence_builder",
+        "note": "可拼出：'Meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum.' 能够顺利辨别干扰项 adjacent with 与主动语态 has repurposed，无超纲词汇或语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/2:dual_mode_sentence_builder",
+        "note": "可拼出：'Under the new plan, the central station is scheduled to be redeveloped, while the public library will remain intact.' 本课已讲解未来规划用 is scheduled to be redeveloped，且能区分 remain intact 不加被动，词块清晰无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/3:svo_spotter",
+        "note": "依次点选 planners、redeveloped、harbour。中文指令明确要求点选 3 个不含冠词与修饰词的中心词，句子结构与词汇均符合 B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/4:paraphrase_reflex",
+        "note": "配对为：knocked down completely -> demolished；converted for a new function -> repurposed；located right next to -> adjacent to；underwent no changes -> remained intact。题干表达直白，目标改写词均为本课核心词汇，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/5:paragraph_writing",
+        "note": "任务要求清楚，可依据四组对比信息写出符合 45–95 词及必用词（demolished, repurposed）的段落：'In the north-western corner, the two coal warehouses have been demolished to make way for residential flats. Directly adjacent to the east bridge, the old timber mill has been repurposed into a community science museum. Along the riverfront road, the former freight lane has been converted into a pedestrian walkway with cafes. Meanwhile, the historic brick clock tower in the south-western corner has remained intact.'（68 词）提示中 timber mill、freight lane 结合箭头对比语境可理解，不构成妨碍答题的障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

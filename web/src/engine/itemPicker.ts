@@ -4,14 +4,14 @@ import { shuffleArray } from './shuffle';
 const TWO_DAYS_MS = 2 * 24 * 3600 * 1000;
 
 export const ERROR_TAG_TO_LISTENING_TAGS: Record<ErrorTag, string[]> = {
-  plural_omission: ['plural_trap', 'context_cloze'],
-  double_consonant: ['double_consonant', 'academic_core'],
-  vowel_order: ['double_consonant', 'academic_core'],
-  slow_reflex: ['proper_calendar_geo', 'number_postcode'],
-  listening_distractor: ['context_cloze', 'number_postcode'],
-  listening_wordlimit: ['context_cloze', 'plural_trap'],
-  tfng_overinference: ['academic_core'],
-  reading_anchor_miss: ['academic_core'],
+  plural_omission: ['plural', 'context_cloze'],
+  double_consonant: ['double_consonant', 'silent_letter'],
+  vowel_order: ['ei_ie', 'ance_ence', 'able_ible'],
+  slow_reflex: ['days_months', 'numbers', 'dates'],
+  listening_distractor: ['context_cloze', 'currency_time', 'letter_spelling'],
+  listening_wordlimit: ['context_cloze', 'plural'],
+  tfng_overinference: ['scene_campus_research', 'scene_science_technology'],
+  reading_anchor_miss: ['scene_environment_wildlife', 'scene_business_economics'],
 };
 
 export const ERROR_TAG_TO_READING_TRAPS: Record<ErrorTag, string[]> = {

@@ -19,7 +19,7 @@ const REASON_OPTIONS: Array<{ value: ErrorTag; label: string; isSpellingCard: bo
 ];
 
 export const CambridgeReflowModal: React.FC<CambridgeReflowModalProps> = ({ open, onClose, onSuccess }) => {
-  const [sourceBook, setSourceBook] = useState('剑桥雅思 19');
+  const [sourceBook, setSourceBook] = useState('全真模考套卷 A');
   const [sourceTest, setSourceTest] = useState('Test 1');
   const [reasonIdx, setReasonIdx] = useState(0);
   const [wordOrPhrase, setWordOrPhrase] = useState('');
@@ -81,7 +81,7 @@ export const CambridgeReflowModal: React.FC<CambridgeReflowModalProps> = ({ open
       >
         <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3.5">
           <div>
-            <div className="text-base font-bold">📓 录入剑桥真题模考错题</div>
+            <div className="text-base font-bold">📓 录入全真限时模考错题</div>
             <div className="text-slate-500 dark:text-slate-400 mt-0.5">
               线下做完套题后花 30 秒记下失分点，系统将按遗忘曲线自动安排复习
             </div>
@@ -97,9 +97,9 @@ export const CambridgeReflowModal: React.FC<CambridgeReflowModalProps> = ({ open
 
         {/* Pill Book & Test Picker (Zero ugly <select>!) */}
         <div className="space-y-2">
-          <div className="font-semibold text-slate-700 dark:text-slate-300">选择真题册与套题</div>
+          <div className="font-semibold text-slate-700 dark:text-slate-300">选择模考套卷与场次</div>
           <div className="flex flex-wrap gap-1.5">
-            {['剑桥雅思 19', '剑桥雅思 18', '剑桥雅思 17', '剑桥雅思 16', '剑桥雅思 15'].map((b) => (
+            {['全真模考套卷 A', '全真模考套卷 B', '全真模考套卷 C', '线下自备套题'].map((b) => (
               <button
                 key={b}
                 type="button"
@@ -110,7 +110,7 @@ export const CambridgeReflowModal: React.FC<CambridgeReflowModalProps> = ({ open
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
-                {b.replace('剑桥雅思 ', '剑 ')}
+                {b}
               </button>
             ))}
             <span className="mx-1 self-center text-slate-300">|</span>

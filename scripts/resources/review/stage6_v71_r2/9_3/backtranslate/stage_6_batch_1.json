@@ -1,0 +1,122 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "To be honest, my old laptop crashed before the final presentation, putting me in an embarrassing situation.",
+        "consistent": true,
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Rather than panicking, I read a brief guide and felt a huge sense of relief after rebooting the laptop.",
+        "consistent": true,
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "At the end of a busy, packed day, sitting in a warm and cozy coffee shop is my favorite way to de-stress.",
+        "consistent": true,
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "I used to watch movies late at night, while today I prioritize getting to sleep early for my morning commute.",
+        "consistent": true,
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Quickly writing down ten past-tense action verbs on a whiteboard allows you to speak smoothly off the cuff for a full two minutes.",
+        "consistent": true,
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "That unexpected detour turned out to be a stroke of pure luck, as we avoided overly commercialized neighborhoods.",
+        "consistent": true,
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "If I have another opportunity next summer, I would really like to take my advisor back to that peaceful riverside village.",
+        "consistent": true,
+        "itemId": "L6.3/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "This social phenomenon stems largely from the growing disposable income and heavy work pressure of young urban commuters.",
+        "consistent": true,
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "My gut instinct tells me that virtual tours can offer interactive previews, yet physical, touchable artifacts will never go out of date.",
+        "consistent": true,
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Keeping your original hotel receipt is still a strict requirement for travel expense reimbursement.",
+        "consistent": true,
+        "itemId": "L6.5/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Checking during the last two minutes of the computer-based test helps listening test-takers verify exact word limits, plural endings, and error-prone double consonants.",
+        "consistent": false,
+        "itemId": "L6.5/drill/6:dual_mode_sentence_builder",
+        "mismatchReason": "zhPrompt explicitly specifies \"机考\" (computer-based / computer-delivered test), whereas referenceEn only says \"The final two-minute check\", omitting the \"computer-based\" key detail."
+      },
+      {
+        "backTranslation": "This four-step intensive listening review method helps listening test-takers identify missed weak forms, synonym pairs, and spelling errors.",
+        "consistent": false,
+        "itemId": "L6.5/drill/7:dual_mode_sentence_builder",
+        "mismatchReason": "zhPrompt explicitly specifies \"精听\" (\"四步精听复盘方法\" = four-step intensive listening review method), whereas referenceEn only says \"This four-step review method\", omitting the \"intensive listening\" modifier."
+      },
+      {
+        "backTranslation": "Although early scholars were skeptical, recent empirical data clearly confirm rapid warming.",
+        "consistent": true,
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Computer-based reading gives no extra time to transfer answers onto an answer sheet, so strictly sticking to per-passage pacing prevents leaving the final questions unfinished.",
+        "consistent": true,
+        "itemId": "L6.6/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Urban housing prices have surged sharply; therefore, young graduates face heavy financial pressure.",
+        "consistent": true,
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Correcting comma splices and singular noun mistakes before handing in your paper can noticeably improve your grammatical accuracy.",
+        "consistent": true,
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Clean energy has narrowed the gap with coal and is expected to overtake it before demand stabilizes in 2035.",
+        "consistent": true,
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Systematic diagnostic reviews can help test-takers accurately catch overlooked synonymous expressions.",
+        "consistent": true,
+        "itemId": "L6.8/drill/7:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Entering mistakes from real mock exams into spaced repetition strengthens long-term memory retention and helps steady practice ultimately lead to target scores.",
+        "consistent": true,
+        "itemId": "L6.8/drill/8:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      }
+    ]
+  }
+}

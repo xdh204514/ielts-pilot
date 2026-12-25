@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "如果图表只有单一时间点（或无年份），**绝对不能写 `rose / dropped`**（根本没有时间变化）！",
+        "note": "静态表格仅展示 2023 年单一时间点，选项 2 使用 rose rapidly from ... to ... 属于严重概念错误。",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "At 62%, the share in Country A was more than twice as high as that in Country B (28%).（注意代词 **`that`** 指代前面的 `the share`，绝不能漏！）",
+        "note": "The literacy rate 为单数名词短语，应使用 twice as high as that in Village B，保证比较对象对等且单复数一致。",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Healthcare and education accounted for moderate shares, at 18% and 15% respectively.",
+        "note": "使用 respectively 时，前后并列项与数值必须按出场先后顺序严格一一对应且数量相等。",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "essential living costs dominate annual family budgets... reveals a stark disparity... representing a twofold proportion compared with Country B at 18% and nearly triple the 13% recorded in Country C... standing at 15% and 12% respectively... remains marginal at 5%... and almost negligible at under 2%",
+        "note": "范文依次完成了点明主导项与悬殊落差、计算两倍至三倍横向倍数差距、用 respectively 打包中游项并收束极小占比项三个动作。",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "answer": "Housing expenditure dominates metropolitan household budgets at 44%, whereas entertainment constitutes only a marginal 5%.",
+        "evidence": "中文要求：住房支出以 44% 占据大都市家庭预算的主导地位，而娱乐仅占微不足道的 5%。句法主干：Housing expenditure dominates..., whereas entertainment constitutes only...",
+        "note": "排除干扰项 increased to 44%（静态图禁用动态词）和 constitutes for（搭配错误）。",
+        "unitKey": "L5.3/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "At 82%, the proportion of water used for agriculture in India was more than twice as high as that in France.",
+        "evidence": "中文要求：印度农业用水的比例高达 82%，是法国该项比例的两倍多。句法主干：At 82%, the proportion of water... was more than twice as high as that in France.",
+        "note": "排除干扰项 twice higher than France（比较对象不对等）和 those in France（主语 the proportion 为单数，不可用 those）。",
+        "unitKey": "L5.3/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Healthcare and education constituted moderate shares of public spending, at 18% and 15% respectively, while defence spending remained negligible.",
+        "evidence": "中文要求：医疗和教育占公共支出的中等份额，分别为 18% 和 15%，而国防支出微乎其微。句法主干：Healthcare and education constituted moderate shares..., at 18% and 15% respectively, while defence spending remained negligible.",
+        "note": "排除干扰项 respective at 18% and 15% 和 was 18% country。",
+        "unitKey": "L5.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "disparity",
+        "evidence": "表格揭示了城乡家庭在教育投入上的鲜明差距；句法模板：The table reveals a stark [0] in educational spending",
+        "note": "stark disparity 对应“鲜明差距”，符合词库及静态图横向对比搭配。",
+        "unitKey": "L5.3/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "negligible",
+        "evidence": "而偏远地区该项占比依然微乎其微；句法模板：as rural tutoring expenditure remains almost [1] at 2%.",
+        "note": "almost negligible 对应“依然微乎其微”。",
+        "unitKey": "L5.3/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "daily groceries constitute 36% of total household expenditure / makes up 36% of -> constitutes 36% of",
+        "note": "constitutes 36% of 为 makes up 36% of 的同义改写。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "reveals a stark disparity between / a huge gap between -> a stark disparity between",
+        "note": "a stark disparity between 为 a huge gap between 的同义改写。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "almost negligible at under 2% / too tiny to matter -> almost negligible",
+        "note": "almost negligible 为 too tiny to matter 的同义改写。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "standing at 15% and 12% respectively / in the exact order listed -> respectively",
+        "note": "respectively 为 in the exact order listed 的同义改写。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

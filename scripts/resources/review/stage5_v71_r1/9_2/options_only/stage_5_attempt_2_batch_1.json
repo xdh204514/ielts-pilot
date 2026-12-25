@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "引言句特征明显",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "share常见考点",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "客观数据对比",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应公交选项",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见趋势描述",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "具体区间数据",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "将来预测句型",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "静态占比描述",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "倍数比较句式",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "数字对称干扰项",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "完成时被动语态",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "adjacent高频词",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "demolish常见表达",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "循环流程图经典题",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "被动语态工业流程",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "句式结构对称",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "雅思经典真题话题",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "小学外语经典话题",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "青少年义工话题",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "段落主题句特征",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "因果链结果句",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应交通拥堵语境",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "鲜明立场主题句",
+        "unitKey": "L5.8/slide/L5.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "让步反驳句型",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "结尾段总结句",
+        "unitKey": "L5.8/slide/L5.8_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L5.8/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "双边讨论观点句",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "折中平衡观点",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "调和双方立场",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应导师指导",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "让步转折常见句",
+        "unitKey": "L5.10/slide/L5.10_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应过渡期担忧",
+        "unitKey": "L5.10/slide/L5.10_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "高分递进句型",
+        "unitKey": "L5.10/slide/L5.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应小微金融语境",
+        "unitKey": "L5.10/microReading::cc"
+      }
+    ]
+  }
+}

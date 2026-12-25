@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "方法讲得清楚，例句配有完整译文易懂；但解析未明说为何排除 offshore 等干扰项，微扣解析分。",
+        "itemId": "L3.11/slide/L3.11_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四步微操指令清晰，目标词 photovoltaic 有词汇卡注释，例句译文完整，解析也交代了错误选项原因。",
+        "itemId": "L3.11/slide/L3.11_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双锚点夹逼逻辑直观易懂，variable 有注释且例句配译文，解析直接说明了顺序夹逼区间的由来。",
+        "itemId": "L3.11/slide/L3.11_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分、重音、词根 hydro- 提示与中文释义都很清晰，有助记住本课核心水培词汇。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五音节切分与重音标注清楚，释义贴合能源阅读语境，便于 A2/B1 学习者掌握。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和释义明了，结合液体或空气循环的语境说明，记忆无障碍。",
+        "itemId": "L3.11/vocab/lex:read:circulate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 var- 与后缀 -able 拆解清晰，还补充了风光发电波动的阅读语境，很实用。",
+        "itemId": "L3.11/vocab/lex:read:variable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "e- 加 miss 加 -ion 的构词拆解直观好记，释义与音标准确。",
+        "itemId": "L3.11/vocab/lex:read:emission",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特意提示复数属性和 /ˈældʒiː/ 读音，能帮国内考生避开常见读音坑，非常贴心。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与“多孔透气”的形象释义清楚，直接服务后文水培石粒内容。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置、音标和中文释义简洁准确，作为后文重力供水的关键词很实用。",
+        "itemId": "L3.11/vocab/lex:read:gravity",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "带成分拆分与全文译文，坡度友好且解析到位；但 pollutants、fluctuating 等超纲词缺单独注释。",
+        "itemId": "L3.11/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型清楚贴合本课主题；但 ongoing、nutrient 等词缺前置注释，部分仅给译文未点出核心替换词。",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确限定只点 3 个核心词，词汇均在水平内，解析清楚区分了主干与修饰语。",
+        "itemId": "L3.11/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现前文词汇且字数要求明确，解析示范了双锚点夹逼法；但文中 incur、exhaust 等词未注释。",
+        "itemId": "L3.11/drill/2:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅短小、步骤提示精准且解析到位；但 sugar cane、formerly、domestic 缺词汇注释。",
+        "itemId": "L3.11/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英文提示和句法结构都很明确，词汇均有覆盖，难度衔接自然且直接预热后文水培长文。",
+        "itemId": "L3.11/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析详尽到位，但 790 词 15 题限时坡度偏陡，且 static、foil、mist 等超纲词缺注释。",
+        "itemId": "L3.11/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦平行阅读与双锚点定位策略，未引入新语法点（仅复现主谓宾与定语从句）。前置板书、微阅读及基础练习坡度友好、解析清晰；末尾 790 词 15 题的 4 题型限时冲刺强度偏高，且水培长文中 static、foil、mist、pebbles、dissolved 等超纲词缺少词汇注释，但靠上下文与课内核心词仍可完成。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

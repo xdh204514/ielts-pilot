@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "名词短语常见填空",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "生态主题直觉",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "双重否定考点",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "生态退化常见结论",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "专名年份强定位词",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "先序后乱做题策略",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "定位对谓语冲突",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "年份专名顺藤定位",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "复数形式常见考法",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见化学腐蚀主因",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "去冠词单数填空",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "考古常见具体名词",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "时间同义复述",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "反义互斥判错",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "依据原文推翻绝对词",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "明确否定排他表述",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段常见问题引入",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "具体降温措施段落",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "对应后文历史街区题",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应风道微气候主题",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应产权与遗迹限制",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应传感器校准模型",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "未提且不冲突判NG",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "两者皆提未对比判NG",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "先后发生不等于因果",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "排除无端比较陷阱",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "颠覆传统观点型标题",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "因果关联总结型标题",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "举例信号回看主题句",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "同构颠覆传统主旨",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "反直觉数据否定预期",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "实验证明灵活办公有效",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "首段先引出问题现象",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "中段颠覆传统认知",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "末段实地试验方案",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "抽象词转具体金钱扫读",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应地热管道腐蚀问题",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "NB提示代表有复选空段",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "对应早期工程腐蚀问题",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      }
+    ]
+  }
+}

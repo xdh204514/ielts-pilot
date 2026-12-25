@@ -1,0 +1,117 @@
+{
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "alternativeAnswer": "NOT GIVEN",
+        "ambiguous": true,
+        "counterArgument": "原文对密集型屋顶（intensive roofs）的表述是 add extra weight and need frequent care（需要频繁养护），对粗放型屋顶（extensive roofs）的表述是 making them lighter and easier to maintain across broad commercial roofs（更轻且在大型商业屋顶上更易维护），并未直接说明粗放型屋顶“需要更少维护”（need less maintenance）。在英语语义与严格的雅思 TFNG 标准下，easier to maintain 指向维护难度或操作便利性，而 need less maintenance 指向维护的频次或总量，二者并非解析所称“完全等价”（维护更简单并不逻辑必然推出维护频次/总量更少，且原文还带有 across broad commercial roofs 的限定语境）。因此除结合上下文对比推得 TRUE 外，严格按原文未明说维护量比较判 NOT GIVEN 同样能够自圆其说。",
+        "unitKey": "L3.6/drill/4:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.6/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

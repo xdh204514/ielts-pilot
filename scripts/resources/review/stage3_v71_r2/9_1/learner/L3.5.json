@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "共存测试法讲解形象易懂，例句有完整译文和分块标注，快测解析清晰，与上课 FALSE 内容衔接顺畅。",
+        "itemId": "L3.5/slide/L3.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "强加比较级套路讲得很透彻，例句译文完整，选项用词简单，解析逐项说明了对错原因，很有帮助。",
+        "itemId": "L3.5/slide/L3.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "陷阱归纳清楚，解析逐项点明正误；但正文举例 aimed to beat rivals 未附中文释义，略超纲。",
+        "itemId": "L3.5/slide/L3.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复合词拆解直观好记，音标、音节和中文释义齐全，契合本课主题。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联想（ped=脚）实用好记，释义清晰；词性栏只标了 n.，但中文补了动词义，不影响理解。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单音节常用动词，释义清楚且给了实用搭配 steer a bicycle / car，难度适合当前阶段。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "雅思高频实用词，标注了重音位置和清晰语境义，容易掌握。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与车把刹车场景说明清晰，贴合本课阅读内容，好理解。",
+        "itemId": "L3.5/vocab/lex:read:lever",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义、音节和场景描述清晰，但 tandem 属偏生僻的专题词，对 A2/B1 略陌生。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单音节好记，同时给出轮毂本义与交通枢纽引申义，对雅思阅读很实用。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确直观，但 cog 属较生僻的机械词且后文仅在微阅读出现一次，实用度一般。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅和句长适中，8 个目标词全覆盖且附译文，解析扎实；sturdy、breakthrough 等 B2 词无单注。",
+        "itemId": "L3.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型指令清晰，用词平易且与后文练习高度联动，配对中文与改写规则类型一目了然。",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示和解析清晰，紧扣强加比较陷阱；但 enlarged、considerable 及高轮车专词无单独注释。",
+        "itemId": "L3.5/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇高度复用前文，定位提示明确，解析直接引原文做共存冲突对比，非常易懂。",
+        "itemId": "L3.5/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词复用好，引导提示和脑补意图解析清晰；题干 specifically 及文末 reliably 未注释。",
+        "itemId": "L3.5/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三段综合练习坡度合理，六题解析精准；但缺词注，mudguards、racks、specialised 等偏难。",
+        "itemId": "L3.5/drill/4:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法结构指引清晰，词汇复现本课内容，干扰项设计合理，难度适中。",
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧承 L3.4（TRUE vs FALSE），聚焦 FALSE 与 NOT GIVEN 区分及三大未提及陷阱，未引入新语法点（比较级、that 定语从句等均为已有语法复用）。整体指令清晰、解析到位、从板书到微阅读再到三段靶场的坡度顺滑；主要改进点是三段综合题及部分引导题中存在若干未加注释的 B2+ 词汇（如 mudguards、racks、specialised、enlarged、aimed to beat rivals），补充简短词注会更友好。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

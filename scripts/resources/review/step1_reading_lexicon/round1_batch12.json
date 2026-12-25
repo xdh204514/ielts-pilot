@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "batch": 12,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "Comma splice in exampleEn: 'hence' is a conjunctive adverb (not a coordinating conjunction), so joining two independent clauses with only a comma ('Urban land is scarce, hence apartment blocks continue to grow taller.') is ungrammatical in standard/IELTS writing; use a semicolon ('; hence'), 'and hence', or a noun phrase after the comma.",
+        "word": "hence"
+      },
+      {
+        "reason": "Wrong POS for the sense and example: '每当，无论何时' and the usage in exampleEn ('Migratory birds alter their routes whenever coastal storms intensify.') are the subordinating conjunction ('conj.') sense of 'whenever', whereas its 'adv.' sense is restricted to emphatic questions (e.g. 'Whenever did that happen?').",
+        "word": "whenever"
+      }
+    ],
+    "summary": "Reviewed 120 lexicon entries: 118 passed all criteria; 2 rejected ('hence' for a comma splice in exampleEn, and 'whenever' for POS mismatch between declared 'adv.' and the conjunction sense/usage)."
+  }
+}

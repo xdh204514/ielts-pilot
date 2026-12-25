@@ -1,0 +1,111 @@
+{
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/1:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/2:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "dye",
+        "ambiguous": true,
+        "counterArgument": "原文为 \"recovering vivid blue dye pigments derived from wild woad plants\"，题干省略了修饰词 dye，只给出 \"revealed bright blue [1] extracted from woad plants\" 且限填 ONE WORD ONLY。dye 作为常见不可数名词（bright blue dye extracted from woad plants）在语法上完全成立（前后均无强制复数限定词或复数谓语），是原文目标短语中的原词且满足一词上限，语义上“从菘蓝提取的鲜亮蓝色染料”也与原文高度一致，因此 dye 同样成立却未被收入标准答案。",
+        "unitKey": "L3.3/drill/2:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/2:gap_completion::gap2"
+      },
+      {
+        "alternativeAnswer": "tuff",
+        "ambiguous": true,
+        "counterArgument": "本题字数限制为 NO MORE THAN TWO WORDS（允许填 1 词或 2 词），原文为 \"twenty metres of solidified volcanic tuff\"。单填核心不可数名词 tuff（\"Thick layers of hardened tuff shielded...\"）满足字数上限、属原文原词且语法完全正确；语义上 tuff（凝灰岩）本身即指火山灰固结岩石，省略 volcanic 不损害原文真值。按雅思官方评分惯例（常写作 (volcanic) tuff，且本题第 3 空已同样接受单填核心词 algorithms），tuff 应被接受，但当前标准答案仅列出了 volcanic tuff。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "flakes",
+        "ambiguous": true,
+        "counterArgument": "本题字数限制为 NO MORE THAN TWO WORDS，原文为 \"shattering delicate outer layers into illegible flakes\"。题干 \"reduced their fragile exteriors to [1]\" 侧重外层被切开后碎裂成的物理形态，未提示必须包含“字迹不清”的属性，原文也未对比“清晰碎片”与“模糊碎片”。单填核心复数名词 flakes（\"reduced their fragile exteriors to flakes\"）符合词数限制、原词直抄、语法自然且忠实于原文；参照雅思官方常将非必要修饰形容词括注为 (illegible) flakes 的标准以及同题第 3 空接受单填核心词 algorithms 的尺度，flakes 同样站得住脚。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "machine learning / machine-learning",
+        "ambiguous": true,
+        "counterArgument": "本题限填 NO MORE THAN TWO WORDS，原文为 \"combined high-energy X-ray tomography with machine-learning algorithms\"。题干将 X-ray tomography 改写为方法名词短语 X-ray scanning，空位 \"employ X-ray scanning alongside [2]\" 填入 \"machine learning\"（2 词，在雅思阅读评分中不因去掉定语连字符扣分）或保留原文拼写的 \"machine-learning\"（1 词，英式英语中亦常用作复合名词），语法上与 X-ray scanning 构成工整并列，语义上甚至比标准答案已接受的泛化词 \"algorithms\" 更贴合原文核心技术信息，因此同样应被视为合理答案。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/4:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "Inside the arid caves, fragile linen fragments were preserved intact owing to minimal moisture.",
+        "ambiguous": true,
+        "counterArgument": "给定 5 个正确词块中，逗号恰好附着在完整地点状语 \"inside the arid caves,\" 末尾，而 \"owing to\" + \"minimal moisture\" 也可作为独立因果介词短语后置修饰被动谓语 were preserved intact。拼出的 \"Inside the arid caves, fragile linen fragments were preserved intact owing to minimal moisture.\" 标点完全合法、英语表达地道自然且准确传达中文提示含义；尽管 grammarHint 提示了 \"Owing to 因果介词短语前置\"，但提示并非强制题干约束（尤其在双模式无提示作答情境下），仅凭词块本身存在第二种完全成立的语序，而标准答案只接受单一排序。",
+        "unitKey": "L3.3/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

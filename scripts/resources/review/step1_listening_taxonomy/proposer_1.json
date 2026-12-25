@@ -1,0 +1,338 @@
+{
+  "scenarios": [
+    {
+      "canonicalKey": "accommodation_housing",
+      "exampleTargetWords": [
+        "deposit",
+        "landlord",
+        "balcony",
+        "garage",
+        "microwave",
+        "refrigerator",
+        "laundry",
+        "furnished",
+        "utilities",
+        "heating",
+        "postcode",
+        "basement",
+        "suburb",
+        "curtains"
+      ],
+      "gapFillWordTypes": [
+        "street name & postcode",
+        "rent, deposit & bill amount",
+        "move-in date & tenancy duration",
+        "property & room type nouns",
+        "furniture & household appliances",
+        "housing facilities & utilities",
+        "transport access & house rules"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "租房与住宿"
+    },
+    {
+      "canonicalKey": "travel_tourism_leisure",
+      "exampleTargetWords": [
+        "itinerary",
+        "excursion",
+        "souvenir",
+        "ferry",
+        "coach",
+        "lighthouse",
+        "aquarium",
+        "cathedral",
+        "exhibition",
+        "brochure",
+        "cloakroom",
+        "waterfall",
+        "campsite",
+        "binoculars"
+      ],
+      "gapFillWordTypes": [
+        "destination, landmark & attraction name",
+        "ticket price, fare & discount",
+        "departure, opening time & day",
+        "transport mode & route nouns",
+        "tour activity & exhibition nouns",
+        "visitor facilities & map locations",
+        "recommended clothing & gear"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "旅游、观光与休闲景点"
+    },
+    {
+      "canonicalKey": "employment_workplace",
+      "exampleTargetWords": [
+        "receptionist",
+        "warehouse",
+        "catering",
+        "internship",
+        "reference",
+        "qualification",
+        "overtime",
+        "uniform",
+        "canteen",
+        "supervision",
+        "spreadsheet",
+        "contract",
+        "certificate",
+        "payroll"
+      ],
+      "gapFillWordTypes": [
+        "job title & department nouns",
+        "hourly wage, salary & bonus",
+        "shift hours, contract length & start date",
+        "workplace duties & tasks",
+        "required qualifications & skills",
+        "contact person, reference & phone number",
+        "staff uniform, benefits & facilities"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "求职、兼职与职场入职"
+    },
+    {
+      "canonicalKey": "health_fitness_sports",
+      "exampleTargetWords": [
+        "allergy",
+        "pharmacy",
+        "physiotherapy",
+        "asthma",
+        "prescription",
+        "treadmill",
+        "badminton",
+        "stretching",
+        "nutrition",
+        "protein",
+        "insomnia",
+        "clinic",
+        "locker",
+        "injury"
+      ],
+      "gapFillWordTypes": [
+        "membership fee & subscription tier",
+        "medical symptoms & health conditions",
+        "body parts & injury nouns",
+        "sports, fitness classes & equipment",
+        "clinic, gym & pool facilities",
+        "appointment date, time & frequency",
+        "nutrition, diet & treatment nouns"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2",
+        "Part 4"
+      ],
+      "nameZh": "医疗健康与运动健身"
+    },
+    {
+      "canonicalKey": "community_services_events",
+      "exampleTargetWords": [
+        "volunteer",
+        "committee",
+        "newsletter",
+        "workshop",
+        "charity",
+        "sculpture",
+        "orchestra",
+        "rehearsal",
+        "refreshments",
+        "parking",
+        "voucher",
+        "insurance",
+        "festival",
+        "membership"
+      ],
+      "gapFillWordTypes": [
+        "personal details (surname, email, phone)",
+        "registration, membership & entry fee",
+        "venue, hall & meeting location",
+        "event schedule, day & frequency",
+        "hobby, workshop & festival activities",
+        "materials, instruments & items to bring",
+        "insurance, claim & community service nouns"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "社区服务、社团与活动报名"
+    },
+    {
+      "canonicalKey": "campus_library_admin",
+      "exampleTargetWords": [
+        "catalogue",
+        "periodical",
+        "photocopier",
+        "tutorial",
+        "seminar",
+        "enrolment",
+        "diploma",
+        "scholarship",
+        "auditorium",
+        "laboratory",
+        "deadline",
+        "extension",
+        "orientation",
+        "syllabus"
+      ],
+      "gapFillWordTypes": [
+        "course, module & language level",
+        "tuition fee, fine & deadline date",
+        "campus building & room location",
+        "library resources, sections & catalogue nouns",
+        "borrowing limit & opening hours",
+        "academic staff title & support services",
+        "enrolment & assessment format nouns"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2",
+        "Part 3"
+      ],
+      "nameZh": "校园生活、图书馆与课程注册"
+    },
+    {
+      "canonicalKey": "academic_research_projects",
+      "exampleTargetWords": [
+        "questionnaire",
+        "interview",
+        "hypothesis",
+        "methodology",
+        "bibliography",
+        "statistics",
+        "sample",
+        "appendix",
+        "diagram",
+        "feedback",
+        "plagiarism",
+        "abstract",
+        "journal",
+        "experiment"
+      ],
+      "gapFillWordTypes": [
+        "research method & data collection tool",
+        "participant, sample & variable nouns",
+        "report, essay & dissertation sections",
+        "academic source & reference material",
+        "research limitations & error nouns",
+        "data analysis & visual aid nouns",
+        "tutor feedback & revision action nouns"
+      ],
+      "ieltsParts": [
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "学术讨论、课题研究与论文作业"
+    },
+    {
+      "canonicalKey": "environment_wildlife_ecology",
+      "exampleTargetWords": [
+        "predator",
+        "habitat",
+        "migration",
+        "extinction",
+        "pesticide",
+        "fertiliser",
+        "erosion",
+        "wetland",
+        "biodiversity",
+        "bacteria",
+        "mammal",
+        "nesting",
+        "drought",
+        "recycling"
+      ],
+      "gapFillWordTypes": [
+        "animal species & biological anatomy",
+        "habitat, biome & ecosystem nouns",
+        "diet, prey & food chain nouns",
+        "environmental threats & pollutants",
+        "conservation & sustainability measures",
+        "plants, crops & agricultural nouns",
+        "weather, climate & geological features"
+      ],
+      "ieltsParts": [
+        "Part 2",
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "生态环境、动植物与自然保护"
+    },
+    {
+      "canonicalKey": "history_architecture_culture",
+      "exampleTargetWords": [
+        "concrete",
+        "limestone",
+        "timber",
+        "excavation",
+        "pottery",
+        "textile",
+        "merchant",
+        "monument",
+        "courtyard",
+        "drainage",
+        "ventilation",
+        "fortress",
+        "ceremony",
+        "manuscript"
+      ],
+      "gapFillWordTypes": [
+        "building materials & construction nouns",
+        "historical periods, centuries & dates",
+        "archaeological artefacts & craft objects",
+        "architectural features & urban spaces",
+        "traditional trade & industry nouns",
+        "cultural, artistic & religious nouns",
+        "preservation & restoration nouns"
+      ],
+      "ieltsParts": [
+        "Part 2",
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "历史考古、建筑设计与文化遗产"
+    },
+    {
+      "canonicalKey": "business_technology_society",
+      "exampleTargetWords": [
+        "advertising",
+        "packaging",
+        "motivation",
+        "productivity",
+        "innovation",
+        "prototype",
+        "automation",
+        "budget",
+        "profit",
+        "memory",
+        "perception",
+        "efficiency",
+        "competition",
+        "strategy"
+      ],
+      "gapFillWordTypes": [
+        "business, marketing & management nouns",
+        "consumer, workforce & demographic groups",
+        "engineering, device & tech components",
+        "psychological, cognitive & behavioural factors",
+        "economic & financial performance nouns",
+        "manufacturing, design & product nouns",
+        "media, communication & education nouns"
+      ],
+      "ieltsParts": [
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "商业管理、科技创新与社会心理"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "unitId": "L1.4",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清晰；标题提五大句型但仅讲SVO/SVP，测验句中freshmen未注释。",
+        "itemId": "L1.4/slide/L1.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正文未讲分词，测验却考过去分词作定语(written)，解析未解释该术语及A项错因。",
+        "itemId": "L1.4/slide/L1.4_s2",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“小帽子to”比喻直观、解析清楚；但新增不定式语法且未举例宾补/状语，Applicants未注释。",
+        "itemId": "L1.4/slide/L1.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、词性、释义与词根助记清晰，衔接上一课词根词缀，难度适中。",
+        "itemId": "L1.4/vocab/v6:vocab:L1.4:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "con+firm拆解直观好记，音标释义准确，符合A2/B1坡度。",
+        "itemId": "L1.4/vocab/starter:rvocab:0063",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "sub+mit词根提示清晰，给出常见搭配语境，易于记忆。",
+        "itemId": "L1.4/vocab/v6:vocab:L1.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注英美音差异对雅思听力很实用，音节与释义清楚。",
+        "itemId": "L1.4/vocab/starter:listen:0227",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联想贴切并附搭配on campus，难度合适。",
+        "itemId": "L1.4/vocab/starter:listen:0466",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提醒双写s和g不发音，衔接-ment后缀知识，非常实用。",
+        "itemId": "L1.4/vocab/starter:listen:0084",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "从熟词advise加-or推导，音节释义清楚，坡度自然。",
+        "itemId": "L1.4/vocab/v6:vocab:L1.4:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长生词陡增，upperclassmen/portal等词缺注释，还突现must双动词标注。",
+        "itemId": "L1.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确并限定选2词，句长贴合课件；Experienced未注释，解析未说明其为定语。",
+        "itemId": "L1.4/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚、紧扣to假谓语陷阱，解析直击错因；freshmen未在词卡中注释。",
+        "itemId": "L1.4/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与语序提示清晰，语块覆盖词义；但缺错因解析，未说明registers和to register为何错。",
+        "itemId": "L1.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示清楚，但陡增6语块与未示范的SVOC宾补，缺解析说明为何排除confirming。",
+        "itemId": "L1.4/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词库均为本课词，综合度适中；但中文链多出“导师/门户”细节与英文句略不对应，缺错因解析。",
+        "itemId": "L1.4/drill/4:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课同时引入两大新语法点：一是五大基本句型与简单句主干（含单一谓语原则与状语后置），二是动词不定式（to do）作非谓语成分（作宾语/宾补/目的状语）；此外Slide 2测验还突兀带入未教过的过去分词作定语（written），Drill 3引入未讲的-ing干扰项（confirming），微阅读中超纲无注释词也偏多，对A2/B1学习者认知负荷过重。",
+      "newGrammarPoints": [
+        "五大基本句型与简单句主干（SVO/SVP、单一谓语原则与状语后置）",
+        "动词不定式（to do）作非谓语成分（作宾语/宾补/目的状语）"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

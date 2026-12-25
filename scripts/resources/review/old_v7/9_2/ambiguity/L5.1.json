@@ -1,0 +1,87 @@
+{
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "The line graph illustrates shifts in the proportion of households using renewable energy over two decades across three European nations.",
+        "ambiguous": true,
+        "counterArgument": "句末两个介词短语挂件（时间状语 over two decades 与地点范围状语 across three European nations）互换语序后，在英语语法、学术表达自然度与雅思 Task 1 评分标准下均完全成立，且符合尾重原则（短介词短语在前、长介词短语在后）以及中文提示「二十年间三个欧洲国家」的语序。虽然 grammarHint 顺口写作「地点与时间挂件」，但这并非强制限定顺序的语法铁律；若连词成句只接受单一字符串，该替代语序具备充分的申诉成立依据。",
+        "unitKey": "L5.1/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

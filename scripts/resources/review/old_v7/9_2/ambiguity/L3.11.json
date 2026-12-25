@@ -1,0 +1,117 @@
+{
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/1:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/3:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "porous",
+        "ambiguous": true,
+        "counterArgument": "原文为 `Daytime sea breezes pass through porous cardboard pads at the windward entrance`，题干摘要为 `Inside, incoming winds cross wet [1] pads at the front`，词数限制为 `ONE WORD ONLY`。原文中 `pads` 前同时存在两个前置修饰词 `porous` 和 `cardboard`；题干中的 `wet` 并非 `porous`（多孔的）的同义替换（原文甚至未提及潮湿），且题干未限定空位必须填写材质（如 `made of ___`）。因此填入原文原词 `porous` 构成 `wet porous pads` 同样满足 ONE WORD ONLY、符合英语语法与常见蒸发冷却搭配且完全忠实于原文，但未被纳入标准答案 `[\"cardboard\"]`。",
+        "unitKey": "L3.11/drill/3:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/3:gap_completion::gap2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/4:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.11/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.9",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清晰，准确区分双边题与同意与否题；检测选项中的 confined enclosures 未注，略有生词。",
+        "itemId": "L5.9/slide/L5.9_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干和解析清楚；标题说「四大归因壳」但正文只列三类，检测选项中 enrolment、grants 等词未注。",
+        "itemId": "L5.9/slide/L5.9_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，解析对比了个人裁决与双方转述；检测选项中 mentorship、junior recruits 未注。",
+        "itemId": "L5.9/slide/L5.9_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词义与常用搭配 proponents of 清晰，点明替换 some people，实用易记。",
+        "itemId": "L5.9/vocab/L5.9_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰区分名词与动词的不同读音及词义，提示名词常搭 of，有效避免读音和用法混淆。",
+        "itemId": "L5.9/vocab/L5.9_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别提示英式拼写 sceptical 与美式区别，并标出介词搭配 of/about，对雅思写作很实用。",
+        "itemId": "L5.9/vocab/L5.9_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "通过 auto+nomy 词根拆解帮助记忆，音节与中文释义准确，贴合本课远程办公主题。",
+        "itemId": "L5.9/vocab/L5.9_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 col+labor+ation 拆解直观，点明替换 working together，轻松上手。",
+        "itemId": "L5.9/vocab/L5.9_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义精准，给出核心搭配 reconcile A with B，与本课调和双方立场的写法无缝衔接。",
+        "itemId": "L5.9/vocab/L5.9_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复合词 safe+guard 一目了然，明确提示可升级替换普通词 protect，记忆负担低。",
+        "itemId": "L5.9/vocab/L5.9_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7 个目标词全覆盖并配全文译文，理解题解析精准；前两句均达 37 词且修饰较密，阅读略吃力。",
+        "itemId": "L5.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与结构提示清楚，难度承接自然；但未解释干扰块 proponents for 与主谓错误为何错。",
+        "itemId": "L5.9/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚且紧扣板书例句，词汇无障碍；未说明干扰块 advocates to 及 sparking 的错因。",
+        "itemId": "L5.9/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句型紧接板书 3，提示清楚、坡度合理；但缺少对干扰项主谓一致及 by+动名词错误的解析。",
+        "itemId": "L5.9/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "29 词复合句略陡，upkeep 未单注可借中文链推断；仅给范句无专门错因解析，选错不够直观。",
+        "itemId": "L5.9/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对清晰并标注替换类型；但第 4 组原词干 harmonise 本身偏难超纲，不太像基础表达起点。",
+        "itemId": "L5.9/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务与清单清晰；较上课 35 词明显拉长，范文无译文且含 utilities 等多处未注生词。",
+        "itemId": "L5.9/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦双边讨论题型，仅新引入 1 个核心句式（第三方客观归因结构），其余如 while 让步、by+动名词和 that 宾语从句均为旧知复用，无语法超载。整体从 L5.8 衔接顺畅，板书与 7 张词卡清晰易懂；主要改进点在于检测题选项、因果链、同义替换（harmonise）及收官范文存在少量未注 B2/C1 词，且部分练习缺少针对干扰项的错因解析。",
+      "newGrammarPoints": [
+        "第三方客观归因句式（Proponents / Advocates / those sceptical of X + 引述动词 + that 从句）"
+      ],
+      "vetoes": []
+    }
+  }
+}

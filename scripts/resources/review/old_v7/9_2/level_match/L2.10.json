@@ -1,0 +1,70 @@
+{
+  "lessonId": "L2.10",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.10/slide/L2.10_s1",
+        "note": "作答：symptoms。句中题干与英文例句均有中文对照，生词 symptom 属于本课 targetVocab，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.10/slide/L2.10_s2",
+        "note": "作答：broccoli。本课已讲解 broccoli 与 vitamins 英音，题干明确问“西兰花的正确拼写”，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.10/slide/L2.10_s3",
+        "note": "作答：仅限工作日白天指定非高峰时段使用泳池，周末不可使用。句中 weekdays/weekends 均为基础词，题干与选项清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.10/microReading",
+        "note": "作答：本人是否存在任何食物过敏史或相关过敏反应情况。虽然第 2 句（report any food allergy before collecting a signed prescription）靠本课核心词就能定位选出答案，但原文第 1、3、4 句出现多个未加中文注释的 B2/C1 级别词汇（persist、resolve、antibiotics、ventilated、emphasize、lean），按 A2+→B1 水平阅读整段原文时会在这些词上卡住。",
+        "stuckWords": [
+          "persist",
+          "resolve",
+          "antibiotics",
+          "ventilated",
+          "emphasize",
+          "lean"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.10/drill/0:sentence_dictation",
+        "note": "作答：Book an [appointment] if flu [symptoms] require a medical [prescription]. 空格均为本课 targetVocab，其余词汇与条件句结构符合 A2+→B1 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.10/drill/1:sentence_dictation",
+        "note": "作答：Guests without a peanut [allergy] enjoy steamed [broccoli] for balanced [nutrition]. 空格均为本课 targetVocab，其余词汇和句型在当前阶段可顺利理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.10/drill/2:guided_listening_cloze",
+        "note": "作答：pharmacy。语法提示清晰，结合 clinic 上下文可判断 tablets 指药片并填入本课 targetVocab，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.10/drill/3:guided_listening_cloze",
+        "note": "作答：hygiene。搭配 food hygiene 在前文教学页已重点强调，其余词汇与结构符合阶段水平，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.10/drill/4:dual_mode_sentence_builder",
+        "note": "作答：the clinic doctor checked her allergy symptoms and wrote a prescription for the pharmacy。中文提示与词块清晰，干扰项仅考查本课 targetVocab 的拼写辨析，能顺利拼出。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "addPrefixes": [],
+    "addSuffixes": [],
+    "approved": true,
+    "comment": "Approved for Round 2 sign-off (§9.3). All 88 prefixes, 105 suffixes, and 229 roots in version 2 are standard, dictionary-recognized English affixes and established neoclassical combining forms/roots (Oxford/Merriam-Webster), with no non-standard, overly obscure, or folk-etymology-prone entries remaining. Notable strengths include IELTS-appropriate British English suffix variants (-ise, -metre, -wards), well-balanced coverage of core derivational and inflectional affixes, and disciplined exclusion of folk-etymology-prone historical Latin assimilations (e.g., ac-/af-/ap-/as-/at-/oc-/of-/op-/suc-/suf-/sup-) while retaining standard productive/dictionary forms (il-/im-/ir-, col-/cor-, em-, sym-, e-, an-, se-). No blocking removals or glaring omissions were identified. Non-blocking observations for future corpus-driven iterations (v3+): if real IELTS morpheme splits trigger metric 9.3 false rejections, consider optionally adding metric/modern combining prefixes (kilo-, milli-, centi-, mega-, mini-, nano-, and photo- for symmetry with bio-/geo-/hydro-/thermo-, though photo is already in roots) and secondary academic suffixes (-archy alongside -cracy, -arian, and surface allomorph -ification if splitters do not normalize -ific- to -ify).",
+    "removePrefixes": [],
+    "removeRoots": [],
+    "removeSuffixes": []
+  }
+}

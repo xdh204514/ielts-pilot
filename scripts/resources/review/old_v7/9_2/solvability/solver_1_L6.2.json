@@ -1,0 +1,148 @@
+{
+  "solver": 1,
+  "unitId": "L6.2",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "20 秒黄金公式：1 句换词程度表态 + 1~2 句具体生活画面或今昔小对比",
+        "note": "Option 1 uses an idiomatic degree opener ('Quite a lot, actually.') plus concrete neighbourhood details ('vibrant area near a metro station', 'night market gets a bit noisy') in a brisk two-clause turn matching Band 7.0+ pacing.",
+        "unitKey": "L6.2/slide/L6.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "首句表态严禁原词复读题干！正反四组母语程度词伙张口就来 ... Not really, loud cinemas aren't quite my cup of tea — I'd rather curl up at home.",
+        "note": "Option 2 avoids echoing 'play tennis often', uses a natural negative stance ('Not really — racket sports aren't quite my thing'), and pivots smoothly to an alternative habit ('go jogging along the river to unwind').",
+        "unitKey": "L6.2/slide/L6.2_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Similarly, conditional or scenario splitting—'It depends: for bulky groceries I rely on delivery apps, whereas for winter coats I prefer trying fabrics in person'—demonstrates flexible clause subordination...",
+        "note": "Option 0 uses scenario splitting ('It depends — for bulky daily groceries..., whereas I browse vibrant weekend markets for clothes') within a compact 20-second turn.",
+        "unitKey": "L6.2/slide/L6.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Observe how a single cohesive response cluster weaves together study workload, local living environment, and evening relaxation without repeating any prompt verb verbatim... pairing non-echoic stance openers with vivid daily collocations and effortless past-present contrasts turns the opening four minutes into a calm, high-scoring launchpad for the entire speaking test.",
+        "note": "Option 1 accurately summarizes the three mechanisms from the passage: non-echoic paraphrased stance openers, vivid everyday collocations/micro-scenes, and past-present contrasts with 'used to' and 'whereas'.",
+        "unitKey": "L6.2/microReading::cc"
+      },
+      {
+        "answer": "After a hectic day, visiting a cosy corner cafe is my go-to way to unwind.",
+        "evidence": "中文提示：在忙碌紧凑的一天结束后，去温馨的街角咖啡馆坐坐是我首选的解压方式。句法主干：时间状语 (After a hectic day,) + 动名词主语 (visiting a cosy corner cafe) + 系表结构 (is my go-to way to unwind.)",
+        "note": "Selected valid chunks excluding distractors ('to unwinding', 'visit cosy'), placing 'after a hectic day,' first due to its trailing comma.",
+        "unitKey": "L6.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "I used to stay up late gaming, whereas nowadays I prioritise getting enough sleep before my morning commute.",
+        "evidence": "中文提示：我以前经常熬夜打游戏，而现在我会在早高峰通勤前优先保证充足睡眠。句法主干：I used to stay up late gaming, whereas nowadays I prioritise getting enough sleep before my morning commute.",
+        "note": "Selected valid chunks excluding distractors ('I am used to stay', 'prioritises sleep').",
+        "unitKey": "L6.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "very busy and fast-paced -> hectic (e.g., 'hectic schedule', 'hectic timetable')",
+        "note": "Index 0 in paraphraseOptions is 'hectic'.",
+        "unitKey": "L6.2/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "relax after tiring work -> unwind after work (e.g., 'go-to way to unwind after work')",
+        "note": "Index 2 in paraphraseOptions is 'unwind after work'.",
+        "unitKey": "L6.2/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "warm and comfortable -> cosy (e.g., 'cosy corner bakery')",
+        "note": "Index 3 in paraphraseOptions is 'cosy'.",
+        "unitKey": "L6.2/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "full of life and energy -> vibrant (e.g., 'vibrant riverside district')",
+        "note": "Index 1 in paraphraseOptions is 'vibrant'.",
+        "unitKey": "L6.2/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Because conventional grey infrastructure shunts storm runoff straight out to coastal estuaries, local aquifers receive minimal seasonal recharge... Recognising this dual pathology, hydrologists and landscape architects pioneered the 'sponge city' paradigm—an ecological engineering model designed to absorb, filter, detain, and gradually release precipitation close to where raindrops fall.",
+        "note": "Paragraph B explains how rapid storm runoff expulsion starves aquifers and motivated the absorptive sponge-city paradigm (option 1).",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "At street scale, sponge retrofits replace kerbside concrete medians with sunken bioswales, cellular porous pavements, and engineered rain gardens... trap heavy metals, tyre microplastics, and petroleum residues washed off busy roadways.",
+        "note": "Paragraph C describes street-level bioswales/trenches filtering traffic pollutants (option 0).",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Once three consecutive days of torrential rain saturate soil pores completely, even well-maintained wetlands and permeable bricks lose absorptive capacity... Furthermore, porous asphalt clogs rapidly with winter road grit unless municipalities fund vacuum-sweeping fleets...",
+        "note": "Paragraph E discusses soil saturation limits, freeze-thaw stresses, and vacuum-sweeping maintenance demands (option 2).",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Because conventional grey infrastructure shunts storm runoff straight out to coastal estuaries, local aquifers receive minimal seasonal recharge, causing land subsidence beneath high-rise districts and drying out urban creek beds.",
+        "note": "FALSE (index 1 under standard [TRUE, FALSE, NOT GIVEN] ordering): conventional storm sewers shunt runoff away so aquifers receive minimal recharge, directly contradicting effective replenishment.",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraphs C, E, and F mention porous pavements, vacuum-sweeping fleets, and deep relief sewers/storage caverns, but provide no twenty-year cost comparison between porous asphalt and concrete culverts.",
+        "note": "NOT GIVEN (index 2 under standard [TRUE, FALSE, NOT GIVEN] ordering): no 20-year lifecycle cost comparison appears in the text.",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "During dry weeks, amphitheatre lawns and sunken sports courts along restored riverbanks serve thousands of joggers and families; when typhoon warnings arrive, automated sluice gates divert excess river crest volumes into those vegetated basins for forty-eight hours.",
+        "note": "TRUE (index 0 under standard [TRUE, FALSE, NOT GIVEN] ordering): vegetated detention basins serve joggers and families during dry weeks.",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "Despite impressive pilot outcomes across thirty demonstration cities, civil engineers warn against treating green infrastructure as a standalone replacement for deep drainage tunnels. ... Beneath them, deep storage caverns and high-capacity relief sewers remain essential insurance against once-in-a-century extreme downpours.",
+        "note": "FALSE (index 1 under standard [TRUE, FALSE, NOT GIVEN] ordering): green surfaces saturate after consecutive days of heavy rain and still require deep drainage tunnels/caverns for extreme downpours.",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q7"
+      },
+      {
+        "answer": "subsidence",
+        "evidence": "local aquifers receive minimal seasonal recharge, causing land subsidence beneath high-rise districts and drying out urban creek beds.",
+        "note": "ONE WORD ONLY from Paragraph B.",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q8"
+      },
+      {
+        "answer": "biochar",
+        "evidence": "bioswales utilise deep-rooted native sedges and sandy loam amended with biochar to trap heavy metals, tyre microplastics, and petroleum residues washed off busy roadways.",
+        "note": "ONE WORD ONLY from Paragraph C.",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q9"
+      },
+      {
+        "answer": "evapotranspiration",
+        "evidence": "Distributed rain gardens, green roofs, and wetland corridors handle everyday rainfall events, filter non-point pollution, and cool urban heat islands by two to three degrees through evapotranspiration.",
+        "note": "ONE WORD ONLY from Paragraph F.",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q10"
+      },
+      {
+        "answer": "3",
+        "evidence": "During intense convective cloudbursts, rain striking sealed surfaces cannot infiltrate underlying soil; instead, runoff surges into trunk culverts within minutes, overwhelming pumping stations and inundating subway tunnels.",
+        "note": "Option 3 accurately paraphrases sealed surfaces preventing soil infiltration and rushing runoff into drains.",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "Stored stormwater then percolates downward into shallow aquifers or feeds filtered cisterns used for municipal street washing and park irrigation, cutting potable tap-water demand.",
+        "note": "Option 0 matches aquifer recharge and filtered water for municipal street washing.",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q12"
+      },
+      {
+        "answer": "1",
+        "evidence": "Furthermore, porous asphalt clogs rapidly with winter road grit unless municipalities fund vacuum-sweeping fleets...",
+        "note": "Option 1 directly reflects winter grit clogging pavement pores unless cleaned by vacuum sweepers.",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q13"
+      }
+    ]
+  }
+}

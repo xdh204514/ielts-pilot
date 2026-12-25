@@ -1,0 +1,257 @@
+{
+  "unitId": "L6.8",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书指令与选项清晰，目标词有行内注释且例句配译文，承接 L6.7 冲刺节奏自然，解析讲清频率依据。",
+        "itemId": "L6.8/slide/L6.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四维错因清晰易懂，解析精准点出拼写错误；仅高阶词 corroborate 仅配英文 confirm 未注中文。",
+        "itemId": "L6.8/slide/L6.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "考前 48 小时安排明确实用，目标词注释和例句译文完整，坡度平缓，解析清楚说明 60 分钟轻量保温原因。",
+        "itemId": "L6.8/slide/L6.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、音标与中文释义齐全，结合“找准病根”语境记忆清晰，符合六阶学术词坡度。",
+        "itemId": "L6.8/vocab/lex:read:diagnostic",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "syn-+onym+-ous 词根拆解直观好记，紧扣雅思同义替换核心考点，音标释义清晰。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "re-+ten+-tion 词根提示有助于理解“记忆留存”，发音与词性标注清楚，难度衔接自然。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明了不可数名词与首音节重音，结合多小时考场耐力说明贴切，易于掌握。",
+        "itemId": "L6.8/vocab/lex:listen:scene_health_psychology:stamina",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "从校准仪器引申到校准配速，语境迁移清晰，音节和重音提示帮助大。",
+        "itemId": "L6.8/vocab/lex:listen:scene_science_technology:calibrate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟词 method 派生，构词提示一目了然，音标与释义准确，对 A2-B1 学习者友好。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别注明中性词性与常见搭配 culminate in，避免写作误用，音节重音标注清楚。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句式平实、全译与核心词较全，解析清楚；但篇幅约830词且尾段略冗长，个别词如outperform未单注。",
+        "itemId": "L6.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰且解析讲透干扰项排除；但缺少注释，archive、invoices、gales等高阶词偏难。",
+        "itemId": "L6.8/drill/0:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数要求与模板清晰，解析逐空给定位与词义；但缺注释，substations、subsidies等词偏难。",
+        "itemId": "L6.8/drill/1:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用板书原句，语音提示给出两空音节、词性与中文，目标词已注释，难度衔接非常顺畅。",
+        "itemId": "L6.8/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义改写紧扣本课目标词，均附中文释义与替换类型，篇幅适中，有助于巩固词义映射。",
+        "itemId": "L6.8/drill/3:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示明确，短文复用微阅读词汇无生词障碍，解析标出证据句并讲清等义判TRUE依据。",
+        "itemId": "L6.8/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示清楚，词汇均已在本课覆盖，解析直指 never 否定矛盾点，易于理解为何判 FALSE。",
+        "itemId": "L6.8/drill/5:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示精准聚焦时间比较，句长与词汇友好，解析清楚说明原文未作早晚对比，帮我分清 NG 边界。",
+        "itemId": "L6.8/drill/6:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法点拨清晰，目标词已学过，明确解释为何排除单数动词与动名词干扰项。",
+        "itemId": "L6.8/drill/7:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现板书动名词主语句型，词块划分合理，语法提示说清主谓一致与 help 后接原形规则。",
+        "itemId": "L6.8/drill/8:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "限时题型清晰，词表覆盖全部填空词，解析定位详尽；整体题量较大且acute、incentives等少数词未注。",
+        "itemId": "L6.8/drill/9:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目要求与自查清单清晰，顺接L6.7盲打训练；范文结构示范好，但无译注且equity、hurdles等词偏高阶。",
+        "itemId": "L6.8/drill/10:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课作为六阶收官课未引入新语法点，聚焦全真限时模考、四维错因复盘与考前作息，与 L6.7 衔接自然；各题指令清晰、解析详实。主要改进空间在于微阅读约830词且尾段略重复，以及听力 Part 3/4 缺少重点生词注释（如 archive、invoices、substations、subsidies 等）。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

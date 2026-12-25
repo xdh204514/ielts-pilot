@@ -1,0 +1,290 @@
+{
+  "attempt": 1,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间常见定位",
+        "unitKey": "L4.1/slide/L4.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L4.1/slide/L4.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "表达最具体",
+        "unitKey": "L4.1/slide/L4.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见景点名词",
+        "unitKey": "L4.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频财务词汇",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见变更干扰",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "雅思高频考点词",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "细节最具体",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正向变化常见",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见后续安排",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "含因果与时间细节",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见活动延误原因",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "应对天气变化方案",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体交通阻碍细节",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见校园项目决策",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "关联河流生态",
+        "unitKey": "L4.5/slide/L4.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与后文错误呼应",
+        "unitKey": "L4.5/slide/L4.5_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与后文表述呼应",
+        "unitKey": "L4.5/slide/L4.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见课程安排细节",
+        "unitKey": "L4.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1,
+          3
+        ],
+        "cue": "实用改进措施",
+        "unitKey": "L4.5/drill/5:mcq_multi::multi"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "匹配题首项直觉",
+        "unitKey": "L4.5/drill/6:matching::item0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "匹配不重复选",
+        "unitKey": "L4.5/drill/6:matching::item1"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "匹配选实用例子",
+        "unitKey": "L4.5/drill/6:matching::item2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "学术讨论折中态度",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见调研地点",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "含特定人群细节",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "科研变量干扰常见",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见数据收集法",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "论文结构常见修改",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "试点问卷常见套路",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与海浪沙丘关联",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见地貌学术词",
+        "unitKey": "L4.7/slide/L4.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L4.7/slide/L4.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "经典地质高频词",
+        "unitKey": "L4.7/microReading::cc"
+      }
+    ]
+  }
+}

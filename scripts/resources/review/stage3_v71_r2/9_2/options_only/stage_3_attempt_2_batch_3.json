@@ -1,0 +1,79 @@
+{
+  "attempt": 2,
+  "batchIdx": 3,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跨题细节呼应",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "跨题呼应+限定词",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跨题细节呼应",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段常为宏观概览",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "次段分述昆虫授粉",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "独特科学机制细节",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "双选配对取其一",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "镜像互斥项取一",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "涉甲虫+限定词",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q15"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "solver": 1,
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Wednesday（中间藏着不发音的 d，可按 Wed-nes-day 记形、读两拍 /ˈwenzdeɪ/）",
+        "note": "音标 /ˈwenzdeɪ/ 为 2 个发音音节，对应选项 0（\"2 个音节\"）。",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "advice（建议）、luggage（行李）...在英语中都是不可数名词：...作主语时搭配单数动词（如 is）",
+        "note": "不可数名词 luggage 作主语且时态为一般现在时，be 动词选单数现在时 is，对应选项 0。",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "名词清尾音 /s/ 与动词浊尾音 /z/（如 advice /s/ 名词建议 vs advise /z/ 动词建议，price 价格 vs prize 奖品）",
+        "note": "price /praɪs/ 以清擦音 /s/ 结尾，prize /praɪz/ 以浊擦音 /z/ 结尾，对应选项 1（\"price\"）。",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "All guests leave large bags and luggage at the north entrance before going inside.",
+        "note": "原文明确指出把大包和行李留在 north entrance（北入口），对应选项 2。",
+        "unitKey": "L1.8/microReading::cc"
+      },
+      {
+        "answer": "I need some good advice.",
+        "evidence": "中文要求：“我需要一些好建议。”；句法主干：主语 I + 谓语 need（第一人称单数不加 -s）+ 宾语 some good advice（advice 为不可数名词，不加 -s）。",
+        "note": "排除干扰项 needs 与 some good advices，组成正确句子并首字母大写加句末句号。",
+        "unitKey": "L1.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Visitors leave heavy luggage at the north entrance.",
+        "evidence": "中文要求：“游客们在北入口寄存沉重的行李。”；句法主干：复数主语 Visitors + 谓语 leave + 宾语 heavy luggage（luggage 为不可数名词，不加 -s）+ 地点状语 at the north entrance。",
+        "note": "排除干扰项 leaves 与 heavy luggages，组成正确句子并首字母大写加句末句号。",
+        "unitKey": "L1.8/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

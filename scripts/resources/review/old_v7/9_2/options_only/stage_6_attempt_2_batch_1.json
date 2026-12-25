@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "口语地道自然",
+        "unitKey": "L6.1/slide/L6.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "自然口语回顾",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "叙事时态策略",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "合理备考策略",
+        "unitKey": "L6.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段常述早期缺陷",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "次段常述核心机制",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "词汇提取代价",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应分割频率",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "年轻人认知天花板",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "高频口语提取",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "自然口语带转折",
+        "unitKey": "L6.2/slide/L6.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "地道否定加替代",
+        "unitKey": "L6.2/slide/L6.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "自然对比句式",
+        "unitKey": "L6.2/slide/L6.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "合理口语策略",
+        "unitKey": "L6.2/microReading::cc"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "首段常述传统排水",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "次段引出海绵设计",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "街头表层过滤",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "不透水阻下渗",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应补水非饮用",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "冬季砂砾堵孔隙",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "保留故事核扣题",
+        "unitKey": "L6.3/slide/L6.3_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "十字四格英文笔记",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "未来展望自然收尾",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "故事核复用换壳",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "首段引出高山捷径",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "次段讲冰存融毁",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "三段常述出土器物",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应高山捷径",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "徒步者考古保护",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "脱水细胞塌陷",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "宏观分析回答",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "代际场景双维对比",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "自然缓冲赢时间",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "缓冲对比与升维",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段述传统塑料",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "次段引PHA酶解",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "三段析降解因素",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应海洋酶解",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应厚度与氧气",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "呼应海洋渔具",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "unitId": "L3.10",
+  "stageId": "stage_3",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "“act as...”实为并列谓语，误标 object；Miyawaki 误译“宫崎”（应为“宫胁”）。",
+        "itemId": "L3.10/slide/L3.10_s1",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 2
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR",
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "single-species pine monocultures 略赘余；谓语含表语标 verb 略粗。",
+        "itemId": "L3.10/slide/L3.10_s2",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "act as a deterrent against vandalism 为谓语短语，标 verb 略粗。",
+        "itemId": "L3.10/slide/L3.10_s3",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根严格为 simul- + -taneous，拆作 simult + aneous 略简化，整体可接受。",
+        "itemId": "L3.10/vocab/starter:rvocab:0509",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词缀拆分漏了 -ment，且 com- 在此表“完全”而非“共同”；音标与释义准确。",
+        "itemId": "L3.10/vocab/starter:rvocab:0049",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "triment 非公认词根（应为 de-+tri-+-ment+-al），且 de- 不表“磨掉变坏”。",
+        "itemId": "L3.10/vocab/starter:rvocab:0397",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.10/vocab/starter:rvocab:0015",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "de- 表“离开/使远离”，与 terr-（恐惧）合用才表“吓退”；其余准确。",
+        "itemId": "L3.10/vocab/starter:rvocab:2504",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "民间词源：viable 源自法语 vie（生命<拉丁 vita）+-able，与拉丁 via（道路）无关。",
+        "itemId": "L3.10/vocab/starter:rvocab:0529",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.10/vocab/starter:rvocab:0336",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "detrimental 误标 object、it is 误标 connector；Miyawaki 误译宫崎昭。",
+        "itemId": "L3.10/microReading",
+        "scores": {
+          "annotation_accuracy": 1,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 2
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR",
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "harmful for 介词有误，应为 harmful to；far less secure 译“不再稳固”略偏。",
+        "itemId": "L3.10/drill/0:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 2,
+          "naturalness": 3,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "句中为并列谓语而非“第二个分句”；simultaneously 是时间副词，起连接作用的是 and。",
+        "itemId": "L3.10/drill/1:svo_spotter",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“winter sand left uncleaned”用词错误，应为 uncleared；另有少量表述偏生硬。",
+        "itemId": "L3.10/drill/2:multi_question_passage",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 3,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "“winter sand left uncleaned”用词错误，应为 uncleared/unremoved。",
+        "itemId": "L3.10/drill/3:tfng_guided",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 3,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.10/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

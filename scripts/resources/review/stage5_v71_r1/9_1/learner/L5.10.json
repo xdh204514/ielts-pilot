@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.10",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "天平减重法直观，指令与解析清楚，仅干扰项含少量未注B2词。",
+        "itemId": "L5.10/slide/L5.10_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "过渡句型讲解与解析清晰，核心短语有注释；仅干扰项含少量未注超纲词。",
+        "itemId": "L5.10/slide/L5.10_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复数陷阱与Beyond+动名词清晰；但干扰项含多处未注C1词，解析未说明错项原因。",
+        "itemId": "L5.10/slide/L5.10_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词义清楚，搭配提示实用，难度贴合雅思大作文阶段。",
+        "itemId": "L5.10/vocab/L5.10_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根后缀拆解直观，直接点明用于给弊端减重，便于记忆和写作迁移。",
+        "itemId": "L5.10/vocab/L5.10_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟悉词manage派生，构词清晰且紧扣减重功能，很适合本阶段学习。",
+        "itemId": "L5.10/vocab/L5.10_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解与用法场景明确，帮助快速掌握优势加码高频形容词。",
+        "itemId": "L5.10/vocab/L5.10_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "虽有五个音节，但音节切分和词根拆解清楚，读音词义易于掌握。",
+        "itemId": "L5.10/vocab/L5.10_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出常见搭配与简单词替换对比，词义和写作升级意图都很直观。",
+        "itemId": "L5.10/vocab/L5.10_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标和比喻义清楚，并提示常用被动结构be eclipsed by，非常实用。",
+        "itemId": "L5.10/vocab/L5.10_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "七个目标词全覆盖且配全译文，题目和解析清楚；后三句偏长，Granted等词未单注。",
+        "itemId": "L5.10/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，紧扣首张幻灯片句型；但语法提示未解释干扰项单三与词性错因。",
+        "itemId": "L5.10/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣压倒过渡句，词义全可对照；但提示仅重复英文词块，未解析被动态等错因。",
+        "itemId": "L5.10/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "迁移至旅游话题，坡度自然，提示点明复杂主语和单三；若补上分词错因更佳。",
+        "itemId": "L5.10/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "逻辑链清晰，复现本课六个核心词；但干扰词demolished未注，且缺错因解析。",
+        "itemId": "L5.10/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课核心词，附中文和替换类型，指令直观，坡度友好。",
+        "itemId": "L5.10/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与自查清单清晰；但跨新学术话题缺话题词提示，范文缺译文且含未注超纲词。",
+        "itemId": "L5.10/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧承上一课双边讨论，整体坡度平滑、指令明确，核心围绕利弊显式称重论证法与7个高频词，仅引入1个新语法结构（Beyond+动名词引导递进状语）。可改进之处在于：部分测验干扰项及段落写作范文含未注释的B2/C1词，拼句和逻辑链练习缺少针对干扰项的错因说明，段写题跨新学术话题时补充话题词提示与范文译文会更友好。",
+      "newGrammarPoints": [
+        "Beyond + 动名词引导递进状语"
+      ],
+      "vetoes": []
+    }
+  }
+}

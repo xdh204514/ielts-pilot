@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "sceneId": "scene_employment",
+  "result": {
+    "checkedCount": 71,
+    "rejected": [
+      {
+        "reason": "Wrong answer variant: the accepted answer \"37.5 hours\" duplicates \"hours\" already present in contextAfter (\"hours per week on a full-time contract.\"), producing the ungrammatical \"37.5 hours hours per week\".",
+        "word": "37.5"
+      },
+      {
+        "reason": "Wrong answer variant: \"one hundred and sixty\" is four words and violates the specified wordLimit \"ONE WORD AND/OR A NUMBER\".",
+        "word": "160"
+      }
+    ],
+    "summary": "Reviewed all 71 items for scene_employment; 69 passed and 2 were rejected for invalid answer variants violating context continuity or the word limit."
+  }
+}

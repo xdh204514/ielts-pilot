@@ -1,0 +1,66 @@
+{
+  "lessonId": "L1.3",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/slide/L1.3_s1",
+        "note": "能顺畅完成。虽然没背过 irreversible，但按照本页刚学的否定前缀 ir- 和上节课学的形容词后缀 -able/-ible，再结合 environmental damage（环境破坏），可以直接排除肯定/可修复的选项，选出第 2 项“无法逆转恢复原状、已经造成永久后果的环境破坏”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/slide/L1.3_s2",
+        "note": "能顺畅完成。题干里的 factory、owners、cost、water 都认识，treatment 可以用上节课学的 -ment 名词后缀拆出来，underestimate（低估）是本页刚教的目标词，对应第 1 项“预估低于实际水平”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/slide/L1.3_s3",
+        "note": "能顺畅完成。句中的 wetland 和 agricultural 单独看有点生疏，但中文选项已经把“湿地植物”和“农业废水”解释出来了，结合本页刚学的 -ify 动词化后缀和 targetVocab 中的 purify（净化），能直接选出第 3 项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/microReading",
+        "note": "能顺畅完成。题目明确指向第一句，句中 misleading、underestimate、deforestation 都是本课目标词，且“官员们”和“森林砍伐”在题干中已有中文对应；结尾句的 restore、habitats 虽略超 A2，但不影响理解第一句因果关系并选出第 2 项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L1.3/drill/0:svo_spotter",
+        "note": "被未注释的超纲生词卡住。句中 Leading（-ing 修饰语）、ecologists（-ist 主语）、deforestation（de-...-tion 宾语）都能靠提示和目标词认出来，但中间连续出现两个没学过且没有词缀线索的词 condemn 和 rapid（condemn 明显超出 A2 词汇范围），不确定句子到底在说什么，也难以单靠意思区分哪个才是核心谓语动词。",
+        "stuckWords": [
+          "condemn",
+          "rapid"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/drill/1:paraphrase_reflex",
+        "note": "能顺畅完成。四个原词都是本课刚学的 targetVocab，右边的改写中 not enough、clearing of trees 都很基础，fail to realize the true scale 与 L1.3_s2 讲解里的 fail to recognize the true scale 几乎一致，give a false impression 也可以通过排除法准确配对 misleading。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/drill/2:causal_chain_builder",
+        "note": "能顺畅完成。中文因果链已经给出了每一步的提示，“低估”“净化”“可再生”直接对应 wordBank 里的 underestimate、purify、renewable，模板句里的其余基础词也能看懂，可以顺利填入 [0] underestimate、[1] purify、[2] renewable。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/drill/3:dual_mode_sentence_builder",
+        "note": "能顺畅完成。中文提示很清楚，词块也很直观：many planners -> underestimate -> housing pressure -> in overcrowded cities（干扰项 underestimate vs overestimate、overcrowded vs overcrowd 正好考查本课词缀）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/drill/4:dual_mode_sentence_builder",
+        "note": "能顺畅完成。结合中文提示可以顺利拼出 Modern filters purify polluted river water with renewable solar energy.，用到的都是基础句型和本课目标词 purify、renewable（及干扰项 insufficient、pure）。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

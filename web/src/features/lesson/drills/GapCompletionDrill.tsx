@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { playDialogueScript, stopAllAudio } from '../../../engine/audioEngine';
+import { stopAllAudio } from '../../../engine/audioEngine';
+import { stopSpriteAudio } from '../../../engine/spriteAudio';
 import { playErrorThud, playSuccessDing } from '../../../engine/soundEffects';
 import { isAnswerAccepted } from '../../../engine/spellDiff';
 import { checkGapWordLimit } from '../grading';
+import { DrillAudioBar } from './DrillAudioBar';
 import type { DrillComponentProps } from './types';
 
 const VARIANT_LABELS: Record<string, string> = {
@@ -25,7 +27,6 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
   const [overLimitSlots, setOverLimitSlots] = useState<Record<number, boolean>>({});
   const [attempts, setAttempts] = useState(0);
   const [status, setStatus] = useState<'answering' | 'retry' | 'solved' | 'revealed'>('answering');
-  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     setInputs(drill.answers.map(() => ''));
@@ -33,18 +34,14 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
     setOverLimitSlots({});
     setAttempts(0);
     setStatus('answering');
-    setPlaying(false);
-    return () => stopAllAudio();
+    return () => {
+      stopSpriteAudio();
+      stopAllAudio();
+    };
   }, [lessonId, drillIndex, attemptNumber, drill.answers]);
 
   const isFinal = status === 'solved' || status === 'revealed';
   const allNonEmpty = inputs.every((val, idx) => Boolean(lockedRight[idx] || val.trim()));
-
-  const handlePlayAudio = (rate: number) => {
-    if (!drill.audioScript) return;
-    setPlaying(true);
-    playDialogueScript(drill.audioScript, rate, () => setPlaying(false));
-  };
 
   const handleSubmit = () => {
     if (!allNonEmpty || isFinal) return;
@@ -168,7 +165,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
 
   return (
     <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-lg bg-emerald-600/12 text-emerald-700 dark:text-emerald-300 text-xs font-extrabold">
             微练 {drillIndex + 1} · {drill.title || VARIANT_LABELS[drill.variant]}
@@ -179,22 +176,12 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
         </div>
 
         {drill.source === 'listening' && drill.audioScript && (
-          <div className="flex items-center gap-1.5 text-xs">
-            <button
-              type="button"
-              onClick={() => handlePlayAudio(1.0)}
-              className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold"
-            >
-              {playing ? '🔊 播放中...' : '▶ 播放录音 (1.0x)'}
-            </button>
-            <button
-              type="button"
-              onClick={() => handlePlayAudio(1.2)}
-              className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
-            >
-              1.2x
-            </button>
-          </div>
+          <DrillAudioBar
+            lessonId={lessonId}
+            drillIndex={drillIndex}
+            audioScript={drill.audioScript}
+            primaryLabel="播放录音"
+          />
         )}
       </div>
 

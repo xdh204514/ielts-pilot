@@ -1,0 +1,226 @@
+{
+  "unitId": "L4.1",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "起点重置讲解清楚，例句有译文，快测问法明确，解析直指关键词。",
+        "itemId": "L4.1/slide/L4.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "对比同侧紧邻与隔路正对很直观，例句和解析兼顾易混项，容易懂。",
+        "itemId": "L4.1/slide/L4.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "室外弯道和岔路口讲解清晰，快测直接回扣例句，坡度平缓易上手。",
+        "itemId": "L4.1/slide/L4.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音标示清晰，提示搭配 adjacent to 很实用。",
+        "itemId": "L4.1/vocab/L4.1_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与双写 p 拼写提醒实用，义项贴合地图题高频用法。",
+        "itemId": "L4.1/vocab/L4.1_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解 junct+tion 直观好记，释义紧扣地图场景。",
+        "itemId": "L4.1/vocab/L4.1_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双写 r 和 -dor 拼写避坑点很实用，重音标注清楚。",
+        "itemId": "L4.1/vocab/L4.1_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分和重音清晰，举例公园凉亭与展馆便于理解词义。",
+        "itemId": "L4.1/vocab/L4.1_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音明确，点出其为地图题基准点，贴合本课主线。",
+        "itemId": "L4.1/vocab/L4.1_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出 pond/path 等高频搭配，便于在听力中快速反应。",
+        "itemId": "L4.1/vocab/L4.1_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提醒 tr 中间无 e 直击易错拼写，简明好记。",
+        "itemId": "L4.1/vocab/L4.1_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "8个目标词全覆盖且有全篇译文，但 toolshed/mill/herb 未单列注释。",
+        "itemId": "L4.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组替换贴合板书且带中文释义，第3组标“上下义归纳”略生硬。",
+        "itemId": "L4.1/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子长度适中，空词均为本课目标词，连读失爆提示很实用。",
+        "itemId": "L4.1/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写词难度较上题微升，解释 /t/ 合并弱读精准，助听效果好。",
+        "itemId": "L4.1/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法槽位预判提示清晰，复现板书句式，单空听音难度合适。",
+        "itemId": "L4.1/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "路线清晰易跟；boundary/Orchid 未注释，解析里的坐标数字略显生硬。",
+        "itemId": "L4.1/drill/4:map_labelling",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "室内图延续前题坡度合理；briefing/occupies 未注释，坐标写法略生硬。",
+        "itemId": "L4.1/drill/5:map_labelling",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序框清楚，词块与干扰项紧扣本课词汇，收尾自然。",
+        "itemId": "L4.1/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "从 L3.12 阅读大考过渡到第四阶听力地图入门，篇幅与词汇坡度平稳。全课仅聚焦空间方位介词表达 1 个核心语言点，指令清晰、8 个目标词复现充分；仅少数场景词（如 boundary、briefing、occupies、toolshed）未单列注释，且地图解析中带倒序 y 轴坐标对学习者略显技术化，整体很适合 A2/B1 备考生。",
+      "newGrammarPoints": [
+        "方位介词与空间位置表达（adjacent to / directly opposite / on the bend 等）"
+      ],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "solver": 2,
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "描述经常重复的习惯（every day、usually）或长期成立的事实，使用一般现在时。复数主语用动词原形，单数第三人称主语动词加 -s。",
+        "note": "Our club 为第三人称单数主语，every week 表示习惯性动作，故用一般现在时第三人称单数 buys（索引 0）。",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "只要句子里出现明确的过去时间点（yesterday、last year、in 2018），动作已经结束在过去，必须使用一般过去时（动词过去式，如 travelled、expanded、built）。",
+        "note": "句中出现明确过去年份 in 2019，应用一般过去时 travelled（索引 1）。",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "当动作从过去持续到现在，或已完成且对现在仍有结果时（常见信号词：already、since 2020、over the past decade），使用现在完成时 have / has + 过去分词。",
+        "note": "since 2020 为现在完成时信号词，主语 The city 为单数，应用 has opened（索引 2）。",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 2019, local workers finished a bright new study hall on the second floor.",
+        "note": "原文明确指出当地工人在 2019 年建成了二楼明亮的新自习室，对应索引 0。",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "answer": "1,2,3",
+        "evidence": "请仅点选 3 个单个词（不含冠词 The 与宾语），依次对应【主语核心名词】【助动词 has】【过去分词核心动词】",
+        "note": "tokens 中索引 1 为 library（主语核心名词），索引 2 为 has（助动词），索引 3 为 expanded（过去分词核心动词）。",
+        "unitKey": "L1.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "finished",
+        "evidence": "工人在 2019 年建成新自习室；Workers [0] the hall in 2019",
+        "note": "时间状语为 in 2019，应使用过去式 finished。",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "improved",
+        "evidence": "小镇如今显著改善了图书馆服务；and the town has [1] library services.",
+        "note": "前面有助动词 has，应填过去分词 improved 构成现在完成时。",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "I have finished my homework.",
+        "evidence": "我已经完成了我的家庭作业。",
+        "note": "主语 I 搭配助动词 have 和过去分词 finished，排除干扰项 have finish 与 has finished。",
+        "unitKey": "L1.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "The town has slowly improved its roads over the decade.",
+        "evidence": "这座小镇过去十年里缓慢地改善了道路。",
+        "note": "主语 the town 为第三人称单数，搭配时间状语 over the decade 使用现在完成时 has slowly improved，排除干扰项 improved slowly 和 have slowly improved。",
+        "unitKey": "L1.6/drill/3:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

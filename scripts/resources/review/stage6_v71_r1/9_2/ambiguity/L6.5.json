@@ -1,0 +1,183 @@
+{
+  "unitId": "L6.5",
+  "stageId": "stage_6",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/0:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/0:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "schedule",
+        "ambiguous": true,
+        "counterArgument": "音频中 Speaker B 紧邻该题提问 'Will I receive the final schedule of talks by email before I travel?'，Speaker A 并未否定或区分 'schedule'，而是直接以 'We have printed a full conference itinerary that will be inside your welcome pack at the main desk' 作答，将 printed conference itinerary 视作对方所问日程表的纸质版本。原词 'schedule' 出自音频、满足 ONE WORD ONLY 限制，且填入 'Printed conference schedule included inside the welcome pack' 语法完全正确、搭配自然、语义与对话事实完全一致，但未列入可接受答案。",
+        "unitKey": "L6.5/drill/0:gap_completion::gap2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/0:gap_completion::gap3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q7"
+      },
+      {
+        "alternativeAnswer": "first",
+        "ambiguous": true,
+        "counterArgument": "题干为 'When repeating passively, the brain filters foreign speech through the sound system of the learner's [0] language.'。B 段第四句虽写 'their native tongue'，但仅隔两句后的段末在描述同一被动复述机制时直接使用了原词搭配 'their first language'（'substitute the stress habits of their first language'）。'first' 出自原文同段、满足 ONE WORD ONLY，且与题干空后的 'language' 构成原文原词搭配 'first language'，语义与 'native language' 完全等价，理应一并列入可接受答案。",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q8"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q9"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q13"
+      }
+    ]
+  }
+}

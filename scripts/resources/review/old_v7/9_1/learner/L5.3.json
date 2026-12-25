@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚，正反例直观；metropolitan 等词未单注，靠译文可懂。",
+        "itemId": "L5.3/slide/L5.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "倍数比较与 that 指代解析到位；题干 literacy rate 与 stark 未注释，信息略密。",
+        "itemId": "L5.3/slide/L5.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "respectively 规则与解析清晰；但例句顺带出现未解释的 each constituting。",
+        "itemId": "L5.3/slide/L5.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根清晰，特别提醒及物动词不加 for，紧扣易错点。",
+        "itemId": "L5.3/vocab/starter:rvocab:0067",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与词根 domin 拆解直观，静态图“占主导”释义准确，难度适配。",
+        "itemId": "L5.3/vocab/starter:rvocab:0125",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借 pair 联想 par 词根好记，替换 big gap 实用；搭配中的 stark 未单注。",
+        "itemId": "L5.3/vocab/starter:rvocab:1373",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟悉的 margin 推出 marginal，词根拆解清楚，用法提示明确。",
+        "itemId": "L5.3/vocab/starter:rvocab:0458",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 neglect 辅助记忆有效，点明用于垫底项实用；词形对 A2/B1 略难。",
+        "itemId": "L5.3/vocab/starter:rvocab:0464",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "two+fold 构词直观好记，附带搭配实用；细微处词性标 adj. 与提示“的/地”略出入。",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节和双数据打包用法清晰；词根释“各自指向”对初学者略抽象，但不影响理解。",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "affluent、outstripping、discretionary 无注且末句漏译；句长达46词，坡度过陡。",
+        "itemId": "L5.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法框架清晰，复现幻灯片 1 例句，干扰块精准命中易错点。",
+        "itemId": "L5.3/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与语法提示明确，迁移练习倍数比较和 that 单数指代，坡度合理。",
+        "itemId": "L5.3/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示清楚，巩固 respectively 打包与 negligible 收尾，生词已学，衔接顺畅。",
+        "itemId": "L5.3/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "能懂填空任务，但中文链第 2 句在英文模板缺失，且“而”与 as 逻辑错位。",
+        "itemId": "L5.3/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用基础英文短语衔接本课高分词，配中文和改写类型标注，坡度友好高效。",
+        "itemId": "L5.3/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务与清单明确；题干“三国”与三城表头略冲突，范文无译文且含 ornamental 等未注词。",
+        "itemId": "L5.3/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课仅引入 1 个核心新语法点（倍数同级比较及比较对象 that 指代对等）；其余两节属静态图动词/主语规范与 respectively 词汇打包用法（分词伴随为上一课已学内容），语法负载可控。主要痛点在微阅读超纲词过多、句长骤升且末句漏译，以及因果链填空题中英文未对齐、写作范文缺译文与部分生词注释。",
+      "newGrammarPoints": [
+        "倍数同级比较及比较对象 that 指代对等（twice as + adj. + as that in...）"
+      ],
+      "vetoes": []
+    }
+  }
+}

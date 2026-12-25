@@ -1,0 +1,224 @@
+{
+  "unitId": "L6.7",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "时间轴与权重公式直观，例句含词块标注和整句翻译，题目与解析紧扣 40:00 切题红线，清晰好懂。",
+        "itemId": "L6.7/slide/L6.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "排雷清单与例题清楚，解析点破逗号粘连误区；仅标签“五大”与正文“四大”略出入，subsidies未注。",
+        "itemId": "L6.7/slide/L6.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "例句有全译，解析把“主将从现”讲得很清楚；唯干扰项plateau未注，正文未展开标题所提字数统计。",
+        "itemId": "L6.7/slide/L6.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分与词根记忆（同 scissors 剪刀）直观清晰，适合考前写作冲刺。",
+        "itemId": "L6.7/vocab/starter:rvocab:0380",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与词根拆解清楚，直接关联雅思 CC 评分项 Coherence，记忆点很强。",
+        "itemId": "L6.7/vocab/starter:rvocab:0375",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标及词根拆解准确，搭配场景贴近写作排雷与大作文论证，易记好用。",
+        "itemId": "L6.7/vocab/starter:rvocab:0130",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借熟词 correct 和 fix mistakes 讲透词义，音标与音节清晰，词卡设计友好。",
+        "itemId": "L6.7/vocab/starter:rvocab:0277",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "附替换词 big gap 与搭配 a wide discrepancy，释义与音标清晰实用。",
+        "itemId": "L6.7/vocab/starter:rvocab:2283",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分直观，标明可替换 exceed/overtake，音标与释义简洁明了。",
+        "itemId": "L6.7/vocab/starter:rvocab:0322",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节音标清晰，点明动态图表与社会议题双通场景，符合冲刺阶段词汇坡度。",
+        "itemId": "L6.7/vocab/starter:rvocab:0311",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "全篇约810词且后段670词无分段，充斥morphosyntax等无注C2术语且译文为节略，坡度过陡。",
+        "itemId": "L6.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与词块一一对应，语法提示直指分号+consequently破逗号粘连，难度适中。",
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "直接复现第二页例句，提示点明动名词主语配单三谓语，干扰项针对性强，坡度平滑。",
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣第三页能源例句与三个目标词，提示覆盖过去时、预测结构与主将从现，清晰有效。",
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组替换全为本课核心词，附中文释义与升级类型，巩固效果好且难度平稳。",
+        "itemId": "L6.7/drill/3:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三空对应本课三目标词，语音提示准确点出弱读前缀与词尾清辅音，句长适中。",
+        "itemId": "L6.7/drill/4:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "13题解析精准定位且讲透错因，但全文堆砌数十个无注化学硬词（如pyrophoric等），生词陡增。",
+        "itemId": "L6.7/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 1,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课能源图表与目标词；但题干“零碎数字Overall”易误读为含零碎数字，且范文无分段与译注。",
+        "itemId": "L6.7/drill/6:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与自查清单清楚；但题干municipal未注，范文无分段译注且含potholes等较多C1词。",
+        "itemId": "L6.7/drill/7:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课定位为考前冲刺写作时间管理与语法排雷复习，未引入全新语法点（逗号粘连、动名词单三、可数名词、主将从现均为前序已学内容的查错复盘）。课件、词卡与基础句型练习清晰扎实，但微阅读（约810词且后段670词无分段，含大量无注C2语言学术语）与阅读耐力冲刺（堆砌数十个无注化学专业生词）在生词注释与难度坡度上明显超纲，两篇写作模考范文也缺少分段与中文译注，建议补充生词注释并精简微阅读篇幅。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

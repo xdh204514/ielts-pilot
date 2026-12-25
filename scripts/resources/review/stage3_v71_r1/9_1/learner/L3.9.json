@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书清晰易懂；干扰项 limestone/shelves 未注，解析提到例句未写的海平面上升且未排错。",
+        "itemId": "L3.9/slide/L3.9_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与三大干扰项拆解清楚，例句注释了 runoff 和动词 clouds，解析同时说明正误原因。",
+        "itemId": "L3.9/slide/L3.9_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主旨题方法与例句译文清晰，选项词汇友好；解析说明了正确项覆盖三要点，若补充两干扰项错因更好。",
+        "itemId": "L3.9/slide/L3.9_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词根拆解清晰，易于记忆，贴合本课生态主题。",
+        "itemId": "L3.9/vocab/L3.9_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，音标与中文释义准确，A2/B1 易掌握。",
+        "itemId": "L3.9/vocab/L3.9_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根提示生动，音标与释义清楚，难度适合本课阅读铺垫。",
+        "itemId": "L3.9/vocab/L3.9_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "关联熟词 volcano 并标注重音，读音与词义清晰易记。",
+        "itemId": "L3.9/vocab/L3.9_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出重音和常见搭配 tectonic plates，降低地质词理解门槛。",
+        "itemId": "L3.9/vocab/L3.9_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音提示明确，附高频搭配 invasive species，贴合阅读语境。",
+        "itemId": "L3.9/vocab/L3.9_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "专业生物词有重音提示与背景说明，为珊瑚礁阅读做好铺垫。",
+        "itemId": "L3.9/vocab/L3.9_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拆解清晰并附注 calcium carbonate（碳酸钙），直接帮到阅读。",
+        "itemId": "L3.9/vocab/L3.9_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅坡度合适，有全译文；geology、organisms 缺词级注释，解析未说明干扰项错因。",
+        "itemId": "L3.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配任务清楚，紧扣课文；insufficient、uplift 配对前无注释，后两对规则标签略牵强。",
+        "itemId": "L3.9/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确限定 3 个中心词，词汇已学或基础，解析清楚区分主干与修饰语。",
+        "itemId": "L3.9/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "缺词注，hazard/vessels/hulls/submerged 等超纲词多，Q3题干难懂且多题缺排错。",
+        "itemId": "L3.9/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与双矛盾解析很清楚，篇幅友好；仅 continental shelves、exposed 未注。",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与同义改写解析清晰，篇幅合适；但关键考点词 predates、scope 超纲且未注。",
+        "itemId": "L3.9/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文题干与语法提示清楚，词汇全覆盖本课重点，干扰词易辨别，坡度合适。",
+        "itemId": "L3.9/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读单选定位与干扰项排雷，未引入新语法点，衔接 L3.8 坡度整体合理，板书、词汇卡、微阅读及基础练习友好。主要不足是主阅读实战缺少 keyVocab，含十余个未注 B2/C1 词（尤以 Q3 题干 pose a physical hazard 及句中 spot/vessels/hulls 为重），且多数单选解析未说明错项原因。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.3",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/slide/L5.3_s1",
+        "note": "作答选第3项（Agricultural water usage dominated national consumption in India at 82%.）。题干要求2023年单一时间点静态图，第1项用了涨跌词 rose steadily，第2项用了未来预测 is projected to surpass... by 2040（上一课内容），第3项主语正确且使用了静态核心动词 dominated。词汇和讲解均在B2水平及本课目标词范围内，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/slide/L5.3_s2",
+        "note": "作答选第1项（At 62%, the share in Country A was more than twice as high as that in Country B.）。62% 是 28% 的两倍多（28%×2=56%），用 twice as high as that 比较对等。讲解中 stark disparity 有中文“悬殊落差”对应解释，disparity 为本课目标词，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/slide/L5.3_s3",
+        "note": "作答选第2项（Health and education accounted for 18% and 15% of public spending respectively.）。主语顺序为 Health and education，对应数值顺序应为 18% and 15%。目标词 respectively、negligible 均有教学解释，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/microReading",
+        "note": "作答选“三号国”。原文明确写到 housing and energy bills claim the largest single slice in Nation Three at 42%。文中新词基本为本课 targetVocab（dominate, disparity, constitutes, twofold, respectively, marginal, negligible），其余词汇（如 budgets, economies, absorb）符合第5阶 B2 水平，阅读顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/0:dual_mode_sentence_builder",
+        "note": "拼句结果：housing spending dominates urban family budgets at 44%, whereas entertainment constitutes only a marginal 5% of spending. 排除干扰项 increased to 44%（动态词）和 constitutes for（介词搭配错误）。中文提示清晰，无生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/1:dual_mode_sentence_builder",
+        "note": "拼句结果：at 82%, the proportion of water used for farming in India was more than twice as high as that in France. 排除干扰项 those in France（单复数不匹配）和 twice higher than France（比较对象不对等且表达不规范）。过去分词后置定语及倍数句型符合B2与本课要求，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果：health and education constituted moderate shares of public spending at 18% and 15% respectively, while defence spending was negligible. 排除干扰项 respective at 18% and 15% 和 was 18% in defence。指令明确，无超纲词或超纲语法。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/3:svo_spotter",
+        "note": "点选 3 个中心词：spending（主语中心名词）、dominated（核心谓语动词）、budgets（宾语中心名词）。区分修饰词 housing / family 与中心词对 B2 学生清晰明确，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/4:paraphrase_reflex",
+        "note": "配对结果：makes up 36% of -> constitutes 36% of；a huge gap between -> a stark disparity between；small enough to ignore -> negligible；in the exact order listed -> respectively。均为本课核心目标词及同义替换，前面幻灯片已有铺垫，无超纲词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/5:paragraph_writing",
+        "note": "写作作答示例（73词）：In 2024, park tree care dominated green-space budgets across all three cities, led by Oslo at 52%. Cycle trails in Oslo stood at 28%, more than twice as high as the 13% recorded in Milan, revealing a stark disparity. Meanwhile, sports courts and cycle trails in Dublin constituted moderate shares at 26% and 24% respectively, whereas fountains remained negligible at 2% to 4%. 表格数据、类目词（Allocation, Fountains 等）、一般过去时要求及必用词均清晰易懂，符合 B2 水平，无超纲障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "unitId": "L2.4",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令、例句和解析都很清楚，生词有中文对应，坡度平滑，能看懂为何跳过后置 -ed 找真谓语。",
+        "itemId": "L2.4/slide/L2.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和口诀清楚，但句中超纲词较多（靠中文译文可读懂）；解析讲清了被动关系，未说明原形为何错。",
+        "itemId": "L2.4/slide/L2.4_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "突然引入句尾伴随状语新语法，坡度偏陡；overtaking 缺注释；解析未解释为何不能选 reduced。",
+        "itemId": "L2.4/slide/L2.4_s3",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词卡音标、词性、释义与词根助记清晰，难度适合 A2/B1 学习者。",
+        "itemId": "L2.4/vocab/starter:rvocab:1979",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与词根拆分清楚，双写 f 拼写提醒对备考很实用。",
+        "itemId": "L2.4/vocab/starter:rvocab:2528",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "依托熟词 product 拆解，音节与释义明确，易于掌握。",
+        "itemId": "L2.4/vocab/starter:rvocab:1479",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合 factory 拆词并关联本课 manufactured in 用法，很实用。",
+        "itemId": "L2.4/vocab/starter:rvocab:2056",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根助记、音节划分与中文释义清楚，无理解障碍。",
+        "itemId": "L2.4/vocab/starter:rvocab:2461",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "关联 novel 释义并提醒双写 n，音标与词义准确易记。",
+        "itemId": "L2.4/vocab/starter:rvocab:0447",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词拆分直观，释义明确，对 A2/B1 非常友好。",
+        "itemId": "L2.4/vocab/v6:vocab:L2.4:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根形象并给出 remove 等熟词替换，便于写作记忆。",
+        "itemId": "L2.4/vocab/starter:rvocab:0130",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "20余个B2/C1词（aviation、hazardous、layoffs等）无词级注释，长难句密集，坡度陡升。",
+        "itemId": "L2.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，词汇无障碍，解析拆解清晰；双分词连环嵌套略高于讲义例句，但可接受。",
+        "itemId": "L2.4/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文链第2步“数据核对”在英文句中完全缺失，易困惑；且缺解析，选错 eliminate 不知为何。",
+        "itemId": "L2.4/drill/1:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法提示清晰，紧扣讲义例句；若能补充为何不选 meets/manufacturing 会更有帮助。",
+        "itemId": "L2.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务清楚、坡度合理，超纲词可由中文推断；提示讲清正确用法，未说明干扰项为何错。",
+        "itemId": "L2.4/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同义替换紧扣本课目标词，中英对照与替换类型清楚，实用且无生词障碍。",
+        "itemId": "L2.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课同时新引入“分词作后置定语”和“句尾 , doing... 结果伴随状语”两个不同句法功能的新语法点，触发课级否决；另微阅读超纲词过多、难度陡升，因果链练习中英文不匹配且缺解析。",
+      "newGrammarPoints": [
+        "-ing/-ed 分词作后置定语（缩略定语从句）",
+        "句尾 , doing... 现在分词作结果/伴随状语"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

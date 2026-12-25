@@ -1,0 +1,40 @@
+{
+  "solver": 2,
+  "unitId": "L2.9",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "录音说 “Wait right outside the main reception.”",
+        "note": "",
+        "unitKey": "L2.9/slide/L2.9_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "公园地图与导览题常考“展馆/亭阁”（pavilion）与“纪念品”（souvenir）",
+        "note": "",
+        "unitKey": "L2.9/slide/L2.9_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Ticket prices cover coach transport and museum entry, but personal travel insurance is extra.",
+        "note": "",
+        "unitKey": "L2.9/slide/L2.9_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Complimentary refreshments are served on the upper deck during the return voyage, and guests can buy a ceramic souvenir before returning downtown.",
+        "note": "",
+        "unitKey": "L2.9/microReading::cc"
+      },
+      {
+        "answer": "Every passenger can collect a printed tour itinerary at the hotel reception.",
+        "evidence": "中文要求“每位乘客都可以在酒店前台领取一份印好的旅行日程表。”；句法主干为 Every passenger (主语) + can collect (谓语) + a printed tour itinerary (宾语) + at the hotel reception (地点状语)，排除干扰项 every passengers 和 a printed tour itinery。",
+        "note": "",
+        "unitKey": "L2.9/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

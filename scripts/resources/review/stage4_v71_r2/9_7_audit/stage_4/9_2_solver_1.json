@@ -1,0 +1,105 @@
+{
+  "stageId": "stage_4",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "The wooden tea pavilion stands directly opposite the old stone mill and adjacent to the rose garden.",
+        "evidence": "中文提示：“木制茶亭坐落在老石磨坊的正对面，并且紧挨着玫瑰园。” 句法主干：The wooden tea pavilion (主语) + stands directly opposite the old stone mill (谓语及方位补语1) + and adjacent to the rose garden (并列方位补语2)。",
+        "note": "SOLVABLE: 选出5个有效词块并排除2个干扰项（corridor junctions、on circular reception），语序唯一。",
+        "unitKey": "L4.1/drill/6:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "pottery",
+        "evidence": "They inspect every bottle by colour so air jets can remove broken pottery before crushing begins.",
+        "note": "SOLVABLE: 音频原词直接匹配“air jets can remove broken ____”，符合 ONE WORD ONLY。",
+        "unitKey": "L4.2/drill/4:gap_completion::gap0"
+      },
+      {
+        "answer": "filter",
+        "evidence": "The crushed glass passes through a steel filter that removes metal lids.",
+        "note": "SOLVABLE: 音频原词直接匹配“passes through a steel ____”，符合 ONE WORD ONLY。",
+        "unitKey": "L4.2/drill/4:gap_completion::gap1"
+      },
+      {
+        "answer": "packaging",
+        "evidence": "Finally, warm air dries the clean glass prior to cardboard packaging.",
+        "note": "SOLVABLE: 音频原词直接匹配“prior to cardboard ____”，符合 ONE WORD ONLY。",
+        "unitKey": "L4.2/drill/4:gap_completion::gap2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Walk north from the Main Entrance to Reception, then look east past the Toolshed. The Glass Orchid House sits immediately adjacent to the Toolshed on the east boundary.",
+        "note": "SOLVABLE: Toolshed 位于 (3, 3)，正东方向且在东边界处为 (4, 3)，对应槽位 B（索引 1）。",
+        "unitKey": "L4.1/drill/4:map_labelling::place0"
+      },
+      {
+        "answer": "4",
+        "evidence": "From Reception, walk straight north past the Circular Pond right to the northern edge of the park. The Bamboo Tea Pavilion stands directly north of the Circular Pond.",
+        "note": "SOLVABLE: Circular Pond 位于 (2, 1)，正北方向公园北边界处为 (2, 0)，对应槽位 E（索引 4）。",
+        "unitKey": "L4.1/drill/4:map_labelling::place1"
+      },
+      {
+        "answer": "5",
+        "evidence": "Finally, back at the Main Entrance, follow the southern path all the way into the south-west corner for the Herb Garden.",
+        "note": "SOLVABLE: 园区西南角为 (0, 4)，对应槽位 F（索引 5）。",
+        "unitKey": "L4.1/drill/4:map_labelling::place2"
+      },
+      {
+        "answer": "2",
+        "evidence": "词干：postpone the opening event；对应选项[2]：put the launch back by a week（postpone = put ... back；opening event = launch）。",
+        "note": "SOLVABLE: 语义唯一对应选项 2。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "词干：a severe staff shortage；对应选项[0]：too few trained staff are available（staff shortage = too few ... staff are available）。",
+        "note": "SOLVABLE: 语义唯一对应选项 0。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "词干：items are not permitted；对应选项[1]：rules strictly prohibit those items（not permitted = strictly prohibit）。",
+        "note": "SOLVABLE: 语义唯一对应选项 1。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "词干：cameras, tripods, and flash units；对应选项[3]：photography equipment（具体摄影器材列举对应总称）。",
+        "note": "SOLVABLE: 语义唯一对应选项 3。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "词干：make a valid argument；对应选项[2]：raise a well-founded point（valid argument = well-founded point）。",
+        "note": "SOLVABLE: 语义唯一对应选项 2。",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "词干：remain dubious about；对应选项[0]：express concerns about accuracy（dubious = express concerns about accuracy）。",
+        "note": "SOLVABLE: 语义唯一对应选项 0。",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "词干：I couldn't agree more；对应选项[3]：completely share the same view（完全赞同）。",
+        "note": "SOLVABLE: 语义唯一对应选项 3。",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "词干：phone calls, mail, and tablet forms；对应选项[1]：data collection methods（具体调研收集方式列举对应总称）。",
+        "note": "SOLVABLE: 语义唯一对应选项 1。",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Club rules strictly prohibit glass bottles near the pool, and builders plan to renovate the indoor changing rooms.",
+        "note": "SOLVABLE: strictly prohibit glass bottles 对应 glass bottles are not permitted，选项[1]为 bottles。",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "丹麦清洁能源常识",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "家庭回收常见考点",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "交通趋势常见搭配",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "通勤常见主题",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "两下降一上升辨析",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "电子书超越纸质常识",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "风电超越天然气合理",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "博物馆占比最常见",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "教育医疗占比更高",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "地图题现在完成时",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "方位描述更自然",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "建筑改造常见表达",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "回收起点与终点逻辑",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一工业流程异类项",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "检验工序先后逻辑",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "过滤步骤常见项",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "让步转折句式更完整",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "核心论点句最典型",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "青少年无偿劳动母题",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "最常见对比城市",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "PEEL主题句特征",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "总起观点句特征",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与交通拥堵主题呼应",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "传统教材必要性立场",
+        "unitKey": "L5.8/slide/L5.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "网课利弊常见话题",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "地道高分总结句式",
+        "unitKey": "L5.8/slide/L5.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与建筑设计话题呼应",
+        "unitKey": "L5.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一支持方立场",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "明确表达个人观点",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "混合办公契合折中",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "弹性办公相关群体",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "无现金对老年人障碍",
+        "unitKey": "L5.10/slide/L5.10_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "数字支付核心优势",
+        "unitKey": "L5.10/slide/L5.10_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "递进与小微企业呼应",
+        "unitKey": "L5.10/slide/L5.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "商业贷款服务常见",
+        "unitKey": "L5.10/microReading::cc"
+      }
+    ]
+  }
+}

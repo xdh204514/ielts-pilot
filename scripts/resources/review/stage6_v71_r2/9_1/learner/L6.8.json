@@ -1,0 +1,257 @@
+{
+  "unitId": "L6.8",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与例句译文清晰，核心词注释到位；解析解释了正确词义，若补充干扰项释义会更便于排错。",
+        "itemId": "L6.8/slide/L6.8_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四维诊断分类清楚，题干情境贴切、解析排除了干扰项；但示例中的高阶词corroborate未附中文注释。",
+        "itemId": "L6.8/slide/L6.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "48小时复习策略清晰实用，目标词注释与例句译文完整，快检题干明确且解析直接点出核心原则。",
+        "itemId": "L6.8/slide/L6.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词性和中文释义清晰，结合找准病根的语境便于理解记忆，符合收官课词汇难度。",
+        "itemId": "L6.8/vocab/lex:read:diagnostic",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解直观清晰，紧扣雅思同义替换核心场景，释义和发音标注完整易懂。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解与中文释义准确清楚，贴合本课间隔复习与记忆留存主题，容易掌握。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特意标注了不可数名词属性和重音位置，可避免误加复数，释义准确贴合连考场景。",
+        "itemId": "L6.8/vocab/lex:listen:scene_health_psychology:stamina",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "从校准仪器到调整配速的引申讲解很直观，音标与音节切分清楚，便于快速记忆。",
+        "itemId": "L6.8/vocab/lex:listen:scene_science_technology:calibrate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基于熟词method加后缀推导，记忆负担低，释义清晰且在本课复盘语境中高频复现。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确点出中性词感情色彩及常用搭配culminate in，对写作选词非常实用。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "有目标词、keyVocab和全文译文，题解精准；但约800词作微阅读偏长且末段重复，少数B2词未单注。",
+        "itemId": "L6.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，解析逐项排除干扰很实用；但工程类词汇turbine、transformer、gales等无注释。",
+        "itemId": "L6.8/drill/0:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词限和模板清晰，解析给出同义替换与四空词义；但utility、substations、reroute等词无注释。",
+        "itemId": "L6.8/drill/1:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语音提示明确给出音节数、词性及中文词义，两空均为本课词汇卡核心词，承接板书例句很平滑。",
+        "itemId": "L6.8/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组同义替换全部对应本课核心词，配有中文释义与改写类型标注，难度平和且练习目标明确。",
+        "itemId": "L6.8/drill/3:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示和证据句定位清楚，仅单句语篇且复用本课核心词，解析准确说明同义对应关系。",
+        "itemId": "L6.8/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示明确，精准复现本课多个目标词，解析直接指出原文与题干的矛盾点，易懂好用。",
+        "itemId": "L6.8/drill/5:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与前两题构成完整TFNG梯度，提示和证据句清楚，解析点明原文未作早晚对比，帮人看懂NG判据。",
+        "itemId": "L6.8/drill/6:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法提示极清晰，直接点出单复数与help后动词原形两处干扰项原因，易于排错。",
+        "itemId": "L6.8/drill/7:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接板书3例句与本课目标词，语法提示清晰解释动名词作主语用单数及两个干扰块错误原因。",
+        "itemId": "L6.8/drill/8:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、词限与段落定位清晰，8个keyVocab覆盖医疗核心词与填空答案，14题解析详尽；限时全题型强度略高。",
+        "itemId": "L6.8/drill/9:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接L6.7盲打与排雷，题干和清单清晰；但范文长难句及equity、hurdles等高阶词缺注释译文。",
+        "itemId": "L6.8/drill/10:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为六阶60课收官冲刺课，未引入新语法点（句型练习仅复习主谓一致、动名词短语作主语及help后接动词原形等已学语法）。整体紧承L6.7计时写作并平滑拓展至听读写全真模考与复盘闭环，指令和解析非常扎实；主要改进点在于微阅读篇幅略偏长（约800词且末段重复），以及听力模考和写作范文中部分专业词/高阶词缺少注释或译文。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

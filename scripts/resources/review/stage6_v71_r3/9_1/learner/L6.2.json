@@ -1,0 +1,237 @@
+{
+  "unitId": "L6.2",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和节奏规律清晰，例句配翻译与词块标注，承接上节短句自然，解析能区分过短与过长弊端。",
+        "itemId": "L6.2/slide/L6.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三组态度壳实用易懂，解析覆盖所有选项；但例句中的 venues 和 go-to 在板书里缺行内中文释义。",
+        "itemId": "L6.2/slide/L6.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "今昔对比句型承接上节过去时很自然，解析清楚；但选择题干扰项里的 pricey、venues 未附中文注释。",
+        "itemId": "L6.2/slide/L6.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、释义与高频搭配齐全，重音标注清楚，贴合日常话题难度适中。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 un-+wind 拆解词源并标清读音，避免误读为“风”，直观好记。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明英美拼写差异及室内场景用法，音标与中文释义清楚，易于掌握。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与典型搭配场景清晰，释义准确，符合本课 Part 1 日常语境。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "名动两用与次音节重音标注明确，中文释义具体，适合日常通勤话题。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借 priority 联想记忆并标出英式 -ise 拼写，重音清晰，衔接后文句型。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由 reason+-able 拆解直观易懂，属 B1 核心词，顺利衔接微阅读主题。",
+        "itemId": "L6.2/vocab/lex:read:reasonable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "约830词且含十余句30+词长难句，对微阅读过重；二十余个B2-C1词未注且末段译文漏句。",
+        "itemId": "L6.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三句9-13词短句紧扣20秒公式与本课词汇，逐句配中文，指令清晰且坡度顺滑。",
+        "itemId": "L6.2/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三句10-12词短句操练今昔对比并附全中文对照，衔接板书与上节过去时自然流畅。",
+        "itemId": "L6.2/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和词块清楚，语法提示准确说明动名词主语单数谓语与 way to do 规则。",
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用板书1语境，词块量适中，提示讲清第三人称单数 starts 与副词 smoothly 用法。",
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧贴板书3句型，提示讲清 used to+原形与一般现在时谓语，坡度与纠错都清晰。",
+        "itemId": "L6.2/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句型操练延续顺畅，但提示未解释为何 prioritise 后接动名词而非不定式，略简略。",
+        "itemId": "L6.2/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组短语精准巩固本课四个核心词，附中文释义与替换类型，难度适中。",
+        "itemId": "L6.2/drill/6:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单句听写聚焦本课词汇，提示贴心提醒英式 -ise 拼写与音节数，指令明确。",
+        "itemId": "L6.2/drill/7:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "13题解析详尽、段落清楚；但无译文且正文与题干缺大量B2-C1生词注（如optical、municipal）。",
+        "itemId": "L6.2/drill/8:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课仅引入1个新语法点（used to+原形搭配whereas nowadays的今昔对比多时态句型），动名词作主语等属前序基础复现；口语板书、词汇与操练坡度合理，但微阅读篇幅与长难句陡升，且两篇长阅读对A2-B1学习者的超纲词注释均明显不足。",
+      "newGrammarPoints": [
+        "used to + 动词原形 与 whereas nowadays 引导的今昔对比多时态句型"
+      ],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/1:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/3:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.9/drill/4:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "To protect fragile coral ecosystems, many countries are limiting building near beaches.",
+        "ambiguous": true,
+        "counterArgument": "将目的不定式短语前置（to protect + fragile coral ecosystems + many countries + are limiting + building near beaches）完全使用同一组5个正确词块，在英语语法和雅思写作中非常自然地道（本课前文阅读 D 段末尾原句也正是采用目的不定式前置结构 'To protect marine biodiversity and limit habitat loss, many governments now restrict coastal building...'），且语义上完全忠实于中文提示“许多国家正在限制海滩附近的建设以保护脆弱的珊瑚生态系统”。由于给定词块本身均不含大小写与标点（且双模式练习中包含自由输入模式，grammarHint 仅为辅助提示而非硬性语序限制），若系统仅接受目的状语后置的唯一标准答案，会误判前置目的不定式这一完全成立的正确语序。",
+        "unitKey": "L3.9/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

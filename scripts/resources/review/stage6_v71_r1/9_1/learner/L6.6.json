@@ -1,0 +1,213 @@
+{
+  "unitId": "L6.6",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "配速策略和检测题表述清楚，例句附完整中译且含目标词 chronological，坡度与解析均合适。",
+        "itemId": "L6.6/slide/L6.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "平行阅读与让步句速判讲解清晰，例句目标词均有注释和中译，解析区分了全部三个选项词义。",
+        "itemId": "L6.6/slide/L6.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "FALSE 与 NG 界线清楚，例句配中译和结构标注，检测题及解析直击无依据比较陷阱。",
+        "itemId": "L6.6/slide/L6.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根拆解（chron+log+-ical）清晰实用，适合冲刺阶段记忆。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "corroborate 偏高阶难词，重音和释义清楚，但缺少词根助记，对 A2-B1 稍难记。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:02",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "contra-+dict 词根拆解直观好记，音标音节和释义完整，贴合阅读反义考点。",
+        "itemId": "L6.6/vocab/lex:read:contradict",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音和释义清楚，词本身偏 C1 学术词，缺少词根记忆提示，略有背诵压力。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:04",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与学术场景释义清晰，作为 C1 实证高频词略有难度，未配词根联想助记。",
+        "itemId": "L6.6/vocab/lex:read:empirical",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了英美拼写差异（sceptical/skeptical）及重音，对机考非常实用。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和自然地理场景提示清楚，贴合本课冰川微阅读主题，易于掌握。",
+        "itemId": "L6.6/vocab/lex:listen:scene_environment_wildlife:glacier",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "微阅读超 820 词且全文未分段、多句逾 35 词，坡度跳升过陡；末段缺译文且含未注难词，但题解清楚。",
+        "itemId": "L6.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4 组同义改写均对应本课目标词，题干英文平实并附中文与替换类型，坡度顺滑。",
+        "itemId": "L6.6/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示和解析直击无依据比较，坡度衔接顺畅；prehistoric atmospheres 等背景词未注。",
+        "itemId": "L6.6/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合让步句与FALSE判定，解析点明contradict与support反义冲突；shallow等词未注。",
+        "itemId": "L6.6/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点选要求极其明确，承接板书例句坡度好；解析提到从 0 计数的“索引 6/8/12”对学生略显晦涩。",
+        "itemId": "L6.6/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中译和语序提示清晰、词汇均已覆盖；但提示几乎直接给出原句，且未解析两个干扰项错因。",
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写模板与音节词义提示明确，聚焦 chronological 和 empirical 两个目标词，衔接自然。",
+        "itemId": "L6.6/drill/5:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "6段模考结构清、解析定位准；但题干含未注难词municipal/Sumerian，且q8引文与原文不符。",
+        "itemId": "L6.6/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为阶段六考前冲刺策略课，聚焦阅读配速、平行定位与TFNG辨析，未引入新的独立语法点（让步从句、过去分词定状语等均属考前复现应用）。整体指令清楚、大部分练习衔接顺滑，但微阅读高达820余词且全文未分段、末段缺译文，对A2-B1学习者坡度跳升过陡；全真模考题干亦残留少量未注高阶词及个别引文出入。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

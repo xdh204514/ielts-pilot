@@ -1,0 +1,153 @@
+{
+  "unitId": "placement_b1",
+  "stageId": "placement",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_a2_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_a2_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_a2_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_b1_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_b1_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_b1_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_b2_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_b2_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_b2_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_c1_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_c1_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_voc_c1_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_a2_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_a2_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_a2_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_b1_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_b1_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_b1_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_b2_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_b2_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_b2_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_c1_1::cat"
+      },
+      {
+        "alternativeAnswer": "0 (横跨峡谷修建的混凝土大坝)",
+        "ambiguous": true,
+        "counterArgument": "在英语语法与语言学中，“逻辑主语”（logical subject）存在两种权威且通用的界定：在国内英语教学的独立主格/非谓语体系中，它指非谓语动词的名义主语（即处于被动关系的受事 Their spawning streams，选项 2）；但在标准英语语法与普通语言学（如 Quirk 等权威语法、《牛津英语语法词典》、Merriam-Webster 及现代汉语语言学）中，被动结构“X (be) V-ed by Y”里的“逻辑主语”专指动作的语义施事者（by 后的 concrete dams，选项 0），而 Their spawning streams 被称为语法主语/逻辑宾语。本题直接设问“blocked 的逻辑主语是？”，且句中明确出现施事短语 by concrete dams 并将其列为选项 0，未限定为“与过去分词构成被动关系的语法主语/受事”，因此按标准语言学定义选择选项 0 同样站得住脚。",
+        "unitKey": "placement/cat_gra_c1_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_gra_c1_3::cat"
+      }
+    ]
+  }
+}

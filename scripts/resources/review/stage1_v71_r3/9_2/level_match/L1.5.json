@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.5",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s1",
+        "note": "选 in。板书例句和讲解直接说明大空间或居住区域用 in（in a quiet suburb），词汇 suburb 为本课目标词，其余词为 A2 基础词，题干清晰无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s2",
+        "note": "选 by train。板书讲解和例句明确给出“by + 交通工具单数（不加冠词）”及例句中的 by train，centre 为本课目标词，其余词汇基础，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s3",
+        "note": "选 at。讲解明确指出具体钟点前用 at，句子中的 train、leaves、seven thirty 均为 A2 基础词，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/microReading",
+        "note": "选 火车（by train）。短文中 suburb、centre、morning、journey、district、facility、convenient 均为本课 targetVocab，其余词汇（如 cousin、weekday、station、office、daily、exercise）及句型均在 A2 范围内，能顺利定位信息。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/0:svo_spotter",
+        "note": "依次点选 journey、takes、minutes。结合 L1.4 学过的 SVO 主干与本课剥离介词短语（to town、by bus）的要求可顺利完成，指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/1:sentence_dictation",
+        "note": "[0] 填 at，[1] 填 in。语音提示清楚区分了具体点位（at the bus stop）和较大居住区域（in a quiet suburb），词汇均为 A2 基础词与本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "note": "拼出 We go to school by bus（注意 capitalize 句首及选择 go 而非 goes、by bus 而非 by a bus）。综合考查 L1.4 主谓一致和 L1.5 by + 交通工具，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "note": "拼出 This sports facility opens at seven in the morning。综合考查 L1.4 第三人称单数 opens 与本课时间介词 at/in 及目标词 facility、morning，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/4:causal_chain_builder",
+        "note": "[0] 填 suburb，[1] 填 journey。wordBank 均为本课目标词，结合中文提示链（直达火车、晨间通勤行程）可顺畅理解 Direct 及整句语义并完成填空。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/5:guided_listening_cloze",
+        "note": "填入 facility。空前提示与语法提示（表示“场馆、设施”的单数名词）清晰指向本课目标词 facility，句中 east、district 及一般过去时 opened 均不构成 A2 理解障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

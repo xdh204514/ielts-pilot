@@ -1,0 +1,18 @@
+{
+  "round": 1,
+  "batch": 23,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "Illogical English and EN/ZH mismatch in example: `exampleEn` says \"This fabric stays comfortable because of its elastic waistband\" (a fabric does not have a waistband), while `exampleZh` silently alters \"fabric\" to \"衣物\" (garment) to make sense.",
+        "word": "elastic"
+      },
+      {
+        "reason": "Unnatural/unidiomatic English in `exampleEn`: \"inside a parenthesis\" misuses the singular form; a year is placed \"in parentheses\" or \"inside parentheses\" (a single parenthesis cannot enclose text).",
+        "word": "parenthesis"
+      }
+    ],
+    "summary": "Reviewed 120 bilingual lexicon entries against POS accuracy, EN/ZH semantic alignment, and natural English criteria; 118 passed and 2 were rejected (`elastic`, `parenthesis`)."
+  }
+}

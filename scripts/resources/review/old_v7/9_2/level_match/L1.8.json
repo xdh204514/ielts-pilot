@@ -1,0 +1,68 @@
+{
+  "lessonId": "L1.8",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "note": "选 A（Wednesday, February）。讲解中的哑音字母拆音节和首字母大写规则非常清楚，题目和选项完全无理解障碍（例句中的 annual、photography 虽略偏 B1，但不影响理解例句大意与作答）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s2",
+        "note": "选 B（equipment）。不可数名词不加 a/an、不加 -s 的讲解直白，题干与选项词汇在 A2 水平内，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s3",
+        "note": "选 C（仅填写单个核心名词 entrance）。题目指令和英文题干（pick up tickets at the ______）都很基础，能直接理解并做对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L1.8/microReading",
+        "note": "虽然题目只问第三句的 luggage 和 equipment，可以选出 B（不可数名词不加 a/an 且不加 -s），但作为 A2 水平考生阅读整篇短文原文时，第一句和第三、四句出现多个未注释的 B2–C1 超纲词（municipal、sculpture、amateur、curators），导致无法顺畅读懂短文首尾句大意（gallery、lockers、courtyard 等词对 A2 也略偏难）。",
+        "stuckWords": [
+          "municipal",
+          "sculpture",
+          "amateur",
+          "curators"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/0:sentence_dictation",
+        "note": "填空为 brochure、Wednesday、February，均为本课 targetVocab；其余词（Visitors, collect, a, free, on, fourteenth）均在 A2 范围内，听写提示虽有轻微术语（如法语借词、摩擦音）但不妨碍理解与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/1:sentence_dictation",
+        "note": "填空为 luggage、equipment、entrance，均为本课 targetVocab；句子其余词汇（Guests, leave, heavy, downstairs, borrow, audio）均可理解，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/2:guided_listening_cloze",
+        "note": "结合空前 an 与语境可预判并写出 exhibition（本课 targetVocab）；上下文词汇（gallery, organize, modern, wildlife, photographs）在结合本课内容后不影响理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/3:guided_listening_cloze",
+        "note": "结合 every ______ morning 与本课星期专有名词规则可填 Wednesday；题干整体可读（overseas 略偏 B1 但不影响判断空缺信息）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "note": "能顺利排除拼写错误干扰项（on Wensday mornings, / heavy luggages），选出正确词块拼出句子（on Wednesday mornings, tourists must store heavy luggage at the north entrance）。（注：词块 on Wednesday mornings, 首字母小写且带末尾逗号，若放句首会有轻微格式别扭，但不构成语言理解障碍。）",
+        "stuckWords": []
+      }
+    ]
+  }
+}

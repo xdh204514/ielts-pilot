@@ -1,0 +1,279 @@
+{
+  "unitId": "placement_b1",
+  "stageId": "placement",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "A2词汇摸底题，指令明确，例句简短无超纲干扰词，坡度合适；分级测试无逐题解析属正常。",
+        "itemId": "placement/cat_voc_a2_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，语境句全为A2基础词，无干扰生词，难度贴合A2分级定位；分级题不设解析。",
+        "itemId": "placement/cat_voc_a2_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，句长适中；semester略偏B1但不碍作答，选项“在线续借”略混入online词义。",
+        "itemId": "placement/cat_voc_a2_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，A2升B1坡度平缓；但例句中Timber与costly略超B1且无注释，轻微增加理解负担。",
+        "itemId": "placement/cat_voc_b1_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“哪组同义表达”与单项中文释义略不符；goggles超纲无注释，mandatory偏B1上限，整体可懂。",
+        "itemId": "placement/cat_voc_b1_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，目标词符合B1；但配句municipal、council、suburban偏难且无注释，削弱语境辅助。",
+        "itemId": "placement/cat_voc_b1_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，deteriorate贴合B2定位，句长简短；配句Estuary属偏僻词且无注释，略有干扰。",
+        "itemId": "placement/cat_voc_b2_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，句长精炼，符合B2定位；配句Subsidised与congestion对低阶较难，但契合B2拔高。",
+        "itemId": "placement/cat_voc_b2_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，考点贴合B2地图题；但配句seedling nursery、glasshouse偏生僻无注释，略增负担。",
+        "itemId": "placement/cat_voc_b2_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰并标明C1层级，句长精炼；配句含学术词无注释，但作为C1摸底题属合理区分度设计。",
+        "itemId": "placement/cat_voc_c1_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“表示什么逻辑关系”问法略偏，实际考词义但仍易懂；全句C1学术词无注释，符合C1摸底区分度。",
+        "itemId": "placement/cat_voc_c1_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，例句语境通俗易懂，精准聚焦C1目标词ephemeral本身，无多余生词干扰，坡度极佳。",
+        "itemId": "placement/cat_voc_c1_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令直观清晰，A2基础主干定位坡度合理；句中faculty与submit略偏B1/B2无注释，但不妨碍判断。",
+        "itemId": "placement/cat_gra_a2_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，全句均为A2常见词无生词障碍，一般过去时考点基础、坡度平滑。",
+        "itemId": "placement/cat_gra_a2_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，中文原意明确无生词门槛，精准考查中式连词误用；另far from metro似漏定冠词the。",
+        "itemId": "placement/cat_gra_a2_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，中文选项降低了substantially等词的生词负担；句长增至18词，升至B1让步句坡度合理。",
+        "itemId": "placement/cat_gra_b1_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干说从句“指代”略欠严谨但可懂；tidal marsh等词超B1且无注释，幸有中文选项间接释义缓解。",
+        "itemId": "placement/cat_gra_b1_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令可懂；但B1语法题含manuscripts、beneath、medieval等超纲词无注释，干扰判读。",
+        "itemId": "placement/cat_gra_b1_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，长句定语拆解符合B2层级；生词略多但题干与中文选项均给出对应释义，未造成词汇障碍。",
+        "itemId": "placement/cat_gra_b2_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，给出完整中文句意无生词门槛，现在分词作结果状语考点贴合雅思B2写作要求。",
+        "itemId": "placement/cat_gra_b2_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，原意完整给出无词汇障碍，形式主语与中式错误辨析贴合B2层级，坡度自然。",
+        "itemId": "placement/cat_gra_b2_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，否定倒装与双重否定逻辑符合C1层级；配句学术词无注释但中文选项有所呼应，区分度佳。",
+        "itemId": "placement/cat_gra_c1_1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，“独立主格/逻辑主语”对A2/B1略专业但符合C1定位；中文选项覆写生词，坡度合理。",
+        "itemId": "placement/cat_gra_c1_2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干问“低估了什么”而正确项偏答“揭示的结论”，略拗口但不影响选对；C1嵌套句难度与术语匹配定位。",
+        "itemId": "placement/cat_gra_c1_3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批次为CAT分级摸底题库（A2–C1词汇与语法各12题），并非新授课，不引入新语法点，故不触发多语法点否决；分级题无逐题解析属正常设计，解析维度按不适用计5分。整体指令清楚、A2至C1梯次清晰，但placement/cat_gra_b1_3作为B1语法题且为纯英选项，句中manuscripts、preserved、beneath、cathedral、medieval等多词超纲无注释，干扰语法判断；另cat_voc_b1_3、cat_voc_b2_1、cat_voc_b2_3、cat_gra_b1_2载体词偏难，建议适度降低配句词汇门槛。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

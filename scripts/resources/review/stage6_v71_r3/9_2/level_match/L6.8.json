@@ -1,0 +1,99 @@
+{
+  "lessonId": "L6.8",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/slide/L6.8_s1",
+        "note": "中文讲解与题干清晰，答案明确为“每周 1~2 次”；例句中的 stamina 与 calibrate 属于本课 targetVocab，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/slide/L6.8_s2",
+        "note": "四维错因分类清楚，根据题干听懂词义但拼错字母可直接选出“语音或拼写失误”；例句词汇均为本课 targetVocab，讲解中的 corroborate 也有“同义改写”中文语境提示。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/slide/L6.8_s3",
+        "note": "板书要求明确，目标时长直接对应“约 60 分钟”；例句中的 retention 和 culminate 为本课 targetVocab，其余词汇符合 B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/microReading",
+        "note": "短文结构清晰、句式和词汇均处于 B2 阶段考生可理解范围（siesta 在上下文中有完整释义，stamina、calibrate、methodical、diagnostic、synonymous、retention、culminate 为本课 targetVocab），可准确定位到“30 至 60 分钟”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/0:mcq_single",
+        "note": "学术三人讨论语境自然，专业背景词（dissertation、turbine、archive、invoices 等）均在 B2 雅思听力常见范围内，三道单选题定位与排除干扰清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/1:gap_completion",
+        "note": "Part 4 讲座文本逻辑清楚，四个单空原词（turbines、batteries、sensors、subsidies）与笔记同义改写对应明确，词汇难度符合 Stage 6 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/2:sentence_dictation",
+        "note": "听写句重点考查本课 targetVocab（stamina、calibrate），并附有清晰的音节与词性提示，其余句式词汇简单明了。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/3:paraphrase_reflex",
+        "note": "四组同义改写配对均围绕本课 targetVocab（synonymous、calibrate、methodical、culminate）展开，题干与选项语义对应明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/4:tfng_guided",
+        "note": "原文片段与题干语义一致（TRUE），核心词 retention 属于本课 targetVocab，其余词汇均为 B2 常规词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/5:tfng_guided",
+        "note": "原文明确否定仅贴 careless mistake 标签（never to label...），与题干直接矛盾（FALSE），生词障碍为零。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/6:tfng_guided",
+        "note": "原文未比较早晚复习错题卡对听力分数的影响（NOT GIVEN），句意理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/7:dual_mode_sentence_builder",
+        "note": "拼句考查复数主语与动词原形一致（methodical diagnostic reviews help candidates accurately capture missed synonymous expressions），目标词与句法均在掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/8:dual_mode_sentence_builder",
+        "note": "动名词短语作主语搭配单数谓语动词（strengthens / helps），结合本课 targetVocab（retention、culminate），结构清晰无歧义。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/9:reading_endurance_sprint",
+        "note": "Passage 3 医学科普文本语言平实，专业词（malaria、mutations、penicillin、transplant、radiation、prescribe、reserve、viral）已在 keyVocab 中给出中文注释，14 道题（段落标题、TFNG、单空填空、单选）指令与定位均无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.8/drill/10:paragraph_writing",
+        "note": "Task 2 教育科技利弊题干简明易懂，要求必用的三个词（methodical、retention、culminate）均为本课 targetVocab，字数与限时要求清楚。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

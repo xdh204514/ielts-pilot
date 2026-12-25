@@ -21,6 +21,11 @@ import {
 } from '../engine/fsrsScheduler';
 import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
 import { computePureCharDiff, isAnswerAccepted, type PureSpellDiffResult } from '../engine/spellDiff';
+import {
+  formatMaskedWordHint,
+  normalizeSpellingRamp,
+  spellingTierLabel,
+} from '../engine/spellingRamp';
 import type { UserProfileRecord } from '../types/pack';
 
 interface FsrsViewProps {
@@ -68,6 +73,14 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const allCards = useLiveQuery(() => db.fsrsCards.orderBy('due').toArray(), []);
   const chapters = useLiveQuery(() => db.chapterMeta.toArray(), []);
   const mistakes = useLiveQuery(() => db.mistakeLedger.orderBy('ts').reverse().limit(100).toArray(), []);
+  const lexCounts = useLiveQuery(async () => {
+    const [reading, listening, collocation] = await Promise.all([
+      db.readingVocabItems.count(),
+      db.listeningItems.count(),
+      db.collocationItems.count(),
+    ]);
+    return { reading, listening, collocation, total: reading + listening + collocation };
+  }, []);
 
   // Review state
   const [nowCutoff, setNowCutoff] = useState(() => Date.now());
@@ -114,7 +127,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
             phonetic: x.phonetic,
             pos: x.pos,
             zh: x.zh,
-            badge: x.isTestPoint ? '高频同义考点' : x.chapterTitle.split('·')[0],
+            badge: x.ieltsFocus ? '学术聚焦词' : x.cefr || x.chapterTitle.split('·')[0],
           }));
       }
       if (!activeUnitId) return [];
@@ -125,7 +138,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
         phonetic: x.phonetic,
         pos: x.pos,
         zh: x.zh,
-        badge: x.isTestPoint ? '高频同义考点' : '',
+        badge: x.ieltsFocus ? '学术聚焦词' : x.cefr || '',
       }));
     }
 
@@ -426,7 +439,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                 subTab === 'catalog' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
-              四千词分仓词库 (4,480)
+              分仓词库 ({lexCounts?.total ?? '…'})
             </button>
             <button
               type="button"
@@ -499,7 +512,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
               <div className="text-4xl">✨</div>
               <div className="text-lg font-extrabold">今日待复习卡片已全部清空！</div>
               <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-                记忆引擎已为你将 {allCards?.length || 0} 张卡片排入最佳复习时间点。你可以从「四千词分仓词库」挑选一个新单元加入学习，或继续下一科训练。
+                记忆引擎已为你将 {allCards?.length || 0} 张卡片排入最佳复习时间点。你可以从「分仓词库」挑选一个新单元加入学习，或继续下一科训练。
               </p>
               <div className="flex flex-wrap justify-center gap-3 pt-1 text-xs">
                 <button
@@ -507,7 +520,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                   onClick={() => setSubTab('catalog')}
                   className="px-5 py-2.5 rounded-2xl bg-blue-600 text-white font-bold"
                 >
-                  📚 从四千词库添加新单元
+                  📚 从分仓词库添加新单元
                 </button>
                 <button
                   type="button"
@@ -566,10 +579,28 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                   shakeError ? 'animate-shake border-red-400' : ''
                 }`}
               >
-                <div className="flex items-center justify-between text-xs">
-                  <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold text-slate-600 dark:text-slate-300">
-                    {currentCard.source}
-                  </span>
+                <div className="flex items-center justify-between text-xs gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold text-slate-600 dark:text-slate-300">
+                      {currentCard.source}
+                    </span>
+                    {currentCard.snapshot.cardKind === 'listening_spell' && (() => {
+                      const ramp = normalizeSpellingRamp({
+                        tier: currentCard.spellingTier,
+                        consecutiveCorrect: currentCard.spellingStreak,
+                      });
+                      const meta = spellingTierLabel(ramp.tier);
+                      return (
+                        <span
+                          className="px-2.5 py-1 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-bold"
+                          title={meta.desc}
+                        >
+                          {meta.badge}
+                          {ramp.tier < 3 ? ` (${ramp.consecutiveCorrect}/2)` : ''}
+                        </span>
+                      );
+                    })()}
+                  </div>
                   <button
                     type="button"
                     onClick={speakCurrent}
@@ -601,7 +632,38 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                   )}
 
                   {isSpellCard && !flipped && (
-                    <div className="pt-2">
+                    <div className="pt-2 space-y-2.5">
+                      {currentCard.snapshot.cardKind === 'listening_spell' && (() => {
+                        const ramp = normalizeSpellingRamp({
+                          tier: currentCard.spellingTier,
+                          consecutiveCorrect: currentCard.spellingStreak,
+                        });
+                        if (ramp.tier === 1) {
+                          return (
+                            <div className="inline-block px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25">
+                              <div className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
+                                1档跟打模式（对照字母敲写，连续 2 次全对升至 2 档遮盖默写）
+                              </div>
+                              <div className="font-mono text-xl font-extrabold tracking-widest text-indigo-900 dark:text-indigo-200 mt-0.5">
+                                {currentCard.snapshot.word}
+                              </div>
+                            </div>
+                          );
+                        }
+                        if (ramp.tier === 2) {
+                          return (
+                            <div className="inline-block px-4 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/25 text-xs">
+                              <span className="text-blue-700 dark:text-blue-300 font-bold mr-2">
+                                2档遮盖提示（{currentCard.snapshot.word.length} 字母）：
+                              </span>
+                              <span className="font-mono text-base font-extrabold tracking-widest">
+                                {formatMaskedWordHint(currentCard.snapshot.word)}
+                              </span>
+                            </div>
+                          );
+                        }
+                        return null;
+                      })()}
                       {!useSoftKeyboard ? (
                         <div className="max-w-md mx-auto">
                           <input
@@ -792,7 +854,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
         </>
       )}
 
-      {/* ==================== SUB-VIEW 2: 4,480-WORD 3-TIER VOCABULARY EXPLORER ==================== */}
+      {/* ==================== SUB-VIEW 2: 3-TIER VOCABULARY EXPLORER ==================== */}
       {subTab === 'catalog' && (
         <div className="space-y-4">
           <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex flex-wrap items-center justify-between gap-3">
@@ -809,7 +871,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
-                📖 阅读核心认知词 (2,750 · 免盲打速认)
+                📖 学术阅读词 ({lexCounts?.reading ?? '…'} · 免盲打速认)
               </button>
               <button
                 type="button"
@@ -823,7 +885,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
-                🎧 听力必拼核心词 (1,420)
+                🎧 听力拼写核心词 ({lexCounts?.listening ?? '…'})
               </button>
               <button
                 type="button"
@@ -837,7 +899,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
                 }`}
               >
-                ✍️ 说写十大母题词伙 (310)
+                ✍️ 说写话题词伙 ({lexCounts?.collocation ?? '…'})
               </button>
             </div>
 

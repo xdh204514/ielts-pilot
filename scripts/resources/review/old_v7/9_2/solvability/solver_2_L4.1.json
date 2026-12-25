@@ -1,0 +1,100 @@
+{
+  "solver": 2,
+  "unitId": "L4.1",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "每讲完 1~2 个建筑，导游极爱说 `Now, back at the main entrance...` 瞬间重置回起点，笔尖必须跟着按回大门！",
+        "note": "听力重置信号：return to the reception area 提示把笔尖移回 Reception 基准点。",
+        "unitKey": "L4.1/slide/L4.1_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "①【adjacent to / right next to / adjoining】紧挨着隔壁（在走廊或道路的**同一侧**，中间绝不隔马路）",
+        "note": "adjacent to 表示同侧紧邻，对应与图书馆同侧紧挨北边的 A 房间。",
+        "unitKey": "L4.1/slide/L4.1_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "②【right on the bend / curve】正卡在小路或溪流拐弯的弧度顶角上",
+        "note": "拐弯弧度处对应 right on the bend in the path。",
+        "unitKey": "L4.1/slide/L4.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "the heated tropical orchid house sits immediately adjacent to the stone tool shed along the eastern boundary wall ... continue north along the chestnut avenue until you reach the main junction ... our open-sided bamboo tea pavilion stands directly opposite the restored eighteenth-century watermill across the footbridge.",
+        "note": "原文明确指出兰花馆在东侧边界紧邻工具棚，茶亭在北边主岔路口且正对老水车。",
+        "unitKey": "L4.1/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "immediately adjacent to -> right next door to",
+        "note": "两者均表示紧邻、就在隔壁。",
+        "unitKey": "L4.1/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "directly opposite the pond -> facing across the water",
+        "note": "pond 与 water 对应，directly opposite 与 facing across 对应。",
+        "unitKey": "L4.1/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "where the two trails meet -> at the path junction",
+        "note": "两条小路交汇处同义改写为 at the path junction。",
+        "unitKey": "L4.1/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "just past the reception -> not stopping until slightly beyond the desk",
+        "note": "just past 对应 slightly beyond，reception 对应 the desk。",
+        "unitKey": "L4.1/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Step north from the Main Entrance to Reception, then look east past the Tool Shed: the glass Orchid House sits immediately adjacent to the Tool Shed on the eastern boundary.",
+        "note": "Tool Shed 在 (3,3)，东侧紧邻且位于东边界的槽位是 B (4,3)，索引为 1。",
+        "unitKey": "L4.1/drill/4:map_labelling::place0"
+      },
+      {
+        "answer": "4",
+        "evidence": "From Reception, walk straight north past the Circular Pond right to the northern edge of the park—the Bamboo Tea Pavilion stands directly north of the Circular Pond.",
+        "note": "Circular Pond 在 (2,1)，正北且位于北边界的槽位是 E (2,0)，索引为 4。",
+        "unitKey": "L4.1/drill/4:map_labelling::place1"
+      },
+      {
+        "answer": "5",
+        "evidence": "Finally, back at the Main Entrance, follow the southern path all the way into the south-west corner for the Medicinal Herb Garden.",
+        "note": "Main Entrance 在 (2,4) 南侧，西南角槽位是 F (0,4)，索引为 5。",
+        "unitKey": "L4.1/drill/4:map_labelling::place2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Just north of the Main Entrance is the Ticket Desk; the new Cloakroom is immediately adjacent to the Ticket Desk on its west side, before you enter the Central Corridor.",
+        "note": "Ticket Desk 在 (2,3)，其西侧紧邻槽位是 A (1,3)，索引为 0。",
+        "unitKey": "L4.1/drill/5:map_labelling::place0"
+      },
+      {
+        "answer": "3",
+        "evidence": "Walk straight north through the Central Corridor and head right into the far north-east corner of the floor for the Marine Fossil Lab.",
+        "note": "东北角槽位是 D (4,0)，索引为 3。",
+        "unitKey": "L4.1/drill/5:map_labelling::place1"
+      },
+      {
+        "answer": "5",
+        "evidence": "Then, back at the Main Entrance, go east past the Gift Shop—the Children's Discovery Room occupies the south-east corner right next door to the Gift Shop.",
+        "note": "Gift Shop 在 (3,4)，东南角紧邻槽位是 F (4,4)，索引为 5。",
+        "unitKey": "L4.1/drill/5:map_labelling::place2"
+      },
+      {
+        "answer": "Starting from the main entrance, the bamboo tea pavilion stands directly opposite the old watermill and adjacent to the rose garden.",
+        "evidence": "中文要求：从正门入口出发，竹制茶亭坐落在老水车的正对面、紧挨着玫瑰园。句法主干：Starting from the main entrance (状语), the bamboo tea pavilion (主语) stands (系动词) directly opposite the old watermill and adjacent to the rose garden (并列表语/方位状语)。",
+        "note": "剔除干扰词块 corridor junctions 与 on circular reception，其余词块按英文语序拼接并规范大小写和句末句号。",
+        "unitKey": "L4.1/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

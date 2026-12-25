@@ -1,0 +1,80 @@
+{
+  "lessonId": "L3.3",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s1",
+        "note": "作答：pigments。空前有 bright mineral 修饰且没有 a/an，对照原文 vivid mineral pigments 应填复数名词 pigments，且符合限填一词要求。句中 papyrus 和 millennia 虽然不太熟，但结合上下文“scroll fragments”和时间状语“for ...”不影响判断和答题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.3/slide/L3.3_s2",
+        "note": "猜测作答：salt（根据 because 引导原因对应 owing to，且空前需填名词排除 corroded，结合 damp salt 在原因从句作主语可推出 salt）。但原文和题干中围绕空格的核心词 corroded、corrosive 和 parchment 均未加注释且超出 B1→B2 词汇范围，看不懂“腐蚀”和“羊皮纸”的含义，做题时只能靠词性硬猜，无法确认语义。",
+        "stuckWords": [
+          "corroded",
+          "parchment",
+          "corrosive"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s3",
+        "note": "作答：inscription。题干有 a royal ____ 且要求 ONE WORD ONLY，不能带冠词 an 或用复数 inscriptions，直接原词抄写单数 inscription 即可。targetVocab（excavate、intact、inscription）掌握后理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/microReading",
+        "note": "作答：intact 与 inscription。利用 L3.2 定位锚点（mineral、bronze）和本课语法卡槽（kept ... colours [adj]；a tax [noun]），可定位到 keep delicate mineral pigments ... remarkably intact 和 bronze artifact even carried a legible royal inscription recording provincial grain taxes。原文中诸如 lapis lazuli、cinnabar、bitumen-sealed、tensile、collagen、marginalia 等专业生词虽不认识，但属于修饰或细节举例，且通过上下文（如 such as）能判断不影响定位和选出正确答案。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/0:paraphrase_reflex",
+        "note": "作答：unearthed by researchers ↔ excavated by archaeologists；corrosive salt damage ↔ damp salt corroded the surface；coins, pottery, and bronze seals ↔ ancient artifacts；remained completely intact ↔ escaped any structural damage。借助本课 targetVocab 与共同核心词（如 salt）可以顺利配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/1:svo_spotter",
+        "note": "作答：fragments。题干需要填入复数名词，原文中位于 fragile linen 后的复数名词只有 fragments（本课 targetVocab），可准确点选。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/2:gap_completion",
+        "note": "作答：[0] decayed；[1] pigments；[2] radar。根据定位词和语法卡槽可顺利锁定 decayed 和 pigments；第 [2] 空受 ONE WORD ONLY 限制只能从 solar-powered ground radar 中截取 radar。题干中的 subterranean 虽较生僻，但结合后文的 ice 和 carpets/saddles 可顺畅对应原文。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.3/drill/3:gap_completion",
+        "note": "尝试作答：[0] volcanic tuff；[1] illegible flakes；[2] machine-learning algorithms。虽然靠句式平行能大致抓出位置，但本题中多个未注释的超纲生词直接出现在答案槽或题干核心位置：第 1 题答案词 tuff（凝灰岩）以及同句的 seepage 完全看不懂；第 2 题答案包含 illegible；第 3 题题干中的 decipher、non-invasively 以及原文中的 tomography 均超出 B1→B2 水平，严重妨碍理解句子含义与确认答案。",
+        "stuckWords": [
+          "tuff",
+          "seepage",
+          "illegible",
+          "tomography",
+          "decipher",
+          "non-invasively"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/4:tfng_guided",
+        "note": "作答：FALSE。原文明确指出 meltwater 进入后，细菌会 rapidly destroy ancient leather and wool artifacts，与题干中的 remain undamaged 直接矛盾。关键定位词均为本阶段常见词或 targetVocab，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "note": "作答：Owing to minimal moisture inside the arid caves, fragile linen fragments were preserved intact. 所需词块均为本课 targetVocab 和刚刚学过的逻辑连接词 owing to，语序和中文提示对应清晰，干扰项也容易排除。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

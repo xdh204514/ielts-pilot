@@ -1,0 +1,202 @@
+{
+  "unitId": "L5.11",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "正误模板对比清晰，解析直击考点；选项 stems from、appeal 无注释，但不影响做题。",
+        "itemId": "L5.11/slide/L5.11_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清楚；例句突然改用同位语+过去分词压缩结构，正文未说明，且选项 rigid 等词无注释。",
+        "itemId": "L5.11/slide/L5.11_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "一锁配一匙比喻直观，解析对应清晰；选项中 municipal、cutlery 等超纲词未给注释。",
+        "itemId": "L5.11/slide/L5.11_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音、词义与 be primarily attributable to 搭配清楚，便于直接套用。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特意标出动词重音在第 2 音节与被动搭配 be compounded by，实用且避坑。",
+        "itemId": "L5.11/vocab/lex:read:compound",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确提示不及物用法 legislate against 及不接税费宾语，直击中国学生常见误区。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明及物动词、英式拼写 -ise 及财政补贴语境，清晰好记，坡度合适。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音与 implement policies/reforms 搭配清晰，直接服务对策段写作。",
+        "itemId": "L5.11/vocab/lex:read:implement",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明可数名词与重音，并给 act as a financial/legal deterrent 搭配，很实用。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标出重音在第 2 音节与 concerted efforts 搭配，释义准确清楚。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7 个目标词全覆盖且配全文译文，解析明确；但第 1、3 句超 35 词较长，vague 等词无单注。",
+        "itemId": "L5.11/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书 1 例句起步，指令和提示清楚，干扰项精准检验模板误用与介词搭配。",
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接板书 2 顺畅，生词均已学；若提示能顺带点明 compounding with 错在主被动就更好。",
+        "itemId": "L5.11/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示把 legislate 不及物和 while+现在分词讲得很透；较板书 3 略进阶但衔接自然。",
+        "itemId": "L5.11/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务清晰、新话题迁移好；但干扰词 shortcoming 未注释，且缺少错选解析。",
+        "itemId": "L5.11/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "从基础表达升级到本课高频学术搭配，附中文和改写类型，坡度顺滑、好懂好用。",
+        "itemId": "L5.11/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、自查清单和范文清晰；提纲需写塑料餐具但未注 cutlery，三方主体并行略有难度。",
+        "itemId": "L5.11/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦 Task 2 报告类语篇结构与 7 个核心因果/对策词汇搭配，未引入全新语法点（同位语、过去分词及 while+分词均属前置语法在写作中的复现，legislate against 为词性搭配）；承接 L5.10 坡度整体合理、指令清晰，仅少量非目标超纲词（如 municipal、cutlery、shortcoming）及微阅读长句略显紧凑。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

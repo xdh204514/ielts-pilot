@@ -1,0 +1,63 @@
+{
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot1"
+      },
+      {
+        "alternativeAnswer": "Electronic downloads finally overtook printed book loans in 2018.",
+        "ambiguous": true,
+        "counterArgument": "在英语语法和雅思写作规范中，将时间状语 in 2018 置于句末（Electronic downloads finally overtook printed book loans in 2018.）完全自然地道且忠实于中文提示——事实上本课 microReading 原文就采用了完全相同的句末时间状语语序（electronic downloads finally overtook printed loans in 2018.）。题干和 grammarHint 均未要求将时间状语前置；作为 dual_mode_sentence_builder（包含自由拼写/输入模式），学生在输入模式下写出句末时间状语完全合理，仅靠词块 mode 中硬编码在 \"in 2018,\" 后的逗号无法从语言规则上排除该语序。此外，即便在词块模式严格保留 \"in 2018,\" 末尾逗号，Finally in 2018, electronic downloads overtook printed book loans. 在英语语法和标点上同样成立且忠实原意。",
+        "unitKey": "L1.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "Public libraries have gradually expanded their digital databases over the past decade.",
+        "ambiguous": true,
+        "counterArgument": "在英语语法和雅思学术写作中，将时间状语 over the past decade 放在句末（Public libraries have gradually expanded their digital databases over the past decade.）与放在句首完全等价，语义忠实于中文提示且极其自然——本课上一题 drill/1 的范句正是将“过去十年”译为句末状语（wind farms have expanded steadily over the past decade.）。中文提示与 grammarHint 均未规定必须把 Over the past decade 置于句首；在 dual_mode_sentence_builder 的自由输入模式下没有带逗号词块的束缚，学生按地道英语语序将时间状语后置完全符合雅思评分标准，标准答案仅接受句首前置一种语序存在真实歧义。",
+        "unitKey": "L1.6/drill/3:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

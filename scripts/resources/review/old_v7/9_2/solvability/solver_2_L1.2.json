@@ -1,0 +1,76 @@
+{
+  "solver": 2,
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "英文是表音文字，只要盯住 5 个元音字母（a, e, i, o, u），每个元音带着它前面的辅音切一刀……en · vi · ron · ment 符合发音与音节划分规则。",
+        "note": "",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "以 -tion / -sion 或 -ment 结尾的词，99% 都是【名词】（表示某种行为、结果或事物），在句中专门充当【主语】或【宾语】。",
+        "note": "",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "看到词尾挂着 -able / -ible（表示“可以…的、值得…的”，如 affordable 买得起的）或者 -ive（表示“具有某种属性”，如 effective 有效的），它们通常是【形容词】，专门站在名词前面给名词“化妆”，自己不单独当主语！",
+        "note": "",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Many modern dormitories use effective solar heating to build a sustainable campus environment.",
+        "note": "",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "answer": "1,2",
+        "evidence": "主语核心名词为带 -tion 后缀的 application（索引 1），核心谓语动词为 secures（索引 2），主谓主干为 application secures。",
+        "note": "",
+        "unitKey": "L1.2/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Campus accommodation requires an early online application.",
+        "evidence": "中文要求：校内住宿需要一份提早提交的线上申请表。句法主干：Campus accommodation (主语，不可数名词) + requires (谓语动词三单) + an early online application (宾语)。",
+        "note": "",
+        "unitKey": "L1.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Shared flats provide an affordable alternative for international students.",
+        "evidence": "中文要求：合租公寓为国际学生提供了一个价格实惠的替代方案。句法主干：Shared flats (复数主语) + provide (复数谓语动词) + an affordable alternative (宾语) + for international students (介词短语)。",
+        "note": "",
+        "unitKey": "L1.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "affordable 意为“买得起的、价格实惠的”，对应 paraphraseOptions[3] \"reasonably priced\"。",
+        "note": "",
+        "unitKey": "L1.2/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "sustainable 意为“可持续的、环保的”，对应 paraphraseOptions[2] \"environmentally friendly\"。",
+        "note": "",
+        "unitKey": "L1.2/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "alternative 意为“替代方案、另一种选择”，对应 paraphraseOptions[0] \"another option\"。",
+        "note": "",
+        "unitKey": "L1.2/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "requirement 意为“要求、必要条件”，对应 paraphraseOptions[1] \"compulsory condition\"。",
+        "note": "",
+        "unitKey": "L1.2/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

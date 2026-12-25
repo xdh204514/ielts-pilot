@@ -1,0 +1,213 @@
+{
+  "unitId": "L6.5",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与双c双m考点一目了然，例句有完整译文，解析点出不可数与高频失分点，易懂好记。",
+        "itemId": "L6.5/slide/L6.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三步读题指令清楚；但例句mandatory/archive缺单词注释，解析未说明their后也可接复数。",
+        "itemId": "L6.5/slide/L6.5_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "排查要点与四步SOP指令明确，例句浅显有译文，解析按序回顾全部四步，能清楚看懂错因。",
+        "itemId": "L6.5/slide/L6.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、不可数属性及双c双m拼写提示精准实用，直击雅思听力失分点。",
+        "itemId": "L6.5/vocab/lex:listen:scene_travel_transport:accommodation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分清晰，重点提醒中间ten而非tain及-ance后缀，非常贴合A2-B1纠错需求。",
+        "itemId": "L6.5/vocab/lex:listen:scene_business_economics:maintenance",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五音节C1长词拼写偏难，注释说明了重音和场景，若补充拼写记忆法会更好掌握。",
+        "itemId": "L6.5/vocab/lex:listen:scene_travel_transport:itinerary",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用熟词confident同源联想，音节与重音标示清晰，A2-B1较容易理解和记忆。",
+        "itemId": "L6.5/vocab/v6:vocab:L6.5:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "属于C1较长学术词，但pre-+requisite拆分与释义清楚，结合音节较易攻克。",
+        "itemId": "L6.5/vocab/lex:listen:scene_campus_research:prerequisite",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "C1词拼写有一定难度，词根reimburse+-ment拆解明确，释义贴合考场报销场景。",
+        "itemId": "L6.5/vocab/v6:vocab:L6.5:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借熟词audio与词根aud联想记忆，五音节与重音标注清楚，易懂好背。",
+        "itemId": "L6.5/vocab/lex:listen:scene_leisure_community:auditorium",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "约830词未分段偏长，后段brisk/vault等无注释且缺译文；解析多写了原文未提的苏美尔文明。",
+        "itemId": "L6.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数限制与表单清楚，坡度贴合Part1；refundable/delegate未注释，解析未点出干扰与替换。",
+        "itemId": "L6.5/drill/0:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三题单选指令与问答节奏清晰，解析逐一排除音频干扰项很实用；仅keynote/pavilion等未注。",
+        "itemId": "L6.5/drill/1:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语音提示明确给出音节数与中文词义，紧扣本课两个高频词，听写任务清晰且难度适中。",
+        "itemId": "L6.5/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法提示清晰点出冠词加形容词锁定单数名词，仅mandatory未单列词汇卡，整体易懂好做。",
+        "itemId": "L6.5/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换覆盖本课目标词，题干用词浅显，配有中文释义与改写类型，坡度合理。",
+        "itemId": "L6.5/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法结构清晰，单复数干扰块设计贴合本课排查重点，词汇均已覆盖。",
+        "itemId": "L6.5/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰、解析定位准；但缺keyVocab（melodic/monotone等未注），对A2-B1略吃力。",
+        "itemId": "L6.5/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦考前听力冲刺策略与模考复盘，未引入新语法点（动名词主语、不可数名词及现在完成时被动均属旧知复现）。板书、词汇卡与听力专项训练指令清晰、坡度合理；主要短板在阅读部分：微阅读约 830 词且未分段、后半段缺译文与注释，耐力冲刺阅读缺少 keyVocab 注释（含 melodic、monotone、whereby 等词），对 A2–B1 学习者偏吃力。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,290 @@
+{
+  "attempt": 1,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见起点",
+        "unitKey": "L4.1/slide/L4.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间选项",
+        "unitKey": "L4.1/slide/L4.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "地道方位表达",
+        "unitKey": "L4.1/slide/L4.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "含共同词stone",
+        "unitKey": "L4.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频场景词",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "复现核心词",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见限制词",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "复现核心词",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见替换词",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "经典同义替换",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间月份",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "高频场景词",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "较长含转折意",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见分工项",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "含预期对比",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与下题接驳匹配",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "无绝对词更合理",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "主题最贴合",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除绝对词all",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见课程名",
+        "unitKey": "L4.5/slide/L4.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频吐槽点",
+        "unitKey": "L4.5/slide/L4.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正面评价词",
+        "unitKey": "L4.5/slide/L4.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除极端词",
+        "unitKey": "L4.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1,
+          3
+        ],
+        "cue": "排除极端与对比",
+        "unitKey": "L4.5/drill/5:mcq_multi::multi"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "对应通俗易懂",
+        "unitKey": "L4.5/drill/6:matching::item0"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "对应数据有误",
+        "unitKey": "L4.5/drill/6:matching::item1"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "对应冗长可跳过",
+        "unitKey": "L4.5/drill/6:matching::item2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常建议缩小范围",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除极端词",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "更高效可行",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "逻辑最合理",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见范围过大题",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "缩小范围且高效",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "对应历史章节",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "先做小规模试点",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "高频复现词",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "环境学术词",
+        "unitKey": "L4.7/slide/L4.7_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "地质常见词",
+        "unitKey": "L4.7/slide/L4.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "核心词复现",
+        "unitKey": "L4.7/microReading::cc"
+      }
+    ]
+  }
+}

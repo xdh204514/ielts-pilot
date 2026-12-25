@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.2",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s1",
+        "note": "完成作答：选“grabbing an iced coffee”。题干指令清晰，“动名词短语主语”等语法概念在 B2 阶段已掌握，commute 和 hectic 为本课目标词，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s2",
+        "note": "完成作答：选“It is not quite my cup of tea.”。板书已清晰对比三组态度表达，unwind 和 cosy 为本课目标词，其余词汇均在 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s3",
+        "note": "完成作答：选“going to bed early”。used to 与 whereas nowadays 的对比结构及目标词 prioritise 均在本页讲解中明确给出，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/microReading",
+        "note": "完成作答：选“light 与 right 的开头辅音”。短文词汇与句式符合 B2 水平，目标词（reasonable, hectic, commute, vibrant, cosy, unwind, prioritise）均在自然语境中出现，可顺畅定位细节。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/0:speaking_short_shadow",
+        "note": "完成跟读练习：3 句均配有中文释义，包含本课目标词 hectic、commute、cosy、unwind 以及 s2 学到的 go-to way，句型短小自然，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/1:speaking_short_shadow",
+        "note": "完成跟读练习：3 句均配有中文释义，运用 s3 的 used to / nowadays prioritise 今昔对比结构，词汇均在 B2 范围内，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "note": "完成拼句：After a hectic day, sitting in a cosy cafe is my go-to way to unwind. 排除干扰项 to unwinding 与 are my go-to way，考察 s1 动名词作主语与 s2 态度壳，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "note": "完成拼句：I used to watch films late at night, whereas nowadays I prioritise going to bed early for my morning commute. 排除错误时态与搭配干扰项，指令清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/4:paraphrase_reflex",
+        "note": "完成配对：very busy and full of tasks→hectic；relax after a tiring workday→unwind；warm and comfortable indoors→cosy；lively and full of energy→vibrant。全部为本课目标词，题干释义简单明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/5:sentence_dictation",
+        "note": "完成听写填空：[0] commute，[1] prioritise。发音提示明确指向本课目标词，句中其余词汇（如 reasonable）也为本课目标词或基础词汇，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/6:reading_endurance_sprint",
+        "note": "完成 13 题作答（q1: Manual and automated sorting of household plastic types；q2: Why communities save land and energy through recycling；q3: Commercial pathways for dried powder and recycled pellets；q4: FALSE；q5: TRUE；q6: NOT GIVEN；q7: FALSE；q8: composting；q9: symbols；q10: pellets；q11: About seven percent of the daily waste total.；q12: Remaining traces of paper or dirt weaken the final item.；q13: It resists damp ground conditions and insect damage.）。专业词（scrap, composting, rigid, flexible, pellets, moulds, timber, weatherproof）均已在 keyVocab 中给出中文释义，其余词汇与从句均在 B2 水平内，题型要求清晰。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

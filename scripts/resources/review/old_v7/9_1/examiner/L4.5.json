@@ -1,0 +1,254 @@
+{
+  "unitId": "L4.5",
+  "stageId": "stage_4",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "选项2称compulsory为题干原词有误（题干为MUST）；例句标注ALREADY made与正文措辞略异。",
+        "itemId": "L4.5/slide/L4.5_s1",
+        "objectiveIds": [
+          "L4.5_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "例句把map figures释作统计数据，检测解析却释作插图，前后不一；“100%原词/绝不读原词”表述过绝对。",
+        "itemId": "L4.5/slide/L4.5_s2",
+        "objectiveIds": [
+          "L4.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK（注：quickCheck仅测accessible词义，未考查本页速记法目标）",
+        "itemId": "L4.5/slide/L4.5_s3",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.5/vocab/v6:vocab:L4.5:01",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.5/vocab/starter:rvocab:0380",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.5/vocab/starter:rvocab:0355",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.5/vocab/starter:rvocab:0379",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.5/vocab/starter:rvocab:0238",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.5/vocab/v6:vocab:L4.5:06",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.5/vocab/v6:vocab:L4.5:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.5/vocab/starter:rvocab:0189",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干标“配对与时态综合检测”，实为三选一阅读单选，标题措辞略易误导；答案键与解析准确。",
+        "itemId": "L4.5/microReading",
+        "objectiveIds": [
+          "L4.5_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第4组把field kits（实物工具包）归入guidance（指导）释义略牵强，但四组互不混淆。",
+        "itemId": "L4.5/drill/0:paraphrase_reflex",
+        "objectiveIds": [
+          "L4.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示要选1个“当前时间词”，但this是限定词、semester才是时间词，拆分后有争议且解析误将this译作本学期。",
+        "itemId": "L4.5/drill/1:svo_spotter",
+        "objectiveIds": [
+          "L4.5_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 2,
+          "ielts_relevance": 5,
+          "key_correctness": 3,
+          "task_fidelity": 4
+        },
+        "vetoes": [
+          "E-AMBIGUOUS"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.5/drill/2:sentence_dictation",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.5/drill/3:guided_listening_cloze",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "选项3中dense river manual音频未提及（疑由微阅读串入）；解析混用“第1/3/5项”与“索引1/3”。",
+        "itemId": "L4.5/drill/4:mcq_multi",
+        "objectiveIds": [
+          "L4.5_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "tide tables等对应statistical charts略宽泛；另2个干扰项音频全未提，但答案唯一。",
+        "itemId": "L4.5/drill/5:matching",
+        "objectiveIds": [
+          "L4.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "grammarHint含未在词块中出现的explains...，疑为改稿残留；词块拼接结果唯一且准确。",
+        "itemId": "L4.5/drill/6:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

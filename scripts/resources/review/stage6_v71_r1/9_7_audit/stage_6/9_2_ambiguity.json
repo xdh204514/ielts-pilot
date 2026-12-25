@@ -1,0 +1,57 @@
+{
+  "stageId": "stage_6",
+  "kind": "amb",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/0:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/0:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "schedule",
+        "ambiguous": true,
+        "counterArgument": "在对应问答回合中，说话人 B 询问 'Will I receive the final schedule of talks by email before I travel?'，说话人 A 直接回应 'We have printed a full conference itinerary that will be inside your welcome pack at the main desk.'，并未否定或将 schedule 与 itinerary 区分开来（不同于 gap1 中用 No 明确否定 room fee），而是用 conference itinerary 直接承接回应会议日程的获取方式。schedule 同样是该回合的音频原词，严格满足 ONE WORD ONLY，填入 'Printed conference schedule included inside the welcome pack' 在语法、习惯搭配及原文语义上均完全成立，但未列入可接受答案。",
+        "unitKey": "L6.5/drill/0:gap_completion::gap2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/0:gap_completion::gap3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.5/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/microReading::cc"
+      }
+    ]
+  }
+}

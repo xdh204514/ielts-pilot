@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见故障动词",
+        "unitKey": "L6.1/slide/L6.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "回顾类衔接词",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跨题复现动作",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "数值居中项",
+        "unitKey": "L6.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "段落导论特征",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "睡眠阶段递进",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "REM紧随非REM",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常识及细节真实",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体生理细节",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "排除极端与无关项",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "后续例句属Part1",
+        "unitKey": "L6.2/slide/L6.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "地道高分表达",
+        "unitKey": "L6.2/slide/L6.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高阶对比连接词",
+        "unitKey": "L6.2/slide/L6.2_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "中式发音高频点",
+        "unitKey": "L6.2/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "定义区分常居首",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "生活垃圾量承接",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "意义背景过渡",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "词汇与标题呼应",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "逻辑合理无荒谬",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应耐候产品特征",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "具象五感细节",
+        "unitKey": "L6.3/slide/L6.3_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与上题五感呼应",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "感悟升华结尾句",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "数值居中项",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "冰川形成常居首",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "类型分类紧随其后",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "流速与淡水储备",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "科学常识唯一合理",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "与上题消融对应",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "白雪反射物理常识",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高分因果短语",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "Part3宏观视角",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "L6.4对应抽象阶",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "破除口音偏见开篇",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "生理年龄限制解释",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "重新定义发音成功",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应日常清晰理解",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应逐个攻克音素",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "呼应拒绝速成广告",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

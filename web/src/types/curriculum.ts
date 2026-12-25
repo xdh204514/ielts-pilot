@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SourceMetaSchema } from './pack';
 
 export const StageIdSchema = z.enum([
   'stage_1',
@@ -163,6 +164,31 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
     chunks: z.array(z.string()).min(3),
     distractorChunks: z.array(z.string()).default([]),
     fullSentence: z.string(),
+    pattern: z.string().optional(),
+    length: z.number().int().positive().optional(),
+    source: SourceMetaSchema.optional(),
+  }),
+  // V7.1 Stage 1: cmudict + ipa-dict Minimal Pair Phonemic Discrimination Drill
+  z.object({
+    kind: z.literal('minimal_pair'),
+    title: z.string().default('最小对立词辨音对比'),
+    contrastLabel: z.string(),
+    tip: z.string().default(''),
+    audioType: z.enum(['human', 'synthetic']).default('synthetic'),
+    items: z
+      .array(
+        z.object({
+          wordA: z.string().min(1),
+          ipaA: z.string().default(''),
+          zhA: z.string().default(''),
+          wordB: z.string().min(1),
+          ipaB: z.string().default(''),
+          zhB: z.string().default(''),
+          targetSide: z.union([z.literal(0), z.literal(1)]),
+        })
+      )
+      .min(2),
+    source: SourceMetaSchema.optional(),
   }),
   // V7 Core #2: Reading & Listening English <-> English Rapid Paraphrase Reflex
   z.object({

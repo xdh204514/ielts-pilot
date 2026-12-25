@@ -1,0 +1,39 @@
+{
+  "unitId": "L2.7",
+  "stageId": "stage_2",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.7/slide/L2.7_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.7/slide/L2.7_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.7/slide/L2.7_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.7/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "Before signing a contract with the landlord, each new tenant inspects the kitchen appliances.",
+        "ambiguous": true,
+        "counterArgument": "给定的 5 个正确词块均为全小写且不含标点（包括 \"each new tenant\" 也未用首字母大写锁定句首），完全可以按“时间介词短语前置 + 主句”拼出 \"Before signing a contract with the landlord, each new tenant inspects the kitchen appliances.\"。该语序在英语语法和雅思表达中完全自然地道（同课微阅读首句 \"Before moving into off-campus housing, every new tenant meets the landlord...\" 正是同一前置结构），且与中文提示“每位新租客在与房东签订合同前都会检查厨房电器”在语义与修饰关系上完全等价（with the landlord 仍修饰 signing a contract）。在 dual_mode_sentence_builder 中，无论是打字模式（学生可自然加上逗号）还是未展开 grammarHint 时的词块排序模式，该替代答案均站得住脚，但唯一标准答案未将其纳入可接受范围。",
+        "unitKey": "L2.7/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.11",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "第 1 句同义改写社会痛点现象 + 第 2 句功能预告句：`This worrying trend is primarily attributable to two underlying factors, yet concerted interventions by lawmakers and schools can effectively reverse it.`",
+        "note": "报告类双问号题问 causes 和 how can this be addressed，需概述成因与解决措施而非表态同意或讨论双方观点。",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "2. 叠加催化剂（50 词）：`This problem is further compounded by...`（这一问题因…而进一步恶化/雪上加霜）+ 一句现实结果。",
+        "note": "用 `is further compounded by` 在“房价压力”基础上递进引出“惩罚育儿假的僵化职场文化”。",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "7.5 分靶向闭环铁律：第 2 段写了哪两把锁，第 3 段就精确配哪两把钥匙，并绑定具体动作主体：针对商业营销/排污诱因 ➔ 政府（Lawmakers）：立法限流或征税威慑（`legislate against... / impose a financial deterrent`）+ 补贴健康/绿色替代品（`subsidise`）；针对校园/职场诱因 ➔ 学校或雇主（Schools / Employers）：落地具体制度（`implement mandatory daily PE / flexible hours`）！",
+        "note": "选项 2 分别由政府征税/补贴可降解餐盒对应“外卖过度包装免费”，由市政部门铺设分类回收站对应“社区回收分类桶缺失”，实现精准靶向闭环。",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Surging childhood obesity across urbanised nations is primarily attributable to pervasive algorithmic marketing of inexpensive ultra-processed snacks and sugary beverages, a public health crisis further compounded by exam-intensive academic timetables that displace outdoor recreational play after school. ... First, health ministries should legislate tiered sugar levies and daytime junk-food advertising bans... to subsidise fresh fruit and balanced canteen lunches. Simultaneously, educational authorities must implement one mandatory hour of daily campus athletics...",
+        "note": "示范段落先锁定营销与课业挤占户外运动两大结构性成因，再由卫生部门和教育部门分别针对性破解。",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "answer": "Rising childhood obesity is primarily attributable to aggressive fast-food marketing, a trend further compounded by shrinking school sports hours.",
+        "evidence": "中文要求：儿童肥胖率上升主要归因于激进的快餐营销，而校园体育课时缩水使这一问题雪上加霜。句法主干：主语(Rising childhood obesity) + 归因谓语(is primarily attributable to aggressive fast-food marketing) + 同位语叠加结构(a trend further compounded by shrinking school sports hours)。",
+        "note": "排除干扰词块 `attributable for` 和 `compounding with`。",
+        "unitKey": "L5.11/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "To tackle these roots, authorities should legislate against junk-food advertisements while subsidising fresh produce for low-income families.",
+        "evidence": "中文要求：为根治这些诱因，政府应立法限制垃圾食品广告，并为低收入家庭补贴新鲜果蔬。句法主干：目的状语(To tackle these roots,) + 主谓宾(authorities should legislate against junk-food advertisements) + 伴随状语(while subsidising fresh produce for low-income families)。",
+        "note": "排除干扰词块 `while subsidised` 和 `legislate laws`。",
+        "unitKey": "L5.11/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "In conclusion, reversing youth health crises requires concerted efforts from lawmakers and schools to implement practical safeguards.",
+        "evidence": "中文要求：总之，扭转青少年健康危机需要立法者与学校共同努力，落地切实可行的保障措施。句法主干：总结状语(In conclusion,) + 动名词主语(reversing youth health crises) + 谓宾(requires concerted efforts from lawmakers and schools) + 不定式定/目的语(to implement practical safeguards)。",
+        "note": "动名词短语作主语谓语用单数 `requires concerted efforts`，排除 `require concerted` 和 `implementing practical`。",
+        "unitKey": "L5.11/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "attributable",
+        "evidence": "电信诈骗激增在很大程度上归因于个人隐私数据监管松散；句型模板：Since cyber fraud is largely [0] to weak data protection",
+        "note": "搭配 `is largely attributable to`（在很大程度上归因于）。",
+        "unitKey": "L5.11/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "deterrent",
+        "evidence": "重罚违规泄露机构从而对网络犯罪形成强有力的法律威慑；句型模板：heavy corporate fines must serve as a strict legal [1].",
+        "note": "搭配 `serve as a strict legal deterrent`（形成强有力的法律威慑）。",
+        "unitKey": "L5.11/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: `is mainly caused by` -> paraphraseOptions[3]: `is primarily attributable to`",
+        "note": "同义配对：主要由……引起 = 主要归因于。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: `made even worse by` -> paraphraseOptions[0]: `further compounded by`",
+        "note": "同义配对：被……进一步恶化 = 雪上加霜。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: `put new policies into practice` -> paraphraseOptions[1]: `implement new policies`",
+        "note": "同义配对：将新政策付诸实践 = 实施新政策。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: `joint action by multiple groups` -> paraphraseOptions[2]: `concerted efforts`",
+        "note": "同义配对：多方联合行动 = 共同努力。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

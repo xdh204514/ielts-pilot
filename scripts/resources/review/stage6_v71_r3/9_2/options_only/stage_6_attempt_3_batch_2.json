@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "双写高频词",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思常见复数",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "核心审题点",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "数字特征具体",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项常设",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "规则细节具体",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见配套服务",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "开篇问题引入",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "引出三要素",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "深入原因分析",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "母语迁移核心",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "准备工作对应",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "语音特征具体",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思阅读常识",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见定位动词",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "易错点判NG",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数值项",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "开篇定义区别",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "历史沿革段",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "公共借阅发展",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应核心主旨",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "细节反常识",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "历史细节具体",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "小作文限时",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "经典语法痛点",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "现在完成时态",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中比例项",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "开篇宏观对比",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "风电分述段",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "光伏技术段",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "农牧风电共生",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "光热储能机制",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "精确占比数据",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中频率项",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "核心失分原因",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中时长项",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "实际中位时长",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "关联后续电池项",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "数据异常更合理",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "后续验证步骤",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      }
+    ]
+  }
+}

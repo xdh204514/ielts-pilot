@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句核心词与时差表达均有中文对照，解析逐项对应同义改写，入门坡度平稳。",
+        "itemId": "L3.4/slide/L3.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三组反义词均带中文注释，例句专业词有译文兜底，解析点明互斥逻辑，易懂好上手。",
+        "itemId": "L3.4/slide/L3.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "绝对词与范围偷换讲得透彻，例句生词均有译注，解析还能纠正“见绝对词就盲猜”的误区。",
+        "itemId": "L3.4/slide/L3.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分、词根记忆法和同义提示都很直观，有助于区分“唯一”类绝对词。",
+        "itemId": "L3.4/vocab/starter:rvocab:0347",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、词根拆解清楚，并直接关联本课反义词 stimulate，记忆负担轻。",
+        "itemId": "L3.4/vocab/starter:rvocab:0198",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根记忆清晰，替换词提示实用；若能顺带注一下 trigger 的中文会更贴心。",
+        "itemId": "L3.4/vocab/starter:rvocab:0313",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 chron 关联时间很好记，还贴心注出了反义词 acute 的中文意思。",
+        "itemId": "L3.4/vocab/starter:rvocab:0374",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分和词根提示明确，准确对应阅读高频“认知”义项，易于掌握。",
+        "itemId": "L3.4/vocab/starter:rvocab:1160",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 re+vers+ible 拆解清晰，并对照反义词，能直接服务判断题。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别标出了 tigue 的读音，解决拼读痛点，并给出同义替换，很实用。",
+        "itemId": "L3.4/vocab/starter:listen:0314",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节和词根清晰，且专门强调“不等于 only”，直接呼应本课避坑要点。",
+        "itemId": "L3.4/vocab/starter:rvocab:0349",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "超纲医学词极多且无词级注释，含未讲过的倒装句；解析错指倒数第二句且错引了别题原句，核对时很困惑。",
+        "itemId": "L3.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短语配对坡度合适、紧扣本课核心词；个别词如 hormone 无预注释，第3组标签“反义否定”略易误解。",
+        "itemId": "L3.4/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示语法术语略抽象；段落无注释且含 circadian rhythms 等医学超纲词，拉高难度；解析对应清晰。",
+        "itemId": "L3.4/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示具体、解析附译文且对比直观；但原文含 adenosine receptors 等大量超纲医学词且无注释。",
+        "itemId": "L3.4/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示和解析紧扣绝对词冲突、指向明确；但原文 polysomnography、cohorts 等超纲词密集且缺少注释。",
+        "itemId": "L3.4/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词复现到位、难度适中；但中文题干和语法提示都漏掉了“with regular rest”，容易误当干扰项。",
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 2
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "745词全真工程类长文零注释且仅含1个目标词，混考未学题型，坡度断崖；q3/q10/q11解析错标“末句”。",
+        "itemId": "L3.4/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 1,
+          "gradient": 1,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读 TRUE/FALSE 判断策略与程度/绝对词语义，未引入新语法点（微阅读中未经讲解夹杂了一处 Rarely does 否定倒装）。前半段讲解卡与词汇卡清晰友好，但微阅读、三道引导判断题与末尾 745 词长篇冲刺堆叠了大量无注释的 C1/C2 医学及工程词汇，坡度陡升甚至断崖；此外存在微阅读解析错引别题原句、拼句题题干与提示漏掉“with regular rest”以及长篇冲刺多处解析错标“末句”等问题，明显影响 A2/B1 学习者自学体验。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

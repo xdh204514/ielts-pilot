@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "句首主语特征",
+        "unitKey": "L2.1/slide/L2.1_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "非限制定语规则",
+        "unitKey": "L2.1/slide/L2.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跳过从句找谓语",
+        "unitKey": "L2.1/slide/L2.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除从句找主谓",
+        "unitKey": "L2.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "缺宾语用What",
+        "unitKey": "L2.2/slide/L2.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "主句动词质疑假设",
+        "unitKey": "L2.2/slide/L2.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "抽象名词同位语",
+        "unitKey": "L2.2/slide/L2.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "怀疑态度重专注",
+        "unitKey": "L2.2/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除but连用",
+        "unitKey": "L2.3/slide/L2.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "让步重逗号后主句",
+        "unitKey": "L2.3/slide/L2.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "表对比关系",
+        "unitKey": "L2.3/slide/L2.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "转折后强调优势",
+        "unitKey": "L2.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跳过分词找谓语",
+        "unitKey": "L2.4/slide/L2.4_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "被动用过去分词",
+        "unitKey": "L2.4/slide/L2.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "现在分词表结果",
+        "unitKey": "L2.4/slide/L2.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "跳过分词找主谓",
+        "unitKey": "L2.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "正确被动语态",
+        "unitKey": "L2.5/slide/L2.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "形式主语跳读从句",
+        "unitKey": "L2.5/slide/L2.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "不可数且被动正确",
+        "unitKey": "L2.5/slide/L2.5_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "学术客观被动表达",
+        "unitKey": "L2.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除从句找真主谓",
+        "unitKey": "L2.6/slide/L2.6_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "现在分词伴随结果",
+        "unitKey": "L2.6/slide/L2.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跳两层从句找谓语",
+        "unitKey": "L2.6/slide/L2.6_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正面积极协同主旨",
+        "unitKey": "L2.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "租房高频词",
+        "unitKey": "L2.7/slide/L2.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "正确拼写",
+        "unitKey": "L2.7/slide/L2.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正确拼写",
+        "unitKey": "L2.7/slide/L2.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "不可数名词规则",
+        "unitKey": "L2.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "文具正确拼写",
+        "unitKey": "L2.8/slide/L2.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "超期按天罚款常识",
+        "unitKey": "L2.8/slide/L2.8_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正确拼写",
+        "unitKey": "L2.8/slide/L2.8_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "医疗原因延期考点",
+        "unitKey": "L2.8/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正确拼写",
+        "unitKey": "L2.9/slide/L2.9_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正确拼写",
+        "unitKey": "L2.9/slide/L2.9_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "保险通常另付",
+        "unitKey": "L2.9/slide/L2.9_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "免费茶点含在票内",
+        "unitKey": "L2.9/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正确拼写",
+        "unitKey": "L2.10/slide/L2.10_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "正确拼写",
+        "unitKey": "L2.10/slide/L2.10_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "非高峰限工作日白天",
+        "unitKey": "L2.10/slide/L2.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "健康咨询查过敏史",
+        "unitKey": "L2.10/microReading::cc"
+      }
+    ]
+  }
+}

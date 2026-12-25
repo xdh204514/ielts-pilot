@@ -1,0 +1,290 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见入口处",
+        "unitKey": "L4.1/slide/L4.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L4.1/slide/L4.1_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "具体地标位置",
+        "unitKey": "L4.1/slide/L4.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "经典地标词",
+        "unitKey": "L4.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频缴费词",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "具体物品名",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "典型细节词",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "高频考点词",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见变动词",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "免费同义替换",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "提示语境词",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中月份",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见问题点",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见原因表述",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见任务项",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见设施问题",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体场地限制",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "对应停车方案",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "经典录音干扰",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见后期整理",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "经典生态主题",
+        "unitKey": "L4.5/slide/L4.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见教材评价",
+        "unitKey": "L4.5/slide/L4.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正向评价词",
+        "unitKey": "L4.5/slide/L4.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体预约规则",
+        "unitKey": "L4.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1,
+          3
+        ],
+        "cue": "两项正向改进",
+        "unitKey": "L4.5/drill/5:mcq_multi::multi"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见正面评价",
+        "unitKey": "L4.5/drill/6:matching::item0"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "常见负面评价",
+        "unitKey": "L4.5/drill/6:matching::item1"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "常见结构问题",
+        "unitKey": "L4.5/drill/6:matching::item2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "导师经典建议",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见学生态度",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "合理替代方案",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "合理问卷顾虑",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "研究范围过大",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "精简可行方案",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "涉及历史章节",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "缩小规模试点",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "高频共现词",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "核心学术词",
+        "unitKey": "L4.7/slide/L4.7_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "高频学术词",
+        "unitKey": "L4.7/slide/L4.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "核心共现词",
+        "unitKey": "L4.7/microReading::cc"
+      }
+    ]
+  }
+}

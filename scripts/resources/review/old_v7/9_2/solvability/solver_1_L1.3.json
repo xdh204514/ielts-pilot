@@ -1,0 +1,94 @@
+{
+  "solver": 1,
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "① **un- / in-（im- / ir-）**：表示“不、缺乏”（如 `insufficient` 不足的）",
+        "note": "ir- 表示否定“不/无法”，reverse 为逆转，-ible 为形容词后缀“能…的”，故 irreversible 意为“无法逆转的”。",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "**over-（超过/过度）** vs **under-（在下面/不足）**：如 `overcrowded`（过度拥挤的）vs `underestimate`（低估，等于 fail to recognize the true scale）",
+        "note": "underestimate 意为“低估”，即对成本的预估低于实际水平。",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "1. **-ify / -ize**：把简单词变成【动词“使变成…”】（如 `pure` 纯净 ➔ `purify` 净化；`modern` ➔ `modernize` 使现代化）",
+        "note": "purify 在主语 Wetland plants 后充当谓语动词，意为“净化（使变纯净）”。",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "For many years, misleading economic reports caused officials to underestimate the damage of deforestation.",
+        "note": "第一句明确指出是具有误导性的经济报告（misleading economic reports）导致官员低估了森林砍伐的破坏。",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "answer": "1,2",
+        "evidence": "句法主干：核心主语名词 ecologists（索引 1）+ 核心谓语动词 condemn（索引 2），主谓宾结构为 Leading ecologists condemn rapid deforestation",
+        "note": "Leading 为修饰语，ecologists（-ist 后缀）为中心主语名词，condemn 为谓语动词。",
+        "unitKey": "L1.3/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "insufficient = not enough（① **un- / in-（im- / ir-）**：表示“不、缺乏”（如 `insufficient` 不足的））",
+        "note": "insufficient 对应同义替换 not enough（索引 3）。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "underestimate（低估，等于 fail to recognize the true scale） -> fail to realize the true scale",
+        "note": "underestimate 对应同义替换 fail to realize the true scale（索引 1）。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "③ **mis-**：表示“搞错、误导”（如 `misleading` 误导人的） -> give a false impression",
+        "note": "misleading 对应同义替换 give a false impression（索引 2）。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "`deforestation`（滥伐森林：de 砍掉去除 + forest 森林 + ation） -> clearing of trees",
+        "note": "deforestation 对应同义替换 clearing of trees（索引 0）。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "underestimate",
+        "evidence": "zhChain[0]：严禁低估森林砍伐的生态代价；sentenceTemplate：Cities must never [0] forest loss",
+        "note": "从 wordBank 中选出动词原形 underestimate 填入情态动词 must never 后。",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "purify",
+        "evidence": "zhChain[1]：种植湿地植被自然净化河水；sentenceTemplate：while wetlands [1] river water",
+        "note": "从 wordBank 中选出复数谓语动词 purify 与主语 wetlands 搭配。",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "renewable",
+        "evidence": "zhChain[2]：同步推广可再生清洁能源；sentenceTemplate：alongside [2] solar power.",
+        "note": "从 wordBank 中选出形容词 renewable 修饰 solar power。",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot2"
+      },
+      {
+        "answer": "Many planners underestimate housing pressure in overcrowded cities.",
+        "evidence": "中文要求：许多规划者低估了过度拥挤城市里的住房压力；句法主干：Many planners（主语）+ underestimate（谓语）+ housing pressure（宾语）+ in overcrowded cities（地点状语）",
+        "note": "排除干扰词块 overestimate（反义）与 in overcrowd cities（词形错误）。",
+        "unitKey": "L1.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Modern filters purify polluted river water with renewable solar energy.",
+        "evidence": "中文要求：现代化过滤设备利用可再生太阳能来净化受污染的河水；句法主干：Modern filters（主语）+ purify（谓语）+ polluted river water（宾语）+ with renewable solar energy（方式状语）",
+        "note": "排除干扰词块 insufficient solar energy 与 pure。",
+        "unitKey": "L1.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

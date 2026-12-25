@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.9",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s1",
+        "note": "选择第3项（Critics of modern zoos maintain that confined enclosures restrict wild animals' natural behaviour and raise stress.）。本页要求第2段先公允阐明甲方（主张关闭动物园、认为其限制天性并增加压力）的合理依据，词汇均在B2范围内，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s2",
+        "note": "选择第1项（Advocates of free university tuition maintain that removing fees opens higher education to talented pupils from modest homes.）。该句使用本课目标词 advocates 构成第三方客观归因主语转述支持方观点，其余词汇在B2水平内，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s3",
+        "note": "选择第2项（In my view, structured hybrid schedules best reconcile both priorities by pairing shared office days with flexible remote focus.）。准确对应“共享坐班日与弹性居家日相结合的混合制度”及本课目标词 reconcile，题干和选项均可顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/microReading",
+        "note": "选择“在职父母”。原文首句明确提到 removing two hours of tiring daily travel so parents can balance family care with quiet concentration，核心生词均为本课 targetVocab，其余词汇符合B2水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/0:dual_mode_sentence_builder",
+        "note": "拼出句子：Proponents of remote working maintain that flexible schedules grant employees greater autonomy and eliminate daily commutes. 排除干扰项 grants employee 与 proponents for，目标词 proponents 和 autonomy 及句式均为本阶段可掌握内容。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/1:dual_mode_sentence_builder",
+        "note": "拼出句子：Conversely, advocates of traditional offices stress that direct face-to-face collaboration sparks team innovation. 排除干扰项 sparking team innovation 与 advocates to，词汇和语法结构均无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/2:dual_mode_sentence_builder",
+        "note": "拼出句子：In my view, hybrid work models best reconcile both priorities by safeguarding team unity and personal autonomy. 排除干扰项 reconciles both 与 by safeguard，考察本课目标词 reconcile、safeguard 与 autonomy，完成顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/3:causal_chain_builder",
+        "note": "填空依次为 [0] sceptical、[1] reconcile。干扰项 indispensable 与 disregard 为上一课 L5.8 已学词汇，题干其余词汇属于 B2 水平，逻辑链清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/4:paraphrase_reflex",
+        "note": "配对结果：people who support -> proponents of；independence in daily choices -> personal autonomy；working closely together -> collaboration；harmonise two competing goals -> reconcile both priorities。考查本课目标词同义改写，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/5:paragraph_writing",
+        "note": "按要求写出结论段（约68词，包含 advocates 与 reconcile）：In conclusion, advocates of replacing historic buildings emphasise the need for modern housing, while supporters of preservation highlight cultural identity and tourism value. In my view, urban planners can best reconcile both priorities by upgrading historic interiors with modern utilities and safeguarding their traditional facades. 题目已给出 utilities 中文注释，指令和词数要求清楚，无超纲生词障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

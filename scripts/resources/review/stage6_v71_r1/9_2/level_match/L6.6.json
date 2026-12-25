@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.6",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s1",
+        "note": "作答：22 分钟。中文讲解与示例句清晰，目标词 chronological 在例句中意思明确，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s2",
+        "note": "作答：corroborate。让步从句与主句动词的中文解析清楚，目标词 corroborate / contradict / sceptical 均在本课讲解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s3",
+        "note": "作答：原文未提及该比较，判 NG。TRUE/FALSE/NOT GIVEN 界线说明清晰，例句词汇与语法均处于 B2 合理范围。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/microReading",
+        "note": "作答：蓝光能量最高且不易被致密冰水吸收。短文虽较长但结构清晰，生词主要为本课 targetVocab（glacier、chronological、sceptical、empirical、ambiguous、corroborate、contradict），其余词汇与从句均在 B2 水平可理解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/0:paraphrase_reflex",
+        "note": "作答：confirm with fresh evidence -> corroborate；prove the opposite of -> contradict；open to more than one meaning -> ambiguous；based on real observation -> empirical。指令清晰，选项均为本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/1:tfng_guided",
+        "note": "作答：NOT GIVEN。原文仅提到两地冰芯均保存远古气泡，未比较哪一地数据更准确；句意和词汇均无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/2:tfng_guided",
+        "note": "作答：FALSE。原文用 directly contradict 反驳旧观点，而题干说 support；目标词外词汇均在 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/3:svo_spotter",
+        "note": "作答：measurements、corroborate、contradict。题目要求明确，跳过 Although 让步从句后能准确点选主句主语中心词与两个并列谓语动词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "note": "作答：although early scholars remained sceptical, recent empirical data clearly corroborate rapid warming。词块拼接提示清楚，干扰项（非谓语 corroborating、第三人称单数 remains）符合语法辨析难度。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/5:sentence_dictation",
+        "note": "作答：[0] chronological，[1] empirical。中文语音提示与句子语境清晰，考查两个本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/6:reading_endurance_sprint",
+        "note": "作答：q1-q3（段落标题）分别为 Focused special collections and professional librarian training / The core public mission separating libraries from bookshops / Ancient archives from Sumerian tablets to Islamic scholarship；q4-q7（TFNG）分别为 TRUE / FALSE / NOT GIVEN / TRUE；q8-q10（ONE WORD ONLY 填空）分别为 copyright / clay / contactless；q11-q13（单选）分别为 To show how books reach remote villages far away. / When education researchers are studying those books as academic data. / Scholars preserved and copied texts across Byzantium and Islamic cities.。全篇改写自 Simple Wikipedia，行文与题干均为 B2 水平（个别专有或低频词如 Dewey system、legal deposit copy 均有上下文解释，municipal、Sumerian 等也不影响定位和答题）。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

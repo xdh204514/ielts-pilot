@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.11",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s1",
+        "note": "选择第 2 项：This decline stems mainly from heavy course workloads and higher finance salaries, yet targeted school reforms can reverse it. 题干与选项词汇（如 tuition、workloads、reforms）均在 B2 水平范围内，句式和指令清晰，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s2",
+        "note": "选择第 1 项：This financial pressure is further compounded by rigid workplace rules that discourage parental leave. 能看懂 rigid、parental leave 等 B2 常见表达，配合本页讲解顺畅选出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s3",
+        "note": "选择第 3 项：Lawmakers should tax single-use plastic cutlery while municipal councils install sorting bins across residential estates. 语境中 cutlery、municipal councils、sorting bins、residential estates 都可理解，紧扣「一锁配一匙 + 明确施策主体」顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/microReading",
+        "note": "选择第 2 项：新鲜水果与均衡校园午餐（原文对应 subsidise fresh fruit and balanced school lunches）。生词主要为本课目标词，其余词汇均在 B2 水平内，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "note": "拼句：This worrying trend is primarily attributable to commercial shifts, yet concerted policy measures can effectively curb it. 能够区分干扰项 attributable for 和 I strongly agree with，指令清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/1:dual_mode_sentence_builder",
+        "note": "拼句：Rising childhood obesity is largely attributable to aggressive fast-food advertising, a trend further compounded by reduced school sport. 本课刚学过该同位语递进结构，能顺利排除 compounding with 和 attributable for。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/2:dual_mode_sentence_builder",
+        "note": "拼句：To tackle these root causes, lawmakers should legislate against junk-food adverts while subsidising fresh fruit for low-income families. 能正确运用本课讲解的 legislate against 搭配及 while + 现在分词结构。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/3:causal_chain_builder",
+        "note": "填空：[0] attributable，[1] deterrent。fraud、privacy、corporate fines 等均为 B2 常见话题词，配合中文逻辑链顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/4:paraphrase_reflex",
+        "note": "配对：is mainly caused by -> is primarily attributable to；made even worse by -> further compounded by；put new policies into practice -> implement new policies；joint action by multiple groups -> concerted efforts。均围绕本课目标词，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/5:paragraph_writing",
+        "note": "按要求撰写对策段（约 85 词）：To tackle rising takeaway plastic waste, concerted action is needed from lawmakers, delivery platforms, and local councils. First, governments should legislate against free single-use cutlery by imposing mandatory charges, which would act as an effective financial deterrent. Meanwhile, delivery platforms can set no-cutlery as the default option in their apps and use part of their revenue to support eco-friendly packaging. Finally, municipal property managers should install clearly labelled sorting bins in office buildings and residential estates to make recycling convenient. 指令清晰，难点词汇已给出提示，字数与语法要求符合 B2 阶段能力。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

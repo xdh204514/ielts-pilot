@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.6",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "承认涨油价短期有一点抑制作用，但它治标不治本（superficial），扩建平价轨道交通与优化城市规划才是更可行、更综合（viable and holistic）的治本之策！",
+        "note": "反驳 'the only effective way' 绝对限定词，既承认严罚震慑作用，又指出需配合培训与道路设计多维治本。",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "当题干出现 A rather than B 或 instead of B... 标准解法：让步段点明 B 的局限/短板（shortcomings），主力段论证 A 的公共普惠价值远超 B（outweigh）。",
+        "note": "对比小学与中学外语教学的优劣势，双边同框回应 A rather than B。",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "动作强度：schools should mandate unpaid community work（注意争论焦点是该不该强制 mandate，只写“做义工很有爱”没回应“强制”照样偏题！）。",
+        "note": "直接围绕“强制摊派”带来的形式主义与时间挤占展开论证，击中 mandatory 靶心。",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Although steeper fuel taxation can curb discretionary weekend leisure trips temporarily, treating price hikes as an exclusive instrument delivers only a superficial fix in sprawling metropolitan regions. ... Therefore, a holistic mobility strategy combining dense metro extensions, park-and-ride hubs, and protected cycle corridors proves far more effective",
+        "note": "原文先让步肯定燃油税短期抑制休闲自驾，再指出单一依赖仅治标（superficial fix），进而提出综合交通方案（holistic mobility strategy）。",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "answer": "Raising fuel taxes offers only a superficial fix, whereas expanding affordable metro networks provides a more viable solution.",
+        "evidence": "中文要求：提高燃油税仅能提供治标不治本的权宜之计，而扩建平价地铁网络才是更可行的方案。句法主干：Raising fuel taxes offers only a superficial fix, whereas expanding affordable metro networks provides a more viable solution.",
+        "note": "排除干扰项 offer superficial 与 viably solutions。",
+        "unitKey": "L5.6/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Rather than relying exclusively on harsh prison sentences, governments should adopt a holistic strategy combining policing with job training.",
+        "evidence": "中文要求：与其单纯依赖严厉刑罚，政府不如采取将执法与职业培训相结合的综合策略。句法主干：Rather than relying exclusively on ..., governments should adopt a holistic strategy combining ... with ...",
+        "note": "由 harsh prison sentences, 末尾逗号可确定 Rather than 短语前置；排除干扰项 rely exclusive 与 should adopted。",
+        "unitKey": "L5.6/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "While volunteering builds civic empathy, high schools should not mandate unpaid labour for all teenagers.",
+        "evidence": "中文要求：虽然志愿服务能培养同理心，但高中不应强制要求所有青少年参加无偿劳动。句法主干：While volunteering builds civic empathy, high schools should not mandate unpaid labour for all teenagers.",
+        "note": "英语中 While 引导让步状语从句时不与 but 连用，排除干扰项 but high schools 与 should not mandatory。",
+        "unitKey": "L5.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "shortcomings",
+        "evidence": "zhChain[0]: 承认远程课堂初期存在一些技术磨合短板；模板：Despite minor technical [0]",
+        "note": "wordBank 中 shortcomings（短板）符合 technical 后的复数名词空位及语义。",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "outweigh",
+        "evidence": "zhChain[2]: 长期教育普惠收益远超短期局限；模板：the long-term educational equity gains of digital classrooms far [1] these initial drawbacks.",
+        "note": "wordBank 中 outweigh（远超、胜过）符合主语 gains 后的谓语动词空位及语义。",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "only treats surface symptoms 对应 paraphraseOptions[3]: offers a superficial fix（教学页 L5.6_s1：治标不治本 superficial）。",
+        "note": "同义改写配对。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "practical and workable 对应 paraphraseOptions[1]: viable（教学页 L5.6_s1：更可行 viable）。",
+        "note": "同义改写配对。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "comprehensive and all-round 对应 paraphraseOptions[0]: holistic（教学页 L5.6_s1：更综合 holistic）。",
+        "note": "同义改写配对。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "officially force schools to 对应 paraphraseOptions[2]: mandate schools to（教学页 L5.6_s3：强制 mandate）。",
+        "note": "同义改写配对。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

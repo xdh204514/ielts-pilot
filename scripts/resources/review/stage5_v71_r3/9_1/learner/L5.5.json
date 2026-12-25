@@ -1,0 +1,207 @@
+{
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清楚、坡度平滑；干扰项kerbside和restocking缺注释，解析未解释干扰项词义。",
+        "itemId": "L5.5/slide/L5.5_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "规则清晰，解析逐项说明正误原因；但干扰项中kiln、moulds等生词缺少注释。",
+        "itemId": "L5.5/slide/L5.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与解析清晰、生词有对照；但单页塞入两个新非谓语被动结构及悬垂分词概念，坡度偏陡。",
+        "itemId": "L5.5/slide/L5.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分与搭配提示清晰，还顺带对比了linear，便于A2/B1学习者记忆。",
+        "itemId": "L5.5/vocab/v6:vocab:L5.5:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与高频避坑提示（切忌comprise of）实用，用consist of类比易懂。",
+        "itemId": "L5.5/vocab/lex:read:comprise",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根ex+tract直观好记，明确标出流程图起始步骤场景，难度适中。",
+        "itemId": "L5.5/vocab/lex:read:extract",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确、场景明确，音标与重音标注清楚，易于理解掌握。",
+        "itemId": "L5.5/vocab/v6:vocab:L5.5:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根con+dense拆解形象，结合水循环与蒸馏场景解释到位，易上手。",
+        "itemId": "L5.5/vocab/v6:vocab:L5.5:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根清晰，用and then/next对比替换功能，对备考衔接很实用。",
+        "itemId": "L5.5/vocab/lex:read:subsequently",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、重音及收尾工序定位清楚，贴合流程图写作需求。",
+        "itemId": "L5.5/vocab/lex:read:distribute",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且配全文译文，理解题与解析定位精准；部分长句达25词以上，略偏密。",
+        "itemId": "L5.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣第1页公式，指令清楚，解析准确排除两类常见错项；仅中文题干略去raw一词。",
+        "itemId": "L5.5/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与选块清楚，精准操练Once+过去分词和被动语态，解析同时说明两个错项。",
+        "itemId": "L5.5/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚；crates缺单独注释，且引入板书未练的非限制性被动从句，解析未单拆第二个错项。",
+        "itemId": "L5.5/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与坡度合理；reservoir、droplets需靠中文链猜义，且缺少针对干扰词的错因解析。",
+        "itemId": "L5.5/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词伙配对清晰、坡度合理；但prior to being仅标“词性转换”偏略，且第4组多出local。",
+        "itemId": "L5.5/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与清单清楚，关键词有注；grinds、automated缺注，prior to being前期练习偏少。",
+        "itemId": "L5.5/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "整体指令清楚、词汇卡和微阅读译文友好，承接L5.4的被动语态较自然；但第3页同时引入两个全新非谓语被动语法点——「Once+过去分词（省略及防悬垂分词）」与「prior to+being+过去分词（介词接被动动名词）」，对A2–B1学习者负担偏重，且后者在句型练习中缺少充分操练就被要求用于结尾段落写作。此外个别练习干扰项和步骤存在少量未注释超纲词（如kerbside、kiln、crates、grinds）。",
+      "newGrammarPoints": [
+        "Once + 过去分词（被动状语从句省略与避免悬垂分词）",
+        "prior to + being + 过去分词（介词短语后接被动动名词）"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

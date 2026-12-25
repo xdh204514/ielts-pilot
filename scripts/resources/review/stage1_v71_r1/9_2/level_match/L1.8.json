@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.8",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "note": "题目考查二月的正确拼写，讲解已明确提示“February 第一个 r 弱读勿漏写”。答案：February。无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s2",
+        "note": "题目考查不可数名词 advice 的用法（不加 -s、不接 a/an）。例句和选项词汇均为 A2 基础词及本课目标词。答案：some good advice。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s3",
+        "note": "题目考查 price 与 prize 的词尾清浊擦音辨析，讲解中已给出明确对比和释义。答案：price。无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/microReading",
+        "note": "短文中的核心生词（museum, gallery, February, October, Wednesday, luggage, entrance, advice）均为本课目标词，其余词汇（如 welcome, visitors, local, guests, guides, useful, quiet）均在 A2 合理范围内，句子结构简单直接。答案：北入口。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/0:minimal_pair",
+        "note": "最小对立词辨音考查 /l/ vs /r/ 与 /s/ vs /z/（long/wrong, play/pray, price/prize），均配有音标和中文释义，属于本课语音教学目标本身，无超纲词汇或指令问题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/1:sentence_dictation",
+        "note": "句子听写填空考查本课目标词 Wednesday 和 February 的拼写与首字母大写，题干模板词汇（museum, tour, runs）均属 A2 基础范围。答案：[0] Wednesday, [1] February。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/2:sentence_dictation",
+        "note": "句子听写填空考查不可数名词 luggage 和 advice 的正确拼写（不加 -s），其余词汇均为 A1/A2 基础词。答案：[0] luggage, [1] advice。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/3:guided_listening_cloze",
+        "note": "引导式听力完形考查本课目标词 entrance，上下文（Meet our guide at the north ... before ten o'clock.）及提示清晰易懂，无超纲词。答案：entrance。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "note": "词块组句考查主谓一致（I need）和不可数名词（some good advice），词块和指令清晰，均在本阶段能力范围内。答案：I need some good advice.",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/5:dual_mode_sentence_builder",
+        "note": "词块组句考查复数主语配动词原形（visitors leave）与不可数名词（heavy luggage），涉及本课目标词 entrance 和 luggage，整体难度符合 A2 水平。答案：Visitors leave heavy luggage at the north entrance.",
+        "stuckWords": []
+      }
+    ]
+  }
+}

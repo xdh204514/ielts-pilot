@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L4.3",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Weekend climbing classes were postponed because the centre faced an unexpected shortage of trained coaches.",
+        "note": "delayed 对应例句中的 postponed，选项索引 0。",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Safety helmets are complimentary for beginners, whereas attending the ten-minute briefing is mandatory.",
+        "note": "at no extra cost 对应例句中的 complimentary（免费的），选项索引 2。",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Club rules strictly prohibit glass bottles near the pool, and builders plan to renovate the indoor changing rooms.",
+        "note": "glass ____ are not permitted 对应 strictly prohibit glass bottles，空格应填 bottles，选项索引 1。",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because builders need six weeks to renovate the wooden roof above our main pool, the committee has decided to postpone our annual swimming contest until the third weekend of November.",
+        "note": "annual swimming contest 对应 Yearly swimming contest，postpone ... until 对应 put back to，时间为 November，选项索引 2。",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "complimentary towels ⇄ towels provided free of charge",
+        "note": "complimentary 同义替换为 provided free of charge，选项索引 3。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "roof renovation work ⇄ builders renovate the roof",
+        "note": "名词短语 roof renovation work 同义改写为主动句 builders renovate the roof，选项索引 0。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "mandatory safety briefing ⇄ no member may skip the briefing",
+        "note": "mandatory（强制的）同义改写为 no member may skip（无人可跳过），选项索引 1。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "glass bottles and outdoor shoes ⇄ banned poolside items",
+        "note": "具体违禁物品列举（glass bottles and outdoor shoes）同义归纳为上位类别 banned poolside items，选项索引 2。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "postpone the opening event ⇄ put the launch back by a week",
+        "note": "postpone 对应 put ... back，opening event 对应 launch，选项索引 2。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "a severe staff shortage ⇄ too few trained staff are available",
+        "note": "severe staff shortage（严重人手短缺）同义改写为 too few trained staff are available，选项索引 0。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "items are not permitted ⇄ rules strictly prohibit those items",
+        "note": "被动否定 are not permitted 同义改写为主动禁止动词 strictly prohibit，选项索引 1。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "cameras, tripods, and flash units ⇄ photography equipment",
+        "note": "具体摄影器材列举同义归纳为上位词 photography equipment，选项索引 3。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "Builders must renovate the pool roof, so the club has postponed the annual swimming contest.",
+        "evidence": "中文要求：施工人员必须翻新泳池屋顶，因此俱乐部推迟了年度游泳赛。句法主干：Builders must renovate the pool roof, so the club has postponed the annual swimming contest.",
+        "note": "使用词块 builders must renovate + the pool roof, + so the club + has postponed + the annual swimming contest（排除干扰词块 strictly prohibited 和 vacant shortages），首字母大写并添加句末句号。",
+        "unitKey": "L4.3/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

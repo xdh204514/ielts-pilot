@@ -1,0 +1,202 @@
+{
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句注释与解析到位；选项 enduring、corporate 未注，但不影响做题。",
+        "itemId": "L3.6/slide/L3.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与例句注释清楚；选项 exhaustion、recruit 略超纲，解析未提如何排除 B。",
+        "itemId": "L3.6/slide/L3.6_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "避坑方法直观，例句难词 staff turnover 有注释，中文小测与解析简洁好懂。",
+        "itemId": "L3.6/slide/L3.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、词根拆解与释义清晰，还点出段首『旧观念靶子』用法，很实用。",
+        "itemId": "L3.6/vocab/starter:rvocab:0392",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根助记直观，关联 however 反转场景，便于实战记忆。",
+        "itemId": "L3.6/vocab/v6:vocab:L3.6:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 contra+dict 拆解准确好记，并给出同义替换提示，清晰实用。",
+        "itemId": "L3.6/vocab/starter:rvocab:0074",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "把较难的学术词用『靠实验数据说话』解释得很通俗，音节与释义完整。",
+        "itemId": "L3.6/vocab/starter:rvocab:0411",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用金字塔比喻解释等级制度直观形象，音节、音标与中文释义齐全。",
+        "itemId": "L3.6/vocab/starter:listen:0281",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 auto+nom 清晰好记，并关联同义词 independence，贴合本课。",
+        "itemId": "L3.6/vocab/starter:rvocab:1320",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "col+labor 词根直观易记，音节划分、音标与释义完整清楚。",
+        "itemId": "L3.6/vocab/v6:vocab:L3.6:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅与句长陡增，夹杂强调句倒装及十余个未注 C1/C2 词；且解析把第四句误称末句。",
+        "itemId": "L3.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点选数量与目标明确，解析紧扣转折后主干；仅 slacking 未注，不影响作答。",
+        "itemId": "L3.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组配对均有中文对照，紧扣主旨替换；第 2、4 组『动宾』『反义否定』归类略不准。",
+        "itemId": "L3.6/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目清晰、结构贴合前两页，但多处超纲词（含正确项 refuting）无注释，阅读卡顿。",
+        "itemId": "L3.6/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三段跨入照明生态话题，密集出现二十余个未注 C1/C2 词且难度跳升陡；解析含“索引”。",
+        "itemId": "L3.6/drill/3:matching_headings",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "分步提示与百分比换算解析很清晰，衔接上课 TFNG；文内部分商务词未注但不挡核心句。",
+        "itemId": "L3.6/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现本课核心词、拼句难度合适；但语法提示称可用逗号衔接 however，易误导语法。",
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读段落主旨题（List of Headings）三大骨架与避坑，未引入新语法点（微阅读中的强调句与否定倒装属高阶句型复用）。三页方法讲解与 7 张词汇卡友好清晰，但主要痛点在于后半程难度与词汇坡度失衡：微阅读、双段练习及三段配对实战密集出现未注释的 C1/C2 词汇（如 refuting、disorienting、retrofitted、warblers、deliverables 等），对 A2–B1 学生压力偏大；另微阅读解析把第 4 句误称为“末句”，拼句题提示误称逗号可衔接 however 转折主句，建议补充 keyVocab 注释并修正两处细节。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

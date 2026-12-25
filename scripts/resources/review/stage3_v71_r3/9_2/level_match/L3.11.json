@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.11",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s1",
+        "note": "答案：同步完成风机数量填空 turbines 与风机间农田耕种判断。题干与板书例句中的 cultivate、turbines 等词在语境和选项中均有清晰提示，符合 B1→B2 水平，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s2",
+        "note": "答案：2013, 2018, solar, 60%。photovoltaic 属于本课 targetVocab，其余词汇与平行阅读锚点概念均易理解，作答无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s3",
+        "note": "答案：A 段末句与 C 段首句之间的 B 段区间。variable 为本课 targetVocab，fluctuate、grid 等词可通过天气与电力语境理解，夹逼回查逻辑清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/microReading",
+        "note": "答案：将太阳能电池板与循环清水的无土水培系统结合。emissions、photovoltaic、variable、hydroponics、circulate 均为本课 targetVocab，其余词汇在 B1→B2 范围内，能够准确定位并作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "note": "配对答案：zero fuel cost while operating → no ongoing fuel costs during generation；follow the Sun across the sky → use frames that track the Sun's path；keep daylight away from water tanks → block sunlight from reaching stored nutrient liquid；become completely independent in oil → reach full self-sufficiency in oil。词汇与同义改写均可在 B1→B2 水平下顺利匹配。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/1:svo_spotter",
+        "note": "答案：panels、generate、electricity。句式简单清晰，能够准确识别主语核心名词、谓语动词和宾语核心名词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/2:gap_completion",
+        "note": "答案：[0] tracking；[1] crops；[2] Denmark。photovoltaic、emissions 为本课 targetVocab，其余词汇与段落结构贴合 B1→B2 水平，利用锚点定位原词顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/3:tfng_guided",
+        "note": "答案：TRUE。短文与题干词汇简单明确，糖蔗燃料（sugar cane）在文中有 plant-based fuel 解释，能顺利判断两者同义对应。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/4:dual_mode_sentence_builder",
+        "note": "拼句答案：An electric motor circulates nutrient-rich water that passes through a fine filter. 定语从句为已学语法，circulates、variable、gravity、emissions 均为本课 targetVocab，结合中文提示可准确排除干扰项完成拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/5:reading_endurance_sprint",
+        "note": "答案：q1 Core mechanical parts inside a closed water unit；q2 Mist-based root farming, space trials, and expense；q3 TRUE；q4 NOT GIVEN；q5 FALSE；q6 TRUE；q7 NOT GIVEN；q8 filter；q9 foil；q10 gravity；q11 oxygen；q12 A；q13 C；q14 B；q15 D。hydroponics、algae、porous、gravity 为本课 targetVocab，pebbles、static、mist 等词在原文均通过上下文（如 baked stones、still nutrient water、spraying）给出了直观解释，15 题综合演练主要考查本课平行阅读与双锚点夹逼策略，无超纲生词或未教语法阻碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

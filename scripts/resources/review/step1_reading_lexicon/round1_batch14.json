@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "batch": 14,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [],
+    "summary": "Audited all 120 entries across accuracy of `zh` for the declared `pos`, semantic consistency with `exampleEn` and `exampleZh`, and naturalness/grammaticality of `exampleEn`. All 120 entries passed without issues."
+  }
+}

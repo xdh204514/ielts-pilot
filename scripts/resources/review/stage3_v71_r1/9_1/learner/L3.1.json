@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.1",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚，例句带译文；仅pollutants、shield等B2词未提前注释。",
+        "itemId": "L3.1/slide/L3.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "比喻直观，例句译文完整；选项reptiles、arctic、mammals未加注释，解析未补释义。",
+        "itemId": "L3.1/slide/L3.1_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "反义否定讲解直观，解析逐项说明极性变化；仅讲解中C1词intact未附中文注释，略影响理解。",
+        "itemId": "L3.1/slide/L3.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "红树林主题核心锚点词，音节划分、音标、词性与中文释义清晰完整。",
+        "itemId": "L3.1/vocab/L3.1_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义清晰，提示与trees并列归为coastal plants，紧扣本课上下义考点。",
+        "itemId": "L3.1/vocab/L3.1_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、不可数属性及中文义说明清楚，适合三阶阅读词汇衔接。",
+        "itemId": "L3.1/vocab/L3.1_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词拆解直观，同时给出coast等常见同义替换，记忆负担小。",
+        "itemId": "L3.1/vocab/L3.1_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音位置与中文义准确直观，是雅思环境类阅读高频基础词。",
+        "itemId": "L3.1/vocab/L3.1_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出aerial roots气生根搭配示例，帮助A2/B1学习者快速理解词义。",
+        "itemId": "L3.1/vocab/L3.1_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合植物气孔与皮肤微孔说明，音标释义简洁明了，容易掌握。",
+        "itemId": "L3.1/vocab/L3.1_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "run+off合成逻辑一目了然，将专业词径流讲得通俗易懂。",
+        "itemId": "L3.1/vocab/L3.1_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "8个目标词全覆盖且配整篇译文；但题干abundant未注释，解析只证对项未说明错项为何错，生词密度略升。",
+        "itemId": "L3.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短语配对紧扣板书且附中文对照，坡度平缓；唯extend与expansion非严格同根词，与板书提法微有出入。",
+        "itemId": "L3.1/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词性转换与近义配对准确且带中文对照，坡度流畅；仅末组右项多出in warm areas信息，对应略不对称。",
+        "itemId": "L3.1/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "分步提示与解析清晰；但短文无译文，证据句含生态义nursery，另有offshore、predators未注释。",
+        "itemId": "L3.1/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示精准定位转折句，极性对比解析清楚；仅exposed、tidal未注释，不影响判断FALSE。",
+        "itemId": "L3.1/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法结构指引明确，词汇全为本课复现，干扰块紧扣主谓一致与语义，坡度很稳。",
+        "itemId": "L3.1/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干明确但无词注，exceeding、mounds、tangled等B2/C1词较多；q1/q3解析未析错项。",
+        "itemId": "L3.1/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读四大同义替换策略，未引入新的语法点，语法结构与句长均平稳承接二阶 L2.12，指令清晰、8 个核心词卡与前段练习衔接顺畅。主要可改进处在于后半段无译文练习（尤其是引导 TFNG 与双段精练）中存在较多未注释的 B2/C1 词汇（如 intact、nursery、predators、exceeding、mounds、tangled 等），且微阅读和双段精练的部分选择题解析未说明干扰项错因。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

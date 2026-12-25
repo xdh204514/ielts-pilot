@@ -1,0 +1,22 @@
+{
+  "round": 1,
+  "batch": 25,
+  "result": {
+    "checkedCount": 73,
+    "rejected": [
+      {
+        "reason": "Criterion (1): zh includes '手稿' (manuscript), which is a mistranslation; 'scripture' means sacred writings or religious texts (经文，圣典), not manuscripts.",
+        "word": "scripture"
+      },
+      {
+        "reason": "Criterion (3): 'circa' is used unidiomatically before a relative duration ('circa three hundred years ago'); in natural English, 'circa' precedes a specific date, year, or historical period (e.g., 'circa 1720'), whereas 'around/about three hundred years ago' is used for durations.",
+        "word": "circa"
+      },
+      {
+        "reason": "Criteria (1) & (3): In standard British/IELTS English, 'descendent' is the adjective form ('descending'), while the noun meaning 'offspring/后代' is spelled 'descendant'; using 'descendent' as a noun in exampleEn ('Every living descendent...') and declaring pos 'n.' is non-standard/erroneous spelling for the noun.",
+        "word": "descendent"
+      }
+    ],
+    "summary": "Audited 73 lexicon entries; 70 passed all criteria and 3 were rejected (scripture, circa, descendent)."
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "unitId": "L6.3",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与法则清楚，生词均有词汇卡及译文；例句连用三个生词略密，解析基本能帮懂错因。",
+        "itemId": "L6.3/slide/L6.3_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "十字四格分工与题干清晰，解析完整列出四格便于纠错；例句中 jotting down 缺少单独注释。",
+        "itemId": "L6.3/slide/L6.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与场景清楚、坡度平稳；干扰项中 unwind 超纲无注释，解析未简析另两项错因。",
+        "itemId": "L6.3/slide/L6.3_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词义与搭配 take a detour 均清楚；词级略偏高但双音节较好掌握。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与音节拆分清楚；但五音节 C2 词对 A2–B1 难度跳升明显，口语即时拼读负担较重。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解与英式拼写提示清楚，由 commercial 派生易记，适合 Part 2 地点话题。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音节及使用场景说明清楚；虽属高阶词，但双音节且语境具体，坡度较合理。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和语境解释清晰，紧扣本课即兴口语主题，三音节难度适中。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "高频实用词，双音节易拼读，释义与适用场景清楚，完全符合当前水平坡度。",
+        "itemId": "L6.3/vocab/lex:read:mentor",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟词 memory 派生，词根提示直观，难度衔接平滑，非常适合 A2–B1 掌握。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "微阅读约835词且单段近300词，长难句密、坡度突升；spontaneous、rehearse等高阶词未注释。",
+        "itemId": "L6.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与中英对照清楚，词均有注释；第2句连用三个生词，跟读朗读压力略大。",
+        "itemId": "L6.3/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚、句长自然易跟读；有逐句译文，但 alongside、breeze 等词未单列注释。",
+        "itemId": "L6.3/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法提示清晰，词汇友好，坡度平滑，解析明确说明时态一致及干扰项错因。",
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与词卡覆盖好，解析讲清两处干扰项词性/时态错因；不定式加动名词主语略复杂。",
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书3句型，指令、词义与坡度均好，解析清楚指出主将从现与 would love to 用法。",
+        "itemId": "L6.3/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义改写紧扣本课核心词，坡度平滑；题干中 scripts、knowledgeable 等词无单独注释。",
+        "itemId": "L6.3/drill/5:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空提示明确给出词义、词性与音节数，难度合理，精准巩固核心词听写。",
+        "itemId": "L6.3/drill/6:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "13题解析定位精准，但无译文且仅注8词，文中及题干多处高阶词（如carving、fragments）未注释。",
+        "itemId": "L6.3/drill/7:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦 Part 2 备考策略，新语法仅涉及 1 项 if 未来条件展望句型（一般过去时属复习），口语与拼句支架清晰；但微阅读长达约 835 词坡度突升，且耐力阅读缺少足够超纲词注释，对 A2–B1 负担偏重。",
+      "newGrammarPoints": [
+        "if 未来条件句（主将从现 + would love to 展望愿望）"
+      ],
+      "vetoes": []
+    }
+  }
+}

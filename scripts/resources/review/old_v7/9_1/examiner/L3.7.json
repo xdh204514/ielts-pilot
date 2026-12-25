@@ -1,0 +1,231 @@
+{
+  "unitId": "L3.7",
+  "stageId": "stage_3",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书称题干“绝不出现专名数字”及NB“一定复选”表述过于绝对，雅思真题偶有专名；小测题及答案无误。",
+        "itemId": "L3.7/slide/L3.7_s1",
+        "objectiveIds": [
+          "L3.7_s1",
+          "L3.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书正文写“5顶抽象大帽子”，实际仅列出①–④四项，数量前后不一致；例句及小测题答案解析无误。",
+        "itemId": "L3.7/slide/L3.7_s2",
+        "objectiveIds": [
+          "L3.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析中“98%必有”数据无据且措辞矛盾，且小测实测L3.7_s1的NB规则而非本页做题顺序；答案本身无误。",
+        "itemId": "L3.7/slide/L3.7_s3",
+        "objectiveIds": [
+          "L3.7_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.7/vocab/starter:listen:1128",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.7/vocab/starter:rvocab:2326",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.7/vocab/starter:rvocab:2082",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.7/vocab/starter:rvocab:0616",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.7/vocab/starter:rvocab:2101",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.7/vocab/starter:rvocab:1999",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.7/vocab/starter:rvocab:0240",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "原文“first began to originate”冗余不地道，选项A“微型”原文未提；答案本身唯一正确。",
+        "itemId": "L3.7/microReading",
+        "objectiveIds": [
+          "L3.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第4组两端均为否定表达，标“反义否定”欠准确且daily为增义；第3组两端均偏抽象，略偏题干“具象画面”标题。",
+        "itemId": "L3.7/drill/0:paraphrase_reflex",
+        "objectiveIds": [
+          "L3.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.7/drill/1:svo_spotter",
+        "objectiveIds": [
+          "L3.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "q2标NB同段复选却将两细节并入单题且未复用字母，与指令及雅思配对规范不符；q1多出非雅思“都不在”选项。",
+        "itemId": "L3.7/drill/2:multi_question_passage",
+        "objectiveIds": [
+          "L3.7_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 4,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 2
+        },
+        "vetoes": [
+          "E-TYPE-MISMATCH"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.7/drill/3:tfng_guided",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示“地热普及”漏译了chunks中的turbines，且deterring adoption搭配略生硬；拼句顺序唯一。",
+        "itemId": "L3.7/drill/4:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

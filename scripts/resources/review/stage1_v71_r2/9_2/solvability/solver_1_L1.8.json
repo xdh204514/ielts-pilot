@@ -1,0 +1,46 @@
+{
+  "solver": 1,
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "① Wednesday（中间藏着不发音的 d，可按 Wed-nes-day 记形、读两拍 /ˈwenzdeɪ/）",
+        "note": "",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Visitors leave heavy luggage near the main entrance.",
+        "note": "",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "以及名词清尾音 /s/ 与动词浊尾音 /z/（如 advice /s/ 名词建议 vs advise /z/ 动词建议，price 价格 vs prize 奖品）。",
+        "note": "price 发音为 /praɪs/，以清擦音 /s/ 结尾；prize 发音为 /praɪz/，以浊擦音 /z/ 结尾。",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "All guests leave large bags and luggage at the north entrance before going inside.",
+        "note": "",
+        "unitKey": "L1.8/microReading::cc"
+      },
+      {
+        "answer": "I need some good advice.",
+        "evidence": "中文提示：“我需要一些好建议。”；句法主干：主语 I + 谓语动词 need + 不可数名词短语宾语 some good advice（排除三单动词 needs 和错误复数形式 some good advices）。",
+        "note": "",
+        "unitKey": "L1.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Visitors leave heavy luggage at the north entrance.",
+        "evidence": "中文提示：“游客们在北入口寄存沉重的行李。”；句法主干：复数主语 Visitors + 谓语动词 leave + 不可数名词短语宾语 heavy luggage + 地点状语 at the north entrance（排除三单动词 leaves 和错误复数形式 heavy luggages）。",
+        "note": "",
+        "unitKey": "L1.8/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

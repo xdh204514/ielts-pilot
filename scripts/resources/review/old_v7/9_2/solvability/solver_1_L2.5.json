@@ -1,0 +1,94 @@
+{
+  "solver": 1,
+  "unitId": "L2.5",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "把受事对象提到主语位，套上 **【be 动词 + 过去分词 (-ed)】** ... 小作文工业流程图写“废玻璃首先在工厂里被分类和清洗” -> \"Waste glass is first sorted and cleaned in the plant.\"",
+        "note": "被动语态 be + 过去分词，受事主语 Waste glass 搭配 is first sorted and cleaned。",
+        "unitKey": "L2.5/slide/L2.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "英文派“形式假主语” **It** 先占住句首，把真正的主语大从句甩到 **that** 后面 ... 阅读遇到它，目光直接跳到 `that` 后面抓核心命题！",
+        "note": "识别 It is + 被动过去分词 + that 形式主语结构后，直接跳到 that 后抓核心命题。",
+        "unitKey": "L2.5/slide/L2.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "1. **evidence（证据 / 依据）** 是纯正的【不可数名词】！严禁写 `an evidence` 或 `evidences`... 2. 像 `occur / happen（发生）`、`disappear（消失）`、`deteriorate（恶化）` 这类不及物动词，**永远不能写成被动语态**",
+        "note": "选项 0 误用 evidences 和 were happened，选项 2 误用 An important evidence，只有选项 1 完全符合语法规范。",
+        "unitKey": "L2.5/slide/L2.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "To test a clinical hypothesis, three controlled trials were conducted in a university laboratory over six weeks.",
+        "note": "原文第二句使用目的状语 To test a clinical hypothesis 搭配被动语态 three controlled trials were conducted。",
+        "unitKey": "L2.5/microReading::cc"
+      },
+      {
+        "answer": "6,7",
+        "evidence": "在 “It is widely acknowledged that...” 句型中，点击找出 that 从句内部真正陈述事实的【核心主语名词】与【谓语动词】（共 2 个词） -> tokens[6]=\"diets\", tokens[7]=\"prevent\"",
+        "note": "that 从句为 balanced diets prevent chronic illness.，核心主语名词为 diets（索引 6），谓语动词为 prevent（索引 7）。",
+        "unitKey": "L2.5/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "acknowledged",
+        "evidence": "It is widely [0] that daily reading benefits children ... 用形式主语引出普遍公认的教育常识",
+        "note": "It is widely acknowledged that... 固定形式主语被动句型。",
+        "unitKey": "L2.5/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "conducted",
+        "evidence": "after national surveys were [1] ... 说明全国性调查已被实施",
+        "note": "surveys were conducted 构成被动语态，表示调查已被实施。",
+        "unitKey": "L2.5/drill/1:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "significant",
+        "evidence": "and [2] evidence was gathered ... 收集到显著证据支撑结论",
+        "note": "significant 修饰不可数名词 evidence（排除干扰项 evidences）。",
+        "unitKey": "L2.5/drill/1:causal_chain_builder::slot2"
+      },
+      {
+        "answer": "It is widely acknowledged that sufficient rest protects brain health.",
+        "evidence": "中文要求：人们普遍公认，充足的休息能保护大脑健康。句法主干：It is widely acknowledged that + sufficient rest + protects + brain health.",
+        "note": "选用 widely acknowledged（非 acknowledge）和第三人称单数 protects（非 protect），首字母大写并加句号。",
+        "unitKey": "L2.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "To test this hypothesis, three memory trials were conducted in a university laboratory.",
+        "evidence": "中文要求：为了验证这项假说，三次记忆实验在一所大学实验室里被实施。句法主干：To test this hypothesis, + three memory trials + were conducted + in a university laboratory.",
+        "note": "复数主语 three memory trials 搭配复数被动语态 were conducted，首字母大写并加句号。",
+        "unitKey": "L2.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: \"demonstrate\" -> paraphraseOptions[2]: \"clearly prove or show\"",
+        "note": "demonstrate 意为“证明、展示”，对应 clearly prove or show。",
+        "unitKey": "L2.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: \"conduct experiments\" -> paraphraseOptions[1]: \"carry out scientific trials\"",
+        "note": "conduct experiments 意为“开展实验”，对应 carry out scientific trials。",
+        "unitKey": "L2.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: \"widely acknowledged\" -> paraphraseOptions[0]: \"generally accepted by most people\"",
+        "note": "widely acknowledged 意为“被广泛公认”，对应 generally accepted by most people。",
+        "unitKey": "L2.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: \"significant evidence\" -> paraphraseOptions[3]: \"strong and meaningful proof\"",
+        "note": "significant evidence 意为“重要/显著证据”，对应 strong and meaningful proof。",
+        "unitKey": "L2.5/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

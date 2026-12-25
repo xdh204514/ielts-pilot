@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "语境聚焦泥沙淤积",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "红树林定义特征",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "概括趋势同义替换",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "两项对比选其一",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "机制目的表达完整",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "因果机制描述完整",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "数字专有名词定位",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "含单选与段落配对",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "动词短语同义替换",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与混凝土沥青呼应",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "第3题常对应中后段",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应夜间放热核心",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一复数名词形式",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "海水淡化核心物理量",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "单数符合单字限制",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应薄膜关键词",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "教学常先讲TRUE",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "次例常为FALSE",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "第三例常为NG",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "具体免疫机制描述",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "由q5推知未取真样",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "展望常指取回真样",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首例常为TRUE",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "正反对比且合常识",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "1885英工程师造",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应安全自行车",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "标题常为概括主旨",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "概括方法更像标题",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "排除年份选概括标题",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "梯田耕作描述完整",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "全局概括主旨选项",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "具体细节且不重复",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "首段常写定义结构",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "中段常对比厚浅设计",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "末段常总结生态益处",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应供暖管网主题",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应浅层土壤主题",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "主干主语为核心句意",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "夏季反转冷却较具体",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      }
+    ]
+  }
+}

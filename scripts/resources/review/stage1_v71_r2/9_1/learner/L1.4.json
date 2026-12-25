@@ -1,0 +1,208 @@
+{
+  "unitId": "L1.4",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句简短易懂；生词均有本课词汇卡注释，解析逐一说明三个选项的成分，很有帮助。",
+        "itemId": "L1.4/slide/L1.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与例句清楚，生词有注释；解析说明了表语原因，若顺带对比为何不是宾语会更有帮助。",
+        "itemId": "L1.4/slide/L1.4_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚、词汇适中；但从语序切到三单变形坡度略跳，且解析未说明干扰项 finished 错因。",
+        "itemId": "L1.4/slide/L1.4_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基础高频词，音节拆分、音标、重音提示与中文释义均清晰实用。",
+        "itemId": "L1.4/vocab/L1.4_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与中文释义准确，中间 br 拼写提示贴合学习者易错点。",
+        "itemId": "L1.4/vocab/L1.4_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分与音标清楚，双写 s 的拼写提示实用，难度适配本阶段。",
+        "itemId": "L1.4/vocab/L1.4_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "兼顾英美发音差异，非常贴合雅思学习者需求，释义与音节清晰。",
+        "itemId": "L1.4/vocab/L1.4_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音与释义清楚，补充常用搭配 on campus 很实用。",
+        "itemId": "L1.4/vocab/L1.4_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词拆分直观，特别标出不可数不加 -s，能直接避免常见语法错。",
+        "itemId": "L1.4/vocab/L1.4_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置标注清晰，释义准确，是校园场景实用的 B1 词汇。",
+        "itemId": "L1.4/vocab/L1.4_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四句短文篇幅适中，覆盖全部目标词并配全文翻译，理解题指令与解析清楚。",
+        "itemId": "L1.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确排除冠词与副词，点选要求极清楚；解析简明但未说明 clearly 为状语。",
+        "itemId": "L1.4/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确标出需排除词，操作无歧义；解析给出答案，未简述 campus 的修饰作用。",
+        "itemId": "L1.4/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与句型清楚，词块难度合适；但缺少错因解析，未解释 similar mistake 错在哪。",
+        "itemId": "L1.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序与三单提示很明确，难度平滑；未在题内复述 homework 不可数（词汇卡已注）。",
+        "itemId": "L1.4/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "可依中文链填空，但缺明示提示且中英细节略差；无文字解析，仅靠参考句对照推知。",
+        "itemId": "L1.4/drill/4:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写指令与三单提示清晰，难度衔接自然；提示中漏写 campus 属小瑕疵，缺句意翻译。",
+        "itemId": "L1.4/drill/5:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课词汇注释完整、短文与练习坡度平缓，但单课同时新引入主谓宾（SVO）、主系表（SVC）以及一般现在时第三人称单数主谓一致 3 个语法点（即使将 SVO/SVC 合并视为基础语序，三单主谓一致仍是独立的新语法点），触发 L-TWO-NEW-GRAMMAR 否决；建议将三单一致拆分到独立课时，并补充组句题与填空题的错因解析。",
+      "newGrammarPoints": [
+        "主谓宾（SVO）句型语序",
+        "主系表（SVC）句型与系动词",
+        "一般现在时第三人称单数主谓一致"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

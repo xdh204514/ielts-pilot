@@ -1,0 +1,82 @@
+{
+  "solver": 1,
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "只概括宏观趋势与极值反超，不塞具体百分比或具体中间年份；Overall, rail travel followed a strong upward trajectory to become the predominant mode, whereas car usage declined.",
+        "note": "Option 0 uses 'Overall,' and summarizes the macro trend and extreme without specific percentages or years.",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "`the percentage of` ➔ `the proportion of` / `the share of`",
+        "note": "Option 1 ('the share of adult residents travelling by public bus') accurately paraphrases 'the percentage of adults using public buses' without altering the statistical metric.",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "只需用客观对比副词 `Conversely,`（相反地）或 `By contrast,` 连接两组对称指标，绝不加入“因为油价上涨”或“政府应当投资”等图外推断。",
+        "note": "Option 2 uses 'Conversely,' to report the downward trend objectively without external causes or policy recommendations.",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 2000, private cars accounted for just over half of daily journeys at 52%, whereas train travel stood at roughly 24% and local buses carried 21% of passengers.",
+        "note": "Private cars had the highest share in 2000 at 52%, compared with 24% for trains and 21% for local buses.",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "answer": "The line graph illustrates shifts in the proportion of households using clean energy across three European nations over two decades.",
+        "evidence": "中文要求：该折线图展示了二十年间三个欧洲国家使用清洁能源的家庭比例变化。",
+        "note": "Excluded distractors 'was illustrated' and 'during twenty years ago'.",
+        "unitKey": "L5.1/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Overall, solar power generation followed a steady upward trajectory, whereas coal usage declined steadily.",
+        "evidence": "中文要求：总体而言，太阳能发电呈稳步上升轨迹，而煤炭使用率则持续下降。",
+        "note": "Excluded distractors 'upwardly trajectories' and 'by 48.5% because of tax'.",
+        "unitKey": "L5.1/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, online shopping expanded rapidly, eventually outstripping physical shops to become the predominant sales channel.",
+        "evidence": "中文要求：相反，线上购物迅速扩张，最终超越实体商店成为主导零售渠道。",
+        "note": "Excluded distractors 'eventually outstripped' and 'predominantly channel'.",
+        "unitKey": "L5.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2,3,4",
+        "evidence": "句法主干：主语中心名词 graph (2) + 核心谓语动词 illustrates (3) + 宾语中心名词 shifts (4)",
+        "note": "Selected the 3 head words excluding articles and modifiers: 'graph' (2), 'illustrates' (3), and 'shifts' (4).",
+        "unitKey": "L5.1/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "`shows changes in` 对应同义改写 `illustrates shifts in`",
+        "note": "Option 3 matches 'shows changes in'.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "`the percentage of` ➔ `the proportion of` / `the share of`",
+        "note": "Option 0 ('the proportion of') matches 'the percentage of'.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "`between 2000 and 2020` ➔ `over a twenty-year period from 2000 to 2020`",
+        "note": "Option 2 ('over a twenty-year period') matches 'between 2000 and 2020'.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "`the largest category` 对应同义改写 `the predominant category`",
+        "note": "Option 1 ('the predominant category') matches 'the largest category'.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

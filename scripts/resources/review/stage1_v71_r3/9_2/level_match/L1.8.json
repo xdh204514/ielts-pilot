@@ -1,0 +1,75 @@
+{
+  "lessonId": "L1.8",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "note": "作答：2 个音节。讲解直接给出了 Wednesday 的英式音标 /ˈwenzdeɪ/ 与“读两拍”提示，题干及例句词汇（art, museum, opens, every, Wednesday, February）均在 A2 水平与本课目标词范围内，无阅读障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s2",
+        "note": "作答：is。题干明确提示不可数名词作主语搭配单数动词及一般现在时语境，句中 heavy、luggage、north、entrance 均属 A2 基础词或本课目标词，语法为一元主谓一致，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/slide/L1.8_s3",
+        "note": "作答：price。讲解已说明 price /s/ 与 prize /z/ 的尾音区别及清浊对立，题目选项清晰，无超纲词或复杂语法。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/microReading",
+        "note": "作答：北入口。短文采用一般现在时和简单方位介词短语（at the north entrance before going inside），生词均为本课目标词（museum, gallery, February, October, Wednesday, luggage, entrance, advice）及 A2 常见词，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/0:minimal_pair",
+        "note": "最小对立词（long/wrong, play/pray, price/prize）均为基础词汇，且均附带音标和中文释义，辨音指令清楚，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/1:sentence_dictation",
+        "note": "作答：[0] Wednesday，[1] February。句子结构为简单一般现在时（The museum tour runs every Wednesday in February），词汇均为 A2 基础词与本课目标词，考查点精准对应拼写目标 L1.8_s1。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/2:sentence_dictation",
+        "note": "作答：[0] luggage，[1] advice。祈使句结构简单，词汇均为 A2 常用词与本课不可数名词目标词，提示清晰，考查点精准对应 L1.8_s2。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/3:guided_listening_cloze",
+        "note": "作答：entrance。语法提示（定冠词 the + 方位词 north + -ance 结尾表示“入口”）和语境句均为 A2 水平，无生词或语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "note": "作答：I need some good advice. 词块清晰，干扰项（some good advices, needs）直接对应主谓一致和不可数名词不加 -s 的本课目标，指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/5:dual_mode_sentence_builder",
+        "note": "作答：Visitors leave heavy luggage at the north entrance. 词块与中文提示完全对应，干扰项（heavy luggages, leaves）紧扣本课语法与拼写目标，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.8/drill/6:guided_listening_cloze",
+        "note": "作答：October。句子（The city art tour starts in October each autumn.）语法简单，autumn 为 A2 基础词，提示（秋季月份、首字母大写、限填 1 词）清楚明了。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

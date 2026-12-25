@@ -1,0 +1,106 @@
+{
+  "solver": 1,
+  "unitId": "L3.10",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "first, steam engines powered the press, and second, rotating cylinders replaced the flatbed.",
+        "note": "Uses sequential markers 'first ... and second ...' to identify the two 19th-century printing innovations.",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because computerised presses lowered production expenses sharply, marketing factors now play a larger role in setting book prices.",
+        "note": "Direct match to the stated result of lowered production expenses.",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Unlike public libraries open to local residents, a private corporate library restricts entry to its own staff.",
+        "note": "'restricts entry to its own staff' paraphrases 'limits entry strictly to employees working for the owning firm'.",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "In the fifteenth century, Johannes Gutenberg introduced movable metal letters fixed inside a frame. This typesetting method allowed one set of letters to print almost any page.",
+        "note": "Option 1 accurately translates Gutenberg's 15th-century innovation.",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "protect cultural records for future readers -> preserve knowledge for coming generations",
+        "note": "Semantic equivalence: cultural records/knowledge and future readers/coming generations.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "deliver books to remote villages -> take reading materials to rural areas",
+        "note": "Semantic equivalence: deliver books/take reading materials and remote villages/rural areas.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "cost nothing to join locally -> provide free public library cards",
+        "note": "Semantic equivalence: cost nothing/free and join locally/public library cards.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "arrange stories alphabetically -> sort fiction by the writer's surname",
+        "note": "Semantic equivalence: arrange stories/sort fiction and alphabetically/by the writer's surname.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0,1,3",
+        "evidence": "句法主干（S-V-O）：Gutenberg (主语核心名词, 0) improved (谓语动词, 1) presses (宾语核心名词, 3)",
+        "note": "Excludes modifier 'wooden' (2) and prepositional phrase 'with separate metal letters.' (4-7).",
+        "unitKey": "L3.10/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "while factual reference books receive subject numbers under systems such as the Dewey decimal system.",
+        "note": "Paragraph B specifies how public branches organise factual reference books.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "The earliest known library was uncovered in Iraq and belonged to the ancient Sumerian civilisation, whose early writers pressed signs onto hardened tablets rather than paper sheets.",
+        "note": "Paragraph C describes how early writers in ancient Iraq created those records.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "In 2020, global health restrictions forced libraries worldwide to rethink which in-person services to pause and which digital offerings to expand.",
+        "note": "Paragraph D directly states global health restrictions prompted the rethink in 2020.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Meanwhile, small special libraries focus on one narrow field or belong to private companies solely for employee use.",
+        "note": "Paragraph B distinguishes private-company special libraries by employee-only access.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Unlike local public libraries, academic libraries usually do not keep general fiction or children's books unless those works are being studied in a course.",
+        "note": "FALSE (index 1 under standard IELTS TFNG order [0: TRUE, 1: FALSE, 2: NOT GIVEN]; explicit options list omitted in JSON). Contradicts 'mainly fill their shelves with popular children's stories and general fiction'.",
+        "unitKey": "L3.10/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the 1400s, Johannes Gutenberg developed separate metal letters fixed inside a frame for rapid page printing. During the early 1800s, a German printer moved to London, obtained financial support in 1807, and patented a steam-powered press in 1810.",
+        "note": "NOT GIVEN (index 2 under standard IELTS TFNG order [0: TRUE, 1: FALSE, 2: NOT GIVEN]; explicit options list omitted in JSON). No comparison of personal fortunes appears in the snippet.",
+        "unitKey": "L3.10/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Public libraries help students build good reading habits and preserve valuable cultural records for future generations.",
+        "evidence": "中文要求：公共图书馆帮助学生养成良好的阅读习惯，并为后代保存宝贵的文化记录。",
+        "note": "Selected the 6 required chunks and excluded distractors ('patented private commodities', 'carved wooden cylinders').",
+        "unitKey": "L3.10/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

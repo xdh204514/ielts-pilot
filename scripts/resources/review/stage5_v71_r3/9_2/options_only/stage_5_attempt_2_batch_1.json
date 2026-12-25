@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "丹麦清洁能源常识",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "家庭回收更符合雅思",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "通勤一词更具体",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一上升趋势选项",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "电子书超纸质合理",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "风电超天然气合理",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "医疗高于交通合理",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "现在完成被动考点",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "地图题高频改造词",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "路边回收起点合理",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一人造被动流程",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "质检工序逻辑合理",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "让步补充结构合理",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "聚焦校园体育直接",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "强制劳动反方论点",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "无连接词为主旨句",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "无连接词为主旨句",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频搭配呼应交通",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "固定搭配更地道",
+        "unitKey": "L5.8/slide/L5.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "论证逻辑最紧密",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "共用前缀无新论点",
+        "unitKey": "L5.8/slide/L5.8_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "语言类常被讨论",
+        "unitKey": "L5.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一正方立场选项",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一个人观点选项",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "兼顾办公远程双侧",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "职场父母需弹性",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "数字鸿沟常见论点",
+        "unitKey": "L5.10/slide/L5.10_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "强烈语气更匹配",
+        "unitKey": "L5.10/slide/L5.10_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "固定搭配更地道",
+        "unitKey": "L5.10/slide/L5.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.10/microReading::cc"
+      }
+    ]
+  }
+}

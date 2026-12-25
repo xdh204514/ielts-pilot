@@ -1,0 +1,40 @@
+{
+  "solver": 1,
+  "unitId": "L2.11",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "1. **收据发票 `re·ceipt`**（读 `/rɪˈsiːt/`：`c` 后面是 **`ei`**，且末尾之前的 **`p` 完全不发音**！）; Customers keep the original receipt and two-year guarantee within their monthly budget.",
+        "note": "“收据”正确拼写为 receipt。",
+        "unitKey": "L2.11/slide/L2.11_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "往右看：空格作主语且右边动词是 `are / were / have /原形动词`？**100% 锁死复数**！; Experienced colleagues assist new applicants when part-time vacancies open.",
+        "note": "主语前有 All 且谓语动词为 are，vacancy 需变复数 vacancies（去 y 改 ies）。",
+        "unitKey": "L2.11/slide/L2.11_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "固定薪水 `salary`（复数去 y 变 **`salaries`**）; 团队同事 `colleague`（双写 `ll`，词尾 **`gue`** 不发音，复数 `colleagues`）; 银行按揭 `mortgage`（买房分期贷款，中间 **`t`** 不发音，`mort·gage`）。",
+        "note": "mortgage、colleagues、salaries 三词拼写均完全正确。",
+        "unitKey": "L2.11/slide/L2.11_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Staff members who purchase office laptops must file the printed receipt and hardware guarantee, while starting salaries rise steadily after six-month probation.",
+        "note": "原文明确指出购买办公笔记本电脑的员工必须归档 printed receipt（纸质付款收据）和 hardware guarantee（硬件保修单）。",
+        "unitKey": "L2.11/microReading::cc"
+      },
+      {
+        "answer": "Senior colleagues teach new applicants how to manage a strict department budget.",
+        "evidence": "中文要求：“资深同事教新求职者如何管理严格的部门预算。”；句法主干：主语 (Senior colleagues) + 谓语 (teach) + 间接宾语 (new applicants) + 直接宾语 (how to manage a strict department budget)。",
+        "note": "排除拼写错误干扰项 senior collegues 和 a strict department buget 后按正确语序组句。",
+        "unitKey": "L2.11/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

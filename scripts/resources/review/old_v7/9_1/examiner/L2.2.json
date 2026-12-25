@@ -1,0 +1,227 @@
+{
+  "unitId": "L2.2",
+  "stageId": "stage_2",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L2.2/slide/L2.2_s1",
+        "objectiveIds": [
+          "L2.2_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "over whether 实为介词宾语从句，归入同位语欠严谨；正确项将 challenge 过强释为“推翻”。",
+        "itemId": "L2.2/slide/L2.2_s2",
+        "objectiveIds": [
+          "L2.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案与解析无误，但纯判别从句语法术语标签偏传统语法题，建议更贴近雅思阅读释义或写作选词应用。",
+        "itemId": "L2.2/slide/L2.2_s3",
+        "objectiveIds": [
+          "L2.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.2/vocab/v6:vocab:L2.2:01",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.2/vocab/starter:rvocab:2251",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.2/vocab/starter:rvocab:1344",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.2/vocab/starter:rvocab:2480",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.2/vocab/starter:rvocab:2350",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.2/vocab/starter:rvocab:0209",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.2/vocab/v6:vocab:L2.2:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.2/vocab/v6:vocab:L2.2:08",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干限第三句但正确项跨引第四句；解析将 skeptical 过强释为“直接否定”；表语误标为 object。",
+        "itemId": "L2.2/microReading",
+        "objectiveIds": [
+          "L2.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干直接写出“notion [that...] ignores”，替考生剥离从句并剧透答案词，丧失测查效度。",
+        "itemId": "L2.2/drill/0:svo_spotter",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 2
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干直接划出整个主语从句边界并提示“紧随其后”，变相剧透答案位置，无需识别从句即可答对。",
+        "itemId": "L2.2/drill/1:svo_spotter",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 2
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与干扰项设计合理，但 grammarHint 逐词剧透了完整英文答案句，建议只给抽象结构提示。",
+        "itemId": "L2.2/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L2.2_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与 which/三单干扰项贴合考点，但 grammarHint 几乎完整剧透英文答案句，建议改为结构提示。",
+        "itemId": "L2.2/drill/3:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L2.2_s2",
+          "L2.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文第三步“限制课堂通知的明确共识”与英文“a new [2]”细节未对应；另本题仅测词汇搭配，未考从句。",
+        "itemId": "L2.2/drill/4:causal_chain_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

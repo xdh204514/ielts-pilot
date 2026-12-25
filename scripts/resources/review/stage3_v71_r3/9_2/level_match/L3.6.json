@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s1",
+        "note": "作答：选 A（How early visitors viewed muddy coastal marshes）。这是首句的常见误解靶子，转折词 yet 后才是全段主旨。词句处于 B1→B2 合理范围内（coastal marshes 可由后文 wetlands 理解），无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s2",
+        "note": "作答：选 B（Practical methods for storing seasonal rainwater）。段尾收束句用 Together 总结屋顶水箱、石池和地下管道共同用于储存季节性雨水。题干与选项词汇清晰，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s3",
+        "note": "作答：选 C（Rice harvest losses during the 1998 floods）。该选项仅截取段落中 for example 的局部例子，无法覆盖全段。词汇与指令均在 B1→B2 范围内，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/microReading",
+        "note": "作答：选 B（Deep underground holes carved by erosion can weaken nearby buildings.）。本课目标词 erosion、deforestation、conserve、terraces、contour 均有语境支撑，其余词汇（如 carve、paved、collapses、fragile、cliffs）符合 B1→B2 水平，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/0:svo_spotter",
+        "note": "作答：依次点选 roots（主语核心名词）、hold（谓语动词）、soil（宾语核心名词）。句法结构简洁，指令明确，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/1:paraphrase_reflex",
+        "note": "作答：rows of bushes beside fields ↔ natural wind protection；clearing forest trees ↔ widespread deforestation；soak up rain and cool the air ↔ environmental benefits；thin versus thick soil layers ↔ two main roof categories。最后一组虽偏依赖后续绿色屋顶语境，但可通过语义与排除法顺利配对，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/2:multi_question_passage",
+        "note": "作答：q1 选 A（Rapid soil erosion caused by removing forest cover）；q2 选 D（How planting methods and coastal barriers conserve soil）；q3 选 FALSE（原文是 along contour lines rather than straight up and down）；q4 选 FALSE（原文强调 combining living plants with careful landscape design，而非 stone walls alone）。目标词与 B1→B2 词汇均无障碍，结合本课主旨技巧及上节课 TFNG 方法可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/3:matching_headings",
+        "note": "作答：Paragraph A 配 Comparing thick and shallow green roof designs；Paragraph B 配 Environmental and human benefits of living roofs；Paragraph C 配 The structural layers that form a true green roof。intensive/extensive 在文中均有土壤厚度对比解释，目标词 insulation、municipal、drainage 可结合上下文理解，干扰项精准考查本课局部细节陷阱，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/4:tfng_guided",
+        "note": "作答：TRUE（题干与原文尾句 making them lighter and requiring far less regular maintenance than intensive roofs 完全对应，routine 与 regular 同义替换）。分词状语及比较结构符合 B1→B2 水平，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "note": "作答：Green roofs not only absorb rainwater but also help lower urban air temperatures.（排除干扰项 along steep hillsides 与单数形式的 only absorbs rainwater）。not only... but also... 句型与词汇均在 B1→B2 掌控范围内，指令清楚。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

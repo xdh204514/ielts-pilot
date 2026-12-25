@@ -81,7 +81,7 @@ STAGE_META_V6 = [
         "icon": "🎙️",
         "badge": "第六阶 · 口语三段全覆盖与真题模考飞轮",
         "title": "Part 1/2/3 自然表达串题 + 四科全真限时冲刺闭环",
-        "subtitle": "打通 Part 1 日常快答、Part 2 四类母题串讲、Part 3 社会视角升维，以及剑桥真题 15–19 限时模考错题回流",
+        "subtitle": "打通 Part 1 日常快答、Part 2 四类母题串讲、Part 3 社会视角升维，以及全真三科限时模考错题回流",
         "recommendedPeriod": "共 8 课 · 正课 ~4h + 模考与复习 ~28h",
         "lessonCount": 8,
         "coreHours": 4,

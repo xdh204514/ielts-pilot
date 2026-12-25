@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.9",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清晰；选项中enclosures、divert、scarce未注义，但结合题干仍可顺利选出。",
+        "itemId": "L5.9/slide/L5.9_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "速测题指令与解析清楚，但标题称“四大”而正文只列两种框架略困惑；选项enrolment等未注义。",
+        "itemId": "L5.9/slide/L5.9_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析到位，核心词均有本课注释；干扰项compressed、staggered较生僻未注义。",
+        "itemId": "L5.9/slide/L5.9_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与固定搭配proponents of清楚，替换提示实用，坡度合适。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "专门区分名词与动词读音及搭配of，对A2-B1学习者非常友好。",
+        "itemId": "L5.9/vocab/lex:read:advocate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确提示英美拼写差异及介词搭配be sceptical of/about，易懂实用。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根auto+nomy拆解直观，音标与话题场景清晰，易于记忆。",
+        "itemId": "L5.9/vocab/lex:read:autonomy",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解与替换working together的提示清楚，适合现阶段升级词汇。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与reconcile A with B搭配明确，直接服务本课结论句写作。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词safe+guard一目了然，替换protect的提示贴合写作需求。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7个目标词全覆盖且配全文译文，理解题解析清晰；前两句超35词且主语偏长，对B1略显紧凑。",
+        "itemId": "L5.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与语法提示很清楚，明确解释了干扰项错因；commutes未在前文出现，可靠中文提示理解。",
+        "itemId": "L5.9/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目和词块清楚，贴合板书2；但grammarHint仅给公式，未说明干扰项to与sparking错因。",
+        "itemId": "L5.9/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇全覆盖、指令清晰；grammarHint直接给整句，未点明主谓一致及by后接动名词错因。",
+        "itemId": "L5.9/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现L5.8词作干扰项设计好，中文链辅助理解；缺错因解析，且maintenance等词未单注。",
+        "itemId": "L5.9/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "前3组替换梯度好；第4组题干用未注义的C1词harmonise作“升级前表达”，对A2-B1偏难。",
+        "itemId": "L5.9/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和清单明确；较L5.8的35词结尾坡度偏陡，范文缺译文且pressing、clearance未注义。",
+        "itemId": "L5.9/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "整课聚焦双边讨论结构与7个核心词，仅引入1项新句式框架（第三方客观归因主语，含those sceptical of X后置形容词短语），其余宾语从句、by+动名词与while让步均属旧知复现，未超语法负荷。整体指令清楚、词汇卡友好，可优化处：板书2“四大”与正文数量未完全对齐；部分速测干扰项、同义替换第4组题干（harmonise）及结尾范文含少量未注义的B2-C1词；drill 1-3缺少干扰项错因解析；结尾段字数（55-85词）及范文密度较L5.8（35词）略有抬升，建议补范文译文。",
+      "newGrammarPoints": [
+        "第三方客观归因句式（proponents/advocates of X + maintain that / those sceptical of X 后置形容词短语主语）"
+      ],
+      "vetoes": []
+    }
+  }
+}

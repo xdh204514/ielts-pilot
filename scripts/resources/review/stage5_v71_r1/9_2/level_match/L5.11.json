@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.11",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s1",
+        "note": "作答：选第 2 项（\"This decline stems mainly from heavy course workloads and higher finance salaries, yet targeted school reforms can reverse it.\"）。第 1、3 项都是观点/双边讨论模板，不符合双问号报告题要求；题干与选项词汇均在 B2 范围内，结构清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s2",
+        "note": "作答：选第 1 项（\"This financial pressure is further compounded by rigid workplace rules that discourage parental leave.\"）。利用本课所学的 further compounded by 衔接第二层原因，第 2 项是对策、第 3 项是让步。词汇如 rigid、parental leave 均属 B2 常见表达，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s3",
+        "note": "作答：选第 3 项（\"Lawmakers should tax single-use plastic cutlery as a financial deterrent while councils install sorting bins in housing estates.\"）。与题干两大成因一一对应且主体明确；前两项明显偏题（交通与教育）。本课目标词 legislate、deterrent 等已在讲解中给出，其余词汇在 B2 可理解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/microReading",
+        "note": "作答：选第 2 项（新鲜水果与均衡校园午餐），对应原文 \"using those funds to subsidise fresh fruit and balanced school lunches\"。短文核心动词/搭配均为本课 targetVocab（attributable, compounded, concerted, legislate, deterrent, subsidise, implement），其余词句符合 B2 阅读水平，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "note": "作答：This worrying trend is primarily attributable to commercial shifts, yet concerted policy measures can effectively curb it.（排除干扰项 attributable for commercial 和 I strongly agree with）。考查本课核心句型与 targetVocab，指令与词块均清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/1:dual_mode_sentence_builder",
+        "note": "作答：Rising childhood obesity is largely attributable to aggressive fast-food advertising, a trend further compounded by reduced school sport.（排除 compounding with 和 attributable for）。过去分词作同位语补充说明结构已在本课例句中示范，能够顺利拼出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/2:dual_mode_sentence_builder",
+        "note": "作答：To tackle these root causes, lawmakers should legislate against junk-food adverts while subsidising fresh fruit for low-income families.（排除 legislate laws 和 while subsidised）。考查 legislate against 及 while + doing 用法，符合 B2 语法与本课目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/3:causal_chain_builder",
+        "note": "作答：[0] attributable，[1] deterrent。句意与中文因果链条完全对应，fraud、privacy、corporate fines 等词汇在 B2 水平均可顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/4:paraphrase_reflex",
+        "note": "作答：is mainly caused by -> is primarily attributable to；made even worse by -> further compounded by；put new policies into practice -> implement new policies；joint action by multiple groups -> concerted efforts。词干表达基础清晰，精准对应本课 4 个核心同义改写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/5:paragraph_writing",
+        "note": "作答示例（约 82 词）：To curb single-use plastic waste from food deliveries, both lawmakers and local property managers must take targeted action. First, authorities should legislate against giving out free disposable cutlery by default and require platforms to charge a small fee as a clear financial deterrent. Meanwhile, office buildings and housing estates should install convenient sorting bins so residents can easily recycle used containers. When platform rules reduce plastic supply and local facilities support recycling, urban takeaway waste can drop steadily. 题目要求明确，词数与必用词（legislate、deterrent）均符合 B2 写作能力范围。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

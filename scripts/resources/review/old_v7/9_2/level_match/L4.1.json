@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.1",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/slide/L4.1_s1",
+        "note": "作答：选第 3 项（立刻把笔尖移回地图上的 Reception 基准点重新出发）。教学讲解清晰，本课目标词 entrance、reception、corridor 已在讲解中自然呈现，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/slide/L4.1_s2",
+        "note": "作答：选第 1 项（选择位于图书馆同侧且紧挨隔壁北边的 A 房间）。adjacent to、opposite、circular、pavilion 等目标词与 adjoining、pond 等词均有清晰中文对照或语境说明，题目与选项完全可懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/slide/L4.1_s3",
+        "note": "作答：选第 2 项（right on the bend in the path）。junction/intersection 与 on the bend/curve 在讲解中有明确中文对应，词义与解题思路清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/microReading",
+        "note": "作答：选第 1 项（兰花馆在东侧紧挨着工具棚隔壁，茶亭在北边主岔路口且正对着老水车）。短文包含少量园艺与材质细节词（如 gravel、reed、cedar），但不妨碍结合本课方位目标词（entrance、reception、corridor、circular、adjacent、junction、pavilion、opposite）及题干/选项对照（orchid house、tool shed、watermill）准确作答，语法难度符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/0:paraphrase_reflex",
+        "note": "作答：immediately adjacent to — right next door to；directly opposite the pond — facing across the water；where the two trails meet — at the path junction；just past the reception — not stopping until slightly beyond the desk。指令明确，均为本课核心方位表达及常见同义改写，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/1:sentence_dictation",
+        "note": "作答：[0] entrance，[1] corridor。所填词均为本课 targetVocab，语音提示清楚易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/2:sentence_dictation",
+        "note": "作答：[0] pavilion，[1] adjacent。所填词均为本课 targetVocab，句型和发音提示清晰，无超纲词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/3:guided_listening_cloze",
+        "note": "作答：junction。语法槽位提示明确，句子其余词汇（circular、lily pond、pine trail、river path）符合 B1→B2 水平，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/4:map_labelling",
+        "note": "作答：Orchid House → B（东侧紧挨 Tool Shed），Bamboo Tea Pavilion → E（Circular Pond 正北公园北边界），Medicinal Herb Garden → F（从 Main Entrance 沿南侧小路到西南角）。方位坐标与听力脚本完全对应，指令和对话词汇符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/5:map_labelling",
+        "note": "作答：Cloakroom → A（Ticket Desk 西侧紧邻），Marine Fossil Lab → D（穿 Central Corridor 向北直达东北角），Children's Discovery Room → F（从 Main Entrance 向东过 Gift Shop 位于东南角）。Cloakroom 可由前文存放背包和雨伞的语境推断，其余词汇与方位描述均清晰无误。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/6:dual_mode_sentence_builder",
+        "note": "作答：starting from the main entrance, the bamboo tea pavilion stands directly opposite the old watermill and adjacent to the rose garden（干扰词块：corridor junctions、on circular reception）。中文提示与英文词块对应明确，无超纲词或语法难点。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

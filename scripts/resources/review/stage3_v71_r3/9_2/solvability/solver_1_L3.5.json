@@ -1,0 +1,118 @@
+{
+  "solver": 1,
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "In 1817, a German professor built a wooden two-wheeled bicycle that had no pedals.",
+        "note": "Option 1 states a metal bicycle with two pedals, which directly contradicts 'wooden' and 'had no pedals' (FALSE).",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Road bicycles have lighter frames than mountain bicycles, while mountain bicycles feature wider tyres.",
+        "note": "Option 2 introduces a comparison of building cost ('cost more to build'), a dimension not mentioned in the example (NOT GIVEN).",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 1885, a British engineer built the safety bicycle, and in 1888 a Scottish inventor introduced air-filled tyres.",
+        "note": "Option 0 claims the Scottish inventor 'worked with' the British engineer, fabricating an unmentioned collaboration (NOT GIVEN).",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the 1860s, French inventors added front-wheel pedals, and later metal bikes used a huge front wheel for greater speed.",
+        "note": "Matches option 2 directly.",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "daily commuting and shopping -> everyday city travel",
+        "note": "Synonym paraphrase match between 'daily commuting and shopping' and 'everyday city travel'.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "sit closer to the ground -> lower the rider's seat height",
+        "note": "Synonym paraphrase match between 'sit closer to the ground' and 'lower the rider's seat height'.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "do not need to get off fully -> stay partly seated when stopping",
+        "note": "Synonym paraphrase match between 'do not need to get off fully' and 'stay partly seated when stopping'.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "far lighter than mountain bikes -> weigh much less than off-road bikes",
+        "note": "Synonym paraphrase match between 'far lighter than mountain bikes' and 'weigh much less than off-road bikes'.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Later designers switched to all-metal frames and enlarged the front wheel dramatically to achieve higher speeds, creating the penny-farthing bicycle.",
+        "note": "Assuming standard TFNG option order [TRUE, FALSE, NOT GIVEN]; neither Britain nor relative popularity between Britain and France is mentioned (NOT GIVEN).",
+        "unitKey": "L3.5/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Instead of both steering and pedalling with the front wheel, the safety bicycle steered at the front while turning the rear wheel through a metal chain.",
+        "note": "Assuming standard TFNG option order [TRUE, FALSE, NOT GIVEN]; contradicts the text, which states it turned the rear wheel through a metal chain rather than pedalling the front wheel directly (FALSE).",
+        "unitKey": "L3.5/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "In 1888, a Scottish inventor introduced air-filled tyres once again, making safety bicycles much smoother on rough stone streets.",
+        "note": "Assuming standard TFNG option order [TRUE, FALSE, NOT GIVEN]; no mention of bicycle racers or European road events as the inventor's motive (NOT GIVEN).",
+        "unitKey": "L3.5/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Public bike-share schemes commonly supply city-style models that residents and tourists can rent for a few hours.",
+        "note": "Both residents and tourists are mentioned, but there is no comparison of rental frequency (NOT GIVEN).",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Road bicycles take the opposite approach: they feature narrow tyres under twenty-five millimetres wide and frames that are much lighter than mountain bicycle frames for efficient long-distance travel.",
+        "note": "Directly supported by Paragraph B (TRUE).",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Folding bicycles fold up neatly so commuters can carry them onto trains or aircraft.",
+        "note": "Neither sales volume comparison with mountain bicycles nor Europe is mentioned (NOT GIVEN).",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Tandem bicycles carry two riders seated one behind the other, with the front cyclist controlling the handlebar.",
+        "note": "Contradicts Paragraph C, which states the front cyclist controls the handlebar, not the rider at the back (FALSE).",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Electric bicycles place a small motor inside a wheel hub, letting riders choose between pedalling alone, using electric power, or combining both.",
+        "note": "Directly supported by Paragraph C (TRUE).",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "In the United States, national rules set a limit of 750 watts for electric bikes so riders do not need a vehicle licence.",
+        "note": "Paragraph C makes no mention of complaints from motorcycle companies (NOT GIVEN).",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q6"
+      },
+      {
+        "answer": "Road bicycles use lighter metal frames that help riders travel longer distances.",
+        "evidence": "公路自行车使用更轻的金属车架，这些车架帮助骑行者骑行更长的距离。（主谓宾+定语从句：Road bicycles use lighter metal frames + that help riders travel longer distances）",
+        "note": "Excluded distractors 'heavier wooden wheels' and 'uses'; plural subject 'road bicycles' takes 'use'.",
+        "unitKey": "L3.5/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

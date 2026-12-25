@@ -1,0 +1,76 @@
+{
+  "solver": 2,
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "按词典读音 /ˈsteɪʃən/，包含两个元音音节 /eɪ/（sta-）和 /ə/（-tion），共 2 个音节；讲解部分亦指出按发音里的元音切分音节（“按发音里的元音把单词切成 2 到 4 个音节”）。",
+        "note": "Solvable; 2 syllables (/steɪ/ + /ʃən/).",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "讲解文本明确指出：“以 -tion（如 station、question）或 -ment（如 movement、apartment）结尾的英文词绝大多数是名词，在句子中常站在冠词 a/an/the 后面，充当主语或宾语。”",
+        "note": "Solvable; -ment indicates a noun, following article 'a'.",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "题干例句：“This study plan is simple and effective.”；讲解部分指出：“以 -able / -ible（如 comfortable、possible）或 -ive（如 active、effective）结尾的词通常是形容词”。",
+        "note": "Solvable; 'effective' ends in -ive and appears in the sentence.",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "My sister lives in a quiet apartment near the south station with two old friends.",
+        "note": "Solvable; 'south station' matches '南站附近'.",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "tokens: [\"The\", \"train\", \"leaves\", \"the\", \"station\", \"at\", \"noon.\"]；按要求不含冠词与时间短语，主语核心名词为 train（索引 1）、谓语动词为 leaves（索引 2）、宾语核心名词为 station（索引 4）。",
+        "note": "Solvable; 0-based sorted indices for train, leaves, station.",
+        "unitKey": "L1.2/drill/2:svo_spotter::indices"
+      },
+      {
+        "answer": "This chair is very comfortable.",
+        "evidence": "中文提示：“这张椅子非常舒适。”，主系表句法主干：This chair (单数主语) + is (单数系动词) + very comfortable (形容词表语)。",
+        "note": "Solvable; excludes plural 'are' and noun 'very comfort'.",
+        "unitKey": "L1.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Any student can answer that simple question.",
+        "evidence": "中文提示：“任何学生都可以回答那个简单的问题。”，主谓宾句法主干：Any student (主语) + can answer (情态动词+动词原形谓语) + that simple question (单数宾语)。",
+        "note": "Solvable; excludes 'can answers' and 'those simple question'.",
+        "unitKey": "L1.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "原词 effective（有效的）对应同义改写 working well（运作良好/有效的）。",
+        "note": "Solvable; unique semantic match.",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "原词 comfortable（舒适的）对应同义改写 nice to sit on（坐起来很舒服的）。",
+        "note": "Solvable; unique semantic match.",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "原词 possible（可能的）对应同义改写 able to happen（能够发生的）。",
+        "note": "Solvable; unique semantic match.",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "原词 movement（移动/运动）对应同义改写 change of position（位置的改变）。",
+        "note": "Solvable; unique semantic match.",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

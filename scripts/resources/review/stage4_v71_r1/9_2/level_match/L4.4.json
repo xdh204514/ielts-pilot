@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.4",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/slide/L4.4_s1",
+        "note": "顺畅完成。根据例句中转折词 yet 后的“the real issue turned out to be insufficient visitor parking”，直接选出 visitor parking。本课目标词 initially 和 insufficient 均在教学目标内，无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/slide/L4.4_s2",
+        "note": "顺畅完成。由例句“whereas family attendance exceeded every forecast”对应同义改写“The unexpected rise in family visitors”，且排除了原词重现的 advertising budget 干扰项。词汇（如 forecast、attendance）均在 B1→B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/slide/L4.4_s3",
+        "note": "顺畅完成。例句用“Instead of revising the slides today”排除了幻灯片修改，并由“immediate priority”锁定先整理音频文件，对应 Organising the audio files。目标词 revise、priority 理解无碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/microReading",
+        "note": "顺畅完成。短文清晰对比了原以为的问题（ticket sales）、未超支的预算（publicity spending）以及实际发生的问题（insufficient coat storage near the ground-floor entrance），从而选出“Storage room for coats near the entrance was too small.”。通篇词汇与语法均契合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/0:paraphrase_reflex",
+        "note": "顺畅完成。配对结果为：our immediate priority ⇄ what we must handle first；an unexpected rise in visits ⇄ visitor numbers rose unexpectedly；insufficient parking spaces ⇄ not enough room for cars；coats, umbrellas, and bags ⇄ items left at the cloakroom（cloakroom 属雅思听力常见基础场景词，且结合前文语境及排除法可轻松配对）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/1:svo_spotter",
+        "note": "顺畅完成。题干指令明确，依序点选程度副词 seriously 和核心谓语动词 overestimated 即可。词汇（exhibition、costs 及目标词 overestimate）均符合当前阶段水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/2:sentence_dictation",
+        "note": "顺畅完成。两个空分别为本课目标词 initially 和 insufficient，句意与结构（turned out to be）均为 B1→B2 常见表达，语音提示清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/3:guided_listening_cloze",
+        "note": "顺畅完成。根据 Instead of 排除前项及空前形容词 immediate 的提示，可直接填出核心单数名词 priority（本课目标词）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/4:mcq_single",
+        "note": "顺畅完成。第 1 题排除了雨天取消和售票网站这两个前文已否定的原词诱饵，选“Car parking spaces near the harbour stage were far too limited.”；第 2 题由“Instead of moving the stage indoors or increasing ticket prices”排除干扰项，选“Running free shuttle buses from the north railway station.”。文本中的 surge、harbour 等词结合语境均可顺利理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/5:mcq_single",
+        "note": "顺畅完成。第 1 题根据“constant lorry noise completely drowned out the soft night bird calls”同义对应“Passing traffic noise covered up the quiet bird calls.”；第 2 题识别双人讨论中“slides can wait... Organising our raw audio recordings... is what we must tackle first”及共同确认的“sort those sound files”，选“Sorting their raw sound files into a dated folder.”。词汇与对话结构均在 B1→B2 掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/6:dual_mode_sentence_builder",
+        "note": "顺畅完成。中文提示与词块匹配清晰，排除干扰词块 revised breakthroughs 和 unexpected priority 后，按主从转折语序可拼出：“We initially overestimated the ticket income, yet the real issue was insufficient parking space”。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

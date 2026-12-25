@@ -1,0 +1,148 @@
+{
+  "solver": 2,
+  "unitId": "L6.1",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "母语者聊天也是用 `8~14 词` 的鲜活短句接力！用 `Honestly,` / `Instead of panicking,` 把三个小短句自然串起来，流利度直接起飞。",
+        "note": "Option 0 uses the conversational opener 'Honestly,' and natural short-clause phrasing ('whipping up quick pasta dishes on weekends'), matching the Band 6.5-7.0 spoken style taught.",
+        "unitKey": "L6.1/slide/L6.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "4. 结尾复盘谈收获：**`Looking back, it felt surprisingly rewarding.`**",
+        "note": "Option 1 starts with 'Looking back,' and naturally expresses awkwardness plus reward, whereas options 0 and 2 use stiff written-essay phrases.",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "讲去年的故事全程用一般现在时（`Last year I go there and I feel happy`）... 平时跟读专门盯紧核心过去式声音：`crashed / searched / figured out / felt relieved`",
+        "note": "Past personal narratives require anchoring actions and feelings in the simple past tense, only shifting to the present tense at the end for current reflections/takeaways.",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "proficient speakers construct fluency not by pre-packaging paragraphs, but by chaining concise eight-to-fourteen-word clauses linked through natural conversational signposts... Each clause carries exactly one clear communicative action, freeing cognitive bandwidth so the speaker can monitor past-tense verb endings while maintaining eye contact.",
+        "note": "Matches the text's explanation of short 8-14 word clauses, discourse signpost buffers, and freed working memory for monitoring past-tense endings and emotional/collocational vocabulary.",
+        "unitKey": "L6.1/microReading::cc"
+      },
+      {
+        "answer": "Honestly, my old laptop crashed right before my deadline, which put me in an awkward spot.",
+        "evidence": "中文提示：说实话，我的旧笔记本在截止日期前死机了，让我陷入了相当尴尬棘手的境地。句法主干：Discourse marker (Honestly,) + Subject (my old laptop) + Past verb (crashed) + Time adverbial (right before my deadline,) + Non-defining relative clause (which put me in an awkward spot.).",
+        "note": "Selected valid chunks and excluded distractors 'crashes yesterday' and 'in a awkward'.",
+        "unitKey": "L6.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Instead of panicking, I followed a repair tutorial on my phone and finally felt hugely relieved.",
+        "evidence": "中文提示：我并没有惊慌失措，而是照着手机上的维修教程一步步操作，最终彻底松了一口气。句法主干：Prepositional phrase (Instead of panicking,) + Subject (I) + Coordinated past predicates (followed a repair tutorial on my phone and finally felt hugely relieved.).",
+        "note": "Selected valid chunks and excluded distractors 'instead of panic' and 'feel hugely relief'.",
+        "unitKey": "L6.1/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "In conclusion, it helped me -> Looking back, it felt rewarding",
+        "note": "Both serve as concluding reflection phrases highlighting positive outcome/benefit.",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "I did not lose calm -> Instead of panicking",
+        "note": "'did not lose calm' paraphrases 'Instead of panicking'.",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "unplanned and free-spirited -> spontaneous",
+        "note": "'spontaneous' directly paraphrases 'unplanned and free-spirited'.",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "stopped worrying at last -> felt hugely relieved",
+        "note": "'stopped worrying at last' paraphrases 'felt hugely relieved'.",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: 'a bilingual speaker never switches one language completely off while speaking the other; eye-tracking experiments demonstrate that hearing the initial syllable of an English word like 'marker' briefly activates phonological neighbours in Russian or Spanish... prefrontal and anterior cingulate circuits must recruit inhibitory mechanisms that suppress the non-target vocabulary...'",
+        "note": "Paragraph B focuses on simultaneous cross-linguistic lexical activation and daily inhibitory control training.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph C: 'Even balanced adult bilinguals typically name pictured household objects a fraction of a second more slowly in either single language than monolinguals... someone splitting daily speech equally between Cantonese and English utters each language-specific noun roughly half as often as a speaker who uses one tongue exclusively.'",
+        "note": "Paragraph C links slower single-language picture naming to reduced per-language usage frequency.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "answer": "4",
+        "evidence": "Paragraph E: 'lifelong bilingual patients develop observable symptoms of neurodegenerative dementia roughly four to five years later... enhanced white-matter connectivity provides cognitive reserve, allowing ageing neural networks to route signals around damaged tissue and sustain everyday independence longer.'",
+        "note": "Paragraph E describes cognitive/neural reserve compensating for dementia-related brain pathology.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: 'Contrary to popular intuition, a bilingual speaker never switches one language completely off while speaking the other; eye-tracking experiments demonstrate that hearing the initial syllable of an English word like 'marker' briefly activates phonological neighbours in Russian or Spanish inside the listener's mental lexicon.'",
+        "note": "TRUE (index 0 under standard IELTS TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN; options array omitted in JSON).",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph E: 'Crucially, post-mortem and positron-emission scans reveal that bilingualism does not halt underlying amyloid plaque accumulation; rather, enhanced white-matter connectivity provides cognitive reserve...'",
+        "note": "FALSE (index 1 under standard IELTS TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN): the passage explicitly states bilingualism does not halt amyloid plaque accumulation.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: 'Retrospective hospital records across Toronto, Hyderabad, and Brussels indicate that lifelong bilingual patients develop observable symptoms of neurodegenerative dementia roughly four to five years later than monolingual patients with comparable educational and occupational histories.'",
+        "note": "NOT GIVEN (index 2 under standard IELTS TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN): the passage groups Toronto, Hyderabad, and Brussels together without comparing delay lengths between Hyderabad and Brussels.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph F: 'Encouragingly, structural brain plasticity is not restricted to individuals who acquired two tongues before kindergarten. Longitudinal MRI trials tracking adults enrolled in intensive nine-month foreign-language immersion courses have documented measurable cortical thickening in the inferior frontal gyrus and hippocampus, accompanied by improved white-matter integrity.'",
+        "note": "TRUE (index 0 under standard IELTS TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN).",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q7"
+      },
+      {
+        "answer": "socioeconomic",
+        "evidence": "Paragraph A: 'Early classroom tests administered solely in a child's second language often misclassified bilingual pupils as having smaller vocabularies, largely because researchers ignored words known in the home tongue and failed to control for socioeconomic status.'",
+        "note": "Exact word from Paragraph A ('socioeconomic'), matching ONE WORD ONLY and 'differences in socioeconomic background'.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q8"
+      },
+      {
+        "answer": "cognitive reserve",
+        "evidence": "Paragraph E: 'enhanced white-matter connectivity provides cognitive reserve, allowing ageing neural networks to route signals around damaged tissue and sustain everyday independence longer.'",
+        "note": "Exact two-word phrase from Paragraph E, within NO MORE THAN TWO WORDS limit.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q9"
+      },
+      {
+        "answer": "plasticity",
+        "evidence": "Paragraph F: 'Encouragingly, structural brain plasticity is not restricted to individuals who acquired two tongues before kindergarten. Longitudinal MRI trials tracking adults enrolled in intensive nine-month foreign-language immersion courses have documented measurable cortical thickening...'",
+        "note": "Exact word from Paragraph F ('plasticity'), fitting 'structural [0]' under ONE WORD ONLY limit.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph C: 'Psycholinguists attribute this subtle latency not to poorer conceptual knowledge, but to weaker frequency links per individual label: someone splitting daily speech equally between Cantonese and English utters each language-specific noun roughly half as often as a speaker who uses one tongue exclusively.'",
+        "note": "Option 0 paraphrases splitting daily speech across two languages halving how often each label is used.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph D: 'Several large multi-university replications found minimal differences between monolingual and bilingual college students, who already operate at peak biological processing speed.'",
+        "note": "Option 1 paraphrases young adults already operating at peak biological processing speed.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph F: 'The magnitude of neural adaptation correlated less with innate grammatical talent than with sustained daily engagement and active conversational retrieval.'",
+        "note": "Option 2 paraphrases 'sustained daily engagement and active conversational retrieval'.",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q13"
+      }
+    ]
+  }
+}

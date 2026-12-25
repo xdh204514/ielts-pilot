@@ -1,0 +1,26 @@
+{
+  "round": 1,
+  "sceneId": "scene_science_technology",
+  "result": {
+    "checkedCount": 68,
+    "rejected": [
+      {
+        "reason": "Wrong answer variants for wordLimit \"ONE WORD AND/OR A NUMBER\": \"two hundred and fifty\" (4 words) and \"two hundred fifty\" (3 words) exceed the one-word/one-number limit in IELTS Listening; only \"250\" is valid.",
+        "word": "250"
+      },
+      {
+        "reason": "Wrong answer variant for wordLimit \"ONE WORD AND/OR A NUMBER\": \"eighty five\" (unhyphenated, 2 words) exceeds the one-word/one-number limit. Additionally, the Chinese gloss \"八十五分贝上限\" inaccurately adds \"上限\" (upper limit), whereas the sentence states noise \"dropped to\" 85 decibels.",
+        "word": "85"
+      },
+      {
+        "reason": "Wrong answer variants for wordLimit \"ONE WORD AND/OR A NUMBER\": \"one thousand two hundred\" (4 words) and \"twelve hundred\" (2 words) exceed the one-word/one-number limit in IELTS Listening; only \"1,200\" and \"1200\" are valid.",
+        "word": "1,200"
+      },
+      {
+        "reason": "Unnatural context sentence / split compound word: \"A super [capacitor]\" and speakText \"a super capacitor\" split the closed compound noun \"supercapacitor\" into two words, which is non-standard orthography in English and engineering.",
+        "word": "capacitor"
+      }
+    ],
+    "summary": "Reviewed all 68 science & technology IELTS Listening spelling items; rejected 4 items (250, 85, 1,200 for multi-word answer variants violating \"ONE WORD AND/OR A NUMBER\" and an inaccurate gloss detail in 85; capacitor for splitting the closed compound \"supercapacitor\" into \"super capacitor\")."
+  }
+}

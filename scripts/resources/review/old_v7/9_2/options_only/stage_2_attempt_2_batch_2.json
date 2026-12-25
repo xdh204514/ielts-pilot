@@ -1,0 +1,65 @@
+{
+  "attempt": 2,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "正确拼写唯一",
+        "unitKey": "L2.11/slide/L2.11_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "复数拼写陷阱",
+        "unitKey": "L2.11/slide/L2.11_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "全部拼写正确",
+        "unitKey": "L2.11/slide/L2.11_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "词汇共现与语义连贯",
+        "unitKey": "L2.11/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数值猜测",
+        "unitKey": "L2.12/slide/L2.12_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "跨题呼应且排除绝对",
+        "unitKey": "L2.12/slide/L2.12_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "复数拼写陷阱",
+        "unitKey": "L2.12/slide/L2.12_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跨题呼应铁路基建",
+        "unitKey": "L2.12/microReading::cc"
+      }
+    ]
+  }
+}

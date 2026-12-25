@@ -1,0 +1,207 @@
+{
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚，但「零碎数字」易误解；Task Achievement等词未注释，选项出现未教的with复合结构。",
+        "itemId": "L5.1/slide/L5.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四槽位公式直观、指令与解析都很清楚；仅metropolitan、span两个高阶词未作中文注释，略增阅读门槛。",
+        "itemId": "L5.1/slide/L5.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和主旨解析清楚，但选项出现plunge、witnessed、moderate dip等未注释超纲词，易干扰判断。",
+        "itemId": "L5.1/slide/L5.1_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、词根拆解和首段替换用法都很清楚，难度适中，对A2-B1学习者很友好。",
+        "itemId": "L5.1/vocab/starter:rvocab:0184",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根关联part易记，给出the proportion of常用搭配，难度与解析都很到位。",
+        "itemId": "L5.1/vocab/starter:rvocab:1934",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根与场景提示清晰；作为小作文破冰课，四音节C1词对A2-B1略偏难，但拆分到位。",
+        "itemId": "L5.1/vocab/starter:rvocab:0483",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词直观、搭配实用，对A2-B1起步阶段非常友好，讲解清晰。",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借project记词根很有帮助；但trajectory属C1高阶词且拼写较难，破冰课引入坡度略陡。",
+        "itemId": "L5.1/vocab/starter:rvocab:1659",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义清楚，但属C1高阶词且未提示过去式与分词需双写p（outstripped/outstripping）。",
+        "itemId": "L5.1/vocab/starter:rvocab:0242",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根清晰且贴心提示「句首后接逗号」的写作规范；C1词略进阶但用法固定，易于上手。",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "范文含38词长句及municipal、ridership等十余未注C1词，破冰课坡度过陡；「零碎数字」略歧义。",
+        "itemId": "L5.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与句式提示清晰，紧密衔接板书2的四槽位模板，坡度平稳；若补充干扰项错因解析会更有帮助。",
+        "itemId": "L5.1/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接板书1的Overall框架，生词均有中文对应，坡度顺畅；缺少针对upwardly等干扰项的错因说明。",
+        "itemId": "L5.1/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书未讲「分词结果状语」，练习突考outstripping与outstripped辨析，坡度偏陡且缺错因解析。",
+        "itemId": "L5.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "选词填空难度适中，但主题「零碎数字」易误解，句干含未教的with复合结构，且缺少选错词的解析。",
+        "itemId": "L5.1/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义改写紧扣首段与Overall核心替换，配有中文与改写类型标签，坡度平缓实用。",
+        "itemId": "L5.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作任务与自查清单清晰，衔接前面句型练习；但范文无中文译文，含utilising、adoption等未注高阶词。",
+        "itemId": "L5.1/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "作为刚结束听力阶段、进入小作文Task 1的破冰首课，首段四槽位改写与Overall核心原则讲得很清楚，但同时引入并依赖了两个对A2-B1属于超纲的新高阶语法点（分词结果状语在练习2直接作为考点、with+名词+现在分词复合结构贯穿板书1/练习3/写作范文），且板书均未展开讲解；此外微阅读直接给7.5分长难句与十余个未注释C1词，坡度过陡，且全课多处「零碎数字」容易被中文母语者误读为「零散数字」（建议改为「不写具体数字/零具体数据」）。",
+      "newGrammarPoints": [
+        "现在分词作结果状语（, eventually outstripping ... to become ...）",
+        "with + 名词 + 现在分词复合结构（with ... maintaining / remaining / overtaking）"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

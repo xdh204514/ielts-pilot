@@ -1,0 +1,65 @@
+{
+  "attempt": 3,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "同课环保主题",
+        "unitKey": "L4.8/slide/L4.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "学术课题讨论风格",
+        "unitKey": "L4.8/slide/L4.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "步骤居中高频",
+        "unitKey": "L4.8/slide/L4.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "生态屋顶蓄水常见",
+        "unitKey": "L4.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "委婉近义改写特征",
+        "unitKey": "L4.8/drill/7:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "常见屋顶浅根特征",
+        "unitKey": "L4.8/drill/8:matching::item0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "匹配题去重选耐阴",
+        "unitKey": "L4.8/drill/8:matching::item1"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "匹配题去重选耐旱",
+        "unitKey": "L4.8/drill/8:matching::item2"
+      }
+    ]
+  }
+}

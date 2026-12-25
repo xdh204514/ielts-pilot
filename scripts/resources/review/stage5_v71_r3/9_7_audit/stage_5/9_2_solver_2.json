@@ -1,0 +1,105 @@
+{
+  "stageId": "stage_5",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "regular face-to-face collaboration speeds up creative problem solving and helps young staff learn practical habits from senior colleagues.",
+        "note": "\"young staff\" 对应选项 2「职场新人」。",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "2005–2020 年间，某市绿茶消费占比从 48% 急剧跌至 19%。结合本页「experience/show + 形容词 + 趋势名词」句型……",
+        "note": "“急剧跌至”对应 \"experienced a sharp decline\"。",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "旧图北侧的砖砌礼堂在新图中未被拆除，而是紧邻设计工作室（design studio）向东扩建了建筑占地面积。结合本页城建被动词伙：be expanded / extended eastward",
+        "note": "“未被拆除、向东扩建”对应 \"was expanded eastward beside a design studio\"。",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "在讨论「大学是否应只教窄口径实用技能」的让步段中，你准备在承认对方助力早期就业后，拆穿其「忽视特定技术工具快速过时」的盲区。 However, this view disregards how rapidly...",
+        "note": "同时匹配“窄口径实用技能助力早期就业”和“忽视特定工具快速过时”。",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: \"people who support\" -> option[0]: \"proponents of\"",
+        "note": "同义改写配对：支持……的人 = proponents of。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: \"independence in daily choices\" -> option[3]: \"personal autonomy\"",
+        "note": "同义改写配对：日常选择中的独立自主 = personal autonomy。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: \"working closely together\" -> option[2]: \"collaboration\"",
+        "note": "同义改写配对：紧密合作 = collaboration。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: \"harmonise two competing goals\" -> option[1]: \"reconcile both priorities\"",
+        "note": "同义改写配对：协调两个相互竞争的目标 = reconcile both priorities。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "Meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum.",
+        "evidence": "中文要求：「与此同时，紧邻港口的历史仓库已被改造成一座现代艺术博物馆。」句法主干：Meanwhile, [主语 the historic warehouse adjacent to the harbour] [被动谓语 has been repurposed] [介词短语 into a modern art museum].",
+        "note": "排除干扰项 \"adjacent with\" 和主动语态 \"has repurposed\"。",
+        "unitKey": "L5.4/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: \"inevitably involve extra expenses\" -> option[2]: \"entail certain costs\"",
+        "note": "同义改写配对：不可避免地涉及额外开支 = entail certain costs。",
+        "unitKey": "L5.10/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: \"temporary during a shift\" -> option[1]: \"transitional\"",
+        "note": "同义改写配对：转变期间暂时的 = transitional。",
+        "unitKey": "L5.10/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: \"make small problems look unimportant\" -> option[0]: \"eclipse minor drawbacks\"",
+        "note": "同义改写配对：使小问题显得微不足道 = eclipse minor drawbacks。",
+        "unitKey": "L5.10/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: \"economic wealth and growth\" -> option[3]: \"economic prosperity\"",
+        "note": "同义改写配对：经济财富与增长 = economic prosperity。",
+        "unitKey": "L5.10/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "This worrying trend is primarily attributable to commercial shifts, yet concerted policy measures can effectively curb it.",
+        "evidence": "中文要求：「这一令人担忧的趋势主要归因于商业转变，但多方协同的政策举措能够有效加以遏制。」句法主干：[主语 This worrying trend] [系表 is primarily attributable to commercial shifts], yet [转折从句主语 concerted policy measures] [谓宾 can effectively curb it].",
+        "note": "排除错误介词干扰项 \"attributable for commercial\" 及跑题干扰项 \"I strongly agree with\"。",
+        "unitKey": "L5.11/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "allocate",
+        "evidence": "zhChain[0]: \"选择将公共资金划拨给偏远乡村数字课堂\"; sentenceTemplate: \"Choosing to [0] public funds to rural digital classrooms...\"",
+        "note": "allocate ... to ... 表示“将……划拨/分配给……”。",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "equitable",
+        "evidence": "zhChain[2]: \"从而确保偏远乡村儿童享有更加公平合理的学习机会\"; sentenceTemplate: \"...and ensures more [1] learning opportunities for children in remote villages.\"",
+        "note": "equitable 表示“公平合理的”，符合语境与词库。",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

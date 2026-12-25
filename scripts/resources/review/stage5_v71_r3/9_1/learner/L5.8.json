@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.8",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清晰，80/20立场公式好懂；仅示例与选项含vocational、formats等少量未注B2/C1词。",
+        "itemId": "L5.8/slide/L5.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "段内让步反驳步骤清楚，解析明确；讲解未点明分号用法却在例句出现，且选项含未注词seminars。",
+        "itemId": "L5.8/slide/L5.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结论铁律与解析清楚，但含drafting、spatial、insight等未注C1词，对B1稍吃力。",
+        "itemId": "L5.8/slide/L5.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和内含knowledge的拼写提示很实用，搭配明确，易于掌握。",
+        "itemId": "L5.8/vocab/lex:read:acknowledge",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节好记，对比I think that升级并给出固定搭配，讲解直观实用。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点明admit双写t变形及句首让步用法，能有效防拼写错并立刻上手。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用dis+regard词根拆解并绑定反驳句型，词义和用法一眼看懂。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "替换very important很清晰，但5音节长词缺词根拆解，A2/B1背拼写稍难。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:05",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标出固定搭配for很贴心，但4音节C1词缺pre-+require词根提示，拼写偏难。",
+        "itemId": "L5.8/vocab/lex:listen:scene_campus_research:prerequisite",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节清晰，教育类话题高频搭配cultivate critical thinking直观好记。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7个目标词全覆盖且配全文翻译，解析清楚；但128词且末句33词偏长，少量B2/C1词未单注。",
+        "itemId": "L5.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英对应和结构提示清楚，干扰项抓中式错很准；但未明说While不配but与must接原形。",
+        "itemId": "L5.8/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣课件2并提示分号防粘连，坡度平滑；未说明rapid与rapidly词性错因，含少量未注B2词。",
+        "itemId": "L5.8/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接课件3句式流畅易拼，词义有中文对应；但提示未点明干扰项词性与介词for错因。",
+        "itemId": "L5.8/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文链清晰易填，但词库含未注C1干扰词Conversely，且无错因解析，做错时不够明白。",
+        "itemId": "L5.8/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义升级紧扣本课核心词，附中文和改写类型标注，轻量清楚很好练。",
+        "itemId": "L5.8/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作要求和自查清单很明确，衔接L5.7篇幅合适；范文无译文且第2句动名词主语偏难。",
+        "itemId": "L5.8/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课主讲Task 2同意与否题型立场与段内让步反驳策略，仅引入1个新句法表达（评注副词Admittedly引导让步反驳），While/Although、宾语从句与分号防粘连均为旧知复用，衔接L5.7坡度整体合理。主要可优化处：课件3选项及练习中有少量未注C1词（如drafting、spatial、insight、Conversely），长词缺词根拆分，且部分练习缺少干扰项错因解析。",
+      "newGrammarPoints": [
+        "评注副词 Admittedly 引导的段内让步反驳句式"
+      ],
+      "vetoes": []
+    }
+  }
+}

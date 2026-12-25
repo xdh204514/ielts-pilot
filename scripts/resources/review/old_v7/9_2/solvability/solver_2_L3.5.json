@@ -1,0 +1,118 @@
+{
+  "solver": 2,
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Municipal authorities introduced congestion charges in 2018, and commuter cycling rose noticeably.",
+        "note": "原文未提及公交票价或通勤者的主观偏好，两句话互不冲突、可以同时成立，按共存测试判 NOT GIVEN。",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Toll revenue helped subsidise electric buses, while new pedestrian zones revitalised downtown shops.",
+        "note": "原文分别陈述了两项措施，但从未对两者的经济效益作高低比较，属于强加比较级的 NOT GIVEN。",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Suburban rail fares rose by ten percent in May, and downtown office vacancies increased that autumn.",
+        "note": "原文仅用并列连词 and 连接先后发生的两件事，并未给出因果关系。",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "ring-fenced by municipal transport planners to subsidise twenty high-frequency express bus routes ... Not only did daily rail commuter numbers climb steadily along radial suburban lines",
+        "note": "选项 0 与原文 initially reluctant to abandon private cars 一致（TRUE）；选项 2 与 reduced childhood asthma hospitalizations and shorter delivery times clearly outweigh the administrative costs 矛盾（FALSE）；选项 1 对快速公交和郊区铁路的日客流量做了原文未提及的比较（NOT GIVEN）。",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "reluctant to abandon -> unwilling to give up",
+        "note": "reluctant = unwilling，abandon = give up。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "subsidise public transit -> government subsidies for transport",
+        "note": "subsidise = subsidies，public transit = transport。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "drivers, cyclists, and walkers -> daily urban commuters",
+        "note": "结合其余三项唯一对应关系，城市中的驾车者、骑行者与步行者对应 daily urban commuters。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "benefits clearly outweigh costs -> expenses are far smaller than gains",
+        "note": "benefits = gains，costs = expenses，clearly outweigh = far smaller than。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Municipal transport planners used annual toll revenue to subsidise twenty express bus routes linking outer housing estates to central hospitals. During the same budget cycle, separate urban-renewal grants funded widened pedestrian plazas that attracted record weekend shoppers.",
+        "note": "NOT GIVEN（选项索引 2）。原文只提到两者由不同资金资助，未比较两者市政资金投入的多少。",
+        "unitKey": "L3.5/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Early electric trams dramatically reduced urban coal soot levels, though daily ticket fares remained unaffordable for low-wage factory labourers. Most dockworkers and textile weavers continued living in crowded tenement blocks within fifteen minutes' walk of mill gates.",
+        "note": "NOT GIVEN（选项索引 2）。原文仅说明电车票价昂贵且工人住在拥挤的廉租公寓，并未提及工人是否『喜欢步行』或『讨厌拥挤的电车』，属于脑补主观偏好与因果（且 crowded 修饰的是 tenement blocks 而非电车）。",
+        "unitKey": "L3.5/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Independent audits confirmed that cleaner air and faster bus journeys clearly outweigh the administrative expenses of operating the toll cameras.",
+        "note": "FALSE（选项索引 1）。原文明确指出环境与交通收益明显大于摄像头运营管理成本，题干说成本大于收益，与原文直接矛盾。",
+        "unitKey": "L3.5/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Intersections feature angled footrests for waiting cyclists, recessed LED path lighting, and coordinated green-wave traffic signals timed for an average pedalling speed of twenty kilometres per hour.",
+        "note": "NOT GIVEN。原文只列举了脚踏板和嵌入式 LED 照明等设施，未比较两者的资金花费高低。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Occupational health surveys of regular superhighway riders documented measurably fewer annual sick-leave days",
+        "note": "TRUE。regular superhighway riders 对应 regular commuters using the cycle superhighways，fewer annual sick-leave days 对应 took fewer days off work due to illness。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "while suburban rail stations installed complimentary high-pressure air pumps beside covered bike racks.",
+        "note": "NOT GIVEN。原文只提到郊区铁路站安装了免费高压打气筒，并未说明 Albertslund 走廊的『每一个』站点在工作日早上是否配有免费自行车修理技师，两者不互斥。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Socio-economic evaluations conducted in 2019 estimated that healthcare savings and reduced road congestion clearly outweighed initial asphalt and signal expenditure by nearly three to one.",
+        "note": "FALSE。原文明确指出医疗节省和减缓拥堵收益以近三比一明显超过前期路面与信号灯支出，题干称前期支出超过收益，直接矛盾。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "Socio-economic evaluations conducted in 2019 estimated that healthcare savings and reduced road congestion clearly outweighed initial asphalt and signal expenditure by nearly three to one. In the same year, downtown bakery and café revenues grew by eight percent across the historic canal quarter.",
+        "note": "NOT GIVEN。原文仅用 In the same year 陈述同年发生的另一现象，并未说明自行车高速路扩张直接导致了市中心咖啡馆收入增长。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Since 2012, twenty-eight municipalities across Greater Copenhagen have collaborated to build regional cycle superhighways ... Greater Copenhagen planners approved twelve additional commuter corridors across northern Zealand for construction over the coming decade.",
+        "note": "NOT GIVEN。原文仅涉及大哥本哈根地区与北西兰岛，从未提及日德兰半岛（mainland Jutland）的城市是否采用该标准。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q6"
+      },
+      {
+        "answer": "Municipal planners used annual toll revenue to subsidise express buses, and environmental benefits clearly outweigh operating costs.",
+        "evidence": "中文要求：市政规划者利用年度过路费收入来补贴快速公交，且环境收益明显大于运营成本。句法主干：Municipal planners used ... to subsidise ..., and environmental benefits clearly outweigh ...",
+        "note": "排除干扰词块 more commuters than rail 与 reluctant pedestrians，按主谓宾及并列分句语序拼接，句首大写、句末加句号。",
+        "unitKey": "L3.5/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

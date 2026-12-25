@@ -1,0 +1,87 @@
+{
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "At 18% and 15% respectively, healthcare and education constituted moderate shares of public spending, while defence spending remained negligible.",
+        "ambiguous": true,
+        "counterArgument": "将给定词块 \"at 18% and 15% respectively,\" 前置到句首作为数据状语，其余词块按原序排列，可拼出 \"At 18% and 15% respectively, healthcare and education constituted moderate shares of public spending, while defence spending remained negligible.\"。该语序在语法、标点与语义上均完全成立：(1) 标点无任何瑕疵——\"at 18% and 15% respectively,\" 的尾逗号恰好用于隔开句首前置状语，\"of public spending,\" 的尾逗号自然衔接 while 对比从句，句尾无多余逗号；(2) 前置介词短语加后指 respectively（At X% and Y% respectively, A and B...）在学术英语和雅思小作文 Task 1 中自然地道，且 18%/15% 与 healthcare/education 仍保持严格的一一对应顺序；(3) 本课 Slide 2（At 62%, ...）和紧邻的上一题 Drill 1（At 82%, ...，其中文提示中的 82% 同样位于句中）刚刚重点训练了「前置数据挂件」写法，学生自然迁移该结构却不看 grammarHint 时，拼出的该句完全忠实于中文提示，但会被单一标准答案误判。",
+        "unitKey": "L5.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

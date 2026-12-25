@@ -1,0 +1,123 @@
+{
+  "stageId": "stage_3",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "About ninety per cent of flowering plants rely on animals for pollination, whereas ten per cent depend on wind or water.",
+        "note": "题干使用绝对词 All，与原文“90%依赖动物、10%依赖风或水”正面矛盾，应判为 FALSE（选项索引 1）。",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "everyday commuting and errands -> utility cycling",
+        "note": "everyday commuting and errands 对应 utility cycling（实用骑行/日常通勤与办事骑行）。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "sit at a lower height -> reduce the rider's seat level",
+        "note": "sit at a lower height 同义改写为 reduce the rider's seat level。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "put a foot on the ground -> stop without getting off fully",
+        "note": "put a foot on the ground 对应 stop without getting off fully（停车时单脚着地而无需完全下车）。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "store in a small space -> compact folding storage",
+        "note": "store in a small space 同义改写为 compact folding storage。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Four men observed those historic tests and one took photographs, yet few newspapers noted the event.",
+        "note": "标准 TFNG 三选项为 [TRUE, FALSE, NOT GIVEN]，few newspapers noted the event 与 received very little coverage from newspapers at the time 一致，选 0 (TRUE)。",
+        "unitKey": "L3.8/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "collect loose sediment -> trap drifting mud",
+        "note": "collect loose sediment 同义改写为 trap drifting mud。",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "extend the shoreline -> coastal land expansion",
+        "note": "extend the shoreline 同义改写为 coastal land expansion。",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "fish, shrimp, and crabs -> coastal marine creatures",
+        "note": "fish, shrimp, and crabs 上义概括为 coastal marine creatures。",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "do not stay near the tree -> float far away in water",
+        "note": "do not stay near the tree 对应 float far away in water。",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "[0, 1, 4]",
+        "evidence": "句法主干：主语核心名词 Orville (0) + 谓语动词 flew (1) + 宾语核心名词 machine (4)（跳过冠词 the 与形容词 small）。",
+        "note": "tokens 中索引 0 为 Orville，1 为 flew，4 为 machine。",
+        "unitKey": "L3.8/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "In rural areas, solar energy evaporates water from vegetation and moist soil.",
+        "evidence": "中文要求：在乡村地区，太阳能从植被和湿润土壤中蒸发水分。（主干：solar energy evaporates water）",
+        "note": "排除干扰项 concrete walls absorb 与复数动词 evaporate water。",
+        "unitKey": "L3.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "Many residents assume green roofs are simple potted gardens, yet true green roofs rely on built-in soil and drainage layers.",
+        "note": "转折词 yet 后点明主旨为内置结构层，与后文防水层、防根膜等呼应，选 0。",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "However, environmental scientists stress that deforestation is a primary driver behind rapid erosion. ... Once hills are cleared of trees, bare earth washes down slopes quickly during every storm.",
+        "note": "Paragraph B 欲扬先抑，However 后指出砍伐森林是加速水土流失的主因，对应选项 0。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Consequently, combining living plants with careful landscape design remains the most reliable way to conserve soil.",
+        "note": "Paragraph C 列举多种植被与工程水土保持方法并在段尾收束，对应选项 2。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "On steep hills, workers cut flat terraces into the land or plant rows across the slope along contour lines rather than straight up and down.",
+        "note": "原文明确说沿等高线横坡种植（across the slope）而非上下直行（rather than straight up and down），与题干正面矛盾，选 1 (FALSE)。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "On steep hills, workers cut flat terraces into the land or plant rows across the slope along contour lines rather than straight up and down. Along exposed coasts, wooden barriers and stone walls shield soft cliffs from ocean waves.",
+        "note": "原文未提及小麦（wheat）或比较梯田与海岸防波堤项目的单产高低，选 2 (NOT GIVEN)。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "About twenty per cent of this underground heat remains from the original formation of our planet, while eighty per cent comes from the radioactive decay of natural minerals.",
+        "note": "80%（大部分）来自天然矿物的放射性衰变，选 1。",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "answer": "Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection.",
+        "evidence": "中文要求：睡眠不足不仅会削弱专注力，还会降低身体对抗感染的能力。（句法主干：Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection.）",
+        "note": "排除干扰项 only weakens concentration 与 during deep hibernation。",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

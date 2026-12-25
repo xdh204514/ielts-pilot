@@ -1,0 +1,356 @@
+{
+  "scenarios": [
+    {
+      "canonicalKey": "accommodation_housing",
+      "exampleTargetWords": [
+        "deposit",
+        "landlord",
+        "balcony",
+        "garage",
+        "laundry",
+        "heating",
+        "wardrobe",
+        "curtains",
+        "mattress",
+        "vegetarian",
+        "suburb",
+        "utilities",
+        "basement",
+        "microwave"
+      ],
+      "gapFillWordTypes": [
+        "street name & address",
+        "postcode",
+        "rent, deposit & utility fee",
+        "move-in date & tenancy duration",
+        "housing & room type",
+        "furniture & household appliances",
+        "building & shared facility nouns",
+        "nearby amenities & transport",
+        "dietary, pet & lifestyle restrictions"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "租房与住宿服务"
+    },
+    {
+      "canonicalKey": "travel_tourism_transport",
+      "exampleTargetWords": [
+        "itinerary",
+        "ferry",
+        "luggage",
+        "passport",
+        "insurance",
+        "harbour",
+        "shuttle",
+        "helmet",
+        "waterfall",
+        "campsite",
+        "brochure",
+        "souvenir",
+        "terminal",
+        "cruise"
+      ],
+      "gapFillWordTypes": [
+        "destination & place name",
+        "transport mode & route",
+        "departure, arrival & tour time",
+        "ticket, fare & package price",
+        "booking reference & contact details",
+        "accommodation & meal option",
+        "travel gear, luggage & clothing",
+        "scenic & geographical landmark",
+        "excursion & outdoor activity noun"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "旅游出行与交通预订"
+    },
+    {
+      "canonicalKey": "leisure_venues_events",
+      "exampleTargetWords": [
+        "membership",
+        "exhibition",
+        "auditorium",
+        "reception",
+        "sculpture",
+        "stadium",
+        "fountain",
+        "locker",
+        "costume",
+        "orchestra",
+        "workshop",
+        "refreshments",
+        "gallery",
+        "badminton"
+      ],
+      "gapFillWordTypes": [
+        "venue, hall & facility room noun",
+        "map & spatial landmark",
+        "membership & admission fee",
+        "opening hours, day & schedule",
+        "exhibition, performance & event type",
+        "sports, art & activity equipment",
+        "participant age & skill level",
+        "refreshments & visitor amenity",
+        "club rule & safety requirement"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "文体休闲、场馆导览与社区活动"
+    },
+    {
+      "canonicalKey": "jobs_recruitment_volunteering",
+      "exampleTargetWords": [
+        "receptionist",
+        "salary",
+        "uniform",
+        "supervisor",
+        "warehouse",
+        "catering",
+        "certificate",
+        "reference",
+        "contract",
+        "volunteer",
+        "interview",
+        "overtime",
+        "training",
+        "cashier"
+      ],
+      "gapFillWordTypes": [
+        "job title & volunteer role",
+        "hourly wage, salary & benefit",
+        "shift pattern & working hours",
+        "workplace duty & responsibility",
+        "required skill, licence & qualification",
+        "uniform & protective gear",
+        "department, branch & work location",
+        "interview date & application document",
+        "training & induction procedure"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "求职招聘与志愿服务"
+    },
+    {
+      "canonicalKey": "campus_academic_research",
+      "exampleTargetWords": [
+        "questionnaire",
+        "bibliography",
+        "dissertation",
+        "seminar",
+        "database",
+        "journal",
+        "abstract",
+        "deadline",
+        "curriculum",
+        "feedback",
+        "hypothesis",
+        "statistics",
+        "catalogue",
+        "presentation"
+      ],
+      "gapFillWordTypes": [
+        "course, module & subject name",
+        "campus building & library section",
+        "assignment, essay & report component",
+        "research method & data collection tool",
+        "academic source & publication type",
+        "deadline, semester & timetable detail",
+        "tuition, library fine & registration fee",
+        "evaluation criteria & tutor feedback",
+        "experiment variable & study limitation"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2",
+        "Part 3"
+      ],
+      "nameZh": "校园学习、图书馆与学术研究"
+    },
+    {
+      "canonicalKey": "environment_wildlife_ecology",
+      "exampleTargetWords": [
+        "predator",
+        "habitat",
+        "migration",
+        "extinction",
+        "pollen",
+        "erosion",
+        "pesticide",
+        "fertiliser",
+        "drought",
+        "wetland",
+        "bacteria",
+        "species",
+        "biodiversity",
+        "reef"
+      ],
+      "gapFillWordTypes": [
+        "animal, insect & plant species",
+        "habitat, biome & terrain noun",
+        "anatomy & biological feature",
+        "feeding, migration & survival behaviour",
+        "environmental threat & pollutant",
+        "conservation & restoration measure",
+        "weather, climate & seasonal factor",
+        "soil, crop & agricultural resource",
+        "ecological impact & population trend"
+      ],
+      "ieltsParts": [
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "自然环境、动植物与生态保护"
+    },
+    {
+      "canonicalKey": "science_technology_engineering",
+      "exampleTargetWords": [
+        "concrete",
+        "turbine",
+        "sensor",
+        "prototype",
+        "battery",
+        "friction",
+        "satellite",
+        "gravity",
+        "plastic",
+        "aluminium",
+        "radar",
+        "insulation",
+        "algorithm",
+        "emission"
+      ],
+      "gapFillWordTypes": [
+        "raw material & chemical substance",
+        "mechanical & electronic component",
+        "physical property & measurement unit",
+        "manufacturing & technical process",
+        "energy source & power generation noun",
+        "invention, device & application domain",
+        "design advantage & performance metric",
+        "technical fault, risk & limitation",
+        "testing & prototype evaluation noun"
+      ],
+      "ieltsParts": [
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "科学技术、工程设计与工业制造"
+    },
+    {
+      "canonicalKey": "history_archaeology_architecture",
+      "exampleTargetWords": [
+        "pottery",
+        "bronze",
+        "excavation",
+        "cathedral",
+        "timber",
+        "textile",
+        "settlement",
+        "merchant",
+        "tunnel",
+        "manuscript",
+        "marble",
+        "fortress",
+        "currency",
+        "cemetery"
+      ],
+      "gapFillWordTypes": [
+        "historical period, era & century",
+        "building & construction material",
+        "architectural feature & urban structure",
+        "archaeological artifact, tool & relic",
+        "excavation site, settlement & region",
+        "historical trade good & commodity",
+        "social group, craft & occupation",
+        "damage cause & preservation method",
+        "cultural symbol, ritual & design style"
+      ],
+      "ieltsParts": [
+        "Part 2",
+        "Part 4"
+      ],
+      "nameZh": "历史考古、文化遗产与建筑设计"
+    },
+    {
+      "canonicalKey": "health_medicine_psychology",
+      "exampleTargetWords": [
+        "allergy",
+        "prescription",
+        "symptom",
+        "calcium",
+        "protein",
+        "memory",
+        "anxiety",
+        "fatigue",
+        "posture",
+        "vaccine",
+        "therapy",
+        "nutrition",
+        "concentration",
+        "immune"
+      ],
+      "gapFillWordTypes": [
+        "clinic appointment & patient detail",
+        "body part, organ & physiological system",
+        "symptom, illness & medical condition",
+        "treatment, therapy & medication noun",
+        "nutrient, food & dietary factor",
+        "cognitive & emotional state noun",
+        "sleep, exercise & lifestyle habit",
+        "psychological test & study finding",
+        "health risk & prevention strategy"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "医疗健康、营养饮食与心理学"
+    },
+    {
+      "canonicalKey": "business_economics_marketing",
+      "exampleTargetWords": [
+        "revenue",
+        "budget",
+        "brand",
+        "packaging",
+        "loyalty",
+        "retail",
+        "competition",
+        "productivity",
+        "advertising",
+        "strategy",
+        "profit",
+        "reputation",
+        "consumer",
+        "innovation"
+      ],
+      "gapFillWordTypes": [
+        "financial metric, cost & revenue noun",
+        "customer segment & consumer behaviour",
+        "marketing channel & branding element",
+        "company department & corporate role",
+        "product feature, packaging & quality",
+        "workplace layout & management style",
+        "market competition & industry trend",
+        "supply chain, logistics & retail noun",
+        "business risk, regulation & outcome"
+      ],
+      "ieltsParts": [
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "商业经济、市场营销与职场管理"
+    }
+  ]
+}

@@ -1231,6 +1231,289 @@ def evaluate_all_rules(
     )
     reports.append(r_ans)
 
+    # -------------------------------------------------------------------------
+    # 14. L-SRC: Every content & external entry has valid `source` + whitelisted license (§6)
+    # -------------------------------------------------------------------------
+    r_src = RuleReport(
+        "L-SRC",
+        "全部词库与题库条目带合法 source 字段且许可证在白名单内",
+        "100% 合法 source（白名单：CC0 / CC BY / CC BY-SA / MIT / Apache-2.0 / 公有领域 / CEFR-J）",
+    )
+    allowed_licenses = {
+        "CC0", "CC0-1.0",
+        "CC BY", "CC-BY-4.0", "CC BY 4.0",
+        "CC BY-SA", "CC-BY-SA-4.0", "CC BY-SA 4.0",
+        "MIT", "Apache-2.0",
+        "Public-Domain", "公有领域",
+        "CEFR-J-Citation",
+    }
+    src_checked = 0
+
+    def check_source_obj(file_rel: str, item_id: str, obj: Dict[str, Any]) -> None:
+        nonlocal src_checked
+        src_checked += 1
+        src = obj.get("source")
+        if isinstance(src, str):
+            # gap_completion uses `source` for 'reading'|'listening'; provenance lives in `contentSource`
+            src = obj.get("contentSource")
+        if not isinstance(src, dict):
+            r_src.add_hit(file_rel, item_id, "缺少结构化 source 溯源字段")
+            return
+        origin = str(src.get("origin") or "").strip()
+        lic = str(src.get("license") or "").strip()
+        if not origin:
+            r_src.add_hit(file_rel, item_id, "source.origin 为空")
+        if lic not in allowed_licenses:
+            r_src.add_hit(file_rel, item_id, f"source.license 不在白名单内: {lic!r}")
+        if origin and origin != "self_generated":
+            if not (src.get("url") or src.get("id")):
+                r_src.add_hit(file_rel, item_id, f"外部条目 {origin!r} 缺少 url 或 id")
+            if lic in {"CC BY", "CC-BY-4.0", "CC BY 4.0", "CC BY-SA", "CC-BY-SA-4.0", "CC BY-SA 4.0", "CEFR-J-Citation"} and not src.get("attribution"):
+                r_src.add_hit(file_rel, item_id, f"外部条目 {origin!r} ({lic}) 缺少署名 attribution")
+
+    for sp_path, sp in stage_packs:
+        f_rel = rel_path(sp_path)
+        for lesson in sp.get("lessons", []):
+            lid = lesson["lessonId"]
+            check_source_obj(f_rel, lid, lesson)
+            for d_idx, d in enumerate(lesson.get("scaffoldedDrills", [])):
+                check_source_obj(f_rel, f"{lid}#d{d_idx}:{d.get('kind')}", d)
+
+    for q in manifest.get("placementBank", []):
+        check_source_obj(manifest_rel, q.get("questionId", "cat"), q)
+
+    if "paraphrase_bank.json" in extra_packs:
+        p_path, p_data = extra_packs["paraphrase_bank.json"]
+        p_rel = rel_path(p_path)
+        for u in p_data.get("units", []):
+            for pair in u.get("pairs", []):
+                check_source_obj(p_rel, pair.get("pairId", pair.get("stem", "?")), pair)
+
+    if "sentences_100.json" in extra_packs:
+        s_path, s_data = extra_packs["sentences_100.json"]
+        s_rel = rel_path(s_path)
+        for sent in s_data.get("sentences", []):
+            check_source_obj(s_rel, sent.get("sentenceId", "?"), sent)
+
+    if "starter_public.json" in extra_packs:
+        st_path, st_data = extra_packs["starter_public.json"]
+        st_rel = rel_path(st_path)
+        for bucket in ("listening", "collocations", "reading", "writing", "speaking"):
+            for row in st_data.get(bucket, []):
+                check_source_obj(st_rel, row.get("itemId", bucket), row)
+
+    if "reading_vocab_core.json" in extra_packs:
+        rv_path, rv_data = extra_packs["reading_vocab_core.json"]
+        rv_rel = rel_path(rv_path)
+        for row in rv_data.get("items", []):
+            check_source_obj(rv_rel, row.get("itemId", row.get("word", "?")), row)
+
+    r_src.total_count = src_checked
+    r_src.hit_count = len(r_src.hits)
+    r_src.passed = r_src.hit_count == 0
+    r_src.summary_note = f"核查 {src_checked} 条内容/词库条目，source 违规 {r_src.hit_count} 处"
+    reports.append(r_src)
+
+    # -------------------------------------------------------------------------
+    # 15. L-BANNED: Zero banned numbers / commercial book / author references (§6)
+    # -------------------------------------------------------------------------
+    r_banned = RuleReport(
+        "L-BANNED",
+        "违禁词与商业来源暗示数字扫描（538/179/1420/4480/王陆/刘洪波/顾家北/剑桥真题）",
+        "0 处（web/src、web/public/packs、scripts 全量零命中）",
+    )
+    banned_re = re.compile(
+        r"(?<![0-9])(?:538|179|1420|1,420|4480|4,480)(?![0-9])|王陆|刘洪波|顾家北|剑桥真题"
+    )
+    banned_files: List[Path] = []
+    banned_files.extend(sorted(PACKS_DIR.rglob("*.json")))
+    banned_files.extend(sorted(WEB_SRC_DIR.rglob("*.ts")))
+    banned_files.extend(sorted(WEB_SRC_DIR.rglob("*.tsx")))
+    self_path = Path(__file__).resolve()
+    for py_f in sorted(SCRIPTS_DIR.rglob("*.py")):
+        f_resolved = py_f.resolve()
+        if f_resolved == self_path:
+            continue
+        rel_str = rel_path(py_f)
+        # Skip raw fetch cache, committed audit trail of old_v7, and quality prompt/validator scripts
+        if rel_str.startswith(("scripts/resources/fetch/", "scripts/resources/review/", "scripts/resources/quality/")):
+            continue
+        banned_files.append(py_f)
+
+    for fp in banned_files:
+        f_rel = rel_path(fp)
+        text = fp.read_text(encoding="utf-8", errors="replace")
+        for line_no, line in enumerate(text.splitlines(), start=1):
+            for m_b in banned_re.finditer(line):
+                pos = m_b.start()
+                start = max(0, pos - 24)
+                snippet = line[start : start + 72].strip()
+                r_banned.add_hit(f_rel, f"L{line_no}", f"命中违禁词 {m_b.group(0)!r}: {snippet}")
+
+    r_banned.total_count = len(banned_files)
+    r_banned.hit_count = len(r_banned.hits)
+    r_banned.passed = r_banned.hit_count == 0
+    r_banned.summary_note = f"扫描 {len(banned_files)} 个文件，命中 {r_banned.hit_count} 处违禁词"
+    reports.append(r_banned)
+
+    # -------------------------------------------------------------------------
+    # 16. L-UPSTREAM: Normalized similarity check vs local-only upstream references (§6)
+    # -------------------------------------------------------------------------
+    r_up = RuleReport(
+        "L-UPSTREAM",
+        "百句/同义替换/连词成句与受限上游（IELTS_100_Sentence、my-ielts、earthworm）相似度防雷同校验",
+        "0 处雷同（依赖本地 git-ignored upstream_refs.json）",
+    )
+    up_path = SCRIPTS_DIR / "resources" / "fetch" / "cache" / "upstream" / "upstream_refs.json"
+
+    def norm_up(s: str) -> str:
+        s = re.sub(r"[^a-z0-9' ]+", " ", (s or "").lower().replace("’", "'"))
+        return re.sub(r"\s+", " ", s).strip()
+
+    def tok_jacc(a: str, b: str) -> float:
+        sa, sb = set(a.split()), set(b.split())
+        return (len(sa & sb) / len(sa | sb)) if sa and sb else 0.0
+
+    up_checked = 0
+    if up_path.exists():
+        up_refs = json.loads(up_path.read_text(encoding="utf-8"))
+        up_100 = up_refs.get("ielts_100_sentences", [])
+        up_pairs = {tuple(p) for p in up_refs.get("my_ielts_pairs", [])}
+        up_ew = up_refs.get("earthworm_sentences", [])
+
+        if "sentences_100.json" in extra_packs:
+            s_path, s_data = extra_packs["sentences_100.json"]
+            s_rel = rel_path(s_path)
+            for sent in s_data.get("sentences", []):
+                up_checked += 1
+                ns = norm_up(sent.get("fullSentence", ""))
+                best = max((tok_jacc(ns, u) for u in up_100), default=0.0)
+                if best >= 0.55:
+                    r_up.add_hit(s_rel, sent.get("sentenceId", "?"), f"与 IELTS_100_Sentence 相似度 {best:.2f} >= 0.55")
+
+        if "paraphrase_bank.json" in extra_packs:
+            p_path, p_data = extra_packs["paraphrase_bank.json"]
+            p_rel = rel_path(p_path)
+            for u in p_data.get("units", []):
+                for pair in u.get("pairs", []):
+                    up_checked += 1
+                    a, b = norm_up(pair.get("stem", "")), norm_up(pair.get("paraphrase", ""))
+                    if a and b and (min(a, b), max(a, b)) in up_pairs:
+                        r_up.add_hit(p_rel, pair.get("pairId", a), f"与 my-ielts 词对完全重合: {a!r} <-> {b!r}")
+
+        for sp_path, sp in stage_packs:
+            f_rel = rel_path(sp_path)
+            for lesson in sp.get("lessons", []):
+                lid = lesson["lessonId"]
+                for d_idx, d in enumerate(lesson.get("scaffoldedDrills", [])):
+                    k = d.get("kind")
+                    if k == "dual_mode_sentence_builder":
+                        up_checked += 1
+                        ns = norm_up(d.get("fullSentence", ""))
+                        best = max((tok_jacc(ns, u) for u in up_ew), default=0.0)
+                        if best >= 0.70:
+                            r_up.add_hit(f_rel, f"{lid}#d{d_idx}", f"与 earthworm 句库相似度 {best:.2f} >= 0.70")
+                    elif k == "paraphrase_reflex":
+                        for pair in d.get("pairs", []):
+                            up_checked += 1
+                            a, b = norm_up(pair.get("stem", "")), norm_up(pair.get("paraphrase", ""))
+                            if a and b and (min(a, b), max(a, b)) in up_pairs:
+                                r_up.add_hit(f_rel, f"{lid}#d{d_idx}", f"课内同义对与 my-ielts 重合: {a!r} <-> {b!r}")
+
+        r_up.total_count = up_checked
+        r_up.hit_count = len(r_up.hits)
+        r_up.passed = r_up.hit_count == 0
+        r_up.summary_note = (
+            f"对照本地上游基准（100句={len(up_100)}, my-ielts={len(up_pairs)}对, earthworm={len(up_ew)}句）"
+            f"核查 {up_checked} 条，雷同 {r_up.hit_count} 处"
+        )
+    else:
+        r_up.total_count = 0
+        r_up.hit_count = 0
+        r_up.passed = True
+        r_up.summary_note = "未检测到本地 upstream_refs.json（运行 scripts/resources/fetch/fetch_upstream_refs.py 后开启比对）"
+    reports.append(r_up)
+
+    # -------------------------------------------------------------------------
+    # 17. L-AUDIO: Audio sprite index, duration, size (<=25MB), file count (<=20k) & Whisper QC (§6)
+    # -------------------------------------------------------------------------
+    r_audio = RuleReport(
+        "L-AUDIO",
+        "音频 sprite 索引、时长、单文件体积（≤25MB）、部署总文件数（≤20,000）与 Whisper 回转写质检",
+        "全部 sprite 完整有效、时间戳不重叠、单文件 ≤ 25MB、总文件数 ≤ 20,000、WER ≤ 5% 且 0 切词边界",
+    )
+    public_dir = ROOT / "web" / "public"
+    audio_dir = public_dir / "audio"
+    total_public_files = sum(1 for p in public_dir.rglob("*") if p.is_file()) if public_dir.exists() else 0
+    if total_public_files > 20000:
+        r_audio.add_hit("web/public", "file_count", f"静态部署总文件数 {total_public_files} 超过 Cloudflare Pages 上限 20,000")
+
+    sprite_jsons = sorted(audio_dir.rglob("*.json")) if audio_dir.exists() else []
+    max_mb = 25 * 1024 * 1024
+    total_cues = 0
+    for sj in sprite_jsons:
+        f_rel = rel_path(sj)
+        try:
+            meta = json.loads(sj.read_text(encoding="utf-8"))
+        except Exception as exc:
+            r_audio.add_hit(f_rel, sj.stem, f"JSON 解析失败: {exc}")
+            continue
+
+        lid = meta.get("lessonId", sj.stem)
+        audio_file = meta.get("audioFile", "")
+        audio_path = sj.parent / audio_file if audio_file else None
+        if not audio_path or not audio_path.exists():
+            r_audio.add_hit(f_rel, lid, f"缺失对应音频文件 {audio_file!r}")
+        else:
+            sz = audio_path.stat().st_size
+            if sz <= 256:
+                r_audio.add_hit(f_rel, lid, f"音频文件异常过小 ({sz} bytes)")
+            elif sz > max_mb:
+                r_audio.add_hit(f_rel, lid, f"音频文件 {sz / (1024*1024):.2f} MB 超过 25 MB 上限")
+
+        dur = float(meta.get("durationSec") or 0)
+        if dur <= 0:
+            r_audio.add_hit(f_rel, lid, f"durationSec 无效 ({dur})")
+
+        cues = meta.get("cues") or []
+        total_cues += len(cues)
+        if not cues:
+            r_audio.add_hit(f_rel, lid, "cues 列表为空")
+        prev_end = -1.0
+        for idx, cue in enumerate(cues):
+            st = float(cue.get("startSec", -1))
+            en = float(cue.get("endSec", -1))
+            if st < 0 or en <= st or en > dur + 0.15:
+                r_audio.add_hit(f_rel, f"{lid}#cue{idx}", f"时间戳越界: [{st}, {en}] vs duration={dur}")
+            if prev_end >= 0 and st < prev_end - 0.02:
+                r_audio.add_hit(f_rel, f"{lid}#cue{idx}", f"时间戳重叠: start={st} < prev_end={prev_end}")
+            prev_end = en
+
+        qc = meta.get("qc")
+        if not isinstance(qc, dict):
+            r_audio.add_hit(f_rel, lid, "缺少 §9.4 Whisper 回转写 qc 字段")
+        else:
+            if not qc.get("passed"):
+                r_audio.add_hit(f_rel, lid, f"音频 QC 未通过: wer={qc.get('wer')}, missed={qc.get('answerWordsMissed')}, cuts={len(qc.get('boundaryCuts') or [])}")
+            if float(qc.get("wer", 1.0)) > 0.05:
+                r_audio.add_hit(f_rel, lid, f"Whisper WER {qc.get('wer')} > 0.05")
+            if float(qc.get("answerWordAccuracy", 0.0)) < 1.0:
+                r_audio.add_hit(f_rel, lid, f"答案词回转写准确度 {qc.get('answerWordAccuracy')} < 100%")
+            if qc.get("boundaryCuts"):
+                r_audio.add_hit(f_rel, lid, f"切分边界截断词 {len(qc.get('boundaryCuts'))} 处")
+
+        src = meta.get("source")
+        if not isinstance(src, dict) or not src.get("origin") or not src.get("license"):
+            r_audio.add_hit(f_rel, lid, "音频 sprite 缺少 source 溯源")
+
+    r_audio.total_count = len(sprite_jsons)
+    r_audio.hit_count = len(r_audio.hits)
+    r_audio.passed = r_audio.hit_count == 0
+    r_audio.summary_note = (
+        f"核查 {len(sprite_jsons)} 个音频 sprite（共 {total_cues} 句索引），部署总文件数 {total_public_files}/20,000，违规 {r_audio.hit_count} 处"
+    )
+    reports.append(r_audio)
+
     return reports
 
 
@@ -1268,7 +1551,7 @@ def main() -> int:
     )
 
     print("=" * 92)
-    print("SECTION 2: A2 全量 13 条校验规则汇总与命中明细")
+    print(f"SECTION 2: 全量 {len(reports)} 条校验规则汇总与命中明细")
     print("=" * 92)
 
     failed_enforced = 0

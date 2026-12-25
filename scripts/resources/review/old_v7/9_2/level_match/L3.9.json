@@ -1,0 +1,73 @@
+{
+  "lessonId": "L3.9",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s1",
+        "note": "作答：选第1项（They assumed the particles resulted from careless preparation.）。虽然例句中的 clasts（结合选项可猜是某种颗粒）和 sloppy（结合 dismissing them as 可猜是负面、草率的意思）稍有陌生，但不影响结合句意与排除法（原文未提 lasers 和 hid the recipe）顺畅选出正确答案，讲解非常清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s2",
+        "note": "作答：选第3项（把 sporadic 微裂纹夸大为常规宽缝，还将碎屑溶解自愈嫁接成整座罗马码头被海水溶解）。例句词汇如 dissolve、recrystallise（re+crystal 很容易看懂）、sealing 都可以理解，中文选项也解释得很明白，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s3",
+        "note": "作答：选第2项（Uncovering the hidden chemical secret behind durable Roman concrete）。题干和例句都清楚，选项1的 demolished 和选项3的 biography 都可以直接根据主旨排除，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.9/microReading",
+        "note": "作答：选第3项（A chemical process formed during hot mixing allows minor cracks to repair themselves.）。虽然用本课教的“先找 MIT researchers 锚点”能把第4句的 self-healing hot-mixing mechanism 对上第3个选项，但整段短文和第1个选项中堆砌了大量未注释的超纲工程/地质专业词与 C1/C2 词汇（如 pozzolanic、clasts、mortar、inclusions、fissures、masonry、speckles、pellets、breakwaters、autonomously、immersion），通读原文和排查第1个干扰项时明显卡壳。",
+        "stuckWords": [
+          "pozzolanic",
+          "clasts",
+          "mortar",
+          "inclusions",
+          "fissures",
+          "masonry",
+          "speckles",
+          "pellets",
+          "breakwaters"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/0:paraphrase_reflex",
+        "note": "作答：tended to overlook -> failed to pay attention to；popular misconception -> widespread mistaken belief；attribute durability to lime -> the attribution of longevity to calcium；sporadic hairline fractures -> occasional minor cracks。大部分核心词为本课 targetVocab，虽然 longevity 和 hairline 略生，但通过对应目标词与已知词可以顺畅配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/1:svo_spotter",
+        "note": "作答：点击 MIT（大写机构铁锚）和 attribute（归因核心动词）。中文指令清晰，题干句子容易理解，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/2:multi_question_passage",
+        "note": "作答：q1 选第2项（It combines contrasting surface textures to capture and guide water.）；q2 选第3项（Harsh solar radiation breaks down the special coating in less than two years.）；q3 选第1项（To explain a natural water-harvesting mechanism and its engineering adaptation）。虽然出现 hydrophilic、polymers、biomimetic 等科技术语，但有中文标题“仿生学”提示，且原文紧接着用 attract tiny fog droplets 和 water-loving 解释了含义，不影响理解原文与准确答题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "note": "作答：TRUE（判断为正确）。题目对应的“While conventional nylon nets lost half their trapped mist to strong winds, the biomimetic coating tripled daily freshwater yields during sporadic autumn fogs.”句意清晰，occasional 对应 sporadic，three times as much freshwater per day 对应 tripled daily freshwater yields，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Researchers attribute the harbour's remarkable durability to a subtle mechanism that heals sporadic cracks.（排除干扰项 popular misconceptions 和 routinely overlooked）。所用词块基本都是本课 targetVocab 和 B1–B2 常用词，句型明确，顺畅完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

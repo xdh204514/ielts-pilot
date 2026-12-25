@@ -1,0 +1,228 @@
+{
+  "unitId": "L1.4",
+  "stageId": "stage_1",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "例句 register courses 缺介词 for，且解析误教其直接接宾语，属中式搭配错误。",
+        "itemId": "L1.4/slide/L1.4_s1",
+        "objectiveIds": [
+          "L1.4_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 2,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "干扰项2“允许并列两谓语”在逻辑上不构成“为何不是谓语”的理由，略弱，其余准确。",
+        "itemId": "L1.4/slide/L1.4_s2",
+        "objectiveIds": [
+          "L1.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/slide/L1.4_s3",
+        "objectiveIds": [
+          "L1.4_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词源拆解有误（源自 re-+gest 非 reg），且“选课”漏标必备搭配 register for。",
+        "itemId": "L1.4/vocab/v6:vocab:L1.4:01",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 2,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/vocab/starter:rvocab:0063",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/vocab/v6:vocab:L1.4:03",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/vocab/starter:listen:0227",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/vocab/starter:listen:0466",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/vocab/starter:listen:0084",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/vocab/v6:vocab:L1.4:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第2句 register courses 缺 for 并误标宾语；第3句 to 与 confirm 角色标注割裂。",
+        "itemId": "L1.4/microReading",
+        "objectiveIds": [
+          "L1.4_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 2,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/drill/0:svo_spotter",
+        "objectiveIds": [
+          "L1.4_s1",
+          "L1.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.4/drill/1:svo_spotter",
+        "objectiveIds": [
+          "L1.4_s2",
+          "L1.4_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标准答案 register their core courses 缺介词 for，强行按 SVO 组装导致语病。",
+        "itemId": "L1.4/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L1.4_s1",
+          "L1.4_s2",
+          "L1.4_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 2,
+          "task_fidelity": 4
+        },
+        "vetoes": [
+          "E-WRONG-KEY"
+        ]
+      },
+      {
+        "comment": "grammarHint 直接给出了完整英文答案，削弱了组句与选词的考查效度。",
+        "itemId": "L1.4/drill/3:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L1.4_s1",
+          "L1.4_s2",
+          "L1.4_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案 register core courses 缺介词 for；且中文链“首份作业/导师/门户”与英文句不符。",
+        "itemId": "L1.4/drill/4:causal_chain_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 2,
+          "task_fidelity": 3
+        },
+        "vetoes": [
+          "E-WRONG-KEY"
+        ]
+      }
+    ]
+  }
+}

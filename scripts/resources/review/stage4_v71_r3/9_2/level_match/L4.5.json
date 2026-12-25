@@ -1,0 +1,81 @@
+{
+  "lessonId": "L4.5",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s1",
+        "note": "作答：Urban History。Coastal Geography 是过去必修（used to be compulsory）现在可选退，River Ecology 下学期开课，只有 Urban History 是本学期必修（is compulsory this term）。compulsory 为本课目标词，其余词汇和语法均在 B1–B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s2",
+        "note": "作答：章节过于冗长。例句提到 map data tables 准确清晰，缺点是 several opening chapters are far too long，对应“章节过于冗长”。词汇和转折句式均能顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s3",
+        "note": "作答：案例详实。听到 rich, practical case studies from real coastal surveys，其中 practical 为本课目标词，case studies 对应“案例详实”，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/microReading",
+        "note": "作答：Students upload weekly stream notes on Monday mornings. 原文明确要求周一上午十点前上传每周溪流温度记录；露营延长是明年夏天有经费才可能发生，答疑课已推迟到下个月。本课目标词（implement, compulsory, omit, inaccurate, concise, accessible, practical, extend）及语篇其他词汇语法均符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/0:paraphrase_reflex",
+        "note": "作答配对：written in accessible language -> easy for beginners to understand；decided to omit chapter four -> the omission of section four；contains inaccurate figures -> numbers are not reliable；checklists, maps, and water kits -> practical fieldwork tools。目标词及其派生词（omit/omission）结合语境均可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/1:svo_spotter",
+        "note": "作答：currently（时间副词，表示“目前/当前”）、compulsory（形容词，表示“必修/强制”，为本课目标词）。中文指令清晰明确，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/2:sentence_dictation",
+        "note": "作答：[0] compulsory, [1] omit。两空均为本课目标词，句子结构（used to be..., whereas now...）及语音提示清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/3:sentence_dictation",
+        "note": "作答：[0] internet, [1] connection。两个空均为日常高频基础名词，提示清晰，无词汇或指令障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/4:guided_listening_cloze",
+        "note": "作答：accessible。结合空前副词 genuinely、空后名词 language 以及提示“通俗易懂”，可锁定本课目标词 accessible，句中其余词汇（如 dense academic articles）可通过对比关系及 B1→B2 词汇量理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/5:mcq_multi",
+        "note": "作答：Adding extra group study tables on the third floor 与 Setting up self-service printing desks near the exit（选项 0 和 4）。用时态与态度卡尺排除了推迟到明春的线上预约、取消的咖啡厅延时服务以及移至下学期的简明折页。所有目标词及对话词汇均符合本阶段水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/6:matching",
+        "note": "作答配对：Urban Weather Atlas -> It relies on rainfall tables that contain clear errors.；Field Survey Handbook -> It explains complex methods in clear, simple language.；City Planning Reader -> It focuses mainly on small rural towns rather than cities. 目标词 inaccurate 及同义改写均能顺利匹配。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/7:dual_mode_sentence_builder",
+        "note": "作答拼句：The old textbook contains inaccurate figures, so tutors now recommend this concise and accessible guide.（排除干扰项 extended next summer 和 compulsory omissions）。词块全部由目标词及本阶段常见词汇组成，指令清晰。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

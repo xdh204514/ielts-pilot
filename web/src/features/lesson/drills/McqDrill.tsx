@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { playDialogueScript, stopAllAudio } from '../../../engine/audioEngine';
+import { stopAllAudio } from '../../../engine/audioEngine';
+import { stopSpriteAudio } from '../../../engine/spriteAudio';
 import { shuffleArray, shuffleOptions } from '../../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
 import type { DrillResult, ScaffoldedDrill } from '../../../types/curriculum';
+import { DrillAudioBar } from './DrillAudioBar';
 
 type McqDrillUnion = Extract<ScaffoldedDrill, { kind: 'mcq_single' | 'mcq_multi' }>;
 
@@ -26,7 +28,6 @@ export const McqDrill: React.FC<McqDrillProps> = ({
   const [multiPicked, setMultiPicked] = useState<number[]>([]);
   const [attempts, setAttempts] = useState(0);
   const [status, setStatus] = useState<'answering' | 'retry' | 'solved' | 'revealed'>('answering');
-  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     setSingleChoices({});
@@ -34,8 +35,10 @@ export const McqDrill: React.FC<McqDrillProps> = ({
     setMultiPicked([]);
     setAttempts(0);
     setStatus('answering');
-    setPlaying(false);
-    return () => stopAllAudio();
+    return () => {
+      stopSpriteAudio();
+      stopAllAudio();
+    };
   }, [lessonId, drillIndex, attemptNumber]);
 
   const preparedSingle = useMemo(() => {
@@ -74,12 +77,6 @@ export const McqDrill: React.FC<McqDrillProps> = ({
 
   const isFinal = status === 'solved' || status === 'revealed';
   const hasAudio = Boolean(drill.audioScript && drill.audioScript.length > 0);
-
-  const handlePlayAudio = (rate: number) => {
-    if (!drill.audioScript) return;
-    setPlaying(true);
-    playDialogueScript(drill.audioScript, rate, () => setPlaying(false));
-  };
 
   const canSubmit =
     drill.kind === 'mcq_single'
@@ -147,27 +144,17 @@ export const McqDrill: React.FC<McqDrillProps> = ({
 
   return (
     <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="px-2.5 py-0.5 rounded-lg bg-blue-600/12 text-blue-700 dark:text-blue-300 text-xs font-extrabold">
+      <div className="space-y-2">
+        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-blue-600/12 text-blue-700 dark:text-blue-300 text-xs font-extrabold">
           微练 {drillIndex + 1} · {drill.title}
         </span>
         {hasAudio && (
-          <div className="flex items-center gap-1.5 text-xs">
-            <button
-              type="button"
-              onClick={() => handlePlayAudio(1.0)}
-              className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold"
-            >
-              {playing ? '🔊 对话播放中...' : '▶ 播放多人对话 (1.0x)'}
-            </button>
-            <button
-              type="button"
-              onClick={() => handlePlayAudio(1.2)}
-              className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
-            >
-              1.2x
-            </button>
-          </div>
+          <DrillAudioBar
+            lessonId={lessonId}
+            drillIndex={drillIndex}
+            audioScript={drill.audioScript}
+            primaryLabel="播放多人对话"
+          />
         )}
       </div>
 

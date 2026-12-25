@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "前缀 un- 是英语里最透明的否定前缀，加在常见形容词前表示“不……”，例如 happy → unhappy（不开心的），usual → unusual（不寻常的）。",
+        "note": "选项索引 2 对应 \"un-\"。",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "② 表示“返回、归还”，如 return（返回、归还图书）。例句：Please rewrite the short note and return the book.",
+        "note": "选项索引 1 对应 \"return\"。",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "加上 -less 变成“缺乏……的”（如 careless 粗心的）",
+        "note": "选项索引 2 对应 \"缺乏……的\"。",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Last week, my friend felt unhappy because his teacher found three careless mistakes on his short paper.",
+        "note": "three careless mistakes 对应选项索引 2（\"三处\"）。",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "请仅点选 3 个单个中心词（不含冠词 The/the 与频率时间短语），依次对应【主语核心名词】【谓语动词】【宾语核心名词】：tokens 为 [\"The\", \"student\", \"rewrites\", \"the\", \"paragraph\", \"every\", \"Friday.\"]",
+        "note": "索引 1 为 \"student\"（主语核心名词），索引 2 为 \"rewrites\"（谓语动词），索引 4 为 \"paragraph\"（宾语核心名词）。",
+        "unitKey": "L1.3/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "unfair 对应同义改写选项 \"not fair\"（前缀 un- 表否定）。",
+        "note": "选项索引 3 对应 \"not fair\"。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "rebuild 对应同义改写选项 \"build again\"（前缀 re- 表“再次/重新”）。",
+        "note": "选项索引 1 对应 \"build again\"。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "helpless 对应同义改写选项 \"without help\"（后缀 -less 表“缺乏/没有”）。",
+        "note": "选项索引 2 对应 \"without help\"。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "helpful 对应同义改写选项 \"giving help\"（后缀 -ful 表“充满/给予”）。",
+        "note": "选项索引 0 对应 \"giving help\"。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "careful",
+        "evidence": "zhChain: [\"学生写完后仔细检查\", \"从而减少粗心错误\"]；sentenceTemplate: \"A [0] student checks every line and avoids [1] mistakes.\"；wordBank: [\"careful\", \"careless\", \"unusual\"]",
+        "note": "“仔细检查”的学生对应 careful。",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "careless",
+        "evidence": "zhChain: [\"学生写完后仔细检查\", \"从而减少粗心错误\"]；sentenceTemplate: \"A [0] student checks every line and avoids [1] mistakes.\"；wordBank: [\"careful\", \"careless\", \"unusual\"]",
+        "note": "“粗心错误”对应 careless mistakes。",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "My dictionary is very useful.",
+        "evidence": "中文提示：“我的词典非常有用。”；句法主干：主语 (my dictionary) + 系动词 (is) + 表语 (very useful)。",
+        "note": "排除干扰词块 \"very use\" 和 \"are\"。",
+        "unitKey": "L1.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Students must return borrowed books to the library.",
+        "evidence": "中文提示：“学生们必须向图书馆归还借来的书。”；句法主干：主语 (students) + 情态动词与谓语动词 (must return) + 宾语 (borrowed books) + 介词短语 (to the library)。",
+        "note": "排除干扰词块 \"return to\" 和 \"must returns\"。",
+        "unitKey": "L1.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

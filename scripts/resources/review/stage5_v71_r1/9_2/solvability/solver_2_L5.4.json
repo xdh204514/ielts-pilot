@@ -1,0 +1,82 @@
+{
+  "solver": 2,
+  "unitId": "L5.4",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Present vs Proposed Plan（未来规划图）：规划改动用 is scheduled / planned to be redeveloped！",
+        "note": "Solvable: 2030 proposed redevelopment plan uses future scheduled passive 'is scheduled to be redeveloped'.",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "位于内部角落：in the north-western corner of the town（内部用 in，注意连字符方位形容词 north-western）",
+        "note": "Solvable: matches '内部西北角' directly.",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "清除林地农田：be cleared / felled to make way for...（树木、草地、农田绝不用 demolished！）",
+        "note": "Solvable: matches 'eastern woodland' + 'cleared' + 'public tennis courts'.",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Along the southern coast, the old brick warehouse has been repurposed into an art museum for local visitors and coastal tourists.",
+        "note": "Solvable: 'an art museum' corresponds to '艺术博物馆'.",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "answer": "The old factories in the north-eastern corner were demolished to make way for new residential apartments and leisure amenities.",
+        "evidence": "中文要求：东北角的旧工厂被拆除，以便为新的住宅公寓和休闲设施腾出空间。句法主干：Subject (the old factories in the north-eastern corner) + Passive Verb (were demolished) + Purpose (to make way for new residential apartments and leisure amenities).",
+        "note": "Solvable: excludes distractors 'on north-east corner' and 'demolished themselves'.",
+        "unitKey": "L5.4/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum.",
+        "evidence": "中文要求：与此同时，紧邻港口的历史仓库已被改造成一座现代艺术博物馆。句法主干：Adverbial (Meanwhile,) + Subject (the historic warehouse adjacent to the harbour) + Present Perfect Passive (has been repurposed) + Complement (into a modern art museum).",
+        "note": "Solvable: excludes distractors 'adjacent with' and active 'has repurposed'.",
+        "unitKey": "L5.4/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Under the new plan, the central station is scheduled to be redeveloped, while the public library will remain intact.",
+        "evidence": "中文要求：根据改造规划，中央车站计划进行重新开发，而公共图书馆将保留原貌。句法主干：Prep Phrase (Under the new plan,) + Clause 1 (the central station is scheduled to be redeveloped,) + Contrast Clause (while the public library will remain intact).",
+        "note": "Solvable: excludes ungrammatical/tense-mismatched distractors 'will be remained intact' and 'was redeveloped tomorrow'.",
+        "unitKey": "L5.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1,2,5",
+        "evidence": "句子主谓宾中心词：主语中心名词 planners (index 1)，核心谓语动词 redeveloped (index 2)，宾语中心名词 harbour (index 5)。",
+        "note": "Solvable: excludes modifier 'Coastal', determiner 'the', and adjective 'former'.",
+        "unitKey": "L5.4/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "knocked down completely = demolished; 教学材料：拆毁人工建筑：be demolished / knocked down to make way for...",
+        "note": "Solvable.",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "converted for a new function = repurposed; 教学材料：保留外壳改用途：be converted / repurposed into an art gallery",
+        "note": "Solvable.",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "located right next to = adjacent to; 教学材料：紧挨着某参照物：directly adjacent to the main entrance（紧邻）",
+        "note": "Solvable.",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "underwent no changes = remained intact; 教学材料：唯独某核心地标保留原貌（has remained intact）",
+        "note": "Solvable.",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

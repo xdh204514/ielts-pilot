@@ -1,0 +1,213 @@
+{
+  "unitId": "L4.4",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "审题划词步骤和板书例句都很清晰，核心词有词汇卡对应，快测解析讲清了转折诱饵。",
+        "itemId": "L4.4/slide/L4.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "原词诱饵讲解直白、解析到位，承接上节同义转换自然；仅 adverts、forecast 等词未单注。",
+        "itemId": "L4.4/slide/L4.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清楚，核心词有译文与注释；但标题讲双人对话却配单句动名词例句，代入感略弱。",
+        "itemId": "L4.4/slide/L4.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与中文释义清楚，提示点明常引导单选前期干扰项，贴合本课场景。",
+        "itemId": "L4.4/vocab/L4.4_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 over+estimate 拆词好记，还顺带给出反义词 underestimate，难度合适。",
+        "itemId": "L4.4/vocab/L4.4_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复合词拆解直观，标注了首音节重音和音标，A2/B1 容易记住。",
+        "itemId": "L4.4/vocab/L4.4_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "否定前缀拆解明确，并直接对照听力常见替换 not enough，实用性强。",
+        "itemId": "L4.4/vocab/L4.4_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与重音标注清楚，区分了“修订计划”和英式“复习”两种高频用法。",
+        "itemId": "L4.4/vocab/L4.4_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词缀拆分清晰，给出录音常见同义表达 came as a surprise，方便迁移到听力。",
+        "itemId": "L4.4/vocab/L4.4_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音标示准确，并关联高频释义 what matters most，贴合 Part 3 考点。",
+        "itemId": "L4.4/vocab/L4.4_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7 个目标词全覆盖且有译文；但篇幅略长，hands-on、slots 等词未单注，解析未排错项。",
+        "itemId": "L4.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课核心词做同义配对，含中译与规则分类；仅 cloakroom 对 A2/B1 略生僻。",
+        "itemId": "L4.4/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令非常明确，词量适中；解析里写“索引 3/4”偏技术化，不如写第 4、5 个词自然。",
+        "itemId": "L4.4/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用板书句听写两个本课核心词，坡度平稳；连读与弱读提示具体，能帮定位空词。",
+        "itemId": "L4.4/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单空定位清晰，语法提示直接指出 immediate 后接单数名词，紧扣 priority 考点。",
+        "itemId": "L4.4/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "逻辑紧扣本课技巧，但 surge、civic、admission rates 无注释，解析也未释义其即票价。",
+        "itemId": "L4.4/drill/4:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "未用本课词，permits、lorry、drowned out 等超纲词无注释，解析也未译关键短语。",
+        "itemId": "L4.4/drill/5:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序提示明确，紧扣本课核心词和转折句型，干扰块设计合理，难度适中。",
+        "itemId": "L4.4/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦雅思听力 Part 2/3 单选题审题与排雷策略，未引入新语法点，衔接 L4.3 同义转换自然流畅。板书、词汇卡及大部分练习指令清晰、坡度合理；主要短板在于后两道单选听力（尤其是第 5 题双人讨论）密集出现未注释的 B2/C1 词汇（如 permits、weatherproof、lorry、drowned out、tackle、surge、civic、admission rates）且第 5 题未复用本课核心词，建议补充词注并在解析中译出关键同义替换。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

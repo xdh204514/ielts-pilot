@@ -1,0 +1,39 @@
+{
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "On the registration form, every guest must spell their surname and postcode clearly.",
+        "ambiguous": true,
+        "counterArgument": "给定词块中的 \"every guest\" 未做首字母大写限定且词块不含标点，仅据中文提示“每位客人必须在登记表上清晰拼写他们的姓氏和邮政编码。”与给定 5 个词块，将地点状语前置拼出 \"On the registration form, every guest must spell their surname and postcode clearly.\"（即使按词块直接拼接省去逗号，4 词短介词短语作句首状语在无歧义时也符合英语标点规范）完全符合英语语法、自然地道且忠实于原意；此外，保持主语在前的 \"Every guest must spell their surname and postcode on the registration form clearly.\" 在语法上同样成立（将 clearly 置于句尾突出方式焦点），且在 dual_mode_sentence_builder 的自由输入模式下 \"Every guest must clearly spell their surname and postcode on the registration form.\" 也完全地道。grammarHint 仅属辅助提示而非题干强制语序约束，仅接受单一 standardKey 存在真实歧义。",
+        "unitKey": "L1.7/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

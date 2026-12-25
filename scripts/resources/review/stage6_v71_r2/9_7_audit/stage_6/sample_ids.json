@@ -1,0 +1,22 @@
+{
+  "stageId": "stage_6",
+  "seed": 2026,
+  "sampleIds": [
+    "L6.1/slide/L6.1_s3",
+    "L6.6/vocab/v6:vocab:L6.6:04",
+    "L6.5/vocab/lex:listen:scene_campus_research:prerequisite",
+    "L6.6/vocab/lex:read:contradict",
+    "L6.2/drill/3:dual_mode_sentence_builder",
+    "L6.6/drill/2:tfng_guided",
+    "L6.5/vocab/v6:vocab:L6.5:04",
+    "L6.1/vocab/v6:vocab:L6.1:04",
+    "L6.3/microReading",
+    "L6.8/slide/L6.8_s1",
+    "L6.6/slide/L6.6_s2",
+    "L6.1/drill/2:dual_mode_sentence_builder",
+    "L6.6/vocab/v6:vocab:L6.6:06",
+    "L6.5/drill/5:dual_mode_sentence_builder",
+    "L6.6/slide/L6.6_s1",
+    "L6.1/slide/L6.1_s2"
+  ]
+}

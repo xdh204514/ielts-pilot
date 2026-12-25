@@ -1,0 +1,200 @@
+{
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "英文与语音规则准确；highlights标“application pack”为宾语时漏掉an，英式多拼adviser。",
+        "itemId": "L1.1/slide/L1.1_s1",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.1/slide/L1.1_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“practiced local accents”含动词却标作object属标注错；英式动词应拼practised，搭配略生硬。",
+        "itemId": "L1.1/slide/L1.1_s3",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "morphemeTip误拆出“nun+ciation”属非公认词素拆分，实为pro-+nunci-+-ation。",
+        "itemId": "L1.1/vocab/starter:listen:0290",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "morphemeTip将accent拆成“ac(强调)+cent(唱诵腔调)”属生造助记/非公认词素拆分。",
+        "itemId": "L1.1/vocab/v6:vocab:L1.1:02",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "morphemeTip拆成“syl+la+ble”是用音节冒充词素，la、ble均非公认词根词缀。",
+        "itemId": "L1.1/vocab/starter:rvocab:1813",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "morphemeTip拆成“rhy(流动)+thm”属非公认词素拆分，rhy、thm并非现代英语常用词根词缀。",
+        "itemId": "L1.1/vocab/starter:listen:0226",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "photo-+graphy拆词公认、音标音节准确；photo-实指“光”而非“光影”，且原词本身不含“课”义。",
+        "itemId": "L1.1/vocab/starter:listen:1186",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "dia-意为“穿过/相互”而非“两个人”，把dialogue释作“双人对话”是混淆di-与dia-的民间词源。",
+        "itemId": "L1.1/vocab/starter:listen:0235",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.1/vocab/v6:vocab:L1.1:07",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“small practice pairs”不合逻辑且译“小组”有误；center(美)与dialogue(英)混用。",
+        "itemId": "L1.1/microReading",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 3
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "语法和语音提示无误；加入社团用membership/application form比entry form更自然。",
+        "itemId": "L1.1/drill/0:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法与语音提示无误；游客“recorded local accents”与前文导览游的语境拼接略显生硬。",
+        "itemId": "L1.1/drill/1:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英文地道无误；提示中“单数抽象名词”宜统称“不可数名词”（单数可数名词无冠词不合法）。",
+        "itemId": "L1.1/drill/2:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.1/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法、翻译与语音标注无误；第3句用Imitating和my speech比Copying/my speaking更地道。",
+        "itemId": "L1.1/drill/4:speaking_short_shadow",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

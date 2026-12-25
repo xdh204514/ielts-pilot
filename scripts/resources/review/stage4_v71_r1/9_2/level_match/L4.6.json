@@ -1,0 +1,81 @@
+{
+  "lessonId": "L4.6",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/slide/L4.6_s1",
+        "note": "作答：建议缩小研究规模。板书讲解清楚，例句中 overly ambitious 结合前文与语境可顺畅理解，符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/slide/L4.6_s2",
+        "note": "作答：完全赞同删掉该节。否定比较级 I couldn't agree with you more 的用法在中文讲解中已点明，例句词汇 narrow、clinics 均在合理范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/slide/L4.6_s3",
+        "note": "作答：采用简短在线表单。例句与题干衔接明确，核心词 dubious 和 compromise 均为本课目标词，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/microReading",
+        "note": "作答：She questioned whether tired nurses would mail the forms back. 全文围绕本课目标词（questionnaire, ambitious, convinced, dubious, valid, narrow, compromise, approve）展开，其余词汇（如 shift, postal, tablet, briefing, relieved）及从句结构均处于 B1→B2 合理阅读范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/0:paraphrase_reflex",
+        "note": "作答：make a valid argument ↔ raise a well-founded point；remain dubious about ↔ express doubt over reliability；I could not agree more ↔ completely share the same view；phone calls, mail, and tablet forms ↔ survey collection methods。即使 well-founded 偏 B2 高阶，结合 raise a ... point 与本课目标词 valid 也能准确配对，不构成理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/1:sentence_dictation",
+        "note": "作答：[0] ambitious，[1] narrow。两处挖空均为本课目标词，其余词（surveying, staff, hospitals, overly, focus）符合阶段水平，提示清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/2:sentence_dictation",
+        "note": "作答：[0] definitely，[1] efficient。句型为常规定语从句与宾语从句，definitely 和 efficient 均为 B1–B2 核心高频学术拼写词，无超纲词或语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/3:sentence_dictation",
+        "note": "作答：[0] valid，[1] approve。两处填空均为本课目标词，句中 revised、questionnaire 也在本阶段及本课词表内，语音连读提示明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/4:guided_listening_cloze",
+        "note": "作答：questionnaire。语法槽位提示明确，所填词为本课目标词，语境词（revised, clinic, patients）均在阶段词汇范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/5:mcq_single",
+        "note": "作答：Q1 选 The ten-district plan is too large for a six-week term.；Q2 选 Running a short mobile survey along three cycle lanes. 对话中 commuter、ethics、hurdle 等词在 B1→B2 雅思学术听力语境下可顺畅理解，考察点紧扣本课赞同、委婉质疑与折中妥协信号。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/6:mcq_single",
+        "note": "作答：Q1 选 Removing the historical price section from their draft.；Q2 选 Testing their short questionnaire at one nearby market. 对话中 weighed down by、travel grant、asking for trouble 等表达结合上下文均易理解，无超纲语法或词障。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/7:dual_mode_sentence_builder",
+        "note": "作答：Both students reached a practical compromise and agreed to narrow the scope of their clinic survey. 中文提示与组句指令清晰，目标词 compromise、narrow 与常见学术词 scope、practical 均符合 B1→B2 水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

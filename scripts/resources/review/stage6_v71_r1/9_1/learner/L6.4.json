@@ -1,0 +1,213 @@
+{
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书与例句清楚，坡度平顺；干扰项未注中文，解析未对比错项。",
+        "itemId": "L6.4/slide/L6.4_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "代际对比清晰，解析双边对照到位；例句 novelty 无单独词注。",
+        "itemId": "L6.4/slide/L6.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "缓冲表达直观实用；干扰项 standpoint 偏难无注，解析未析错项。",
+        "itemId": "L6.4/slide/L6.4_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词性及不规则复数 phenomena 提示清晰，方便记忆。",
+        "itemId": "L6.4/vocab/lex:listen:scene_environment_wildlife:phenomenon",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词拆解与 generational divide 搭配实用，释义清楚。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音与 feel nostalgic for 搭配清楚，易上手。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解到位，同时区分“可自由支配”与“一次性”两义，很实用。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "常见词根拆解直观，音标释义准确，对 A2–B1 很友好。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 tang 结合“虚拟对比”提示清晰，降低 C1 词记忆难度。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、英式首音节重音及语境义说明清楚，易于掌握。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "约835词无分段、长难句多，大量B2/C1词无注释，且译文仅梗概漏译末段，坡度偏陡。",
+        "itemId": "L6.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三句短句紧扣板书并配逐句中译，长度适中，跟读指令清楚。",
+        "itemId": "L6.4/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "附考题语境与逐句中译，三句短句衔接板书自然，指令明确。",
+        "itemId": "L6.4/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与结构清楚，紧扣板书；未说明干扰项主谓一致和词性错因。",
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示清晰且复现板书；未说明干扰项 offers 与 becoming 错因。",
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组释义英文浅显，配中文与改写类型，紧扣本课目标词。",
+        "itemId": "L6.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "挖空与音节词义提示明确，巩固 phenomenon 与 nostalgic 拼写。",
+        "itemId": "L6.4/drill/5:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "六段结构与13题解析清晰；缺词注，maturation与intelligibility等C1词未给词义。",
+        "itemId": "L6.4/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课承接 L6.3 Part 2 转向 Part 3 抽象思辨，属于口语话语策略与词汇课，复用了 because/while/yet 等已学语法，未引入新语法点。板书、词汇卡及跟读/组句/同替/听写练习指令清楚、坡度平滑；主要短板在微阅读篇幅约 835 词无分段、超纲词密集且中译仅为梗概并漏译末段，建议分段并补全译文与超纲词注，同时在耐力阅读解析中补充 C1 答案词释义。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

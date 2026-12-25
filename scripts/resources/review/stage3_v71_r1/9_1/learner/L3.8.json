@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.8",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与板书清楚，例句配有中文翻译和核心词，解析点出人名与地点对应，坡度平缓易懂。",
+        "itemId": "L3.8/slide/L3.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书态度词注释全，但选项 rejected 等未注释，解析若补充同义替换及干扰项分析会更好。",
+        "itemId": "L3.8/slide/L3.8_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "避坑方法清楚，例句与解析准确区分人物、时间与距离；仅选项中超纲词 airborne 缺少注释。",
+        "itemId": "L3.8/slide/L3.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分与词根词缀拆解清晰，中文释义准确，便于记忆推进类主题词。",
+        "itemId": "L3.8/vocab/L3.8_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与主重音提示明确，中文释义清楚，紧扣本课航空主题。",
+        "itemId": "L3.8/vocab/L3.8_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音标注清楚，释义简洁易懂，难度适合当前阶段。",
+        "itemId": "L3.8/vocab/L3.8_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀提示清晰（invent+-or），易记好用，符合本课水平。",
+        "itemId": "L3.8/vocab/L3.8_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和飞行高度语境说明清楚，释义准确易掌握。",
+        "itemId": "L3.8/vocab/L3.8_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "名动双词性及重音提示清晰，与态度配对高度相关；音节与音标 s 切分微异但不影响朗读。",
+        "itemId": "L3.8/vocab/L3.8_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与语境解释清晰，准确对应文中史密森学会等机构词。",
+        "itemId": "L3.8/vocab/L3.8_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "动词加后缀拆解直观，音标释义清楚，能直接用于阅读定位。",
+        "itemId": "L3.8/vocab/L3.8_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅句长适中，目标词标注和全文译文齐全；但解析误把倒数第四句写成了“倒数第二句”，易误导定位。",
+        "itemId": "L3.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配形式清楚；但 refine、proposal 等未预注，第3组标签略拗且第4组偏依赖文意。",
+        "itemId": "L3.8/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令非常明确，用词简单无障碍，解析清楚交代主谓宾核心与修饰成分。",
+        "itemId": "L3.8/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语篇承接顺畅，但 ridicule、mocked、gliders 无注释；q3 误标D段末句且缺替换解释。",
+        "itemId": "L3.8/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示和解析定位准确，难度平滑；仅题干中 coverage 一词未单独注释，需结合提示理解。",
+        "itemId": "L3.8/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文题干与语法提示清楚，句子难度适中，复现本课词汇与语篇内容，结构直观好上手。",
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与字数限制清楚，三空定位准确；但 gliders、ridge 无注释，末空大写Museum未说明。",
+        "itemId": "L3.8/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为阅读题型策略课，未引入新语法点（主谓宾及并列谓语练习均属旧知复习）。相较 L3.7 难度坡度平缓，语篇围绕莱特兄弟与戈达德层层铺垫、指令清晰。主要可优化处有两点：一是实战题与选项中少量 B2–C1 词（如 ridicule、mocked、gliders、airborne、coverage）缺少注释；二是 microReading 与 drill/2 q3 的解析存在句位标注错误（分别误写为“倒数第二句”和“D 段末句”），建议修正并补充同义替换说明。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

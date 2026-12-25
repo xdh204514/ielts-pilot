@@ -1,0 +1,66 @@
+{
+  "lessonId": "L1.6",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s1",
+        "note": "作答：选第 3 项 \"Modern technology transforms daily communication.\"。题干和选项词汇均为 A2 基础词及本课目标词 transform，清晰考查一般现在时第三人称单数，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "note": "作答：选第 1 项 \"declined — 2008 年属于已完结的过去时间点\"。词汇均为基础词及目标词 decline，考查过去时间点使用一般过去时，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "note": "作答：选第 2 项 \"has built — Since 贯通至今，单数主语配现在完成时\"。题干和选项（metro lines 在选项中已对应“地铁线”）均易懂，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L1.6/microReading",
+        "note": "语法作答：选第 1 项 \"首句绑定已结束的历史年份 2018，次句时间状语贯通过去十年至今\"。但短文中出现未注释的 B2–C1 超纲生词 municipal（市政的）和 archives（档案/资料库），缺乏中文注释或上下文释义，影响 A2 水平考生准确理解原文细节。",
+        "stuckWords": [
+          "municipal",
+          "archives"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "note": "作答：点选 \"libraries\"、\"have\"、\"expanded\"。题干要求明确，句子词汇均为 A2 基础词及本课目标词（decade, expanded），能结合 L1.5 剥离句首时间状语完成识别。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "unclear_instruction",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "note": "作答：[0] 填 \"overtook\"，[1] 填 \"have expanded\"。但题目存在指令/模板残缺：theme 写明“三大时态精准匹配”且 zhChain 给出了 3 个中文分句（第 3 句为“如今电网保持可靠电力供应”），而 sentenceTemplate 只有 [0]、[1] 两个空，wordBank 中也缺少第 3 句对应的现在时动词，令考生困惑是否漏题或无法完成第 3 步匹配。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "note": "作答：\"electronic downloads finally overtook printed book loans in 2018,\"（或将 \"in 2018,\" 置于句首）。词块意思在中文提示中均有对应，考查一般过去时与本课目标词 overtook，可顺畅作答（仅 \"in 2018,\" 末尾自带逗号略显奇怪但不影响理解）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "note": "作答：\"over the past decade, public libraries have gradually expanded their digital databases\"（或将时间状语置于句尾）。digital databases 在中文提示“数字数据库”中有对应，其余为本课目标词与基础词，考查复数主语配现在完成时，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/4:speaking_short_shadow",
+        "note": "三句口语跟读均配有逐句中文对照与时态点拨（council 对应“市政厅”，wireless 对应“无线”），目标词 transformed、maintains 属于本课学习内容，无超纲生词或语法障碍，可顺畅跟读理解。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

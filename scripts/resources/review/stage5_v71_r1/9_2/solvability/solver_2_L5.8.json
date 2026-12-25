@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.8",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "首段第 2 句用 While I acknowledge that..., I firmly contend that... 亮明主心骨，四段首尾一贯。",
+        "note": "选项 1 使用了 'While I acknowledge that..., I firmly contend that...' 句型，最匹配 Agree/Disagree 题型的主立场表达。",
+        "unitKey": "L5.8/slide/L5.8_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "① Admittedly, 把反方合理性限定在短期或窄场景（1–2 句）；② However, this view disregards how rapidly...（然而这种观点忽视了……）当场拆穿对方前提盲区，把话锋拉回己方主立场！",
+        "note": "选项 2 使用 'Admittedly, ...; however, this view disregards how quickly...' 精确示范了段内先让步再拆台反驳。",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "第 4 段结论只用 1–2 句（In conclusion, although..., I maintain that...）换词重申裁决，绝不在结尾节外生枝提全新分论点。/ remains an indispensable prerequisite for...",
+        "note": "选项 0 以 'In conclusion, although...' 开头并重申核心裁决，且未引入新分论点。",
+        "unitKey": "L5.8/slide/L5.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Admittedly, educators should acknowledge that practical courses such as coding, accounting, or hotel management give students useful job skills to find entry-level roles soon after graduation.",
+        "note": "coding, accounting, or hotel management 对应「编程、会计与酒店管理」。",
+        "unitKey": "L5.8/microReading::cc"
+      },
+      {
+        "answer": "While I acknowledge the practical value of vocational training, I firmly contend that universities must cultivate independent critical thinking.",
+        "evidence": "中文提示：尽管我承认职业培训的实用价值，但我坚定主张大学必须培养批判性独立思考能力。句法主干：While I acknowledge + 宾语, I firmly contend that + 主谓宾。",
+        "note": "排除干扰词块 'cultivating independent' 和 'but I contend'。",
+        "unitKey": "L5.8/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Admittedly, narrow skills courses accelerate initial employment; however, this view disregards how rapidly specific technologies become outdated.",
+        "evidence": "中文提示：诚然，窄口径技能课程能加快初次就业；然而，这一观点忽视了特定技术过时的速度。句法主干：Admittedly, 主语 + accelerate + 宾语; however, this view disregards + how rapidly 从句。",
+        "note": "排除干扰词块 'disregards how rapid' 和 'however this view,'。",
+        "unitKey": "L5.8/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "In conclusion, although online tools offer convenient shortcuts, face-to-face guidance from teachers remains an indispensable prerequisite for deep learning.",
+        "evidence": "中文提示：总之，尽管线上工具提供了便捷捷径，来自教师的面对面指导依然是深度学习不可或缺的前提。句法主干：In conclusion, although + 让步从句, 主语 + remains an indispensable prerequisite for + 宾语。",
+        "note": "排除干扰词块 'prerequisite to deeply' 和 'remains indispensably'。",
+        "unitKey": "L5.8/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Admittedly",
+        "evidence": "zhChain[0]: 诚然街头监控摄像头有助于减少轻微盗窃行为；sentenceTemplate: [0], street cameras reduce minor theft...；wordBank: Admittedly",
+        "note": "对应「诚然」且位于句首，选 Admittedly。",
+        "unitKey": "L5.8/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "disregard",
+        "evidence": "zhChain[1]: 但忽视个人数据隐私风险会削弱公众信任；sentenceTemplate: ...policies that [1] data privacy risks weaken public trust...；wordBank: disregard",
+        "note": "对应「忽视」，且先行词 policies 为复数，选原形 disregard。",
+        "unitKey": "L5.8/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "原词短语: I strongly believe that；对应同义改写: I firmly contend that（索引 3）",
+        "note": "意为「我坚定认为/主张」。",
+        "unitKey": "L5.8/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "原词短语: fails to consider；对应同义改写: disregards（索引 2）",
+        "note": "意为「未能考虑 / 忽视」。",
+        "unitKey": "L5.8/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "原词短语: impossible to do without；对应同义改写: indispensable（索引 1）",
+        "note": "意为「不可或缺的」。",
+        "unitKey": "L5.8/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "原词短语: required prior condition；对应同义改写: prerequisite（索引 0）",
+        "note": "意为「先决条件 / 前提」。",
+        "unitKey": "L5.8/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清楚，例句注释全；速测选项 particles、microscopic 未注，解析只讲了正确项。",
+        "itemId": "L3.9/slide/L3.9_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "毒选项拆解清楚、解析直击错因；仅讲解中 durable、consistently 及题干 piers 未注释。",
+        "itemId": "L3.9/slide/L3.9_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主旨题技巧清晰、逐项解析到位；仅选项 demolished、comprehensive、biography 偏难无注。",
+        "itemId": "L3.9/slide/L3.9_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚，附音标和同义替换 false belief，贴合单选考点，易于理解。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根与 attribute A to B 搭配很实用；小瑕疵是释义含名词义却仅标了动词音标与词性。",
+        "itemId": "L3.9/vocab/starter:rvocab:0029",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟词派生，直指单选频率篡改陷阱（对应 occasionally），音标释义清楚好记。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "属 C1 较难词，对 A2–B1 略陌生，但词根已注“孢子”并关联 occasional，讲解清楚。",
+        "itemId": "L3.9/vocab/starter:rvocab:0511",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“目光从头顶越过”比喻直观，附 fail to notice 同义替换，好懂好记、坡度合理。",
+        "itemId": "L3.9/vocab/starter:rvocab:0246",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与中文释义清楚，点明科技语境含义，贴合本课阅读主题与难度坡度。",
+        "itemId": "L3.9/vocab/starter:rvocab:2060",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "贴心提示字母 b 不发音，音标释义清晰；虽属抽象高频词，放在词汇卡预热很合适。",
+        "itemId": "L3.9/vocab/starter:listen:0228",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解形象，明确关联单选态度排除项和 overstate，音标释义清晰易记。",
+        "itemId": "L3.9/vocab/starter:listen:0104",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "生词极密（pozzolanic、fissures等无注）且长难句陡升；解析误称“末句”且引文与原文不符。",
+        "itemId": "L3.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "缺操作指令，靠标题猜；longevity、calcium、fractures无注，第3组漏译右侧。",
+        "itemId": "L3.9/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确（点机构锚+归因动词），解析直击定位法；仅题干中 piers、remarkable 未单独注释。",
+        "itemId": "L3.9/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清楚，但换新仿生题材却零注释，hydrophilic、polymers、degrades等关键词无注。",
+        "itemId": "L3.9/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析准确，但题干无智利却让用南美专名定位；首尾句 arid、intercept、stabilisers 未注。",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法框架清楚，紧扣本课词汇且干扰项合理，A2–B1 能顺利完成造句。",
+        "itemId": "L3.9/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读单选定位与排雷方法，未正式引入新语法点（仅复习 that 定语从句并练 attribute A to B 搭配，微阅读偶现未讲解的 Seldom did 倒装）。整体方法讲解和词汇卡对 A2–B1 很友好，主要短板在于：1）微阅读篇幅、句长与专业生词（pozzolanic、fissures、masonry 等）陡升，且理解题解析误指“末句”并引用了原文不存在的句子；2）多题阅读靶场切换到全新的沙漠甲虫仿生学话题，却未给 hydrophilic、water-repellent、polymers、degrades 等解题关键词加注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

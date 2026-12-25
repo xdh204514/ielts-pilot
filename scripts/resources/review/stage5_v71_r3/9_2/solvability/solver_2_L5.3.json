@@ -1,0 +1,82 @@
+{
+  "solver": 2,
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "公共图书馆（public library）46%、公共博物馆（public museum）33%、公共剧院（public theatre）21%；榜首句型示例：Housing spending dominates urban family budgets at 44%",
+        "note": "46% 为最高占比，对应公共图书馆（Public library funding）。",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "奥斯陆（Oslo）28%、都柏林（Dublin）24%、米兰（Milan）13%；同级倍数比较句型：At 62%, the share in Country A was more than twice as high as that in Country B (28%).",
+        "note": "28% 大于 13% 的两倍（26%），即奥斯陆（Oslo）是米兰（Milan）的两倍以上。",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "交通（transport）22%、医疗（health）18%、教育（education）14%；前面并列项与后面数值必须按出场先后严格一一对应",
+        "note": "Transport（22%）与 education（14%）按顺序分别对应 22% 与 14%。",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, housing and energy bills claim the largest single slice in Nation Three at 42%, well above the 24% reported in Nation One.",
+        "note": "原文明确指出 Nation Three（三号国）的住房与能源账单占比为 42%。",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "answer": "Housing spending dominates urban family budgets at 44%, whereas entertainment constitutes only a marginal 5% of spending.",
+        "evidence": "中文要求：住房支出以 44% 占据城市家庭预算的主导地位，而娱乐仅占总支出的微小 5%。句法主干：Housing spending dominates ... at 44%, whereas entertainment constitutes only a marginal 5% of spending.",
+        "note": "排除静态图禁用涨跌词干扰项 increased to 44% 及语法错误搭配 constitutes for。",
+        "unitKey": "L5.3/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "At 82%, the proportion of water used for farming in India was more than twice as high as that in France.",
+        "evidence": "中文要求：印度农业用水的比例高达 82%，是法国该项比例的两倍多。句法主干：At 82%, the proportion of water used for farming in India was more than twice as high as that in France.",
+        "note": "使用单数指代 that 保证比较对象对等，排除复数 those in France 与错误句式 twice higher than France。",
+        "unitKey": "L5.3/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Health and education constituted moderate shares of public spending at 18% and 15% respectively, while defence spending was negligible.",
+        "evidence": "中文要求：医疗和教育占公共支出的中等份额，分别为 18% 和 15%，而国防支出微乎其微。句法主干：Health and education constituted moderate shares of public spending at 18% and 15% respectively, while defence spending was negligible.",
+        "note": "排除误用形容词的 respective at 18% and 15% 及与事实不符的 was 18% in defence。",
+        "unitKey": "L5.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "5,6,8",
+        "evidence": "句法主干：Across all three cities, [housing spending(主语中心名词: spending, index 5)] [dominated(核心谓语动词: dominated, index 6)] [family budgets(宾语中心名词: budgets, index 8)] at 44%.",
+        "note": "tokens 中 index 5 为 spending（主语中心名词），index 6 为 dominated（核心谓语动词），index 8 为 budgets（宾语中心名词）。",
+        "unitKey": "L5.3/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "makes up 36% of 与 paraphraseOptions[3] constitutes 36% of 同义（均表示“占……的 36%”）。",
+        "note": "paraphraseOptions 索引 3 为 constitutes 36% of。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "a huge gap between 与 paraphraseOptions[0] a stark disparity between 同义（均表示“……之间存在悬殊差距”）。",
+        "note": "paraphraseOptions 索引 0 为 a stark disparity between。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "small enough to ignore 与 paraphraseOptions[1] negligible 同义（均表示“微不足道、可忽略的”）。",
+        "note": "paraphraseOptions 索引 1 为 negligible。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "in the exact order listed 与 paraphraseOptions[2] respectively 同义（均表示“按所列顺序分别地”）。",
+        "note": "paraphraseOptions 索引 2 为 respectively。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

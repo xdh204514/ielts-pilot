@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一名词短语",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与放牧主题相关",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "教学高频陷阱双重否定",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "符合生态退化主题",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "专有名词与年份铁锚",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "先顺后乱解题策略",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "教研术语且冲突明确",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "标准定位词策略",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "避开超字数与单数陷阱",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见不可数具体名词",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "避开冠词重复与复数",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "双名词组合常见",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "严谨同义复述判TRUE",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "反义互斥判FALSE",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "依原文证据反驳绝对词",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "契合s3排他词判FALSE",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段常引出方案局限性",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "典型街道降温主旨标题",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "呼应老城区改造难题",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "城市通风廊道经典案例",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应产权与遗产拆迁线索",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应气象站校准线索",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "未提及不冲突判NG",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "未做高低对比判NG",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "先后发生不等于因果",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "另两项为比较型NG陷阱",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "典型主旨颠覆认知句式",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "研究结论作段落大意",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "举例前找主题句策略",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "颠覆传统认知研究结论",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "反常识研究发现作标题",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "实验表明灵活办公有效",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "首段引出光污染害候鸟",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "中段颠覆强照明认知",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "末段实地试验改进路灯",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "具象扫读金额与开销词",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "工程问题呼应管道锈蚀",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "NB复选规则正解",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应s2工程技术障碍",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "细节配对常见于B段",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      }
+    ]
+  }
+}

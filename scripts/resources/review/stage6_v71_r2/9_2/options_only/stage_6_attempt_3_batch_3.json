@@ -1,0 +1,51 @@
+{
+  "attempt": 3,
+  "batchIdx": 3,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          3
+        ],
+        "cue": "首段常见危机总述",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "次段常讲历史与机理",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中段展开医疗影响",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "代词指代特定人群",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "因果解释经济困境",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q13"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "常见压轴警告结论",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q14"
+      }
+    ]
+  }
+}

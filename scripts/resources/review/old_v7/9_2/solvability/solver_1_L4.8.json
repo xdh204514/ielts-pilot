@@ -1,0 +1,112 @@
+{
+  "solver": 1,
+  "unitId": "L4.8",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "This municipal initiative aims to accommodate urban wildlife while cutting roof maintenance costs.",
+        "note": "accommodate 为双写 c 和双写 m，maintenance 中间为 ten 而非 tain。",
+        "unitKey": "L4.8/slide/L4.8_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Part 1 结束的 30 秒检查期 + Part 2 结束的 30 秒检查期 ➔ **全部用来提前划完 Part 3 超长单多选的差异谓语词**！",
+        "note": "应利用每部分结束后的 30 秒跨区抢读 Part 3 题干与选项核心差异词。",
+        "unitKey": "L4.8/slide/L4.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "This cooling phenomenon occurs because rooftop plants release moisture rather than trapping solar heat.",
+        "note": "空前有不定冠词 a，且读音 /fəˈnɒmɪnən/ 对应单数形式 phenomenon（phenomena 为复数）。",
+        "unitKey": "L4.8/slide/L4.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "cutting annual roof maintenance expenses nearly in half over three decades while certified installers provide a comprehensive twenty-year waterproof leak guarantee for participating property owners.",
+        "note": "yearly ___ costs 对应原文 annual roof maintenance expenses，且 maintenance 拼写正确。",
+        "unitKey": "L4.8/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "a municipal government scheme -> a new city-wide initiative",
+        "note": "municipal 同义改写为 city-wide，scheme 同义改写为 initiative。",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "routine building upkeep -> maintain the roof annually",
+        "note": "routine upkeep 同义改写为 maintain ... annually。",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "twenty-year leak warranty -> guaranteed not to leak for two decades",
+        "note": "twenty-year 对应 two decades，leak warranty 对应 guaranteed not to leak。",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "bees, butterflies, and songbirds -> urban rooftop wildlife",
+        "note": "具体动物名列举上位概括为 wildlife。",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "5,6",
+        "evidence": "题干主干与限定结构：Which aspect of green roofs [surprised](5) [both](6) architects most?",
+        "note": "surprised（索引 5）锁定过去时态与核心谓语以防否定干扰（如 wasn't a shock），both（索引 6）锁定双方共识以防单方态度干扰。",
+        "unitKey": "L4.8/drill/4:svo_spotter::indices"
+      },
+      {
+        "answer": "initiative",
+        "evidence": "It began under a municipal initiative that rewarded builders who accommodated native bees on flat commercial roofs.",
+        "note": "原词填空（ONE WORD ONLY），接在 a municipal 之后。",
+        "unitKey": "L4.8/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "phenomenon",
+        "evidence": "Moving on to thermal performance, sensors documented a striking cooling phenomenon during July heatwaves as rooftop plants released stored moisture.",
+        "note": "原词填空（ONE WORD ONLY），接在 a clear cooling 之后。",
+        "unitKey": "L4.8/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "maintenance",
+        "evidence": "By contrast with bare tar roofs, protective soil layers halved annual roof maintenance costs and came with a twenty-year leak warranty.",
+        "note": "原词填空（ONE WORD ONLY），yearly ___ costs 对应 annual roof maintenance costs。",
+        "unitKey": "L4.8/drill/5:gap_completion::gap2"
+      },
+      {
+        "answer": "1",
+        "evidence": "What genuinely caught us both off guard was the acoustic data! / Spot on, Toby—neither of us predicted the damp volcanic substrate would cut indoor aircraft noise on the top office floor by half!",
+        "note": "两人共同感到意外的是声学数据（顶层室内飞机噪音减半）；起重机费用符合预期，蜜蜂只让 Toby 略感意外。",
+        "unitKey": "L4.8/drill/6:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Sedum Succulents came top in our summer trial—their fleshy leaves store rainwater so they stay lush through six-week droughts with zero irrigation pipes.",
+        "note": "zero irrigation pipes 与 stay lush through six-week droughts 对应 thrives without artificial watering through summer droughts。",
+        "unitKey": "L4.8/drill/7:matching::item0"
+      },
+      {
+        "answer": "4",
+        "evidence": "They smelled lovely in May, yet salty sea spray scorched their leaves brown within a fortnight.",
+        "note": "salty sea spray scorched their leaves brown within a fortnight 对应 turns brown rapidly when exposed to salty coastal breezes。",
+        "unitKey": "L4.8/drill/7:matching::item1"
+      },
+      {
+        "answer": "2",
+        "evidence": "And Tall Fescue Grass needs thirty centimetres of wet soil, which is far too heavy for the library's nineteenth-century timber beams.",
+        "note": "thirty centimetres of wet soil 和 far too heavy for ... nineteenth-century timber beams 对应 requires deep soil layers too heavy for older timber roofs。",
+        "unitKey": "L4.8/drill/7:matching::item2"
+      },
+      {
+        "answer": "Recent statistics compiled by my colleague guarantee that sustainable roofs halve annual maintenance costs.",
+        "evidence": "中文要求：我同事汇总的最新统计数据保证，可持续屋顶能将年度维护成本减半。句法主干：主语(Recent statistics) + 过去分词后置定语(compiled by my colleague) + 谓语(guarantee) + 宾语从句(that sustainable roofs halve annual maintenance costs)。",
+        "note": "排除干扰词块 initial drawbacks 与 accommodated phenomenon，按主语+过去分词定语+谓语+that从句语序组合。",
+        "unitKey": "L4.8/drill/8:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思高频双写拼写",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "填空词性语法常识",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "雅思精听核心方法",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "载体类型异类项",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项倾向",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "档案室常见流程常识",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段常见引入结构",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "递进段落逻辑顺序",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "段落主题顺承顺序",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "语用常识与选项稳妥度",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跟读法常识与排除极端项",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "弱读语音常识与短选项",
+        "unitKey": "L6.5/drill/6:reading_endurance_sprint::L6.5_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思阅读单篇均时常识",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "判断题FALSE定义",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "含具体词该比较",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "冰川呈蓝色物理常识",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段总起对比定位",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "段落逻辑顺承定位",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "段落逻辑顺承定位",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "匹配流动书车主题",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "匹配大学研究馆藏主题",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "匹配历史段落与史实",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "雅思大作文建议用时",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "写作高频语法错误点",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "词性异类高分词汇",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见清洗方式常识",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段总起对比定位",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "段落逻辑顺承定位",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "段落逻辑顺承定位",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "丹麦风电占比常识",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "地热稳定供电与短选项",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "匹配石油独立主题",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "模考诊断校准术语",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "雅思核心失分归因",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "学术精确度高频词",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "区间居中项",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跨题共现风电数据主题",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "匹配样本数据缺失",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跨题共现校准脚本",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      }
+    ]
+  }
+}

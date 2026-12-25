@@ -1,0 +1,89 @@
+{
+  "lessonId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s1",
+        "note": "选第一项（Evidence challenging traditional views on employee independence）。例句中的 conventional、hierarchy、empirical、autonomy 均为本课目标词，prized 和 enduring 结合上下文可推断，不影响理解与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s2",
+        "note": "选第三项（A link between stable scheduling and reduced employee exhaustion）。根据本页讲的『实验叙事段看段尾结论』规则，例句中的 predictable shift rotation 对应 stable scheduling，结合排除前两项细节/无关干扰项可顺利作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s3",
+        "note": "选第二项（识别出 To illustrate 是举例信号，回看前一句 this effect 指代的主题句）。题干和选项以中文为主，核心目标词 collaborative 为本课新学词，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.6/microReading",
+        "note": "能通过第 2 句『However... empirical findings... contradict』猜出选第三项（Research evidence overturning traditional beliefs about strict workplace control），但原文存在多处未注释的 C1 级职场与学术超纲词（尤其是首句核心表语 indispensable 直接影响判断传统观点是支持还是反对等级制，后半段还有 deliverables、acoustic、retention、charters、audit、turnover 等密集生词及 Seldom did... 倒装），实际阅读原文时会被生词明显卡住。",
+        "stuckWords": [
+          "indispensable",
+          "deliverables",
+          "acoustic",
+          "retention",
+          "charters",
+          "audit",
+          "turnover"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/0:svo_spotter",
+        "note": "选出 however 后的核心主语 autonomy 和核心谓语动词 boosts。autonomy 为本课目标词，boosts 在前面讲义例句中刚出现过，句子结构清晰，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/1:paraphrase_reflex",
+        "note": "配对为：prevailing belief -> widespread traditional assumption；directly contradict -> clear contradiction of；flexible hours and remote days -> scheduling autonomy；abandoned rigid hierarchy -> moved away from strict top-down control。所用词汇多为本课目标词及 B1-B2 常见词，指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/2:multi_question_passage",
+        "note": "q1 选第一项，q2 选第三项，q3 选 FALSE。虽然选项中的 refuting 及 B 段中的 acoustic、spatial 偏难，但整体场景（开放式办公室拆墙、戴耳机、图书馆区与小组隔音间）非常具体，结合本课『转折后主旨』和『段尾实验结论』可顺利完成全部 3 题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.6/drill/3:matching_headings",
+        "note": "勉强可按排除法与关键词对应到 A-3、B-5、C-1，但三段尤其是 B 段（无转折或段尾总结信号词可直接套用）和选项中密集出现未注释的 C1/C2 超纲词：如选项 5 的关键形容词 disorienting、illuminated，以及原文的 warblers、facade、beacons、skyglow、retrofitted、nocturnal、pollination、radiance、municipal，严重妨碍 B1→B2 水平考生准确理解句意。",
+        "stuckWords": [
+          "disorienting",
+          "illuminated",
+          "warblers",
+          "facade",
+          "beacons",
+          "skyglow",
+          "retrofitted",
+          "nocturnal",
+          "pollination",
+          "radiance",
+          "municipal"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/4:tfng_guided",
+        "note": "判断为 TRUE（原文 twenty-four percent fewer patent delays 对应题干 dropped by nearly a quarter）。虽然 audit 和 patent 对部分 B1→B2 考生略偏学术/商务，但两词在原文和题干中原词重现且核心考点是数字百分比改写，不影响完成判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "note": "拼出：conventional management theory prized rigid hierarchy; however, empirical studies directly contradict this prevailing assumption。所有词块均来自本课目标词及前序例句，配合中文提示可顺畅拼对。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

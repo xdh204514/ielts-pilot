@@ -1,0 +1,148 @@
+{
+  "solver": 2,
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "This social phenomenon largely stems from rising disposable income and heavy work pressure among young urban commuters.",
+        "note": "\"this social phenomenon\" is the macro abstract subject at the beginning of the example sentence.",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "There is a clear generational divide because younger travellers seek novelty while older residents feel nostalgic for historic streets.",
+        "note": "Younger travellers are explicitly described as seeking novelty.",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Off the top of my head, virtual tours offer interactive previews, yet tangible objects are unlikely to become obsolete.",
+        "note": "\"Off the top of my head,\" is explicitly taught as the 3-second thinking buffer phrase.",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "At the first stage, students compose concrete detail questions asking what specific foods appear in the passage or when researchers measured performance.",
+        "note": "Matches the first stage (concrete detail questions) of Meyer's three-step ladder.",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "answer": "This social phenomenon largely stems from rising disposable income and heavy work pressure among young urban commuters.",
+        "evidence": "中文提示：这一社会现象很大程度上源于年轻城市通勤族不断增长的可支配收入与沉重的工作压力。句法主干：主语(This social phenomenon) + 状语与谓语(largely stems from) + 并列宾语(rising disposable income and heavy work pressure) + 介词短语定语(among young urban commuters)。",
+        "note": "Excluded distractors \"stem from\" and \"disposables income\".",
+        "unitKey": "L6.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Off the top of my head, virtual tours offer interactive previews, yet tangible historic objects will never become obsolete.",
+        "evidence": "中文提示：凭我第一直觉来说，虚拟导览能提供互动式预览，但真实可触的文物永远不会过时。句法主干：插入语(Off the top of my head,) + 分句1(virtual tours offer interactive previews,) + 转折连词(yet) + 分句2(tangible historic objects will never become obsolete.)。",
+        "note": "Excluded distractors \"offers interactive preview\" and \"never becoming obsolete\".",
+        "unitKey": "L6.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "money left to spend freely after tax -> disposable income",
+        "note": "Exact semantic match for \"disposable income\".",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "a difference in attitudes between age groups -> generational divide",
+        "note": "Exact semantic match for \"generational divide\".",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "real and able to be touched -> tangible",
+        "note": "Exact semantic match for \"tangible\".",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "no longer used because newer tools exist -> obsolete",
+        "note": "Exact semantic match for \"obsolete\".",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph B: \"A university linguistics professor at Seattle Pacific University points out that biological age strongly influences whether a learner can acquire an identical native accent.\"",
+        "note": "Heading 2 (\"Biological age limits on acquiring a native accent\") summarizes Paragraph B.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "answer": "5",
+        "evidence": "Paragraph C: \"Despite that physical limit, educators strongly warn students never to confuse having an accent with possessing weak English skills.\"",
+        "note": "Heading 5 (\"Why an accent does not indicate weak language skill\") summarizes Paragraph C.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph F: \"The California teacher warns students not to be fooled by online adverts claiming that a software app or five-lesson course can permanently erase an accent.\"",
+        "note": "Heading 1 (\"Evaluating commercial claims about rapid accent change\") summarizes Paragraph F.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: \"During those early years, the developing brain can rapidly train tiny mouth, tongue, and jaw muscles to reproduce unfamiliar speech sounds with ease. Once physical growth into adulthood ends, however, the brain loses a significant share of that early muscle flexibility.\"",
+        "note": "Assuming standard TFNG option order 0=TRUE, 1=FALSE, 2=NOT GIVEN (the 3-option labels are not explicitly printed in the JSON). Statement matches Paragraph B (TRUE).",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: \"Drawing from her own career as a native Russian speaker teaching graduate courses in English education in the United States, she notes that her accent has never harmed her classroom authority.\"",
+        "note": "Assuming standard TFNG option order 0=TRUE, 1=FALSE, 2=NOT GIVEN. Directly contradicts Paragraph C (\"never harmed\" vs \"weakened\") -> FALSE.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraphs A-F contain no comparison of weekly study hours spent by university students in California on pronunciation versus academic writing.",
+        "note": "Assuming standard TFNG option order 0=TRUE, 1=FALSE, 2=NOT GIVEN. Information is not stated in the passage -> NOT GIVEN.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph F: \"Because every adult has spent decades moving their tongue and lips according to the habits of their native language, changing those deeply fixed mouth patterns inevitably takes sustained time and repetition.\"",
+        "note": "Assuming standard TFNG option order 0=TRUE, 1=FALSE, 2=NOT GIVEN. Matches Paragraph F -> TRUE.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q7"
+      },
+      {
+        "answer": "maturation",
+        "evidence": "Paragraph B: \"rather, it is a completely normal outcome of natural human maturation that affects nearly all older students.\"",
+        "note": "Exact one-word match from Paragraph B.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q8"
+      },
+      {
+        "answer": "intelligibility",
+        "evidence": "Paragraph D: \"she emphasises that intelligibility is the essential standard every adult learner can genuinely reach through patient practice.\"",
+        "note": "Exact one-word match from Paragraph D.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q9"
+      },
+      {
+        "answer": "diet",
+        "evidence": "Paragraph E: \"the California teacher compares pronunciation training to adopting a balanced healthy diet.\"",
+        "note": "Exact one-word match from Paragraph E.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q10"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph D: \"While sounding native can be a pleasant bonus for the small minority who achieve it, she emphasises that intelligibility is the essential standard every adult learner can genuinely reach through patient practice.\"",
+        "note": "Option 1 directly paraphrases Paragraph D.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: \"Strict extreme plans that demand instant perfection almost always collapse under daily pressure, whereas sensible, focused adjustments tend to last for years.\"",
+        "note": "Option 2 directly paraphrases Paragraph E.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph F: \"Because every adult has spent decades moving their tongue and lips according to the habits of their native language, changing those deeply fixed mouth patterns inevitably takes sustained time and repetition... No miracle programme can replace years of physical habit in a single week.\"",
+        "note": "Option 3 directly summarizes Paragraph F's reasoning.",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

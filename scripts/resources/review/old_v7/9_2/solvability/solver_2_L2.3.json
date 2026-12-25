@@ -1,0 +1,94 @@
+{
+  "solver": 2,
+  "unitId": "L2.3",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "前半句既然用了 Although / While / Even though，逗号后面直接摆干净的主句，严禁画蛇添足加 but！例句：Although electric buses require high initial investment, cities save maintenance costs.",
+        "note": "Although 与 but/however 不能在同一句中同时使用。",
+        "unitKey": "L2.3/slide/L2.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "逗号后面的主句 B 才是作者真正的底牌！例句：While tourism boosts local income, fragile ecosystems deteriorate rapidly.",
+        "note": "While 引导的让步从句是次要信息，主句“fragile ecosystems deteriorate rapidly”体现担忧与警示态度。",
+        "unitKey": "L2.3/slide/L2.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "`, whereas`（然而/反观）：专门在句中连接两个截然相反的对比群体。例句：Older citizens prefer printed newspapers, whereas young adults rely on mobile feeds.",
+        "note": "法国核电与德国风光能源形成句中对称对比，需用 whereas。",
+        "unitKey": "L2.3/slide/L2.3_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Although battery buses demand substantial initial investment from municipal budgets, clean public fleets prove highly beneficial for crowded metropolitan capitals. Traditional diesel engines operating in congested streets require expensive mechanical maintenance, whereas electric motors contain far fewer moving parts. ... Nevertheless, urban air quality across industrial basins will deteriorate rapidly without zero-emission transit networks replacing aging diesel vehicles.",
+        "note": "Although 主句指出电动公交车对大都市非常有益，whereas 指出柴油车维护更昂贵，Nevertheless 主句强调不替换老化柴油车会导致城市空气质量迅速恶化。",
+        "unitKey": "L2.3/microReading::cc"
+      },
+      {
+        "answer": "7,8",
+        "evidence": "句法主干：让步从句为 \"While highway expansion demands heavy investment,\"，主句为 \"rail networks prevent severe congestion.\"，主句核心主语为 \"networks\"（索引 7），主句谓语动词为 \"prevent\"（索引 8）。",
+        "note": "题目限定共选 2 个词（核心主语 + 谓语动词），因此选择名词中心词 networks 与动词 prevent。",
+        "unitKey": "L2.3/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "Although",
+        "evidence": "对应中文链条“退一步承认：绿色设施需要高昂初期投资”及模板 “[0] green facilities require high [1] investment”。",
+        "note": "句首引导让步状语从句，从 wordBank 选 Although。",
+        "unitKey": "L2.3/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "initial",
+        "evidence": "对应中文链条“高昂初期投资”及模板 “high [1] investment”。",
+        "note": "表示“初期的”，从 wordBank 选 initial。",
+        "unitKey": "L2.3/drill/1:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "beneficial",
+        "evidence": "对应中文链条“最终定性：对城市可持续发展极为有益”及模板 “prove highly [2].”。",
+        "note": "表示“有益的”，从 wordBank 选 beneficial。",
+        "unitKey": "L2.3/drill/1:causal_chain_builder::slot2"
+      },
+      {
+        "answer": "Although electric buses require high initial investment, cities save long-term maintenance costs.",
+        "evidence": "中文提示：“虽然电动公交车需要高昂的初期投资，但城市能省下长期的维护成本。”句法主干：Although + electric buses + require + high initial investment, + cities save + long-term maintenance costs.",
+        "note": "排除含语法错误连词叠加的 \"but cities save\" 及拼写错误的 \"long-term maintainance costs\"。",
+        "unitKey": "L2.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Older citizens prefer printed newspapers, whereas young adults rely on digital news feeds.",
+        "evidence": "中文提示：“年长市民偏爱纸质报纸，反观年轻人则依赖数字新闻信息流。”句法主干：older citizens + prefer + printed newspapers, + whereas + young adults + rely on digital news feeds.",
+        "note": "排除不能用于逗号后连接句中并列对比从句的 \"nevertheless\" 及主谓不一致的 \"relies on digital news feeds\"。",
+        "unitKey": "L2.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "deteriorate 意为“恶化”，对应同义改写选项 2：\"become progressively worse\"。",
+        "note": "词义配对唯一明确。",
+        "unitKey": "L2.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "beneficial 意为“有益的”，对应同义改写选项 0：\"have a positive effect\"。",
+        "note": "词义配对唯一明确。",
+        "unitKey": "L2.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "initial 意为“最初的、初期的”，对应同义改写选项 3：\"at the very beginning\"。",
+        "note": "词义配对唯一明确。",
+        "unitKey": "L2.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "nevertheless 意为“尽管如此、然而”，对应同义改写选项 1：\"despite this fact\"。",
+        "note": "词义配对唯一明确。",
+        "unitKey": "L2.3/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

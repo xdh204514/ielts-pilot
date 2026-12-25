@@ -1,0 +1,22 @@
+{
+  "round": 2,
+  "batch": 1,
+  "result": {
+    "checkedCount": 54,
+    "rejected": [
+      {
+        "reason": "Wrong POS: commercial 'ex' (as in 'ex factory') is a preposition ('prep.') governing a noun object, not an adverb ('adv.'); 'zh' ('按……交货地，不含……地') also forces an unnatural adverbial gloss onto a prepositional usage.",
+        "word": "ex"
+      },
+      {
+        "reason": "Wrong POS and translation mismatch: 'amino' is an adjective ('adj.', e.g. 'amino group', 'amino acid'), not a standalone noun meaning '氨基，氨基团' ('amino group'). In 'exampleEn' ('a reactive amino group'), 'amino' modifies 'group', and 'exampleZh' translates the full phrase 'amino group' as '氨基'.",
+        "word": "amino"
+      },
+      {
+        "reason": "Unnatural English / Chinglish in 'exampleEn': 'biological chemical reactions' is a literal calque of '生物化学反应' and should be 'biochemical reactions'.",
+        "word": "solvent"
+      }
+    ],
+    "summary": "Audited 54 lexicon entries; 51 passed and 3 were rejected (ex, amino, solvent)."
+  }
+}

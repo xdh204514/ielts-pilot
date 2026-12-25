@@ -1,0 +1,204 @@
+{
+  "unitId": "L2.11",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和哑音讲解清晰，例句与题干都有中文对照，解析直接点明 ei 规则和哑音 p，好懂好记。",
+        "itemId": "L2.11/slide/L2.11_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "左右语法夹击法实用好懂，但检测题句中 portal 未注释且缺整句翻译，选项前“填入词项”略显生硬。",
+        "itemId": "L2.11/slide/L2.11_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼写题清晰，但正文称 colleague 词尾 gue 不发音，与音标及词汇卡“ue 不发音”矛盾，易误导读音。",
+        "itemId": "L2.11/slide/L2.11_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 vac 拆解直观，音标、释义与复数 vacancies 提醒齐全，符合本阶段难度。",
+        "itemId": "L2.11/vocab/v6:vocab:L2.11:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借助熟词 apply 记忆双写 pp 和后缀 -ant，音义清楚，难度平稳。",
+        "itemId": "L2.11/vocab/starter:listen:1078",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "准确指出双写 ll 与词尾 ue 不发音，结合 league 帮助记拼写，释义清晰。",
+        "itemId": "L2.11/vocab/starter:listen:0093",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词源故事好记，明确标注固定薪水含义及复数变化 salaries，无理解障碍。",
+        "itemId": "L2.11/vocab/starter:listen:1072",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "直接提醒中间字母 d 避免漏拼，音标和场景释义清晰，适合本阶段学习。",
+        "itemId": "L2.11/vocab/v6:vocab:L2.11:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同时点明 c 后接 ei 与哑音 p 两大易错点，音标和中文释义明确。",
+        "itemId": "L2.11/vocab/starter:listen:0223",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拆分 mort 与 gage 并强调不发音的 t，音标与金融词义清楚，衔接合理。",
+        "itemId": "L2.11/vocab/starter:listen:0224",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "精准提示 u 在 a 前与双写 ee 拼写陷阱，并补充动词词性，很实用。",
+        "itemId": "L2.11/vocab/starter:listen:0107",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚，但含 induction、probation、fraudulent 等多处未注超纲词，且长难句偏密。",
+        "itemId": "L2.11/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写任务清楚，句长适中，但提示语含“清辅音簇”“元音加浊音”等术语偏晦涩，competitive 未注释。",
+        "itemId": "L2.11/drill/0:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子和目标词衔接紧，但语音提示用“塞音字母”“末音节长元音”等术语，对 A2–B1 学员不够通俗。",
+        "itemId": "L2.11/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法预判提示清晰实用，紧扣单数与哑音词训练，仅 low-interest（低息）未注释、“塞音”略偏专业。",
+        "itemId": "L2.11/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "直接复现本课左右语法夹击法，提示简明无晦涩术语，词汇与难度衔接顺畅。",
+        "itemId": "L2.11/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序拆解清楚，干扰项精准考查 collegues/buget 拼写坑，难度适合本课收尾。",
+        "itemId": "L2.11/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦 8 个金融职场高频拼写词与 1 项核心语法技巧（左右线索反推名词复数），与 L2.10 衔接顺畅，词汇卡和多数练习对 A2–B1 学员友好。主要短板：微阅读塞入过多未注释的 B2–C1 商务词（如 induction、probation、fraudulent、verify、quarterly）且长难句密集；两道听写题的语音提示过于学术化（如“塞音”“清辅音簇”）；第 3 页板书将 colleague 误述为“词尾 gue 不发音”，与词汇卡“ue 不发音”冲突。",
+      "newGrammarPoints": [
+        "用限定词与主谓一致反推可数名词复数（含 -y 变 -ies）"
+      ],
+      "vetoes": []
+    }
+  }
+}

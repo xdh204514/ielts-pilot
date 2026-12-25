@@ -1,0 +1,70 @@
+{
+  "solver": 1,
+  "unitId": "L2.12",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "The government grant covers thirty percent of costs—wait, sorry, I meant forty percent for rural startups.",
+        "note": "说话人通过“wait, sorry, I meant”进行了口误自我修正，最终比例为40%。",
+        "unitKey": "L2.12/slide/L2.12_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Regional subsidies used to fund stadiums, but actually they prioritize rail infrastructure instead.",
+        "note": "used to 引出过去旧做法，现行重点已改为铁路基建。",
+        "unitKey": "L2.12/slide/L2.12_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Top national ______ are clean energy and rural railways.",
+        "note": "空后为复数系动词 are 及两项并列内容，priority 需用复数形式 priorities。",
+        "unitKey": "L2.12/slide/L2.12_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Regional authorities originally planned luxury highway tunnels across coastal hills, but actually public rail infrastructure became their top priority instead.",
+        "note": "originally planned 被 but actually ... instead 否定并替换为公共铁路基础设施。",
+        "unitKey": "L2.12/microReading::cc"
+      },
+      {
+        "answer": "8,13",
+        "evidence": "主句主干为 new strategies (that upgrade rural infrastructure) deliver lasting benefits.",
+        "note": "跳过 While 让步从句与 that 定语从句后，主句核心主语名词为 strategies (8)，核心谓语动词为 deliver (13)。",
+        "unitKey": "L2.12/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "Although financial subsidies strain annual budgets, upgrading rail infrastructure remains a national priority.",
+        "evidence": "对应中文提示：虽然财政补贴给年度预算带来压力，但升级铁路基础设施依然是一项国家优先事项。",
+        "note": "although 引导让步状语从句不与 but 连用，动名词主语 upgrading rail infrastructure 搭配单数谓语 remains。",
+        "unitKey": "L2.12/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "top priority -> the most important issue",
+        "note": "词义匹配：top priority 与 the most important issue 同义。",
+        "unitKey": "L2.12/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "implement regulations -> enforce official rules",
+        "note": "词义匹配：implement regulations 与 enforce official rules 同义。",
+        "unitKey": "L2.12/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "originally planned -> intended at first",
+        "note": "词义匹配：originally planned 与 intended at first 同义。",
+        "unitKey": "L2.12/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "crucial -> of vital importance",
+        "note": "词义匹配：crucial 与 of vital importance 同义。",
+        "unitKey": "L2.12/drill/5:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

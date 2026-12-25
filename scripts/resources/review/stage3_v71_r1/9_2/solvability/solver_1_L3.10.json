@@ -1,0 +1,106 @@
+{
+  "solver": 1,
+  "unitId": "L3.10",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Two nineteenth-century ideas transformed printing: first, steam engines powered the press, and second, rotating cylinders replaced the flatbed.",
+        "note": "并列路标 first ... and second 分别对应 steam power 与 rotating cylinders。",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because computerised presses lowered production expenses sharply, marketing factors now play a larger role in setting book prices.",
+        "note": "marketing factors play a larger role in setting book prices 同义改写为 Book prices now depend more heavily on marketing expenses。",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Unlike public libraries open to local residents, a company special library restricts entry to its own staff.",
+        "note": "company special library 对应 business-owned special library，restricts entry to its own staff 对应 allows access only to company employees。",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "In the fifteenth century, Johannes Gutenberg introduced movable metal letters fixed inside a frame. This typesetting method allowed one set of letters to print almost any page.",
+        "note": "同一套活动金属字母（one set of letters）几乎可以印刷任意页面（print almost any page）。",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "protect cultural records for future readers <-> preserve knowledge for coming generations",
+        "note": "protect/preserve、cultural records/knowledge、future readers/coming generations 同义对应。",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "deliver books to remote villages <-> take reading materials to rural areas",
+        "note": "deliver/take、books/reading materials、remote villages/rural areas 同义对应。",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "cost nothing to join locally <-> provide free public library cards",
+        "note": "cost nothing/free、join locally/public library cards 同义对应。",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "arrange stories alphabetically <-> sort fiction by the writer's surname",
+        "note": "arrange/sort、stories/fiction、alphabetically/by the writer's surname 同义对应。",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0,1,3",
+        "evidence": "句法主干：Gutenberg (0, 主语核心名词) improved (1, 谓语动词) presses (3, 宾语核心名词)",
+        "note": "去除形容词修饰语 wooden (2) 及介词短语 with separate metal letters (4-7)。",
+        "unitKey": "L3.10/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "Inside public branches, storybooks are arranged in alphabetical order by the writer's surname, while factual reference books receive subject numbers under systems such as the Dewey decimal system.",
+        "note": "注意区分 storybooks（按作者姓氏字母排序）与 factual reference books（按学科编号如杜威十进制分类）。",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "The earliest known library was uncovered in Iraq and belonged to the ancient Sumerian civilisation, whose scribes pressed writing onto baked tablets rather than paper.",
+        "note": "pressed writing onto baked tablets rather than paper 对应 recorded texts on baked tablets instead of paper sheets。",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Christian monks and Islamic libraries even exchanged manuscripts so both sides could make copies and preserve rare knowledge.",
+        "note": "exchanged manuscripts so both sides could make copies 对应 exchanged books so that texts could be copied。",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Most towns operate a public library where local residents can obtain a free membership card to borrow books and language materials. ... Meanwhile, small special libraries focus on one narrow field or belong to private companies solely for employee use.",
+        "note": "私人公司专用图书馆仅服务公司员工（solely for employee use），而非当地居民（local residents）。",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Unlike local public libraries, academic libraries usually do not keep general fiction or children's books unless those works are being studied in a course.",
+        "note": "标准 TFNG 选项顺序为 0=TRUE, 1=FALSE, 2=NOT GIVEN；题干称主要摆满流行儿童故事和通俗小说，与原文“通常不收藏”直接矛盾，故为 FALSE (1)。",
+        "unitKey": "L3.10/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the 1400s, Johannes Gutenberg developed separate metal letters fixed inside a frame for rapid page printing. During the early 1800s, a German printer moved to London, obtained financial support in 1807, and patented a steam-powered press in 1810.",
+        "note": "标准 TFNG 选项顺序为 0=TRUE, 1=FALSE, 2=NOT GIVEN；原文未提及该德国印刷商与古腾堡个人财富的比较，故为 NOT GIVEN (2)。",
+        "unitKey": "L3.10/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Public libraries help students build good reading habits and preserve valuable cultural records for future generations.",
+        "evidence": "中文要求：公共图书馆帮助学生养成良好的阅读习惯，并为后代保存宝贵的文化记录。句法主干：Public libraries help ... and preserve ...",
+        "note": "排除干扰词块 patented private commodities 与 carved wooden cylinders，按主谓宾及并列谓语语序拼组。",
+        "unitKey": "L3.10/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

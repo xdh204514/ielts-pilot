@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.5",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s1",
+        "note": "作为A2水平学生可以顺利理解题干和讲解。suburb是本课目标词，其余均为基础词汇，正确答案为 in。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s2",
+        "note": "讲解清晰，词汇简单（students, go to school, bus, train, foot），能理解“步行”用固定短语 on foot，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s3",
+        "note": "句意与前课第三人称单数（leaves）均可顺利看懂，具体钟点 seven thirty 前选 at，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/microReading",
+        "note": "短文生词（suburb, centre, morning, journey, district, facility, convenient）均为本课目标词，其余如 cousin, weekday, business, station, office, daily, exercise 符合A2水平；由“by train”可顺利选出“火车”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/0:svo_spotter",
+        "note": "指令明确要求跳过冠词 The 和数词 twenty，剥离介词短语 to town 和 by bus.，点选核心词 journey（主语）、takes（谓语）、minutes（宾语），能顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/1:sentence_dictation",
+        "note": "句子词汇基础，结合提示和本课地点介词规律，能填入 [0] at 与 [1] in，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "note": "能结合前课主谓一致（we go）和本课出行方式（by bus），排除干扰项 goes 与 by a bus，拼出 We go to school by bus.。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "note": "能结合本课目标词 facility、时间介词（at seven, in the morning）及前课三单规则（opens），拼出 This sports facility opens at seven in the morning.。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/4:causal_chain_builder",
+        "note": "词库中的 suburb、journey、facility 均为本课目标词，且句子框架与中文提示对应清晰，能准确填入 [0] suburb 和 [1] journey；direct 与 make...convenient 结构在上下文和中文提示下不构成理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/5:guided_listening_cloze",
+        "note": "语法提示明确，上下文的 east 属基础词，district 与目标填入词 facility 均为本课目标词，opened（一般过去时）在A2阶段可看懂，听写填入 facility 无卡点。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

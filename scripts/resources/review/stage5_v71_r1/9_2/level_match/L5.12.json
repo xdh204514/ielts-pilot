@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.12",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s1",
+        "note": "作答：选第 3 项（While public healthcare demands equitable tax funding, satellite research also builds weather tools that protect farming and disaster relief.）。题干和选项均在 B2 水平范围内，equitable 为本课目标词，结合财政民生与科技预防可持续两大引擎可顺利选出，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s2",
+        "note": "作答：选第 2 项（Such green transport investment not only mitigates air pollution but also encourages healthy daily cycling.）。前句讲修建自行车道，本项用 Such green transport investment 精准回指，mitigates 为本课目标词，其余词汇均易懂，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s3",
+        "note": "作答：选第 1 项（Allocating public funds to rural broadband bridges the digital divide and fosters equitable learning.）。动名词短语作主语搭配第三人称单数并列谓语 bridges 和 fosters，句意与语法规则清晰明确，无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/microReading",
+        "note": "作答：选第 3 项（社区诊所、疫苗接种与步行道）。对应原文 By funding free local clinics, routine vaccine drives, and safe walking trails, governments effectively mitigate long-term illness...，文中新词均为本课 targetVocab，其余词汇符合第 5 阶 B2 阅读水平，顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/0:dual_mode_sentence_builder",
+        "note": "作答：Allocating more public tax revenue to preventive healthcare mitigates hospital crowding and supports equitable community health. 干扰项（mitigate hospital、equitably community）容易识别，词块语义与中文提示完全对应，顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/1:dual_mode_sentence_builder",
+        "note": "作答：False health rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public trust. 运用了不及物动词无被动、分号连接及 Such + 概括名词指代，句式已在讲解页示范过，词块无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/2:dual_mode_sentence_builder",
+        "note": "作答：Funding free local museums preserves cultural heritage and builds a more cohesive and sustainable city. 动名词单数主语搭配单数并列谓语 preserves 和 builds，本课目标词 cohesive 与 sustainable 用法清楚，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/3:causal_chain_builder",
+        "note": "作答：[0] allocate，[1] equitable。完整句子为 Choosing to allocate public funds to rural digital classrooms narrows urban-rural teacher gaps and ensures more equitable learning opportunities for village pupils. 词库均为本课目标词，模板句词汇简单清晰，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/4:paraphrase_reflex",
+        "note": "作答：assign government money to → allocate public funds to；reduce severe disaster risks → mitigate disaster risks；harmful and damaging to → detrimental to；multiply and spread wildly → proliferate rapidly。题干释义基础直观，能准确对应本课目标词组，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/5:paragraph_writing",
+        "note": "作答示例（约 85 词）：Allocating public funds to free neighbourhood libraries and community arts centres promotes equitable cultural access across different income groups. Unlike expensive national stadiums that mainly host occasional major events, local venues provide daily learning spaces for students, parents, and retired residents. Such regular community investment builds a more cohesive society while preserving local heritage. Consequently, prioritizing grassroots cultural facilities delivers broader long-term social value than concentrating tax revenue on a few landmark arenas. 题目指令明确，要求的目标词与语法结构均为本课重点，写作无超纲障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

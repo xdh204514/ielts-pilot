@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "序号顺延直觉",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "序号顺延直觉",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "序号顺延直觉",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "下题线索提及法国",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "经典史实报纸嘲讽",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "首次动力飞行核心指标",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "戈达德液体燃料首飞",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "按人物时间线分布",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "按人物时间线分布",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "按人物时间线分布",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "按人物时间线分布",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与钻研题珊瑚虫呼应",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "泥沙径流表述高频复现",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "全篇主旨结构最完整",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "生物加地质双维度特征",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与q2地质选项形成互补",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "开放海域环礁成因特征",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与教学页泥沙遮光一致",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "对应s3建筑限制主旨",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "微阅读选项提及蒸汽滚筒",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "出版定价规律常见论点",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "公共图书馆核心定义",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "活字印刷经典描述",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "图书馆史早期泥板记录",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "杜威十进制分类法具体",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "流动书车在q4复现",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "百万藏书数字细节具体",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "丹麦风电占比经典考点",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "喷雾与氧气在下题复现",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "居中区间定位最精准",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "电网与需求管理典型对策",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段常见历史起源标题",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "按介绍顺序第二段原理",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应s2氧气与悬空根",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "连流槽防积水斜坡关键",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应q1太空试验雾培",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "潮汐式水培泵送机制",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q15"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "雅思高频学术名词",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "比例范围冲突典型考点",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正式同义替换有效车票",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "solver": 2,
+  "unitId": "L2.11",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "1. **收据发票 `re·ceipt`**（读 `/rɪˈsiːt/`：`c` 后面是 **`ei`**，且末尾之前的 **`p` 完全不发音**！）；",
+        "note": "receipt 拼写正确（c 后接 ei，p 不发音），故选择索引 0。",
+        "unitKey": "L2.11/slide/L2.11_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "• **往左看**：可数名词（`applicant / colleague / vacancy`）前面没有 `a / an / the / each / one`？**95% 必填复数 `-s`**！\\n• **往右看**：空格作主语且右边动词是 `are / were / have /原形动词`？**100% 锁死复数**！",
+        "note": "All engineering 后接复数名词，右侧谓语为 are，且以辅音字母+y 结尾的 vacancy 变复数需改 y 为 i 加 es，即 vacancies，对应索引 2。",
+        "unitKey": "L2.11/slide/L2.11_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "• **固定薪水 `salary`**（复数去 y 变 **`salaries`**）... • **团队同事 `colleague`**（双写 `ll`，词尾 **`gue`** 不发音，复数 `colleagues`）；\\n• **银行按揭 `mortgage`**（买房分期贷款，中间 **`t`** 不发音，`mort·gage`）。",
+        "note": "只有选项 1 中的 mortgage、colleagues、salaries 拼写全部正确。",
+        "unitKey": "L2.11/slide/L2.11_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Staff members who purchase office laptops must file the printed receipt and hardware guarantee, while starting salaries rise steadily after six-month probation.",
+        "note": "原文明确说明采购办公笔记本电脑的员工必须归档纸质收据（printed receipt）和硬件保修单（hardware guarantee），对应索引 2。",
+        "unitKey": "L2.11/microReading::cc"
+      },
+      {
+        "answer": "Senior colleagues teach new applicants how to manage a strict department budget.",
+        "evidence": "中文要求：资深同事教新求职者如何管理严格的部门预算。句法主干：主语(Senior colleagues) + 谓语(teach) + 间接宾语(new applicants) + 直接宾语(how to manage a strict department budget)。",
+        "note": "排除拼写错误干扰项 senior collegues 和 a strict department buget 后组句，首字母大写并加句号。",
+        "unitKey": "L2.11/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.1",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解直观，例句带高亮和译文，自测题与解析清楚；仅干扰项未出自例句略小瑕疵。",
+        "itemId": "L3.1/slide/L3.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "上下义概念通俗，例句注释完整；自测干扰项 migratory 偏超纲无注释，但不影响排除。",
+        "itemId": "L3.1/slide/L3.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "反义否定规则清晰；但自测题换了新语境，核心词 vary/noticeably/stable 偏 B2 且未注释。",
+        "itemId": "L3.1/slide/L3.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词义清楚，重音与生态场景提示对 A2/B1 学习者很友好。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义清晰，提示主动关联 trees 归纳为 coastal plants，紧扣本课考点。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分与重音明确，注明不可数名词并结合水流沉淀场景，易于记忆。",
+        "itemId": "L3.1/vocab/lex:listen:scene_environment_wildlife:sediment",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "利用 shore+line 构词拆分并附 coast 同义替换提示，易懂好记。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音与动词释义清晰，结合风浪冲蚀海岸的画面感容易理解。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节拆分清晰，给出 aerial roots 气生根搭配，紧密配合下文阅读。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单音节词清晰易懂，联系植物与皮肤毛孔帮助理解，坡度很平缓。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 run+off 拆词讲解地表径流非常直观，A2/B1 容易掌握。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "174词短文句长合理、目标词与译文全，但 hardy/thrive/vital 等 B2 词无单词注释；理解题解析好。",
+        "itemId": "L3.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣课文与四大变形；expansion 偏 B2 且与 extend 非严格同根转换，但中文提示能帮看懂。",
+        "itemId": "L3.1/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组进阶配对工整呼应板书，gradual/widespread 偏 B2 无词卡但较易结合中文理解。",
+        "itemId": "L3.1/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示和解析很到位，精准拆解上下义与近义替换；仅次要句 pollutants/currents 无词卡注释。",
+        "itemId": "L3.1/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示明确，exposed/drift 等词无词卡但可猜；解析若补上两句英文的中文对照会更易懂。",
+        "itemId": "L3.1/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法提示清晰，词汇均在前文练过，复数主语与定语从句单数动词规则一目了然。",
+        "itemId": "L3.1/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双段180词含首见NG，解析详尽；无译文且occupy/bare/stems等B2词未注偏多，q2问法略拗口。",
+        "itemId": "L3.1/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读四大同义替换策略，未引入新语法点（仅复习二阶已学的定语从句与主谓一致）。整体从板书、8个主题词卡、174词微阅读过渡到引导式TFNG与180词双段精练，指令清晰、解析有帮助、坡度总体合理；主要可改进处是板书第3页自测题及末题双段阅读中部分B2级生词缺少单词注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

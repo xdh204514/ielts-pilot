@@ -1,0 +1,243 @@
+{
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "摘要/表格等填空题在雅思中并非严格按原文顺序出题，选项A表述略绝对；其余考点准确。",
+        "itemId": "L3.11/slide/L3.11_s1",
+        "objectiveIds": [
+          "L3.11_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "快检题答案与解析正确；但板书正文将1992归为Q6填空、例句标注却归为Q10判断，前后例证略有错位。",
+        "itemId": "L3.11/slide/L3.11_s2",
+        "objectiveIds": [
+          "L3.11_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/slide/L3.11_s3",
+        "objectiveIds": [
+          "L3.11_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:01",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:02",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/starter:rvocab:0130",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/starter:rvocab:0498",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/starter:rvocab:2394",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/starter:rvocab:0016",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/starter:rvocab:0165",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/vocab/starter:rvocab:0577",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "选项A唯一正确，但题干Summary误将后部冷凝管提取vapour的主语写成硬纸板蒸发器，与原文主谓归属不符。",
+        "itemId": "L3.11/microReading",
+        "objectiveIds": [
+          "L3.11_s1",
+          "L3.11_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第3组greenhouse vegetable crops比题干多出“温室”限定，其余三组替换准确。",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案唯一准确，但salt-crusted是修饰词而非“器物”（器物为evaporators），指令措辞略欠精确。",
+        "itemId": "L3.11/drill/1:svo_spotter",
+        "objectiveIds": [
+          "L3.11_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "q3标为Matching Features人名配对，实为3选1单选题，题型与标题不符；另单选仅3项且A段未设题。",
+        "itemId": "L3.11/drill/2:multi_question_passage",
+        "objectiveIds": [
+          "L3.11_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 2
+        },
+        "vetoes": [
+          "E-TYPE-MISMATCH"
+        ]
+      },
+      {
+        "comment": "第2空对应porous cardboard pads，填porous也成立；另原文未提wet且模板无2014。",
+        "itemId": "L3.11/drill/3:gap_completion",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 2,
+          "ielts_relevance": 5,
+          "key_correctness": 3,
+          "task_fidelity": 4
+        },
+        "vetoes": [
+          "E-AMBIGUOUS"
+        ]
+      },
+      {
+        "comment": "结合第2、3句选TRUE成立，但证据句与解析仅引第2句，未纳入佐证fuel expenses的第3句。",
+        "itemId": "L3.11/drill/4:tfng_guided",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L3.11/drill/5:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

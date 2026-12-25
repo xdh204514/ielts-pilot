@@ -1,0 +1,233 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "辅音元音连读",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "唯一长短元音对",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "唯一多音节ed",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见前缀un-",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "典型前缀re-",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见后缀-ful",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "乱序中最小值",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一动词",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一缺谓语动词",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "三单动词形式",
+        "unitKey": "L1.4/slide/L1.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见时间地点介词",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "固定搭配by bus",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "中间数值",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "过去时",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "完成时态",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "一般现在时",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中年份",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除绝对错误项",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "英国邮编格式",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中且考teen",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "唯一正确拼写",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "不可数名词唯一对",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "排除错误语音项",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.8/microReading::cc"
+      }
+    ]
+  }
+}

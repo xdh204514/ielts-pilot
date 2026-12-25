@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.11",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "作者拟从「繁重课业与金融业高薪」切入成因，并以「学校课程改革」作对策预告；选项1为 \"This decline stems mainly from heavy course workloads and higher finance salaries, yet targeted school reforms can reverse it.\"",
+        "note": "完全对应成因（heavy course workloads, higher finance salaries）与对策预告（targeted school reforms）。",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "叠加成因 2「职场缺乏弹性育儿假」；选项0为 \"This financial pressure is further compounded by rigid workplace rules that discourage parental leave.\"",
+        "note": "与前句高房价带来的经济压力及目标成因2完全匹配。",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "两大成因是「平台免费提供一次性塑料餐具」与「住宅区缺少分类回收桶」；选项2为 \"Lawmakers should tax single-use plastic cutlery while municipal councils install sorting bins across residential estates.\"",
+        "note": "精准实现「一次性塑料餐具→征税」与「住宅区缺分类桶→市政安装分类桶」的闭环。",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "while using those funds to subsidise fresh fruit and balanced school lunches.",
+        "note": "原文明确指出将资金用于补贴新鲜水果和均衡校园午餐。",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "answer": "This worrying trend is primarily attributable to commercial shifts, yet concerted policy measures can effectively curb it.",
+        "evidence": "中文要求：这一令人担忧的趋势主要归因于商业转变，但多方协同的政策举措能够有效加以遏制。句法主干：This worrying trend + is primarily attributable to commercial shifts, + yet concerted policy measures + can effectively curb it.",
+        "note": "排除干扰词块 \"attributable for commercial\" 和 \"I strongly agree with\"。",
+        "unitKey": "L5.11/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Rising childhood obesity is largely attributable to aggressive fast-food advertising, a trend further compounded by reduced school sport.",
+        "evidence": "中文要求：儿童肥胖率上升主要归因于激进的快餐广告，而校园体育缩水使这一趋势雪上加霜。句法主干：Rising childhood obesity + is largely attributable to aggressive fast-food advertising, + a trend further compounded by reduced school sport.",
+        "note": "排除干扰词块 \"compounding with\" 和 \"attributable for\"。",
+        "unitKey": "L5.11/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "To tackle these root causes, lawmakers should legislate against junk-food adverts while subsidising fresh fruit for low-income families.",
+        "evidence": "中文要求：为根治这些根本诱因，立法者应立法限制垃圾食品广告，同时为低收入家庭补贴新鲜水果。句法主干：To tackle these root causes, lawmakers + should legislate against junk-food adverts + while subsidising fresh fruit for low-income families.",
+        "note": "排除干扰词块 \"legislate laws\" 和 \"while subsidised\"。",
+        "unitKey": "L5.11/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "attributable",
+        "evidence": "中文链条：网络金融诈骗激增在很大程度上归因于数据保护薄弱；模板：Since online financial fraud is largely [0] to weak data protection...",
+        "note": "从 wordBank 选用 attributable 构成 be largely attributable to。",
+        "unitKey": "L5.11/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "deterrent",
+        "evidence": "中文链条：从而让高额企业罚款成为强有力的法律威慑；模板：...so heavy corporate fines act as a strong legal [1].",
+        "note": "从 wordBank 选用 deterrent 构成 a strong legal deterrent。",
+        "unitKey": "L5.11/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "is mainly caused by 对应选项3 \"is primarily attributable to\"",
+        "note": "同义改写配对：主要由……引起。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "made even worse by 对应选项0 \"further compounded by\"",
+        "note": "同义改写配对：因……而进一步恶化。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "put new policies into practice 对应选项1 \"implement new policies\"",
+        "note": "同义改写配对：实施新政策。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "joint action by multiple groups 对应选项2 \"concerted efforts\"",
+        "note": "同义改写配对：多方联合/协同努力。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

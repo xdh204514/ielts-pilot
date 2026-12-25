@@ -1,0 +1,26 @@
+{
+  "round": 1,
+  "batch": 21,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "Rule (1) mistranslation: `zh` includes \"麦田\" (wheat field), which is not a meaning of the noun `wheat` (\"小麦\"), conflating the word with the collocation \"fields of wheat\" in `exampleEn`.",
+        "word": "wheat"
+      },
+      {
+        "reason": "Rule (3) grammar/naturalness error: `exampleEn` (\"Spread of false rumours can seriously undermine public trust.\") omits the required definite article \"The\" before \"Spread of false rumours\", making it ungrammatical in standard prose.",
+        "word": "undermine"
+      },
+      {
+        "reason": "Rule (2) semantic inconsistency: `zh` (\"积极地，正面地\") only gives attitudinal/evaluative senses and omits the statistical/directional sense (\"正向地，成正比地\") used in `exampleEn` (\"correlates positively\") and translated in `exampleZh` (\"呈正相关\").",
+        "word": "positively"
+      },
+      {
+        "reason": "Rule (2) semantic inconsistency: `zh` (\"有意识的，清醒的\") omits the \"意识到的，觉察到的\" (aware of) sense used in `exampleEn` (\"conscious of plastic packaging waste\") and translated in `exampleZh` (\"意识到\").",
+        "word": "conscious"
+      }
+    ],
+    "summary": "Reviewed all 120 lexicon entries against rules (1)-(3). Passed 116 entries and rejected 4 entries (`wheat`, `undermine`, `positively`, `conscious`) due to a gloss mistranslation, a missing definite article in `exampleEn`, and `zh` glosses missing the specific sense used in `exampleEn`/`exampleZh`."
+  }
+}

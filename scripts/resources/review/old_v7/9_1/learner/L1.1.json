@@ -1,0 +1,191 @@
+{
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，解析讲透连读切分与错项原因；题干 advisor 未附中文释义，整体入门顺畅。",
+        "itemId": "L1.1/slide/L1.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼写解析很透彻，讲清了重音移位与两个错项；一页含弱读和重音移位两块，检测直接转考拼写略微跳脱。",
+        "itemId": "L1.1/slide/L1.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目与 -ed 解析清楚；但标题提了 -s 变音却漏讲规则，confirmed、rented 未注中文。",
+        "itemId": "L1.1/slide/L1.1_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和中文释义齐全，词根提示重点标出“没有字母 o”，紧扣本课拼写易错点。",
+        "itemId": "L1.1/vocab/starter:listen:0290",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与释义清楚，记忆提示结合雅思多国口音场景，A2/B1 容易理解。",
+        "itemId": "L1.1/vocab/v6:vocab:L1.1:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分与音标清晰，“声音积木”比喻直观，并贴心提醒双写 l 的拼写易错点。",
+        "itemId": "L1.1/vocab/starter:rvocab:1813",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和音标准确，专门提示硬核拼写 rh+y+thm，对 A2/B1 记拼写很有帮助。",
+        "itemId": "L1.1/vocab/starter:listen:0226",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节和释义清晰，明确强调重音落在第二音节 tog 上，与前页重音移位讲解呼应。",
+        "itemId": "L1.1/vocab/starter:listen:1186",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、词根拆解与释义清楚，还补充了英美拼写差异，符合雅思备考需求。",
+        "itemId": "L1.1/vocab/starter:listen:0235",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与音标清晰，用水流顺畅类比词根很直观；同源词 fluid 虽未单注中文，但语境可懂。",
+        "itemId": "L1.1/vocab/v6:vocab:L1.1:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目清晰有译文，但 urban、drills 等缺单词注释，末句较长；解析仅复述英文原句，未析错项。",
+        "itemId": "L1.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "挖空与语音提示清晰，衔接前两页内容自然；但句中 entry form 未给中文注释，也无错题后解析。",
+        "itemId": "L1.1/drill/0:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用前页例句词汇，语音提示对应三个尾音很清楚；但复数 -s 变音规律在讲解页未系统展开。",
+        "itemId": "L1.1/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词性预判和弱化拼写提示有用，但句中 candidates 未注中文，“不可数”与“单数抽象名词”表述略混。",
+        "itemId": "L1.1/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示清晰且词汇已学，坡度平滑；但语法提示直接给出了原句，未解释两个干扰块为何错误。",
+        "itemId": "L1.1/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "跟读指令清楚，三句短句配有完整译文及连读、尾音、重读标注，收尾复习全面且对 A2/B1 很友好。",
+        "itemId": "L1.1/drill/4:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为 Stage 1 首课，核心教授连读失爆、弱读与重音移位、-ed/-s 尾音等语音规律，未引入新的语法点（练习中涉及的主谓宾、形容词+名词、by doing 均为 A2 已有基础，无双新语法点问题）。整体指令清晰、A2/B1 坡度基本合理，但有 3 处可优化：1）s3 标题提到 -s 三种变音却只讲了 -ed；2）个别超纲或雅思高频词（如 urban、drills、candidates、entry form）缺少单点注释；3）微阅读和组句题的错因解析偏简略。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

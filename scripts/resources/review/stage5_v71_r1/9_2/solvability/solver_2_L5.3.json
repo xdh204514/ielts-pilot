@@ -1,0 +1,82 @@
+{
+  "solver": 2,
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "如果图表只有单一时间点（或无年份），不能写 rose / dropped（没有时间变化）。规范主语：Housing spending dominates household budgets at 44%...；选项 2“Agricultural water usage dominated national consumption in India at 82%.”使用静态动词 dominated 且以具体用水项目作主语。",
+        "note": "选项 0 含动态变化表达 rose steadily over the twenty-year period，选项 1 为未来预测 by 2040，均不符合 2023 年单一时间点静态表格规范。",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "静态表格显示 A 国风电占比为 62%，B 国为 28%（62% 超过 28%×2=56%）；讲解中给出同级倍数比较句式：At 62%, the share in Country A was more than twice as high as that in Country B (28%).",
+        "note": "选项 1（almost identical）与选项 2（roughly half as large as）均与 62% vs 28% 数据不符。",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "医疗占 18%，教育占 15%，国防占 2%... 前面并列项与后面数值必须按出场先后严格一一对应；主语为 Health and education，对应数值顺序为 18% and 15%。",
+        "note": "选项 0 数值颠倒，选项 2 将教育错配为国防的 2%。",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, housing and energy bills claim the largest single slice in Nation Three at 42%, well above the 24% reported in Nation One.",
+        "note": "原文明确指出 Nation Three（三号国）的住房与能源账单占比最高，为 42%。",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "answer": "Housing spending dominates urban family budgets at 44%, whereas entertainment constitutes only a marginal 5% of spending.",
+        "evidence": "中文要求：“住房支出以 44% 占据城市家庭预算的主导地位，而娱乐仅占总支出的微小 5%。” 句法主干：Housing spending dominates ... at 44%, whereas entertainment constitutes only a marginal 5% of spending.",
+        "note": "排除静态图禁用的动态干扰项 increased to 44% 及语法错误干扰项 constitutes for。",
+        "unitKey": "L5.3/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "At 82%, the proportion of water used for farming in India was more than twice as high as that in France.",
+        "evidence": "中文要求：“印度农业用水的比例高达 82%，是法国该项比例的两倍多。” 句法主干：At 82%, the proportion of water ... was more than twice as high as that in France.",
+        "note": "at 82%, 带句首逗号提示位于句首；单数名词 proportion 用 that 指代，排除复数 those in France 及错误比较结构 twice higher than France。",
+        "unitKey": "L5.3/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Health and education constituted moderate shares of public spending at 18% and 15% respectively, while defence spending was negligible.",
+        "evidence": "中文要求：“医疗和教育占公共支出的中等份额，分别为 18% 和 15%，而国防支出微乎其微。” 句法主干：Health and education constituted moderate shares ... at 18% and 15% respectively, while defence spending was negligible.",
+        "note": "排除词性错误干扰项 respective at 18% and 15% 及与句意不符的 was 18% in defence。",
+        "unitKey": "L5.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "5,6,8",
+        "evidence": "句法主干：主语中心名词 spending（index 5，housing 为修饰语），核心谓语动词 dominated（index 6），宾语中心名词 budgets（index 8，family 为修饰语）；Across all three cities, 与 at 44%. 为状语。",
+        "note": "按题目要求仅点选不含冠词与修饰词的 3 个中心词，0 起升序索引为 5,6,8。",
+        "unitKey": "L5.3/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "makes up 36% of 对应同义改写 constitutes 36% of（MicroReading 原文亦用 constitutes 36% of total family spending）。",
+        "note": "paraphraseOptions 索引 3 为 constitutes 36% of。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "a huge gap between 对应同义改写 a stark disparity between（讲解中亦用 revealing a stark disparity between）。",
+        "note": "paraphraseOptions 索引 0 为 a stark disparity between。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "small enough to ignore 对应同义改写 negligible（讲解与范文均用 negligible 表示微不足道、可忽略的占比）。",
+        "note": "paraphraseOptions 索引 1 为 negligible。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "in the exact order listed 对应同义改写 respectively（讲解指出 respectively 用于按出场先后严格一一对应）。",
+        "note": "paraphraseOptions 索引 2 为 respectively。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

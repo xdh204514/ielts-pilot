@@ -1,0 +1,80 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "Although seasonal rainfall did not fluctuate, intensive livestock farming still accelerated grassland degradation on steep slopes.",
+        "consistent": true,
+        "itemId": "L3.1/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Once inventors obtained patent rights for gutta-percha, coastal visual signal towers quickly became outdated.",
+        "consistent": true,
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Because there was almost no moisture inside the arid caves, fragile linen fragments were preserved intact.",
+        "consistent": true,
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Chronic sleep deprivation suppresses short-term memory, but this cognitive fatigue is reversible in most cases.",
+        "consistent": false,
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": "referenceEn 多译了中文原句中未提及的条件细节 \"with regular rest\"（通过规律休息）。"
+      },
+      {
+        "backTranslation": "Municipal planners use annual toll revenue to subsidize express buses, and the environmental benefits clearly outweigh the operating costs.",
+        "consistent": true,
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Traditional management theory championed strict hierarchy; however, empirical studies refuted this prevailing assumption.",
+        "consistent": true,
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Huge drilling expenditures and severe pipe corrosion remain major obstacles hindering the widespread adoption of geothermal energy.",
+        "consistent": false,
+        "itemId": "L3.7/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": "中文原句为“地热普及”（geothermal energy/power），而 referenceEn 译为 \"geothermal turbines\"（地热涡轮机），多译并缩小了具体设备限定词。"
+      },
+      {
+        "backTranslation": "Although several biologists support localized cooling trials, climatologists remain deeply skeptical of their long-term risks.",
+        "consistent": true,
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Researchers attribute the harbor's extraordinary durability to an ingenious mechanism capable of repairing occasional cracks.",
+        "consistent": true,
+        "itemId": "L3.9/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Dense native shrubs not only mitigate urban heat, but also serve simultaneously as a natural barrier against littering.",
+        "consistent": true,
+        "itemId": "L3.10/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "By synchronizing main-idea scanning with anchor retrieval, candidates can completely eliminate unnecessary rereading.",
+        "consistent": true,
+        "itemId": "L3.11/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Two years of field data now confirm that underground clay-pipe irrigation is an economically viable solution for remote communities.",
+        "consistent": true,
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      }
+    ]
+  }
+}

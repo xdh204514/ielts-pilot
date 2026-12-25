@@ -1,0 +1,75 @@
+{
+  "lessonId": "L1.6",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s1",
+        "note": "答案选 buys。句中有固定习惯时间词 every week，且主语 Our club 为单数第三人称，用一般现在时动词加 -s。题干和例句词汇均为基础词汇（improve 为本课目标词），理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "note": "答案选 travelled。句中有明确过去时间 in 2019，表示动作已发生在过去，需用一般过去时。travel 为本课目标词，其余均为基础词，讲解清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "note": "答案选 has opened。句中有持续至今的信号词 since 2020，主语 The city 为单数，需用现在完成时 has + 过去分词。例句中的 expanded 和讲解中的 decade 为本课目标词，题目要求清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/microReading",
+        "note": "答案选 2019 年。文中第三句 “In 2019, local workers finished a bright new study hall on the second floor.” 明确给出了年份。finished、decade、slowly、expanded、improved、changes、travel 均为本课目标词，其余为 A2 基础词，能顺利读懂并作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "note": "答案依次点选：library、has、expanded。中文指令明确要求不含冠词 The 与宾语，对应【主语核心名词】library、【助动词 has】has、【过去分词核心动词】expanded，考查本课现在完成时结构，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "note": "答案：[0] 填 finished，[1] 填 improved（干扰项 travel 不选）。前半句有 in 2019 用过去时 finished，后半句有 has 用过去分词 improved，均为本课目标词，中文因果提示明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "note": "拼句答案：I have finished my homework。干扰项 have finish（缺过去分词）和 has finished（主谓不一致）正好考查本课现在完成时规则，词汇简单，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "note": "拼句答案：the town has slowly improved its roads over the decade。slowly、improved、decade 为本课目标词，干扰项 improved slowly 与 have slowly improved 考查时态及单复数助动词选择，能顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/4:guided_listening_cloze",
+        "note": "听写填空答案：travelled。句末有 in 2019 且语法提示明确说明用英式双写 l 的过去式；by train 为上一课 L1.5 已学介词短语，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/5:speaking_short_shadow",
+        "note": "跟读三句分别对应一般现在时、一般过去时和现在完成时。句中 travelled、improved 为本课目标词，其余词汇基础，且每句均附有完整中文对照（如 coastal town 已译为“海滨小镇”），无理解卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/6:sentence_dictation",
+        "note": "听写填空答案：[0] 填 serves，[1] 填 every。句子为“Our local library serves many readers every week.”，考查一般现在时单数第三人称加 -s 与习惯信号词 every week，词汇和提示都清楚。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

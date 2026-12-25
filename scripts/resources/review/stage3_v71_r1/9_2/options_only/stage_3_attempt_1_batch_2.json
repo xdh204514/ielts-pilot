@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "史实人物与地点搭配",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常识与史实相符",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "史实十二秒飞行",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与月球设想呼应",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "random",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "珊瑚生长需阳光浅水",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "海水浑浊遮光常识",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "主旨题全面客观表述",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "排除绝对词只用于",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "珊瑚骨骼为碳酸钙",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "环礁绕海底火山形成",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "浅礁易触碰逻辑合理",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "主旨概括全面最合理",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "工业革命蒸汽印刷机",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "排除极端与违背常识",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "企业专用图书馆常识",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "活字印刷核心原理",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "杜威十进制图书分类",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "古罗马公共图书馆史",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中世纪修道院保存文献",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与企业图书馆题呼应",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "风电与农耕常识搭配",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "定位词年份专有名词",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "具体段落位置教学提示",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "可再生能源并网常识",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "水培核心设备小标题",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "三段式概括段落标题",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "水培营养液平衡常识",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "水培槽保持坡度防积水",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "太空失重雾培优势常识",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "底部水箱向上泵液原理",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q15"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "公共事业补贴高频词",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体比例反驳判错",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "交通违规罚款条件常识",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      }
+    ]
+  }
+}

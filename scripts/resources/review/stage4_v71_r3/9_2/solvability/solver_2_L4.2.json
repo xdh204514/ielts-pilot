@@ -1,0 +1,100 @@
+{
+  "solver": 2,
+  "unitId": "L4.2",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Visitors booking the weekend pottery workshop must pay an initial deposit online and settle the remaining balance on arrival.",
+        "note": "",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In the subsequent stage, crushed glass passes through a fine metal filter that removes tin caps before entering the packaging line.",
+        "note": "",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Applicants must register online by Friday to collect a printed payment receipt before checking studio hours.",
+        "note": "",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "After hot water removes paper labels, warm dryers dry the clean glass before cardboard packaging for shipment.",
+        "note": "",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"in the next step\" matches \"during the subsequent stage\"",
+        "note": "",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"safety inspection of bottles\" matches \"cameras inspect each bottle\"",
+        "note": "",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "\"length, width, and height\" matches \"maximum parcel dimensions\"",
+        "note": "",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "\"not permanently charged\" matches \"a refundable deposit\"",
+        "note": "",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "pottery",
+        "evidence": "They inspect every bottle by colour so air jets can remove broken pottery before crushing begins.",
+        "note": "",
+        "unitKey": "L4.2/drill/4:gap_completion::gap0"
+      },
+      {
+        "answer": "filter",
+        "evidence": "The crushed glass passes through a steel filter that removes metal lids.",
+        "note": "",
+        "unitKey": "L4.2/drill/4:gap_completion::gap1"
+      },
+      {
+        "answer": "packaging",
+        "evidence": "Finally, warm air dries the clean glass prior to cardboard packaging.",
+        "note": "",
+        "unitKey": "L4.2/drill/4:gap_completion::gap2"
+      },
+      {
+        "answer": "deposit",
+        "evidence": "Classes are covered by local grants, though Pottery learners must pay a returnable deposit of fifteen pounds for locker keys.",
+        "note": "",
+        "unitKey": "L4.2/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "receipt",
+        "evidence": "Everyone who books online collects a printed payment receipt at the front gate.",
+        "note": "",
+        "unitKey": "L4.2/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "40",
+        "evidence": "And on the bottom row for Clay Firing, please note that the maximum piece width is 40 centimetres so items fit safely onto our shelves.",
+        "note": "",
+        "unitKey": "L4.2/drill/5:gap_completion::gap2"
+      },
+      {
+        "answer": "Digital cameras inspect each glass bottle and then steel filters remove metal lids.",
+        "evidence": "中文要求：数码摄像头会检查每个玻璃瓶，随后钢制过滤器会去除金属瓶盖。",
+        "note": "",
+        "unitKey": "L4.2/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,235 @@
+{
+  "unitId": "L6.8",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清楚，核心词均有注释与译文，坡度合理；小测解析若顺带解释两项干扰词含义会更有帮助。",
+        "itemId": "L6.8/slide/L6.8_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四维错因清晰实用，解析到位；例句与题干中的 corroborate、empirical 未附中文释义。",
+        "itemId": "L6.8/slide/L6.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "考前48小时建议清晰，目标词有注释和译文；小测解析若简注干扰词词义更有帮助。",
+        "itemId": "L6.8/slide/L6.8_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标音节和释义清晰，难度适合本课；词素提示偏重音节并重复词义，若关联 diagnose 会更好记。",
+        "itemId": "L6.8/vocab/lex:read:diagnostic",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解清晰准确，音节、音标与中文释义完整，方便理解记忆。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 re- + ten + -tion 拆解直观易记，音标释义完整，紧扣本课复习主题。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明不可数名词与首音节重音，并结合考场脑力持久力释义，实用好记。",
+        "itemId": "L6.8/vocab/lex:listen:scene_health_psychology:stamina",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "从校准仪器引申到调整配速的提示很直观，音节重音与释义清楚。",
+        "itemId": "L6.8/vocab/lex:listen:scene_science_technology:calibrate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟词 method 推导 methodical 非常顺手，音标、音节与释义完整准确。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别标出中性词性与高频搭配 culminate in，对雅思写作非常实用。",
+        "itemId": "L6.8/vocab/v6:vocab:L6.8:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目解析清楚，7个目标词有高亮；但正文约830词且译文为摘要，coma、durable等词缺释义，篇幅偏长。",
+        "itemId": "L6.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析精准能排干扰；但第1题人名Maya未在对话出现，且archive、spotless等词无注释。",
+        "itemId": "L6.8/drill/0:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数要求明确；但turbines、subsidies等无预注，解析只给词义，缺少听力定位与替换提示。",
+        "itemId": "L6.8/drill/1:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用板书例句听写本课两个目标词，音节与词义提示明确，巩固拼写坡度自然。",
+        "itemId": "L6.8/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换紧扣本课核心词，附中文义与替换类型，指令直观、难度适中。",
+        "itemId": "L6.8/drill/3:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示清楚，坡度合适；consolidate、adequate未加注，解析若点明具体同义替换对更佳。",
+        "itemId": "L6.8/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英文提示清晰，复用三个核心词；若语法提示能顺便说明复数主语排除conducts会更有帮助。",
+        "itemId": "L6.8/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书收官例句，语法提示准确点出动名词主语配单数谓语与culminate in用法，清晰易懂。",
+        "itemId": "L6.8/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "14题定位解析较准且简化了医学难词；但malaria、mutations等未注词义，第14题引文略不符。",
+        "itemId": "L6.8/drill/7:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧承L6.7限时盲打与排雷要求，清单明确；但范文未按要求分四段空行，且偏难词无译注。",
+        "itemId": "L6.8/drill/8:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为六阶收官考前冲刺与全真模考复盘课，未引入新语法点，仅复用动名词主语、并列谓语、目的不定式等已学结构，衔接 L6.7 顺畅。7 个核心词卡与板书、基础练习复现紧密；主要改进空间在于：副标题中 FSRS 缩写未作解释，微阅读约 830 词且译文偏摘要、与全真阅读叠加后体量偏重，模考听读写材料中部分学术词缺译注，以及听力 Part 3 人名 Maya 未在对话出现、写作范文未按清单分四段空行。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

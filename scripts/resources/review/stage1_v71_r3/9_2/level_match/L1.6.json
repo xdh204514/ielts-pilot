@@ -1,0 +1,75 @@
+{
+  "lessonId": "L1.6",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s1",
+        "note": "选 buys。根据时间词 every week 表示日常习惯，主语 Our club 为单数第三人称，一般现在时动词加 -s。题干、讲解和选项词汇均为基础 A2 词，指令清晰，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "note": "选 travelled。句中有明确过去时间点 in 2019，使用一般过去时。travel 为本课目标词，其他词汇均为 A2 基础词，讲解和题目要求清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "note": "选 has opened。句中有信号词 since 2020，主语 The city 为第三人称单数，使用现在完成时 has + 过去分词。词汇与语法均在本课目标和 A2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/microReading",
+        "note": "选 2019 年（原文：In 2019, local workers finished a bright new study hall on the ground floor.）。文中 finished、decade、slowly、expanded、improved、changes、travel 均为本课 targetVocab，其余词汇（serves、local、bright、ground floor、nearby、villages）在 A2 阶段可理解，能够顺利作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "note": "依次点选 library、has、expanded。题目明确要求不选冠词 The 与宾语，对应【主语核心名词】【助动词 has】【过去分词核心动词】，指令清楚，词汇均为 A2 或本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "note": "填空为 [0] finished、[1] improved。结合中文因果链和 in 2019、since then 时间线索即可选出，备选词 finished、improved、travel 均为本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "note": "拼句为 I have finished my homework。考查第一人称 I 搭配 have + 过去分词 finished，词汇与指令均清晰无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "note": "拼句为 the town has slowly improved its roads over the past decade。包含本课目标词 slowly、improve、decade 及现在完成时三单形式 has + 过去分词，词块语序和中文提示对应清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/4:guided_listening_cloze",
+        "note": "填空为 travelled。句子有 in 2019 明确过去时间，by train 为上一课 L1.5 学过的出行方式短语，提示中也明确说明需用过去式且英式双写 l，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/5:speaking_short_shadow",
+        "note": "可顺利跟读三句。coastal 一词虽稍偏高，但紧邻提供了完整中文译文“海滨小镇”，且其余词汇均为 A2 基础词或本课目标词（travelled、improved），不影响理解与跟读。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/6:sentence_dictation",
+        "note": "填空为 [0] serves、[1] every。结合听写内容与一般现在时单数主语提示即可填出，词汇均为 A2 常见基础词，指令清楚。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

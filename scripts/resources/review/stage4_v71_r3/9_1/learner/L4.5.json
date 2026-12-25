@@ -1,0 +1,235 @@
+{
+  "unitId": "L4.5",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "方法清晰且顺接L4.4，解析到位；仅题中opt out未提前注中文，答完看解析才明意。",
+        "itemId": "L4.5/slide/L4.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对题规律讲得很透，例句配有完整译文，小测选项简洁，解析清楚排除干扰项。",
+        "itemId": "L4.5/slide/L4.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四字标签技巧很实用，小测明确锁定后半句避免与“通俗易懂”混淆，译文与解析清楚。",
+        "itemId": "L4.5/slide/L4.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "前缀拆解直观，音标音节齐全，还附了配对题常见同义替换，很适合本课水平。",
+        "itemId": "L4.5/vocab/v6:vocab:L4.5:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音标注清楚，释义准确并给出反义词lengthy对照，易记且贴合听力场景。",
+        "itemId": "L4.5/vocab/lex:listen:scene_campus_research:concise",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别提醒双写c与双写s及双重词义，直接踩中雅思听力拼写与理解痛点。",
+        "itemId": "L4.5/vocab/lex:listen:scene_environment_wildlife:accessible",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与高频选课场景提示清楚，释义简洁，难度契合第四阶。",
+        "itemId": "L4.5/vocab/lex:listen:scene_campus_research:compulsory",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与过去式双写t提示非常实用，词义准确，复习后能直接用到听力排除。",
+        "itemId": "L4.5/vocab/lex:listen:scene_campus_research:omit",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根ex+tend拆解好记，补充了延期与扩建两种常见搭配，很实用。",
+        "itemId": "L4.5/vocab/lex:read:extend",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词义清晰，配反义词theoretical帮助理解“注重实操”。",
+        "itemId": "L4.5/vocab/lex:read:practical",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音准确，用put into practice解释词义直观易懂，贴合本课核心例句。",
+        "itemId": "L4.5/vocab/lex:read:implement",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "8个目标词全覆盖且有全篇译文，题干解析很透；但clinics作“辅导”等未单注。",
+        "itemId": "L4.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课目标词与配对题考点，附中文与改写类型，直观好懂。",
+        "itemId": "L4.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "能懂要点选哪两词，但指令表述略显拗口，解析中“索引4/5”偏程序术语易困惑。",
+        "itemId": "L4.5/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空聚焦本课词且难度适中；语音提示有帮助，但“清化合并”略学术且缺全句译文。",
+        "itemId": "L4.5/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "澳音真声配短句和简单词，坡度设计友好；“双元音滑移”若补拟音示例会更好懂。",
+        "itemId": "L4.5/drill/3:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法槽位与中文标签预判很清楚；唯句中dense和genuinely偏难且未注词义。",
+        "itemId": "L4.5/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "对话长度适中、五选二解析逐项排雷极有帮助；clarify和went live略超纲。",
+        "itemId": "L4.5/drill/5:mcq_multi",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三书配五项难度平滑，解析示范四字标签极实用；缺明确中文作答指令说明是否可复选。",
+        "itemId": "L4.5/drill/6:matching",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用本课多词与因果语序，中文提示和干扰块设计清晰，拼句坡度很舒服。",
+        "itemId": "L4.5/drill/7:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧接L4.4单选策略过渡到多选与配对题，未引入新语法点（仅复用已学的时态、被动语态及对比/因果连词作听力筛选工具），8个核心词贯穿各环节复现率高，整体难度坡度平滑。小瑕疵在于个别B2词未提前注释（如opt out、dense、genuinely、went live）、审题点选解析出现“索引4/5”等技术字眼，以及配对题可补一句明确作答说明。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

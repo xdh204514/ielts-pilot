@@ -1,0 +1,63 @@
+{
+  "lessonId": "L3.10",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/slide/L3.10_s1",
+        "note": "作答：选择第 1 项『Cooling overheated city districts 与 Blocking nearby noise pollution』。例句中的 alleviate 和 simultaneously 属于本课目标词，搭配上下文和选项里的 noise pollution 可顺利理解 acoustic barriers 指隔音屏障，无超纲词汇或语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/slide/L3.10_s2",
+        "note": "作答：选择第 2 项『left the woodland highly vulnerable to devastating insect outbreaks.』。例句中 monocultures 紧跟在 single-species 之后，detrimental、complemented、viable 均为本课目标词，vulnerable 和 outbreaks 符合 B1→B2 阶段水平，可顺畅定位并完成同义改写匹配。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/slide/L3.10_s3",
+        "note": "作答：选择第 3 项『防人为破坏是连词 whereas 之后带刺外围灌木的作用，选它就掉进了移花接木偷换主语的陷阱』。句中 deterrent 为本课目标词，vandalism 和 whereas 处于阶段内，mulch 虽偏冷门但题干与选项已给出足够线索，不影响判断主谓归属。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/microReading",
+        "note": "作答：选择第 2 项『harm pollinating insects and gradually weaken underground soil quality.』。通过题干句首『Imported turf lawns』可顺着原文定位到『prove detrimental to wild solitary bees and gradually undermine subsoil water retention』；detrimental、undermine、complement、deterrent、simultaneous、alleviate、viable 均为本课目标词，其余偶见偏专业植物/环境词（如 hawthorn、fly-tipping）有并列或上下文提示，未妨碍做题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/0:paraphrase_reflex",
+        "note": "作答：detrimental to wildlife ↔ harmful for local fauna；act as a deterrent against ↔ effectively deter people from；undermine structural stability ↔ leave foundations far less secure；shade cooling and noise absorption ↔ simultaneous environmental benefits。目标词以外的词均在 B1→B2 范围或可通过词义搭配轻松对应，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/1:svo_spotter",
+        "note": "作答：并列递进副词选『simultaneously』，第二个分句核心谓语动词选『filter』。指令清晰，句子结构为标准并列句，同时考查本课目标词 alleviate 和 simultaneously，完成顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/2:multi_question_passage",
+        "note": "作答：q1 选第 1 项『Reducing surface floodwater on streets AND stopping metallic brake dust from reaching aquifers』；q2 选第 2 项『causes structural damage to the pavement due to heavy lorry forces.』；q3 选第 3 项『blocks the internal air spaces and stops the drainage system from working.』。虽有个别工程类词（如 aquifers、shear forces），但有上下文和目标词（simultaneous、alleviate、undermine、viable）支撑，不影响准确定位与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/3:tfng_guided",
+        "note": "作答：NOT GIVEN。原文讨论了透水路面在低速和高速卡车下的表现以及每年两次吸尘清砂维护，但全文未提及维护费用与传统排水系统的成本对比；生词如 aggregates、grit 不影响对成本比较缺失的判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/4:dual_mode_sentence_builder",
+        "note": "作答：dense native shrubs not only alleviate urban heat but also simultaneously act as a natural deterrent against littering（排除干扰词块 undermined viable soil 和 proved detrimental）。所有词汇均为本课目标词或前文刚出现过的常见词，语序与 not only...but also... 结构清晰无碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

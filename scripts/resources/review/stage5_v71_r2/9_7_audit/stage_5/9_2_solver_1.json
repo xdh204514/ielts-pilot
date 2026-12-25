@@ -1,0 +1,87 @@
+{
+  "stageId": "stage_5",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "This is because cutting two hours of daily travel allows staff to get regular rest and begin tasks with sharper focus.",
+        "note": "Explains the mechanism (saving commute time -> rest and sharper focus) connecting remote work to productivity.",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "While higher parking fees discourage long car visits, easing urban parking shortages also requires outer transit hubs and rail links.",
+        "note": "Concedes the partial effect of parking fees while adding outer transit hubs and rail links to address urban parking shortages.",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Looking ahead to the forecast period, the rail travel share is projected to climb modestly and then stabilise near 65% between 2030 and 2035.",
+        "note": "Rail travel share corresponds to 城市铁路份额.",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "某城市市政文化预算占比为：公共图书馆（public library）46%... Public library funding dominated the cultural budget at 46%.",
+        "note": "Accurately matches the top item (public library, 46%) using the static dominance pattern.",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 2000, private cars accounted for just over half of daily journeys at 52%, whereas train travel stood at roughly 24% and local buses carried 21% of passengers.",
+        "note": "Private cars had the highest share at 52% in 2000.",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "answer": "[2, 3, 4]",
+        "evidence": "句法主干：graph (主语中心名词, index 2) + illustrates (核心谓语动词, index 3) + shifts (宾语中心名词, index 4)。",
+        "note": "Excludes article/modifier (The line) and post-modifying prepositional phrases.",
+        "unitKey": "L5.1/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "[5, 6, 8]",
+        "evidence": "句法主干：spending (主语中心名词, index 5) + dominated (核心谓语动词, index 6) + budgets (宾语中心名词, index 8)。",
+        "note": "Excludes adverbial phrase (Across all three cities,) and noun modifiers (housing, family).",
+        "unitKey": "L5.3/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "only treats surface symptoms <-> offers only a superficial fix",
+        "note": "Direct semantic match in paraphraseOptions.",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "choose public taxes instead of ticket fees <-> use taxes rather than admission fees",
+        "note": "Direct paraphrase match (public taxes / taxes; instead of / rather than; ticket fees / admission fees).",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "comprehensive and all-round <-> holistic",
+        "note": "Direct lexical paraphrase match.",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "officially require unpaid service <-> mandate unpaid service",
+        "note": "Direct paraphrase match (officially require -> mandate).",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Nevertheless, these transitional concerns pale in comparison with the transformative speed of instant digital payments.",
+        "note": "Matches the target dominant benefit (transformative speed of instant digital payments).",
+        "unitKey": "L5.10/slide/L5.10_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Furthermore, clear digital sales records help small family shopkeepers qualify for low-interest business loans without using property as security",
+        "note": "low-interest business loans corresponds to 低息商业营运贷款.",
+        "unitKey": "L5.10/microReading::cc"
+      }
+    ]
+  }
+}

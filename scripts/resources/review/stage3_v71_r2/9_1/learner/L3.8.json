@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.8",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "中文指令与例句翻译清晰，核心词 demonstration 有词汇卡注释，解析紧扣人名与地点锚点，坡度平稳。",
+        "itemId": "L3.8/slide/L3.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "态度动词讲解清楚，但检测选项突现未注释词 Aerospace 及较长分词短语，且解析未说明干扰项排除原因。",
+        "itemId": "L3.8/slide/L3.8_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，例句附完整中文译文无生词障碍，解析明确对应 36 米与 12 秒并排除了未提及的干扰数据。",
+        "itemId": "L3.8/slide/L3.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解（pro- + puls + -ion）直观好记，音节与释义准确，符合本课航天主题难度。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分与主重音提示清楚，释义简洁准确，能直接支撑本课航空阅读语境。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了末音节重音与准确中文义，贴合人物传记类雅思阅读常见词水平。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "通过 invent + -or 构词帮助记忆，难度亲和，音标与释义准确清楚。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置与飞行高度语境说明清晰，释义精准，便于在后续阅读中快速识别。",
+        "itemId": "L3.8/vocab/lex:read:altitude",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确区分名词“争论”与动词“质疑”两种高频用法，直接呼应本课态度动词考点。",
+        "itemId": "L3.8/vocab/lex:read:dispute",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4 音节拆解与重音标注清晰，补充了研究或公益机构语境，方便理解史密森学会。",
+        "itemId": "L3.8/vocab/lex:read:institution",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由动词 demonstrate 派生讲解清晰，兼顾“示范”与“实证”双义，贴合课文用法。",
+        "itemId": "L3.8/vocab/lex:read:demonstration",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅与句长适中，8 个目标词全覆盖且配全文中文译文，解析引原文区分 1925 与 1926 年事件很清楚。",
+        "itemId": "L3.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配结构清晰，中文对照实用；但 refine/proposal 未前置注释，第 3、4 组规则标签略模糊。",
+        "itemId": "L3.8/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确限定仅选 3 个中心词，词汇浅显易懂，解析清楚说明主谓宾及修饰成分作用。",
+        "itemId": "L3.8/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四段文章承接微阅读坡度顺畅；但 gliders 等词缺注释，且 q2 解析误将 B 段第四句写为末句。",
+        "itemId": "L3.8/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "分步提示明确且文本简短流畅，解析清晰点出同义替换，仅题干 coverage（报道）一词未直接注释。",
+        "itemId": "L3.8/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文题干与语法结构提示非常清楚，词汇多复用微阅读内容，对照参考句易于自查语序错误。",
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数限制与填空要求明确，解析精准对应句位并提示复数原词；仅 ridge、steering 等词缺前置注释。",
+        "itemId": "L3.8/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦人名/机构配对阅读策略，未引入新语法点（主谓宾与 that 定语从句均为前置复习，板书 2 仅在例句标注中顺带提及同位语从句）。全课围绕莱特兄弟与戈达德题材层层递进，指令清晰、坡度合理；小瑕疵在于个别题干及阅读中的 B2/C1 词（如 Aerospace、gliders、ridge、steering、coverage）缺少前置注释，且实战阅读 q2 解析将 B 段第四句误写为末句。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

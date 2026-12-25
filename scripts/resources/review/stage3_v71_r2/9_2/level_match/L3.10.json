@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.10",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/slide/L3.10_s1",
+        "note": "作答：Steam engine power and rotating printing cylinders。利用例句中的并列路标词 first ... and second ... 能快速定位两项十九世纪印刷革新，cylinder 为本课目标词，其余词汇和句式均在 B1→B2 水平内，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/slide/L3.10_s2",
+        "note": "作答：Marketing factors play a larger role in setting final book prices. 句首与句尾因果逻辑清晰（Because ... lowered production expenses sharply, marketing factors ...），academic 为本课目标词，语法与语义匹配均可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/slide/L3.10_s3",
+        "note": "作答：It limits entry strictly to employees working for the owning firm. 通过 Unlike 对比结构能准确锁定主句核心对象 private corporate library，restricts entry to its own staff 同义改写为 limits entry strictly to employees working for the owning firm，无生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/microReading",
+        "note": "作答：将可重复组合的活动金属字母固定在框架内拼印页面。短文围绕本课目标词（literacy, typesetting, patent, cylinder, preserve, academic, commodity）展开，时间线清晰（15世纪古腾堡→19世纪→20世纪→现代），flatbed 等词可通过上下文推断，阅读无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/0:paraphrase_reflex",
+        "note": "作答：protect cultural records for future readers -> preserve knowledge for coming generations；deliver books to remote villages -> take reading materials to rural areas；cost nothing to join locally -> provide free public library cards；arrange stories alphabetically -> sort fiction by the writer's surname。preserve 为本课目标词，其余均为 B1→B2 常见词汇，配对顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/1:svo_spotter",
+        "note": "作答：Gutenberg（主语核心名词）、improved（谓语动词）、presses（宾语核心名词）。指令明确，简单句主谓宾结构清晰，能够准确识别。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/2:multi_question_passage",
+        "note": "作答：q1 选 by using subject number systems such as the Dewey decimal system.；q2 选 by pressing written signs onto hardened tablets instead of paper.；q3 选 Global health restrictions affecting daily branch services；q4 选 It is open solely to employees working for that private company.。文章结构与段落主题清楚，本课目标词 literacy, preserve, decimal, academic 在语境中自然复现，monasteries 可结合 Christian monks 理解，整体符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/3:tfng_guided",
+        "note": "作答：FALSE。原文明确指出 academic libraries usually do not keep general fiction or children's books unless those works are being studied in a course，与题干 mainly fill their shelves with 矛盾，academic 为目标词，被动进行时态在 B1→B2 可理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/4:tfng_guided",
+        "note": "作答：NOT GIVEN。原文仅提到一位德国印刷商获得资金支持并在1810年获得蒸汽印刷机专利，并未将其个人财富与古腾堡进行比较，patent 为本课目标词，判断无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.10/drill/5:dual_mode_sentence_builder",
+        "note": "作答：Public libraries help students build good reading habits and preserve valuable cultural records for future generations. 干扰词块（patented private commodities, carved wooden cylinders）结合了本课目标词但语义明显不符，英文词序与中文提示一致，可顺利拼出完整句子。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

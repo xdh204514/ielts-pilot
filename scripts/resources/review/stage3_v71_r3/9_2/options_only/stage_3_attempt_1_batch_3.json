@@ -1,0 +1,79 @@
+{
+  "attempt": 1,
+  "batchIdx": 3,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跨题细节呼应",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "跨题细节呼应",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跨题细节呼应",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段常见概述",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "顺承机制展开",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "特殊科学机制",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "双受精细节",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "对称互斥选项",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "具体传粉策略",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q15"
+      }
+    ]
+  }
+}

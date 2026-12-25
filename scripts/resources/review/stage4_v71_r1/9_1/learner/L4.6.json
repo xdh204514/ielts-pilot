@@ -1,0 +1,237 @@
+{
+  "unitId": "L4.6",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和例句很清楚，英式委婉否定讲得明白，核心词有注释与译文，承接L4.5态度判断很自然。",
+        "itemId": "L4.6/slide/L4.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，couldn't字面解析很解惑；但Spot on、Fair enough缺单独中文注释。",
+        "itemId": "L4.6/slide/L4.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和例句清晰，compromise与meet halfway注释完整，坡度平缓，解析直指答案。",
+        "itemId": "L4.6/slide/L4.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与Part 3委婉否定用法说明清晰，贴合本课场景。",
+        "itemId": "L4.6/vocab/L4.6_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与重音明确，结合not entirely convinced搭配讲解，易记实用。",
+        "itemId": "L4.6/vocab/L4.6_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用熟悉的doubtful类比释义，音节划分清楚，降低了C1词的记忆门槛。",
+        "itemId": "L4.6/vocab/L4.6_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双写p拼写提醒和名词approval拓展很实用，释义清楚。",
+        "itemId": "L4.6/vocab/L4.6_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出reach a compromise核心搭配，词性与音节标注重难点清楚。",
+        "itemId": "L4.6/vocab/L4.6_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解直观，兼顾学术论点与证件有效两层词义，好记。",
+        "itemId": "L4.6/vocab/L4.6_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确区分动词义，并补充narrow down the scope搭配，为后文练习铺垫得好。",
+        "itemId": "L4.6/vocab/L4.6_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标出重音并提醒双写n和-aire拼写陷阱，很切中雅思听力痛点。",
+        "itemId": "L4.6/vocab/L4.6_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清晰且有全文译文，但readily、briefings等超纲词缺单注释，末三句偏长且无成分标注。",
+        "itemId": "L4.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配目标清楚；但第2组reliability未在中文中译出，第3组标“反义否定”略不够贴切。",
+        "itemId": "L4.6/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，紧扣板书例句听写两个本课核心词，坡度舒适；语音提示里专业术语略多但能看懂。",
+        "itemId": "L4.6/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "真实英音听写考查未在本课出现也无注释的B2词efficient和易错词definitely，坡度偏陡。",
+        "itemId": "L4.6/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与连读提示实用，考查本课核心词；但revised“修订后的”未注释，易误解为“复习”。",
+        "itemId": "L4.6/drill/3:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法槽位与双写n提示很到位，考查核心词questionnaire；仅revised修订义缺少注释。",
+        "itemId": "L4.6/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚、解析能点破伦理审批干扰项；但音频与选项中hurdle、commuter、ethics等超纲词未注。",
+        "itemId": "L4.6/drill/5:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰；但weighed down、travel grant、sensible call等习语未注，解析也未译。",
+        "itemId": "L4.6/drill/6:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序指引清晰，复用本课词及scope搭配，干扰块合理，收尾巩固坡度舒适。",
+        "itemId": "L4.6/drill/7:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦Part 3学术讨论的赞同、委婉质疑与折中妥协语气，仅引入“否定比较级表最高级赞同（couldn't agree more）”1个新语法表达，承接L4.5顺畅且所有条目指令清晰。主要问题是drill/2真实人声听写直接考查未在本课出现且无注释的B2词efficient及易错词definitely，对A2–B1学习者缺少词汇脚手架；另外两段Part 3单选音频及微阅读中存在hurdle、ethics、sensible call、revised（修订后的）等未注超纲词或习语，建议补充词汇注释。",
+      "newGrammarPoints": [
+        "否定比较级表最高级赞同（couldn't agree more）"
+      ],
+      "vetoes": []
+    }
+  }
+}

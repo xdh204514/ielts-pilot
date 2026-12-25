@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.2",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "三级锚点比喻直观，例句带中译；速测题干清楚，解析同时讲清正确项与两项干扰项的归类，容易听懂。",
+        "itemId": "L3.2/slide/L3.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚，但板书一次塞入多种题型术语，且未给List of Headings注中文；解析清楚说明了正误原因。",
+        "itemId": "L3.2/slide/L3.2_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "沿用上一页熟句降低负担，定位词与考点词区分清楚；例句注释全，速测解析把三项作用讲得很明白。",
+        "itemId": "L3.2/slide/L3.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根拆解清楚，顺带关联反义词rural，方便A2-B1学生对比记忆。",
+        "itemId": "L3.2/vocab/lex:read:urban",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音与中文释义明确，结合“深色城市道路沥青”场景说明，生僻材料词也不难记。",
+        "itemId": "L3.2/vocab/v6:vocab:L3.2:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "发音、音节划分和词义清晰，提示墙体路面语境，直接服务本课定位例句与阅读。",
+        "itemId": "L3.2/vocab/lex:read:concrete",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四音节拆分和重音位置清楚，用“水分受热变水蒸气”解释词义直观，容易理解。",
+        "itemId": "L3.2/vocab/v6:vocab:L3.2:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音和不可数属性标注到位，且衔接L3.1说明其为trees等词的上义词，很实用。",
+        "itemId": "L3.2/vocab/lex:read:vegetation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "按urban+ise+ation拆词非常清晰，还提醒了雅思常考的英式拼写，负担轻。",
+        "itemId": "L3.2/vocab/v6:vocab:L3.2:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节重音与释义清楚，并补充常替换take in，兼顾词义记忆和同义替换训练。",
+        "itemId": "L3.2/vocab/lex:read:absorb",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和常见同义替换countryside交代明确，与urban呼应，易于掌握。",
+        "itemId": "L3.2/vocab/lex:read:rural",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清楚，8个目标词已标注且附全文中译；但moist、paving、domestic未单注，个别句子偏长。",
+        "itemId": "L3.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令具体清晰，句长适中；intense未注释，若误把名词修饰语asphalt当主语中心词，解析可再点破一句。",
+        "itemId": "L3.2/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，复用微阅读原句与本课目标词，难度衔接顺滑；解析明确点出with短语作状语，能避免误选blocks。",
+        "itemId": "L3.2/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣L3.1复盘同义改写且双语注释完整；仅靠标题提示“四连配”略简，第4组未说明little属否定含义。",
+        "itemId": "L3.2/drill/2:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "分步提示清楚且释义了题干难点，解析紧扣“锚点在但考点未提”；片段中greenery、moisture等超纲词缺注释。",
+        "itemId": "L3.2/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与结构指引清楚，词汇均已学过，能有效练主谓一致与定语从句；“动词比较级”措辞略不严谨，无单独错因解析。",
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型标签清晰，解析逐题引原文并点破跨段干扰；短文坡度适中，但stems from、damp、restores未注。",
+        "itemId": "L3.2/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读定位锚点与顺/乱序题型策略，未引入新语法点，紧扣L3.1同义替换且围绕“城市热岛”反复复现8个目标词，整体对A2-B1学习者友好；主要小瑕疵是第2页板书题型术语较密且未给List of Headings注中文，微阅读及实战练习中少量B2词（如moist、greenery、stems from、restores）缺少词级注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

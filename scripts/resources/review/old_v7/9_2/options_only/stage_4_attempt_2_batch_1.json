@@ -1,0 +1,290 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "合理做题策略",
+        "unitKey": "L4.1/slide/L4.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "空间方位对比考点",
+        "unitKey": "L4.1/slide/L4.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "折线转角常见定位",
+        "unitKey": "L4.1/slide/L4.1_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频地标交叉组合",
+        "unitKey": "L4.1/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "语法常识准确",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见名词直觉",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一正确拼写",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见雅思高频词",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见词汇直觉",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "必选条款语气",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "具体名词短语",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "名词词性直觉",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "转折逻辑讲解准确",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见博物馆语境",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "同义替换特征明显",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "场馆常见实际问题",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "场馆储物不足常见",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "折中务实方案",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "学术调研典型干扰",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "学术整理合理动作",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "时态转折分析正确",
+        "unitKey": "L4.5/slide/L4.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见教材缺点表述",
+        "unitKey": "L4.5/slide/L4.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思教材评价常见",
+        "unitKey": "L4.5/slide/L4.5_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "温和正向描述",
+        "unitKey": "L4.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1,
+          3
+        ],
+        "cue": "合理教务改动直觉",
+        "unitKey": "L4.5/drill/4:mcq_multi::multi"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L4.5/drill/5:matching::item0"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "random",
+        "unitKey": "L4.5/drill/5:matching::item1"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "random",
+        "unitKey": "L4.5/drill/5:matching::item2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "导师常建议缩减规模",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "学术讨论常见分歧",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "科研预测试合理做法",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "务实质疑符合常理",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "导师指出规模过大",
+        "unitKey": "L4.6/drill/4:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "精简可行的替代方案",
+        "unitKey": "L4.6/drill/4:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "论文删减章节常见",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "小规模先期试测合理",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正确听力止损策略",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "转折路标词提示重点",
+        "unitKey": "L4.7/slide/L4.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "复数语法搭配自然",
+        "unitKey": "L4.7/slide/L4.7_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "路标加同义替换特征",
+        "unitKey": "L4.7/microReading::cc"
+      }
+    ]
+  }
+}

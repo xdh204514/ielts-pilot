@@ -1,0 +1,232 @@
+{
+  "unitId": "L2.4",
+  "stageId": "stage_2",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "答案正确，但板书“-ed+介词99%是被动”略绝对；选项2直接泄露答案，选项1非动词干扰偏弱。",
+        "itemId": "L2.4/slide/L2.4_s1",
+        "objectiveIds": [
+          "L2.4_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案准确；-ing定语常由which+动词简化，板书称删who/which+be略不严谨；选项1措辞略泄题。",
+        "itemId": "L2.4/slide/L2.4_s2",
+        "objectiveIds": [
+          "L2.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案正确；解析将逗号连双谓语称Comma Splice术语略不严谨（指连两独立分句）；选项0措辞略泄题。",
+        "itemId": "L2.4/slide/L2.4_s3",
+        "objectiveIds": [
+          "L2.4_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义准确；但词素拆解“mate(动词化)”不严谨，动词后缀实为-ate（源于automation逆构）。",
+        "itemId": "L2.4/vocab/starter:rvocab:1979",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.4/vocab/starter:rvocab:2528",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.4/vocab/starter:rvocab:1479",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.4/vocab/starter:rvocab:2056",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.4/vocab/starter:rvocab:2461",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.4/vocab/starter:rvocab:0447",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.4/vocab/v6:vocab:L2.4:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.4/vocab/starter:rvocab:0130",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案正确；但选项0泄题、选项2误称定语strict为表语，末句achieve higher标modifier亦不准。",
+        "itemId": "L2.4/microReading",
+        "objectiveIds": [
+          "L2.4_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.4/drill/0:svo_spotter",
+        "objectiveIds": [
+          "L2.4_s1",
+          "L2.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案键唯一准确；但中文因果链第2步“自动接管繁琐的数据核对工作”在英文模板中完全缺失，中英对应略不完整。",
+        "itemId": "L2.4/drill/1:causal_chain_builder",
+        "objectiveIds": [
+          "L2.4_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目与答案准确唯一；但grammarHint直接写出完整英文答案句，建议仅给结构提示以免泄题。",
+        "itemId": "L2.4/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L2.4_s1",
+          "L2.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目与答案准确唯一；但grammarHint直接给出完整英文原句，建议改为句法结构提示以免泄题。",
+        "itemId": "L2.4/drill/3:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L2.4_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同义替换配对准确贴合雅思阅读；仅workforce配对的ruleType标“上下义释义”略不准，实为概念释义。",
+        "itemId": "L2.4/drill/4:paraphrase_reflex",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

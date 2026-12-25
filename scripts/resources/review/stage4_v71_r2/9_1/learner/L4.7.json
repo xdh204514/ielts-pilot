@@ -1,0 +1,226 @@
+{
+  "unitId": "L4.7",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "路标与小标题定位清晰，例句译文和解析到位；仅测验干扰项 Dunes 未注中文，但不影响作答。",
+        "itemId": "L4.7/slide/L4.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "红灯信号词归纳实用，解析紧扣题干；测验句中 concrete、wetlands 答题前未注中文。",
+        "itemId": "L4.7/slide/L4.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单复数双保险清晰实用，introduced 有释义；仅 Flightless、wildlife 未注中文。",
+        "itemId": "L4.7/slide/L4.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词性和可数复数拼写提醒完整，紧扣本课动物生态语境，记忆负担适中。",
+        "itemId": "L4.7/vocab/lex:read:predator",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分与释义清晰，紧贴本课主题；若补充可数属性提示会更呼应黑板第3页。",
+        "itemId": "L4.7/vocab/lex:read:habitat",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注重音位置并明确强调不可数、绝不加复数 -s，直接对应 Part 4 高频丢分点。",
+        "itemId": "L4.7/vocab/lex:listen:scene_history_architecture:erosion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4音节拆解清楚，补充了固定搭配 vulnerable to，在本课微阅读和练习中复现率高。",
+        "itemId": "L4.7/vocab/lex:listen:scene_environment_wildlife:vulnerable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词拆分 draw+back 直观好记，并直接给出同义替换 disadvantage，非常实用。",
+        "itemId": "L4.7/vocab/v6:vocab:L4.7:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解清楚，同时补充动词 migrate，正好衔接后续同义替换训练。",
+        "itemId": "L4.7/vocab/lex:read:migration",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音与不可数规则说明清楚，举例贴合土壤与种子场景，容易掌握。",
+        "itemId": "L4.7/vocab/lex:listen:scene_history_architecture:moisture",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确，且严谨说明通常不可数、指多种沉积层时可数，避免了绝对化误导。",
+        "itemId": "L4.7/vocab/lex:listen:scene_environment_wildlife:sediment",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "8个目标词全覆盖，全篇译文和理解题解析到位；第6句偏长，mangrove等词仅靠全译理解。",
+        "itemId": "L4.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换紧扣本课核心词，标注替换类型并附中文对照，坡度平稳、一看就懂。",
+        "itemId": "L4.7/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣换行路标与两个不可数目标词，提示清晰；但句中 scatters 未注中文且无全句译文。",
+        "itemId": "L4.7/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "真实澳音+政法题材较突兀且脱离本课词汇，虽给足释义与拼写提示，但含术语标签且缺全句解析。",
+        "itemId": "L4.7/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提供全句译文和 introduced 释义，精准巩固无冠词复数 predators，引导非常友好。",
+        "itemId": "L4.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰训练 By contrast 路标与不可数词 moisture；句中 reflect 未注中文且无译文。",
+        "itemId": "L4.7/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三标题实战模拟贴合 Part 4，解析逐空讲透路标与单复数；dense、bare 等词未注。",
+        "itemId": "L4.7/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣核心句架与词汇，指令清楚；retain 首次出现未单注，且提示直接给出完整语序和陌生术语。",
+        "itemId": "L4.7/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "整体从 L4.6 Part 3 过渡到 Part 4 坡度合理，核心是路标预警策略，仅聚焦 1 个单复数验算语法点，8 个生态词汇复现率极高；主要可优化项是 Drill 2 政法真实澳音题材略显跳脱且缺完整解析，以及少量 B2 伴生词（如 scatters、retain、dense）可补充释义。",
+      "newGrammarPoints": [
+        "无冠词可数名词泛指复数与高频不可数名词辨析"
+      ],
+      "vetoes": []
+    }
+  }
+}

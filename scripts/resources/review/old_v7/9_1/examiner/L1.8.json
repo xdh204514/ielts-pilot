@@ -1,0 +1,233 @@
+{
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "雅思听力（含机考）不区分大小写，小写专有名词并不判零分；板书与解析所述评分规则有误，C项在机考实可得分。",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "objectiveIds": [
+          "L1.8_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 3,
+          "ielts_relevance": 4,
+          "key_correctness": 2,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/slide/L1.8_s2",
+        "objectiveIds": [
+          "L1.8_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "快检题准确；板书称 a/an 后“必是”单数名词略绝对（空后若有名词时可填形容词，且 a 看辅音音素）。",
+        "itemId": "L1.8/slide/L1.8_s3",
+        "objectiveIds": [
+          "L1.8_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标词义贴合雅思，但 Wednesday 仅两音节，syllables 拆三块属拼写助记而非音节划分。",
+        "itemId": "L1.8/vocab/starter:listen:0182",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/starter:listen:0183",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/v6:vocab:L1.8:03",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/starter:listen:0720",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/v6:vocab:L1.8:05",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/starter:listen:0694",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/vocab/starter:listen:0016",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标词义与不可数考点准确，但构词拆分应为 equip+ment，将 quip 标为“配备”属伪词根拆解。",
+        "itemId": "L1.8/vocab/starter:listen:0035",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/microReading",
+        "objectiveIds": [
+          "L1.8_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音频与模板中 fourteenth February 不符合地道英语，应加 the...of；三词答案键无误。",
+        "itemId": "L1.8/drill/0:sentence_dictation",
+        "objectiveIds": [
+          "L1.8_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/drill/1:sentence_dictation",
+        "objectiveIds": [
+          "L1.8_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.8/drill/2:guided_listening_cloze",
+        "objectiveIds": [
+          "L1.8_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案键准确；提示称 every ___ morning“必填”星期略绝对（如 other 亦可）。",
+        "itemId": "L1.8/drill/3:guided_listening_cloze",
+        "objectiveIds": [
+          "L1.8_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示含“美术馆”但答案漏译，且“在周三上午”未体现复数 mornings；语法提示直接泄题。",
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L1.8_s1",
+          "L1.8_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 3,
+          "ielts_relevance": 4,
+          "key_correctness": 2,
+          "task_fidelity": 3
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

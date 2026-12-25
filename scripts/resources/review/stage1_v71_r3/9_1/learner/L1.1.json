@@ -1,0 +1,202 @@
+{
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "题干清楚，例句简单有译文；解析列清3处连读及音标，但把the desk说成“辅音接辅音”略有偏差。",
+        "itemId": "L1.1/slide/L1.1_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "概念解释通俗，例词均附中文和译文，题目清晰，解析给出各选项音标对比，能直接看懂对错。",
+        "itemId": "L1.1/slide/L1.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三种尾音规则清晰，例句简单有译文；解析点出work以清辅音/k/结尾并对照两项干扰音，易懂。",
+        "itemId": "L1.1/slide/L1.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和释义齐全，主重音标示清楚，提醒nun不含字母o对避开常见拼写错误很实用。",
+        "itemId": "L1.1/vocab/L1.1_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、词性、释义和音节切分清晰，双写c的拼写提示实用，符合A2-B1入门难度。",
+        "itemId": "L1.1/vocab/L1.1_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分与首音节重音标示明确，双写l提示易记，紧扣本课语音主题。",
+        "itemId": "L1.1/vocab/L1.1_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "rhythm拼写较易错，卡片给全音标、音节和rh/y拼写提示，对A2-B1学习者很友好。",
+        "itemId": "L1.1/vocab/L1.1_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、释义和音节划分清楚，专门提示英式-logue结尾，贴合雅思英式语音与拼写需求。",
+        "itemId": "L1.1/vocab/L1.1_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标和释义准确，点出第二音节重音及ea发长元音/iː/，恰好呼应本课长短元音内容。",
+        "itemId": "L1.1/vocab/L1.1_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与释义完整，补充英式名动拼写差异（practice/practise），非常实用。",
+        "itemId": "L1.1/vocab/L1.1_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文简短易读，复现全部7个目标词且附完整译文；问题直观，解析直接定位原文依据，好懂。",
+        "itemId": "L1.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务直观，3组词从板书原词拓展到fill/feel，每词都有音标和释义，口型时长提示很管用。",
+        "itemId": "L1.1/drill/0:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务清楚，每词均附音标与中文；由think/sink拓展两组词，咬舌与平舌提示直观实用。",
+        "itemId": "L1.1/drill/1:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "模板直观，复用板书pick up an apple难度友好；但提示略术语，未标连读切分，排错帮助略弱。",
+        "itemId": "L1.1/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "模板明确，结合worked/needed与目标词practice，坡度自然；语音提示精准对应两空尾音规则。",
+        "itemId": "L1.1/drill/3:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与语序提示清晰，复用板书例句难度温和；覆盖了时态和语序，但未说明为何排除复数干扰项。",
+        "itemId": "L1.1/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示讲清地点+时间语序，但板书未铺垫；中文未提示复数，也未说明排除单数与三单干扰项的原因。",
+        "itemId": "L1.1/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为第一课语音破冰课，3张板书均讲语音规则（辅元连读、最小对立词、-ed尾音读法），未引入新语法点，无语法超载。整体词汇与篇幅对A2–B1学习者友好，复现紧密；主要小改进点在造句题5（地点+时间语序未在板书铺垫，且缺少对单复数与三单干扰项的错因说明）及板书1解析中the desk归类小偏差。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

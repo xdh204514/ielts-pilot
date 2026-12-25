@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "丹麦可再生能源常识",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "家庭回收玻璃常见话题",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "公交下降经典趋势",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "通勤表述更具体",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "两降一升选温和下降",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "电子书反超纸质书常识",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "风电超越天然气常识",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见主导交通份额",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "博物馆占文化预算大头",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "医疗高于交通支出比例",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "无特征选中间项",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "地图题典型现在完成时",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "地道方位词adjacent",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "旧建筑改造语义自然",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "回收闭环首尾逻辑完整",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "结合微阅读金属管线索",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "质检先外观后耐热逻辑",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "海水淡化冷凝盘管",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "拥堵与公交经典话题",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "艺术与科学预算经典",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "青少年无偿服务真题",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见城市对比",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "主题句无连接词特征",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "主题句无连接词特征",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "衔接前页交通拥堵主题",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "同单元偏重传统价值",
+        "unitKey": "L5.8/slide/L5.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "契合线上线下教学对比",
+        "unitKey": "L5.8/slide/L5.8_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "医学AI与人工判断经典",
+        "unitKey": "L5.8/slide/L5.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "含医疗与建筑双高频词",
+        "unitKey": "L5.8/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "两反对一支持选动物天性",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "明确表达个人平衡观点",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "混合办公契合双方诉求",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "混合办公常涉在职父母",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "无现金社会老年人障碍",
+        "unitKey": "L5.10/slide/L5.10_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "数字支付即时速度核心",
+        "unitKey": "L5.10/slide/L5.10_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "承接上页支付提速逻辑",
+        "unitKey": "L5.10/slide/L5.10_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "电子收银契合无现金普及",
+        "unitKey": "L5.10/microReading::cc"
+      }
+    ]
+  }
+}

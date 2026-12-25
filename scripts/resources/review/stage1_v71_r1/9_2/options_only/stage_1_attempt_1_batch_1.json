@@ -1,0 +1,233 @@
+{
+  "attempt": 1,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "辅音加元音连读",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "长短元音对比不同",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "ed发/ɪd/音",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见词性考点",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "词性重音区分",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "un-否定前缀",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "re-表再一次",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "-ful后缀含义",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "数值居中",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一动词三单",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一缺be动词句",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "三单动词形式",
+        "unitKey": "L1.4/slide/L1.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "时间居中",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见时间介词",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "by bus正确搭配",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "数值居中",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "现在完成时考点",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "一般过去时形式",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "现在完成时形式",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "年份居中",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "-teen重音常考",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "double数字听写",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "英国邮编标准格式",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "数值居中",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "唯一正确拼写",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "advice不可数用法",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "词尾浊辅音/z/",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项",
+        "unitKey": "L1.8/microReading::cc"
+      }
+    ]
+  }
+}

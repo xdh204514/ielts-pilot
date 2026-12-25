@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "如果图表只有单一时间点（或无年份），绝对不能写 rose / dropped（根本没有时间变化）！... Domestic water consumption rose rapidly from 12% in India to 64% in the UK.",
+        "note": "静态表格禁止使用 rose 等动态涨跌词，且跨国比较不能使用“从A国上升到B国”。",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "At 62%, the share in Country A was more than twice as high as that in Country B (28%).（注意代词 that 指代前面的 the share，绝不能漏！）",
+        "note": "the literacy rate 为单数名词短语，用单数代词 that 指代，保持比较对象对等。",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Healthcare and education accounted for moderate shares, at 18% and 15% respectively.",
+        "note": "respectively 要求前面并列项与后面数值顺序严格一一对应且数量相等。",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "essential living costs dominate... reveals a stark disparity... representing a twofold proportion... and nearly triple the 13%... standing at 15% and 12% respectively... remains marginal... almost negligible",
+        "note": "对应范文中主导与落差、倍数比较、respectively 打包中游及收束极小项三个动作。",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "answer": "Housing expenditure dominates metropolitan household budgets at 44%, whereas entertainment constitutes only a marginal 5%.",
+        "evidence": "中文要求：住房支出以 44% 占据大都市家庭预算的主导地位，而娱乐仅占微不足道的 5%。句法主干：Housing expenditure dominates ..., whereas entertainment constitutes only ....",
+        "note": "排除干扰词块 increased to 44% 和 constitutes for。",
+        "unitKey": "L5.3/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "At 82%, the proportion of water used for agriculture in India was more than twice as high as that in France.",
+        "evidence": "中文要求：印度农业用水的比例高达 82%，是法国该项比例的两倍多。句法主干：At 82%, the proportion of water ... was more than twice as high as that in France.",
+        "note": "at 82%, 置于句首作状语，排除干扰词块 twice higher than France 和 those in France。",
+        "unitKey": "L5.3/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Healthcare and education constituted moderate shares of public spending, at 18% and 15% respectively, while defence spending remained negligible.",
+        "evidence": "中文要求：医疗和教育占公共支出的中等份额，分别为 18% 和 15%，而国防支出微乎其微。句法主干：Healthcare and education constituted moderate shares ..., at 18% and 15% respectively, while defence spending remained negligible.",
+        "note": "排除干扰词块 respective at 18% and 15% 和 was 18% country。",
+        "unitKey": "L5.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "disparity",
+        "evidence": "表格揭示了城乡家庭在教育投入上的鲜明差距；句法主干：The table reveals a stark [disparity] in educational spending",
+        "note": "从 wordBank 中选出与“差距”及搭配 a stark ... 相符的名词 disparity。",
+        "unitKey": "L5.3/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "negligible",
+        "evidence": "而偏远地区该项占比依然微乎其微；句法主干：as rural tutoring expenditure remains almost [negligible] at 2%.",
+        "note": "从 wordBank 中选出与“微乎其微”及 remains almost ... 相符的形容词 negligible。",
+        "unitKey": "L5.3/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "makes up 36% of -> constitutes 36% of",
+        "note": "constitute 与 make up 同义，表示“占……比例”。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "a huge gap between -> a stark disparity between",
+        "note": "a stark disparity between 同义改写 a huge gap between。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "too tiny to matter -> almost negligible",
+        "note": "almost negligible 同义改写 too tiny to matter。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "in the exact order listed -> respectively",
+        "note": "respectively 表示“按所列顺序分别地”。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

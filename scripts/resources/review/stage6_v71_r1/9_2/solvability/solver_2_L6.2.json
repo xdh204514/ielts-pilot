@@ -1,0 +1,148 @@
+{
+  "solver": 2,
+  "unitId": "L6.2",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Part 1 是破冰快问快答！最佳长度 = 15~22 秒（2~3 句短话）",
+        "note": "Part 1 日常快答对应索引 1",
+        "unitKey": "L6.2/slide/L6.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "**不太感冒**：Not really, loud venues are not quite my cup of tea.",
+        "note": "It is not quite my cup of tea. 对应索引 2",
+        "unitKey": "L6.2/slide/L6.2_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "就能在一句话中自然展示过去习惯 used to、对比连词 whereas 与现在时高分动词 prioritise。",
+        "note": "whereas 对应索引 0",
+        "unitKey": "L6.2/slide/L6.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "For instance, an adult learner who confuses the opening sounds in light and right can dedicate two weeks to short daily drills on those specific pairs before moving on to final consonant endings.",
+        "note": "light 与 right 的开头辅音对应索引 1",
+        "unitKey": "L6.2/microReading::cc"
+      },
+      {
+        "answer": "After a hectic day, sitting in a cosy cafe is my go-to way to unwind.",
+        "evidence": "中文要求：“在忙碌紧凑的一天结束后，坐在温馨的咖啡馆里是我首选的解压方式。”；句法主干：After a hectic day, + sitting in a cosy cafe (动名词单数主语) + is my go-to way + to unwind.",
+        "note": "排除干扰词块 to unwinding 与 are my go-to way",
+        "unitKey": "L6.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "I used to watch films late at night, whereas nowadays I prioritise going to bed early before my morning commute.",
+        "evidence": "中文要求：“我以前常在深夜看电影，而如今我会在我的早间通勤前优先保证早睡。”；句法主干：I used to watch films late at night, whereas nowadays I prioritise going to bed early before my morning commute.",
+        "note": "排除干扰词块 I use to watching 与 whereas nowadays I prioritising",
+        "unitKey": "L6.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "very busy and full of tasks 对应 hectic（忙碌紧张的）。",
+        "note": "hectic 对应索引 0",
+        "unitKey": "L6.2/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "relax after a tiring workday 对应 unwind（放松、解压），如教学例句 \"It is my go-to way to unwind after work.\"",
+        "note": "unwind 对应索引 2",
+        "unitKey": "L6.2/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "warm and comfortable indoors 对应 cosy（温馨舒适的），如教学例句 \"unwind in a cosy room after work.\"",
+        "note": "cosy 对应索引 3",
+        "unitKey": "L6.2/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "lively and full of energy 对应 vibrant（充满活力的）。",
+        "note": "vibrant 对应索引 1",
+        "unitKey": "L6.2/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Recycling is the industrial process of recovering scrap materials and transforming waste into new useful products rather than throwing them away permanently. ... Waste experts stress that recycling should not be confused with simple reuse.",
+        "note": "Paragraph A 主旨为定义回收并区分回收与再利用（索引 1）",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "Historically, sorting teams separated containers by hand, which required manufacturers to print small identification symbols on the base of every recyclable bottle and tub. Today, automatic camera machines scan moving belts and blow separate plastic categories into different channels at high speed.",
+        "note": "Paragraph D 主旨为塑料的人工与自动分拣（索引 3）",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q2"
+      },
+      {
+        "answer": "5",
+        "evidence": "More frequently, the powder is heated, blended with chosen colour shades, and fed into a shaping machine that forms uniform small pellets. ... Unlike natural timber that can rot in wet soil, recycled plastic wood resists damp conditions and insects, making it widely popular for water pipes, rubbish bins, floor covers, playground equipment, and weatherproof park seating across public gardens.",
+        "note": "Paragraph F 主旨为将干净塑料颗粒制成耐候防潮产品（索引 5）",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Waste experts stress that recycling should not be confused with simple reuse. When someone gives an old wool coat to a charity shop or turns a glass jar into a pencil holder, the item keeps its original physical form without factory processing.",
+        "note": "FALSE（索引 1）：把旧羊毛大衣捐给慈善商店属于 simple reuse，而非 industrial recycling",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Second, making goods from recovered scrap normally demands much less raw metal, wood, or oil and uses far less electricity than producing items from fresh natural resources.",
+        "note": "TRUE（索引 0）：与原文 uses far less electricity 一致",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph D 仅提及 Historically, sorting teams separated containers by hand... Today, automatic camera machines scan moving belts and blow separate plastic categories into different channels at high speed. 全文未提及维护成本对比或欧洲城市。",
+        "note": "NOT GIVEN（索引 2）：原文未比较自动分拣与人工分拣的维护成本，也未提及欧洲城市",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "Thick rigid items such as milk bottles are fed into heavy cutting machines that chop the containers into fine powder or small bits. Thin flexible films behave differently inside standard blades, so soft wrappings require specialised cutting equipment designed to slice flexible sheets without blocking the machine.",
+        "note": "FALSE（索引 1）：薄软塑料膜需要专门的切割设备，并非与硬质奶瓶使用完全相同的标准研磨机",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q7"
+      },
+      {
+        "answer": "composting",
+        "evidence": "Natural garden waste, including fallen leaves and kitchen vegetable scraps, can also be returned to productive use through composting, which turns plant waste into rich soil for gardens and farms.",
+        "note": "ONE WORD ONLY：原文原词 composting",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q8"
+      },
+      {
+        "answer": "symbols",
+        "evidence": "Historically, sorting teams separated containers by hand, which required manufacturers to print small identification symbols on the base of every recyclable bottle and tub.",
+        "note": "ONE WORD ONLY：由 small identification symbols 取核心名词原词 symbols",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q9"
+      },
+      {
+        "answer": "pellets",
+        "evidence": "More frequently, the powder is heated, blended with chosen colour shades, and fed into a shaping machine that forms uniform small pellets. Uniform pellets flow smoothly through factory moulds and are easy to store, weigh, and ship in large loads.",
+        "note": "ONE WORD ONLY：原文原词 pellets",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q10"
+      },
+      {
+        "answer": "3",
+        "evidence": "Household waste studies suggest that an average urban resident generates roughly two kilograms of rubbish every day, and approximately seven percent of that daily total consists of plastic containers and wrappings suitable for recovery.",
+        "note": "约占每日垃圾总量的 7%，对应索引 3",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "Clean separation at this washing stage is crucial because even tiny traces of paper fibre or dirt can weaken the finished product.",
+        "note": "残留污物会削弱最终再生产品的强度，对应索引 0",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q12"
+      },
+      {
+        "answer": "1",
+        "evidence": "Unlike natural timber that can rot in wet soil, recycled plastic wood resists damp conditions and insects, making it widely popular for water pipes, rubbish bins, floor covers, playground equipment, and weatherproof park seating across public gardens.",
+        "note": "耐潮湿环境且防虫蛀，对应索引 1",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q13"
+      }
+    ]
+  }
+}

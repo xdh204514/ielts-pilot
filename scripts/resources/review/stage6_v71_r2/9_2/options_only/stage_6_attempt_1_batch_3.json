@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "batchIdx": 3,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          3
+        ],
+        "cue": "首段常写危机",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "溯源铺垫机制",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "具体病例承接",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "指代具体细节",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "因果解释机制",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q13"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "让步警示句式",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q14"
+      }
+    ]
+  }
+}

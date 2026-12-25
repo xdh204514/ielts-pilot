@@ -1,0 +1,204 @@
+{
+  "unitId": "L6.2",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解和例句注释清晰，坡度自然，解析兼顾正误项；仅自测干扰项C含未注学术超纲词。",
+        "itemId": "L6.2/slide/L6.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "表态词伙实用，解析能讲清错因；仅curl up、scarce、racket等词未给注释。",
+        "itemId": "L6.2/slide/L6.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正片只讲今昔对比，自测突考未讲的“场景分层法”；bulky等未注，且解析未说明B项为何不对。",
+        "itemId": "L6.2/slide/L6.2_s3",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分、词根记忆与常见搭配注释清楚，贴合Part 1口语高频需求。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义、音标与“松开发条”的构词助记很直观，难度适合A2–B1口语升级。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与使用场景清楚，还贴心提示了英美拼写差异（cosy/cozy）。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与词根助记清楚，标注了家乡街区等适用场景，易懂好记。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "名动双词性释义及morning commute搭配清晰，难度平顺。",
+        "itemId": "L6.2/vocab/starter:rvocab:1848",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟词priority引出动词后缀，音节拆分明确，便于A2–B1掌握。",
+        "itemId": "L6.2/vocab/starter:rvocab:0265",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由occasion推导词义，音节划分细致，替代sometimes很实用。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "名曰微阅读实为近800词学术长文且末段不分段，几十个C2语言学术语无注释，坡度陡升。",
+        "itemId": "L6.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 1,
+          "gradient": 1,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，三句短话长度适中且逐句配中文翻译，自然复现本课4个目标词。",
+        "itemId": "L6.2/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主题与本课今昔对比紧扣，逐句配有中文译文，语长与词汇难度过渡平缓。",
+        "itemId": "L6.2/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，紧扣本课词伙与板书句式；提示标出动名词主语，但未明说干扰项错因。",
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课今昔对比句型，词义清晰；但提示直接照搬英文答案，未解释be used to等错因。",
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换紧扣本课核心口语词，附中文释义与升级标签，巩固效果好。",
+        "itemId": "L6.2/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与口语课脱节，突现845词水文工程长文且零注释，含几十个C2术语，难度断崖跳升。",
+        "itemId": "L6.2/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 1,
+          "gradient": 1,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课仅引入1个新语法点（used to + whereas 今昔对比句式），口语板书、词汇卡与前5项口语/组句/替换练习整体顺滑实用（仅第3页自测突提未讲的“场景分层法”、组句3提示未讲错因）。但微阅读与末项阅读冲刺存在严重断层：微阅读塞入近800词含大量未注C2语言学术语的长文，末项更突现845词零注释的水文工程学术阅读，生词量与篇幅均远超A2–B1坡度。",
+      "newGrammarPoints": [
+        "used to 过去习惯与 whereas 今昔对比句式"
+      ],
+      "vetoes": []
+    }
+  }
+}

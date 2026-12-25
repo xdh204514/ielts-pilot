@@ -1,0 +1,160 @@
+{
+  "solver": 2,
+  "unitId": "L6.2",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "一口气说一分钟又会打乱考官节奏。",
+        "note": "选项 1（容易打乱考官原本的提问推进节奏）与讲解原文直接对应。",
+        "unitKey": "L6.2/slide/L6.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "不太感冒：Not really, loud venues are not quite my cup of tea.",
+        "note": "选项 2（It is not quite my cup of tea.）对应委婉表达“不太合我胃口”。",
+        "unitKey": "L6.2/slide/L6.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "I used to + 过去习惯, whereas nowadays I prioritise + 当下习惯",
+        "note": "选项 1 完整使用了 I used to + 过去习惯, whereas nowadays I prioritise + 当下习惯 结构。",
+        "unitKey": "L6.2/slide/L6.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Equally helpful is splitting broad questions by context: explaining that you rely on online apps for heavy household supplies while browsing local shops for fresh fruit sounds natural and balanced within twenty seconds.",
+        "note": "原文以 browsing local shops for fresh fruit 对应“逛本地小店”，对应选项 1（当季的本地新鲜水果）。",
+        "unitKey": "L6.2/microReading::cc"
+      },
+      {
+        "answer": "After a hectic day, sitting in a cosy cafe is my go-to way to unwind.",
+        "evidence": "中文要求：在忙碌紧凑的一天结束后，坐在温馨的咖啡馆里是我首选的解压方式。句法主干：After a hectic day (时间状语), sitting in a cosy cafe (动名词单数主语) is my go-to way (系表) to unwind (不定式定语).",
+        "note": "排除错误形式 to unwinding 与复数谓语 are my go-to way；after a hectic day, 自带逗号置于句首。",
+        "unitKey": "L6.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Definitely, grabbing an iced coffee before my morning commute starts a hectic workday smoothly.",
+        "evidence": "中文要求：当然，在早间通勤前买一杯冰咖啡能让忙碌的工作日顺畅开启。句法主干：Definitely (态度副词), grabbing an iced coffee before my morning commute (动名词单数主语) starts (三单谓语) a hectic workday (宾语) smoothly (方式副词).",
+        "note": "排除原形 start a hectic workday 与形容词 smooth；definitely, 自带逗号置于句首。",
+        "unitKey": "L6.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "I used to watch films late at night, whereas nowadays I prioritise going to bed early for my morning commute.",
+        "evidence": "中文要求：我以前常在深夜看电影，而如今我会优先保证早睡以应对早间通勤。句法主干：I used to watch films late at night, whereas nowadays I prioritise going to bed early for my morning commute.",
+        "note": "排除语法错误词块 I use to watching 与 whereas nowadays I prioritising。",
+        "unitKey": "L6.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "I used to read printed magazines on weekends, whereas nowadays I prioritise listening to podcasts on my commute.",
+        "evidence": "中文要求：我以前常在周末阅读纸质杂志，而如今我优先在通勤路上听播客。句法主干：I used to read printed magazines on weekends, whereas nowadays I prioritise listening to podcasts on my commute.",
+        "note": "prioritise 后接动名词 listening，排除 I used to reading printed magazines 与 to listen to podcasts on my commute。",
+        "unitKey": "L6.2/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "a very busy daily routine full of urgent tasks -> a hectic daily schedule",
+        "note": "very busy / full of urgent tasks 同义改写为 hectic；daily routine 同义改写为 daily schedule。",
+        "unitKey": "L6.2/drill/6:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "to relax calmly after a long and exhausting workday -> to unwind after tiring work",
+        "note": "relax calmly 同义改写为 unwind；exhausting workday 同义改写为 tiring work。",
+        "unitKey": "L6.2/drill/6:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "a warm, quiet, and comfortable small room indoors -> a cosy indoor living space",
+        "note": "warm, quiet, and comfortable 同义改写为 cosy；small room indoors 同义改写为 indoor living space。",
+        "unitKey": "L6.2/drill/6:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "a lively local market full of bright energy -> a vibrant street market",
+        "note": "lively / full of bright energy 同义改写为 vibrant；local market 对应 street market。",
+        "unitKey": "L6.2/drill/6:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Historically, sorting teams separated containers by hand, which required manufacturers to print small identification symbols on the base of every recyclable bottle and tub. Today, automatic camera machines scan moving belts and blow separate plastic categories into different channels at high speed.",
+        "note": "D 段介绍历史上的人工分类与如今的自动化光学分拣，对应选项 0。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Communities invest in city recycling programmes for two closely linked environmental and economic reasons. First, ... saving scarce urban land ... Second, ... uses far less electricity ...",
+        "note": "B 段阐述社区回收节省城市土地并降低电力消耗，对应选项 2。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "After drying, recycling plants have two main commercial pathways for the recovered material. In some markets, clean dried powder is bagged and sold directly to specialist workshops. More frequently, the powder is heated, blended with chosen colour shades, and fed into a shaping machine that forms uniform small pellets.",
+        "note": "F 段讲解干燥粉末与再生颗粒的两种商业去向，对应选项 1。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Waste experts stress that recycling should not be confused with simple reuse. When someone gives an old wool coat to a charity shop or turns a glass jar into a pencil holder, the item keeps its original physical form without factory processing.",
+        "note": "按 TFNG 标准顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN），题干与原文“属于简单 reuse 而非 recycling”相矛盾，选 1 (FALSE)。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Second, making goods from recovered scrap normally demands much less raw metal, wood, or oil and uses far less electricity than producing items from fresh natural resources.",
+        "note": "按 TFNG 标准顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN），题干与原文一致，选 0 (TRUE)。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Historically, sorting teams separated containers by hand, which required manufacturers to print small identification symbols on the base of every recyclable bottle and tub. Today, automatic camera machines scan moving belts and blow separate plastic categories into different channels at high speed.",
+        "note": "按 TFNG 标准顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN），全文未提及自动化光学分拣机的维护成本对比，也未提及 European cities，选 2 (NOT GIVEN)。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "Thick rigid items such as milk bottles are fed into heavy cutting machines that chop the containers into fine powder or small bits. Thin flexible films behave differently inside standard blades, so soft wrappings require specialised cutting equipment designed to slice flexible sheets without blocking the machine.",
+        "note": "按 TFNG 标准顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN），原文说明薄软薄膜（如购物袋）需要专用切割设备而非与硬质奶瓶相同的标准机器，与题干矛盾，选 1 (FALSE)。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q7"
+      },
+      {
+        "answer": "composting",
+        "evidence": "Natural garden waste, including fallen leaves and kitchen vegetable scraps, can also be returned to productive use through composting, which turns plant waste into rich soil for gardens and farms.",
+        "note": "严格遵守 ONE WORD ONLY，摘抄原文原词 composting。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q8"
+      },
+      {
+        "answer": "symbols",
+        "evidence": "Historically, sorting teams separated containers by hand, which required manufacturers to print small identification symbols on the base of every recyclable bottle and tub.",
+        "note": "严格遵守 ONE WORD ONLY，空前有 small，摘抄原文名词中心词 symbols。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q9"
+      },
+      {
+        "answer": "pellets",
+        "evidence": "More frequently, the powder is heated, blended with chosen colour shades, and fed into a shaping machine that forms uniform small pellets. Uniform pellets flow smoothly through factory moulds and are easy to store, weigh, and ship in large loads.",
+        "note": "严格遵守 ONE WORD ONLY，摘抄原文原词 pellets。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q10"
+      },
+      {
+        "answer": "3",
+        "evidence": "Household waste studies suggest that an average urban resident generates roughly two kilograms of rubbish every day, and approximately seven percent of that daily total consists of plastic containers and wrappings suitable for recovery.",
+        "note": "原文为 approximately seven percent of that daily total，对应选项 3（About seven percent of the daily waste total.）。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "Clean separation at this washing stage is crucial because even tiny traces of paper fibre or dirt can weaken the finished product.",
+        "note": "原文说明微小的纸纤维或污垢残留都会削弱成品强度，对应选项 0。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q12"
+      },
+      {
+        "answer": "1",
+        "evidence": "Unlike natural timber that can rot in wet soil, recycled plastic wood resists damp conditions and insects, making it widely popular for water pipes, rubbish bins, floor covers, playground equipment, and weatherproof park seating across public gardens.",
+        "note": "原文说明再生塑木防潮且防虫蛀，对应选项 1。",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q13"
+      }
+    ]
+  }
+}

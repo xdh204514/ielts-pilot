@@ -1,0 +1,215 @@
+{
+  "unitId": "L6.1",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书思路清晰，短句示范贴近生活，例句与解析把 froze 用法讲得很明白，入门难度友好。",
+        "itemId": "L6.1/slide/L6.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三个口语路标分类明确，例句衔接上阶动名词主语，解析把三个选项的用法区别都说透了。",
+        "itemId": "L6.1/slide/L6.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "切中中国学生口语忘变过去时的痛点，自纠示范实用，例句和解析对三个动词交代清楚。",
+        "itemId": "L6.1/slide/L6.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分、重音提示和中文释义清楚，对口语高频词 spontaneous 的语境解释很直观。",
+        "itemId": "L6.1/vocab/lex:read:spontaneous",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置和音节标注清楚，中文解释准确对应口语语调概念，容易掌握。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "不仅释义明确，还特别提醒 panicked/panicking 加 k 规则，直接对接本课练习。",
+        "itemId": "L6.1/vocab/lex:read:panic",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和 ie 拼写提醒都很实用，刚好帮我避开听写时常见的拼写混淆。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "读音提示明确，还给出 an awkward spot 等高频搭配，直接帮我理解后面造句题。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提醒尾音读 /ɪn/ 很贴心，且点出替代 real/true 的用法，学完就能直接套进句子。",
+        "itemId": "L6.1/vocab/lex:read:genuine",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 reward + -ing 拆解词义很直观，一下就能记住它和“付出后有收获”的语境。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "微阅读长达八百词且多30词以上长难句，大量超纲词和术语无注释，译文缩水且多出原文没有的人名，难度偏陡。",
+        "itemId": "L6.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书三个口语路标和过去时动词，三句都是8-12词短句且配逐句译文，跟读顺口。",
+        "itemId": "L6.1/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "把 To be fair 和本课词 spontaneous 放进周末生活话题，句长适中且有译文对照，适合跟读。",
+        "itemId": "L6.1/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示结构明确，衔接板书和词卡搭配很好拼；但缺少干扰项错因解析，答错冠词或时态时不够直观。",
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示点明并列过去时很好拼，词汇衔接紧密；但缺少干扰项错因解析，没解释为何用动名词。",
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义改写全部回扣本课路标和核心词，配中文和转换类型标签，巩固“书面转口语”很实用。",
+        "itemId": "L6.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写提示精准呼应词卡音节和释义，句子复用了板书句型，既练拼写又顺手巩固了本课表达。",
+        "itemId": "L6.1/drill/5:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型指令清楚、解析定位准，但800词科普长文配13题全无词注，正确选项考到grogginess等超纲词，坡度过陡。",
+        "itemId": "L6.1/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课只新引入“口语自然路标短语”1个表达要点，其余过去时、动名词主语及定语从句均属前阶复习，核心板书、词卡和口语练习坡度很友好；主要短板是微阅读和阅读耐力冲刺两篇各约800词长文生词密集且注释不足，对A2-B1学习者跨越过大。",
+      "newGrammarPoints": [
+        "口语自然路标短语（话语标记语，如 Honestly / To be fair / Looking back / Instead of doing）"
+      ],
+      "vetoes": []
+    }
+  }
+}

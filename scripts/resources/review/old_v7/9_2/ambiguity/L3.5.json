@@ -1,0 +1,117 @@
+{
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "alternativeAnswer": "2 (Operating the toll cameras cost more than the environmental benefits achieved.)",
+        "ambiguous": true,
+        "counterArgument": "按照严格的雅思 TFNG 判定标准及本课强调的『共存测试』，选项 C（索引 2）同样属于『NOT GIVEN（强加未提及的比较）』，而非命题者预期的明确 FALSE。首先，原文第四句仅表明『reduced childhood asthma hospitalizations and shorter delivery times』（儿童哮喘住院率下降＋货运配送时间缩短，包含健康与物流效率两项总收益）大于『the administrative costs of maintaining overhead licence-plate cameras』（维护高架车牌摄像头的行政成本）；即便将哮喘住院率下降视为环境健康收益，逻辑上『A + B > C』并不与『C > A』矛盾——完全可能摄像头运营成本高于单一项环境收益，但加上缩短配送时间后的总收益仍明显大于行政维护成本，两句话可共存而不冲突。其次，原文唯一直接陈述环境收益的句子在末句（内环二氧化氮浓度下降 18%），全文从未将该环境收益与摄像头运营成本做过高下对比。此外，『Operating the toll cameras cost』在成本口径上也宽于原文的『administrative costs of maintaining...』。因此，选项 C 与标准答案选项 B 一样，在原文依据与雅思评分标准下均可成立为『未提及比较的 NOT GIVEN』。",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/1:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/2:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/3:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

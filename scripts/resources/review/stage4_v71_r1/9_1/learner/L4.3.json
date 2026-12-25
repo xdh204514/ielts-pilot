@@ -1,0 +1,213 @@
+{
+  "unitId": "L4.3",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句有中文对照，解析到位。但题干的 owing to 与讲解中的 severe 偏超纲且未注释。",
+        "itemId": "L4.3/slide/L4.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组高频词对照清晰，例句和解析易懂；讲解中 unfilled posts 未注“职位”义，略易误解。",
+        "itemId": "L4.3/slide/L4.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接上课主被动转换，指令和解析清楚，还提醒空前有 glass 不重复填；生词均有中文对照。",
+        "itemId": "L4.3/slide/L4.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词义和常见替换 required 都标得很清楚，对 A2–B1 听力备考很实用。",
+        "itemId": "L4.3/vocab/L4.3_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和替换词很实用；但音节分 post-pone 却标 /ˈspəʊn/，若说明 t 不发音会更好懂。",
+        "itemId": "L4.3/vocab/L4.3_v2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀 short+age 拆解直观易记，音标准确，点明常替换 lack 很贴合听力考点。",
+        "itemId": "L4.3/vocab/L4.3_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚，覆盖房间和职位两种高频听力语境，还拓展了名词 vacancy，易学好记。",
+        "itemId": "L4.3/vocab/L4.3_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提醒了双写 n 的拼写坑，并附上 once a year/yearly 听力替换，对备考很有帮助。",
+        "itemId": "L4.3/vocab/L4.3_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音和场景义标得很准；但提示说 5 音节，音标 /ˌkɒmplɪˈmentri/ 却省了 ta 音，略易困惑。",
+        "itemId": "L4.3/vocab/L4.3_v6",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与重音准确，直接对接 not allowed/not permitted 替换，符合 A2–B1 听力需求。",
+        "itemId": "L4.3/vocab/L4.3_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和场景义清晰准确，易读易记；若顺带标出常见替换词 repair 就更完整了。",
+        "itemId": "L4.3/vocab/L4.3_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "8个目标词自然融入通知语境，完整译文扫清了 committee 等词障碍；理解题和解析紧扣同义替换。",
+        "itemId": "L4.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配清晰实用；但第4组脱离前文看不出“禁用”义，且“上下义归纳”术语未在板书讲过。",
+        "itemId": "L4.3/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配清晰，第4组归类自然；但 launch、tripods 等 B2/C1 词配对前无注释，略增障碍。",
+        "itemId": "L4.3/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写句紧扣目标词 mandatory 与 complimentary，无超纲词，重音与语境提示对拼写很有帮助。",
+        "itemId": "L4.3/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词性预判实用，能锁定单数 shortage；但 owing to 与 qualified 未注释，提“卷面”略突兀。",
+        "itemId": "L4.3/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子简短贴合板书3，生词友好；但提示未点出复数主语 rules 才决定用原形动词 prohibit。",
+        "itemId": "L4.3/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "收尾组句综合运用 renovate/postpone/annual，无生词障碍，中文与因果语序提示很清晰。",
+        "itemId": "L4.3/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦雅思听力同义改写与释义辨听，主被动转换衔接自 L4.2，未引入新语法点。整体指令清晰、从板书到听写/组句坡度平滑；小问题主要在个别超纲非目标词（owing to、severe、qualified、launch、tripods 等）缺少前置注释，以及两张词卡音节与音标略有出入。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

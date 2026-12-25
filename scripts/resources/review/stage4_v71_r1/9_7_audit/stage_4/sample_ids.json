@@ -1,0 +1,22 @@
+{
+  "stageId": "stage_4",
+  "seed": 2026,
+  "sampleIds": [
+    "L4.3/drill/0:paraphrase_reflex",
+    "L4.6/vocab/L4.6_v5",
+    "L4.7/drill/3:guided_listening_cloze",
+    "L4.1/vocab/L4.1_v7",
+    "L4.8/vocab/L4.8_v2",
+    "L4.3/drill/5:dual_mode_sentence_builder",
+    "L4.1/drill/1:sentence_dictation",
+    "L4.2/vocab/L4.2_v6",
+    "L4.6/drill/1:sentence_dictation",
+    "L4.7/vocab/L4.7_v8",
+    "L4.6/vocab/L4.6_v6",
+    "L4.8/vocab/L4.8_v6",
+    "L4.4/drill/3:guided_listening_cloze",
+    "L4.5/microReading",
+    "L4.5/vocab/L4.5_v2",
+    "L4.4/vocab/L4.4_v1"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "solver": 1,
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "把前词结尾的辅音直接连到后词开头的元音上，形成顺滑音节。例如 pick up an apple 听起来接近 pi-ku-pa-napple",
+        "note": "",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "例如短元音 /ɪ/ 与长元音 /iː/（ship 船 vs sheep 绵羊，sit 坐 vs seat 座位）",
+        "note": "",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "③ 词尾本来就是 /t/ 或 /d/ 时，必须多读出一个清晰音节 /ɪd/（如 needed、wanted）。",
+        "note": "",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Next, we repeat every line twice.",
+        "note": "",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "answer": "The school needed a new teacher.",
+        "evidence": "中文提示：这所学校需要一位新老师。句法主干：主语(the school) + 谓语(needed，单数主语与词块池中只能搭配过去式 needed 而非 need) + 宾语(a new teacher，对应“一位新老师”)。",
+        "note": "",
+        "unitKey": "L1.1/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Students practise clear pronunciation by repeating together every day.",
+        "evidence": "中文提示：学生们通过每天一起跟读来练习清晰的发音。句法主干：主语(students) + 谓语(practise，复数主语配动词原形) + 宾语(clear pronunciation) + 方式状语(by repeating together) + 时间状语(every day)。",
+        "note": "",
+        "unitKey": "L1.1/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

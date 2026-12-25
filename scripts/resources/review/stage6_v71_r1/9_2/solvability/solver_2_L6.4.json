@@ -1,0 +1,148 @@
+{
+  "solver": 2,
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "This phenomenon largely stems from rising disposable income and heavy work pressure among young commuters.",
+        "note": "Options[0] is \"stems from\", which directly connects the subject \"This phenomenon\" to \"rising disposable income and heavy work pressure\".",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "There is a clear generational divide because younger travellers seek novelty while older residents feel nostalgic for historic streets.",
+        "note": "Options[1] is \"feeling nostalgic for historic streets\", matching \"older residents feel nostalgic for historic streets\".",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "先自然抛出缓冲短语 **`Off the top of my head,`**（凭第一直觉来说）赢得三秒构思时间 ... Off the top of my head, virtual tours offer interactive previews, yet tangible objects will rarely become obsolete.",
+        "note": "Options[2] is \"Off the top of my head,\".",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "At the first stage, students compose concrete detail questions asking what specific foods appear in the passage or when researchers measured performance.",
+        "note": "Options[0] is \"第一阶的具体细节提问\", corresponding directly to \"At the first stage, students compose concrete detail questions...\".",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "answer": "This phenomenon largely stems from rising disposable income and heavy work pressure among young urban commuters.",
+        "evidence": "这一现象很大程度上源于年轻城市通勤族不断增长的可支配收入与沉重的工作压力。 (主干: This phenomenon largely stems from rising disposable income and heavy work pressure among young urban commuters.)",
+        "note": "Excluded distractor chunks \"stem from\" and \"disposables income\"; capitalized first letter and added period.",
+        "unitKey": "L6.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Off the top of my head, virtual tours offer interactive previews, yet tangible historic objects will never become obsolete.",
+        "evidence": "凭我第一直觉来说，虚拟导览能提供互动式预览，但真实可触的文物永远不会过时。 (主干: Off the top of my head, virtual tours offer interactive previews, yet tangible historic objects will never become obsolete.)",
+        "note": "Excluded distractor chunks \"offers interactive preview\" and \"never becoming obsolete\"; capitalized first letter and added period.",
+        "unitKey": "L6.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "money left to spend freely after tax -> disposable income",
+        "note": "paraphraseOptions[3] is \"disposable income\".",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "a difference in attitudes between age groups -> generational divide",
+        "note": "paraphraseOptions[2] is \"generational divide\".",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "real and able to be touched -> tangible",
+        "note": "paraphraseOptions[1] is \"tangible\".",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "no longer used because newer tools exist -> obsolete",
+        "note": "paraphraseOptions[0] is \"obsolete\".",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "A university linguistics professor at Seattle Pacific University points out that biological age strongly influences whether a learner can acquire an identical native accent. ... Once physical growth into adulthood ends, however, the brain loses a significant share of that early muscle flexibility.",
+        "note": "Heading for Paragraph B: options[1] \"Biological age limits on acquiring a native accent\".",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "answer": "4",
+        "evidence": "She advises learners to identify just one or two specific sound contrasts that regularly cause confusion—such as separating the opening sounds in light and right—and dedicate several weeks of careful practice to those sounds alone. Once those mouth movements feel automatic and relaxed, the student can shift attention to another problem area, such as word endings or sentence rhythm.",
+        "note": "Heading for Paragraph E: options[4] \"Tackling one or two difficult sounds step by step\".",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "If an adult beginner promises to speak like a lifelong native resident within six months, the inevitable gap between expectation and reality can quickly breed disappointment and cause the learner to quit altogether. Setting steady, step-by-step targets therefore protects both daily confidence and long-term study enjoyment across every stage of learning.",
+        "note": "Heading for Paragraph A: options[0] \"Why setting achievable targets prevents learner burnout\".",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Children who begin studying a second language before their teenage years still possess remarkable physical and brain flexibility. During those early years, the developing brain can rapidly train tiny mouth, tongue, and jaw muscles to reproduce unfamiliar speech sounds with ease. Once physical growth into adulthood ends, however, the brain loses a significant share of that early muscle flexibility.",
+        "note": "TRUE (index 0 in standard TRUE / FALSE / NOT GIVEN order).",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Drawing from her own career as a native Russian speaker teaching graduate courses in English education in the United States, she notes that her accent has never harmed her classroom authority.",
+        "note": "FALSE (index 1 in standard TRUE / FALSE / NOT GIVEN order); directly contradicts \"has weakened her authority\".",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraphs D–F discuss a senior language teacher at the University of California, Irvine, and adult pronunciation practice, with no mention of weekly hours California university students spend on pronunciation versus academic writing.",
+        "note": "NOT GIVEN (index 2 in standard TRUE / FALSE / NOT GIVEN order).",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "Because every adult has spent decades moving their tongue and lips according to the habits of their native language, changing those deeply fixed mouth patterns inevitably takes sustained time and repetition.",
+        "note": "TRUE (index 0 in standard TRUE / FALSE / NOT GIVEN order).",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q7"
+      },
+      {
+        "answer": "maturation",
+        "evidence": "According to the Seattle professor, retaining a clear regional accent as an adult learner is not a sign of laziness or poor talent; rather, it is a completely normal outcome of natural human maturation that affects nearly all older students.",
+        "note": "Exact single word from Paragraph B fitting \"natural human [0]\" -> \"human maturation\".",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q8"
+      },
+      {
+        "answer": "intelligibility",
+        "evidence": "While sounding native can be a pleasant bonus for the small minority who achieve it, she emphasises that intelligibility is the essential standard every adult learner can genuinely reach through patient practice.",
+        "note": "Exact single word from Paragraph D fitting \"clear [0] is the practical pronunciation standard every adult can reach\".",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q9"
+      },
+      {
+        "answer": "diet",
+        "evidence": "When asked how busy adults can improve spoken delivery step by step, the California teacher compares pronunciation training to adopting a balanced healthy diet.",
+        "note": "Exact single word from Paragraph E fitting \"adopting a balanced healthy [0]\".",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q10"
+      },
+      {
+        "answer": "1",
+        "evidence": "In practical daily terms, successful pronunciation means speaking clearly enough that listeners understand you smoothly without asking you to repeat yourself. Whether you are giving your name at a busy coffee counter, ordering lunch, or explaining a work report to colleagues, clear delivery keeps everyday interaction comfortable.",
+        "note": "Options[1] is \"Being understood smoothly at a busy coffee counter.\".",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "answer": "2",
+        "evidence": "She advises learners to identify just one or two specific sound contrasts that regularly cause confusion—such as separating the opening sounds in light and right—and dedicate several weeks of careful practice to those sounds alone. Once those mouth movements feel automatic and relaxed, the student can shift attention to another problem area, such as word endings or sentence rhythm.",
+        "note": "Options[2] is \"Practising one or two tricky sounds before moving on.\".",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "answer": "3",
+        "evidence": "Because every adult has spent decades moving their tongue and lips according to the habits of their native language, changing those deeply fixed mouth patterns inevitably takes sustained time and repetition. The California teacher warns students not to be fooled by online adverts claiming that a software app or five-lesson course can permanently erase an accent. No miracle programme can replace years of physical habit in a single week.",
+        "note": "Options[3] is \"Decades of mouth habits cannot change in one week.\".",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

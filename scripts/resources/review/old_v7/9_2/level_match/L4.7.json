@@ -1,0 +1,73 @@
+{
+  "lessonId": "L4.7",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s1",
+        "note": "作答：选第3项「果断放弃纠结 Q33，视线立刻跳到卷面 Seed Moisture 小标题死盯 Q34」。中文讲解清晰，例句和题干中的 coastal、retain、moisture（本课目标词）在 B1→B2 水平均可顺畅理解，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s2",
+        "note": "作答：选第2项「However, one fatal drawback was the complete absence of natural...」。例句中的 coral polyps 稍偏冷门但有 coral 提示且不影响理解路标词规则，题干和选项均在 B1→B2 词汇范围内，可顺利作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s3",
+        "note": "作答：选 predators。中文语法双保险规则明确，题干 flightless、vulnerable（目标词）和 predator（目标词）都能看懂，做题过程顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L4.7/microReading",
+        "note": "作答：选第3项「靠对比路标 By contrast 引出海堤并替换 fail to keep，锁定 moisture」。虽然靠识别路标词 By contrast 和 concrete seawalls / soil moisture 可以做对选择题，但整篇原文密集出现了多个未加注释的 C1/C2 生态学术词（如 intertidal、mangrove、silt、smother、avian、brackish、deflect、scouring、burrowing），且目标句内也含 deflect 和 scouring，对 B1→B2 水平考生理解原文造成明显阻碍。",
+        "stuckWords": [
+          "intertidal",
+          "mangrove",
+          "silt",
+          "smother",
+          "avian",
+          "brackish",
+          "deflect",
+          "scouring",
+          "burrowing"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/0:paraphrase_reflex",
+        "note": "作答：a major disadvantage -> one significant drawback；seasonal bird movement -> shorebirds migrate every winter；fail to keep soil damp -> cannot retain underground moisture；rats, feral cats, and crabs -> natural and introduced predators。其中 feral 虽偏生僻，但与 rats 和 cats 并列，不影响判断与 predators 的配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/1:sentence_dictation",
+        "note": "作答：[0] erosion，[1] sediment。两个空均考查本课目标词及不可数名词不加 -s 的规则，提示语清楚，可顺利完成听写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/2:guided_listening_cloze",
+        "note": "作答：predators。能听出 However, a major drawback 预警词，并结合空前无冠词判断填复数 predators；上下文 feral 有 rats 和 cats 提示，不构成做题阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/3:guided_listening_cloze",
+        "note": "作答：moisture。能结合 By contrast 路标和 soil 锁定不可数名词 moisture（目标词），题干无超纲阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/4:dual_mode_sentence_builder",
+        "note": "作答：however, a major drawback of replanting mangroves is that young seedlings remain highly vulnerable to crab predators。词块中的 mangroves 和 seedlings 在中文提示里已分别对应「红树林」和「幼苗」，语法结构（that 引导表语从句 + remain vulnerable to）符合 B1→B2 水平，可顺利拼出。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

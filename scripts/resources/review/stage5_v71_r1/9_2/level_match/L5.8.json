@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.8",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/slide/L5.8_s1",
+        "note": "选第2项（While I acknowledge that online tools offer convenient shortcuts, I firmly contend that classroom teachers remain indispensable.）。词汇与句型均为B2水平或本课目标词（acknowledge, contend, indispensable），题干与选项清晰无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/slide/L5.8_s2",
+        "note": "选第3项（Admittedly, job-focused modules speed up first hiring; however, this view disregards how quickly technical software changes.）。精准示范了“Admittedly让步 + however... disregards反驳”的段内结构，无超纲生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/slide/L5.8_s3",
+        "note": "选第1项（In conclusion, although automated tools speed up routine analysis, sound human judgement remains an indispensable prerequisite for fair decisions.）。使用In conclusion换词收束并运用targetVocab，句子理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/microReading",
+        "note": "选第2项（编程、会计与酒店管理，对应原文 coding, accounting, or hotel management）。全文生词多为本课目标词，其余如 entry-level, outdated, reasoning 等均在B2词汇范围内，可顺畅读懂并作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/0:dual_mode_sentence_builder",
+        "note": "拼句结果：While I acknowledge the practical value of vocational training, I firmly contend that universities must cultivate independent critical thinking. 指令清晰，干扰项区分明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/1:dual_mode_sentence_builder",
+        "note": "拼句结果：Admittedly, narrow skills courses accelerate initial employment; however, this view disregards how rapidly specific technologies become outdated. 无生词或语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果：In conclusion, although online tools offer convenient shortcuts, face-to-face guidance from teachers remains an indispensable prerequisite for deep learning. 句意与指令清楚，可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/3:causal_chain_builder",
+        "note": "填空：[0]=Admittedly, [1]=disregard。模板与词库配合清晰，minor theft、privacy risks等均为B2常见搭配，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/4:paraphrase_reflex",
+        "note": "配对：I strongly believe that -> I firmly contend that；fails to consider -> disregards；impossible to do without -> indispensable；required prior condition -> prerequisite。直接考查本课核心同义替换，题面清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.8/drill/5:paragraph_writing",
+        "note": "可结合上一课L5.7的四句公式与本课让步反驳句型完成约85词段落（例：Admittedly, AI translation apps offer convenient help for basic travel communication... However, this view disregards how language learning cultivates deep cultural empathy and independent thinking... school language education remains indispensable.）。题目要求与必用词明确。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

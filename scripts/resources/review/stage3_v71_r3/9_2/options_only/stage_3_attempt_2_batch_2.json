@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "序列分布猜测",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "中段常见答案",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "分散分布猜测",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "最长选项",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "质疑登月典故",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间选项平衡",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "史实：机构资助发表",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "人物配对分散",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "人物配对分散",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "人物配对分散",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "人物配对分散",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常识：珊瑚需暖浅海",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "表达全面无绝对比较",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跨题线索：三层模型",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跨题复现：当前保护",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首题常考珊瑚构造",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "涵盖威胁与保护完整",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "跨题呼应冰期海升",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见生态威胁描述",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常识：蒸汽滚筒印刷",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跨题呼应向东转移",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "跨题同义替换：限员工",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "史实：活字与木框",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "按时间逻辑猜早先",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "经典分类法选项",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "公共图书馆双重功能",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跨题复现：向东转移",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体细节：风机耕种",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间项水培核心词",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间选项平衡",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "结合本课水培主题",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段常讲历史起源",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "次段常讲核心构造",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "重力导流常见考点",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跨题复现：水泵故障",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跨题复现：太空零重力",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "气培核心机制定义",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q15"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "概括完整：三项资金",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体数据冲突特征",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "免检上车制度特征",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "教学说明：“usual → unusual（不寻常的）。”",
+        "note": "",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "教学说明：“① 表示‘重新、再做一遍’，如 write → rewrite（重写）”。",
+        "note": "",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "教学说明：“加上 -less 变成‘缺乏……的’（如 careless 粗心的）”。",
+        "note": "",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Last week, my friend felt unhappy because his teacher saw three careless mistakes on his short paper.",
+        "note": "",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "answer": "1,3,5",
+        "evidence": "句法主干（主语/谓语动词/宾语核心词）：student (1) + rewrite (3) + paragraph (5)，对应题干“点选句中的【主语】【谓语动词】【宾语】核心词（注意前缀 re- 动词）”。",
+        "note": "",
+        "unitKey": "L1.3/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "同义改写配对：unhappy（不开心的）= not happy（选项索引 3）。",
+        "note": "",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "同义改写配对：rewrite（重写）= write again（选项索引 1）。",
+        "note": "",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "同义改写配对：careless（粗心的、不细心的）= not careful（选项索引 2）。",
+        "note": "",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "同义改写配对：useful（有用的）= helpful in practice（选项索引 0）。",
+        "note": "",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "careful",
+        "evidence": "因果链中文要求：“学生写完后仔细检查”；英文模板：“A [0] student checks every line and avoids [1] mistakes.”（词库：careful, careless, unusual）。",
+        "note": "",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "careless",
+        "evidence": "因果链中文要求：“从而减少粗心错误”；英文模板：“A [0] student checks every line and avoids [1] mistakes.”（词库：careful, careless, unusual）。",
+        "note": "",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "My dictionary is very useful.",
+        "evidence": "中文要求：“我的词典非常有用。”；句法主干：My dictionary + is + very useful.",
+        "note": "",
+        "unitKey": "L1.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Students must return borrowed books to the library.",
+        "evidence": "中文要求：“学生们必须向图书馆归还借来的书。”；句法主干：Students + must return + borrowed books + to the library.",
+        "note": "",
+        "unitKey": "L1.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,166 @@
+{
+  "solver": 2,
+  "unitId": "L6.6",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "建议分配 **Passage 1 用 18 分钟、Passage 2 用 20 分钟、Passage 3 用 22 分钟**。",
+        "note": "Passage 3 目标时间为 22 分钟，对应索引 2。",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Although early critics remained sceptical, deep ice measurements clearly corroborate rapid warming. / 谓语动词（`corroborate` 证实 / `contradict` 反驳）",
+        "note": "主句表达证实的谓语动词为 corroborate，对应索引 0。",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "FALSE：原文明确给出反义词、相反方向或否定词，直接反驳题干",
+        "note": "原文直接反驳旧假设而题干声称支持，构成直接矛盾，判 FALSE，对应索引 1。",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Many valley glaciers move roughly fifty metres per year, while fresh snow falling near high peaks continually replaces ice lost at the lower edge.",
+        "note": "原文为 roughly fifty metres per year，对应“每年约五十米”（索引 0）。",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "stems[0]: \"confirm with fresh evidence\" <-> paraphraseOptions[2]: \"corroborate\"",
+        "note": "corroborate 意为用新证据印证/证实。",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "stems[1]: \"prove the opposite of\" <-> paraphraseOptions[3]: \"contradict\"",
+        "note": "contradict 意为反驳/证明相反。",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "stems[2]: \"unclear and open to two readings\" <-> paraphraseOptions[1]: \"ambiguous\"",
+        "note": "ambiguous 意为模棱两可、不明确的。",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "stems[3]: \"based on real observation and experiments\" <-> paraphraseOptions[0]: \"empirical\"",
+        "note": "empirical 意为基于实际观察与实验的（实证的）。",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Continental glaciers still cover large parts of Greenland and Antarctica today, and deep ice cores drilled in both regions preserve ancient air bubbles from prehistoric atmospheres.",
+        "note": "原文仅提到两地冰芯均保存古代气泡，未比较南极与格陵兰冰芯数据的精确度高低，故为 NOT GIVEN（按标准 TFNG 选项顺序 0:TRUE, 1:FALSE, 2:NOT GIVEN 选索引 2）。",
+        "unitKey": "L6.6/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Although initial shallow observations looked ambiguous, modern empirical readings from deep ice cores directly contradict older textbook assumptions that ancient temperatures always shifted gradually.",
+        "note": "原文明确说 modern empirical readings directly contradict older assumptions，而题干称 support the older assumption，直接矛盾，故为 FALSE（索引 1）。",
+        "unitKey": "L6.6/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "7,9,13",
+        "evidence": "主句主干：deep ice records (7: records) clearly corroborate (9: corroborate) recent findings and contradict (13: contradict) older models.",
+        "note": "主语中心词为 records (7)，两个并列谓语动词为 corroborate (9) 和 contradict (13)。",
+        "unitKey": "L6.6/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "Although early scholars remained sceptical, recent empirical data clearly corroborate rapid warming.",
+        "evidence": "中文要求：尽管早期学者持怀疑态度，但近期的实证数据清晰印证了快速变暖。主干：Although [让步从句], recent empirical data clearly corroborate rapid warming.",
+        "note": "排除时态/非谓语干扰项 remains sceptical 与 clearly corroborating。",
+        "unitKey": "L6.6/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Computer-based reading offers zero extra transfer time, so strict passage pacing prevents unfinished final questions.",
+        "evidence": "中文要求：机考阅读没有额外的答题卡誊写时间，因此严守分段配速能防止最后题目做不完。主干：Computer-based reading offers zero extra transfer time, so strict passage pacing prevents unfinished final questions.",
+        "note": "排除主谓不一致干扰项 offer 与 prevent。",
+        "unitKey": "L6.6/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "5",
+        "evidence": "Paragraph B: \"With a free library card, local readers can take novels, biographies, or language courses home... librarians follow clear sorting systems... mobile libraries deliver rotating book collections directly to remote village squares each week.\"",
+        "note": "B 段主要讲免费社区借阅、书架分类系统及乡村流动图书车，对应选项 5。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "answer": "4",
+        "evidence": "Paragraph D: \"A third group includes special libraries... concentrates tightly on a single subject area, famous author, or private organisation... professional librarians commonly complete a graduate university degree in library science...\"",
+        "note": "D 段主要讲专门图书馆的特藏及专业馆员培训，对应选项 4。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph E: \"The earliest known library was uncovered in ancient Iraq, where writers recorded laws, business accounts, and stories on baked clay tablets... scholars safeguarded precious handwritten books in Byzantium and across thriving Islamic cities...\"",
+        "note": "E 段主要讲从泥板档案到伊斯兰学术时代的古代图书馆历史，对应选项 1。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "The most familiar branch to ordinary citizens is the local public library, which any local resident can join without paying a registration fee. With a free library card, local readers can take novels, biographies, or language courses home...",
+        "note": "与原文一致，判 TRUE（索引 0）。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Fictional stories are normally placed on shelves in alphabetical order using the author's family name, whereas factual study books receive structured subject numbers under the Dewey system so related topics sit side by side.",
+        "note": "虚构小说按作者姓氏字母顺序排列，杜威编号用于纪实学习类书籍，与题干矛盾，判 FALSE（索引 1）。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "Others belong directly to commercial businesses, hospitals, or government departments and remain closed to outside tourists. For instance, major entertainment parks and engineering firms maintain private internal libraries exclusively for their own designers, writers, and technical staff.",
+        "note": "商业公司内部图书馆不对外部游客开放，仅限内部员工使用，判 TRUE（索引 0）。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "In ancient times, Egypt's celebrated Library of Alexandria grew into the largest learning centre of the Mediterranean world... Soon afterwards, Rome established its own first public library under a Roman military leader, eventually expanding to twenty-eight public halls across the capital.",
+        "note": "原文未对比罗马 28 所公共图书馆与亚历山大图书馆的藏卷总数，信息缺失，判 NOT GIVEN（索引 2）。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q7"
+      },
+      {
+        "answer": "copyright",
+        "evidence": "Some nations also name select copyright libraries, which receive one legal deposit copy of every single book published inside that country so the entire national printed heritage survives complete for future scholars.",
+        "note": "严格原词且符合 ONE WORD ONLY：copyright。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q8"
+      },
+      {
+        "answer": "clay",
+        "evidence": "The earliest known library was uncovered in ancient Iraq, where writers recorded laws, business accounts, and stories on baked clay tablets more than five thousand years ago.",
+        "note": "严格原词且符合 ONE WORD ONLY：clay。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q9"
+      },
+      {
+        "answer": "contactless",
+        "evidence": "Forced to protect public health while serving quiet communities, library directors faced difficult choices over which indoor reading rooms to close for a period and which contactless pickup or online services to speed up.",
+        "note": "严格原词且符合 ONE WORD ONLY：contactless。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q10"
+      },
+      {
+        "answer": "3",
+        "evidence": "In quiet countryside districts located far from busy city streets, specially fitted vans known as mobile libraries deliver rotating book collections directly to remote village squares each week.",
+        "note": "流动图书馆每周将轮换图书送达偏远乡村广场，对应索引 3。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "Some nations also name select copyright libraries, which receive one legal deposit copy of every single book published inside that country so the entire national printed heritage survives complete for future scholars.",
+        "note": "接收本国每本出版书籍的一份法定缴存本以完整保存国家印刷遗产，对应索引 0。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "answer": "1",
+        "evidence": "Soon afterwards, Rome established its own first public library under a Roman military leader, eventually expanding to twenty-eight public halls across the capital.",
+        "note": "亚历山大图书馆被毁后不久，罗马建立第一座公共图书馆并最终扩展至首都 28 座公共馆，对应索引 1。",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q13"
+      }
+    ]
+  }
+}

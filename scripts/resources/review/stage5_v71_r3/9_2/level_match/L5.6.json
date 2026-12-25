@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.6",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s1",
+        "note": "作答：选第3项（\"Raising city-centre parking fees lowers daily car entries...\"）。该句只说明了提高停车费有效，完全没有与其他缓解停车难的方案做横向对比，漏掉了题干中 \"the only way\" 的核心比较。题干、讲解与选项词汇（如 urban shortages、pedestrians、collisions）均在 B2 水平范围内，目标词 superficial、viable、holistic 也已在本页给出解释，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s2",
+        "note": "作答：选第2项（\"Investing school funds in outdoor sports fields builds physical stamina...\"）。该句只写了运动场（A）的好处，完全未提及电脑室（B），符合 \"A rather than B\" 漏写 B 扣 TR 分的错误。题干和选项语言清晰，目标词 shortcomings、exceed 已在讲解中结合语境说明，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s3",
+        "note": "作答：选第1项（\"Offering optional after-school gardening clubs...\"）。选项用 optional（自愿选修）替换了题干中的 mandate（强制要求），偏离了动作强度限定。词汇和语法均符合 B2 水平，目标词 mandate 讲解清楚，可以顺利作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/microReading",
+        "note": "作答：选第3项（维也纳与东京）。对应原文末句 \"cities such as Vienna and Tokyo show that dependable, affordable rail networks attract drivers voluntarily...\"。文中出现的新词（exclusive、superficial、viable、mandate、holistic、shortcomings、exceed）均为本课 targetVocab 且结合前几页讲解能够看懂，其余词汇如 outer suburbs、shift workers 均在 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/0:dual_mode_sentence_builder",
+        "note": "作答：Raising fuel taxes offers only a superficial fix, whereas expanding affordable rail networks provides a more viable solution.（排除干扰词块 viably solutions 与 offer superficial）。中文提示与词块语法（动名词主语配单数动词、whereas 对比）均清晰，考查的是本课目标词与对比句型，无额外障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/1:dual_mode_sentence_builder",
+        "note": "作答：Funding public museums through general taxes rather than admission fees ensures fair cultural access for low-income families.（排除干扰词块 ensure fair access 与 rather of admission fees）。句子结构与词汇均为 B2 常见表达，指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/2:dual_mode_sentence_builder",
+        "note": "作答：While volunteering builds social empathy, high schools should not mandate unpaid work for every teenager.（排除中式英文常见误区干扰项 but high schools，以及词性错误项 should not mandatory）。主要考查 while 让步句不连用 but 及本课目标词 mandate 的动词用法，符合 B2 目标水平，无超纲问题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/3:causal_chain_builder",
+        "note": "作答：[0] 填 viable，[1] 填 shortcomings。完整句为：Where outer suburbs lack viable public transport, fuel taxes alone have clear shortcomings, so cities should fund holistic rail networks rather than higher tolls, because cleaner-air gains exceed initial costs. 所选词及模板生词（如 tolls）均属于 B2 常见词汇或本课 targetVocab，因果链提示明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/4:paraphrase_reflex",
+        "note": "作答配对：only treats surface symptoms -> offers only a superficial fix；choose public taxes instead of ticket fees -> use taxes rather than admission fees；comprehensive and all-round -> holistic；officially require unpaid service -> mandate unpaid service。同义改写均围绕本课 targetVocab 与句式，词汇难度适中。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/5:paragraph_writing",
+        "note": "作答：Some argue that imposing heavy fines for littering is the only effective way to maintain clean cities. While strict penalties may deter careless residents in the short term, relying solely on punishment offers only a superficial fix for urban cleanliness. A holistic approach combining accessible street bins and school environmental education is far more sustainable than fines alone.（60 词，包含 superficial 与 holistic，锁定了重罚乱扔垃圾范围、破除绝对词并引入对比方案）。生词 littering 与 imposing heavy fines 均已提供中文注释，写作要求清晰。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

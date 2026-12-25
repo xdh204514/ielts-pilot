@@ -1,0 +1,94 @@
+{
+  "solver": 2,
+  "unitId": "L4.4",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "though our kitchen ovens broke down twice.",
+        "note": "转折后问题为厨房烤箱坏了两次，对应 faced kitchen breakdowns。",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "whereas school bookings rose well beyond our target.",
+        "note": "school bookings rose well beyond our target 同义改写为 Higher school group attendance。",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Instead of printing new leaflets today, updating the online timetable is our immediate priority.",
+        "note": "immediate priority 对应优先处理 Updating the timetable。",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "It quickly revealed insufficient coat storage near the ground-floor entrance.",
+        "note": "insufficient coat storage near the ground-floor entrance 对应 Storage room for coats near the entrance was too small.",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "our immediate priority -> what we must handle first",
+        "note": "同义改写配对：immediate priority（当务之急）对应 what we must handle first。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "an unexpected rise in visits -> visitor numbers rose unexpectedly",
+        "note": "同义改写配对：词性转换，rise in visits 对应 visitor numbers rose。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "insufficient parking spaces -> not enough room for cars",
+        "note": "同义改写配对：insufficient 对应 not enough，parking spaces 对应 room for cars。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "coats, umbrellas, and bags -> items left at the cloakroom",
+        "note": "同义改写配对：外套、雨伞和包属于衣帽间寄存物品。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3,4",
+        "evidence": "表示程度的副词 seriously (3) 和表示动作的谓语动词 overestimated (4)",
+        "note": "在句中依次为程度副词 seriously（index 3）和谓语动词 overestimated（index 4）。",
+        "unitKey": "L4.4/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "1",
+        "evidence": "An unexpected delivery delay meant our stage lighting equipment arrived forty minutes late from the hire company.",
+        "note": "舞台灯光设备晚到了 40 分钟，对应选项 1。",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "we have revised our park layout to create a shaded picnic lawn for visiting families.",
+        "note": "新增项目为给来访家庭设立遮阳野餐草坪，对应选项 2。",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "answer": "0",
+        "evidence": "When I checked the back path after Tuesday's rain, though, it was very narrow and covered in deep mud. / Right, students will hate wheeling bikes through mud, so let us drop that site.",
+        "note": "雨后窄路泥泞，对应选项 0。",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "answer": "1",
+        "evidence": "Revising the annual repair budget is our top priority before Thursday. / Let us revise the repair budget this afternoon and leave the posters and bike-shop meetings until next week.",
+        "note": "周四前最先处理的是修订年度维修预算，对应选项 1。",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "answer": "We initially overestimated the ticket income, yet the real issue was insufficient parking space.",
+        "evidence": "中文要求：我们起初高估了门票收入，但真正的问题却是停车空间不足。（主从/并列分句主干：We initially overestimated + the ticket income, + yet the real issue + was insufficient + parking space.）",
+        "note": "剔除干扰词块 revised breakthroughs 与 unexpected priority 后按语序拼接，首字母大写并加句末句号。",
+        "unitKey": "L4.4/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

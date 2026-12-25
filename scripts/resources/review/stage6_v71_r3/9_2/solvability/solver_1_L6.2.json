@@ -1,0 +1,160 @@
+{
+  "solver": 1,
+  "unitId": "L6.2",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "一口气说一分钟又会打乱考官节奏。",
+        "note": "Direct match in slide explanation for L6.2_s1.",
+        "unitKey": "L6.2/slide/L6.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "不太感冒：Not really, loud venues are not quite my cup of tea.",
+        "note": "Direct match in slide explanation for L6.2_s2.",
+        "unitKey": "L6.2/slide/L6.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "I used to + 过去习惯, whereas nowadays I prioritise + 当下习惯",
+        "note": "Matches the taught contrast frame (used to + whereas nowadays + prioritise).",
+        "unitKey": "L6.2/slide/L6.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "explaining that you rely on online apps for heavy household supplies while browsing local shops for fresh fruit sounds natural and balanced within twenty seconds.",
+        "note": "browsing local shops corresponds to fresh fruit.",
+        "unitKey": "L6.2/microReading::cc"
+      },
+      {
+        "answer": "After a hectic day, sitting in a cosy cafe is my go-to way to unwind.",
+        "evidence": "中文提示：在忙碌紧凑的一天结束后，坐在温馨的咖啡馆里是我首选的解压方式。；主干：After a hectic day, sitting in a cosy cafe (S) is (V) my go-to way to unwind (C).",
+        "note": "Excluded distractors 'to unwinding' and 'are my go-to way'.",
+        "unitKey": "L6.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Definitely, grabbing an iced coffee before my morning commute starts a hectic workday smoothly.",
+        "evidence": "中文提示：当然，在早间通勤前买一杯冰咖啡能让忙碌的工作日顺畅开启。；主干：Definitely, grabbing an iced coffee before my morning commute (S) starts (V) a hectic workday (O) smoothly (Adv).",
+        "note": "Excluded distractors 'start a hectic workday' and 'smooth'. Note: 'smoothly starts a hectic workday' is also grammatically possible from the same chunks.",
+        "unitKey": "L6.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "I used to watch films late at night, whereas nowadays I prioritise going to bed early for my morning commute.",
+        "evidence": "中文提示：我以前常在深夜看电影，而如今我会优先保证早睡以应对早间通勤。；主干：I used to watch films late at night, whereas nowadays I prioritise going to bed early for my morning commute.",
+        "note": "Excluded distractors 'I use to watching' and 'whereas nowadays I prioritising'.",
+        "unitKey": "L6.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "I used to read printed magazines on weekends, whereas nowadays I prioritise listening to podcasts on my commute.",
+        "evidence": "中文提示：我以前常在周末阅读纸质杂志，而如今我优先在通勤路上听播客。；主干：I used to read printed magazines on weekends, whereas nowadays I prioritise listening to podcasts on my commute.",
+        "note": "Excluded distractors 'I used to reading printed magazines' and 'to listen to podcasts on my commute'.",
+        "unitKey": "L6.2/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "a very busy daily routine full of urgent tasks -> a hectic daily schedule",
+        "note": "Synonym match in paraphrase_reflex.",
+        "unitKey": "L6.2/drill/6:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "to relax calmly after a long and exhausting workday -> to unwind after tiring work",
+        "note": "Synonym match in paraphrase_reflex.",
+        "unitKey": "L6.2/drill/6:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "a warm, quiet, and comfortable small room indoors -> a cosy indoor living space",
+        "note": "Synonym match in paraphrase_reflex.",
+        "unitKey": "L6.2/drill/6:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "a lively local market full of bright energy -> a vibrant street market",
+        "note": "Synonym match in paraphrase_reflex.",
+        "unitKey": "L6.2/drill/6:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph D: Historically, sorting teams separated containers by hand... Today, automatic camera machines scan moving belts and blow separate plastic categories into different channels at high speed.",
+        "note": "Heading match for Paragraph D.",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph B: Communities invest in city recycling programmes for two closely linked environmental and economic reasons. First... saving scarce urban land... Second... uses far less electricity...",
+        "note": "Heading match for Paragraph B.",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph F: After drying, recycling plants have two main commercial pathways for the recovered material. In some markets, clean dried powder is bagged and sold directly... More frequently, the powder is heated... forms uniform small pellets.",
+        "note": "Heading match for Paragraph F.",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph A: Waste experts stress that recycling should not be confused with simple reuse. When someone gives an old wool coat to a charity shop or turns a glass jar into a pencil holder, the item keeps its original physical form without factory processing.",
+        "note": "TFNG: 0=TRUE, 1=FALSE, 2=NOT GIVEN. Statement contradicts Paragraph A (it is reuse, not industrial recycling).",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: Second, making goods from recovered scrap normally demands much less raw metal, wood, or oil and uses far less electricity than producing items from fresh natural resources.",
+        "note": "TFNG: 0=TRUE, 1=FALSE, 2=NOT GIVEN. Matches Paragraph B directly.",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph D: Historically, sorting teams separated containers by hand... Today, automatic camera machines scan moving belts and blow separate plastic categories into different channels at high speed.",
+        "note": "TFNG: 0=TRUE, 1=FALSE, 2=NOT GIVEN. Maintenance costs and European cities are not mentioned anywhere in the passage.",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph E: Thick rigid items such as milk bottles are fed into heavy cutting machines... Thin flexible films behave differently inside standard blades, so soft wrappings require specialised cutting equipment designed to slice flexible sheets without blocking the machine.",
+        "note": "TFNG: 0=TRUE, 1=FALSE, 2=NOT GIVEN. Statement contradicts Paragraph E (soft wrappings require specialised cutting equipment, not standard machines).",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q7"
+      },
+      {
+        "answer": "composting",
+        "evidence": "Paragraph A: Natural garden waste, including fallen leaves and kitchen vegetable scraps, can also be returned to productive use through composting, which turns plant waste into rich soil for gardens and farms.",
+        "note": "ONE WORD ONLY; verbatim from Paragraph A.",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q8"
+      },
+      {
+        "answer": "symbols",
+        "evidence": "Paragraph D: Historically, sorting teams separated containers by hand, which required manufacturers to print small identification symbols on the base of every recyclable bottle and tub.",
+        "note": "ONE WORD ONLY; verbatim from Paragraph D ('small identification symbols' -> 'small symbols').",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q9"
+      },
+      {
+        "answer": "pellets",
+        "evidence": "Paragraph F: More frequently, the powder is heated, blended with chosen colour shades, and fed into a shaping machine that forms uniform small pellets. Uniform pellets flow smoothly through factory moulds...",
+        "note": "ONE WORD ONLY; verbatim from Paragraph F.",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q10"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph C: approximately seven percent of that daily total consists of plastic containers and wrappings suitable for recovery.",
+        "note": "Matches option 3 ('About seven percent of the daily waste total.').",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph E: Clean separation at this washing stage is crucial because even tiny traces of paper fibre or dirt can weaken the finished product.",
+        "note": "Matches option 0 ('Remaining traces of paper or dirt weaken the final item.').",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q12"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph F: Unlike natural timber that can rot in wet soil, recycled plastic wood resists damp conditions and insects...",
+        "note": "Matches option 1 ('It resists damp ground conditions and insect damage.').",
+        "unitKey": "L6.2/drill/8:reading_endurance_sprint::L6.2_sp_q13"
+      }
+    ]
+  }
+}

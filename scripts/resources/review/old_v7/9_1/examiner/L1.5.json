@@ -1,0 +1,224 @@
+{
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L1.5/slide/L1.5_s1",
+        "objectiveIds": [
+          "L1.5_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书称遇of永远只看左侧主语略绝对（忽略量词+of例外）；例句与小题准确。",
+        "itemId": "L1.5/slide/L1.5_s2",
+        "objectiveIds": [
+          "L1.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标题“方式地点时间”与正文“方向/地点→方式→时间”自相矛盾，且“永远先立主谓宾”与本课状语前置例句冲突。",
+        "itemId": "L1.5/slide/L1.5_s3",
+        "objectiveIds": [
+          "L1.5_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 2,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.5/vocab/starter:listen:0772",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.5/vocab/starter:listen:0178",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词源拆解略欠严谨（com-非“来回”，mut-本义为“改变/交换”），其余准确。",
+        "itemId": "L1.5/vocab/starter:rvocab:1848",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.5/vocab/v6:vocab:L1.5:04",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.5/vocab/starter:listen:0623",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根实为dis-+strict（拉紧/划界），拆作trict略不严谨，其余准确。",
+        "itemId": "L1.5/vocab/v6:vocab:L1.5:06",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.5/vocab/v6:vocab:L1.5:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.5/microReading",
+        "objectiveIds": [
+          "L1.5_s1",
+          "L1.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.5/drill/0:svo_spotter",
+        "objectiveIds": [
+          "L1.5_s1",
+          "L1.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.5/drill/1:svo_spotter",
+        "objectiveIds": [
+          "L1.5_s1",
+          "L1.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "地点与方式语块(to.../by subway)互换同样地道，且后者合L1.5_s3标题，存在第二合法答案。",
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L1.5_s2",
+          "L1.5_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 2,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": [
+          "E-AMBIGUOUS"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L1.5_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "zhChain第3环“保护行人安全”与theme“设施升级”在模板中完全缺失，提示与作答任务脱节。",
+        "itemId": "L1.5/drill/4:causal_chain_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 3,
+          "task_fidelity": 2
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

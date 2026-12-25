@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "batch": 17,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [],
+    "summary": "Audited all 120 bilingual lexicon entries across POS/gloss accuracy, example-gloss semantic consistency, and English naturalness/grammar. All 120 entries passed with 0 rejections."
+  }
+}

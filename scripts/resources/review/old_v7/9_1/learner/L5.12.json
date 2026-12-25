@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.12",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和四大引擎框架清晰，英文术语均附中文释义；解析讲清了正确项，若简析另两项跑题原因更好。",
+        "itemId": "L5.12/slide/L5.12_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，但 municipal、exhaust 等词缺注释，且未讲 left unchecked 用法。",
+        "itemId": "L5.12/slide/L5.12_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "验收规则与错因解析非常清晰；仅选项中 broadband、municipal 及动词 bridges 缺注释。",
+        "itemId": "L5.12/slide/L5.12_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节、词根助记与核心搭配齐全，释义清晰，契合本课财政主题。",
+        "itemId": "L5.12/vocab/starter:rvocab:0016",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与中文释义明确，词根提示便于记忆；词级偏 C1 但可消化。",
+        "itemId": "L5.12/vocab/starter:rvocab:0225",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与词根拆解清楚，适用母题提示实用；词级偏高但注释到位。",
+        "itemId": "L5.12/vocab/starter:rvocab:0414",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、词根拆解与中文释义清晰，高频实用，符合当前阶段词汇坡度。",
+        "itemId": "L5.12/vocab/starter:rvocab:0519",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双义项与搭配对象区分清楚，音节与词根助记实用；词级偏 C1 尚可接受。",
+        "itemId": "L5.12/vocab/starter:rvocab:1846",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确标注不及物属性与常见主语，非常贴心；属偏难 C1 词，且 fer 未注义。",
+        "itemId": "L5.12/vocab/starter:rvocab:0267",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与 be detrimental to 搭配标注清晰；词级偏难但注释完整。",
+        "itemId": "L5.12/vocab/starter:rvocab:0397",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题清楚，但文中大量医学超纲词无注释，末句 37 词全漏译，且均句长超 30 词，难度骤升。",
+        "itemId": "L5.12/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文题干与语法提示清晰，词汇均在课件和词卡中出现过，与例句衔接顺畅。",
+        "itemId": "L5.12/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚，但 unverified 缺词卡注释，语法提示突现课件未讲的“分词条件”术语。",
+        "itemId": "L5.12/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干和语法提示非常明确，词汇全已覆盖，紧扣动名词单数主语验收目标。",
+        "itemId": "L5.12/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文逻辑链与填空指令清晰，词库均已注释；仅句中动词 bridge 与 urban-rural 缺独立注释。",
+        "itemId": "L5.12/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义升级紧扣本课目标词，均附中文释义与规则标签，难度平稳清晰。",
+        "itemId": "L5.12/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作要求与清单清晰，但范文缺译文且含 grassroots、sporadic 等大量无注释高阶词，模仿坡度偏陡。",
+        "itemId": "L5.12/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课正式引入的新语法/衔接点仅 1 个（Such/This + 概括名词无痕指代衔接），第 3 页三条句法铁律属第 5 阶通关验收复习，不构成双新语法超载；全课指令清晰、词卡与基础句型练习扎实。但微阅读堆砌大量无注释医学 C1/C2 词且末句 37 词整句漏译、通关写作范文也缺译文与高阶词注释，外加课件未解释 left unchecked 分词条件结构，对 A2–B1 学生在阅读与模仿阶段存在明显注释缺口和难度跳升。",
+      "newGrammarPoints": [
+        "Such/This + 概括名词无痕指代衔接"
+      ],
+      "vetoes": []
+    }
+  }
+}

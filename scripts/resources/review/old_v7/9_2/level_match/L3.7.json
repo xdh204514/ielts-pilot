@@ -1,0 +1,81 @@
+{
+  "lessonId": "L3.7",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s1",
+        "note": "选第3项（扫读货币符号、百万级金额数字以及 budget 或 expenditure 等具体开销表达）。教学讲解清楚，例句中的 geothermal 和 expenditure 属于本课 targetVocab，其余词汇都在 B1-B2 范围内，能顺畅理解并选出正确答案。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s2",
+        "note": "选第1项（an explanation of an engineering problem that interrupted early equipment trials）。例句里的 brine（卤水）不认识，但靠 acidic、pipe corrosion、halting、first prototype turbine 就能完全理解是在讲腐蚀导致早期原型机测试中断，不影响做题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s3",
+        "note": "选第2项（高度警惕，通常会有信息密集的长段落被复选两次，同时某个过渡短段可能一次都不选）。中英文例句和选项都很清晰，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.7/microReading",
+        "note": "本题虽然可以靠第一句的 1904 年和 prototype 硬配选出第1个中文选项（1904 年孔蒂亲王在托斯卡纳用微型蒸汽原型机点亮了五盏电灯），但整段短文里密集出现大量未注释的 C1/C2 及专业工程金融词汇（如 reciprocating、dynamo、incandescent、intermittent、subterranean、brine、boreholes、alleviate、underwrite、reimburse、permeable 等），严重影响对原文细节和句意的完整理解。",
+        "stuckWords": [
+          "reciprocating",
+          "dynamo",
+          "incandescent",
+          "intermittent",
+          "subterranean",
+          "brine",
+          "boreholes",
+          "alleviate",
+          "underwrite",
+          "reimburse",
+          "permeable"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/0:paraphrase_reflex",
+        "note": "可顺畅完成配对：initial capital expenditure ↔ upfront investment of £45 million；where the method originated ↔ its historical origin in 1904 Tuscany；a major technical obstacle ↔ a severe engineering barrier；uninterrupted power output ↔ electricity generated without daily stops。upfront 稍生疏但结合 £45 million 很容易理解，不构成卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/1:svo_spotter",
+        "note": "根据提示选 financial 和 obstacle 两个核心词。题干中的 deterring（阻碍）平时不太熟，但结合 financial obstacle 和 private companies 可以明白大意，不影响抓住找金钱线索的核心词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.7/drill/2:multi_question_passage",
+        "note": "作答：q1 选 Only in Paragraph A（Unlike offshore wind farms）；q2 选 Both details in Paragraph B（对应 blade corrosion 和 £85,000 per day）；q3 选 NOT GIVEN（文中只将维护费与陆上太阳能对比，未对比海上风电的每度电发电成本）。但 B 段第2题直接考查的句子里出现了 barnacles、abrasive、slack-water 等未注释超纲词/航海专业词，A 段也有 fluctuates、straits，导致只能靠 corrosion 和金额蒙大意，无法看懂具体物理危害和检修窗口到底是什么。",
+        "stuckWords": [
+          "fluctuates",
+          "straits",
+          "barnacles",
+          "abrasive",
+          "slack-water"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/3:tfng_guided",
+        "note": "判断为 TRUE。核心句 allowing grid operators to forecast electricity supply decades in advance 词汇都在 B1-B2 范围内，与题干 accurately predict ... many years ahead of time 对应非常明确，可以顺畅做出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/4:dual_mode_sentence_builder",
+        "note": "可拼出：Massive drilling expenditure and severe pipe corrosion remain major obstacles deterring widespread adoption of geothermal turbines. 词块 deterring 靠中文提示“阻碍”能对应上，of geothermal turbines 比中文“地热”多了“涡轮”二字但靠排除干扰项不难拼对，整体能顺畅完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

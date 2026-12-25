@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.12",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "\"While public healthcare demands equitable tax funding, satellite research also creates weather forecasts that aid farming and disaster relief.\"（对应教学区“财政机会成本：equitable access / 税收优先划拨给医疗教育等紧迫民生”和“预防/长远可持续 + 太空探索主题 satellite research”）",
+        "note": "选项 2 既包含民生财政（public healthcare + equitable tax funding），又对应太空探索题干的科技预防与可持续价值（satellite research + weather forecasts that aid farming and disaster relief）。",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "前句：\"City councils are building protected cycle lanes across central districts.\"；对应选项 1：\"Such green transport investment not only cuts urban air pollution but also encourages healthy daily cycling.\"",
+        "note": "只有选项 1 中的 \"Such green transport investment\" 与 \"healthy daily cycling\" 精准回指前句修建自行车道（protected cycle lanes）的内容。",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"Allocating public funds to rural broadband bridges the digital divide and fosters equitable learning.\"（对应第 1 条铁律：动名词短语作主语 = 第三人称单数，并列谓语 bridges ... and fosters ...）",
+        "note": "选项 0 以动名词短语 \"Allocating public funds to rural broadband\" 作主语并搭配第三人称单数并列谓语 \"bridges ... and fosters ...\"；选项 1 为复数名词主语加分号句，选项 2 为让步状语从句。",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"In financial terms, every pound invested in early health checks saves several pounds in emergency care years later, preserving hospital beds for sudden accidents while extending active retirement.\"",
+        "note": "末句中的 \"sudden accidents\" 对应选项 2“突发意外事故”。",
+        "unitKey": "L5.12/microReading::cc"
+      },
+      {
+        "answer": "Allocating more public tax revenue to preventive healthcare mitigates hospital crowding and supports equitable community health.",
+        "evidence": "中文提示：\"将更多公共税收划拨给预防性医疗，能够减轻医院拥挤并促进公平的社区健康。\"（句法主干：动名词短语作主语 Allocating... + 第三人称单数并列谓语 mitigates... and supports...）",
+        "note": "排除干扰项 \"mitigate hospital\"（缺第三人称单数且不完整）和 \"equitably community\"（副词误修饰名词）。",
+        "unitKey": "L5.12/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "False health rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public trust.",
+        "evidence": "中文提示：\"虚假健康谣言在网上迅速泛滥；若放任不管，此类不实信息对公众信任极为有害。\"（句法主干：False health rumours proliferate...; 分号后接 left unchecked, such misinformation proves...）",
+        "note": "排除干扰项 \"are proliferated\"（不及物动词误用被动）和 \"detrimentally to\"（副词误作表语）。",
+        "unitKey": "L5.12/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Funding free local museums preserves cultural heritage and builds a more cohesive and sustainable city.",
+        "evidence": "中文提示：\"资助免费地方博物馆既能保护文化遗产，又能构建更具凝聚力和可持续性的城市。\"（句法主干：动名词短语作主语 Funding... + 第三人称单数并列谓语 preserves... and builds...）",
+        "note": "排除干扰项 \"preserve cultural\"（非三单且不完整）和 \"cohesively city\"（副词误修饰名词）。",
+        "unitKey": "L5.12/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "allocate",
+        "evidence": "zhChain[0]: \"选择将公共资金划拨给偏远乡村数字课堂\"；sentenceTemplate: \"Choosing to [0] public funds to rural digital classrooms...\"；wordBank: [\"allocate\", \"equitable\", \"proliferate\", \"detrimental\"]",
+        "note": "固定搭配 allocate ... to ...，意为“将……划拨给……”。",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "equitable",
+        "evidence": "zhChain[2]: \"从而确保偏远乡村儿童享有更加公平合理的学习机会\"；sentenceTemplate: \"...and ensures more [1] learning opportunities for children in remote villages.\"；wordBank: [\"allocate\", \"equitable\", \"proliferate\", \"detrimental\"]",
+        "note": "equitable 意为“公平合理的”，修饰 learning opportunities。",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "2",
+        "evidence": "题干 \"assign government money to\" 与选项 2 \"allocate public funds to\" 同义。",
+        "note": "assign government money to -> allocate public funds to（将公共资金划拨给……）。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "题干 \"reduce severe disaster risks\" 与选项 0 \"mitigate disaster risks\" 同义。",
+        "note": "reduce severe disaster risks -> mitigate disaster risks（减轻灾害风险）。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "题干 \"harmful and damaging to\" 与选项 3 \"detrimental to\" 同义。",
+        "note": "harmful and damaging to -> detrimental to（对……有害的）。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "题干 \"multiply and spread wildly\" 与选项 1 \"proliferate rapidly\" 同义。",
+        "note": "multiply and spread wildly -> proliferate rapidly（迅速激增/泛滥）。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.1",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/slide/L4.1_s1",
+        "note": "顺利作答。根据讲解的“重置起点”公式，听到 if you return to the east car park 后，笔尖应先按回基准点 East Car Park。题干和选项均为基础方位和公园常见词，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/slide/L4.1_s2",
+        "note": "顺利作答。利用本课新学的 adjacent to（同侧紧邻），选出同侧北边紧挨图书馆的 A 室。指令和词汇均清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/slide/L4.1_s3",
+        "note": "顺利作答。从板书例句 towards the wooden café on the bend 可直接定位选出 right on the bend，本课目标表达讲解明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/microReading",
+        "note": "顺利作答。由原文 The warm tropical flower house sits immediately adjacent to the stone toolshed on the east side 可选出 the stone toolshed。文中 entrance、reception、corridor、circular、adjacent、junction、pavilion、opposite 均为本课目标词，其余词汇如 tropical、wheelchair、toolshed（可拆解为 tool+shed）、mill 等在当前 B1→B2 水平及语境下均不妨碍理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/0:paraphrase_reflex",
+        "note": "顺利完成配对：immediately adjacent to -> right next door to；directly opposite the pond -> directly facing the pond；where the two trails meet -> at the path junction；not far past reception -> just beyond the front desk。均贴合本课内容与已有词汇水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/1:sentence_dictation",
+        "note": "顺利作答。两空对应本课目标词 entrance 和 corridor，其余句意及语音连读提示均清楚明了。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/2:sentence_dictation",
+        "note": "顺利作答。两空对应本课目标词 pavilion 和 adjacent，句式简单，连读与弱读提示清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/3:guided_listening_cloze",
+        "note": "顺利作答。根据语法槽位提示与上下文语境，可锁定填入本课目标词 junction，句中其余词汇在 B1→B2 阶段均可理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/4:map_labelling",
+        "note": "顺利完成地图锁位：Glass Orchid House 在 Toolshed 东侧紧邻处选 B；Bamboo Tea Pavilion 在 Circular Pond 正北边缘选 E；Herb Garden 在西南角选 F。对话逻辑和方位词清晰，无超纲生词阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/5:map_labelling",
+        "note": "顺利完成地图锁位：Cloakroom 在 Ticket Desk 西侧紧邻处选 A；Marine Room 在东北远角选 D；Children's Zone 在东南角紧挨 Gift Shop 选 F。上下文对 Cloakroom（放外套和雨伞）有提示，方位表达均为本课重点，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/6:dual_mode_sentence_builder",
+        "note": "顺利拼出句子：The wooden tea pavilion stands directly opposite the old stone mill and adjacent to the rose garden. 中文提示与词块清晰，干扰项易区分，语法为常见主系表/主谓结构，符合当前阶段水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

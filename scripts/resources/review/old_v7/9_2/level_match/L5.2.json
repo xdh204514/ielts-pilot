@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.2",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s1",
+        "note": "选 \"Coal consumption experienced a sharp decline.\"。题目考察本课名词化句型（witness/experience + adj. + n.），\"sharply decline\" 词性错配，\"was occurred\" 语态错误。词汇与指令均在 B2 水平可理解范围内，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s2",
+        "note": "选 \"Solar output rose rapidly, overtaking wind power in 2016.\"。题目考察主动分词伴随状语 overtaking（而非被动 overtaken）以及 plummet 不重复加 rapidly。指令与词汇清楚，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s3",
+        "note": "选 \"is projected to reach 54% by 2040\"。题目考察预测年份的被动预测结构（is projected to + V），排除了现在完成时和错误情态结构 \"will projected to\"。清晰无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/microReading",
+        "note": "选 \"串联起点分词、名词化激增、分词伴随反超与先波动后骤降，并切换至未来预测被动句式\"。虽然文末有少数较高级词汇（如 \"combustion engines\"、\"modal shift\"），但结合上下文和前面提到的汽油/柴油车与电动轨道交通对比能理解大意，且不影响回答考查本课语法多样性的题目。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/0:dual_mode_sentence_builder",
+        "note": "可拼出：\"Over the decade, metro patronage witnessed a dramatic surge overtaking private cars in 2016 to reach 64%.\"（或调整状语位置；注意排除干扰项 \"dramatically surge\" 和 \"overtook by private cars\"）。中文提示与词块均清楚无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/1:dual_mode_sentence_builder",
+        "note": "可拼出：\"After fluctuating mildly for five years, print newspaper sales plummeted and eventually plateaued at roughly 15%.\"（排除干扰项 \"plummeted rapidly\" 与 \"plateaued into\"）。词块与指令清晰，无超纲词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/2:dual_mode_sentence_builder",
+        "note": "可拼出：\"Offshore wind output doubled before 2024 and is projected to overtake coal power generation prior to 2035.\"（排除干扰项 \"will projected to\" 和 \"overtook in 2035\"）。词汇（offshore、prior to 等）符合 B2 水平，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/3:causal_chain_builder",
+        "note": "[0] 填 \"fluctuated\"，[1] 填 \"plateaued\"。\"landline\" 在中文提示中已对应解释为“传统座机”，其余词块均为本课目标词或 B2 常见词，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/4:paraphrase_reflex",
+        "note": "配对结果：increased sharply → witnessed a dramatic surge；fell very suddenly → plummeted；stopped changing after rising → plateaued；is expected to pass in 2035 → is projected to overtake by 2035。题干和选项清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/5:paragraph_writing",
+        "note": "图表标题中的 \"Powertrain\" 虽偏专业，但中文题干已明确说明为“城市货运车辆动力结构”，且图例（Electric/Diesel/Hybrid Vans）直观易懂。参考作答（67词）：Between 2012 and 2024, the share of electric vans witnessed a dramatic surge from 8% to 54%, overtaking diesel vans before 2024. Meanwhile, diesel van usage plummeted from 72% in 2012 to 26% in 2024, while hybrid vans fluctuated mildly between 18% and 20%. Looking ahead, electric vans are projected to reach 68% by 2035, whereas diesel vans are forecast to decline further to 14%.",
+        "stuckWords": []
+      }
+    ]
+  }
+}

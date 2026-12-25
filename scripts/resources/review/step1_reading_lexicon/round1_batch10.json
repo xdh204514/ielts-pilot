@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "batch": 10,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "Missing definite article and proper-noun capitalization in `exampleEn`: \"of Scottish highlands\" should be \"of the Scottish Highlands\" to refer naturally and grammatically to 苏格兰高地.",
+        "word": "beauty"
+      }
+    ],
+    "summary": "Audited all 120 lexicon entries for POS/definition accuracy, bilingual semantic consistency, and naturalness/grammar of English examples. 119 entries passed all criteria; 1 entry (`beauty`) was rejected due to missing the definite article and capitalization in \"of Scottish highlands\" (\"the Scottish Highlands\")."
+  }
+}

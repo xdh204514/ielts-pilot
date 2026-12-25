@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.12",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "承接上节锚点篮，四步时间轴清楚，例句有翻译和成分标注，随堂检测好懂。",
+        "itemId": "L3.12/slide/L3.12_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "90秒自检清单实用，例句和解析把比例与结籽量偷换讲得很透彻，生词有注释。",
+        "itemId": "L3.12/slide/L3.12_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同义账本方法清晰，解析逐项对照到位；但选项含impose、penalty等超纲词未提前注义。",
+        "itemId": "L3.12/slide/L3.12_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分、重音与生物场景释义清楚，适合A2–B1学生记忆。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明不可数名词属性和重音，对原词填空防错很实用。",
+        "itemId": "L3.12/vocab/lex:listen:scene_environment_wildlife:pollen",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与pollination、pollen同族词串联记忆，音义提示清楚。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确提示英式-sation拼写和重音，呼应本课拼写自检要点。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "补充复数subsidies写法并标注高频场景，实用且好记。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用valid加动词后缀拆解构词并结合检票语境，记忆负担小。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与生物释义清晰准确，无理解障碍。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音义明确易记，提示中“鞘翅目”略学术但不影响理解甲虫含义。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文按成分切分并附全文译文，理解题定位准；但substantial、leasing等词未单列注释。",
+        "itemId": "L3.12/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4段短文承接微阅读过渡自然，指令和解析清楚；但题干deter及文中prehistoric等无注释。",
+        "itemId": "L3.12/drill/0:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组配对紧扣本课两大主题，中文对照和替换类型明确；showy、grants做题前略超纲。",
+        "itemId": "L3.12/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示直指核对点，解析清晰说明矛盾依据；题干recover的回收义未单独注释但可结合提示理解。",
+        "itemId": "L3.12/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "预热传粉话题，提示顺带点明nectar即花蜜，强加比较陷阱解析明了；wavelengths未注义。",
+        "itemId": "L3.12/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法结构拆解清晰，干扰块易排除；但abundant未注义且整句较长，拼写模式略吃力。",
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "15题定位和解析都很清楚；但6段长文配15题坡度偏陡，traits、mulberry等词缺注释。",
+        "itemId": "L3.12/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为第三阶综合通关大考，未引入新语法点（句型搭建仅复用已学分词后置修饰与定语从句），聚焦20分钟四步平行阅读流程与全题型实战。整体指令清晰、解析详尽，承接L3.11平行阅读法与微阅读预热自然；主要扣分点在于部分练习和末篇6段15题冲刺中存在未注义的B2/C1词（如impose、deter、abundant、traits、mulberry、Triassic等），且终极冲刺篇幅与15题题量对A2–B1学生坡度偏陡。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

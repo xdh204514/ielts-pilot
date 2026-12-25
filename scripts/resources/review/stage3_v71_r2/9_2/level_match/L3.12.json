@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.12",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s1",
+        "note": "例句和题干词汇都在B1–B2及本课目标词范围内（subsidies为本课targetVocab）。答案选 subsidies（符合ONE WORD ONLY和复数要求）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s2",
+        "note": "能顺利看懂例句中的90%与10%对比，以及pollination/pollen等目标词。题干用All与原文部分比例正面矛盾，选 FALSE：原文比例与题干范围正面冲突。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s3",
+        "note": "能根据前文和例句语境理解proof-of-payment和fine的含义，选 Being unable to show accepted proof of payment。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/microReading",
+        "note": "短文围绕公共交通资金与票价展开，subsidies、validate、beetles、pollinate均属于本课目标词，其余词汇在B1–B2水平内可顺畅读懂。定位到Because high fares discourage daily commuters，选 过高票价会劝退日常通勤乘客使用公共交通。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/0:multi_question_passage",
+        "note": "文章结构清晰，四段词汇处于B1–B2与目标词范围内，无阻碍理解的超纲生词或复杂语法。q1选Paragraph B，q2选Daily public transport fares remain affordable for city trips，q3选by running random checks and fining riders without valid passes，q4选TRUE。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/1:paraphrase_reflex",
+        "note": "四组同义改写均可根据上下文和本课目标词（pollen、subsidies、validate）顺利完成配对，其中not showy可通过or brightly coloured顺利推断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/2:tfng_guided",
+        "note": "片段与题干用词清楚（subsidies为目标词），原文明确指出charge riders less than the full cost且另有补贴和广告收入，可顺利判断为FALSE。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/3:tfng_guided",
+        "note": "句意和词汇在B1–B2水平内（pollinate、pollen为目标词），原文未将番茄花蜜甜度与其他花园植物作比较，可顺利判断为NOT GIVEN。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "note": "中文提示和英文词块意思对应明确，abundant可通过“大量”顺利对应，干扰项使用的也是本课目标词。正确语序为：flowers pollinated by wind usually remain small and plain and produce abundant light pollen that floats easily through the air。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/5:reading_endurance_sprint",
+        "note": "六段长文及15道混合题型整体处于B1–B2水平，专业概念（如pollination syndrome、double fertilisation）有明确上下文解释，且用central seed shell、internal food store等通俗表达替代了生僻植物学术语，目标词（pollination、pollen、fertilisation、embryo、beetle）自然复现。作答：q1选How bee traits and flower design enable insect pollination，q2选Contrasting flower traits shaped by wind and beetle helpers，q3 FALSE，q4 NOT GIVEN，q5 TRUE，q6 FALSE，q7 NOT GIVEN，q8 protein，q9 tube，q10 fruit，q11 traps，q12 Hairy insect bodies aided by tiny natural electric charges，q13 The second male cell joins two centres to build a food store，q14 It relies heavily on wind, with merely two subgroups using insects，q15 Visiting beetles chew clumsily and can harm flowers while feeding。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

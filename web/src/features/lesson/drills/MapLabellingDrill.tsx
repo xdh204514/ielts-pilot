@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { playDialogueScript, stopAllAudio } from '../../../engine/audioEngine';
+import { stopAllAudio } from '../../../engine/audioEngine';
+import { stopSpriteAudio } from '../../../engine/spriteAudio';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
+import { DrillAudioBar } from './DrillAudioBar';
 import type { DrillComponentProps } from './types';
 
 export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> = ({
@@ -15,7 +17,6 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
   const [lockedRight, setLockedRight] = useState<Record<number, boolean>>({});
   const [attempts, setAttempts] = useState(0);
   const [status, setStatus] = useState<'answering' | 'retry' | 'solved' | 'revealed'>('answering');
-  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     setActiveQIdx(0);
@@ -23,17 +24,14 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
     setLockedRight({});
     setAttempts(0);
     setStatus('answering');
-    setPlaying(false);
-    return () => stopAllAudio();
+    return () => {
+      stopSpriteAudio();
+      stopAllAudio();
+    };
   }, [lessonId, drillIndex, attemptNumber]);
 
   const isFinal = status === 'solved' || status === 'revealed';
   const allFilled = drill.questions.every((_, idx) => Boolean(draftAnswers[idx]));
-
-  const handlePlayAudio = (rate: number) => {
-    setPlaying(true);
-    playDialogueScript(drill.audioScript, rate, () => setPlaying(false));
-  };
 
   const handleSelectSlot = (letter: string) => {
     if (isFinal || status === 'retry') return;
@@ -115,26 +113,16 @@ export const MapLabellingDrill: React.FC<DrillComponentProps<'map_labelling'>> =
 
   return (
     <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="px-2.5 py-0.5 rounded-lg bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">
+      <div className="space-y-2">
+        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">
           微练 {drillIndex + 1} · {drill.title}
         </span>
-        <div className="flex items-center gap-1.5 text-xs">
-          <button
-            type="button"
-            onClick={() => handlePlayAudio(1.0)}
-            className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold"
-          >
-            {playing ? '🔊 播放中...' : '▶ 播放导览录音 (1.0x)'}
-          </button>
-          <button
-            type="button"
-            onClick={() => handlePlayAudio(1.2)}
-            className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
-          >
-            1.2x
-          </button>
-        </div>
+        <DrillAudioBar
+          lessonId={lessonId}
+          drillIndex={drillIndex}
+          audioScript={drill.audioScript}
+          primaryLabel="播放导览录音"
+        />
       </div>
 
       {/* Original Interactive Map Grid (all slot touch targets >= 48px >= 44pt) */}

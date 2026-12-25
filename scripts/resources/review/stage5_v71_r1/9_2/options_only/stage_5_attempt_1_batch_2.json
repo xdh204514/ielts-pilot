@@ -1,0 +1,65 @@
+{
+  "attempt": 1,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "指代具体原因对策",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "政策解决对策句",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与前题科学教育呼应",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "校园健康主题常见",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "预防医疗具体论证",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "递进句型与健康主题",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "分号结构且贴合健康",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "社区预防医疗相关",
+        "unitKey": "L5.12/microReading::cc"
+      }
+    ]
+  }
+}

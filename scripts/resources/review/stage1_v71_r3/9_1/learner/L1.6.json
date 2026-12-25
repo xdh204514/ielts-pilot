@@ -1,0 +1,219 @@
+{
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和解析清晰，衔接顺滑；唯一小瑕疵是干扰项提前出现了尚未学到的 bought 和 has bought。",
+        "itemId": "L1.6/slide/L1.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰、词汇无障碍；但紧接一般现在时引入新时态，且解析提前提到未讲的“现在完成时”。",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "本课再叠第三个新时态坡度较陡，未讲清 have/has 分工及过去分词变法；题干与解析尚清晰。",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义清楚、难度合适；但词缀提示未给过去式，且 /ˈspænd/ 与音节切分 ex-pand 略易困惑。",
+        "itemId": "L1.6/vocab/L1.6_v1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音标与重音标注清楚，难度契合 A2–B1；词缀提示多重复中文释义，未补充过去式 improved。",
+        "itemId": "L1.6/vocab/L1.6_v2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示兼顾动名词双词性与过去式 changed，很实用；词性栏若同步标 n./v. 会更统一。",
+        "itemId": "L1.6/vocab/L1.6_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词义清晰，明确标出过去式与过去分词 finished，直接服务本课时态学习。",
+        "itemId": "L1.6/vocab/L1.6_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特意提醒英式过去式双写 l 写作 travelled，对雅思备考很实用，音义与难度均合适。",
+        "itemId": "L1.6/vocab/L1.6_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 slow + ly 讲清副词构成规律，音标与词义简洁明了，坡度非常友好。",
+        "itemId": "L1.6/vocab/L1.6_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重点标出首音节重音 /ˈdek/，能纠正中国学生常见误读，词义与 B1 难度契合。",
+        "itemId": "L1.6/vocab/L1.6_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "含全译和目标词标注，题解明确；但混用三时态且出现未教的 who 从句和 17 词长句，坡度偏陡。",
+        "itemId": "L1.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令细化到排除冠词与宾语，复用板书例句坡度很稳；解析直接给答案，未说明为何不选宾语。",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "靠中文链和词库能明白做法，但完全没有语法提示或错因解析，答错时不知为何前后时态不同。",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句短易上手，但中文含“已经”却无 already；提示未解释为何 I 用 have 而非 has。",
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示实用，词块降低了 11 词长句难度；但未讲清为何过去十年不能选一般过去时。",
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、提示清晰且兼容英美拼写，自然复现上课 by train 与 in 2019，坡度很舒服。",
+        "itemId": "L1.6/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "跟读指令清楚，三句短小并标明时态；coastal 略超 A2 且无词卡，但有中文译文辅助。",
+        "itemId": "L1.6/drill/5:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚、句子复用短文较平稳；但听写考查未进词汇卡的 serves，且提示直接剧透了 every。",
+        "itemId": "L1.6/drill/6:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "上一课 L1.5 刚学介词短语，本课一次塞入一般现在时、一般过去时与现在完成时三个新语法点，触发 L-TWO-NEW-GRAMMAR 否决；且现在完成时未讲清 have/has 分工与过去分词变法，微阅读还混入未教的 who 定语从句，A2–B1 学生单课消化负担过重。建议将三大时态拆分到多课循序推进。",
+      "newGrammarPoints": [
+        "一般现在时",
+        "一般过去时",
+        "现在完成时"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

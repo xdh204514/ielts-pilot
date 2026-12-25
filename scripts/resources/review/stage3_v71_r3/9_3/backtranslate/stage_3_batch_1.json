@@ -1,0 +1,80 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "Mangrove roots trap drifting silt, which slowly forms small coastal islands.",
+        "consistent": true,
+        "itemId": "L3.1/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Rural soil cools down faster than dark asphalt, which absorbs intense sunlight.",
+        "consistent": true,
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Lower air pressure reduces the fuel energy required by desalination plants.",
+        "consistent": true,
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Lack of sleep not only impairs concentration, but also lowers the body's ability to fight infections.",
+        "consistent": true,
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Road bikes use lighter metal frames, which help cyclists ride longer distances.",
+        "consistent": true,
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Green roofs can not only absorb rainwater, but also help reduce urban air temperatures.",
+        "consistent": true,
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Although heat pumps need external electricity to operate, they can provide free hot water for homes in the summer.",
+        "consistent": true,
+        "itemId": "L3.7/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The Smithsonian Institution published several reports describing Goddard's mathematical theories of rocket flight.",
+        "consistent": true,
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Governments around the world are restricting coastal projects that discharge harmful pollutants near fragile coral reefs.",
+        "consistent": true,
+        "itemId": "L3.9/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Public libraries help students develop good reading habits and preserve valuable cultural records for future generations.",
+        "consistent": true,
+        "itemId": "L3.10/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "An electric motor circulates nutrient-rich water that flows through a fine mesh filter.",
+        "consistent": true,
+        "itemId": "L3.11/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Wind-pollinated flowers usually stay small and plain, and produce large amounts of light pollen that can float in the air.",
+        "consistent": true,
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      }
+    ]
+  }
+}

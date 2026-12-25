@@ -1,0 +1,178 @@
+{
+  "solver": 2,
+  "unitId": "L3.12",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Although unprecedented droughts struck the Atacama plateau in 2019, drip-irrigated quinoa crops remained resilient.",
+        "note": "In an 'Although' concessive sentence, the main clause after the comma carries the core proposition and main idea.",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Agronomists could not substantiate claims that fog nets alone make desert farming economically feasible.",
+        "note": "'could not substantiate claims' directly contradicts 'have proven', so the statement is FALSE.",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "必须花 5 分钟填一张同义对账单：左边抄题干词（如 acute shortage / financially viable），右边抄让你找到答案的原文词（如 severe scarcity / economically feasible）。",
+        "note": "Locating evidence sentences, extracting paraphrase pairs, and analyzing trap types drives score improvement.",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Not only did hydraulic engineers install unfired porous clay pipes thirty centimetres underground to irrigate crop roots directly alongside covered seasonal rainwater tanks... It is this combination of indigenous seed diversity and low-cost subterranean delivery that two-year field audits now substantiate as an economically feasible adaptation model for remote mountain communities worldwide.",
+        "note": "Option 0 is FALSE (they also used covered seasonal rainwater tanks); Option 2 is NOT GIVEN (barley is never mentioned); Option 1 accurately paraphrases the text. Note minor text detail: sentence 3 says 'unfired porous clay pipes' while sentence 5 says 'local potters fire the clay tubes in village kilns'.",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "During the early 1970s, international development agencies heavily promoted imported diesel water pumps and synthetic chemical fertilisers across the windswept plain... Yet within a single decade, acute fuel scarcity and rising soil salinity forced local villagers to abandon most mechanised plots, exposing a costly foreign misconception about fragile high-altitude ecology.",
+        "note": "Paragraph A describes how imported pumps and fertilisers failed and had to be abandoned.",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Measured field harvests during the unprecedented 1990 regional drought firmly substantiated the enduring brilliance of this ancient hydraulic engineering: restored waru-waru plots yielded an impressive ten tonnes of potatoes per hectare, compared with barely two tonnes harvested on adjacent conventional ploughed fields.",
+        "note": "Paragraph C gives the numerical yield comparison (ten tonnes vs. barely two tonnes per hectare).",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "During bright sunny afternoons, the dark canal water absorbs intense solar radiation and slowly releases gentle thermal warmth as protective mist after midnight, blanketing delicate potato leaves against catastrophic sub-zero freeze damage.",
+        "note": "Matches the mechanism described in Paragraph B.",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "While rural sociologist Dr. Elena Morales strongly endorses waru-waru canal restoration as ecologically and financially feasible, she cautions that initial manual earth-moving labour remains highly strenuous unless neighbouring villages pool communal workforces.",
+        "note": "Dr. Morales warns that initial earth-moving requires heavy manual labour unless villages pool communal workforces.",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q4"
+      },
+      {
+        "answer": "3",
+        "evidence": "substantiate the claim <-> back up the assertion with evidence",
+        "note": "substantiate = back up with evidence; claim = assertion.",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "acute freshwater scarcity <-> freshwater supplies became severely scarce",
+        "note": "acute scarcity = severely scarce.",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "quinoa, barley, and potatoes <-> high-altitude staple crops",
+        "note": "Quinoa, barley, and potatoes are examples of high-altitude staple crops.",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "on an unprecedented scale <-> at a magnitude never witnessed before",
+        "note": "unprecedented = never witnessed before; scale = magnitude.",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "To conserve scarce snowmelt reserves, engineers also installed buried clay pipes to irrigate crop roots directly alongside seasonal rainwater tanks.",
+        "note": "Assuming standard IELTS TFNG option indices (0=TRUE, 1=FALSE, 2=NOT GIVEN): 'depended solely on buried clay pipes' contradicts 'alongside seasonal rainwater tanks' -> FALSE (1).",
+        "unitKey": "L3.12/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Learning from those setbacks, villagers began to cultivate heat-tolerant quinoa strains that remained remarkably resilient amid prolonged water scarcity. Deep taproots enabled the native plants to draw residual moisture from rocky subsoil layers throughout dry spells.",
+        "note": "Assuming standard IELTS TFNG option indices (0=TRUE, 1=FALSE, 2=NOT GIVEN): neither fertiliser requirements nor mountain potato crops are mentioned -> NOT GIVEN (2).",
+        "unitKey": "L3.12/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Two-year field data now substantiate that buried clay-pipe irrigation is an economically feasible solution for remote communities.",
+        "evidence": "两年田间数据如今证实，地下陶土管灌溉对偏远社区而言是一种经济上可行的方案。",
+        "note": "Excludes distractor chunks 'catastrophic scarcity' and 'unprecedented frosts'.",
+        "unitKey": "L3.12/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "the British Parliament passed the Longitude Act of 1714, offering an unprecedented £20,000 prize for any practical method accurate to within half a degree after a West Indies voyage. University astronomers on the reigning Board of Longitude overwhelmingly favoured a celestial solution known as the lunar-distance method.",
+        "note": "Paragraph B covers the 1714 parliamentary prize and the astronomers' lunar-distance method.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Harrison tackled temperature drift—the subtlest bottleneck sabotaging metal timekeepers... Harrison solved this thermal flaw by inventing the bimetallic compensation curb... Abandoning heavy clockwork altogether in 1759, he unveiled H4: a silver pocket-style marine watch measuring barely thirteen centimetres across",
+        "note": "Paragraph D focuses on solving thermal expansion drift and unveiling the compact H4 marine watch.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "It was the streamlined escapement designs pioneered by watchmakers Thomas Earnshaw and John Arnold during the 1780s that transformed marine chronometers from bespoke curiosities into affordable, standardised deck instruments assembled across London and Liverpool workshops.",
+        "note": "Paragraph F explains how simplified/streamlined escapements made chronometers affordable and widely adopted.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Yet seventeenth-century pendulum clocks failed miserably on rolling wooden decks: ocean swells disrupted pendulum swings, humid salt air corroded iron gears, and tropical heat expanded brass pendulums enough to throw calculations off by dozens of nautical miles within days.",
+        "note": "Assuming standard IELTS TFNG option indices (0=TRUE, 1=FALSE, 2=NOT GIVEN): 'kept highly accurate time' directly contradicts 'failed miserably' and throwing calculations off by dozens of miles -> FALSE (1).",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "Although King George III eventually intervened in 1773 to secure Harrison's remaining financial reward... It was the streamlined escapement designs pioneered by watchmakers Thomas Earnshaw and John Arnold during the 1780s that transformed marine chronometers from bespoke curiosities into affordable, standardised deck instruments",
+        "note": "Assuming standard IELTS TFNG option indices (0=TRUE, 1=FALSE, 2=NOT GIVEN): no comparison is made between Harrison's and Earnshaw's personal fortunes from watch sales -> NOT GIVEN (2).",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "When Harrison's son William sailed aboard HMS Deptford to Jamaica in November 1761 carrying H4... Upon arrival at Port Royal eighty-one days later, however, H4 had lost merely five seconds",
+        "note": "Assuming standard IELTS TFNG option indices (0=TRUE, 1=FALSE, 2=NOT GIVEN): matches 1761 Jamaica voyage, 81 days, and 5 seconds -> TRUE (0).",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "By the mid-nineteenth century, ocean packets routinely carried three synchronized chronometers in gimballed mahogany boxes—allowing captains to spot a faulty timepiece immediately—while lunar-distance sightings gradually faded into a backup training exercise.",
+        "note": "Assuming standard IELTS TFNG option indices (0=TRUE, 1=FALSE, 2=NOT GIVEN): carrying three chronometers is described as routine, with no mention of port authority fines -> NOT GIVEN (2).",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "answer": "lignum vitae",
+        "evidence": "To eliminate sticky lubricating oils that thickened in cold Atlantic fogs, Harrison carved critical gear rollers from lignum vitae, a dense tropical hardwood that secretes its own natural resinous grease.",
+        "note": "Two words, matching NO MORE THAN TWO WORDS.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "answer": "diamond",
+        "evidence": "Abandoning heavy clockwork altogether in 1759, he unveiled H4: a silver pocket-style marine watch measuring barely thirteen centimetres across, jewelled with diamond pallets to minimise friction",
+        "note": "One word, matching ONE WORD ONLY.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "answer": "mahogany",
+        "evidence": "By the mid-nineteenth century, ocean packets routinely carried three synchronized chronometers in gimballed mahogany boxes—allowing captains to spot a faulty timepiece immediately",
+        "note": "One word, matching ONE WORD ONLY.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "answer": "2",
+        "evidence": "provided skies remained cloud-free and four hours of tedious spherical trigonometry contained zero arithmetic slips. Whenever thick Atlantic overcast obscured the moon for a week at a stretch, even elite royal navigators reverted to guesswork",
+        "note": "Requires clear skies and error-free calculations.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "answer": "3",
+        "evidence": "Harrison solved this thermal flaw by inventing the bimetallic compensation curb, bonding strips of brass and steel whose unequal expansion rates bent automatically with temperature shifts to shorten or lengthen the active spring coil.",
+        "note": "Unequal expansion rates of brass and steel bend to shorten or lengthen the active spring coil.",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "answer": "0",
+        "evidence": "Astronomer Royal Nevil Maskelyne, an ardent champion of lunar-distance tables, nevertheless disputed whether a single trial disproved lucky coincidence, demanding that Harrison dismantle H4 before independent watchmakers and construct duplicate specimens before full prize money could be allocated.",
+        "note": "He questioned whether one trial ruled out coincidence and demanded duplicate specimens (replicas).",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      }
+    ]
+  }
+}

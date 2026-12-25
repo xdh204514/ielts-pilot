@@ -1,0 +1,82 @@
+{
+  "lessonId": "L4.5",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s1",
+        "note": "选择第1项「坚决不选，used to be 表过去曾必修，后半句说明本学期已改为可免修，时态与极性双重淘汰」。本课目标词 compulsory、omit 与核心方法讲解清晰，做题顺畅无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s2",
+        "note": "选择第3项「lacks up-to-date illustrations」（对应例句中 map figures are sadly outdated）。题干、目标词 concise/outdated 及选项均可顺利理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s3",
+        "note": "选择第2项「行文语言通俗易懂、深入浅出，初学者或外行也能轻松读懂」。目标词 accessible 题意明确；例句中的 jargon 和 novices 虽偏生僻，但结合语境可猜个大概且不影响完成本题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L4.5/microReading",
+        "note": "虽然可以通过句型和目标词（used to be compulsory / omit、might extend next summer、accessible language / practical sampling checklists）排除前两项并选出第3项「Dr. Bell's river guide is easy to understand and provides hands-on checklists.」，但原文中堆叠了较多未注释的 C1/C2 专业或高阶生词（cohorts、titration、monographs、turbidity、waders、calibrate），特别是 incoming cohorts 直接影响核对第1选项的 first-year students，整体阅读理解受阻明显。",
+        "stuckWords": [
+          "cohorts",
+          "titration",
+          "monographs",
+          "turbidity",
+          "waders",
+          "calibrate"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/0:paraphrase_reflex",
+        "note": "配对结果：written in accessible language → easy for beginners to understand；decided to omit chapter four → omission of the fourth section；contains outdated statistics → lacks up-to-date numerical data；sampling checklists and field kits → practical hands-on guidance。词汇均在本课目标词及 B1–B2 范围内，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "unclear_instruction",
+        "itemId": "L4.5/drill/1:svo_spotter",
+        "note": "能看懂要找完成态副词和当前时间词，完成态副词显然是 already；但当前时间表达是两个词组成的「this semester?」，题目却限定只点击选出「2 个」词，导致不确定第二个点选 this 还是 semester?，指令数量要求与词元切分存在歧义。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/2:sentence_dictation",
+        "note": "听写填空：[0] compulsory，[1] omit。两个空均为本课目标词，语音提示清晰，其余词汇也在能力范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/3:guided_listening_cloze",
+        "note": "填空：accessible。中文语法提示已明确给出语义和槽位（且提示里把 novices 解释为「新手」），作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/4:mcq_multi",
+        "note": "五选二选择第2项「Introducing online reservation slots for water-testing equipment」和第4项「Replacing the dense river manual with a concise checklist guide」（对应索引 [1, 3]）。录音中的时态和否决线索很清晰，偶有个别词（如 excursions、mandatory）可通过上下文与同义关系理解，无实质卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/5:matching",
+        "note": "配对结果：Coastal Geology Atlas → relies on statistical charts that need updating；Estuary Sampling Manual → explains complex procedures in beginner-friendly language；Wetland Policy Reader → contains repetitive chapters that students can skip。录音中 jargon 紧跟破折号后解释，干扰项中的 calculus 也不妨碍排除，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/6:dual_mode_sentence_builder",
+        "note": "拼句结果：Although the old workbook is outdated, this concise guide offers practical checklists in accessible language.（剔除干扰词块 compulsory omissions、extended next summer）。全部词汇均在目标词与已学句法范围内，完成顺利。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

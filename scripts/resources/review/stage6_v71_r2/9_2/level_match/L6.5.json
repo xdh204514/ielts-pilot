@@ -1,0 +1,87 @@
+{
+  "lessonId": "L6.5",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s1",
+        "note": "题干和例句清晰，目标词 maintenance、accommodation、reimbursement 均在本课词汇表内，可顺畅作答（选 maintenance）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s2",
+        "note": "题干和板书讲解清楚，空格前限定词 several 提示明确，可顺畅选出“复数可数名词”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s3",
+        "note": "四步精听 SOP 说明清晰，第三步对应“脱稿听写复核易错答案词”，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/microReading",
+        "note": "短文词汇和句式符合 B2 水平，目标词在语境中自然呈现，根据“factual study books follow clear numbered subject codes”可顺畅选出“按学科主题的数字编号排架”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/0:gap_completion",
+        "note": "对话场景与词汇符合 B2 水平，字数限制 ONE WORD ONLY 明确，可顺畅填出 accommodation、deposit、itinerary、receipt。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/1:mcq_single",
+        "note": "Part 2 导览对话语言自然、同义替换清晰，3 道单选题均无超纲生词或语法障碍，可顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/2:sentence_dictation",
+        "note": "句子结构简单清晰，考查本课目标词 maintenance 与 auditorium 的听力辨音与拼写，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/3:guided_listening_cloze",
+        "note": "语境与语法提示明确，可顺畅听出并填入本课目标词 prerequisite。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/4:paraphrase_reflex",
+        "note": "四组同义改写均围绕本课目标词（prerequisite、itinerary、confidential、reimbursement），表达清晰，可顺畅配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/5:dual_mode_sentence_builder",
+        "note": "中文提示与词块明确，考查动名词作主语单数谓语与目标词 prerequisite、reimbursement，可顺畅拼出正确句子。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/6:dual_mode_sentence_builder",
+        "note": "词块与主谓单复数及搭配清晰，符合 B2 水平，可顺畅完成组句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/7:dual_mode_sentence_builder",
+        "note": "词块含义与中文提示对应明确，无未教语法或超纲词障碍，可顺畅完成组句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/8:reading_endurance_sprint",
+        "note": "文章专业词（如 melodic、monotone、shadowing、auditory、prepositions 等）已在 keyVocab 中给出中文释义，句式和 13 道题（段落标题、判断、填空、单选）均符合 B2 阶段水平，可顺畅作答。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

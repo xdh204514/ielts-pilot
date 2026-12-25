@@ -1,0 +1,213 @@
+{
+  "unitId": "L4.4",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "两步划词法清楚好懂，例句与测验衔接顺畅，解析准确点出差异谓语与转折词对应关系。",
+        "itemId": "L4.4/slide/L4.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "原理清楚，但选项中 attendance 未注词义；解析提到了平面广告但三个选项里并无此项，略显脱节。",
+        "itemId": "L4.4/slide/L4.4_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双人讨论避坑思路直观，例句生词有完整译文，解析明确指出否决项与优先项，一看就懂。",
+        "itemId": "L4.4/slide/L4.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词义清晰，并点明常引出单选前期干扰项，对听力备考很有帮助。",
+        "itemId": "L4.4/vocab/lex:listen:scene_health_psychology:initially",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清晰，附带常见搭配和反义词 underestimate，A2–B1 很好记忆。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由常见基础词构成，复合词拆解与重音提示清楚，难度适中。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "否定前缀拆解清楚，补充听力常替换 not enough 非常实用。",
+        "itemId": "L4.4/vocab/lex:listen:scene_science_technology:insufficient",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确区分修订与英式复习两层含义，重音标注清楚，贴合当前水平。",
+        "itemId": "L4.4/vocab/lex:read:revise",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词缀拆解直观，提示录音常作 came as a surprise 释义，衔接同义替换考点。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音提示清晰，给出 what matters most 对应表达，便于听力快速反应。",
+        "itemId": "L4.4/vocab/lex:listen:scene_employment:priority",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词和全文译文齐全，但 cloakroom、dip、slots 等超纲词缺单注；解析未排除 C 项诱饵。",
+        "itemId": "L4.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组配对紧扣本课词汇与题型，中译与替换类型清晰，衔接上一课同义转换很自然。",
+        "itemId": "L4.4/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令末尾“作为作答依据”略拗口；解析用从 0 计数的“索引 3/4”且把选项误称题干，略显迷惑。",
+        "itemId": "L4.4/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用板书 1 例句听写两个核心目标词，连读弱读提示实用，坡度友好。",
+        "itemId": "L4.4/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与板书 3/3 对应紧密，空前修饰线索明确，目标词 priority 复现自然。",
+        "itemId": "L4.4/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "对话长度与难度衔接自然，解析逐一排除原词诱饵；但 shaded、lawn、layout 等词未注词义。",
+        "itemId": "L4.4/drill/4:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣双人否决定案策略，解析清晰；但 dim、paved、racks 等词未注，且音频未出现 Hannah 名字。",
+        "itemId": "L4.4/drill/5:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序提示明确，复现全部核心目标词，拼句难度适中易上手。",
+        "itemId": "L4.4/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦 Part 2/3 单选题审题与排雷策略，未引入新语法点，紧承 L4.3 同义转换坡度平稳。整体指令清楚、例题和解析实用；主要改进点在于微阅读与单选中有少量 B2 词汇（如 cloakroom、dip、shaded、dim）缺少单注，以及划词题解析夹带“索引 3/4”程序化表达。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

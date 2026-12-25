@@ -1,0 +1,197 @@
+{
+  "unitId": "L3.2",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "标题称三级锚点但正文缺三级；gutta-percha未注释；单页塞入强调句与插入语略陡。",
+        "itemId": "L3.2/slide/L3.2_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正文“三明治夹逼”等术语未解释，List of Headings无中文；8题型叠加倒装句偏重。",
+        "itemId": "L3.2/slide/L3.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，光学信号塔等难词注释到位，坡度平缓，解析直指定位词与考点词冲突。",
+        "itemId": "L3.2/slide/L3.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解准确易懂，音标词性齐全，虽偏学术但符合雅思阅读进阶节奏。",
+        "itemId": "L3.2/vocab/starter:rvocab:0979",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和词根提示清楚，还结合了本课二级铜锚应用场景，难度适中。",
+        "itemId": "L3.2/vocab/starter:rvocab:1468",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义清楚，但提示拆成mari+time易误解为时间，同义词naval也未附中文。",
+        "itemId": "L3.2/vocab/starter:rvocab:1065",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "雅思核心高频词，词根拆解和同义替换提示都很清晰，便于记忆。",
+        "itemId": "L3.2/vocab/starter:rvocab:0467",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用基础词equipment/device搭桥很友好，词根与音节划分清晰。",
+        "itemId": "L3.2/vocab/v6:vocab:L3.2:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "难度友好且兼顾动名词用法，但助记写“开路先锋+eer”略显生硬。",
+        "itemId": "L3.2/vocab/starter:rvocab:0253",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借助merchant记忆直观，特别标注不可数名词与同义词，非常实用。",
+        "itemId": "L3.2/vocab/starter:listen:1131",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "超纲词过多且缺词级注释（如impervious/ledgers等），长难句密集，坡度陡升。",
+        "itemId": "L3.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，短句难度友好，解析清楚；仅cargo/efficiency未注释，不影响做题。",
+        "itemId": "L3.2/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，自然过渡到二级铜锚，解析到位；仅accelerate未注释。",
+        "itemId": "L3.2/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合上课四大改写复习本课词，配对直观；仅perishable未在词汇卡提前注释。",
+        "itemId": "L3.2/drill/2:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导与对应解析清晰，但短文缺注释且超纲词极多（如headlands/squinted/dismantled）。",
+        "itemId": "L3.2/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与语法提示清楚，词块均有对应，难度友好；但练习的是Once从句而非本课主讲语法。",
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课除大量阅读题型策略外，单课新引入了强调句（It was ... that）、双破折号插入语，以及区别于 L3.1 否定副词倒装（Rarely did）的 Not only ... but also 递进部分倒装句（前倒后不倒），触发一课多新语法点否决；且微阅读与判断题片段存在大量未注释 C1/C2 生词，对 A2/B1 学生坡度偏陡。",
+      "newGrammarPoints": [
+        "强调句（It was ... that）",
+        "双破折号插入语",
+        "Not only ... but also 部分倒装句"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

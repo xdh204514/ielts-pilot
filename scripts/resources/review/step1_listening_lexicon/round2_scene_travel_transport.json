@@ -1,0 +1,9 @@
+{
+  "round": 2,
+  "sceneId": "scene_travel_transport",
+  "result": {
+    "checkedCount": 8,
+    "rejected": [],
+    "summary": "Reviewed all 8 listening spelling items for scene_travel_transport; all items passed spelling, answer variants, POS/gloss accuracy, sentence naturalness, and IELTS Listening relevance checks with 0 rejections."
+  }
+}

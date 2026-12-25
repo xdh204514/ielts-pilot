@@ -1,0 +1,14 @@
+{
+  "round": 3,
+  "batch": 1,
+  "result": {
+    "checkedCount": 2,
+    "rejected": [
+      {
+        "reason": "Wrong POS and non-standard English usage: standalone `ex` is a noun (meaning a former partner/spouse), while the modifier meaning \"former\" is the prefix `ex-`, which requires a hyphen (`ex-colleague`). In `exampleEn`, unhyphenated \"Her ex colleague\" is orthographically/grammatically non-standard in edited English (should be `ex-colleague` or `former colleague`).",
+        "word": "ex"
+      }
+    ],
+    "summary": "Reviewed 2 lexicon entries: 1 passed (`solvent`) and 1 rejected (`ex` due to wrong POS `adj.` for the prefix `ex-`/noun `ex` and unhyphenated \"ex colleague\" in `exampleEn`)."
+  }
+}

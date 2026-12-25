@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.9",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "甲方认为「动物园限制动物天性并增加压力，应当关闭」；「在双边讨论中，考官要求你公允解释为什么支持甲方的人有其道理、支持乙方的人也有其道理」。选项2: \"Critics of modern zoos maintain that confined enclosures restrict wild animals' natural behaviour and raise stress.\"",
+        "note": "选项2使用第三方归因主语 Critics of modern zoos maintain that 公允阐述了甲方认为动物园限制动物天性并增加压力的核心顾虑。",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "「第 2 段（转述甲方）：On the one hand, proponents / advocates of X maintain that...」选项0: \"Advocates of free university tuition maintain that removing fees opens higher education to talented pupils from modest homes.\"",
+        "note": "选项0以 Advocates of free university tuition 作为第三方客观归因主语转述支持方观点；选项1是作者本人观点，选项2是背景事实陈述。",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "题干：「每周安排共享坐班日与弹性居家日相结合的混合制度」；选项1: \"In my view, structured hybrid schedules best reconcile both priorities by pairing shared office days with flexible remote focus.\"",
+        "note": "选项1准确对应混合办公制度（structured hybrid schedules）以及共享坐班日与弹性居家focus的结合。",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"On the one hand, proponents of permanent remote working maintain that flexible hours grant office workers greater personal autonomy while removing two hours of tiring daily travel so parents can balance family care with quiet concentration.\"",
+        "note": "原文明确提到 so parents can balance family care with quiet concentration，对应“在职父母”。",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "answer": "Proponents of remote working maintain that flexible schedules grant employees greater autonomy and eliminate daily commutes.",
+        "evidence": "中文要求：（第 2 段公允呈现甲方合理依据）远程办公的支持者认为，弹性时间表赋予了员工更大的自主权并消除了日常通勤。句法主干：Proponents of remote working maintain that + flexible schedules grant employees greater autonomy and eliminate daily commutes.",
+        "note": "排除语法错误的干扰项 \"proponents for\" 和 \"grants employee\"。",
+        "unitKey": "L5.9/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, advocates of traditional offices stress that direct face-to-face collaboration sparks team innovation.",
+        "evidence": "中文要求：相反，传统办公室的拥护者强调，直接的面对面协作能激发团队创新。句法主干：Conversely, advocates of traditional offices stress that + direct face-to-face collaboration sparks team innovation.",
+        "note": "排除搭配/语法干扰项 \"advocates to\" 和 \"sparking team innovation\"。",
+        "unitKey": "L5.9/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "In my view, hybrid work models best reconcile both priorities by safeguarding team unity and personal autonomy.",
+        "evidence": "中文要求：在我看来，混合办公模式通过保障团队凝聚力与个人自主权，最能调和双方诉求。句法主干：In my view, hybrid work models best reconcile both priorities by safeguarding team unity and personal autonomy.",
+        "note": "主语 hybrid work models 为复数，搭配动词原形 best reconcile both priorities（排除 reconciles both）；介词 by 后接动名词 safeguarding（排除 by safeguard）。",
+        "unitKey": "L5.9/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "sceptical",
+        "evidence": "中文链：「尽管部分规划者对高昂的老建筑维护成本持怀疑态度」；句型：\"While some planners remain [0] of high maintenance costs...\"",
+        "note": "固定搭配 remain sceptical of（对……持怀疑态度），使用 wordBank 中的英式拼写原词 sceptical。",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "reconcile",
+        "evidence": "中文链：「因此在我看来这种方法能有效调和城市发展与文化遗产」；句型：\"...and in my view this approach can [1] urban growth with heritage.\"",
+        "note": "固定搭配 reconcile A with B（调和A与B），使用 wordBank 中的原词 reconcile。",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: \"people who support\" -> paraphraseOptions[0]: \"proponents of\"",
+        "note": "people who support（支持……的人）同义改写为 proponents of。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: \"independence in daily choices\" -> paraphraseOptions[3]: \"personal autonomy\"",
+        "note": "independence in daily choices（日常选择中的独立性）同义改写为 personal autonomy。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: \"working closely together\" -> paraphraseOptions[2]: \"collaboration\"",
+        "note": "working closely together（紧密共事）同义改写为 collaboration。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: \"harmonise two competing goals\" -> paraphraseOptions[1]: \"reconcile both priorities\"",
+        "note": "harmonise two competing goals（协调两个相互竞争的目标）同义改写为 reconcile both priorities。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

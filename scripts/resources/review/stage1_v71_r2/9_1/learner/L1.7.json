@@ -1,0 +1,202 @@
+{
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "重音规律对比直观，中文题干清楚，例句简短有译文，解析点明音标与重音差异，容易理解。",
+        "itemId": "L1.7/slide/L1.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "电话号码读法规则清晰，oh、double、triple 均有释义，测验题干明确，解析逐步拆解，易于掌握。",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，目标词在讲解与词汇卡中均有释义，例句适中，解析同时对照三个选项词义，很有帮助。",
+        "itemId": "L1.7/slide/L1.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与中文释义完整，词素拆分并对比英美用法，记忆直观，难度贴合雅思基础阶段。",
+        "itemId": "L1.7/vocab/L1.7_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与重音位置提示明确，指出租房与预订押金考点，贴合本课场景，对纠偏读音很有帮助。",
+        "itemId": "L1.7/vocab/L1.7_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和释义清晰，明确标出首音节重音及听力高频考点，难度适中，便于速记。",
+        "itemId": "L1.7/vocab/L1.7_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心词本身简单清晰，但记忆提示里的搭配 reference number 未附中文释义，A2 水平可能不熟。",
+        "itemId": "L1.7/vocab/L1.7_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和释义清晰，词素提示附带常见搭配“学生折扣”并有中文对照，便于理解记忆。",
+        "itemId": "L1.7/vocab/L1.7_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节切分与首音节重音标示清楚，点明街道名拼写考点，释义明确，符合本课难度梯度。",
+        "itemId": "L1.7/vocab/L1.7_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与复数形式提示清晰，直接为后续练习铺垫，词汇难度平缓无理解障碍。",
+        "itemId": "L1.7/vocab/L1.7_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文篇幅适中，复用上节课一般过去时，7 个目标词均有标注且附译文；理解题明确，解析定位原文清楚。",
+        "itemId": "L1.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "每组词均有音标与中文，辨音清晰；但提示只提送气与声带振动，对词尾 cap/cab、bat/bad 辨别帮助有限。",
+        "itemId": "L1.7/drill/0:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句短词熟，紧扣十几与几十辨音；但未明示填英文单词还是数字，且仅有通用听音提示，缺少错因解析。",
+        "itemId": "L1.7/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "模板和提示很清晰，词汇均在掌握范围内；不过提示直接写出答案 oh 和 double，练习区分度偏弱。",
+        "itemId": "L1.7/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空语境与听写目标明确，词句难度适中；提示兼顾词性与“邮政编码”语义线索，便于核对拼写。",
+        "itemId": "L1.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与词块清晰，难度适中；但语法提示只给语序且剧透短语，未说明复数主语配 run 及 ten 后加 -s。",
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句意与目标词贴合本课，语序清楚；但提示几乎直接给出全部词块，未解释祈使句用原形及邮编用单数的原因。",
+        "itemId": "L1.7/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦听力数字辨音、电话号码读法与姓氏邮编拼读，未引入新的语法知识点，复用上节课的一般现在时、一般过去时及基础祈使句；篇幅、句长与生词梯度平缓，对 A2–B1 学员友好，仅少数练习提示略剧透答案或缺少干扰项错因说明。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

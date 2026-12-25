@@ -1,0 +1,82 @@
+{
+  "solver": 2,
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "某市绿茶消费占比从 48% 急剧跌至 19%。结合本页「witness/experience + 形容词 + 趋势名词」句型",
+        "note": "“急剧跌至”对应 sharp decline，且符合 witness + a/an + 形容词 + 趋势名词 结构。",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "某市电子书（digital book）销售额持续攀升并在 2016 年反超纸质书（print）销售额。结合本页反超分词句型",
+        "note": "主句主语为 Digital book sales，与分词 surpassing print sales 的逻辑主语一致，准确表达电子书反超纸质书。",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "风电（wind power）将升至 45% 并超过天然气发电（gas power）。结合本页未来预测结构",
+        "note": "主语为 Wind power，使用客观预测被动结构 is projected to surpass gas power by 2035。",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Looking ahead to the forecast period, the rail travel share is projected to climb modestly and then stabilise near 65% between 2030 and 2035.",
+        "note": "原文明确指出 the rail travel share（城市铁路份额）预计在 2030 至 2035 年间在 65% 附近企稳。",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "answer": "Between 2010 and 2020, urban rail travel witnessed a sharp rise and surpassed private car usage to reach 64%.",
+        "evidence": "2010 年至 2020 年间，城市铁路出行经历了急剧上升，并超过私家车使用率达到 64%。",
+        "note": "排除干扰项 sharply rise 和 surpassed by private cars，按“时间状语 + 主语 + witnessed a sharp rise + 并列谓语 + 不定式结果”组句。",
+        "unitKey": "L5.2/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "After fluctuating mildly for five years, print newspaper sales plummeted and eventually stabilised at roughly 15%.",
+        "evidence": "在温和波动五年后，纸质报刊销量骤降，并最终在 15% 左右趋于平稳。",
+        "note": "排除干扰项 plummeted rapidly（plummet 自带急剧义）和 stabilised into（应为 stabilised at）。",
+        "unitKey": "L5.2/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Offshore wind output doubled before 2024 and is projected to surpass coal power before 2035.",
+        "evidence": "海上风电产量在 2024 年前翻了一番，并预计在 2035 年前超过燃煤发电。",
+        "note": "排除干扰项 will projected to 和 surpassed in 2035，历史区间用一般过去时 doubled，未来预测用 is projected to surpass。",
+        "unitKey": "L5.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "6,7,10",
+        "evidence": "Between 2010 and 2024, urban rail travel witnessed a dramatic surge before stabilising. (主语中心名词 travel [6] + 核心谓语动词 witnessed [7] + 宾语中心名词 surge [10])",
+        "note": "urban rail 修饰中心名词 travel，a dramatic 修饰中心名词 surge。",
+        "unitKey": "L5.2/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "increased sharply -> witnessed a dramatic surge",
+        "note": "同义改写配对：急剧上升。",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "fell very suddenly -> plummeted",
+        "note": "同义改写配对：暴跌/骤降。",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "levelled off after rising -> stabilised",
+        "note": "同义改写配对：趋于平稳。",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "is expected to overtake coal by 2035 -> is projected to surpass coal by 2035",
+        "note": "同义改写配对：预计到 2035 年超过煤炭。",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

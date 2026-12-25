@@ -1,0 +1,226 @@
+{
+  "unitId": "L4.2",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "表格横纵定位步骤清晰，例句有中文与标注，解析点出 an initial 冠词搭配防误判，易懂实用。",
+        "itemId": "L4.2/slide/L4.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚；但正文 Prior to 未给中文注释，且小测的 Metal caps 在例句未提及，解析可再补充说明。",
+        "itemId": "L4.2/slide/L4.2_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "断尾换行策略非常实用，例句重点词和翻译齐全，小测紧扣“听下行列标即换行”的核心，解析清楚。",
+        "itemId": "L4.2/slide/L4.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、音标和中文释义齐全，提示了流程图跳框路标用法，对听力辨音很有帮助。",
+        "itemId": "L4.2/vocab/L4.2_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与音标准确，同时标注名动双词性及回收/净水流程图场景，难度适中易记。",
+        "itemId": "L4.2/vocab/L4.2_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节和释义清晰，特别提醒不可数属性及 package 去 e 加 -ing 拼写细节，非常实用。",
+        "itemId": "L4.2/vocab/L4.2_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注第 2 音节重音及表格表头常考复数 dimensions，结合本课表格题型很贴切。",
+        "itemId": "L4.2/vocab/L4.2_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和常见场景提示清晰，押金/订金含义直观，符合 A2-B1 雅思听力词汇坡度。",
+        "itemId": "L4.2/vocab/L4.2_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点明英式拼写 -logue 易错点与重音位置，中文释义清楚，能有效预防听力拼写失分。",
+        "itemId": "L4.2/vocab/L4.2_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词性、音标与报名注册场景说明清楚，还补充了名词形式 registration，记忆负担合理。",
+        "itemId": "L4.2/vocab/L4.2_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解 in+spect 直观好记，且提示流程图常与 check 同义替换，实用性强。",
+        "itemId": "L4.2/vocab/L4.2_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且有全文译文，解析精准；但 shipment、truckload 等 B2 词缺单独注释。",
+        "itemId": "L4.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课核心词且附中文和替换类型；但 permanently、refundable 为 B2 词，做题前无注释。",
+        "itemId": "L4.2/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句式与板书例句衔接自然，两空均为本课词汇卡词；语音提示点出弱读与连读，很实用。",
+        "itemId": "L4.2/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长适中、无生词障碍；提示帮预判词性与 -logue 拼写，但把 dimensions 称作“地点词”略欠准确。",
+        "itemId": "L4.2/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，句中无超纲生词，语法提示通过 the + 名词精准锁定形容词 subsequent，坡度平顺。",
+        "itemId": "L4.2/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用微阅读场景、解析清楚；但 prior to 与 air jets 无注释，且首空 pottery 未进词汇卡。",
+        "itemId": "L4.2/drill/4:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "表格指令与解析很实用；但 upfront、funding、Clay Firing 等 B2 词缺注释。",
+        "itemId": "L4.2/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与句型支架清晰，词块全为本课已学词汇，干扰项区分度好，收尾输出难度合适。",
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课以听力表格/流程图答题节奏与定位策略为主，仅引入 1 项与流程图相关的新语法转换（主动转被动及浓缩表达还原），其余词性预判、冠词与并列句均属旧知复习；整体坡度相对 L4.1 平稳，指令清楚、解析实用，仅建议给 Prior to、upfront、funding、Clay Firing 等部分 B2 背景词补充注释，并微调 L4.2_s2 小测题干与例句的衔接。",
+      "newGrammarPoints": [
+        "流程图主动转被动与浓缩表达还原"
+      ],
+      "vetoes": []
+    }
+  }
+}

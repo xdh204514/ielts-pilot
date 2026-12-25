@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.2",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s1",
+        "note": "作答：asphalt 与 concrete。能够直接理解题干与三级锚点概念，asphalt 和 concrete 均为本课 targetVocab，无超纲词或理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s2",
+        "note": "作答：句子填空题、判断题与句首配句尾。讲解已明确对比顺序与乱序题型，例句中的 rural、concrete 为本课 targetVocab，其余词汇与语法均在 B1→B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s3",
+        "note": "作答：词组 release warmth slowly。能理解“定位词 vs 考点词”的区别，词汇与语法清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/microReading",
+        "note": "作答：The middle section about concrete walls and dark asphalt paving。短文中的 urban、urbanisation、rural、evaporate、vegetation、concrete、asphalt、absorb 均为本课 targetVocab，其余词汇如 moist、dense、domestic cooling units 等在 B1→B2 阶段结合上下文可顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/0:svo_spotter",
+        "note": "作答：surfaces / absorb / sunlight。中文指令清晰，asphalt 和 absorb 为本课 targetVocab，能准确剥离修饰语找出主谓宾核心词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/1:svo_spotter",
+        "note": "作答：urbanisation / replaces / vegetation。urbanisation、vegetation、concrete 均为本课 targetVocab，句式结构简单清晰，无障碍完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/2:paraphrase_reflex",
+        "note": "作答：give off extra heat → release additional warmth；nearby countryside → surrounding rural areas；trees, grass, and wild plants → natural vegetation；when there is little wind → during calm weather。衔接 L3.1 同义替换方法及本课 targetVocab，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/3:tfng_guided",
+        "note": "作答：NOT GIVEN。原文讨论城乡地表吸热与水分蒸发降温，未提及市政维修 asphalt roads 或维护 rural parks 的费用比较，词汇与语法均在 B1→B2 掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Rural soil cools faster than dark asphalt that absorbs strong sunlight. 比较级与定语从句均属已掌握的 B1→B2 基础语法，词汇无超纲。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/5:multi_question_passage",
+        "note": "作答：q1 FALSE，q2 TRUE，q3 Paragraph C，q4 Evaporation from living plants and damp soil uses up solar energy. 综合运用顺序判断与乱序段落信息定位完成全部 4 题，文本词汇（含 stem from、damp、local councils 等）和从句结构符合 B1→B2 水平，无未注释超纲词卡点。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.1",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s1",
+        "note": "词汇和语法都在 A2 范围内（Students, pick, up, an, English, book, at, the, front, desk），题目要求明确，选“3 处”（注：例句中其实还有 book at 也可连读，共有 4 处辅元连读，不过选项只有 1/2/3 处，可按主要连读位置作答，不影响理解）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s2",
+        "note": "题干、例句和选项均为 A1-A2 基础词（ship, seat, bed, sheep），中文要求清晰，选 seat。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s3",
+        "note": "题干、例句和选项均为 A1-A2 基础词（worked, played, needed），中文要求清晰，选 worked。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/microReading",
+        "note": "短文语法为一般现在时和简单不定式，除本课 targetVocab（practice, dialogue, accent, syllable, repeat, pronunciation, rhythm）外均为 A1-A2 常见词，可顺利作答“铅笔”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/0:minimal_pair",
+        "note": "目标词均为 A1-A2 常见词且附带音标和中文释义，辨音提示清楚，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/1:minimal_pair",
+        "note": "目标词均为 A1-A2 常见词且附带音标和中文释义，辨音提示清楚，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/2:sentence_dictation",
+        "note": "句子词汇均为 A1 基础词，考查本课辅元连读听力拼写（up an），指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/3:sentence_dictation",
+        "note": "句子词汇为 A1-A2 基础词及本课目标词 practice，考查本课 -ed 尾音辨析（worked, needed），无超纲词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/4:dual_mode_sentence_builder",
+        "note": "指令明确，词汇和一般过去时语法均在 A2 范围内，可顺利拼出 The school needed a new teacher.",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/5:dual_mode_sentence_builder",
+        "note": "指令明确，词汇为 A1-A2 词与本课目标词（pronunciation, repeat, practise），by + V-ing 表方式结构简单直观，可顺利拼出 Students practise clear pronunciation by repeating together every day.",
+        "stuckWords": []
+      }
+    ]
+  }
+}

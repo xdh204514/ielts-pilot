@@ -1,0 +1,45 @@
+{
+  "stageId": "stage_4",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "3",
+        "evidence": "complimentary towels -> towels provided free of charge",
+        "note": "",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "roof renovation work -> builders renovate the roof",
+        "note": "",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "mandatory safety briefing -> no member may skip the briefing",
+        "note": "",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "glass bottles and outdoor shoes -> banned poolside items",
+        "note": "",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "Builders must renovate the pool roof, so the club has postponed the annual swimming contest.",
+        "evidence": "中文要求：施工人员必须翻新泳池屋顶，因此俱乐部推迟了年度游泳赛。句法主干：Builders must renovate the pool roof, so the club has postponed the annual swimming contest.",
+        "note": "",
+        "unitKey": "L4.3/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "Starting this term, our teaching committee has voted to implement several fieldwork improvements based on last spring's student survey. ... We have also opened an online booking page so teams can reserve water kits two days ahead.",
+        "note": "",
+        "unitKey": "L4.5/microReading::cc"
+      }
+    ]
+  }
+}

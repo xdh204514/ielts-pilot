@@ -1,0 +1,213 @@
+{
+  "unitId": "L4.4",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "审题划词法清晰，例句注释全；讲解中的 curator 和解析中的 assumed 无注释，解析也未点破误区项。",
+        "itemId": "L4.4/slide/L4.4_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "方法易懂，例句注释全；但讲解含超纲 had we not，选项 surge/shifts 无注释，坡度略陡。",
+        "itemId": "L4.4/slide/L4.4_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双人对话否决策略清晰，例句与解析到位；仅讲解和选项中 tackle、curators 等词未注释。",
+        "itemId": "L4.4/slide/L4.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根助记清晰，结合听力单选反转提示很实用，难度契合当前水平。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词拆分直观，反义词 underestimate 也给了中文，易学易记，难度合适。",
+        "itemId": "L4.4/vocab/starter:rvocab:0245",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词拆分直观，点出 Part 3 常见场景，释义清楚，适合 A2/B1 掌握。",
+        "itemId": "L4.4/vocab/starter:rvocab:2445",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "否定前缀拆分清晰，通过同义替换提示帮助衔接听力考法，难度适中。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根助记清楚，贴心区分了修改与英式复习义项，对雅思备考很有帮助。",
+        "itemId": "L4.4/vocab/starter:rvocab:0301",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "前后缀拆解直观，补充听力常考释义 came as a surprise，难度契合。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根解析清楚，给出 top priority 同义换装提示，契合本课听力目标。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅偏长，oceanography、staggered、cubbies 等大量超纲词缺注释，坡度骤升；题解清晰。",
+        "itemId": "L4.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义换装紧扣本课，附中文与转换类型；仅 tackle、surge、cloakroom 未提前注释。",
+        "itemId": "L4.4/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确限定选 2 个差异词，紧扣审题法，词汇无超纲，解析清楚点出共同词为何不划。",
+        "itemId": "L4.4/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用例句练目标词拼写，连读提示实用；但题干中 bottleneck 超纲未注释，且未给第一空提示和译文。",
+        "itemId": "L4.4/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位词与词性预测提示清晰，句子简短贴合例句，无生词障碍，坡度平顺易上手。",
+        "itemId": "L4.4/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用博物馆主题且解析详尽；但含 flawlessly、foyer、revenue 等未注释超纲词，听辨偏难。",
+        "itemId": "L4.4/drill/4:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "突换生僻主题，echolocation、angler 等大量超纲词无注释，坡度骤升；Q1解析未译难句。",
+        "itemId": "L4.4/drill/5:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与句型框架清晰，复用本课核心词与转折结构，干扰词区分度好，收尾坡度很稳。",
+        "itemId": "L4.4/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦听力单选审题与排雷策略，未引入新的独立语法点，讲解板、词汇卡和基础操练过渡顺畅。主要问题在微阅读与 Part 3 听力题（drill/5）：篇幅与专业词汇量突然跳升，大量 C1/C2 词汇（如 oceanography、staggered、cubbies、ultrasonic、echolocation、angler）缺乏词级注释，对 A2/B1 学习者坡度过陡。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,184 @@
+{
+  "solver": 2,
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "A large onshore wind farm spreads hundreds of turbines across open farmland, yet local farmers still cultivate crops on the ground between towers.",
+        "note": "例句明确提到 hundreds of turbines（对应风机数量填空 turbines）和 farmers still cultivate crops on the ground between towers（对应风机间农田耕种判断）。",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Between 2013 and 2018, global solar photovoltaic capacity climbed by roughly 60% across Europe, Asia, and North America.",
+        "note": "板书例句中的年份、关键词与百分比分别为 2013、2018、solar、60%。",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "一旦你在 C 段撞见了 Q3 的醒目锚点（如 `Denmark` 或 `1930`），就能 100% 确定 Q2 一定夹在 Q1 结束位置与 C 段该锚点之间，立即三明治回查即可秒杀。",
+        "note": "Q1 在 A 段末句结束，Q3 在 C 段首句出现，根据顺序题原则，Q2 必然夹在 A 段末句与 C 段首句之间的 B 段区间。",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "while some modern farms pair solar panels with hydroponics systems that circulate clean water continuously.",
+        "note": "原文说明一些现代农场将 solar panels 与持续循环清水的 hydroponics systems 结合。",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "zero fuel cost while operating <-> no ongoing fuel costs during generation",
+        "note": "zero fuel cost 对应 no ongoing fuel costs；while operating 对应 during generation。",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "follow the Sun across the sky <-> use frames that track the Sun's path",
+        "note": "follow the Sun 对应 track the Sun's path。",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "keep daylight away from water tanks <-> block sunlight from reaching stored nutrient liquid",
+        "note": "keep daylight away 对应 block sunlight from reaching；water tanks 对应 stored nutrient liquid。",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "become completely independent in oil <-> reach full self-sufficiency in oil",
+        "note": "completely independent 对应 full self-sufficiency。",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "句子主干为：panels (主语核心名词，index 1) + generate (谓语动词，index 2) + electricity (宾语核心名词，index 4)。",
+        "note": "Solar 和 clean 为修饰词，without extra fuel. 为介词短语状语。",
+        "unitKey": "L3.11/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "tracking",
+        "evidence": "some sites install automatic tracking frames that follow the Sun's daily path across the sky to produce more electricity than fixed panels can.",
+        "note": "严格遵守 ONE WORD ONLY，原词为 tracking。",
+        "unitKey": "L3.11/drill/2:gap_completion::gap0"
+      },
+      {
+        "answer": "crops",
+        "evidence": "yet farmers continue raising animals or planting crops on the ground between towers.",
+        "note": "planting crops 对应 growing [1]，ONE WORD ONLY 填 crops。",
+        "unitKey": "L3.11/drill/2:gap_completion::gap1"
+      },
+      {
+        "answer": "Denmark",
+        "evidence": "By 2020, wind energy generated about 19% of national electricity in Denmark, 11% in Spain and Portugal, and 9% in Ireland.",
+        "note": "19% 对应的国家为 Denmark，ONE WORD ONLY。",
+        "unitKey": "L3.11/drill/2:gap_completion::gap2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Today, Brazil runs one of the world's largest clean transport programmes, making liquid fuel from sugar cane. ... As a result, Brazil, which formerly imported a large share of the oil needed for domestic use, reached full independence in oil supplies.",
+        "note": "按 TFNG 常规选项顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN，原句与题干完全一致，选 TRUE (0)。",
+        "unitKey": "L3.11/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "An electric motor circulates nutrient-rich water that passes through a fine filter.",
+        "evidence": "中文要求：一台电动机循环富含营养的水，这些水会流经一个细滤网。主干为 An electric motor circulates nutrient-rich water，定语从句为 that passes through a fine filter。",
+        "note": "排除干扰词块 without variable gravity 和 generating solar emissions，首字母大写并加句号。",
+        "unitKey": "L3.11/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "A standard closed unit relies on several linked mechanical parts working together smoothly. A central tank holds the nutrient solution, while an electric motor pumps the liquid steadily... Farmers also install a fine filter...",
+        "note": "B 段整段介绍封闭式水培单元内的核心机械部件（中央水箱、电动泵、细滤网、灯具等），对应选项 1。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "spraying them with a fine nutrient mist. ... Space scientists at NASA take a strong interest in mist farming... Nevertheless, mist units remain clearly more expensive to build and maintain than standard water-based hydroponics setups.",
+        "note": "E 段分别介绍了雾培法、NASA 太空实验以及建造维护成本较高，对应选项 3。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "The earliest published book examining land plants grown without soil was written by Francis Bacon and printed in 1627, one year after his death.",
+        "note": "0=TRUE，书中明确指出于其去世后一年印刷出版。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "More than three centuries later, in 1930, a scientist at the University of California, Berkeley, announced that water-solution culture could support commercial crop production on a meaningful farming scale.",
+        "note": "2=NOT GIVEN，原文只提到宣布水培可支持商业化作物生产，未比较其与加州传统土壤农场蔬菜销量的高低。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "To hold stems upright, workers pack marble-sized porous stone pebbles around each plant, yet these baked stones release no mineral nutrients into the water.",
+        "note": "1=FALSE，原文明确指出 release no mineral nutrients，与题干 release extra mineral nutrients 矛盾。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "and any breakdown in the water pump leaves exposed roots with very little reserve water until repairs finish.",
+        "note": "0=TRUE，与原文表述完全一致。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "Finally, flood-and-drain units keep a nutrient tank beneath the growing tray and regularly pump or lift water upward to soak the roots before letting the liquid drain straight back into storage. Together, these varied methods allow farmers to match equipment complexity to local budgets and climate needs.",
+        "note": "2=NOT GIVEN，原文未将潮汐式系统与其他无土系统在商业农场中的受欢迎程度作比较。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "answer": "filter",
+        "evidence": "Farmers also install a fine filter along the return path to capture loose particles and collected waste before the liquid returns to the main tank.",
+        "note": "ONE WORD ONLY，原词为 filter。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "answer": "foil",
+        "evidence": "Because still water encourages green algae that steal minerals and cover tiny root hairs, staff wrap containers in black plastic or metal foil to keep daylight away from the solution.",
+        "note": "ONE WORD ONLY，metal 后的原词为 foil。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "answer": "gravity",
+        "evidence": "A storage tank sits slightly higher than the crop beds so gravity pulls the liquid gently downward past the plants into a lower basin",
+        "note": "ONE WORD ONLY，原词为 gravity。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "answer": "oxygen",
+        "evidence": "by hanging plant roots freely inside an enclosed dark space and spraying them with a fine nutrient mist. Invented in 1983, this mist-based method gives hanging roots direct access to oxygen",
+        "note": "ONE WORD ONLY，原词为 oxygen。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "and farmers replace the entire batch every week or two to keep nutrient levels balanced.",
+        "note": "直接对应选项 0 (To keep mineral nutrient levels properly balanced)。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "and lets staff adjust mineral strength easily inside one central storage tank.",
+        "note": "直接对应选项 2 (It lets workers adjust mineral strength easily in one place.)。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "answer": "1",
+        "evidence": "Another practical advantage is that young mist-grown plants move smoothly into ordinary soil without a slow recovery phase while they adjust to outdoor garden conditions.",
+        "note": "直接对应选项 1 (They shift smoothly into ordinary soil without a slow recovery.)。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "answer": "3",
+        "evidence": "Meanwhile, gravity-fed pot setups position a high water tank above potted plants so water moves downward in a controlled flow and rises softly into pots without using electricity.",
+        "note": "直接对应选项 3 (It delivers water downward into potted plants without electricity.)。",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q15"
+      }
+    ]
+  }
+}

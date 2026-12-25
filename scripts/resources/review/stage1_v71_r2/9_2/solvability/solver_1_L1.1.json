@@ -1,0 +1,46 @@
+{
+  "solver": 1,
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Students pick up an English book at the front desk.",
+        "note": "UNSOLVABLE: 句中实际有 4 处紧邻词发生辅元连读（pick up /k+ʌ/、up an /p+ə/、an English /n+ɪ/、book at /k+ə/），但选项仅有 1 处、2 处、3 处，缺少正确答案“4 处”。若按最接近的选项及前三个连续连读词组 pick up an English（对应讲解中的 pick up an apple）选择，暂选索引 2（3 处）。",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "例如短元音 /ɪ/ 与长元音 /iː/（ship 船 vs sheep 绵羊，sit 坐 vs seat 座位）",
+        "note": "seat 读作 /siːt/，与 sheep (/ʃiːp/) 同含长元音 /iː/；ship (/ʃɪp/) 为短元音 /ɪ/，bed (/bed/) 为短元音 /e/。",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "① 清辅音后读轻促的 /t/（如 worked、helped）；② 浊辅音或元音后读 /d/（如 played、cleaned）；③ 词尾本来就是 /t/ 或 /d/ 时，必须多读出一个清晰音节 /ɪd/（如 needed、wanted）。",
+        "note": "work 词尾为清辅音 /k/，加 -ed 后 worked 尾音轻读为 /t/。",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "First, all students mark each strong syllable with a pencil.",
+        "note": "原文明确提到用铅笔（a pencil）标出每个重读音节。",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "answer": "The school needed a new teacher.",
+        "evidence": "中文提示：那所学校当时需要一位新老师。句法主干：The school (主语) + needed (过去式谓语) + a new teacher (单数宾语)。",
+        "note": "“当时”对应过去式 needed，“一位”对应单数 a new teacher，排除干扰项 need 与 new teachers。",
+        "unitKey": "L1.1/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Students practise clear pronunciation by repeating together every day.",
+        "evidence": "中文提示：学生们通过每天一起跟读来练习清晰的发音。句法主干：Students (复数主语) + practise (谓语) + clear pronunciation (宾语) + by repeating together (方式状语) + every day (时间/频率状语)。",
+        "note": "复数主语 students 搭配原形动词 practise（排除 practises）；介词 by 后接动名词 repeating（排除 by repeat together）。",
+        "unitKey": "L1.1/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

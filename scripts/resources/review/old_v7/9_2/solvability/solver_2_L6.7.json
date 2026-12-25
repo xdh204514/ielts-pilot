@@ -1,0 +1,154 @@
+{
+  "solver": 2,
+  "unitId": "L6.7",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Task 1（前 20 分钟 · 60:00 ➔ 40:00）：3m 分组圈极值 + 14m 盲打 170 词 + 3m 查时态主语，到 40:00 准点切换！每年都有大批考生花 32 分钟把小作文精雕细琢写到 230 词，结果占分 2/3 的大作文差一段没写完，总分直接暴跌至 5.0~5.5！",
+        "note": "168 词且结构完整已达标，倒计时接近 40:00 应立即切换至占分 2/3 的大作文。",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "1. 逗号粘连句（Comma Splice）：❌ Housing is costly, young people rent. ➔ 立刻把逗号改为分号 ; 或加 , so / , whereas！",
+        "note": "将粘连两个独立分句的逗号改为 '; consequently,' 或 ', so' 即可修复逗号粘连错误。",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Solar power narrowed the historical discrepancy with coal and is projected to surpass it before demand stabilises in 2035.",
+        "note": "英语时间状语从句（before/when/once/until 引导）遵循主将从现原则，用一般现在时表将来。",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Writers who plunge straight into sentence one without an outline must juggle three competing cognitive operations at once... By contrast, typing four skeletal English notes directly inside the digital workspace... locks logical progression upfront; once the full essay is drafted in thirty-one minutes, the candidate simply deletes those four scratch lines cleanly.",
+        "note": "先用 5 分钟列四行提纲可锁定逻辑走向、避免认知过载与中途大幅删改，从而留出 3-4 分钟倒序检查窗口。",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "answer": "Urban housing prices have soared dramatically; consequently, young graduates face severe financial pressure.",
+        "evidence": "中文要求：城市房价急剧飙升；因此，年轻毕业生面临沉重的经济压力。（消灭逗号粘连！）句法主干：主语 Urban housing prices + 谓语 have soared dramatically; + 连接副词 consequently, + 主语 young graduates + 谓语 face + 宾语 severe financial pressure.",
+        "note": "排除干扰词块 'faces severely' 和 'soared dramatically, young'，使用分号加 consequently 避免逗号粘连。",
+        "unitKey": "L6.7/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Rectifying comma splices and bare singular nouns before submission significantly elevates your grammatical accuracy score.",
+        "evidence": "中文要求：在交卷前纠正逗号粘连和裸奔单数名词，能显著提升你的语法得分。句法主干：动名词短语主语 Rectifying comma splices and bare singular nouns before submission + 单数谓语 significantly elevates + 宾语 your grammatical accuracy score.",
+        "note": "排除干扰词块 'rectify comma' 和 'significantly elevate'，动名词短语作主语谓语用第三人称单数 elevates。",
+        "unitKey": "L6.7/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Solar power narrowed the historical discrepancy with coal and is projected to surpass it before demand stabilises in 2035.",
+        "evidence": "中文要求：太阳能缩小了与煤炭的历史落差，并预计在 2035 年需求趋于稳定前超越煤炭。句法主干：Solar power + 并列谓语 narrowed the historical discrepancy with coal and is projected to surpass it + 时间状语从句 before demand stabilises in 2035.",
+        "note": "排除干扰词块 'will stabilises' 和 'was projected surpass'，before 从句用一般现在时 stabilises。",
+        "unitKey": "L6.7/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "追求用词简明有力（concise）",
+        "note": "'brief and free of wordiness' 对应 'concise'。",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "Drafting a concise four-line outline within five minutes ensures coherent progression",
+        "note": "'logically connected and clear' 对应 'coherent'。",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "preserving a three-to-four-minute proofreading buffer to rectify agreement slips and eliminate comma splices before submission.",
+        "note": "'correct a flaw or mistake' 对应 'rectify an error'。",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "消除（eliminate）一切 With the rapid development of modern society 废话模板",
+        "note": "'remove completely' 对应 'eliminate'。",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: raw wood pulp retains abundant lignin—a complex aromatic polymer that oxidises under indoor light into discoloured chromophores and organic acids. Worse still, nineteenth-century papermakers replaced traditional gelatin sizing with rosin precipitated by aluminium sulphate, known as papermaker's alum. In humid storage vaults, alum reacts with ambient moisture to liberate sulphuric acid...",
+        "note": "B 段主要阐述木浆木质素与明矾施胶剂释放硫酸导致纸张酸化腐朽的成因。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: Early vapour-phase trials at the Library of Congress during the 1970s exposed sealed book chambers to diethylzinc gas... Despite superb chemical neutralisation, diethylzinc bursts into flame spontaneously upon touching air or liquid water, and an accidental plant explosion in 1986 doomed the pyrophoric gas commercially.",
+        "note": "C 段重点说明气相二乙基锌脱酸试验因自燃和 1986 年工厂爆炸而被商业淘汰。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: Once deposited inside microscopic fibre cracks, siloxane networks polymerise in situ around weakened wood-pulp strands, forming a flexible internal scaffold that doubles folding endurance without adding visible plastic gloss or sealing paper pores permanently.",
+        "note": "E 段阐述硅氧烷在脆弱纤维裂隙内原位聚合形成内部支架以恢复机械强度。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph A: Sixteenth-century folios pressed from fermented linen and cotton rags remain supple and ivory-white after four hundred years, whereas late-nineteenth-century novels and diplomatic dispatches crumble into yellow flakes when a reader turns a page.",
+        "note": "TRUE（索引 0）：16 世纪棉麻破布纸印本依然柔韧洁白，而 19 世纪末的书籍一翻就碎。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: exposed sealed book chambers to diethylzinc gas, which penetrated tight page gutters uniformly and left a protective zinc-carbonate buffer. Despite superb chemical neutralisation...",
+        "note": "FALSE（索引 1）：题干称未能均匀中和紧密书脊缝隙中的酸，与原文 'penetrated tight page gutters uniformly' 及 'superb chemical neutralisation' 相矛盾。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph E: Neutralising acid halts further chemical cleavage, yet it cannot mend glycosidic bonds that have already snapped inside severely embrittled newsprint.",
+        "note": "TRUE（索引 0）：中和酸性可阻止进一步断链，但无法修复已经断裂的糖苷键（纤维素链）。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph D & F: 对 Bookkeeper 氧化镁分散液处理和多光谱数字成像均进行了介绍，但全文未提及两者的单册成本对比。",
+        "note": "NOT GIVEN（索引 2）：原文没有比较两种方案每册处理成本的高低。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q7"
+      },
+      {
+        "answer": "lignin",
+        "evidence": "Paragraph B: Unlike pure cotton cellulose, raw wood pulp retains abundant lignin—a complex aromatic polymer that oxidises under indoor light into discoloured chromophores and organic acids.",
+        "note": "遵守 ONE WORD ONLY 限制，原文原词为 lignin。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q8"
+      },
+      {
+        "answer": "magnesium oxide",
+        "evidence": "Paragraph D: Contemporary mass conservation relies primarily on non-aqueous liquid dispersion systems, such as the Bookkeeper process, which suspends sub-micron magnesium oxide particles inside an inert perfluorinated carrier fluid that neither swells paper fibres nor dissolves fountain-pen dyes.",
+        "note": "遵守 NO MORE THAN TWO WORDS 限制，原文原词为 magnesium oxide。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q9"
+      },
+      {
+        "answer": "alkaline reserve",
+        "evidence": "Paragraph D: where magnesium oxide neutralises existing acids and leaves an alkaline reserve of roughly two percent calcium or magnesium carbonate by weight against future atmospheric sulphur dioxide.",
+        "note": "遵守 NO MORE THAN TWO WORDS 限制，前有冠词 an，原文原词为 alkaline reserve。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q10"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph B: In humid storage vaults, alum reacts with ambient moisture to liberate sulphuric acid, slicing long glucose chains inside cellulose fibres until tensile folding endurance collapses.",
+        "note": "明矾与潮气反应释放硫酸，切断纤维素中的长葡萄糖链导致脆化。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph D: suspends sub-micron magnesium oxide particles inside an inert perfluorinated carrier fluid that neither swells paper fibres nor dissolves fountain-pen dyes.",
+        "note": "水会使纸张纤维膨胀并溶解钢笔墨水染料，而全氟惰性载体液不会。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph F: lowering vault temperature from twenty-two degrees Celsius to fourteen degrees and holding relative humidity near forty percent slows cellulose hydrolysis more than threefold.",
+        "note": "将温度从 22℃ 降至 14℃ 可使纤维素水解速率减慢三倍以上（即降到原来速率的三分之一以下）。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      }
+    ]
+  }
+}

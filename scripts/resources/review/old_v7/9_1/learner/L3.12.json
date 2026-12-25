@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.12",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "20分钟配速四步法清楚实用，例句带全译文与结构标注，复盘Although重心解析直观易懂。",
+        "itemId": "L3.12/slide/L3.12_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "交卷前自检口诀清晰，agronomists和viable均附释义，谓语极性冲突解析能帮区分FALSE与NG。",
+        "itemId": "L3.12/slide/L3.12_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同义账本复盘法说明清晰，例句双语标注覆盖高频词伙，解析明确指出无需死背专有名词而应攒同义对。",
+        "itemId": "L3.12/slide/L3.12_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分与词根拆解完整，附带同义提示never seen before，方便A2-B1记忆。",
+        "itemId": "L3.12/vocab/starter:rvocab:0526",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分和中文释义清楚，并给出高频替换词viable/practical，直接衔接后文题目。",
+        "itemId": "L3.12/vocab/starter:rvocab:0422",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了不可数属性与常见替换shortage/lack，从scarce派生好理解，难度衔接自然。",
+        "itemId": "L3.12/vocab/starter:rvocab:0706",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根re+sili形象解释“弹回有韧性”，音标音节齐全，对A2-B1很友好。",
+        "itemId": "L3.12/vocab/starter:rvocab:0503",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "列出种植与培养双义并关联基础词grow/farm，词形切分清楚，易于吸收。",
+        "itemId": "L3.12/vocab/starter:rvocab:0084",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "ir+rig词根直观对应引水灌溉，音标音节清晰，契合本课农业阅读主题。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四音节拆解配合词根与devastating同义提示，能帮学生记住拼写和语义。",
+        "itemId": "L3.12/vocab/starter:rvocab:2610",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分结合基础同义词prove/back up，把C1高频动词讲得很明白。",
+        "itemId": "L3.12/vocab/starter:rvocab:0317",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "有全译文与8目标词，但avert/porous/kilns等十余超纲词缺注释；解析清但把audits误作data。",
+        "itemId": "L3.12/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "260词四题指令与证据解析清楚，但无词汇注释，salinity、silt、strenuous等二十余超纲词偏难。",
+        "itemId": "L3.12/drill/0:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "可借本课词卡同义提示完成配对，但assertion、magnitude等C1词无单释，且反义否定标签略简略。",
+        "itemId": "L3.12/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示与solely解析很清，核心句复用微阅读，但gusts、seeps、pores等生词未注释。",
+        "itemId": "L3.12/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与强加比较NG解析很清，核心句承接微阅读，但wilted、residual、hamlets未注释。",
+        "itemId": "L3.12/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文原句与语法骨架提示清楚，全部复用本课词卡，坡度平缓；若补干扰块排除说明会更好。",
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "突跳至733词六段13题且仅复用2个本课词，大量钟表航海C2词零注释，坡度太陡；q4/q13末句标注略偏。",
+        "itemId": "L3.12/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 1,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为第三阶阅读全题型收官课，未引入新语法点（仅复现二阶让步、倒装、强调与宾语从句）。前段策略讲解、8张词卡及短篇引导练坡度平缓且解析实用；主要问题在长文超纲词注释严重不足与末尾坡度骤升：260词大考篇（drill/0）缺keyVocab注释、含二十余个B2-C2生词，末尾冲刺篇（drill/5）更超出课标题的260词三段预期，突跳至733词六段13题的航海钟表专业长文且零注释、仅复用2个本课词，对A2-B1学习者过陡。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

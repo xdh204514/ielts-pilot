@@ -1,0 +1,79 @@
+{
+  "lessonId": "L2.6",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.6/slide/L2.6_s1",
+        "note": "作答：modern turbines 与 preserve 构成主句真主谓。虽然例句和题干中的 wetlands、disrupt、migration、turbines、aquatic 对 A2+→B1 水平较陌生，但根据本页教的“逗号切掉 While 让步从句 + 括号跳过 that 定从”步骤，可以顺畅判断主句核心主谓，无实质卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.6/slide/L2.6_s2",
+        "note": "作答：现在分词短语作伴随状语，补充说明主句动作带来的自然结果。例句和题干中的 municipal bonds、transit、exhaust 等词偏难，但题目只考查句尾 , lowering... 的语法功能，按本页讲解即可直接对应选项完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.6/slide/L2.6_s3",
+        "note": "作答：can curb — 跳过前两层从句后统领全句的主句真谓语。例句中 metropolitan、councils、curb 略超纲，但题干已明确标出四个动词形式并结合三层拆句法，能顺畅选出答案。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.6/microReading",
+        "note": "作答：奖励清洁制造的区域举措证明，协同政策能够有效减轻长期的环境风险（可通过末句及中文选项反推）。但作为一篇微阅读原文，前三句集中出现大量未注释的 B2–C2 学术/生态词（如 estuaries、mangrove、unchecked、discharge、municipal、buffers），严重妨碍对整段原文的正常理解。",
+        "stuckWords": [
+          "estuaries",
+          "mangrove",
+          "unchecked",
+          "discharge",
+          "municipal",
+          "buffers"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.6/drill/0:svo_spotter",
+        "note": "作答：treaties、protect。treaties、restrict、logging 对 A2+→B1 偏生疏，但借助“去掉 Although 从句、跳过 which 定从”的语法规则，且 protect 为基础词，可以顺利找出主句主语和谓语。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.6/drill/1:svo_spotter",
+        "note": "作答：studies、show。去掉 If 条件状从并跳过 funded by universities 后，主句主语 studies 和谓语 show 都是基础词汇，能顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.6/drill/2:dual_mode_sentence_builder",
+        "note": "作答：although rapid urban expansion seems inevitable, cities that upgrade green transit can reduce carbon emissions, mitigating air pollution。词块含义都有中文提示或属于本课目标词，干扰项主要考查 although 不与 but 连用及句尾分词伴随，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.6/drill/3:dual_mode_sentence_builder",
+        "note": "作答：conservation policies backed by coastal nations restrict industrial pollution, protecting fragile marine biodiversity。所需词义均可由中文提示及本课目标词对应，干扰项考查被动分词定语与主谓一致，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.6/drill/4:causal_chain_builder",
+        "note": "作答：[0] accelerate、[1] jeopardize、[2] mitigate。三处空位均为本课 targetVocab，其余表达与中文逻辑链对应清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.6/drill/5:paraphrase_reflex",
+        "note": "作答：inevitable—bound to happen；mitigate ecological risks—alleviate environmental threats；jeopardize biodiversity—endanger biological variety；habitat degradation—ecosystem decline and damage。配对选项中出现了未注释的 C1 级词汇 alleviate（以及 B2 习语 bound to），对 A2+→B1 考生而言只能靠 environmental threats 勉强排除猜测，无法真正看懂核心同义替换词 alleviate。",
+        "stuckWords": [
+          "alleviate",
+          "bound to"
+        ]
+      }
+    ]
+  }
+}

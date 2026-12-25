@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.12",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "四大引擎与解析清楚；选项中 municipal、disaster relief 缺中文注释，略增阅读负担。",
+        "itemId": "L5.12/slide/L5.12_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "无痕指代清晰，解析到位；例句 left unchecked 未说明，选项 shield、fraud 缺注释。",
+        "itemId": "L5.12/slide/L5.12_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第5阶句法复习清楚，解析到位；选项中 bridges 动词义及 broadband 缺注释，单页略密。",
+        "itemId": "L5.12/slide/L5.12_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音标与英式搭配 allocate...to 清楚实用，符合第5阶写作坡度。",
+        "itemId": "L5.12/vocab/lex:read:allocate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与常见搭配对象清楚，属 C1 学术词坡度略高；提示若补充词根记忆法会更易记。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:02",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与 equitable access 搭配实用；属 C1 词，若关联 equal 助记会更友好。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:03",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 sustain+able 拆解直观，音节重音与释义清楚，坡度非常合适。",
+        "itemId": "L5.12/vocab/lex:listen:scene_business_economics:sustainable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰区分社区凝聚力与文章连贯两义，音标重音明确，属 C1 词坡度可接受。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确强调不及物无被动很实用；但属 C2 较难四音节词且缺词根助记，对 A2/B1 坡度偏陡。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:06",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解、替低阶词提示及搭配 be detrimental to 很实用，清晰易懂。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且有全译，设问与解析清楚；但最长句达36词且含 surge/wards 等未单注词，坡度偏陡。",
+        "itemId": "L5.12/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法提示清楚，紧扣前页例句；但未解释干扰项 equitably 为何错误。",
+        "itemId": "L5.12/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示精准点明两个干扰项错因与分号用法，极有帮助；left unchecked 仍未拆解结构，句式略复杂。",
+        "itemId": "L5.12/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清晰、坡度舒适；但语法提示近似直接给答案，未说明 preserve 与 cohesively 为何错。",
+        "itemId": "L5.12/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三步中文因果链清晰、迁移自然；但缺少专门解析，出错时只能对照译文与参考句自行理解。",
+        "itemId": "L5.12/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义升级紧扣本课核心词，附中文释义与升级标签，指令清楚、节奏舒适。",
+        "itemId": "L5.12/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与自查清单明确；范文缺译文且含 arenas、accessible 等未注词，句长近30词略高阶。",
+        "itemId": "L5.12/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课仅新引入 1 个语法衔接点（Such/This + 概括名词无痕指代），Slide 1 为立意逻辑框架，Slide 3 属第 5 阶已学句法总验收，未触发多新语法点否决。指令整体清晰，但在第 5 阶通关定位下，proliferate 等高阶词、微阅读 36 词长句、未拆解的 left unchecked 及部分练习缺少干扰项错因解析，对 A2–B1 学习者坡度偏紧。",
+      "newGrammarPoints": [
+        "Such / This + 概括名词无痕指代衔接"
+      ],
+      "vetoes": []
+    }
+  }
+}

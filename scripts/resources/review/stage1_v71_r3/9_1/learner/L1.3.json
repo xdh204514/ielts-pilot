@@ -1,0 +1,215 @@
+{
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰、例句有译文，衔接上节课平滑；解析确认了正确项，若能顺带说明干扰项会更周全。",
+        "itemId": "L1.3/slide/L1.3_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书双义区分直观，题干清楚，解析把三个选项词义都讲明白了，无超纲词。",
+        "itemId": "L1.3/slide/L1.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正反对比讲 -ful/-less 易懂，配高频 -er 负荷适中，题干与解析都很清晰。",
+        "itemId": "L1.3/slide/L1.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇卡含音节、音标、词性与词缀拆解，基础高频词，上手容易。",
+        "itemId": "L1.3/vocab/L1.3_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四音节切分承接 L1.2，前缀拆解与中文释义清楚，难度适中。",
+        "itemId": "L1.3/vocab/L1.3_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与 re- 重复义拆解清晰，配合基础词 write 很好记。",
+        "itemId": "L1.3/vocab/L1.3_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音标与词缀拆解清楚，对应板书“返回/归还”义项，易掌握。",
+        "itemId": "L1.3/vocab/L1.3_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇卡信息完整，care + ful 构词直观，贴合 A2/B1 基础。",
+        "itemId": "L1.3/vocab/L1.3_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与后缀提示清楚，词义高频实用，学习门槛低。",
+        "itemId": "L1.3/vocab/L1.3_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与 careful 形成清晰反义对照，否定后缀 -less 提示到位。",
+        "itemId": "L1.3/vocab/L1.3_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "最熟悉的人物后缀 -er 例词，信息完整，便于建立构词锚点。",
+        "itemId": "L1.3/vocab/L1.3_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅句长适中，8个目标词全覆盖且配全文译文，理解题与原文定位解析清楚。",
+        "itemId": "L1.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确排除冠词与时间短语，句短词易；解析列出了三个中心词，略简但能看懂。",
+        "itemId": "L1.3/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用熟悉词根做词缀迁移坡度很好，每组配中文和规则标签；标题缺操作细述但能看懂。",
+        "itemId": "L1.3/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合中文逻辑链选词填空，区分 careful/careless 很贴题；仅给示范句，缺错因解析。",
+        "itemId": "L1.3/drill/2:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文题干和句型提示清晰，5词短句难度友好；未单列干扰项错因，但看提示能懂。",
+        "itemId": "L1.3/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示清楚，生词有中文对应，衔接上题平滑；未显式说明 must 后接原形等错因。",
+        "itemId": "L1.3/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空提示明确并复现板书 unusual storm；warned/coast 无中文注释且缺答后解析。",
+        "itemId": "L1.3/drill/5:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦词汇构词，承接 L1.2 后缀构词引入常用前缀 un-/re- 并补充常见后缀 -ful/-less/-er，未引入新的复杂句法语法（练习仅复用基础主谓宾、主系表与 must）。整体坡度平滑、生词友好，建议部分练习补充答后错因解析，并在听力填空中为 warned/coast 加简短注释。",
+      "newGrammarPoints": [
+        "高频词缀构词（前缀 un-/re-）"
+      ],
+      "vetoes": []
+    }
+  }
+}

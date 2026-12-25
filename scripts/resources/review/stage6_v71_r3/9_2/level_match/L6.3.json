@@ -1,0 +1,81 @@
+{
+  "lessonId": "L6.3",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s1",
+        "note": "B2水平可顺畅作答。根据板书“只在开头首句和结尾总结显式换壳扣题”，选“开头首句与结尾总结扣题”；例句中的 detour、serendipity、tranquil 为本课目标词，结合上下文可理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s2",
+        "note": "B2水平可顺畅作答。根据十字四格分工，第③格为“2 个五感形容词（tranquil / memorable）”，选“五感画面形容词”；目标词 improvise 符合本课重点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s3",
+        "note": "B2水平可顺畅作答。根据示范句型“If I get another chance next summer...”，选“If I get another chance next summer, I would love to return.”；句中词汇与虚拟/条件结构均在B2范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/microReading",
+        "note": "B2水平可顺畅通读全文并定位信息。第三段提到“Each pair races against a sixty-second clock”，故单轮时间为“60 秒”。文中7个本课目标词均融入语境，其余词汇在B2水平范围内，无未注释超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/0:speaking_short_shadow",
+        "note": "B2水平可顺畅跟读理解。三句均配有中文对照，涵盖本课目标词 detour、serendipity、tranquil、commercialised、memorable，句式为常见的不定式目的状语与一般过去时叙事。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/1:speaking_short_shadow",
+        "note": "B2水平可顺畅跟读理解。配有完整中文释义，涵盖目标词 mentor、memorable 及未来展望句型（If I get another chance..., I would love to...），语法与词汇均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "note": "B2水平可准确排除一般现在时干扰项，拼出正确句子：“it rained heavily, so we turned off the highway, found a tranquil tea house, and shared warm tea”，呼应本课锁住过去时的要求，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "note": "B2水平可准确拼出句子：“to describe a memorable place, taking that unexpected detour led us away from overly commercialised streets”，考查本课目标词及过去式/过去分词形容词辨析，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/4:dual_mode_sentence_builder",
+        "note": "B2水平可正确区分条件句时态及 would love to do 用法，拼出：“if I get another chance next summer, I would love to bring my mentor back to that tranquil riverside village”，紧扣本课目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/5:paraphrase_reflex",
+        "note": "B2水平可顺利完成4组同义改写配对：意外好运→pure serendipity、宁静临江→tranquil riverside country village、不背稿自然说→improvise smoothly、耐心导师→patient supportive university mentor。全部围绕本课目标词展开。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/6:sentence_dictation",
+        "note": "B2水平可结合语音提示准确听写填空：[0] improvise（三音节动词）、[1] memorable（四音节形容词），均为本课目标词，题干其他词汇基础且指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/7:reading_endurance_sprint",
+        "note": "B2水平可顺畅完成全部13小题（段落标题C/E/F、判断题TRUE/NG/NG/FALSE、单字填空gravity/icebergs/bedrock及3道选择题）。偏专业词汇均已在keyVocab中给出中文注释，长难句结构清晰，符合B2雅思阅读耐力训练要求。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

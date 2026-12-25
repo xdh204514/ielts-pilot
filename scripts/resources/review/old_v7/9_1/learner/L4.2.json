@@ -1,0 +1,226 @@
+{
+  "unitId": "L4.2",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "表格读题法与例句清楚，解析点破 an initial 冠词坑很实用；仅小测里 initial 缺注释。",
+        "itemId": "L4.2/slide/L4.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "流程图方法与解析清楚，但讲解里的 Prior to、technicians、cracks 缺中文注释。",
+        "itemId": "L4.2/slide/L4.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "防跟丢法则实用易懂，例句生词均配有中文翻译，brochure 拼写与发音解析很有帮助。",
+        "itemId": "L4.2/slide/L4.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解与音节标注清楚，点明流程图路标用法及同义词，难度适合当前阶段。",
+        "itemId": "L4.2/vocab/starter:rvocab:0514",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音标与词根提示清楚，贴合流程图高频场景，易理解掌握。",
+        "itemId": "L4.2/vocab/v6:vocab:L4.2:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰提示不可数属性与 pack-ag-ing 易错拼写，对备考很有帮助。",
+        "itemId": "L4.2/vocab/starter:listen:0067",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根关联 measure 便于记忆，提醒表格常考复数 dimensions，清晰实用。",
+        "itemId": "L4.2/vocab/starter:rvocab:2507",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根助记生动直观，义项清晰，难度衔接自然。",
+        "itemId": "L4.2/vocab/starter:listen:0002",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "准确点出 ch 发 /ʃ/ 音的拼写易错点，音标与释义完整清晰。",
+        "itemId": "L4.2/vocab/v6:vocab:L4.2:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分与派生词 registration 提示清楚，符合当前词汇难度。",
+        "itemId": "L4.2/vocab/v6:vocab:L4.2:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根记忆清晰，点明与 check for faults 的同义替换，很实用。",
+        "itemId": "L4.2/vocab/v6:vocab:L4.2:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "含 cullet、kilns、opaque 等二十余未注专业词，且长难句达40词，对A2/B1坡度过陡。",
+        "itemId": "L4.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第4组正向释义替换却误标为“反义否定”，易误导学生；upfront 此前未注释。",
+        "itemId": "L4.2/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长与坡度合理，紧扣 filter/packaging；fragments 缺注释，语音提示未涉答案词。",
+        "itemId": "L4.2/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法槽位提示精准，句子简短无超纲生词，练习 brochure 听辨很顺畅。",
+        "itemId": "L4.2/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干槽位提示清楚，但前半句 clay、technicians、glaze、tiles 均无注释，理解吃力。",
+        "itemId": "L4.2/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结构清楚，但 granules、eject 等工业生词偏多且无注，第1空直考未教词 ceramics 拼写。",
+        "itemId": "L4.2/drill/4:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "表格定位与解析实用，答案均为本课词或数字；但 Kiln Firing、tuition、grants 未注。",
+        "itemId": "L4.2/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与语法提示明确，有效复现目标词；仅 impurities 为新超纲词，靠中文可推义。",
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课以听力表格与流程图解题策略为主，仅新强化了 Prior to + 名词/动名词的工序时间前置结构（被动语态转换与冠词细节属复习应用），无双新语法问题。方法页、8张词汇卡与多数练习清晰实用，但三处对A2/B1学生影响明显：微阅读含二十余未注C1/C2工业词且长句达40词，坡度突升；流程图听写直考未注词 ceramics 拼写且工业生词密集；同义配对第4组误标“反义否定”。",
+      "newGrammarPoints": [
+        "Prior to + 名词/动名词引导的工序时间前置短语"
+      ],
+      "vetoes": []
+    }
+  }
+}

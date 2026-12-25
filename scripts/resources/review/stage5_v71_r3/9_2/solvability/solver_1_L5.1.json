@@ -1,0 +1,82 @@
+{
+  "solver": 1,
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "波兰（Poland）从 21% 升至 78% 并最终领先，西班牙（Spain）从 16% 升至 61%，丹麦（Denmark）从 34% 降至 19%。结合本页「只概括宏观趋势与极值、不含具体数字」规则",
+        "note": "选项 0 准确概括了波兰和西班牙上升、丹麦下降且波兰最终领先的宏观趋势，且不含具体数字。",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "原题为 'The line graph shows the percentage of factories producing glass in four towns between 1995 and 2015.'",
+        "note": "选项 1 将四槽位依次改写为 The line graph illustrates shifts in / the proportion of / factories producing glass across four towns / over two decades，准确保留了核心统计对象 factories producing glass。",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "某折线图显示 2000–2020 年间，英国城市公交份额翻倍，私家车（car）份额持续下降，而铁路（rail）份额保持不变。",
+        "note": "选项 2 使用 Conversely 客观描述 car travel 持续下降而 rail usage 保持不变，与题干趋势完全一致。",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 2000, private cars accounted for just over half of daily journeys at 52%, whereas train travel stood at roughly 24% and local buses carried 21% of passengers.",
+        "note": "2000 年私家车占比 52%，高于铁路（24%）和当地公交（21%）。",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "answer": "The line graph illustrates shifts in the proportion of households using clean energy across three European nations over two decades.",
+        "evidence": "中文要求：该折线图展示了二十年间三个欧洲国家使用清洁能源的家庭比例变化。句法主干：The line graph (S) + illustrates (V) + shifts in the proportion of households using clean energy (O) + across three European nations over two decades (Adv)。",
+        "note": "排除了干扰项 was illustrated 和 during twenty years ago。",
+        "unitKey": "L5.1/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Overall, solar power generation followed a steady upward trajectory, whereas coal usage declined steadily.",
+        "evidence": "中文要求：总体而言，太阳能发电呈稳步上升轨迹，而煤炭使用率则持续下降。句法主干：Overall, solar power generation (S1) + followed (V1) + a steady upward trajectory (O1), whereas coal usage (S2) + declined steadily (V2)。",
+        "note": "排除了干扰项 upwardly trajectories 和 by 48.5% because of tax。",
+        "unitKey": "L5.1/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, online shopping expanded rapidly, eventually outstripping physical shops to become the predominant sales channel.",
+        "evidence": "中文要求：相反，线上购物迅速扩张，最终超越实体商店成为主导零售渠道。句法主干：Conversely, online shopping (S) + expanded rapidly (V), eventually outstripping physical shops to become the predominant sales channel (分词结果状语)。",
+        "note": "排除了干扰项 eventually outstripped（缺连词无法直接接在逗号后作伴随/结果状语）和 predominantly channel（副词不能直接修饰名词）。",
+        "unitKey": "L5.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2,3,4",
+        "evidence": "句法主干：The line [graph](2) [illustrates](3) [shifts](4) in the proportion of rail passengers over two decades.",
+        "note": "主语中心名词为 graph（索引 2），核心谓语动词为 illustrates（索引 3），宾语中心名词为 shifts（索引 4）。",
+        "unitKey": "L5.1/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "shows changes in -> illustrates shifts in（paraphraseOptions[3]）",
+        "note": "对应首段题干改写：shows changes in 与 illustrates shifts in 同义。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "the percentage of -> the proportion of（paraphraseOptions[0]）",
+        "note": "the percentage of 与 the proportion of 同义替换。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "between 2000 and 2020 -> over a twenty-year period（paraphraseOptions[2]）",
+        "note": "2000 年到 2020 年共二十年，对应 over a twenty-year period。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "the largest category -> the predominant category（paraphraseOptions[1]）",
+        "note": "the largest category 与 the predominant category 同义替换。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "attempt": 1,
+  "batchIdx": 3,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段常引出危机规模",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "次段常讲成因与历史",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "第三段常举例具体病症",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一符合医学常识",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "排除绝对词后最合理",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q13"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "could委婉且符合常识",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q14"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "solver": 2,
+  "unitId": "L2.10",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "报告发烧咳嗽症状 symptom（m 后面藏着轻音 p！） / After checking her allergy symptoms, the doctor wrote a prescription for the pharmacy.",
+        "note": "选项 2 \"symptoms\" 拼写完全正确，符合常见流感症状的复数形式。",
+        "unitKey": "L2.10/slide/L2.10_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "broccoli（西兰花）：双写 cc + 单个 l（写成 brocolli ❌ 直接 0 分！） / Strict kitchen hygiene and fresh broccoli improve daily nutrition for athletes.",
+        "note": "选项 0 \"broccoli\" 为双写 c、单写 l 的正确拼写。",
+        "unitKey": "L2.10/slide/L2.10_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Off-peak members can use the swimming pool between 10 a.m. and 4 p.m. on weekdays, not on weekends.",
+        "note": "题目明确说明仅可在工作日上午10点至下午4点使用泳池，且周末不可使用（not on weekends），对应选项 1。",
+        "unitKey": "L2.10/slide/L2.10_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "During clinic registration, new patients report any food allergy before collecting a signed prescription for the local pharmacy.",
+        "note": "原文指出新患者在领取签字处方前需报告任何食物过敏（report any food allergy），对应选项 0。",
+        "unitKey": "L2.10/microReading::cc"
+      },
+      {
+        "answer": "The clinic doctor checked her allergy symptoms and wrote a prescription for the pharmacy.",
+        "evidence": "中文要求：诊所医生检查了她的过敏症状，并开了一张去药房的处方。句法主干：The clinic doctor (主语) checked (谓语1) her allergy symptoms (宾语1) and wrote (谓语2) a prescription for the pharmacy (宾语2及后置定语)。",
+        "note": "剔除拼写错误干扰项 \"her alergy symtoms\" 与 \"for the farmacy\"，按主谓宾并列结构连接，首字母大写并加句末句号。",
+        "unitKey": "L2.10/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

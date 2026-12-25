@@ -1,0 +1,46 @@
+{
+  "solver": 1,
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "② -ty 结尾重音一定在前、尾巴短促轻读 /ti/（THIR-ty）。",
+        "note": "",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "数字 0 常读作 oh（/əʊ/）；两个相同数字连着出现会读 double（如 double seven = 77）",
+        "note": "",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "英式邮编由前段（字母+数字，如 SW4）和后段（1 位数字 + 2 个字母，如 8NP）两段组成",
+        "note": "",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "My brother called a small bike shop on Park Avenue on Monday morning.",
+        "note": "",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "answer": "The buses run every ten minutes.",
+        "evidence": "中文要求：公共汽车每十分钟一班。句法主干：复数主语 \"the buses\" + 动词原形 \"run\" + 频率状语 \"every ten minutes\"。",
+        "note": "",
+        "unitKey": "L1.7/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Please write your surname and home postcode on this form.",
+        "evidence": "中文要求：请把你的姓氏和家庭邮编写在这张表格上。句法主干：祈使句动词 \"please write\" + 并列宾语 \"your surname and home postcode\" + 地点状语 \"on this form\"。",
+        "note": "",
+        "unitKey": "L1.7/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

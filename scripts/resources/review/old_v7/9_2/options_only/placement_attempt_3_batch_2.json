@@ -1,0 +1,23 @@
+{
+  "attempt": 3,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          3
+        ],
+        "cue": "逻辑严谨合理",
+        "unitKey": "placement/cat_log_c1_2::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "规范引言结构",
+        "unitKey": "placement/cat_log_c1_3::cat"
+      }
+    ]
+  }
+}

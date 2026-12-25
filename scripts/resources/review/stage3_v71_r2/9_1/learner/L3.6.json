@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书讲解清晰，例句带完整译文与成分标注，自测题紧扣转折主旨法，解析兼顾正误项，坡度合理。",
+        "itemId": "L3.6/slide/L3.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "段尾收束骨架讲得明白，例句简单且配中文翻译，自测题指令清楚，解析逐项说明正误原因。",
+        "itemId": "L3.6/slide/L3.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "70%覆盖范围检查法直观好用，例句与译文清楚，选项无超纲生词，解析点破局部细节陷阱。",
+        "itemId": "L3.6/slide/L3.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分、词性及构词提示完整清楚，与本课水土流失主题高度匹配。",
+        "itemId": "L3.6/vocab/lex:listen:scene_history_architecture:erosion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解直观，借助熟词 forest 能快速记住长难词，释义准确。",
+        "itemId": "L3.6/vocab/v6:vocab:L3.6:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音和场景化释义清晰，能帮学生准确理解梯田含义，难度合适。",
+        "itemId": "L3.6/vocab/lex:listen:scene_environment_wildlife:terrace",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与等高线种植语境说明清楚，直接支撑后文阅读理解，注释到位。",
+        "itemId": "L3.6/vocab/lex:read:contour",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明了不可数属性与建筑隔热语境，音节与重音提示清晰，便于记忆。",
+        "itemId": "L3.6/vocab/v6:vocab:L3.6:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由 drain 加后缀拆解清晰，顺带覆盖动词含义，准确服务绿顶篇章。",
+        "itemId": "L3.6/vocab/v6:vocab:L3.6:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解好记，词性与核心生态语境明确，适合 A2–B1 学生掌握。",
+        "itemId": "L3.6/vocab/lex:read:conserve",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音提示明确，附带常见搭配 buildings/services，贴合后文绿顶题。",
+        "itemId": "L3.6/vocab/v6:vocab:L3.6:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词与全文译文齐全，个别B2词(paved/fragile)无单词注但可看译文；句长适中，理解题解析清晰。",
+        "itemId": "L3.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令精准限定选3个中心词，句子简短无生词，解析点明主谓宾核心词及与主旨题的关联。",
+        "itemId": "L3.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配规则可懂，但soak up/widespread未预注，且第4对涉及后文才出现的绿顶土壤分类，略显超前。",
+        "itemId": "L3.6/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接微阅读话题，坡度平顺；少数B2词(bare/exposed)未注但可猜；四题指令清晰，解析紧扣骨架且透彻。",
+        "itemId": "L3.6/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "新题材超纲词较密(intensive/potted等未注)，缺一句“5选3”提示；不过三段与干扰项解析都很详尽。",
+        "itemId": "L3.6/drill/3:matching_headings",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示清晰，衔接前题顺畅；classify等词未注；解析称easier与less完全等价略显宽松。",
+        "itemId": "L3.6/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与句型框架清楚，无生词，难度平缓；但缺少对干扰块（如单复数absorbs）错因的解析。",
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦雅思阅读 List of Headings 篇章骨架与避坑策略，未引入新语法点（仅复习主谓宾与基础并列结构），与 L3.5 衔接平滑；整体指令清楚、解析详实，仅绿顶实战题（drill/3）未注超纲词偏密及四连配第 4 对略超前，可酌情补充词注与简短作答提示。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

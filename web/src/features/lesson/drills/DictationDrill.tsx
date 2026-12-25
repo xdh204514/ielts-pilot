@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { playPronunciation } from '../../../engine/audioEngine';
 import { playErrorThud, playSuccessDing } from '../../../engine/soundEffects';
 import { isAnswerAccepted } from '../../../engine/spellDiff';
+import { DrillAudioBar } from './DrillAudioBar';
 import type { DrillComponentProps } from './types';
 
 export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>> = ({
@@ -69,26 +69,16 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
 
   return (
     <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="px-2.5 py-0.5 rounded-lg bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">
+      <div className="space-y-2">
+        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold">
           微练 {drillIndex + 1} · 连读语流逐句精听挖空
         </span>
-        <div className="flex items-center gap-1.5 text-xs">
-          <button
-            type="button"
-            onClick={() => playPronunciation({ text: drill.speakText, rate: 0.85, accent: 'en-GB' })}
-            className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold"
-          >
-            🐢 0.85x 慢放辨音
-          </button>
-          <button
-            type="button"
-            onClick={() => playPronunciation({ text: drill.speakText, rate: 1.0, accent: 'en-GB' })}
-            className="px-3 py-1 rounded-lg bg-blue-600 text-white font-extrabold"
-          >
-            🔊 1.0x 原速精听
-          </button>
-        </div>
+        <DrillAudioBar
+          lessonId={lessonId}
+          drillIndex={drillIndex}
+          speakText={drill.speakText}
+          primaryLabel="播放精听语流"
+        />
       </div>
 
       {drill.phoneticTip && (

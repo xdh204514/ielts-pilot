@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.7",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解清晰，例句配译文；选项中 account、share 未注略偏生，解析逐项排除很清楚。",
+        "itemId": "L3.7/slide/L3.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "方法直观好懂；但选项 shallow、reserve 及讲解 barrier 未注释，解析未说明干扰项错因。",
+        "itemId": "L3.7/slide/L3.7_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "策略实用，但小测选项出现 negative predicate 等未注释英文语法术语，A2/B1 读起来略吃力。",
+        "itemId": "L3.7/slide/L3.7_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解清晰，音标音节准确，紧扣本课地热主题，很好记。",
+        "itemId": "L3.7/vocab/lex:listen:scene_science_technology:geothermal",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音提示明确，结合蒸汽驱动释义直观，便于在阅读中快速识别。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点出法语借词词尾读音与“储层”学科义，对雅思阅读很实用。",
+        "itemId": "L3.7/vocab/lex:read:reservoir",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "前缀加后缀构词拆分明了，释义准确，符合 A2/B1 记忆习惯。",
+        "itemId": "L3.7/vocab/lex:listen:scene_science_technology:renewable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五音节长词标出主重音位置，音节划分清楚，有助读准和拼记。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单音节词说明地质语境特指“地壳”，释义精准、无理解障碍。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明重音与地下高温熔融岩浆含义，简洁好懂，紧扣课文。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别提示英式读音与间歇泉含义，贴合雅思听力与阅读备考。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅句长适中，8 个目标词全覆盖并配全文译文，解析精准；仅 decay、drill 等少数词靠译文辅助。",
+        "itemId": "L3.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配紧扣抽象转具象方法；作答前 agricultural、harvests 无词注，反馈含译文和类型标签。",
+        "itemId": "L3.7/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，7 词短句主干清晰；但 drill 和作名词“井”的 wells 未注，解析已讲清主干与修饰。",
+        "itemId": "L3.7/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "实战贴合考场且微阅读铺垫充分，解析定位与 NB 说明清晰；仅 derives、proportion 等词无注。",
+        "itemId": "L3.7/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "呼应板书否定词避坑，提示明确且词汇基本覆盖，解析直指原文否定句与题干矛盾，一看就懂。",
+        "itemId": "L3.7/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "经典无端比较陷阱，提示和解析清楚点出原文未提费用对比；仅 numerous、piped 略偏生无注释。",
+        "itemId": "L3.7/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与让步句型框架很清晰，词汇均已铺垫，干扰词块合理，能顺畅完成拼句练习。",
+        "itemId": "L3.7/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦段落细节配对阅读策略，未引入新语法点（SVO、否定句与 Although 让步从句均属已有语法复现）。由 L3.6 过渡到本课坡度平稳，微阅读充分铺垫了实战文本；主要小瑕疵是 s3 小测选项出现未注释的英文语法术语（如 negative predicate），以及阅读与练习中有少量 B2 词汇无词注。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

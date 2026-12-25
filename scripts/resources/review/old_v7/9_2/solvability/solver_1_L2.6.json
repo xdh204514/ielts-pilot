@@ -1,0 +1,100 @@
+{
+  "solver": 1,
+  "unitId": "L2.6",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "While older dams disrupt fish migration, modern turbines that monitor river flow preserve aquatic habitats.",
+        "note": "",
+        "unitKey": "L2.6/slide/L2.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Clean transit systems funded by municipal bonds reduce road traffic, lowering toxic exhaust in crowded suburbs. (教学要点：主句末尾用逗号挂上 , mitigating... / , accelerating... 现在分词短语，表示主句动作自然引发的伴随结果)",
+        "note": "",
+        "unitKey": "L2.6/slide/L2.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Although rapid urban expansion seems inevitable in developing regions, metropolitan councils that upgrade electric rail networks can curb fuel consumption, preventing severe habitat degradation.",
+        "note": "",
+        "unitKey": "L2.6/slide/L2.6_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Even though restoration budgets remain tight, regional initiatives that reward clean manufacturing demonstrate that coordinated policies effectively mitigate long-term environmental risks for future generations.",
+        "note": "",
+        "unitKey": "L2.6/microReading::cc"
+      },
+      {
+        "answer": "4,8",
+        "evidence": "Although budgets remain tight, treaties which restrict logging protect fragile wetlands, mitigating coastal flood risks. (主句核心主语名词 treaties 位于 index 4，跳过 which restrict logging 定语从句后，主句核心谓语动词 protect 位于 index 8)",
+        "note": "",
+        "unitKey": "L2.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "5,9",
+        "evidence": "If cities enforce clean rules, studies funded by universities show that transit upgrades mitigate pollution. (顶层主句核心主语 studies 位于 index 5，跳过 -ed 分词定语 funded by universities 后，顶层主句谓语动词 show 位于 index 9)",
+        "note": "",
+        "unitKey": "L2.6/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Although rapid urban expansion seems inevitable, cities that upgrade green transit can reduce carbon emissions, mitigating air pollution.",
+        "evidence": "中文要求：尽管快速的城市扩张看似不可避免，但升级绿色公共交通的城市能够减少碳排放，从而减轻空气污染。（句法主干：Although 让步状从 + 主语 cities + that 定从 + 谓语宾语 can reduce carbon emissions + 句尾 -ing 结果伴随状语 mitigating air pollution）",
+        "note": "",
+        "unitKey": "L2.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conservation policies backed by coastal nations restrict industrial pollution, protecting fragile marine biodiversity.",
+        "evidence": "中文要求：由沿海国家支持的保护政策限制工业污染，从而保护了脆弱的海洋生物多样性。（句法主干：主语 Conservation policies + -ed 分词定语 backed by coastal nations + 复数谓语 restrict industrial pollution + 句尾 -ing 结果伴随状语 protecting fragile marine biodiversity）",
+        "note": "",
+        "unitKey": "L2.6/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "accelerate",
+        "evidence": "尽管工业增长看似不可避免，但失控排污会加速栖息地退化；template: unchecked waste can [0] habitat loss",
+        "note": "",
+        "unitKey": "L2.6/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "jeopardize",
+        "evidence": "进而严重危及脆弱的海洋生物多样性；template: can [0] habitat loss and [1] marine wildlife",
+        "note": "",
+        "unitKey": "L2.6/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "mitigate",
+        "evidence": "因此绿色监管政策对于减轻长期生态风险至关重要；template: so green policies must [2] ecological risks",
+        "note": "",
+        "unitKey": "L2.6/drill/4:causal_chain_builder::slot2"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: inevitable -> paraphraseOption[2]: bound to happen",
+        "note": "",
+        "unitKey": "L2.6/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: mitigate ecological risks -> paraphraseOption[1]: alleviate environmental threats",
+        "note": "",
+        "unitKey": "L2.6/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: jeopardize biodiversity -> paraphraseOption[0]: endanger biological variety",
+        "note": "",
+        "unitKey": "L2.6/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: habitat degradation -> paraphraseOption[3]: ecosystem decline and damage",
+        "note": "",
+        "unitKey": "L2.6/drill/5:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

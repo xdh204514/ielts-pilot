@@ -1,0 +1,94 @@
+{
+  "solver": 1,
+  "unitId": "L3.10",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Dense Miyawaki micro-forests alleviate summer heat islands and simultaneously act as natural acoustic barriers.",
+        "note": "'alleviate summer heat islands' corresponds to 'Cooling overheated city districts', and 'act as natural acoustic barriers' corresponds to 'Blocking nearby noise pollution'.",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Planting single-species pine monocultures proved detrimental because bark beetles could wipe out entire plots.",
+        "note": "'single-species pine monocultures' matches 'Relying on single-species tree plantations', and 'proved detrimental because bark beetles could wipe out entire plots' matches 'left the woodland highly vulnerable to devastating insect outbreaks'.",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Deep mulch layers retain soil moisture, whereas thorny perimeter shrubs act as a deterrent against vandalism.",
+        "note": "In the sentence, 'act as a deterrent against vandalism' is performed by 'thorny perimeter shrubs' after 'whereas', not by 'Deep mulch layers'.",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Conversely, it is monoculture imported turf lawns — reliant on weekly mowing and synthetic herbicides — that prove detrimental to wild solitary bees and gradually undermine subsoil water retention, making native micro-forests a far more viable municipal investment.",
+        "note": "'detrimental to wild solitary bees' paraphrases as 'harm pollinating insects', and 'gradually undermine subsoil water retention' corresponds to 'gradually weaken underground soil quality'.",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "detrimental to wildlife -> harmful for local fauna",
+        "note": "'detrimental' = harmful; 'wildlife' = local fauna.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "act as a deterrent against -> effectively deter people from",
+        "note": "'act as a deterrent against' = effectively deter people from.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "undermine structural stability -> leave foundations far less secure",
+        "note": "'undermine structural stability' = leave foundations far less secure.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "shade cooling and noise absorption -> simultaneous environmental benefits",
+        "note": "'shade cooling and noise absorption' are paired as 'simultaneous environmental benefits'.",
+        "unitKey": "L3.10/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "6,7",
+        "evidence": "Permeable pavements alleviate flash flooding and simultaneously filter toxic road runoff.",
+        "note": "Token 6 is the coordinating/progressive adverb 'simultaneously' and token 7 is the second clause's main verb 'filter'.",
+        "unitKey": "L3.10/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "they absorb heavy surface runoff within seconds to alleviate street flooding, and furthermore trap toxic heavy-metal brake dust before filtered water reaches deep underground aquifers.",
+        "note": "'alleviate street flooding' matches 'Reducing surface floodwater on streets', and 'trap toxic heavy-metal brake dust before filtered water reaches deep underground aquifers' matches 'stopping metallic brake dust from reaching aquifers'.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Heavy freight lorries travelling at motorway speeds generate intense tyre suction and shear forces that rapidly undermine the porous surface structure.",
+        "note": "'undermine the porous surface structure' due to 'intense tyre suction and shear forces' from 'Heavy freight lorries' matches option 1.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Moreover, councils must vacuum the blocks twice a year, because winter sand left uncleaned clogs the tiny pores and renders drainage no longer viable.",
+        "note": "'winter sand left uncleaned clogs the tiny pores and renders drainage no longer viable' matches 'blocks the internal air spaces and stops the drainage system from working'.",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Moreover, councils must vacuum the blocks twice a year, because winter sand left uncleaned clogs the tiny pores and renders drainage no longer viable. Specially fitted suction sweepers pull trapped grit out of surface joints after spring snowmelt.",
+        "note": "NOT GIVEN (standard IELTS TFNG option order 0=TRUE, 1=FALSE, 2=NOT GIVEN; note that explicit option labels are omitted in the material JSON). The passage makes no mention of maintenance costs or any comparison with conventional storm drains.",
+        "unitKey": "L3.10/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Dense native shrubs not only alleviate urban heat but also simultaneously act as a natural deterrent against littering.",
+        "evidence": "中文要求：密集的本土灌木不仅能缓解城市高温，还能同时充当防止乱扔垃圾的天然屏障。句法主干：Dense native shrubs not only alleviate ... but also simultaneously act as a natural deterrent against ...",
+        "note": "Selected the 5 matching chunks in order and excluded distractors ('undermined viable soil', 'proved detrimental'), capitalizing the initial letter and adding a period.",
+        "unitKey": "L3.10/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "Metro patronage witnessed a dramatic surge over the decade, overtaking private cars to reach 64% in 2016.",
+        "ambiguous": true,
+        "counterArgument": "给定词块将 overtaking private cars 与 in 2016 拆分为两个独立词块，且 grammarHint 仅限定“witnessed a dramatic surge 名词化主句 + 逗号后接 overtaking... 分词伴随状语 + to reach 终点数值”，并未限定 in 2016 必须置于 to reach 64% 之前。将时间状语 in 2016 置于句末构成 overtaking private cars to reach 64% in 2016 完全符合英语“结果/目的在前、时间状语在句末”的自然语序，且在语义上同样忠实于中文提示“于 2016 年反超私家车并达到 64%”（句末 in 2016 可统摄整个分词结果事件，反而在标准答案 overtaking private cars in 2016 to reach 64% 中“达到 64%”是否发生在 2016 年同样存在辖域弹性）。在雅思小作文标准下，两种语序均自然地道且无语法瑕疵。",
+        "unitKey": "L5.2/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

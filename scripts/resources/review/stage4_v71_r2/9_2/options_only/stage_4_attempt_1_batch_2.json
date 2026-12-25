@@ -1,0 +1,65 @@
+{
+  "attempt": 1,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "环保主题常见",
+        "unitKey": "L4.8/slide/L4.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项常见",
+        "unitKey": "L4.8/slide/L4.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "核心盲听步骤",
+        "unitKey": "L4.8/slide/L4.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频基础词",
+        "unitKey": "L4.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "温和比较表述",
+        "unitKey": "L4.8/drill/7:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "耐旱特性常见",
+        "unitKey": "L4.8/drill/8:matching::item0"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "浅根轻量化",
+        "unitKey": "L4.8/drill/8:matching::item1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "耐阴特点",
+        "unitKey": "L4.8/drill/8:matching::item2"
+      }
+    ]
+  }
+}

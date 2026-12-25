@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.10",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句带译文且解析紧扣并列路标；但自测干扰项含多个未注释印刷工艺词。",
+        "itemId": "L3.10/slide/L3.10_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "两步法讲解和例句译文清晰，衔接上课顺畅；自测选项仅 layout 等个别词未注释，解析清楚。",
+        "itemId": "L3.10/slide/L3.10_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与张冠李戴讲解直观，解析精准指出干扰项对应对象；仅选项中 scholars 等个别词无注释。",
+        "itemId": "L3.10/slide/L3.10_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标和词根 liter 提示都很清楚，贴合本课阅读主题，便于 A2/B1 记忆。",
+        "itemId": "L3.10/vocab/v6:vocab:L3.10:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "前缀与词根拆解直观，音标释义准确，属于雅思阅读高频核心词，易于掌握。",
+        "itemId": "L3.10/vocab/lex:read:preserve",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与机械语境释义清晰，能直接帮助读懂本课印刷机例句和微阅读。",
+        "itemId": "L3.10/vocab/lex:read:cylinder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确标出第 3 音节重音，音标释义准确，贴合高校图书馆场景，实用易记。",
+        "itemId": "L3.10/vocab/lex:read:academic",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音和经济高频词提示清楚，释义准确，帮助理解微阅读末句书籍定价内容。",
+        "itemId": "L3.10/vocab/lex:listen:scene_business_economics:commodity",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词拆解点出 type 作“铅字活字”的含义，非常贴心，一眼就能记住词义。",
+        "itemId": "L3.10/vocab/v6:vocab:L3.10:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和释义清楚，但提示中的英文 Dewey 未附中文注释（杜威分类法）。",
+        "itemId": "L3.10/vocab/v6:vocab:L3.10:07",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰说明动名词双词性及重音位置，贴合短文中 patented 动词用法，易懂好记。",
+        "itemId": "L3.10/vocab/v6:vocab:L3.10:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅句长适中，配全文译文与 7 个目标词标注，解析引用原句清晰；仅少数 B2 短语未单独注释。",
+        "itemId": "L3.10/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，附双语对照与改写类型说明，很好铺垫后文阅读；仅配对前 fiction 等个别词未预注释。",
+        "itemId": "L3.10/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文指令细化到单中心词，句子简短词汇全熟，解析清楚拆解主干与修饰成分。",
+        "itemId": "L3.10/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四段长文未附词表，含 solely、monasteries 及泥板等大量超纲词与专名，坡度略陡；解析较清晰。",
+        "itemId": "L3.10/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示和解析清晰，精准对照原文否定信息；复现高校图书馆话题坡度平稳，仅 specialised 未注释。",
+        "itemId": "L3.10/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示明确，紧扣上课无端比较陷阱且解析到位；复用微阅读内容坡度平稳，仅 obtained 等个别词未单注。",
+        "itemId": "L3.10/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和语法骨架清晰，词汇均在本课学过，干扰项区分度合理，整句组装难度适中。",
+        "itemId": "L3.10/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读题型技巧，未引入新语法点（并列路标、主谓宾、原因与对比结构均属复习）。多数环节指令清楚、坡度平滑，但实战四段长文（drill/2）缺少超纲词与专有名词注释（如 solely、hardened tablets、monasteries、Byzantium、Sumerian 等），对 A2/B1 学习者词汇负担偏重；另板书重点讲了 5 选 2 多选题，但练习中未配套 5 选 2 实操题。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

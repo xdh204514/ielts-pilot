@@ -1,0 +1,111 @@
+{
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "1 (原文未提及，应判定为 NG)",
+        "ambiguous": true,
+        "counterArgument": "板书例句仅说大多数动物和鸟类“遵循（follow）规律的睡眠周期，这些周期有助于（help）它们的大脑正常运作”，属于客观现象描述与促进作用；而题干改为“依赖（rely on）规律的睡眠模式来维持（to support）健康的大脑活动”，将“遵循+有助于”升级为更强的必要依赖关系（rely on）。在雅思 TFNG 严苛标准下，原文并未交代动物是否必须依赖规律睡眠才能维持大脑健康，且板书解析也未对 follow→rely on 的程度跃迁作出说明，因此判为 NOT GIVEN（选项 1）同样站得住脚。",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "alternativeAnswer": "0 (原文未提及，应判定为 NG)",
+        "ambiguous": true,
+        "counterArgument": "题目要求“对照板书例句”判定，但板书例句“Martian data came from NASA satellites, European space missions, and exploring vehicles on the surface.”并未提及任何“the research team（研究团队）”，也未限定这些火星数据就是某支特定研究团队共同使用的全部数据集。从严格逻辑看，火星数据总体上来自三类来源，与“该研究团队仅依赖美国轨道航天器的数据（只选取其中一类来源）”并不构成“不可能同时为真”的直接矛盾；脱离完整研究背景仅凭该例句，判为 NOT GIVEN（选项 0）在逻辑上完全成立。",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/1:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/3:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      }
+    ]
+  }
+}

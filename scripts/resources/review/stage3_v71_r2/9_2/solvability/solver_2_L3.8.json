@@ -1,0 +1,118 @@
+{
+  "solver": 2,
+  "unitId": "L3.8",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "In 1908, Wilbur Wright travelled to France and completed public demonstration flights ninety metres above the ground.",
+        "note": "France 位于欧洲，例句明确对应 Wilbur Wright 与 France。",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Many newspaper writers disputed Robert Goddard's claim that a rocket could eventually reach the Moon.",
+        "note": "disputed 的主语是 Many newspaper writers。",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "On 17 December 1903, Orville Wright piloted the powered aircraft thirty-six metres during a twelve-second flight.",
+        "note": "thirty-six metres 对应水平距离，twelve-second flight 对应空中停留时长。",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In 1925, he tested an engine driven by liquid fuel, and in 1926 he launched the world's first liquid-fuel rocket.",
+        "note": "1925 年测试了液体燃料驱动的发动机。",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "finance early research work <-> provide money and institutional support",
+        "note": "finance 对应 provide money。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "publicly dispute a bold claim <-> criticise a proposal as foolish in the press",
+        "note": "publicly dispute 对应 criticise ... in the press。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "gain little immediate attention <-> few newspapers noted the historic event",
+        "note": "gain little immediate attention 对应 few newspapers noted。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "refuse to chase personal fame <-> return home quietly to refine designs",
+        "note": "refuse to chase personal fame 对应 return home quietly。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0,1,4",
+        "evidence": "句法主干：主语核心名词 Orville (0) + 谓语动词 flew (1) + 宾语核心名词 machine (4)。",
+        "note": "不含冠词 the 与形容词 small，也不含介词短语 across sandy ground.。",
+        "unitKey": "L3.8/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "physicist Robert Goddard looked even higher towards outer space. ... launched the world's first liquid-fuel rocket in 1926, proving that propulsion could operate beyond Earth's atmosphere.",
+        "note": "1926 年发射世界首枚液体燃料火箭的是 Robert Goddard。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Five years later, Wilbur Wright travelled to France, gave public demonstration flights ninety metres high, and won a manufacturing agreement from a French firm.",
+        "note": "在法国进行公开飞行展示并获得法国公司制造协议的是 Wilbur Wright。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "Today, NASA officials honour Goddard as the father of modern rocket propulsion.",
+        "note": "honour ... as the father 对应 formally recognise ... as the founding figure。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because that report also suggested that a rocket might someday reach the Moon, many newspaper writers sharply criticised Goddard in a fierce public dispute.",
+        "note": "因提出登月设想而遭到报纸作者猛烈批评的是 Robert Goddard。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Four men observed those historic tests and one took photographs, yet few newspapers noted the event.",
+        "note": "题干材料中未显式列出 options 数组，按雅思 TFNG 标准顺序 [TRUE, FALSE, NOT GIVEN] 作答，0 对应 TRUE。",
+        "unitKey": "L3.8/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "The Smithsonian Institution published several reports that described Goddard's mathematical theories for rocket flight.",
+        "evidence": "中文要求：史密森学会出版了数份描述戈达德火箭飞行数学理论的报告。句法主干：The Smithsonian Institution + published several reports + that described Goddard's mathematical theories for rocket flight.",
+        "note": "排除干扰项 flew a wooden glider 与 disputed his altitude。",
+        "unitKey": "L3.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "gliders",
+        "evidence": "There, repeated trials with unpowered gliders helped them master steering, balance, and control in strong coastal winds.",
+        "note": "ONE WORD ONLY，原词 gliders。",
+        "unitKey": "L3.8/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "pilots",
+        "evidence": "Instead, they returned to Dayton to refine their aircraft and train new pilots.",
+        "note": "ONE WORD ONLY，原词 pilots（teach new 对应 train new）。",
+        "unitKey": "L3.8/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "museum",
+        "evidence": "Today, visitors to a famous national museum in Washington can examine their historic machine alongside spacecraft.",
+        "note": "ONE WORD ONLY，原词 museum（a famous [2] in Washington）。",
+        "unitKey": "L3.8/drill/5:gap_completion::gap2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/1:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "Campus accommodations require an early online application.",
+        "ambiguous": true,
+        "counterArgument": "干扰词块中同时提供了 \"campus accommodations\" 与 \"require\"，将二者与剩余词块组合可拼出 \"Campus accommodations require an early online application.\"。在美式英语中，accommodations（复数）表示“住宿/宿舍”是权威词典（Merriam-Webster、Cambridge、Oxford）明确收录的标准用法，且与复数谓语 require 主谓一致，语义完全忠实于中文提示“校内住宿需要一份提早提交的线上申请表”。雅思评分标准同等接受英式与美式英语，不会因使用美式复数 accommodations + require 扣分。尽管 grammarHint 中写了“注意 accommodation 不可数（谓语动词配三单 requires）”，但这仅反映英式英语习惯且属于辅助提示而非客观语言唯一性限制，在未看提示或自由拼写模式下学生使用美式标准搭配会被误判。",
+        "unitKey": "L1.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句难度适中且有成分标注与译文；解析逐一对应同义替换并说明干扰项错因，很好懂。",
+        "itemId": "L3.4/slide/L3.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，coma与hibernation均有注释；解析清楚区分三项正误与NG，很易懂。",
+        "itemId": "L3.4/slide/L3.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，exclusively 与例句航天词都有注释；解析直指三方来源如何推翻绝对词，很好懂。",
+        "itemId": "L3.4/slide/L3.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与前缀拆解（un+conscious）直观清楚，很适合 A2-B1 阶段记忆。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音及中文释义清楚准确，贴合睡眠主题，提示语有助于理解词义和读音。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义准确，给出高频搭配 sleep deprivation，直接衔接本课阅读与造句。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清晰，补充高频搭配 immune system，属于雅思实用词，难度合适。",
+        "itemId": "L3.4/vocab/lex:read:immune",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音与释义清楚，结合动物夜行习性说明好记，与微阅读衔接紧密。",
+        "itemId": "L3.4/vocab/lex:listen:scene_environment_wildlife:nocturnal",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义准确，举例 iron oxide 为后文火星阅读铺路，降低了科普词陌生感。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义清晰，补充同义词 man-made/artificial，紧扣本课改写考点，实用。",
+        "itemId": "L3.4/vocab/lex:read:synthetic",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义准确，点明常替换 confirm，对本课同义配对与综合阅读很有帮助。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题与解析清晰，成分切分和译文有帮助；但compounds、regulate等词缺单独注释。",
+        "itemId": "L3.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配指令直观，每组均附中文与替换规则类型，很好地衔接本课词汇与判断题。",
+        "itemId": "L3.4/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示清楚，沿用微阅读午睡话题坡度平缓；解析准确对照原文同义复述，易懂。",
+        "itemId": "L3.4/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导与解析清楚，能看懂极性对撞；但 vivid、intervals、shrinking 等词缺注释。",
+        "itemId": "L3.4/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导解析清晰，呼应板书例句；但末句较长，alongside、aboard、measurements缺注释。",
+        "itemId": "L3.4/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与语法提示清楚，语块复用本课核心词，干扰项设计合理，坡度很舒服。",
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰；无词表注释，funding、mineral、stressed等词易卡壳，Q3解析未译英文引文。",
+        "itemId": "L3.4/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为阅读题型策略课，聚焦 TRUE/FALSE 等价改写与四大冲突（含程度与绝对限定词辨析），未引入新句法语法点，所用定语从句、比较级及 not only...but also... 并列结构均为旧知复习。整体指令清晰、从板书到分步引导再到综合阅读的坡度合理，仅微阅读、部分引导练及五题综合精练中存在未注释的 B2 词汇（如 compounds、regulate、funding、mineral、stressed 等），建议补充词级注释以降低 A2-B1 阅读阻力。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

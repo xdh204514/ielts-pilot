@@ -1,0 +1,82 @@
+{
+  "solver": 1,
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "丹麦从 24% 升至 79% 并最终领先，西班牙从 14% 升至 64%，波兰从 31% 降至 19%。",
+        "note": "Option 0 accurately summarizes upward trends in Denmark and Spain, decline in Poland, and Denmark as predominant without citing specific numbers.",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "The line graph shows the percentage of households recycling glass in four towns between 1995 and 2015.",
+        "note": "Option 1 preserves the core statistical subject (households recycling glass) and timeframe (1995-2015 = two decades).",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "当地公交（bus）份额持续下降，而私家车（car）份额保持不变。",
+        "note": "Option 2 accurately reports bus travel declining steadily while car usage remained unchanged, matching the prompt without inventing causes.",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 2000, private cars accounted for just over half of daily journeys at 52%, whereas train travel stood at roughly 24% and local buses carried 21% of passengers.",
+        "note": "Private cars had the highest share at 52% in 2000.",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "answer": "The line graph illustrates shifts in the proportion of households using clean energy across three European nations over two decades.",
+        "evidence": "该折线图展示了二十年间三个欧洲国家使用清洁能源的家庭比例变化。",
+        "note": "Excluded distractors 'was illustrated' and 'during twenty years ago'.",
+        "unitKey": "L5.1/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Overall, solar power generation followed a steady upward trajectory, whereas coal usage declined steadily.",
+        "evidence": "总体而言，太阳能发电呈稳步上升轨迹，而煤炭使用率则持续下降。",
+        "note": "Excluded distractors 'upwardly trajectories' and 'by 48.5% because of tax'.",
+        "unitKey": "L5.1/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, online shopping expanded rapidly, eventually outstripping physical shops to become the predominant sales channel.",
+        "evidence": "相反，线上购物迅速扩张，最终超越实体商店成为主导零售渠道。",
+        "note": "Excluded distractors 'eventually outstripped' and 'predominantly channel'.",
+        "unitKey": "L5.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2,3,4",
+        "evidence": "主语中心名词 graph (2)、核心谓语动词 illustrates (3)、宾语中心名词 shifts (4)。",
+        "note": "Excluded article 'The' (0) and noun modifier 'line' (1), selecting only the 3 single head words for S-V-O.",
+        "unitKey": "L5.1/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "shows changes in -> illustrates shifts in",
+        "note": "Matches paraphraseOptions[3].",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "the percentage of -> the proportion of",
+        "note": "Matches paraphraseOptions[0].",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "between 2000 and 2020 -> over a twenty-year period",
+        "note": "Matches paraphraseOptions[2].",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "the largest category -> the predominant category",
+        "note": "Matches paraphraseOptions[1].",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

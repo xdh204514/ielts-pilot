@@ -1,0 +1,64 @@
+{
+  "solver": 1,
+  "unitId": "L4.7",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "一旦听到教授放慢语速说出 `Turning now to... / Moving on to the next aspect... / Let us now examine...`，不管上一题填没填出来，笔尖**立刻空降到下一个加粗小标题**，绝不因 1 分陪葬 8 分！",
+        "note": "听到路标词 Moving on to... 时应果断放弃纠结上一题，立刻将视线跳到下一个对应小标题 Seed Moisture 准备作答 Q34。",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "① 卷面印 `Disadvantage / Problem:` ➔ 教授一念 `However, a major drawback is... / One fatal limitation lies in...`，后面那个名词必是答案！",
+        "note": "卷面提示 Problem，对应路标预警词 However, one fatal drawback was...，需立即集中注意力抓后面的核心名词。",
+        "unitKey": "L4.7/slide/L4.7_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "① 看空前有没有 `a / an / one`？**如果没有 `a/an`，而你填的又是可数名词（如 `predator / habitat / farmer`），语法上单数裸奔必错，95% 必须补上复数 `-s`！**",
+        "note": "predator 为可数名词且空前无冠词 a/an，加上录音读的是复数，应拼写为规则复数 predators。",
+        "unitKey": "L4.7/slide/L4.7_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, vertical concrete seawalls deflect wave energy downward, scouring away sandflats, and cannot retain subsurface soil moisture during prolonged dry seasons.",
+        "note": "教授使用对比路标 By contrast 引出 concrete seawalls，并将题干 fail to keep 替换为 cannot retain，从而锁定土壤水分名词 moisture。",
+        "unitKey": "L4.7/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "a major disadvantage <-> one significant drawback",
+        "note": "major 对应 significant，disadvantage 对应 drawback。",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "seasonal bird movement <-> shorebirds migrate every winter",
+        "note": "seasonal 对应 every winter，bird 对应 shorebirds，movement 对应 migrate。",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "fail to keep soil damp <-> cannot retain underground moisture",
+        "note": "fail to keep 对应 cannot retain，soil damp 对应 underground moisture。",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "rats, feral cats, and crabs <-> natural and introduced predators",
+        "note": "老鹰、野猫、螃蟹等属于本土及外来捕食者（natural and introduced predators）的具体举例。",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "However, a major drawback of replanting mangroves is that young seedlings remain highly vulnerable to crab predators.",
+        "evidence": "中文要求：然而，重新种植红树林的一个主要弊端是幼苗极易受到螃蟹捕食者的侵害。句法主干：However, a major drawback [of replanting mangroves] is that [young seedlings remain highly vulnerable to crab predators].",
+        "note": "排除了干扰词块 winter migrations 与 retained moisture，按表语从句语序拼出完整句子并规范首字母大写及句末句号。",
+        "unitKey": "L4.7/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

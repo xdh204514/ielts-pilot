@@ -1,0 +1,65 @@
+{
+  "attempt": 3,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见因果搭配",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频社会议题",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "政策措施典型",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "饮食健康高频",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "艺术资助经典题",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "环保交通常见",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "公共资金主题呼应",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "医疗常见话题",
+        "unitKey": "L5.12/microReading::cc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,329 @@
+{
+  "scenarios": [
+    {
+      "canonicalKey": "accommodation_housing",
+      "exampleTargetWords": [
+        "balcony",
+        "garage",
+        "deposit",
+        "landlord",
+        "furnished",
+        "heating",
+        "microwave",
+        "laundry",
+        "curtains",
+        "suburb",
+        "insurance",
+        "basement"
+      ],
+      "gapFillWordTypes": [
+        "street and suburb names",
+        "postcode and address details",
+        "rent, deposit, and utility fees",
+        "move-in dates and lease durations",
+        "property and room types",
+        "furniture and household appliances",
+        "included facilities and nearby amenities",
+        "tenancy rules and restrictions"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "租房与住宿"
+    },
+    {
+      "canonicalKey": "travel_tourism_transport",
+      "exampleTargetWords": [
+        "ferry",
+        "itinerary",
+        "luggage",
+        "brochure",
+        "departure",
+        "harbour",
+        "coach",
+        "helmet",
+        "waterfall",
+        "souvenir",
+        "reception",
+        "discount"
+      ],
+      "gapFillWordTypes": [
+        "destination and attraction names",
+        "transport modes and routes",
+        "departure, arrival, and tour times",
+        "ticket, fare, and package prices",
+        "accommodation and meal options",
+        "luggage, clothing, and outdoor gear",
+        "tour activities and landmarks",
+        "booking references and seasonal dates"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "旅游、交通与出行"
+    },
+    {
+      "canonicalKey": "employment_daily_services",
+      "exampleTargetWords": [
+        "receptionist",
+        "uniform",
+        "shift",
+        "salary",
+        "volunteer",
+        "reference",
+        "certificate",
+        "interview",
+        "receipt",
+        "leather",
+        "warranty",
+        "branch"
+      ],
+      "gapFillWordTypes": [
+        "job titles and volunteer roles",
+        "shift schedules and working hours",
+        "hourly wages, salaries, and service fees",
+        "required skills, uniforms, and qualifications",
+        "applicant contact details (surname, phone, email)",
+        "policy, claim, and reference numbers",
+        "lost or serviced item descriptions (colour, material, damage)",
+        "appointment dates and application deadlines"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "求职、志愿服务与日常办事"
+    },
+    {
+      "canonicalKey": "leisure_culture_community",
+      "exampleTargetWords": [
+        "membership",
+        "exhibition",
+        "stadium",
+        "auditorium",
+        "badminton",
+        "gallery",
+        "beginners",
+        "refreshments",
+        "fountain",
+        "pavilion",
+        "choir",
+        "lockers"
+      ],
+      "gapFillWordTypes": [
+        "sports, arts, and club activity names",
+        "venue rooms and map locations",
+        "membership, entry, and concession fees",
+        "opening hours and event days",
+        "exhibition, festival, and performance themes",
+        "target age groups and skill levels",
+        "required equipment and sportswear",
+        "parking, catering, and accessibility facilities"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "nameZh": "休闲文体与社区设施"
+    },
+    {
+      "canonicalKey": "campus_academic_research",
+      "exampleTargetWords": [
+        "catalogue",
+        "questionnaire",
+        "methodology",
+        "bibliography",
+        "seminar",
+        "photocopier",
+        "journal",
+        "hypothesis",
+        "sample",
+        "statistics",
+        "deadline",
+        "feedback"
+      ],
+      "gapFillWordTypes": [
+        "campus buildings and library sections",
+        "course, module, and department names",
+        "research methods and data collection tools",
+        "study resources, media, and equipment",
+        "borrowing rules, fines, and submission deadlines",
+        "participant groups and sample characteristics",
+        "assignment structure and presentation formats",
+        "academic evaluation criteria and study issues"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2",
+        "Part 3"
+      ],
+      "nameZh": "校园生活、图书馆与学术研究"
+    },
+    {
+      "canonicalKey": "health_medicine_psychology",
+      "exampleTargetWords": [
+        "allergy",
+        "calcium",
+        "protein",
+        "symptom",
+        "infection",
+        "insomnia",
+        "vaccination",
+        "physiotherapy",
+        "memory",
+        "digestion",
+        "anxiety",
+        "metabolism"
+      ],
+      "gapFillWordTypes": [
+        "body parts, organs, and biological systems",
+        "symptoms, illnesses, and medical conditions",
+        "nutrients, foods, and dietary components",
+        "treatments, therapies, and medications",
+        "clinic departments and healthcare staff",
+        "sleep, exercise, and lifestyle habits",
+        "cognitive and emotional states",
+        "risk factors, causes, and preventative measures"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2",
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "健康医疗、营养与心理"
+    },
+    {
+      "canonicalKey": "wildlife_ecology_environment",
+      "exampleTargetWords": [
+        "habitat",
+        "predator",
+        "migration",
+        "species",
+        "extinction",
+        "insects",
+        "pollen",
+        "wetland",
+        "fertiliser",
+        "erosion",
+        "shelter",
+        "roots"
+      ],
+      "gapFillWordTypes": [
+        "animal, bird, insect, and plant species",
+        "habitats, ecosystems, and geographic features",
+        "anatomical features and survival adaptations",
+        "diet, prey, and food-chain nouns",
+        "migration, nesting, and breeding behaviours",
+        "environmental threats, pollutants, and pests",
+        "conservation and sustainable farming practices",
+        "weather, climate, and soil nouns"
+      ],
+      "ieltsParts": [
+        "Part 2",
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "自然生态、动植物与环境"
+    },
+    {
+      "canonicalKey": "history_archaeology_architecture",
+      "exampleTargetWords": [
+        "excavation",
+        "limestone",
+        "timber",
+        "monument",
+        "settlement",
+        "statue",
+        "columns",
+        "roof",
+        "coins",
+        "pottery",
+        "brick",
+        "ceremony"
+      ],
+      "gapFillWordTypes": [
+        "historical periods, centuries, and dynasties",
+        "archaeological artifacts and everyday objects",
+        "building and craft materials",
+        "architectural structures and design elements",
+        "construction and manufacturing techniques",
+        "social groups, trades, and cultural practices",
+        "geographic origins and trade routes",
+        "preservation, restoration, and causes of decline"
+      ],
+      "ieltsParts": [
+        "Part 2",
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "历史考古、文化与建筑"
+    },
+    {
+      "canonicalKey": "science_technology_engineering",
+      "exampleTargetWords": [
+        "turbine",
+        "concrete",
+        "plastic",
+        "sensor",
+        "friction",
+        "battery",
+        "satellite",
+        "solar",
+        "cotton",
+        "engine",
+        "prototype",
+        "carbon"
+      ],
+      "gapFillWordTypes": [
+        "raw, composite, and synthetic materials",
+        "machine, device, and structural components",
+        "scientific processes and physical phenomena",
+        "energy sources and power systems",
+        "measurement parameters, sensors, and units",
+        "engineering designs and technical features",
+        "experimental stages and testing methods",
+        "industrial, transport, and everyday applications"
+      ],
+      "ieltsParts": [
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "科学技术、材料与工程"
+    },
+    {
+      "canonicalKey": "business_economics_workplace",
+      "exampleTargetWords": [
+        "budget",
+        "sponsor",
+        "packaging",
+        "retail",
+        "strategy",
+        "productivity",
+        "competition",
+        "customer",
+        "profit",
+        "advertising",
+        "brand",
+        "logistics"
+      ],
+      "gapFillWordTypes": [
+        "industries, sectors, and product categories",
+        "marketing, branding, and advertising channels",
+        "customer segments and consumer behaviours",
+        "financial metrics, costs, and funding sources",
+        "management practices and organisational roles",
+        "employee motivation, training, and benefits",
+        "production, supply chain, and retail operations",
+        "business challenges, innovations, and outcomes"
+      ],
+      "ieltsParts": [
+        "Part 3",
+        "Part 4"
+      ],
+      "nameZh": "商业管理、市场与职场经济"
+    }
+  ]
+}

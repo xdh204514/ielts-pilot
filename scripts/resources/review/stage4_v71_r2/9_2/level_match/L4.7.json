@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.7",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s1",
+        "note": "答案：River Valleys。听到路标词 Moving on to 后直接定位对应主题 river valleys，题干与选项词汇均在 B1→B2 水平范围内，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s2",
+        "note": "答案：moisture。听到对比信号 by contrast 后抓取后面“keep soil moisture”，目标词 sediment 与 moisture 均在本课词汇表内，句子结构清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s3",
+        "note": "答案：predators。空前无冠词且指代外来捕食者（老鼠、野猫），可数名词须用复数 predators；vulnerable 和 predator 为本课目标词，其余词汇为 B1→B2 常见词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/microReading",
+        "note": "答案：erosion。原文明确提到“prevent serious shoreline erosion during late-summer storms”。文中目标词（erosion, sediment, habitat, migration, moisture, drawback, vulnerable, predators）均已给出，mangrove 也可通过上下文（coastal mangrove forests / thick tree roots）轻松理解，无超纲生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/0:paraphrase_reflex",
+        "note": "配对：a major disadvantage ↔ one clear drawback；seasonal bird movement ↔ birds migrate every winter；soil dries out quickly ↔ soil cannot hold moisture；rats, wild cats, and crabs ↔ natural and introduced predators。词汇均为基础词与本课目标词，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/1:sentence_dictation",
+        "note": "听写填空：[0] erosion，[1] sediment。两词均为本课目标不可数名词，路标词与提示明确，其余词汇（speeds up, scatters 等）符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/2:sentence_dictation",
+        "note": "听写填空：[0] Secretary，[1] directions。虽为真实澳音人声且涉及政治术语，但 phoneticTip 已给出语境中文释义与词形提示，核心词在 B1→B2 范围内，无不可克服的障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/3:guided_listening_cloze",
+        "note": "答案：predators。结合空前无冠词的语法提示与“such as rats and wild cats”的语境提示，可准确判断填本课目标词的复数形式 predators，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/4:guided_listening_cloze",
+        "note": "答案：moisture。利用对比路标 By contrast 及 soil 修饰不可数名词的特征，可准确写出 moisture，其余词汇（concrete, reflect, wave energy）均符合阶段水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/5:gap_completion",
+        "note": "答案：[0] sediment，[1] moisture，[2] predators。三段话分别对应 Turning now to、By contrast、Moving on to 路标词，三个空格恰好对应本课目标词且符合单复数规则；听力稿中 reeds 可结合湿地与防洪语境理解，整体无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/6:dual_mode_sentence_builder",
+        "note": "拼句答案：one major drawback of concrete walls is that they fail to retain soil moisture。借助中文提示，由 drawback、soil moisture 等目标词及常规 B1→B2 名词性从句结构可顺利完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "To be honest, my old laptop crashed before the final presentation, which put me in an embarrassing situation.",
+        "consistent": true,
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Rather than panicking, I looked through a brief guide and felt very relieved after rebooting the laptop.",
+        "consistent": true,
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "After a busy, packed day, sitting in a cosy coffee shop is my preferred way to de-stress.",
+        "consistent": true,
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "I used to watch movies late at night, while today I prioritise going to bed early before my morning commute.",
+        "consistent": true,
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Quickly writing down ten past-tense action words on a whiteboard enables you to speak extemporaneously and smoothly for two full minutes.",
+        "consistent": true,
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "That unexpected detour turned out to be a pure stroke of luck because we avoided overly commercialised neighbourhoods.",
+        "consistent": true,
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "This phenomenon largely originates from the growing disposable income and heavy work pressure of young urban commuters.",
+        "consistent": true,
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Offhand, my first instinct is that virtual tours offer interactive previews, yet tangible cultural relics will never go out of date.",
+        "consistent": true,
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Retaining your original hotel receipt is still a strict precondition for travel reimbursement.",
+        "consistent": true,
+        "itemId": "L6.5/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Even though early scholars were sceptical, recent empirical data clearly confirm rapid warming.",
+        "consistent": true,
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Urban housing prices have surged sharply; therefore, young graduates face severe financial pressure.",
+        "consistent": true,
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Correcting comma splices and singular noun mistakes before handing in your paper significantly improves your grammatical accuracy.",
+        "consistent": true,
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Clean energy has narrowed the gap between solar power and coal, and is expected to overtake coal before demand levels off in 2035.",
+        "consistent": true,
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Successful test-takers carry out systematic diagnostic reviews in order to catch overlooked synonymous expressions.",
+        "consistent": true,
+        "itemId": "L6.8/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Entering real mock-exam mistakes into spaced repetition strengthens long-term memory retention and helps steady practice ultimately lead to target scores.",
+        "consistent": false,
+        "itemId": "L6.8/drill/6:dual_mode_sentence_builder",
+        "mismatchReason": "zhPrompt 中的“真实模考错题”明确指向模拟考试（mock exam）中的错题，而 referenceEn 译为“real exam mistakes”，漏译了“模考（mock）”这一关键限定，导致语义变为“真实考试错题”。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "雅思经典双写词",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项常见考点",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见审题硬规范",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跨题选项数字呼应",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项特征",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中且具体操作",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "末项具体交通服务",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "首段常破题讲痛点",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "承接首段引出三特征",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "细节题选项共现",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "因果表达完整具体",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首步准备动作特征",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "对比弱读特征明显",
+        "unitKey": "L6.5/drill/7:reading_endurance_sprint::L6.5_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中且符合常识",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中常见对立词",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "雅思易错重点NG",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数值偏好",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "概念界定似首段主旨",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "历史溯源常居二段",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "承接历史讲现代服务",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "呼应图书馆公共使命",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "最具体实操细节",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "学术传承细节完整",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "小作文常见时长",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中常见句法错",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "完成时态特征明显",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数值偏好",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "宏观对比似首段综述",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "细节选项风电共现",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "风电之后接光伏",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "生动双用途细节描述",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应追日面板技术",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "含具体数字细节最像",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中频率选项",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "雅思高频核心考点",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中时长选项",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "居中数值区间",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "核心实验主题完整",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应前题电池日志",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "延续数据校准逻辑",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      }
+    ]
+  }
+}

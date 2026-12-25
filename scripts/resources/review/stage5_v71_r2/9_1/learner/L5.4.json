@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.4",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "三种年份与被动时态对照清晰，例句有译文和解析，错项原因讲得明白；仅速测中 student hub 未加注释。",
+        "itemId": "L5.4/slide/L5.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三大方位表达配例句与译文很清楚，速测解析到位；但 running 用 -ing 的原因未作简单提示。",
+        "itemId": "L5.4/slide/L5.4_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组被动词伙区分实用，速测贴心标注 design studio；仅 felled 易与 fall 混淆且未单注词义。",
+        "itemId": "L5.4/slide/L5.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与重音清楚，点明了专用于人工建筑及常见被动搭配，很适合地图题直接套用。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 re+purpose 拆词非常好记，清楚说明保留外壳改用途及 into 搭配，无理解障碍。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和词义明确，反复强调固定搭配 adjacent to，能帮学生避开介词错用。",
+        "itemId": "L5.4/vocab/lex:listen:scene_accommodation:adjacent",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 re+develop 构词一目了然，适用对象（旧城区、厂区）清晰，坡度很友好。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与重音标示清晰，兼顾名词和定语形容词用法，并附 pedestrian zone 译文例词。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 in+tact 词根记忆直观，并给出地图题高频搭配 remain intact，实用好记。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明复数形式及重音，并用商店、公园等实例说明词义，A2/B1 学生一看就懂。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7个目标词全覆盖且附全文译文，理解题解析清晰；但末两句较长含分词与从句，部分B2词未单注。",
+        "itemId": "L5.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英文提示清晰、词汇均学过，干扰项直击中式误区；若提示能点明排除 on 和 themselves 的原因会更好。",
+        "itemId": "L5.4/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "从过去被动平滑过渡到现在完成被动，词块对应清晰；若提示能顺带点破两个干扰项错因会更透彻。",
+        "itemId": "L5.4/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接前两题完成三时态递进，提示既讲清未来规划被动又点明 remain 不可用被动，解析很到位。",
+        "itemId": "L5.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确（不含冠词修饰词），解析逐项讲清主谓宾；仅动词 features 前文未铺垫，做题时可能略犹豫。",
+        "itemId": "L5.4/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课4组核心替换，中文义与类型标签清楚；但题干 underwent 超纲未注，好在可凭 no changes 推断。",
+        "itemId": "L5.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务清楚且贴心注释煤仓、木材厂等词，范文与自查清单很实用；仅“林荫”未注英文且范文略去该细节。",
+        "itemId": "L5.4/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "衔接 L5.3 静态图平滑过渡到地图变迁题，全课核心仅新增 1 个语法点（地图变迁多时态被动配对，重点拓展将来规划被动 is scheduled/planned to be + 过去分词），方位短语与城建词伙属搭配与表达层面；指令清楚、脚手架循序渐进，仅个别 B2/C1 词（felled、features、underwent）与微阅读末两句长句略有小坡度。",
+      "newGrammarPoints": [
+        "地图变迁题多时态被动语态选用（核心新增将来规划被动 be scheduled / planned to be + 过去分词）"
+      ],
+      "vetoes": []
+    }
+  }
+}

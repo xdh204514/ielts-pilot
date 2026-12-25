@@ -1,0 +1,118 @@
+{
+  "solver": 1,
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "【平行阅读法核心】：文章只按自然段从 A 到 F 读 1 遍，左手收段落主旨，右手把落在该段的细节题全部一锅端！",
+        "note": "只有选项 0 符合平行阅读依赖的线性分段推进与局部顺序出题规律；选项 1 和 2 均为明显错误表述。",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "当场填出 Q6，并立刻把下一题 Q7 的新锚点装进购物篮递补；④【推进 B 段】没撞上的锚点说明在后面段落，绝不恋战，直接进 B 段！",
+        "note": "做完当前段落的顺序题后，需立即补进下一题锚点再推进下一段。",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "如果你在 C 段突然先撞上了 Q8 的铁锚，立刻触发警报：说明刚才被改写的 Q7 100% 就藏在上一题 Q6 和当前 C 段 Q8 中间的三明治夹层里，倒回五六行一抓一个准！",
+        "note": "先撞上 Q8 铁锚时，用三明治夹逼法在 Q6 结束处到 Q8 之间回查 Q7 的同义改写。",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "To eliminate redundant grid wiring and imported diesel generators, agricultural engineers devised a systematic seawater-greenhouse loop inspired by natural coastal water cycles. It is a front wall of porous honeycomb cardboard evaporators — moistened continuously by solar-pumped ocean water — that cools scorching desert gusts while allowing rear condensers to extract pure vapour from humidified air currents.",
+        "note": "主旨明确讲无需外接电网与柴油发电机的海水温室循环，填空对应 extract pure vapour。",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: a major energy bottleneck -> option[3]: a severe power constraint",
+        "note": "major = severe，energy = power，bottleneck = constraint。",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: eliminate redundant steps -> option[0]: the elimination of unnecessary stages",
+        "note": "eliminate = the elimination of，redundant = unnecessary，steps = stages。",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: tomatoes, cucumbers, and peppers -> option[2]: greenhouse vegetable crops",
+        "note": "具体蔬菜枚举对应上位词 greenhouse vegetable crops。",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: operated off-grid independently -> option[1]: functioned without external power cables",
+        "note": "operated = functioned，off-grid independently = without external power cables。",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1,6",
+        "evidence": "tokens[1]=\"salt-crusted\"（连字符器物铜锚），tokens[6]=\"Alvarez\"（大写学者姓氏铁锚）",
+        "note": "按升序返回 0 起索引 1 与 6。",
+        "unitKey": "L3.11/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "The structure operates through a systematic two-wall cooling loop. Hot coastal wind first passes through front honeycomb cardboard pads soaked in pumped seawater, humidifying and cooling the interior air by fifteen degrees... At the rear of the greenhouse, solar-heated vapour hits chilled condenser pipes cooled by deep ocean water, enabling farmers to extract over two thousand litres of distilled freshwater daily for drip irrigation.",
+        "note": "Paragraph B 完整描述前墙蒸发降温与后墙冷凝产水的两墙循环机制。",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Hot coastal wind first passes through front honeycomb cardboard pads soaked in pumped seawater, humidifying and cooling the interior air by fifteen degrees so sensitive crops thrive without wilting.",
+        "note": "front honeycomb cardboard pads soaked in pumped seawater 对应 Seawater-soaked honeycomb pads，humidifying and cooling 对应 add moisture and lower incoming air temperatures。",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "While water economist Dr. Nadia Farah endorses the greenhouse's zero-waste salt loop, she cautions that imported polymer condenser pipes still require careful budget allocation for rural co-operatives.",
+        "note": "imported polymer condenser pipes 对应 foreign condenser pipes，careful budget allocation for rural co-operatives 对应 rural farming groups must plan finances carefully。",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Surplus salt left behind on evaporation ponds is harvested and sold to regional food markets, eliminating redundant brine waste that typically harms coral reefs.",
+        "note": "与题干陈述完全一致，选 TRUE（索引 0）。",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "panels",
+        "evidence": "In 2014, horticultural engineers erected a pilot solar desalination greenhouse powered entirely by rooftop photovoltaic panels.",
+        "note": "严格遵守 ONE WORD ONLY，原词摘抄 panels。",
+        "unitKey": "L3.11/drill/3:gap_completion::gap0"
+      },
+      {
+        "answer": "cardboard",
+        "evidence": "Daytime sea breezes pass through porous cardboard pads at the windward entrance",
+        "note": "严格遵守 ONE WORD ONLY，wet 对应多孔吸湿功能，pad 前材质名词原词为 cardboard。",
+        "unitKey": "L3.11/drill/3:gap_completion::gap1"
+      },
+      {
+        "answer": "seaflakes",
+        "evidence": "Excess mineral brine crystallises inside shallow solar basins into culinary seaflakes sold to Muscat restaurants.",
+        "note": "严格遵守 ONE WORD ONLY，edible 对应 culinary，原词摘抄 seaflakes。",
+        "unitKey": "L3.11/drill/3:gap_completion::gap2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Conventional reverse-osmosis desalination remains unaffordable in rural Somaliland because diesel generators create a crippling fuel bottleneck.",
+        "note": "按雅思判断题标准选项顺序 [TRUE, FALSE, NOT GIVEN]，该句与题干语义完全一致，选 TRUE（索引 0）。",
+        "unitKey": "L3.11/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "By synchronizing main-idea scanning with anchor retrieval, candidates can eliminate redundant rereading.",
+        "evidence": "中文要求：通过将主旨扫读与锚点检索同步协调，考生能够彻底消除多余的返工重读。句法主干：By synchronizing [main-idea scanning] with [anchor retrieval], [candidates] [can eliminate] [redundant rereading].",
+        "note": "剔除干扰项 allocated bottlenecks 与 extracting desalination，按正确语序组句并规范首字母大写与句末句号。",
+        "unitKey": "L3.11/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

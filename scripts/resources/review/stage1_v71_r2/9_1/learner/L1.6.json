@@ -1,0 +1,219 @@
+{
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚；但例句仅示范复数原形，检测题考单数三单且干扰项提前出现未学时态。",
+        "itemId": "L1.6/slide/L1.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "规则与例句清晰，但解析提前提及未讲的“现在完成时”，且同课切入第二个新时态略紧凑。",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同课引入第三个新时态坡度较陡，未讲清 have/has 分工及过去分词构成，但例句和检测题易懂。",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心 B1 动词，音标释义准确；若能像后续词卡一样标注过去式 expanded 会更贴合本课。",
+        "itemId": "L1.6/vocab/L1.6_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "常用 A2/B1 动词，音节重音与释义清楚；若补充过去式 improved 更有助于时态练习。",
+        "itemId": "L1.6/vocab/L1.6_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义清晰，特意提示动名兼类与过去式 changed，直接衔接微阅读中的名词用法。",
+        "itemId": "L1.6/vocab/L1.6_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "高频基础动词，音标重音准确，明确给出过去式与过去分词 finished，很实用。",
+        "itemId": "L1.6/vocab/L1.6_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与音标清楚，特别提示英式过去式双写 l（travelled），对雅思备考很贴心。",
+        "itemId": "L1.6/vocab/L1.6_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 slow + ly 拆解副词构词，一目了然，符合 A2/B1 水平。",
+        "itemId": "L1.6/vocab/L1.6_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "雅思高频 B1 词，强调首音节重音 /ˈdek/，能有效避免中国学生常见误读。",
+        "itemId": "L1.6/vocab/L1.6_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅适中、目标词全覆盖、理解题解析清楚；但混用三时态且含未教的 who 定语从句，坡度略陡。",
+        "itemId": "L1.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令非常明确（甚至排除冠词与宾语），复用讲义原句，过渡平缓，解析点明三个词的角色。",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "依托模板与中文链可知要填空，但中英略有出入（缺“显著”），且无时态解析仅给参考句。",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句短易上手，语法提示明确对应主语 I + have + 过去分词，干扰项针对常见错点。",
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示清晰，动词词块打包友好；但句长增至10词，未说明为何不选过去式 improved slowly。",
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现 L1.5 介词并衔接本课过去式，提示精准且兼容英美拼写 travelled/traveled。",
+        "itemId": "L1.6/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "跟读指令和时态标注清晰，三句贴近口语；仅 coastal 稍超 A2 且未单独注音释义。",
+        "itemId": "L1.6/drill/5:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "改编自微阅读难度友好；但提示直接泄题 every week，serves 未入词卡且缺语音拼写提示。",
+        "itemId": "L1.6/drill/6:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课在上一课介词短语之后，一次性新引入一般现在时、一般过去时和现在完成时三个核心时态，涵盖三单 -s、不规则过去式及 have/has + 过去分词（微阅读还顺带出现未教的 who 定语从句），单课新语法点过多，对 A2/B1 学习者消化压力过大，建议拆课教学。",
+      "newGrammarPoints": [
+        "一般现在时",
+        "一般过去时",
+        "现在完成时"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

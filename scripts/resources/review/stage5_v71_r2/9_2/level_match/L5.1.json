@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.1",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/slide/L5.1_s1",
+        "note": "答案选第一项（Overall, renewable power expanded in Denmark and Spain while declining in Poland, with Denmark ending as the predominant producer.）。题干与选项中除本课目标词 predominant 外均为 B1–B2 基础词汇，with 复合结构与时间/对比从句均符合阶段五 B2 水平，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/slide/L5.1_s2",
+        "note": "答案选第二项（The line graph illustrates shifts in the proportion of households recycling glass across four towns over two decades.）。句中 illustrates、proportion 为本课目标词，其余词汇（households, recycling, residents, factories）及四槽位改写规则清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/slide/L5.1_s3",
+        "note": "答案选第三项（Conversely, bus travel declined steadily over the same twenty-year period while car usage remained unchanged.）。本课目标词 conversely 用法已在讲解中明确说明，题干与选项词汇语法均在 B2 范围内，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/microReading",
+        "note": "答案选第一项（私家车出行，2000 年占比 52% 最高）。短文主要使用本课目标词（illustrates, proportion, upward trajectory, outstripping, predominant, conversely）及 B1–B2 常识词汇，分词短语作状语与定语（relying on..., eventually outstripping...）符合 B2 阅读能力。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/0:dual_mode_sentence_builder",
+        "note": "可顺畅拼出：The line graph illustrates shifts in the proportion of households using clean energy across three European nations over two decades. 干扰项（was illustrated, during twenty years ago）辨识度高，词汇与语序均在目标水平内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/1:dual_mode_sentence_builder",
+        "note": "可顺畅拼出：Overall, solar power generation followed a steady upward trajectory, whereas coal usage declined steadily. 干扰项（upwardly trajectories, by 48.5% because of tax）对应本课语法与禁写具体数值/脑补原因红线，词块清晰无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/2:dual_mode_sentence_builder",
+        "note": "可顺畅拼出：Conversely, online shopping expanded rapidly, eventually outstripping physical shops to become the predominant sales channel. 现在分词短语作结果状语与本课微阅读示范句型一致，B2 考生可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/3:svo_spotter",
+        "note": "主语中心名词为 graph，核心谓语动词为 illustrates，宾语中心名词为 shifts。指令明确限定“3 个单个中心词（不含冠词与修饰词）”，句式简单清晰，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/4:paraphrase_reflex",
+        "note": "配对清晰：shows changes in -> illustrates shifts in；the percentage of -> the proportion of；between 2000 and 2020 -> over a twenty-year period；the largest category -> the predominant category。均为本课讲解与目标词直接覆盖内容。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/5:paragraph_writing",
+        "note": "图表信息清楚（2005–2025 年丹麦 24%→79%、西班牙 14%→64%、波兰 31%→19%），要求写 1 句改写首段 + 2 句无具体数字的 Overall 段并使用 upward trajectory 与 predominant，45–95 词字数区间合理，B2 水平可顺利完成写作。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

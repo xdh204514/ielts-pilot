@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.3",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/slide/L1.3_s1",
+        "note": "作答：un-。教学讲解和例句用词（quiet, boy, rain, happy, usual）均为基础词，题干清晰，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/slide/L1.3_s2",
+        "note": "作答：return。例句与选项中的词汇（short, note, book, repeat）均为A2基础词汇，能够直接根据讲解选出表示“归还”的 return。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/slide/L1.3_s3",
+        "note": "作答：缺乏……的。例句和中文选项清晰明了，无超纲生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/microReading",
+        "note": "作答：三处（原文：saw three careless mistakes）。短文词汇和一般过去时/一般将来时句式均在A2水平范围内，targetVocab（unhappy, teacher, careless, unusual, useful, rewrite, careful, return）结合本课所学均可理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/drill/0:svo_spotter",
+        "note": "作答：student, rewrites, paragraph。句型为简单的主谓宾结构，指令明确（不含冠词与时间副词），词汇均在A2学习范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/drill/1:paraphrase_reflex",
+        "note": "作答：unhappy -> not happy; rewrite -> write again; careless -> not careful; useful -> helpful in practice。选项用词基础透明，配对顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/drill/2:causal_chain_builder",
+        "note": "作答：[0] careful, [1] careless。结合中文因果提示“学生写完后仔细检查，从而减少粗心错误”，即便 avoids 略偏高频A2+/B1过渡词，也不妨碍理解句子与完成填空。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/drill/3:dual_mode_sentence_builder",
+        "note": "作答：My dictionary is very useful. 词块均为基础词汇，能轻松辨别并排除干扰项 very use 和 are。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Students must return borrowed books to the library. 情态动词 must 加动词原形、return sth to + 地点均为本阶段合理语法范围，中文提示也已明确“借来的书”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.3/drill/5:guided_listening_cloze",
+        "note": "作答：unusual。结合听力文本与语法提示（an + un- 开头形容词 + storm），可顺利听出并填入本课目标词 unusual；weather report, storm, coast 均为常见词，warned 结合上下文不影响理解。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "solver": 2,
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Reefs that failed to grow upward quickly enough after the last ice age drowned because too little sunlight reached them.",
+        "note": "Option 0 paraphrases 'failed to grow upward quickly enough' and 'too little sunlight' as 'grew too slowly to stay within sunlit shallow water'.",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Muddy runoff from nearby land clouds coastal water and cuts off the sunlight that shallow corals need to survive.",
+        "note": "Option 1 directly matches 'clouds coastal water and cuts off the sunlight'.",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because reefs support rich marine biodiversity yet face coastal pollution and ship damage, many nations now limit shoreline building.",
+        "note": "Option 2 covers all three elements in the sentence: reef value (marine biodiversity), threats (coastal pollution and ship damage), and protection steps (limit shoreline building).",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In the United States, an older phrase called natural heritage is even broader, because it covers geology and physical features as well as living organisms.",
+        "note": "Option 0 accurately captures that natural heritage includes geology and physical features in addition to living organisms.",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "easily damaged natural environments -> fragile marine ecosystems",
+        "note": "'easily damaged' paraphrases 'fragile', and 'natural environments' paraphrases 'marine ecosystems'.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "not enough sunlight for survival -> insufficient light to keep growing",
+        "note": "'not enough sunlight' paraphrases 'insufficient light', and 'for survival' matches 'to keep growing'.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "formed by Earth's plate movements -> created through tectonic uplift",
+        "note": "'formed by' paraphrases 'created through', and 'Earth's plate movements' paraphrases 'tectonic uplift'.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "reduce coastal construction projects -> limit building near beaches with reefs",
+        "note": "'reduce' paraphrases 'limit', and 'coastal construction projects' paraphrases 'building near beaches with reefs'.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "句法主干：主语核心名词 oceans (1) + 谓语动词 support (2) + 宾语核心名词 reefs (4)（完整句：Warm oceans support fragile reefs near tropical coasts.）",
+        "note": "Excludes modifiers 'Warm' (0), 'fragile' (3), and prepositional phrase 'near tropical coasts.' (5,6,7).",
+        "unitKey": "L3.9/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "In healthy reefs, stony corals dominate because colonial polyps build hard outer skeletons from calcium carbonate.",
+        "note": "Paragraph A explicitly states that colonial polyps build hard outer skeletons from calcium carbonate.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "The vast majority of these distant coral islands have volcanic origins, growing in wide rings around submerged mountain peaks.",
+        "note": "Paragraph C states the vast majority have volcanic origins around submerged mountain peaks (Option 1), while only a much smaller number have tectonic origins (ruling out Option 2).",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Shallow reefs are also difficult for ship crews to spot, so vessels frequently strike them, damaging both hulls and coral walls.",
+        "note": "Paragraph D directly states shallow reefs are hard for ship crews to spot and vessels frequently strike them.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph A-C cover coral reef composition, biodiversity, and coastal/open-ocean formation; Paragraph D covers threats ('Dirt washed from nearby land...', 'chemical poisons...', 'vessels frequently strike them') and protection ('many governments now restrict coastal building near reef beaches and enforce stricter rules for boats operating nearby.').",
+        "note": "Option 3 summarizes the full passage without narrowing to a single detail or distorting the stance.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Most present-day coral reefs began growing after the last ice age, when melting ice caused sea levels to rise and cover continental shelves. Reefs that kept pace with rising water survived, whereas reefs that grew too slowly became drowned reefs beneath deep water with insufficient sunlight.",
+        "note": "Assuming standard IELTS TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). The statement claims falling sea levels exposed corals to dry air, which directly contradicts the passage stating sea levels rose and drowned reefs were submerged beneath deep water (FALSE).",
+        "unitKey": "L3.9/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "0",
+        "evidence": "A related phrase in the United States, natural heritage, predates biodiversity and is broader in meaning because it also includes geology and physical land features.",
+        "note": "Assuming standard IELTS TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). 'predates biodiversity' matches 'existed before the word biodiversity', and 'broader in meaning' matches 'covers a wider scope' (TRUE).",
+        "unitKey": "L3.9/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Many countries are limiting building near beaches to protect fragile coral ecosystems.",
+        "evidence": "中文要求：许多国家正在限制海滩附近的建设以保护脆弱的珊瑚生态系统。；句法主干：Many countries (主语) + are limiting (谓语) + building near beaches (宾语) + to protect fragile coral ecosystems (目的状语)",
+        "note": "Excludes distractor chunks 'volcanic ocean floors' and 'invasive carbonate species'.",
+        "unitKey": "L3.9/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

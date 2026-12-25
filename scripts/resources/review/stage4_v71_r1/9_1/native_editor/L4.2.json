@@ -1,0 +1,228 @@
+{
+  "unitId": "L4.2",
+  "stageId": "stage_4",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L4.2/slide/L4.2_s1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法与标注准确；碎玻璃筛分用 screen/mesh 比 filter 更地道。",
+        "itemId": "L4.2/slide/L4.2_s2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "safety catalogue 用词错且误译为“安全手册”；它实为 to collect 的宾语。",
+        "itemId": "L4.2/slide/L4.2_s3",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 2
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.2/vocab/L4.2_v1",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.2/vocab/L4.2_v2",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与总音标准确，但英式首音节宜标 /ˈpæk/ 而非 /ˈpæ/，与 syllables 一致。",
+        "itemId": "L4.2/vocab/L4.2_v3",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.2/vocab/L4.2_v4",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与总音标准确，但英式第 2 音节宜标 /ˈpɒz/ 而非 /ˈpɒ/，与 syllables 一致。",
+        "itemId": "L4.2/vocab/L4.2_v5",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "catalogue 意为目录/目录册，释为“资料手册”偏宽易误用；英式首音节宜标 /ˈkæt/。",
+        "itemId": "L4.2/vocab/L4.2_v6",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与总音标准确，但英式首音节宜标 /ˈredʒ/ 而非 /ˈre/，与 syllables 一致。",
+        "itemId": "L4.2/vocab/L4.2_v7",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.2/vocab/L4.2_v8",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "blow away...误标modifier；safety catalogue用词错，cameras不能吹走陶器。",
+        "itemId": "L4.2/microReading",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 4
+        },
+        "vetoes": [
+          "N-LANG-ERROR",
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "not permanently charged 略显中式，宜改 not a permanent charge。",
+        "itemId": "L4.2/drill/0:paraphrase_reflex",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法与语音提示准确；碎玻璃筛分用 screen/mesh 比 filter 更地道。",
+        "itemId": "L4.2/drill/1:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "welcome catalogue用词错(应为booklet)；workshop dimensions生硬。",
+        "itemId": "L4.2/drill/2:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 3,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.2/drill/3:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法标注准确，但 Let us、fast cameras、filter pulls out 等搭配略生硬。",
+        "itemId": "L4.2/drill/4:gap_completion",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 3,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "safety catalogue 用词错（指目录而非安全手册）；口语 on your table 略生硬。",
+        "itemId": "L4.2/drill/5:gap_completion",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 3,
+          "naturalness": 2,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-LANG-ERROR"
+        ]
+      },
+      {
+        "comment": "英文与翻译基本准确，但 grammarHint 将含两个独立分句的并列句称作“单句”欠精确。",
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

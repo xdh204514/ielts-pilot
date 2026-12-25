@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.3",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s1",
+        "note": "作答：首句破题与结尾点题总结。讲解和示例（含本课目标词 detour, serendipity, tranquil）在 B2 水平下完全能看懂，没有超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s2",
+        "note": "作答：过去式核心动词。内容清晰，例句中的目标词 improvise 以及 jot down 在 B2 水平和语境下都能顺利理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/slide/L6.3_s3",
+        "note": "作答：If I get another chance next summer, I would love to return. 讲解明确，例句含目标词 mentor 和 memorable，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/microReading",
+        "note": "作答：60 秒（原文提到 Each pair races against a sixty-second clock）。长文虽篇幅较长，但用词和句式均在 B2 范围内，并自然复现了本课目标词，题目指令清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/0:speaking_short_shadow",
+        "note": "跟读三句示范（含 detour, serendipity, tranquil, commercialised），附有准确中文翻译，发音和句意理解均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/1:speaking_short_shadow",
+        "note": "跟读三句收尾示范（含 mentor, memorable），句式为 B2 常见的虚拟语气和简单从句，附中文对照，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "note": "拼句作答：Jotting down ten past-tense action words on a whiteboard lets you improvise smoothly for two full minutes. 干扰项（let you improvising, at two full minutes）区分明确，语序和目标词 improvise 均掌握。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "note": "拼句作答：Taking that unexpected detour turned into pure serendipity because we escaped overly commercialised streets. 词块和时态/形容词干扰项清晰，涉及目标词 detour, serendipity, commercialised，可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/4:paraphrase_reflex",
+        "note": "配对作答：a lucky unexpected discovery -> pure serendipity；calm and peaceful -> tranquil；speak naturally without a full script -> improvise；an experienced guide who supports you -> a mentor。考查本课目标词同义改写，题干词均在 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/5:sentence_dictation",
+        "note": "听写填空作答：[0] mentor, [1] memorable。提示清楚，考查的正是本课两个目标词，句子其余部分为常规词汇。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.3/drill/6:reading_endurance_sprint",
+        "note": "作答：q1 选 How snow accumulation and pressure build moving ice；q2 选 Continental ice sheets compared with mountain glaciers；q3 选 Why dense glacial ice displays a bright blue hue；q4 Not Given；q5 True；q6 False；q7 False；q8 gravity；q9 icebergs；q10 bedrock；q11 选 Fresh winter snow continually refills the upper zone.；q12 选 Warmer air on lower ground melts the ice in summer.；q13 选 Tiny air bubbles inside thin snow reflect every colour evenly.。文章改编自 Simple English Wikipedia，句式与词汇（如 accumulation, hue, bedrock 等）符合 B2 阶段雅思阅读训练水平且语境充分，未出现阻断理解的超纲词或语法。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

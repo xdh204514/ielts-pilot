@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "平行阅读思路讲得清楚，例句有译文；turbines、cultivate未单列词注，解析紧扣例句细节。",
+        "itemId": "L3.11/slide/L3.11_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四步法指令清晰，例句有译文但enclosed、abundant未单注；解析提前提及后文1627/1930略突兀。",
+        "itemId": "L3.11/slide/L3.11_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双锚点夹逼法实用易懂，variable在词表内，fluctuate有译文无单注，例题与解析逻辑清晰。",
+        "itemId": "L3.11/slide/L3.11_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "hydroponics音标、音节和hydro-词首提示准确清楚，适合本课水培主题。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "photovoltaic音节与重音标注清楚，释义准确；若补充photo+volt词根拆解会更好记。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "circulate属B1/B2高频动词，音节、重音及循环语境提示清晰到位。",
+        "itemId": "L3.11/vocab/lex:read:circulate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "variable词根词缀拆解清楚，还点明了能源阅读常见语境，易于记忆。",
+        "itemId": "L3.11/vocab/lex:read:variable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "emission的e-+miss+-ion构词提示直观好懂，是雅思环保阅读核心词。",
+        "itemId": "L3.11/vocab/lex:read:emission",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "algae发音、释义准确，特别提示其为复数名词，对A2/B1很实用。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "porous音标、词性和多孔透气的解释清晰，直接服务后文水培材料段落。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "gravity音节、重音与中文释义准确明了，难度适中，直接对应后文填空。",
+        "itemId": "L3.11/vocab/lex:read:gravity",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅约173词坡度合适，含5个本课目标词与全文译文；fluctuating、thermal等未单注，解析详实。",
+        "itemId": "L3.11/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同义改写配对实用；self-sufficiency偏难且无预注，第3组前后语义有引申但未说明因果关系。",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确排除修饰词，8词短句无生词，解析清楚区分主干词与修饰成分。",
+        "itemId": "L3.11/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词数限制与填空清晰，承接微阅读坡度平稳；incur、onshore/offshore未注，解析定位准确。",
+        "itemId": "L3.11/drill/2:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示清晰，篇幅短小；sugar cane、formerly、domestic未注，解析逐句对照清楚。",
+        "itemId": "L3.11/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英提示和词块清晰，复用本课5个目标词并为长文铺垫，仅grammarHint几乎给出完整答案略简单。",
+        "itemId": "L3.11/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "780词15题实战指令与解析清晰，但无词注，foil、pebbles、static、slope等超纲词较多。",
+        "itemId": "L3.11/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦平行阅读考场提速策略，未引入新语法点，承接L3.10组合题坡度合理，各环节指令与解析都很清晰。主要待优化点在于8张词卡分属能源与水培两个主题，导致最后780词水培长文实战缺少keyVocab注释，foil、pebbles、static、batch、slope等B2/C1词需靠语境猜测。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

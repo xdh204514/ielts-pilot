@@ -1,0 +1,235 @@
+{
+  "unitId": "L4.5",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "时态与态度卡尺直观，解析逐项排错清晰；小测中 opt out 做题前未注释，仅在解析里释义。",
+        "itemId": "L4.5/slide/L4.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对题分工规律清楚，板书例句配完整中文翻译，生词均已覆盖，小测与解析紧扣转折考点。",
+        "itemId": "L4.5/slide/L4.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四字标签法实用易懂，例句和术语有完整翻译；小测解析说明了正确项，未顺带排除另两个标签。",
+        "itemId": "L4.5/slide/L4.5_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分 in+accurate 清晰，还提示了配对题常见替换词，有助记忆与实战。",
+        "itemId": "L4.5/vocab/v6:vocab:L4.5:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词义及反义词 lengthy 标注清楚，难度契合当前阶段。",
+        "itemId": "L4.5/vocab/lex:listen:scene_campus_research:concise",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别提醒双写 c、s 拼写及“易到达/通俗易懂”双义，对雅思听写很实用。",
+        "itemId": "L4.5/vocab/lex:listen:scene_environment_wildlife:accessible",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音和选课高频场景提示明确，利于听力辨音与词义定位。",
+        "itemId": "L4.5/vocab/lex:listen:scene_campus_research:compulsory",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出重音位置及过去式双写 t（omitted）提醒，能避免听写拼写失分。",
+        "itemId": "L4.5/vocab/lex:listen:scene_campus_research:omit",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 ex+tend 拆解自然，结合截止日期与场地扩建场景，便于理解。",
+        "itemId": "L4.5/vocab/lex:read:extend",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音、释义与反义词 theoretical 提示清晰，符合当前水平坡度。",
+        "itemId": "L4.5/vocab/lex:read:practical",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注首音节重音与同义短语 put into practice，有助对接听力同义替换。",
+        "itemId": "L4.5/vocab/lex:read:implement",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖，篇幅坡度合适且解析到位；但 drop-in、timetable clashes 仅靠全译无单独注释。",
+        "itemId": "L4.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义改写贴合配对题并标明改写类型；omission 和 figures（数据）在配对前未提前注释。",
+        "itemId": "L4.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "能看懂要选哪两词，但指令后半句略生硬，且解析用0起始“索引 4/5”对学生不够直观。",
+        "itemId": "L4.5/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "连读和对比重音提示对精听很有帮助，紧扣目标词；若附整句中文释义更便于核对理解。",
+        "itemId": "L4.5/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "真实澳音句子简短、词汇基础，并提前提示双元音滑移与词义，引入多口音坡度很友好。",
+        "itemId": "L4.5/drill/3:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法槽位与语义标签提示清晰，容易定位答案；但句中 dense（晦涩的）未注释，A2/B1 易卡壳。",
+        "itemId": "L4.5/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "对话节奏清晰，解析逐项排错极有帮助；但 clarify、leaflet、went live 略超纲且未注释。",
+        "itemId": "L4.5/drill/5:mcq_multi",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "未明写具体作答指令；Atlas、rural 未注释；解析演示了标签法但未说明 colour maps 诱饵。",
+        "itemId": "L4.5/drill/6:matching",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与因果语序指引非常清楚，综合巩固了本课目标词，干扰块区分度明确。",
+        "itemId": "L4.5/drill/7:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧承 L4.4 单选题自然过渡到 Part 2/3 多选与配对策略，聚焦时态/态度筛选、同义改写与四字标签速记，未引入新语法点（仅复现已学的完成时、used to、将来时与 so 因果并列）。整体难度坡度平滑，8 个核心词在词汇卡、微阅读与练习中高频复现；仅个别 B2 词汇（如 opt out、dense、drop-in、leaflet、rural）缺少做题前注释，且两道练习的指令/解析措辞可更贴近学生视角。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

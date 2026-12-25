@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.2",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s1",
+        "note": "作答：选第2项 \"Green tea consumption witnessed a sharp decline over the fifteen-year period.\" 题意与选项词汇（consumption, witnessed, sharp decline, gradual fall, modest rise）均在 B2 水平范围内，能直接根据本页「witness + 形容词 + 趋势名词」句型选出与“从48%急剧跌至19%”匹配的表达，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s2",
+        "note": "作答：选第3项 \"Digital book sales climbed steadily over the decade, surpassing print sales in 2016.\" 题干已给出 digital book 与 print 提示，选项词汇清晰，能够根据本页 surpassing 分词伴随状语的逻辑主语要求做出判断，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s3",
+        "note": "作答：选第1项 \"Wind power is projected to surpass gas power by 2035.\" 题干中的能源名称均附有英文提示，能顺利套用本页预测被动结构 is projected to 选出正确答案，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/microReading",
+        "note": "作答：选第2项“城市铁路份额”。短文虽有一定长度，但生词均属于本课 targetVocab（dramatic, surpassing, patronage, fluctuated, plummeted, projected, stabilise）或 B2 基础/高频雅思词汇（如 urban, petrol, diesel, commuter demand, forecast），结合上下文可顺畅定位到 \"the rail travel share is projected to climb modestly and then stabilise near 65% between 2030 and 2035\"，无超纲卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/0:dual_mode_sentence_builder",
+        "note": "作答：拼句为 \"Between 2010 and 2020, urban rail travel witnessed a sharp rise and surpassed private car usage to reach 64%.\"（排除干扰项 sharply rise 和 surpassed by private cars）。词块语义和句法结构对应本课句型，指令明确，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/1:dual_mode_sentence_builder",
+        "note": "作答：拼句为 \"After fluctuating mildly for five years, print newspaper sales plummeted and eventually stabilised at roughly 15%.\"（排除干扰项 plummeted rapidly 和 stabilised into）。干扰项精准对应本课讲解的搭配禁忌，词块均在 B2 水平内，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/2:dual_mode_sentence_builder",
+        "note": "作答：拼句为 \"Offshore wind output doubled before 2024 and is projected to surpass coal power before 2035.\"（排除干扰项 will projected to 和 surpassed in 2035）。offshore 结合中文提示“海上风电产量”完全可理解，语法考查清晰，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/3:svo_spotter",
+        "note": "作答：依次点选 travel（主语中心名词）、witnessed（核心谓语动词）、surge（宾语中心名词）。题目要求明确（不含冠词与修饰词），句子词汇（包括 surge）在 B2 范围内，能准确识别主干中心词，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/4:paraphrase_reflex",
+        "note": "作答：配对为 increased sharply -> witnessed a dramatic surge；fell very suddenly -> plummeted；levelled off after rising -> stabilised；is expected to overtake coal by 2035 -> is projected to surpass coal by 2035。levelled off 和 overtake 属于 B2 常见表达，能够准确与本课目标词及句型配对，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/5:paragraph_writing",
+        "note": "作答示例（65词）：\"Between 2012 and 2024, the share of electric vans witnessed a dramatic rise from 8% to 54%, surpassing diesel vans before 2024. By contrast, diesel vans plummeted from 72% to 26% over the same period, whereas hybrid vans fluctuated mildly between 18% and 20%. Looking ahead, electric vans are projected to reach and stabilise at 68% between 2030 and 2035.\" 题干对较生僻词（delivery fleet、hybrid vans）已给出中文释义，图表数据、写作顺序、必用词和字数要求均非常清晰，符合 B2 阶段产出任务要求。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

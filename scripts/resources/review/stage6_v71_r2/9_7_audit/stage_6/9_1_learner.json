@@ -1,0 +1,190 @@
+{
+  "stageId": "stage_6",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句附完整译文与成分标注，解析按时间顺序逐一讲清三个过去时动词，A2–B1 很易懂。",
+        "itemId": "L6.1/slide/L6.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇卡音标、音节重音与中文释义完整；虽属学术高频难词，但有重音与语境提示，坡度尚可。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分清晰并结合选课、报销等具体场景，能帮 A2–B1 记住较长的学术词汇。",
+        "itemId": "L6.5/vocab/lex:listen:scene_campus_research:prerequisite",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联想“唱反调”直观好记，音标音节与释义准确，紧贴雅思阅读判断场景。",
+        "itemId": "L6.6/vocab/lex:read:contradict",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与结构提示清晰，直接点明两个错误干扰项的语病；prioritise/commute 靠中文提示可推断。",
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示与反义冲突解析明确；核心难词有本课配套，但 readings（读数）、shallow 等未单注，长句略紧。",
+        "itemId": "L6.6/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借助熟词 confident 同源联想并标注第 3 音节重音，释义与场景清楚，易于掌握。",
+        "itemId": "L6.5/vocab/v6:vocab:L6.5:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "口语高频情绪词，音标重音清晰，特别提醒 ie 拼写顺序非常实用。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题清楚、有全文译文与 14 个注释词，但篇幅约 840 词且第 3 段较长，部分 B2 词未入词表，读来偏累。",
+        "itemId": "L6.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书策略明确、核心词有中文注释，例句难度适中；解析若顺带说明干扰项 simulate 含义会更好。",
+        "itemId": "L6.8/slide/L6.8_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，核心学术词均附注释，例句简短易抓主干；解析逐一辨析三个选项，帮我彻底弄懂。",
+        "itemId": "L6.6/slide/L6.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务和句型提示清楚，但未说明干扰项 freezes yesterday 时态错误及 a/an 冠词区别，排错帮助有限。",
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主动对照英美拼写 sceptical/skeptical 并标注首音节重音，释义清晰，很贴合学生痛点。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，提示准确讲清动名词单数谓语和冠词考点；reimbursement 较难但可通过中文提示对应。",
+        "itemId": "L6.5/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配速纪律与题目指令非常清楚，解析清晰列出三篇时长；例句含较难词 chronological，幸好有中文译文。",
+        "itemId": "L6.6/slide/L6.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "分类清楚实用，例句简短贴近口语水平，解析把三个路标短语的适用场景都对比讲透了。",
+        "itemId": "L6.1/slide/L6.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批为 Stage 6 冲刺阶段跨课抽检（涵盖 L6.1/6.2/6.3/6.5/6.6/6.8），整体以考试策略、流利度巩固及旧语法应用（过去时、used to 对比、动名词主语、让步从句、非限制性定语从句）为主，未见单课引入两个及以上新语法点。16 个条目指令均清晰、无否决项；建议重点关注 L6.3 微阅读篇幅偏长（约 840 词）及 L6.1/drill/2 缺少干扰项错误原因说明的问题。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

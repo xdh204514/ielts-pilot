@@ -1,0 +1,70 @@
+{
+  "lessonId": "L2.9",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.9/slide/L2.9_s1",
+        "note": "答案选 reception。题干和选项都是基础词汇，直接考查本课目标词 reception 的拼写和单复数，理解与作答都很顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.9/slide/L2.9_s2",
+        "note": "答案选 pavilion, souvenir。题干已给出中文释义，直接考查本课目标词 pavilion 和 souvenir 的正确拼写，无障碍完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.9/slide/L2.9_s3",
+        "note": "答案选“不包含在门票总价之内，需要旅客自行额外付费购买”。题干中 coach transport、museum entry、extra 结合选项和本课目标词 travel insurance 都能轻松理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.9/microReading",
+        "note": "虽然依靠最后一句和题干对 Complimentary 的中文提示能猜出选第二项（免费茶点与饮品轻食服务），但原文中间段落密集出现多个未注释的 B2/C1 超纲词（botanical、panoramic、naturalists、orchid、conservatory、pier），导致 A2+→B1 水平难以读懂原文中段在讲什么活动与场景。",
+        "stuckWords": [
+          "botanical",
+          "panoramic",
+          "naturalists",
+          "orchid",
+          "conservatory",
+          "pier"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.9/drill/0:sentence_dictation",
+        "note": "填空为 [0] passenger、[1] baggage、[2] reception。句子其余词汇均为基础词，三个空均对应本课目标词，听写顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.9/drill/1:sentence_dictation",
+        "note": "填空为 [0] itinerary、[1] refreshments、[2] pavilion。句子其余词汇简单明了，三个空均对应本课目标词，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.9/drill/2:guided_listening_cloze",
+        "note": "填空为 souvenirs。上下文意思清楚，结合零冠词复数提示与本课目标词 souvenir 的复数规则即可完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.9/drill/3:guided_listening_cloze",
+        "note": "填空为 insurance。题干中的 ferry、overseas、include 等词在 A2+→B1 水平范围内，结合不可数名词提示能顺利填出目标词 insurance。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.9/drill/4:dual_mode_sentence_builder",
+        "note": "拼句结果为 Every passenger can collect a printed tour itinerary at the hotel reception. 能识别出 every passengers 和 itinery 两个干扰项，词块和语法均符合本阶段水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

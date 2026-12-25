@@ -1,0 +1,82 @@
+{
+  "solver": 1,
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "公共图书馆（public library）46%、公共博物馆（public museum）33%、公共剧院（public theatre）21%",
+        "note": "46% 为最高占比，对应 Public library funding，符合本页静态主导句型。",
+        "unitKey": "L5.3/slide/L5.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "奥斯陆（Oslo）28%、都柏林（Dublin）24%、米兰（Milan）13%；At 62%, the share in Country A was more than twice as high as that in Country B (28%).",
+        "note": "28% 超过 13% 的两倍（26%），且用 that 指代单数名词 the share 保证比较对象对等。",
+        "unitKey": "L5.3/slide/L5.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "交通（transport）22%、医疗（health）18%、教育（education）14%；前面并列项与后面数值必须按出场先后严格一一对应",
+        "note": "Transport (22%) 与 education (14%) 按顺序分别对应 22% 和 14%。",
+        "unitKey": "L5.3/slide/L5.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, housing and energy bills claim the largest single slice in Nation Three at 42%, well above the 24% reported in Nation One.",
+        "note": "原文明确指出 Nation Three（三号国）的住房与能源账单占比最高，为 42%。",
+        "unitKey": "L5.3/microReading::cc"
+      },
+      {
+        "answer": "Housing spending dominates urban family budgets at 44%, whereas entertainment constitutes only a marginal 5% of spending.",
+        "evidence": "中文要求：住房支出以 44% 占据城市家庭预算的主导地位，而娱乐仅占总支出的微小 5%。（句法主干：Housing spending dominates urban family budgets at 44%, whereas entertainment constitutes only a marginal 5% of spending.）",
+        "note": "排除了时间涨跌干扰项 increased to 44% 与搭配错误干扰项 constitutes for。",
+        "unitKey": "L5.3/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "At 82%, the proportion of water used for farming in India was more than twice as high as that in France.",
+        "evidence": "中文要求：印度农业用水的比例高达 82%，是法国该项比例的两倍多。（句法主干：At 82%, the proportion of water used for farming in India was more than twice as high as that in France.）",
+        "note": "排除了复数指代干扰项 those in France 和错误比较级 twice higher than France。",
+        "unitKey": "L5.3/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Health and education constituted moderate shares of public spending at 18% and 15% respectively, while defence spending was negligible.",
+        "evidence": "中文要求：医疗和教育占公共支出的中等份额，分别为 18% 和 15%，而国防支出微乎其微。（句法主干：Health and education constituted moderate shares of public spending at 18% and 15% respectively, while defence spending was negligible.）",
+        "note": "排除了词性错误干扰项 respective at 18% and 15% 与语义不符的 was 18% in defence。",
+        "unitKey": "L5.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "5,6,8",
+        "evidence": "句法主干（SVO 中心词）：spending (5) dominated (6) budgets (8)，出自 Across all three cities, housing spending dominated family budgets at 44%.",
+        "note": "housing 和 family 分别为名词修饰语，中心词依次为主语中心名词 spending (5)、核心谓语动词 dominated (6)、宾语中心名词 budgets (8)。",
+        "unitKey": "L5.3/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "makes up 36% of 对应同义改写 constitutes 36% of",
+        "note": "constitute 意为“占/构成（比例）”。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "a huge gap between 对应同义改写 a stark disparity between",
+        "note": "stark disparity 表示“悬殊差距”。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "small enough to ignore 对应同义改写 negligible",
+        "note": "negligible 表示“微不足道的、可忽略的”。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "in the exact order listed 对应同义改写 respectively",
+        "note": "respectively 表示“各自地、按顺序分别地”。",
+        "unitKey": "L5.3/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

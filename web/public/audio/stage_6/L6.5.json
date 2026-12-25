@@ -1,0 +1,82 @@
+{
+  "lessonId": "L6.5",
+  "stageId": "stage_6",
+  "audioFile": "L6.5.mp3",
+  "audioUrl": "audio/stage_6/L6.5.mp3",
+  "format": "mp3",
+  "bitrateKbps": 96,
+  "durationSec": 27.475,
+  "audioType": "synthetic",
+  "synthesisLabel": "合成语音（Kokoro）",
+  "voicesUsed": [
+    "bf_isabella",
+    "bm_george"
+  ],
+  "source": {
+    "origin": "kokoro_82m",
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "license": "Apache-2.0",
+    "attribution": "Kokoro-82M (hexgrad, Apache-2.0)",
+    "audioType": "synthetic"
+  },
+  "answerWords": [
+    "accommodation",
+    "itinerary",
+    "maintenance",
+    "auditorium",
+    "prerequisite"
+  ],
+  "cues": [
+    {
+      "cueId": "L6.5_d0_s0",
+      "drillIndex": 0,
+      "drillKind": "sentence_dictation",
+      "turnIndex": 0,
+      "speaker": "A",
+      "voice": "bf_isabella",
+      "text": "Actually, all exchange students must confirm their campus accommodation before downloading the orientation itinerary.",
+      "startSec": 0.2,
+      "endSec": 8.25,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "L6.5_d1_s0",
+      "drillIndex": 1,
+      "drillKind": "sentence_dictation",
+      "turnIndex": 0,
+      "speaker": "A",
+      "voice": "bm_george",
+      "text": "Due to routine air-conditioning maintenance, Friday's keynote lecture has relocated to the central auditorium.",
+      "startSec": 8.65,
+      "endSec": 17.1,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "L6.5_d3_s0",
+      "drillIndex": 3,
+      "drillKind": "guided_listening_cloze",
+      "turnIndex": 0,
+      "speaker": "B",
+      "voice": "bf_isabella",
+      "text": "Before you touch any equipment, please remember that passing the laboratory safety quiz is a mandatory prerequisite for all first-year chemistry undergraduates.",
+      "startSec": 17.5,
+      "endSec": 27.275,
+      "audioType": "synthetic"
+    }
+  ],
+  "qc": {
+    "sprite": "scripts/resources/fetch/cache/old_v7_stage6_audio/stage_6/L6.5.json",
+    "audioFile": "L6.5.mp3",
+    "sizeKB": 322.9,
+    "durationSec": 27.475,
+    "cueCount": 3,
+    "wer": 0.0,
+    "answerWordsTotal": 5,
+    "answerWordsMissed": [],
+    "answerWordAccuracy": 1.0,
+    "utmos": 4.342,
+    "minCueUtmos": 4.213,
+    "boundaryCuts": [],
+    "passed": true
+  }
+}

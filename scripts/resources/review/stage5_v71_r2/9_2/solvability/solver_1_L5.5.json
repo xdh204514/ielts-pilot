@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "流程图展示废旧玻璃瓶从按色分拣（bottle sorting）开始，经清洗、粉碎、熔炼、塑形与质检共六个步骤，最后重新配送至超市（supermarket delivery）。",
+        "note": "选项1同时准确对应起点 bottle sorting 与终点 supermarket delivery。",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "自然水循环/生物生命周期图：自然变化自发进行，用一般现在时主动（如海水蒸发 evaporate 并凝结成云：Surface seawater evaporates under sunlight, and rising vapour cools and condenses into clouds）",
+        "note": "选项0使用一般现在时主动语态描述太阳照射下海水蒸发升空成云的自然阶段。",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "第 1 步检查表面裂纹（checked for surface cracks）➔ 第 2 步测量厚度（measured for thickness）➔ 第 3 步耐热测试（tested for heat resistance）；全句先后顺序为：Once + 步骤1 ➔ 主句 + 步骤2 ➔ prior to being + 步骤3",
+        "note": "选项2严格遵循“Once checked for surface cracks（步骤1）+ are measured for thickness（步骤2）+ prior to being tested for heat resistance（步骤3）”。",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Subsequently, the rising steam moves across cool metal coils, where it cools rapidly and condenses into pure liquid water drops.",
+        "note": "原文 cool metal coils 对应选项1“低温金属盘管”。",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "answer": "Overall, the diagram illustrates a linear manufacturing process comprising seven main stages, beginning with raw clay extraction.",
+        "evidence": "中文要求：总体而言，该图展示了一个包含七个主要阶段的线性制造流程，始于黏土开采。句法主干：Overall, the diagram illustrates [a linear manufacturing process] [comprising seven main stages], [beginning with raw clay extraction].",
+        "note": "排除干扰项 began with clay 和 comprising of seven。",
+        "unitKey": "L5.5/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Once sorted by colour and crushed into pieces, the recycled plastic is thoroughly washed to purify the raw material.",
+        "evidence": "中文要求：回收塑料一旦按颜色分拣并粉碎成碎片，就会被彻底清洗以提纯原料。句法主干：Once sorted by colour and crushed into pieces, [the recycled plastic] [is thoroughly washed] [to purify the raw material].",
+        "note": "排除干扰项 once sorting 和 washes thoroughly（避免悬垂分词与主动误用）。",
+        "unitKey": "L5.5/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Subsequently, the finished bottles are labelled prior to being packaged and distributed to local supermarkets.",
+        "evidence": "中文要求：随后，成品瓶子在被包装并配送到当地超市之前，会贴上标签。句法主干：Subsequently, [the finished bottles] [are labelled] [prior to being packaged and distributed to local supermarkets].",
+        "note": "排除干扰项 prior to package 和 are distributing。",
+        "unitKey": "L5.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "condenses",
+        "evidence": "上升的水蒸气遇冷并凝结成细小雨滴；After rising water vapour cools and [0] into rain droplets",
+        "note": "一般现在时第三人称单数主动语态，从 wordBank 中选 condenses。",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "distributed",
+        "evidence": "最终洁净水被配送至城市千家万户；collected reservoir water is purified and [1] to urban households.",
+        "note": "被动语态 is purified and distributed，从 wordBank 中选 distributed。",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "consists of eight stages <-> comprises eight stages",
+        "note": "consist of 同义改写为及物动词 comprise（不加 of）。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "after that step <-> subsequently",
+        "note": "after that step 同义改写为连接副词 subsequently。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "before it is packed <-> prior to being packaged",
+        "note": "before it is packed 同义改写为介词短语加被动动名词 prior to being packaged。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "sent out to shops <-> distributed to local retailers",
+        "note": "sent out to shops 同义改写为 distributed to local retailers。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

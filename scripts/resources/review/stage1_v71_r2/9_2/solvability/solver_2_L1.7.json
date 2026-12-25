@@ -1,0 +1,46 @@
+{
+  "solver": 2,
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "-ty 结尾重音一定在前、尾巴短促轻读 /ti/（THIR-ty）。",
+        "note": "forty 以 -ty 结尾，主要重音落在第一个音节上；fourteen 以 -teen 结尾，常重读尾音节。",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "数字 0 常读作 oh（/əʊ/）；两个相同数字连着出现会读 double（如 double seven = 77）",
+        "note": "oh 对应 0，eight 对应 8，double three 对应 33，组合为 0833。",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "雅思听力 Part 1 常要求记录人名姓氏（surname）、街道名（avenue）和英式邮编（postcode）。",
+        "note": "surname 对应“姓氏”。",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Customers paid a small deposit of fifteen dollars",
+        "note": "fifteen dollars 即“十五美元”。",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "answer": "The buses run every ten minutes.",
+        "evidence": "中文提示：公共汽车每十分钟一班。句法主干：The buses (复数主语) + run (复数谓语) + every ten minutes (时间频率状语)。",
+        "note": "排除单数动词 runs 及单数名词 every ten minute。",
+        "unitKey": "L1.7/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Please write your surname and home postcode on this form.",
+        "evidence": "中文提示：请把你的姓氏和家庭邮编写在这张表格上。句法主干：Please write (祈使句谓语) + your surname and home postcode (并列宾语) + on this form (地点状语)。",
+        "note": "排除语法错误的 please writes 及与上下文不符的复数干扰项 home postcodes。",
+        "unitKey": "L1.7/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "solver": 1,
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Most animals and birds follow regular sleep cycles that help their brains function properly.",
+        "note": "主干语义等价（follow regular sleep cycles -> rely on regular sleep patterns；help their brains function properly -> support healthy brain activity）且范围词对等（Most -> The majority of），故判定为 TRUE（选项索引 2）。",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Waking up from normal sleep is much easier than waking up from hibernation or a coma.",
+        "note": "原文比较极性为 much easier，题干改为 harder，两者正面矛盾，故判定为 FALSE（选项索引 0）。",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Martian data came from NASA satellites, European space missions, and exploring vehicles on the surface.",
+        "note": "题干使用绝对词 exclusively 且仅限定为 American orbiting spacecraft，与原文多来源数据（含欧洲太空任务及地表探测车）直接矛盾，故判定为 FALSE（选项索引 1）。",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In addition, the immune system releases protective compounds during rest to fight infection.",
+        "note": "原文明确指出免疫系统在休息期间释放保护性物质以对抗感染，对应选项 0。",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "the majority of animals <-> most animal species",
+        "note": "表示“大多数动物”的同义改写，对应 paraphraseOptions[3]。",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "lack sufficient sleep <-> suffer sleep deprivation",
+        "note": "表示“缺乏充足睡眠/遭受睡眠剥夺”的同义改写，对应 paraphraseOptions[1]。",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "man-made dust samples <-> synthetic laboratory dust",
+        "note": "表示“人造/合成尘埃样本”的同义改写，对应 paraphraseOptions[2]。",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "confirm a scientific theory <-> verify a proposed explanation",
+        "note": "表示“证实科学理论/验证提出的解释”的同义改写，对应 paraphraseOptions[0]。",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "By contrast, sleeping for forty-five to sixty minutes during the day can leave a person feeling confused and less focused, and it may also make falling asleep at night harder.",
+        "note": "按 TFNG 标准选项顺序 [TRUE, FALSE, NOT GIVEN] 作答（0=TRUE）。原文承接前文午睡（afternoon nap）对比指出白天睡 45–60 分钟会让人更难集中注意力（less focused），与题干 reduce mental focus afterwards 一致。",
+        "unitKey": "L3.4/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rather than shrinking, periods of rapid eye movement sleep actually grow longer during the second half of the night.",
+        "note": "按 TFNG 标准选项顺序 [TRUE, FALSE, NOT GIVEN] 作答（1=FALSE）。原文明确说明快速眼动睡眠时长在后半夜会变长（grow longer）而非缩短（become shorter），与题干直接矛盾。",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Their study combined observations gathered by several space missions rather than a single agency. Information came from an orbiting NASA satellite alongside instruments aboard two European Space Agency satellites, as well as surface exploring vehicles operating directly on the planet.",
+        "note": "按 TFNG 标准选项顺序 [TRUE, FALSE, NOT GIVEN] 作答（1=FALSE）。原文说明数据来自 NASA 卫星、两颗欧洲航天局卫星以及火星地表探测车，与题干 only on measurements collected by American satellites 直接矛盾。",
+        "unitKey": "L3.4/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection.",
+        "evidence": "中文要求：睡眠不足不仅会削弱专注力，还会降低身体对抗感染的能力。句法主干：Sleep deprivation (主语) + not only weakens concentration (并列谓宾1) + but also reduces the body's ability to fight infection (并列谓宾2，含不定式定语)。",
+        "note": "排除干扰词块 only weakens concentration 与 during deep hibernation，用其余 5 个词块组成完整句子，首字母大写并加句末句号。",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "For decades, earlier studies suggested that a dry iron mineral called hematite explained the planet's famous red colour.",
+        "note": "原文指出早期研究认为赤铁矿（hematite）解释了火星的红色外观，与题干一致，选 TRUE（索引 0）。",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "An international team led by Brown University in the United States and the University of Bern in Switzerland published the findings in Nature Communications.",
+        "note": "全文仅提及布朗大学与伯尔尼大学共同领导该国际团队，未提及两校各自的经费投入对比，选 NOT GIVEN（索引 2）。",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Fellow author John Mustard called the work a promising opportunity for future research, yet stressed that further study is essential. Final confirmation must wait until NASA's Perseverance vehicle returns real rock samples to Earth so scientists can verify the theory directly.",
+        "note": "原文中 John Mustard 强调进一步研究必不可少，最终确认必须等到带回真实岩石样本到地球，与题干“仅实验室测试就已提供最终确认”直接矛盾，选 FALSE（索引 1）。",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "In their laboratories, the team also created synthetic dust designed to look and feel like real Martian material.",
+        "note": "原文 B 段指出研究人员在实验室制作了旨在模拟真实火星表面物质的人造合成尘埃，对应选项 2。",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Final confirmation must wait until NASA's Perseverance vehicle returns real rock samples to Earth so scientists can verify the theory directly.",
+        "note": "原文 C 段明确说明必须将真实火星岩石样本带回地球以便科学家直接检验验证该理论，对应选项 1。",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      }
+    ]
+  }
+}

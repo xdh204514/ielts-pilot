@@ -1,0 +1,154 @@
+{
+  "solver": 1,
+  "unitId": "L6.7",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Task 1（前 20 分钟 · 60:00 ➔ 40:00）：3m 分组圈极值 + 14m 盲打 170 词 + 3m 查时态主语，到 40:00 准点切换！……占分 2/3 的大作文差一段没写完，总分直接暴跌至 5.0~5.5！",
+        "note": "",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "逗号粘连句（Comma Splice）：❌ Housing is costly, young people rent. ➔ 立刻把逗号改为分号 ; 或加 , so / , whereas！",
+        "note": "",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Solar power narrowed the historical discrepancy with coal and is projected to surpass it before demand stabilises in 2035.（before 引导的时间状语从句遵循主将从现原则，用一般现在时表将来）",
+        "note": "",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Writers who plunge straight into sentence one without an outline must juggle three competing cognitive operations at once... Midway through Body Paragraph 2, unoutlined essays frequently drift off prompt or repeat Body Paragraph 1 in different words, triggering frantic twenty-line deletions at minute twenty-eight. By contrast, typing four skeletal English notes directly inside the digital workspace... locks logical progression upfront; once the full essay is drafted in thirty-one minutes, the candidate simply deletes those four scratch lines cleanly... while preserving a three-to-four-minute proofreading buffer to rectify agreement slips and eliminate comma splices before submission.",
+        "note": "",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "answer": "Urban housing prices have soared dramatically; consequently, young graduates face severe financial pressure.",
+        "evidence": "中文要求：城市房价急剧飙升；因此，年轻毕业生面临沉重的经济压力。（消灭逗号粘连！） 句法主干：Urban housing prices (S) + have soared dramatically (V); consequently, + young graduates (S) + face (V) + severe financial pressure (O).",
+        "note": "",
+        "unitKey": "L6.7/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Rectifying comma splices and bare singular nouns before submission significantly elevates your grammatical accuracy score.",
+        "evidence": "中文要求：在交卷前纠正逗号粘连和裸奔单数名词，能显著提升你的语法得分。 句法主干：Rectifying comma splices and bare singular nouns before submission (动名词短语作主语) + significantly elevates (单数谓语) + your grammatical accuracy score (O).",
+        "note": "",
+        "unitKey": "L6.7/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Solar power narrowed the historical discrepancy with coal and is projected to surpass it before demand stabilises in 2035.",
+        "evidence": "中文要求：太阳能缩小了与煤炭的历史落差，并预计在 2035 年需求趋于稳定前超越煤炭。 句法主干：Solar power (S) + narrowed the historical discrepancy with coal (V1+O1) and is projected to surpass it (V2+O2) + before demand stabilises in 2035 (时间状语从句).",
+        "note": "",
+        "unitKey": "L6.7/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "追求用词简明有力（concise）；concise 意为 brief and free of wordiness。",
+        "note": "",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "Drafting a concise four-line outline within five minutes ensures coherent progression；coherent 意为 logically connected and clear。",
+        "note": "",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rectifying comma splices and bare singular nouns before submission / rectify agreement slips；rectify an error 意为 correct a flaw or mistake。",
+        "note": "",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "消除（eliminate）一切废话模板 / eliminate comma splices；eliminate 意为 remove completely。",
+        "note": "",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: \"Unlike pure cotton cellulose, raw wood pulp retains abundant lignin—a complex aromatic polymer that oxidises under indoor light into discoloured chromophores and organic acids. Worse still, nineteenth-century papermakers replaced traditional gelatin sizing with rosin precipitated by aluminium sulphate, known as papermaker's alum. In humid storage vaults, alum reacts with ambient moisture to liberate sulphuric acid, slicing long glucose chains inside cellulose fibres...\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: \"Early vapour-phase trials at the Library of Congress during the 1970s exposed sealed book chambers to diethylzinc gas... Despite superb chemical neutralisation, diethylzinc bursts into flame spontaneously upon touching air or liquid water, and an accidental plant explosion in 1986 doomed the pyrophoric gas commercially.\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: \"Once deposited inside microscopic fibre cracks, siloxane networks polymerise in situ around weakened wood-pulp strands, forming a flexible internal scaffold that doubles folding endurance without adding visible plastic gloss or sealing paper pores permanently.\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph A: \"Walk through any major research library housing books printed before 1840 and volumes printed around 1900, and a counterintuitive contrast appears immediately. Sixteenth-century folios pressed from fermented linen and cotton rags remain supple and ivory-white after four hundred years, whereas late-nineteenth-century novels and diplomatic dispatches crumble into yellow flakes when a reader turns a page.\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: \"Early vapour-phase trials at the Library of Congress during the 1970s exposed sealed book chambers to diethylzinc gas, which penetrated tight page gutters uniformly and left a protective zinc-carbonate buffer. Despite superb chemical neutralisation...\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph E: \"Neutralising acid halts further chemical cleavage, yet it cannot mend glycosidic bonds that have already snapped inside severely embrittled newsprint.\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph F: \"Leading archives therefore pair selective mass deacidification of endangered nineteenth- and twentieth-century holdings with passive cool-storage vaults and multispectral digital imaging, ensuring fragile historical originals endure long after daily readers consult high-resolution surrogates.\" (全文未提及多光谱数字成像与氧化镁浴处理之间的单册成本对比)",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q7"
+      },
+      {
+        "answer": "lignin",
+        "evidence": "Paragraph B: \"pushing paper mills toward mechanically ground softwood pulp. Unlike pure cotton cellulose, raw wood pulp retains abundant lignin—a complex aromatic polymer that oxidises under indoor light into discoloured chromophores and organic acids.\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q8"
+      },
+      {
+        "answer": "magnesium oxide",
+        "evidence": "Paragraph D: \"Contemporary mass conservation relies primarily on non-aqueous liquid dispersion systems, such as the Bookkeeper process, which suspends sub-micron magnesium oxide particles inside an inert perfluorinated carrier fluid that neither swells paper fibres nor dissolves fountain-pen dyes.\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q9"
+      },
+      {
+        "answer": "alkaline reserve",
+        "evidence": "Paragraph D: \"allowing alkaline microparticles to lodge inside porous cellulose networks, where magnesium oxide neutralises existing acids and leaves an alkaline reserve of roughly two percent calcium or magnesium carbonate by weight against future atmospheric sulphur dioxide.\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q10"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph B: \"In humid storage vaults, alum reacts with ambient moisture to liberate sulphuric acid, slicing long glucose chains inside cellulose fibres until tensile folding endurance collapses.\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph D: \"Contemporary mass conservation relies primarily on non-aqueous liquid dispersion systems, such as the Bookkeeper process, which suspends sub-micron magnesium oxide particles inside an inert perfluorinated carrier fluid that neither swells paper fibres nor dissolves fountain-pen dyes.\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph F: \"lowering vault temperature from twenty-two degrees Celsius to fourteen degrees and holding relative humidity near forty percent slows cellulose hydrolysis more than threefold.\"",
+        "note": "",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "lessonId": "L4.8",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/slide/L4.8_s1",
+        "note": "作答：green initiative（前词尾辅音 /n/ 连向后词首元音 /ɪ/）。题干与例句中除本课目标词 initiative、accommodate 外均为基础词汇，讲解中的 municipal 有上下文示例且不影响作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/slide/L4.8_s2",
+        "note": "作答：Part 3 课题讨论（利用 Part 2 结束后的 30 秒提前扫选项最长的 Part 3）。板书与例句仅含本课目标词 statistics、colleague、sustainable 及 B1/B2 常规词汇，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/slide/L4.8_s3",
+        "note": "作答：第 3 步：对照文本双色标注。题干和例句中的 phenomenon 为本课目标词，其余词汇和中文说明均在 B1→B2 水平范围内，无障碍完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/microReading",
+        "note": "作答：power（对应原文 cutting building cooling power use by a quarter，即 25%）。文中核心生词均为本课目标词，少数建筑类词（如 vents、waterproof、warranty）可通过上下文理解，不影响定位填词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/0:paraphrase_reflex",
+        "note": "作答：a municipal government scheme → a new city-wide initiative；routine building upkeep → maintain the roof annually；twenty-year leak warranty → guaranteed not to leak for twenty years；bees, butterflies, and songbirds → urban rooftop wildlife。配对词中核心概念为本课目标词或有明显对应词素，B1→B2 考生可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/1:sentence_dictation",
+        "note": "作答：[0] initiative，[1] accommodate。考查本课目标词与板书 1/3 的辅元连读、to 弱读听辨，句中其余词汇均为基础词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/2:sentence_dictation",
+        "note": "作答：[0] statistics，[1] maintenance。考查本课目标词拼写及四步精听连读/失爆提示，题干其余词汇在 B1→B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/3:sentence_dictation",
+        "note": "作答：[0] named，[1] Church。空缺词为基础词，人名/教堂名 Bethany 已在模板中给出，重点考查加拿大口音及 /d/ 与 after 的连读听辨。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/4:guided_listening_cloze",
+        "note": "作答：phenomenon。空缺词为本课目标词，结合 L4.7 单复数检查与本课四步精听即可锁定单数形式，上下文无超纲词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/5:svo_spotter",
+        "note": "作答：surprised、both。中文提示明确限定词性与词数，题干词汇（feature、architects 等）均符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/6:gap_completion",
+        "note": "作答：[0] initiative，[1] phenomenon，[2] maintenance。三个空均考查本课目标词，结合 L4.7 路标词预警（Turning finally to / Moving on to / By contrast with）可顺利听出，周围词句无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/7:mcq_single",
+        "note": "作答：The soil layer cut top-floor traffic noise by half.（B、C 两人均表示室内噪音降半最出乎意料）。对话与选项语法清晰，crane 等词可通过上下文 lifting heavy trays 理解，无超纲阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/8:matching",
+        "note": "作答：Rock Stonecrop → It grows well in shady corners with limited direct sunlight.；Wild Thyme → It turns brown quickly when exposed to salty coastal winds.；Tall Meadow Grass → It needs deep soil layers too heavy for old wooden roofs.。植物专有名词无需认识即可根据特征描述配对，选项与文本均在 B1→B2 水平内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/9:dual_mode_sentence_builder",
+        "note": "作答：Recent statistics from my colleague confirm that sustainable roofs greatly reduce annual maintenance costs.（排除干扰词块 initial drawbacks 与 accommodated phenomenon）。所用词汇及宾语从句结构均在本阶段目标水平内。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

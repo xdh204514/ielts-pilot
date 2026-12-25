@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.11",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s1",
+        "note": "理解顺畅，例句中的 synchronize、eliminate、redundant 均为本课 targetVocab，retrieval 可结合中文讲解理解。选择第 1 项（文章自然段线性推进，且填空、判断、单选与句尾配对各自严格遵守顺序）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s2",
+        "note": "理解顺畅，desalination、extract 为本课 targetVocab，coastal、humid 等属于本阶段词汇范围。选择第 3 项（立即将 Q11 定位锚点递补进购物篮再继续读 C 段）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/slide/L3.11_s3",
+        "note": "理解顺畅，allocate、systematic、bottleneck 为本课 targetVocab，crippled 与 arid 可结合语境理解，不影响作答。选择第 2 项（用三明治夹逼法在 Q6 结束处到 C 段 Oman 之间回查同义改写）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/microReading",
+        "note": "尽管文中出现 reverse-osmosis、porous、brine 等话题词，但结合上下文（seawater-greenhouse、extract pure vapour、sea salt）以及 Not only 倒装句式均能读懂主旨并定位到 pure vapour，不影响完成题目。选择第 1 项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/0:paraphrase_reflex",
+        "note": "配对清晰：a major energy bottleneck ↔ a severe power constraint；eliminate redundant steps ↔ the elimination of unnecessary stages；tomatoes, cucumbers, and peppers ↔ greenhouse vegetable crops；operated off-grid independently ↔ functioned without external power cables。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/1:svo_spotter",
+        "note": "中文指令明确，可直接从词表中识别出连字符词 salt-crusted 与大写学者姓氏 Alvarez。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/2:multi_question_passage",
+        "note": "三段结构清楚，可按平行阅读流程作答：q1 选第 1 项（evaporation and condensation cycle）；q2 选第 2 项（Seawater-soaked honeycomb pads）；q3 根据 Dr. Nadia Farah 的 cautions 与 budget allocation 选第 3 项；q4 对应 C 段首句判断为 TRUE。个别专业词（如 agronomists、polymer）不影响定位与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/3:gap_completion",
+        "note": "题干模板锚点明确（photovoltaic、pads、brine），即使 aquifers、windward、culinary 等词偏生僻，也可通过上下文及餐厅销售语境顺利提取 ONE WORD ONLY 原词：[0] panels，[1] cardboard，[2] seaflakes。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/4:tfng_guided",
+        "note": "同义改写对应清晰（Conventional ↔ traditional，unaffordable ↔ too costly，fuel bottleneck / operating cost ↔ high diesel fuel expenses），可顺利判断为 TRUE。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.11/drill/5:dual_mode_sentence_builder",
+        "note": "词块与中文提示对应明确，且用到本课 targetVocab（synchronizing、eliminate、redundant），可拼出：By synchronizing main-idea scanning with anchor retrieval, candidates can eliminate redundant rereading.",
+        "stuckWords": []
+      }
+    ]
+  }
+}

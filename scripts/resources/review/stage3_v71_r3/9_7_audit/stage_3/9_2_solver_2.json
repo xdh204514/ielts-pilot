@@ -1,0 +1,147 @@
+{
+  "stageId": "stage_3",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection.",
+        "evidence": "中文提示：睡眠不足不仅会削弱专注力，还会降低身体对抗感染的能力。句法主干：Sleep deprivation (S) + not only weakens (V1) concentration (O1) + but also reduces (V2) the body's ability to fight infection (O2).",
+        "note": "Excluded distractors: 'only weakens concentration' and 'during deep hibernation'.",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "When ripe seeds drop at low tide, they develop roots as soon as they touch soft coastal soil.",
+        "note": "Option 1 ('They grow roots right away in soft soil where they drop.') accurately paraphrases 'develop roots as soon as they touch soft coastal soil'.",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "answer": "[2, 3, 5]",
+        "evidence": "句法主干：roots (主语核心名词, index 2) + hold (谓语动词, index 3) + soil (宾语核心名词, index 5)。",
+        "note": "Excluded modifiers 'Deep', 'tree', 'surface' and prepositional phrase 'against heavy rain.'.",
+        "unitKey": "L3.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "minerals",
+        "evidence": "Desalination refers to any industrial process that removes excess salt and other minerals from water to make it suitable for drinking, animal use, or crop irrigation.",
+        "note": "Exact word from passage matching ONE WORD ONLY.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap0"
+      },
+      {
+        "answer": "brine",
+        "evidence": "During daily operations, remaining salt is usually pumped away as liquid brine, although a few plants extract solid salt instead.",
+        "note": "Exact word from passage matching ONE WORD ONLY.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap1"
+      },
+      {
+        "answer": "brackish",
+        "evidence": "In the United States, engineers treat brackish river water to meet official water agreements before the river flows into Mexico.",
+        "note": "Exact word from passage matching ONE WORD ONLY.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap2"
+      },
+      {
+        "answer": "fuel",
+        "evidence": "Traditional vacuum distillation boils seawater at reduced pressure, saving considerable fuel while supplying reliable water to growing coastal populations.",
+        "note": "Exact word from passage matching ONE WORD ONLY.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Because concrete walls and dark roofs release stored warmth much more slowly than living trees do, urban centres can remain around three degrees Celsius warmer than nearby countryside after sunset.",
+        "note": "'lose heat faster' contradicts 'release stored warmth much more slowly', so FALSE (index 1).",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Weather experts observe that this temperature gap becomes most obvious at night when wind speeds drop.",
+        "note": "'stand out most clearly during calm nights' matches 'becomes most obvious at night when wind speeds drop', so TRUE (index 0).",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph A: 'urban centres can remain around three degrees Celsius warmer than nearby countryside after sunset.'",
+        "note": "Directly stated in Paragraph A (index 0).",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph B: 'Across rural valleys, much of the sun's energy evaporates moisture from crops, grass, and damp soil, creating steady natural cooling.'",
+        "note": "Option 3 ('Evaporation from living plants and damp soil uses up solar energy.') matches Paragraph B.",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "daily commuting and shopping -> everyday city travel",
+        "note": "Matched synonym pair.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "sit closer to the ground -> lower the rider's seat height",
+        "note": "Matched synonym pair.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "do not need to get off fully -> stay partly seated when stopping",
+        "note": "Matched synonym pair.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "far lighter than mountain bikes -> weigh much less than off-road bikes",
+        "note": "Matched synonym pair.",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Road bicycles have lighter frames than mountain bicycles, while mountain bicycles feature wider tyres.",
+        "note": "Option 2 compares building cost ('cost more to build'), a dimension not mentioned in the example sentence.",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph A: 'From the seventeenth century onward, canal boats offered regular passenger journeys, while public buses appeared in Paris as early as 1662. Horse-drawn rail cars began carrying riders along the Swansea and Mumbles Railway in 1806...'",
+        "note": "Directly stated in Paragraph A (index 0).",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph C: 'Because daily public fares remain affordable, even many car owners choose buses or rail lines for routine journeys into busy centres.'",
+        "note": "Option 2 matches the financial reason given in Paragraph C.",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph D: 'proof-of-payment networks let riders board freely and rely on random ticket controllers who fine travellers lacking valid tickets.'",
+        "note": "Option 3 completes the sentence accurately based on Paragraph D.",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph A: 'Passenger ships represent the oldest form, having carried travellers across rivers and seas since prehistoric times. ... steam railways started linking English towns in 1825'",
+        "note": "Prehistoric times long preceded 1825, so TRUE (index 0).",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q4"
+      },
+      {
+        "answer": "Green roofs not only absorb rainwater but also help lower urban air temperatures.",
+        "evidence": "中文提示：绿色屋顶不仅能吸收雨水，还能帮助降低城市空气温度。句法主干：Green roofs (S) + not only absorb (V1) rainwater (O1) + but also help lower (V2) urban air temperatures (O2).",
+        "note": "Excluded distractors: 'along steep hillsides' and 'only absorbs rainwater'.",
+        "unitKey": "L3.6/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rather than shrinking, periods of rapid eye movement sleep actually grow longer during the second half of the night.",
+        "note": "'become shorter' contradicts 'actually grow longer'; assuming standard TFNG options ['TRUE', 'FALSE', 'NOT GIVEN'], FALSE is index 1.",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Researchers commonly define biodiversity as the total range of genes, species, and ecosystems within a region. ... Today, conservation teams apply these three levels to tackle urgent problems in fragile habitats, including species loss, climate change, heavy resource use, and the spread of invasive species that harm native wildlife.",
+        "note": "Option 2 accurately identifies the author's purpose: showing how the three-level biodiversity model is applied to protect fragile habitats.",
+        "unitKey": "L3.9/microReading::cc"
+      }
+    ]
+  }
+}

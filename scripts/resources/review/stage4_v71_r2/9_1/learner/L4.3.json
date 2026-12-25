@@ -1,0 +1,213 @@
+{
+  "unitId": "L4.3",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "例句与解析清楚，解释了各选项含义；题干括号写“限填一词”但实际考同义词选择，略有点小干扰。",
+        "itemId": "L4.3/slide/L4.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰、四组对照实用；但干扰项 compulsory 偏难且无注释，解析也未说明两干扰项词义。",
+        "itemId": "L4.3/slide/L4.3_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语态翻转衔接上节且自然，否定换禁止动词清楚好懂，例句注释完整，解析还提醒了空前已有 glass。",
+        "itemId": "L4.3/slide/L4.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音与释义准确清楚，点出常替换 required，贴合本课听力同义替换重点。",
+        "itemId": "L4.3/vocab/lex:listen:scene_employment:mandatory",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与替换词实用，但分音节 post-pone 与音标 /pəˈspəʊn/ 未提 t 不发音，略易疑惑。",
+        "itemId": "L4.3/vocab/v6:vocab:L4.3:02",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根后缀拆解直观好记，释义准确并给出高频替换词 lack，非常契合 A2/B1 水平。",
+        "itemId": "L4.3/vocab/lex:listen:scene_business_economics:shortage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根后缀拆解清晰，兼顾房间空着与职位空缺两种场景，还补充了名词 vacancy。",
+        "itemId": "L4.3/vocab/v6:vocab:L4.3:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清楚，提醒了双写 n 拼写陷阱并给出 once a year / yearly 替换，很实用。",
+        "itemId": "L4.3/vocab/lex:read:annual",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "发音、重音与双写 f 拼写提示准确清晰，词义贴合本课实惠/价格合理语境。",
+        "itemId": "L4.3/vocab/lex:listen:scene_business_economics:affordable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音和音节标示明确，直接关联 not allowed / not permitted，助于建立听力反射。",
+        "itemId": "L4.3/vocab/v6:vocab:L4.3:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与重音准确，点明建筑场馆高频场景，释义直观易懂。",
+        "itemId": "L4.3/vocab/v6:vocab:L4.3:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅与句长适中，8 个目标词全覆盖且配全文译文，解析清楚；briefing、lifeguard 等略超纲词未单注。",
+        "itemId": "L4.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配任务清楚，中文对照有帮助；但含 induction、gear 等未预注词，且“上下义归纳”前文未讲略跳。",
+        "itemId": "L4.3/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对指令清楚，中文说明直观；但 severe、tripods 等较难词无前置注释，“上下义归纳”术语前文未介绍。",
+        "itemId": "L4.3/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写空位明确，词汇全在本课及 A2/B1 范围内，重音与双写 f 提示非常贴心，坡度衔接自然。",
+        "itemId": "L4.3/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书同义替换训练，提示清晰指出 due to/trained 的对应改写与名词槽位，难度恰当。",
+        "itemId": "L4.3/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听力填空指令明确，提示准确标出同义替换锚点与动词词性判断，与前文内容衔接顺畅。",
+        "itemId": "L4.3/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和语序引导一目了然，词块与干扰项均复用本课核心词，无生词障碍，收尾难度合适。",
+        "itemId": "L4.3/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为听力同义替换策略与词汇课，未引入新语法点（主动转被动为上一课 L4.2 复习内容，否定词换禁止动词属词义与表达改写策略）。整体坡度平稳、指令清晰，8 个核心词在板书、微阅读与各练习中反复复现，仅个别干扰项与四连配超纲词（如 compulsory、induction、tripods）及“上下义归纳”术语可进一步补充简注。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

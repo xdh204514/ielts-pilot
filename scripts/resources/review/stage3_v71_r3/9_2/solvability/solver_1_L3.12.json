@@ -1,0 +1,190 @@
+{
+  "solver": 1,
+  "unitId": "L3.12",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Most urban transit networks combine ticket revenue, government subsidies, and station advertising to cover daily operating expenses.",
+        "note": "板书例句明确给出了三项资金来源（ticket revenue, government subsidies, station advertising）以及用途（cover daily operating expenses），对应选项 2。",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "About 90% of flowering plants rely on animals for pollination, whereas 10% depend on wind or water.",
+        "note": "例句只给出了动物传粉与风/水传粉的物种占比（90% vs 10%），完全未比较两类植物每株的结籽数量（more seeds per plant），因此判定为 NOT GIVEN，对应选项 0。",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Under a proof-of-payment system, passengers board vehicles without inspection, yet controllers may fine anyone lacking a valid ticket.",
+        "note": "controllers may fine 意为“稽查人员可能会处以罚款”，与选项 1 中的 Impose a financial penalty during random fare inspections 精准同义对应。",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Because high fares discourage daily commuters, most operators keep ticket prices below the full building and running cost.",
+        "note": "原文直接说明因为高票价会劝退日常通勤者（high fares discourage daily commuters），所以运营方将票价维持在完整建设和运营成本以下，对应选项 0。",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "From the seventeenth century onward, canal boats offered regular passenger journeys, while public buses appeared in Paris as early as 1662. Horse-drawn rail cars began carrying riders along the Swansea and Mumbles Railway in 1806, steam railways started linking English towns in 1825, and horse-drawn carriages with shared seating began serving London streets in July 1829.",
+        "note": "Paragraph A 依次记录了定期运河客船、1662 年巴黎公共马车/巴士和 1806 年马拉轨道客车的起始时间，对应选项 0。",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because daily public fares remain affordable, even many car owners choose buses or rail lines for routine journeys into busy centres.",
+        "note": "Paragraph C 指出由于日常公共交通票价亲民（daily public fares remain affordable），许多车主也选择公交或铁路日常出行，对应选项 2。",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "While some services inspect every ticket at platform gates, proof-of-payment networks let riders board freely and rely on random ticket controllers who fine travellers lacking valid tickets.",
+        "note": "Paragraph D 说明先乘后验/信用乘车制依靠随机查票员对无有效车票者罚款，对应选项 3。",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Passenger ships represent the oldest form, having carried travellers across rivers and seas since prehistoric times. ... steam railways started linking English towns in 1825",
+        "note": "客船自史前时代即已载客，早于 1825 年英国蒸汽铁路连通城镇，故为 TRUE（索引 0）。",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q4"
+      },
+      {
+        "answer": "3",
+        "evidence": "not showy or brightly coloured ⇄ small and plain in appearance",
+        "note": "不炫目、不鲜艳（not showy or brightly coloured）对应外观小巧朴素（small and plain in appearance），索引 3。",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "carry grains between separate flowers ⇄ transfer pollen from male to female parts",
+        "note": "在不同花朵间传递颗粒对应将花粉从雄性部位传到雌性部位，索引 2。",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "financial help from public funds ⇄ state grants and government subsidies",
+        "note": "公共资金的财政资助对应国家拨款和政府补贴，索引 1。",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "stamp a ticket before boarding ⇄ validate a paper pass at the start",
+        "note": "乘车前给车票盖章对应在行程开始时核验纸质票证，索引 0。",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Building and operating a public transport system requires large funds drawn from ticket sales, government subsidies, and advertising. Because overly high ticket prices would drive passengers away, most public transit systems charge riders less than the full cost of building and running the network.",
+        "note": "原文指出资金来自票款、政府补贴和广告，且大多数公交系统向乘客收取的票价低于建设和运营的全部成本，与题干“仅凭售票收回 100% 成本”正面矛盾，故为 FALSE（索引 1）。",
+        "unitKey": "L3.12/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Bees pollinate tomato flowers while gathering sweet nectar and pollen for their nests.",
+        "note": "原文只提到蜜蜂采集番茄花的甜花蜜，并未将其花蜜甜度与其他蜜蜂传粉的花园植物进行比较，故为 NOT GIVEN（索引 2）。",
+        "unitKey": "L3.12/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Flowers pollinated by wind usually remain small and plain and produce abundant light pollen that floats easily through the air.",
+        "evidence": "中文要求：由风传粉的花朵通常保持小巧朴素，并产生大量能够随空气漂浮的轻质花粉。句法主干：Flowers pollinated by wind (主语) + usually remain small and plain and produce abundant light pollen (并列谓语与宾语) + that floats easily through the air (定语从句)。",
+        "note": "排除了两个干扰词块（subsidised government timetables, validated beetle embryos），按正确英语语序拼接并首字母大写、句末加句号。",
+        "unitKey": "L3.12/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "Tomato plants follow a very different strategy that depends closely on visiting bees. ... To attract bees efficiently, tomato flowers open flat and look white to human eyes, although bees can also see light patterns completely invisible to people.",
+        "note": "C 段围绕蜜蜂身体特征、后足花粉篮以及番茄花朵构造如何促成昆虫传粉展开，匹配标题 0。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Scientists use the term pollination syndrome to describe the set of flower traits shaped by a plant's main pollen helper. Flowers pollinated by wind are typically small and plain... By contrast, flowers pollinated by beetles tend to be large, pale green or cream-coloured, and strongly scented...",
+        "note": "F 段对比了风媒花与甲虫传粉花朵的对比性特征，匹配标题 2。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rather than carrying both male and female structures inside a single flower, a corn plant normally grows separate male flowers and female flowers on the same plant stem.",
+        "note": "原文明确否定单朵花内同时具有雌雄结构，说明在同一植株茎上分别生长独立的雄花和雌花，与题干正面矛盾，故为 FALSE（索引 1）。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "As bees move from flower to flower collecting sweet nectar, sticky groups of pollen attach firmly to their hairy bodies, aided by tiny natural electric charges on the insects.",
+        "note": "全文未提及番茄植株在凉爽早晨与温暖晴朗下午的花蜜产量对比，故为 NOT GIVEN（索引 2）。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "roughly 90% of flowering species are pollinated by animals, while only 10% rely on natural forces like wind or water. Within that smaller share, wind accounts for 98% and water for just 2%.",
+        "note": "在非动物传粉的 10% 植物中，风媒占 98%，水媒仅占 2%，风确实比水常见得多，故为 TRUE（索引 0）。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "answer": "1",
+        "evidence": "Most dramatically, the mulberry family shifted widely from wind to insects even though every closely related plant family stayed pollinated by wind.",
+        "note": "原文明确指出与桑科（mulberry family）近缘的所有植物科都保持风媒传粉（stayed pollinated by wind），与题干“主要依赖昆虫传粉”直接矛盾，故为 FALSE（索引 1）。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, flowers pollinated by beetles tend to be large, pale green or cream-coloured, and strongly scented with spicy, sweet, or strong earthy smells. Their open, dish-shaped centres provide easy access to pollen, and some even hold visiting beetles briefly inside temporary traps so pollen transfer succeeds.",
+        "note": "全文未提及甲虫传粉花朵是否仅在夜间气温下降后开放，故为 NOT GIVEN（索引 2）。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "answer": "protein",
+        "evidence": "Honeybees brush much of this gathered pollen into special pockets on their rear legs and carry it back home, where growing young bees rely on pollen as an essential source of protein.",
+        "note": "严格遵守 ONE WORD ONLY，原词摘抄 protein。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "answer": "tube",
+        "evidence": "The pollen grain grows a long tube downward into the flower's central seed shell and delivers two male cells.",
+        "note": "严格遵守 ONE WORD ONLY，原词摘抄 tube。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "answer": "fruit",
+        "evidence": "Meanwhile, the second male cell joins two other cell centres to create an internal food store that feeds the embryo as the outer seed shell grows into a fruit and each inner seed develops.",
+        "note": "严格遵守 ONE WORD ONLY，原词摘抄 fruit。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "answer": "traps",
+        "evidence": "Their open, dish-shaped centres provide easy access to pollen, and some even hold visiting beetles briefly inside temporary traps so pollen transfer succeeds.",
+        "note": "严格遵守 ONE WORD ONLY，原词摘抄复数名词 traps。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "To attract bees efficiently, tomato flowers open flat and look white to human eyes, although bees can also see light patterns completely invisible to people.",
+        "note": "C 段提到番茄花扁平开放、在人眼看来呈白色，且带有蜜蜂可见而人类看不见的光斑模式，对应选项 1。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "answer": "3",
+        "evidence": "Meanwhile, the second male cell joins two other cell centres to create an internal food store that feeds the embryo as the outer seed shell grows into a fruit and each inner seed develops.",
+        "note": "D 段明确指出第二个雄性细胞与另外两个细胞核中心结合以形成内部食物储备，对应选项 3。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "answer": "0",
+        "evidence": "whereas the grass family shows extreme features for wind pollination with merely two subgroups switching to insects.",
+        "note": "E 段指出禾本科（grass family）高度适应风媒传粉，仅有两个亚群转向昆虫传粉，对应选项 0。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because beetles chew clumsily while feeding, these flowers carefully shield their developing seed shells against sharp biting mouths.",
+        "note": "F 段指出因为甲虫取食时咀嚼笨拙，花朵需要保护发育中的胚珠/种壳免受锋利口器啃咬，对应选项 2。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q15"
+      }
+    ]
+  }
+}

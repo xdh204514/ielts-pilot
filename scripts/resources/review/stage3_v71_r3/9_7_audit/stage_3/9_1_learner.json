@@ -1,0 +1,258 @@
+{
+  "stageId": "stage_3",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与句式提示清晰，坡度适合L3.4；干扰项hibernation无注释，且缺干扰项错因解析。",
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词卡音节、音标、词性及重音提示完整，释义清晰，符合L3.10机械类阅读词汇需求。",
+        "itemId": "L3.10/vocab/lex:read:cylinder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心生词有标注且附译文，解析详尽；但L3.1首课含hardy、thrive、pollutants等未注词略密。",
+        "itemId": "L3.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、重音和语境释义清楚准确，贴合L3.7能源类阅读场景，便于A2-B1记忆。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别点出法语词尾-voir读/vwɑː/的易错点，音标释义清晰，很贴合中国学生痛点。",
+        "itemId": "L3.7/vocab/lex:read:reservoir",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确限定只选3个中心词，无歧义；词汇基础、坡度平滑，解析点明对Headings的作用。",
+        "itemId": "L3.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型与字数限制清楚，定位直接；但brine、brackish、membranes等专业词未注，解析也未释义。",
+        "itemId": "L3.3/drill/3:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解pro-+puls+-ion直观易记，音标音节与释义准确，符合L3.8难度。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型标签与指令明确，四段篇幅适中，解析逐题引原文并排错；仅asphalt、evaporates等词无注。",
+        "itemId": "L3.2/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义改写贴合L3.5比较与范围考点，配中文释义和改写类型标签，清晰易懂、坡度平缓。",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词handle+bar拆解直观，音标、音节和中文释义清楚，适合A2-B1学习者掌握。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书直击NG强加比较陷阱，例句有结构标注与译文，小测解析逐一区分T/F/NG，极有帮助。",
+        "itemId": "L3.5/slide/L3.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰标出不可数名词属性及首音节重音，释义准确简洁，有助于避免雅思填空单复数误判。",
+        "itemId": "L3.12/vocab/lex:listen:scene_environment_wildlife:pollen",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四题型指令清晰、契合L3.12综合坡度；但subsidies、deter等词无注释，q3解析未译关键表达。",
+        "itemId": "L3.12/drill/0:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确标出名动双词性及第二音节重音，释义贴合雅思阅读观点配对高频用法，清晰实用。",
+        "itemId": "L3.8/vocab/lex:read:dispute",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与词块清晰、无超纲词；但grammarHint几乎直接给出全句，且未说明干扰项主谓一致错因。",
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "分步提示明确且译出快速眼动睡眠，解析精准指出极性冲突；仅片段中vivid、shrinking等词无注释。",
+        "itemId": "L3.4/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与重音标注清楚，结合山坡等高线种植场景解释词义，有助于L3.6水土主题理解。",
+        "itemId": "L3.6/vocab/lex:read:contour",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "6音节拆分与bio-+diverse+-ity构词讲解非常清晰，降低长学术词记忆门槛。",
+        "itemId": "L3.9/vocab/lex:read:biodiversity",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "设问清晰、目标词与全文译文较全，坡度合L3.9；仅geology等词未注，解析可补充排错。",
+        "itemId": "L3.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点明hydro-表水词首与第3音节重音，音标释义完整，帮助A2-B1学习者攻克冷门科技词。",
+        "itemId": "L3.11/vocab/v6:vocab:L3.11:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟词valid推导动词后缀-ate，兼顾学术义与检票场景义，贴合L3.12公共交通主题。",
+        "itemId": "L3.12/vocab/v6:vocab:L3.12:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本次为stage_3跨课10%抽检（覆盖L3.1–L3.12），整体聚焦雅思阅读方法训练，仅涉及1个显性句型（not only...but also...），无单课超载两个新语法点问题。所有条目指令明确，坡度从190词微阅读平滑过渡至L3.12综合靶场；可优化点主要在L3.3笔记填空及部分阅读中个别B2/C1专业词（如brine、brackish、deter）缺少随题注释与解析释义。",
+      "newGrammarPoints": [
+        "not only ... but also ... 并列结构（L3.4引入、L3.6复现）"
+      ],
+      "vetoes": []
+    }
+  }
+}

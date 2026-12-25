@@ -1,0 +1,46 @@
+{
+  "round": 1,
+  "sceneId": "scene_history_architecture",
+  "result": {
+    "checkedCount": 72,
+    "rejected": [
+      {
+        "reason": "Unnatural context sentence and speakText: 'terracotta' is an uncountable material noun, so 'covered with curved terracotta' / 'laid curved terracotta' is missing the head noun 'tiles' (should be 'terracotta tiles').",
+        "word": "terracotta"
+      },
+      {
+        "reason": "Ungrammatical/incomplete context sentence ('Each stone pillar carved with floral motifs.' lacks a finite verb such as 'was'/'is') and form mismatch with speakText, which uses plural 'pillars' rather than singular 'pillar'.",
+        "word": "pillar"
+      },
+      {
+        "reason": "Logically and grammatically broken context sentence: 'Chisel marks inside the abandoned quarry supplied blocks for the cathedral.' makes 'chisel marks' the subject of 'supplied blocks' instead of the quarry itself.",
+        "word": "quarry"
+      },
+      {
+        "reason": "Context sentence mismatches speakText and zh: contextBefore states 'Final archive seminar:', whereas speakText refers to submitting measured drawings by 12 June and zh glosses it as '截止日' (submission deadline).",
+        "word": "12th June"
+      },
+      {
+        "reason": "Wrong answer variants for wordLimit 'ONE WORD AND/OR A NUMBER': 'three hundred and fifty' and 'three hundred fifty' exceed the one-word limit and are invalid in IELTS Listening.",
+        "word": "350"
+      },
+      {
+        "reason": "Wrong answer variant for wordLimit 'ONE WORD AND/OR A NUMBER': 'two point five' is three words and exceeds the word limit.",
+        "word": "2.5"
+      },
+      {
+        "reason": "Wrong answer variants for wordLimit 'ONE WORD AND/OR A NUMBER': 'one hundred and eighty' and 'one hundred eighty' exceed the one-word limit.",
+        "word": "180"
+      },
+      {
+        "reason": "Wrong answer variant for wordLimit 'ONE WORD AND/OR A NUMBER': unhyphenated 'forty five' is two words (only '45' and hyphenated 'forty-five' are valid).",
+        "word": "45"
+      },
+      {
+        "reason": "Wrong answer variants for wordLimit 'ONE WORD AND/OR A NUMBER': 'twelve hundred' and 'one thousand two hundred' exceed the one-word limit.",
+        "word": "1200"
+      }
+    ],
+    "summary": "Reviewed all 72 items in scene_history_architecture. Rejected 9 items: 3 for unnatural/ungrammatical context sentences or audio form mismatches (terracotta, pillar, quarry), 1 for context/audio/gloss mismatch (12th June), and 5 for multi-word spelled-out number variants that violate the ONE WORD AND/OR A NUMBER limit (350, 2.5, 180, 45, 1200)."
+  }
+}

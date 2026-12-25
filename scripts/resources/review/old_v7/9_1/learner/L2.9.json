@@ -1,0 +1,202 @@
+{
+  "unitId": "L2.9",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解清晰，双写与不可数易错点突出，例句带翻译，小测直接针对拼写和单复数误区，解析明了。",
+        "itemId": "L2.9/slide/L2.9_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "讲解和解析记忆点实用，但小测提前考了本页未讲的 souvenir，且题干括号里直接露出了正确拼写。",
+        "itemId": "L2.9/slide/L2.9_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "退改与保险词汇均有中文注释，例题紧扣 but... is extra 排除考点，解析直击听力同义替换。",
+        "itemId": "L2.9/slide/L2.9_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五音节切分和音标清楚，把难拼长词拆得很顺口，中文释义准确，符合本课难度。",
+        "itemId": "L2.9/vocab/starter:listen:0218",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分和拼写提醒（双 s 别漏 n）直击易错点，音标与词义清晰易懂。",
+        "itemId": "L2.9/vocab/starter:listen:0116",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "关联熟悉词 luggage 提醒双写 gg 与不可数用法，释义清晰，记忆负担低。",
+        "itemId": "L2.9/vocab/starter:listen:0089",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借助词根 receive 帮助记拼写，场景说明具体，音标与释义完整清楚。",
+        "itemId": "L2.9/vocab/starter:listen:0204",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明了尾音节重读与常考复数形式，对这个易读错的外来词很有帮助。",
+        "itemId": "L2.9/vocab/v6:vocab:L2.9:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重点标出单 l 拼写暗礁并提示地图题高频场景，音节切分与释义清楚。",
+        "itemId": "L2.9/vocab/starter:listen:0206",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "从 refresh 推导词义很直观，且强调考场常填复数，实用性强。",
+        "itemId": "L2.9/vocab/v6:vocab:L2.9:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 sure 串联词根便于记忆，明确标出不可数属性，整体清晰易学。",
+        "itemId": "L2.9/vocab/starter:listen:0014",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目和解析清楚，但文中 panoramic、conservatory 等十余超纲词无注释，生词坡度偏陡。",
+        "itemId": "L2.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子难度合适，但提示语音术语偏深（央元音、浊塞擦音），且“句尾清塞音在辅音前”指向不明。",
+        "itemId": "L2.9/drill/0:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写句与目标词贴合紧密，重音和复数尾音提示实用，仅“清辅音簇”表述对 A2/B1 略偏专业。",
+        "itemId": "L2.9/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "挖空清晰，句长和词汇贴合本课内容，语法提示用无冠词反推复数，能有效避免漏写 s。",
+        "itemId": "L2.9/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句意和难度合适，提醒不加 -s 很实用，但“无不定冠词必填不可数”略绝对，易与上题混淆。",
+        "itemId": "L2.9/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语块拆分清楚，干扰项精准针对拼写和 every 单复数陷阱，语法提示易懂。",
+        "itemId": "L2.9/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为旅游场景生存听力词汇课，未引入新语法点（仅复现单复数与不可数名词等已学基础）。板书、词卡和多数练习梯度平顺；主要问题在于微阅读堆砌了过多无注释的 B2/C1 超纲词导致阅读坡度偏陡，此外首道听写题的语音提示术语过重且不够准确，板书第二页小测也存在提前考词和括号漏答的情况。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

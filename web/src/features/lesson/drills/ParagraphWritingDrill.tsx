@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { LocalGrammarHintsPanel } from '../../../components/LocalGrammarHintsPanel';
 import { db, evaluateStar3, recordPracticeActivity } from '../../../db/db';
 import { playErrorThud, playSuccessDing } from '../../../engine/soundEffects';
 import { runLocalWritingCheck } from '../../../engine/writingCheck';
@@ -206,6 +207,8 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
         onChange={(e) => setText(e.target.value)}
         className="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 p-3.5 font-mono text-base leading-relaxed focus:outline-none focus:border-blue-600"
       />
+
+      {check.wordCount >= 8 && <LocalGrammarHintsPanel text={text} />}
 
       {/* Checklist */}
       <div className="space-y-1.5">

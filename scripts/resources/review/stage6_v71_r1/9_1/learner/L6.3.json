@@ -1,0 +1,213 @@
+{
+  "unitId": "L6.3",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与母题串讲思路清晰，目标词均有词卡与译文，解析能讲清为何首尾换壳扣题。",
+        "itemId": "L6.3/slide/L6.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与十字笔记法清晰，解析有用；但例句中 jotting down 略超纲未设词卡。",
+        "itemId": "L6.3/slide/L6.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "问题和解析清楚，但干扰项 unwind 超纲无注，且例句写过去导师未呼应未来展望钩。",
+        "itemId": "L6.3/slide/L6.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、中文释义及 take a detour 搭配齐全，清晰好记。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与重音拆分清楚，但五音节 C2 词对 A2/B1 学生偏难，记忆跨度稍大。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解、英式拼写提示与 overly commercialised 搭配都很实用。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和常见场景说明清楚，对口语地点描写很有帮助。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与语境解释清楚，紧扣 Part 2 即兴表达需求。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节易记，音标释义和使用场景清楚，适合人物母题。",
+        "itemId": "L6.3/vocab/lex:read:mentor",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借助熟词 memory 拆解词根，帮助 A2/B1 学生快速记忆。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "约800词不分段且长句密，坡度太陡；deduce、concise等超纲词无注，且译文仅摘要。",
+        "itemId": "L6.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三句画面感短句配逐句译文，复用本课目标词，长度适中易于跟读模仿。",
+        "itemId": "L6.3/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合导师致谢与未来展望，三句长短适中、逐句配译文，跟读过渡自然。",
+        "itemId": "L6.3/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与坡度合理，但 jotting down 未注词，且提示未解释两个干扰项的语法错误原因。",
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词覆盖到位、坡度平稳，但语法提示未说明两个干扰项时态与词性为何出错。",
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课核心词，题干简单明了并附中文释义与改写类型，很友好。",
+        "itemId": "L6.3/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写语境简短清晰，音节与中文提示明确指向 mentor 和 memorable，难度适中。",
+        "itemId": "L6.3/drill/5:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "无词注，bedrock/hue/indefinitely等词超纲；且5题解析引用的英文与正文不符，核对易惑。",
+        "itemId": "L6.3/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为第6阶段雅思口语 Part 2 策略课，未引入新语法点（过去时、原因/定语从句、动名词作主语与 if 条件句均为前期已学语法的综合应用）。口语讲解、词卡和跟读/听写/改写练习对 A2–B1 很友好；主要问题在两篇长阅读：微阅读约 800 词不分段且含大量无注超纲词、中文仅为摘要，耐力阅读缺词注且 5 题解析引用的英文原句与正文不一致，另两道造句题提示未解释干扰项错因。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

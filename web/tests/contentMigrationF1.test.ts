@@ -20,7 +20,7 @@ function makeStarterPack(version: string, zhText: string, collocZh: string): Cor
       {
         itemId: 'lis_001',
         module: 'listening',
-        chapterId: 'listen_ch01',
+        chapterId: 'scene_accommodation',
         chapterTitle: '租房场景',
         word: 'deposit',
         answers: ['deposit'],
@@ -132,7 +132,7 @@ describe('F1 Content Version Migration & Errata Sync Without Mutating FSRS Sched
       phonetic: '/əˈbʌndənt/',
       pos: 'adj.',
       zh: '旧释义',
-      isTestPoint: true,
+      ieltsFocus: true,
     });
     await db.profile.put({
       id: 'singleton',
@@ -168,7 +168,7 @@ describe('F1 Content Version Migration & Errata Sync Without Mutating FSRS Sched
               phonetic: '/əˈbʌndənt/',
               pos: 'adj.',
               zh: '丰富的；充裕的',
-              isTestPoint: true,
+              ieltsFocus: true,
             },
           ],
         }),
@@ -217,7 +217,7 @@ describe('F1 Content Version Migration & Errata Sync Without Mutating FSRS Sched
           phonetic: '/əˈbʌndənt/',
           pos: 'adj.',
           zh: '大量存在的；充足的',
-          isTestPoint: true,
+          ieltsFocus: true,
         },
       ],
     });

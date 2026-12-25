@@ -1,0 +1,87 @@
+{
+  "lessonId": "L6.2",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s1",
+        "note": "讲解清晰，考查本课 20 秒节奏公式的后果，正确选项为“容易打乱考官原本的提问推进节奏”，无超纲词或理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s2",
+        "note": "三种高频态度表达讲解清楚，题目考查委婉否定表达，可选出“It is not quite my cup of tea.”，生词均在本课目标词或 B2 合理范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s3",
+        "note": "语法框架“I used to..., whereas nowadays I prioritise...”示范明确，能准确选出对应“过去习惯 + 对比连词 + 当下优先习惯”的选项，无阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/microReading",
+        "note": "短文长度与词汇难度契合 B2 阶段，本课目标词均在语境中自然复现，能顺利定位到“browsing local shops for fresh fruit”并选出“当季的本地新鲜水果”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/0:speaking_short_shadow",
+        "note": "三句跟读短句均配有中文释义，聚焦本课目标词 hectic、commute、cosy、unwind 及态度壳，表达清晰易跟读。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/1:speaking_short_shadow",
+        "note": "三句跟读短句配有中文提示，直接操练 used to 与 nowadays prioritise 的今昔对比结构，无生词或语法阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "note": "中文提示和词块池明确，能够识别干扰项并拼出“After a hectic day, sitting in a cosy cafe is my go-to way to unwind”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "note": "中文提示和词块池清晰，能辨别副词 smoothly 与动词第三人称单数 starts，拼出完整句子，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/4:dual_mode_sentence_builder",
+        "note": "直接围绕本课今昔对比句型和 commute、prioritise 出题，干扰项设置合理，可顺利完成拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/5:dual_mode_sentence_builder",
+        "note": "句型结构与第 4 题一致，考查 prioritise 后接动名词 listening 及 used to 接动词原形，中文指引清晰，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/6:paraphrase_reflex",
+        "note": "四组同义改写均直接对应本课目标词 hectic、unwind、cosy、vibrant，释义明确，无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/7:sentence_dictation",
+        "note": "挖空的两处词汇 commute 与 prioritise 均为本课目标词，且语音提示清晰指出了音节与英式拼写特征，句意可完整理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/8:reading_endurance_sprint",
+        "note": "文章改编自 Simple English Wikipedia，专业词如 scrap、composting、rigid、flexible、pellets、moulds、timber、weatherproof 均已给出中文注释，其余词汇与题型（Heading、TFNG、填空、选择）均符合 B2 阶段水平，可顺畅完成全部 13 道小题。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

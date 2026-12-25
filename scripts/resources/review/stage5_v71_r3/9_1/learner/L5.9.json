@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.9",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚，例句有译文；但选项中 enclosures、divert、scarce 等超纲词无注释。",
+        "itemId": "L5.9/slide/L5.9_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析到位、坡度顺；标题写“四大”但正文只列两条略令人疑惑，选项 enrolment 等词无注释。",
+        "itemId": "L5.9/slide/L5.9_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析很清晰，题干贴心注释了核心难词组，仅干扰项中 compressed 等个别词无注释。",
+        "itemId": "L5.9/slide/L5.9_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和搭配 proponents of 清楚，并标明可替换 some people，实用易记。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确区分名词与动词读音及介词搭配 of，解决中国学生常见误读问题，非常实用。",
+        "itemId": "L5.9/vocab/lex:read:advocate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清楚提示英美拼写差异及介词搭配 be sceptical of/about，针对雅思非常贴心。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 auto+nomy 拆解直观，音标、释义与适用话题一目了然，易于记忆。",
+        "itemId": "L5.9/vocab/lex:read:autonomy",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解清晰，标出替换 working together，符合写作升级需求。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、义项与高频搭配 reconcile A with B 清晰明了，直接衔接本课写作任务。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复合词 safe+guard 拆解好记，标出可替换 protect，词义和用法都很清楚。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7 个目标词全覆盖且配全文翻译与精准解析；但前三四句达 34–37 词且从句嵌套，略长。",
+        "itemId": "L5.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示清晰，生词与提示一一对应，提示语还逐一解释了两个干扰项错因，非常有助于巩固。",
+        "itemId": "L5.9/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示清楚、坡度顺；但语法提示只列语序和“宾语从句”，未说明两干扰项为何错。",
+        "itemId": "L5.9/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚无生词障碍，但语法提示仅用加号拼接英文答案，未解释主谓一致及 by+doing 错因。",
+        "itemId": "L5.9/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "逻辑链直观，但首步“合理担忧”与 sceptical 义项略有偏差，且缺少干扰项解析，错了难懂原因。",
+        "itemId": "L5.9/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "前三组替换实用清晰；但第 4 组原词用超纲词 harmonise 且无单字注释，对 A2/B1 略难。",
+        "itemId": "L5.9/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清单实用，但篇幅较上课 35 词跳升明显，且范文无译文，pressing、clearance 等词未注释。",
+        "itemId": "L5.9/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课承接 L5.8 同意与否题型，仅引入 1 项核心归因句型框架（未触及双新语法红线），7 个词汇卡清晰实用，整体指令明确。主要可优化处：1）板书 1 测验选项、练习 4 第 4 组原词（harmonise）及练习 5 范文存在较多未注释的 B2–C1 词；2）练习 1–2 语法提示过简（尤其练习 2 仅拼答案未讲错因），练习 3 缺干扰项解析且“担忧”与 sceptical 略有语义偏差；3）微阅读长句偏长，练习 5 结论段篇幅较上课 35 词跳升较大。",
+      "newGrammarPoints": [
+        "第三方客观归因引述结构（proponents/advocates of / those sceptical of + 引述动词 + that 从句）"
+      ],
+      "vetoes": []
+    }
+  }
+}

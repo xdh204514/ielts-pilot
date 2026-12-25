@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.2",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s1",
+        "note": "作为B1→B2水平考生，能够顺利理解例句与题干，选出“1 to 6 °C 与 asphalt”（分别对应一级数字温度锚点与二级具体材料名词）。asphalt、absorb 属于本课目标词，其余词汇均在阶段范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s2",
+        "note": "题干与教学讲解清晰，例句中的 whereas、release、warmth 均在B1→B2范围内，rural 和 concrete 为本课目标词。可顺利选出“摘要填空题、正误判断题与细节单选题”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/slide/L3.2_s3",
+        "note": "理解无障碍，能辨识出“stronger at night when wind speed drops”被改写为“grows weaker on calm nights”属于核心强弱方向被篡改，因此选“定位锚点全部命中，但核心表语强弱方向被篡改”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/microReading",
+        "note": "短文围绕本课目标词展开，其余词汇（如 noticeable、moist、domestic、moderate 等）在B1→B2阶段可结合上下文顺畅理解。利用 asphalt 和 at night 定位后半段，可选出正确答案“Heavy building materials release stored solar warmth very slowly.”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/0:svo_spotter",
+        "note": "中文指令明确，句子结构简单清晰，可顺利依次点选主语核心词 surfaces、谓语动词 absorb、宾语核心词 sunlight。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/1:svo_spotter",
+        "note": "句子词汇均在目标词与B1→B2基础词范围内，结构清晰，可顺利依次点选主语核心词 urbanisation、谓语动词 replaces、宾语核心词 vegetation。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/2:paraphrase_reflex",
+        "note": "指令清楚，词组均为B1→B2常见表达与本课目标词，结合前一课同义替换知识可顺利完成配对（give off extra heat ↔ release additional warmth；nearby countryside ↔ surrounding rural areas；trees, grass, and crops ↔ natural vegetation；when there is little wind ↔ during calm weather）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/3:tfng_guided",
+        "note": "短文与题干词汇均处于B1→B2合理范围（greenery、moisture、authorities、maintaining 等皆可理解），能清楚判断文中未提及修路或公园维护费用对比，属于 NOT GIVEN，无阅读障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "note": "中文提示已给出关键语义（“湿润土壤”对应 moist soil），词块长度适中，可利用主谓一致（solar energy evaporates water）顺利排出完整句子“in rural areas, solar energy evaporates water from vegetation and moist soil”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.2/drill/5:multi_question_passage",
+        "note": "三段短文围绕本课核心词展开，如 metropolitan、discharge、stems from 等词均符合B1→B2水平且有充分语境支撑；干扰项中的 limestone 不影响理解句意与排除错误选项。四道题（q1 FALSE、q2 TRUE、q3 Paragraph C、q4 首选项）均可按“先顺序后乱序”及“定位词+主干核对”顺利完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

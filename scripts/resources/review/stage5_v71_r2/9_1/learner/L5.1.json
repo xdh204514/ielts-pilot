@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "规则清晰；Task Achievement缺中文释义，选项含with分词略难，解析可补充干扰项为何错。",
+        "itemId": "L5.1/slide/L5.1_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四槽位公式与解析清晰，坡度合适；但shifts、commuters等词未单独注释，仅能从整句译文推测。",
+        "itemId": "L5.1/slide/L5.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、句型坡度与解析均清晰易懂；仅Task Achievement与By contrast缺中文注释。",
+        "itemId": "L5.1/slide/L5.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与中文释义齐全，双写l和替换show的提示对Task 1首段非常实用，难度合适。",
+        "itemId": "L5.1/vocab/lex:read:illustrate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与音节重音清晰，给出the proportion of高频搭配及替换percentage提示，易于掌握。",
+        "itemId": "L5.1/vocab/lex:read:proportion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和Overall使用场景明确；词本身偏C1且4音节，对A2-B1记忆略有压力，可补词根提示。",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词清晰（up加-ward后缀），附常见搭配an upward trajectory，易记且坡度合理。",
+        "itemId": "L5.1/vocab/lex:read:upward",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出替换trend的语义锚点和固定搭配，清晰好用；但4音节C1词对A2-B1拼读记忆稍有坡度。",
+        "itemId": "L5.1/vocab/lex:read:trajectory",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与双写p变过去式提示很实用；虽属偏高阶词，但仅2音节易记，若顺带提示outstripping更佳。",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确给出句首位置和逗号用法，紧扣对比场景；属B2/C1学术副词，对A2-B1略有提升但可接受。",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词标清且有全译；但首末句超30词、后两句未切分，且accounted for未单注，坡度偏陡。",
+        "itemId": "L5.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与词块贴合四槽位公式，无超纲生词，坡度平滑；提示语未单独解释两个干扰项的具体错因。",
+        "itemId": "L5.1/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣Overall规则与whereas对比句式，生词与坡度友好；语法提示若补充干扰项错因会更有帮助。",
+        "itemId": "L5.1/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，解析把主动分词与词性干扰项讲得很透；但现在分词作结果状语讲义未铺垫，考查跨度略大。",
+        "itemId": "L5.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确限定仅选3个不含修饰词的中心词，句子紧扣首段公式，解析清楚区分中心词与修饰语，非常友好。",
+        "itemId": "L5.1/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组同义改写紧扣本课四槽位与核心词，附中文释义与改写类型标签，难度平缓，巩固效果好。",
+        "itemId": "L5.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "要求、字数与自查清单明确，且复用前文数据降低门槛；但范文缺译文，adoption/claim及with结构略超前。",
+        "itemId": "L5.1/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课作为第五阶Task 1破冰课，聚焦首段四槽位改写、Overall宏观原则与Conversely/whereas对比衔接，仅在练习2新引入并考查“现在分词作结果状语”1个新语法点，未触发语法超载。整体指令清晰、复用数据支架感强；主要改进点在于微阅读首末句偏长（32–33词）、练习2的新语法点缺少讲义前置铺垫，以及部分术语（Task Achievement）和范文高阶表达（adoption、claim、with复合结构）缺少中文注释。",
+      "newGrammarPoints": [
+        "现在分词作结果状语（主句, V-ing）"
+      ],
+      "vetoes": []
+    }
+  }
+}

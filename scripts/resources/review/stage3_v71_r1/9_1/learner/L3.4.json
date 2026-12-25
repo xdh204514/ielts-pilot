@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书结构与例句对照清晰，核心范围词有中文标注，小测解析逐一对应同义替换，很易懂。",
+        "itemId": "L3.4/slide/L3.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "动作极性冲突讲得直观，难词 coma 与 hibernation 均有中文标注，小测解析一针见血。",
+        "itemId": "L3.4/slide/L3.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "绝对词考点清晰，解析直接列出三大来源；但题干 orbiting spacecraft 缺少直接注释。",
+        "itemId": "L3.4/slide/L3.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词缀拆解清楚，un- 前缀提示直观，适合 A2-B1 水平记忆。",
+        "itemId": "L3.4/vocab/L3.4_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置、释义与语境说明明确，配合睡眠主题例句很好理解，难度适中。",
+        "itemId": "L3.4/vocab/L3.4_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与重音准确，给出高频搭配 sleep deprivation，直接衔接后文阅读。",
+        "itemId": "L3.4/vocab/L3.4_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节简短清晰，补充高频搭配 immune system，释义贴合阅读语境。",
+        "itemId": "L3.4/vocab/L3.4_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与重音标注清楚，语境解释直观说明夜行习性，便于在微阅读中快速辨认。",
+        "itemId": "L3.4/vocab/L3.4_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节易读，给出 iron oxide 示例，为后续火星阅读提前扫清科普词汇障碍。",
+        "itemId": "L3.4/vocab/L3.4_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义清楚，提示常替换 man-made/artificial，非常贴合雅思同义替换需求。",
+        "itemId": "L3.4/vocab/L3.4_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与重音清晰，关联 confirm 同义替换，有助于理解后续科学实验语境。",
+        "itemId": "L3.4/vocab/L3.4_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅与句长适中且附全文译文，解析也排除了干扰项；但 compounds、regulate 等 B2 词未单注。",
+        "itemId": "L3.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对做法清楚且全带中文与类型标注，但标题写“极性与范围程度词”，实际练的是本课核心词汇替换。",
+        "itemId": "L3.4/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示清晰，坡度合理；但 dazed 未注中文，且解析未细讲 up to an hour 的范围对应。",
+        "itemId": "L3.4/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示清楚，解析直击反义冲突；仅 vivid、shrinking 等个别 B2 词未注释，不影响作答。",
+        "itemId": "L3.4/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示和解析都很清楚，紧扣绝对词 only 考点；但 orbiting、alongside、aboard 未注释。",
+        "itemId": "L3.4/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文题干与结构提示清楚，语块拆分合理并复现本课词汇与 only 干扰项，难度衔接顺畅。",
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型指令清晰；但缺少生词注释（如 abundant、rover、resemble），长句较密且单选题未析干扰项。",
+        "itemId": "L3.4/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为阶段三 TRUE/FALSE 阅读策略课，未引入新的语法点（所涉定语从句、比较级及 not only...but also... 均为前置语法复习）。整体指令清晰、由浅入深、词汇卡有效支撑核心语境；主要可优化点在于五题综合精练篇及部分引导题中存在若干未加注释的 B2/C1 学术词，以及配对练习标题与实际内容略有出入。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

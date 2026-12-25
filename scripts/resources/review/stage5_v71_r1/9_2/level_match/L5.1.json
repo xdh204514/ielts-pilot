@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.1",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/slide/L5.1_s1",
+        "note": "选第1项（Overall, clean power expanded across all four nations, with Norway leading throughout.）。该句置于第2段且仅概括宏观上升趋势与极值领先，不含具体百分比或中间年份；句中expanded、nations等均为B1/B2基础词汇，教学讲解清晰无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/slide/L5.1_s2",
+        "note": "选第2项（the share of adult residents travelling by public bus）。准确对应原题the percentage of adults using public buses的统计口径（比例而非线路数量或票价）；illustrate和proportion为本课targetVocab，commuters、residents等均在B2水平范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/slide/L5.1_s3",
+        "note": "选第3项（Conversely, private car usage declined steadily over the same twenty-year period.）。第1、2项分别掺杂了图外归因（higher fuel taxes）和主观建议（should invest），第3项保持了客观数据对比；conversely与outstrip为本课targetVocab，其余词汇无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/microReading",
+        "note": "选第1项（私家车出行）。原文提到In 2000, private cars accounted for just over half of daily journeys at 52%，高于train travel的24%和local buses的21%。文中illustrates、proportion、upward、trajectory、outstripping、predominant、conversely均为本课targetVocab，其余如relying on、accounted for、surpassed等符合B2阅读水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/0:dual_mode_sentence_builder",
+        "note": "拼句为：The line graph illustrates shifts in the proportion of households using clean energy across three European nations over two decades. 顺利剔除被动语态干扰项was illustrated及搭配错误during twenty years ago；语法和词汇均在B2掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/1:dual_mode_sentence_builder",
+        "note": "拼句为：Overall, solar power generation followed a steady upward trajectory, whereas coal usage declined steadily. 顺利剔除词性错误upwardly trajectories和含具体数字及归因的干扰项by 48.5% because of tax；指令与词块含义明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/2:dual_mode_sentence_builder",
+        "note": "拼句为：Conversely, online shopping expanded rapidly, eventually outstripping physical shops to become the predominant sales channel. 顺利利用现在分词作结果状语并剔除时态/词性干扰项eventually outstripped和predominantly channel；目标词conversely、outstrip、predominant及分词结构均符合B2水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/3:svo_spotter",
+        "note": "依次点选主语中心词graph、谓语动词illustrates、宾语中心词shifts。题目要求明确（不含冠词与修饰词），句子结构清晰，无超纲词或语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/4:paraphrase_reflex",
+        "note": "配对如下：shows changes in -> illustrates shifts in；the percentage of -> the proportion of；between 2000 and 2020 -> over a twenty-year period；the largest category -> the predominant category。完全对应本课四槽位改写公式与targetVocab，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/5:paragraph_writing",
+        "note": "可按要求写出两段约60词作答：首段用四槽位改写题干（The line graph illustrates shifts in the proportion of households using renewable electricity across Denmark, Spain, and Poland over a twenty-year period from 2005 to 2025.），第2段Overall写宏观趋势与极值反超且不含具体百分比（Overall, both Denmark and Spain followed a steady upward trajectory, whereas renewable electricity use in Poland declined continuously. Notably, Denmark overtook Poland to become the predominant user by the final year.）。指令清晰，图表与mustUse词组（upward trajectory、predominant）及字数要求均明确可行。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

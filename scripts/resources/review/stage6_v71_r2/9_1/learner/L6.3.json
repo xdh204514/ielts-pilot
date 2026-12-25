@@ -1,0 +1,224 @@
+{
+  "unitId": "L6.3",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "母题串讲策略和题目指令都很清楚，核心生词均有词汇卡与整句译文，从 L6.2 过渡自然，解析准确。",
+        "itemId": "L6.3/slide/L6.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "十字四格步骤明确、坡度合理；例句 Jotting down 仅靠整句译文覆盖，略缺短语注，解析清晰。",
+        "itemId": "L6.3/slide/L6.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "续航思路明确，但选项含未注释词 unwind，且例句未示范未来展望句；解析讲清了正解，缺干扰项对比。",
+        "itemId": "L6.3/slide/L6.3_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与常用搭配 take a detour 标注清楚，释义准确，贴合本课叙事场景。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五音节重音拆分细致，释义准确；属偏高阶词汇，对 A2/B1 拼读记忆略有挑战但可接受。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解与英式拼写提示非常实用，搭配 overly commercialised 紧扣场景。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "发音重音与使用语境（乡村、湖畔）标注明确，词形短小好记，适合口语地点题。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节重音与语境释义清楚，紧密呼应考场即兴表达核心技能，易掌握。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和学业/职场释义都很清晰，是人物母题高频实用词，难度友好。",
+        "itemId": "L6.3/vocab/lex:read:mentor",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "关联熟词 memory 拆解词根，记忆负担轻，音节重音与释义完整清晰。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与解析清楚且附全译；但篇幅约820词偏长，spontaneous、rehearse 等高阶词未注。",
+        "itemId": "L6.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三句示范短小有画面感，完整复现目标词并附中文对照，跟读难度适中。",
+        "itemId": "L6.3/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣 1分35秒 未来展望收尾法，句长适中且有中英对照，便于直接模仿背用。",
+        "itemId": "L6.3/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示清楚，语法提示还注释了 jot down 并逐一剖析两处干扰项错误，很实用。",
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣母题例句，目标词均已学；语法提示清晰点出过去时与过去分词形容词陷阱。",
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现未来展望句型，词汇友好；提示直击主将从现与 would love to 易错点，解析透彻。",
+        "itemId": "L6.3/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义改写紧扣本课核心词，题干英文浅显易懂并附中文与规则类型，巩固高效。",
+        "itemId": "L6.3/drill/5:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语音提示给出词义、词性与音节数，两空均为本课核心词，句长短小，听写难度恰当。",
+        "itemId": "L6.3/drill/6:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与13题定位解析很清晰；但地质题材偏重且无译文，glacial、ridges、reserves等未注。",
+        "itemId": "L6.3/drill/7:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为 Stage 6 雅思口语 Part 2 备考策略课，未引入全新语法点；练习中涉及的动名词作主语、一般过去时、原因/定语从句与 if 条件句（主将从现 + would love to）均为已学语法的实战复现。整体承接 L6.2 顺畅、指令与解析清晰，主要负担在于微阅读与阅读耐力冲刺两篇合计约 1500 词且含若干未注释的 B2/C1 词汇。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

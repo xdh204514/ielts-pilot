@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与板书清楚，解析点明旧误解靶子；选项中 shallow 等词未注，且未说明蓄洪为何对应水质。",
+        "itemId": "L3.6/slide/L3.6_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "段尾收束法讲解直观，例句与选项用词贴合 A2/B1 水平，解析准确指出蓄存雨水核心。",
+        "itemId": "L3.6/slide/L3.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "局部例证陷阱讲得很透彻，例句有译文易懂；解析若能顺带排除 B 项秋季降雨会更完善。",
+        "itemId": "L3.6/slide/L3.6_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节重音与动词 erode 关联清楚，不可数名词标注实用，便于记忆。",
+        "itemId": "L3.6/vocab/lex:listen:scene_history_architecture:erosion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "de+forest+ation 词根拆解直观好记，释义紧扣本课水土流失主题。",
+        "itemId": "L3.6/vocab/v6:vocab:L3.6:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与梯田场景解释清晰，贴合本课山坡护土阅读内容。",
+        "itemId": "L3.6/vocab/lex:listen:scene_environment_wildlife:terrace",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "读音、重音及等高线种植含义说明准确，帮助扫清后文阅读障碍。",
+        "itemId": "L3.6/vocab/lex:read:contour",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音、不可数属性及建筑保温隔热释义清晰，为绿顶阅读做好铺垫。",
+        "itemId": "L3.6/vocab/v6:vocab:L3.6:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "drain+age 构词提示一目了然，释义简明，也顺带帮助理解动词 drain。",
+        "itemId": "L3.6/vocab/v6:vocab:L3.6:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "con+serve 词根拆解好懂，释义贴合环保护土语境，记忆负担小。",
+        "itemId": "L3.6/vocab/lex:read:conserve",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音准确，补充了修饰 buildings/services 的常见搭配，非常实用。",
+        "itemId": "L3.6/vocab/v6:vocab:L3.6:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅句长适中且配全译与语法标注，解析定位准；但 carve/paved/fragile 等 B2 词未单列注释。",
+        "itemId": "L3.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令极明确，复用微阅读熟悉词汇，9 词短句提取主谓宾主干平滑易上手，解析清晰。",
+        "itemId": "L3.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配直观，但 soak up/versus 未前置注释，且绿顶土层配对早于绿顶阅读出现略跳跃。",
+        "itemId": "L3.6/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接微阅读扩为三段，坡度平稳且四题解析详尽；仅 foundations/exposed 等 B2 词未注。",
+        "itemId": "L3.6/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "全真配对可用本课骨架法解出，但新题材含较多未注 B2/C1 词，且解析出现“索引 0/2/3”略生硬。",
+        "itemId": "L3.6/drill/3:matching_headings",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用绿顶内容并配定位提示，复习 TFNG 坡度顺畅，解析讲透同义替换；少数 B2 词未注。",
+        "itemId": "L3.6/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英提示清楚、用词熟悉，但提示几乎直接给全句且缺错因解析，未解释 absorbs 主谓坑。",
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为阶段三阅读策略课（List of Headings 段落主旨题），未引入新的句法语法点（仅在造句题复用 not only...but also... 并列结构）。从 L3.5 过渡自然，先借水土流失微阅读打底再进入多题精练，坡度总体合理；主要小瑕疵是绿顶配对实战为全新题材且有较多未注 B2/C1 词（如 intensive/extensive、potted、urban heat island effect），四连配也略早引入了绿顶分类概念，但整体仍可依托本课方法顺利完成。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

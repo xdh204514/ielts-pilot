@@ -1,0 +1,81 @@
+{
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "Between 2010 and 2020, urban rail travel witnessed a sharp rise to reach 64% and surpassed private car usage.",
+        "ambiguous": true,
+        "counterArgument": "给定 5 个正确词块中，结果不定式词块 \"to reach 64%\" 与并列谓语词块 \"and surpassed private car usage\" 未在句法上互斥锁定：将 \"to reach 64%\" 紧接在第一谓语 \"witnessed a sharp rise\" 之后，构成 \"Between 2010 and 2020, urban rail travel witnessed a sharp rise to reach 64% and surpassed private car usage.\" 在英语语法上完全成立（to reach 64% 作为结果不定式修饰 witnessed a sharp rise，且反而避免了紧挨 private car usage 的修饰附着感），也符合雅思小作文动态图表达习惯，并完整忠实于中文提示“2010 年至 2020 年间，城市铁路出行经历了急剧上升，并超过私家车使用率达到 64%”的全部数据与逻辑。若学习者在未查看 grammarHint 的正常连词成句作答中拼出该语序，不应被判错。",
+        "unitKey": "L5.2/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/3:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

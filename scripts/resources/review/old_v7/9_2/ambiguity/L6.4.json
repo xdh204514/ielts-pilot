@@ -1,0 +1,147 @@
+{
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q7"
+      },
+      {
+        "alternativeAnswer": "storage",
+        "ambiguous": true,
+        "counterArgument": "原文 C 段为 'synthesised naturally inside bacterial cells as intracellular energy-storage granules'，题干将 intracellular 改写为 internal 并保留了 energy，但省去了 storage，写成了 'as internal energy [0]'，且句中没有任何限定复数的语法标记来排除不可数名词。填入原文词 'storage'（ONE WORD ONLY）组成 'as internal energy storage'（作为内部能量储备），在语法上完全成立（storage 为不可数名词，'synthesise PHA polymers as internal energy storage' 地道自然），在语义上甚至比略去 storage 的 'energy granules' 更贴合“作为储能物质合成”的原意，却未被列入可接受答案。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q8"
+      },
+      {
+        "alternativeAnswer": "non-sterile",
+        "ambiguous": true,
+        "counterArgument": "原文 E 段为 'researchers are experimenting with non-sterile halophilic bacteria fed on agricultural wastewater'，紧接着下一句用 'salt-loving microbes' 直接解释了 halophilic。题干写为 'salt-loving [0] bacteria fed on farm wastewater to lower PHA manufacturing expenses'：一方面，salt-loving 已经同义替换了 halophilic，填入标准答案 halophilic 反而构成 'salt-loving halophilic bacteria' 的语义重复；另一方面，修饰 bacteria 的另一个原文词 'non-sterile' 尚未在题干出现，按雅思官方阅读计分规则连字符复合词计为 ONE WORD，且 'non-sterile' 恰恰是降低制造成本（省去高耗能蒸汽灭菌）的核心原因。填入 'non-sterile' 组成 'salt-loving non-sterile bacteria' 在语法、语义、词数限制及原文对应上均完全站得住脚。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q9"
+      },
+      {
+        "alternativeAnswer": "fishing",
+        "ambiguous": true,
+        "counterArgument": "本题词数限制为 NO MORE THAN TWO WORDS（允许填 1 个词），原文 F 段为 'prevent \\\"ghost fishing\\\" when gear is lost in storms'。由于题干已将“遗失渔具在风暴后继续捕捞”的 ghost 语境前置写明（'prevent lost equipment from continuing [0] after storms'），仅填 1 词 'fishing' 构成 'prevent lost equipment from continuing fishing after storms' 不仅满足词数要求、来自原文且语法成立（fishing 作为不可数名词/动名词作 continuing 的宾语），在逻辑上也完全忠实于原文（甚至避免了蟹笼在风暴丢失前本为正常捕捞而非 ghost fishing 却说 continuing ghost fishing 的细微语义冗余）；在雅思真实评分标准中此类已有题干限定语境的修饰词通常记作 (ghost) fishing。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

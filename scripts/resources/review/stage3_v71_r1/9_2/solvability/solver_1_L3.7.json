@@ -1,0 +1,106 @@
+{
+  "solver": 1,
+  "unitId": "L3.7",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Worldwide geothermal plants generated about ten gigawatts of electricity in 2007, supplying 0.3 per cent of global demand.",
+        "note": "0.3 per cent of global demand corresponds directly to the global share of geothermal electricity.",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Existing technology does not yet allow engineers to recover heat directly from deep molten magma.",
+        "note": "Existing technology does not yet allow maps to a present technical limitation, and deep molten magma maps to the deepest heat source.",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Although the Sun warms the surface of Earth, internal geothermal heat does not come from sunlight.",
+        "note": "The example explicitly states that internal geothermal heat does not come from sunlight.",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "About twenty per cent of this underground heat remains from the original formation of our planet, while eighty per cent comes from the radioactive decay of natural minerals.",
+        "note": "80% (the majority) comes from the radioactive decay of natural minerals.",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "the linguistic origin of the term -> two Greek words meaning earth and heat",
+        "note": "Greek etymology explains the linguistic origin of the term.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "a constant electrical supply -> uninterrupted power output from stations",
+        "note": "Constant electrical supply paraphrases uninterrupted power output from stations.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "a current commercial limitation -> a method nobody uses commercially yet",
+        "note": "Current commercial limitation paraphrases a method nobody uses commercially yet.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "direct agricultural applications -> growing greenhouse crops and drying harvests",
+        "note": "Greenhouse crops and drying harvests are concrete agricultural applications.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0,1,3",
+        "evidence": "句法主干：Engineers (0, 主语核心名词) drill (1, 谓语动词) wells (3, 宾语核心名词)",
+        "note": "Selected the three head words S-V-O excluding modifiers and prepositional phrase.",
+        "unitKey": "L3.7/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "The word itself originates from two Greek terms meaning earth and heat. ... Roughly twenty per cent derives from the original formation of Earth, while eighty per cent results from the radioactive decay of minerals.",
+        "note": "Paragraph A explains both the Greek word meaning and how underground heat is produced.",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "By 2007, geothermal plants across the world generated roughly ten gigawatts of power, representing about 0.3 per cent of total global electricity use.",
+        "note": "Paragraph B provides the 2007 global electricity share (about 0.3%).",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "At present, no company operates this deep hot-rock method on a commercial basis. Likewise, current equipment cannot yet extract heat directly from extremely hot underground magma, even though it represents the most powerful geothermal reserve on the planet.",
+        "note": "Paragraph D describes both the non-commercial deep hot-rock method and direct magma heat extraction.",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Engineers drill wells into these underground reservoirs and use rising steam to turn a turbine, or pump hot water to boil a secondary liquid that drives the generator.",
+        "note": "Paragraph B outlines the two mechanical ways (rising steam turning a turbine, and hot water boiling a secondary liquid to drive the generator); NB allows reusing B.",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Although the Sun warms the surface of Earth every day, internal geothermal heat inside the crust is not produced by solar radiation.",
+        "note": "FALSE (assuming standard TFNG option order 0=TRUE, 1=FALSE, 2=NOT GIVEN). The statement directly contradicts the passage.",
+        "unitKey": "L3.7/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Many buildings across Iceland are warmed in this way using heat piped from the country's numerous geothermal sites. In the United States, most underground hot-water reservoirs are located in the western states, Alaska, and Hawaii.",
+        "note": "NOT GIVEN (assuming standard TFNG option order 0=TRUE, 1=FALSE, 2=NOT GIVEN). Neither heating cost nor gas heating in the US is mentioned.",
+        "unitKey": "L3.7/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Although heat pumps require outside power to run, they can supply free hot water to homes in summer.",
+        "evidence": "中文要求：尽管热泵需要外部电力运行，它们在夏季能为住宅提供免费热水。",
+        "note": "Excluded the two distractors ('inside deep magma', 'from ancient springs') and ordered the remaining five chunks into a grammatical English sentence matching the Chinese prompt.",
+        "unitKey": "L3.7/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "口语地道自然",
+        "unitKey": "L6.1/slide/L6.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "口语反思语气",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "时态切换合理",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "合理口语策略",
+        "unitKey": "L6.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "历史背景开头",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "机制紧随其后",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "引出代价影响",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "匹配标题词汇",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "科学常理逻辑",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "积极语言使用",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "口语自然让步",
+        "unitKey": "L6.2/slide/L6.2_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "地道口语表达",
+        "unitKey": "L6.2/slide/L6.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "分层对比词伙",
+        "unitKey": "L6.2/slide/L6.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "合理口语策略",
+        "unitKey": "L6.2/microReading::cc"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "历史背景开头",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "问题引出设计",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "具体海绵设施",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "科学常理准确",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "匹配标题词汇",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "对应维护需求",
+        "unitKey": "L6.2/drill/5:reading_endurance_sprint::L6.2_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "串题改写策略",
+        "unitKey": "L6.3/slide/L6.3_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "一分钟备考法",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "自然延展凑时",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "核心串题逻辑",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "山地通道背景",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "冰层保存机理",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "出土器物内容",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "匹配标题捷径",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "野外文物保护",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "细胞结构坍塌",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "P3抽象分析",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "辩证分层对比",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "自然缓冲话术",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "P3结构闭环",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "引出痛点问题",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "海洋降解材料",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "降解速度因素",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "匹配标题酶解",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "匹配厚度氧气",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "海洋渔具应用",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

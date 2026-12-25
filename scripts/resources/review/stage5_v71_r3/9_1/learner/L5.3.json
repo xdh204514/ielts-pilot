@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "正误对比清晰，过渡自然；expenditure无单释，小测仅考数据对应，未测病句与静态动词规则。",
+        "itemId": "L5.3/slide/L5.3_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "倍数句型拆解直观，解析算清两倍关系；标题提twofold却缺例句，revealing/rural无注释。",
+        "itemId": "L5.3/slide/L5.3_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "respectively打包规则清楚；但例句含未讲解的独立主格，且account for无单释。",
+        "itemId": "L5.3/slide/L5.3_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与释义清楚，特别提醒「直接接宾语不加for」非常贴合中国考生易错点。",
+        "itemId": "L5.3/vocab/lex:read:constitute",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词性与静态榜首语境说明清晰，难度衔接自然，易于A2–B1掌握。",
+        "itemId": "L5.3/vocab/lex:read:dominate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解(dis+par+ity)好记；该词略偏高阶，搭配词stark未单独给释义和音标。",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用margin+al拆解直观好记，释义与小作文次要份额场景说明到位。",
+        "itemId": "L5.3/vocab/lex:read:marginal",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与「1%–3%垫底项」场景提示实用；拼写与读音对A2–B1稍有挑战，可联系neglect助记。",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "two+fold构词直观，清楚标出形容词与副词双词性及常见搭配，上手很快。",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标出第2音节重音很实用，释义及表格双数据打包场景清楚，便于直接套用。",
+        "itemId": "L5.3/vocab/lex:read:respectively",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7个目标词全覆盖且配全译；但部分长句近30词，claim slice/absorb等B2表达缺单释。",
+        "itemId": "L5.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "干扰项精准覆盖本课易错点，难度平滑；但提示几乎剧透原句且缺错因解析，中文「总支出」多于英文。",
+        "itemId": "L5.3/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣Slide 2倍数与that指代，分块降低长主语难度；但提示几乎给出全句，未解释干扰项错因。",
+        "itemId": "L5.3/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣respectively打包句型；但提示含「合并后的」等出题痕迹，且缺干扰项错因解析。",
+        "itemId": "L5.3/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确限定3个单个中心词，难度贴合Slide 1；解析清楚说明了跳过状语及排除修饰词housing。",
+        "itemId": "L5.3/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组基础英文到核心学术词的改写对照直观，附中文与改写类型，考前复现节奏极佳。",
+        "itemId": "L5.3/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句型迁移顺畅，范文和自查表实用；但表头Fountains等未注释，且自查表检查了题干未要求的喷泉项。",
+        "itemId": "L5.3/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课承接 L5.2 动态图自然过渡到静态对比图，整体坡度合理、讲练闭环紧密（静态规则与 respectively 属写作逻辑及核心词用法，分词伴随已在 L5.2 学过，正式新引入语法点仅 1 个：倍数同级比较及 that 指代对等）。主要可改进点：Slide 3 垫底例句未加解释地出现了 each constituting 独立主格；若干高频 B2 词（如 account for、moderate、expenditure、表格类目 Fountains 等）缺少单释；句型拼装题缺少干扰项错因解析，且写作题自查表包含了题干未要求的喷泉项。",
+      "newGrammarPoints": [
+        "倍数同级比较与指示代词 that 对等指代结构（more than twice as + adj. + as that in...）"
+      ],
+      "vetoes": []
+    }
+  }
+}

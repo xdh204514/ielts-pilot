@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.2",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s1",
+        "note": "作答：选第2项（Coal consumption experienced a sharp decline over the decade.）。题干与选项词汇均在B2及本课目标词范围内，指令清晰，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s2",
+        "note": "作答：选第3项（Solar output rose rapidly, surpassing wind power in 2016.）。本页讲解的surpassing分词伴随与三连词清晰明确，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s3",
+        "note": "作答：选第1项（Solar output is projected to surpass coal electricity.）。未来预测节点被动结构与历史过去时的对比清楚，可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/microReading",
+        "note": "作答：选第2项（城市铁路出行份额）。短文中的patronage、dramatic、surpassing、fluctuated、plummeted、projected、stabilise均为本课目标词，其余词汇（如interval、registrations、modestly、commuter、absorb）符合B2水平，句法无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/0:dual_mode_sentence_builder",
+        "note": "作答：Over the decade, urban rail travel witnessed a dramatic surge surpassing private car usage in 2016 to reach 64%. 词块语义与语法搭配明确，能准确排除干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/1:dual_mode_sentence_builder",
+        "note": "作答：After fluctuating mildly for five years, print newspaper sales plummeted and eventually stabilised at roughly 15%. 能结合本课知识点排除plummeted rapidly和stabilised into干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/2:dual_mode_sentence_builder",
+        "note": "作答：Offshore wind output doubled before 2024 and is projected to surpass coal electricity before 2035. 词汇与预测被动结构均在本课及B2范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/3:svo_spotter",
+        "note": "作答：travel（主语中心名词）、witnessed（核心谓语动词）、surge（宾语中心名词）。要求明确，无理解困难。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/4:paraphrase_reflex",
+        "note": "作答：increased sharply -> witnessed a dramatic surge；fell very suddenly -> plummeted；levelled off after rising -> stabilised；is expected to pass by 2035 -> is projected to surpass by 2035。全部可顺畅配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/5:paragraph_writing",
+        "note": "作答示例（71词）：Between 2012 and 2024, electric vans witnessed a dramatic surge from 8% to 54%, surpassing diesel vans before 2024. Meanwhile, diesel van usage plummeted from 72% to 26%, whereas hybrid vans fluctuated mildly between 18% and 20%. Looking ahead, electric vans are projected to reach 68% in 2030 and stabilise at that level through 2035, while diesel vans fall to 14%. 图表数据、词数限制及必用词要求清晰，符合B2考生能力范围。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

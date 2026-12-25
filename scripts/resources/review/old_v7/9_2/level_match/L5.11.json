@@ -1,0 +1,75 @@
+{
+  "lessonId": "L5.11",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s1",
+        "note": "选第2项（This decline stems mainly from daunting course workloads and lucrative finance careers, yet targeted school reforms can reverse it.）。题干要求写报告类首段第2句，第1、3项分别是观点/双边讨论模板。daunting和lucrative偏C1但结合course workloads和finance careers不影响理解句子功能。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s2",
+        "note": "选第1项（This financial pressure is further compounded by rigid workplace cultures that penalise parental leave.）。顺畅运用本课刚学的further compounded by衔接第二个成因，第2项alleviate意思相反，第3项overshadows是上一课利弊权重模板词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/slide/L5.11_s3",
+        "note": "选第3项（政府对一次性塑料包装征环保税作经济威慑并补贴可降解餐盒，同时市政部门在住宅区铺设便捷分类回收站）。题干与选项均为中文，能准确对应“一锁配一匙+明确主体”的要求。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L5.11/microReading",
+        "note": "选项可选第2项（通过前句attributable to/compounded by和后文legislate/subsidise/implement等本课目标词及结构能判断答案），但英文原文中出现了多个未注释的C1/C2级政策与医学专业生词（tiered, levies, ring-fenced, paediatric, metabolic），且上下文未解释ring-fenced和paediatric metabolic disease的具体含义，阅读原文时明显卡住。",
+        "stuckWords": [
+          "tiered",
+          "levies",
+          "ring-fenced",
+          "paediatric",
+          "metabolic"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "note": "拼句结果：Rising childhood obesity is primarily attributable to aggressive fast-food marketing, a trend further compounded by shrinking school sports hours. 词汇与a trend further compounded by同位语结构均在B2及本课教学范围内，顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/1:dual_mode_sentence_builder",
+        "note": "拼句结果：To tackle these roots, authorities should legislate against junk-food advertisements while subsidising fresh produce for low-income families. 正确排除legislate laws和while subsidised干扰项，词汇与while doing分词结构均可理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果：In conclusion, reversing youth health crises requires concerted efforts from lawmakers and schools to implement practical safeguards. 动名词主语配单数requires及safeguards等词均可结合中文提示顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/3:causal_chain_builder",
+        "note": "填空：[0]=attributable, [1]=deterrent。两个空均为本课targetVocab，句子结构与中文逻辑链对应清晰，干扰项不影响判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/4:paraphrase_reflex",
+        "note": "配对：is mainly caused by -> is primarily attributable to；made even worse by -> further compounded by；put new policies into practice -> implement new policies；joint action by multiple groups -> concerted efforts。词干均为基础词，直接考查本课目标词同义改写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.11/drill/5:paragraph_writing",
+        "note": "可按要求用legislate和deterrent写出55–120词的针对性对策段（先由政府legislate征税作deterrent并补贴可降解餐具、要求平台取消默认免费选项，再由物业与社区设置分类回收箱）。中文指令清晰，要求词汇均为本课目标词。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

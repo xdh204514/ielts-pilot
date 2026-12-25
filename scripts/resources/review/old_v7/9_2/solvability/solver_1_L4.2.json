@@ -1,0 +1,100 @@
+{
+  "solver": 1,
+  "unitId": "L4.2",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "表格顶行第三列表头印着『 Requirement 』，同行第一列印着『 Silver Membership 』，第三列写着『 pay an initial ____ 』。空前已有不定冠词 an 接住元音字母开头的 initial，故空格不再受元音首字母限制，只需抓取单数付款类名词。",
+        "note": "",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In the subsequent stage, crushed glass passes through a magnetic filter before entering the packaging line.",
+        "note": "",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Applicants must register online by Friday to receive a printed safety brochure before checking parcel dimensions.",
+        "note": "",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "...which then tumbles through a rotating magnetic steel filter designed to trap aluminium rings and tin bottle lids.",
+        "note": "",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: \"in the next step\" 对应同义改写 \"during the subsequent stage\"",
+        "note": "",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: \"safety inspection of bottles\" 对应同义改写 \"cameras carefully inspect each bottle\"",
+        "note": "",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: \"length, width, and height\" 对应同义改写 \"maximum parcel dimensions\"",
+        "note": "",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: \"refundable deposit\" 对应同义改写 \"upfront money returned afterwards\"",
+        "note": "",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "ceramics",
+        "evidence": "They inspect every bottle by transparency so compressed air jets can eject broken ceramics before crushing begins.",
+        "note": "",
+        "unitKey": "L4.2/drill/4:gap_completion::gap0"
+      },
+      {
+        "answer": "filter",
+        "evidence": "The crushed granules pass through a rotating magnetic filter that pulls out steel and tin lids, and finally warm air dries the clean glass prior to cardboard packaging.",
+        "note": "",
+        "unitKey": "L4.2/drill/4:gap_completion::gap1"
+      },
+      {
+        "answer": "packaging",
+        "evidence": "The crushed granules pass through a rotating magnetic filter that pulls out steel and tin lids, and finally warm air dries the clean glass prior to cardboard packaging.",
+        "note": "",
+        "unitKey": "L4.2/drill/4:gap_completion::gap2"
+      },
+      {
+        "answer": "deposit",
+        "evidence": "Tuition itself is covered by council grants, though Pottery learners must pay a refundable deposit of fifteen pounds for locker keys.",
+        "note": "",
+        "unitKey": "L4.2/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "brochure",
+        "evidence": "No need; everyone who books online collects a printed safety brochure at the studio gate.",
+        "note": "",
+        "unitKey": "L4.2/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "40",
+        "evidence": "Just note on the bottom row for Kiln Firing that your maximum sculpture width is 40 centimetres so pieces fit safely onto our shelves.",
+        "note": "",
+        "unitKey": "L4.2/drill/5:gap_completion::gap2"
+      },
+      {
+        "answer": "Prior to cardboard packaging, optical cameras carefully inspect each bottle and filter impurities in the subsequent stage.",
+        "evidence": "中文提示：“在进行纸板包装之前，光学摄像头会仔细检查每个瓶子，并在随后的阶段过滤杂质。” 句法主干：时间状语(Prior to cardboard packaging,) + 主语(optical cameras) + 并列谓语1(carefully inspect each bottle) + 并列谓语2(and filter impurities) + 方式/时间状语(in the subsequent stage).",
+        "note": "",
+        "unitKey": "L4.2/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

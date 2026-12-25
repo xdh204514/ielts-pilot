@@ -1,0 +1,93 @@
+{
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/drill/0:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "With renewable solar energy, modern filters purify polluted river water.",
+        "ambiguous": true,
+        "counterArgument": "在中文提示“现代化过滤设备利用可再生太阳能来净化受污染的河水”中，“with renewable solar energy”是修饰动作“purify”的工具/方式状语，而非绑定在宾语“polluted river water”上的定语。英语和雅思写作中，方式/工具介词短语既可置于句尾，也完全可以前置作状语（对应词块顺序：with renewable -> solar energy -> modern filters -> purify -> polluted river water，在手打模式下可加逗号写作“With renewable solar energy, modern filters purify polluted river water.”），语法完全正确、语意与中文提示100%一致，甚至能避免句尾介词短语紧贴 river water 带来的附着歧义；且给定词块全部小写、无标点提示，不能依赖会直接剧透完整答案的 grammarHint 来限定唯一语序。",
+        "unitKey": "L1.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

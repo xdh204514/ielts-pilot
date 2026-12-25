@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "comprising [七/八] distinct stages（注意 comprise 直接接宾语，绝不写 comprise of！）",
+        "note": "comprise 为及物动词，直接接宾语，不加 of，也不能用被动 is consisted of。",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "流程图一律用一般现在时（恒常规律）... 自然水循环/昆虫鱼类生命周期图：没有工人去推水蒸气或帮青蛙长大！必须用主动语态（Seawater evaporates, cools, and condenses into rain clouds / The larva hatches and emerges）！",
+        "note": "生命周期描写需使用一般现在时主动语态。",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "承上启下分词壳：Once sorted and crushed, the plastic shreds are washed thoroughly to remove impurities.",
+        "note": "Once withered 为过去分词短语作状语，主句主语必须是被萎凋的 the tea leaves，而非 rolling machines。",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Overall, geothermal power production is a continuous cyclical process comprising six interconnected stages... prior to being pumped... Once forced through permeable volcanic fissures... superheated fluid ascends... cooling towers condense... while high-voltage electricity is distributed",
+        "note": "总体段交代闭环性质与阶段数，主体段利用分词结构与从句并合理切换被动语态（工业设备处理）与主动语态（流体/水汽自然变化）。",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "answer": "Overall, the diagram illustrates a linear manufacturing process comprising seven main stages, beginning with raw clay extraction.",
+        "evidence": "中文要求：总体而言，该图展示了一个包含七个主要阶段的线性制造流程，始于黏土开采。；句法主干：Overall, [主语 the diagram] [谓语 illustrates] [宾语 a linear manufacturing process] [后置定语 comprising seven main stages], [伴随状语 beginning with raw clay extraction].",
+        "note": "排除干扰词块 comprising of seven 和 began with clay。",
+        "unitKey": "L5.5/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Once sorted by colour and crushed into shreds, the recycled plastic is thoroughly washed to purify the raw material.",
+        "evidence": "中文要求：回收塑料一旦按颜色分拣并粉碎成碎片，就会被彻底清洗以提纯原料。；句法主干：Once sorted by colour and crushed into shreds, [主语 the recycled plastic] [被动谓语 is thoroughly washed] [目的状语 to purify the raw material].",
+        "note": "排除干扰词块 once sorting 和 washes thoroughly。",
+        "unitKey": "L5.5/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Subsequently, the finished bottles are labelled prior to being packaged and distributed to retail supermarkets.",
+        "evidence": "中文要求：随后，成品瓶子在被包装并配送到零售超市之前，会贴上产品标签。；句法主干：Subsequently, [主语 the finished bottles] [被动谓语 are labelled] [时间状语 prior to being packaged and distributed to retail supermarkets].",
+        "note": "排除干扰词块 prior to package 和 are distributing。",
+        "unitKey": "L5.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "condense",
+        "evidence": "海洋表层水受热蒸发并在高空遇冷凝结成雨滴；After rising vapour begins to [0] into rainfall",
+        "note": "to 后接动词原形，对应“凝结”为 condense。",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "distributed",
+        "evidence": "最终通过市政管网被安全输送至千家万户；reservoir water is purified and [1] to urban households.",
+        "note": "被动语态 is purified and distributed，对应“输送/分配”。",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "consists of eight stages <-> comprises eight stages",
+        "note": "consist of 等价于及物动词 comprise。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "after that step <-> subsequently",
+        "note": "表示“随后、在那之后”。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "before it is packed <-> prior to being packaged",
+        "note": "表示“在被包装之前”。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "sent out to shops <-> distributed to retailers",
+        "note": "表示“配送至零售商/商店”。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一名词短语",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "农业放牧语境相关",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "双重否定经典考点",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "具体因果对比像正解",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "专名年份为典型锚点",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "先易后难正确策略",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "定位后谓语冲突",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "年份专名连字符定位",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "复数常为填空考点",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "简短常见名词原词",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "单数名词不带冠词",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体实体名词组合",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "严谨同义复述判真",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "互斥状态正面冲突",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "依据证据推翻绝对词",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "未提及比较判NG",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段常谈屋顶失效",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "结构工整像段标题",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "历史街区降温主旨",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "通风廊道科学常识",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "产权与保护最合理",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "模型需实测校准",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "未提不冲突判NG",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "未做高低对比判NG",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "先后发生非因果",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "无多余比较语气稳",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "挑战传统像标题",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "抽象因果联系标题",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "举例信号回看主题",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "推翻传统观念主旨",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "开放办公反常识结论",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "实验证明灵活办公",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "首段引出夜光迷失",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "中段推翻照明假设",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "末段提出路灯方案",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "抽象词具象化扫读",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "工程故障信息配对",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "NB复选正确应对",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "对应锈蚀技术局限",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      }
+    ]
+  }
+}

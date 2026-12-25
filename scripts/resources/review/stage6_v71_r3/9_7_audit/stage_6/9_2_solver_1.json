@@ -1,0 +1,195 @@
+{
+  "stageId": "stage_6",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Actually, after checking recent International Energy Agency reports, those two topics looked overcrowded, so we decided to examine what it costs to modernise electricity networks across five northern ports.",
+        "note": "Option 1 ('Comparing regional grid-upgrade costs across five northern ports.') matches 'examine what it costs to modernise electricity networks across five northern ports'. Options 0 and 2 were rejected as overcrowded.",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "However, the annual maintenance records from 2021 lacked equipment dates after a database update.",
+        "note": "Option 2 ('Annual maintenance records from 2021 lacked equipment dates.') directly matches the speaker's statement; hourly wind-speed logs and harbour battery tables were complete.",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Before next Thursday's seminar, please leave testing your calibration script for later and skip checking offshore turbine sensors. Your immediate priority is interviewing two harbour technicians about cable replacement delays.",
+        "note": "Option 0 ('Interviewing two harbour technicians about cable replacement delays.') is the immediate priority; options 1 and 2 are explicitly deferred or skipped.",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      },
+      {
+        "answer": "0",
+        "evidence": "按空前冠词与修饰词预判词性单复数（如 a valid ____ 锁定单数可数名词，several ____ 锁定复数名词）",
+        "note": "Option 0 ('单数可数名词') matches 'a valid ____' directly cited in the teaching explanation.",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Although scientists still debate every biological reason why sleep evolved, medical evidence proves that missing regular rest quickly impairs daily performance. Adults who stay awake for long periods struggle to recall recent facts, maintain steady concentration, or keep a balanced mood. ... Extended lack of sleep can also cause physical discomfort such as headaches, sore shoulders, and heightened irritability. Inside the body, insufficient rest disrupts vital repair work",
+        "note": "Option 1 ('Cognitive and physical effects of sleep shortage') summarises Paragraph B.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "answer": "4",
+        "evidence": "The fourth stage of each cycle is rapid eye movement sleep, first identified by researchers in the early 1950s. ... Most vivid dreaming takes place during this stage ... A healthy adult normally enters the first rapid eye movement phase roughly ninety minutes after falling asleep, and the cycle repeats at similar ninety-minute intervals across the night. Notably, these dreaming periods grow progressively longer during the second half of the night, supporting creative problem-solving, emotional regulation, and smooth procedural skills.",
+        "note": "Option 4 ('Timing and mental benefits of dreaming sleep') summarises Paragraph D.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "While most humans concentrate their sleep into a single overnight block, short daytime rest plays an important role in many routines and cultures. Sleep specialists observe that a brief early-afternoon nap lasting between fifteen and thirty minutes refreshes attention without dragging the brain into deep slow-wave sleep. ... In warmer regions such as Spain and parts of Latin America, a traditional afternoon rest called a siesta developed as a practical response to fierce midday heat.",
+        "note": "Option 0 ('Midday rest customs and daytime nap timing') summarises Paragraph E.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Although a sleeping person cannot respond immediately to ordinary surrounding events, sleep differs sharply from hibernation or a medical coma because a sleeper can be woken rapidly by a loud sound or gentle shake.",
+        "note": "Standard TFNG order assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). Statement is TRUE (0).",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Notably, these dreaming periods grow progressively longer during the second half of the night, supporting creative problem-solving, emotional regulation, and smooth procedural skills.",
+        "note": "Standard TFNG order assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). Paragraph D says dreaming (REM) periods grow progressively longer, contradicting 'become shorter'. Statement is FALSE (1).",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Unlike humans who usually sleep once every twenty-four hours, domestic cats take multiple brief rest periods spread throughout day and night, totalling fifteen hours or more in a single day.",
+        "note": "Standard TFNG order assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). The text makes no comparison between domestic cats' slow-wave sleep depth and that of wild mammals of similar body weight. Statement is NOT GIVEN (2).",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "In warmer regions such as Spain and parts of Latin America, a traditional afternoon rest called a siesta developed as a practical response to fierce midday heat. Local shops and offices historically closed during the hottest hours so residents could finish work in the cooler morning and early evening.",
+        "note": "Standard TFNG order assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). Statement is TRUE (0).",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q7"
+      },
+      {
+        "answer": "nocturnal",
+        "evidence": "some species rest during daylight and stay alert after sunset, a pattern known as nocturnal behaviour that early mammals used widely to avoid daytime predators.",
+        "note": "ONE WORD ONLY; exact word from Paragraph A.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q8"
+      },
+      {
+        "answer": "appetite",
+        "evidence": "hormone signals that guide physical growth and daily appetite become unstable.",
+        "note": "ONE WORD ONLY; exact word from Paragraph B.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q9"
+      },
+      {
+        "answer": "yawning",
+        "evidence": "Many social animals also display clear behavioural cues before resting; yawning, for example, often signals to nearby group members that a shift towards rest is approaching.",
+        "note": "ONE WORD ONLY; exact word from Paragraph F.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "In addition, the immune system relies on sleep to release protective proteins that help fight inflammation and defend organs against infection.",
+        "note": "Option 0 ('The immune system releases protective proteins against illness.') is directly supported by Paragraph B.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "In the second stage, heart rate and breathing settle into a calm rhythm while core body temperature drops slightly and awareness of the room fades.",
+        "note": "Option 1 ('Heart rate and breathing settle into a calm rhythm.') matches the second stage in Paragraph C.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, sleeping for thirty to sixty minutes in the afternoon often leaves people feeling confused and heavy-headed upon waking, and it can reduce sleep pressure enough to make falling asleep at night harder.",
+        "note": "Option 2 ('People feel heavy-headed on waking and sleep worse at night.') matches the 30–60 minute nap range (including 45 minutes) in Paragraph E.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q13"
+      },
+      {
+        "answer": "0",
+        "evidence": "There is a clear generational divide because younger travellers seek novelty while older residents feel nostalgic for historic streets.",
+        "note": "Option 0 ('seeking novelty during their travels') matches 'younger travellers seek novelty'.",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "words or phrases carrying the exact same meaning ↔ synonymous academic phrasing",
+        "note": "Option 2 ('synonymous academic phrasing') is the paraphrase match.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "adjust and fine-tune exam pacing very accurately ↔ calibrate exam pacing",
+        "note": "Option 0 ('calibrate exam pacing') is the paraphrase match.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "systematic, disciplined, and carefully organised in approach ↔ a methodical review",
+        "note": "Option 3 ('a methodical review') is the paraphrase match.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "eventually build up to a final exam outcome ↔ culminate in target scores",
+        "note": "Option 1 ('culminate in target scores') is the paraphrase match.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3",
+        "evidence": "money left to spend freely after tax ↔ disposable income",
+        "note": "Option 3 ('disposable income') is the paraphrase match.",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "a difference in attitudes between age groups ↔ generational divide",
+        "note": "Option 2 ('generational divide') is the paraphrase match.",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "real and able to be touched ↔ tangible",
+        "note": "Option 1 ('tangible') is the paraphrase match.",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "no longer used because newer tools exist ↔ obsolete",
+        "note": "Option 0 ('obsolete') is the paraphrase match.",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Each pair races against a sixty-second clock to solve as many slips as possible before the other two teammates take their turn, and the team with the highest score wins.",
+        "note": "Option 2 ('60 秒') matches 'a sixty-second clock'.",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "立刻顺滑接上一句 未来展望延伸钩：If I get another chance next summer, I would love to bring my mentor back...",
+        "note": "Option 1 ('If I get another chance next summer, I would love to return.') matches the future revisit hook taught in the slide.",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "answer": "Honestly, my old laptop froze before the final talk, which left me in an awkward spot.",
+        "evidence": "中文要求：说实话，我的旧笔记本在最终汇报前死机了，这让我陷入了尴尬的境地。句法主干：副词修饰全句 (Honestly,) + 主句 (my old laptop froze before the final talk,) + 非限制性定语从句 (which left me in an awkward spot.)",
+        "note": "Excluded distractors 'freezes yesterday' (wrong tense) and 'in a awkward spot' (wrong article).",
+        "unitKey": "L6.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "① 背景人物与地点；② 3~4 个过去式核心动词（如 rained / turned / found / shared，专门用于在开口时稳住过去时态）；③ 2 个五感形容词（tranquil / memorable）；④ 结尾扣题收获词。",
+        "note": "Option 1 ('五感画面形容词') matches item ③ in the 4-box grid explanation.",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "answer": "If I get another chance next summer, I would love to bring my mentor back to that tranquil riverside village.",
+        "evidence": "中文要求：如果明年夏天还有机会，我非常想带我的导师回到那座宁静的临江村落。句法主干：条件状语从句 (If I get another chance next summer,) + 主句 (I would love to bring my mentor back to that tranquil riverside village.)",
+        "note": "Excluded distractors 'I would love bringing' (ungrammatical after would love) and 'if I will get another chance next summer,' (future 'will' not used in first-conditional if-clause).",
+        "unitKey": "L6.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

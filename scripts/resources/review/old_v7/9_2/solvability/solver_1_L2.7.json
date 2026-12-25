@@ -1,0 +1,40 @@
+{
+  "solver": 1,
+  "unitId": "L2.7",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "The owner of the flat covers those utilities. / 房东 landlord / landlady（录音常换词说 the owner of the property）",
+        "note": "",
+        "unitKey": "L2.7/slide/L2.7_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "vacuum（吸尘器：单 c + 双写 uu，vac·u·um，千万别写成 vaccum ❌！）",
+        "note": "",
+        "unitKey": "L2.7/slide/L2.7_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "带阳光露台/排房 terrace（双写 r）",
+        "note": "",
+        "unitKey": "L2.7/slide/L2.7_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "inspect all wooden furniture listed on the inventory... modern electric appliances and stainless cooking utensils are spotless",
+        "note": "",
+        "unitKey": "L2.7/microReading::cc"
+      },
+      {
+        "answer": "Each new tenant inspects the kitchen appliances before signing a contract with the landlord.",
+        "evidence": "中文要求：每位新租客在与房东签订合同前都会检查厨房电器。句法主干：Each new tenant (单数主语) + inspects (单数谓语) + the kitchen appliances (宾语) + before signing a contract with the landlord (时间状语)。",
+        "note": "",
+        "unitKey": "L2.7/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

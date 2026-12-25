@@ -1,0 +1,154 @@
+{
+  "solver": 1,
+  "unitId": "L6.7",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "因此考场严格执行 20 分钟 Task 1 + 40 分钟 Task 2 配速：一旦小作文已写满 150 词且四段完整，右上角倒计时到 40:00 必须立刻切换。",
+        "note": "选项2对应“20 分钟”。",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "3. 动名词主语漏单三 -s",
+        "note": "'Drafting four-line outlines'为动名词短语作主语，谓语应使用单数第三人称 helps 而非 help，对应选项0“动名词主语单复数错误”。",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "而在 before / when / once / until 引导的未来时间状语从句中必须遵循主将从现（如 before demand stabilises in 2035，不用 will stabilise）。",
+        "note": "选项2对应“stabilises”。",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because an average urban citizen produces roughly two kilograms of rubbish daily—around seven percent of which consists of recyclable plastic—efficient sorting centres have become vital public services.",
+        "note": "around seven percent 对应选项2“约百分之七”。",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "answer": "Urban housing prices have risen sharply; consequently, young graduates face heavy financial pressure.",
+        "evidence": "中文要求：城市房价急剧上涨；因此，年轻毕业生面临沉重的经济压力。句法主干：Urban housing prices (复数主语) + have risen sharply; consequently, + young graduates (复数主语) + face + heavy financial pressure.",
+        "note": "排除单复数及标点干扰项 \"has risen sharply,\" 和 \"young graduates faces\"。",
+        "unitKey": "L6.7/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Rectifying comma splices and singular noun errors before submission significantly improves your grammatical accuracy.",
+        "evidence": "中文要求：在交卷前纠正逗号粘连和单数名词错误，能显著提升你的语法准确度。句法主干：Rectifying ... before submission (动名词短语作主语，谓语用单三) + significantly improves + your grammatical accuracy.",
+        "note": "排除干扰项 \"significantly improve\" 和 \"grammatical accurate\"。",
+        "unitKey": "L6.7/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Clean power narrowed the disparity with coal and is projected to surpass it before demand stabilises in 2035.",
+        "evidence": "中文要求：清洁能源缩小了与煤炭之间的差距，并预计在 2035 年需求趋于稳定前实现超越。句法主干：Clean power narrowed the disparity with coal and is projected to surpass it + before demand stabilises in 2035 (时间状语从句主将从现).",
+        "note": "排除干扰项 \"is projecting to surpass it\" 和 \"before demand will stabilise in 2035\"。",
+        "unitKey": "L6.7/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "brief and free of extra words -> concise",
+        "note": "concise 意为简明扼要的，对应索引3。",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "logically connected and clear -> coherent",
+        "note": "coherent 意为连贯清晰的，对应索引2。",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "correct a flaw or mistake -> rectify",
+        "note": "rectify 意为纠正、修正，对应索引1。",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "remove completely -> eliminate",
+        "note": "eliminate 意为彻底消除、去掉，对应索引0。",
+        "unitKey": "L6.7/drill/3:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "5",
+        "evidence": "By 2020, installed wind power capacity worldwide climbed to roughly 743 gigawatts... on land where farmers can continue feeding farm animals and growing crops on the open fields between towers.",
+        "note": "B段讲述全球风电装机容量及风电场与农牧业共用土地，对应选项5 \"Global wind capacity and dual use of farmland\"。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Alongside flat solar panels, engineers also construct large solar heat stations that use rows of mirrors to focus sunlight, boil liquid, and drive steam turbines to generate power. Notable commercial stations have operated across sunny parts of the southwestern United States and southern Spain...",
+        "note": "D段讲述日照充足地区基于聚光镜的太阳能热发电站，对应选项0 \"Mirror-based solar thermal plants across sunny regions\"。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because winds die down and clouds pass overhead, engineers classify wind and solar as variable clean sources whose output rises and falls naturally... shows that modern systems can manage variable output effectively.",
+        "note": "E段讲述如何在电网中管理波动的风电和光伏输出，对应选项2 \"Managing fluctuating wind and solar output on grids\"。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "From late 2004 onward, worldwide clean energy capacity grew rapidly at annual rates between ten and sixty percent across multiple technologies, with commercial solar panels posting the highest average annual growth rate near sixty percent.",
+        "note": "与原文一致，应为 TRUE（按 IELTS TFNG 标准选项顺序 [TRUE, FALSE, NOT GIVEN] 对应索引 0；注：题干 JSON 未显式列出 options 文本）。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "on land where farmers can continue feeding farm animals and growing crops on the open fields between towers.",
+        "note": "原文明确表示农民可继续在塔架间的空地上放牧和种庄稼，与题干“不能再用于耕作”矛盾，应为 FALSE（索引 1）。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Beyond wealthy economies, international agencies such as the World Bank approved combined solar heat and gas-engine projects in developing nations including Egypt, Mexico, and Morocco...",
+        "note": "原文仅提及摩洛哥获批光热与燃气结合项目及丹麦风电占比，未比较摩洛哥光热与丹麦海上风电的单位发电成本，应为 NOT GIVEN（索引 2）。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "According to energy analysts, weather variation rarely blocks clean energy expansion on its own.",
+        "note": "原文指出天气波动很少单独阻碍清洁能源扩张，与题干“使其不可能扩张”矛盾，应为 FALSE（索引 1）。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q7"
+      },
+      {
+        "answer": "tracking",
+        "evidence": "Other stations employ automatic tracking mounts that slowly turn panels to follow the sun across the sky, producing noticeably more power than fixed panels with zero fuel costs during daily operation.",
+        "note": "原词摘抄，符合 ONE WORD ONLY 限制。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q8"
+      },
+      {
+        "answer": "mirrors",
+        "evidence": "Alongside flat solar panels, engineers also construct large solar heat stations that use rows of mirrors to focus sunlight, boil liquid, and drive steam turbines to generate power.",
+        "note": "原词摘抄，符合 ONE WORD ONLY 限制。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q9"
+      },
+      {
+        "answer": "ethanol",
+        "evidence": "In South America, Brazil operates one of the world's largest plant fuel programmes, producing liquid ethanol directly from domestic sugarcane crops. Today, sugarcane ethanol supplies roughly eighteen percent of Brazil's road fuel market...",
+        "note": "原词摘抄，符合 ONE WORD ONLY 限制。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q10"
+      },
+      {
+        "answer": "2",
+        "evidence": "Countries in Europe led early commercial adoption, followed swiftly by major expansions across the United States and Asia.",
+        "note": "对应选项2。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "answer": "3",
+        "evidence": "Its practical effect depends on how high clean sources sit in the total power mix, how widely neighbouring regional networks connect to share electricity, and how flexibly factories and households adjust peak demand.",
+        "note": "对应选项3。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "answer": "0",
+        "evidence": "Today, sugarcane ethanol supplies roughly eighteen percent of Brazil's road fuel market, enabling a country that once imported huge volumes of foreign oil to achieve complete domestic self-sufficiency in oil.",
+        "note": "对应选项0。",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      }
+    ]
+  }
+}

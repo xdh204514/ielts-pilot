@@ -1,0 +1,215 @@
+{
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解与例句清楚，由上课语音自然过渡到音节切分，小测解析带音标拆解很直观。",
+        "itemId": "L1.2/slide/L1.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "名词后缀规则清楚，例句简单且有中文译文，小测结合构词与位置解析到位。",
+        "itemId": "L1.2/slide/L1.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "形容词后缀说明直观，例句无超纲词，小测解析清楚说明词根加后缀及表语位置。",
+        "itemId": "L1.2/slide/L1.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、重音和词性后缀提示一致清晰，A2 水平易掌握。",
+        "itemId": "L1.2/vocab/L1.2_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分与音标吻合，特别提醒 qu 拼写和 -tion 后缀，实用好记。",
+        "itemId": "L1.2/vocab/L1.2_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节切分、第二音节重音与微课 1 完全呼应，注释清晰无生僻词。",
+        "itemId": "L1.2/vocab/L1.2_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "move + -ment 构词拆解一目了然，音节与音标对应准确。",
+        "itemId": "L1.2/vocab/L1.2_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词和释义清楚，但音节切了 4 块而音标 /ˈkʌmftəbəl/ 仅 3 拍，缺少弱读说明。",
+        "itemId": "L1.2/vocab/L1.2_v5",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节与音标一致，双写 s 与 -ible 拼写提醒对初学者很有帮助。",
+        "itemId": "L1.2/vocab/L1.2_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "act + -ive 构词清楚，两音节与音标吻合，释义简洁明确。",
+        "itemId": "L1.2/vocab/L1.2_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "effect + -ive 拆解清晰，三音节与音标一致，难度衔接自然。",
+        "itemId": "L1.2/vocab/L1.2_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文难易适中且目标词与译文齐全，但解析把原文 My sister 错引成未出现的 Anna，易误导核对。",
+        "itemId": "L1.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接 L1.1 最小对立词，每组词均附音标与中文释义，口型提示清楚实用。",
+        "itemId": "L1.2/drill/0:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句短易懂，语法提示明确指出冠词和 -ment 单数名词线索，无超纲障碍。",
+        "itemId": "L1.2/drill/1:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子简单，但题干未明说只选核心词不含 the，解析也未解释为何排除 the 和 at noon。",
+        "itemId": "L1.2/drill/2:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用微课 3 简单句，中文与句型提示清楚，干扰项直击 is 与 -able 词性区别。",
+        "itemId": "L1.2/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用微课 2 例句，语序提示清楚，但未说明 can 后用原形及 those 搭复数，选错干扰项较难自查。",
+        "itemId": "L1.2/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对清晰，但释义中 pleasant、position 对 A2 略生，effective 漏标 -ive。",
+        "itemId": "L1.2/drill/5:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦音节拼读（属语音技巧）与 1 个核心构词语法点（四大词性后缀判词性），相对 L1.1 坡度平缓、指令清楚；主要问题在于微阅读解析将原文 My sister 错引成未出现的 Anna，另有多处小瑕疵（comfortable 音节块与音标拍数差异、SVO 点选范围及组句干扰项缺少说明）。",
+      "newGrammarPoints": [
+        "四大词性后缀判词性（名词 -tion/-ment、形容词 -able/-ible/-ive）"
+      ],
+      "vetoes": []
+    }
+  }
+}

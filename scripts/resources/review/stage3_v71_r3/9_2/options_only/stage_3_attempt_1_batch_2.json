@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "段落顺序直觉",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "段落顺序直觉",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "段落顺序直觉",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "关联后文火箭主题",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体历史细节",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "细节具体对比",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "跨题语义复现",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "选项均匀分布",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "选项均匀分布",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "选项均匀分布",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "选项均匀分布",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常识与复现词",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "全面且无绝对词",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跨题语义一致",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跨题语义一致",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首题对应基础定义",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "双要素总结句",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "题间词义呼应",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "高频词聚焦",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "蒸汽滚筒常识",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "跨题语义复现",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "跨题短语复现",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "时代技术匹配",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "衔接企业限制",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "具体分类法特征",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "符合图书馆职能",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应东迁主题",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "风电农田经典搭配",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "水培历史起点",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间区间直觉",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "串联光伏与水培",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段通常讲起源",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "次段讲核心结构",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "细节具体明确",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应水泵故障风险",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应微重力试验",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q14"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "具体机制描述",
+        "unitKey": "L3.11/drill/5:reading_endurance_sprint::q15"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "段落主旨风格",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "两项同指比例数据",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正式同义改写风格",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "round": 1,
+  "batch": 6,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "Unnatural/Chinglish collocation in exampleEn: 'organise the survey' (literal translation of '整理调查') means setting up or arranging a survey rather than compiling/analysing its results so that patterns can emerge (e.g., 'analyse the survey results' or 'compile the survey data').",
+        "word": "emerge"
+      },
+      {
+        "reason": "Idiomatic/grammar error in exampleEn: the fixed English idiom requires the plural 'Under no circumstances' rather than singular 'Under no circumstance'.",
+        "word": "circumstance"
+      },
+      {
+        "reason": "Ungrammatical/unnatural noun phrase in exampleEn: 'near gates' omits a needed determiner or modifier and should be 'near school gates' or 'near the gates'.",
+        "word": "promote"
+      },
+      {
+        "reason": "Grammar error (dangling participle) in exampleEn: 'Environmental impact' is the subject of the main clause, leaving 'before approving any coastal road' without a matching agent (should be 'before any coastal road is approved').",
+        "word": "consideration"
+      }
+    ],
+    "summary": "Reviewed all 120 entries for POS/meaning accuracy, example alignment, and English naturalness/grammar. 116 entries passed all criteria; 4 entries were rejected due to grammatical or idiomatic issues in exampleEn (emerge, circumstance, promote, consideration)."
+  }
+}

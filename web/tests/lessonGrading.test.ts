@@ -29,6 +29,17 @@ const SAMPLE_DRILLS: Record<ScaffoldedDrill['kind'], ScaffoldedDrill> = {
     distractorChunks: ['transforming'],
     fullSentence: 'Urbanisation has transformed how commuters travel every day in major cities.',
   },
+  minimal_pair: {
+    kind: 'minimal_pair',
+    title: '长短元音最小对立词辨音',
+    contrastLabel: '短元音 /ɪ/ vs 长元音 /iː/',
+    tip: '注意区分短促的 /ɪ/ 与拉长的 /iː/',
+    audioType: 'synthetic',
+    items: [
+      { wordA: 'ship', ipaA: '/ʃɪp/', zhA: '船', wordB: 'sheep', ipaB: '/ʃiːp/', zhB: '绵羊', targetSide: 1 },
+      { wordA: 'sit', ipaA: '/sɪt/', zhA: '坐', wordB: 'seat', ipaB: '/siːt/', zhB: '座位', targetSide: 0 },
+    ],
+  },
   paraphrase_reflex: {
     kind: 'paraphrase_reflex',
     title: '同义快反',

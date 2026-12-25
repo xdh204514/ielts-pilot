@@ -1,0 +1,69 @@
+{
+  "lessonId": "L6.1",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s1",
+        "note": "作答选第1项（Honestly, I'm no master chef...）。whipping up可结合quick pasta dishes语境猜出意为“快速做菜”，题干与选项理解顺畅，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s2",
+        "note": "作答选第2项（Looking back, although it felt awkward at first, fixing it myself was genuinely rewarding.）。核心词awkward/genuinely/rewarding均为本课targetVocab，干扰项trajectory不影响作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s3",
+        "note": "作答选第3项（主体叙事全程稳锁一般过去时，仅结尾谈当下启发时切回现在时）。题干与选项均为清晰中文，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/microReading",
+        "note": "作答选第1项（单句控制在十余词，靠自然路标缓冲构思，释放工作记忆监控过去式动作链与情绪词伙）。文中少量语言学细节词（如inflect、prosodic）不影响B2考生把握核心逻辑与中文单选题作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/0:speaking_short_shadow",
+        "note": "三句口语跟读均配有完整中文释义，核心生词panicking/tutorial/rewarding属于本课targetVocab，短句结构直观，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/1:speaking_short_shadow",
+        "note": "三句周末话题跟读配有中文释义，spontaneous与genuinely为本课targetVocab，其余词汇（packed/wandering/refreshing）均在B2范围内，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果：Honestly, my old laptop crashed right before my deadline, which put me in an awkward spot。干扰项（crashes yesterday、in a awkward）清晰可辨，涉及本课过去时态、路标词及targetVocab（awkward），顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "note": "拼句结果：Instead of panicking, I followed a repair tutorial on my phone and finally felt hugely relieved。干扰项（instead of panic、feel hugely relief）符合本课过去时纠偏与targetVocab训练目标，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/4:paraphrase_reflex",
+        "note": "配对完成：In conclusion, it helped me→Looking back, it felt rewarding；I did not lose calm→Instead of panicking；unplanned and free-spirited→spontaneous；stopped worrying at last→felt hugely relieved。全为本课目标词与路标短语，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/5:reading_endurance_sprint",
+        "note": "全篇13题顺畅作答（q1-q3段意匹配：B-Parallel lexical activation..., C-Slower single-language picture naming..., E-Compensatory neural reserve...；q4-q7 TFNG：T/F/NG/T；q8-q10填空：socioeconomic / cognitive reserve / plasticity；q11-q13单选：A/B/C）。虽含神经科学与语言学专有名词（如amyloid plaque、inferior frontal gyrus、metalinguistic），但均属雅思学术阅读常见背景术语，不影响B2考生定位信息与全部作答。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

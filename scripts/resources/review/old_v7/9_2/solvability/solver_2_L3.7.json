@@ -1,0 +1,94 @@
+{
+  "solver": 2,
+  "unitId": "L3.7",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "题干绝不出现具体数字和专名，全被考官抽干水分换成了高冷抽象概括词（`a financial obstacle / an early origin`）！Example: Drilling five-kilometre geothermal wells required an initial capital expenditure exceeding forty million pounds.",
+        "note": "Abstract financial terms in paragraph matching map to concrete currency symbols, large numbers, and spending words like budget/expenditure.",
+        "unitKey": "L3.7/slide/L3.7_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Acidic underground brine caused severe pipe corrosion, halting the first prototype turbine within months.",
+        "note": "'severe pipe corrosion' = engineering problem; 'halting' = interrupted; 'first prototype turbine' = early equipment trials.",
+        "unitKey": "L3.7/slide/L3.7_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "一旦卷面印着 `NB You may use any letter more than once`，就一定有某一段同时包含 2 道题的答案！",
+        "note": "NB means at least one paragraph is used more than once, typically a dense paragraph selected twice while shorter/transitional paragraphs may not be used.",
+        "unitKey": "L3.7/slide/L3.7_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Commercial geothermal electricity first began to originate in Tuscany in July 1904, when Prince Piero Ginori Conti coupled a reciprocating steam prototype to a dynamo that illuminated five incandescent bulbs.",
+        "note": "1904 prototype lighting five bulbs directly corresponds to 'the earliest experimental demonstration'.",
+        "unitKey": "L3.7/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "initial capital expenditure <-> upfront investment of £45 million",
+        "note": "capital expenditure paraphrases upfront investment with a concrete monetary figure.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "where the method originated <-> its historical origin in 1904 Tuscany",
+        "note": "originated paraphrases historical origin with year and place.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "a major technical obstacle <-> a severe engineering barrier",
+        "note": "major -> severe, technical -> engineering, obstacle -> barrier.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "uninterrupted power output <-> electricity generated without daily stops",
+        "note": "uninterrupted -> without daily stops, power output -> electricity generated.",
+        "unitKey": "L3.7/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "4,5",
+        "evidence": "题干：an explanation of a financial obstacle deterring private companies（需要寻找具象金钱线索的核心词为 financial 和 obstacle）",
+        "note": "Tokens 4 ('financial') and 5 ('obstacle') are the 2 core keywords prompting a scan for concrete monetary/financial barrier clues.",
+        "unitKey": "L3.7/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "Unlike offshore wind farms whose power output fluctuates wildly during calm summer weeks, lunar tidal currents surge through narrow coastal straits on a mathematically predictable timetable...",
+        "note": "Paragraph A contrasts tidal power with weather-dependent offshore wind farms; Paragraph B compares maintenance cost with solar parks without mentioning weather dependence.",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Saltwater barnacles and fast-moving abrasive sand trigger rapid blade corrosion... Hiring specialised heavy crane vessels for emergency repairs costs nearly £85,000 per day...",
+        "note": "Both the physical hazard (barnacles/abrasive sand causing blade corrosion) and the daily cost of repair vessels (£85,000 per day) appear in Paragraph B.",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph A: Unlike offshore wind farms whose power output fluctuates wildly... Paragraph B: ...making deep tidal arrays far pricier to service than land-based solar parks.",
+        "note": "The passage compares tidal predictability with offshore wind farms and servicing cost with land-based solar parks; it never compares electricity generation cost per kWh between tidal turbines and offshore wind farms.",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Lunar tidal currents surge through narrow straits on a mathematically predictable timetable, allowing grid operators to forecast electricity supply decades in advance.",
+        "note": "Mathematically predictable / forecast decades in advance matches accurately predict many years ahead of time. Note: options array was not explicitly included in material, so standard IELTS TFNG indexing (0: TRUE, 1: FALSE, 2: NOT GIVEN) is used.",
+        "unitKey": "L3.7/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Massive drilling expenditure and severe pipe corrosion remain major obstacles deterring widespread adoption of geothermal turbines.",
+        "evidence": "中文要求：庞大的钻探经费开支与严重的管道腐蚀仍然是阻碍地热普及的主要障碍。句法主干：Massive drilling expenditure and severe pipe corrosion (主语) + remain (系动词) + major obstacles (表语) + deterring widespread adoption of geothermal turbines (分词短语作后置定语).",
+        "note": "Excluded distractors 'unlike solar limitations' and 'originated in prototypes'; 'of geothermal turbines' supplies the '地热' reference in the Chinese prompt.",
+        "unitKey": "L3.7/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

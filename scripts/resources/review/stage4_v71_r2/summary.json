@@ -1,0 +1,3785 @@
+{
+  "label": "stage4_v71_r2",
+  "rubricFingerprint": "8ed8f2669fe709b8",
+  "configThresholds": {
+    "review_pass_min_dim_score": 3,
+    "review_first_pass_rate_min": 0.8,
+    "options_only_margin_over_random": 0.1,
+    "options_only_leak_attempts": 3,
+    "coverage_min_items_per_objective": 2,
+    "harper_errors_max": 0,
+    "cefr_out_of_range_max": {
+      "stage_1": 0.02,
+      "stage_2": 0.04,
+      "stage_3": 0.05,
+      "stage_4": 0.05,
+      "stage_5": 0.05,
+      "stage_6": 0.05
+    },
+    "cefr_stage_ceiling": {
+      "stage_1": "A2",
+      "stage_2": "B1",
+      "stage_3": "B2",
+      "stage_4": "B2",
+      "stage_5": "B2",
+      "stage_6": "B2"
+    },
+    "stage_audit_sample_rate": 0.1,
+    "stage_audit_max_veto_rate": 0.05,
+    "max_rewrite_rounds": 3,
+    "audio_wer_max": 0.05,
+    "audio_answer_word_accuracy": 1.0
+  },
+  "objective": {
+    "label": "stage4_v71_r2",
+    "lint13": {
+      "allPassed": true,
+      "passedCount": 17,
+      "totalRules": 17,
+      "rules": {
+        "L-LEN": {
+          "passed": true,
+          "hitCount": 39,
+          "totalCount": 343,
+          "summary": "cat_choice(4选1): 唯一最长 4/42 (9.5%, 阈值≤35%), 含并列 33/42 (78.6%) | comprehensionCheck(3选1): 唯一最长 6/60 (10.0%, 阈值≤43%), 含并列 16/60 (26.7%) | endurance_mcq(4选1): 唯一最长 0/33 (0.0%, 阈值≤35%), 含并列 3/33 (9.1%) | mcq_single(3选1): 唯一最长 0/9 (0.0%, 阈值≤43%), 含并列 1/9 (11.1%) | multi_question_passage(3选1): 唯一最长 3/19 (15.8%, 阈值≤43%), 含并列 9/19 (47.4%) | quickCheck(3选1): 唯一最长 26/180 (14.4%, 阈值≤43%), 含并列 61/180 (33.9%)"
+        },
+        "L-LEN2": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 343,
+          "summary": "超标 0/343 题"
+        },
+        "L-POS": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 343,
+          "summary": "cat_choice(4选1, 共42): A:10(24%), B:12(29%), C:10(24%), D:10(24%) | comprehensionCheck(3选1, 共60): A:21(35%), B:19(32%), C:20(33%) | endurance_mcq(4选1, 共33): A:9(27%), B:8(24%), C:8(24%), D:8(24%) | mcq_single(3选1, 共9): A:3(33%), B:3(33%), C:3(33%) | multi_question_passage(3选1, 共19): A:6(32%), B:6(32%), C:7(37%) | quickCheck(3选1, 共180): A:60(33%), B:60(33%), C:60(33%)"
+        },
+        "L-PAREN": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 1109,
+          "summary": "扫描 1109 个选项，命中 0 处"
+        },
+        "L-CHUNK": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 102,
+          "summary": "扫描 102 道连词成句，违规 0 题"
+        },
+        "L-LEAK": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 185,
+          "summary": "检查 185 处提示/题干，泄题 0 处"
+        },
+        "L-HINT": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 572,
+          "summary": "扫描 572 条题干，命中 0 处"
+        },
+        "L-TFNG": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 75,
+          "summary": "stage_3(共40): TRUE=13(32%), FALSE=14(35%), NOT GIVEN=13(32%) | stage_6(共35): TRUE=12(34%), FALSE=12(34%), NOT GIVEN=11(31%)"
+        },
+        "L-WC": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 60,
+          "summary": "stage_1: 中位 60词 (目标 50~70) | stage_2: 中位 95词 (目标 80~110) | stage_3: 中位 172词 (目标 150~220) | stage_4: 中位 187词 (目标 150~300) | stage_5: 中位 143词 (目标 120~180) | stage_6: 中位 832词 (目标 800~900)"
+        },
+        "L-STAGE": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 101,
+          "summary": "扫描 101 个文件，命中 0 处旧阶段表述"
+        },
+        "L-KIND": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 6,
+          "summary": "核查 6 节第 4 阶核心课，未达标 0 节"
+        },
+        "L-LEDGER": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 88,
+          "summary": "ledger=93.2h, 60课=93.25h, 6阶=93.4h | 不一致项 0 处"
+        },
+        "L-ANS": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 51,
+          "summary": "共 51 个 gap_completion 空位，违规 0 处"
+        },
+        "L-SRC": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 4903,
+          "summary": "核查 4903 条内容/词库条目，source 违规 0 处"
+        },
+        "L-BANNED": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 117,
+          "summary": "扫描 117 个文件，命中 0 处违禁词"
+        },
+        "L-UPSTREAM": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 738,
+          "summary": "对照本地上游基准（100句=100, my-ielts=746对, earthworm=2756句）核查 738 条，雷同 0 处"
+        },
+        "L-AUDIO": {
+          "passed": true,
+          "hitCount": 0,
+          "totalCount": 1,
+          "summary": "核查 1 个音频 sprite（共 20 句索引），部署总文件数 21/20,000，违规 0 处"
+        }
+      }
+    },
+    "syllablesAndStress": {
+      "totalVocab": 451,
+      "inCmudict": 447,
+      "syllableMismatchesCount": 7,
+      "stressMismatchesCount": 17,
+      "byStage": {
+        "stage_1": {
+          "total": 59,
+          "inCmudict": 58,
+          "syllableMismatches": 2,
+          "stressMismatches": 4
+        },
+        "stage_2": {
+          "total": 96,
+          "inCmudict": 96,
+          "syllableMismatches": 2,
+          "stressMismatches": 3
+        },
+        "stage_3": {
+          "total": 93,
+          "inCmudict": 93,
+          "syllableMismatches": 2,
+          "stressMismatches": 3
+        },
+        "stage_4": {
+          "total": 63,
+          "inCmudict": 63,
+          "syllableMismatches": 0,
+          "stressMismatches": 0
+        },
+        "stage_5": {
+          "total": 84,
+          "inCmudict": 82,
+          "syllableMismatches": 0,
+          "stressMismatches": 7
+        },
+        "stage_6": {
+          "total": 56,
+          "inCmudict": 55,
+          "syllableMismatches": 1,
+          "stressMismatches": 0
+        }
+      },
+      "syllableMismatchesSample": [
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.5",
+          "word": "convenient",
+          "declared": 4,
+          "syllables": [
+            "con",
+            "ve",
+            "ni",
+            "ent"
+          ],
+          "cmuSyllables": [
+            3
+          ]
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.8",
+          "word": "wednesday",
+          "declared": 3,
+          "syllables": [
+            "Wed",
+            "nes",
+            "day"
+          ],
+          "cmuSyllables": [
+            2
+          ]
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.5",
+          "word": "laboratory",
+          "declared": 5,
+          "syllables": [
+            "la",
+            "bor",
+            "a",
+            "to",
+            "ry"
+          ],
+          "cmuSyllables": [
+            4
+          ]
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.7",
+          "word": "vacuum",
+          "declared": 3,
+          "syllables": [
+            "vac",
+            "u",
+            "um"
+          ],
+          "cmuSyllables": [
+            2
+          ]
+        },
+        {
+          "stageId": "stage_3",
+          "lessonId": "L3.9",
+          "word": "mechanism",
+          "declared": 3,
+          "syllables": [
+            "mech",
+            "a",
+            "nism"
+          ],
+          "cmuSyllables": [
+            4
+          ]
+        },
+        {
+          "stageId": "stage_3",
+          "lessonId": "L3.12",
+          "word": "resilient",
+          "declared": 4,
+          "syllables": [
+            "re",
+            "sil",
+            "i",
+            "ent"
+          ],
+          "cmuSyllables": [
+            3
+          ]
+        },
+        {
+          "stageId": "stage_6",
+          "lessonId": "L6.6",
+          "word": "skepticism",
+          "declared": 3,
+          "syllables": [
+            "skep",
+            "ti",
+            "cism"
+          ],
+          "cmuSyllables": [
+            4
+          ]
+        }
+      ],
+      "stressMismatchesSample": [
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.3",
+          "word": "overcrowded",
+          "phonetic": "/ˌəʊvəˈkraʊdɪd/",
+          "ipaStressIdx": 2,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.3",
+          "word": "underestimate",
+          "phonetic": "/ˌʌndərˈestɪmeɪt/",
+          "ipaStressIdx": 2,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.6",
+          "word": "overtake",
+          "phonetic": "/ˌəʊvəˈteɪk/",
+          "ipaStressIdx": 2,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.8",
+          "word": "brochure",
+          "phonetic": "/ˈbrəʊʃə(r)/",
+          "ipaStressIdx": 0,
+          "cmuStressIdx": [
+            1
+          ]
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.5",
+          "word": "laboratory",
+          "phonetic": "/ləˈbɒrətri/",
+          "ipaStressIdx": 1,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.8",
+          "word": "orientation",
+          "phonetic": "/ˌɔːriənˈteɪʃn/",
+          "ipaStressIdx": 2,
+          "cmuStressIdx": [
+            3
+          ]
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.12",
+          "word": "infrastructure",
+          "phonetic": "/ˈɪnfrəstrʌktʃə(r)/",
+          "ipaStressIdx": 0,
+          "cmuStressIdx": [
+            2
+          ]
+        },
+        {
+          "stageId": "stage_3",
+          "lessonId": "L3.5",
+          "word": "outweigh",
+          "phonetic": "/ˌaʊtˈweɪ/",
+          "ipaStressIdx": 1,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_3",
+          "lessonId": "L3.9",
+          "word": "overlook",
+          "phonetic": "/ˌəʊvəˈlʊk/",
+          "ipaStressIdx": 2,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_3",
+          "lessonId": "L3.10",
+          "word": "undermine",
+          "phonetic": "/ˌʌndəˈmaɪn/",
+          "ipaStressIdx": 2,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_5",
+          "lessonId": "L5.2",
+          "word": "overtake",
+          "phonetic": "/ˌəʊvəˈteɪk/",
+          "ipaStressIdx": 2,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_5",
+          "lessonId": "L5.2",
+          "word": "plateau",
+          "phonetic": "/ˈplætəʊ/",
+          "ipaStressIdx": 0,
+          "cmuStressIdx": [
+            1
+          ]
+        },
+        {
+          "stageId": "stage_5",
+          "lessonId": "L5.4",
+          "word": "relocate",
+          "phonetic": "/ˌriːləʊˈkeɪt/",
+          "ipaStressIdx": 2,
+          "cmuStressIdx": [
+            1
+          ]
+        },
+        {
+          "stageId": "stage_5",
+          "lessonId": "L5.6",
+          "word": "outweigh",
+          "phonetic": "/ˌaʊtˈweɪ/",
+          "ipaStressIdx": 1,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_5",
+          "lessonId": "L5.6",
+          "word": "mandate",
+          "phonetic": "/mænˈdeɪt/",
+          "ipaStressIdx": 1,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_5",
+          "lessonId": "L5.8",
+          "word": "overlook",
+          "phonetic": "/ˌəʊvəˈlʊk/",
+          "ipaStressIdx": 2,
+          "cmuStressIdx": [
+            0
+          ]
+        },
+        {
+          "stageId": "stage_5",
+          "lessonId": "L5.10",
+          "word": "overshadow",
+          "phonetic": "/ˌəʊvəˈʃædəʊ/",
+          "ipaStressIdx": 2,
+          "cmuStressIdx": [
+            0
+          ]
+        }
+      ]
+    },
+    "morphemeWhitelist": {
+      "whitelistVersion": 2,
+      "whitelistReviewStatus": "approved_9_1_round2",
+      "totalVocab": 451,
+      "withMorphemeSplit": 388,
+      "violationsCount": 183,
+      "byStage": {
+        "stage_1": {
+          "total": 59,
+          "withSplit": 59,
+          "violations": 23
+        },
+        "stage_2": {
+          "total": 96,
+          "withSplit": 95,
+          "violations": 52
+        },
+        "stage_3": {
+          "total": 93,
+          "withSplit": 89,
+          "violations": 47
+        },
+        "stage_4": {
+          "total": 63,
+          "withSplit": 13,
+          "violations": 0
+        },
+        "stage_5": {
+          "total": 84,
+          "withSplit": 82,
+          "violations": 32
+        },
+        "stage_6": {
+          "total": 56,
+          "withSplit": 50,
+          "violations": 29
+        }
+      },
+      "violationsSample": [
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.1",
+          "word": "pronunciation",
+          "parsedParts": [
+            "pro",
+            "nun",
+            "ciation"
+          ],
+          "disallowedParts": [
+            "ciation"
+          ],
+          "morphemeTip": "pro(向前发出) + nun(注意没有字母 o！) + ciation ➔ 单词与句子的标准发音"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.1",
+          "word": "accent",
+          "parsedParts": [
+            "ac",
+            "cent"
+          ],
+          "disallowedParts": [
+            "ac"
+          ],
+          "morphemeTip": "ac(强调) + cent(唱诵腔调) ➔ 不同地区的说话腔调 ➔ 口音、重音（雅思常含英澳美多国口音）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.1",
+          "word": "syllable",
+          "parsedParts": [
+            "syl",
+            "la",
+            "ble"
+          ],
+          "disallowedParts": [
+            "syl",
+            "la",
+            "ble"
+          ],
+          "morphemeTip": "syl(合在一起) + la + ble ➔ 一个元音撑起的一拍声音积木 ➔ 音节（注意双写 l）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.1",
+          "word": "rhythm",
+          "parsedParts": [
+            "rhy",
+            "thm"
+          ],
+          "disallowedParts": [
+            "rhy",
+            "thm"
+          ],
+          "morphemeTip": "rhy(流动) + thm ➔ 英语强弱交替的说话节拍与节奏（拼写硬核词：rh 开头 + y + thm！）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.2",
+          "word": "accommodation",
+          "parsedParts": [
+            "ac",
+            "commod",
+            "ation"
+          ],
+          "disallowedParts": [
+            "ac",
+            "commod"
+          ],
+          "morphemeTip": "ac(去) + commod(便利空间) + ation(名词尾巴) ➔ 住宿空间（牢记：双写 c 和 m，且不可数！）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.2",
+          "word": "application",
+          "parsedParts": [
+            "ap",
+            "plic",
+            "ation"
+          ],
+          "disallowedParts": [
+            "ap"
+          ],
+          "morphemeTip": "ap + plic(折叠/投递表格) + ation(名词尾巴) ➔ 递交上去的申请表、申请"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.2",
+          "word": "environment",
+          "parsedParts": [
+            "en",
+            "viron",
+            "ment"
+          ],
+          "disallowedParts": [
+            "viron"
+          ],
+          "morphemeTip": "en(在…里) + viron(环绕四周) + ment(名词尾巴) ➔ 环绕我们的自然与生活环境（别漏写中间 n！）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.2",
+          "word": "alternative",
+          "parsedParts": [
+            "alternus",
+            "native"
+          ],
+          "disallowedParts": [
+            "alternus"
+          ],
+          "morphemeTip": "源自拉丁语 alternus（轮流的、另一选择的，与词根 alter『另一个』同源）+ 形容词后缀 -ative，与 native 无关"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.4",
+          "word": "register",
+          "parsedParts": [
+            "reg",
+            "is",
+            "ter"
+          ],
+          "disallowedParts": [
+            "is"
+          ],
+          "morphemeTip": "reg(规则/名册) + is + ter ➔ 把名字正式记入名册 ➔ 注册、登记、选课"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.4",
+          "word": "schedule",
+          "parsedParts": [
+            "sched",
+            "ule"
+          ],
+          "disallowedParts": [
+            "sched",
+            "ule"
+          ],
+          "morphemeTip": "sched(时间清单) + ule ➔ 排好的日程表、课表（英音读 /ˈʃedjuːl/，美音读 /ˈskedʒuːl/，听力两种都要认出！）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.4",
+          "word": "campus",
+          "parsedParts": [
+            "camp",
+            "us"
+          ],
+          "disallowedParts": [
+            "us"
+          ],
+          "morphemeTip": "camp(场地/营地) + us ➔ 大学教学与生活的一整片园区 ➔ 大学校园（搭配 on campus）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.4",
+          "word": "advisor",
+          "parsedParts": [
+            "advis",
+            "or"
+          ],
+          "disallowedParts": [
+            "advis"
+          ],
+          "morphemeTip": "advis(给建议 advise) + or(表示人) ➔ 为选课和论文提建议的学业导师、顾问"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.5",
+          "word": "facility",
+          "parsedParts": [
+            "facil",
+            "ity"
+          ],
+          "disallowedParts": [
+            "facil"
+          ],
+          "morphemeTip": "facil(容易便利) + ity(名词尾巴) ➔ 让市民生活便利的场馆与器材 ➔ 设施（复数 y 变 ies：facilities）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.5",
+          "word": "pedestrian",
+          "parsedParts": [
+            "ped",
+            "estrian"
+          ],
+          "disallowedParts": [
+            "estrian"
+          ],
+          "morphemeTip": "ped(脚，联想到脚踏板 pedal) + estrian(…的人) ➔ 靠双脚走路出行的人 ➔ 行人（地图题高频词 pedestrian zone 步行街）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.5",
+          "word": "district",
+          "parsedParts": [
+            "dis",
+            "trict"
+          ],
+          "disallowedParts": [
+            "trict"
+          ],
+          "morphemeTip": "dis(划分开) + trict(拉出界限) ➔ 城市里按功能划分出的片区 ➔ 区、行政区（如 financial district 金融区）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.5",
+          "word": "convenient",
+          "parsedParts": [
+            "con",
+            "veni",
+            "ent"
+          ],
+          "disallowedParts": [
+            "veni"
+          ],
+          "morphemeTip": "con(汇聚) + veni(来到) + ent(形容词) ➔ 交通四通八达省时省力的 ➔ 便利的（切记主语常是事物/交通，别写 I am convenient！）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.6",
+          "word": "expand",
+          "parsedParts": [
+            "ex",
+            "pand"
+          ],
+          "disallowedParts": [
+            "pand"
+          ],
+          "morphemeTip": "ex(向外) + pand(摊开伸展) ➔ 向外扩张、扩大规模（过去式/过去分词：expanded）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.7",
+          "word": "avenue",
+          "parsedParts": [
+            "av",
+            "e",
+            "nue"
+          ],
+          "disallowedParts": [
+            "av",
+            "nue"
+          ],
+          "morphemeTip": "av + e + nue ➔ 城市宽阔的林荫大道（听力地址填空高频词，作路名专名时写 Avenue）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.8",
+          "word": "February",
+          "parsedParts": [
+            "feb",
+            "ru",
+            "ar",
+            "y"
+          ],
+          "disallowedParts": [
+            "ru"
+          ],
+          "morphemeTip": "Feb + ru + ar + y ➔ 两个 r 前后对称呼应（ru + ar），彻底治好漏写第一个 r 的老毛病！"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.8",
+          "word": "October",
+          "parsedParts": [
+            "octo",
+            "ber"
+          ],
+          "disallowedParts": [
+            "octo",
+            "ber"
+          ],
+          "morphemeTip": "Octo(古罗马历八月) + ber ➔ 现行公历十月（首字母大写！）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.8",
+          "word": "exhibition",
+          "parsedParts": [
+            "ex",
+            "hibi",
+            "tion"
+          ],
+          "disallowedParts": [
+            "hibi"
+          ],
+          "morphemeTip": "ex(向外摆出) + hibi(展示，注意 h 不发音！) + tion ➔ 展览会（元音 /e/ 开头，空前常配冠词 an！）"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.8",
+          "word": "brochure",
+          "parsedParts": [
+            "bro",
+            "chure"
+          ],
+          "disallowedParts": [
+            "chure"
+          ],
+          "morphemeTip": "bro + chure(ch 发 /ʃ/，千万别错写成 sh！) ➔ 景点、博物馆或酒店印制的精美宣传小册子"
+        },
+        {
+          "stageId": "stage_1",
+          "lessonId": "L1.8",
+          "word": "entrance",
+          "parsedParts": [
+            "entr",
+            "ance"
+          ],
+          "disallowedParts": [
+            "entr"
+          ],
+          "morphemeTip": "entr(进入 enter) + ance(名词尾巴) ➔ 展馆大门入口；亦可指入场费（entrance fee）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.1",
+          "word": "resident",
+          "parsedParts": [
+            "resid",
+            "ent"
+          ],
+          "disallowedParts": [
+            "resid"
+          ],
+          "morphemeTip": "resid(居住 reside) + ent(表示人) ➔ 长期居住在某地的人 ➔ 居民、住户"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.1",
+          "word": "pollution",
+          "parsedParts": [
+            "pollut",
+            "ion"
+          ],
+          "disallowedParts": [
+            "pollut"
+          ],
+          "morphemeTip": "pollut(污染 pollute) + ion(名词尾巴) ➔ 污染（牢记不可数，绝不加 s！）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.1",
+          "word": "policy",
+          "parsedParts": [
+            "polic",
+            "y"
+          ],
+          "disallowedParts": [
+            "polic"
+          ],
+          "morphemeTip": "polic(治理城邦) + y ➔ 政府出台的治理政策、方针（复数 y 变 ies：policies）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.1",
+          "word": "habitat",
+          "parsedParts": [
+            "habit",
+            "at"
+          ],
+          "disallowedParts": [
+            "at"
+          ],
+          "morphemeTip": "habit(栖息居住) + at ➔ 野生动植物繁衍生息的自然家园 ➔ 栖息地"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.2",
+          "word": "assumption",
+          "parsedParts": [
+            "as",
+            "sump",
+            "tion"
+          ],
+          "disallowedParts": [
+            "as"
+          ],
+          "morphemeTip": "as + sump(拿来假定 assume) + tion ➔ 未经充分证实就默认成立的“假定、臆断”（the assumption that...）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.2",
+          "word": "consensus",
+          "parsedParts": [
+            "con",
+            "sens",
+            "us"
+          ],
+          "disallowedParts": [
+            "us"
+          ],
+          "morphemeTip": "con(共同一致) + sens(感觉看法 sense) + us ➔ 大家看法达成一致 ➔ 共识、一致意见（搭配 reach a consensus）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.2",
+          "word": "controversy",
+          "parsedParts": [
+            "contro",
+            "vers",
+            "y"
+          ],
+          "disallowedParts": [
+            "contro"
+          ],
+          "morphemeTip": "contro(针锋相对 contra) + vers(转向) + y ➔ 各方观点对着干 ➔ 公开争论、争议"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.2",
+          "word": "phenomenon",
+          "parsedParts": [
+            "phenomen",
+            "on"
+          ],
+          "disallowedParts": [
+            "phenomen",
+            "on"
+          ],
+          "morphemeTip": "phenomen(显现出来的迹象) + on ➔ 社会或自然现象（特殊复数必记：phenomena！）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.2",
+          "word": "investigate",
+          "parsedParts": [
+            "in",
+            "vestig",
+            "ate"
+          ],
+          "disallowedParts": [
+            "vestig"
+          ],
+          "morphemeTip": "in(深入进去) + vestig(追踪脚印痕迹) + ate(动词) ➔ 顺着线索深入调查研究（后面常接 whether 宾语从句）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.2",
+          "word": "skeptical",
+          "parsedParts": [
+            "skept",
+            "ical"
+          ],
+          "disallowedParts": [
+            "skept"
+          ],
+          "morphemeTip": "skept(仔细审视怀疑) + ical(形容词) ➔ 持怀疑态度的（英式亦拼作 sceptical，阅读态度题必考词！）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.3",
+          "word": "although",
+          "parsedParts": [
+            "al",
+            "though"
+          ],
+          "disallowedParts": [
+            "al"
+          ],
+          "morphemeTip": "al(全部) + though(尽管) ➔ 虽然、尽管（语法死规矩：用了它，后半句绝不再写 but！）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.3",
+          "word": "whereas",
+          "parsedParts": [
+            "where",
+            "as"
+          ],
+          "disallowedParts": [
+            "as"
+          ],
+          "morphemeTip": "where(在…处) + as(正如) ➔ 反观另一方则是… ➔ 然而、鉴于（小作文双组数据对比王牌连词）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.3",
+          "word": "deteriorate",
+          "parsedParts": [
+            "de",
+            "terio",
+            "rate"
+          ],
+          "disallowedParts": [
+            "terio"
+          ],
+          "morphemeTip": "de(一路往下滑) + terio(更糟) + rate ➔ 状况不断变糟 ➔ 恶化、退化（阅读与写作替换 get worse 头号高分动词！）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.3",
+          "word": "beneficial",
+          "parsedParts": [
+            "bene",
+            "ficial"
+          ],
+          "disallowedParts": [
+            "ficial"
+          ],
+          "morphemeTip": "bene(好，同源 benefit) + ficial(形容词) ➔ 带来益处的 ➔ 有益的（搭配 be beneficial to，彻底告别小学生词 good！）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.3",
+          "word": "initial",
+          "parsedParts": [
+            "in",
+            "it",
+            "ial"
+          ],
+          "disallowedParts": [
+            "it"
+          ],
+          "morphemeTip": "in(刚迈入) + it(走) + ial ➔ 起步阶段的 ➔ 最初的、初期的（常搭配 initial investment 初期投资）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.4",
+          "word": "efficiency",
+          "parsedParts": [
+            "ef",
+            "fic",
+            "iency"
+          ],
+          "disallowedParts": [
+            "ef",
+            "fic",
+            "iency"
+          ],
+          "morphemeTip": "ef(出成果) + fic(做) + iency(名词) ➔ 投入最少产出最多的运作效率（注意双写 f）"
+        },
+        {
+          "stageId": "stage_2",
+          "lessonId": "L2.4",
+          "word": "productivity",
+          "parsedParts": [
+            "product",
+            "iv",
+            "ity"
+          ],
+          "disallowedParts": [
+            "iv"
+          ],
+          "morphemeTip": "product(产出) + iv + ity(名词尾巴) ➔ 员工或工厂单位时间的产出能力 ➔ 生产力、生产率"
+        }
+      ]
+    },
+    "harper": {
+      "engine": "harper.js@3.2.0",
+      "dialect": "British",
+      "checkedTexts": 1329,
+      "rawIssues": 481,
+      "exemptedCount": 0,
+      "totalIssues": 481,
+      "byKind": {
+        "Spelling": 297,
+        "WordChoice": 16,
+        "Typo": 81,
+        "Grammar": 3,
+        "Capitalization": 3,
+        "Miscellaneous": 1,
+        "Redundancy": 1,
+        "Readability": 56,
+        "Formatting": 19,
+        "Style": 2,
+        "Agreement": 1,
+        "Regionalism": 1
+      },
+      "byStage": {
+        "stage_1": {
+          "totalIssues": 6,
+          "byKind": {
+            "Spelling": 4,
+            "WordChoice": 2
+          }
+        },
+        "stage_2": {
+          "totalIssues": 9,
+          "byKind": {
+            "Spelling": 7,
+            "WordChoice": 2
+          }
+        },
+        "stage_3": {
+          "totalIssues": 177,
+          "byKind": {
+            "Typo": 33,
+            "Grammar": 2,
+            "Spelling": 122,
+            "WordChoice": 5,
+            "Capitalization": 3,
+            "Miscellaneous": 1,
+            "Redundancy": 1,
+            "Readability": 6,
+            "Formatting": 3,
+            "Style": 1
+          }
+        },
+        "stage_4": {
+          "totalIssues": 0,
+          "byKind": {}
+        },
+        "stage_5": {
+          "totalIssues": 18,
+          "byKind": {
+            "Spelling": 9,
+            "Readability": 5,
+            "Typo": 4
+          }
+        },
+        "stage_6": {
+          "totalIssues": 267,
+          "byKind": {
+            "Spelling": 153,
+            "Readability": 45,
+            "Typo": 44,
+            "Agreement": 1,
+            "Formatting": 15,
+            "WordChoice": 6,
+            "Style": 1,
+            "Grammar": 1,
+            "Regionalism": 1
+          }
+        },
+        "placement": {
+          "totalIssues": 4,
+          "byKind": {
+            "Spelling": 2,
+            "WordChoice": 1,
+            "Formatting": 1
+          }
+        }
+      },
+      "issuesSample": [
+        {
+          "id": "L1.1/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "center",
+          "message": "Did you mean to spell `center` this way?",
+          "suggestions": [
+            "centre",
+            "canter",
+            "censer"
+          ],
+          "snippet": "At the campus audio center, new learners improve their English pronunciation through daily listening drills. First, a tutor plays a short di"
+        },
+        {
+          "id": "L1.6/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "neighboring",
+          "message": "Did you mean `neighbouring`?",
+          "suggestions": [
+            "neighbouring"
+          ],
+          "snippet": "In 2012, paper book borrowing declined gradually across municipal libraries, and electronic downloads finally overtook printed loans in 2018"
+        },
+        {
+          "id": "L1.7/slide/L1.7_s3#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "SW18",
+          "message": "Did you mean to spell `SW18` this way?",
+          "suggestions": [
+            "Swam",
+            "Swan",
+            "Swap"
+          ],
+          "snippet": "Write the hostel address as Oak Avenue, postcode SW18 4PB."
+        },
+        {
+          "id": "L1.7/slide/L1.7_s3#t0",
+          "kind": "WordChoice",
+          "kindPretty": "Word Choice",
+          "problemText": "PB",
+          "message": "Did you mean `petabytes`?",
+          "suggestions": [
+            " petabytes"
+          ],
+          "snippet": "Write the hostel address as Oak Avenue, postcode SW18 4PB."
+        },
+        {
+          "id": "L1.7/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "MK14",
+          "message": "Did you mean to spell `MK14` this way?",
+          "suggestions": [
+            "Mkay",
+            "Mks",
+            "M1"
+          ],
+          "snippet": "Before arrival, every guest spells their surname clearly on the registration card at the front desk. Our riverside hostel stands on Park Ave"
+        },
+        {
+          "id": "L1.7/microReading#t0",
+          "kind": "WordChoice",
+          "kindPretty": "Word Choice",
+          "problemText": "PB",
+          "message": "Did you mean `petabytes`?",
+          "suggestions": [
+            " petabytes"
+          ],
+          "snippet": "Before arrival, every guest spells their surname clearly on the registration card at the front desk. Our riverside hostel stands on Park Ave"
+        },
+        {
+          "id": "L2.2/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "skeptical",
+          "message": "Did you mean `sceptical`?",
+          "suggestions": [
+            "sceptical"
+          ],
+          "snippet": "In recent years, this classroom phenomenon observed across secondary schools has sparked intense controversy among digital curriculum educat"
+        },
+        {
+          "id": "L2.2/drill/4:causal_chain_builder#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "skeptical",
+          "message": "Did you mean `sceptical`?",
+          "suggestions": [
+            "sceptical"
+          ],
+          "snippet": "Scholars remain skeptical about the old assumption, investigate whether screens harm focus, and reach a new consensus."
+        },
+        {
+          "id": "L2.3/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "aging",
+          "message": "Did you mean to spell `aging` this way?",
+          "suggestions": [
+            "acing",
+            "ageing",
+            "agings"
+          ],
+          "snippet": "Although battery buses demand substantial initial investment from municipal budgets, clean public fleets prove highly beneficial for crowded"
+        },
+        {
+          "id": "L2.3/drill/3:dual_mode_sentence_builder#t0",
+          "kind": "WordChoice",
+          "kindPretty": "Word Choice",
+          "problemText": "news feeds",
+          "message": "Did you mean the closed compound noun “newsfeeds”?",
+          "suggestions": [
+            "newsfeeds"
+          ],
+          "snippet": "Older citizens prefer printed newspapers, whereas young adults rely on digital news feeds."
+        },
+        {
+          "id": "L2.9/slide/L2.9_s3#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "harbor",
+          "message": "Did you mean to spell `harbor` this way?",
+          "suggestions": [
+            "harbour",
+            "arbor",
+            "harrow"
+          ],
+          "snippet": "Tourists buy travel insurance online and browse handmade souvenirs at the harbor."
+        },
+        {
+          "id": "L2.9/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "harbor",
+          "message": "Did you mean to spell `harbor` this way?",
+          "suggestions": [
+            "harbour",
+            "arbor",
+            "harrow"
+          ],
+          "snippet": "Before morning departure, each passenger arranges personal travel insurance online and leaves oversized baggage tagged clearly at hotel rece"
+        },
+        {
+          "id": "L2.9/drill/2:guided_listening_cloze#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "harbor",
+          "message": "Did you mean to spell `harbor` this way?",
+          "suggestions": [
+            "harbour",
+            "arbor",
+            "harrow"
+          ],
+          "snippet": "Visitors can purchase local handmade souvenirs at the harbor gift market."
+        },
+        {
+          "id": "L2.10/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "center",
+          "message": "Did you mean to spell `center` this way?",
+          "suggestions": [
+            "centre",
+            "canter",
+            "censer"
+          ],
+          "snippet": "Students experiencing flu symptoms that persist beyond two days should book an online appointment at the campus medical center. During clini"
+        },
+        {
+          "id": "L2.10/microReading#t0",
+          "kind": "WordChoice",
+          "kindPretty": "Word Choice",
+          "problemText": "emphasize",
+          "message": "`emphasize` is a verb, the noun should be `emphasis`.",
+          "suggestions": [
+            "emphasis"
+          ],
+          "snippet": "Students experiencing flu symptoms that persist beyond two days should book an online appointment at the campus medical center. During clini"
+        },
+        {
+          "id": "L3.1/microReading#t0",
+          "kind": "Typo",
+          "kindPretty": "Typo",
+          "problemText": "snowmelt",
+          "message": "`snowmelt` should probably be written as `snow melt`.",
+          "suggestions": [
+            "snow melt"
+          ],
+          "snippet": "For centuries, indigenous wildflowers remained remarkably abundant across high alpine valleys where nomadic shepherds grazed small flocks on"
+        },
+        {
+          "id": "L3.1/microReading#t0",
+          "kind": "Grammar",
+          "kindPretty": "Grammar",
+          "problemText": "crowded",
+          "message": "Use the base form of the verb with \"did\".",
+          "suggestions": [
+            "crowd",
+            "crow"
+          ],
+          "snippet": "For centuries, indigenous wildflowers remained remarkably abundant across high alpine valleys where nomadic shepherds grazed small flocks on"
+        },
+        {
+          "id": "L3.1/microReading#t0",
+          "kind": "Typo",
+          "kindPretty": "Typo",
+          "problemText": "streamside",
+          "message": "`streamside` should probably be written as `stream side`.",
+          "suggestions": [
+            "stream side"
+          ],
+          "snippet": "For centuries, indigenous wildflowers remained remarkably abundant across high alpine valleys where nomadic shepherds grazed small flocks on"
+        },
+        {
+          "id": "L3.1/drill/2:tfng_guided#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "Hydrological",
+          "message": "Did you mean `Horological`?",
+          "suggestions": [
+            "Horological"
+          ],
+          "snippet": "Hydrological records collected across forty weather stations reveal a striking contrast between surface weather and subterranean aquifers. W"
+        },
+        {
+          "id": "L3.1/drill/2:tfng_guided#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "artesianally",
+          "message": "Did you mean to spell `artesianally` this way?",
+          "suggestions": [
+            "artificially",
+            "artisanal",
+            "artistically"
+          ],
+          "snippet": "Hydrological records collected across forty weather stations reveal a striking contrast between surface weather and subterranean aquifers. W"
+        },
+        {
+          "id": "L3.1/drill/2:tfng_guided#t0",
+          "kind": "WordChoice",
+          "kindPretty": "Word Choice",
+          "problemText": "water boards",
+          "message": "Did you mean the closed compound noun “waterboards”?",
+          "suggestions": [
+            "waterboards"
+          ],
+          "snippet": "Hydrological records collected across forty weather stations reveal a striking contrast between surface weather and subterranean aquifers. W"
+        },
+        {
+          "id": "L3.2/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "gutta",
+          "message": "Did you mean to spell `gutta` this way?",
+          "suggestions": [
+            "gotta",
+            "gutty",
+            "gut's"
+          ],
+          "snippet": "Before 1850, seldom did maritime merchants receive overseas commodity quotes in less than three months, because wooden mail packets remained"
+        },
+        {
+          "id": "L3.2/microReading#t0",
+          "kind": "Typo",
+          "kindPretty": "Typo",
+          "problemText": "percha",
+          "message": "`percha` should possibly be written as `perch a`.",
+          "suggestions": [
+            "perch a"
+          ],
+          "snippet": "Before 1850, seldom did maritime merchants receive overseas commodity quotes in less than three months, because wooden mail packets remained"
+        },
+        {
+          "id": "L3.2/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "Lloyds",
+          "message": "Did you mean to spell `Lloyds` this way?",
+          "suggestions": [
+            "Lloyd's",
+            "Lloyd",
+            "Loyd's"
+          ],
+          "snippet": "Before 1850, seldom did maritime merchants receive overseas commodity quotes in less than three months, because wooden mail packets remained"
+        },
+        {
+          "id": "L3.2/drill/0:svo_spotter#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "Brunel",
+          "message": "Did you mean to spell `Brunel` this way?",
+          "suggestions": [
+            "Brunei",
+            "Brunet",
+            "Brine"
+          ],
+          "snippet": "In 1866, engineer Brunel dramatically improved transatlantic cargo efficiency."
+        },
+        {
+          "id": "L3.2/drill/4:dual_mode_sentence_builder#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "gutta",
+          "message": "Did you mean to spell `gutta` this way?",
+          "suggestions": [
+            "gotta",
+            "gutty",
+            "gut's"
+          ],
+          "snippet": "Once inventors secured patent rights for gutta-percha rubber, visual coastal beacons rapidly became obsolete."
+        },
+        {
+          "id": "L3.2/drill/4:dual_mode_sentence_builder#t0",
+          "kind": "Typo",
+          "kindPretty": "Typo",
+          "problemText": "percha",
+          "message": "`percha` should possibly be written as `perch a`.",
+          "suggestions": [
+            "perch a"
+          ],
+          "snippet": "Once inventors secured patent rights for gutta-percha rubber, visual coastal beacons rapidly became obsolete."
+        },
+        {
+          "id": "L3.3/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "BCE",
+          "message": "Did you mean to spell `BCE` this way?",
+          "suggestions": [
+            "Be",
+            "Bee",
+            "Bye"
+          ],
+          "snippet": "In 1996, regional archaeologists began to excavate a network of deep limestone caves bordering an arid desert plateau where annual rainfall "
+        },
+        {
+          "id": "L3.3/microReading#t0",
+          "kind": "Typo",
+          "kindPretty": "Typo",
+          "problemText": "microclimate",
+          "message": "`microclimate` should probably be written as `micro climate`.",
+          "suggestions": [
+            "micro climate"
+          ],
+          "snippet": "In 1996, regional archaeologists began to excavate a network of deep limestone caves bordering an arid desert plateau where annual rainfall "
+        },
+        {
+          "id": "L3.3/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "lapis",
+          "message": "Did you mean to spell `lapis` this way?",
+          "suggestions": [
+            "lap's",
+            "lapins",
+            "laps"
+          ],
+          "snippet": "In 1996, regional archaeologists began to excavate a network of deep limestone caves bordering an arid desert plateau where annual rainfall "
+        },
+        {
+          "id": "L3.3/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "lazuli",
+          "message": "Did you mean to spell `lazuli` this way?",
+          "suggestions": [
+            "lazily",
+            "Pauli"
+          ],
+          "snippet": "In 1996, regional archaeologists began to excavate a network of deep limestone caves bordering an arid desert plateau where annual rainfall "
+        },
+        {
+          "id": "L3.3/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "Multispectral",
+          "message": "Did you mean to spell `Multispectral` this way?",
+          "suggestions": [],
+          "snippet": "In 1996, regional archaeologists began to excavate a network of deep limestone caves bordering an arid desert plateau where annual rainfall "
+        },
+        {
+          "id": "L3.3/drill/3:gap_completion#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "CE",
+          "message": "Did you mean to spell `CE` this way?",
+          "suggestions": [
+            "Cc",
+            "Cf",
+            "Cg"
+          ],
+          "snippet": "When Mount Vesuvius erupted in 79 CE, blasts of superheated gas carbonised eighteen hundred papyrus scrolls stored inside a seaside villa at"
+        },
+        {
+          "id": "L3.3/drill/3:gap_completion#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "tuff",
+          "message": "Did you mean to spell `tuff` this way?",
+          "suggestions": [
+            "turf",
+            "tiff",
+            "toff"
+          ],
+          "snippet": "When Mount Vesuvius erupted in 79 CE, blasts of superheated gas carbonised eighteen hundred papyrus scrolls stored inside a seaside villa at"
+        },
+        {
+          "id": "L3.3/drill/4:tfng_guided#t0",
+          "kind": "Typo",
+          "kindPretty": "Typo",
+          "problemText": "meltwater",
+          "message": "`meltwater` should probably be written as `melt water`.",
+          "suggestions": [
+            "melt water"
+          ],
+          "snippet": "Permafrost burial mounds across the high Eurasian steppe remained frozen year-round for more than twenty-four centuries. In recent summers, "
+        },
+        {
+          "id": "L3.3/drill/4:tfng_guided#t1",
+          "kind": "Typo",
+          "kindPretty": "Typo",
+          "problemText": "meltwater",
+          "message": "`meltwater` should probably be written as `melt water`.",
+          "suggestions": [
+            "melt water"
+          ],
+          "snippet": "Ancient leather and wool objects remain undamaged even after meltwater enters the timber tombs."
+        },
+        {
+          "id": "L3.4/microReading#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "hippocampal",
+          "message": "Did you mean `hippocampus`?",
+          "suggestions": [
+            "hippocampus"
+          ],
+          "snippet": "Controlled clinical trials demonstrate that chronic sleep deprivation — defined as obtaining fewer than five hours of rest per night across "
+        },
+        {
+          "id": "L3.4/drill/1:tfng_guided#t1",
+          "kind": "WordChoice",
+          "kindPretty": "Word Choice",
+          "problemText": "to",
+          "message": "Use `too` here to mean ‘also’ or an excessive degree.",
+          "suggestions": [
+            "too"
+          ],
+          "snippet": "In the majority of cases, memory impairments linked to sleep loss can be restored to normal."
+        },
+        {
+          "id": "L3.4/drill/2:tfng_guided#t0",
+          "kind": "Typo",
+          "kindPretty": "Typo",
+          "problemText": "forebrain",
+          "message": "`forebrain` should probably be written as `fore brain`.",
+          "suggestions": [
+            "fore brain"
+          ],
+          "snippet": "Many university students rely on concentrated espresso shots during exam weeks to push through late-night revision sessions in brightly lit "
+        },
+        {
+          "id": "L3.4/drill/2:tfng_guided#t0",
+          "kind": "Spelling",
+          "kindPretty": "Spelling",
+          "problemText": "unrefreshed",
+          "message": "Did you mean `refreshed`?",
+          "suggestions": [
+            "refreshed"
+          ],
+          "snippet": "Many university students rely on concentrated espresso shots during exam weeks to push through late-night revision sessions in brightly lit "
+        }
+      ]
+    },
+    "cefr": {
+      "stage_1": {
+        "ceiling": "A2",
+        "threshold": 0.02,
+        "microReadingCount": 8,
+        "readingDrillPassageCount": 0,
+        "microReadingRawMean": 0.2619,
+        "microReadingUnglossedMean": 0.1701,
+        "microReadingPassRawCount": 0,
+        "microReadingPassUnglossedCount": 0,
+        "allPassRawCount": 0,
+        "allPassUnglossedCount": 0,
+        "allTotalTexts": 8,
+        "worstMicroReadings": [
+          {
+            "tokens": 58,
+            "rawOorCount": 17,
+            "rawOorRatio": 0.2931,
+            "unglossedOorCount": 12,
+            "unglossedOorRatio": 0.2069,
+            "uniqueUnglossed": [
+              "archives",
+              "attract",
+              "community",
+              "curious",
+              "electronic",
+              "hubs",
+              "loans",
+              "municipal",
+              "neighboring",
+              "overtook",
+              "popularity",
+              "workshops"
+            ],
+            "lessonId": "L1.6",
+            "passRaw": false,
+            "passUnglossed": false
+          },
+          {
+            "tokens": 58,
+            "rawOorCount": 15,
+            "rawOorRatio": 0.2586,
+            "unglossedOorCount": 12,
+            "unglossedOorRatio": 0.2069,
+            "uniqueUnglossed": [
+              "amateur",
+              "basement",
+              "central",
+              "courtyard",
+              "curators",
+              "friendly",
+              "lighting",
+              "lockers",
+              "municipal",
+              "safety",
+              "sculpture",
+              "workshop"
+            ],
+            "lessonId": "L1.8",
+            "passRaw": false,
+            "passUnglossed": false
+          },
+          {
+            "tokens": 61,
+            "rawOorCount": 20,
+            "rawOorRatio": 0.3279,
+            "unglossedOorCount": 12,
+            "unglossedOorRatio": 0.1967,
+            "uniqueUnglossed": [
+              "became",
+              "damage",
+              "economic",
+              "expand",
+              "growing",
+              "habitats",
+              "naturally",
+              "projects",
+              "rainwater",
+              "regions",
+              "restore",
+              "supplies"
+            ],
+            "lessonId": "L1.3",
+            "passRaw": false,
+            "passUnglossed": false
+          }
+        ]
+      },
+      "stage_2": {
+        "ceiling": "B1",
+        "threshold": 0.04,
+        "microReadingCount": 12,
+        "readingDrillPassageCount": 0,
+        "microReadingRawMean": 0.2089,
+        "microReadingUnglossedMean": 0.1632,
+        "microReadingPassRawCount": 0,
+        "microReadingPassUnglossedCount": 0,
+        "allPassRawCount": 0,
+        "allPassUnglossedCount": 0,
+        "allTotalTexts": 12,
+        "worstMicroReadings": [
+          {
+            "tokens": 94,
+            "rawOorCount": 33,
+            "rawOorRatio": 0.3511,
+            "unglossedOorCount": 26,
+            "unglossedOorRatio": 0.2766,
+            "uniqueUnglossed": [
+              "biologists",
+              "buffers",
+              "communities",
+              "coordinated",
+              "coral",
+              "data",
+              "developing",
+              "discharge",
+              "effectively",
+              "enforce",
+              "estuaries",
+              "heatwaves",
+              "industrialization",
+              "initiatives",
+              "long-term",
+              "mangrove",
+              "manufacturing",
+              "migratory",
+              "municipal",
+              "restoration",
+              "shorelines",
+              "species",
+              "treaties",
+              "unchecked",
+              "vulnerable"
+            ],
+            "lessonId": "L2.6",
+            "passRaw": false,
+            "passUnglossed": false
+          },
+          {
+            "tokens": 90,
+            "rawOorCount": 28,
+            "rawOorRatio": 0.3111,
+            "unglossedOorCount": 21,
+            "unglossedOorRatio": 0.2333,
+            "uniqueUnglossed": [
+              "assembly",
+              "aviation",
+              "clients",
+              "collaborative",
+              "costly",
+              "enterprises",
+              "existing",
+              "hazardous",
+              "integrate",
+              "inventory",
+              "layoffs",
+              "optical",
+              "precision",
+              "reassigned",
+              "robotics",
+              "sensors",
+              "sharply",
+              "supervisory",
+              "technical",
+              "technicians",
+              "warehouses"
+            ],
+            "lessonId": "L2.4",
+            "passRaw": false,
+            "passUnglossed": false
+          },
+          {
+            "tokens": 96,
+            "rawOorCount": 25,
+            "rawOorRatio": 0.2604,
+            "unglossedOorCount": 19,
+            "unglossedOorRatio": 0.1979,
+            "uniqueUnglossed": [
+              "adolescents",
+              "alerts",
+              "cognitive",
+              "constant",
+              "demanding",
+              "distractions",
+              "educators",
+              "effortlessly",
+              "interactive",
+              "multiple",
+              "multitasking",
+              "notifications",
+              "outdated",
+              "sparked",
+              "trials",
+              "uninterrupted",
+              "vendors",
+              "weaken"
+            ],
+            "lessonId": "L2.2",
+            "passRaw": false,
+            "passUnglossed": false
+          }
+        ]
+      },
+      "stage_3": {
+        "ceiling": "B2",
+        "threshold": 0.05,
+        "microReadingCount": 12,
+        "readingDrillPassageCount": 33,
+        "microReadingRawMean": 0.2072,
+        "microReadingUnglossedMean": 0.1783,
+        "microReadingPassRawCount": 0,
+        "microReadingPassUnglossedCount": 0,
+        "allPassRawCount": 0,
+        "allPassUnglossedCount": 0,
+        "allTotalTexts": 45,
+        "worstMicroReadings": [
+          {
+            "tokens": 179,
+            "rawOorCount": 43,
+            "rawOorRatio": 0.2402,
+            "unglossedOorCount": 41,
+            "unglossedOorRatio": 0.2291,
+            "uniqueUnglossed": [
+              "accelerated",
+              "archaeological",
+              "autonomously",
+              "breakwater",
+              "breakwaters",
+              "calcium-rich",
+              "chalky",
+              "clasts",
+              "conservators",
+              "craftsmanship",
+              "crumble",
+              "embedded",
+              "fissures",
+              "formulations",
+              "fracture",
+              "immersion",
+              "imperial",
+              "inclusions",
+              "incorporating",
+              "infiltrates",
+              "lime",
+              "longevity",
+              "masonry",
+              "mit",
+              "pellets"
+            ],
+            "lessonId": "L3.9",
+            "passRaw": false,
+            "passUnglossed": false
+          },
+          {
+            "tokens": 175,
+            "rawOorCount": 44,
+            "rawOorRatio": 0.2514,
+            "unglossedOorCount": 38,
+            "unglossedOorRatio": 0.2171,
+            "uniqueUnglossed": [
+              "alpine",
+              "anchored",
+              "botanists",
+              "bumblebee",
+              "density",
+              "endemic",
+              "erosion",
+              "fragile",
+              "grazed",
+              "grazing",
+              "herders",
+              "hooves",
+              "limestone",
+              "low-intensity",
+              "manure",
+              "meadow",
+              "measurable",
+              "mid-august",
+              "nitrogen-rich",
+              "nomadic",
+              "pastures",
+              "perennial",
+              "pollinator",
+              "precipitation",
+              "quotas"
+            ],
+            "lessonId": "L3.1",
+            "passRaw": false,
+            "passUnglossed": false
+          },
+          {
+            "tokens": 171,
+            "rawOorCount": 42,
+            "rawOorRatio": 0.2456,
+            "unglossedOorCount": 37,
+            "unglossedOorRatio": 0.2164,
+            "uniqueUnglossed": [
+              "acrylic",
+              "bce",
+              "bindings",
+              "bitumen-sealed",
+              "brittle",
+              "burrowing",
+              "chambers",
+              "cinnabar",
+              "clay",
+              "collagen",
+              "conservators",
+              "corroded",
+              "disintegrated",
+              "fragile",
+              "groundwater",
+              "humidity",
+              "infrared",
+              "lapis",
+              "lazuli",
+              "legible",
+              "limestone",
+              "marginalia",
+              "marshes",
+              "microclimate",
+              "multispectral"
+            ],
+            "lessonId": "L3.3",
+            "passRaw": false,
+            "passUnglossed": false
+          }
+        ]
+      },
+      "stage_4": {
+        "ceiling": "B2",
+        "threshold": 0.05,
+        "microReadingCount": 8,
+        "readingDrillPassageCount": 0,
+        "microReadingRawMean": 0.0292,
+        "microReadingUnglossedMean": 0.0184,
+        "microReadingPassRawCount": 7,
+        "microReadingPassUnglossedCount": 8,
+        "allPassRawCount": 7,
+        "allPassUnglossedCount": 8,
+        "allTotalTexts": 8,
+        "worstMicroReadings": [
+          {
+            "tokens": 190,
+            "rawOorCount": 10,
+            "rawOorRatio": 0.0526,
+            "unglossedOorCount": 5,
+            "unglossedOorRatio": 0.0263,
+            "uniqueUnglossed": [
+              "bamboo",
+              "cannot",
+              "mangrove",
+              "replanting",
+              "shoreline"
+            ],
+            "lessonId": "L4.7",
+            "passRaw": false,
+            "passUnglossed": true
+          },
+          {
+            "tokens": 184,
+            "rawOorCount": 6,
+            "rawOorRatio": 0.0326,
+            "unglossedOorCount": 4,
+            "unglossedOorRatio": 0.0217,
+            "uniqueUnglossed": [
+              "checklists",
+              "clashes",
+              "fieldwork",
+              "o'clock"
+            ],
+            "lessonId": "L4.5",
+            "passRaw": true,
+            "passUnglossed": true
+          },
+          {
+            "tokens": 187,
+            "rawOorCount": 6,
+            "rawOorRatio": 0.0321,
+            "unglossedOorCount": 4,
+            "unglossedOorRatio": 0.0214,
+            "uniqueUnglossed": [
+              "planners",
+              "rooftop",
+              "vents",
+              "warehouse"
+            ],
+            "lessonId": "L4.8",
+            "passRaw": true,
+            "passUnglossed": true
+          }
+        ]
+      },
+      "stage_5": {
+        "ceiling": "B2",
+        "threshold": 0.05,
+        "microReadingCount": 12,
+        "readingDrillPassageCount": 0,
+        "microReadingRawMean": 0.1764,
+        "microReadingUnglossedMean": 0.146,
+        "microReadingPassRawCount": 0,
+        "microReadingPassUnglossedCount": 0,
+        "allPassRawCount": 0,
+        "allPassUnglossedCount": 0,
+        "allTotalTexts": 12,
+        "worstMicroReadings": [
+          {
+            "tokens": 149,
+            "rawOorCount": 35,
+            "rawOorRatio": 0.2349,
+            "unglossedOorCount": 32,
+            "unglossedOorRatio": 0.2148,
+            "uniqueUnglossed": [
+              "ascends",
+              "baseload",
+              "borehole",
+              "closed-loop",
+              "comprising",
+              "condensate",
+              "culminating",
+              "emissions-free",
+              "fissures",
+              "fractured",
+              "generator",
+              "geothermal",
+              "granite",
+              "grid",
+              "high-voltage",
+              "intake",
+              "interconnected",
+              "permeable",
+              "pressurized",
+              "recirculation",
+              "reinjection",
+              "separator",
+              "shaft",
+              "substations",
+              "subterranean"
+            ],
+            "lessonId": "L5.5",
+            "passRaw": false,
+            "passUnglossed": false
+          },
+          {
+            "tokens": 140,
+            "rawOorCount": 35,
+            "rawOorRatio": 0.25,
+            "unglossedOorCount": 29,
+            "unglossedOorRatio": 0.2071,
+            "uniqueUnglossed": [
+              "absenteeism",
+              "aligns",
+              "alleviating",
+              "burnout",
+              "cardiovascular",
+              "cervical",
+              "collaborative",
+              "competitiveness",
+              "durable",
+              "fatigue-driven",
+              "insomnia",
+              "metabolic",
+              "morale",
+              "occupational",
+              "outlay",
+              "postures",
+              "reimbursing",
+              "sluggishness",
+              "stamina",
+              "stretching",
+              "subsidies",
+              "subsidized",
+              "substantially",
+              "thereby",
+              "turnover"
+            ],
+            "lessonId": "L5.7",
+            "passRaw": false,
+            "passUnglossed": false
+          },
+          {
+            "tokens": 143,
+            "rawOorCount": 29,
+            "rawOorRatio": 0.2028,
+            "unglossedOorCount": 27,
+            "unglossedOorRatio": 0.1888,
+            "uniqueUnglossed": [
+              "algorithms",
+              "analytical",
+              "automated",
+              "automation",
+              "cross-disciplinary",
+              "displacement",
+              "documentation",
+              "ethical",
+              "generative",
+              "interrogate",
+              "marketable",
+              "minimal",
+              "modules",
+              "obsolete",
+              "onboarding",
+              "persuasively",
+              "pivot",
+              "procedural",
+              "render",
+              "rigorous",
+              "structural",
+              "synthesis",
+              "tailored",
+              "technicians",
+              "toolkits"
+            ],
+            "lessonId": "L5.8",
+            "passRaw": false,
+            "passUnglossed": false
+          }
+        ]
+      },
+      "stage_6": {
+        "ceiling": "B2",
+        "threshold": 0.05,
+        "microReadingCount": 8,
+        "readingDrillPassageCount": 11,
+        "microReadingRawMean": 0.1275,
+        "microReadingUnglossedMean": 0.1196,
+        "microReadingPassRawCount": 0,
+        "microReadingPassUnglossedCount": 0,
+        "allPassRawCount": 0,
+        "allPassUnglossedCount": 0,
+        "allTotalTexts": 19,
+        "worstMicroReadings": [
+          {
+            "tokens": 827,
+            "rawOorCount": 128,
+            "rawOorRatio": 0.1548,
+            "unglossedOorCount": 123,
+            "unglossedOorRatio": 0.1487,
+            "uniqueUnglossed": [
+              "abrupt",
+              "aerosols",
+              "align",
+              "analytical",
+              "archives",
+              "argon",
+              "atmospheric",
+              "basal",
+              "bedrock",
+              "benchmark",
+              "beryllium",
+              "bipolar",
+              "boundaries",
+              "buffer",
+              "capitalised",
+              "circulation",
+              "consortia",
+              "coordinate",
+              "crystal",
+              "crystalline",
+              "cylinder",
+              "decadal",
+              "deformation",
+              "deglaciation",
+              "disorientation"
+            ],
+            "lessonId": "L6.6",
+            "passRaw": false,
+            "passUnglossed": false
+          },
+          {
+            "tokens": 795,
+            "rawOorCount": 107,
+            "rawOorRatio": 0.1346,
+            "unglossedOorCount": 102,
+            "unglossedOorRatio": 0.1283,
+            "uniqueUnglossed": [
+              "agility",
+              "alleys",
+              "allocation",
+              "analytical",
+              "anecdotes",
+              "architectural",
+              "argumentation",
+              "authenticity",
+              "buffer",
+              "buffers",
+              "burnout",
+              "cannot",
+              "cashless",
+              "cognitive",
+              "cognitive-planning",
+              "cohesion",
+              "cohort",
+              "cohorts",
+              "commuters",
+              "complementary",
+              "conceptual",
+              "concise",
+              "conditional",
+              "connectors",
+              "contextual"
+            ],
+            "lessonId": "L6.4",
+            "passRaw": false,
+            "passUnglossed": false
+          },
+          {
+            "tokens": 798,
+            "rawOorCount": 108,
+            "rawOorRatio": 0.1353,
+            "unglossedOorCount": 102,
+            "unglossedOorRatio": 0.1278,
+            "uniqueUnglossed": [
+              "accelerates",
+              "affordances",
+              "align",
+              "alignment",
+              "antecedent",
+              "blemished",
+              "bloated",
+              "buffer",
+              "causal",
+              "cleanly",
+              "cognitive",
+              "cohesion",
+              "cohesive",
+              "collide",
+              "composite",
+              "countable",
+              "countdown",
+              "crept",
+              "deletions",
+              "demonstrative",
+              "descriptor",
+              "descriptors",
+              "diagnostic",
+              "drift",
+              "empirical"
+            ],
+            "lessonId": "L6.7",
+            "passRaw": false,
+            "passUnglossed": false
+          }
+        ]
+      }
+    },
+    "quantityAndGradient": {
+      "byStage": {
+        "stage_1": {
+          "lessonCount": 8,
+          "totalItems": 131,
+          "totalUnits": 95,
+          "totalDrills": 40,
+          "drillsPerLesson": {
+            "L1.1": 5,
+            "L1.2": 5,
+            "L1.3": 5,
+            "L1.4": 5,
+            "L1.5": 5,
+            "L1.6": 5,
+            "L1.7": 5,
+            "L1.8": 5
+          },
+          "minDrillsPerLesson": 5,
+          "microReadingWC": {
+            "median": 60.0,
+            "mean": 59.9,
+            "min": 58,
+            "max": 62
+          },
+          "readingPassageWC": {
+            "count": 0,
+            "median": 0,
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sentenceLengthWC": {
+            "count": 34,
+            "median": 13.5,
+            "mean": 14.1
+          },
+          "vocabPerLessonMean": 7.38,
+          "newVocabTotal": 59,
+          "newVocabPerLessonMean": 7.38
+        },
+        "stage_2": {
+          "lessonCount": 12,
+          "totalItems": 206,
+          "totalUnits": 160,
+          "totalDrills": 62,
+          "drillsPerLesson": {
+            "L2.1": 5,
+            "L2.2": 5,
+            "L2.3": 5,
+            "L2.4": 5,
+            "L2.5": 5,
+            "L2.6": 6,
+            "L2.7": 5,
+            "L2.8": 5,
+            "L2.9": 5,
+            "L2.10": 5,
+            "L2.11": 5,
+            "L2.12": 6
+          },
+          "minDrillsPerLesson": 5,
+          "microReadingWC": {
+            "median": 95.0,
+            "mean": 95.3,
+            "min": 90,
+            "max": 100
+          },
+          "readingPassageWC": {
+            "count": 0,
+            "median": 0,
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sentenceLengthWC": {
+            "count": 59,
+            "median": 19,
+            "mean": 19.4
+          },
+          "vocabPerLessonMean": 8,
+          "newVocabTotal": 96,
+          "newVocabPerLessonMean": 8
+        },
+        "stage_3": {
+          "lessonCount": 12,
+          "totalItems": 208,
+          "totalUnits": 219,
+          "totalDrills": 67,
+          "drillsPerLesson": {
+            "L3.1": 5,
+            "L3.2": 5,
+            "L3.3": 6,
+            "L3.4": 6,
+            "L3.5": 6,
+            "L3.6": 6,
+            "L3.7": 5,
+            "L3.8": 6,
+            "L3.9": 5,
+            "L3.10": 5,
+            "L3.11": 6,
+            "L3.12": 6
+          },
+          "minDrillsPerLesson": 5,
+          "microReadingWC": {
+            "median": 172.0,
+            "mean": 171.6,
+            "min": 163,
+            "max": 181
+          },
+          "readingPassageWC": {
+            "count": 15,
+            "median": 133,
+            "mean": 263.6,
+            "min": 78,
+            "max": 746
+          },
+          "sentenceLengthWC": {
+            "count": 249,
+            "median": 23,
+            "mean": 24.1
+          },
+          "vocabPerLessonMean": 7.75,
+          "newVocabTotal": 85,
+          "newVocabPerLessonMean": 7.08
+        },
+        "stage_4": {
+          "lessonCount": 8,
+          "totalItems": 155,
+          "totalUnits": 154,
+          "totalDrills": 60,
+          "drillsPerLesson": {
+            "L4.1": 7,
+            "L4.2": 7,
+            "L4.3": 6,
+            "L4.4": 7,
+            "L4.5": 8,
+            "L4.6": 8,
+            "L4.7": 7,
+            "L4.8": 10
+          },
+          "minDrillsPerLesson": 6,
+          "microReadingWC": {
+            "median": 185.0,
+            "mean": 182.6,
+            "min": 170,
+            "max": 190
+          },
+          "readingPassageWC": {
+            "count": 0,
+            "median": 0,
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sentenceLengthWC": {
+            "count": 91,
+            "median": 16,
+            "mean": 16.1
+          },
+          "vocabPerLessonMean": 7.88,
+          "newVocabTotal": 47,
+          "newVocabPerLessonMean": 5.88
+        },
+        "stage_5": {
+          "lessonCount": 12,
+          "totalItems": 204,
+          "totalUnits": 156,
+          "totalDrills": 72,
+          "drillsPerLesson": {
+            "L5.1": 6,
+            "L5.2": 6,
+            "L5.3": 6,
+            "L5.4": 6,
+            "L5.5": 6,
+            "L5.6": 6,
+            "L5.7": 6,
+            "L5.8": 6,
+            "L5.9": 6,
+            "L5.10": 6,
+            "L5.11": 6,
+            "L5.12": 6
+          },
+          "minDrillsPerLesson": 6,
+          "microReadingWC": {
+            "median": 143.0,
+            "mean": 143.4,
+            "min": 135,
+            "max": 151
+          },
+          "readingPassageWC": {
+            "count": 0,
+            "median": 0,
+            "mean": 0,
+            "min": 0,
+            "max": 0
+          },
+          "sentenceLengthWC": {
+            "count": 61,
+            "median": 28,
+            "mean": 28.2
+          },
+          "vocabPerLessonMean": 7,
+          "newVocabTotal": 57,
+          "newVocabPerLessonMean": 4.75
+        },
+        "stage_6": {
+          "lessonCount": 8,
+          "totalItems": 139,
+          "totalUnits": 199,
+          "totalDrills": 51,
+          "drillsPerLesson": {
+            "L6.1": 6,
+            "L6.2": 6,
+            "L6.3": 6,
+            "L6.4": 6,
+            "L6.5": 6,
+            "L6.6": 6,
+            "L6.7": 8,
+            "L6.8": 7
+          },
+          "minDrillsPerLesson": 6,
+          "microReadingWC": {
+            "median": 832.0,
+            "mean": 830.8,
+            "min": 817,
+            "max": 841
+          },
+          "readingPassageWC": {
+            "count": 8,
+            "median": 755.5,
+            "mean": 757.1,
+            "min": 736,
+            "max": 769
+          },
+          "sentenceLengthWC": {
+            "count": 442,
+            "median": 28.0,
+            "mean": 28.7
+          },
+          "vocabPerLessonMean": 7,
+          "newVocabTotal": 42,
+          "newVocabPerLessonMean": 5.25
+        }
+      },
+      "gradientChecks": {
+        "microReadingMedian_S1_S2_S3_S6": [
+          60.0,
+          95.0,
+          172.0,
+          832.0
+        ],
+        "microReadingMonotonic": true,
+        "sentenceLenMedian_S1_S2_S3_S6": [
+          13.5,
+          19,
+          23,
+          28.0
+        ],
+        "sentenceLenNonDecreasing": true
+      }
+    },
+    "audioQC": {
+      "status": "passed",
+      "spriteCount": 24,
+      "wer": 0.0344,
+      "answerWordAccuracy": 1.0,
+      "allPassed": true,
+      "byStage": {
+        "stage_1": {
+          "spriteCount": 8,
+          "wer": 0.0,
+          "meanWer": 0.0,
+          "answerWordsHit": 41,
+          "answerWordsTotal": 41,
+          "answerWordAccuracy": 1.0,
+          "boundaryCuts": 0,
+          "allPassed": true
+        },
+        "stage_4": {
+          "spriteCount": 8,
+          "wer": 0.0344,
+          "meanWer": 0.0156,
+          "answerWordsHit": 44,
+          "answerWordsTotal": 44,
+          "answerWordAccuracy": 1.0,
+          "boundaryCuts": 0,
+          "allPassed": true
+        },
+        "stage_6": {
+          "spriteCount": 8,
+          "wer": 0.0136,
+          "meanWer": 0.0028,
+          "answerWordsHit": 26,
+          "answerWordsTotal": 26,
+          "answerWordAccuracy": 1.0,
+          "boundaryCuts": 0,
+          "allPassed": true
+        }
+      }
+    }
+  },
+  "review_9_1": {
+    "overall": {
+      "totalItems": 1091,
+      "reviewedByAll3": 155,
+      "passAll3Count": 140,
+      "passAll3Rate": 0.9032,
+      "vetoCounts": {
+        "N-LANG-ERROR": 13,
+        "N-ANNOTATION-ERROR": 4
+      }
+    },
+    "byStage": {
+      "stage_1": {
+        "totalItems": 131,
+        "reviewedByAll3": 0,
+        "passAll3Count": 0,
+        "passAll3Rate": null,
+        "rolePassRates": {
+          "examiner": null,
+          "native_editor": null,
+          "learner": null
+        },
+        "roleReviewedCounts": {},
+        "roleMeanScores": {},
+        "vetoCounts": {},
+        "lessonsWithTwoPlusNewGrammar": 0,
+        "twoPlusNewGrammarLessons": [],
+        "objectiveCoverage": {
+          "totalObjectives": 24,
+          "coveredAtLeast2": 0,
+          "coverageRate": 0.0,
+          "lessonsFullCoverage": 0,
+          "totalLessons": 8,
+          "underCoveredSample": [
+            {
+              "lessonId": "L1.1",
+              "objectiveId": "L1.1_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.1",
+              "objectiveId": "L1.1_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.1",
+              "objectiveId": "L1.1_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.2",
+              "objectiveId": "L1.2_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.2",
+              "objectiveId": "L1.2_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.2",
+              "objectiveId": "L1.2_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.3",
+              "objectiveId": "L1.3_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.3",
+              "objectiveId": "L1.3_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.3",
+              "objectiveId": "L1.3_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.4",
+              "objectiveId": "L1.4_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.4",
+              "objectiveId": "L1.4_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.4",
+              "objectiveId": "L1.4_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.5",
+              "objectiveId": "L1.5_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.5",
+              "objectiveId": "L1.5_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L1.5",
+              "objectiveId": "L1.5_s3",
+              "count": 0
+            }
+          ]
+        },
+        "failedItemsSample": []
+      },
+      "stage_2": {
+        "totalItems": 206,
+        "reviewedByAll3": 0,
+        "passAll3Count": 0,
+        "passAll3Rate": null,
+        "rolePassRates": {
+          "examiner": null,
+          "native_editor": null,
+          "learner": null
+        },
+        "roleReviewedCounts": {},
+        "roleMeanScores": {},
+        "vetoCounts": {},
+        "lessonsWithTwoPlusNewGrammar": 0,
+        "twoPlusNewGrammarLessons": [],
+        "objectiveCoverage": {
+          "totalObjectives": 36,
+          "coveredAtLeast2": 0,
+          "coverageRate": 0.0,
+          "lessonsFullCoverage": 0,
+          "totalLessons": 12,
+          "underCoveredSample": [
+            {
+              "lessonId": "L2.1",
+              "objectiveId": "L2.1_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.1",
+              "objectiveId": "L2.1_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.1",
+              "objectiveId": "L2.1_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.2",
+              "objectiveId": "L2.2_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.2",
+              "objectiveId": "L2.2_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.2",
+              "objectiveId": "L2.2_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.3",
+              "objectiveId": "L2.3_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.3",
+              "objectiveId": "L2.3_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.3",
+              "objectiveId": "L2.3_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.4",
+              "objectiveId": "L2.4_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.4",
+              "objectiveId": "L2.4_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.4",
+              "objectiveId": "L2.4_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.5",
+              "objectiveId": "L2.5_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.5",
+              "objectiveId": "L2.5_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L2.5",
+              "objectiveId": "L2.5_s3",
+              "count": 0
+            }
+          ]
+        },
+        "failedItemsSample": []
+      },
+      "stage_3": {
+        "totalItems": 208,
+        "reviewedByAll3": 0,
+        "passAll3Count": 0,
+        "passAll3Rate": null,
+        "rolePassRates": {
+          "examiner": null,
+          "native_editor": null,
+          "learner": null
+        },
+        "roleReviewedCounts": {},
+        "roleMeanScores": {},
+        "vetoCounts": {},
+        "lessonsWithTwoPlusNewGrammar": 0,
+        "twoPlusNewGrammarLessons": [],
+        "objectiveCoverage": {
+          "totalObjectives": 36,
+          "coveredAtLeast2": 0,
+          "coverageRate": 0.0,
+          "lessonsFullCoverage": 0,
+          "totalLessons": 12,
+          "underCoveredSample": [
+            {
+              "lessonId": "L3.1",
+              "objectiveId": "L3.1_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.1",
+              "objectiveId": "L3.1_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.1",
+              "objectiveId": "L3.1_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.2",
+              "objectiveId": "L3.2_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.2",
+              "objectiveId": "L3.2_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.2",
+              "objectiveId": "L3.2_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.3",
+              "objectiveId": "L3.3_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.3",
+              "objectiveId": "L3.3_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.3",
+              "objectiveId": "L3.3_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.4",
+              "objectiveId": "L3.4_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.4",
+              "objectiveId": "L3.4_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.4",
+              "objectiveId": "L3.4_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.5",
+              "objectiveId": "L3.5_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.5",
+              "objectiveId": "L3.5_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L3.5",
+              "objectiveId": "L3.5_s3",
+              "count": 0
+            }
+          ]
+        },
+        "failedItemsSample": []
+      },
+      "stage_4": {
+        "totalItems": 155,
+        "reviewedByAll3": 155,
+        "passAll3Count": 140,
+        "passAll3Rate": 0.9032,
+        "rolePassRates": {
+          "examiner": 1.0,
+          "native_editor": 0.9032,
+          "learner": 1.0
+        },
+        "roleReviewedCounts": {
+          "examiner": 155,
+          "native_editor": 155,
+          "learner": 155
+        },
+        "roleMeanScores": {
+          "examiner": {
+            "answer_uniqueness": 5,
+            "ielts_relevance": 4.89,
+            "key_correctness": 4.92,
+            "task_fidelity": 4.85
+          },
+          "native_editor": {
+            "annotation_accuracy": 4.84,
+            "grammar_accuracy": 4.8,
+            "naturalness": 4.52,
+            "translation_accuracy": 4.88
+          },
+          "learner": {
+            "explanation_helpfulness": 4.79,
+            "gloss_coverage": 4.7,
+            "gradient": 4.9,
+            "instruction_clarity": 4.97
+          }
+        },
+        "vetoCounts": {
+          "N-LANG-ERROR": 13,
+          "N-ANNOTATION-ERROR": 4
+        },
+        "lessonsWithTwoPlusNewGrammar": 0,
+        "twoPlusNewGrammarLessons": [],
+        "objectiveCoverage": {
+          "totalObjectives": 24,
+          "coveredAtLeast2": 23,
+          "coverageRate": 0.9583,
+          "lessonsFullCoverage": 7,
+          "totalLessons": 8,
+          "underCoveredSample": [
+            {
+              "lessonId": "L4.8",
+              "objectiveId": "L4.8_s3",
+              "count": 1
+            }
+          ]
+        },
+        "failedItemsSample": [
+          {
+            "itemId": "L4.2/microReading",
+            "kind": "micro_reading",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.2/drill/0:paraphrase_reflex",
+            "kind": "paraphrase_reflex",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": []
+          },
+          {
+            "itemId": "L4.3/slide/L4.3_s1",
+            "kind": "quick_check",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.3/microReading",
+            "kind": "micro_reading",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.4/slide/L4.4_s3",
+            "kind": "quick_check",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.4/microReading",
+            "kind": "micro_reading",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR",
+              "native_editor:N-ANNOTATION-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.4/drill/3:guided_listening_cloze",
+            "kind": "guided_listening_cloze",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.4/drill/5:mcq_single",
+            "kind": "mcq_single",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.5/microReading",
+            "kind": "micro_reading",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.6/microReading",
+            "kind": "micro_reading",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-ANNOTATION-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.6/drill/0:paraphrase_reflex",
+            "kind": "paraphrase_reflex",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.6/drill/5:mcq_single",
+            "kind": "mcq_single",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.8/slide/L4.8_s1",
+            "kind": "quick_check",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR",
+              "native_editor:N-ANNOTATION-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.8/microReading",
+            "kind": "micro_reading",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR",
+              "native_editor:N-ANNOTATION-ERROR"
+            ]
+          },
+          {
+            "itemId": "L4.8/drill/7:mcq_single",
+            "kind": "mcq_single",
+            "flags": {
+              "examiner": true,
+              "native_editor": false,
+              "learner": true
+            },
+            "vetoes": [
+              "native_editor:N-LANG-ERROR"
+            ]
+          }
+        ]
+      },
+      "stage_5": {
+        "totalItems": 204,
+        "reviewedByAll3": 0,
+        "passAll3Count": 0,
+        "passAll3Rate": null,
+        "rolePassRates": {
+          "examiner": null,
+          "native_editor": null,
+          "learner": null
+        },
+        "roleReviewedCounts": {},
+        "roleMeanScores": {},
+        "vetoCounts": {},
+        "lessonsWithTwoPlusNewGrammar": 0,
+        "twoPlusNewGrammarLessons": [],
+        "objectiveCoverage": {
+          "totalObjectives": 36,
+          "coveredAtLeast2": 0,
+          "coverageRate": 0.0,
+          "lessonsFullCoverage": 0,
+          "totalLessons": 12,
+          "underCoveredSample": [
+            {
+              "lessonId": "L5.1",
+              "objectiveId": "L5.1_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.1",
+              "objectiveId": "L5.1_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.1",
+              "objectiveId": "L5.1_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.2",
+              "objectiveId": "L5.2_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.2",
+              "objectiveId": "L5.2_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.2",
+              "objectiveId": "L5.2_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.3",
+              "objectiveId": "L5.3_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.3",
+              "objectiveId": "L5.3_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.3",
+              "objectiveId": "L5.3_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.4",
+              "objectiveId": "L5.4_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.4",
+              "objectiveId": "L5.4_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.4",
+              "objectiveId": "L5.4_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.5",
+              "objectiveId": "L5.5_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.5",
+              "objectiveId": "L5.5_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L5.5",
+              "objectiveId": "L5.5_s3",
+              "count": 0
+            }
+          ]
+        },
+        "failedItemsSample": []
+      },
+      "stage_6": {
+        "totalItems": 139,
+        "reviewedByAll3": 0,
+        "passAll3Count": 0,
+        "passAll3Rate": null,
+        "rolePassRates": {
+          "examiner": null,
+          "native_editor": null,
+          "learner": null
+        },
+        "roleReviewedCounts": {},
+        "roleMeanScores": {},
+        "vetoCounts": {},
+        "lessonsWithTwoPlusNewGrammar": 0,
+        "twoPlusNewGrammarLessons": [],
+        "objectiveCoverage": {
+          "totalObjectives": 24,
+          "coveredAtLeast2": 0,
+          "coverageRate": 0.0,
+          "lessonsFullCoverage": 0,
+          "totalLessons": 8,
+          "underCoveredSample": [
+            {
+              "lessonId": "L6.1",
+              "objectiveId": "L6.1_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.1",
+              "objectiveId": "L6.1_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.1",
+              "objectiveId": "L6.1_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.2",
+              "objectiveId": "L6.2_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.2",
+              "objectiveId": "L6.2_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.2",
+              "objectiveId": "L6.2_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.3",
+              "objectiveId": "L6.3_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.3",
+              "objectiveId": "L6.3_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.3",
+              "objectiveId": "L6.3_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.4",
+              "objectiveId": "L6.4_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.4",
+              "objectiveId": "L6.4_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.4",
+              "objectiveId": "L6.4_s3",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.5",
+              "objectiveId": "L6.5_s1",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.5",
+              "objectiveId": "L6.5_s2",
+              "count": 0
+            },
+            {
+              "lessonId": "L6.5",
+              "objectiveId": "L6.5_s3",
+              "count": 0
+            }
+          ]
+        },
+        "failedItemsSample": []
+      },
+      "placement": {
+        "totalItems": 48,
+        "reviewedByAll3": 0,
+        "passAll3Count": 0,
+        "passAll3Rate": null,
+        "rolePassRates": {
+          "examiner": null,
+          "native_editor": null,
+          "learner": null
+        },
+        "roleReviewedCounts": {},
+        "roleMeanScores": {},
+        "vetoCounts": {},
+        "lessonsWithTwoPlusNewGrammar": 0,
+        "twoPlusNewGrammarLessons": [],
+        "objectiveCoverage": {
+          "totalObjectives": 0,
+          "coveredAtLeast2": 0,
+          "coverageRate": null,
+          "lessonsFullCoverage": 0,
+          "totalLessons": 0,
+          "underCoveredSample": []
+        },
+        "failedItemsSample": []
+      }
+    }
+  },
+  "sim_9_2": {
+    "options_only": {
+      "overall": {
+        "totalUnits": 386,
+        "coveredUnits": 48,
+        "totalAttempts": 144,
+        "totalHits": 54,
+        "randomBaseline": 0.3118,
+        "thresholdMax": 0.4118,
+        "guessRate": 0.375,
+        "marginOverRandom": 0.0632,
+        "passedThreshold": true,
+        "leaked3of3Count": 13,
+        "leaked3of3Sample": [
+          "L4.2/slide/L4.2_s1::qc",
+          "L4.2/microReading::cc",
+          "L4.3/slide/L4.3_s1::qc",
+          "L4.4/slide/L4.4_s2::qc",
+          "L4.4/slide/L4.4_s3::qc",
+          "L4.4/microReading::cc",
+          "L4.4/drill/4:mcq_single::mcq0",
+          "L4.4/drill/5:mcq_single::mcq1",
+          "L4.5/slide/L4.5_s3::qc",
+          "L4.5/microReading::cc",
+          "L4.6/microReading::cc",
+          "L4.7/microReading::cc",
+          "L4.8/drill/8:matching::item0"
+        ]
+      },
+      "byStage": {
+        "stage_1": {
+          "totalUnits": 32,
+          "coveredUnits": 0,
+          "totalAttempts": 0,
+          "totalHits": 0,
+          "randomBaseline": 0.0,
+          "thresholdMax": 0.1,
+          "guessRate": null,
+          "marginOverRandom": null,
+          "passedThreshold": null,
+          "leaked3of3Count": 0,
+          "leaked3of3Sample": []
+        },
+        "stage_2": {
+          "totalUnits": 48,
+          "coveredUnits": 0,
+          "totalAttempts": 0,
+          "totalHits": 0,
+          "randomBaseline": 0.0,
+          "thresholdMax": 0.1,
+          "guessRate": null,
+          "marginOverRandom": null,
+          "passedThreshold": null,
+          "leaked3of3Count": 0,
+          "leaked3of3Sample": []
+        },
+        "stage_3": {
+          "totalUnits": 88,
+          "coveredUnits": 0,
+          "totalAttempts": 0,
+          "totalHits": 0,
+          "randomBaseline": 0.0,
+          "thresholdMax": 0.1,
+          "guessRate": null,
+          "marginOverRandom": null,
+          "passedThreshold": null,
+          "leaked3of3Count": 0,
+          "leaked3of3Sample": []
+        },
+        "stage_4": {
+          "totalUnits": 48,
+          "coveredUnits": 48,
+          "totalAttempts": 144,
+          "totalHits": 54,
+          "randomBaseline": 0.3118,
+          "thresholdMax": 0.4118,
+          "guessRate": 0.375,
+          "marginOverRandom": 0.0632,
+          "passedThreshold": true,
+          "leaked3of3Count": 13,
+          "leaked3of3Sample": [
+            "L4.2/slide/L4.2_s1::qc",
+            "L4.2/microReading::cc",
+            "L4.3/slide/L4.3_s1::qc",
+            "L4.4/slide/L4.4_s2::qc",
+            "L4.4/slide/L4.4_s3::qc",
+            "L4.4/microReading::cc",
+            "L4.4/drill/4:mcq_single::mcq0",
+            "L4.4/drill/5:mcq_single::mcq1",
+            "L4.5/slide/L4.5_s3::qc",
+            "L4.5/microReading::cc",
+            "L4.6/microReading::cc",
+            "L4.7/microReading::cc",
+            "L4.8/drill/8:matching::item0"
+          ]
+        },
+        "stage_5": {
+          "totalUnits": 48,
+          "coveredUnits": 0,
+          "totalAttempts": 0,
+          "totalHits": 0,
+          "randomBaseline": 0.0,
+          "thresholdMax": 0.1,
+          "guessRate": null,
+          "marginOverRandom": null,
+          "passedThreshold": null,
+          "leaked3of3Count": 0,
+          "leaked3of3Sample": []
+        },
+        "stage_6": {
+          "totalUnits": 80,
+          "coveredUnits": 0,
+          "totalAttempts": 0,
+          "totalHits": 0,
+          "randomBaseline": 0.0,
+          "thresholdMax": 0.1,
+          "guessRate": null,
+          "marginOverRandom": null,
+          "passedThreshold": null,
+          "leaked3of3Count": 0,
+          "leaked3of3Sample": []
+        },
+        "placement": {
+          "totalUnits": 42,
+          "coveredUnits": 0,
+          "totalAttempts": 0,
+          "totalHits": 0,
+          "randomBaseline": 0.0,
+          "thresholdMax": 0.1,
+          "guessRate": null,
+          "marginOverRandom": null,
+          "passedThreshold": null,
+          "leaked3of3Count": 0,
+          "leaked3of3Sample": []
+        }
+      }
+    },
+    "solvability": {
+      "overall": {
+        "totalSolvableUnits": 903,
+        "coveredBothSolvers": 113,
+        "bothCorrectCount": 113,
+        "bothCorrectRate": 1.0,
+        "bothCorrectAndEvidenceAgreeCount": 111,
+        "bothCorrectAndEvidenceAgreeRate": 0.9823,
+        "failuresSample": [
+          {
+            "unitKey": "L4.1/drill/4:map_labelling::place1",
+            "reason": "evidence_disagree",
+            "ev1": "From Reception, walk straight north past the Circular Pond right to the northern",
+            "ev2": "The Bamboo Tea Pavilion stands directly north of the Circular Pond. (Circular Po"
+          },
+          {
+            "unitKey": "L4.4/drill/1:svo_spotter::indices",
+            "reason": "evidence_disagree",
+            "ev1": "句子为 The(0) museum(1) staff(2) seriously(3) overestimated(4) the(5) exhibition(6)",
+            "ev2": "表示程度的副词 seriously (3) 和表示动作的谓语动词 overestimated (4)"
+          }
+        ]
+      },
+      "byStage": {
+        "stage_1": {
+          "totalSolvableUnits": 71,
+          "coveredBothSolvers": 0,
+          "bothCorrectCount": 0,
+          "bothCorrectRate": null,
+          "bothCorrectAndEvidenceAgreeCount": 0,
+          "bothCorrectAndEvidenceAgreeRate": null,
+          "failuresSample": []
+        },
+        "stage_2": {
+          "totalSolvableUnits": 115,
+          "coveredBothSolvers": 0,
+          "bothCorrectCount": 0,
+          "bothCorrectRate": null,
+          "bothCorrectAndEvidenceAgreeCount": 0,
+          "bothCorrectAndEvidenceAgreeRate": null,
+          "failuresSample": []
+        },
+        "stage_3": {
+          "totalSolvableUnits": 219,
+          "coveredBothSolvers": 0,
+          "bothCorrectCount": 0,
+          "bothCorrectRate": null,
+          "bothCorrectAndEvidenceAgreeCount": 0,
+          "bothCorrectAndEvidenceAgreeRate": null,
+          "failuresSample": []
+        },
+        "stage_4": {
+          "totalSolvableUnits": 113,
+          "coveredBothSolvers": 113,
+          "bothCorrectCount": 113,
+          "bothCorrectRate": 1.0,
+          "bothCorrectAndEvidenceAgreeCount": 111,
+          "bothCorrectAndEvidenceAgreeRate": 0.9823,
+          "failuresSample": [
+            {
+              "unitKey": "L4.1/drill/4:map_labelling::place1",
+              "reason": "evidence_disagree",
+              "ev1": "From Reception, walk straight north past the Circular Pond right to the northern",
+              "ev2": "The Bamboo Tea Pavilion stands directly north of the Circular Pond. (Circular Po"
+            },
+            {
+              "unitKey": "L4.4/drill/1:svo_spotter::indices",
+              "reason": "evidence_disagree",
+              "ev1": "句子为 The(0) museum(1) staff(2) seriously(3) overestimated(4) the(5) exhibition(6)",
+              "ev2": "表示程度的副词 seriously (3) 和表示动作的谓语动词 overestimated (4)"
+            }
+          ]
+        },
+        "stage_5": {
+          "totalSolvableUnits": 156,
+          "coveredBothSolvers": 0,
+          "bothCorrectCount": 0,
+          "bothCorrectRate": null,
+          "bothCorrectAndEvidenceAgreeCount": 0,
+          "bothCorrectAndEvidenceAgreeRate": null,
+          "failuresSample": []
+        },
+        "stage_6": {
+          "totalSolvableUnits": 187,
+          "coveredBothSolvers": 0,
+          "bothCorrectCount": 0,
+          "bothCorrectRate": null,
+          "bothCorrectAndEvidenceAgreeCount": 0,
+          "bothCorrectAndEvidenceAgreeRate": null,
+          "failuresSample": []
+        },
+        "placement": {
+          "totalSolvableUnits": 42,
+          "coveredBothSolvers": 0,
+          "bothCorrectCount": 0,
+          "bothCorrectRate": null,
+          "bothCorrectAndEvidenceAgreeCount": 0,
+          "bothCorrectAndEvidenceAgreeRate": null,
+          "failuresSample": []
+        }
+      }
+    },
+    "ambiguity": {
+      "overall": {
+        "totalUnits": 903,
+        "coveredUnits": 113,
+        "ambiguousCount": 0,
+        "ambiguousRate": 0.0,
+        "ambiguousSample": []
+      },
+      "byStage": {
+        "stage_1": {
+          "totalUnits": 71,
+          "coveredUnits": 0,
+          "ambiguousCount": 0,
+          "ambiguousRate": null,
+          "ambiguousSample": []
+        },
+        "stage_2": {
+          "totalUnits": 115,
+          "coveredUnits": 0,
+          "ambiguousCount": 0,
+          "ambiguousRate": null,
+          "ambiguousSample": []
+        },
+        "stage_3": {
+          "totalUnits": 219,
+          "coveredUnits": 0,
+          "ambiguousCount": 0,
+          "ambiguousRate": null,
+          "ambiguousSample": []
+        },
+        "stage_4": {
+          "totalUnits": 113,
+          "coveredUnits": 113,
+          "ambiguousCount": 0,
+          "ambiguousRate": 0.0,
+          "ambiguousSample": []
+        },
+        "stage_5": {
+          "totalUnits": 156,
+          "coveredUnits": 0,
+          "ambiguousCount": 0,
+          "ambiguousRate": null,
+          "ambiguousSample": []
+        },
+        "stage_6": {
+          "totalUnits": 187,
+          "coveredUnits": 0,
+          "ambiguousCount": 0,
+          "ambiguousRate": null,
+          "ambiguousSample": []
+        },
+        "placement": {
+          "totalUnits": 42,
+          "coveredUnits": 0,
+          "ambiguousCount": 0,
+          "ambiguousRate": null,
+          "ambiguousSample": []
+        }
+      }
+    },
+    "level_match": {
+      "overall": {
+        "totalItems": 592,
+        "coveredItems": 92,
+        "passCount": 92,
+        "passRate": 1.0,
+        "failCount": 0,
+        "byBlockerType": {
+          "none": 92
+        },
+        "topStuckWords": []
+      },
+      "byStage": {
+        "stage_1": {
+          "totalItems": 72,
+          "coveredItems": 0,
+          "passCount": 0,
+          "passRate": null,
+          "failCount": 0,
+          "byBlockerType": {},
+          "topStuckWords": []
+        },
+        "stage_2": {
+          "totalItems": 110,
+          "coveredItems": 0,
+          "passCount": 0,
+          "passRate": null,
+          "failCount": 0,
+          "byBlockerType": {},
+          "topStuckWords": []
+        },
+        "stage_3": {
+          "totalItems": 115,
+          "coveredItems": 0,
+          "passCount": 0,
+          "passRate": null,
+          "failCount": 0,
+          "byBlockerType": {},
+          "topStuckWords": []
+        },
+        "stage_4": {
+          "totalItems": 92,
+          "coveredItems": 92,
+          "passCount": 92,
+          "passRate": 1.0,
+          "failCount": 0,
+          "byBlockerType": {
+            "none": 92
+          },
+          "topStuckWords": []
+        },
+        "stage_5": {
+          "totalItems": 120,
+          "coveredItems": 0,
+          "passCount": 0,
+          "passRate": null,
+          "failCount": 0,
+          "byBlockerType": {},
+          "topStuckWords": []
+        },
+        "stage_6": {
+          "totalItems": 83,
+          "coveredItems": 0,
+          "passCount": 0,
+          "passRate": null,
+          "failCount": 0,
+          "byBlockerType": {},
+          "topStuckWords": []
+        }
+      }
+    }
+  },
+  "backtranslate_9_3": {
+    "overall": {
+      "totalItems": 102,
+      "coveredItems": 8,
+      "consistentCount": 8,
+      "consistentRate": 1.0,
+      "inconsistentCount": 0,
+      "inconsistentSample": []
+    },
+    "byStage": {
+      "stage_1": {
+        "totalItems": 13,
+        "coveredItems": 0,
+        "consistentCount": 0,
+        "consistentRate": null,
+        "inconsistentCount": 0,
+        "inconsistentSample": []
+      },
+      "stage_2": {
+        "totalItems": 18,
+        "coveredItems": 0,
+        "consistentCount": 0,
+        "consistentRate": null,
+        "inconsistentCount": 0,
+        "inconsistentSample": []
+      },
+      "stage_3": {
+        "totalItems": 12,
+        "coveredItems": 0,
+        "consistentCount": 0,
+        "consistentRate": null,
+        "inconsistentCount": 0,
+        "inconsistentSample": []
+      },
+      "stage_4": {
+        "totalItems": 8,
+        "coveredItems": 8,
+        "consistentCount": 8,
+        "consistentRate": 1.0,
+        "inconsistentCount": 0,
+        "inconsistentSample": []
+      },
+      "stage_5": {
+        "totalItems": 36,
+        "coveredItems": 0,
+        "consistentCount": 0,
+        "consistentRate": null,
+        "inconsistentCount": 0,
+        "inconsistentSample": []
+      },
+      "stage_6": {
+        "totalItems": 15,
+        "coveredItems": 0,
+        "consistentCount": 0,
+        "consistentRate": null,
+        "inconsistentCount": 0,
+        "inconsistentSample": []
+      }
+    }
+  },
+  "audit_9_7": {
+    "stage_4": {
+      "sampledCount": 16,
+      "vetoedCount": 0,
+      "vetoRate": 0.0,
+      "passed": true
+    }
+  }
+}

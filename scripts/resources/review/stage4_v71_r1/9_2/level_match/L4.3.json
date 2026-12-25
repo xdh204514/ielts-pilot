@@ -1,0 +1,69 @@
+{
+  "lessonId": "L4.3",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s1",
+        "note": "选 A (postponed)。通过板书例句和讲解，能顺利看出卷面的 delayed 对应录音例句中的 postponed，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s2",
+        "note": "选 C (complimentary)。讲解明确给出了 complimentary ⇄ included at no extra cost，例句也能对应题干意思，句中基础词汇均在 B1–B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s3",
+        "note": "选 B (bottles)。讲解和例句把被动否定 are not permitted 与 strictly prohibit 的替换讲得很清楚，能顺利定位到 glass bottles。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/microReading",
+        "note": "选 C (November)。通过原文 postpone our annual swimming contest until the third weekend of November 能顺利对应题干 Yearly swimming contest put back to ____；文中如 trainers 可通过上下文 borrow clean shoes 理解，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/0:paraphrase_reflex",
+        "note": "顺利完成配对：complimentary towels → towels provided free of charge；roof renovation work → builders renovate the roof；mandatory safety briefing → no member may skip the briefing；glass bottles and outdoor shoes → banned poolside items。指令和词汇均清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/1:paraphrase_reflex",
+        "note": "顺利完成配对：postpone the opening event → put the launch back by a week；a severe staff shortage → too few trained staff are available；items are not permitted → rules strictly prohibit those items；cameras, tripods, and flash units → photography equipment（tripods 和 flash units 可由 cameras 与选项上下文直接推断，不构成障碍）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/2:sentence_dictation",
+        "note": "结合语音重音提示和本课目标词，能顺利拼写出 [0] mandatory 和 [1] complimentary，句型和语境提示清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/3:guided_listening_cloze",
+        "note": "根据语法提示 an unexpected ____ of 和同义替换 lack of 的对应关系，能顺利听写填入目标词 shortage，无生词或语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/4:guided_listening_cloze",
+        "note": "根据语法提示 strictly + 及物动词原形和 are not permitted 的同义转换，能顺利听写填入目标词 prohibit，句意明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/5:dual_mode_sentence_builder",
+        "note": "能够排除干扰项（strictly prohibited、vacant shortages），正确拼出：builders must renovate the pool roof, so the club has postponed the annual swimming contest。指令和词块均符合当前水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

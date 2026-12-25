@@ -13,7 +13,7 @@ describe('A3 contentVersions hash integrity across all packs', () => {
       fs.readFileSync(path.join(packsDir, 'v6/manifest.json'), 'utf-8')
     );
     const manifest = CurriculumManifestV6Schema.parse(rawManifest);
-    const hashPattern = /^7\.0\.0-[0-9a-f]{16}$/;
+    const hashPattern = /^7\.\d+\.\d+-[0-9a-f]{16}$/;
 
     expect(manifest.version).toMatch(hashPattern);
 

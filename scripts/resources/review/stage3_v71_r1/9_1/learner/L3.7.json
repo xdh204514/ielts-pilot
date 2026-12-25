@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.7",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书三大特征清楚，例句配译文与标注；快检干扰项 fractured、account 未提前注释。",
+        "itemId": "L3.7/slide/L3.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "逆向具象法直观好懂，例句有译文；快检干扰项 shallow、agricultural 未注释，解析可补错项。",
+        "itemId": "L3.7/slide/L3.7_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "先顺后乱流程很实用，例句有译文；选项 originates、radiation 未注词义，解析未排错项。",
+        "itemId": "L3.7/slide/L3.7_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 geo- 与 therm 拆解直观，音标、音节和词义清晰，很适合 A2-B1 记忆。",
+        "itemId": "L3.7/vocab/L3.7_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节和首音节重音提示明确，用蒸汽水流驱动解释涡轮机形象好记。",
+        "itemId": "L3.7/vocab/L3.7_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点出法语词尾 -voir 读音难点并兼顾“储层”与“水库”义项，实用清晰。",
+        "itemId": "L3.7/vocab/L3.7_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "re- + new + -able 构词拆解一目了然，音节与中文释义清楚。",
+        "itemId": "L3.7/vocab/L3.7_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "长词给出五音节切分和第 4 音节重音提示，发音指导实用，释义明确。",
+        "itemId": "L3.7/vocab/L3.7_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确区分地质语境中的“地壳”词义，单音节发音和中文注释清晰。",
+        "itemId": "L3.7/vocab/L3.7_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音和“地下高温熔融岩浆”说明清楚，符合本课地热主题需要。",
+        "itemId": "L3.7/vocab/L3.7_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别标出英式发音 /ˈɡiːzə(r)/ 并说明间歇泉特征，避免拼读误区。",
+        "itemId": "L3.7/vocab/L3.7_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "约180词坡度平稳，8个目标词全标且附全文译文；仅 decay、drill、reverse 等词未单注。",
+        "itemId": "L3.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配紧扣抽象-具象方法，附译文和替换类型；但 linguistic、uninterrupted 超纲未提前注。",
+        "itemId": "L3.7/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点选规则极明确，解析清楚区分主干词与修饰语；但 well 作名词“井”及 drill 未附中文释义。",
+        "itemId": "L3.7/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接微阅读坡度合理，体现 NB 复选；但缺 keyVocab，injecting/extract/mechanical 未注。",
+        "itemId": "L3.7/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示引导核查否定结构，生词在提示与前文已覆盖，FALSE 解析直指原文矛盾。",
+        "itemId": "L3.7/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与解析精准点破“无端比较”陷阱，篇幅适中；仅 numerous、piped 未单注，不影响判断。",
+        "itemId": "L3.7/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与结构提示清晰，词汇全覆盖；grammarHint 直接给出了后半主句原文，练习难度略低。",
+        "itemId": "L3.7/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧接 L3.6 段落主旨题，聚焦段落细节信息配对策略，未引入新语法点（SVO 与 Although 让步从句均属复习巩固）。指令整体清楚，由微阅读过渡到四段实战坡度顺畅，8 张核心词卡与板书译文支撑充分；建议在配对练习与实战长文中补充少量 B2/C1 词注释（如 linguistic、uninterrupted、injecting、extract、mechanical 等）。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

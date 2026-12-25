@@ -1,0 +1,46 @@
+{
+  "solver": 2,
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "① Wednesday（中间藏着不发音的 d，可按 Wed-nes-day 记形、读两拍 /ˈwenzdeɪ/）",
+        "note": "Solvable directly from teaching explanation; Wednesday is option index 1.",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Visitors leave heavy luggage near the main entrance.",
+        "note": "Solvable directly from example sentence; luggage is option index 1.",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "以及名词清尾音 /s/ 与动词浊尾音 /z/（如 advice /s/ 名词建议 vs advise /z/ 动词建议，price 价格 vs prize 奖品）。",
+        "note": "price /praɪs/ ends with voiceless /s/, while prize /praɪz/ ends with voiced /z/; price is option index 1.",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "All guests leave large bags and luggage at the north entrance before going inside.",
+        "note": "north entrance corresponds to 北入口 (option index 2).",
+        "unitKey": "L1.8/microReading::cc"
+      },
+      {
+        "answer": "I need some good advice.",
+        "evidence": "中文提示：我需要一些好建议。句法主干：主语(I) + 谓语(need) + 宾语(some good advice)，advice 为不可数名词不加 -s。",
+        "note": "Selected valid chunks I, need, and some good advice; excluded distractors needs and some good advices.",
+        "unitKey": "L1.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Visitors leave heavy luggage at the north entrance.",
+        "evidence": "中文提示：游客们在北入口寄存沉重的行李。句法主干：主语(Visitors) + 谓语(leave) + 宾语(heavy luggage) + 地点状语(at the north entrance)，luggage 为不可数名词不加 -s。",
+        "note": "Selected valid chunks visitors (capitalized), leave, heavy luggage, and at the north entrance; excluded distractors leaves and heavy luggages.",
+        "unitKey": "L1.8/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

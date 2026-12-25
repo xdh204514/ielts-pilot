@@ -1,0 +1,64 @@
+{
+  "solver": 1,
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "主语是第三人称单数或不可数名词时，动词尾巴必须加 `-s / -es`！",
+        "note": "",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "只要时间点已经彻底成为历史、与现在断开，100% 切换成【一般过去时（-ed 或不规则过去式如 `overtook`）】！",
+        "note": "",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "看到三大金牌路标词：**since + 过去年份**（自…以来）、**over the past decade**（在过去十年间）、**in recent years**（近年来），闭眼上现在完成时！",
+        "note": "",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "electronic downloads finally overtook printed loans in 2018. Over the past decade, public libraries have expanded their audio archives",
+        "note": "",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "answer": "5,6,7",
+        "evidence": "识别现在完成时复合谓语！跳过句首时间状语，点击找出这句话的【核心主语名词】以及由【助动词 + 过去分词】组成的完整谓语（共点选 3 个词）：libraries (5), have (6), expanded (7)",
+        "note": "",
+        "unitKey": "L1.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "overtook",
+        "evidence": "In 2016, clean power [0] coal / 2016年清洁能源发电反超煤炭",
+        "note": "",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "have expanded",
+        "evidence": "wind farms [1] steadily over the past decade. / 过去十年风力发电场稳步扩张",
+        "note": "",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "In 2018, electronic downloads finally overtook printed book loans.",
+        "evidence": "在 2018 年，电子下载量最终反超了纸质书借阅量。",
+        "note": "",
+        "unitKey": "L1.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Over the past decade, public libraries have gradually expanded their digital databases.",
+        "evidence": "在过去十年间，公共图书馆逐渐扩大了它们的数字数据库。",
+        "note": "",
+        "unitKey": "L1.6/drill/3:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "batch": 20,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "`amino` is an adjective or combining form (e.g., `amino acid`, `amino group`), not a standalone noun meaning 氨基酸 (`amino acid`). Consequently, `exampleEn` (\"Chemists classify each amino according to its molecular side chain.\") is ungrammatical/incomplete because it omits \"acid\", and `zh` (\"氨基，氨基酸\") conflates `amino` with `amino acid` under `pos: \"n.\"`.",
+        "word": "amino"
+      }
+    ],
+    "summary": "Audited 120 bilingual lexicon entries. 119 entries passed all checks; 1 entry (`amino`) was rejected due to invalid standalone noun usage/POS mismatch and an ungrammatical English example omitting `acid`."
+  }
+}

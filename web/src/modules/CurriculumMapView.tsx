@@ -87,7 +87,7 @@ const ARENA_MODULE_LABELS: Record<
   paraphrase: { Icon: Zap, label: '同义替换快反' },
   sentences100: { Icon: Layers, label: '百句长难句拆解' },
   fsrs_review: { Icon: Sparkles, label: 'FSRS 记忆复习' },
-  cambridge: { Icon: NotebookPen, label: '剑桥模考错题回流' },
+  cambridge: { Icon: NotebookPen, label: '限时模考错题回流' },
 };
 
 export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
@@ -499,12 +499,12 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
                     onClick={async () => {
                       const ok = await selfReportCambridgeStar3(lesson.lessonId);
                       if (ok) {
-                        onNotify(`已登记 ${lesson.lessonId} 线下剑桥真题完成（显示自报标记）`);
+                        onNotify(`已登记 ${lesson.lessonId} 线下限时模考完成（显示自报标记）`);
                       }
                     }}
                     className="text-slate-500 hover:text-amber-600 underline font-semibold"
                   >
-                    已在线下完成剑桥模考（自报 3★）
+                    已在线下完成限时模考（自报 3★）
                   </button>
                 )}
               </>

@@ -1,0 +1,243 @@
+{
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书例句 patronage witnessed 及用百分比略欠精准；测验题本身语法与答案唯一正确。",
+        "itemId": "L5.2/slide/L5.2_s1",
+        "objectiveIds": [
+          "L5.2_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/slide/L5.2_s2",
+        "objectiveIds": [
+          "L5.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/slide/L5.2_s3",
+        "objectiveIds": [
+          "L5.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:01",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/starter:rvocab:2710",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:03",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/starter:rvocab:0254",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/starter:rvocab:0169",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/starter:listen:1257",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "文本末句含 Overall 却称主体段，题干仅问 GRA 却混入词汇要点；答案本身唯一正确。",
+        "itemId": "L5.2/microReading",
+        "objectiveIds": [
+          "L5.2_s1",
+          "L5.2_s2",
+          "L5.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句中 patronage 直接与 private cars 比较且配百分比，搭配略欠精准；拼句答案唯一正确。",
+        "itemId": "L5.2/drill/0:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L5.2_s1",
+          "L5.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/drill/1:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L5.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.2/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L5.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文链多出“智能手机普及期内”，英文模板未体现且易诱导脑补背景；填空答案唯一正确。",
+        "itemId": "L5.2/drill/3:causal_chain_builder",
+        "objectiveIds": [
+          "L5.2_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第4组将 in 2035 译为 by 2035（2035年前），两介词语义不等价，宜统一介词。",
+        "itemId": "L5.2/drill/4:paraphrase_reflex",
+        "objectiveIds": [
+          "L5.2_s1",
+          "L5.2_s2",
+          "L5.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 3,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "图表电动货车从 54% 持续升至 68%，并无平台期；题干与范文写 plateauing 与数据矛盾。",
+        "itemId": "L5.2/drill/5:paragraph_writing",
+        "objectiveIds": [
+          "L5.2_s1",
+          "L5.2_s2",
+          "L5.2_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 2,
+          "task_fidelity": 3
+        },
+        "vetoes": [
+          "E-WRONG-KEY"
+        ]
+      }
+    ]
+  }
+}

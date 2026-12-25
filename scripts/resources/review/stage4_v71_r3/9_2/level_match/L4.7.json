@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.7",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s1",
+        "note": "选择 River Valleys。听到“Moving on to how river valleys store rainwater...”这一换行路标词后，视线直接跳到对应加粗小标题 River Valleys。题干和选项清晰，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s2",
+        "note": "选择 moisture。听到对比信号词 by contrast 后抓后面的实词“keep soil moisture”，对应笔记“Wetlands keep soil ____”。目标词 sediment、moisture 均在本课词汇范围内，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/slide/L4.7_s3",
+        "note": "选择 predators。空前没有冠词 a/an，且中文提示说明指代外来老鼠与野猫等捕食者，因此可数名词需用复数 predators。目标词 vulnerable、predators 及语境词均无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/microReading",
+        "note": "选择 rainfall。根据原文“Each summer, heavy seasonal rainfall also brings fresh water into coastal mud so young mangrove trees can grow quickly.”可准确定位到 rainfall。虽然 mangrove 是较具体的植物名词，但从“coastal mangrove forests”和“young mangrove trees”可看出是沿海红树林，不影响理解全文和作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/0:paraphrase_reflex",
+        "note": "配对结果：a major disadvantage -> one clear drawback；seasonal bird movement -> birds migrate every winter；soil dries out quickly -> soil cannot hold moisture；rats, wild cats, and crabs -> natural and introduced predators。所有词汇均在本课目标词或 B1-B2 合理范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/1:sentence_dictation",
+        "note": "听写填空：[0] erosion，[1] sediment。两词均为本课目标词且为不可数自然名词，不加复数 -s；句中其余词汇如 coastal、threats、scatters 均可在 B1-B2 水平及语境下顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/2:sentence_dictation",
+        "note": "听写填空：[0] Secretary，[1] directions。虽然该句来自公共政策专题而非生态主题，但题目已给出清晰中文语境与词形提示（... of State = 部长/国务大臣、Executive = 行政部门、directions 意为“指示、指导意见”），无未注释超纲词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/3:guided_listening_cloze",
+        "note": "填空：predators。空前为 introduced 且无不定冠词，结合“such as rats and wild cats”和语法提示可确定填复数 predators，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/4:guided_listening_cloze",
+        "note": "填空：moisture。听到对比路标 By contrast，结合 soil 修饰与不可数名词规则填入 moisture，题干与提示清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/5:gap_completion",
+        "note": "连续听写填空：[0] sediment，[1] moisture，[2] predators。分别对应“Turning now to...”、“By contrast...”和“Moving on to...”路标后的关键实词，且符合 ONE WORD ONLY 与单复数要求（不可数 sediment/moisture 零复数，无冠词可数 predators 用复数）。原文中的 reeds 可通过湿地语境理解为芦苇类植物，不阻碍理解或做题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.7/drill/6:dual_mode_sentence_builder",
+        "note": "连词成句：One major drawback of concrete walls is that they fail to retain soil moisture. 词块 retain 可与中文提示“留住”直接对应，其余词块与语法结构符合 B1-B2 水平，拼句顺畅。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

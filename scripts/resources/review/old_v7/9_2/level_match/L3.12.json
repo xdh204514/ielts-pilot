@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.12",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s1",
+        "note": "选择第2项（逗号后的主句重心 drip-irrigated quinoa crops remained resilient）。中文教学说明和例句清晰，unprecedented、irrigated、resilient 均为本课 targetVocab，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s2",
+        "note": "选择第1项（判 FALSE）。substantiate 和 feasible 为本课目标词，Agronomists 可结合后文 desert farming 与题干 Researchers 理解，financially viable 与 economically feasible 对应清晰，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s3",
+        "note": "选择第3项（逐题定位证据句提取同义替换对并复盘陷阱）。目标词 scarcity、cultivate、irrigate 已在本课给出，题目要求清楚，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/microReading",
+        "note": "选择第2项（Field data confirm that buried clay-pipe irrigation is financially viable for remote villages.）。文中虽有 subterranean、kilns、husks、parishes 等较难词，但 subterranean 可由前文 thirty centimetres underground 推出，其余词不影响利用 alongside covered seasonal rainwater tanks 排除第1项、未提 barley 排除第3项并锁定第2项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/0:multi_question_passage",
+        "note": "q1选第1项，q2选 Paragraph C，q3选第3项，q4选第2项。waru-waru 在原文 B 段已给出定义，salinity、silt、strenuous 等词可借助上下文（如 manual earth-moving labour、heavy physical effort）理解，4道题均能顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/1:paraphrase_reflex",
+        "note": "配对结果：substantiate the claim ↔ back up the assertion with evidence；acute freshwater scarcity ↔ freshwater supplies became severely scarce；quinoa, barley, and potatoes ↔ high-altitude staple crops；on an unprecedented scale ↔ at a magnitude never witnessed before。借助本课目标词及语境可准确配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/2:tfng_guided",
+        "note": "判断为 FALSE。题干的 depended solely on 与原文 alongside seasonal rainwater tanks 直接冲突；earthenware、pores、gauges 等词不影响定位与判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/3:tfng_guided",
+        "note": "判断为 NOT GIVEN。原文未提及 fertiliser（化肥）及与 mountain potato crops 的对比；wilted、taproots、hamlets 不妨碍判断未提及。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "note": "拼出句子：two-year field data now substantiate that buried clay-pipe irrigation is an economically feasible solution for remote communities（排除干扰项 catastrophic scarcity 和 unprecedented frosts）。词块和目标词均已掌握，语法结构熟悉。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/5:reading_endurance_sprint",
+        "note": "作答：q1选第2项，q2选第1项，q3选第3项；q4 FALSE，q5 NOT GIVEN，q6 TRUE，q7 NOT GIVEN；q8 lignum vitae（或 tropical hardwood），q9 diamond，q10 mahogany；q11选第3项，q12选第4项，q13选第1项。文中虽有 escapement、gimballed、mahogany、bespoke、spherical trigonometry 等专业或较生僻词汇，但 lignum vitae 有英文同位语解释，chronometer 与 longitude 也在标题中给出中文，其余术语可通过题干锚点（如 gimballed [0] cases、[0] pallets）和语境线索顺利完成定位与填空/选择，未真正卡住解题。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

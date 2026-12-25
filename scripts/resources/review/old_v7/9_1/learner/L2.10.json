@@ -1,0 +1,202 @@
+{
+  "unitId": "L2.10",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，看病闭环和拼写暗刺讲得直观，例句带中文翻译，解析连复数动词 include 的主谓一致也点明了。",
+        "itemId": "L2.10/slide/L2.10_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼写拆解和英音 vitamins 提示很实用，指令清楚；检测句中 steam、organic 未加释义，但不影响作答。",
+        "itemId": "L2.10/slide/L2.10_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "术语和例句翻译完整，题目清楚；解析解释了 off-peak 概念，但未逐一对照题干工作日/周末信息排错。",
+        "itemId": "L2.10/slide/L2.10_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、释义齐全，用 point 点出双写 pp 和适用场景，A2/B1 学习者很好记。",
+        "itemId": "L2.10/vocab/v6:vocab:L2.10:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义准确，重点提醒 m 后藏 p 及高频复数形式，贴合雅思听力拼写需求。",
+        "itemId": "L2.10/vocab/v6:vocab:L2.10:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解 pre+scrip+tion 直观易懂，连带的 script 也给了中文意思，难度合适。",
+        "itemId": "L2.10/vocab/starter:listen:0289",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了双写 ll 和复数变形 allergies，举例贴近生活，便于 A2/B1 理解记忆。",
+        "itemId": "L2.10/vocab/starter:listen:0134",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰提示 ph 发 /f/ 音避免误拼成 f 开头，音节划分和释义清楚。",
+        "itemId": "L2.10/vocab/starter:listen:0776",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与词缀拆解清楚，注明不可数名词属性，符合当前阶段词汇难度。",
+        "itemId": "L2.10/vocab/starter:listen:0312",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节切分直击双 c 单 l 拼写痛点，清晰实用，无理解障碍。",
+        "itemId": "L2.10/vocab/starter:listen:0091",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼写提示和不可数标注清晰，但搭配里的超纲词 dental 未注中文，且紧跟“个人卫生”易让人误解词义。",
+        "itemId": "L2.10/vocab/starter:listen:0282",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目清楚，但 antibiotics、ventilated 等十余超纲词无注释，且长难句密集，坡度明显跳升。",
+        "itemId": "L2.10/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写句难度适中，但语音提示堆砌“鼻音后塞音失爆”“清辅音簇”等术语，A2/B1 难看懂且无助于排错。",
+        "itemId": "L2.10/drill/0:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子长度和难度合适；重音对比提示略偏学术且无拼写纠错，peanut、steamed 缺注释。",
+        "itemId": "L2.10/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "预判提示清楚并提醒 /f/ 拼写；句中 tablets 指药片而非平板，未注释易误解。",
+        "itemId": "L2.10/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词性预判清晰，提示带出了 certificate 词义；cafeteria 未注释，缺拼写纠错。",
+        "itemId": "L2.10/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语块清晰，难度衔接板书例句；语法提示直接给出了完整答案，但未解释拼写干扰项错在哪。",
+        "itemId": "L2.10/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为生存听力词汇与拼写专项课，未引入新语法点（仅复习复数主谓一致、不可数名词、名词作定语与一般过去时），整体衔接 L2.9 顺畅；主要痛点是微阅读堆砌大量无注释 B2/C1 超纲词且句式偏难，以及听写题 0 的语音提示过于专业晦涩。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

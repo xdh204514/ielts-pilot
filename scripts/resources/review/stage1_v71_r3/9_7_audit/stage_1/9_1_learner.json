@@ -1,0 +1,182 @@
+{
+  "stageId": "stage_1",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与板书清楚，音标和例句翻译齐全，解析直接点明读音与拼写音节差异，帮助避免漏写字母 d。",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇卡信息完整，音标、词性、音节与 -ly 副词构词提示清晰，完全契合 A2/B1 水平。",
+        "itemId": "L1.6/vocab/L1.6_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基础高频词，音标、音节切分与 -er 人物后缀讲解清楚，作为 L1.3 构词词卡难度很合适。",
+        "itemId": "L1.3/vocab/L1.3_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写指令与音节、后缀提示清晰，句长与词汇适合 L1.2；若附答后音节拆分解析会更有帮助。",
+        "itemId": "L1.2/drill/6:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、重音和 -ient 拼写提醒很实用；但音标含 ni-ənt 易读成 4 音节，与“3 音节”说法略有出入。",
+        "itemId": "L1.5/vocab/L1.5_v6",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书与自测指令清楚，解析点明信号词与单数主语；但讲解里 over the past decade 缺中文注释。",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文篇幅与句长适中，目标词标注和全文翻译齐全，理解题指令明确，解析直接定位原文。",
+        "itemId": "L1.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基础词注释完整，特意提醒“不可数名词不加 -s”，很贴合中国学生常见易错点。",
+        "itemId": "L1.4/vocab/L1.4_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主系表讲解通俗并提醒别漏 be 动词，词汇均已覆盖，自测题指令与解析都清晰易懂。",
+        "itemId": "L1.4/slide/L1.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "因果填空结构较清晰，但缺少明确作答引导语与答后解析；句长较 L1.4 稍升，借助中文链可完成。",
+        "itemId": "L1.5/drill/4:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主谓宾概念讲解直白，自测题目标词在本课覆盖，解析逐一说明三个词的成分，很易懂。",
+        "itemId": "L1.4/slide/L1.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词卡标注准确，补充了重音位置和实用搭配 on campus，方便在 L1.4 语境中直接记忆。",
+        "itemId": "L1.4/vocab/L1.4_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令非常明确，提前排除了选冠词和宾语的歧义；句子衔接板书例句，解析对应清晰。",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词卡要素齐全，通过 re- 重复前缀拆解词义直观好记，难度贴合 L1.3 构词学习。",
+        "itemId": "L1.3/vocab/L1.3_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英式数字读法讲解直观实用，例句对照清楚，自测题指令明确，解析逐步拆分易理解。",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批次为 stage_1 跨课（L1.2–L1.8）10% 阶段抽检而非单一课次。抽样可见 L1.4 围绕简单句基本句型（SVO 与 SVC 同属基本句型骨架），L1.6 展示现在完成时（标牌“时态核心 3/3”，未见 1/3 与 2/3 故不据此判定超载），其余抽样为拼读、词缀、因果填空及听力数字与拼写。整体指令清楚、坡度合理，未触发单课多新语法点否决。",
+      "newGrammarPoints": [
+        "L1.4：简单句基本句型骨架（主谓宾 SVO 与主系表 SVC）",
+        "L1.6：现在完成时（have/has + 过去分词）"
+      ],
+      "vetoes": []
+    }
+  }
+}

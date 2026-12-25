@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.8",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s1",
+        "note": "已掌握定位学者观点句的方法，选第3项（F段带有转折信号且表达学者核心主张、质疑或警告的观点句）。句中monsoons虽偏生僻但不影响判断考点位置。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s2",
+        "note": "利用本课目标词dismissed可判断Clara Lin否定海盐喷雾永久替代减碳的说法，选第2项（Artificial cloud spraying cannot serve as a lasting alternative to cutting emissions.）。词汇与语法均在B1→B2可理解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s3",
+        "note": "结合本课目标词cautions against与consensus，可顺利配对到第1项（The viewpoint of Dr. Patel）。句中reflectors、treaties可由词根和语境理解，未造成卡顿。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/microReading",
+        "note": "选第1项（Several reef biologists），对应原文“endorse his localised summer cooling trials... contend that temporary cloud shading buys vital decades”。文中虽有atolls、stratus、lagoon、nozzle等较多地球工程与海洋专有名词，但不妨碍抓取核心态度动词与配对题干信息。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/0:paraphrase_reflex",
+        "note": "四组均可顺畅配对：publicly endorse the plan ↔ express official support for the scheme；remain sceptical about ↔ voice lingering scepticism over；dismiss the hypothesis ↔ reject the theory as unconvincing；droughts, floods, and monsoon shifts ↔ unintended climatic disruptions。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/1:svo_spotter",
+        "note": "可准确选出态度动词dismissed与被否定的名词外壳assertions（共2个词）。assertions在句法上紧跟在dismissed后并接that同位语从句，结合题干提示可轻松识别。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/2:multi_question_passage",
+        "note": "三题作答顺畅：q1选Dr. Hannah Cole（disputes... few spear-marked bones）；q2选Prof. Priya Nair（cautions against blaming any single historical culprit）；q3选FALSE（consensus openly endorses Nair's combined model）。文中wombats、marsupial、blitzkrieg、aridification等专有/高阶词可通过上下文与中文标题推断大意，未阻断做题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/3:tfng_guided",
+        "note": "作答FALSE，原文“acknowledges small-scale human hunting around shrinking waterholes”与题干“completely denies”直接矛盾。Pleistocene、aridification、isotope、enamel等背景术语不影响核心态度判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "note": "按让步状语从句语序拼出：while several biologists endorse local cooling trials, climatologists remain deeply sceptical about their long-term risks。词块均为B1→B2基础词或本课目标词，干扰项易排除。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/5:reading_endurance_sprint",
+        "note": "13题均可凭借语境、结构定位与本课态度词策略完成：q1选An internal bacterial partnership replacing sunlight-driven feeding；q2选Clashing scholarly views on whether vents cradled Earth's earliest life；q3选Ecological risks posed by proposed deep-sea mineral harvesting；q4 TRUE；q5 FALSE；q6 FALSE；q7 NOT GIVEN；q8 trophosome；q9 lipid droplets；q10 polymerases；q11 Microscopic larvae ride rising warm plumes into deep ocean currents.；q12 Their catalytic proteins survive near-boiling cycles without breaking down.；q13 Drifting mud clouds from mining ships could suffocate living vents nearby.。文中detritus、trophosome、archaea等均已在行内释义，其余科技术语（如hydrolyse、lipid、polymerases、smothering）可通过上下文及题干对应关系完成答题与填空定位，未造成做题卡顿。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.7",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "中文指令清晰，例句带译文且衔接自然；选项中 share、account 熟词僻义未预注，解析能逐项帮排错。",
+        "itemId": "L3.7/slide/L3.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "方法清楚，例句有译文；选项 shallow、reserve 未注释，解析点出正解但未排除干扰项。",
+        "itemId": "L3.7/slide/L3.7_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文问法清楚，但选项用 predicate、clause 等未注术语，读选项吃力；解析较清晰。",
+        "itemId": "L3.7/slide/L3.7_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标和词根拆解清楚，geo-+therm+-al 很好记，贴合本课地热主题。",
+        "itemId": "L3.7/vocab/lex:listen:scene_science_technology:geothermal",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音提示和释义清晰，补充了涡轮机的工作画面，容易理解和记忆。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特别标注法语借词词尾 -voir 的发音，很实用，中文释义完整。",
+        "itemId": "L3.7/vocab/lex:read:reservoir",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "re-+new+-able 构词法直观易记，音标音节准确，难度适中。",
+        "itemId": "L3.7/vocab/lex:listen:scene_science_technology:renewable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五音节切分和第四音节重音提醒很实用，释义清楚，贴合地热衰变语境。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词卡简洁清楚，明确点出地质阅读中特指『地壳』的考点义项。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与地质含义说明清楚，能直接支撑后续地热阅读理解。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点出英式发音特点并解释间歇泉含义，对雅思读听都很友好。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅与句长适中，8 词全复现且配全文译文；个别词如 decay 未单注但可对照译文，解析精准。",
+        "itemId": "L3.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣抽象转具象方法，配对后有双语和替换类型说明；仅作答前 agricultural、harvests 未预注。",
+        "itemId": "L3.7/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，短句复习主谓宾坡度平滑，解析成分清晰；但名词 wells（井）未注，易与副词 well 混淆。",
+        "itemId": "L3.7/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四段承接微阅读且解析精准，难度提升可控；但 derives、mature、outlines 等未注。",
+        "itemId": "L3.7/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示很清晰，两句短文难度适中；提示中已释义太阳辐射，仅 decay 未单注，解析说清了正面矛盾。",
+        "itemId": "L3.7/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导清楚，三句短文坡度平稳；仅 numerous、piped 未单注但可猜义，解析讲透了无端比较陷阱。",
+        "itemId": "L3.7/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与词汇均贴合本课，难度平稳；语法提示直接给出主句骨架便于核对，但未说明干扰块为何排除。",
+        "itemId": "L3.7/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦段落细节配对阅读策略，未引入新语法点（仅复现主谓宾与 Although 让步结构）。整体以地热能源为主线，从板书、8 个核心词卡、微阅读逐步过渡到四段实战，衔接顺滑、解析实用；主要可改进之处是板书 3 选项出现未注英文语法术语（如 predicate、clause），以及四段实战文中部分 B2 词汇未附注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

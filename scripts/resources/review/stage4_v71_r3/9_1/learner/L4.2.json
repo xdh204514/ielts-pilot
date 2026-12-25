@@ -1,0 +1,224 @@
+{
+  "unitId": "L4.2",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "题干清晰，例句译文与标注到位；仅讲解中“首字母限制”表述略模糊，解析可顺带排除deposit。",
+        "itemId": "L4.2/slide/L4.2_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提问清楚，解析点出下界护栏很实用；但Once sorted与Prior to未加中文注释，且未演练被动转换。",
+        "itemId": "L4.2/slide/L4.2_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "0.5秒断尾换行法则清楚实用，例句标注静音p与路标词，题目与解析衔接紧密。",
+        "itemId": "L4.2/slide/L4.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、释义与流程图跳框路标用法说明都很清晰，便于听辨记忆。",
+        "itemId": "L4.2/vocab/lex:listen:scene_campus_research:subsequent",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清楚，明确提示名动两用及回收净水流程图场景，简单易懂。",
+        "itemId": "L4.2/vocab/lex:listen:scene_science_technology:filter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确提醒不可数名词属性及去e加-ing拼写中含字母a，针对性强。",
+        "itemId": "L4.2/vocab/lex:listen:scene_business_economics:packaging",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清晰，重点点出表格表头常考复数dimensions，很实用。",
+        "itemId": "L4.2/vocab/lex:read:dimension",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音、释义与租房/工作坊押金高频考景一目了然，适合A2-B1记忆。",
+        "itemId": "L4.2/vocab/lex:listen:scene_accommodation:deposit",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重点警示字母p不发音但必拼，直击考场失分痛点，注释清晰。",
+        "itemId": "L4.2/vocab/lex:listen:scene_business_economics:receipt",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音准确，词性与高频注册场景明确，并补充名词形式registration。",
+        "itemId": "L4.2/vocab/lex:read:register",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根in+spect拆解直观，且关联流程图同义替换check，记忆高效。",
+        "itemId": "L4.2/vocab/v6:vocab:L4.2:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "全文有译文辅助理解，但问题把五步里的烘干标成Step 3略易困惑，部分B2工业词缺单独注释。",
+        "itemId": "L4.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义转换贴合本课场景，规则标签清晰；仅permanently、refundable、parcel未提前注释。",
+        "itemId": "L4.2/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接前文词汇，连读弱读及-ing尾音提示具体实用，听写坡度平滑。",
+        "itemId": "L4.2/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单空挖词精准复习receipt与静音p，语境词性及路标预判提示清晰。",
+        "itemId": "L4.2/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "空前定冠词与空后名词提示清晰，语境难度适中，精准巩固subsequent。",
+        "itemId": "L4.2/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三步流程图难度递进自然，解析点明路标与词性；但prior to与incoming全程缺中文注释。",
+        "itemId": "L4.2/drill/4:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "贴近真题表格，解析补充grants等词义并讲解换行与去重单位；仅returnable等词未预注。",
+        "itemId": "L4.2/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中译与句型提示清晰，语块均已学过，干扰项区分明显，收尾巩固难度友好。",
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课属Stage 4听力题型策略课，未引入新语法点（仅复现词性预判、被动/名词短语改写及and then并列）。整体从板书、8词、微阅读到流程图/表格听写坡度平滑，指令清楚；建议为prior to、Once sorted/crushed及部分B2工业词补注释，并修正微阅读Step 3步序偏差。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

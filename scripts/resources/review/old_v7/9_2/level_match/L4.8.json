@@ -1,0 +1,95 @@
+{
+  "lessonId": "L4.8",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/slide/L4.8_s1",
+        "note": "选 B（accommodate 与 maintenance）。两个目标词的双写和元音组合容易拼错，但讲解很清楚，题干和选项都能看懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/slide/L4.8_s2",
+        "note": "选 C（立刻翻到 Part 3，提前划出长单选题差异谓语与配对题中文标签）。例句里的 tar 不太熟，但不影响理解题干和做题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/slide/L4.8_s3",
+        "note": "选 A（phenomenon）。空前有不定冠词 a，且听到单数发音 /fəˈnɒmɪnən/，按 L4.7 学过的单复数规则可以顺利选出单数原形。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L4.8/microReading",
+        "note": "题目本身靠扫读 annual roof maintenance expenses nearly in half 和 twenty-year waterproof leak guarantee 可以选出 B（maintenance），但整段英文里出现了大量未注释的偏门工程/生态专业词和 C1 高阶词，严重影响逐句理解原文意思。",
+        "stuckWords": [
+          "zoning bylaws",
+          "sedum",
+          "lapwings",
+          "bitumen",
+          "substrates",
+          "rebates",
+          "retrofit"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/0:paraphrase_reflex",
+        "note": "配对为：a municipal government scheme ↔ a new city-wide initiative；routine building upkeep ↔ maintain the roof annually；twenty-year leak warranty ↔ guaranteed not to leak for two decades；bees, butterflies, and songbirds ↔ urban rooftop wildlife。upkeep 和 municipal 略生，但结合上下文能推出来。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/1:sentence_dictation",
+        "note": "听写填入 [0] initiative、[1] accommodate。两个空都是本课目标词，重点在适应 an/municipal 后的辅元连读和 to 的弱读。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/2:sentence_dictation",
+        "note": "听写填入 [0] statistics、[1] maintenance。均为本课目标词，前后句意都很直观。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/3:guided_listening_cloze",
+        "note": "填入 phenomenon。空前有 an intriguing cooling，锁死单数可数名词原形，句意和语法都很明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "unclear_instruction",
+        "itemId": "L4.8/drill/4:svo_spotter",
+        "note": "题目要求点击“防止掉进时态与否定陷阱的 2 个核心限定词”，但句子 Which aspect of green roofs surprised both architects most? 里根本没有否定词，而体现过去时态的是动词 surprised（不算限定词），both 和 most 则是数量/最高级限定，搞不清到底该点 surprised + both 还是 both + most。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/5:gap_completion",
+        "note": "三空依次填 [0] initiative、[1] phenomenon、[2] maintenance，均符合 ONE WORD ONLY 且都是本课目标词。路标词（Turning finally / Moving on to / By contrast）很清晰，能顺利定位。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/6:mcq_single",
+        "note": "选 B（Acoustic insulation cut top-floor aircraft noise by half indoors.）。题干里的 sedum 和原文的 substrate 不太认识，但录音里通过 cut indoor aircraft noise... by half 解释清楚了意思，不影响抓住两人共同惊讶的点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/7:matching",
+        "note": "配对：Sedum Succulents → thrives without artificial watering through summer droughts；Wild Thyme Mats → turns brown rapidly when exposed to salty coastal breezes；Tall Fescue Grass → requires deep soil layers too heavy for older timber roofs。scorched 和 lush 略生，但结合 leaves brown 和 zero irrigation pipes 能准确判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.8/drill/8:dual_mode_sentence_builder",
+        "note": "拼句为：Recent statistics compiled by my colleague guarantee that sustainable roofs halve annual maintenance costs. 词块和中文提示完全对应，干扰项很容易排除。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

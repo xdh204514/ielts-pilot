@@ -1,0 +1,81 @@
+{
+  "lessonId": "L6.7",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s1",
+        "note": "作答：选第1项（立即停笔切换到大作文，168词且结构完整已达标，保住大作文40分钟）。题干、讲解和选项均清晰易懂，例句中的 concise、coherent 为本课目标词，无阅读障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s2",
+        "note": "作答：选第2项（把中间逗号改为『; consequently,』或『, so』，消除逗号粘连）。知识点讲解直白明确，例句中的 rectifying 属于本课目标词 rectify，能顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s3",
+        "note": "作答：选第3项（遵循“主将从现”语法规则，before 引导的时间状语从句用一般现在时表将来）。目标词 discrepancy、surpass、stabilise 在语境中意思清楚，语法解释在 B2 掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/microReading",
+        "note": "作答：选第1项（动笔前锁死四段论点与因果走向能避免认知过载与中途删改，顺畅产出连贯正文并省出倒序排雷窗口）。文中虽有个别偏学术语言学术语（如 morphosyntax、minutiae、antecedent），但根据上下文即可理解核心意思，完全不影响把握段落逻辑与做题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "note": "作答：urban housing prices have soared dramatically; consequently, young graduates face severe financial pressure. 提示与词块清晰，分号连接因果副词也是本课重点，可顺利排除干扰项完成拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "note": "作答：rectifying comma splices and bare singular nouns significantly elevates your grammatical accuracy score before submission. 动名词主语配单数谓语 elevates 的考点与本课目标一致，词汇无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "note": "作答：solar power narrowed the historical discrepancy with coal and is projected to surpass it before demand stabilises in 2035. 本课目标词及时间状语从句一般现在时用法清晰，干扰项易辨别。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/3:paraphrase_reflex",
+        "note": "作答：brief and free of wordiness -> concise；logically connected and clear -> coherent；correct a flaw or mistake -> rectify an error；remove completely -> eliminate。四组同义改写均直接对应本课目标词，含义明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/4:sentence_dictation",
+        "note": "作答：[0] concise，[1] coherent，[2] rectify。三处填空均为本课新学目标词，句子结构简单明了，提示清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/5:reading_endurance_sprint",
+        "note": "作答：q1-B选第1项（Wood-pulp lignin...），q2-C选第2项（Gas-phase neutralisation...），q3-E选第3项（Internal polymer scaffolds...）；q4 TRUE，q5 FALSE，q6 TRUE，q7 NOT GIVEN；q8 lignin，q9 magnesium oxide，q10 alkaline reserve；q11 C，q12 D，q13 A。虽然化学/修复专业词汇较多（如 lignin、diethylzinc、siloxane、pyrophoric 等），但原文大多结合上下文给出解释（如 'slow fires'、papermaker's alum、bursts into flame spontaneously），且题目定位信号词明确，处于第6阶 B2 水平的考生运用阅读定位技巧可以顺畅完成全部13题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/6:paragraph_writing",
+        "note": "作答思路：20分钟内按四段式完成图表作文（首段改写+无具体数据的Overall趋势总览+历史2010–2024及预测2035分组对比），自然融入 discrepancy、surpass、stabilise，并留出3分钟检查主谓一致与未来时间从句时态。图表数据与指令清晰无歧义。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/7:paragraph_writing",
+        "note": "作答思路：40分钟内先用5分钟敲定四行因果提纲（地铁网络优势 vs 扩建城市道路实用性及个人立场），31分钟完成四段正文并融入 coherent、eliminate、rectify，最后4分钟倒序排查逗号粘连、可数名词单复数与动名词主语三单。英文题目要求符合 B2 考生理解水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和例句清晰，suburb有词汇卡注释；解析说明了in的用法，若补充排除on/at更佳。",
+        "itemId": "L1.5/slide/L1.5_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "讲解与题干清楚，centre有注释，坡度平缓；解析对比了by短语与on foot，能帮我理解。",
+        "itemId": "L1.5/slide/L1.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，衔接上课三单动词自然，目标词均有注释；解析点明at接钟点，若对比in/on更好。",
+        "itemId": "L1.5/slide/L1.5_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和重音提示清楚，词义准确，适合A2-B1水平，无解题解析项。",
+        "itemId": "L1.5/vocab/L1.5_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分与中文释义清晰，贴合雅思城市话题，难度平缓，无解题解析项。",
+        "itemId": "L1.5/vocab/L1.5_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4音节重音及复数facilities提示很实用，释义准确，符合本课难度，无解题解析项。",
+        "itemId": "L1.5/vocab/L1.5_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和重音标注清楚，释义准确，属于A2常见词，无解题解析项。",
+        "itemId": "L1.5/vocab/L1.5_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基础常用词，音标清晰，补充了in the morning搭配很实用，无解题解析项。",
+        "itemId": "L1.5/vocab/L1.5_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音及-ient拼写提醒实用，释义准确；3音节切分与音标略差1拍但不影响认读。",
+        "itemId": "L1.5/vocab/L1.5_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示英式centre与美式center拼写区别，对雅思考生很有帮助，无解题解析项。",
+        "itemId": "L1.5/vocab/L1.5_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4句短文难度平缓，7个目标词全标注且附全文译文；理解题指令清楚，解析直接引原文很直观。",
+        "itemId": "L1.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令非常具体，明确排除The和twenty并规定顺序；解析清楚区分主谓宾与介词修饰语。",
+        "itemId": "L1.5/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示清楚且解释了at点位/in区域的区别，词句难度适中；但提示直接剧透了原句答案。",
+        "itemId": "L1.5/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中译和语序提示清晰，词汇简单、衔接L1.4三单；未单独解释干扰项goes和by a bus错因。",
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和语序提示清楚，复现目标词与三单一致，坡度合理；未单独解释open和on seven错因。",
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文因果链对应清楚、目标词均已注释；但make+宾+形句型略超前，且缺错因解析只能靠范句对照。",
+        "itemId": "L1.5/drill/4:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法提示明确单数词性与词义，目标词有注释，听写难度合理；含过去式opened但不影响理解。",
+        "itemId": "L1.5/drill/5:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧接L1.4主干句型，只引入“介词短语作句子的时间、地点与出行方式修饰语”1个核心语法点，坡度平稳、7个目标词全注释且指令清晰。少量练习（如drill/4的make+宾+形和drill/5的过去式opened）顺带出现未讲句式但A2-B1学生可理解；建议部分练习减少提示剧透并补充干扰项错因解析。",
+      "newGrammarPoints": [
+        "介词短语（地点、出行方式与时间介词 in / on / at / by）"
+      ],
+      "vetoes": []
+    }
+  }
+}

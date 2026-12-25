@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.5",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s1",
+        "note": "作答：与原文矛盾，应判定为 FALSE。板书“共存测试法”解释清晰，例句中的 wooden、pedals（本课目标词）及被动语态 built in 1817 / was driven by 均符合 B1–B2 水平，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s2",
+        "note": "作答：Road bicycles cost more to build than mountain bicycles. 原文只比较车架重量（lighter frames）与轮胎宽度（wider tyres），未比较造价（cost more to build），属于强加比较级的 NOT GIVEN 陷阱。词汇与比较级句型均在范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s3",
+        "note": "作答：The Scottish inventor worked with the British engineer in 1888. 原文仅按时间先后分别提到两位发明者（1885 与 1888），并未提及合作关系，属于脑补合作/因果的 NOT GIVEN。中文讲解与英文例句清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/microReading",
+        "note": "作答：It paired two equal wheels with a chain on the rear wheel. 本课 8 个目标词（handlebar, pedal, steer, commute, lever, tandem, hub, cog）全部自然嵌入语境中，其余词汇（如 sturdy、rental schemes、breakthrough 等）符合 B1→B2 水平或可由上下文推断，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "note": "作答配对：daily commuting and shopping ↔ everyday city travel；sit closer to the ground ↔ lower the rider's seat height；do not need to get off fully ↔ stay partly seated when stopping；far lighter than mountain bikes ↔ weigh much less than off-road bikes。短语均为常见表达或依托本课目标词 commute，指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/1:tfng_guided",
+        "note": "作答：NOT GIVEN（原文仅提到法国发明家及后续设计者，未比较 penny-farthing 在英国与法国的受欢迎程度，属于强加比较级陷阱）。penny-farthing 由前文 enlarged the front wheel dramatically 自然引出名称，其余词汇与原因状语从句均符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/2:tfng_guided",
+        "note": "作答：FALSE（原文明确写到 turning the rear wheel through a metal chain，与题干 drove the front wheel directly without a chain 正面矛盾）。涉及本课目标词 steer 与 pedal，语法与词汇均在范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/3:tfng_guided",
+        "note": "作答：NOT GIVEN（原文只提到充气轮胎让骑行更平稳，未提及“为了让赛车手赢得欧洲公路赛”这一主观目的，属于脑补意图陷阱）。文中 hub、pedal、lever 均为本课目标词，其余词汇与 so / because 从句均易于理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/4:multi_question_passage",
+        "note": "作答：q1 NOT GIVEN（强加比较 tourists vs residents）；q2 TRUE（B 段同义改写）；q3 NOT GIVEN（强加比较销量）；q4 FALSE（C 段写由前排骑手控制车把 handlebar，而非后排）；q5 TRUE（C 段 combining both 对应）；q6 NOT GIVEN（脑补 750 瓦限值出台的原因）。mudguards 可由“keep rainwater and dirt off”推断，其余词汇与句型均符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "note": "作答拼句：Road bicycles use lighter metal frames that help riders travel longer distances.（排除干扰词块 heavier wooden wheels 与 uses）。考查复数主谓一致及 that 引导的定语从句，指令清楚，词汇与语法完全在范围内。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

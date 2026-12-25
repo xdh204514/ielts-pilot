@@ -1,0 +1,82 @@
+{
+  "solver": 2,
+  "unitId": "L3.2",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "【一级铁锚】年代数字（1858 / 35%）、大写专名（Cyrus Field / Lloyds）——视觉跳出，极少改写",
+        "note": "'Suez Canal' is a capitalized proper noun and '1869' is a year number, matching the definition of tier-1 iron anchors.",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "【四大顺序题型（优先做，可用三明治夹逼定位）】① 填空题 ② T/F/NG 判断题 ③ 单选题 ④ 句首配句尾题；【四大乱序题型（捆绑平行做或最后收尾）】⑤ List of Headings ⑥ 人名观点配对 ⑦ 多选题 ⑧ Which paragraph contains...（最后做！）。",
+        "note": "Ordered T/F/NG questions (Q19-23) should be completed first to map passage structure before tackling unordered paragraph matching (Q14-18).",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Optical semaphore towers became obsolete shortly after electric telegraphs gained patent protection.",
+        "note": "The anchors match, but the predicate 'became obsolete shortly after' directly contradicts 'remained widely used long after'.",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 1851, British engineers helped pioneer an armoured submarine telegraph apparatus across the English Channel, linking London stockbrokers directly with Paris exchanges. It was only after chemists secured crucial patent rights for gutta-percha rubber — a natural Malaysian tree latex impervious to cold saltwater — that deep-ocean copper wires survived crushing seabed pressures without short-circuiting.",
+        "note": "Using tier-1 anchors (1851, English Channel) locates the preceding sentence, then scanning immediately finds the hyphenated technical material 'gutta-percha'.",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "answer": "1,3",
+        "evidence": "tokens[1]='1866,' (year number), tokens[3]='Brunel' (capitalized proper name)",
+        "note": "0-based indices 1 and 3 correspond to the year '1866,' and the proper name 'Brunel'.",
+        "unitKey": "L3.2/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "4,5",
+        "evidence": "tokens[4]='copper', tokens[5]='telegraphs' (concrete technical apparatus nouns in 'Early inventors tested whether copper telegraphs could accelerate global communication.')",
+        "note": "0-based indices 4 and 5 correspond to the concrete technical apparatus terms 'copper' and 'telegraphs'.",
+        "unitKey": "L3.2/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "became obsolete -> fell out of use",
+        "note": "paraphraseOptions[3] ('fell out of use') is the exact synonym of 'became obsolete'.",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "helped pioneer -> the pioneering introduction of",
+        "note": "paraphraseOptions[1] ('the pioneering introduction of') paraphrases 'helped pioneer'.",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "tea, grain, and fresh fruit -> perishable merchandise",
+        "note": "paraphraseOptions[0] ('perishable merchandise') is the hypernym/paraphrase for 'tea, grain, and fresh fruit'.",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "without chronological order -> arranged randomly across time",
+        "note": "paraphraseOptions[2] ('arranged randomly across time') paraphrases 'without chronological order'.",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 1851, British engineers helped pioneer an armoured undersea apparatus across the English Channel, transmitting market prices in minutes regardless of visibility. Consequently, visual coastal beacons rapidly became obsolete within a single decade as port authorities dismantled hilltop signal stations.",
+        "note": "Statement fully agrees with the passage ('visual coastal beacons rapidly became obsolete within a single decade' after 1851 = 'quickly fell out of use during the ten years following the 1851 cable crossing'). Assuming standard IELTS TFNG option ordering (0=TRUE, 1=FALSE, 2=NOT GIVEN), as options text is implicit for kind 'tfng_guided'.",
+        "unitKey": "L3.2/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Once inventors secured patent rights for gutta-percha rubber, visual coastal beacons rapidly became obsolete.",
+        "evidence": "中文要求：一旦发明家获得了古塔胶的专利权，沿海视觉信号塔很快就被时代淘汰了。（句法主干：Once + S + secured + O, S + rapidly became obsolete.）",
+        "note": "Selected required chunks in order and excluded distractors ('pioneering maritime ships', 'remained chronological'). Capitalized initial letter and added trailing period.",
+        "unitKey": "L3.2/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

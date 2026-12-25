@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { playPronunciation } from '../../../engine/audioEngine';
 import { playErrorThud, playSuccessDing } from '../../../engine/soundEffects';
 import {
   computePureCharDiff,
   isAnswerAccepted,
   type PureSpellDiffResult,
 } from '../../../engine/spellDiff';
+import { DrillAudioBar } from './DrillAudioBar';
 import type { DrillComponentProps } from './types';
 
 export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening_cloze'>> = ({
@@ -64,26 +64,16 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
 
   return (
     <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="px-2.5 py-0.5 rounded-lg bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 text-xs font-extrabold">
+      <div className="space-y-2">
+        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 text-xs font-extrabold">
           微练 {drillIndex + 1} · 语法预判 + 语境听写
         </span>
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => playPronunciation({ text: drill.speakText, rate: 0.88, accent: 'en-GB' })}
-            className="px-3 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold"
-          >
-            🐢 0.9x 慢速听
-          </button>
-          <button
-            type="button"
-            onClick={() => playPronunciation({ text: drill.speakText, rate: 1.0, accent: 'en-GB' })}
-            className="px-3 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold"
-          >
-            🔊 1.0x 原速听
-          </button>
-        </div>
+        <DrillAudioBar
+          lessonId={lessonId}
+          drillIndex={drillIndex}
+          speakText={drill.speakText}
+          primaryLabel="播放语境听写"
+        />
       </div>
 
       <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">

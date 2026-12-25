@@ -1,0 +1,118 @@
+{
+  "solver": 2,
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "In 1817, a German professor built a wooden two-wheeled bicycle that had no pedals.",
+        "note": "原文写“had no pedals”（无踏板），题干写“driven by two metal pedals”，两者矛盾，故判 FALSE。",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Road bicycles have lighter frames than mountain bicycles, while mountain bicycles feature wider tyres.",
+        "note": "原文只比较了车架重量并提及山地车轮胎更宽，从未比较造价（cost more to build）。",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 1885, a British engineer built the safety bicycle, and in 1888 a Scottish inventor introduced air-filled tyres.",
+        "note": "原文分别交代 1885 年和 1888 年的发明事实，并未提及两位发明家曾合作（worked with）。",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "A major breakthrough arrived in 1885 when a British engineer built the safety bicycle with two equal wheels and a rear chain.",
+        "note": "two equal wheels and a rear chain 对应选项 2 的 paired two equal wheels with a chain on the rear wheel。",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "daily commuting and shopping <-> everyday city travel",
+        "note": "everyday city travel 同义改写 daily commuting and shopping。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "sit closer to the ground <-> lower the rider's seat height",
+        "note": "lower the rider's seat height 同义改写 sit closer to the ground。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "do not need to get off fully <-> stay partly seated when stopping",
+        "note": "stay partly seated when stopping 同义改写 do not need to get off fully。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "far lighter than mountain bikes <-> weigh much less than off-road bikes",
+        "note": "weigh much less than off-road bikes 同义改写 far lighter than mountain bikes。",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the 1860s, French inventors attached pedals directly to the front wheel of early bicycles. Later designers switched to all-metal frames and enlarged the front wheel dramatically to achieve higher speeds, creating the penny-farthing bicycle.",
+        "note": "原文仅提及法国发明家以及后来大小轮自行车（penny-farthing）的诞生，未提及英国与法国的受欢迎程度比较，判 NOT GIVEN（按标准选项顺序 0:TRUE, 1:FALSE, 2:NOT GIVEN）。",
+        "unitKey": "L3.5/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Instead of both steering and pedalling with the front wheel, the safety bicycle steered at the front while turning the rear wheel through a metal chain.",
+        "note": "原文明确说明 1885 年安全自行车通过金属链条驱动后轮，而非不用链条直接蹬前轮，与原文矛盾，判 FALSE。",
+        "unitKey": "L3.5/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "In 1888, a Scottish inventor introduced air-filled tyres once again, making safety bicycles much smoother on rough stone streets.",
+        "note": "原文只说充气轮胎使骑行在石板路上更平顺，并未提及发明者专门为了让赛车手赢得欧洲公路赛而设计，判 NOT GIVEN。",
+        "unitKey": "L3.5/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "Public bike-share schemes commonly supply city-style models that residents and tourists can rent for a few hours.",
+        "note": "原文只提到居民和游客都可以租借几小时，未比较两者的租借频率，属于强加比较，判 NOT GIVEN。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Road bicycles take the opposite approach: they feature narrow tyres under twenty-five millimetres wide and frames that are much lighter than mountain bicycle frames for efficient long-distance travel.",
+        "note": "车架比山地车更轻且用于高效长途骑行，与原文完全一致，判 TRUE。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Folding bicycles fold up neatly so commuters can carry them onto trains or aircraft.",
+        "note": "原文未提及欧洲地区折叠车与山地车的销量对比，属于强加比较，判 NOT GIVEN。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Tandem bicycles carry two riders seated one behind the other, with the front cyclist controlling the handlebar.",
+        "note": "原文指出由前座骑行者控制车把，题干说后座骑行者转向，与原文矛盾，判 FALSE。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Electric bicycles place a small motor inside a wheel hub, letting riders choose between pedalling alone, using electric power, or combining both.",
+        "note": "combining both 对应 combine pedal power with assistance from the hub motor，与原文一致，判 TRUE。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "In the United States, national rules set a limit of 750 watts for electric bikes so riders do not need a vehicle licence.",
+        "note": "原文仅提及设置 750 瓦限制是为了骑行者无需车辆驾照，未提及摩托车公司的投诉，属于脑补未提原因，判 NOT GIVEN。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q6"
+      },
+      {
+        "answer": "Road bicycles use lighter metal frames that help riders travel longer distances.",
+        "evidence": "公路自行车使用更轻的金属车架，这些车架帮助骑行者骑行更长的距离。",
+        "note": "复数主语 road bicycles 搭配动词 use，排除干扰项 uses 和 heavier wooden wheels。",
+        "unitKey": "L3.5/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

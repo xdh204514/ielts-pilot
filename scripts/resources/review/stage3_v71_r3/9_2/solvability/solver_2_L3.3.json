@@ -1,0 +1,124 @@
+{
+  "solver": 2,
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "并列复数名词结构（如 channels, bridges, and ____）通常填入复数名词；例句：Ancient engineers built stone channels, bridges, and tunnels to supply cities with clean water.",
+        "note": "并列结构 channels, bridges, and ____ 需要复数名词，选 tunnels（索引 0）。",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Vacuum distillation saves energy because water boils at a lower temperature under reduced pressure.",
+        "note": "对照板书例句 saves energy，saves valuable ____ 应填 energy（索引 1）。",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "看清题目要求 ONE WORD ONLY 还是 NO MORE THAN TWO WORDS，多抄一个形容词或冠词（如 fine membrane）都会直接判零分",
+        "note": "a membrane 为两词，直接违反 ONE WORD ONLY 字数上限（索引 2）。",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In traditional vacuum distillation, engineers boil salty water under lower air pressure. Because lower pressure reduces the boiling temperature, coastal plants save valuable fuel energy during daily operations.",
+        "note": "真空蒸馏在较低气压下降低沸点，从而节省燃料能源，对应选项 2。",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "man-made water channel -> artificial aqueduct",
+        "note": "man-made 对应 artificial，water channel 对应 aqueduct。",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "irrigate dry farmland -> agricultural irrigation",
+        "note": "irrigate 对应 irrigation，farmland 对应 agricultural。",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "pipes, canals, and tunnels -> water transport structures",
+        "note": "管道、运河和隧道统称为输水结构（water transport structures）。",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "contain no excess salt -> clean fresh water",
+        "note": "不含多余盐分对应清洁淡水（clean fresh water）。",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "主语核心名词 aqueducts (1)，谓语动词 carried (2)，宾语核心名词 water (4)",
+        "note": "去除修饰词 Ancient、clean 和介词短语 into growing Roman towns.，主谓宾核心词为 1,2,4。",
+        "unitKey": "L3.3/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "irrigation",
+        "evidence": "Engineers also design these structures to deliver water for farm irrigation or to generate electrical power.",
+        "note": "原文 farm irrigation 改写为 agricultural [0]，限填一词，原词摘抄 irrigation。",
+        "unitKey": "L3.3/drill/2:gap_completion::gap0"
+      },
+      {
+        "answer": "tunnels",
+        "evidence": "pipes, canals, and underground tunnels that transport water are all classified as aqueducts.",
+        "note": "underground [1] and pipes 对应原文 underground tunnels，限填一词，原词摘抄 tunnels。",
+        "unitKey": "L3.3/drill/2:gap_completion::gap1"
+      },
+      {
+        "answer": "ships",
+        "evidence": "Some especially wide channels even carry small boats and heavy ships over roads and low valleys.",
+        "note": "heavy [2] 对应原文 heavy ships，限填一词，原词摘抄 ships。",
+        "unitKey": "L3.3/drill/2:gap_completion::gap2"
+      },
+      {
+        "answer": "Latin",
+        "evidence": "The English word comes from two Latin roots meaning water and to lead",
+        "note": "two [3] words 对应原文 two Latin roots，限填一词，保留原文大写 Latin。",
+        "unitKey": "L3.3/drill/2:gap_completion::gap3"
+      },
+      {
+        "answer": "minerals",
+        "evidence": "Desalination refers to any industrial process that removes excess salt and other minerals from water to make it suitable for drinking, animal use, or crop irrigation.",
+        "note": "remove unwanted salt and [0] 对应原文 removes excess salt and other minerals，原词摘抄 minerals。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap0"
+      },
+      {
+        "answer": "brine",
+        "evidence": "During daily operations, remaining salt is usually pumped away as liquid brine, although a few plants extract solid salt instead.",
+        "note": "liquid [1] 对应原文 liquid brine，限填一词，原词摘抄 brine。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap1"
+      },
+      {
+        "answer": "brackish",
+        "evidence": "In the United States, engineers treat brackish river water to meet official water agreements before the river flows into Mexico.",
+        "note": "treats [2] river water 对应原文 treat brackish river water，原词摘抄 brackish。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap2"
+      },
+      {
+        "answer": "fuel",
+        "evidence": "Traditional vacuum distillation boils seawater at reduced pressure, saving considerable fuel while supplying reliable water to growing coastal populations.",
+        "note": "saves [3] 对应原文 saving considerable fuel，限填一词，原词摘抄 fuel。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Around the same period, builders in central Mexico started constructing a historic stone aqueduct in 1726 and finished the project in 1738, with a total of seventy-four tall arches spanning over one kilometre.",
+        "note": "题目中 1726–1738 年与 over seventy arches（原文为 seventy-four）均与原文一致，按标准 TFNG 顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN）选 0。",
+        "unitKey": "L3.3/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Lower air pressure reduces the fuel energy that desalination plants need.",
+        "evidence": "中文要求：较低的气压减少了淡化厂所需的燃料能源；句法主干：主语 Lower air pressure + 谓语 reduces + 宾语 the fuel energy + 定语从句 that desalination plants need。",
+        "note": "排除干扰项 reduce 和 which boils seawater，主语为不可数名词短语故谓语用单三 reduces。",
+        "unitKey": "L3.3/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

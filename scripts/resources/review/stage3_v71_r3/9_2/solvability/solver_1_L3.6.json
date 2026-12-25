@@ -1,0 +1,118 @@
+{
+  "solver": 1,
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Many visitors believe coastal marshes are useless land, yet these wetlands store floodwater and shelter young fish.",
+        "note": "选项 0 只复述了 yet 转折前的旧误解靶子（游客对海岸沼泽的看法），并非全段转折后的真正主旨。",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Together, roof tanks, stone pools, and underground pipes help dry towns store seasonal rain.",
+        "note": "段尾总结句将屋顶水箱、石池和地下输水管升华为储存季节性雨水的方法，对应选项 1。",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "River flooding damages rural towns across Asia; for example, heavy autumn rain flooded three rice valleys in 1998.",
+        "note": "选项 2 截取了 for example 中 1998 年稻谷山谷受灾的局部例子作为标题，属于局部例子篡夺全段主旨的陷阱。",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Erosion can also carve deep underground holes that weaken nearby buildings, although paved cities usually suffer fewer sudden collapses.",
+        "note": "However 之前明确提到水土流失除了影响农作物之外，还会在地下冲刷出深洞从而削弱附近建筑。",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "answer": "2,3,5",
+        "evidence": "Deep tree roots hold surface soil against heavy rain. — 主语核心名词 roots (2)，谓语动词 hold (3)，宾语核心名词 soil (5)",
+        "note": "不含修饰语 Deep/tree/surface 及介词短语 against heavy rain.。",
+        "unitKey": "L3.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "rows of bushes beside fields ↔ natural wind protection",
+        "note": "田边成排灌木丛用于减缓强风，对应自然防风保护（natural wind protection）。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "clearing forest trees ↔ widespread deforestation",
+        "note": "砍伐森林树木对应大面积毁林（widespread deforestation）。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "soak up rain and cool the air ↔ environmental benefits",
+        "note": "吸收雨水与冷却空气属于生态/环境益处（environmental benefits）。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "thin versus thick soil layers ↔ two main roof categories",
+        "note": "薄土层与厚土层之分对应绿色屋顶的两大主要类别（two main roof categories）。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "However, environmental scientists stress that deforestation is a primary cause behind rapid erosion. ... Once hills are cleared of trees, bare earth washes down slopes quickly during every storm.",
+        "note": "B 段通过 However 引出核心论点：毁林导致快速水土流失，对应选项 0。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "Farmers can plant thick rows of bushes... cut flat terraces... plant rows across the slope... Along exposed coasts, wooden barriers and stone walls protect soft cliffs... Consequently, combining living plants with careful landscape design remains the most reliable way to conserve soil.",
+        "note": "C 段全面论述农田种植方式与海岸防护措施如何保持水土，对应选项 3。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "On steep hills, workers cut flat terraces into the land or plant rows across the slope along contour lines rather than straight up and down.",
+        "note": "题干说 straight up and down，与原文 across the slope along contour lines rather than straight up and down 直接矛盾，故为 FALSE (1)。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Consequently, combining living plants with careful landscape design remains the most reliable way to conserve soil.",
+        "note": "原文结论是将活体植物与精心的景观设计结合（而非仅靠石墙 stone walls alone），与题干矛盾，故为 FALSE (1)。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "3",
+        "evidence": "Engineers divide green roofs into two separate types based on soil depth and regular care. Intensive green roofs have deep soil layers of at least 12.8 centimetres... Extensive green roofs are much shallower, measuring between 2 and 12.7 centimetres in depth.",
+        "note": "A 段对比了厚土层（intensive）与浅土层（extensive）两种绿色屋顶设计，对应选项 3。",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Cities and building owners install green roofs for a wide range of environmental and human benefits.",
+        "note": "B 段首句直接给出总括，列举绿色屋顶对环境和人类的益处，对应选项 0。",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "answer": "2",
+        "evidence": "A genuine green roof operates as a connected system made up of a protective roof barrier, a drainage layer, soil, living plants, and a watering network.",
+        "note": "C 段阐明真正绿色屋顶是由多层结构组成的系统，对应选项 2（选项 1 为段尾局部细节陷阱）。",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "answer": "0",
+        "evidence": "By contrast, extensive roofs use shallower soil layers ranging from 2 to 12.7 centimetres, making them lighter and requiring far less regular maintenance than intensive roofs across broad commercial buildings.",
+        "note": "按标准 TFNG 选项顺序 [TRUE, FALSE, NOT GIVEN]，题干与原文完全同义对应，选 TRUE (0)。",
+        "unitKey": "L3.6/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Green roofs not only absorb rainwater but also help lower urban air temperatures.",
+        "evidence": "中文提示：绿色屋顶不仅能吸收雨水，还能帮助降低城市空气温度。（主干：Green roofs not only absorb... but also help lower...）",
+        "note": "排除干扰项 only absorbs rainwater（主谓数不一致）和 along steep hillsides（语义无关）。",
+        "unitKey": "L3.6/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

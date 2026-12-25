@@ -1,0 +1,159 @@
+{
+  "unitId": "L6.6",
+  "stageId": "stage_6",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/1:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/2:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/3:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q6"
+      },
+      {
+        "alternativeAnswer": "FALSE",
+        "ambiguous": true,
+        "counterArgument": "E段明确将plasma-pulse drills定性为仍处于实验与现场原型验证阶段的技术（'Experimental millimetre-wave gyrotron beams and plasma-pulse drills aim to spall or vaporise... potentially halving borehole capital expenditure if field prototypes match laboratory penetration speeds'），且前文以一般现在时指出硬岩钻探目前仍在使用并快速磨损碳化钨机械钻头（'wears down tungsten-carbide drill bits rapidly'）。既然该技术本身尚停留在experimental与field prototypes阶段、仅是'aim to'的未来目标，逻辑上就不可能'has already replaced mechanical tungsten-carbide bits across commercial heating projects in Munich'（无论在慕尼黑还是其他商业供暖项目中都尚未实现商业替代）。按雅思阅读TFNG标准，这种将未落地的实验/原型技术偷换为'已在商业项目中完成替代'的时态与成熟度冲突完全构成正面矛盾，判FALSE（索引1）不仅站得住脚，甚至比标准答案NOT GIVEN更贴合剑桥真题判分尺度。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q7"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q8"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q9"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q13"
+      }
+    ]
+  }
+}

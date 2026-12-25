@@ -1,0 +1,249 @@
+{
+  "stageId": "stage_5",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与三步结构清晰，清单实用；但范文无译文且句式偏长，两个必用C1词略难。",
+        "itemId": "L5.8/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心词已标目标词并配全文译文，题解明确；但前两句各36词偏长，对A2/B1学习者坡度略陡。",
+        "itemId": "L5.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标音节、词根拆解及常见雅思搭配清晰完整，难度贴合第五阶段。",
+        "itemId": "L5.6/vocab/lex:read:exceed",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书对比直观、例句有注释；测验中modest/gradual未行内释义，解析若补错项对比更佳。",
+        "itemId": "L5.2/slide/L5.2_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组城建被动动词对象区分清楚，例句与题干生词注释到位，解析兼顾正误选项。",
+        "itemId": "L5.4/slide/L5.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "发音重音、词义与小作文1%–3%适用场景交代清楚，易于掌握。",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "段内让步反驳两步法直白易懂，例句注释完整，测验解析明确点出正误原因。",
+        "itemId": "L5.8/slide/L5.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组替换紧扣本课微阅读且附中文与规则标签；仅第4组题干harmonise本身偏难。",
+        "itemId": "L5.9/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根释义、英式拼写提醒与常见动词搭配齐全，便于大作文直接套用。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音、释义与过去式双写p提醒很实用；作为第五阶段首课词略偏高阶但有注释。",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法骨架清楚，干扰块精准针对介词与被动易错点，难度过渡自然。",
+        "itemId": "L5.4/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "替换关系与中文释义清楚；但eclipse作动词与题干inevitably对A2/B1略偏难。",
+        "itemId": "L5.10/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清楚，重点提醒“直接接宾语不加for”，能有效避开高频错用。",
+        "itemId": "L5.3/vocab/lex:read:constitute",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "审题禁忌与句型提示明确，干扰项有针对性；单句含三个C1词但中文对应清晰。",
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根margin+al拆解直观，音标释义与小作文场景说明清晰。",
+        "itemId": "L5.3/vocab/lex:read:marginal",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音、构词与中文释义明确，属于雅思高频核心词，坡度合理。",
+        "itemId": "L5.12/vocab/lex:listen:scene_business_economics:sustainable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与词义准确，特别标注“仅接负面宾语”的搭配边界，防错很实用。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三步中文因果链与挖空模板直观；词库四个C1词无行内释义，也缺干扰词错因解析。",
+        "itemId": "L5.12/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音清晰且强调不及物不可用被动，实用性强；词本身属高阶词但放在末课合理。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "表格清晰、任务要求明确，自查清单直击静态图易错点；范文无译文且stark disparity未注。",
+        "itemId": "L5.3/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节易记，清楚标出重音与I firmly contend that句型，可直接替换低阶表达。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批次为 stage_5 跨 11 课（L5.1–L5.12）的 10% 阶段抽检。所涉各单课均聚焦单一写作句型或已有语法的语篇应用，未发现单课内堆砌两个及以上新语法点（不触发 L-TWO-NEW-GRAMMAR）。整体指令清晰、词汇卡实用，仅 L5.9 微阅读长句略密及少数写作/改写题 C1 词偏高阶，对按顺序学至第五阶段的 A2/B1 学习者总体可跟上。",
+      "newGrammarPoints": [
+        "L5.2 趋势名词化句型（experience/show + 形容词 + 趋势名词）",
+        "L5.4 地图题被动语态（含过去被动与现在完成被动）",
+        "L5.8 分号衔接段内让步反驳句式（Admittedly...; however...）"
+      ],
+      "vetoes": []
+    }
+  }
+}

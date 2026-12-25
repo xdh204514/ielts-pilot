@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.7",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清晰；但提前出现「槽位」「中心句」等下页概念，且选项及例句少量超纲词缺单独注释。",
+        "itemId": "L5.7/slide/L5.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四句公式与题目清楚，解析到位；选项中 punctual、reconsider 等词缺中文注释。",
+        "itemId": "L5.7/slide/L5.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正负动词对比和解析清楚；但例句主语高阶词偏密，选项 mutual 等缺词级注释。",
+        "itemId": "L5.7/slide/L5.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与 solve 区分很实用；词属 C1 偏难，例搭 congestion 可顺手注中文。",
+        "itemId": "L5.7/vocab/L5.7_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节好记，明确提示仅搭积极抽象宾语，例搭浅显易懂，学习负担适中。",
+        "itemId": "L5.7/vocab/L5.7_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节且释义、重音和常见宾语提示清晰，对 A2–B1 学生友好。",
+        "itemId": "L5.7/vocab/L5.7_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分与「仅接负面宾语」提示清楚；但四音节 C1 词拼读对 A2–B1 稍有难度。",
+        "itemId": "L5.7/vocab/L5.7_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根构词、英式拼写与 sb. to do 搭配清楚；词本身属 C1 略具挑战。",
+        "itemId": "L5.7/vocab/L5.7_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟悉的 productive 派生，构词与重音标注清晰，坡度很顺。",
+        "itemId": "L5.7/vocab/L5.7_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和 a sedentary lifestyle 搭配清晰；但生僻 C1 词无词根助记，记忆稍费力。",
+        "itemId": "L5.7/vocab/L5.7_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且有译文和解析；但全文 125 词、单句达 33 词且末句未拆成分，略超坡度。",
+        "itemId": "L5.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣页 1 例句，指令与坡度好；干扰项 motorists 未注，且未说明 thereby 为何用 -ing。",
+        "itemId": "L5.7/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "延续页 3 语境，结构提示有助于排错；但 excessive、adolescents 等缺独立词注。",
+        "itemId": "L5.7/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与页 2 例句衔接顺畅；但语法提示只给句架，未解释复数谓语及虚假数据干扰项为何错。",
+        "itemId": "L5.7/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文因果链与词库全为本课词，坡度自然；若补充选错动词的简短解析会更有帮助。",
+        "itemId": "L5.7/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "简单表达升级为本课核心动词，配中文和替换类型标签，轻快好懂、巩固有效。",
+        "itemId": "L5.7/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "话题承接前文，有范文与自查表；但自查突增英式用词要求，且范文缺译文与高阶词注释。",
+        "itemId": "L5.7/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦大作文主体段四步因果框架与 7 个高分推进动词，仅新引入「thereby + V-ing」结果状语结构（动名词主语、主谓一致、which 定语从句属前课复习），未触发双新语法否决。整体与 L5.6 衔接顺畅、指令清晰，但微阅读篇幅与句长偏高（125 词/单句 33 词且末句未拆成分），部分练习干扰项及写作范文缺少超纲词注释与错因说明。",
+      "newGrammarPoints": [
+        "thereby + V-ing 导出结果状语"
+      ],
+      "vetoes": []
+    }
+  }
+}

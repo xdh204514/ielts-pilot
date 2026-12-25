@@ -1,0 +1,208 @@
+{
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚，例句有译文；但 surge、consumption 等词无注释，且测试题额外考了 occur 无被动。",
+        "itemId": "L5.2/slide/L5.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析对主被动分词讲得清楚，但单页塞入分词伴随和三组趋势词坡度偏陡，选项中 surpassing 无注释。",
+        "itemId": "L5.2/slide/L5.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "时态切换清楚，但 surpass、forecast 无注释，解析未说明为何少用 will，叠加三语法负担偏重。",
+        "itemId": "L5.2/slide/L5.2_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解和中文释义清楚，patronage 对 A2–B1 偏 C1 高阶，但结合场景尚可理解。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "难度贴合 A2–B1，词根联想直观，还给出了高频搭配场景，易于掌握。",
+        "itemId": "L5.2/vocab/starter:rvocab:2710",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由基础词 over+take 合成，坡度友好，还标出过去式 overtook 和分词形式。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "虽属较高阶趋势词，但铅锤词源很形象，且明确提醒勿加 rapidly，实用性强。",
+        "itemId": "L5.2/vocab/starter:rvocab:0254",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借 fluent 联想波浪起伏很直观，并附 fluctuate between A and B 搭配。",
+        "itemId": "L5.2/vocab/starter:rvocab:0169",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "flat 联想与 plateau at 搭配很实用，若补上过去式 plateaued 拼写更佳。",
+        "itemId": "L5.2/vocab/starter:listen:1257",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借熟词 project 拆解词根，直接给出 be projected to 核心词伙，坡度平缓。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅长且含 39 词长句，modal shift 等大量 C1/C2 词无注释，还混入未教从句，难度跳升过猛。",
+        "itemId": "L5.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英提示和词块清楚，合并前两页句型坡度适中；仅提供结构提示，未针对干扰项作错因解析。",
+        "itemId": "L5.2/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣第二页三组趋势词，词块与中文对应清晰，提示直接点出勿加 rapidly 和 at 搭配。",
+        "itemId": "L5.2/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣过去时到未来预测的切换，指令清楚；offshore 和 prior to 未提前注释，无干扰项解析。",
+        "itemId": "L5.2/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "两空练习坡度友好；但中文链含“智能手机普及期”而英文模板缺失，且 landline 等词无注释。",
+        "itemId": "L5.2/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基础表达直连高分替换，配中文与改写类型，坡度友好；仅第 4 组 in/by 2035 略有细微出入。",
+        "itemId": "L5.2/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务和清单清晰，但图表 Hybrid/Powertrain 与范文多处高阶词无注释，且单段同考三大新语法偏陡。",
+        "itemId": "L5.2/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课在上一课刚完成 Task 1 首段破冰后，一口气引入了三个全新语法/句型点（动副与形名名词化互换、现在分词伴随状语及主被动辨析、过去时到未来预测被动不定式的跨时段切换），并在最后写作题要求单段同时运用，触发一课多新语法否决项；此外微阅读与写作范文堆叠了大量无注释 B2–C2 词和未教长难句结构，对 A2–B1 学习者坡度过陡，建议拆课并补充词汇注释。",
+      "newGrammarPoints": [
+        "名词化趋势句型（witness/experience + 形容词 + 趋势名词）",
+        "现在分词作伴随状语（, overtaking ... 反超结构与主被动分词辨析）",
+        "跨时段时态切换与未来客观预测被动结构（be projected/forecast to do）"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

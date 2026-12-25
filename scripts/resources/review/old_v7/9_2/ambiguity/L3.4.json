@@ -1,0 +1,159 @@
+{
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "NOT GIVEN",
+        "ambiguous": true,
+        "counterArgument": "原文与题干之间存在两处真实推导落差，使 NOT GIVEN 同样成立：第一，原文写 such memory deficits prove predominantly reversible，在英语语境中 predominantly reversible 可指“损伤在程度/比例上大部分可逆（未必完全恢复到正常基线）”，并不必然等价于题干的“在绝大多数个案中能够完全恢复正常（In the majority of cases ... can be restored to normal）”——即便每名受试者仅恢复 80% 而残留轻微缺陷，原文仍为真但题干不成立；第二，范围泛化，原文 such memory deficits 严格回指住院医师连续四个夜班后出现的暂时性工作记忆准确度下降（temporary reductions in working-memory accuracy after four consecutive night shifts），并未证明一般意义上各类与睡眠不足相关的记忆损伤（memory impairments linked to sleep loss，如长期慢性睡眠剥夺所致损伤）在多数情况下都可恢复正常。按雅思严谨的 TFNG 边界标准，判 NOT GIVEN 可自圆其说。",
+        "unitKey": "L3.4/drill/1:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/3:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "Chronic sleep loss can inhibit short-term memory, yet such cognitive fatigue remains predominantly reversible.",
+        "ambiguous": true,
+        "counterArgument": "本题包含干扰词块（distractorChunks），学生必须依据中文提示（“长期睡眠不足会抑制短期记忆，但这种认知疲劳在绝大多数情况下是可逆的。”）和语法提示（“前半句主谓宾 can inhibit + yet 并列转折 + 系表结构 remains predominantly reversible。”）筛选正确词块。然而标准答案末尾的 with regular rest 在中文提示和语法提示中均无任何对应表达。若学生严格按中文与语法提示将 with regular rest 判定为多余干扰项而排除，所得句子 Chronic sleep loss can inhibit short-term memory, yet such cognitive fatigue remains predominantly reversible. 语法完整、表达自然，且比标准答案更忠实于题干提示。",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q13"
+      }
+    ]
+  }
+}

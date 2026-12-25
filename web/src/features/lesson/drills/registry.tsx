@@ -7,6 +7,7 @@ import { ListeningClozeDrill } from './ListeningClozeDrill';
 import { MapLabellingDrill } from './MapLabellingDrill';
 import { MatchingDrill } from './MatchingDrill';
 import { McqDrill } from './McqDrill';
+import { MinimalPairDrill } from './MinimalPairDrill';
 import { MultiQuestionDrill } from './MultiQuestionDrill';
 import { ParagraphWritingDrill } from './ParagraphWritingDrill';
 import { ParaphraseDrill } from './ParaphraseDrill';
@@ -31,6 +32,8 @@ export const ScaffoldedDrillRenderer: React.FC<RenderScaffoldedDrillProps> = (pr
   switch (drill.kind) {
     case 'dual_mode_sentence_builder':
       return <SentenceBuilderDrill drill={drill} {...rest} />;
+    case 'minimal_pair':
+      return <MinimalPairDrill drill={drill} {...rest} />;
     case 'paraphrase_reflex':
       return <ParaphraseDrill drill={drill} {...rest} />;
     case 'sentence_dictation':

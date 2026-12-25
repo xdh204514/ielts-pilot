@@ -1,0 +1,112 @@
+{
+  "solver": 1,
+  "unitId": "L4.8",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "前词尾辅音直接滑向后词首元音（如 municipal initiative 中 /l/ 连向 /ɪ/） / This green initiative and local park plan aim to accommodate public health while cutting energy waste.",
+        "note": "green 以辅音 /n/ 结尾，initiative 以元音 /ɪ/ 开头，发生辅元连读。",
+        "unitKey": "L4.8/slide/L4.8_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Part 2 结束后的 30 秒全部借给选项最长的 Part 3，提前划出差异谓语与范围限定词（如 both）",
+        "note": "按跨区抢读时间轴，Part 2 结尾的 30 秒应用于提前审读 Part 3。",
+        "unitKey": "L4.8/slide/L4.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "第 3 步：对照文本双色标注——荧光笔标出题干与原音的同义改写对，红笔圈出连读与易错拼写",
+        "note": "第 3 步专门用双色笔标注同义改写对与连读/拼写。",
+        "unitKey": "L4.8/slide/L4.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rooftop air vents stay six degrees cooler, cutting building cooling power use by a quarter.",
+        "note": "a quarter 对应 25%，空格对应原文原词 power。",
+        "unitKey": "L4.8/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "a municipal government scheme <-> a new city-wide initiative",
+        "note": "municipal government scheme（市政方案）对应 city-wide initiative（全市倡议/计划）。",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "routine building upkeep <-> maintain the roof annually",
+        "note": "routine upkeep（日常维护）对应 maintain annually（每年维护）。",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "twenty-year leak warranty <-> guaranteed not to leak for twenty years",
+        "note": "twenty-year leak warranty（二十年防漏质保）对应 guaranteed not to leak for twenty years。",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "bees, butterflies, and songbirds <-> urban rooftop wildlife",
+        "note": "具体昆虫与鸟类列举对应概括词 urban rooftop wildlife（城市屋顶野生动植物）。",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "5,6",
+        "evidence": "tokens: [\"Which\", \"feature\", \"of\", \"green\", \"roofs\", \"surprised\", \"both\", \"architects?\"] — surprised (5) 为表示“令人惊讶”的谓语动词，both (6) 为表示“两人都”的范围限定词",
+        "note": "按升序返回 0 起索引 5,6。",
+        "unitKey": "L4.8/drill/5:svo_spotter::indices"
+      },
+      {
+        "answer": "initiative",
+        "evidence": "It began under a local initiative that rewarded builders who accommodated native bees on flat roofs.",
+        "note": "符合 ONE WORD ONLY 限制，原文原词 initiative。",
+        "unitKey": "L4.8/drill/6:gap_completion::gap0"
+      },
+      {
+        "answer": "phenomenon",
+        "evidence": "Moving on to summer cooling, electronic sensors recorded a clear cooling phenomenon during hot July weeks as roof plants released stored moisture.",
+        "note": "符合 ONE WORD ONLY 限制，原文原词 phenomenon。",
+        "unitKey": "L4.8/drill/6:gap_completion::gap1"
+      },
+      {
+        "answer": "maintenance",
+        "evidence": "By contrast with bare flat roofs, protective soil layers cut annual maintenance costs by half and came with a twenty-year leak warranty.",
+        "note": "符合 ONE WORD ONLY 限制，annual 同义替换为 yearly，填原文原词 maintenance。",
+        "unitKey": "L4.8/drill/6:gap_completion::gap2"
+      },
+      {
+        "answer": "1",
+        "evidence": "What genuinely surprised us both was the indoor sound reading. / Neither of us expected the damp soil layer to cut street traffic noise on the top reading floor by half.",
+        "note": "吊车费用两人均有心理预期，鸟类第一周来访只让 Toby 有点惊讶、Elena 并不意外；真正让两人都惊讶的是泥土层将顶层交通噪音减半。",
+        "unitKey": "L4.8/drill/7:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "Rock Stonecrop came top on the shaded north wing. It grows well in shady corners with limited direct sunlight and never needs extra lamps.",
+        "note": "直接对应选项 2（喜阴且在有限直射阳光下生长良好）。",
+        "unitKey": "L4.8/drill/8:matching::item0"
+      },
+      {
+        "answer": "1",
+        "evidence": "What happened to the Wild Thyme planted on the side facing the sea? / It smelled pleasant in May, yet salty coastal winds turned its leaves brown within two weeks.",
+        "note": "直接对应选项 1（暴露在含盐海风中很快变褐）。",
+        "unitKey": "L4.8/drill/8:matching::item1"
+      },
+      {
+        "answer": "0",
+        "evidence": "And Tall Meadow Grass needs thirty centimetres of wet soil, which is far too heavy for the library's old wooden roof beams.",
+        "note": "直接对应选项 0（需要深厚土层，对老旧木结构屋顶过重）。",
+        "unitKey": "L4.8/drill/8:matching::item2"
+      },
+      {
+        "answer": "Recent statistics from my colleague confirm that sustainable roofs greatly reduce annual maintenance costs.",
+        "evidence": "中文提示：“我同事提供的最新统计数据证实，可持续屋顶能大幅降低年度维护成本。”；句法主干：Recent statistics (from my colleague) confirm that sustainable roofs greatly reduce annual maintenance costs.",
+        "note": "排除干扰词块 initial drawbacks 和 accommodated phenomenon，按主语+定语+谓语+that从句语序组成完整句子。",
+        "unitKey": "L4.8/drill/9:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "lessonId": "L1.7",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s1",
+        "note": "选 50。重音在第一音节 FIF-ty 对应整十 50，题干中文说明清晰，例句中的 minimum 和 deposit 为本课目标词，仅 tenants 偏 B1 但不影响理解题目与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "note": "选 RF04449。oh 对应 0，triple four 对应 444，reference 为本课目标词且题干已有中文注释“预约参考号”，理解与作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s3",
+        "note": "选 GL52 9AT。符合“大写字母数字 + 空格 + 数字大写字母”的英式邮编规范，例句与题干无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/microReading",
+        "note": "选“最低押金 30 英镑，大学生预订折扣 15%”。原文均为一般现在时，核心句包含本课目标词 minimum、deposit、discount、reference 与数词 thirty、fifteen，虽出现个别偏 B1 词（如 hostel、claim、urgent），但结合上下文不影响抓关键信息作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/0:sentence_dictation",
+        "note": "填空答案依次为 minimum、deposit、forty。句型简单（一般现在时），目标词与 -ty 重音考点清晰，提示语明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/1:sentence_dictation",
+        "note": "填空答案依次为 fifteen、discount、reference。涉及口误修正（ten—sorry, fifteen）及本课目标词，句法与提示清楚，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/2:guided_listening_cloze",
+        "note": "填空答案为 deposit。生词 refundable 已在语法提示中注释“（可退还的）”，upon arrival 虽略偏正式但结合句意可懂，不妨碍听写填空。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/3:guided_listening_cloze",
+        "note": "填空答案为 fifteen（或 15）。考查 -teen 重音听辨，上下文词汇整体符合 A2 水平，railcards 可由 rail+card 推测且不影响定位数词空缺。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "note": "拼句为：Every guest must spell their surname and postcode clearly on the registration form. 词块与中文提示对应明确（含 must spells 和 post code 两个合理干扰项），语法为情态动词与一般语序，指令清楚。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

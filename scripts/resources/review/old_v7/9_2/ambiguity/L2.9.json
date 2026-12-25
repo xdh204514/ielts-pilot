@@ -1,0 +1,39 @@
+{
+  "unitId": "L2.9",
+  "stageId": "stage_2",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.9/slide/L2.9_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.9/slide/L2.9_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.9/slide/L2.9_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L2.9/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "At the hotel reception, every passenger can collect a printed tour itinerary.",
+        "ambiguous": true,
+        "counterArgument": "英语语法允许将地点介词短语状语（at the hotel reception）前置到句首，构成“At the hotel reception, every passenger can collect a printed tour itinerary.”（即便在无标点词块拼接模式下不加逗号，短小的句首地点介词短语在不引起歧义时语法上同样成立）。该语序完全由题干给定的四个正确词块组成，避开了两个干扰词块，在旅游通知语境及雅思写作标准下均自然地道，且状语依然修饰动作 collect，完整忠实于中文提示“每位乘客都可以在酒店前台领取一份印好的旅行日程表。”此外，所有词块均为全小写且不含标点，在 dual_mode_sentence_builder（词块排序及手打双模式）中若未依赖 grammarHint 指定顺序，标准答案仅接受地点状语后置这一种语序会误判该合法替代答案。",
+        "unitKey": "L2.9/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

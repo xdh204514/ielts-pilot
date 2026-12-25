@@ -1,0 +1,202 @@
+{
+  "unitId": "L3.7",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解清晰易懂，例句有拆解翻译；但自测英文题干中的 burden 与 plants（电厂）未加注释。",
+        "itemId": "L3.7/slide/L3.7_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正文写“5顶大帽子”却只列4条；例句有译文，但自测英文选项的 tariffs/trials 等词无注释。",
+        "itemId": "L3.7/slide/L3.7_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "做题顺序与NB策略实用直观，例句简短有配译，解析到位；仅标签中 renewable source 未注中文。",
+        "itemId": "L3.7/slide/L3.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词根拆解清楚，关联熟悉词 spend/cost，适合本课水平。",
+        "itemId": "L3.7/vocab/starter:listen:1128",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由 limit 派生，释义与考场高频替换提示清晰，易于 A2-B1 掌握。",
+        "itemId": "L3.7/vocab/starter:rvocab:2326",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 proto+type 拆解直观，中文释义准确，记忆负担小。",
+        "itemId": "L3.7/vocab/starter:rvocab:2082",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "geo+therm 构词拆解清晰，配合常见词 thermometer 很容易记住。",
+        "itemId": "L3.7/vocab/starter:rvocab:0616",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根与发电场景结合紧密，释义直观，便于在科技类阅读中快速识别。",
+        "itemId": "L3.7/vocab/starter:rvocab:2101",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解配合管道锈穿画面很形象，音标和释义准确清晰。",
+        "itemId": "L3.7/vocab/starter:rvocab:1999",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解和同义词 barrier/hurdle 提示实用，难度合适。",
+        "itemId": "L3.7/vocab/v6:vocab:L3.7:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由 origin 衍生易懂，直接关联找年份地名的做题策略，很实用。",
+        "itemId": "L3.7/vocab/starter:rvocab:0240",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题解析好，但文中有30余个无注释C1/C2词如dynamo、permeable且长难句密集，坡度过陡。",
+        "itemId": "L3.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课核心词和抽象具象替换，配有中文和替换类型标签；仅 upfront 未单独注释。",
+        "itemId": "L3.7/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "抓核心词指令明确，解析点破“包装壳”很有帮助；仅词块中 deterring 未注中文。",
+        "itemId": "L3.7/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三题解析清晰，但两段无词注却堆满barnacles、abrasive等C2词与40词长句，坡度过陡。",
+        "itemId": "L3.7/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导与解析有帮助，但未复用本课词且含anchored、transformer等十余无注超纲词。",
+        "itemId": "L3.7/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "高频复用本课词汇卡且有句型提示；仅 deterring/adoption 未注，中文提示略去“涡轮机”。",
+        "itemId": "L3.7/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦雅思阅读段落细节配对策略，未引入新语法点（课件与拼句仅复用基础句法标注）。核心方法与8张词汇卡清晰实用，但微阅读、多题微靶场与 TFNG 引导题充斥大量无注释 C1/C2 专业词及超长句，对 A2-B1 学习者词汇注释与难度坡度明显失衡。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

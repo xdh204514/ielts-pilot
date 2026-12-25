@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.12",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s1",
+        "note": "作答：subsidies。板书例句中的 government subsidies 与题干 government [0] 对应，且符合 ONE WORD ONLY 要求。subsidies 为本课目标词 subsidy 的复数形式，其余词汇与指令均为 B1/B2 基础范围，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s2",
+        "note": "作答：选第2项（FALSE，因为原文明确指出仍有百分之十依赖风或水传粉）。题干含绝对词 All，且只提 insects or birds，与原文 ten per cent depend on wind or water 正面矛盾。pollen、pollination 为本课目标词，其余词汇和题目指令清晰无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s3",
+        "note": "作答：选第3项（Failing to show accepted proof of payment）。板书例句讲 proof-of-payment 制度下未持有效票据会被罚款，lacking a valid ticket 等价于未能出示被认可的付款凭证。valid 与目标词 validate 同源，句中其他词汇均在 B1–B2 水平内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/microReading",
+        "note": "作答：选第1项（过高的票价会劝退日常通勤乘客使用公共交通），对应原文 Because high fares discourage daily commuters。文中 subsidies、validate、beetles、pollinate 为本课目标词，validate 也通过 by stamping it 给出语境提示，整体阅读流畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/0:multi_question_passage",
+        "note": "作答：q1 选 Paragraph B（1860年代马车有轨电车改为架空电缆供电）；q2 选第3项（Daily public transport fares are kept inexpensive for commuters，对应 affordable）；q3 选第4项（conducting random checks and fining riders without valid tickets）；q4 选 TRUE（客船史前即有，早于1825年蒸汽铁路）。q3 题干中的 fare evasion 可结合上下文与选项轻松推断其意为逃票，不影响作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/1:paraphrase_reflex",
+        "note": "作答：not showy or brightly coloured ⇄ small and plain in appearance；carry grains between separate flowers ⇄ transfer pollen from male to female parts；financial help from public funds ⇄ state grants and government subsidies；stamp a ticket before boarding ⇄ validate a paper pass at the start。重点练习本课目标词（pollen、subsidies、validate）及同义替换识别，showy 有 or brightly coloured 并列解释，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/2:tfng_guided",
+        "note": "作答：FALSE。原文明确指出系统依靠车票、政府补贴（subsidies）和广告共同出资，且收取低于全成本的票价，与题干 one hundred per cent... purely from passenger ticket sales 矛盾。词汇与句式符合 B1–B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/3:tfng_guided",
+        "note": "作答：NOT GIVEN。原文只提到蜜蜂采集甜花蜜（sweet nectar）和花粉（pollen），并未将番茄花的花蜜甜度与其他花园蔬菜作比较。nectar 可由蜜蜂采蜜语境自然理解，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Flowers pollinated by wind usually remain small and plain and produce abundant light pollen that floats easily through the air.（排除干扰项 subsidised government timetables 与 validated beetle embryos）。过去分词短语作后置定语和 that 引导的定语从句均为 B1/B2 已学语法，abundant 对应中文“大量”，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/5:reading_endurance_sprint",
+        "note": "作答：q1 选第1项；q2 选第3项；q3 FALSE（B段玉米雌雄花分开生长，不在同一朵花内）；q4 NOT GIVEN（未提早晚时段与温度对比）；q5 TRUE（D段非动物传粉中风占98%、水占2%）；q6 FALSE（E段桑科近亲植物均维持风媒传粉）；q7 NOT GIVEN（未比较甲虫与蜜蜂飞行距离）；q8 protein；q9 tube；q10 fruit；q11 traps；q12 第3项（Hairy bodies combined with tiny electric charges）；q13 第4项（It creates an internal food store that feeds the embryo.）；q14 第1项（Nearly the whole family uses wind, with only two subgroups using insects.）；q15 第2项（Visiting beetles can harm flowers with their biting jaws.）。全文围绕本课目标词展开，专业植物学术语（如 pollination syndrome）有原句释义或用浅显词汇（central seed shell、internal food store）替代，没有妨碍理解的未注释超纲词或超纲语法。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

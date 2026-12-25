@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.7",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "搭梯子补齐中间两环：补贴票价 ➔ 降低工薪族日常通勤开支，激励私家车主改乘地铁（运作机制） ➔ 从而缓解早晚高峰拥堵与尾气排放（具体结果）！",
+        "note": "选项0（frees up two hours per day -> allowing regular rest -> boosting workplace productivity）完整呈现了从原因到中间机制再到结果的三段式因果链；选项1为空洞喊口号，选项2为简单并列罗列。",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "4. Micro-Example（一句话微距场景例）：For instance, ... 举一个常识性普遍场景（严禁编造『剑桥调查显示 87.3% 的人…』假统计数据！）。",
+        "note": "选项1（主要城市中心的拥堵费显著减少了工作日私家车进入）为合理普遍常识场景；选项0编造虚假统计数据，选项2为过于私人的日常琐事。",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "负向恶化双煞：exacerbate（使原本存在的问题雪上加霜）、erode（像水土流失一样慢慢侵蚀专注力/公信力/传统纽带）。",
+        "note": "表示“加剧”贫富差距等负面问题，使用 exacerbate 最地道；alleviate 为“缓解”，cultivate 为“培养”，语义不符。",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "首句：Providing corporate fitness subsidies and active break facilities substantially strengthens long-term organisational productivity. 次句：This is primarily because screen-bound administrative routines inevitably exacerbate sedentary postures and metabolic sluggishness, which gradually erode employees' cardiovascular stamina and afternoon concentration. 第三句：Conversely, reimbursing community gym memberships or installing on-site exercise studios incentivises busy staff to integrate moderate physical movement into their daily schedules, thereby alleviating cervical strain, occupational burnout, and stress-related insomnia. 第四句：For instance, technology and engineering enterprises that schedule thirty-minute midday stretching or swimming sessions consistently foster stronger collaborative morale, sharper problem-solving accuracy, and noticeably lower annual absenteeism across departments.",
+        "note": "选项0准确对应段落前四句（核心论点 ➔ 痛点机制 ➔ 正向结果 ➔ 午间运动微例）；后两句为长期财务回报与核心竞争力收束，选项1和2均与原文不符。",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "answer": "Subsidising public transit fares incentivises private motorists to switch to metro networks, thereby alleviating peak-hour road congestion.",
+        "evidence": "中文要求：补贴公共交通票价能激励私家车主改乘地铁，从而缓解早晚高峰拥堵。句法主干：动名词主语 Subsidising public transit fares + 单数谓语动词 incentivises + 宾语 private motorists + 不定式补语 to switch to metro networks, + 现在分词结果状语 thereby alleviating peak-hour road congestion.",
+        "note": "排除复数动词干扰项 incentivise motorists 与过去式干扰项 thereby alleviated。",
+        "unitKey": "L5.7/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Prolonged exposure to short-video algorithms exacerbates sedentary habits and gradually erodes adolescents' capacity for deep focus.",
+        "evidence": "中文要求：长时间刷算法推荐短视频会加剧久坐习惯，并逐渐侵蚀青少年的专注力。句法主干：名词短语主语 Prolonged exposure to short-video algorithms + 并列单数谓语 exacerbates sedentary habits and gradually erodes + 宾语 adolescents' capacity for deep focus.",
+        "note": "排除语义相反的 fosters sedentary habits 及非并列谓语形式 gradually eroding。",
+        "unitKey": "L5.7/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "For instance, municipal bike-sharing schemes near subway exits enable daily commuters to complete last-mile trips effortlessly.",
+        "evidence": "中文要求：例如，地铁口附近的市政共享单车项目让通勤者能够轻松完成最后一公里出行。句法主干：插入语 For instance, + 复数主语 municipal bike-sharing schemes near subway exits + 复数谓语 enable + 宾语 daily commuters + 不定式补语 to complete last-mile trips effortlessly.",
+        "note": "排除主谓不一致干扰项 enables commuter 及虚假数据干扰项 87.4% Harvard survey says。",
+        "unitKey": "L5.7/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "alleviate",
+        "evidence": "不仅能有效缓解高中生沉重的升学焦虑；模板：Preserving daily outdoor sports classes helps [0] academic anxiety",
+        "note": "alleviate 对应“缓解（焦虑）”，help 后接动词原形。",
+        "unitKey": "L5.7/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "foster",
+        "evidence": "还能在协作对抗中培养珍贵的团队凝聚力；模板：while helping schools [1] teamwork and resilience.",
+        "note": "foster 对应“培养（团队合作与韧性）”。",
+        "unitKey": "L5.7/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: reduce heavy pressure -> paraphrase: alleviate the burden",
+        "note": "reduce heavy pressure（减轻沉重压力）与 alleviate the burden 同义。",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: develop positive qualities -> paraphrase: foster desirable traits",
+        "note": "develop positive qualities（培养积极品质）与 foster desirable traits 同义。",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: make a bad crisis worse -> paraphrase: exacerbate the crisis",
+        "note": "make a bad crisis worse（使糟糕的危机恶化）与 exacerbate the crisis 同义。",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: slowly weaken social trust -> paraphrase: gradually erode social trust",
+        "note": "slowly weaken social trust（慢慢削弱社会信任）与 gradually erode social trust 同义。",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

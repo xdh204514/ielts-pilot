@@ -1,0 +1,226 @@
+{
+  "unitId": "L6.7",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "20+40配速与提纲策略清晰易懂，衔接上课阅读配速纪律自然；例句词汇有卡有译，解析直击权重原因。",
+        "itemId": "L6.7/slide/L6.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "倒序排雷步骤与例题解析清楚，但角标写「五大抓虫单」而正文仅列「四大硬伤」，且缩写GRA未注释。",
+        "itemId": "L6.7/slide/L6.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "机考优势与预测句主将从现讲得明白，目标词有注释配译文，快检题定位精准、解析有帮助。",
+        "itemId": "L6.7/slide/L6.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节重音与中文释义完整清楚，写作高频词贴合本课提纲语境。",
+        "itemId": "L6.7/vocab/lex:listen:scene_campus_research:concise",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节重音与首音节读音提示贴心，释义精准对应写作连贯性要求。",
+        "itemId": "L6.7/vocab/lex:listen:scene_campus_research:coherent",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分与重音标注清晰，补充了写作与科技语境用法，易于掌握。",
+        "itemId": "L6.7/vocab/lex:read:eliminate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根rect（正确）助记很直观，虽偏学术但放冲刺课排雷语境中易于理解。",
+        "itemId": "L6.7/vocab/lex:listen:scene_employment:rectify",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根dis-+par+-ity拆解与固定搭配between A and B非常实用，降低记忆难度。",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "sur-+pass构词清晰，直接点明小作文数据超越高频用法，好记好用。",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "兼顾英美拼写差异stabilise/stabilize与重音提示，紧扣图表趋稳语境。",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题与解析清晰，但微阅读约800词偏长，且sturdy、rigid及熟词僻义sound未加注释。",
+        "itemId": "L6.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与词块明确，干扰项精准对应逗号粘连和主谓一致，语法提示直接说清错因。",
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现板书动名词主语例句，词汇均已覆盖；语法提示清楚说明单三谓语与名词短语搭配。",
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "串起本课3个目标词与预测主将从现，干扰项直击主动语态与will误用，解析清楚。",
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组近义替换均对应本课核心词，英文释义浅显易懂并配中文，巩固节奏顺畅。",
+        "itemId": "L6.7/drill/3:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写三空全部命中本课目标词，提示明确指出词性与词义，句长适中易完成。",
+        "itemId": "L6.7/drill/4:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "20分钟13题衔接上课阅读配速，8个专业词已注释，解析逐题定位且点破干扰项；少量题干B2词未注。",
+        "itemId": "L6.7/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "限时要求与图表数据清晰，但Hydropower及范文fourfold、marginal未注，范文也未示范主将从现。",
+        "itemId": "L6.7/drill/6:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "40分钟分段指令明确、题干易懂；但范文含sprawling、freight等多个未注C1词且无译注。",
+        "itemId": "L6.7/drill/7:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课属Stage 6考前冲刺，板书2的四大语法排雷为旧知复盘，仅板书3专项聚焦1个语法点（Task 1预测时间从句「主将从现」），无多新语法叠加。整体指令清晰、解析扎实，但单课叠加约800词微阅读、20分钟阅读模考与60分钟大小作文总负荷偏重，且板书2「五大/四大」不一致，微阅读与两篇范文存在部分未注B2/C1词。",
+      "newGrammarPoints": [
+        "Task 1 预测时间从句「主将从现」"
+      ],
+      "vetoes": []
+    }
+  }
+}

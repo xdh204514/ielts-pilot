@@ -1,0 +1,214 @@
+{
+  "solver": 1,
+  "unitId": "L6.8",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "冲刺阶段每周安排 1~2 次**上午 09:00–11:40 听读写三科无暂停连考**",
+        "note": "Options: 0=每周 1~2 次, 1=每周 3~4 次, 2=每周 5~6 次.",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "2. **语音或拼写失误**（连读漏听、双写漏字母或漏复数 `-s`）",
+        "note": "Misspelling 'maintenance' as 'maintanance' is a spelling slip.",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "考前最后 48 小时的核心不是通宵狂背全新生词，而是每天安排约 **60 分钟轻量保温复习**",
+        "note": "Options: 0=约 60 分钟, 1=约 120 分钟, 2=约 180 分钟.",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "By contrast, napping for thirty to sixty minutes frequently leaves learners feeling confused and less alert upon waking and can make falling asleep on time that night much harder.",
+        "note": "Options: 0=15 至 30 分钟, 1=30 至 60 分钟, 2=5 至 10 分钟.",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Actually, after checking recent International Energy Agency reports, those two topics looked overcrowded, so we decided to examine what it costs to modernise electricity networks across five northern ports.",
+        "note": "Speaker C states the final chosen focus.",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "However, the annual maintenance records from 2021 lacked equipment dates after a database update.",
+        "note": "Speaker B reports missing equipment dates in 2021 annual maintenance records.",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Before next Thursday's seminar, please leave testing your calibration script for later and skip checking offshore turbine sensors. Your immediate priority is interviewing two harbour technicians about cable replacement delays.",
+        "note": "Speaker A (Dr Evans) sets interviewing two harbour technicians as the immediate priority.",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      },
+      {
+        "answer": "turbines",
+        "evidence": "In the first generation of clean power projects, engineers concentrated mainly on building taller offshore turbines capable of capturing stronger coastal winds throughout winter.",
+        "note": "ONE WORD ONLY verbatim from audioScript.",
+        "unitKey": "L6.8/drill/1:gap_completion::gap0"
+      },
+      {
+        "answer": "batteries",
+        "evidence": "Modern utility plants therefore install large industrial batteries alongside solar parks to release power after sunset.",
+        "note": "ONE WORD ONLY verbatim from audioScript.",
+        "unitKey": "L6.8/drill/1:gap_completion::gap1"
+      },
+      {
+        "answer": "sensors",
+        "evidence": "Across transmission cables and substations, thousands of digital sensors track voltage changes every second so software can reroute electricity before a local fault spreads.",
+        "note": "ONE WORD ONLY verbatim from audioScript.",
+        "unitKey": "L6.8/drill/1:gap_completion::gap2"
+      },
+      {
+        "answer": "subsidies",
+        "evidence": "While construction costs have fallen sharply over the past decade, targeted government subsidies still encourage smaller regional utilities to upgrade older distribution equipment.",
+        "note": "ONE WORD ONLY verbatim from audioScript.",
+        "unitKey": "L6.8/drill/1:gap_completion::gap3"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: \"words or phrases carrying the exact same meaning\" <-> paraphraseOption[2]: \"synonymous academic phrasing\"",
+        "note": "Exact paraphrase match.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: \"adjust and fine-tune exam pacing very accurately\" <-> paraphraseOption[0]: \"calibrate exam pacing\"",
+        "note": "Exact paraphrase match.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: \"systematic, disciplined, and carefully organised in approach\" <-> paraphraseOption[3]: \"a methodical review\"",
+        "note": "Exact paraphrase match.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: \"eventually build up to a final exam outcome\" <-> paraphraseOption[1]: \"culminate in target scores\"",
+        "note": "Exact paraphrase match.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Logging real exam mistakes into a spaced-repetition schedule and sleeping a full seven to eight hours each night help the brain consolidate missed synonym pairs into reliable long-term retention.",
+        "note": "TRUE (0=TRUE, 1=FALSE, 2=NOT GIVEN).",
+        "unitKey": "L6.8/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Exam tutors explicitly advise candidates never to label mock-test errors simply as 'careless mistake' because vague notes hide the real cause.",
+        "note": "FALSE (0=TRUE, 1=FALSE, 2=NOT GIVEN). Contradicts \"never to label\".",
+        "unitKey": "L6.8/drill/5:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the final forty-eight hours before exam day, disciplined candidates stop memorising unfamiliar vocabulary lists, clear their due spaced-review cards calmly, and protect seven to eight hours of nightly sleep.",
+        "note": "NOT GIVEN (0=TRUE, 1=FALSE, 2=NOT GIVEN). Morning vs evening review timing is not mentioned.",
+        "unitKey": "L6.8/drill/6:tfng_guided::tfng"
+      },
+      {
+        "answer": "Methodical diagnostic reviews help candidates accurately capture missed synonymous expressions.",
+        "evidence": "中文要求：\"有条不紊的诊断式复盘能帮助考生准确捕捉漏认的同义表达。\"；句法主干：Methodical diagnostic reviews (S, plural) + help candidates (V+O) + accurately capture (bare infinitive) + missed synonymous expressions (O2).",
+        "note": "Excluded distractors: \"helps candidates\", \"accurately capturing\".",
+        "unitKey": "L6.8/drill/7:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Feeding real mock-exam mistakes into spaced review strengthens long-term retention and helps steady practice culminate in target scores.",
+        "evidence": "中文要求：\"把真实模考错题录入间隔复习能强化长期记忆留存，并帮助稳健练习最终导向目标分数。\"；句法主干：Feeding real mock-exam mistakes into spaced review (gerund S, singular) + strengthens long-term retention (V1+O1) + and helps steady practice culminate in target scores (V2+O2+bare infinitive).",
+        "note": "Excluded distractors: \"strengthen long-term retention\", \"culminating in target scores\".",
+        "unitKey": "L6.8/drill/8:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "5",
+        "evidence": "Because any large group of germs contains wide natural variety caused by random mutations, a small share of cells may survive slightly stronger drug doses than their neighbours. ... In his 1945 Nobel Prize lecture, Fleming clearly warned that exposing tiny germs to weak doses of penicillin in clinics or shops would train resistant types rapidly.",
+        "note": "Heading 5: \"Natural selection, weak doses, and Fleming's early warning\" matches Paragraph B.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Modern hospital surgery depends quietly on effective medicines every single day. ... Equally at risk are cancer patients receiving strong cancer drugs or radiation treatment, both of which weaken the body's natural defences for a time.",
+        "note": "Heading 1: \"Why modern surgery and cancer care depend on antibiotics\" matches Paragraph C.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Health scientists point out that no genuinely new main class of germ-fighting drugs has been discovered and brought into wide hospital use since the 1980s. ... To solve that market problem, Britain's National Health Service launched a new fixed annual payment scheme paying medicine firms up to twenty million pounds each year for vital new drugs regardless of how many packs are ordered.",
+        "note": "Heading 0: \"Slow drug discovery and new public payment incentives\" matches Paragraph E.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "According to global health research published in The Lancet, resistant infections directly caused at least 1.2 million deaths worldwide in 2019, passing annual deaths recorded from either HIV or malaria.",
+        "note": "NOT GIVEN (0=TRUE, 1=FALSE, 2=NOT GIVEN). Neither Europe nor Asia is mentioned in the passage.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "In his 1945 Nobel Prize lecture, Fleming clearly warned that exposing tiny germs to weak doses of penicillin in clinics or shops would train resistant types rapidly.",
+        "note": "TRUE (0=TRUE, 1=FALSE, 2=NOT GIVEN).",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Inside British hospital wards, elderly patients face rising danger from common stomach germs that show steadily climbing resistance levels.",
+        "note": "NOT GIVEN (0=TRUE, 1=FALSE, 2=NOT GIVEN). Neither Scotland nor Wales is mentioned.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "To solve that market problem, Britain's National Health Service launched a new fixed annual payment scheme paying medicine firms up to twenty million pounds each year for vital new drugs regardless of how many packs are ordered.",
+        "note": "FALSE (0=TRUE, 1=FALSE, 2=NOT GIVEN). Contradicts \"regardless of how many packs are ordered\".",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q7"
+      },
+      {
+        "answer": "malaria",
+        "evidence": "According to global health research published in The Lancet, resistant infections directly caused at least 1.2 million deaths worldwide in 2019, passing annual deaths recorded from either HIV or malaria.",
+        "note": "ONE WORD ONLY verbatim from Paragraph A.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q8"
+      },
+      {
+        "answer": "mutations",
+        "evidence": "Because any large group of germs contains wide natural variety caused by random mutations, a small share of cells may survive slightly stronger drug doses than their neighbours.",
+        "note": "ONE WORD ONLY verbatim from Paragraph B.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q9"
+      },
+      {
+        "answer": "transplant",
+        "evidence": "The same danger faces organ transplant patients who must take daily drugs that prevent the body from rejecting the new organ.",
+        "note": "ONE WORD ONLY verbatim from Paragraph C.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q10"
+      },
+      {
+        "answer": "prescribe",
+        "evidence": "Even when laboratory teams find a promising new medicine, strict safety trials, government checks, and factory expansion create an average delay of roughly eight years before doctors can prescribe it widely, at huge financial cost.",
+        "note": "ONE WORD ONLY verbatim from Paragraph E.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "Equally at risk are cancer patients receiving strong cancer drugs or radiation treatment, both of which weaken the body's natural defences for a time.",
+        "note": "Option 1 directly matches Paragraph C.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "To solve that market problem, Britain's National Health Service launched a new fixed annual payment scheme paying medicine firms up to twenty million pounds each year for vital new drugs regardless of how many packs are ordered.",
+        "note": "Option 2 directly matches Paragraph E.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q13"
+      },
+      {
+        "answer": "3",
+        "evidence": "Similarly, World Health Organisation reviews stress that seventy years of misuse and unnecessary prescribing—both in human clinics and across farming—have pushed resistance upward while driving up medical care costs and hitting poorer regions hardest.",
+        "note": "Option 3 directly matches Paragraph F.",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q14"
+      }
+    ]
+  }
+}

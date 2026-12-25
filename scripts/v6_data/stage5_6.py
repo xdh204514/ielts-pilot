@@ -1747,7 +1747,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 "slideId": "L5.6_s1",
                 "badge": "致命陷阱 1/3",
                 "headline": "绝对词陷阱（the best / the only way）：只顺着夸它有用 = 跑题一半！",
-                "explanation": "剑桥真题最爱埋雷：*Increasing the price of petrol is **the best way** to solve traffic problems.*\n- ❌ **5.0 分跑题写法**：全篇只写“涨油价确实能减少开车、保护环境”（忘了回应最高级 **best**！没跟其他办法横向比，怎么证明最佳？）；\n- ✅ **7.5 分破题公式**：承认涨油价短期有一点抑制作用，但它治标不治本（`superficial`），扩建平价轨道交通与优化城市规划才是更可行、更综合（`viable and holistic`）的治本之策！",
+                "explanation": "雅思写作大作文最爱埋雷：*Increasing the price of petrol is **the best way** to solve traffic problems.*\n- ❌ **5.0 分跑题写法**：全篇只写“涨油价确实能减少开车、保护环境”（忘了回应最高级 **best**！没跟其他办法横向比，怎么证明最佳？）；\n- ✅ **7.5 分破题公式**：承认涨油价短期有一点抑制作用，但它治标不治本（`superficial`），扩建平价轨道交通与优化城市规划才是更可行、更综合（`viable and holistic`）的治本之策！",
                 "visualExample": {
                     "sentence": "Raising fuel taxes offers only a superficial fix, whereas expanding affordable metro networks provides a far more viable solution.",
                     "highlights": [
@@ -6215,7 +6215,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             {
                 "slideId": "L6.5_s3",
                 "badge": "急救与复盘 3/3",
-                "headline": "机考最后 120 秒生死排查 & 剑桥真题「四步精听复盘 SOP」",
+                "headline": "机考最后 120 秒生死排查 & 模考听力「四步精听复盘 SOP」",
                 "explanation": "**机考听力结束后只有 2 分钟检查时间**（没有纸笔考的 10 分钟）！必须边听边直接把词敲进框里：\n- **最后 120 秒只查三件事**：① 填空统一用标准首字母大写或 **全大写（ALL CAPS）** 规避专名漏大写；② 无冠词可数名词查漏 `-s`；③ 双写字母手滑检查；\n- **考后四步精听 SOP**：① 原速模考 ➔ ② 不看文本重听错题句抓漏音 ➔ ③ 对照文本标出**连读吞音**与 **同义替换对** ➔ ④ 调至 `1.2x` 跟读盲打入错词库！",
                 "visualExample": {
                     "sentence": "Actually, the keynote venue shifted from the main library to the central auditorium near the east gate.",
@@ -6624,7 +6624,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                 ],
             },
         ],
-        "optionalSearchKeywords": ["雅思听力 1.2倍速 必拼词", "雅思机考听力 最后2分钟检查清单", "剑桥真题 四步精听复盘法"],
+        "optionalSearchKeywords": ["雅思听力 1.2倍速 必拼词", "雅思机考听力 最后2分钟检查清单", "雅思听力 四步精听复盘法"],
     },
     {
         "lessonId": "L6.6",
@@ -6714,7 +6714,7 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                         "The discovery will completely eliminate all future climate uncertainties worldwide.",
                     ],
                     "correctIndex": 2,
-                    "why": "《剑桥真题》阅读选材源自严谨科普与学术期刊，正确选项往往使用 may help / certain limitations / suggest 等审慎分寸表达；凡出现 completely eliminate all... 等双重极端武断绝对词的选项，绝大多数属于故意捏造的错误干扰项。",
+                    "why": "雅思学术阅读选材源自严谨科普与学术期刊，正确选项往往使用 may help / certain limitations / suggest 等审慎分寸表达；凡出现 completely eliminate all... 等双重极端武断绝对词的选项，绝大多数属于故意捏造的错误干扰项。",
                 },
             },
         ],
@@ -7679,18 +7679,18 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
         "stageId": "stage_6",
         "order": 60,
         "skillTag": "overview",
-        "title": "考前冲刺（四）《剑桥真题 15–19》全真模考飞轮与错题 30 秒回流遗忘曲线",
+        "title": "考前冲刺（四）全真限时模考飞轮与错题 30 秒回流遗忘曲线",
         "subtitle": "六阶 60 课圆满收官！建立「上午 9:00 三科连考生物钟 ➔ 四维错因精准归档 ➔ FSRS 记忆飞轮保温」一战分手闭环",
         "estimatedMinutes": 35,
         "practiceMinutes": 100,
         "arenaJumpModule": "cambridge",
-        "star3Homework": "按上午 09:00–11:40 严格限时无暂停完成 1 套《剑桥真题 15–19》三科连考，并将筛出的 8 组同义替换对录入错题回流舱",
+        "star3Homework": "按上午 09:00–11:40 严格限时无暂停完成 1 套全真三科连考，并将筛出的 8 组同义替换对录入错题回流舱",
         "slides": [
             {
                 "slideId": "L6.8_s1",
                 "badge": "真题铁律 1/3",
-                "headline": "《剑桥雅思 15–19》是最贴近现行机考的风向标：按上午 9:00 生物钟三科连考！",
-                "explanation": "恭喜你走到了《六阶 60 课 · 180 小时全题型通关体系》的最后一课！此时你已完整装备听说读写全题型底层方法论，正式进入**《剑桥真题 15–19》（20 套权威真题）**终极验收飞轮：\n- **盲刷 12 套不复盘不如吃透 4 套**：每周精模考 `2~3 套`，严格按真实考场上午 **`09:00–11:40`** 连续完成 **听力(30m) + 阅读(60m) + 写作(60m)** 全程零暂停、零查词，锻造整整 150 分钟的高专注考场耐力（`stamina`）并校准配速（`calibrate`）！",
+                "headline": "全真三科连考是最贴近现行机考的风向标：按上午 9:00 生物钟严格限时！",
+                "explanation": "恭喜你走到了《六阶 60 课 · 180 小时全题型通关体系》的最后一课！此时你已完整装备听说读写全题型底层方法论，正式进入**全真限时三科连考**终极验收飞轮：\n- **盲刷 12 套不复盘不如吃透 4 套**：每周精模考 `2~3 套`，严格按真实考场上午 **`09:00–11:40`** 连续完成 **听力(30m) + 阅读(60m) + 写作(60m)** 全程零暂停、零查词，锻造整整 150 分钟的高专注考场耐力（`stamina`）并校准配速（`calibrate`）！",
                 "visualExample": {
                     "sentence": "Simulating full morning exams builds cognitive stamina and helps you calibrate your pacing across all three written modules.",
                     "highlights": [
@@ -7702,14 +7702,14 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
                     "zhTranslation": "模拟完整的上午连考能锻造认知耐力，并帮助你精准校准笔试三科的时间节奏。",
                 },
                 "quickCheck": {
-                    "question": "使用《剑桥真题 15–19》冲刺模考时，以下哪种做法提分转化率最高？",
+                    "question": "使用全真套卷进行冲刺模考时，以下哪种做法提分转化率最高？",
                     "options": [
                         "把一套 C15–C19 真题拆成四天在晚间分段完成，遇生词长难句随时暂停查词典，力求初做正确率达 85% 以上再进入下一套",
                         "每天连续刷完三套 C15–C19 听力与阅读客观题，对完答案算出总分后立刻开启新卷，把大作文限时写作与错因复盘留到考前夜",
                         "上午 9:00–11:40 严格限时零暂停完成听读写三科连考，下午逐题做四维错因诊断并将核心同义对回流至间隔复习队列",
                     ],
                     "correctIndex": 2,
-                    "why": "模考一半练『上午 9:00 生物钟下 150 分钟连续高压耐力（stamina）与止损配速』，一半练『考后四维错因诊断与 FSRS 记忆回流』；分段查词做题或只刷题不复盘都会白白浪费珍贵的剑桥真题。",
+                    "why": "模考一半练『上午 9:00 生物钟下 150 分钟连续高压耐力（stamina）与止损配速』，一半练『考后四维错因诊断与 FSRS 记忆回流』；分段查词做题或只刷题不复盘都会白白浪费珍贵的全真套卷。",
                 },
             },
             {
@@ -7912,11 +7912,11 @@ LESSONS_STAGE_5_6_V6: list[dict] = [
             ],
             "fullZhTranslation": "走到强化课程收官阶段，考生最易陷入以『刷了多少本套题』衡量备考进度的误区。刻意练习的认知心理学研究表明，不加结构化复盘地盲刷十二套卷几乎无法提分，未经剖析的思维盲区反而会在时间压力下固化。在真实的上午考场条件下完成限时剑桥模考，能锻造出跨越 150 分钟无间断听读写连考所需的认知耐力（stamina），精准校准（calibrate）考场配速。高分考生从不盲目追逐刷题总量，而是在每天下午开展有条不紊（methodical）的诊断式（diagnostic）审计，精准剥离漏认的同义替换（synonymous）表达、主从极性看反与拼写疏漏。当每处记录在案的薄弱点直接汇入算法间隔复习，持久的长期词汇记忆留存（retention）终将水到渠成达到（culminates in）从容斩获目标分的圆满成果。考前两至三周落地这一三步飞轮需严守生物钟与分析纪律：每周两到三次严格按上午 09:00–11:40 零暂停完成三科连考；下午废除『粗心』标签执行四维错因诊断；精选 5–8 组核心同义对与拼写杀手喂入 FSRS 遗忘曲线调度器。考前 48 小时不开偏卷不熬夜，考试当天早晨用一段已吃透的五分钟熟音频热耳、温习两段自己的改定范段并死守各科止损时间锚点，即可把整套自纠偏语言体系稳稳转化为目标高分。",
             "comprehensionCheck": {
-                "question": "综合全文刻意练习与记忆巩固原理，在《剑桥真题 15–19》冲刺期把每套真题压榨出最大提分价值的三步飞轮是什么？",
+                "question": "综合全文刻意练习与记忆巩固原理，在冲刺模考期把每套限时卷压榨出最大提分价值的三步飞轮是什么？",
                 "options": [
                     "先不限时借助词典精读做完真题以追求高正确率，对完客观题分数后直接开启下一套新卷，把大小作文与口语留到考前集中背稿",
                     "上午按九点生物钟三科连考锻造耐力与配速，下午做四维错因诊断剥离盲区，再喂入间隔重复稳固长期留存",
-                    "只挑剑桥真题前两篇简单阅读与听力填空反复刷高分，主动跳过第三篇抽象学术长文与大小作文限时产出练习以规避考前挫败感",
+                    "只挑模考套卷前两篇简单阅读与听力填空反复刷高分，主动跳过第三篇抽象学术长文与大小作文限时产出练习以规避考前挫败感",
                 ],
                 "correctIndex": 1,
                 "explanation": "收官飞轮由『上午 09:00 三科零暂停连考（stamina + calibrate pacing）➔ 下午废除粗心标签执行四维错因诊断（methodical diagnostic audits + synonymous expressions）➔ 核心错点喂入 FSRS 间隔重复巩固长期留存（retention + culminates in）』三环严密咬合而成。",

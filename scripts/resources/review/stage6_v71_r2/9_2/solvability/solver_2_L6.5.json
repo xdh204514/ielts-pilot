@@ -1,0 +1,196 @@
+{
+  "solver": 2,
+  "unitId": "L6.5",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Campus accommodation requires advance confirmation, while routine maintenance occurs every Tuesday.",
+        "note": "maintenance 表示“常规维护保养”，中间字母为 ten（易误写为 tain），对应选项 0。",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "2. **按空前冠词与修饰词预判词性单复数**（如 `a valid ____` 锁定单数可数名词，`several ____` 锁定复数名词）；",
+        "note": "several 后接可数名词复数形式，对应选项 1。",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "课后复盘执行四步精听 SOP：第一步脱稿重听错句找语音盲区；第二步对照原文摘录同义替换对；第三步脱稿听写复核易错答案词；第四步 1.2x 跟读定型。",
+        "note": "第三步明确为“脱稿听写复核易错答案词”，对应选项 2。",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "To help visitors find titles easily, staff arrange stories in alphabetical order by the author's family name, while factual study books follow clear numbered subject codes so related topics sit side by side.",
+        "note": "非虚构学科类图书（factual study books）按带编号的主题代码（numbered subject codes）排架，对应选项 2。",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "answer": "accommodation",
+        "evidence": "Yes, your seminar booking is confirmed, and we have reserved your campus accommodation in North Hall from Tuesday to Friday.",
+        "note": "Campus [0] booked in North Hall -> 原词 accommodation（ONE WORD ONLY）。",
+        "unitKey": "L6.5/drill/0:gap_completion::gap0"
+      },
+      {
+        "answer": "deposit",
+        "evidence": "No, we only ask for a refundable deposit of forty pounds when you collect your key at reception.",
+        "note": "Pay a £40 refundable [1] -> 原词 deposit（ONE WORD ONLY）。",
+        "unitKey": "L6.5/drill/0:gap_completion::gap1"
+      },
+      {
+        "answer": "itinerary",
+        "evidence": "We have prepared a printed travel itinerary covering every campus visit and excursion, and it will be inside your welcome pack at the main desk.",
+        "note": "Collect a printed travel [2] -> 原词 itinerary（ONE WORD ONLY）。",
+        "unitKey": "L6.5/drill/0:gap_completion::gap2"
+      },
+      {
+        "answer": "receipt",
+        "evidence": "Make sure you keep your original rail receipt because our finance office requires it for every claim.",
+        "note": "Keep the original train [3] -> 原词 receipt（rail 同义替换为 train，ONE WORD ONLY）。",
+        "unitKey": "L6.5/drill/0:gap_completion::gap3"
+      },
+      {
+        "answer": "1",
+        "evidence": "We originally booked the Old Reading Room, and we also considered the West Pavilion, but routine heating maintenance forced us to move Friday's keynote into the main auditorium near the east gate.",
+        "note": "原定地点和备选地点均为干扰项，最终改至东门附近的主报告厅，对应选项 1。",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "Entry is free for conference delegates, so you do not need to pay an entrance fee. Our ten-minute handling workshop is only for new student volunteers; visiting researchers instead need to submit a signed letter from a department head as a mandatory prerequisite before staff unlock the archive room.",
+        "note": "免门票且培训仅针对学生志愿者，访问学者需提交系主任签字信，对应选项 2。",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq1"
+      },
+      {
+        "answer": "0",
+        "evidence": "This summer, we are extending late-night opening hours for the library cafe while keeping shuttle buses on their standard timetable and pausing weekend printing workshops until autumn.",
+        "note": "延长图书馆咖啡厅的夜间开放时间，班车按常规时刻表运行，周末打印坊暂停，对应选项 0。",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq2"
+      },
+      {
+        "answer": "0",
+        "evidence": "required condition before starting <-> mandatory prerequisite",
+        "note": "开始前必须满足的条件对应 mandatory prerequisite（选项 0）。",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "planned travel schedule <-> travel itinerary",
+        "note": "计划好的出行日程对应 travel itinerary（选项 2）。",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "kept strictly private <-> confidential",
+        "note": "严格保密对应 confidential（选项 3）。",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "repaying approved travel costs <-> travel reimbursement",
+        "note": "报销经批准的差旅费用对应 travel reimbursement（选项 1）。",
+        "unitKey": "L6.5/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "Keeping your original hotel receipt remains a strict prerequisite for travel reimbursement.",
+        "evidence": "中文要求：“保留你的原始酒店收据依然是差旅报销的严格先决条件。”；句法主干：动名词短语主语 (Keeping your original hotel receipt) + 单数系动词 (remains) + 单数表语 (a strict prerequisite) + 介词短语 (for travel reimbursement)。",
+        "note": "剔除复数干扰项 remain 与 strict prerequisites。",
+        "unitKey": "L6.5/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "The final two-minute check helps listening candidates verify exact word limits, plural endings, and tricky double consonants.",
+        "evidence": "中文要求：“机考最后两分钟的排查有助于听力考生核验准确的字数上限、复数词尾和易错双写辅音。”；句法主干：单数主语 (The final two-minute check) + 单数谓语及复合宾语 (helps listening candidates verify) + 并列宾语 (exact word limits, plural endings, and tricky double consonants)。",
+        "note": "剔除动词形式干扰项 help listening candidates verifying 与单数名词干扰项 exact word limit, plural ending,。",
+        "unitKey": "L6.5/drill/6:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "This four-step review method helps listening candidates identify missed weak sounds, synonymous pairs, and spelling slips.",
+        "evidence": "中文要求：“这套四步精听复盘方法能帮助听力考生识别漏听的弱读音、同义替换对和拼写失误。”；句法主干：单数主语 (This four-step review method) + 谓语结构 (helps listening candidates identify) + 并列宾语 (missed weak sounds, synonymous pairs, and spelling slips)。",
+        "note": "剔除动词形式干扰项 help listening candidates identifying 与单数名词干扰项 missed weak sound,。",
+        "unitKey": "L6.5/drill/7:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "To move beyond that automatic native-language filter, learners need to train their ears to notice three specific musical elements in natural speech. The first element is pausing and breathing... The second element is sentence emphasis... The third element is intonation...",
+        "note": "C 段集中说明影响清晰英语口语表达的三个韵律特征（停顿与呼吸、句子重音、语调），对应选项 0。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "Printing out a short passage, underlining stressed syllables while listening, and speaking alongside the recording for ten minutes a day turns passive listening into active vocal training. University educators working in Japan have also expanded the technique by pairing shadowing with brief spoken summaries, asking students to imitate a short clip first and then retell the main points in their own words.",
+        "note": "F 段讲述利用文字稿进行日常自主跟读以及结合口头摘要复述的方法，对应选项 3。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "answer": "4",
+        "evidence": "As incoming English sounds enter the brain, the listener's mind automatically filters them through the familiar sound system of their native tongue. Consequently, when learners repeat a line passively, they rarely hear every subtle rise in pitch or brief pause that the original speaker produced.",
+        "note": "B 段解释为何传统被动听写复读效果不佳——母语语音过滤机制使学习者听不出细微音高与停顿，对应选项 4。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Because listeners rely automatically on these melodic signals to follow a conversation, a learner who pronounces every individual consonant correctly can still sound difficult to understand if their overall rhythm feels flat or misplaced.",
+        "note": "TFNG 选项按常规顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN。原文明确反驳“发准单个音素就保证容易听懂”，故为 FALSE（1）。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "University educators working in Japan have also expanded the technique by pairing shadowing with brief spoken summaries, asking students to imitate a short clip first and then retell the main points in their own words.",
+        "note": "TFNG 选项按常规顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN。F 段仅提及日本高校教师将跟读与口头摘要结合，未比较新闻广播与戏剧电影的跟读成绩，故为 NOT GIVEN（2）。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "English speakers normally place already known background information early in a sentence and reserve the final position for fresh information that the listener most needs to notice.",
+        "note": "TFNG 选项按常规顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN。与 E 段尾焦点原则完全一致，故为 TRUE（0）。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "During the first stage, the learner does not speak at all; instead, they listen to the recording two or three times to grasp the message fully.",
+        "note": "TFNG 选项按常规顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN。D 段明确指出第一阶段完全不开口跟读，而是先听两三遍理解内容，与题干矛盾，故为 FALSE（1）。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q7"
+      },
+      {
+        "answer": "native",
+        "evidence": "As incoming English sounds enter the brain, the listener's mind automatically filters them through the familiar sound system of their native tongue.",
+        "note": "原词填空（ONE WORD ONLY），对应 B 段 native tongue。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q8"
+      },
+      {
+        "answer": "pitch",
+        "evidence": "English speakers typically employ a comparatively wide pitch range when speaking naturally. When learners restrict their voice to a narrow monotone band or apply unfamiliar pitch patterns...",
+        "note": "原词填空（ONE WORD ONLY），对应 C 段 wide pitch range。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q9"
+      },
+      {
+        "answer": "summaries",
+        "evidence": "University educators working in Japan have also expanded the technique by pairing shadowing with brief spoken summaries, asking students to imitate a short clip first and then retell the main points in their own words.",
+        "note": "原词填空（ONE WORD ONLY），对应 F 段 brief spoken summaries。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "When learners restrict their voice to a narrow monotone band or apply unfamiliar pitch patterns, native listeners must work considerably harder to decode the speaker's attitude and main point during a busy conversation.",
+        "note": "C 段明确指出窄单调音域会迫使母语听众花费更多精力解码说话者的态度和主旨，对应选项 0。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "Only after listening several additional times—allowing those genuine speech patterns to settle deeply into auditory memory—does the learner begin speaking along with the clip, trying to match the speaker's exact timing and expression.",
+        "note": "D 段解释先多听几遍是为了让真实的语音模式（停顿、重音与音高变化）沉淀进听觉记忆，对应选项 1。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "While routine grammar words such as articles and prepositions stay quick and lightly stressed, key content words placed near the final boundary typically receive strong emphasis followed by a clear falling tone.",
+        "note": "E 段明确说明冠词、介词等常规语法词读得快（quick）且轻读（lightly stressed），对应选项 2。",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q13"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.12",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s1",
+        "note": "选第 3 项（While public healthcare demands equitable tax funding, satellite research also creates weather forecasts that aid farming and disaster relief.）。第 5 阶 B2 水平能顺利理解题干和选项中的 public healthcare、satellite research、disaster relief 等词汇，前两项分别讨论美术馆和体育场，只有第 3 项紧扣“太空探索/卫星研究+民生医疗预算”，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s2",
+        "note": "选第 2 项（Such green transport investment not only cuts urban air pollution but also encourages healthy daily cycling.）。前句讲修建受保护的自行车道，第 2 项用 Such green transport investment 准确概括回指前句内容；句式与词汇均在 B2 水平内，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/slide/L5.12_s3",
+        "note": "选第 1 项（Allocating public funds to rural broadband bridges the digital divide and fosters equitable learning.）。能够识别动名词短语 Allocating public funds to rural broadband 作主语，后面搭配第三人称单数并列谓语 bridges 和 fosters，词汇如 broadband、digital divide 在 B2 阶段可理解，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/microReading",
+        "note": "选第 3 项「突发意外事故」。末句提到 preserving hospital beds for sudden accidents，直接对应“突发意外事故”。文中核心目标词（allocate、sustainable、proliferate、detrimental、mitigate、equitable、cohesive）均为本课新学，其余词汇如 revenue、vaccine、emergency wards 符合 B2 阅读水平，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/0:dual_mode_sentence_builder",
+        "note": "拼句结果：Allocating more public tax revenue to preventive healthcare mitigates hospital crowding and supports equitable community health. 能够区分干扰项（mitigate hospital、equitably community），并利用动名词单数主语配 mitigates / supports 完成拼句，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/1:dual_mode_sentence_builder",
+        "note": "拼句结果：False health rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public trust. 记得本课“不及物动词零被动”和“分号连接”规则，排除 are proliferated 和 detrimentally to 干扰项，顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果：Funding free local museums preserves cultural heritage and builds a more cohesive and sustainable city. 能够按动名词主语配单数谓语（preserves ... and builds）以及形容词修饰名词规则排除干扰项，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/3:causal_chain_builder",
+        "note": "填空答案：[0] allocate，[1] equitable。根据中文因果链和固定搭配 allocate ... to，以及修饰 learning opportunities 的形容词需求，可快速准确选出目标词，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/4:paraphrase_reflex",
+        "note": "配对结果：assign government money to -> allocate public funds to；reduce severe disaster risks -> mitigate disaster risks；harmful and damaging to -> detrimental to；multiply and spread wildly -> proliferate rapidly。原词短语中的 severe、multiply、wildly 均为 B2 常见词汇，能顺利与本课目标词短语配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.12/drill/5:paragraph_writing",
+        "note": "可以顺利完成写作任务（约 85 词，使用 allocate 和 cohesive，包含动名词单数主语、Such + 概括名词指代及公平凝聚力论证），例如：Allocating public cultural budgets to free libraries and local arts centres guarantees equitable access to knowledge for low-income residents, whereas national stadiums mainly serve occasional major events. Such inclusive community investment brings neighbours from different backgrounds together through shared workshops and reading clubs, gradually building a more cohesive society. In the long run, supporting everyday neighbourhood spaces delivers wider social value than concentrating funds on a single prestigious venue. 中文提示和字数、必用词要求都很清楚。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

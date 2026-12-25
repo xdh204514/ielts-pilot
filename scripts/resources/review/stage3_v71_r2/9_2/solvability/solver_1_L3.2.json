@@ -1,0 +1,106 @@
+{
+  "solver": 1,
+  "unitId": "L3.2",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "【二级铜锚】具体材料与器物名词（如 asphalt / concrete），很难用宽泛词替掉",
+        "note": "asphalt 与 concrete 属于具体材料名词（二级铜锚），比数字专名次一级，但比 warming / at night 更难被宽泛同义替换。",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "【严格按原文顺序出题】包括正误判断题（T/F/NG）、句子填空（Sentence Completion）、单选题与句首配句尾，可借助上下题锚点顺序夹逼",
+        "note": "只有第 3 组中的句子填空题、判断题与句首配句尾全部严格遵循原文顺序出题；前两组均包含乱序的段落信息配对。",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In Tokyo, dense concrete walls release warmth slowly after sunset. / 抓出全句的【主语核心词—谓语动词—宾语核心词】主干，核对动作方向、程度强弱与比较关系是否被题干悄悄篡改。",
+        "note": "release warmth slowly 体现了谓语动作、宾语与速度副词考点；dense concrete walls 和 in Tokyo after sunset 分别是材料主语和地点时间定位锚点。",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "By contrast, thick concrete walls and dark asphalt paving absorb most incoming sunlight during warm daylight hours. Because these heavy building materials release stored warmth much more slowly than trees, the heat island effect grows strongest at night when winds are weak.",
+        "note": "该原因句直接位于短文中部论述混凝土墙体与深色沥青铺面的部分。",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "answer": "2,3,5",
+        "evidence": "主谓宾句法主干：surfaces (2, 主语核心名词) + absorb (3, 谓语动词) + sunlight (5, 宾语核心名词)",
+        "note": "tokens 为 [\"Dark\", \"asphalt\", \"surfaces\", \"absorb\", \"intense\", \"sunlight\", \"across\", \"modern\", \"cities.\"]，去除修饰词后核心主谓宾对应索引 2, 3, 5。",
+        "unitKey": "L3.2/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "主谓宾句法主干：urbanisation (1, 主语核心名词) + replaces (2, 谓语动词) + vegetation (4, 宾语核心名词)",
+        "note": "tokens 为 [\"Rapid\", \"urbanisation\", \"replaces\", \"natural\", \"vegetation\", \"with\", \"dense\", \"concrete\", \"blocks.\"]，去除修饰词后核心主谓宾对应索引 1, 2, 4。",
+        "unitKey": "L3.2/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "give off extra heat ↔ release additional warmth",
+        "note": "give off = release，extra = additional，heat = warmth。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "nearby countryside ↔ surrounding rural areas",
+        "note": "nearby = surrounding，countryside = rural areas。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "trees, grass, and wild plants ↔ natural vegetation",
+        "note": "具体的树木、草和野生植物总称为 natural vegetation。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "when there is little wind ↔ during calm weather",
+        "note": "微风/无风时段对应 calm weather。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "During warm daylight hours, incoming solar energy behaves very differently in towns and farmland. In open rural regions, a large share of solar heat evaporates water from moist soil and living vegetation, keeping ground surfaces cooler. Cities hold far less open soil and greenery, so urban roofs and asphalt roads absorb most incoming sunlight. Without enough natural moisture to cool the air, city surface temperatures climb sharply during summer afternoons.",
+        "note": "原文仅讨论太阳能吸收与地表降温机制，完全未提及市政当局在修路与维护公园上的资金花费比较；按标准 T/F/NG 选项顺序 [TRUE, FALSE, NOT GIVEN]，选索引 2 (NOT GIVEN)。",
+        "unitKey": "L3.2/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Rural soil cools faster than dark asphalt that absorbs strong sunlight.",
+        "evidence": "中文要求：乡村土壤比吸收强烈阳光的深色沥青降温更快。句法主干：Rural soil cools faster than dark asphalt [that absorbs strong sunlight].",
+        "note": "不可数主语 rural soil 搭配第三人称单数 cools faster，排除干扰项 cool faster 与 which releases snow。",
+        "unitKey": "L3.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "Because concrete walls and dark roofs release stored warmth much more slowly than living trees do, urban centres can remain around three degrees Celsius warmer than nearby countryside after sunset.",
+        "note": "原文明确为 release stored warmth much more slowly than living trees do，与题干 faster 矛盾，故为 FALSE（索引 1）。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Weather experts observe that this temperature gap becomes most obvious at night when wind speeds drop.",
+        "note": "temperature gap becomes most obvious 对应 stand out most clearly，at night when wind speeds drop 对应 during calm nights，故为 TRUE（索引 0）。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Human activity adds a further layer of heat to dense city districts every day. Motor vehicles, factories, and both industrial and domestic cooling units release steady streams of waste heat into narrow streets.",
+        "note": "Paragraph C（索引 2）明确提到 domestic cooling units 释放废热。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "3",
+        "evidence": "Across rural valleys, much of the sun's energy evaporates moisture from crops, grass, and damp soil, creating steady natural cooling.",
+        "note": "Paragraph B 指出太阳能用于蒸发作物、草地和潮湿土壤中的水分，从而形成自然降温，对应选项 3。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q4"
+      }
+    ]
+  }
+}

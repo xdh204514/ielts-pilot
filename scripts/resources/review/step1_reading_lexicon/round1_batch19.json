@@ -1,0 +1,22 @@
+{
+  "round": 1,
+  "batch": 19,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "Unidiomatic/ungrammatical singular usage in exampleEn: 'limit its annual carbon emission' should be plural 'carbon emissions' when referring to the total amount emitted over a year.",
+        "word": "emission"
+      },
+      {
+        "reason": "Subject-complement number disagreement in exampleEn: plural subject 'Bees' requires plural complement 'insects' ('Bees are the most important pollinating insects...'), not singular 'insect'.",
+        "word": "insect"
+      },
+      {
+        "reason": "Mistranslation in zh: '胎生的' means viviparous, whereas 'fetal' only means '胎儿的' (relating to a fetus).",
+        "word": "fetal"
+      }
+    ],
+    "summary": "Audited 120 bilingual lexicon entries; 117 passed and 3 were rejected (emission, insect, fetal)."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "lessonId": "L5.7",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s1",
+        "note": "作答：选第 1 项（Eliminating daily commutes frees up two hours per day for staff, allowing regular rest and thus boosting workplace productivity.）。该句通过“省下每天两小时通勤 ➔ 保证规律休息 ➔ 提升工作效率”补齐了中间运作机制；第 2、3 项只是喊口号或并列罗列好处。题干与选项词汇均在 B2 及本课 targetVocab（productivity）范围内，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s2",
+        "note": "作答：选第 2 项（For instance, congestion charges in major city centres have noticeably reduced weekday private car entries.）。第 1 项编造了虚假统计数据（93.6%），第 3 项是个人亲友轶事，均不符合四句公式中的常识性普遍微例要求。句子词汇（如 congestion charges、commuters）都在 B2 可理解范围内，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s3",
+        "note": "作答：选第 3 项（exacerbates urban wealth inequality）。alleviates 是“缓解”，cultivates 是“培养”，只有 exacerbates（本课 targetVocab）符合“进一步加剧贫富差距”的负向语境。顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L5.7/microReading",
+        "note": "作答：结合中文选项和 Conversely、For instance 等路标词，我推测选第 1 项。但阅读英文原文时被多处未注释的 C1/C2 医学及财务超纲词卡住，例如次句的 metabolic sluggishness、cardiovascular（只能猜大概与身体/体力有关）、第三句的 reimbursing 和 cervical strain（完全不知道 cervical 指颈椎）、第四句的 absenteeism，以及第五句的 fiscal、upfront outlay，导致第 2–5 句的具体因果细节无法准确读懂。此外，题目与第 1 项问“四句话分别承担了什么角色”并称“末句举午间运动微例收束”，但原文实际共有 6 句话，For instance 是第 4 句而非末句，阅读时也让人有些困惑。",
+        "stuckWords": [
+          "metabolic",
+          "sluggishness",
+          "cardiovascular",
+          "reimbursing",
+          "cervical",
+          "absenteeism",
+          "fiscal",
+          "outlay"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/0:dual_mode_sentence_builder",
+        "note": "作答：Subsidising public transit fares incentivises private motorists to switch to metro networks, thereby alleviating peak-hour road congestion.（干扰项为 incentivise motorists 和 thereby alleviated）。句型与词汇已在前面 slide 学过或在本课 targetVocab 中，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/1:dual_mode_sentence_builder",
+        "note": "作答：Prolonged exposure to short-video algorithms exacerbates sedentary habits and gradually erodes adolescents' capacity for deep focus.（干扰项为 fosters sedentary habits 和 gradually eroding）。词汇与中文提示对应清晰，targetVocab（exacerbates、sedentary、erodes）均能准确辨析，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/2:dual_mode_sentence_builder",
+        "note": "作答：For instance, municipal bike-sharing schemes near subway exits enable daily commuters to complete last-mile trips effortlessly.（干扰项为 enables commuter 和 87.4% Harvard survey says）。对照中文提示可顺畅完成拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/3:causal_chain_builder",
+        "note": "作答：[0] 填 alleviate，[1] 填 foster。完整句子为 Preserving daily outdoor sports classes helps alleviate academic anxiety while helping schools foster teamwork and resilience. 词库全部为本课 targetVocab，题干清晰，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/4:paraphrase_reflex",
+        "note": "作答：reduce heavy pressure ↔ alleviate the burden；develop positive qualities ↔ foster desirable traits；make a bad crisis worse ↔ exacerbate the crisis；slowly weaken social trust ↔ gradually erode social trust。四个目标动词均在本课 targetVocab 中，其余词汇均为 B2 基础词，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/5:paragraph_writing",
+        "note": "作答：Government subsidies for public transport and dedicated cycling lanes can substantially improve urban commuting efficiency and public health. This is primarily because lowered ticket prices and safer bike paths incentivise private motorists to leave their cars at home and adopt more active daily travel routines. Consequently, cities experience smoother traffic flow during rush hours, thereby alleviating both peak-hour road congestion and sedentary lifestyle risks among office workers. For instance, expanding municipal bike-sharing networks near major metro stations allows daily commuters to complete short-distance trips rapidly while gaining moderate daily exercise.（94 词，包含 incentivise 与 alleviate，无虚假统计数据）。写作要求明确，按本课四步公式可顺畅完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

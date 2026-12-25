@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.2",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s1",
+        "note": "作答：deposit。板书例句中的 pay an initial deposit of fifteen pounds 与表格空缺处 Pay an initial ____ of £15 一一对应，pottery 与 workshop 等词在阶段范围内且有上下文支撑，题目要求清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s2",
+        "note": "作答：filter。例句与题干均围绕本课核心词 subsequent、filter、packaging 及主动转被动还原展开，crushed glass 与 fine 均可结合语境理解，未出现超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s3",
+        "note": "作答：dimensions。题目考查下一行左列路标词 Parcel dimensions 的换行自救判断，目标词 register、catalogue、dimensions 均为本课 targetVocab，指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/microReading",
+        "note": "作答：filter。短文以工业流程语境串联本课全部 targetVocab（register、dimension、deposit、catalogue、inspect、subsequent、filter、packaging），生词如 pottery、cardboard 等均属合理范围或可通过上下文推知，句式为常规 B1–B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/0:paraphrase_reflex",
+        "note": "配对完成：in the next step -> during the subsequent stage；safety inspection of bottles -> cameras inspect each bottle；length, width, and height -> maximum parcel dimensions；not permanently charged -> a refundable deposit。均围绕本课核心词与同义替换，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/1:sentence_dictation",
+        "note": "填空作答：[0] filter，[1] packaging。句型为本课讲授的 Once + 过去分词短语与 before entering 工序推进结构，目标词明确，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/2:guided_listening_cloze",
+        "note": "填空作答：catalogue。句意与语法提示均清楚（注意英式拼写 -logue），定语从句 who registers online 与 before checking 结构符合 B1–B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/3:guided_listening_cloze",
+        "note": "填空作答：subsequent。结构为常见时间状语从句与介词短语 during the ____ stage of production，考查本课核心推进路标词，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/4:gap_completion",
+        "note": "填空作答：[0] pottery，[1] filter，[2] packaging。对话逻辑清晰，prior to 在本课教学内容中已明确讲解，ONE WORD ONLY 字数限制清楚，无超纲生词阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/5:gap_completion",
+        "note": "填空作答：[0] deposit，[1] catalogue，[2] 40。表格横纵坐标清楚，upfront charge 可结合后文 Classes are covered by local funding 与 refundable deposit 语境理解，字数限制明确，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "note": "拼句作答：digital cameras inspect each glass bottle and then steel filters remove metal lids。所给词块与中文提示完全匹配，干扰项（printed catalogues、initial deposits）均为本课核心词汇，无语法或指令障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

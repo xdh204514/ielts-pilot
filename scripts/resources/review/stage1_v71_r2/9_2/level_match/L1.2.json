@@ -1,0 +1,77 @@
+{
+  "lessonId": "L1.2",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s1",
+        "note": "作答：2 个音节（/ˈsteɪ-ʃən/ 含两个元音音节）。题干、板书例句（仅含基础词与本课目标词 apartment、station）及选项均清晰易懂，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s2",
+        "note": "作答：名词（-ment 为名词高频后缀，且位于冠词 a 与形容词 quick 后）。题目与例句词汇均在 A2 范围内，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s3",
+        "note": "作答：形容词（-able 为形容词高频后缀，位于 be 动词和副词 very 后描述椅子特征）。词汇与指令清晰，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/microReading",
+        "note": "作答：南站附近（原文第一句：in a quiet apartment near the south station）。短文生词均为本课目标词，其余（如 quiet、wooden、hall、daily、success）在 A2 基础上可通过基础词义或语境理解，不影响作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/0:minimal_pair",
+        "note": "作答：可辨析 /e/ 与 /æ/（bed/bad、head/had、beg/bag）。虽然 beg 在 A2 阶段较少见，但页面已提供中文释义（恳求）与音标，且 L1.1 已学最小对立词，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/1:guided_listening_cloze",
+        "note": "作答：apartment（My sister rented a quiet apartment near the south station.）。提示明确且目标词为本课新学词，rented 等上下文词汇属 A2 范围，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/2:svo_spotter",
+        "note": "作答：train（主语核心名词）、leaves（谓语动词）、station（宾语核心名词）。句意简单，指令明确排除了冠词和时间短语，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/3:dual_mode_sentence_builder",
+        "note": "作答：This chair is very comfortable.（排除干扰项 are、very comfort）。词汇与语法（主系表）均符合 A2 水平，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Any student can answer that simple question.（排除干扰项 those simple question、can answers）。情态动词 can 加动词原形属于 A2 基础语法，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L1.2/drill/5:paraphrase_reflex",
+        "note": "作答：effective → working well；possible → able to happen；movement → change of position；comfortable → pleasant to use（通过前三个排除推断）。但选项 pleasant to use 中的核心形容词 pleasant 属于 B1 级别未注释超纲词，且无语境提示，A2 考生无法直接理解该选项的准确含义（建议改为 nice to use 等 A2 基础表达）。",
+        "stuckWords": [
+          "pleasant"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/6:sentence_dictation",
+        "note": "作答：[0] apartment，[1] station（Her apartment is near the south station.）。两处填空均为本课目标词，音节切分提示清晰，其余词汇属 A2 基础词，无障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

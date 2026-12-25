@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "拼写完全正确",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "语法逻辑合理",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "经典全大写技巧",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "自纠与字数限制",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段引出城市鸟鸣变化",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "承接无法调音物种消失",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "实验与雏鸟学唱证据",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与小标题照应且无绝对词",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与降调吸引异性线索照应",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与路面降噪小标题照应",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "合理应试止损策略",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "后文印证气候快速剧变",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "唯一绝对化表述异常项",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正反冲突判FALSE最严谨",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "先讲旧方案致震停摆",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "再引出闭环管路新方案",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "随后讨论岩石导热局限",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "地质常识最合理",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与导热受限小标题照应",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与无风严冬供暖照应",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "大小作文时间分配铁律",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "正确消除逗号粘连",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "主将从现标准语法",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "写作规划逻辑合理",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "先讲纸张酸化衰变原因",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "再讲早期气相法火险失败",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "进而引入惰性液浴脱酸",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "硫酸酸化纤维符合机理",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "水溶墨水且令纤维膨胀",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "低温减缓纤维素水解",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "上午模考下午复盘体系",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "提取同义替换对入复习",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "考前巩固与作息调整",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "与模考复盘体系一致",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "封闭港口摆渡车先行落地",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高速接力人机分工模式",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "恶劣天气传感与防篡改",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "物流与高速场景常识合理",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q11"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与车辙和桥梁承压照应",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "与货运铁路竞争照应",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q13"
+      }
+    ]
+  }
+}

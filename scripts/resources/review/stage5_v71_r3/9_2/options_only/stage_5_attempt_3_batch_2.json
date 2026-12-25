@@ -1,0 +1,65 @@
+{
+  "attempt": 3,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "同构模板常见原因",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "政策配分类最常见",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "饮食营养高频选项",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "航天科研经典议题",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "书面语最工整",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L5.12/microReading::cc"
+      }
+    ]
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "solver": 2,
+  "unitId": "L2.5",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "把受事对象提到主语位，套上 【be 动词 + 过去分词 (-ed)】",
+        "note": "Waste glass is uncountable/singular receiver of the actions sort and clean, so 'is first sorted and cleaned' is the only grammatically valid passive construction.",
+        "unitKey": "L2.5/slide/L2.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "英文派“形式假主语” It 先占住句首，把真正的主语大从句甩到 that 后面……阅读遇到它，目光直接跳到 that 后面抓核心命题！",
+        "note": "'It' is a dummy subject introducing the real proposition in the 'that' clause.",
+        "unitKey": "L2.5/slide/L2.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "evidence（证据 / 依据） 是纯正的【不可数名词】！严禁写 an evidence 或 evidences……像 occur / happen（发生）……这类不及物动词，永远不能写成被动语态",
+        "note": "Option 0 uses 'evidences' and passive 'were happened'; option 2 uses 'An important evidence'. Option 1 uses uncountable 'Significant evidence' with valid passive 'was collected' and purpose infinitive 'to test the hypothesis'.",
+        "unitKey": "L2.5/slide/L2.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "To test a clinical hypothesis, three controlled trials were conducted in a university laboratory over six weeks.",
+        "note": "Directly matches the second sentence of the passage using purpose infinitive + passive voice.",
+        "unitKey": "L2.5/microReading::cc"
+      },
+      {
+        "answer": "6,7",
+        "evidence": "that 从句内部真正陈述事实的【核心主语名词】与【谓语动词】（共 2 个词）：balanced diets (主语名词 diets 为索引 6) prevent (谓语动词为索引 7) chronic illness.",
+        "note": "Within the 'that' clause, 'diets' (index 6) is the core subject noun and 'prevent' (index 7) is the predicate verb.",
+        "unitKey": "L2.5/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "acknowledged",
+        "evidence": "用形式主语引出普遍公认的教育常识；模板：It is widely [0] that daily reading benefits children",
+        "note": "Requires past participle 'acknowledged' for the passive structure 'It is widely acknowledged that...'.",
+        "unitKey": "L2.5/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "conducted",
+        "evidence": "说明全国性调查已被实施；模板：after national surveys were [1]",
+        "note": "Requires past participle 'conducted' after 'were' for passive voice.",
+        "unitKey": "L2.5/drill/1:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "significant",
+        "evidence": "收集到显著证据支撑结论；模板：and [2] evidence was gathered.",
+        "note": "Selects adjective 'significant' to modify uncountable 'evidence' (excluding incorrect plural 'evidences').",
+        "unitKey": "L2.5/drill/1:causal_chain_builder::slot2"
+      },
+      {
+        "answer": "It is widely acknowledged that sufficient rest protects brain health.",
+        "evidence": "中文要求：人们普遍公认，充足的休息能保护大脑健康。句法主干：形式主语 It is widely acknowledged that + 主语 sufficient rest (不可数名词单数) + 谓语 protects + 宾语 brain health。",
+        "note": "Uses passive 'widely acknowledged' and third-person singular verb 'protects' for 'sufficient rest'.",
+        "unitKey": "L2.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "To test this hypothesis, three memory trials were conducted in a university laboratory.",
+        "evidence": "中文要求：为了验证这项假说，三次记忆实验在一所大学实验室里被实施。句法主干：目的状语 To test this hypothesis, + 复数主语 three memory trials + 被动谓语 were conducted + 地点状语 in a university laboratory。",
+        "note": "Uses plural 'were conducted' to agree with 'three memory trials'.",
+        "unitKey": "L2.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "demonstrate ↔ clearly prove or show",
+        "note": "Option 2 ('clearly prove or show') is the exact paraphrase of 'demonstrate'.",
+        "unitKey": "L2.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "conduct experiments ↔ carry out scientific trials",
+        "note": "Option 1 ('carry out scientific trials') is the exact paraphrase of 'conduct experiments'.",
+        "unitKey": "L2.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "widely acknowledged ↔ generally accepted by most people",
+        "note": "Option 0 ('generally accepted by most people') is the exact paraphrase of 'widely acknowledged'.",
+        "unitKey": "L2.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "significant evidence ↔ strong and meaningful proof",
+        "note": "Option 3 ('strong and meaningful proof') is the exact paraphrase of 'significant evidence'.",
+        "unitKey": "L2.5/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

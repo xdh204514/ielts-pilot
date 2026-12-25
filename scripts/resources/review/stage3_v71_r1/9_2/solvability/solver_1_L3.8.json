@@ -1,0 +1,118 @@
+{
+  "solver": 1,
+  "unitId": "L3.8",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "In 1908, Wilbur Wright travelled to France and completed public demonstration flights ninety metres above the ground.",
+        "note": "France is in Europe, and Wilbur Wright completed the 90-metre public demonstration flights there.",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Many newspaper writers disputed Robert Goddard's claim that a rocket could eventually reach the Moon.",
+        "note": "'disputed' corresponds to 'rejected the idea', with 'Many newspaper writers' as the subject.",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "On 17 December 1903, Orville Wright piloted the powered aircraft thirty-six metres during a twelve-second flight.",
+        "note": "Orville Wright was the pilot and the flight lasted twelve seconds.",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "When Goddard also suggested that a rocket might reach the Moon, a fierce dispute broke out in the press.",
+        "note": "Goddard's suggestion that a rocket might reach the Moon triggered the dispute in the press.",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "finance early research work <-> provide money and institutional support",
+        "note": "'finance' paraphrases 'provide money'.",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "publicly dispute a bold claim <-> criticise a proposal as foolish in the press",
+        "note": "'publicly dispute' aligns with 'criticise ... in the press'.",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "gain little immediate attention <-> few newspapers noted the historic event",
+        "note": "Little immediate attention matches few newspapers noting the event.",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "refuse to chase personal fame <-> return home quietly to refine designs",
+        "note": "Returning home quietly rather than seeking publicity reflects refusing to chase personal fame.",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0,1,4",
+        "evidence": "句法主干：主语核心名词 Orville (0) + 谓语动词 flew (1) + 宾语核心名词 machine (4)。",
+        "note": "Excludes articles, adjectives ('the', 'small'), and prepositional phrase ('across sandy ground.').",
+        "unitKey": "L3.8/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "While the Wright brothers taught new pilots in Dayton, physicist Robert Goddard looked even higher towards outer space. ... he tested a liquid-fuel engine in 1925 and launched the world's first liquid-fuel rocket in 1926, proving that propulsion could operate beyond Earth's atmosphere.",
+        "note": "Robert Goddard launched the world's first liquid-fuel rocket in 1926.",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Five years later, Wilbur Wright travelled to France, flew demonstration trials ninety metres high, and won a manufacturing agreement from a French firm",
+        "note": "Wilbur Wright flew the demonstrations in France and won the manufacturing agreement.",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "Today, NASA officials honour Goddard as the father of modern rocket propulsion.",
+        "note": "NASA Officials honour Goddard as the father of modern rocket propulsion.",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because that report also suggested that a rocket might someday reach the Moon, many newspaper writers mocked Goddard in a fierce public dispute.",
+        "note": "Robert Goddard was mocked by newspaper writers after suggesting a rocket might reach the Moon.",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Four men observed those historic tests and one took photographs, yet few newspapers noted the event.",
+        "note": "TRUE (index 0 in standard TFNG option order: 0=TRUE, 1=FALSE, 2=NOT GIVEN). 'few newspapers noted the event' directly supports 'received very little coverage from newspapers at the time'.",
+        "unitKey": "L3.8/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "The Smithsonian Institution funded his experiments and published his reports during Goddard's early research.",
+        "evidence": "中文要求：史密森学会在戈达德的早期研究期间资助了他的实验并出版了他的报告。句法主干：The Smithsonian Institution (主语) + funded his experiments and published his reports (并列谓宾) + during Goddard's early research (时间状语)。",
+        "note": "Excludes distractors 'flew a wooden glider' and 'disputed his altitude'.",
+        "unitKey": "L3.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "gliders",
+        "evidence": "There, repeated trials with unpowered gliders helped them master steering, balance, and control in strong coastal winds.",
+        "note": "Exact word from the passage, within ONE WORD ONLY limit.",
+        "unitKey": "L3.8/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "pilots",
+        "evidence": "Instead, they returned to Dayton to refine their aircraft and train new pilots.",
+        "note": "Exact word from the passage, within ONE WORD ONLY limit.",
+        "unitKey": "L3.8/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "museum",
+        "evidence": "Today, their historic machine hangs inside the Air and Space Museum in Washington.",
+        "note": "From 'Air and Space Museum', used in lowercase after 'a famous' within ONE WORD ONLY limit.",
+        "unitKey": "L3.8/drill/5:gap_completion::gap2"
+      }
+    ]
+  }
+}

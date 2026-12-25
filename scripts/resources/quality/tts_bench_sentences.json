@@ -1,0 +1,122 @@
+[
+  {
+    "id": "s01",
+    "part": "Part 1",
+    "text": "Good morning, I am calling about the student accommodation advertised near the north campus.",
+    "answerWords": ["accommodation", "north"]
+  },
+  {
+    "id": "s02",
+    "part": "Part 1",
+    "text": "The weekly rent is one hundred and forty pounds, including heating and high-speed internet.",
+    "answerWords": ["140", "heating"]
+  },
+  {
+    "id": "s03",
+    "part": "Part 1",
+    "text": "Our viewing appointment is on Monday — sorry, Tuesday morning at nine thirty.",
+    "answerWords": ["Tuesday", "9:30"]
+  },
+  {
+    "id": "s04",
+    "part": "Part 1",
+    "text": "Could you spell your surname and postcode? It is Hargrave, living at fifteen Kensington Road.",
+    "answerWords": ["Hargrave", "Kensington"]
+  },
+  {
+    "id": "s05",
+    "part": "Part 1",
+    "text": "Tenants must pay a refundable deposit before moving in on the fourteenth of October.",
+    "answerWords": ["deposit", "October"]
+  },
+  {
+    "id": "s06",
+    "part": "Part 1",
+    "text": "Please keep your receipt carefully in case you need any kitchen maintenance later.",
+    "answerWords": ["receipt", "maintenance"]
+  },
+  {
+    "id": "s07",
+    "part": "Part 2",
+    "text": "Welcome to Riverside Botanical Gardens; let us orient ourselves from the Main Entrance on the south edge.",
+    "answerWords": ["Entrance", "south"]
+  },
+  {
+    "id": "s08",
+    "part": "Part 2",
+    "text": "Walk straight past the circular pond, and you will find the glass pavilion immediately adjacent to the orchard.",
+    "answerWords": ["pavilion", "adjacent"]
+  },
+  {
+    "id": "s09",
+    "part": "Part 2",
+    "text": "Complimentary brochures and audio guides are available at reception for all wheelchair-accessible routes.",
+    "answerWords": ["brochures", "accessible"]
+  },
+  {
+    "id": "s10",
+    "part": "Part 2",
+    "text": "The coastal ferry departs every forty minutes from the eastern harbour pier throughout February.",
+    "answerWords": ["harbour", "February"]
+  },
+  {
+    "id": "s11",
+    "part": "Part 2",
+    "text": "Visitors are reminded to follow the printed itinerary and avoid narrow footpaths during heavy rain.",
+    "answerWords": ["itinerary", "narrow"]
+  },
+  {
+    "id": "s12",
+    "part": "Part 3",
+    "text": "Before we distribute the student questionnaire, our tutor suggested checking the sample statistics again.",
+    "answerWords": ["questionnaire", "statistics"]
+  },
+  {
+    "id": "s13",
+    "part": "Part 3",
+    "text": "I thought the laboratory module was compulsory, yet first-year undergraduates can actually omit it this term.",
+    "answerWords": ["laboratory", "compulsory", "omit"]
+  },
+  {
+    "id": "s14",
+    "part": "Part 3",
+    "text": "That sounds ambitious, though our methodology needs to remain concise and coherent within the deadline.",
+    "answerWords": ["ambitious", "concise", "coherent"]
+  },
+  {
+    "id": "s15",
+    "part": "Part 3",
+    "text": "We initially worried about insufficient responses, but the subsequent interviews produced valid evidence.",
+    "answerWords": ["insufficient", "subsequent", "valid"]
+  },
+  {
+    "id": "s16",
+    "part": "Part 4",
+    "text": "Today's lecture examines how coastal erosion and rising winter storms reshape estuary sediment layers.",
+    "answerWords": ["erosion", "sediment"]
+  },
+  {
+    "id": "s17",
+    "part": "Part 4",
+    "text": "Archaeologists recovered intact ceramics and bronze tools beneath thick clay deposits along the ancient valley.",
+    "answerWords": ["ceramics", "clay"]
+  },
+  {
+    "id": "s18",
+    "part": "Part 4",
+    "text": "Engineers must calibrate each digital filter carefully whenever soil moisture fluctuates across seasons.",
+    "answerWords": ["calibrate", "filter", "moisture"]
+  },
+  {
+    "id": "s19",
+    "part": "Part 4",
+    "text": "Nocturnal predators rely on dark wetland corridors, so bright artificial lighting can disrupt natural migration.",
+    "answerWords": ["predators", "migration"]
+  },
+  {
+    "id": "s20",
+    "part": "Part 4",
+    "text": "Finally, sustainable packaging initiatives help supermarkets reduce plastic waste despite seasonal supply shortages.",
+    "answerWords": ["packaging", "shortages"]
+  }
+]

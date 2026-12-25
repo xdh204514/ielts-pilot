@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句有中译和成分标注，难度平滑；解析清楚点明并列复数名词卡槽，容易理解。",
+        "itemId": "L3.3/slide/L3.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "逻辑词对照直观，例句专业词均有标注和中译；解析清楚说明 due to 与 because 的因果对应。",
+        "itemId": "L3.3/slide/L3.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "红线规则与例句清楚，解析逐项指出错因很有帮助；小测里动词 strips（去除）未作中文注释。",
+        "itemId": "L3.3/slide/L3.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和拉丁词源提示清楚，中文释义准确；属偏专业工程词，对 A2/B1 略陌生。",
+        "itemId": "L3.3/vocab/L3.3_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分、重音与不可数名词标注实用，直接服务本课填空语法卡槽，难度适中。",
+        "itemId": "L3.3/vocab/L3.3_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与中文释义清楚，但 5 音节专业词记忆负担略高，若补 de-+sal 词根会更好记。",
+        "itemId": "L3.3/vocab/L3.3_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与工艺解释清楚，能看懂词义；属偏学术专业词，记忆稍费力。",
+        "itemId": "L3.3/vocab/L3.3_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单音节好读，标注不可数名词很实用，中文释义清楚；属低频专业词，对 A2/B1 较生僻。",
+        "itemId": "L3.3/vocab/L3.3_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节和形容词释义清楚，提示语末写“微咸水”略偏名词口径；属偏生僻专业形容词。",
+        "itemId": "L3.3/vocab/L3.3_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重点提醒“单 c 双 u”拼写很贴心，对填空拼写避坑很有用，难度适中。",
+        "itemId": "L3.3/vocab/L3.3_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与渗透膜解释清楚，搭配主题语境好理解；属科技专业词，略高于日常词汇。",
+        "itemId": "L3.3/vocab/L3.3_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "有目标词标注与全译，但 livestock、treaty、purifies 等超纲词缺单独注释，末句偏长。",
+        "itemId": "L3.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对清晰且有中译，但第 2 组标“词性转换”、第 4 组标“反义否定”不够贴切，易令学生困惑。",
+        "itemId": "L3.3/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令非常明确，生词仅含本课目标词 aqueducts，句子短小好上手，解析清楚标出主谓宾与状语。",
+        "itemId": "L3.3/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，四空按序好定位；但 originates from、cargo、arches 等超纲词缺注释。",
+        "itemId": "L3.3/drill/2:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用微阅读内容坡度较稳，解析紧扣卡槽与一词上限；但 strip、obtain、thermal 等词缺注释。",
+        "itemId": "L3.3/drill/3:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示明确，篇幅短小易上手，解析准确核对年份与数量；仅 spanning、features 未注。",
+        "itemId": "L3.3/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中译与语序提示清楚，词汇均已学过，难度平滑；若补充说明不可数主语配三单 saves，纠错更清晰。",
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读填空解题策略（语法卡槽预测、逻辑词定位、字数与原词红线），复习并运用已学基础语法，未引入新语法点。指令清晰、题型衔接 L3.2 顺畅；主要可改进点为微阅读与两篇填空题中仍有较多 B2/C1 非目标词缺少注释，且改写配对题两处 ruleType 归类不够准确。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

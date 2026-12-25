@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.8",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和解析清楚，例句配译文易懂，但选项中 sparked、shortcuts 等词未注中文。",
+        "itemId": "L5.8/slide/L5.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英讲解和全中文测验清晰易懂；例句出现分号加 however 但未顺带说明标点用法。",
+        "itemId": "L5.8/slide/L5.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和解析很清楚，例句配译文能懂，但 rigorous、ethical 等词偏难且无单独注释。",
+        "itemId": "L5.8/slide/L5.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、词根提示与首段让步搭配都很清晰，能直接套用到作文中。",
+        "itemId": "L5.8/vocab/starter:rvocab:0009",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "虽属较高级词汇，但用“替换 I think”加固定搭配讲得很明白，容易上手。",
+        "itemId": "L5.8/vocab/starter:rvocab:0073",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拆词与句首用法清楚，结合 admit 很好记，适合第 2 段让步起手。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由常见词组成且“越过没看见”的拆解很形象，反驳句型搭配直观好记。",
+        "itemId": "L5.8/vocab/starter:rvocab:0246",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词较长偏高阶，但五音节拆分和“替换 very important”的提示很有帮助。",
+        "itemId": "L5.8/vocab/starter:rvocab:0443",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼写发音对 A2/B1 较有挑战，但音节、词根与搭 for 的提示清晰实用。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "关联熟词 culture 很好记，并给出教育类核心搭配，学习负担轻。",
+        "itemId": "L5.8/vocab/starter:rvocab:0084",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题清楚，但原文堆砌大量未注超纲词(utilitarian/obsolete等)、长难句陡增，且末句漏译。",
+        "itemId": "L5.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣课件1句型，提示清楚坡度稳；若补充提醒 While 与 but 不连用会更有帮助。",
+        "itemId": "L5.8/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣课件2且提示了分号防逗号粘连；但未说明 how rapidly 副词用法及逗号位置。",
+        "itemId": "L5.8/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句型提示明确，坡度合适；mentorship 无单独注释，且未解释干扰项词性/介词错因。",
+        "itemId": "L5.8/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文链第3步在模板中缺失易困惑；surveillance、deters、Conversely 等超纲词无注释。",
+        "itemId": "L5.8/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义改写紧扣本课核心词，附中文与替换类型，清晰好练无超纲障碍。",
+        "itemId": "L5.8/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作要求与核对清单清楚；但范文无译文且含 rapport、nuance、redundant 等大量未注高阶词。",
+        "itemId": "L5.8/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦单一核心写作句式（Agree/Disagree 立场让步与段内反驳衔接，分号防逗号粘连属复现提醒，未超出单课语法负荷），课件、词汇卡、组句与改写练习整体清晰易跟；但微阅读（大量 C1/C2 未注生词、36–38 词长难句陡升且末句漏译）、逻辑链填空（中文链多出第 3 步且超纲词密集）及段落写作范文（无译文且 C2 生词过多）明显超出 A2/B1 可读坡度与注释覆盖。",
+      "newGrammarPoints": [
+        "让步反驳句式与立场衔接（While/Although 让步立意、Admittedly...; however, ... 段内反驳）"
+      ],
+      "vetoes": []
+    }
+  }
+}

@@ -14,3 +14,8 @@ __pycache__/
 .env
 .env.*
 *.local
+
+# Open-resource raw downloads & local build tools (re-fetched on build machine)
+scripts/resources/fetch/cache/
+scripts/resources/fetch/tools/
+

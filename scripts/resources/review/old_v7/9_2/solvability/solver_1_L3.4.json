@@ -1,0 +1,160 @@
+{
+  "solver": 1,
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Mild cognitive fatigue caused by jet lag is predominantly reversible within forty-eight hours.",
+        "note": "predominantly ⇄ In most cases; cognitive fatigue ⇄ mental tiredness; reversible ⇄ recover from; forty-eight hours ⇄ two days.",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "② `chronic / permanent`（长期慢性的/永久的）vs `temporary / reversible`（短暂可逆的）",
+        "note": "Reversible and permanent are mutually exclusive states, so the statement contradicts the passage (FALSE).",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Memory consolidation relies predominantly on deep slow-wave sleep alongside daytime aerobic exercise.",
+        "note": "The passage explicitly states slow-wave sleep works predominantly alongside daytime aerobic exercise, directly refuting 'exclusively'.",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rarely does cellular restoration occur exclusively during uninterrupted overnight sleep, however, because twenty-minute afternoon naps can also stimulate synaptic repair and clear metabolic waste from fatigued cortical tissue.",
+        "note": "The passage directly denies that synaptic repair occurs solely during overnight sleep and notes afternoon naps also stimulate it.",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "predominantly relies on ⇄ depends mainly on",
+        "note": "Option index 3 ('depends mainly on') matches 'predominantly relies on'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "inhibit hormone release ⇄ inhibition of secretion",
+        "note": "Option index 1 ('inhibition of secretion') matches 'inhibit hormone release'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "exclusively and solely ⇄ without any other contributing factor",
+        "note": "Option index 2 ('without any other contributing factor') matches 'exclusively and solely'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "memory, attention, and reasoning ⇄ cognitive functions",
+        "note": "Option index 0 ('cognitive functions') matches 'memory, attention, and reasoning'.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Fortunately, such memory deficits prove predominantly reversible when sleep-deprived participants resume regular rest schedules for at least one week.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). 'predominantly reversible' matches 'In the majority of cases... can be restored to normal'.",
+        "unitKey": "L3.4/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Yet electroencephalogram recordings confirm that high evening doses actively inhibit deep restorative sleep stages throughout the following night.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). 'actively inhibit' directly contradicts 'helps stimulate'.",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Neurologists note that synaptic recovery does not occur exclusively during night sleep, because brief afternoon naps also stimulate neural repair.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). 'does not occur exclusively during night sleep' directly contradicts 'happens only when a person sleeps at night'.",
+        "unitKey": "L3.4/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Chronic sleep loss can inhibit short-term memory, yet such cognitive fatigue remains predominantly reversible.",
+        "evidence": "长期睡眠不足会抑制短期记忆，但这种认知疲劳在绝大多数情况下是可逆的。",
+        "note": "Selected chunks matching the Chinese prompt exactly; omitted distractors ('with regular rest', 'stimulates exclusively', 'permanent mental deficits').",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "Empirical pedestrian-level measurements across Tokyo and Phoenix, however, directly contradict the belief that rooftop paint alone cools sidewalks fifty metres below.",
+        "note": "Heading for Paragraph B.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "shaded courtyards paved with permeable pale granite blocks allow stored rainwater to evaporate slowly through mineral pores... Field sensors installed across twelve refurbished plazas in Seville recorded afternoon surface temperatures fourteen degrees lower than adjacent asphalt lanes, while overhead deciduous tree canopies reduced pedestrian radiant heat stress by nearly forty percent.",
+        "note": "Heading for Paragraph D.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "Retrofitting historic city cores nevertheless confronts formidable economic and legal obstacles... Consequently, heritage architects focus on micro-scale interventions: replacing dark slate roofs with pale terracotta tiles, unsealing paved schoolyards, and suspending lightweight seasonal fabric sails above narrow shopping alleys during July and August.",
+        "note": "Heading for Paragraph E.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Conventional municipal responses over the past three decades have relied predominantly on mechanical air-conditioning inside sealed glass towers. Yet this energy-intensive strategy triggers a self-reinforcing feedback loop: rooftop chiller units pump waste heat directly into narrow street canyons, raising outdoor ambient temperatures further...",
+        "note": "TRUE (0).",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "High-albedo roof membranes do bounce up to eighty percent of incoming solar radiation back toward the sky, measurably lowering attic temperatures on top floors and trimming upper-storey cooling bills.",
+        "note": "FALSE (1): 'up to eighty percent' contradicts 'no more than twenty percent'.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "To flush trapped thermal plumes out of dense districts, wind-engineering teams in Stuttgart and Singapore pioneered stepped urban ventilation corridors aligned with nocturnal valley winds or coastal land-sea breezes. Using scale models inside boundary-layer wind tunnels, architects discovered that staggering building heights...",
+        "note": "NOT GIVEN (2): The passage mentions both Stuttgart and Singapore but makes no comparison of their municipal budgets for wind-tunnel testing.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "In Melbourne and Rotterdam, developers proposing towers above sixty metres must submit digital microclimate audits demonstrating that their designs neither block established nocturnal wind corridors nor cast turbulent downdrafts onto public plazas.",
+        "note": "TRUE (0).",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "answer": "pressure differentials",
+        "evidence": "Using scale models inside boundary-layer wind tunnels, architects discovered that staggering building heights — placing low podium blocks upwind of taller towers — creates pressure differentials that draw cool airflow down into pedestrian avenues.",
+        "note": "Two words verbatim from Paragraph C, within NO MORE THAN TWO WORDS.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "answer": "granite",
+        "evidence": "By contrast, shaded courtyards paved with permeable pale granite blocks allow stored rainwater to evaporate slowly through mineral pores... Field sensors installed across twelve refurbished plazas in Seville recorded afternoon surface temperatures fourteen degrees lower than adjacent asphalt lanes",
+        "note": "One word verbatim from Paragraph D, within ONE WORD ONLY.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "answer": "sails",
+        "evidence": "suspending lightweight seasonal fabric sails above narrow shopping alleys during July and August.",
+        "note": "One word verbatim from Paragraph E, within ONE WORD ONLY.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "Where postwar zoning codes once permitted continuous slab blocks along riverfronts, revised planning ordinances now mandate thirty-metre open breezeways linking hillside forests directly to downtown squares.",
+        "note": "Option 0 matches 'linking hillside forests directly to downtown squares'.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "medieval and nineteenth-century districts feature fragmented private land parcels and protected heritage facades. Demolishing commercial buildings to carve wide wind corridors entails prohibitive compensation expenditure that few municipal budgets can absorb.",
+        "note": "Option 1 summarizes fragmented private land parcels, protected heritage facades, and prohibitive demolition compensation costs.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "While environmental economist Dr. Henrik Lindqvist endorses mandatory microclimate modelling as cost-effective preventative planning, he cautions that computer simulations remain unreliable unless calibrated against long-term weather data from street-level sensor networks.",
+        "note": "Option 2 directly paraphrases 'remain unreliable unless calibrated against long-term weather data from street-level sensor networks'.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q13"
+      }
+    ]
+  }
+}

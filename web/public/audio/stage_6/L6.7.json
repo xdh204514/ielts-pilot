@@ -1,0 +1,55 @@
+{
+  "lessonId": "L6.7",
+  "stageId": "stage_6",
+  "audioFile": "L6.7.mp3",
+  "audioUrl": "audio/stage_6/L6.7.mp3",
+  "format": "mp3",
+  "bitrateKbps": 96,
+  "durationSec": 7.575,
+  "audioType": "synthetic",
+  "synthesisLabel": "合成语音（Kokoro）",
+  "voicesUsed": [
+    "bf_isabella"
+  ],
+  "source": {
+    "origin": "kokoro_82m",
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "license": "Apache-2.0",
+    "attribution": "Kokoro-82M (hexgrad, Apache-2.0)",
+    "audioType": "synthetic"
+  },
+  "answerWords": [
+    "concise",
+    "coherent",
+    "rectify"
+  ],
+  "cues": [
+    {
+      "cueId": "L6.7_d4_s0",
+      "drillIndex": 4,
+      "drillKind": "sentence_dictation",
+      "turnIndex": 0,
+      "speaker": "A",
+      "voice": "bf_isabella",
+      "text": "Drafting a concise outline ensures a coherent essay and leaves three minutes to rectify spelling slips.",
+      "startSec": 0.2,
+      "endSec": 7.375,
+      "audioType": "synthetic"
+    }
+  ],
+  "qc": {
+    "sprite": "scripts/resources/fetch/cache/old_v7_stage6_audio/stage_6/L6.7.json",
+    "audioFile": "L6.7.mp3",
+    "sizeKB": 89.8,
+    "durationSec": 7.575,
+    "cueCount": 1,
+    "wer": 0.0,
+    "answerWordsTotal": 3,
+    "answerWordsMissed": [],
+    "answerWordAccuracy": 1.0,
+    "utmos": 4.4,
+    "minCueUtmos": 4.4,
+    "boundaryCuts": [],
+    "passed": true
+  }
+}

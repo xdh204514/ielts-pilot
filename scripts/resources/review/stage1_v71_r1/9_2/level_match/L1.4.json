@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.4",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/slide/L1.4_s1",
+        "note": "选 checks。advisor 和 schedule 为本课目标词，checks（检查）和 weekly（每周的）在 A2 范围内，题目和主谓宾概念都很清晰，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/slide/L1.4_s2",
+        "note": "选 \"Today's lesson ___ very clear.\"。lesson、campus、library 为本课目标词，其余词汇（clear、bright、quiet 等）均为基础词，主系表结构说明明确，能顺利判断第二、三项已有实义动词 read/writes。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/slide/L1.4_s3",
+        "note": "选 finishes。Every student 是单数第三人称主语，搭配动词第三人称单数形式 finishes；student 和 homework 为本课目标词，语法讲解清楚，无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/microReading",
+        "note": "选 八点半。原文核心词 student、advisor、campus、schedule、lesson、library、homework 均为本课目标词，其余词汇与一般现在时句式均符合 A2 水平，由 \"The first morning lesson starts at half past eight\" 可直接选出答案。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/0:svo_spotter",
+        "note": "点选 advisor（主语）、explains（动词）、schedule（宾语）。advisor 和 schedule 为本课目标词，explains、clearly 属于 A2 基础词汇，题干要求明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/1:svo_spotter",
+        "note": "点选 library（主语）、is（系动词）、quiet.（形容词表语）。campus、library 为本课目标词，句子简短直观，能区分修饰词 campus/very 与主系表三个核心词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果：Many people make similar mistakes. 词汇（many people, make, similar mistakes）均为 A2 常见词，复数主语配动词原形 make、可数名词复数 mistakes 的干扰项排除很清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/3:dual_mode_sentence_builder",
+        "note": "拼句结果：That student finishes her homework every day. student 和 homework 为本课目标词，考查单数主语配 finishes 及不可数名词 homework（排除 her homeworks），符合本课目标且无超纲词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/4:causal_chain_builder",
+        "note": "填空结果：[0] schedule，[1] homework（完整句：A clear schedule helps each student finish homework on time.）。候选词均为本课目标词，句型模板清晰，A2 水平可顺利理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/5:guided_listening_cloze",
+        "note": "填空结果：opens（完整句：The campus library opens at eight o'clock on weekdays.）。campus、library 为本课目标词，opens、weekdays 为 A2 常用词，结合语法提示与音频内容可准确填入第三人称单数动词 opens。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

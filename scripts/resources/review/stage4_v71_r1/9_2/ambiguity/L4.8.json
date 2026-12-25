@@ -1,0 +1,111 @@
+{
+  "unitId": "L4.8",
+  "stageId": "stage_4",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/slide/L4.8_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/slide/L4.8_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/slide/L4.8_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/5:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/6:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/6:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "roof",
+        "ambiguous": true,
+        "counterArgument": "录音原文为 'cut annual roof maintenance costs by half'，在 annual（对应题干 yearly）与 costs 之间包含 roof 和 maintenance 两个名词修饰语，但题干模板写成 'cut yearly [2] costs by half'，既未印出 roof 又要求 ONE WORD ONLY。填入原文原词 roof 构成 'cut yearly roof costs by half'，满足一词限制且语法完全正确；全篇录音亦未提及其他屋顶年度支出，因此 roof 与 maintenance 各保留了原双修饰语 'roof maintenance' 中的一个词，在语义与语法上均站得住脚，但未列入可接受答案（规范出题应在空前补出 roof）。",
+        "unitKey": "L4.8/drill/6:gap_completion::gap2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/7:mcq_single::mcq0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/8:matching::item0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/8:matching::item1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/8:matching::item2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.8/drill/9:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { playDialogueScript, stopAllAudio } from '../../../engine/audioEngine';
+import { stopAllAudio } from '../../../engine/audioEngine';
+import { stopSpriteAudio } from '../../../engine/spriteAudio';
 import { shuffleArray } from '../../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
 import type { DrillResult, ScaffoldedDrill } from '../../../types/curriculum';
+import { DrillAudioBar } from './DrillAudioBar';
 
 type MatchingDrillUnion = Extract<ScaffoldedDrill, { kind: 'matching' | 'matching_headings' }>;
 
@@ -28,7 +30,6 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
   const [lockedRight, setLockedRight] = useState<Record<number, boolean>>({});
   const [attempts, setAttempts] = useState(0);
   const [status, setStatus] = useState<'answering' | 'retry' | 'solved' | 'revealed'>('answering');
-  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     setActiveItemIdx(0);
@@ -36,8 +37,10 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
     setLockedRight({});
     setAttempts(0);
     setStatus('answering');
-    setPlaying(false);
-    return () => stopAllAudio();
+    return () => {
+      stopSpriteAudio();
+      stopAllAudio();
+    };
   }, [lessonId, drillIndex, attemptNumber]);
 
   const shuffledPool = useMemo(() => {
@@ -54,12 +57,6 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
   const isFinal = status === 'solved' || status === 'revealed';
   const allPicked = drill.items.every((_, idx) => draftPicks[idx] !== undefined);
   const hasAudio = Boolean(drill.kind === 'matching' && drill.audioScript?.length);
-
-  const handlePlayAudio = (rate: number) => {
-    if (drill.kind !== 'matching' || !drill.audioScript) return;
-    setPlaying(true);
-    playDialogueScript(drill.audioScript, rate, () => setPlaying(false));
-  };
 
   const handlePickOption = (dispOptIdx: number) => {
     if (isFinal || status === 'retry' || lockedRight[activeItemIdx]) return;
@@ -126,27 +123,17 @@ export const MatchingDrill: React.FC<MatchingDrillProps> = ({
 
   return (
     <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="px-2.5 py-0.5 rounded-lg bg-purple-600/12 text-purple-700 dark:text-purple-300 text-xs font-extrabold">
+      <div className="space-y-2">
+        <span className="inline-block px-2.5 py-0.5 rounded-lg bg-purple-600/12 text-purple-700 dark:text-purple-300 text-xs font-extrabold">
           微练 {drillIndex + 1} · {drill.title}
         </span>
-        {hasAudio && (
-          <div className="flex items-center gap-1.5 text-xs">
-            <button
-              type="button"
-              onClick={() => handlePlayAudio(1.0)}
-              className="px-3 py-1.5 rounded-xl bg-blue-600 text-white font-bold"
-            >
-              {playing ? '🔊 对话播放中...' : '▶ 播放讨论录音 (1.0x)'}
-            </button>
-            <button
-              type="button"
-              onClick={() => handlePlayAudio(1.2)}
-              className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold"
-            >
-              1.2x
-            </button>
-          </div>
+        {hasAudio && drill.kind === 'matching' && (
+          <DrillAudioBar
+            lessonId={lessonId}
+            drillIndex={drillIndex}
+            audioScript={drill.audioScript}
+            primaryLabel="播放讨论录音"
+          />
         )}
       </div>
 

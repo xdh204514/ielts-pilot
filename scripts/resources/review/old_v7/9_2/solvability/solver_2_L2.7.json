@@ -1,0 +1,40 @@
+{
+  "solver": 2,
+  "unitId": "L2.7",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "教学说明：“房东 landlord / landlady（录音常换词说 the owner of the property）”；题干录音：“The owner of the flat covers those utilities.”",
+        "note": "The owner of the flat refers to the landlord, so option index 2 (\"填入单数角色名词 landlord\") is correct.",
+        "unitKey": "L2.7/slide/L2.7_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "教学说明：“vacuum（吸尘器：单 c + 双写 uu，vac·u·um，千万别写成 vaccum ❌！）”",
+        "note": "Correct spelling is \"vacuum\" (index 0).",
+        "unitKey": "L2.7/slide/L2.7_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "教学说明：“带阳光露台/排房 terrace（双写 r）”",
+        "note": "Correct spelling is \"terrace\" (index 1).",
+        "unitKey": "L2.7/slide/L2.7_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "短文原文：“inspect all wooden furniture listed on the inventory” 与 “modern electric appliances and stainless cooking utensils are spotless”",
+        "note": "furniture is an uncountable collective noun (remains singular even after \"all\"), whereas appliances and utensils are countable nouns used in the plural (index 0).",
+        "unitKey": "L2.7/microReading::cc"
+      },
+      {
+        "answer": "Each new tenant inspects the kitchen appliances before signing a contract with the landlord.",
+        "evidence": "中文提示：“每位新租客在与房东签订合同前都会检查厨房电器。”；句法主干：主语 Each new tenant + 第三人称单数谓语 inspects + 宾语 the kitchen appliances + 时间状语 before signing a contract with the landlord（排除干扰项 inspect 与 the kitchen furnitures）。",
+        "note": "Constructed from valid chunks in chunkPool with proper subject-verb agreement, capitalization, and end punctuation.",
+        "unitKey": "L2.7/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

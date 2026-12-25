@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "句式 B（witness/experience + 形容词 + 名词）：Rail patronage witnessed a dramatic surge from 22% to 68%.",
+        "note": "选项 0 用了副词 sharply 修饰名词 decline，选项 2 误用被动语态 was occurred，只有选项 1（experienced a sharp decline）符合“动词 + 形容词 + 名词”的名词化结构。",
+        "unitKey": "L5.2/slide/L5.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "交叉反超（X 型交点）：在主句后挂 -ing 伴随状语 , overtaking B in [交叉年份]",
+        "note": "太阳能反超风能为主动关系，需用现在分词 overtaking wind power in 2016；选项 0 的 overtaken by 表示被风能反超，选项 1 的 plummeted rapidly 语义相反且介词 at 2016 有误。",
+        "unitKey": "L5.2/slide/L5.2_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "未来预测区间（by 2035） ➔ 切换为客观预测被动结构：is projected to surpass... 或 is forecast to plateau at...",
+        "note": "2040 年为未来预测年份，应使用客观预测被动结构 is projected to reach 54% by 2040。",
+        "unitKey": "L5.2/slide/L5.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Starting at merely 22% in 2010, metropolitan rail patronage experienced a dramatic surge over the next fourteen years, overtaking private petrol vehicles in 2018... diesel vehicle reliance fluctuated mildly between 26% and 29% until 2016, after which registrations plummeted... urban rail ridership is projected to rise modestly and then plateau",
+        "note": "段落依次使用了起点分词（Starting at）、名词化激增（experienced a dramatic surge）、分词伴随反超（overtaking...）、先波动后骤降（fluctuated mildly... plummeted）以及未来预测被动句式（is projected to... / are expected to...）。",
+        "unitKey": "L5.2/microReading::cc"
+      },
+      {
+        "answer": "Metro patronage witnessed a dramatic surge over the decade, overtaking private cars in 2016 to reach 64%.",
+        "evidence": "中文要求：地铁客流量在十年间经历了急剧增长，于 2016 年反超私家车并达到 64%。句法主干：主语（Metro patronage）+ 谓语（witnessed a dramatic surge）+ 时间状语（over the decade,）+ 分词伴随状语（overtaking private cars in 2016）+ 结果状语（to reach 64%）。",
+        "note": "排除干扰词块 dramatically surge 与 overtook by private cars，利用 over the decade, 的逗号衔接 overtaking 分词短语。",
+        "unitKey": "L5.2/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "After fluctuating mildly for five years, print newspaper sales plummeted and eventually plateaued at roughly 15%.",
+        "evidence": "中文要求：在温和波动五年后，纸质报刊销量骤降，并最终在 15% 左右企稳走平。句法主干：时间状语从句/介词短语（After fluctuating mildly for five years,）+ 主语（print newspaper sales）+ 并列谓语（plummeted and eventually plateaued at roughly 15%）。",
+        "note": "排除干扰词块 plummeted rapidly（plummet 自带急剧义）与 plateaued into（介词应为 at）。",
+        "unitKey": "L5.2/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Offshore wind output doubled before 2024 and is projected to overtake coal power generation prior to 2035.",
+        "evidence": "中文要求：海上风电产量在 2024 年前翻了一番，并预计在 2035 年前反超燃煤发电。句法主干：主语（Offshore wind output）+ 过去时谓语（doubled before 2024）+ 并列预测被动谓语（and is projected to overtake coal power generation prior to 2035）。",
+        "note": "排除干扰词块 overtook in 2035 与 will projected to，将历史一般过去时与未来预测被动结构结合。",
+        "unitKey": "L5.2/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "fluctuated",
+        "evidence": "zhChain: 传统座机普及率起初在 75% 附近温和波动；sentenceTemplate: Landline ownership [0] mildly around 75% initially",
+        "note": "与 mildly 搭配且对应“温和波动”的过去式动词为 fluctuated。",
+        "unitKey": "L5.2/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "plateaued",
+        "evidence": "zhChain: 最终在 12% 左右的水平进入平台期；sentenceTemplate: before figures plummeted and [1] at roughly 12%.",
+        "note": "与 at roughly 12% 搭配且对应“进入平台期”的过去式动词为 plateaued。",
+        "unitKey": "L5.2/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stems[0]: increased sharply -> paraphraseOptions[0]: witnessed a dramatic surge",
+        "note": "increased sharply 对应名词化表达 witnessed a dramatic surge。",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "stems[1]: fell very suddenly -> paraphraseOptions[3]: plummeted",
+        "note": "fell very suddenly 对应精准动词 plummeted。",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "stems[2]: stopped changing after rising -> paraphraseOptions[2]: plateaued",
+        "note": "stopped changing after rising 对应精准动词 plateaued。",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "stems[3]: is expected to pass in 2035 -> paraphraseOptions[1]: is projected to overtake by 2035",
+        "note": "is expected to pass in 2035 对应未来预测表达 is projected to overtake by 2035。",
+        "unitKey": "L5.2/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

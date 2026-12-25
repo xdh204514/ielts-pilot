@@ -1,0 +1,249 @@
+{
+  "stageId": "stage_5",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "音标、音节重音与双语境词义都很清楚，适合第5阶收尾掌握。",
+        "itemId": "L5.12/vocab/L5.12_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中译和结构提示清楚，但concerted和curb偏难且无错因解析，靠语块拆分后可完成。",
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "阶段复盘清晰、解析到位；选项中equitable、furnace及GRA缺行内注释，不影响语法判断。",
+        "itemId": "L5.12/slide/L5.12_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了不及物词性与常用搭配fluctuate between A and B，音标和词义清晰实用。",
+        "itemId": "L5.2/vocab/L5.2_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "作为L5.1练习，分词结果状语加outstripping偏难，但语块提示清晰；缺干扰项错因解析。",
+        "itemId": "L5.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解直观，写作场景提示明确，A2-B1学习者容易掌握。",
+        "itemId": "L5.10/vocab/L5.10_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音、及物词性和高频动宾搭配清晰，符合L5.11对策段写作需要。",
+        "itemId": "L5.11/vocab/L5.11_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "一锁配一匙比喻直观，核心词均配中文注释，解析清楚；干扰项中bursaries偏生僻但不妨碍作答。",
+        "itemId": "L5.11/slide/L5.11_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组图表首段改写搭配实用，均附中文释义与改写类型，坡度适合L5.1入门。",
+        "itemId": "L5.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组地图题高频替换精准，均有中文释义和改写分类，难度衔接到位。",
+        "itemId": "L5.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣L5.7本课四个因果动词，中文链条清楚好填；若补充干扰词错因解析会更有帮助。",
+        "itemId": "L5.7/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节及双写l拼写提醒清楚，直接关联图表首段替换show，非常适合第5阶开篇。",
+        "itemId": "L5.1/vocab/L5.1_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，动词重音与工业流程图语境说明准确，易于记忆。",
+        "itemId": "L5.5/vocab/L5.5_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清晰，兼顾分词surpassing和折线交叉点语境，实用好懂。",
+        "itemId": "L5.2/vocab/L5.2_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确排除修饰词，主干定位准确；题干未附句意译文，解析若顺带说明定语修饰词会更好。",
+        "itemId": "L5.2/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正负两组动词释义与解析清楚；单页5个进阶动词加较长例句信息量偏大，配有完整译文可消化。",
+        "itemId": "L5.7/slide/L5.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示和语块拆解清楚，但indispensable prerequisite偏难且无干扰项语法错因解析。",
+        "itemId": "L5.8/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚、句长和词汇难度适中，解析特意点出housing为定语修饰词，对区分中心词很有帮助。",
+        "itemId": "L5.3/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "respectively顺位对应讲得直观，例句译文和快检解析清晰，非常适合第5阶静态图聚类。",
+        "itemId": "L5.3/slide/L5.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "分号防逗号粘连提示到位，句式略复合但靠语块可顺利拼出；缺干扰项词性及标点错因解析。",
+        "itemId": "L5.8/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音、音节和固定搭配be primarily attributable to标注清楚，直接衔接本课造句练习。",
+        "itemId": "L5.11/vocab/L5.11_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批为第5阶跨课10%抽检（覆盖L5.1–L5.12），整体指令清晰、词汇卡与板书注释充分、坡度符合阶段递进；单课内均未超出1个新语法点（L5.12_s3为阶段验收复盘已学三条规则，不计新语法点）。小幅改进空间：造句与因果链练习可补充干扰项错因解析，个别高阶学术词（如bursaries、equitable、indispensable prerequisite）可增加轻量注释。",
+      "newGrammarPoints": [
+        "L5.1: 现在分词结果状语（-ing）",
+        "L5.3: respectively 顺位一一对应结构",
+        "L5.8: 分号衔接 however 避免逗号粘连"
+      ],
+      "vetoes": []
+    }
+  }
+}

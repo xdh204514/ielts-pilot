@@ -1,0 +1,76 @@
+{
+  "solver": 2,
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "During rush hours, commuters from quiet suburbs travel across the city by subway.",
+        "note": "Removing the four prepositional phrases (During rush hours / from quiet suburbs / across the city / by subway) leaves the core clause 'Commuters travel.'.",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "The sports facility near central subway stations attracts many pedestrians. / 主谓一致永远只看【括号左边那个真主语】！",
+        "note": "'near central subway stations' is a prepositional modifier; the true singular subject is 'facility', which takes 'attracts'.",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "先把主谓宾立稳，再按【方向/地点 ➔ 方式 ➔ 时间】依次挂在句尾！",
+        "note": "Subject + verb ('Pedestrians walk') comes first, followed by direction/place ('across busy streets') and manner/condition ('without traffic signals').",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Near the terminal, a public sports facility with convenient showers serves busy office workers.",
+        "note": "Stripping the prepositional phrases ('Near the terminal' and 'with convenient showers') leaves the SVO core 'A public sports facility serves busy office workers.'.",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "answer": "1,8",
+        "evidence": "[\"The\", \"cost\", \"of\", \"public\", \"facilities\", \"in\", \"outer\", \"suburbs\", \"remains\", \"affordable.\"]",
+        "note": "Skipping 'of public facilities' and 'in outer suburbs' gives subject head noun 'cost' (index 1) and predicate verb 'remains' (index 8).",
+        "unitKey": "L1.5/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "0,4",
+        "evidence": "[\"Commuters\", \"on\", \"the\", \"outskirts\", \"travel\", \"across\", \"the\", \"district\", \"without\", \"delay.\"]",
+        "note": "Skipping 'on the outskirts', 'across the district', and 'without delay.' gives subject head noun 'Commuters' (index 0) and core predicate verb 'travel' (index 4).",
+        "unitKey": "L1.5/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Residents in quiet suburbs commute to the business district by subway every morning.",
+        "evidence": "安静郊区的居民每天早上乘地铁前往商业区通勤。 / 主谓宾 + 【方向/地点 ➔ 方式 ➔ 时间】",
+        "note": "Plural subject 'Residents in quiet suburbs' takes 'commute', followed by destination ('to the business district'), manner ('by subway'), and time ('every morning').",
+        "unitKey": "L1.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "The new fitness facility near the subway station attracts many pedestrians.",
+        "evidence": "地铁站附近的新健身设施吸引了许多行人。",
+        "note": "Singular subject head 'facility' in 'The new fitness facility near the subway station' takes singular verb 'attracts' and plural object 'many pedestrians'.",
+        "unitKey": "L1.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "convenient",
+        "evidence": "市郊开通便捷快轨车站 / With a [0] train station on the [1], residents [2] smoothly to the central district.",
+        "note": "Matches '便捷' in '市郊开通便捷快轨车站' from wordBank.",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "outskirts",
+        "evidence": "市郊开通便捷快轨车站 / With a [0] train station on the [1], residents [2] smoothly to the central district.",
+        "note": "Matches '市郊' in 'on the outskirts' from wordBank.",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "commute",
+        "evidence": "居民每天乘火车高效通勤 / With a [0] train station on the [1], residents [2] smoothly to the central district.",
+        "note": "Matches '通勤' in 'residents commute smoothly to the central district.' from wordBank.",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot2"
+      }
+    ]
+  }
+}

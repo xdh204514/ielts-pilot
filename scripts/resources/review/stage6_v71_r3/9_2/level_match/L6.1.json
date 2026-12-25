@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.1",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s1",
+        "note": "选「8~14 词」。中文讲解与英文例句（froze, borrowed, spare laptop）均符合 B2 基础，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s2",
+        "note": "选「To be fair,」。板书分类清晰，例句中 genuine 属于本课目标词，整体理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s3",
+        "note": "选「checked」。例句与语法自纠说明清晰，relieved 为本课目标词，题目考查清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/microReading",
+        "note": "选「30 秒至 2 分钟」（原文 between thirty seconds and two minutes）。文章中 shadowing 等概念有上下文解释，intonation/awkward/panic/relieved/genuine/rewarding/spontaneous 均为本课目标词，其余词汇与句法均在 B2 水平内，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/0:speaking_short_shadow",
+        "note": "3 句均配有准确中文对照，涵盖本课自然路标词与过去时动词（froze/checked/felt）及目标词（panicking/genuinely/rewarding），跟读任务明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/1:speaking_short_shadow",
+        "note": "3 句配有中文对照，目标词 spontaneous 语义明确，句式长度适中，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "note": "可拼出：honestly, my old laptop froze before the final talk, which left me in an awkward spot。能识别 freezes yesterday 与 in a awkward spot 为干扰项，awkward 为本课目标词，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "note": "可拼出：instead of panicking, I checked a short guide and felt hugely relieved after restarting the laptop。干扰项（instead of panic / feel hugely relieved）考查本课过去时与介词后动名词，符合目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/4:paraphrase_reflex",
+        "note": "配对为：thinking back on a past event -> looking back；avoiding sudden fear under stress -> instead of panicking；natural and unplanned -> spontaneous；the rise and fall of vocal pitch -> intonation。均对应本课重点词与路标短语，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/5:sentence_dictation",
+        "note": "两空分别为 genuine 与 relieved，均属本课 targetVocab，且有音节与词义提示，题干结构清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/6:reading_endurance_sprint",
+        "note": "13 题均可在 B2 水平内完成（Heading: B-Cognitive and physical effects..., D-Timing and mental benefits..., E-Midday rest customs...; TFNG: q4 TRUE, q5 FALSE, q6 NOT GIVEN, q7 TRUE; Gap: q8 nocturnal, q9 appetite, q10 yawning; MCQ: q11 A, q12 B, q13 C）。专业词已通过 keyVocab 给出中文释义，其余词汇与长难句均在 B2 范围内。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

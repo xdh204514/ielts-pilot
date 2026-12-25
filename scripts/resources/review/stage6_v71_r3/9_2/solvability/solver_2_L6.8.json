@@ -1,0 +1,214 @@
+{
+  "solver": 2,
+  "unitId": "L6.8",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "冲刺阶段每周安排 1~2 次**上午 09:00–11:40 听读写三科无暂停连考**",
+        "note": "直接对应板书说明中的每周 1~2 次。",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "2. **语音或拼写失误**（连读漏听、双写漏字母或漏复数 `-s`）",
+        "note": "将 maintenance 误拼成 maintanance 属于拼写失误。",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "考前最后 48 小时的核心不是通宵狂背全新生词，而是每天安排约 **60 分钟轻量保温复习**",
+        "note": "板书明确指出每天安排约 60 分钟轻量保温复习。",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "By contrast, napping for thirty to sixty minutes frequently leaves learners feeling confused and less alert upon waking and can make falling asleep on time that night much harder.",
+        "note": "30 至 60 分钟的午睡容易让人醒来昏沉困惑并影响夜间入睡。",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Actually, after checking recent International Energy Agency reports, those two topics looked overcrowded, so we decided to examine what it costs to modernise electricity networks across five northern ports.",
+        "note": "前两个选题因研究过多被放弃，最终选择比较五个北部港口的电网升级成本。",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "However, the annual maintenance records from 2021 lacked equipment dates after a database update.",
+        "note": "2021 年年度维护记录缺少设备日期。",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Before next Thursday's seminar, please leave testing your calibration script for later and skip checking offshore turbine sensors. Your immediate priority is interviewing two harbour technicians about cable replacement delays.",
+        "note": "Dr Evans 要求优先采访两名港口技术人员了解电缆更换延误问题。",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      },
+      {
+        "answer": "turbines",
+        "evidence": "In the first generation of clean power projects, engineers concentrated mainly on building taller offshore turbines capable of capturing stronger coastal winds throughout winter.",
+        "note": "符合 ONE WORD ONLY 限制的原词。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap0"
+      },
+      {
+        "answer": "batteries",
+        "evidence": "Modern utility plants therefore install large industrial batteries alongside solar parks to release power after sunset.",
+        "note": "符合 ONE WORD ONLY 限制的原词。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap1"
+      },
+      {
+        "answer": "sensors",
+        "evidence": "Across transmission cables and substations, thousands of digital sensors track voltage changes every second so software can reroute electricity before a local fault spreads.",
+        "note": "符合 ONE WORD ONLY 限制的原词。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap2"
+      },
+      {
+        "answer": "subsidies",
+        "evidence": "While construction costs have fallen sharply over the past decade, targeted government subsidies still encourage smaller regional utilities to upgrade older distribution equipment.",
+        "note": "符合 ONE WORD ONLY 限制的原词。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap3"
+      },
+      {
+        "answer": "2",
+        "evidence": "words or phrases carrying the exact same meaning -> synonymous academic phrasing",
+        "note": "exact same meaning 对应 synonymous。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "adjust and fine-tune exam pacing very accurately -> calibrate exam pacing",
+        "note": "adjust and fine-tune accurately 对应 calibrate。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "systematic, disciplined, and carefully organised in approach -> a methodical review",
+        "note": "systematic and carefully organised 对应 methodical。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "eventually build up to a final exam outcome -> culminate in target scores",
+        "note": "eventually build up to a final outcome 对应 culminate in。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Logging real exam mistakes into a spaced-repetition schedule and sleeping a full seven to eight hours each night help the brain consolidate missed synonym pairs into reliable long-term retention.",
+        "note": "TRUE (0)：题干与原文完全一致。",
+        "unitKey": "L6.8/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Exam tutors explicitly advise candidates never to label mock-test errors simply as 'careless mistake' because vague notes hide the real cause.",
+        "note": "FALSE (1)：原文明确建议绝不要简单贴上 careless mistake 标签，与题干相反。",
+        "unitKey": "L6.8/drill/5:tfng_guided::tfng"
+      },
+      {
+        "answer": "2",
+        "evidence": "During the final forty-eight hours before exam day, disciplined candidates stop memorising unfamiliar vocabulary lists, clear their due spaced-review cards calmly, and protect seven to eight hours of nightly sleep.",
+        "note": "NOT GIVEN (2)：原文未比较早上与晚上清空复习卡片的考生在听力分数上的高低。",
+        "unitKey": "L6.8/drill/6:tfng_guided::tfng"
+      },
+      {
+        "answer": "Methodical diagnostic reviews help candidates accurately capture missed synonymous expressions.",
+        "evidence": "中文要求：“有条不紊的诊断式复盘能帮助考生准确捕捉漏认的同义表达。” 主语为复数名词短语 methodical diagnostic reviews，故谓语用 help candidates，后接不定式省略 to 的动词原形短语 accurately capture missed synonymous expressions。",
+        "note": "已剔除干扰词块 helps candidates 和 accurately capturing。",
+        "unitKey": "L6.8/drill/7:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Feeding real mock-exam mistakes into spaced review strengthens long-term retention and helps steady practice culminate in target scores.",
+        "evidence": "中文要求：“把真实模考错题录入间隔复习能强化长期记忆留存，并帮助稳健练习最终导向目标分数。” 动名词短语 Feeding real mock-exam mistakes into spaced review 作单数主语，并列谓语为 strengthens long-term retention 与 helps steady practice culminate in target scores。",
+        "note": "已剔除干扰词块 strengthen long-term retention 和 culminating in target scores。",
+        "unitKey": "L6.8/drill/8:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "5",
+        "evidence": "Paragraph B: Because any large group of germs contains wide natural variety caused by random mutations... In his 1945 Nobel Prize lecture, Fleming clearly warned that exposing tiny germs to weak doses of penicillin in clinics or shops would train resistant types rapidly.",
+        "note": "B 段核心为自然选择/突变、低剂量用药及 Fleming 的早期警告。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: Modern hospital surgery depends quietly on effective medicines every single day... Equally at risk are cancer patients receiving strong cancer drugs or radiation treatment... The same danger faces organ transplant patients...",
+        "note": "C 段说明现代外科手术与癌症治疗对抗生素的依赖。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph E: Developing fresh replacements to stay ahead of changing germs has proved remarkably difficult... Britain's National Health Service launched a new fixed annual payment scheme paying medicine firms up to twenty million pounds each year...",
+        "note": "E 段讲述新药研发缓慢及英国公共医疗的固定年付激励方案。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph A: According to global health research published in The Lancet, resistant infections directly caused at least 1.2 million deaths worldwide in 2019, passing annual deaths recorded from either HIV or malaria.",
+        "note": "NOT GIVEN (2)：全文未提及欧洲与亚洲的死亡人数对比。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: In his 1945 Nobel Prize lecture, Fleming clearly warned that exposing tiny germs to weak doses of penicillin in clinics or shops would train resistant types rapidly.",
+        "note": "TRUE (0)：与原文时间及警告内容完全相符。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph D: Inside British hospital wards, elderly patients face rising danger from common stomach germs that show steadily climbing resistance levels.",
+        "note": "NOT GIVEN (2)：全文未提及苏格兰与威尔士的先后顺序对比。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph E: Britain's National Health Service launched a new fixed annual payment scheme paying medicine firms up to twenty million pounds each year for vital new drugs regardless of how many packs are ordered.",
+        "note": "FALSE (1)：原文明确说明无论订购多少包（regardless of how many packs are ordered）均按固定年付，与题干 strictly according to 相反。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q7"
+      },
+      {
+        "answer": "malaria",
+        "evidence": "Paragraph A: ...passing annual deaths recorded from either HIV or malaria.",
+        "note": "符合 ONE WORD ONLY 限制的原词。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q8"
+      },
+      {
+        "answer": "mutations",
+        "evidence": "Paragraph B: Because any large group of germs contains wide natural variety caused by random mutations...",
+        "note": "符合 ONE WORD ONLY 限制的原词。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q9"
+      },
+      {
+        "answer": "transplant",
+        "evidence": "Paragraph C: The same danger faces organ transplant patients who must take daily drugs that prevent the body from rejecting the new organ.",
+        "note": "符合 ONE WORD ONLY 限制的原词。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q10"
+      },
+      {
+        "answer": "prescribe",
+        "evidence": "Paragraph E: Even when laboratory teams find a promising new medicine, strict safety trials, government checks, and factory expansion create an average delay of roughly eight years before doctors can prescribe it widely, at huge financial cost.",
+        "note": "符合 ONE WORD ONLY 限制的原词。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: Equally at risk are cancer patients receiving strong cancer drugs or radiation treatment, both of which weaken the body's natural defences for a time.",
+        "note": "强效放疗会暂时削弱人体自然防御系统。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: To solve that market problem, Britain's National Health Service launched a new fixed annual payment scheme paying medicine firms up to twenty million pounds each year for vital new drugs regardless of how many packs are ordered.",
+        "note": "NHS 采用与订购数量脱钩的固定年付方式解决商业激励问题。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q13"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph F: Similarly, World Health Organisation reviews stress that seventy years of misuse and unnecessary prescribing—both in human clinics and across farming—have pushed resistance upward while driving up medical care costs and hitting poorer regions hardest.",
+        "note": "临床和农业领域数十年来滥用及不必要开药推高了耐药性与医疗成本。",
+        "unitKey": "L6.8/drill/9:reading_endurance_sprint::L6.8_sp_q14"
+      }
+    ]
+  }
+}

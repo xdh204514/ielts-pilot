@@ -1,0 +1,306 @@
+{
+  "approved": true,
+  "comment": "Approved a clean 10-scenario IELTS Listening Part 1–4 taxonomy synthesized strictly from >=2/3 specialist consensus. Key boundary resolutions followed the 2/3 majority structure: unifying campus life/library with academic research (scene_campus_research), separating science/engineering (scene_science_technology) from business/economics (scene_business_economics), and pairing medical/nutrition with psychology (scene_health_psychology) while keeping recreational sports venues and clubs in leisure/community (scene_leisure_community). All 11 lexical and format/dictation rules are accurately mapped and well-covered across the matrix (every format/dictation rule appears in 6–10 relevant scenarios).",
+  "scenarios": [
+    {
+      "applicableRules": [
+        "plural",
+        "double_consonant",
+        "silent_letter",
+        "able_ible",
+        "ance_ence",
+        "ei_ie",
+        "numbers",
+        "dates",
+        "days_months",
+        "letter_spelling",
+        "currency_time"
+      ],
+      "gapFillWordTypes": [
+        "street name, suburb & postcode",
+        "rent, deposit & utility fees",
+        "move-in date & tenancy duration",
+        "property & room types",
+        "furniture & household appliances",
+        "shared facilities & nearby amenities",
+        "tenancy, pet & dietary rules"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "sceneId": "scene_accommodation",
+      "subtitleZh": "房源设施、租约押金与地址邮编",
+      "titleZh": "租房与住宿"
+    },
+    {
+      "applicableRules": [
+        "plural",
+        "double_consonant",
+        "silent_letter",
+        "able_ible",
+        "ance_ence",
+        "ei_ie",
+        "numbers",
+        "dates",
+        "days_months",
+        "letter_spelling",
+        "currency_time"
+      ],
+      "gapFillWordTypes": [
+        "destination, landmark & attraction names",
+        "transport modes & route details",
+        "departure, arrival & tour times",
+        "ticket fares, package prices & discounts",
+        "booking references & seasonal dates",
+        "travel gear, luggage & clothing",
+        "excursion activities & meal options"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "sceneId": "scene_travel_transport",
+      "subtitleZh": "行程预订、交通路线与景点票务",
+      "titleZh": "旅游与交通出行"
+    },
+    {
+      "applicableRules": [
+        "plural",
+        "double_consonant",
+        "silent_letter",
+        "able_ible",
+        "ance_ence",
+        "ei_ie",
+        "numbers",
+        "dates",
+        "days_months",
+        "letter_spelling",
+        "currency_time"
+      ],
+      "gapFillWordTypes": [
+        "venue rooms & map locations",
+        "membership, entry & concession fees",
+        "opening hours, event days & schedules",
+        "sports, arts & festival activities",
+        "target age groups & skill levels",
+        "club equipment, instruments & refreshments",
+        "personal registration details (surname, phone, email)"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "sceneId": "scene_leisure_community",
+      "subtitleZh": "场馆导览、社团会员与休闲赛事",
+      "titleZh": "文体场馆与社区活动"
+    },
+    {
+      "applicableRules": [
+        "plural",
+        "double_consonant",
+        "able_ible",
+        "ance_ence",
+        "ei_ie",
+        "numbers",
+        "dates",
+        "days_months",
+        "letter_spelling",
+        "currency_time"
+      ],
+      "gapFillWordTypes": [
+        "job titles & volunteer roles",
+        "hourly wages, salaries & benefits",
+        "shift hours, start dates & deadlines",
+        "workplace duties & induction procedures",
+        "required qualifications, skills & uniforms",
+        "supervisor names, phone numbers & reference codes",
+        "daily service & lost-item descriptions (material, colour, claim)"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2"
+      ],
+      "sceneId": "scene_employment",
+      "subtitleZh": "岗位职责、薪资排班与入职办事",
+      "titleZh": "求职与志愿服务"
+    },
+    {
+      "applicableRules": [
+        "plural",
+        "double_consonant",
+        "silent_letter",
+        "able_ible",
+        "ance_ence",
+        "ei_ie",
+        "numbers",
+        "dates",
+        "days_months",
+        "letter_spelling",
+        "currency_time"
+      ],
+      "gapFillWordTypes": [
+        "course, module & subject names",
+        "campus buildings & library sections",
+        "tuition fees, library fines & submission deadlines",
+        "academic sources, journals & catalogue nouns",
+        "research methods & data collection tools",
+        "participant groups, samples & variables",
+        "assignment sections, evaluation criteria & tutor feedback"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2",
+        "Part 3"
+      ],
+      "sceneId": "scene_campus_research",
+      "subtitleZh": "选课馆藏、课题方法与论文反馈",
+      "titleZh": "校园学习与学术研究"
+    },
+    {
+      "applicableRules": [
+        "plural",
+        "double_consonant",
+        "silent_letter",
+        "able_ible",
+        "ance_ence",
+        "ei_ie",
+        "numbers",
+        "dates",
+        "days_months",
+        "letter_spelling",
+        "currency_time"
+      ],
+      "gapFillWordTypes": [
+        "clinic appointment dates, times & patient details",
+        "body parts, organs & physiological systems",
+        "symptoms, illnesses & medical conditions",
+        "treatments, therapies & medications",
+        "nutrients, foods & dietary components",
+        "cognitive, emotional & sleep states",
+        "health risks, study findings & prevention measures"
+      ],
+      "ieltsParts": [
+        "Part 1",
+        "Part 2",
+        "Part 3",
+        "Part 4"
+      ],
+      "sceneId": "scene_health_psychology",
+      "subtitleZh": "诊所预约、症状疗程与认知饮食",
+      "titleZh": "医疗健康与心理营养"
+    },
+    {
+      "applicableRules": [
+        "plural",
+        "double_consonant",
+        "silent_letter",
+        "able_ible",
+        "ance_ence",
+        "ei_ie",
+        "numbers",
+        "days_months"
+      ],
+      "gapFillWordTypes": [
+        "animal, bird, insect & plant species",
+        "habitats, biomes & geographic features",
+        "anatomical features & biological adaptations",
+        "diet, prey, migration & breeding behaviours",
+        "environmental threats, pollutants & pests",
+        "conservation, recycling & sustainable farming measures",
+        "weather, climate, soil & seasonal factors"
+      ],
+      "ieltsParts": [
+        "Part 2",
+        "Part 3",
+        "Part 4"
+      ],
+      "sceneId": "scene_environment_wildlife",
+      "subtitleZh": "动植物习性、栖息地与生态治理",
+      "titleZh": "自然生态与环境保护"
+    },
+    {
+      "applicableRules": [
+        "plural",
+        "double_consonant",
+        "silent_letter",
+        "ance_ence",
+        "ei_ie",
+        "numbers",
+        "dates"
+      ],
+      "gapFillWordTypes": [
+        "historical periods, centuries & excavation dates",
+        "building, craft & construction materials",
+        "architectural structures & urban design features",
+        "archaeological artefacts, tools & relics",
+        "excavation sites, settlements & trade routes",
+        "social groups, trades & cultural rituals",
+        "causes of damage & preservation methods"
+      ],
+      "ieltsParts": [
+        "Part 2",
+        "Part 3",
+        "Part 4"
+      ],
+      "sceneId": "scene_history_architecture",
+      "subtitleZh": "遗址文物、建筑材料与历史变迁",
+      "titleZh": "历史考古与建筑文化"
+    },
+    {
+      "applicableRules": [
+        "plural",
+        "double_consonant",
+        "silent_letter",
+        "able_ible",
+        "ance_ence",
+        "ei_ie",
+        "numbers"
+      ],
+      "gapFillWordTypes": [
+        "raw, composite & synthetic materials",
+        "mechanical, structural & electronic components",
+        "physical phenomena, properties & measurement units",
+        "energy sources & power generation systems",
+        "manufacturing processes & engineering designs",
+        "prototypes, testing stages & performance metrics",
+        "technical faults, limitations & industrial applications"
+      ],
+      "ieltsParts": [
+        "Part 3",
+        "Part 4"
+      ],
+      "sceneId": "scene_science_technology",
+      "subtitleZh": "工程装置、物理特性与材料工艺",
+      "titleZh": "科学技术与工程材料"
+    },
+    {
+      "applicableRules": [
+        "plural",
+        "double_consonant",
+        "silent_letter",
+        "able_ible",
+        "ance_ence",
+        "ei_ie",
+        "numbers",
+        "currency_time"
+      ],
+      "gapFillWordTypes": [
+        "financial metrics, budgets, costs & revenue nouns",
+        "marketing channels, branding & advertising nouns",
+        "customer segments & consumer behaviour factors",
+        "product features, packaging & quality attributes",
+        "corporate roles, management styles & productivity factors",
+        "supply chain, logistics & retail operations",
+        "market competition, business risks & innovation outcomes"
+      ],
+      "ieltsParts": [
+        "Part 3",
+        "Part 4"
+      ],
+      "sceneId": "scene_business_economics",
+      "subtitleZh": "营销品牌、财务指标与企业运营",
+      "titleZh": "商业经济与市场管理"
+    }
+  ]
+}

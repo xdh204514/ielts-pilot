@@ -1,0 +1,148 @@
+{
+  "solver": 2,
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "把主语升维成宏观社会群体！... 开口先定性 `This phenomenon largely stems from...`，把主语换成 `young urban commuters`（年轻都市通勤族）、`older retirees`（退休长辈）与 `households with rising disposable income`",
+        "note": "选项 1 切入了宏观社会群体（stressed city dwellers）与社会现象归因（this phenomenon reflects...），符合 Part 3 社会视角要求。",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "遇到任何“人们怎么看待 X”的追问，只要不把话说死，而是切出代际差异（`a noticeable generational divide`）... 青年诉求：`Younger professionals tend to gravitate towards...` 长辈诉求：`By contrast, older generations often feel nostalgic for...`",
+        "note": "选项 2 采用代际与场景分群对比，展现思辨深度。",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "干瞪眼沉默 5 秒会暴扣 Fluency，而用母语者思考缓冲句则反而加地道交流分：救场起手：`That's a tricky question — I haven't thought much about it before, but off the top of my head, I'd say...`",
+        "note": "选项 0 使用地道口语缓冲句争取构思时间并自然切入宏观角度，最能保住流利度。",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Examine how an articulate Band 7.5 speaker handles an unfamiliar futuristic challenge—whether virtual reality will render physical museums and heritage districts irrelevant—by buying three seconds of planning buffer before deploying macro-societal subjects and dialectical contrast. That's an intriguing question — off the top of my head... Granted, high-definition 3D headsets deliver remarkably immersive virtual previews... Yet this weekend heritage-travel phenomenon continues expanding alongside rising urban disposable income and screen fatigue. Despite a noticeable generational divide...",
+        "note": "选项 0 准确概括了示范回答中即兴缓冲、数字与实体辩证对比、可支配收入与代际差异三大环节。",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "answer": "This phenomenon largely stems from rising disposable income and intense workplace pressure among young urban commuters.",
+        "evidence": "中文要求：这一现象很大程度上源于年轻城市通勤族不断增长的可支配收入与巨大职场压力。句法主干：This phenomenon (主) + largely stems from (谓) + rising disposable income and intense workplace pressure among young urban commuters (宾)。",
+        "note": "排除干扰词块 phenomena stems 与 is stemmed from，按正确语序拼接。",
+        "unitKey": "L6.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Off the top of my head, virtual tours offer immersive previews, yet tangible historic artefacts will never become obsolete.",
+        "evidence": "中文要求：凭我第一直觉来说，虚拟导览能提供沉浸式预览，但真实可触的文物永远不会过时。句法主干：Off the top of my head, (状语) + virtual tours offer immersive previews, (分句1) + yet tangible historic artefacts will never become obsolete. (转折分句2)",
+        "note": "排除干扰词块 on top of my head 与 never obsolete，按正确语序拼接。",
+        "unitKey": "L6.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "households with rising disposable income（可支配收入提升的家庭）；money left to spend freely 对应 disposable income。",
+        "note": "paraphraseOptions 索引 3 为 disposable income。",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "a noticeable generational divide（明显的代际差异）；attitude gap between age groups 对应 generational divide。",
+        "note": "paraphraseOptions 索引 2 为 generational divide。",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "实体真实可触的震撼（`tangible`）；physical and able to be touched 对应 tangible。",
+        "note": "paraphraseOptions 索引 1 为 tangible。",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "永远不会过时被淘汰（`never become obsolete`）；outdated and replaced by new tech 对应 obsolete。",
+        "note": "paraphraseOptions 索引 0 为 obsolete。",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Inside commercial composting vessels heated continuously to fifty-eight degrees Celsius... PLA ester bonds hydrolyse briskly... Yet sunlit coastal waters average below twenty degrees Celsius, and deep marine trenches hover near two degrees—far below PLA's glass-transition threshold—leaving submerged PLA cutlery virtually intact for years alongside petrochemical plastics.",
+        "note": "B 段核心阐述工业堆肥塑料（PLA）在低温海水中难以分解而长期保持完整。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "A more promising class of marine-degradable materials belongs to polyhydroxyalkanoates, or PHAs, synthesised naturally inside bacterial cells as intracellular energy-storage granules... diverse ocean habitats already harbour extracellular depolymerase enzymes capable of cleaving PHA chains at ambient seawater temperatures.",
+        "note": "C 段阐述海洋酶在常温海水中即可分解细菌胞内储能聚合物 PHA。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "answer": "4",
+        "evidence": "Scaling bacterial PHA polymers from specialty medical sutures to everyday food wrappers faces steep economic and waste-sorting hurdles. Producing purified PHA currently costs roughly three to four times as much per tonne as conventional polyethylene... if stray PLA or PHA bottles contaminate melted polyethylene terephthalate streams, even small bioplastic fractions cloud recycled resin and weaken bottle tensile strength.",
+        "note": "E 段探讨 PHA 规模化生产的高成本障碍及混入回收流引发的污染风险。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Inside commercial composting vessels heated continuously to fifty-eight degrees Celsius... PLA ester bonds hydrolyse briskly... Yet sunlit coastal waters average below twenty degrees Celsius, and deep marine trenches hover near two degrees—far below PLA's glass-transition threshold—leaving submerged PLA cutlery virtually intact for years alongside petrochemical plastics.",
+        "note": "TFNG 题按标准顺序 [TRUE=0, FALSE=1, NOT GIVEN=2] 作答，本题为 TRUE (0)。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "Mesocosm tank trials off California and Japan show thin PHA films losing over eighty percent of their dry mass within six months without shedding persistent toxic monomers.",
+        "note": "TFNG 题按标准顺序 [TRUE=0, FALSE=1, NOT GIVEN=2] 作答；原文仅并列提及加州与日本海域实验均减重超 80%，未比较两地降解速度高低，故为 NOT GIVEN (2)。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "if stray PLA or PHA bottles contaminate melted polyethylene terephthalate streams, even small bioplastic fractions cloud recycled resin and weaken bottle tensile strength.",
+        "note": "TFNG 题按标准顺序 [TRUE=0, FALSE=1, NOT GIVEN=2] 作答；polyethylene terephthalate 即 PET，混入少量生物塑料会削弱再生瓶拉伸强度，故为 TRUE (0)。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "Environmental policy analysts therefore argue that marine-degradable polymers should be deployed selectively rather than marketed as guilt-free throwaway substitutes for all single-use packaging. ... On land, reusable container loops and dedicated organic collection infrastructure remain indispensable",
+        "note": "TFNG 题按标准顺序 [TRUE=0, FALSE=1, NOT GIVEN=2] 作答；政策分析人士主张选择性应用而非全面替代一次性包装，与题干相反，故为 FALSE (1)。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q7"
+      },
+      {
+        "answer": "granules",
+        "evidence": "synthesised naturally inside bacterial cells as intracellular energy-storage granules when carbon is abundant but nitrogen is scarce.",
+        "note": "ONE WORD ONLY，internal 对应 intracellular，polymers 对应复数名词 granules。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q8"
+      },
+      {
+        "answer": "halophilic",
+        "evidence": "though researchers are experimenting with non-sterile halophilic bacteria fed on agricultural wastewater. Because salt-loving microbes thrive in highly saline broths...",
+        "note": "ONE WORD ONLY，对应原文 halophilic bacteria（嗜盐菌），下一句以 salt-loving microbes 解释。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q9"
+      },
+      {
+        "answer": "ghost fishing",
+        "evidence": "and biodegradable escape panels on crab traps designed to prevent 'ghost fishing' when gear is lost in storms",
+        "note": "NO MORE THAN TWO WORDS，直接摘抄原文 ghost fishing。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q10"
+      },
+      {
+        "answer": "1",
+        "evidence": "Because marine microorganisms evolved over millions of years to consume natural PHA granules released by dying bacteria, diverse ocean habitats already harbour extracellular depolymerase enzymes capable of cleaving PHA chains at ambient seawater temperatures.",
+        "note": "海洋微生物经长期演化已具备分解天然 PHA 颗粒的胞外酶，对应选项 1。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "answer": "2",
+        "evidence": "breakdown kinetics depend heavily on surface-area-to-volume ratios and local benthic ecology. A flexible fifty-micron agricultural film colonised rapidly by oxygen-rich coastal biofilms mineralises orders of magnitude faster than a thick, injection-moulded fishing crate sinking onto cold, oxygen-depleted abyssal mud.",
+        "note": "较厚的注塑箱比表面积更低且沉入低温缺氧的深海淤泥，导致酶解大幅放慢，对应选项 2。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "answer": "3",
+        "evidence": "High-leakage maritime applications—oyster-reef restoration meshes, seaweed-farming ropes, and biodegradable escape panels on crab traps designed to prevent 'ghost fishing' when gear is lost in storms—represent genuinely high-value niches for PHA engineering.",
+        "note": "政策分析人士认为牡蛎礁修复网与海藻养殖绳等高泄漏海洋作业用具是 PHA 的理想细分应用场景，对应选项 3。",
+        "unitKey": "L6.4/drill/5:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

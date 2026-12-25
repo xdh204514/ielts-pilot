@@ -1,0 +1,28 @@
+{
+  "stageId": "stage_3",
+  "seed": 2026,
+  "sampleIds": [
+    "L3.4/drill/4:dual_mode_sentence_builder",
+    "L3.10/vocab/lex:read:cylinder",
+    "L3.1/microReading",
+    "L3.7/vocab/v6:vocab:L3.7:02",
+    "L3.7/vocab/lex:read:reservoir",
+    "L3.6/drill/0:svo_spotter",
+    "L3.3/drill/3:gap_completion",
+    "L3.8/vocab/v6:vocab:L3.8:01",
+    "L3.2/drill/5:multi_question_passage",
+    "L3.5/drill/0:paraphrase_reflex",
+    "L3.5/vocab/v6:vocab:L3.5:01",
+    "L3.5/slide/L3.5_s2",
+    "L3.12/vocab/lex:listen:scene_environment_wildlife:pollen",
+    "L3.12/drill/0:multi_question_passage",
+    "L3.8/vocab/lex:read:dispute",
+    "L3.6/drill/5:dual_mode_sentence_builder",
+    "L3.4/drill/2:tfng_guided",
+    "L3.6/vocab/lex:read:contour",
+    "L3.9/vocab/lex:read:biodiversity",
+    "L3.9/microReading",
+    "L3.11/vocab/v6:vocab:L3.11:01",
+    "L3.12/vocab/v6:vocab:L3.12:06"
+  ]
+}

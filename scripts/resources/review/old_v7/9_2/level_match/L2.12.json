@@ -1,0 +1,69 @@
+{
+  "lessonId": "L2.12",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.12/slide/L2.12_s1",
+        "note": "顺畅完成，作答为 40%。题目直接考查 wait, sorry, I meant 自我修正排雷，原句与选项词汇均在 A2+/B1 范围内，题干中文也点明了“补贴比例”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.12/slide/L2.12_s2",
+        "note": "顺畅完成，作答为第一项（stadiums 属于 used to 引出的过去旧做法）。subsidies、prioritize、infrastructure 均为本课 targetVocab，其余词汇易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.12/slide/L2.12_s3",
+        "note": "顺畅完成，作答为第三项（priorities）。题干考察辅音+y 结尾可数名词复数变 -ies 及主谓一致，例句长难句拆解也与本课教学目标匹配。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.12/microReading",
+        "note": "顺畅完成，作答为第二项（放弃原定公路隧道方案，改为优先升级建设公共铁路基础设施）。首句结构与词汇清晰易懂；后文虽有 allocated、freight、corridor 等偏 B2 词，但可结合上下文猜出大意，不影响理解主旨与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.12/drill/0:sentence_dictation",
+        "note": "顺畅完成，听写空为 Thursday 和 infrastructure。改口提示和音节重音提示清晰，词汇为日常星期词与本课 targetVocab。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.12/drill/1:sentence_dictation",
+        "note": "顺畅完成，听写空为 financial 和 subsidies。used to... but actually 结构与本课目标一致，loans 也在前序金融课（L2.11）背景下易于理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.12/drill/2:guided_listening_cloze",
+        "note": "顺畅完成，填空为 priorities。空前提示与空后复数系动词 are 的语法反推提示非常明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.12/drill/3:svo_spotter",
+        "note": "顺畅完成，点击主句核心主语 strategies 与谓语 deliver。While 让步从句、-ed 分词与 that 定语从句的剥离正是本课“复合句三刀流”考查目标，用词均为基础词与 targetVocab。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.12/drill/4:dual_mode_sentence_builder",
+        "note": "顺畅完成，拼出 Although financial subsidies strain annual budgets, upgrading rail infrastructure remains a national priority。干扰项 but upgrading rail infrastructure 和 remain 针对中式“虽然……但是……”与动名词主语单复数，难度合理且提示清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.12/drill/5:paraphrase_reflex",
+        "note": "顺畅完成，四组同义改写配对清晰无歧义（top priority ↔ the most important issue；implement regulations ↔ enforce official rules；originally planned ↔ intended at first；crucial ↔ of vital importance）。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.12",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s1",
+        "note": "顺畅完成，选第3项（城市公交的三项运营资金来源与覆盖日常开支的用途）。目标词 subsidies 在语境中清晰可懂，题目要求明确，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s2",
+        "note": "顺畅完成，选第1项（NOT GIVEN：原文未比较两类植物的结籽数量）。pollination 为本课目标词，其余词汇和比较句型均符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/slide/L3.12_s3",
+        "note": "顺畅完成，选第2项（Impose a financial penalty during random fare inspections）。句中 fine 作动词“罚款”及选项中的 penalty 均在 B1→B2 可理解范围内，同义替换目标明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/microReading",
+        "note": "顺畅完成，选第1项（过高票价会劝退日常通勤乘客使用公共交通）。短文覆盖本课目标词 subsidies、validate、beetles、pollinate，其余词汇（如 commuters、leasing）与长难句均符合第三阶 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/0:multi_question_passage",
+        "note": "顺畅完成全部 4 题（q1: Paragraph A；q2: Daily public transport fares remain affordable for city trips.；q3: by running random checks and fining riders without valid passes.；q4: TRUE）。文本改编自 Simple English Wikipedia，句式与词汇难度适配 B1→B2 水平，平行阅读指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/1:paraphrase_reflex",
+        "note": "顺畅完成配对（not showy or brightly coloured ⇄ small and plain in appearance；carry grains between separate flowers ⇄ transfer pollen from male to female parts；financial help from public funds ⇄ state grants and government subsidies；stamp a ticket before boarding ⇄ validate a paper pass at the start）。showy 可通过并列的 or brightly coloured 推断，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/2:tfng_guided",
+        "note": "顺畅完成，判定为 FALSE（原文说明票价通常低于完整建运成本且依赖补贴与广告收入，与题干“100% purely from passenger ticket sales”矛盾）。词汇与语法均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/3:tfng_guided",
+        "note": "顺畅完成，判定为 NOT GIVEN（原文未比较番茄花蜜与其他蜜蜂传粉花园花卉的甜度）。nectar 结合语境“Bees pollinate... gathering sweet nectar and pollen”即可明白其意，无阻碍答题的超纲词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "note": "顺畅完成组句：Flowers pollinated by wind usually remain small and plain and produce abundant light pollen that floats easily through the air. 词块难度适中，干扰项辨识清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.12/drill/5:reading_endurance_sprint",
+        "note": "顺畅完成全部 15 题（q1 选第1项，q2 选第3项；q3 FALSE，q4 NOT GIVEN，q5 TRUE，q6 FALSE，q7 NOT GIVEN；q8 protein，q9 tube，q10 fruit，q11 traps；q12 第2项，q13 第4项，q14 第1项，q15 第3项）。文章虽涉及植物学概念（如 pollination syndrome、double fertilisation、cone-bearing plants），但文中均给出了清晰定义或上下文解释，语法与核心词汇匹配第三阶 B1→B2 考生水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

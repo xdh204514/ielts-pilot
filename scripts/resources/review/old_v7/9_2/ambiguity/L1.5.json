@@ -1,0 +1,75 @@
+{
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/0:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/1:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "Residents in quiet suburbs commute by subway to the business district every morning.",
+        "ambiguous": true,
+        "counterArgument": "使用完全相同的 6 个给定词块，可拼出 \"Residents in quiet suburbs commute by subway to the business district every morning.\"：该语序符合英语标准语法中经典的“方式—地点—时间（Manner–Place–Time）”状语排序，且 commute by subway to the business district 在地道英语与雅思写作评分标准下完全正确、自然、无任何标点瑕疵，同时也完全忠实于中文提示“安静郊区的居民每天早上乘地铁前往商业区通勤”（甚至与中文中“乘地铁”先于“前往商业区”的顺序一致）。尽管 grammarHint 提示了“方向+方式+时间”，但连词成句题干本身并未强制排斥英语中同样合法的“方式+方向+时间”语序（此外，将 every morning 前置为句首时间状语在语法上亦属常见用法，仅因词块未提供逗号而略逊于前一种替代语序）。标准答案仅接受单一字符串会导致合法且地道的替代语序被误判。",
+        "unitKey": "L1.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，音标与分拍记法实用；解析点出了不发音字母 d 与读音差异，零超纲词，衔接自然。",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和板书清楚，高频词均有释义；小测只需找原句词，解析主要是重申不可数不加 -s 规则。",
+        "itemId": "L1.8/slide/L1.8_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "能看懂题意，但题干出现未讲过的“清擦音”，且板书把名词 prize 归入“动词浊尾音”例子略易混淆。",
+        "itemId": "L1.8/slide/L1.8_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与中文释义齐全，明确提醒 d 不发音但不能漏拼，非常贴合痛点。",
+        "itemId": "L1.8/vocab/L1.8_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分与重音提示清晰，准确点出易漏写两个 r 的拼写陷阱。",
+        "itemId": "L1.8/vocab/L1.8_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注重音在第 2 音节并强调首字母大写，释义完整，难度适中。",
+        "itemId": "L1.8/vocab/L1.8_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提醒第 2 音节重读与 eu 元音顺序，直击中国学生常见拼读错误。",
+        "itemId": "L1.8/vocab/L1.8_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音标及双写 l 提示清楚，符合 A2/B1 词汇坡度。",
+        "itemId": "L1.8/vocab/L1.8_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "特意辨析后缀 -ance 与 -ence，音标和重音明确，很实用。",
+        "itemId": "L1.8/vocab/L1.8_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和提示双重强调不可数且不加 -s，还提醒双写 g，记忆点清晰。",
+        "itemId": "L1.8/vocab/L1.8_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同时覆盖不可数属性、重音位置及与动词 advise 的清浊尾音对比，很实用。",
+        "itemId": "L1.8/vocab/L1.8_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四句短文自然复现全部 8 个目标词，附全文翻译无生词障碍，解析直接定位原句。",
+        "itemId": "L1.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词对均有音标和中文；提示讲清了 /l/ 与 /r/ 舌位，但未补充 /s/ 与 /z/ 声带振动辨别法。",
+        "itemId": "L1.8/drill/0:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空语境与拼写提示清楚，聚焦本课两个最易错的星期和月份词，难度合适。",
+        "itemId": "L1.8/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子简短日常，无超纲词，提示精准提醒两个不可数名词绝不加 -s。",
+        "itemId": "L1.8/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "上下文线索和词尾 -ance 提示非常清晰，句子长度与难度均适合 A2/B1。",
+        "itemId": "L1.8/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序说明明确，干扰项精准针对主谓一致与不可数加 -s 误区。",
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示清楚点出地点状语后置，较上题自然加深；若能补充提醒不可数不加 -s 更好。",
+        "itemId": "L1.8/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课仅引入 1 个新语法点（高频不可数名词用法），其余为星期月份拼写与收官辨音；整体词汇注释充分、坡度平稳、指令清楚。仅板书 3 将名词 prize 误置于“动词浊尾音”例举中且出现未解释的“清擦音”术语，建议微调。",
+      "newGrammarPoints": [
+        "不可数名词用法（不接 a/an、不加 -s，用 some / a piece of 表数量）"
+      ],
+      "vetoes": []
+    }
+  }
+}

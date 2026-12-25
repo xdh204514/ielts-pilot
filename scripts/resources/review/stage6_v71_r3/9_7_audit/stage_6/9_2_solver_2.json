@@ -1,0 +1,195 @@
+{
+  "stageId": "stage_6",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Actually, after checking recent International Energy Agency reports, those two topics looked overcrowded, so we decided to examine what it costs to modernise electricity networks across five northern ports.",
+        "note": "Solvable. 'modernise electricity networks across five northern ports' matches 'Comparing regional grid-upgrade costs across five northern ports.'",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "However, the annual maintenance records from 2021 lacked equipment dates after a database update.",
+        "note": "Solvable. Directly states annual maintenance records from 2021 lacked equipment dates.",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Before next Thursday's seminar, please leave testing your calibration script for later and skip checking offshore turbine sensors. Your immediate priority is interviewing two harbour technicians about cable replacement delays.",
+        "note": "Solvable. Directly specifies interviewing two harbour technicians about cable replacement delays as the immediate priority.",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      },
+      {
+        "answer": "0",
+        "evidence": "按空前冠词与修饰词预判词性单复数（如 `a valid ____` 锁定单数可数名词，`several ____` 锁定复数名词）",
+        "note": "Solvable. Teaching explanation directly states 'a valid ____' locks in a singular countable noun.",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "medical evidence proves that missing regular rest quickly impairs daily performance. Adults who stay awake for long periods struggle to recall recent facts, maintain steady concentration, or keep a balanced mood... Extended lack of sleep can also cause physical discomfort such as headaches, sore shoulders, and heightened irritability.",
+        "note": "Solvable. Paragraph B covers cognitive and physical effects of sleep shortage.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "answer": "4",
+        "evidence": "Most vivid dreaming takes place during this stage... A healthy adult normally enters the first rapid eye movement phase roughly ninety minutes after falling asleep, and the cycle repeats at similar ninety-minute intervals across the night. Notably, these dreaming periods grow progressively longer during the second half of the night, supporting creative problem-solving, emotional regulation, and smooth procedural skills.",
+        "note": "Solvable. Paragraph D covers the timing (90-minute cycles, lengthening in second half) and mental benefits of dreaming (REM) sleep.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Sleep specialists observe that a brief early-afternoon nap lasting between fifteen and thirty minutes refreshes attention... In warmer regions such as Spain and parts of Latin America, a traditional afternoon rest called a siesta developed as a practical response to fierce midday heat.",
+        "note": "Solvable. Paragraph E covers daytime nap timing and midday rest customs (siesta).",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Although a sleeping person cannot respond immediately to ordinary surrounding events, sleep differs sharply from hibernation or a medical coma because a sleeper can be woken rapidly by a loud sound or gentle shake.",
+        "note": "Solvable. TRUE (index 0 in standard TRUE/FALSE/NOT GIVEN order). Note: explicit options array is omitted in material for tfng.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Notably, these dreaming periods grow progressively longer during the second half of the night, supporting creative problem-solving, emotional regulation, and smooth procedural skills.",
+        "note": "Solvable. FALSE (index 1 in standard TRUE/FALSE/NOT GIVEN order) because REM periods grow longer, not shorter.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Unlike humans who usually sleep once every twenty-four hours, domestic cats take multiple brief rest periods spread throughout day and night, totalling fifteen hours or more in a single day.",
+        "note": "Solvable. NOT GIVEN (index 2 in standard TRUE/FALSE/NOT GIVEN order); no comparison of slow-wave sleep depth with wild mammals of similar body weight appears in the passage.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "In warmer regions such as Spain and parts of Latin America, a traditional afternoon rest called a siesta developed as a practical response to fierce midday heat. Local shops and offices historically closed during the hottest hours so residents could finish work in the cooler morning and early evening.",
+        "note": "Solvable. TRUE (index 0 in standard TRUE/FALSE/NOT GIVEN order).",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q7"
+      },
+      {
+        "answer": "nocturnal",
+        "evidence": "some species rest during daylight and stay alert after sunset, a pattern known as nocturnal behaviour that early mammals used widely to avoid daytime predators.",
+        "note": "Solvable. Exact word from Paragraph A matching ONE WORD ONLY.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q8"
+      },
+      {
+        "answer": "appetite",
+        "evidence": "Inside the body, insufficient rest disrupts vital repair work: muscle tissue recovers more slowly, and hormone signals that guide physical growth and daily appetite become unstable.",
+        "note": "Solvable. Exact word from Paragraph B matching ONE WORD ONLY.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q9"
+      },
+      {
+        "answer": "yawning",
+        "evidence": "Many social animals also display clear behavioural cues before resting; yawning, for example, often signals to nearby group members that a shift towards rest is approaching.",
+        "note": "Solvable. Exact word from Paragraph F matching ONE WORD ONLY.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "In addition, the immune system relies on sleep to release protective proteins that help fight inflammation and defend organs against infection.",
+        "note": "Solvable. Option 0 directly paraphrases the Paragraph B statement.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "In the second stage, heart rate and breathing settle into a calm rhythm while core body temperature drops slightly and awareness of the room fades.",
+        "note": "Solvable. Option 1 matches the second stage description in Paragraph C.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, sleeping for thirty to sixty minutes in the afternoon often leaves people feeling confused and heavy-headed upon waking, and it can reduce sleep pressure enough to make falling asleep at night harder.",
+        "note": "Solvable. A 45-minute nap falls within 30 to 60 minutes, matching option 2.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q13"
+      },
+      {
+        "answer": "0",
+        "evidence": "There is a clear generational divide because younger travellers seek novelty while older residents feel nostalgic for historic streets.",
+        "note": "Solvable. Example explicitly states younger travellers seek novelty.",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "words or phrases carrying the exact same meaning <-> synonymous academic phrasing",
+        "note": "Solvable. Exact semantic match among the 4 options.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "adjust and fine-tune exam pacing very accurately <-> calibrate exam pacing",
+        "note": "Solvable. 'calibrate' means adjust and fine-tune accurately.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "systematic, disciplined, and carefully organised in approach <-> a methodical review",
+        "note": "Solvable. 'methodical' means systematic and carefully organised.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "eventually build up to a final exam outcome <-> culminate in target scores",
+        "note": "Solvable. 'culminate in' means eventually build up to an outcome.",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3",
+        "evidence": "money left to spend freely after tax <-> disposable income",
+        "note": "Solvable. Standard definition of disposable income.",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "a difference in attitudes between age groups <-> generational divide",
+        "note": "Solvable. Standard definition of generational divide.",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "real and able to be touched <-> tangible",
+        "note": "Solvable. Standard definition of tangible.",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "no longer used because newer tools exist <-> obsolete",
+        "note": "Solvable. Standard definition of obsolete.",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "In Denmark, a secondary schoolteacher builds rapid speaking fluency through a timed team game called questions and answers... Each pair races against a sixty-second clock to solve as many slips as possible before the other two teammates take their turn, and the team with the highest score wins.",
+        "note": "Solvable. Text explicitly states a sixty-second clock per pair's turn.",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "如果讲到 1 分 35 秒发现四格笔记已经说完，立刻顺滑接上一句 未来展望延伸钩：If I get another chance next summer, I would love to bring my mentor back...",
+        "note": "Solvable. Option 1 uses the exact 'If I get another chance next summer, I would love to return.' future-revisit pattern.",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "answer": "Honestly, my old laptop froze before the final talk, which left me in an awkward spot.",
+        "evidence": "中文要求：说实话，我的旧笔记本在最终汇报前死机了，这让我陷入了尴尬的境地。句法主干：副词修饰全句 + 主语(my old laptop) + 过去式谓语(froze) + 时间状语(before the final talk) + 非限制性定语从句(which left me in an awkward spot)。排除干扰项 freezes yesterday 与 in a awkward spot。",
+        "note": "Solvable. Punctuation on chunks ('honestly,', 'before the final talk,') uniquely determines chunk order.",
+        "unitKey": "L6.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "③ 2 个五感形容词（`tranquil / memorable`）",
+        "note": "Solvable. Teaching note explicitly assigns sensory adjectives to box ③.",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "answer": "If I get another chance next summer, I would love to bring my mentor back to that tranquil riverside village.",
+        "evidence": "中文要求：如果明年夏天还有机会，我非常想带我的导师回到那座宁静的临江村落。句法主干：if 条件状语从句(一般现在时 get) + 主句(I would love to bring my mentor back to that tranquil riverside village)。排除干扰项 I would love bringing 与 if I will get another chance next summer,。",
+        "note": "Solvable. Matches Chinese prompt and conditional/infinitive grammar rules.",
+        "unitKey": "L6.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

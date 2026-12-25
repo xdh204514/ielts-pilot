@@ -1,0 +1,112 @@
+{
+  "solver": 2,
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Most animals and birds follow regular sleep cycles that help their brains function properly.",
+        "note": "'Most animals and birds' matches 'The majority of birds and animals', 'regular sleep cycles' matches 'regular sleep patterns', and 'help their brains function properly' matches 'support healthy brain activity'.",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Waking up from normal sleep is much easier than waking up from hibernation or a coma.",
+        "note": "'much easier' directly opposes 'harder', creating a comparative polarity conflict (FALSE).",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Martian data came from NASA satellites, European space missions, and exploring vehicles on the surface.",
+        "note": "The absolute qualifier 'exclusively ... American orbiting spacecraft' directly contradicts data also coming from European space missions and surface exploring vehicles (FALSE).",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In addition, the immune system releases protective compounds during rest to fight infection.",
+        "note": "Option 0 matches the text verbatim; options 1 and 2 contradict the passage ('hunt after dark' vs afternoon; 'fifteen to thirty minutes' vs longer than one hour).",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "lack sufficient sleep -> experience sleep deprivation",
+        "note": "Paraphrase match: lack of sufficient sleep means experiencing sleep deprivation.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "man-made dust samples -> synthetic laboratory material",
+        "note": "Paraphrase match: man-made corresponds to synthetic.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "check whether a theory is correct -> verify scientific findings",
+        "note": "Paraphrase match: check whether a theory is correct corresponds to verify scientific findings.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "active after sunset -> nocturnal behaviour",
+        "note": "Paraphrase match: being active after sunset describes nocturnal behaviour.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Sleeping for thirty to sixty minutes during the day can leave a person feeling dazed and less focused, and it may also make falling asleep at night harder.",
+        "note": "TRUE (assuming standard TFNG option mapping 0=TRUE, 1=FALSE, 2=NOT GIVEN, as options array is omitted in material). 'thirty to sixty minutes' is up to an hour, and 'feeling dazed and less focused' paraphrases 'reduce mental focus afterwards'.",
+        "unitKey": "L3.4/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rather than shrinking, periods of rapid eye movement sleep actually grow longer during the second half of the night.",
+        "note": "FALSE (assuming standard TFNG option mapping 0=TRUE, 1=FALSE, 2=NOT GIVEN). 'become shorter' directly contradicts 'Rather than shrinking, ... actually grow longer'.",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Their study combined observations gathered by several space missions rather than a single agency. Information came from an orbiting NASA satellite alongside instruments aboard two European Space Agency satellites, as well as surface exploring vehicles operating directly on the planet.",
+        "note": "FALSE (assuming standard TFNG option mapping 0=TRUE, 1=FALSE, 2=NOT GIVEN). 'only on measurements collected by American satellites' directly contradicts the inclusion of two European Space Agency satellites and surface exploring vehicles.",
+        "unitKey": "L3.4/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection.",
+        "evidence": "睡眠不足不仅会削弱专注力，还会降低身体对抗感染的能力。 (主谓宾结构：Sleep deprivation + not only weakens concentration + but also reduces + the body's ability to fight infection)",
+        "note": "Excluded distractors 'only weakens concentration' and 'during deep hibernation'.",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "For decades, earlier studies suggested that a dry iron mineral called hematite explained the planet's famous red colour.",
+        "note": "TRUE: 'earlier studies suggested' matches 'Earlier scientific studies proposed', and 'explained the planet's famous red colour' matches 'as a likely cause of Mars's red appearance'.",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "An international team led by Brown University in the United States and the University of Bern in Switzerland published the findings in Nature Communications.",
+        "note": "NOT GIVEN: Paragraph B mentions both universities co-led the team, but provides no information about funding amounts from either institution.",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Fellow author John Mustard called the work a promising opportunity for future research, yet stressed that further study is essential. Final confirmation must wait until NASA's Perseverance rover returns real rock samples to Earth so scientists can verify the theory directly.",
+        "note": "FALSE: John Mustard stressed further study is essential and final confirmation must wait for real rock samples returned by Perseverance, directly contradicting that lab tests alone have already provided final confirmation.",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "In their laboratories, the team also created synthetic dust designed to look and feel similar to real Martian material.",
+        "note": "Option 2 directly paraphrases 'created synthetic dust designed to look and feel similar to real Martian material'.",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "One lead researcher at Brown University noted that forming this iron oxide required both oxygen and liquid water reacting with iron, conditions very different from the cold, dry planet seen today.",
+        "note": "Option 1 directly reflects that forming the mineral required both oxygen and liquid water in Mars's past (supporting Paragraph A as well).",
+        "unitKey": "L3.4/drill/5:multi_question_passage::q5"
+      }
+    ]
+  }
+}

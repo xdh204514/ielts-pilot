@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.4",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Present vs Proposed Plan（未来规划图）：规划图用 is scheduled/planned to be built",
+        "note": "'Proposed Redevelopment for 2030' represents a future plan, so 'is scheduled to be relocated to the eastern corner' is the appropriate structure.",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "位于内部角落：in the north-western corner of the park（内部用 in，注意连字符形容词 north-western！）",
+        "note": "Uses 'in' for inside a corner and hyphenated adjective 'north-western', plus 'of the town'.",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "拆毁让位：be demolished / knocked down（建筑）或 be cleared（树林农田）to make way for...",
+        "note": "'demolished' applies to buildings/structures, not woodland or trees.",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Overall, the former industrial fishing harbour has been transformed into an accessible leisure destination equipped with modern visitor amenities, whereas the nineteenth-century western lighthouse has remained intact. In the north-eastern sector... Meanwhile, the wholesale market formerly situated adjacent to the central dock... Along the southern shoreline...",
+        "note": "The passage gives an overview of leisure transformation and the unchanged lighthouse, then progresses spatially (north-eastern sector -> central dock -> southern shoreline) with varied passive verbs.",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "answer": "The disused factories in the north-eastern corner were demolished to make way for new residential apartments and leisure amenities.",
+        "evidence": "中文要求：东北角的废弃工厂被拆除，以便为新的住宅公寓和休闲设施腾出空间。句法主干：The disused factories [in the north-eastern corner] were demolished to make way for [new residential apartments and leisure amenities].",
+        "note": "Excluded distractors 'on north-east corner' and 'demolished themselves'.",
+        "unitKey": "L5.4/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum.",
+        "evidence": "中文要求：与此同时，紧邻港口的历史仓库已被改造成一座现代艺术博物馆。句法主干：Meanwhile, the historic warehouse [adjacent to the harbour] has been repurposed into a modern art museum.",
+        "note": "Excluded distractors 'adjacent with' and 'has repurposed'.",
+        "unitKey": "L5.4/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Under the redevelopment plan, the central car park is scheduled to be relocated eastward, while the public library will remain intact.",
+        "evidence": "中文要求：根据改造规划，中央停车场计划向东搬迁，而公共图书馆将保留原貌。句法主干：Under the redevelopment plan, the central car park is scheduled to be relocated eastward, while the public library will remain intact.",
+        "note": "Excluded distractors 'will be remained intact' and 'was relocated tomorrow'.",
+        "unitKey": "L5.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "pedestrian",
+        "evidence": "穿城而过的主干道已被改造为禁止机动车通行的步行街 -> The former main road has been converted into a [0] zone",
+        "note": "Matches 'pedestrian' from wordBank and '步行街' in zhChain.",
+        "unitKey": "L5.4/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "relocated",
+        "evidence": "紧邻旧车站的公交总站被搬迁至东郊 -> whereas the bus station was [1] to the eastern outskirts.",
+        "note": "Matches 'relocated' from wordBank and '被搬迁至东郊' in zhChain.",
+        "unitKey": "L5.4/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "0",
+        "evidence": "knocked down completely -> demolished",
+        "note": "'demolished' is index 0 in paraphraseOptions.",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "converted for a new function -> repurposed",
+        "note": "'repurposed' is index 1 in paraphraseOptions.",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "located right next to -> situated adjacent to",
+        "note": "'situated adjacent to' is index 3 in paraphraseOptions.",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "experienced zero alteration -> remained intact",
+        "note": "'remained intact' is index 2 in paraphraseOptions.",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

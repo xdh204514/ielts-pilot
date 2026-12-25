@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.4",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s1",
+        "note": "作答：选 A（is scheduled to be relocated to the eastern corner）。题干为 Now 与 Proposed Redevelopment for 2030 的未来规划图对比，按本节所学将来规划被动结构即可顺利选出，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s2",
+        "note": "作答：选 C（the old market in the north-western corner of the town）。内部角落用介词 in 且西北方向需加连字符构成 north-western，本节讲解清晰，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s3",
+        "note": "作答：选 B（was demolished to make way for new tennis courts）。demolish（本课目标词）用于建筑物，树林（已括号标注 woodland/trees）应搭配 cleared away 或 chopped down，可顺利判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/microReading",
+        "note": "作答：选 A（总体段先定调渔港休闲转型与灯塔未变，主体段按东北区至中央码头与南岸线推进并切换多样被动动词）。虽然文中出现 flanked by、headland 等少数偏高阶搭配，但结合上下文和本课目标词可完全理解大意与行文逻辑，不影响理解与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/0:dual_mode_sentence_builder",
+        "note": "作答：The disused factories in the north-eastern corner were demolished to make way for new residential apartments and leisure amenities. 词块均为本课教学要点及 B2 常规词汇（disused 已在前面例句出现），能排除干扰项并顺利拼出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/1:dual_mode_sentence_builder",
+        "note": "作答：Meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum. 考察本课现在完成被动与 adjacent to 搭配，指示清楚，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/2:dual_mode_sentence_builder",
+        "note": "作答：Under the redevelopment plan, the central car park is scheduled to be relocated eastward, while the public library will remain intact. 考察未来规划被动与 remain intact，可顺畅区分干扰项并完成组句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/3:causal_chain_builder",
+        "note": "作答：[0] pedestrian，[1] relocated。两个空对应前两条中文提示及本课目标词，干扰词 twofold（前课所学）与 fluctuated 易于排除；虽第三条中文提示未体现在英文模板中，但不影响填空作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/4:paraphrase_reflex",
+        "note": "作答：knocked down completely -> demolished；converted for a new function -> repurposed；located right next to -> situated adjacent to；experienced zero alteration -> remained intact。配对清晰，无超纲生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/5:paragraph_writing",
+        "note": "作答思路（可顺畅完成）：In the north-western corner, two coal warehouses from 2005 have been demolished to make way for residential flats. Adjacent to the eastern bridge, the timber mill has been repurposed into a community science museum, while the freight lane along the riverfront road has been converted into a pedestrian walkway with cafes. Meanwhile, the historic brick clock tower in the south-west has remained intact.（约 63 词）题目要求、方位信息、现在完成被动语态与必用词均在本课及 B2 水平范围内，无阻碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L6.6",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s1",
+        "note": "作为第 6 阶 B2 水平考生，能顺畅理解教学说明与题干选项。targetVocab 中的 chronological 已在讲解与例句中给出中文释义和语境，其余词汇均在 B2 范围内，选择第二项（先标记复查再推进高性价比题型）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s2",
+        "note": "题干与选项清晰。例句与题干中的 ambiguous、corroborate、contradict、skepticism、empirical 均为本课 targetVocab，可根据让步从句结构选出第一项（深层冰芯钻探测量数据证实了气候曾发生快速剧变）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s3",
+        "note": "能理解最后 2 分钟止损口诀及三项英文选项。虽然选项 2 的 nuanced 偏高阶，但结合语境可大致理解，且不影响识别选项 3 中的极端绝对词 completely eliminate all，顺畅选出第三项作为错误干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/microReading",
+        "note": "文章虽包含部分地学专业名词（如 firn、percolation、thermohaline、stratigraphic 等），但结合上下文与本课所学的让步从句主干抓取策略，不影响理解主旨并准确锁定主句动词 corroborate 与 contradict，顺利判定题干为 FALSE（第三项）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/0:paraphrase_reflex",
+        "note": "中文指令清晰，四个配对目标词（empirical、ambiguous、corroborate、directly contradict）均为本课 targetVocab，释义词干为常见 B1–B2 词汇，可顺利完成全部配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/1:tfng_guided",
+        "note": "短文与陈述句结构清楚，corroborate 与 unprecedented 为本课 targetVocab，consortia 等词可通过上下文推断为国际极地研究团队。文段分别提及南极与格陵兰但未比较两者可靠性，可顺利判断为 NOT GIVEN。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/2:tfng_guided",
+        "note": "文本语境清晰，skepticism、ambiguous、corroborate、contradict 均为本课 targetVocab，可通过让步从句后的主句直接判断陈述句与原文形成反义冲突，判定为 FALSE。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/3:svo_spotter",
+        "note": "中文指令明确要求跳过 Although 从句并选出主句核心主语与两个并列谓语动词，能准确选出 measurements、corroborate、contradict 三个词块。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "note": "中英文对应清晰，所涉词汇 empirical、corroborate、skepticism 均为本课 targetVocab，能够排除干扰词块并拼出正确句子：although early historians voiced strong skepticism, recent empirical data clearly corroborate the rapid warming hypothesis。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/5:reading_endurance_sprint",
+        "note": "长文主题与题型分布符合 B2 阶段雅思阅读冲刺要求，文中专业术语（如 hydroshearing、Thermosiphon circulation、anticyclones 等）均配有上下文或破折号解释，13 道段落标题、TFNG、单字填空与选择题均可顺畅作答。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

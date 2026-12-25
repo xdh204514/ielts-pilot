@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "只写宏观大趋势与极值反超，绝对不写具体百分比或年份碎数字",
+        "note": "Option 0 states the macro trend (expanded) and extreme (largest share) without specific numbers or speculative reasons.",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "between 2000 and 2020 ➔ over a two-decade period from 2000 to 2020",
+        "note": "Option 1 is grammatically accurate (singular twenty-year before noun period) and preserves the exact timeframe 1995 to 2015.",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "图表没给原因，多写半句主观猜测都会扣 Task Achievement 分",
+        "note": "Option 2 adds an unsupported causal explanation ('due to international travel restrictions'), which violates Task 1 objectivity.",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Overall, rail ridership maintained a sustained upward trajectory, eventually outstripping private motoring to emerge as the predominant transport mode by the end of the timeframe. Conversely, both automobile dependence and daily bus usage experienced persistent downward trends throughout the twenty-year interval.",
+        "note": "The Overall section uses zero specific numbers and leaves exact years and percentages (e.g., 52%, 24%, 21%, 44%, 58%, 29%, 11%) to the body detail sentences.",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "answer": "The line graph illustrates shifts in the proportion of households using renewable energy across three European nations over two decades.",
+        "evidence": "中文提示：该折线图展示了二十年间三个欧洲国家使用可再生能源的家庭比例变化。",
+        "note": "Excludes distractors 'was illustrated' and 'during twenty years ago'.",
+        "unitKey": "L5.1/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Overall, solar power generation followed a consistent upward trajectory, whereas coal reliance declined steadily.",
+        "evidence": "中文提示：总体而言，太阳能发电呈持续上升轨迹，而煤炭依赖度则稳步下降。",
+        "note": "Excludes distractors 'upwardly trajectories' and 'by 48.5% because of tax'.",
+        "unitKey": "L5.1/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, online shopping expanded rapidly, eventually outstripping physical stores to become the predominant retail channel.",
+        "evidence": "中文提示：相反，线上购物迅速扩张，最终超越实体店成为主导零售渠道。",
+        "note": "Excludes distractors 'predominantly channel' and 'eventually outstripped'.",
+        "unitKey": "L5.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "trajectory",
+        "evidence": "概括可再生能源整体呈上升轨迹；wordBank: [\"trajectory\", \"predominant\", \"conversely\", \"proportion\"]",
+        "note": "Collocates with 'followed an upward' in the template.",
+        "unitKey": "L5.1/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "predominant",
+        "evidence": "点明水电在全周期稳居主导地位；wordBank: [\"trajectory\", \"predominant\", \"conversely\", \"proportion\"]",
+        "note": "Fits 'remaining the [1] energy source throughout'.",
+        "unitKey": "L5.1/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "stems[0]: \"shows changes in\" <-> paraphraseOptions[3]: \"illustrates shifts in\"",
+        "note": "Direct synonym paraphrase for Task 1 opening sentence.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "stems[1]: \"the percentage of\" <-> paraphraseOptions[0]: \"the proportion of\"",
+        "note": "Direct synonym paraphrase for percentage.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "stems[2]: \"between 2000 and 2020\" <-> paraphraseOptions[2]: \"over a two-decade period\"",
+        "note": "Direct timeframe paraphrase for a 20-year span.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "stems[3]: \"the biggest category\" <-> paraphraseOptions[1]: \"the predominant category\"",
+        "note": "Direct synonym paraphrase for largest/most dominant category.",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

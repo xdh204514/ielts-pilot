@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.12",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "1. 财政机会成本（Fiscal Priority）：税收有限，应优先划拨（allocate）给医疗教育住房等紧迫民生，保障公平获取（equitable access）；... 4. 长远可持续（Sustainability）：平衡短期商业逐利与生态长远存续（sustainable development）。",
+        "note": "选项2结合了财政机会成本与长远可持续引擎，既作让步又正面扣住太空探索与地球民生的关系；选项0偏离议论文论证重心，选项1完全放弃讨论航天预算。",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "7.5 分无痕指代衔接术（Cohesive Referencing）：用 Such preventive investment... / This short-sighted cutback... / Left unchecked, such misinformation... 把前一句的整件事优雅打包成后一句的主语，上下句像齿轮一样死死咬合！",
+        "note": "选项1使用 'Such green infrastructure investment' 对前句 'building protected cycle lanes' 进行概括性指代衔接；选项0使用机械连接词 Secondly/moreover，选项2语义转折偏题。",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "1. 动名词短语作主语 = 第三人称单数：Allocating public funds to rural clinics mitigates... 2. 不及物动词零被动：proliferate / plummet / fluctuate / stem from 绝不写 is proliferated；3. 告别 Comma Splice：两个独立主谓句之间要么用分号 ;，要么加并列/从属连词...",
+        "note": "选项0动名词主语配单数并列谓语 bridges 和 fosters，无语法错误；选项1存在不及物动词误用被动 (are proliferated) 及 comma splice；选项2主谓不一致 (Funding... preserve)。",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "...across ageing metropolitan populations; left unchecked, this caseload surge proves deeply detrimental to... / ...such upstream preventive investment effectively mitigates... / Allocating a substantially higher proportion... builds...",
+        "note": "示范段通过分号及 'this caseload surge'、'such upstream preventive investment' 衔接上文，且在动名词主语和概括性指代主语后严格使用单数谓语 builds / proves / mitigates。",
+        "unitKey": "L5.12/microReading::cc"
+      },
+      {
+        "answer": "Allocating more public tax revenue toward preventive healthcare mitigates hospital overcrowding and fosters equitable community wellbeing.",
+        "evidence": "中文要求：将更多公共税收划拨给预防性医疗，能够减轻医院拥挤并促进公平的社区福祉。句法主干：动名词短语主语 Allocating more public tax revenue toward preventive healthcare + 并列单数谓语 mitigates hospital overcrowding and fosters equitable community wellbeing。",
+        "note": "排除语法错误干扰项 equitably community 与 mitigate hospital。",
+        "unitKey": "L5.12/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Unverified rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public trust.",
+        "evidence": "中文要求：未经核实的谣言在网上迅速泛滥；若放任不管，此类不实信息对公众信任极为有害。句法主干：分号连接两个独立分句 Unverified rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public trust.",
+        "note": "排除不及物动词误用被动干扰项 are proliferated 与词性错误干扰项 detrimentally to。",
+        "unitKey": "L5.12/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Funding free local museums preserves cultural heritage and builds a more cohesive and sustainable city.",
+        "evidence": "中文要求：资助免费地方博物馆既能保护文化遗产，又能构建更具凝聚力和可持续性的城市。句法主干：动名词短语主语 Funding free local museums + 并列单数谓语 preserves cultural heritage and builds a more cohesive and sustainable city。",
+        "note": "排除主谓不一致干扰项 preserve cultural 与词性错误干扰项 cohesively city。",
+        "unitKey": "L5.12/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "allocate",
+        "evidence": "zhChain: 将财政专项资金划拨给偏远乡村数字化课堂建设；sentenceTemplate: Choosing to [0] state funding toward rural digital classrooms...",
+        "note": "wordBank 中与“划拨（资金）”及搭配 toward 对应的是 allocate。",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "equitable",
+        "evidence": "zhChain: 确保每位学童享有公平合理的优质教育机会；sentenceTemplate: ...and ensures [1] educational access.",
+        "note": "wordBank 中修饰 educational access 且意为“公平合理的”词为 equitable。",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: assign government money to -> paraphraseOption[2]: allocate public funds toward",
+        "note": "assign government money to 与 allocate public funds toward 同义。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: reduce severe disaster risks -> paraphraseOption[0]: mitigate disaster risks",
+        "note": "reduce severe disaster risks 与 mitigate disaster risks 同义。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: harmful and damaging to -> paraphraseOption[3]: detrimental to",
+        "note": "harmful and damaging to 与 detrimental to 同义。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: multiply and spread wildly -> paraphraseOption[1]: proliferate rapidly",
+        "note": "multiply and spread wildly 与 proliferate rapidly 同义。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

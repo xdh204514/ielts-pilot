@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Overall, glass recycling is a cyclical process comprising six main stages, starting with bottle collection and ending with retail delivery.",
+        "note": "Matches cyclical process, six main stages, and start/end points (bottle collection to retail delivery).",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Surface seawater evaporates under sunlight and rises into cooler air to form rain clouds.",
+        "note": "Uses present simple active voice, appropriate for natural processes without human intervention.",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Once dried in the sun, the tea leaves are rolled gently prior to being packed into boxes.",
+        "note": "Accurately links the three tea processing steps using 'Once + past participle' and 'prior to being + past participle'.",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Subsequently, the rising steam moves across cool metal coils, where it cools rapidly and condenses into pure liquid water drops.",
+        "note": "'cool metal coils' corresponds to 低温金属盘管 (index 1).",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "answer": "Overall, the diagram illustrates a linear manufacturing process comprising seven main stages, beginning with raw clay extraction.",
+        "evidence": "中文要求：总体而言，该图展示了一个包含七个主要阶段的线性制造流程，始于黏土开采。句法主干：Overall, S + V + O (process) + comprising ..., beginning with ...",
+        "note": "Excluded distractors 'began with clay' and 'comprising of seven'.",
+        "unitKey": "L5.5/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Once sorted by colour and crushed into pieces, the recycled plastic is thoroughly washed to purify the raw material.",
+        "evidence": "中文要求：回收塑料一旦按颜色分拣并粉碎成碎片，就会被彻底清洗以提纯原料。句法主干：Once + past participle phrase, S + is thoroughly washed + to V.",
+        "note": "Excluded distractors 'once sorting' and 'washes thoroughly'.",
+        "unitKey": "L5.5/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Subsequently, the finished bottles are labelled prior to being packaged and distributed to local supermarkets.",
+        "evidence": "中文要求：随后，成品瓶子在被包装并配送到当地超市之前，会贴上标签。句法主干：Subsequently, S + are labelled + prior to being + V-ed and V-ed.",
+        "note": "Excluded distractors 'prior to package' and 'are distributing'.",
+        "unitKey": "L5.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "condense",
+        "evidence": "上升的水蒸气遇冷凝结成细小雨滴 / After rising water vapour cools to [0] into rain droplets",
+        "note": "Infinitive 'condense' follows 'cools to' from the word bank.",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "distributed",
+        "evidence": "最终洁净水被配送至城市千家万户 / collected reservoir water is purified and [1] to urban households.",
+        "note": "Past participle 'distributed' completes the passive construction 'is purified and distributed'.",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "consists of eight stages <-> comprises eight stages",
+        "note": "Direct paraphrase match at index 3.",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "after that step <-> subsequently",
+        "note": "Direct paraphrase match at index 1.",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "before it is packed <-> prior to being packaged",
+        "note": "Direct paraphrase match at index 2.",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "sent out to shops <-> distributed to local retailers",
+        "note": "Direct paraphrase match at index 0.",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

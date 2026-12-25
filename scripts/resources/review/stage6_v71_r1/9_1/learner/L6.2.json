@@ -1,0 +1,215 @@
+{
+  "unitId": "L6.2",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰、坡度贴合上节短句训练，生词均有词卡与译文；解析讲清了正确项，若顺带对比Part 2/3时长更有帮助。",
+        "itemId": "L6.2/slide/L6.2_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三组态度壳与题干清晰，解析逐项辨析了全部选项；仅例句中venues未注释，go-to在解析里才释义。",
+        "itemId": "L6.2/slide/L6.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接上节过去时自然引入今昔对比，指令与注释到位；解析讲清了whereas，若略提另两项连词区别更佳。",
+        "itemId": "L6.2/slide/L6.2_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节重音与中文释义准确，附a hectic schedule/week高频搭配，口语实用度高。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用un-+wind词根拆解并标注替换relax，音标重音清晰，便于区分读音并快速记住放松解压义。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英美拼写对照（cosy/cozy）与室内场景提示清楚，音标重音准确，符合A2-B1词汇进阶坡度。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和释义清晰，点明了形容街区、市场或色彩的常见语境，易于直接套入Part 1日常话题。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明名动双词性及第二音节重音，词义紧贴日常上下班通勤语境，可直接用于本课口语输出。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借词族priority引出词义并标清四音节重音与英式拼写，坡度合适；若附美式拼写提示更全。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "reason+-able构词拆解直观，音标与释义准确，贴合A2-B1水平并直接辅助本课微阅读理解。",
+        "itemId": "L6.2/vocab/lex:read:reasonable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚，但微阅读达835词且不分段、长句多，含约30个无注释B2-C1词且译文仅摘前半段，坡度过陡。",
+        "itemId": "L6.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，三句9-13词贴合上节短句节奏，复用本课词卡与态度壳并附逐句中文译文，跟读无障碍。",
+        "itemId": "L6.2/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "今昔对比跟读指令清晰、句长适中；仅workload与stay sharp未单独注释，需借逐句译文理解。",
+        "itemId": "L6.2/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与词块清晰、生词均已学；但提示直接剧透全句，且未解析干扰项are和to unwinding错因。",
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣今昔对比公式，生词全覆盖；提示写明了used to+原形与prioritise+动名词，略缺干扰项错因。",
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组近义替换均对应本课词卡，英文题干浅显并附中文与替换类型，能扎实巩固口语换词反应。",
+        "itemId": "L6.2/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写句长适中且全为本课核心词，提示特意标出音节数与英式-ise拼写，避免拼写误判，很贴心。",
+        "itemId": "L6.2/drill/5:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "六段排版与13题定位解析清晰（q8引文微偏）；但无keyVocab，pellets/shredded等生词偏多。",
+        "itemId": "L6.2/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课口语板块承接L6.1的短句与过去时训练，仅新引入1个今昔对比多时态句型（used to...whereas nowadays...），板书、词卡和口语/听写练习指令清楚、坡度友好；主要痛点集中在两篇阅读：微阅读长达约835词且不分段、无注释B2-C1生词过多且中文译文不完整；耐力阅读完全缺少keyVocab注释，对A2-B1学习者生词压力过大。另造句练习可补充干扰项错因解析。",
+      "newGrammarPoints": [
+        "used to + 动词原形与 whereas nowadays 今昔对比多时态句型"
+      ],
+      "vetoes": []
+    }
+  }
+}

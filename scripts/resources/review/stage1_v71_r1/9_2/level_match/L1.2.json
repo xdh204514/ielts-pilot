@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.2",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s1",
+        "note": "选“3 个音节”。讲解里已经把 apartment 拆成了 a·part·ment 三拍，题干和例句用词（small, near, train 等）和目标词 apartment、station 都容易看懂，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s2",
+        "note": "选“名词”。根据 -ment 后缀提示和冠词 a 后的语境，能顺利判断 movement 是名词，quick 和例句词汇也都在 A2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/slide/L1.2_s3",
+        "note": "选“形容词”。根据 -able 后缀和 be 动词后的表语位置可以判断 comfortable 是形容词，句子（chair, very）都很基础。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/microReading",
+        "note": "选“南站附近”。原文第一句“near the south station”直接对应答案，文中出现本课目标词（apartment, station, comfortable, active, question, effective, movement, possible）以及 wooden, hall, daily 等基础词，A2 水平可以读懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/0:minimal_pair",
+        "note": "最小对立词辨音延续了上一课 L1.1 的训练，/e/ 和 /æ/ 的发音提示很清楚，不认识的 beg 也直接给出了中文释义“恳求”，没有理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/1:guided_listening_cloze",
+        "note": "填入“apartment”。提示明确指出需要以 -ment 结尾的单数可数名词，句子里的 rented, quiet, south, station 都能理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/2:svo_spotter",
+        "note": "主语选 train（或 The train），谓语动词选 leaves，核心宾语选 station。句子词汇（train, leaves, station, noon）简单，中文指令要求明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/3:dual_mode_sentence_builder",
+        "note": "拼句顺序：this chair + is + very comfortable。干扰项（are, very comfort）容易区分，词块和中文提示都很清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/4:dual_mode_sentence_builder",
+        "note": "拼句顺序：any student + can answer + that simple question。干扰项（those simple question, can answers）考查单复数和情态动词后接原形，符合 A2 水平，没有生词卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.2/drill/5:paraphrase_reflex",
+        "note": "配对：effective — working well；comfortable — pleasant to use；possible — able to happen；movement — change of position。四个原词均为本课目标词，改写短语用词基础（happen, position, pleasant, working well），可以顺利配对。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

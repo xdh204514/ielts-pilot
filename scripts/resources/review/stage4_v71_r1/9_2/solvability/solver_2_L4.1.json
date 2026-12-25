@@ -1,0 +1,100 @@
+{
+  "solver": 2,
+  "unitId": "L4.1",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Now, if you return to the reception desk and walk past the ticket office towards the gift shop... / 每讲完一两个建筑，说话人常会用 Now, back at the main entrance... 或 If you return to the reception desk... 重置起点，笔尖必须立刻按回该基准点。",
+        "note": "Option index 2 corresponds to \"Reception Desk\".",
+        "unitKey": "L4.1/slide/L4.1_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "adjacent to / right next to 表示紧挨隔壁（在走廊或道路的同一侧，中间不隔路） / 图书馆同侧北边紧挨着 A 室",
+        "note": "Option index 0 corresponds to \"A 室\".",
+        "unitKey": "L4.1/slide/L4.1_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "At the junction where the pine trail meets the river, turn left towards the wooden café on the bend.",
+        "note": "Option index 1 corresponds to \"right on the bend\".",
+        "unitKey": "L4.1/slide/L4.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "The warm tropical flower house sits immediately adjacent to the stone toolshed on the east side.",
+        "note": "Option index 0 corresponds to \"the stone toolshed\".",
+        "unitKey": "L4.1/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "immediately adjacent to -> right next door to",
+        "note": "Option index 0 corresponds to \"right next door to\".",
+        "unitKey": "L4.1/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "directly opposite the pond -> facing across the water",
+        "note": "Option index 2 corresponds to \"facing across the water\".",
+        "unitKey": "L4.1/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "where the two trails meet -> at the path junction",
+        "note": "Option index 1 corresponds to \"at the path junction\".",
+        "unitKey": "L4.1/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "not far past reception -> just beyond the front desk",
+        "note": "Option index 3 corresponds to \"just beyond the front desk\".",
+        "unitKey": "L4.1/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Walk north from the Main Entrance to Reception, then look east past the Toolshed. The Glass Orchid House sits immediately adjacent to the Toolshed on the east boundary.",
+        "note": "Toolshed is at (3,3); east boundary on the same row is slot B at (4,3), option index 1.",
+        "unitKey": "L4.1/drill/4:map_labelling::place0"
+      },
+      {
+        "answer": "4",
+        "evidence": "From Reception, walk straight north past the Circular Pond right to the northern edge of the park. The Bamboo Tea Pavilion stands directly north of the Circular Pond.",
+        "note": "Circular Pond is at (2,1); directly north on the northern edge is slot E at (2,0), option index 4.",
+        "unitKey": "L4.1/drill/4:map_labelling::place1"
+      },
+      {
+        "answer": "5",
+        "evidence": "Finally, back at the Main Entrance, follow the southern path all the way into the south-west corner for the Herb Garden.",
+        "note": "South-west corner is slot F at (0,4), option index 5.",
+        "unitKey": "L4.1/drill/4:map_labelling::place2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Just north of the Main Entrance is the Ticket Desk. The new Cloakroom is immediately adjacent to the Ticket Desk on its west side, before you enter the Central Corridor.",
+        "note": "Ticket Desk is at (2,3); immediately west is slot A at (1,3), option index 0.",
+        "unitKey": "L4.1/drill/5:map_labelling::place0"
+      },
+      {
+        "answer": "3",
+        "evidence": "Walk straight north through the Central Corridor and head into the far north-east corner of the floor for the Marine Room.",
+        "note": "Far north-east corner is slot D at (4,0), option index 3.",
+        "unitKey": "L4.1/drill/5:map_labelling::place1"
+      },
+      {
+        "answer": "5",
+        "evidence": "Then, back at the Main Entrance, go east past the Gift Shop. The Children's Zone occupies the south-east corner right next door to the Gift Shop.",
+        "note": "Gift Shop is at (3,4); south-east corner next door is slot F at (4,4), option index 5.",
+        "unitKey": "L4.1/drill/5:map_labelling::place2"
+      },
+      {
+        "answer": "The wooden tea pavilion stands directly opposite the old stone mill and adjacent to the rose garden.",
+        "evidence": "木制茶亭坐落在老石磨坊的正对面，并且紧挨着玫瑰园。",
+        "note": "Ordered from chunkPool excluding distractors \"corridor junctions\" and \"on circular reception\".",
+        "unitKey": "L4.1/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

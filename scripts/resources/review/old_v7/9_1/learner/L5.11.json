@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.11",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和解析清楚，例句带中译；但快测选项含daunting、lucrative、mandate等未注C1词。",
+        "itemId": "L5.11/slide/L5.11_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，但快测选项含rigid、penalise、alleviate等未注词，且解析未说明C项错因。",
+        "itemId": "L5.11/slide/L5.11_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、例句中译与全中文快测解析均很清楚，逻辑坡度平缓；仅说明区impose/mandatory未单注。",
+        "itemId": "L5.11/slide/L5.11_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解、音节与核心搭配be attributable to清晰实用，贴合本课难度。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确提示动词“雪上加霜”义及被动搭配be compounded by，帮A2-B1避开熟词误解。",
+        "itemId": "L5.11/vocab/starter:rvocab:0781",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用已知词legal联想法记词，给出替换make a law与legislate against搭配，很清晰。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根注释和中文释义简明清楚，契合本课政府财政补贴语境。",
+        "itemId": "L5.11/vocab/starter:rvocab:1504",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根提示到位，标明替换carry out及常见宾语搭配，易学易用。",
+        "itemId": "L5.11/vocab/starter:rvocab:0189",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拆解terr“震慑”记忆点强，给出的act as a strong deterrent搭配实用。",
+        "itemId": "L5.11/vocab/starter:rvocab:2504",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借concert“协奏曲”联想“协同一致”非常巧妙，搭配concerted efforts清晰。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "超纲C2词密集(ring-fenced/paediatric等)无单注，42词长句与倒装使难度陡升；理解题解析清晰。",
+        "itemId": "L5.11/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现第2页成因句型，词块和提示清晰；但未说明干扰项compounding为何错用主动。",
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "produce作“果蔬”无注；由while从句进阶到while+V-ing略有跨度，且缺干扰项错因说明。",
+        "itemId": "L5.11/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长适中，明确提示动名词单数主语配requires，纠错帮助大；仅safeguards未单注。",
+        "itemId": "L5.11/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "模板和中文链清晰，但干扰项cyclical/negligible未注，且缺单独错因解析。",
+        "itemId": "L5.11/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用基础表达精准锚定本课4组核心词伙，释义和改写类型清晰，过渡平缓。",
+        "itemId": "L5.11/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作指令与清单清晰，但缺话题词提示；范文无译文且超纲词密集，legislate用法与词卡不一。",
+        "itemId": "L5.11/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦报告类大作文结构与7个核心词伙，仅显式引入1个“概括性同位语+过去分词”递进句型（动名词主语与while+V-ing属前期语法复现），未触发新语法超载；指令整体清晰，但微阅读与写作范文存在较多未注释的C1/C2超纲词（如ring-fenced、paediatric、eco-levies、opt-in defaults），且微阅读出现42词长句与未讲解的Only when倒装句，造成局部坡度偏陡。",
+      "newGrammarPoints": [
+        "概括性同位语+过去分词短语（..., a problem/trend further compounded by...）"
+      ],
+      "vetoes": []
+    }
+  }
+}

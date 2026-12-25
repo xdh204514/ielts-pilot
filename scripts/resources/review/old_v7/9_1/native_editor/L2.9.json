@@ -1,0 +1,211 @@
+{
+  "unitId": "L2.9",
+  "stageId": "stage_2",
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "heavy baggage为宾语却误标为signal；解析称reception“没有字母i”表述欠准。",
+        "itemId": "L2.9/slide/L2.9_s1",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "light refreshments为宾语却误标为signal；例句说行程表包含茶点搭配略生硬。",
+        "itemId": "L2.9/slide/L2.9_s2",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "例句美拼harbor与题干英式coach不统一；browse souvenirs略生硬。",
+        "itemId": "L2.9/slide/L2.9_s3",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 4,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "i+tin(旅途)+er+ar+y属误拆，实为词根itiner-(旅途)+-ary。",
+        "itemId": "L2.9/vocab/starter:listen:0218",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "pass+enger(人)非公认构词，无-enger后缀，实源于passage+-er增音n。",
+        "itemId": "L2.9/vocab/starter:listen:0116",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "bag+gage误把音节切分当词缀，实为bag双写g加后缀-age，无gage后缀。",
+        "itemId": "L2.9/vocab/starter:listen:0089",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-FOLK-ETYMOLOGY"
+        ]
+      },
+      {
+        "comment": "词根拆分略粗，实为re-+cept(取)+-ion，与receive同源而非cep单表接收。",
+        "itemId": "L2.9/vocab/starter:listen:0204",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.9/vocab/v6:vocab:L2.9:05",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.9/vocab/starter:listen:0206",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.9/vocab/v6:vocab:L2.9:07",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词宜作insure+-ance（in-+sure表确保），略作in+sur不够严谨。",
+        "itemId": "L2.9/vocab/starter:listen:0014",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "须知用一般现在时且panoramic ocean scenery搭配生硬；to enjoy为宾补非修饰语。",
+        "itemId": "L2.9/microReading",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 4,
+          "naturalness": 3,
+          "translation_accuracy": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "/ɪn/非央元音；句尾desk的/k/后无辅音，reception的/p/在词中非句尾，语音提示有误。",
+        "itemId": "L2.9/drill/0:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "refreshments表茶点通常仅作复数，称“可数复数”欠准；itinerary含茶点略生硬。",
+        "itemId": "L2.9/drill/1:sentence_dictation",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "零冠词亦可接不可数名词，“必填可数复数”略绝对；harbor为美式拼写。",
+        "itemId": "L2.9/drill/2:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 4,
+          "grammar_accuracy": 5,
+          "naturalness": 4,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "travel为名词作定语，personal travel非形容词短语；零冠词亦可接复数名词。",
+        "itemId": "L2.9/drill/3:guided_listening_cloze",
+        "scores": {
+          "annotation_accuracy": 2,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": [
+          "N-ANNOTATION-ERROR"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L2.9/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "annotation_accuracy": 5,
+          "grammar_accuracy": 5,
+          "naturalness": 5,
+          "translation_accuracy": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

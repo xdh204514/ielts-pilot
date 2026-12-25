@@ -1,0 +1,81 @@
+{
+  "lessonId": "L1.7",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s1",
+        "note": "作答：forty。题目考查本课“分清 -teen 与 -ty 重音”目标，讲解和例句用词基础（discount 为本课目标词），中文题干清晰，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "note": "作答：0833。题目考查本课 oh 与 double 的数字转写规则，中文题干与选项清晰，无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s3",
+        "note": "作答：1 位数字 + 2 个字母。讲解中已给出 postcode、surname、avenue 等本课目标词并说明英式两段邮编格式，题目直接考查该知识点，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/microReading",
+        "note": "作答：星期一。短文使用已学的一般过去时（L1.6）和 A2 基础词汇，目标词（Avenue、surname、number、postcode、deposit、discount、minutes）均在上下文中自然出现，能顺利定位 \"on Monday morning\" 并完成作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/0:minimal_pair",
+        "note": "最小对立词辨音（pay/bay、cap/cab、bat/bad）对应本课字母拼读防混（P/B、T/D）教学目标，且每个词均附带音标和中文释义，无任何理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/1:sentence_dictation",
+        "note": "作答：[0] fifteen，[1] thirty。句子词汇（student、discount、percent、days）均在 A2 及本课目标词范围内，考查本课 -teen 与 -ty 的辨音目标，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/2:sentence_dictation",
+        "note": "作答：[0] 0744。提示明确说明按规范填写 4 位数字，句中 shop、booking、number 均为 A2 基础词或本课目标词，重点考查 oh 与 double 的听力转写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/3:guided_listening_cloze",
+        "note": "作答：postcode。句意和提示清晰，at the bottom of 为 A2 常见表达，考查本课核心目标词 postcode 的听写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "note": "作答：The buses run every ten minutes. 考查一般现在时主谓一致（L1.6 已学）与本课目标词 minute 的复数搭配，词块清晰，无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/5:dual_mode_sentence_builder",
+        "note": "作答：Please write your surname and home postcode on this form. 祈使句与本课目标词 surname、postcode 的组合符合 A2 水平，干扰项设计合理，指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/6:sentence_dictation",
+        "note": "作答：[0] 02555。句中 library、help line 易于理解，中文提示明确要求写出 5 位阿拉伯数字，考查本课 oh 与 triple 的连读转写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/7:sentence_dictation",
+        "note": "作答：[0] surname，[1] postcode。句子结构简单，spell、check、home 均为基础词，直接考查本课两个核心目标词的听音拼写。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

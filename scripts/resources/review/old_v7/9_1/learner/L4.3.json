@@ -1,0 +1,202 @@
+{
+  "unitId": "L4.3",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚，三组同义转换易懂；讲解中 severe、instructors 未注中文。",
+        "itemId": "L4.3/slide/L4.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四大高频词与口语释义对应直观，例句注释全，解析还提醒了拼写和发音，很好懂。",
+        "itemId": "L4.3/slide/L4.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接被动转换自然，题干字数限制明确，解析把词性不符和重复抄词两类错因讲得很透。",
+        "itemId": "L4.3/slide/L4.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分、词根联想与近义词对照清楚，贴合本课听力场景，A2/B1 容易记住。",
+        "itemId": "L4.3/vocab/starter:rvocab:0457",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，并补充了口语常见替换 put back/delay，实用且无理解障碍。",
+        "itemId": "L4.3/vocab/v6:vocab:L4.3:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟词 short 推导名词词义非常顺滑，对应 lack 等同义词清晰好记。",
+        "itemId": "L4.3/vocab/v6:vocab:L4.3:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借熟词 vacation 记词根 vac 很友好，兼顾房间与职位两种义项和名词派生。",
+        "itemId": "L4.3/vocab/v6:vocab:L4.3:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、词根与常见口语替换 once a year/yearly 对应清楚，易于掌握。",
+        "itemId": "L4.3/vocab/starter:rvocab:2577",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重点提醒中间字母 pli 避免拼混，配音标和免费赠送释义，非常实用。",
+        "itemId": "L4.3/vocab/v6:vocab:L4.3:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根形象、音节清晰，并列出 ban/forbid 等高频替换词，无阅读负担。",
+        "itemId": "L4.3/vocab/starter:rvocab:0266",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用熟词 novel 联想词根很清晰，补齐 refurbish 替换词，好记好用。",
+        "itemId": "L4.3/vocab/starter:rvocab:1940",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "多句超30词且含 bylaws/timber/aquatics 等大量未注超纲词，坡度陡升；题目解析清楚。",
+        "itemId": "L4.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "含 refreshments、induction 等未注词；第4对方向倒置且错标“上下义归纳”，易困惑。",
+        "itemId": "L4.3/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "含 acute、tripods 等未注词；第2对均为名词却标“词性转换”，易误导。",
+        "itemId": "L4.3/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双空听写清晰、坡度友好；句中 induction 未注，“央元音”略专业且未提示拼写坑。",
+        "itemId": "L4.3/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现前文例句结构，所有词汇均已学过，语法槽位与 lack of 同义提示非常清晰实用。",
+        "itemId": "L4.3/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与主从句顺序提示非常清楚，避免中式语序错误，综合运用三个目标词，收尾难度刚好。",
+        "itemId": "L4.3/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦听力同义改写策略与8个高频词，未引入新的独立语法点（主动/被动转换在上一课 L4.2 已涉及），指令总体清晰，方法页、词卡及听写/填空/造句练习坡度合理。主要短板在于微阅读（L4.3/microReading）篇幅与句长骤增（多句30–36词）且密集堆积约20个未注 B2–C2 词（如 bylaws、timber beams、aquatics、inductions、non-marking、Municipal 等），对 A2/B1 学习者造成明显阅读断层；此外两组四连配练习存在若干未注超纲词及 ruleType 误标（“上下义归纳”“词性转换”与实际配对不符）。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.3",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/slide/L5.3_s1",
+        "note": "选择 C（\"Domestic water consumption rose rapidly from 12% in India to 64% in the UK.\"）。因为题目明确是仅展示 2023 年数据的静态表格，没有时间跨度，不能使用 rose rapidly 这类动态趋势动词；选项 A 和 B 均符合静态表达且主语与百分比搭配正确。题干与选项词汇均在 B2 范围内，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/slide/L5.3_s2",
+        "note": "选择 A（\"as high as that in Village B\"）。前面主语是单数名词短语 The literacy rate，需要用单数代词 that 指代以保证比较对象对等；those 仅用于复数，而 Village B itself 则把百分比和地点本身直接比较。词汇 literacy rate 属于雅思 B2 常见词汇，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/slide/L5.3_s3",
+        "note": "选择 B（\"前面并列项与后面数值必须按先后顺序严格一一对应，数量也完全相等\"）。这是 respectively（分别地）的核心用法要求，题干与选项中文表述清晰，可顺利作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/microReading",
+        "note": "选择 C（\"先点明榜首主导与悬殊落差，再算两倍至三倍横向差距，最后用分别对应副词打包中游项并收束极小占比项\"）。原文先用 dominate 和 disparity 点明主题，再用 twofold 与 nearly triple 算倍数，最后用 respectively 打包交通和医疗，并用 marginal / negligible 收尾。虽有个别偏 C1 词（如 outstripping、discretionary），但结合上下文和本课目标词完全不影响理解与作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/0:dual_mode_sentence_builder",
+        "note": "可顺利拼出：\"Housing expenditure dominates metropolitan household budgets at 44%, whereas entertainment constitutes only a marginal 5%.\" 干扰项 \"increased to 44%\"（动态动词）和 \"constitutes for\"（多余介词）易于排除。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/1:dual_mode_sentence_builder",
+        "note": "可顺利拼出：\"At 82%, the proportion of water used for agriculture in India was more than twice as high as that in France.\" 干扰项 \"twice higher than France\" 与 \"those in France\" 均可依据本课教学要点排除。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/2:dual_mode_sentence_builder",
+        "note": "可顺利拼出：\"Healthcare and education constituted moderate shares of public spending, at 18% and 15% respectively, while defence spending remained negligible.\" 干扰项 \"respective at 18% and 15%\" 与 \"was 18% country\" 可轻松排除。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/3:causal_chain_builder",
+        "note": "可顺利填入 [0]=disparity、[1]=negligible，完整句子为：\"The table reveals a stark disparity in educational spending, as rural tutoring expenditure remains almost negligible at 2%.\"（注：zhChain 中提到的第二条“城市家庭将近四分之一预算投入课外辅导”未在英文句模板中体现，但不影响完成填空。）",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/4:paraphrase_reflex",
+        "note": "可顺利完成四组配对：makes up 36% of -> constitutes 36% of；a huge gap between -> a stark disparity between；too tiny to matter -> almost negligible；in the exact order listed -> respectively。全部对应本课目标词与核心表达。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.3/drill/5:paragraph_writing",
+        "note": "表格数据清晰，要求明确，可按要求写出 88 词主体段（包含榜首、两倍以上差距、constitute 与 respectively）：\"In 2024, spending on park tree care dominates municipal green-space budgets across all three cities, constituting 52% in Oslo, 48% in Dublin, and 44% in Milan. However, clear disparities emerge in secondary categories: Oslo's allocation for cycle trails (28%) was more than twice as high as that in Milan (13%), whereas sports courts in Milan (39%) more than doubled Oslo's 17%. Meanwhile, cycle trails and sports courts constituted moderate shares in Dublin at 24% and 26% respectively, while fountains remained negligible across all cities at 2% to 4%.\"",
+        "stuckWords": []
+      }
+    ]
+  }
+}

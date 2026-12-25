@@ -1,0 +1,30 @@
+{
+  "round": 1,
+  "sceneId": "scene_environment_wildlife",
+  "result": {
+    "checkedCount": 70,
+    "rejected": [
+      {
+        "reason": "Inaccurate Chinese gloss: '风化作用' corresponds to 'weathering' rather than 'erosion' (侵蚀作用), and in the context 'Coastal erosion' it is coastal rather than soil erosion ('土壤侵蚀').",
+        "word": "erosion"
+      },
+      {
+        "reason": "Wrong answer variant for wordLimit 'ONE WORD AND/OR A NUMBER': unhyphenated 'thirty five' is two words (violating the limit); also zh '百分之三十五' includes 'percent', which already appears in contextAfter.",
+        "word": "35"
+      },
+      {
+        "reason": "Wrong answer variants for wordLimit 'ONE WORD AND/OR A NUMBER': 'two hundred and fifty' (4 words) and 'two hundred fifty' (3 words) exceed the one-word-or-number limit.",
+        "word": "250"
+      },
+      {
+        "reason": "Context/audio mismatch: contextBefore states 'during the monsoon', whereas speakText states 'during the wettest week' without mentioning a monsoon, making the cue inconsistent with the audio.",
+        "word": "12.5"
+      },
+      {
+        "reason": "Wrong answer variants for wordLimit 'ONE WORD AND/OR A NUMBER': 'one thousand two hundred' (4 words) and 'twelve hundred' (2 words) exceed the one-word-or-number limit.",
+        "word": "1,200"
+      }
+    ],
+    "summary": "Reviewed all 70 IELTS Listening spelling items for scene_environment_wildlife; 65 items passed and 5 items were rejected for inaccurate Chinese gloss (erosion), multi-word answer variants violating 'ONE WORD AND/OR A NUMBER' (35, 250, 1,200), and context/audio cue mismatch (12.5)."
+  }
+}

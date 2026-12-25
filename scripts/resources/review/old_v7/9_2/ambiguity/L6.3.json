@@ -1,0 +1,147 @@
+{
+  "unitId": "L6.3",
+  "stageId": "stage_6",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/slide/L6.3_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q7"
+      },
+      {
+        "alternativeAnswer": "thaw",
+        "ambiguous": true,
+        "counterArgument": "题干要求 ONE WORD ONLY 且填入 'once an ice margin begins to [0].'。原文 B 段紧接目标句的下一句即用 'within days of thawing out' 指代同一冰缘融化过程，E 段亦原词出现 'thaw'（'melting ice margins expose artefacts ... during brief August thaw windows'），将 melt 与 thaw 互换使用。'thaw' 作为不及物动词填入 'once an ice margin begins to thaw' 语法完全成立、词数符合 ONE WORD ONLY、原词见于原文且语义与 melt 等价，但未被列入 acceptedAnswers。",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q8"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q9"
+      },
+      {
+        "alternativeAnswer": "chemical",
+        "ambiguous": true,
+        "counterArgument": "题干要求 NO MORE THAN TWO WORDS，句子为 'Wooden bowls are soaked in [0] solutions before vacuum freeze-drying so their cell walls do not warp.'，其中 'solutions' 对应原文 F 段的 'bath(s)'。F 段紧邻聚乙二醇浸泡句的前一句明确将此处理浴称为 'chemical bath'（'before any chemical bath touches the artefact. Conservators therefore immerse wooden objects in polyethylene glycol baths...'）。由于题干未限定必须写出具体化合物学名且保留了中心名词 'solutions'，填入原文原词 'chemical' 构成 'soaked in chemical solutions' 满足词数限制（1词≤2词）、语法自然且忠实于原文，但未列入 acceptedAnswers。",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.3/drill/5:reading_endurance_sprint::L6.3_sp_q13"
+      }
+    ]
+  }
+}

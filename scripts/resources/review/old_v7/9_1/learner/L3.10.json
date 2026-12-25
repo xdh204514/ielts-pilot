@@ -1,0 +1,191 @@
+{
+  "unitId": "L3.10",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "方法指令清晰，例句高亮和解析到位，从单选过渡平滑；仅自测干扰项中 timber、revenue 等超纲词未注释。",
+        "itemId": "L3.10/slide/L3.10_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清晰；但自测选项含 vulnerable、devastating 等多个未注释超纲词，辨析略吃力。",
+        "itemId": "L3.10/slide/L3.10_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "避坑规则直白好懂，例句生词均配标注翻译，中文自测题和解析清楚指出 whereas 前后主语归属。",
+        "itemId": "L3.10/slide/L3.10_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词根拆分清晰，联系同源词 same 并点出多选并列信号用法，易记实用。",
+        "itemId": "L3.10/vocab/starter:rvocab:0509",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节释义清楚，特别提醒区分 complement 与形近词 compliment，对 A2-B1 很实用。",
+        "itemId": "L3.10/vocab/starter:rvocab:0049",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚，补充固定搭配 detrimental to = harmful to，降低记忆难度。",
+        "itemId": "L3.10/vocab/starter:rvocab:0397",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借熟词 elevator 联想词根 levi，释义贴合本课语境，音节与音标清晰易学。",
+        "itemId": "L3.10/vocab/starter:rvocab:0015",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借熟词 terror 解释词根，词性与中文释义明确，符合本课阅读话题需求。",
+        "itemId": "L3.10/vocab/starter:rvocab:2504",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根助记直观，给出常见替换词 practical，释义清晰，难度衔接自然。",
+        "itemId": "L3.10/vocab/starter:rvocab:0529",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用城墙下挖地道比喻词义非常形象，补充近义词 weaken，记忆负担低。",
+        "itemId": "L3.10/vocab/starter:rvocab:0336",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "超纲生词密集且长难句陡升；理解题解析错引不存在的原文 pollinators 等词，核对易困惑。",
+        "itemId": "L3.10/microReading",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短语配对紧扣本课核心词，标明替换类型和中文释义很有帮助；仅 fauna 一词对 A2-B1 较生僻。",
+        "itemId": "L3.10/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和解析清楚，句长合适；但作答前 permeable、runoff、flash flooding 无注释，理解略吃力。",
+        "itemId": "L3.10/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚，解析定位准但未析错项；文中含 asphalt、aquifers、clogs 等大量未注释超纲词。",
+        "itemId": "L3.10/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "分步提示和解析清晰，复现前题语境坡度较好；但 aggregates、grit、clogs 等工程词无注释。",
+        "itemId": "L3.10/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与句型支架清楚，所有词块均为本课已学核心词或熟词，干扰项设计合理，易于巩固。",
+        "itemId": "L3.10/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为 Stage 3 阅读题型策略课（5选2多选与句首配句尾），未引入新语法点（微阅读中的倒装、强调句与分词结构属前置语法复现）。方法讲解、词汇卡及拼句题对 A2–B1 友好，但微阅读与多题靶场充斥大量未注释的 C1–C2 生态与土木工程词（如 derelict、transpiring、hawthorn、fly-tipping、asphalt、aquifers、shear forces、clogs），且微阅读长句嵌套过密、理解题解析错误引用了原文不存在的 pollinators 与 soil health，明显影响自学体验。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

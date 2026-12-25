@@ -1,0 +1,75 @@
+{
+  "lessonId": "L2.4",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.4/slide/L2.4_s1",
+        "note": "作答：选第3项 attract。按本课讲的“跳过名词后的 -ed 介词短语”，designed by innovative engineers 是修饰 Products 的后置定语，主干谓语是 attract。题干与选项中生词仅涉及本课目标词 innovative，其余均为 A2/B1 基础词，可顺畅理解并作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.4/slide/L2.4_s2",
+        "note": "作答：选第2项 assembled。vehicles（汽车）与 assemble（组装）是被动关系（“由智能机器人组装的汽车”），故填 -ed 形式 assembled。题干已有中文翻译提示，词汇与语法均无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.4/slide/L2.4_s3",
+        "note": "作答：选第1项 reducing。逗号后需要用现在分词表示主句自然带来的结果（“从而缓解了严重的道路拥堵”）。题中 congestion 等词有中文括号提示，其余均为基础词，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.4/microReading",
+        "note": "作答：选第1项 meet。虽然结合第一课时的“跳过 -ed 短语找真谓语”规则能选出第一句的主干谓语 meet，但整段英文阅读原文中存在大量未作注释的 B2/C1 级别生词（如 Precision、aviation、optical、hazardous、layoffs、collaborative、reassigned、supervisory、inventory），以 A2+→B1 水平阅读原文时理解受阻明显。",
+        "stuckWords": [
+          "Precision",
+          "aviation",
+          "optical",
+          "hazardous",
+          "layoffs",
+          "collaborative",
+          "reassigned",
+          "supervisory",
+          "inventory"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.4/drill/0:svo_spotter",
+        "note": "作答：点选 improves。句中 developed by engineers 和 working in Berlin 分别是 -ed 与 -ing 后置定语修饰语，跳过后唯一真谓语是 improves。句子用词除本课目标词 efficiency 外均为 A2/B1 常用词，无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.4/drill/1:causal_chain_builder",
+        "note": "作答：[0]=innovative, [1]=eliminating, [2]=productivity。题干与词库均为本课目标词及本课例句出现过的基础词，可顺利作答（注：中文链第2环“自动接管繁琐的数据核对工作”在英文模板中没有对应空格，[1]实际对应第3环的“消除”，但不影响完成填空）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.4/drill/2:dual_mode_sentence_builder",
+        "note": "作答：electronic components / manufactured / in automated plants / meet / strict global standards。复数主语配原形谓语 meet，被动后置定语用 manufactured。词块均为本课目标词和 A2/B1 基础词，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.4/drill/3:dual_mode_sentence_builder",
+        "note": "作答：modern factories / automate / dangerous assembly lines, / eliminating / costly human errors。词块中的 assembly lines、costly 等在本课例句或中文提示中已明确对应，无超纲生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.4/drill/4:paraphrase_reflex",
+        "note": "作答：eliminate→completely remove；workforce→all staff employed；boost productivity→increase output per hour；innovative→novel and original。前3组可顺畅配对，但选项 novel and original 中的 novel 在 A2+/B1 阶段通常只学过名词“小说”，未学过形容词“新颖的”（C1 义项），且 original 在此阶段多理解为“原来的”，因此无法直接理解该同义改写，只能靠排除法勉强配对。",
+        "stuckWords": [
+          "novel"
+        ]
+      }
+    ]
+  }
+}

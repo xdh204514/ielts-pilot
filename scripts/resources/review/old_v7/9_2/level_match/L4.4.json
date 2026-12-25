@@ -1,0 +1,88 @@
+{
+  "lessonId": "L4.4",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/slide/L4.4_s1",
+        "note": "作答选第3项（该词前面挂着过去预期词 initially worried，转折词 yet 后才揭晓真正难题是车位不足）。本课目标词 initially、insufficient 等已学，题干和选项清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/slide/L4.4_s2",
+        "note": "作答选第1项（An unexpected surge in family visitors），对应原文 family attendance exceeded every forecast, catching staff off guard。surge 虽略偏 B2/C1，但结合 unexpected 与前文语境可顺利理解作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/slide/L4.4_s3",
+        "note": "作答选第2项（Organising the recorded sound files so they can be searched），对应 making the audio archive searchable is our immediate priority。语法词汇均在 B1–B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L4.4/microReading",
+        "note": "题干可定位到 insufficient cloakroom space for wet coats... 而猜出选第3项（There was not enough storage room for visitors' coats and bags near the entrance.），但短文中及题干出现多个未注释的 C1/C2 词汇（oceanography, maritime, staggered, unanimously, trustees, tweaks 等），影响对全文细节（如题干中“maritime gallery”及后半段决策细节）的顺畅理解。",
+        "stuckWords": [
+          "oceanography",
+          "maritime",
+          "staggered",
+          "unanimously",
+          "trustees",
+          "tweaks"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/0:paraphrase_reflex",
+        "note": "配对：our immediate priority ↔ what we must tackle first；an unexpected surge in bookings ↔ reservations rose unexpectedly；insufficient parking spaces ↔ not enough room for visitors' cars；coats, umbrellas, and backpacks ↔ items left in the cloakroom。可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/1:svo_spotter",
+        "note": "点击差异动作与程度词：seriously、overestimated。指令清晰，目标词已学。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/2:sentence_dictation",
+        "note": "填空：[0] initially，[1] insufficient。均为本课目标词，句子结构清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/3:guided_listening_cloze",
+        "note": "填空：priority。句意与本课目标词明确，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/4:mcq_single",
+        "note": "Q1选第2项（Storage space for visitors' coats near the lobby proved inadequate），Q2选第3项（Adjusting group arrival timetables to ease entrance crowd flow）。中文标题已给出“海事博物馆”，cloakroom 亦有湿外套语境提示，flawlessly/staggered 虽略偏高阶但不妨碍准确排除干扰项并选出正确答案。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L4.4/drill/5:mcq_single",
+        "note": "Q1选第1项，Q2选第2项。虽可借助排除法与原词对应勉强选出，但音频原文与选项中出现多处未注释的 C1/C2 或生僻专业词（ultrasonic, rumble, echolocation, municipal, anglers），在 B1→B2 水平下直接妨碍理解句意与选项细节（如“echolocation calls”“Municipal highway officers”“local canal anglers”）。",
+        "stuckWords": [
+          "ultrasonic",
+          "rumble",
+          "echolocation",
+          "municipal",
+          "anglers"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.4/drill/6:dual_mode_sentence_builder",
+        "note": "拼句：We initially overestimated the publicity costs, yet the real challenge turned out to be insufficient cloakroom space. 全部词块均为目标词及已见词汇，顺利完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

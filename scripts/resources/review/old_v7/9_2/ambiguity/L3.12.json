@@ -1,0 +1,177 @@
+{
+  "unitId": "L3.12",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "NOT GIVEN",
+        "ambiguous": true,
+        "counterArgument": "题干聚焦于“向作物根部供水（to supply water to crop roots）”是否仅靠地下陶土管。原文第二句虽写到 engineers also installed buried clay pipes to irrigate crop roots directly alongside seasonal rainwater tanks，但 seasonal rainwater tanks 属于蓄水设施而非与陶土管并列的另一种根部输水方式——原文既未说明雨水罐会独立于陶土管向根部供水（蓄水罐完全可能仅用于储存并向陶土管供水），也未明确首句泛指安第斯高原背景的 open irrigation ditches 是否仍在该试验中继续使用（also 在该片段内缺乏明确的试验内先行动作）。因此，若按系统组件整体理解可判 FALSE；但若按雅思严格逻辑聚焦于“向根部输水的途径是否只有陶土管”，原文并未直接证伪，判 NOT GIVEN 同样站得住脚。",
+        "unitKey": "L3.12/drill/2:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/3:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "Two-year field data now substantiate that buried clay-pipe irrigation for remote communities is an economically feasible solution.",
+        "ambiguous": true,
+        "counterArgument": "将介词短语 for remote communities 放在从句主语 buried clay-pipe irrigation 之后作后置定语，拼出的 Two-year field data now substantiate that buried clay-pipe irrigation for remote communities is an economically feasible solution. 语法完全正确、无需额外逗号、符合题目语法提示（主语 + 谓语 + that 宾语从句），英语表达自然流畅，且在语序和语义上都忠实于中文提示“两年田间数据如今证实，地下陶土管灌溉对偏远社区而言是一种经济上可行的方案”。它与标准答案仅存在介词短语附着于从句主语还是表语的细微差别，属于合法的替代语序。",
+        "unitKey": "L3.12/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "alternativeAnswer": "hardwood",
+        "ambiguous": true,
+        "counterArgument": "原文 C 段对应句为 Harrison carved critical gear rollers from lignum vitae, a dense tropical hardwood that secretes its own natural resinous grease. 题干字数上限为 NO MORE THAN TWO WORDS，空前已有 self-greasing 修饰，填入 1 个词的原词核心名词 hardwood 构成 out of self-greasing hardwood，词数合规、语法完全成立且语义准确。标准答案已因字数限制省略前置修饰语 dense 而接受 tropical hardwood，而题干并未要求体现“热带”属性；按剑桥雅思填空评分标准，此类非限定性前置修饰词应作可选处理（即 (tropical) hardwood），单填 hardwood 同样成立却未列入 acceptedAnswers。",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      }
+    ]
+  }
+}

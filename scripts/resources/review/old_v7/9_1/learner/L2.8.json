@@ -1,0 +1,202 @@
+{
+  "unitId": "L2.8",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和例句清楚，用pen/park口诀区分两组易混拼写很实用，生词均有注释，衔接自然。",
+        "itemId": "L2.8/slide/L2.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词包均有注释且题干清晰，但一页词量偏密；小测journal和be charged事前未注，解析未点出干扰项错因。",
+        "itemId": "L2.8/slide/L2.8_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四词聚焦且小测解析清楚；但正文写“可申请grant...”易误把grant当申请，与例句“批准延期”略冲突。",
+        "itemId": "L2.8/slide/L2.8_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标和词根orient提示清晰，结合新生迎新场景好记，难度贴合本课。",
+        "itemId": "L2.8/vocab/starter:listen:0324",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确提醒y和双写ll，用“每堂讲什么、考什么”解释教学大纲很接地气。",
+        "itemId": "L2.8/vocab/starter:listen:0126",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与音标准确，点出双写ss和本硕学位论文语境，便于场景记忆。",
+        "itemId": "L2.8/vocab/starter:listen:0102",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "突出两组双写ss+ss，并顺带注释continuous assessment，为后续练习做好铺垫。",
+        "itemId": "L2.8/vocab/starter:listen:0083",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词拆解直观，强调合写无空格，能有效防止听力拼写丢分。",
+        "itemId": "L2.8/vocab/starter:listen:0028",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根ex+tens+ion助记-sion拼写，一词三义交代清楚，实用性强。",
+        "itemId": "L2.8/vocab/starter:listen:0325",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借熟词audio记住au开头和礼堂词义，五音节切分清楚，降低长词负担。",
+        "itemId": "L2.8/vocab/starter:listen:0198",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用e=pen口诀并标明不可数零复数，与板书呼应，记忆点非常明确。",
+        "itemId": "L2.8/vocab/starter:listen:0222",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚，但cubicles、verify等近十个超纲词无注释，五句全为复合长难句坡度陡升，解析仅摘抄英文原句。",
+        "itemId": "L2.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写句长适中、无超纲词，紧扣目标词；但提示里“次重音”“元音音素滑读”等术语偏学术，不够通俗。",
+        "itemId": "L2.8/drill/0:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子自然、难度适中，三空紧扣目标词；但提示中“弱化央元音”属语言学术语，A2-B1难懂，宜改白话。",
+        "itemId": "L2.8/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务清楚、提示直指语境与同音拼写坑；若说明空后用are是因并列主语，可免去不可数配复数的疑惑。",
+        "itemId": "L2.8/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用主谓一致反推很实用，呼应词卡continuous搭配；但accounts for（占比例）未注，提示也未提双写ss。",
+        "itemId": "L2.8/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与词块清楚，干扰项紧扣双写与合写易错点；语法提示明晰语序，若补一句干扰项错因会更完整。",
+        "itemId": "L2.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为校园与学术生存听力词汇课，未引入新语法点（复用了不可数名词、主谓一致和基础语序）。板书、词卡和多数听写/拼句练习衔接L2.7坡度平稳，拼写口诀很实用。主要短板在于微阅读（microReading）难度骤升，堆叠多个复杂从句与分词结构，且有近十个未注超纲词（如cubicles、verify、statistical、formatting、submission等）；此外听写提示的语音术语（如“弱化央元音”）偏晦涩，板书3“可申请grant an extension”表述略有误导。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

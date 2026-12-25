@@ -1,0 +1,215 @@
+{
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句简单并带译文；解析确认了 un- 搭配，若顺带区分干扰项 dis-/re- 会更有帮助。",
+        "itemId": "L1.3/slide/L1.3_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书区分 re- 两种义项很清楚，例句简单好懂，解析逐一说明了三个选项的词义，很有帮助。",
+        "itemId": "L1.3/slide/L1.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正反后缀对照直观，例句贴合 A2–B1 水平，解析明确对比 -ful 与 -less 的含义。",
+        "itemId": "L1.3/slide/L1.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分、词缀提示与中文释义齐全，难度适合 A2–B1，承接上一课音节切分。",
+        "itemId": "L1.3/vocab/L1.3_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词缀拆解与四音节切分清楚，音标与释义完整，适合作为 A2–B1 高频词扩展。",
+        "itemId": "L1.3/vocab/L1.3_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结构透明，音标、词性与重复前缀提示清楚，A2–B1 学习者一眼就能记住。",
+        "itemId": "L1.3/vocab/L1.3_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与音标完整；词缀提示只写 re + turn，若标明“表示返回的前缀 re-”会更易懂。",
+        "itemId": "L1.3/vocab/L1.3_v4",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与 -ful 后缀提示清晰，词义常见，符合本课难度坡度。",
+        "itemId": "L1.3/vocab/L1.3_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "高频实用词，后缀 -ful 拆解与读音标注清楚，上手无障碍。",
+        "itemId": "L1.3/vocab/L1.3_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与 careful 形成正反对照，否定后缀 -less 提示明确，便于记忆。",
+        "itemId": "L1.3/vocab/L1.3_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用熟词演示人物后缀 -er，降低理解门槛，音标与释义准确。",
+        "itemId": "L1.3/vocab/L1.3_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅适中且自然复现全部 8 个目标词，附完整译文无生词障碍，理解题指令与定位解析清晰。",
+        "itemId": "L1.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，提前排除冠词与时间副词避免误点；词汇与句长合适，解析若补译文会更友好。",
+        "itemId": "L1.3/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“义项快反”略偏术语但能看懂要配对；helpful in practice 对 A2 略生，建议加注释。",
+        "itemId": "L1.3/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文逻辑链与填空位清晰，词汇在 A2–B1 范围内；仅附范句，补充选词解析更利于纠错。",
+        "itemId": "L1.3/drill/2:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与句型框架清楚，5 词短句坡度平缓；语法提示有助排错，若点明干扰项错因更好。",
+        "itemId": "L1.3/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示清晰，词块切分降低了 borrowed books 难度；若说明 must 后接原形更好。",
+        "itemId": "L1.3/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空提示明确，依托 an 与 un- 易定位；句中 warned、coast 无注释，对 A2 略陌生。",
+        "itemId": "L1.3/drill/5:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课承接 L1.2 的词性后缀构词，聚焦高频前后缀构词法（前缀 un-/re- 与常见后缀 -ful/-less/-er），未引入多个新句法语法点。目标词与微阅读贴近 A2–B1 水平、坡度平缓；仅个别练习（如快反配对的 in practice、听力填空的 warned/coast）可补充简短注释与干扰项错因说明。",
+      "newGrammarPoints": [
+        "高频前后缀构词法（前缀 un-/re- 与后缀 -ful/-less/-er）"
+      ],
+      "vetoes": []
+    }
+  }
+}

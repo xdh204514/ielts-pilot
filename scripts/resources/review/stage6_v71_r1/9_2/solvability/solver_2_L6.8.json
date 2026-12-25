@@ -1,0 +1,202 @@
+{
+  "solver": 2,
+  "unitId": "L6.8",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "同时精准校准（`calibrate`）每一篇阅读与大小作文的真实配速。 / Simulating full morning exams builds mental stamina and helps candidates calibrate their pacing across three modules.",
+        "note": "calibrate 表示“校准、依据表现精确调整配速”。",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "1. **同义替换盲区**（未认出原文与题干的同义改写，如 `corroborate ⇄ confirm`）",
+        "note": "corroborate 与 confirm 属于同义改写识别失败，对应“同义替换盲区”。",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "巩固长期记忆留存（`retention`） / Feeding real exam mistakes into spaced review strengthens long-term retention and lets steady habits culminate in confident performance.",
+        "note": "retention 为三音节名词，意为“记忆保持、留存”。",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "By contrast, napping for thirty to sixty minutes frequently leaves learners feeling confused and less alert upon waking and can make falling asleep on time that night much harder.",
+        "note": "原文明确指出 30 至 60 分钟的午睡会让人醒来昏沉困惑并影响夜间按时入睡。",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "C: \"Yes, but after reading the International Energy Agency reports, we realised our strongest gap is measuring how battery stations smooth out sudden drops in wind speed during winter.\" A: \"Focusing on winter battery storage is far sharper and more manageable for a twelve-week project.\"",
+        "note": "选项 2 准确同义复现了 measuring how battery stations smooth out sudden drops in wind speed during winter。",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "B: \"All the rainfall charts were spotless, yet two years of hourly wind-speed logs were missing after a server fault in 2021.\"",
+        "note": "选项 0 对应两年逐小时风速记录缺失。",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "answer": "1",
+        "evidence": "A: \"Before next Thursday's seminar, please leave the finance chapter for later and skip designing a public questionnaire. Your immediate priority is testing your calibration script on one week of sample data so we can check for sensor errors.\"",
+        "note": "选项 1 直接对应博士要求优先用一周样本数据测试校准脚本。",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      },
+      {
+        "answer": "turbines",
+        "evidence": "In the first generation of clean power projects, engineers concentrated mainly on building taller offshore turbines capable of capturing stronger coastal winds throughout winter.",
+        "note": "ONE WORD ONLY，原文原词复数 turbines。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap0"
+      },
+      {
+        "answer": "batteries",
+        "evidence": "Modern utility plants therefore install large industrial batteries alongside solar parks to release power after sunset.",
+        "note": "ONE WORD ONLY，原文原词复数 batteries。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap1"
+      },
+      {
+        "answer": "sensors",
+        "evidence": "Across transmission cables and substations, thousands of digital sensors track voltage changes every second so software can reroute electricity before a local fault spreads.",
+        "note": "ONE WORD ONLY，原文原词复数 sensors。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap2"
+      },
+      {
+        "answer": "subsidies",
+        "evidence": "While construction costs have fallen sharply over the past decade, targeted government subsidies still encourage smaller regional utilities to upgrade older distribution equipment.",
+        "note": "ONE WORD ONLY，原文原词复数 subsidies。",
+        "unitKey": "L6.8/drill/1:gap_completion::gap3"
+      },
+      {
+        "answer": "2",
+        "evidence": "synonymous: carrying the exact same meaning",
+        "note": "synonymous 对应“具有完全相同的意思”。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "calibrate: adjust and fine-tune accurately",
+        "note": "calibrate 对应“精确调整与微调”。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "methodical: systematic and carefully organised",
+        "note": "methodical 对应“系统且有条不紊的”。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "culminate in: eventually lead to a final outcome",
+        "note": "culminate in 对应“最终导向某一结果”。",
+        "unitKey": "L6.8/drill/3:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Logging real exam mistakes into a spaced-repetition schedule and sleeping a full seven to eight hours afterwards helps the brain consolidate missed synonym pairs into reliable long-term retention.",
+        "note": "按标准 TFNG 选项顺序 [TRUE, FALSE, NOT GIVEN]，题干与原文完全一致，选 TRUE (0)。",
+        "unitKey": "L6.8/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Successful candidates conduct methodical diagnostic reviews to capture missed synonymous expressions.",
+        "evidence": "中文提示：成功的考生会进行有条不紊的诊断式复盘，以捕捉漏认的同义表达。主干：Successful candidates (主) + conduct (谓) + methodical diagnostic reviews (宾) + to capture missed synonymous expressions (目的状语)。",
+        "note": "排除单数动词干扰项 conducts methodical diagnostic review 与分词干扰项 capturing missed synonymous。",
+        "unitKey": "L6.8/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Feeding real exam mistakes into spaced review strengthens long-term retention and helps steady practice culminate in target scores.",
+        "evidence": "中文提示：把真实模考错题录入间隔复习能强化长期记忆留存，并让稳健练习最终导向目标分数。主干：Feeding real exam mistakes into spaced review (动名词主语) + strengthens (谓语1) long-term retention + and helps steady practice culminate in target scores (并列谓语2)。",
+        "note": "动名词短语作主语搭配单数谓语 strengthens，help sb/sth do 搭配原形 culminate in。",
+        "unitKey": "L6.8/drill/6:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "5",
+        "evidence": "Paragraph F: \"National emergency planners and global health agencies agree that tackling resistance demands joint action beyond hospital laboratories alone. Official risk reports issued by the British Cabinet Office warn... Protecting modern medicine therefore requires pairing fresh funding rewards for new drug research with strict prescribing rules, complete patient treatment courses, and cleaner hospital wards worldwide.\"",
+        "note": "F 段主旨为政府风险警告与全球综合防控优先事项，对应选项 5。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph C: \"Modern hospital surgery depends quietly on effective medicines every single day... Equally at risk are cancer patients undergoing strong cancer medicine or radiation treatment...\"",
+        "note": "C 段主旨为现代外科手术及癌症/移植治疗对抗生素的依赖，对应选项 2。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph D: \"Public health laboratories across Britain and abroad report troubling climbs in resistant hospital infections... Severe resistant lung disease now fails to respond to the two strongest first-choice treatments in many clinics...\"",
+        "note": "D 段主旨为卷土重来的医院感染与耐药性肺病，对应选项 3。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph A 仅提及 \"resistant infections directly caused at least 1.2 million deaths worldwide in 2019\"，全文未对比亚洲与欧洲医院医生在 2019 年开具急救药物的数量。",
+        "note": "按 [TRUE, FALSE, NOT GIVEN] 顺序，原文未提及亚洲与欧洲医生的开药量比较，选 NOT GIVEN (2)。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: \"In his 1945 Nobel Prize lecture, Fleming clearly warned that exposing tiny germs to weak doses of penicillin in clinics or shops would train resistant types rapidly.\"",
+        "note": "与原文完全一致，选 TRUE (0)。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q5"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph E: \"Britain's National Health Service launched a new fixed annual payment scheme paying medicine firms up to twenty million pounds each year for vital new drugs regardless of how many packs are ordered.\"",
+        "note": "原文明确是固定年付且无论订购多少盒（regardless of how many packs are ordered），与题干 strictly according to how many 矛盾，选 FALSE (1)。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph C 仅提及癌症放射治疗，Paragraph E 提及新药研发成本高昂，全文未比较癌症放疗设备与新型抗生素的平均研发预算。",
+        "note": "原文未提及两者研发预算对比，选 NOT GIVEN (2)。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q7"
+      },
+      {
+        "answer": "malaria",
+        "evidence": "Paragraph A: \"resistant infections directly caused at least 1.2 million deaths worldwide in 2019, passing annual deaths recorded from either HIV or malaria.\"",
+        "note": "ONE WORD ONLY，原文原词 malaria。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q8"
+      },
+      {
+        "answer": "mutations",
+        "evidence": "Paragraph B: \"Because any large group of germs contains wide natural variety caused by random mutations...\"",
+        "note": "ONE WORD ONLY，原文原词复数 mutations。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q9"
+      },
+      {
+        "answer": "transplant",
+        "evidence": "Paragraph C: \"The same danger faces organ transplant patients who must take daily drugs that prevent the body from rejecting the new organ.\"",
+        "note": "ONE WORD ONLY，原文原词 transplant。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q10"
+      },
+      {
+        "answer": "prescribe",
+        "evidence": "Paragraph E: \"Even when laboratory teams find a promising new medicine, strict safety trials, government checks, and factory expansion create an average delay of roughly eight years before doctors can prescribe it widely, at huge financial cost.\"",
+        "note": "ONE WORD ONLY，原文原词 prescribe。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: \"The same danger faces organ transplant patients who must take daily drugs that prevent the body from rejecting the new organ.\"",
+        "note": "选项 1 对应每天服用防止免疫排斥的药物。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: \"Because hospitals rightly keep brand-new drugs locked in emergency reserve to slow further resistance, medicine makers are unable to recover research spending through high sales volumes.\"",
+        "note": "选项 2 对应医院将新药作为应急储备从而限制了销量。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q13"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph F: \"Official risk reports issued by the British Cabinet Office warn that without effective medicines, even minor routine operations could turn into high-risk procedures, lengthening hospital stays and raising early deaths over the next twenty years.\"",
+        "note": "选项 3 原文原句再现了英国内阁办公室的警告内容。",
+        "unitKey": "L6.8/drill/7:reading_endurance_sprint::L6.8_sp_q14"
+      }
+    ]
+  }
+}

@@ -33,6 +33,8 @@ const FsrsCardV7Schema = z.object({
   source: z.string(),
   snapshot: CardSnapshotV7Schema,
   errataUpdated: z.boolean().optional(),
+  spellingTier: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+  spellingStreak: z.number().int().nonnegative().optional(),
   due: z.number(),
   stability: z.number(),
   difficulty: z.number(),
@@ -75,6 +77,8 @@ const ItemProgressV7Schema = z.object({
   attempts: z.number().int().nonnegative(),
   correctCount: z.number().int().nonnegative(),
   bestLatencyMs: z.number().optional(),
+  spellingTier: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+  spellingStreak: z.number().int().nonnegative().optional(),
   updatedAt: z.number(),
 });
 

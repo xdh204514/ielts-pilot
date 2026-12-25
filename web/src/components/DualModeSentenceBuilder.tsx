@@ -2,11 +2,13 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { playPronunciation } from '../engine/audioEngine';
 import { shuffleArray } from '../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../engine/soundEffects';
+import { LocalGrammarHintsPanel } from './LocalGrammarHintsPanel';
 import {
   formatDisplaySentence,
   normalizeSentenceForComparison,
 } from '../features/lesson/grading';
 import type { DrillResult } from '../types/curriculum';
+import type { SourceMeta } from '../types/pack';
 
 export interface DualModeSentenceBuilderProps {
   questionId?: string;
@@ -17,6 +19,9 @@ export interface DualModeSentenceBuilderProps {
   chunks: string[];
   distractorChunks?: string[];
   fullSentence: string;
+  pattern?: string;
+  length?: number;
+  source?: SourceMeta;
   defaultTouchMode?: boolean;
   externalKeyboardDetected?: boolean;
   forceKeyboardOnly?: boolean;
@@ -48,6 +53,9 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
   chunks,
   distractorChunks = [],
   fullSentence,
+  pattern,
+  length,
+  source,
   defaultTouchMode,
   externalKeyboardDetected = false,
   forceKeyboardOnly = false,
@@ -280,9 +288,18 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
   return (
     <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="px-2.5 py-0.5 rounded-lg bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-extrabold">
-          {badge}
-        </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="px-2.5 py-0.5 rounded-lg bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-extrabold">
+            {badge}
+          </span>
+          {(pattern || length) && (
+            <span className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              {pattern ? `${pattern}` : ''}
+              {pattern && length ? ' · ' : ''}
+              {length ? `${length} 词` : ''}
+            </span>
+          )}
+        </div>
 
         <div className="flex flex-wrap items-center gap-1.5 text-xs">
           {!forceKeyboardOnly && (
@@ -592,6 +609,14 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
             </div>
           </div>
 
+          {attemptsCount > 0 && !completedOk && !revealed && (wordCursor > 0 || currentTyped.trim().length >= 3) && (
+            <LocalGrammarHintsPanel
+              compact
+              buttonLabel="🔍 用本地语法提示检查拼写/形态"
+              text={[...sentenceWords.slice(0, wordCursor), currentTyped.trim()].filter(Boolean).join(' ')}
+            />
+          )}
+
           {completedOk && (
             <div className="p-3 rounded-xl bg-emerald-500/12 border border-emerald-500/30 text-xs text-emerald-800 dark:text-emerald-300 font-bold">
               🎉 整句盲敲通关！{formatDisplaySentence(fullSentence)}
@@ -601,6 +626,24 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
             <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300">
               标准句已揭晓（已排入本课末尾重练）：<span className="font-serif">{formatDisplaySentence(fullSentence)}</span>
             </div>
+          )}
+        </div>
+      )}
+      {source && source.origin === 'tatoeba' && (
+        <div className="pt-1 border-t border-slate-100 dark:border-slate-800/80 text-[11px] text-slate-400 flex flex-wrap items-center justify-between gap-2">
+          <span>
+            来源：Tatoeba {source.id ? `#${source.id.replace(/^tatoeba:/i, '')}` : ''}
+            {source.attribution ? `，${source.attribution}` : ''}（CC BY 2.0 FR）
+          </span>
+          {source.url && (
+            <a
+              href={source.url}
+              target="_blank"
+              rel="noreferrer"
+              className="underline hover:text-blue-500"
+            >
+              原始句子链接
+            </a>
           )}
         </div>
       )}

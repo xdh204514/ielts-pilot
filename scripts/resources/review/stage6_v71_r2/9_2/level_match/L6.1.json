@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.1",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s1",
+        "note": "板书与例句清晰，B2水平能理解 froze/borrowed/spare 等词，并准确选出 borrowed。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s2",
+        "note": "板书明确给出了“客观让步评价：To be fair,”的对应关系，题干无理解障碍，可选出 To be fair,。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/slide/L6.1_s3",
+        "note": "例句中 relieved 为本课目标词，checked/restarted 等过去时动词均为基础词汇，可准确选出 checked。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/microReading",
+        "note": "阅读文本句式与词汇符合B2水平，本课目标词及影子跟读等概念均有上下文支撑，能准确匹配 thirty seconds and two minutes 并选出“30 秒至 2 分钟”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/0:speaking_short_shadow",
+        "note": "三句短句均附有中文翻译，包含目标词 panicking/genuinely/rewarding 与一般过去时动词，B2考生可顺利跟读。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/1:speaking_short_shadow",
+        "note": "三句口语短句配有完整中文对照，目标词 spontaneous 及常用表达在B2范围内，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "note": "词块与干扰项（时态 freezes yesterday、冠词 in a awkward spot）清晰可辨，目标词 awkward 及非限制性定语从句均符合B2水平，可拼出正确句子。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "note": "词块设置围绕本课过去时与 instead of + 动名词结构，目标词 panicking/relieved 明确，可顺利排除干扰项并完成组句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/4:paraphrase_reflex",
+        "note": "四组同义改写全部对应本课目标词（intonation/spontaneous）及核心路标短语（looking back/instead of panicking），英文提示表述清楚，可准确配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/5:sentence_dictation",
+        "note": "两处填空 genuine 与 relieved 均为本课 targetVocab，且提示给出音节数与中文释义，句子语法在B2掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.1/drill/6:reading_endurance_sprint",
+        "note": "长阅读中较偏的生物学/医学词汇（如 hibernation/coma/nocturnal/drowsiness/irritability/inflammation/skeletal/procedural/siesta）均已在 keyVocab 中给出中文注释，其余词汇和段落标题、判断、单句填空、选择题干均在B2考生可理解范围内，13道小题均可顺畅作答。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

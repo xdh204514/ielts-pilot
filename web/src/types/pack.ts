@@ -1,7 +1,22 @@
 import { z } from 'zod';
 import type { PersonalizedStudyRoadmap } from './curriculum';
 
-// ==================== Chapter & 3-Tier Lexical Schemas ====================
+// ==================== Provenance & Chapter / 3-Tier Lexical Schemas ====================
+export const SourceMetaSchema = z.object({
+  origin: z.string().min(1),
+  id: z.string().optional(),
+  url: z.string().optional(),
+  license: z.string().min(1),
+  attribution: z.string().optional(),
+  cefrSource: z.string().optional(),
+  ipaSource: z.string().optional(),
+  freqSource: z.string().optional(),
+  zhSource: z.string().optional(),
+  audioType: z.enum(['human', 'synthetic']).optional(),
+});
+
+export type SourceMeta = z.infer<typeof SourceMetaSchema>;
+
 export const ChapterMetaSchema = z.object({
   chapterId: z.string().min(1),
   tier: z.enum(['listening_spell', 'reading_vocab', 'collocation']),
@@ -15,8 +30,8 @@ export type ChapterMeta = z.infer<typeof ChapterMetaSchema>;
 export const ListeningItemSchema = z.object({
   itemId: z.string().min(1),
   module: z.literal('listening').default('listening'),
-  chapterId: z.string().default('listen_ch10'),
-  chapterTitle: z.string().default('核心听力语料'),
+  chapterId: z.string().default('scene_accommodation'),
+  chapterTitle: z.string().default('听力拼写核心场景'),
   word: z.string().min(1),
   answers: z.array(z.string().min(1)).min(1),
   pos: z.string().default('n.'),
@@ -28,6 +43,8 @@ export const ListeningItemSchema = z.object({
   speakText: z.string().default(''),
   audioUrl: z.string().optional(),
   tags: z.array(z.string()).default([]),
+  rules: z.array(z.string()).optional(),
+  source: SourceMetaSchema.optional(),
   contentHash: z.string().default(''),
 });
 
@@ -40,7 +57,11 @@ export const ReadingVocabItemSchema = z.object({
   phonetic: z.string().default(''),
   pos: z.string().default('n.'),
   zh: z.string().min(1),
-  isTestPoint: z.boolean().default(false),
+  cefr: z.string().optional(),
+  exampleEn: z.string().optional(),
+  exampleZh: z.string().optional(),
+  ieltsFocus: z.boolean().default(false),
+  source: SourceMetaSchema.optional(),
 });
 
 export type ReadingVocabItem = z.infer<typeof ReadingVocabItemSchema>;
@@ -59,6 +80,7 @@ export const ThemeCollocationItemSchema = z.object({
   chapterTitle: z.string().default(''),
   phrase: z.string().min(1),
   zh: z.string().min(1),
+  source: SourceMetaSchema.optional(),
 });
 
 export type ThemeCollocationItem = z.infer<typeof ThemeCollocationItemSchema>;
@@ -81,6 +103,7 @@ export const ReadingItemSchema = z.object({
   explanation: z.string().min(1),
   paraphrases: z.array(ParaphrasePairSchema).default([]),
   tags: z.array(z.string()).default(['reading_tfng']),
+  source: SourceMetaSchema.optional(),
   contentHash: z.string().default(''),
 });
 
@@ -102,6 +125,7 @@ export const WritingItemSchema = z.object({
   scaffold: z.array(z.string()).default([]),
   collocations: z.array(CollocationPairSchema).default([]),
   tags: z.array(z.string()).default(['writing']),
+  source: SourceMetaSchema.optional(),
   contentHash: z.string().default(''),
 });
 
@@ -124,6 +148,7 @@ export const SpeakingItemSchema = z.object({
   part3Questions: z.array(SpeakingPart3Schema).min(1),
   collocations: z.array(CollocationPairSchema).default([]),
   tags: z.array(z.string()).default(['speaking']),
+  source: SourceMetaSchema.optional(),
   contentHash: z.string().default(''),
 });
 
@@ -176,6 +201,8 @@ export interface FsrsCardRecord {
   source: string;
   snapshot: CardSnapshot;
   errataUpdated?: boolean;
+  spellingTier?: 1 | 2 | 3;
+  spellingStreak?: number;
   due: number;
   stability: number;
   difficulty: number;
@@ -209,6 +236,8 @@ export interface ItemProgressRecord {
   attempts: number;
   correctCount: number;
   bestLatencyMs?: number;
+  spellingTier?: 1 | 2 | 3;
+  spellingStreak?: number;
   updatedAt: number;
 }
 

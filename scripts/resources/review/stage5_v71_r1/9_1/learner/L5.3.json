@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与正误对比清晰，承接上节自然；选项中agricultural、consumption未注释，解析清楚。",
+        "itemId": "L5.3/slide/L5.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结构拆分清晰；标题提twofold但例句未示范，选项identical未注释，解析未说明干扰项错因。",
+        "itemId": "L5.3/slide/L5.3_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "respectively规则与解析清楚；但例句each constituting属未讲独立主格，略有跳级。",
+        "itemId": "L5.3/slide/L5.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词义清晰，明确提醒直接接宾语不加for，很实用。",
+        "itemId": "L5.3/vocab/L5.3_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和及物动词用法清楚，贴合静态图榜首表达，易于掌握。",
+        "itemId": "L5.3/vocab/L5.3_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚，贴合本课对比主题；但搭配a stark disparity中的stark未单注中文。",
+        "itemId": "L5.3/vocab/L5.3_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根margin+al拆解直观，并说明用于次要份额，易记好用。",
+        "itemId": "L5.3/vocab/L5.3_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清晰，给出1%–3%垫底项的具体语境，便于和marginal区分。",
+        "itemId": "L5.3/vocab/L5.3_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "two+fold构词直观，给出形容词/副词用法及常见搭配，易理解。",
+        "itemId": "L5.3/vocab/L5.3_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标出第2音节重音很贴心，含义和表格双数据打包场景一目了然。",
+        "itemId": "L5.3/vocab/L5.3_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且有全文译文和定位解析；但多句达30词以上，claim/absorb的引申义较难。",
+        "itemId": "L5.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣知识点1例句，提示清楚、干扰项精准；未单独说明干扰项错因，但对照提示可自纠。",
+        "itemId": "L5.3/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "巩固倍数比较与that指代，词块清晰；含后置分词定语略长，且未解释those为何错。",
+        "itemId": "L5.3/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "练习贴合知识点3；但语法提示出现“合并后的”疑似编写残留词，略让人困惑，且无错因说明。",
+        "itemId": "L5.3/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确要求不选冠词和修饰词，指令精准；句子简短无生词，解析点出定语修饰词很有帮助。",
+        "itemId": "L5.3/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写均对应本课核心词，附中文释义与改写类型，难度平滑、实用性强。",
+        "itemId": "L5.3/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作指令和字数明确、范文贴合本课；但表头Cycle Trails等未注中文，且自查单多出喷泉要求。",
+        "itemId": "L5.3/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦静态对比图写法，仅引入 1 个核心新语法点（倍数同级比较及 that 对等指代），其余为体裁规范与词汇打包技巧，整体与 L5.2 动态图衔接顺畅。主要可优化处：知识点 3 例句出现未讲解的独立主格 each constituting；拼句题 2 语法提示残留“合并后的”字样；部分超纲词（stark、identical、Cycle Trails 等）与干扰项错因解析可补充。",
+      "newGrammarPoints": [
+        "倍数同级比较结构（twice as + adj. + as，含替代代词 that 保持比较对象对等）"
+      ],
+      "vetoes": []
+    }
+  }
+}

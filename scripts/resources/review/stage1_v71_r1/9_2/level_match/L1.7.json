@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.7",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s1",
+        "note": "作答：forty。教学讲解清晰区分了 -ty（重音在前、短促轻读）与 -teen（重读且长元音），题干与选项均为中文及本课例词，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "note": "作答：8803。前文已明确说明 double 表示两个相同数字、oh 表示 0，题干指令清楚，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s3",
+        "note": "作答：NW6 4BT。目标词 surname、avenue、postcode 属于本课 targetVocab 且在讲解中给出中文释义，英式邮编示例明确，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/microReading",
+        "note": "作答：十五美元（fifteen dollars）。短文时态为 L1.6 已学的一般过去时，生词 avenue、surname、number、postcode、deposit、discount、minute 均为本课 targetVocab，其余词汇均为 A2 基础词，阅读顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/0:minimal_pair",
+        "note": "辨音练习聚焦 /p/-/b/ 与 /t/-/d/ 清浊对立，紧扣本课邮编与姓氏拼读防混目标；全部单词均附音标与中文释义，无超纲词或指令障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/1:sentence_dictation",
+        "note": "作答：[0] fifteen，[1] thirty。考查本课 -teen 与 -ty 听力辨析目标，句子结构简单（一般现在时），discount 为本课 targetVocab，其余为基础词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/2:sentence_dictation",
+        "note": "作答：[0] four，[1] deposit。考查 double 数字听写与本课目标词 deposit，句型为常见祈使句，无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/3:guided_listening_cloze",
+        "note": "作答：postcode。空缺为本课目标词 postcode，中文提示说明明确，上下文词汇（write、bottom、card）均在 A2 基础范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "note": "作答：The buses run every ten minutes. 考查 L1.6 一般现在时主谓一致及本课目标词 minute 的复数形式，词块清晰、指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/5:dual_mode_sentence_builder",
+        "note": "作答：Please write your surname and phone number on this form. 考查祈使句与本课目标词 surname、number，其余词汇（write、phone、form）均为 A2 基础词，作答顺畅。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

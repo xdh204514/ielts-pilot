@@ -1,0 +1,235 @@
+{
+  "unitId": "L4.5",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和例句译文都很清楚，时态卡尺好懂，解析逐一说明了三个选项的对错。",
+        "itemId": "L4.5/slide/L4.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "例句有完整译文和高亮，题干指令清晰，解析点出了转折词后的核心缺点。",
+        "itemId": "L4.5/slide/L4.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四字标签法很实用，例句译文覆盖了生词，练习指令和解析都很清楚。",
+        "itemId": "L4.5/slide/L4.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清晰，配对题考点明确；补充的 unreliable 若标中文更友好。",
+        "itemId": "L4.5/vocab/L4.5_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与词义清晰，反义词 lengthy 若顺手加注中文，对 A2 学生更友好。",
+        "itemId": "L4.5/vocab/L4.5_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音和双写拼写提醒非常实用，两种常见义项交代得清楚明白。",
+        "itemId": "L4.5/vocab/L4.5_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音标注清楚，贴合选课听力场景，中文释义简洁好记。",
+        "itemId": "L4.5/vocab/L4.5_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音准确，还贴心提醒了过去式双写 t，非常适合听力拼写备考。",
+        "itemId": "L4.5/vocab/L4.5_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 ex+tend 直观好记，明确区分了延长时间和扩建场地两种用法。",
+        "itemId": "L4.5/vocab/L4.5_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与释义清楚，但反义词 theoretical 没标中文，A2 读者可能不认识。",
+        "itemId": "L4.5/vocab/L4.5_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音、释义与同义短语都很清楚，直接服务于本课多选题高频考点。",
+        "itemId": "L4.5/vocab/L4.5_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "自然融入全部 8 个目标词且有全文译文，个别词如 drop-in/clashes 若单注更好。",
+        "itemId": "L4.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课词并标明规律类型；omission 和 reliable 没在词汇卡单注。",
+        "itemId": "L4.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "审题指令非常明确，但解析里的“索引 4/5”偏程序计数，改成第 5/6 个词更自然。",
+        "itemId": "L4.5/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现本课目标词和对比结构，连读与重音提示实用，但未针对两个填空词做听写提醒。",
+        "itemId": "L4.5/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "真人澳音训练很有价值、生词无压力，但句子偏短且内容与本课学术主题略脱节。",
+        "itemId": "L4.5/drill/3:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法槽位预判提示很实用，但句中 dense 未注释，对 A2/B1 学习者略超纲。",
+        "itemId": "L4.5/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣五选二时态卡尺且解析覆盖全部五项；选项和文本中的 deposit/leaflet 等略超纲。",
+        "itemId": "L4.5/drill/5:mcq_multi",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对难度循序渐进，解析示范四字标签法很赞；仅 statistical/relies on 略缺注释。",
+        "itemId": "L4.5/drill/6:matching",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与因果语序提示都非常清楚，有效复现本课三个核心词，坡度舒适。",
+        "itemId": "L4.5/drill/7:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课承接 L4.4 单选排雷，平滑过渡到多选与配对题策略，未引入新语法点（仅复用已学时态和连词作听力筛查线索）。整体指令清晰、词汇复现充分、解析详实；主要可优化点是补充个别超纲词注释（如 dense、deposit、leaflet、statistical 及词汇卡附带的反义词）、将 drill/1 解析中的“索引 4/5”改为自然序数表达，以及让澳音听写例句更贴合本课场景。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

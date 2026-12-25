@@ -1,0 +1,81 @@
+{
+  "lessonId": "L4.7",
+  "stageId": "stage_4",
+  "audioFile": "L4.7.mp3",
+  "audioUrl": "audio/stage_4/L4.7.mp3",
+  "format": "mp3",
+  "bitrateKbps": 96,
+  "durationSec": 27.325,
+  "audioType": "synthetic",
+  "synthesisLabel": "合成语音（Kokoro）",
+  "voicesUsed": [
+    "bf_isabella",
+    "bm_george"
+  ],
+  "source": {
+    "origin": "kokoro_82m",
+    "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+    "license": "Apache-2.0",
+    "attribution": "Kokoro-82M (hexgrad, Apache-2.0)",
+    "audioType": "synthetic"
+  },
+  "answerWords": [
+    "erosion",
+    "sediment",
+    "predators",
+    "moisture"
+  ],
+  "cues": [
+    {
+      "cueId": "L4.7_d1_s0",
+      "drillIndex": 1,
+      "drillKind": "sentence_dictation",
+      "turnIndex": 0,
+      "speaker": "A",
+      "voice": "bm_george",
+      "text": "Turning now to coastal threats, removing mangroves accelerates shoreline erosion and scatters river sediment.",
+      "startSec": 0.2,
+      "endSec": 8.475,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "L4.7_d2_s0",
+      "drillIndex": 2,
+      "drillKind": "guided_listening_cloze",
+      "turnIndex": 0,
+      "speaker": "B",
+      "voice": "bm_george",
+      "text": "However, a major drawback for ground-nesting birds on the island was the arrival of introduced predators such as rats and feral cats.",
+      "startSec": 8.875,
+      "endSec": 18.925,
+      "audioType": "synthetic"
+    },
+    {
+      "cueId": "L4.7_d3_s0",
+      "drillIndex": 3,
+      "drillKind": "guided_listening_cloze",
+      "turnIndex": 0,
+      "speaker": "B",
+      "voice": "bf_isabella",
+      "text": "By contrast, concrete seawalls reflect wave energy and fail to retain soil moisture during dry summer months.",
+      "startSec": 19.325,
+      "endSec": 27.125,
+      "audioType": "synthetic"
+    }
+  ],
+  "qc": {
+    "sprite": "scripts/resources/fetch/cache/old_v7_stage4_audio/stage_4/L4.7.json",
+    "audioFile": "L4.7.mp3",
+    "sizeKB": 321.2,
+    "durationSec": 27.325,
+    "cueCount": 3,
+    "wer": 0.0,
+    "answerWordsTotal": 4,
+    "answerWordsMissed": [],
+    "answerWordAccuracy": 1.0,
+    "utmos": 4.203,
+    "minCueUtmos": 3.999,
+    "boundaryCuts": [],
+    "passed": true
+  }
+}

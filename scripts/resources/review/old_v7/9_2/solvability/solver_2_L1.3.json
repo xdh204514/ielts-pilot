@@ -1,0 +1,94 @@
+{
+  "solver": 2,
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "① **un- / in-（im- / ir-）**：表示“不、缺乏”（如 `insufficient` 不足的）",
+        "note": "ir- 表示否定“不”，-ible 表示“能够被…的”，reverse 为“逆转”，因此 irreversible environmental damage 意为“无法逆转恢复原状的环境破坏”。",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "**under-（在下面/不足）**：如 `overcrowded`（过度拥挤的）vs `underestimate`（低估，等于 fail to recognize the true scale）",
+        "note": "underestimate 表示“低估”，即预估低于实际水平。",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "1. **-ify / -ize**：把简单词变成【动词“使变成…”】（如 `pure` 纯净 ➔ `purify` 净化；`modern` ➔ `modernize` 使现代化）",
+        "note": "purify 带动词后缀 -ify，在句中作谓语动词，表示“使受污染的农业废水变纯净”。",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "For many years, misleading economic reports caused officials to underestimate the damage of deforestation.",
+        "note": "短文第一句明确指出是具有误导性的经济报告（misleading economic reports）导致官员低估了森林砍伐的破坏。",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "answer": "1,2",
+        "evidence": "句法主干：主语核心名词 ecologists (索引1) + 谓语动词 condemn (索引2)；tokens 为 [\"Leading\", \"ecologists\", \"condemn\", \"rapid\", \"deforestation\", \"in\", \"tropical\", \"forests.\"]",
+        "note": "Leading 为修饰语，ecologists（-ist 表人）为核心主语名词，condemn 为核心谓语动词，deforestation 为宾语。",
+        "unitKey": "L1.3/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "① **un- / in-（im- / ir-）**：表示“不、缺乏”（如 `insufficient` 不足的）",
+        "note": "insufficient 意为“不足的”，与 not enough 同义。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "`underestimate`（低估，等于 fail to recognize the true scale）",
+        "note": "underestimate 意为“低估”，与 fail to realize the true scale 同义。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "③ **mis-**：表示“搞错、误导”（如 `misleading` 误导人的）",
+        "note": "misleading 意为“误导人的”，与 give a false impression 同义。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "`deforestation`（滥伐森林：de 砍掉去除 + forest 森林 + ation）",
+        "note": "deforestation 意为“滥伐森林”，与 clearing of trees 同义。",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "underestimate",
+        "evidence": "严禁低估森林砍伐的生态代价 -> Cities must never [0] forest loss",
+        "note": "根据中文提示“严禁低估森林砍伐的生态代价”及句法结构，此处应填动词原形 underestimate。",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "purify",
+        "evidence": "种植湿地植被自然净化河水 -> while wetlands [1] river water",
+        "note": "根据中文提示“自然净化河水”，此处应填复数主语 wetlands 后的谓语动词 purify。",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "renewable",
+        "evidence": "同步推广可再生清洁能源 -> alongside [2] solar power",
+        "note": "根据中文提示“可再生清洁能源”，此处应填修饰 solar power 的形容词 renewable。",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot2"
+      },
+      {
+        "answer": "Many planners underestimate housing pressure in overcrowded cities.",
+        "evidence": "中文要求：许多规划者低估了过度拥挤城市里的住房压力；句法主干：Many planners (S) + underestimate (V) + housing pressure (O) + in overcrowded cities (地点状语)",
+        "note": "排除干扰词块 overestimate 和语法错误的 in overcrowd cities。",
+        "unitKey": "L1.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Modern filters purify polluted river water with renewable solar energy.",
+        "evidence": "中文要求：现代化过滤设备利用可再生太阳能来净化受污染的河水；句法主干：Modern filters (S) + purify (V) + polluted river water (O) + with renewable solar energy (方式状语)",
+        "note": "排除干扰词块 insufficient solar energy 和 pure。",
+        "unitKey": "L1.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

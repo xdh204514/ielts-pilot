@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.6",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "审题指令清楚，但选项含 fatigue、deter 等多个未注超纲词；解析提到未教的报告题/利弊权重题。",
+        "itemId": "L5.6/slide/L5.6_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "设问与解析清晰，但未解释TR含义及英文评分语，且选项含subsidies等未注超纲词。",
+        "itemId": "L5.6/slide/L5.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "画圈法直观实用，解析对应清晰；仅选项含 genuine、chore、exploiting 等未注词。",
+        "itemId": "L5.6/slide/L5.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节词根拆解与常用搭配清楚，高频实用，适合大作文起步阶段学习。",
+        "itemId": "L5.6/vocab/L5.6_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解好记，但词卡提示中的搭配词 remedy 属超纲词且未附中文注释。",
+        "itemId": "L5.6/vocab/L5.6_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音与搭配标注清楚，属学术高频词，虽偏 C1 但注释清晰易记。",
+        "itemId": "L5.6/vocab/L5.6_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音及搭配清晰，四音节 C1 词略长，但中文义和搭配降低记忆门槛。",
+        "itemId": "L5.6/vocab/L5.6_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "希腊词根与常见搭配有助记忆，C1 词难度略高但注释充分。",
+        "itemId": "L5.6/vocab/L5.6_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与及物用法提示很实用，紧扣审题限定词场景，易学易用。",
+        "itemId": "L5.6/vocab/L5.6_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复合词结构直观，且提示常用复数替换 bad points，贴合备考。",
+        "itemId": "L5.6/vocab/L5.6_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词高亮且附全译文、题干解析清楚；但 5 句均 23–31 词含多重从句，steep 等词未单注。",
+        "itemId": "L5.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣 Slide 1 例句、坡度平滑；但语法提示直接给出完整英文答案，且无错项解析。",
+        "itemId": "L5.6/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧承 Slide 2 对比结构，难度平稳；语法提示剧透前半句，未说明单数动词及错项原因。",
+        "itemId": "L5.6/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣 Slide 3 句型、干扰项贴合易错点；语法提示给出整个主句，未解释 While 不配 but。",
+        "itemId": "L5.6/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文因果链与词库目标词对应清晰，仅填 2 空较友好；但 25 词含 Where/whose 句式偏长。",
+        "itemId": "L5.6/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4 组短语替换紧扣本课核心词，附中文与升级标签，热身坡度舒适。",
+        "itemId": "L5.6/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干 littering 及范文 sole/remedy/scarce 等超纲词无译注；背景改写未在板书教过。",
+        "itemId": "L5.6/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课以 Task 2 审题防跑题为核心，仅重点强化 1 个对比结构（A rather than B），其余句式为旧知复现，无新语法点过载。中段词汇与拼句衔接顺畅，但作为大作文首课存在三处痛点：一是未解释标题/Slide 2 中的「四维评分红线 / TR」；二是板书选项、微阅读和末尾写作题干/范文含较多未注 B2–C1 生词；三是末尾开头段写作未先教背景改写方法且范文无译文，对 A2–B1 学生偏陡。",
+      "newGrammarPoints": [
+        "A rather than B 对比结构"
+      ],
+      "vetoes": []
+    }
+  }
+}

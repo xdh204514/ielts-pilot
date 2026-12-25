@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.1",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s1",
+        "note": "作答：3 处（pick up、up an、an old）。词汇和语法均为 A1/A2 基础水平，直接考查本课辅元连读目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s2",
+        "note": "作答：sit（/sɪt/ 与 ship /ʃɪp/ 同含短元音 /ɪ/）。题干与选项词汇均为基础词，直接考查最小对立词音素辨别。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s3",
+        "note": "作答：worked（清辅音 /k/ 后 -ed 读 /t/，不增加音节）。词汇与一般过去时均在 A2 范围内，直接考查 -ed 尾音规则。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/microReading",
+        "note": "作答：铅笔（文中提到 mark each first syllable with a pencil）。短文仅使用 A1/A2 基础词及本课目标词（practice、dialogue、accent、syllable、repeat、pronunciation、rhythm），句式简洁易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/0:minimal_pair",
+        "note": "作答：按音频辨别 ship/sheep、sit/seat、fill/feel。词对均为 A1/A2 基础词且附带音标和中文释义，直接考查长短元音对比目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/1:minimal_pair",
+        "note": "作答：按音频辨别 think/sink、thick/sick、thing/sing。词对均为 A1/A2 基础词且附带音标和中文释义，直接考查咬舌音与齿龈音对比目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/2:sentence_dictation",
+        "note": "作答：填空为 [0]=up、[1]=an（Please pick up an apple at the shop.）。全句均为基础词，聚焦辅元连读听力辨识。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/3:sentence_dictation",
+        "note": "作答：填空为 [0]=worked、[1]=needed（We worked hard and needed more practice.）。词汇均为基础词及本课目标词 practice，聚焦 -ed 尾音辨识。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/4:dual_mode_sentence_builder",
+        "note": "作答：The school needed a new teacher. 词块和一般过去时句型均在 A2 范围内，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/5:dual_mode_sentence_builder",
+        "note": "作答：Students repeat short dialogues together in class every day. 使用基础词及本课目标词 repeat、dialogue，一般现在时语序清楚，指令明确。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

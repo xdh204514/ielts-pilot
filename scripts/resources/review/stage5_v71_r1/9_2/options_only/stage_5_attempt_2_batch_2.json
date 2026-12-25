@@ -1,0 +1,65 @@
+{
+  "attempt": 2,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "因果对策句式",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "明确对策衔接词",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "高分搭配词丰富",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "最长且紧扣医疗",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "递进句式结构",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "分号高级句式",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "对应社区诊所",
+        "unitKey": "L5.12/microReading::cc"
+      }
+    ]
+  }
+}

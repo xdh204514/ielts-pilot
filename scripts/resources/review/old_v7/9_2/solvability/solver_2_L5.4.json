@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.4",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Present vs Proposed Plan（未来规划图）：规划图用 is scheduled/planned to be built",
+        "note": "'Proposed Redevelopment for 2030' 为未来规划图，对应将来被动结构 is scheduled to be relocated。",
+        "unitKey": "L5.4/slide/L5.4_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "1. 位于内部角落：in the north-western corner of the park（内部用 in，注意连字符形容词 north-western！）",
+        "note": "在某区域内部角落使用介词 in 及带连字符的形容词 north-western。",
+        "unitKey": "L5.4/slide/L5.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "拆毁让位：be demolished / knocked down（建筑）或 be cleared（树林农田）to make way for...",
+        "note": "demolished 仅用于建筑物拆除，不能用于树林（woodland/trees）。",
+        "unitKey": "L5.4/slide/L5.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Overall, the former industrial fishing harbour has been transformed into an accessible leisure destination equipped with modern visitor amenities, whereas the nineteenth-century western lighthouse has remained intact. In the north-eastern sector... Meanwhile, the wholesale market formerly situated adjacent to the central dock... Along the southern shoreline...",
+        "note": "范文总体段概括转型方向与未变地标，主体段按东北区、中央码头、南岸线空间顺序展开，并切换 demolished/relocated/repurposed/converted 等被动动词。",
+        "unitKey": "L5.4/microReading::cc"
+      },
+      {
+        "answer": "The disused factories in the north-eastern corner were demolished to make way for new residential apartments and leisure amenities.",
+        "evidence": "中文提示：东北角的废弃工厂被拆除，以便为新的住宅公寓和休闲设施腾出空间。句法主干：The disused factories in the north-eastern corner were demolished to make way for new residential apartments and leisure amenities.",
+        "note": "排除干扰词块 on north-east corner 与 demolished themselves。",
+        "unitKey": "L5.4/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum.",
+        "evidence": "中文提示：与此同时，紧邻港口的历史仓库已被改造成一座现代艺术博物馆。句法主干：Meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum.",
+        "note": "排除干扰词块 adjacent with 与主动语态 has repurposed。",
+        "unitKey": "L5.4/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Under the redevelopment plan, the central car park is scheduled to be relocated eastward, while the public library will remain intact.",
+        "evidence": "中文提示：根据改造规划，中央停车场计划向东搬迁，而公共图书馆将保留原貌。句法主干：Under the redevelopment plan, the central car park is scheduled to be relocated eastward, while the public library will remain intact.",
+        "note": "排除干扰词块 will be remained intact 与 was relocated tomorrow。",
+        "unitKey": "L5.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "pedestrian",
+        "evidence": "穿城而过的主干道已被改造为禁止机动车通行的步行街；wordBank 中对应词为 pedestrian。",
+        "note": "填入 a [0] zone 构成 pedestrian zone（步行区）。",
+        "unitKey": "L5.4/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "relocated",
+        "evidence": "紧邻旧车站的公交总站被搬迁至东郊；wordBank 中对应词为 relocated。",
+        "note": "填入 was [1] to the eastern outskirts 构成被动搬迁表达。",
+        "unitKey": "L5.4/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: knocked down completely；对应 paraphraseOptions[0]: demolished（拆毁让位：be demolished / knocked down）。",
+        "note": "completely knocked down 同义改写为 demolished。",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: converted for a new function；对应 paraphraseOptions[1]: repurposed（保留外观改用途：be converted / repurposed into）。",
+        "note": "converted for a new function 同义改写为 repurposed。",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: located right next to；对应 paraphraseOptions[3]: situated adjacent to（紧挨着某参照物：situated adjacent to）。",
+        "note": "located right next to 同义改写为 situated adjacent to。",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: experienced zero alteration；对应 paraphraseOptions[2]: remained intact（保持原貌 remained intact）。",
+        "note": "experienced zero alteration 同义改写为 remained intact。",
+        "unitKey": "L5.4/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.11",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "报告首段公式：第 1 句改写社会痛点现象 + 第 2 句功能预告句：This worrying trend is primarily attributable to commercial shifts, yet concerted policy measures can effectively curb it.",
+        "note": "选项 1 同时预告了成因（heavy course workloads and higher finance salaries）与对策（targeted school reforms can reverse it），符合报告类首段公式；选项 0 和 2 分别为观点类与双边讨论类模板。",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "叠加催化剂：This pressure is further compounded by...（这一问题因……而进一步恶化/雪上加霜）+ 一句具体后果。",
+        "note": "选项 0 使用了 further compounded by 顺畅衔接第二个成因（职场规定阻碍育儿假）；选项 1 为对策句，选项 2 为让步句。",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "对策段拿高分的铁律是第 2 段写了哪两把锁，第 3 段就精确配哪两把钥匙，并绑定明确主体",
+        "note": "选项 2 中立法者对一次性塑料餐具征税、市政部门在住宅区增设分类回收桶，精准对应题干中的两个成因；选项 0、1 均属答非所问。",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "place taxes on sweet drinks as a clear financial deterrent, while using those funds to subsidise fresh fruit and balanced school lunches.",
+        "note": "原文明确指出将含糖饮料税收资金用于补贴新鲜水果（fresh fruit）和均衡校园午餐（balanced school lunches）。",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "answer": "This worrying trend is primarily attributable to commercial shifts, yet concerted policy measures can effectively curb it.",
+        "evidence": "中文要求：这一令人担忧的趋势主要归因于商业转变，但多方协同的政策举措能够有效加以遏制。（主语 This worrying trend + 谓语 is primarily attributable to + 宾语 commercial shifts, + 转折分句 yet concerted policy measures can effectively curb it.）",
+        "note": "剔除干扰词块 attributable for commercial 与 I strongly agree with，按主谓宾及转折并列句语序拼接。",
+        "unitKey": "L5.11/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Rising childhood obesity is largely attributable to aggressive fast-food advertising, a trend further compounded by reduced school sport.",
+        "evidence": "中文要求：儿童肥胖率上升主要归因于激进的快餐广告，而校园体育缩水使这一趋势雪上加霜。（主语 Rising childhood obesity + 谓语 is largely attributable to + 宾语 aggressive fast-food advertising, + 同位语叠加结构 a trend further compounded by reduced school sport.）",
+        "note": "剔除干扰词块 compounding with 与 attributable for。",
+        "unitKey": "L5.11/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "To tackle these root causes, lawmakers should legislate against junk-food adverts while subsidising fresh fruit for low-income families.",
+        "evidence": "中文要求：为根治这些根本诱因，立法者应立法限制垃圾食品广告，同时为低收入家庭补贴新鲜水果。（目的状语 To tackle these root causes, + 主句 lawmakers should legislate against junk-food adverts + 伴随状语 while subsidising fresh fruit for low-income families.）",
+        "note": "剔除干扰词块 legislate laws 与 while subsidised，使用 legislate against 固定搭配及主动分词 while subsidising。",
+        "unitKey": "L5.11/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "attributable",
+        "evidence": "网络金融诈骗激增在很大程度上归因于数据保护薄弱 / Since online financial fraud is largely [0] to weak data protection",
+        "note": "be attributable to 为固定搭配，表示“归因于”。",
+        "unitKey": "L5.11/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "deterrent",
+        "evidence": "从而让高额企业罚款成为强有力的法律威慑 / so heavy corporate fines act as a strong legal [1].",
+        "note": "act as a strong legal deterrent 对应“成为强有力的法律威慑”。",
+        "unitKey": "L5.11/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "is mainly caused by 与 is primarily attributable to 同义，均表示“主要由……引起/归因于”。",
+        "note": "0-based 索引 3 对应 paraphraseOptions 中的 \"is primarily attributable to\"。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "made even worse by 与 further compounded by 同义，均表示“因……而进一步恶化/雪上加霜”。",
+        "note": "0-based 索引 0 对应 paraphraseOptions 中的 \"further compounded by\"。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "put new policies into practice 与 implement new policies 同义，均表示“实施/落实新政策”。",
+        "note": "0-based 索引 1 对应 paraphraseOptions 中的 \"implement new policies\"。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "joint action by multiple groups 与 concerted efforts 同义，均表示“多方协同的努力/联合行动”。",
+        "note": "0-based 索引 2 对应 paraphraseOptions 中的 \"concerted efforts\"。",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

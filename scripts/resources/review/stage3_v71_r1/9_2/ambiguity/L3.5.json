@@ -1,0 +1,117 @@
+{
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/slide/L3.5_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/slide/L3.5_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/slide/L3.5_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/1:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/2:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/3:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q1"
+      },
+      {
+        "alternativeAnswer": "NOT GIVEN",
+        "ambiguous": true,
+        "counterArgument": "B段第一句仅列举山地车的 wide tyres、strong wheels 和 broad range of gears，全文从未提及山地车的车架（frame）重量；真正明确提到车架偏重的是A段的城市自行车（\"their sturdy frames make them fairly heavy\"）。B段第二句虽以 \"Road bicycles take the opposite approach\" 衔接，但其后的 \"much lighter frames\" 省略了比较对象（未写 than mountain bicycles）。按上下文隐含对比可推为 TRUE，但按雅思 TFNG 严格文本依据及本课强调的“未明确点出两者比较即判 NG”原则，由于山地车车架重量与显性比较对象均缺失，\"much lighter frames\" 也可能指向A段沉重的城市车或泛指一般自行车，因此 NOT GIVEN 同样站得住脚。",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.5/drill/4:multi_question_passage::q6"
+      },
+      {
+        "alternativeAnswer": "While both riders push the pedals on a tandem bicycle, the front cyclist steers the handlebar.",
+        "ambiguous": true,
+        "counterArgument": "给定 5 个词块均为小写且仅 \"on a tandem bicycle,\" 带有句末逗号。除标准语序外，完全可以拼出 \"While both riders push the pedals on a tandem bicycle, the front cyclist steers the handlebar.\"——主从句主谓一致无误，前置 while 时间从句末尾恰好由 \"on a tandem bicycle,\" 提供语法必需的逗号，语义也完全忠实于中文提示“在双人自行车上，前方骑手在两人共同踩踏板时操控车把”（另也可拼出 \"The front cyclist steers the handlebar on a tandem bicycle, while both riders push the pedals.\"，逗号位于 while 前亦合乎英语规范）。若学生未依赖可选的 grammarHint 严格按“地点状语前置”排布，仅靠唯一标准答案字符串判分会导致正确英语句子被误判。",
+        "unitKey": "L3.5/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

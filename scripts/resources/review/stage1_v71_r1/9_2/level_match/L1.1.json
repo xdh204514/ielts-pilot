@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.1",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s1",
+        "note": "作答：选“up 与 an 之间”。词汇（students, pick up, English, book, front desk, orange）和中文讲解都属于 A2 基础范围，能看懂连读规则。小瑕疵：题干问的是“pick up an orange”，但后两个干扰项“an 与 book 之间”“front 与 desk 之间”来自上方例句而非题干短语，不过不影响我选出正确答案。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s2",
+        "note": "作答：选“sit 与 seat”。题目单词（bed/bad, pen/pan, sit/seat, ship/sheep, think/sink）均为 A1–A2 常见基础词，题干和中文解析清晰，没有词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/slide/L1.1_s3",
+        "note": "作答：选“wanted”。例句和选项中的动词（worked, helped, played, cleaned, needed, wanted, opened）以及一般过去时用法均在 A2 范围内，讲解清楚，可直接作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/microReading",
+        "note": "作答：选“两遍”（对应原文 repeat every line twice）。短文除本课目标词（practice, dialogue, accent, syllable, repeat, pronunciation, rhythm）外，其余均为 A2 基础词（如 daily, closely, pencil, twice），句式为一般现在时和简单不定式（asks us to listen closely），阅读和答题都很顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/0:minimal_pair",
+        "note": "作答：第 1 题选 B (sheep /ʃiːp/)，第 2 题选 A (sit /sɪt/)，第 3 题选 B (feel /fiːl/)（按题库 targetSide 对应长短元音辨音训练）。所有单词均为 A2 基础词且附有音标和中文释义，提示清晰，无超纲词或理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/1:minimal_pair",
+        "note": "作答：第 1 题选 A (think /θɪŋk/)，第 2 题选 B (sick /sɪk/)，第 3 题选 A (thing /θɪŋ/)（对应 /θ/ 与 /s/ 辨音训练）。词汇均附有音标与中文释义（如 sink 下沉、thick 厚的），提示明确，可以顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/2:sentence_dictation",
+        "note": "作答：填入 [0] up，[1] an（完整句：Please pick up an apple at the shop.）。句子词汇全部为 A1–A2 基础词，祈使句结构简单，语音提示明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/3:sentence_dictation",
+        "note": "作答：填入 [0] worked，[1] needed（完整句：We worked hard and needed more practice.）。除目标词 practice 外均为基础词，一般过去时与 -ed 发音提示都很清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/4:dual_mode_sentence_builder",
+        "note": "作答：The school needed a new teacher. 词块均为 A2 基础词。略有一点犹豫的是中文提示“这所学校需要一位新老师”没有明显写“过去/以前”，但因为一般现在时对应的 need 缺少第三人称单数 -s，所以只能选 needed 才能语法正确。整体指令清晰，能顺利拼出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.1/drill/5:dual_mode_sentence_builder",
+        "note": "作答：Students practise clear pronunciation by repeating together every day. 所用词主要是 A2 基础词与本课目标词（pronunciation, repeat, practice 的英式动词拼写 practise），by + V-ing 表示方式也属于 A2 可理解结构，指令清楚。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

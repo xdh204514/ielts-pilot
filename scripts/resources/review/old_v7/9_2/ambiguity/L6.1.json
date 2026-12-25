@@ -1,0 +1,147 @@
+{
+  "unitId": "L6.1",
+  "stageId": "stage_6",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/slide/L6.1_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q4"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q5"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q6"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q7"
+      },
+      {
+        "alternativeAnswer": "neighbourhood",
+        "ambiguous": true,
+        "counterArgument": "题干将原文 A 段第 2 句的 'socioeconomic status' 改写为 '[0] background'，但同段第 4 句紧接着出现了原词搭配 'identical neighbourhood backgrounds'（'That deficit assumption collapsed after controlled studies in Montreal during the 1960s compared French-English bilinguals against matched monolingual peers from identical neighbourhood backgrounds'）。按 A 段逻辑，早期研究将移民儿童与富裕本地同伴对比导致分数失真，一旦按相同社区背景（neighbourhood backgrounds）匹配对照组，该缺陷假说便崩塌，这同样支撑了早期评估忽视了 'neighbourhood background' 差异的语义。'neighbourhood' 为原文原词、满足 ONE WORD ONLY、与空后 'background' 语法及搭配完全成立，但未列入可接受答案。",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q8"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q9"
+      },
+      {
+        "alternativeAnswer": "adaptation",
+        "ambiguous": true,
+        "counterArgument": "原文 F 段首句是 'structural brain plasticity'（并非直接连写的 'structural plasticity'），而第 2 句用 MRI 证明成人密集语言课程带来皮层增厚和白质改善后，第 4 句直接将这种由 MRI 记录的神经结构变化概括为 'neural adaptation'（'The magnitude of neural adaptation correlated less with innate grammatical talent than with sustained daily engagement and active conversational retrieval'），且题干中的 'actively engage' 正是取自第 4 句；此外，同卷配对题选项 5 本身也将 F 段主题表述为 'Structural brain adaptation'。填入单数不可数原词 'adaptation' 后，'MRI studies show that structural adaptation continues in adult learners who actively engage in intensive language courses.' 在词数限制（ONE WORD ONLY）、语法主谓一致与原文语义上均完全成立，但未列入可接受答案。",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q10"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L6.1/drill/5:reading_endurance_sprint::L6.1_sp_q13"
+      }
+    ]
+  }
+}

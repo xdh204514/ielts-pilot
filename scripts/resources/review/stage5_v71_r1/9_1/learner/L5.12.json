@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.12",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清楚，四大引擎实用；测验选项有少量未注词（如 nutrition），解析若补充干扰项错因会更好。",
+        "itemId": "L5.12/slide/L5.12_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，测验解析全面；但例句未细讲 left unchecked 与系动词 proves，选项有未注词。",
+        "itemId": "L5.12/slide/L5.12_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "阶段复盘清晰，指令与解析到位；仅选项 digital divide 及术语 GRA 未随页注释。",
+        "itemId": "L5.12/slide/L5.12_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节、词性及英式搭配 allocate...to 标注完整，难度适合本阶。",
+        "itemId": "L5.12/vocab/L5.12_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和释义清晰，点明用于负面冲击与风险，便于写作准确套用。",
+        "itemId": "L5.12/vocab/L5.12_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "注释与搭配 equitable access 清晰；词阶偏高，若提示关联 equal 更易记。",
+        "itemId": "L5.12/vocab/L5.12_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词 sustain + able 直观好记，音标、重音与释义标注清楚，坡度合适。",
+        "itemId": "L5.12/vocab/L5.12_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义准确，清晰区分修饰社会与文章的两种语境，与本课内容衔接紧密。",
+        "itemId": "L5.12/vocab/L5.12_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标完整并醒目标注不及物无被动，呼应句法铁律；四音节偏生僻，略需反复记。",
+        "itemId": "L5.12/vocab/L5.12_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解、低阶替换 bad/harmful 与搭配 be detrimental to 一目了然，极易掌握。",
+        "itemId": "L5.12/vocab/L5.12_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7 个目标词全覆盖且配全文译文，题目清晰；但前两句超 30 词偏长，解析只引英文未对照中文词义。",
+        "itemId": "L5.12/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、译文与词汇均衔接前页，坡度顺滑；语法提示说明了单三谓语，但未说明副词干扰项为何错。",
+        "itemId": "L5.12/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现板书例句，难度适中；但提示未点明不及物无被动与 proves 作系动词接形容词，误选干扰项难自纠。",
+        "itemId": "L5.12/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英提示清楚，复现核心词与动名词单三结构，坡度平滑；仅未解释副词干扰项 cohesively 的错因。",
+        "itemId": "L5.12/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三步中文逻辑链与填空清晰，词库全为本课词，迁移自然；虽无单独错因解析，但可对照译文自查。",
+        "itemId": "L5.12/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组短语替换简明高效，全部配中文释义与升级标签，巩固本课高频学术词恰到好处。",
+        "itemId": "L5.12/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作要求、词数与自查清单清晰，坡度符合通关考；但范文无译文，civic、solely 等词未注释。",
+        "itemId": "L5.12/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课作为第 5 阶收官课，仅新引入「Such + 概括名词」无痕指代 1 个语法衔接点，第 3 页三条句法铁律属阶段总复盘，整体坡度平稳、指令清楚、核心词注释完备。可优化处：Slide 2 与 Drill 1 中的 left unchecked 及系动词 proves 缺少明确讲解，微阅读前两句偏长，通关写作范文缺少译文与少量超纲词注释。",
+      "newGrammarPoints": [
+        "Such + 概括名词（无痕指代衔接）"
+      ],
+      "vetoes": []
+    }
+  }
+}

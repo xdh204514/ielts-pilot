@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.10",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与板书解析都很清楚，能看懂并列路标；仅干扰项中 cast-iron 未注释，不影响判断。",
+        "itemId": "L3.10/slide/L3.10_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "方法清楚、例句有译文；但选项 classified 等词未注，且三项均复数被动，解析未说明干扰项错因。",
+        "itemId": "L3.10/slide/L3.10_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "避坑讲解直观，解析逐项辨析对象；仅选项 owning firm、scholars 未加注释。",
+        "itemId": "L3.10/slide/L3.10_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词根提示和中文释义齐全，贴合本课阅读主题，A2/B1 容易记住。",
+        "itemId": "L3.10/vocab/v6:vocab:L3.10:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆分直观，音标与释义准确，是本课反复复现的核心词。",
+        "itemId": "L3.10/vocab/lex:read:preserve",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音提示清楚，结合机械滚筒语境释义，正好扫清印刷术例句与微阅读障碍。",
+        "itemId": "L3.10/vocab/lex:read:cylinder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明了易错的第三音节重音，释义简洁准确，直接对应后文高校图书馆语境。",
+        "itemId": "L3.10/vocab/lex:read:academic",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了重音与阅读高频语境，提前帮学生消化微阅读末段的超纲词。",
+        "itemId": "L3.10/vocab/lex:listen:scene_business_economics:commodity",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复合词拆解非常友好，立刻看懂专业词“排版”，坡度处理到位。",
+        "itemId": "L3.10/vocab/v6:vocab:L3.10:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义清晰，还提前举例 Dewey decimal system，很好地衔接了阅读实战。",
+        "itemId": "L3.10/vocab/v6:vocab:L3.10:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确标注动名双词性与用法，能直接理解微阅读及判断题中的 patented。",
+        "itemId": "L3.10/vocab/v6:vocab:L3.10:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅适中，附全文译文与目标词高亮，问答解析清楚；仅个别 B2 短语未单注。",
+        "itemId": "L3.10/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣后文阅读改写，坡度很好；但 obtain、rural、surname 等词缺少前置注释。",
+        "itemId": "L3.10/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令非常明确，句子短小且词汇均在前文出现过，解析清楚交代主干与修饰成分。",
+        "itemId": "L3.10/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干含 prompted，全文缺生词注（如 tablets、monasteries），解析未译难词。",
+        "itemId": "L3.10/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用前文段落，分步提示明确，解析直指正反冲突；仅 specialised 未单注但前文已见。",
+        "itemId": "L3.10/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接上节“无端比较”考点，提示与解析清楚；仅 fortune、rapid 未单注，但提示已点出含义。",
+        "itemId": "L3.10/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文题干与语法骨架提示清晰，词块及干扰块均复用本课目标词，收尾巩固自然。",
+        "itemId": "L3.10/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为阅读题型策略课（并列信息题与句首配句尾），仅复用已学并列连接、主谓一致与 SVO 等语法，未引入新语法点；整体坡度较 L3.9 平稳，指令清晰。主要可优化处：实战阅读（drill 2）缺少超纲词注释（如 hardened tablets、monasteries、solely、prompted），且课名标注“5选2”而实际练习均以单选组合形式呈现。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

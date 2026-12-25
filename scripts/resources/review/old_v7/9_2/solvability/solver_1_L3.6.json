@@ -1,0 +1,112 @@
+{
+  "solver": 1,
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Conventional management theory prized strict hierarchy; however, empirical studies show workplace autonomy boosts innovation.",
+        "note": "转折词 however 后为主旨，workplace autonomy boosts innovation 对应 traditional views on employee independence being challenged by evidence。",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Consequently, the three-year hospital trial demonstrated that predictable shift rotation halves staff burnout.",
+        "note": "段尾收束句表明可预测轮班（stable scheduling）使倦怠减半（reduced employee exhaustion）。",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "一旦在段落中部看到 `For instance / Specifically / To illustrate / In a Dublin survey...`，脑海里立刻拉起警戒线：后面所有的具体城市名、具体百分比、具体公司名都只是伺候前面主题句的『小跟班』！",
+        "note": "To illustrate 引出局部例证，应回看前一句 this effect 所指代的主题句来确定全段 Heading。",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "For decades, the prevailing assumption in organisational sociology held that conventional desk-bound supervision and rigid corporate hierarchy were indispensable for sustained output. However, multi-year empirical findings gathered across forty European technology firms now directly contradict this command-and-control hierarchy model.",
+        "note": "先抑后扬结构，However 后的实证研究直接推翻传统严格层级控制观念，选项 0 为局部例子（Helsinki patent delays），选项 1 与主旨相反。",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "answer": "5,6",
+        "evidence": "however, autonomy (index 5, 核心主语名词) boosts (index 6, 核心谓语动词) team output.",
+        "note": "tokens 索引 5 为 autonomy，索引 6 为 boosts。",
+        "unitKey": "L3.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "prevailing belief <-> widespread traditional assumption",
+        "note": "prevailing belief（普遍盛行的信念）同义改写为 widespread traditional assumption。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "directly contradict <-> clear contradiction of",
+        "note": "directly contradict（直接反驳）同义改写为 clear contradiction of。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "flexible hours and remote days <-> scheduling autonomy",
+        "note": "flexible hours and remote days（弹性工时与远程办公日）同义改写为 scheduling autonomy。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "abandoned rigid hierarchy <-> moved away from strict top-down control",
+        "note": "abandoned rigid hierarchy（放弃僵化层级制）同义改写为 moved away from strict top-down control。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Architects who pioneered open-plan corporate floors in the 1970s assumed that removing interior walls would naturally foster spontaneous brainstorming across departments. Yet empirical tracking using wearable microphones has overturned this prevailing belief.",
+        "note": "Yet 后实证数据推翻了无隔断办公室能促进自发交流的预期，对应 Surprising data refuting the expected social benefits of wall-free offices。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Consequently, the pilot study demonstrated that offering workers spatial autonomy restored both focused productivity and genuine team dialogue.",
+        "note": "段尾收束句总结试点表明灵活空间选择改善专注力与团队合作，对应选项 2。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Face-to-face conversations actually dropped by nearly seventy percent after walls came down, as distracted employees retreated behind headphones and instant messaging to shield their concentration from constant background chatter.",
+        "note": "原文表示面对面交流下降了近 70%，与题干 increase dramatically 直接矛盾，故为 FALSE（索引 1）。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Municipal lighting engineers in the early twentieth century assumed that brighter streetlamps universally improved urban safety and civic prosperity. However, satellite radiance surveys and ecological field audits now contradict this prevailing view.",
+        "note": "先抑后扬结构，However 后推翻了“路灯越亮越好”的传统假设，对应选项 2。",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "answer": "4",
+        "evidence": "Artificial skyglow interferes directly with seasonal navigation cues used by migratory songbirds crossing metropolitan coastlines. Drawn off course by illuminated glass skyscrapers during misty autumn nights, tens of thousands of exhausted warblers circle bright beacons until dawn.",
+        "note": "首句开门见山点明人工夜空辉光干扰候鸟导航，玻璃摩天大楼灯光使夜迁鸟类迷失方向，对应选项 4。",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Consequently, the two-year trial demonstrated that shielded adaptive fixtures cut electricity consumption in half while restoring dark nocturnal habitats.",
+        "note": "实验叙事段段尾收束句总结两年实地试验验证了下照式遮光自适应路灯的效果，对应选项 0。",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "answer": "0",
+        "evidence": "For example, a three-year audit of Helsinki engineering firms recorded twenty-four percent fewer patent delays after flexible hours began.",
+        "note": "24% fewer patent delays 对应 dropped by nearly a quarter（近四分之一，即 25%）；按标准 TFNG 选项顺序 [TRUE, FALSE, NOT GIVEN]，TRUE 为索引 0（注：本题 JSON 未显式提供 options 数组，仅提供 optionCount: 3）。",
+        "unitKey": "L3.6/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Conventional management theory prized rigid hierarchy; however, empirical studies directly contradict this prevailing assumption.",
+        "evidence": "中文要求：传统管理理论推崇森严的等级制度，然而实证研究反驳了这一盛行假设。句法主干：Conventional management theory prized rigid hierarchy; however, empirical studies directly contradict this prevailing assumption.",
+        "note": "排除干扰词块 for instance Dublin 与 collaborative autonomy 后按主谓宾及转折分句语序拼接。",
+        "unitKey": "L3.6/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

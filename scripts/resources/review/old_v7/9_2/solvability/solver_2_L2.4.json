@@ -1,0 +1,94 @@
+{
+  "solver": 2,
+  "unitId": "L2.4",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Products designed by innovative engineers attract global buyers.",
+        "note": "designed by innovative engineers 为修饰 Products 的过去分词后置定语，attract 是唯一主句谓语动词。",
+        "unitKey": "L2.4/slide/L2.4_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "vehicles ______ by smart robots（由智能机器人组装的汽车）",
+        "note": "vehicles 与 assemble 之间为被动关系（by smart robots），故用过去分词 assembled 作后置定语。",
+        "unitKey": "L2.4/slide/L2.4_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Cities expand metro lines, ______ severe road congestion.（从而缓解了严重的道路拥堵）",
+        "note": "逗号后用现在分词 reducing 作结果状语，表达主句动作带来的自然结果。",
+        "unitKey": "L2.4/slide/L2.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Precision components manufactured in modern robotics plants meet strict international standards required by global aviation clients.",
+        "note": "manufactured in modern robotics plants 为修饰 Precision components 的被动分词短语，meet 是整句主干谓语动词。",
+        "unitKey": "L2.4/microReading::cc"
+      },
+      {
+        "answer": "7",
+        "evidence": "Software developed by engineers working in Berlin improves factory efficiency.",
+        "note": "主语为 Software，developed by engineers working in Berlin 为两层分词后置定语，唯一主干谓语动词为索引 7 的 improves。",
+        "unitKey": "L2.4/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "innovative",
+        "evidence": "企业采用本土团队设计的创新系统 | Firms adopt [0] systems designed by local teams",
+        "note": "形容词 innovative 修饰 systems，对应“创新系统”。",
+        "unitKey": "L2.4/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "eliminating",
+        "evidence": "从而消除人为失误并大幅提升生产力 | , [1] manual errors and boosting [2].",
+        "note": "逗号后用现在分词 eliminating 引出结果状语，并与后面的 and boosting 并列。",
+        "unitKey": "L2.4/drill/1:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "productivity",
+        "evidence": "从而消除人为失误并大幅提升生产力 | and boosting [2].",
+        "note": "名词 productivity 作 boosting 的宾语，对应“提升生产力”。",
+        "unitKey": "L2.4/drill/1:causal_chain_builder::slot2"
+      },
+      {
+        "answer": "Electronic components manufactured in automated plants meet strict global standards.",
+        "evidence": "中文要求：在自动化工厂里制造的电子零部件符合严格的全球标准。句法主干：Electronic components (manufactured in automated plants) meet strict global standards.",
+        "note": "复数主语 Electronic components 搭配复数谓语 meet，被动后置定语为 manufactured in automated plants。",
+        "unitKey": "L2.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Modern factories automate dangerous assembly lines, eliminating costly human errors.",
+        "evidence": "中文要求：现代化工厂使危险的装配线实现自动化，从而消除了代价高昂的人为失误。句法主干：Modern factories automate dangerous assembly lines, eliminating costly human errors.",
+        "note": "主句为 Modern factories automate dangerous assembly lines，逗号后接现在分词短语 eliminating costly human errors 表示伴随结果。",
+        "unitKey": "L2.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "eliminate -> completely remove",
+        "note": "eliminate 意为“消除、彻底去除”，对应选项 2（completely remove）。",
+        "unitKey": "L2.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "innovative -> novel and original",
+        "note": "innovative 意为“创新的、新颖的”，对应选项 0（novel and original）。",
+        "unitKey": "L2.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "workforce -> all staff employed",
+        "note": "workforce 意为“全体在职员工/劳动力”，对应选项 3（all staff employed）。",
+        "unitKey": "L2.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "boost productivity -> increase output per hour",
+        "note": "boost productivity 意为“提高生产力”，对应选项 1（increase output per hour）。",
+        "unitKey": "L2.4/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

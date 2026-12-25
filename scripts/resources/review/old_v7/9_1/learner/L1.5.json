@@ -1,0 +1,193 @@
+{
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "概念比喻直观，例句长度适中，衔接上课主谓主干很顺畅，解析逐个剥离介词挂件非常清楚。",
+        "itemId": "L1.5/slide/L1.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "括号跳过主谓间介词短语的方法实用，例句短小好懂，解析清楚说明真主语决定谓语单复数。",
+        "itemId": "L1.5/slide/L1.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标题“方式地点时间”与正文“方向/地点➔方式➔时间”自相矛盾；说“永远”先主谓宾易与首屏句首状语冲突。",
+        "itemId": "L1.5/slide/L1.5_s3",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根助记清晰，urban 已顺带释义，符合本课城郊主题，无理解障碍。",
+        "itemId": "L1.5/vocab/starter:listen:0772",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用“外围裙摆”记市郊形象好记，补充 on the outskirts 必带复数 s 很实用。",
+        "itemId": "L1.5/vocab/starter:listen:0178",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分与词根联想清晰，兼标动词和名词词性，贴合本课通勤场景。",
+        "itemId": "L1.5/vocab/starter:rvocab:1848",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与词根解释清楚，提前提醒复数 facilities 变形，直接帮到后续练习。",
+        "itemId": "L1.5/vocab/v6:vocab:L1.5:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联想自然，pedal 和 pedestrian zone 均带中文释义，实用度高。",
+        "itemId": "L1.5/vocab/starter:listen:0623",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与音节清楚，顺带给出 financial district 金融区搭配，帮到微阅读理解。",
+        "itemId": "L1.5/vocab/v6:vocab:L1.5:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词助记清楚，特意提醒别写中式病句 I am convenient，对备考很有帮助。",
+        "itemId": "L1.5/vocab/v6:vocab:L1.5:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且解析清楚，但首句26词略陡，terminal、shaded、dusk等超纲词缺注释。",
+        "itemId": "L1.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，紧扣主谓分离训练，解析到位；仅 affordable 超纲未注释，不影响抓主干。",
+        "itemId": "L1.5/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和目标词数清楚，词汇均已学过，10词短句坡度平滑，解析逐一拆解三串挂件很清晰。",
+        "itemId": "L1.5/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与语法提示清晰，贴合本课句式；但缺错因解析，未解释干扰项 commutes 及中式语序错在哪。",
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法提示点明了单数主语配 attracts，坡度平稳；仅未解释 many pedestrian 缺复数。",
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文链“保护行人安全”未对应模板，易误导选 pedestrian；仅给范句无解析，smoothly 未注。",
+        "itemId": "L1.5/drill/4:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课承接 L1.4 简单句主干，围绕“介词短语挂件”一个核心语法点展开（识别剥离、主谓隔离判断及写作后置语序），全课均为一般现在时简单句，未引入从句或非谓语，总体坡度合理、词汇贴合雅思城郊通勤主题。主要待改进处有三：1) 第3屏标题“方式地点时间”与正文“方向/地点➔方式➔时间”自相矛盾，且“永远先立主谓宾”与前文句首状语略冲突；2) 微阅读首句偏长且 terminal、shaded walkways、dusk 等超纲词缺单词注释；3) 末题因果链中文第3步“保护行人安全”与英文模板脱节且缺少解析。",
+      "newGrammarPoints": [
+        "介词短语作修饰成分（结构识别与剥离、主谓分离时的主谓一致及句尾位置语序）"
+      ],
+      "vetoes": []
+    }
+  }
+}

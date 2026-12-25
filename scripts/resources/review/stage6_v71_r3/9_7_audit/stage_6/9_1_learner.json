@@ -1,0 +1,190 @@
+{
+  "stageId": "stage_6",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清晰，能定位并排错；但含dissertation、transformer等未注术语，略难。",
+        "itemId": "L6.8/drill/0:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三步读题法与解析清楚；例句有译文，但题干delegate、valid未注义，prerequisite偏难。",
+        "itemId": "L6.5/slide/L6.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和13题解析到位，9个难词有注；但770词四题型限时冲刺对L6.1偏重，impairs等词未注。",
+        "itemId": "L6.1/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "跟读主题明确，三句短小地道且逐句配中文译文，目标词覆盖好，坡度适合A2/B1口语跟读。",
+        "itemId": "L6.4/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "代际对比模板与解析清晰易套用，例句译文覆盖核心词，仅干扰项heritage未注中文。",
+        "itemId": "L6.4/slide/L6.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英文释义与中文注释对应清晰，适合冲刺同义替换；但目标词多为C1级，题干含disciplined等未注词。",
+        "itemId": "L6.8/drill/3:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英文释义通俗易懂，四组同义改写均配准确中文注释，难度贴合Part 3口语进阶。",
+        "itemId": "L6.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "文章配7个核心词、目标词高亮及全篇译文，理解题清晰；但约860词且第三段偏长，作为微阅读篇幅略重。",
+        "itemId": "L6.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分、词根词缀拆解与中文释义准确直观，便于A2/B1学生记忆。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "收尾续航策略与例句译文清晰好懂；解析确认了正确句，若补充说明另两项为何不符且注出unwind会更佳。",
+        "itemId": "L6.3/slide/L6.3_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音提示、词性与释义清晰准确，明确标注不可数属性，实用易懂。",
+        "itemId": "L6.8/vocab/lex:listen:scene_health_psychology:stamina",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词拆解清晰准确，音标与音节标注规范，适合A2/B1学习者掌握。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法结构明确，干扰项精准针对时态和冠词易错点，难度适中。",
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "十字四格笔记分工明确，例句配译文，解析完整复盘四格内容，易学好用。",
+        "itemId": "L6.3/slide/L6.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根提示直观，对比虚拟体验点明用法语境，音标与释义准确清晰。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧承L6.3_s3句型巩固，中文提示清楚，语法提示直接点明两项干扰错因，坡度极佳。",
+        "itemId": "L6.3/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批次抽检为 Stage 6 冲刺与模考课内容，聚焦听力预判、阅读耐力与口语 Part 2/3 展开策略；涉及的过去时、非限制性 which 定语从句、动名词主语及 if 条件句均为前期语法的综合复用，未引入新语法点。整体指令与解析清晰，仅 L6.8 模考听力未注专业词及 L6.1 长篇限时阅读对 A2/B1 坡度略陡。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

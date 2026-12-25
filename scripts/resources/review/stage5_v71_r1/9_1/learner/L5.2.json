@@ -1,0 +1,208 @@
+{
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解和题干清晰，解析兼顾正误项；但提示里的commuters及测验中consumption、shrink未注。",
+        "itemId": "L5.2/slide/L5.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和解析清晰，目标词已注；但单页塞入分词伴随与三动词且未讲逻辑主语，对A2–B1偏密。",
+        "itemId": "L5.2/slide/L5.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和解析清晰；但紧接前两页再加被动预测结构负担重，未说明为何忌用will，output未注释。",
+        "itemId": "L5.2/slide/L5.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根patron+age与语境说明很清楚，但patronage属高阶词，对A2–B1略偏难。",
+        "itemId": "L5.2/vocab/L5.2_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音节重音和搭配实用，难度合适；仅提示中的搭配词surge与decline未附中文注释。",
+        "itemId": "L5.2/vocab/L5.2_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根sur+pass直观易记，直接衔接本课折线交叉surpassing分词用法，注释完整。",
+        "itemId": "L5.2/vocab/L5.2_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确标注不及物并提醒勿加rapidly，避坑实用；plummet属偏高阶词，稍需适应。",
+        "itemId": "L5.2/vocab/L5.2_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音、不及物属性与between A and B搭配清晰，紧扣动态图核心表达。",
+        "itemId": "L5.2/vocab/L5.2_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注英式拼写及stabilise at核心介词搭配，结合熟悉词根易掌握，注释完整。",
+        "itemId": "L5.2/vocab/L5.2_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "pro+ject+ed词根直观，直接衔接be projected to预测句型，难度合适。",
+        "itemId": "L5.2/vocab/L5.2_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题清楚；但含30词长句与未教从句，且span、absorb等十余超纲词未注释，难度陡升。",
+        "itemId": "L5.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示明确，但20词首练叠加两新句型及to reach略陡；surge未进词卡，提示未解干扰项错因。",
+        "itemId": "L5.2/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与句式提示清晰，干扰项紧扣本课避坑点；仅roughly未单注且无干扰项错因解析。",
+        "itemId": "L5.2/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，紧扣过去时转未来预测被动，坡度合理；offshore/output未单注，未解干扰项错因。",
+        "itemId": "L5.2/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令精准无歧义，句长适中；解析点明主谓宾中心词，若补充为何不选stabilising更佳，surge未进词卡。",
+        "itemId": "L5.2/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "改写规则分类与中文释义清楚，紧扣本课表达；仅第3组基础题干levelled off本身偏难。",
+        "itemId": "L5.2/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "无分步支架且须一次融三新语法，坡度过陡；图表Fleet/Hybrid与范文Conversely未注，范文无译文。",
+        "itemId": "L5.2/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课单节引入三大新语法点（无灵主语名词化句型转换、现在分词伴随状语 surpassing、未来预测被动不定式 be projected/forecast to 及跨时段时态切换），触发一票否决项 L-TWO-NEW-GRAMMAR；且微阅读与段落写作相比上节坡度陡升，微阅读夹杂未教的 after which 定语从句与十余处未注释 B2/C1 词，写作题无分步支架且图表/范文存在 Fleet、Hybrid、Conversely 等未注释超纲词，建议将语法拆课并补充词级注释与写作脚手架。",
+      "newGrammarPoints": [
+        "无灵主语名词化句型（witness/experience + 形容词 + 趋势名词与动副互换）",
+        "现在分词作伴随/结果状语（, surpassing ...）",
+        "未来预测被动不定式结构与跨时段时态切换（一般过去时 vs be projected/forecast to do）"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

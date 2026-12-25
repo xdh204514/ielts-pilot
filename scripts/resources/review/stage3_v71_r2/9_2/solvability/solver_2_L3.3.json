@@ -1,0 +1,124 @@
+{
+  "solver": 2,
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Ancient engineers built stone channels, bridges, and tunnels to supply cities with clean water. / 并列复数名词结构（如 channels, bridges, and ____）必填复数名词",
+        "note": "channels, bridges, and ____ requires a plural noun; tunnels is the only plural noun option.",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Vacuum distillation saves energy because water boils at a lower temperature under reduced pressure.",
+        "note": "due to reduced ____ corresponds to under reduced pressure.",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Newer plants push seawater through a fine membrane to block salt.",
+        "note": "ONE WORD ONLY and 'a thin ____' require singular 'membrane'.",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In traditional vacuum distillation, engineers boil salty water under lower air pressure. Because lower pressure reduces the boiling temperature, coastal plants save valuable fuel energy during daily operations.",
+        "note": "Option 2 matches vacuum distillation boiling salty water under lower pressure at lower temperature.",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "man-made water channel -> artificial aqueduct",
+        "note": "man-made paraphrases artificial; water channel paraphrases aqueduct.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "irrigate dry farmland -> agricultural irrigation",
+        "note": "irrigate paraphrases irrigation; farmland paraphrases agricultural.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "pipes, canals, and tunnels -> water transport structures",
+        "note": "pipes, canals, and tunnels are concrete instances of water transport structures.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "contain no excess salt -> clean fresh water",
+        "note": "water containing no excess salt is clean fresh water.",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "主语核心名词 aqueducts (1)，谓语动词 carried (2)，宾语核心名词 water (4)",
+        "note": "Sentence SVO core: aqueducts carried water.",
+        "unitKey": "L3.3/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "irrigation",
+        "evidence": "Engineers also design these structures to deliver water for farm irrigation or to generate electrical power.",
+        "note": "farm irrigation paraphrases agricultural irrigation; ONE WORD ONLY.",
+        "unitKey": "L3.3/drill/2:gap_completion::gap0"
+      },
+      {
+        "answer": "tunnels",
+        "evidence": "pipes, canals, and underground tunnels that transport water are all classified as aqueducts.",
+        "note": "Exact plural noun after 'underground' and coordinated with 'pipes'.",
+        "unitKey": "L3.3/drill/2:gap_completion::gap1"
+      },
+      {
+        "answer": "ships",
+        "evidence": "Some especially wide channels even carry small boats and heavy ships over roads and low valleys.",
+        "note": "Exact word after 'carry heavy'.",
+        "unitKey": "L3.3/drill/2:gap_completion::gap2"
+      },
+      {
+        "answer": "Latin",
+        "evidence": "The English word comes from two Latin roots meaning water and to lead",
+        "note": "Exact word between 'two' and 'words' (roots -> words).",
+        "unitKey": "L3.3/drill/2:gap_completion::gap3"
+      },
+      {
+        "answer": "minerals",
+        "evidence": "Desalination refers to any industrial process that removes excess salt and other minerals from water to make it suitable for drinking, animal use, or crop irrigation.",
+        "note": "Exact plural noun coordinated with 'salt'.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap0"
+      },
+      {
+        "answer": "brine",
+        "evidence": "During daily operations, remaining salt is usually pumped away as liquid brine, although a few plants extract solid salt instead.",
+        "note": "Exact word after 'liquid'.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap1"
+      },
+      {
+        "answer": "brackish",
+        "evidence": "In the United States, engineers treat brackish river water to meet official water agreements before the river flows into Mexico.",
+        "note": "Exact adjective modifying 'river water'.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap2"
+      },
+      {
+        "answer": "fuel",
+        "evidence": "Traditional vacuum distillation boils seawater at reduced pressure, saving considerable fuel while supplying reliable water to growing coastal populations.",
+        "note": "Exact word after 'saves'.",
+        "unitKey": "L3.3/drill/3:gap_completion::gap3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Around the same period, builders in central Mexico started constructing a historic stone aqueduct in 1726 and finished the project in 1738, with a total of seventy-four tall arches spanning over one kilometre.",
+        "note": "TRUE (assuming standard TFNG option order: 0=TRUE, 1=FALSE, 2=NOT GIVEN; 74 arches is over 70).",
+        "unitKey": "L3.3/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Lower air pressure reduces the fuel energy that desalination plants need.",
+        "evidence": "中文要求：较低的气压减少了淡化厂所需的燃料能源；句法主干：Lower air pressure (S) + reduces (V) + the fuel energy [that desalination plants need] (O).",
+        "note": "Used 4 chunks and excluded distractors 'reduce' and 'which boils seawater'.",
+        "unitKey": "L3.3/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

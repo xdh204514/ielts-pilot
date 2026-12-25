@@ -1,0 +1,202 @@
+{
+  "unitId": "L6.6",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "中文讲解与倒计时节点清晰，chronological有随文注释和整句翻译，随堂题及解析逻辑明白。",
+        "itemId": "L6.6/slide/L6.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤清楚、例句有翻译，解析点透让步主句重点；随堂题原句的shallow等词未注但结合选项可懂。",
+        "itemId": "L6.6/slide/L6.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "口诀和解析很实用，例句有翻译；但随堂题全英选项含nuanced、prior等超纲词未附注释。",
+        "itemId": "L6.6/slide/L6.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分、音标、词根提示与中文释义均准确清晰，容易记忆。",
+        "itemId": "L6.6/vocab/starter:rvocab:0979",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根和同义替换提示很实用，帮助对应阅读高频词；提示语中“高频高频”多打了一遍。",
+        "itemId": "L6.6/vocab/starter:rvocab:0082",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根contra+dict拆分直观，还关联了FALSE/NO考点，易懂好记。",
+        "itemId": "L6.6/vocab/starter:rvocab:0074",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与词根ambi(两边)提示清楚，释义准确无歧义。",
+        "itemId": "L6.6/vocab/starter:rvocab:0361",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确，用theoretical做反义对照很利于A2-B1学习者理解词义。",
+        "itemId": "L6.6/vocab/starter:rvocab:0411",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词根拆分清晰，并标明了Passage 3态度题考法。",
+        "itemId": "L6.6/vocab/v6:vocab:L6.6:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "un+precedent+ed拆解一目了然，音标与中文释义准确。",
+        "itemId": "L6.6/vocab/starter:rvocab:0526",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题指令和解析清楚；但全文约860词且后段640词未分段，大量C2地质术语无注释且译文漏译，坡度过陡。",
+        "itemId": "L6.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组同义替换精准复现本课核心词，词干用词浅显且配中文释义，坡度合理。",
+        "itemId": "L6.6/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示和NG防脑补解析很清楚；但短文含consortia、fluctuations等超纲词未注，略吃力。",
+        "itemId": "L6.6/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课4个目标词与让步主句考点，提示与解析清楚；个别词如millennia、isotope未注释。",
+        "itemId": "L6.6/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点选数量和成分要求极明确，坡度友好；gradualist等词未注，解析出现“索引5”等技术词略生硬。",
+        "itemId": "L6.6/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英对应清晰、复现例句和本课词汇，坡度平滑；语法提示有帮助，但未说明两个干扰项错因。",
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "800词满篇C2地热工程术语且零注释、未复现本课词，坡度过陡；q7原文明说实验阶段却判NG，解析易混淆。",
+        "itemId": "L6.6/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为阅读考前冲刺课，未引入新语法点（仅复现Although/While让步从句抓主句技巧）。看板、词汇卡与短练习清晰实用，但微阅读（约860词、末尾未分段且漏译）和长篇冲刺（约800词、未复现本课词）均堆砌大量无注释C2专业术语，对A2-B1学习者坡度跳升过猛，且冲刺题q7的FALSE/NG判定易造成混淆。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

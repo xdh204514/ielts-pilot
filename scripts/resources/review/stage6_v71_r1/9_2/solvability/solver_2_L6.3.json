@@ -1,0 +1,148 @@
+{
+  "solver": 2,
+  "unitId": "L6.3",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "更高效的策略是打磨 人物、地点、物品、事件 四张真实核心故事卡：中间复用真实五感画面细节，只在开头首句和结尾总结显式换壳扣题。",
+        "note": "Option 2: 首句破题与结尾点题总结",
+        "unitKey": "L6.3/slide/L6.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "② 3~4 个过去式核心动词（rained / turned / found / shared）; Jotting down ten past-tense action words on a whiteboard helps you improvise smoothly.",
+        "note": "Option 0: 过去式核心动词",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "立刻顺滑接上一句 未来展望延伸钩：If I get another chance next summer, I would love to bring my family there...",
+        "note": "Option 1: If I get another chance next summer, I would love to return.",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Each pair races against a sixty-second clock to solve as many slips as possible before the other two teammates take their turn, and the team with the highest score wins.",
+        "note": "Option 2: 60 秒",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "answer": "Jotting down ten past-tense action words on a whiteboard lets you improvise smoothly for two full minutes.",
+        "evidence": "中文要求：“在白板上快速记下十个过去式动作词，能让你顺畅即兴讲满两分钟。”；句法主干：Jotting down ... (动名词主语) + lets you improvise smoothly (谓语+宾补) + for two full minutes (时长状语)。",
+        "note": "Excluded distractors: \"at two full minutes\", \"let you improvising\".",
+        "unitKey": "L6.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Taking that unexpected detour turned into pure serendipity because we escaped overly commercialised streets.",
+        "evidence": "中文要求：“那次意料之外的改道变成了一场纯粹的机缘巧合，因为我们避开了过度商业化的街区。”；句法主干：Taking that unexpected detour (动名词主语) + turned into pure serendipity (过去时谓语+宾语) + because we escaped overly commercialised streets (原因状语从句)。",
+        "note": "Excluded distractors: \"overly commercialise streets\", \"turn into pure serendipity\".",
+        "unitKey": "L6.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"a lucky unexpected discovery\" corresponds to \"pure serendipity\" (option 2).",
+        "note": "paraphraseOptions[2] = \"pure serendipity\"",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "\"calm and peaceful\" corresponds to \"tranquil\" (option 3).",
+        "note": "paraphraseOptions[3] = \"tranquil\"",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"speak naturally without a full script\" corresponds to \"improvise\" (option 0).",
+        "note": "paraphraseOptions[0] = \"improvise\"",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "\"an experienced guide who supports you\" corresponds to \"a mentor\" (option 1).",
+        "note": "paraphraseOptions[1] = \"a mentor\"",
+        "unitKey": "L6.3/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph A: \"As fresh winter layers pile up season after season, the growing weight presses down steadily on the buried snow underneath. That persistent downward pressure pushes out trapped pockets of air and gradually turns soft snow into hard solid ice... Once the ice mass becomes thick and heavy enough, gravity pulls the entire frozen body slowly down the slope.\"",
+        "note": "Option 0: How snow accumulation and pressure build moving ice",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph C: \"Earth scientists classify frozen ice fields into two main types based on their size and surrounding landscape: continental ice sheets and mountain glaciers.\"",
+        "note": "Option 2: Continental ice sheets compared with mountain glaciers",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q2"
+      },
+      {
+        "answer": "5",
+        "evidence": "Paragraph F: \"Visitors standing beside a deep crack or a freshly broken iceberg are often struck by the bright blue colour shining from within the ice... whereas the thicker and denser an ice field becomes, the deeper its blue colour appears.\"",
+        "note": "Option 5: Why dense glacial ice displays a bright blue hue",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph C: \"Today, huge continental ice sheets still cover most of Greenland and Antarctica.\" (No thickness comparison between Greenland and Antarctica is mentioned.)",
+        "note": "TFNG: 2 = NOT GIVEN (standard 0=TRUE, 1=FALSE, 2=NOT GIVEN).",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: \"Globally, frozen ice fields hold huge water importance because they form the largest reserves of fresh water on Earth, whereas the oceans hold the planet's largest reserves of salty water.\"",
+        "note": "TFNG: 0 = TRUE.",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q5"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph F: \"This vivid shade is not caused by dissolved minerals or tiny water plants, but by the simple physics of how pure water absorbs sunlight.\"",
+        "note": "TFNG: 1 = FALSE.",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: \"By drilling long round samples from deep ice sheets and testing the trapped gases in laboratories, researchers can study past air temperatures and carbon levels stretching back hundreds of thousands of years. In recent decades, however, field surveys and satellite pictures have shown that ice fields across the world are melting noticeably faster than historical records show.\"",
+        "note": "TFNG: 2 = NOT GIVEN. The passage states satellites show faster melting and drilling/lab testing studies past temperatures and carbon levels, but makes no statement on whether satellite cameras can or cannot measure the exact age of air bubbles.",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q7"
+      },
+      {
+        "answer": "gravity",
+        "evidence": "Paragraph A: \"Once the ice mass becomes thick and heavy enough, gravity pulls the entire frozen body slowly down the slope.\"",
+        "note": "ONE WORD ONLY, exact word from Paragraph A.",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q8"
+      },
+      {
+        "answer": "icebergs",
+        "evidence": "Paragraph C: \"Where their outer edges slide down into coastal seas, massive blocks break along deep cracks and float away into open water as icebergs.\"",
+        "note": "ONE WORD ONLY, exact word from Paragraph C.",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q9"
+      },
+      {
+        "answer": "bedrock",
+        "evidence": "Paragraph D: \"As a mountain glacier moves down a slope over thousands of years, frozen stones trapped inside its base scrape against solid bedrock like giant sheets of rough paper. Over time, this steady grinding widens narrow river valleys into broad U-shaped basins...\"",
+        "note": "ONE WORD ONLY, exact word from Paragraph D.",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q10"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph B: \"As ice glides away from the upper slopes, fresh winter snowfall continually refills the upper snow zone near the peaks, allowing a healthy ice sheet to maintain its overall balance.\"",
+        "note": "Option 2: Fresh winter snow continually refills the upper zone.",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q11"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph C: \"Mountain ice streams slide slowly through steep valleys until they reach warmer lower ground where summer temperatures melt the ice completely into running streams.\"",
+        "note": "Option 3: Warmer air on lower ground melts the ice in summer.",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q12"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph F: \"Therefore, thin snowy ice looks white because tiny bubbles reflect every colour evenly, whereas the thicker and denser an ice field becomes, the deeper its blue colour appears.\"",
+        "note": "Option 0: Tiny air bubbles inside thin snow reflect every colour evenly.",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q13"
+      }
+    ]
+  }
+}

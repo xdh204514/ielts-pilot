@@ -1,0 +1,208 @@
+{
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和解析都很清楚，例句词汇熟悉；但选项提前出现未教的过去式和现在完成时，略有超前。",
+        "itemId": "L1.6/slide/L1.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确、核心词有注释；但未讲清规则与不规则过去式区分，且选项和解析提前提及尚未学习的现在完成时。",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目清楚、解析到位；但同课连上第三个新时态坡度偏陡，且未说明过去分词构成与 have/has 分工。",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和词义清楚，难度适合本课；若能顺带标出过去式 expanded 会更贴合时态课。",
+        "itemId": "L1.6/vocab/L1.6_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和释义清晰，难度贴合 A2/B1；补充过去式 improved 可更好衔接本课时态练习。",
+        "itemId": "L1.6/vocab/L1.6_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义清晰，贴心提示了动名双词性和过去式 changed，直接照应微阅读中的名词复数 changes。",
+        "itemId": "L1.6/vocab/L1.6_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心基础词，音标重音清楚，明确给出过去式与过去分词 finished，非常契合本课现在完成时。",
+        "itemId": "L1.6/vocab/L1.6_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "贴心标注英式过去式双写 l 写作 travelled，提前帮学习者避开拼写坑，直接服务后续听力填空。",
+        "itemId": "L1.6/vocab/L1.6_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词缀拆分 slow + ly 直观好记，音标准确，衔接造句题中的副词用法刚刚好。",
+        "itemId": "L1.6/vocab/L1.6_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "十年是雅思高频词，注释完整；但音节拆分 dec-ade 与提示中首音节 /ˈde/ 略有不一致。",
+        "itemId": "L1.6/vocab/L1.6_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅适中、目标词全标且问答清晰；但混用三时态并夹带未教的 who 从句，坡度偏陡，serves 未单注。",
+        "itemId": "L1.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "沿用课件原句坡度平滑；但课件把 The library 标为主语，本题答案不含 The，指令与解析均未提醒。",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词库三选二难度适中，但缺明确指令与解析；comfort 未注释且与中文“学习环境”对应稍偏。",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短句简单好上手，词全熟；语法提示补足了 I 配 have 的规则，干扰项精准，若有错因解析更好。",
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示清楚、目标词复用好；句长翻倍且含副词中置，自由输入时“过去十年”易多写 past，缺错项解析。",
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和语法提示都很清晰，自然复用上课的 by train 与本课 travelled，且兼容英美拼写，非常友好。",
+        "itemId": "L1.6/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "跟读指令清楚、句长简短并标注了时态；但第二句出现超纲词 coastal 未单注词义和音标，朗读略卡壳。",
+        "itemId": "L1.6/drill/5:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧接 L1.5 介词短语，却一次性塞入一般现在时、一般过去时和现在完成时三个核心新时态（触发 L-TWO-NEW-GRAMMAR 否决），对 A2/B1 学习者认知负担过重；课件未讲清过去分词构成、规则/不规则变化与 have/has 分工，微阅读又夹带未教的 who 定语从句，个别练习存在 comfort、coastal 未注释以及 The library 主语选词边界不一致的问题。建议拆分为单时态分课循序推进。",
+      "newGrammarPoints": [
+        "一般现在时",
+        "一般过去时",
+        "现在完成时"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

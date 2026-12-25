@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "第 1 步按色分拣（bottle sorting）➔ ... ➔ 第 6 步配送至超市（supermarket delivery）。锁起止：beginning with ... and ending with ...",
+        "note": "",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "自然水循环/生物生命周期图：自然变化自发进行，用一般现在时主动（如海水蒸发 evaporate 并凝结成云：Surface seawater evaporates under sunlight, and rising vapour cools and condenses into clouds）",
+        "note": "",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "第 1 步测量厚度（measured for thickness）➔ 第 2 步耐热冲击测试（tested for heat resistance）➔ 第 3 步检查热冲击后是否出现表面裂纹（checked for surface cracks）。结合本页「Once 步骤1 + 主句步骤2 + prior to being 步骤3」顺序法则",
+        "note": "",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "At the first stage, ocean water is pumped through fine sand screens to extract solid waste prior to being warmed inside a dark glass solar tank.",
+        "note": "",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "answer": "Overall, the diagram illustrates a linear manufacturing process comprising seven main stages, beginning with raw clay extraction.",
+        "evidence": "总体而言，该图展示了一个包含七个主要阶段的线性制造流程，始于黏土开采。",
+        "note": "",
+        "unitKey": "L5.5/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Once sorted by colour and crushed into pieces, the recycled plastic is thoroughly washed to purify the raw material.",
+        "evidence": "回收塑料一旦按颜色分拣并粉碎成碎片，就会被彻底清洗以提纯原料。",
+        "note": "",
+        "unitKey": "L5.5/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "The finished bottles are subsequently labelled and sealed in crates, which are then distributed to local supermarkets.",
+        "evidence": "随后，成品瓶子会被贴上标签并封装进货箱，这些货箱接着会被配送至当地超市。",
+        "note": "",
+        "unitKey": "L5.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "condenses",
+        "evidence": "上升的水蒸气遇冷并凝结成细小雨滴；After rising water vapour cools and [0] into rain droplets",
+        "note": "",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "distributed",
+        "evidence": "最终洁净水被配送至城市千家万户；collected reservoir water is purified and [1] to urban households.",
+        "note": "",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "consists of eight stages -> comprises eight stages（comprise 为及物动词，直接接宾语，不加 of）",
+        "note": "",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "after that step -> subsequently",
+        "note": "",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "before it is packed -> prior to being packaged",
+        "note": "",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "sent out to shops -> distributed to local retailers",
+        "note": "",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

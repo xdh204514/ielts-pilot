@@ -1,0 +1,21 @@
+{
+  "stageId": "stage_1",
+  "seed": 2026,
+  "sampleIds": [
+    "L1.4/vocab/L1.4_v2",
+    "L1.7/vocab/L1.7_v1",
+    "L1.5/slide/L1.5_s3",
+    "L1.5/vocab/L1.5_v1",
+    "L1.1/vocab/L1.1_v3",
+    "L1.2/slide/L1.2_s3",
+    "L1.5/drill/3:dual_mode_sentence_builder",
+    "L1.5/vocab/L1.5_v7",
+    "L1.4/vocab/L1.4_v5",
+    "L1.8/drill/5:dual_mode_sentence_builder",
+    "L1.6/slide/L1.6_s2",
+    "L1.1/drill/2:sentence_dictation",
+    "L1.1/slide/L1.1_s1",
+    "L1.8/vocab/L1.8_v2",
+    "L1.6/drill/1:causal_chain_builder"
+  ]
+}

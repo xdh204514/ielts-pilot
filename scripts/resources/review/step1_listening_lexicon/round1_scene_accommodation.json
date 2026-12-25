@@ -1,0 +1,26 @@
+{
+  "round": 1,
+  "sceneId": "scene_accommodation",
+  "result": {
+    "checkedCount": 72,
+    "rejected": [
+      {
+        "reason": "Ungrammatical context sentence: subject-verb agreement error (\"Bookings for the autumn term begins...\" — plural subject \"Bookings\" requires plural verb \"begin\").",
+        "word": "autumn"
+      },
+      {
+        "reason": "Unnatural/ungrammatical context sentence: \"opens till eleven\" is non-idiomatic for duration (\"is open till eleven\" or \"stays open till eleven\" is required).",
+        "word": "convenience"
+      },
+      {
+        "reason": "Unnatural/ungrammatical context sentence: illogical dangling purpose clause (\"Check-in closes at 5:15 p.m. to avoid late lock-out fees\" — tenants must arrive/check in before 5:15 p.m. to avoid fees, not check-in closing to avoid them).",
+        "word": "5:15 p.m."
+      },
+      {
+        "reason": "Ungrammatical context sentence: wrong preposition in \"in the lower ground floor\" (should be \"on the lower ground floor\").",
+        "word": "laundry"
+      }
+    ],
+    "summary": "Reviewed all 72 items for scenario scene_accommodation and rejected 4 items due to grammatical or naturalness errors in their context sentences (autumn, convenience, 5:15 p.m., laundry)."
+  }
+}

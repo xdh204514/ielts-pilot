@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.8",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s1",
+        "note": "作答：Wilbur Wright 与 France。板书讲解清楚，例句中的 demonstration 为本课 targetVocab，其余词汇（travelled, public, flights, metres）与句型均为基础 B1 水平，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s2",
+        "note": "作答：Newspaper writers rejected the idea that a rocket might one day reach the Moon. 本题围绕本课态度动词极性（dispute / rejected）展开，dispute 为本课 targetVocab，选项中的 atmosphere、rejected、agencies 等均在 B1→B2 合理范围内，句法清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/slide/L3.8_s3",
+        "note": "作答：Orville Wright flew the engine-powered machine for twelve seconds. 例句和选项语法简单，主要考查人物（Wilbur vs Orville）与飞行时长/距离细节的精准核对（本课教学目标），无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/microReading",
+        "note": "作答：未来某一天火箭有可能飞抵月球的设想（对应原文 When Goddard also suggested that a rocket might reach the Moon, a fierce dispute broke out in the press.）。文中的 inventor、pioneer、aviation、propulsion、demonstration、institution、altitude、dispute 均为本课 targetVocab，其余词汇和从句结构符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/0:paraphrase_reflex",
+        "note": "作答：finance early research work ↔ provide money and institutional support；publicly dispute a bold claim ↔ criticise a proposal as foolish in the press；gain little immediate attention ↔ few newspapers noted the historic event；refuse to chase personal fame ↔ return home quietly to refine designs。短语结构与同义改写均在 B1→B2 水平内，其中 dispute、institutional 与前面板书/targetVocab 衔接自然。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/1:svo_spotter",
+        "note": "作答：Orville / flew / machine。指令明确，词块均为基础词汇，主谓宾结构简单清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/2:multi_question_passage",
+        "note": "作答：q1=Robert Goddard；q2=Wilbur Wright；q3=NASA Officials；q4=Robert Goddard。文章长度和句法难度（含定语从句、时间状语从句、分词短语）符合 B1→B2 阶段；虽有少数偏低频词（如 mocked、ridicule、gliders），但结合本课目标词（aviation、inventor、demonstration、propulsion、institution、altitude、dispute）与上下文线索均可顺畅推知并准确配对，未构成理解阻断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/3:tfng_guided",
+        "note": "作答：TRUE（原文 few newspapers noted the event 同义对应题干 received very little coverage from newspapers at the time）。词汇和句型都在 B1→B2 合理范围内，指令清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "note": "作答：the Smithsonian Institution funded his experiments and published his reports during Goddard's early research（干扰项为 flew a wooden glider、disputed his altitude）。中文提示与英文词块语义一一对应，词块中的 Institution、altitude、disputed 均属本课 targetVocab，语法为一般过去时并列谓语，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.8/drill/5:gap_completion",
+        "note": "作答：[0]=gliders；[1]=pilots；[2]=museum。字数限制（ONE WORD ONLY）和摘要填空指令清晰；原文虽出现 ridge、steering 等词，但上下文（sandy ridge called Kill Devil Hill、steering, balance, and control）足以支撑理解且不影响定位填词，整体符合 B1→B2 水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

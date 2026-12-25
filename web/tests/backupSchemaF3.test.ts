@@ -42,7 +42,7 @@ describe('F3 V7 Backup Round-Trip, 10 Corrupted Payloads, Legacy Rejection & 50M
     await recordItemOutcome({
       itemId: 'lis_1',
       module: 'listening',
-      chapterId: 'listen_ch01',
+      chapterId: 'scene_accommodation',
       isCorrect: true,
       lessonId: 'L1.1',
     });

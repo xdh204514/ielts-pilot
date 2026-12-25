@@ -1,0 +1,74 @@
+{
+  "lessonId": "L2.2",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.2/slide/L2.2_s1",
+        "note": "选择“What — 引导主语从句并兼作 discovered 的宾语”。题干附有完整中文翻译（含 ice core 释义），只考查本课 what 与 that/whether 的区分，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.2/slide/L2.2_s2",
+        "note": "选择“明确反对，因为主句动词直接质疑并推翻了这一流行假设”。assumption、outcomes 为本课目标词，trials 和 multitasking 在中文问题中有“实验结果”“一心多用”对应提示，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.2/slide/L2.2_s3",
+        "note": "选择“同位语从句，that 后主谓宾完整并直接揭示抽象名词 notion 的内容”。句中 linguists（语言学家）对 A2+→B1 学生属于未注释超纲词，但可从语境推测为一类专家且不影响分析 that 从句成分完整性，能够顺利作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.2/microReading",
+        "note": "题目选第 1 项“持怀疑与否定态度，认为不受干扰的专注才能带来更佳学业成果”。虽然依托第 3 句目标词 skeptical、assumption 及题干中文提示能做出选择，但短文原文密集出现大量未注释的 B2/C1 学术生词（如 curriculum、cognitive、vendors、adolescents、distractions 等），以及未教过的分词后置定语（observed across... / conducting controlled...），导致整篇短文阅读卡顿、难以通顺理解。",
+        "stuckWords": [
+          "sparked",
+          "intense",
+          "curriculum",
+          "cognitive",
+          "conducting",
+          "vendors",
+          "uninterrupted",
+          "outdated",
+          "adolescents",
+          "distractions"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.2/drill/0:svo_spotter",
+        "note": "点选 notion 和 ignores。notion 为本课目标词，ignores 属于基础词汇，且中文提示已给出主干框架，能够顺利完成；句中 widespread、boost、clinical 偏 B2 水平，但不妨碍判断主谓核心词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.2/drill/1:svo_spotter",
+        "note": "点选 challenged。句中单词均为 A2/B1 常见词及本课目标词 assumptions，指令明确，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.2/drill/2:dual_mode_sentence_builder",
+        "note": "拼出“Researchers investigated whether early music training improves learning outcomes.”。词块均为基础词与本课目标词，只考查 whether/what 区分及主谓一致，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.2/drill/3:dual_mode_sentence_builder",
+        "note": "拼出“Scientists reached a clear consensus that sufficient sleep protects memory.”。词块意思与中文提示一一对应，重点考查同位语从句引导词 that 与 which 的辨析，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.2/drill/4:causal_chain_builder",
+        "note": "依次填入 skeptical、assumption、consensus。词库全部为本课目标词，中文逻辑链也能帮助对应 Scholars（学者）等词，顺畅完成。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

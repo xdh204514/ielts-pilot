@@ -1,0 +1,84 @@
+{
+  "lessonId": "L2.1",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.1/slide/L2.1_s1",
+        "note": "作答：选第3项「主句动词后面表示新政策的宾语词组 a policy」。例句中的词汇均为 A2/B1 基础词或本课 targetVocab（authority, policy, congestion），讲解和题干中文都很清晰，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.1/slide/L2.1_s2",
+        "note": "作答：选第1项「which — 逗号后引导非限制性定语从句指代前文事物或整件事」。题干提供了完整的中文对照，选项也有明确中文解释，可顺畅作答。（注：讲解例句中的 breed 偏 B2，但不妨碍理解规则与完成本题。）",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.1/slide/L2.1_s3",
+        "note": "作答：选第2项「produce — 跳过定语从句后统领全句的主干谓语」。句中 diesel 虽较生僻，但结合后面的 fuel 可知是一种燃料，不妨碍运用“跳过第一个动词找第二个真谓语”的规则完成作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.1/microReading",
+        "note": "作答：针对题干第二句，主句核心动作选第3项「pay — 在市中心街道按规定缴纳每日通行费用」。虽然单看第二句和带中文的选项能选出答案，但作为刚学完 A2（L1.8）的学生通读短文原文时，被大量未注释的 B2/C1 超纲词严重卡住；此外第 4、5 句还出现了尚未教过的过去分词后置定语（collected from..., supported by...），整体文本显著超出 A2+→B1 水平。",
+        "stuckWords": [
+          "severe",
+          "toxic",
+          "sensors",
+          "urban",
+          "dedicated",
+          "lanes",
+          "commutes",
+          "freight",
+          "municipal",
+          "suburban",
+          "rangers",
+          "wetland",
+          "migratory",
+          "nest"
+        ]
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.1/drill/0:svo_spotter",
+        "note": "作答：主句核心主语点选 residents，主句谓语动词点选 demand。虽然能靠 who 的位置猜出前面是主语、后面有拖车，但句中的 commute 属于未注释的 B2 超纲词，而本题核心正是辨认“拖车内部的动词”与“主句真谓语”，不认识 commute 会卡在无法确认它是否是动词以及整个 who 从句在讲什么。",
+        "stuckWords": [
+          "commute"
+        ]
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.1/drill/1:svo_spotter",
+        "note": "作答：点选 habitats。虽然能借助本课目标词 habitats 和紧邻的 where 猜出答案，但整句一共只有 9 个词，却出现了 Rangers、migratory、breed 三个未注释的 B2/C1 超纲词，导致我完全读不懂谁在保护栖息地、什么鸟在里面做什么。",
+        "stuckWords": [
+          "rangers",
+          "migratory",
+          "breed"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.1/drill/2:dual_mode_sentence_builder",
+        "note": "作答：local authorities introduced a transport policy which limits severe road congestion。结合中文提示（“地方当局”“出台”“严重”）以及本课 targetVocab 和第一阶不可数名词规则（排除 congestions），可以顺畅完成拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.1/drill/3:dual_mode_sentence_builder",
+        "note": "作答：urban residents who live near busy highways suffer from heavy air pollution。中文提示和前面的例句（s3）已涵盖相关词汇语义，结合 who/which 区分和 pollution 不可数规则，可以顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.1/drill/4:paraphrase_reflex",
+        "note": "作答：preserve habitats ↔ protect natural homes from damage；toxic emissions ↔ harmful exhaust gases；traffic congestion ↔ heavy road jams；local authorities ↔ city council or government。虽然 toxic 和 exhaust 偏 B2，但借助 harmful、gases 以及本课目标词 emissions 和其余三组明确配对可以顺利推出，不构成实质阻碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

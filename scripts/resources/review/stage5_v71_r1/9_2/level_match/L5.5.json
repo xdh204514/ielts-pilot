@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.5",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/slide/L5.5_s1",
+        "note": "选第2项（Overall, glass recycling is a cyclical process comprising six main stages, beginning with bottle collection and ending with retail delivery.）。题干与教学讲解清晰，cyclical 和 comprise 为本课目标词且已有明确中文解释，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/slide/L5.5_s2",
+        "note": "选第1项（Surface seawater evaporates under sunlight and rises into cooler air to form rain clouds.）。自然水循环用一般现在时主动语态，condense 为本课目标词，evaporate/vapour 等结合上文语境及 B2 词汇基础可以理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/slide/L5.5_s3",
+        "note": "选第3项（Once dried in the sun, the tea leaves are rolled gently prior to being packed into boxes.）。与中文提示的三步动作及本课 Once + 过去分词、prior to being 结构完全对应，无生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/microReading",
+        "note": "选第2项（低温金属盘管）。对应原文中的 cool metal coils, where it cools rapidly and condenses into pure liquid water drops。本课目标词（cyclical, comprising, extract, subsequently, condenses, purify, distributed）都在语境中复现，整体顺畅读懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/0:dual_mode_sentence_builder",
+        "note": "拼句答案：Overall, the diagram illustrates a linear manufacturing process comprising seven main stages, beginning with raw clay extraction. 指令和中文提示清楚，能辨别 comprising of 和时态错误干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/1:dual_mode_sentence_builder",
+        "note": "拼句答案：Once sorted by colour and crushed into pieces, the recycled plastic is thoroughly washed to purify the raw material. 考察被动分词与主动/被动语态区分，词汇和指令均在 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/2:dual_mode_sentence_builder",
+        "note": "拼句答案：Subsequently, the finished bottles are labelled prior to being packaged and distributed to local supermarkets. 考察 subsequently、被动语态及 prior to being 结构，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/3:causal_chain_builder",
+        "note": "填空答案：[0] condense，[1] distributed。中文顺序链已给出“水库/凝结/配送”等对应信息，结合被动语态与不定式语法规则可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/4:paraphrase_reflex",
+        "note": "配对答案：consists of eight stages → comprises eight stages；after that step → subsequently；before it is packed → prior to being packaged；sent out to shops → distributed to local retailers。同义改写关系明确，无生词卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/5:paragraph_writing",
+        "note": "可按要求完成 45–95 词的 1 句 Overall + 3 句工序描写（例如：Overall, glass recycling is a cyclical process comprising six main stages, beginning with bottle collection and ending with supermarket delivery. Used glass bottles are gathered at collection points prior to being washed and purified by high-pressure water jets. Once ground into small pieces by a crushing machine, the glass is subsequently melted with sand in a furnace at 1,500°C. Finally, automated moulds shape new bottles, which undergo quality checks prior to being delivered to supermarkets.）。流程中的 furnace 和 moulds 可通过“at 1,500°C / melts”和“shape new bottles”的上下文轻松推断，无实质卡点。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

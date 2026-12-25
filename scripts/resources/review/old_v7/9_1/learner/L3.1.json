@@ -1,0 +1,208 @@
+{
+  "unitId": "L3.1",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句难度平稳，解析兼顾正误项。仅标签中的 marsh 与讲解中的 worsen 未附中文注释。",
+        "itemId": "L3.1/slide/L3.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "比喻形象、解析到位。仅选项 migratory、carnivores 及 pollinating 未提前注释。",
+        "itemId": "L3.1/slide/L3.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单页塞入反义否定、部分倒装和双破折号插入，坡度偏陡；substantial 未释义，且倒装与负负得正表述略混。",
+        "itemId": "L3.1/slide/L3.1_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分与词根拆解清楚，释义完整并关联高频同义词 worsen/decline，易记好用。",
+        "itemId": "L3.1/vocab/starter:rvocab:0102",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "波浪词根联想生动，音标音节清晰，并点出反义替换 remain stable，贴合本课考点。",
+        "itemId": "L3.1/vocab/starter:rvocab:0169",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借 neglect 同源词拆解降低了 C1 词记忆门槛，并提前提示 far from negligible 考点。",
+        "itemId": "L3.1/vocab/starter:rvocab:0464",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联想直观，音节清晰，附带 plentiful/ample 同义提示，对 A2-B1 友好。",
+        "itemId": "L3.1/vocab/starter:rvocab:0354",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词拆解一目了然，紧扣本课上下义归纳高频考点，坡度平稳易掌握。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节简单、词根清晰，联系常见词 disappear/die out，无理解障碍。",
+        "itemId": "L3.1/vocab/starter:rvocab:0342",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与速度词根拆解清楚，关联 speed up 等常见表达，易于吸收。",
+        "itemId": "L3.1/vocab/starter:rvocab:0004",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，关联熟悉的 native/local，帮助快速记住该高频学术词。",
+        "itemId": "L3.1/vocab/starter:listen:0283",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "含perennial/endemic等30余无注释C1词，叠用倒装和强调句致坡度骤升；解析误引原文词。",
+        "itemId": "L3.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣课件四大变形例词，中英对照与规则标签清楚，难度过渡顺滑。",
+        "itemId": "L3.1/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短语进阶配对实用且规则标注清晰；标题有“高频高频”笔误，erosion/substantial略偏难。",
+        "itemId": "L3.1/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示清楚，但含aquifers/artesianally等大量无注释C2词，坡度过陡；解析误称单否定为双重否定。",
+        "itemId": "L3.1/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与解析清晰，但secrete/marsupials/billabongs等十余C2词无注释，阅读障碍大。",
+        "itemId": "L3.1/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文与结构提示清楚，紧扣本课核心词和让步从句，坡度合适；仅缺干扰项误选解析。",
+        "itemId": "L3.1/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课主讲阅读四大同义替换，但课件三同时引入否定副词句首部分倒装与双破折号插入语，微阅读又叠加未讲解的 It was ... that 强调句与 Not only did 倒装，超出单课一个新语法点上限；此外微阅读与两道 TFNG 题含大量无注释 C1/C2 生态与水文专业词，对刚结束二阶的 A2-B1 学习者坡度过陡。",
+      "newGrammarPoints": [
+        "否定副词句首部分倒装（Rarely did / Not only did）",
+        "双破折号插入语",
+        "It was ... that 强调句"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "attempt": 2,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "因果对策句式精准",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "逻辑递进且语义通顺",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "措施具体可行不极端",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "成因对策一一对应",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "让步主力段结构均衡",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "学术用词与衔接自然",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "主谓一致语法正确",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "指代衔接与主谓一致",
+        "unitKey": "L5.12/microReading::cc"
+      }
+    ]
+  }
+}

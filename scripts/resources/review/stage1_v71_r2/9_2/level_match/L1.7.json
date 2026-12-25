@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.7",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s1",
+        "note": "教学讲解清晰，能理解 -teen 与 -ty 的重音区别，顺利选出重音在第一音节的 forty。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "note": "规则说明直观，结合例子能理解 oh=0 和 double three=33，顺利选出 0833。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/slide/L1.7_s3",
+        "note": "本课目标词 surname 和 postcode 已在讲解中给出中文释义，题干明确，顺利选出“姓氏”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/microReading",
+        "note": "短文为一般过去时（上一课已学），生词均在本课 targetVocab 或 A2 基础词汇范围内，能顺利定位 deposit of fifteen dollars 并选出十五美元。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/0:minimal_pair",
+        "note": "所有对比词都附带音标和中文释义，说明清楚了清浊爆破音的发音区别，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/1:sentence_dictation",
+        "note": "句型简单（一般现在时），目标词 discount 已知，percent 为基础词，考查焦点明确落在 fifteen 与 thirty 的听写辨析上。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/2:sentence_dictation",
+        "note": "句子结构清晰，提示明确指出考查 0 的读法 oh 与叠字读法 double，无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/3:guided_listening_cloze",
+        "note": "前后语境均为 A2 基础词，语法提示清晰指向本课目标词 postcode，能顺畅完成填空。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "note": "考查一般现在时主谓一致（the buses run）及本课目标词 minute 的复数形式（every ten minutes），语法与词汇均在已学范围内，可拼出 The buses run every ten minutes.。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.7/drill/5:dual_mode_sentence_builder",
+        "note": "考查祈使句（please write）与本课目标词 surname、postcode 的搭配，指令和词块清晰，可拼出 Please write your surname and home postcode on this form.。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

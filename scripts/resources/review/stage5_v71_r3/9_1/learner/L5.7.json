@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.7",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清晰，例句均有中文对照；快测选项中 meaningfully、adopt 无单独注释，但不影响理解。",
+        "itemId": "L5.7/slide/L5.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四句公式与解析清晰，衔接顺滑；快测选项中 punctual、reconsider 未注释，但不影响作答。",
+        "itemId": "L5.7/slide/L5.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正负动词对比和解析清晰；但单页引入五个高阶动词，例句含 prolonged、adolescents 等词，坡度略陡。",
+        "itemId": "L5.7/slide/L5.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和搭配清晰，特意区分与 solve 的差异很实用；四音节 C1 词对 A2–B1 略有记忆难度。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节好记，明确标注只搭积极抽象宾语并附常用搭配，实用且易掌握。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节读音清晰，说明了常搭公信力、专注力等宾语，若补一个英文短语搭配会更好。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与重音标示清晰，强调仅接负面宾语防误用；四音节高阶词拼读难度偏高，建议补英文搭配。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解、英式拼写说明与动词句型搭配都很实用；四音节 C1 词对 A2–B1 略有拼读压力。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词拆解清晰，特别注明不可数名词可防错，与前序课程衔接自然。",
+        "itemId": "L5.7/vocab/lex:read:productivity",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清楚并给出经典搭配 a sedentary lifestyle；四音节话题高阶词略有背诵门槛。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且配全文译文，题目解析清晰；但篇幅126词偏长，含 conversely、modest 等未单注词。",
+        "itemId": "L5.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现幻灯片1例句，坡度平缓，生词全覆盖，语法提示明确解释了两个干扰项为何错误。",
+        "itemId": "L5.7/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现幻灯片3句型，提示说明了并列单三谓语，但未解释为何排除 fosters 和 eroding；部分词偏 B2。",
+        "itemId": "L5.7/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣幻灯片2微例句型，中文对应清晰，语法提示精准点破假数据与主谓一致两个干扰项。",
+        "itemId": "L5.7/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文因果链与挖空模板清晰、词库均为本课词；但缺少错题解析，选错时只能靠中文链和范句自行反推。",
+        "itemId": "L5.7/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组短语简洁易练、全带中文与类型标签，巩固推进动词很顺手；仅『学术升级』与『近义替换』区分略模糊。",
+        "itemId": "L5.7/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "要求、必用词与清单明确，复用本课话题；但整段输出坡度偏高，范文无译文且含 substantially 等高阶词。",
+        "itemId": "L5.7/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课以大作文主体段四步因果逻辑与高阶推进动词为核心，仅新强化了 thereby + 现在分词结果状语这 1 个句法结构（动名词主语与主谓一致属前序课复习），未超标。整体紧承 L5.6 审题课，指令清晰、范例与练习复用度高；主要可优化点是部分高阶词（如 prolonged、punctual、conversely、substantially）缺少单独注释，且因果链填空缺错题解析。",
+      "newGrammarPoints": [
+        "thereby + 现在分词结果状语"
+      ],
+      "vetoes": []
+    }
+  }
+}

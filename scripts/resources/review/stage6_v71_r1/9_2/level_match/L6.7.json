@@ -1,0 +1,81 @@
+{
+  "lessonId": "L6.7",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s1",
+        "note": "顺利理解 20+40 分钟配速与 5 分钟四行提纲策略，正确选出「40 分钟」。目标词 concise、coherent 结合例句和讲解清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s2",
+        "note": "理解交卷前 3 分钟倒序逐句扫描法及四大 GRA 硬伤，能判断出例句属于「独立分句之间的逗号粘连」。目标词 rectify 及术语 comma splices 均有清晰中文对应。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/slide/L6.7_s3",
+        "note": "理解机考编辑优势和 Task 1 预测时间从句“主将从现”规则，能准确选出位于 before 从句中的一般现在时动词 stabilises。目标词 disparity、stabilises 可结合语境掌握。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/microReading",
+        "note": "B2 词汇与长难句均可顺畅阅读，本课目标词与回收工艺流程描述清楚，能准确锁定第 1 段清洗环节并选出「混合肥皂水的热水彻底洗涤」。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "note": "能顺利拼出 Urban housing prices have risen sharply; consequently, young graduates face heavy financial pressure.，并识别出主谓一致与逗号粘连干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "note": "能运用本课目标词 rectifying 与动名词主语单三规则，正确拼出 Rectifying comma splices and singular noun errors before submission significantly improves your grammatical accuracy.。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "note": "能结合目标词 disparity、surpass、stabilises 以及“主将从现”语法要求，拼出 Clean power narrowed the disparity between solar and coal and is projected to surpass coal before demand stabilises in 2035.，排除 will stabilise 干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/3:paraphrase_reflex",
+        "note": "英文释义均在 B1-B2 词汇范围内，可顺利将四组同义描述与目标词 concise、coherent、rectify、eliminate 配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/4:sentence_dictation",
+        "note": "句意和语音提示明确，能听写填出三个本课目标词 concise、coherent、rectify，其余词汇无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/5:reading_endurance_sprint",
+        "note": "13 道全真阅读题（Heading、TFNG、One Word Only 填空、MCQ）均能在 20 分钟内顺畅定位与作答；文章改写自 Simple English Wikipedia，专业词均有上下文支撑，无超纲词或复杂语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/6:paragraph_writing",
+        "note": "图表数据与时间线（2010–2035）清晰，任务要求及必用目标词 disparity、surpass、stabilise 明确，可按四段式框架和“主将从现”规则完成写作。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.7/drill/7:paragraph_writing",
+        "note": "英文题干（municipal、allocate 等 B2 词）与中文时间分配指引清晰，能结合目标词 coherent、eliminate、rectify 拟定提纲并完成双边讨论大作文。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

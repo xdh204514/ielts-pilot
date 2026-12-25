@@ -1,0 +1,13 @@
+{
+  "role": "native_editor",
+  "model": "inherit",
+  "result": {
+    "addPrefixes": [],
+    "addSuffixes": [],
+    "approved": true,
+    "comment": "Approved for Round 2 (v2). All 88 prefixes, 105 suffixes, and 229 roots are standard, dictionary-recognized English affixes and established neoclassical roots/combining forms per Oxford and Merriam-Webster. No non-standard, overly obscure, or folk-etymology-prone entries remain, and no glaring common English affixes are missing. Coverage is well-calibrated for IELTS academic vocabulary, including British/American spelling variants (-ise/-ize, -metre/-meter, -wards/-ward), core inflectional and derivational paradigms, productive assimilated prefix sets (in-/im-/il-/ir-, com-/con-/col-/cor-, en-/em-, syn-/sym-), and established classical root allomorph pairs (e.g., ced/ceed, claim/clam, clud/clus, tain/ten, voc/vok, vid/vis). Non-blocking note for future iterations: optional combining forms such as mega-, mini-, quasi-, or -archy could be added later only if empirical corpus misses warrant them, but none are glaring omissions blocking v2 approval.",
+    "removePrefixes": [],
+    "removeRoots": [],
+    "removeSuffixes": []
+  }
+}

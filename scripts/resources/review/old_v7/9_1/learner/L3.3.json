@@ -1,0 +1,215 @@
+{
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "词性单复数卡槽讲得清楚，解析到位；仅快检题里的 scroll 未加注，但结合上下文可轻松做对。",
+        "itemId": "L3.3/slide/L3.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "快检解析清楚；manuscripts 等词缺注释，且例句标注误提原文没有的 moisture。",
+        "itemId": "L3.3/slide/L3.3_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数红线、连字符计词和零变形规则非常清晰，例句译文与快检解析完整到位。",
+        "itemId": "L3.3/slide/L3.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、词根 cave 联想和同义替换提示都很清晰，容易记住。",
+        "itemId": "L3.3/vocab/starter:rvocab:1023",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，还补充了英式拼写 artefact，对 A2-B1 很友好。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心高频词，词根与释义清晰明了，难度贴合本课主题。",
+        "itemId": "L3.3/vocab/starter:rvocab:0262",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根提示和同义词对照直观，释义准确易记。",
+        "itemId": "L3.3/vocab/starter:rvocab:0541",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用已学同源词 fragile 辅助记忆，音节与释义都很清楚。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借助 contact 词根拆解很好懂，替换词提示实用。",
+        "itemId": "L3.3/vocab/starter:rvocab:0449",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "联系 paint 记忆词根非常直观，读音和释义清晰。",
+        "itemId": "L3.3/vocab/starter:rvocab:0897",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 script 拆解词根清晰好记，贴合本课考古阅读场景。",
+        "itemId": "L3.3/vocab/starter:rvocab:1053",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "含 bitumen、cinnabar 等大量未注 C2 生词且长句密集，坡度过陡；解析引文略有出入。",
+        "itemId": "L3.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组配对紧扣本课核心替换，规则分类实用；pottery/structural 略生但可结合中文理解。",
+        "itemId": "L3.3/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，句子简短好上手，解析清晰；仅题干中的 vessels 未加注释。",
+        "itemId": "L3.3/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "靠锚点可定位，但零注释且含 subterranean、harnesses 等大量超纲词，生词负担重。",
+        "itemId": "L3.3/drill/2:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "未复用本课词，原文与题干含 tuff、decipher 等大量未注 C2 词，难度骤升，解析未译难词。",
+        "itemId": "L3.3/drill/3:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示翻译了关键句，判断与解析清晰；其余句子含 steppe、thaw 等未注生词略增阅读负担。",
+        "itemId": "L3.3/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法提示清晰，充分复用本课核心词和 owing to 结构，坡度与巩固效果都很好。",
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课以 Summary/句子填空技法为核心，仅引入 1 个新语法点（owing to/despite 等介词短语与因果让步从句转换，It was...that 与 Not only 为 L3.2 复习）。讲解页与词汇卡清楚友好，但微阅读和两道填空练习堆叠了大量未注释的 C1/C2 专业词，对 A2-B1 学习者坡度偏陡，建议补充 keyVocab 并降低题干生词难度。",
+      "newGrammarPoints": [
+        "因果/让步介词短语与从句转换（owing to / despite ⇄ because / although）"
+      ],
+      "vetoes": []
+    }
+  }
+}

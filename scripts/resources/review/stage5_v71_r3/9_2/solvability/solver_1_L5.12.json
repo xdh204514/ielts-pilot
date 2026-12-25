@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.12",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "\"While public schools demand equitable tax funding, national sports stadiums also encourage youth exercise and unite regional communities.\" 对应题干 'Governments should stop funding national sports stadiums and spend all public money on schools instead.'，且融合了教学区中的「财政机会成本（equitable access/funding）」、「社会凝聚（unite regional communities）」与「预防胜于补救（encourage youth exercise）」。",
+        "note": "",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "前句为 \"Secondary schools are adding hands-on career workshops for sixteen-year-old pupils.\"，选项 1 中的 \"Such early career workshops not only guide teenagers towards useful skills but also lower youth unemployment.\" 用 \"Such early career workshops\" 精准回指前句的 \"hands-on career workshops\"。",
+        "note": "",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"False health rumours proliferate rapidly online; left unchecked, they weaken trust in public doctors.\" 集中体现了教学区第 2 条铁律（不及物动词 proliferate 零被动）和第 3 条铁律（用分号 `;` 连接两独立句以告别逗号粘连）。",
+        "note": "",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"In financial terms, every pound invested in early health checks saves several pounds in emergency care years later, preserving hospital beds for sudden accidents while extending active retirement.\"（\"sudden accidents\" 对应“突发意外事故”）。",
+        "note": "",
+        "unitKey": "L5.12/microReading::cc"
+      },
+      {
+        "answer": "Allocating more public tax revenue to preventive healthcare mitigates hospital crowding and supports equitable community health.",
+        "evidence": "中文要求：将更多公共税收划拨给预防性医疗，能够减轻医院拥挤并促进公平的社区健康。句法主干：动名词短语主语 Allocating more public tax revenue to preventive healthcare + 第三人称单数并列谓语 mitigates hospital crowding and supports equitable community health.",
+        "note": "",
+        "unitKey": "L5.12/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "False health rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public trust.",
+        "evidence": "中文要求：虚假健康谣言在网上迅速泛滥；若放任不管，此类不实信息对公众信任极为有害。句法主干：独立句 False health rumours proliferate rapidly online; + 过去分词条件状语 left unchecked, + 独立句 such misinformation proves deeply detrimental to public trust.",
+        "note": "",
+        "unitKey": "L5.12/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Funding free local museums preserves cultural heritage and builds a more cohesive and sustainable city.",
+        "evidence": "中文要求：资助免费地方博物馆既能保护文化遗产，又能构建更具凝聚力和可持续性的城市。句法主干：动名词短语主语 Funding free local museums + 第三人称单数并列谓语 preserves cultural heritage and builds a more cohesive and sustainable city.",
+        "note": "",
+        "unitKey": "L5.12/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "allocate",
+        "evidence": "zhChain[0]: \"选择将公共资金划拨给偏远乡村数字课堂\"；sentenceTemplate: \"Choosing to [0] public funds to rural digital classrooms...\"；wordBank 中对应词为 \"allocate\"。",
+        "note": "",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "equitable",
+        "evidence": "zhChain[2]: \"从而确保偏远乡村儿童享有更加公平合理的学习机会\"；sentenceTemplate: \"...and ensures more [1] learning opportunities for children in remote villages.\"；wordBank 中对应词为 \"equitable\"。",
+        "note": "",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem \"assign government money to\" 对应 paraphraseOptions[2] \"allocate public funds to\"。",
+        "note": "",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem \"reduce severe disaster risks\" 对应 paraphraseOptions[0] \"mitigate disaster risks\"。",
+        "note": "",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem \"harmful and damaging to\" 对应 paraphraseOptions[3] \"detrimental to\"。",
+        "note": "",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem \"multiply and spread wildly\" 对应 paraphraseOptions[1] \"proliferate rapidly\"。",
+        "note": "",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "round": 1,
+  "batch": 22,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "Criterion (3): Unnatural/ungrammatical English in exampleEn. 'Each side' is singular, so 'shares the exact same length' lacks a plural subject or 'with ...' complement (should be 'All three sides ... share the same length' or 'Each side ... has the same length').",
+        "word": "triangle"
+      },
+      {
+        "reason": "Criterion (1): 'zh' lists '脊髓', which is a mistranslation of 'cord' alone ('脊髓' is 'spinal cord'; 'cord' means 粗绳, 电线, 索状物).",
+        "word": "cord"
+      },
+      {
+        "reason": "Criterion (3): Ungrammatical/unidiomatic English in exampleEn. 'British parliament passed...' is missing the required definite article 'The' ('The British Parliament passed...').",
+        "word": "slavery"
+      },
+      {
+        "reason": "Criteria (1) & (2): 'zh' includes '性别特征' and 'exampleZh' translates 'sexuality' as '性与性别', conflating 'sexuality' (性/性取向/性行为) with 'sex/gender'.",
+        "word": "sexuality"
+      }
+    ],
+    "summary": "Audited 120 bilingual lexicon entries against criteria (1)-(3). 116 entries passed; 4 entries were rejected (triangle, cord, slavery, sexuality)."
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "stageId": "stage_1",
+  "kind": "amb",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.8/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "alternativeAnswer": "4 处（未列入选项；若按板书分段/标注排除跨块连读则可为 2 处）",
+        "ambiguous": true,
+        "counterArgument": "按题干明确给出的定义“前词尾辅音 + 后词首元音”及英语正常语速连读规律，例句 “Students pick up an English book at the front desk.” 中除标准答案解析列出的 pick up（/k/+/ʌ/）、up an（/p/+/ə/）、an English（/n/+/ɪ/）外，紧邻的 book at（/bʊk/ 尾辅音 /k/ + 弱读介词 /ət/ 或 /æt/ 首元音）在正常语流中同样发生自然辅元连读（/bʊk‿ət/），且题干并未限定意群停顿边界，因此实际应为 4 处（但选项中缺失），标准答案“3 处”存在遗漏。反之，若以板书 highlights 的成分切分为由排除 book 与 at 跨块连读，则同一切分也将 pick up 与 an English book 分开，且板书仅标注了 pick up 与 an English 两处连读，从而使选项“2 处”（索引 1）同样可自圆其说。",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

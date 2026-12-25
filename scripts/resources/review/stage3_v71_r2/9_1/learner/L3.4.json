@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书条件与例句拆解清晰，范围词和同义替换均有中文对照，快测解析把三组等价改写讲得很明白。",
+        "itemId": "L3.4/slide/L3.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "冲突类型清晰，hibernation与coma在例句标注和译文中均有注释，快测正反极性对比一目了然。",
+        "itemId": "L3.4/slide/L3.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "绝对词避坑和解析都很清晰，但题干中 orbiting spacecraft 缺中文注释。",
+        "itemId": "L3.4/slide/L3.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "否定前缀 un- 拆解直观，音标、音节与词义清楚，贴合本课睡眠主题，易记好用。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分与重音位置明确，释义结合动物冬眠场景，方便记忆并衔接板书与微阅读。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出高频搭配 sleep deprivation 及中文释义，重音提示清楚，实用性强。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音和释义明确，结合高频搭配 immune system，符合当前阶段词汇难度。",
+        "itemId": "L3.4/vocab/lex:read:immune",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分和重音清晰，用白天休息夜间活跃的习性解释词义，直观好懂。",
+        "itemId": "L3.4/vocab/lex:listen:scene_environment_wildlife:nocturnal",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确并举例 iron oxide，能直接服务后面的火星科普阅读，难度适中。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节和词义清晰，顺带关联 man-made / artificial 雅思同义替换，很实用。",
+        "itemId": "L3.4/vocab/lex:read:synthetic",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音清晰，结合科学假设语境并关联 confirm 同义替换，有助于后面阅读做题。",
+        "itemId": "L3.4/vocab/v6:vocab:L3.4:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅和句长适中，含全文译文与清晰题解；但 compounds、appetite 等略偏难词无单独注释。",
+        "itemId": "L3.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换紧扣本课词卡与阅读主题，配对清晰且均带中文和替换类型标注。",
+        "itemId": "L3.4/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示明确，词汇承接微阅读无生僻障碍，解析紧扣范围对等与同义复述讲透了 TRUE 依据。",
+        "itemId": "L3.4/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示和解析清晰，坡度合理；但段中 vivid、intervals、shrinking 无注释。",
+        "itemId": "L3.4/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接板书火星语境，提示和解析清晰；唯 orbiting、aboard、measurements 无注释。",
+        "itemId": "L3.4/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与结构提示清楚，语块紧扣本课词汇与微阅读语境，干扰项区分度合理。",
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型与解析细致；但无生词注，water-bearing、stressed、funding 偏难，偶有长句。",
+        "itemId": "L3.4/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为 Stage 3 雅思阅读题型方法课，未引入新语法点（例句与练习中的定语从句、比较级、not only...but also... 均属旧知复现）。整体指令清晰、解析详尽，板书与前序练习对睡眠和火星两大主题铺垫充分，难度坡度衔接 L3.3 平稳；美中不足是部分精练和末篇综合阅读中少数偏超纲词（如 orbiting、shrinking、water-bearing、stressed、funding）缺少单独中文注释，但不影响整体理解与作答。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

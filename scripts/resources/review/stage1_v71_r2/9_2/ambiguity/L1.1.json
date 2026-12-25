@@ -1,0 +1,45 @@
+{
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "4 处（原选项未提供；若仅计板书高亮短语内明确标注的连读则为选项 1：2 处）",
+        "ambiguous": true,
+        "counterArgument": "按题干明确给出的定义“紧邻的词发生辅元连读（前词尾辅音 + 后词首元音）”及正常语速连读规则，例句 “Students pick up an English book at the front desk.” 中除标准答案列出的 pick up（/k/+/ʌ/）、up an（/p/+/ə/）、an English（/n/+/ɪ/）外，紧邻的 book（尾音为清辅音 /k/）与 at（弱读首音 /ə/ 或强读 /æ/）同样完全满足前词尾辅音 + 后词首元音，在自然连读中读作 /bʊ-kət/，全句实际共有 4 处辅元连读，而“4 处”甚至未出现在选项中。退一步讲，若出题方以“宾语 an English book 与地点状语 at the front desk 存在成分分界”为由排除 book at，则同理 up an 也跨越了板书高亮拆分的 pick up 与 an English book 两个意群且未在板书标注，按板书高亮标注的短语内连读口径则应为选项 1（2 处）。无论采用跨成分自然连读口径还是意群内/板书标注口径，标准答案“3 处”均无法自洽。",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

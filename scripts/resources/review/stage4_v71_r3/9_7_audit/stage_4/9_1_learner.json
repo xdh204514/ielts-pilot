@@ -1,0 +1,190 @@
+{
+  "stageId": "stage_4",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "笔记填空指令与字数限制清晰，解析兼顾连读、单复数和拼写；仅Policy driver等少数短语略超纲。",
+        "itemId": "L4.8/drill/6:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "8个目标词标注清楚且附完整译文，检测题精准点出a quarter=25%；核心词略密但整体可读。",
+        "itemId": "L4.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤指令明确，空前冠词提示锁死单数原形，为后文独白做铺垫；若补充phenomenon拼写要点更佳。",
+        "itemId": "L4.8/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分与释义齐全，明确指出不可数属性及中间拼作te而非tain，非常贴合雅思听写易错点。",
+        "itemId": "L4.8/vocab/lex:listen:scene_business_economics:maintenance",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音标与重音清晰，反义词lengthy结合语境易理解，难度贴合本课听力场景。",
+        "itemId": "L4.5/vocab/lex:listen:scene_campus_research:concise",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组均附中文，但municipal、upkeep偏超纲，第3组标反义否定略牵强，标题可更直白。",
+        "itemId": "L4.8/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分与重音标注准确，精准提醒双写n和-aire结尾，直击Part 3必拼痛点。",
+        "itemId": "L4.6/vocab/lex:listen:scene_campus_research:questionnaire",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音与中文释义清楚，用put into practice解释动词含义直观好记，坡度合适。",
+        "itemId": "L4.5/vocab/lex:read:implement",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五选二指令醒目，解析逐项说明淘汰与入选理由；录音中omit、went live略超纲但上下文可推断。",
+        "itemId": "L4.5/drill/5:mcq_multi",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双写c和双写s拼写提示实用，同时给出交通便利与通俗易懂两层高频释义，易懂好记。",
+        "itemId": "L4.5/vocab/lex:listen:scene_environment_wildlife:accessible",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "挖空与语境清楚，但语音提示术语（浊擦音、双元音）略学术，未覆盖第2空narrow及句意释义。",
+        "itemId": "L4.6/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示、语法框架与意群一一对应，干扰项区分度合理，A2-B1学习者容易上手。",
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长适中，但提示偏重第1空连读且含“浊塞音”术语，未提醒第2空approve拼写。",
+        "itemId": "L4.6/drill/3:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用short+age构词并关联同义词lack，拆解直观易记，完全符合A2-B1水平。",
+        "itemId": "L4.3/vocab/lex:listen:scene_business_economics:shortage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "Part 4防跟丢方法通俗实用，例句标注erosion释义并附整句译文，随堂检测解析到位。",
+        "itemId": "L4.7/slide/L4.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "对话节奏与选项难度合理，解析清晰排除诱饵；少量词如held up、shaded lawn未注中文。",
+        "itemId": "L4.4/drill/4:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批为Stage 4跨课抽检，核心聚焦Part 2–4听力策略与高频拼写词汇，涉及的时态区分、并列句与单复数均属旧语法复现，无单课引入多语法点问题；整体指令清晰、坡度平滑，仅个别改写超纲词与听写语音术语可略作简化。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

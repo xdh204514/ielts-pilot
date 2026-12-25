@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.9",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚，承接L5.8自然；例句虽有整句译文，但anchor、civic identity等超纲词缺单词注释。",
+        "itemId": "L5.9/slide/L5.9_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析明确，坡度合适；例句中spontaneous、Conversely及题干tuition缺单词注释。",
+        "itemId": "L5.9/slide/L5.9_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和解析很实用，四段式结构一目了然；核心词均已注释，但optimal、latter、hybrid等词无单独释义。",
+        "itemId": "L5.9/slide/L5.9_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根拆解清楚，给出proponents of常用搭配，紧扣双边讨论主旨，难度衔接L5.8合理。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联想voice好记，释义清晰；中文兼列动词义但音标仅标名词读音，略补动词读音会更完善。",
+        "itemId": "L5.9/vocab/starter:rvocab:0013",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、词根与be skeptical of搭配都很清楚，并衔接本课句型用法，难度合适。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分和auto+nomy词根记忆法直观，释义准确，符合Task 2高频词进阶坡度。",
+        "itemId": "L5.9/vocab/starter:rvocab:1320",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和col+labor拆解清楚，点明可替换working together，A2/B1学习者容易掌握。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联想council好记，给出reconcile A with B等实用搭配，紧扣本课结论段写法。",
+        "itemId": "L5.9/vocab/starter:rvocab:0275",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "safe+guard合成词直观好记，释义与替换protect的提示清晰，坡度平滑。",
+        "itemId": "L5.9/vocab/starter:rvocab:0304",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "第4句漏译，tacit、overheads等大量高阶词无注释；句均34词坡度陡升，选项“末句”与第3句不符。",
+        "itemId": "L5.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与结构清晰，紧扣归因句型，坡度适中；grant、eliminate、commutes无词卡但可对照中文。",
+        "itemId": "L5.9/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与提示清楚，紧贴Slide 2例句，坡度平滑；Conversely、spontaneous缺词卡但可对照译文。",
+        "itemId": "L5.9/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与提示明确，复现Slide 3结论模板，难度合适；cohesion无单独注释但可对照中文“凝聚力”理解。",
+        "itemId": "L5.9/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空目标明确，考点词已学；但中文链3步而英文句漏掉第2步略显错位，adaptive reuse缺注释。",
+        "itemId": "L5.9/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对指令与中文清晰，贴合本课词汇；但第4组原词harmonise本身偏难且无单独注释，不像通俗起步表达。",
+        "itemId": "L5.9/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合写乙方与结论略异于四段式；范文无译文，含demolition、facades等大量未注释高阶词及长句，难模仿。",
+        "itemId": "L5.9/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧接L5.8教授双边讨论题型，仅引入单一新句式框架（第三方客观归因引述句），其余that宾语从句、by+doing与While对比均属旧语法复现，无多新语法超载；看板、词卡与基础组句坡度顺畅，主要问题集中在微阅读和段落写作范文：出现大量未注释的C1/C2词汇（如tacit、imperatives、overheads、wholesale demolition、facades等）、超长句（33–38词）且微阅读漏译第4句、写作范文无译文，对A2–B1学习者跨越过大。",
+      "newGrammarPoints": [
+        "第三方客观归因引述句式（Proponents/Advocates/those skeptical of... + 引述动词 + that 宾语从句）"
+      ],
+      "vetoes": []
+    }
+  }
+}

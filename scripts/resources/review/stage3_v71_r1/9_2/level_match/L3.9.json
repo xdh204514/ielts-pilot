@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.9",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s1",
+        "note": "作答：选第1项 \"They grew too slowly to stay within sunlit shallow water.\"。例句中的 \"failed to grow upward quickly enough\" 和 \"too little sunlight\" 与正确选项形成同义改写，生词 volcanic 属于本课 targetVocab，其他词汇均为 B1-B2 常见词，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s2",
+        "note": "作答：选第2项 \"It makes coastal water cloudier and reduces available sunlight.\"。例句中 \"clouds coastal water\" 和 \"cuts off the sunlight\" 对应清晰，题干已给出“泥沙径流”释义，polyps 属于本课 targetVocab，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/slide/L3.9_s3",
+        "note": "作答：选第3项 \"To explain coral reef value, environmental threats, and protection steps\"。例句覆盖了价值（biodiversity）、威胁（pollution and ship damage）和保护措施（limit shoreline building），biodiversity 为本课 targetVocab，其余词汇及句式符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/microReading",
+        "note": "作答：选第1项 \"它除生物体之外还涵盖地质与地表物理特征\"。原文定位句 \"covers geology and physical features as well as living organisms\" 明确清晰；biodiversity、ecosystems、volcanic、polyps、fragile、invasive 均在本课 targetVocab 中，其余词汇在 B1→B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/0:paraphrase_reflex",
+        "note": "作答：easily damaged natural environments -> fragile marine ecosystems；not enough sunlight for survival -> insufficient light to keep growing；formed by Earth's plate movements -> created through tectonic uplift；reduce coastal construction projects -> limit building near beaches with reefs。目标词 fragile、ecosystems、tectonic 均已在本课词汇表中，配对逻辑清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/1:svo_spotter",
+        "note": "作答：依次点选 oceans（主语核心名词）、support（谓语动词）、reefs（宾语核心名词）。指令明确，句子结构简单清晰，fragile 为本课 targetVocab，无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/2:multi_question_passage",
+        "note": "作答：q1 选第1项 \"Hard skeletons formed from calcium carbonate\"；q2 选第2项 \"They formed around underwater volcanic islands in the open sea.\"；q3 选第3项 \"Shallow coral structures are hard for crews to see and easy to hit.\"；q4 选第4项 \"To explain coral reef formation, major threats, and protection\"。段落改写自简明英语文本，句式与词汇（如 penetrate、submerged、vessels）均符合 B1→B2 阅读水平，专业词（polyp、carbonate、biodiversity、volcanic、tectonic、fragile、ecosystems）皆为本课 targetVocab，不影响做题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "note": "作答：FALSE。原文说冰川融化导致海平面上升（rise）淹没珊瑚礁（drowned reefs beneath deep water），而题干说海平面下降（falling）使珊瑚暴露在干燥空气中，直接矛盾。词汇与从句结构均在 B1→B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/4:tfng_guided",
+        "note": "作答：TRUE。原文 \"predates biodiversity and is broader in meaning\" 对应题干 \"existed before the word 'biodiversity' and covers a wider scope\"。biodiversity 为本课 targetVocab，predates 可由构词与上下文顺畅理解，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.9/drill/5:dual_mode_sentence_builder",
+        "note": "作答：Many countries are limiting building near beaches to protect fragile coral ecosystems.（排除干扰词块 volcanic ocean floors 和 invasive carbonate species）。中文提示明确，所有专业词块均来自本课 targetVocab，词序组装无难度。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

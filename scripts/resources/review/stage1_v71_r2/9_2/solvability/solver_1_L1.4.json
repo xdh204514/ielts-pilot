@@ -1,0 +1,70 @@
+{
+  "solver": 1,
+  "unitId": "L1.4",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "The advisor checks our weekly schedule. — 主语为 advisor，实义动词为 checks，动作落到的核心宾语名词为 schedule。",
+        "note": "",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "要用【主语 + 系动词（be / feel / look / become）+ 表语（名词或形容词）】；例句 \"The campus library is bright and quiet.\" 中系动词 is 后的 \"bright and quiet\" 作表语。",
+        "note": "",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "复数主语则用动词原形；\"Many students\" 为复数主语，一般现在时空白处应填动词原形 finish。",
+        "note": "",
+        "unitKey": "L1.4/slide/L1.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "The first morning lesson starts at half past eight in Building Two.",
+        "note": "",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "句法主干【主语核心名词 + 谓语动词 + 宾语核心名词】对应 tokens[1]=\"advisor\", tokens[2]=\"explains\", tokens[4]=\"schedule\"。",
+        "note": "",
+        "unitKey": "L1.4/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2,3,5",
+        "evidence": "句法主干【主语核心名词 + 系动词 + 表语形容词】对应 tokens[2]=\"library\", tokens[3]=\"is\", tokens[5]=\"quiet.\"。",
+        "note": "",
+        "unitKey": "L1.4/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Many people make similar mistakes.",
+        "evidence": "中文提示“许多人会犯相似的错误。”；复数主语 many people 搭配动词原形 make 与复数名词短语 similar mistakes。",
+        "note": "",
+        "unitKey": "L1.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "That student finishes her homework every day.",
+        "evidence": "中文提示“那位学生每天完成她的家庭作业。”；单数第三人称主语 that student 搭配动词 finishes、不可数名词短语 her homework 及时间状语 every day。",
+        "note": "",
+        "unitKey": "L1.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "schedule",
+        "evidence": "zhChain[0]“清晰的每周课表”及模板 \"A clear [0] helps each student finish [1] on time.\"，词库匹配 \"schedule\"。",
+        "note": "",
+        "unitKey": "L1.4/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "homework",
+        "evidence": "zhChain[1]“帮助学生按时完成作业”及模板 \"A clear [0] helps each student finish [1] on time.\"，词库匹配 \"homework\"。",
+        "note": "",
+        "unitKey": "L1.4/drill/4:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

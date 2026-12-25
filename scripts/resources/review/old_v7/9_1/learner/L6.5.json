@@ -1,0 +1,202 @@
+{
+  "unitId": "L6.5",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解和自测题指令清晰，目标词有高亮和中文译文，解析精准点出双c双m等易错拼写点。",
+        "itemId": "L6.5/slide/L6.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三步预判清晰，解析把an看紧邻词讲得很透；唯独题干中Delegates和retain超纲未注中文。",
+        "itemId": "L6.5/slide/L6.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤和例句译文清楚，难度适中；但解析未正面说明为何“全小写忽略大小写”选项不对，易留疑问。",
+        "itemId": "L6.5/slide/L6.5_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分和词根拆解清楚，双c双m及不可数提醒非常实用。",
+        "itemId": "L6.5/vocab/starter:listen:0077",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与词义清楚，特别标出中间是ten而非tain，直击听力拼写痛点。",
+        "itemId": "L6.5/vocab/starter:listen:0275",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五音节拆解与词根释义直观，搭配中文意思容易记住。",
+        "itemId": "L6.5/vocab/starter:listen:0218",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、词根fid(信任)和中文释义清晰，难度符合冲刺阶段。",
+        "itemId": "L6.5/vocab/starter:rvocab:0384",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "前后缀拆解直观，音标与选课场景释义准确好懂。",
+        "itemId": "L6.5/vocab/v6:vocab:L6.5:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根burse(钱包)助记很巧妙，音节和中文释义清楚。",
+        "itemId": "L6.5/vocab/v6:vocab:L6.5:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根audi(听)+场所拆解清楚，贴合校园听力高频场景。",
+        "itemId": "L6.5/vocab/starter:listen:0198",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目解析清楚，但篇幅约750词且长难句扎堆，大量C2术语无注释、译文只给梗概，坡度跳升过猛。",
+        "itemId": "L6.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写目标紧扣本课两词，语音弱读提示实用，句长合适；仅句中orientation未附释义。",
+        "itemId": "L6.5/drill/0:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长适中，两空紧扣本课核心词，失去爆破与介词弱读提示清晰实用。",
+        "itemId": "L6.5/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组听力替换紧扣本课词汇且均配中文，节奏合适；仅detailed与updated语义略有偏差。",
+        "itemId": "L6.5/drill/2:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "冠词槽位提示明确，支持全大写很贴合本课规则；句中undergraduates未注中文略需猜词。",
+        "itemId": "L6.5/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文题干和语法提示清晰，干扰项设计贴合主谓一致和单复数考点，难度合适。",
+        "itemId": "L6.5/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型指令清楚、13题均有中文解析（个别句号偏差）；但800词C2声学长文零注释且坡度陡升。",
+        "itemId": "L6.5/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 1,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为考前冲刺听力策略与拼写课，冠词单复数槽位、不可数名词和动名词单数主语均属旧语法的考场应用与复习，未引入新语法点。看板、词汇卡与短句练习指令清楚、坡度合理，但微阅读（约750词含大量未注释的C2语言学与认知术语，且译文仅给梗概）以及末尾800词鸟鸣声学阅读冲刺（零注释、含stridulation/conspecifics/syringeal/attenuate等生僻学术词）对A2–B1学习者超纲词注释严重不足且难度坡度跳升过猛。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

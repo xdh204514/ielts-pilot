@@ -1,0 +1,21 @@
+{
+  "stageId": "stage_1",
+  "seed": 2026,
+  "sampleIds": [
+    "L1.8/slide/L1.8_s1",
+    "L1.6/vocab/L1.6_v6",
+    "L1.3/vocab/L1.3_v8",
+    "L1.2/drill/6:sentence_dictation",
+    "L1.5/vocab/L1.5_v6",
+    "L1.6/slide/L1.6_s3",
+    "L1.4/microReading",
+    "L1.4/vocab/L1.4_v6",
+    "L1.4/slide/L1.4_s2",
+    "L1.5/drill/4:causal_chain_builder",
+    "L1.4/slide/L1.4_s1",
+    "L1.4/vocab/L1.4_v5",
+    "L1.6/drill/0:svo_spotter",
+    "L1.3/vocab/L1.3_v3",
+    "L1.7/slide/L1.7_s2"
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "solver": 1,
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "This social phenomenon largely stems from rising disposable income and heavy work pressure among young urban commuters.",
+        "note": "句首宏观抽象主语为 this social phenomenon（选项 0）。",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "There is a clear generational divide because younger travellers seek novelty while older residents feel nostalgic for historic streets.",
+        "note": "年长居民对历史老街的情感倾向是 feel nostalgic for historic streets（选项 1）。",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "先自然抛出缓冲短语 Off the top of my head,（凭第一直觉来说）赢得三秒构思时间；Off the top of my head, virtual tours offer interactive previews, yet tangible objects are unlikely to become obsolete.",
+        "note": "句首赢得缓冲的口语短语为 Off the top of my head,（选项 2）。",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "At the first stage, students compose concrete detail questions asking what specific foods appear in the passage or when researchers measured performance.",
+        "note": "属于第一阶的具体细节提问（选项 0）。",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "answer": "This social phenomenon largely stems from rising disposable income and heavy work pressure among young urban commuters.",
+        "evidence": "中文要求：这一社会现象很大程度上源于年轻城市通勤族不断增长的可支配收入与沉重的工作压力。句法主干：主语 This social phenomenon + 谓语动词短语 largely stems from + 并列宾语 rising disposable income and heavy work pressure + 后置定语 among young urban commuters。",
+        "note": "排除干扰词块 stem from 与 disposables income。",
+        "unitKey": "L6.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Off the top of my head, virtual tours offer interactive previews, yet tangible historic objects will never become obsolete.",
+        "evidence": "中文要求：凭我第一直觉来说，虚拟导览能提供互动式预览，但真实可触的文物永远不会过时。句法主干：话语标记 Off the top of my head, + 分句1 (virtual tours offer interactive previews) + 转折连词 yet + 分句2 (tangible historic objects will never become obsolete)。",
+        "note": "排除干扰词块 offers interactive preview 与 never becoming obsolete。",
+        "unitKey": "L6.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "money left to spend freely after tax <-> disposable income",
+        "note": "税后可自由支配的钱对应 disposable income（选项 3）。",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "a difference in attitudes between age groups <-> generational divide",
+        "note": "不同年龄群体间的态度差异对应 generational divide（选项 2）。",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "real and able to be touched <-> tangible",
+        "note": "真实且可触摸的对应 tangible（选项 1）。",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "no longer used because newer tools exist <-> obsolete",
+        "note": "因新工具出现而不再被使用对应 obsolete（选项 0）。",
+        "unitKey": "L6.4/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph B: A university linguistics professor at Seattle Pacific University points out that biological age strongly influences whether a learner can acquire an identical native accent. ... Once physical growth into adulthood ends, however, the brain loses a significant share of that early muscle flexibility.",
+        "note": "B 段主旨为生理年龄对习得母语口音的限制（选项 2）。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "answer": "5",
+        "evidence": "Paragraph C: Despite that physical limit, educators strongly warn students never to confuse having an accent with possessing weak English skills. The Seattle professor stresses that there is no meaningful link between the accuracy of a speaker's ideas and the presence of a foreign accent.",
+        "note": "C 段主旨为口音并不代表语言能力薄弱（选项 5）。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph F: Finally, pronunciation teachers urge learners to approach commercial quick fixes with healthy caution. ... The California teacher warns students not to be fooled by online adverts claiming that a software app or five-lesson course can permanently erase an accent.",
+        "note": "F 段主旨为审视关于快速消除口音的商业广告宣称（选项 1）。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: Children who begin studying a second language before their teenage years still possess remarkable physical and brain flexibility. During those early years, the developing brain can rapidly train tiny mouth, tongue, and jaw muscles to reproduce unfamiliar speech sounds with ease. Once physical growth into adulthood ends, however, the brain loses a significant share of that early muscle flexibility.",
+        "note": "按标准雅思 TFNG 选项顺序 [TRUE, FALSE, NOT GIVEN]，本题为 TRUE（0）。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: Drawing from her own career as a native Russian speaker teaching graduate courses in English education in the United States, she notes that her accent has never harmed her classroom authority. On the contrary, students recognise that she has personally mastered a challenging second language, which strengthens their trust in her practical teaching advice.",
+        "note": "原文明确表示她的口音从未损害（never harmed）其课堂权威，故为 FALSE（1）。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraphs D, E, F mention a senior language teacher at the University of California, Irvine, but nowhere mention how many weekly hours university students in California spend on pronunciation or academic writing.",
+        "note": "原文未提及加州大学生每周花在发音与学术写作上的时长对比，故为 NOT GIVEN（2）。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph F: Because every adult has spent decades moving their tongue and lips according to the habits of their native language, changing those deeply fixed mouth patterns inevitably takes sustained time and repetition.",
+        "note": "与原文逻辑完全一致，故为 TRUE（0）。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q7"
+      },
+      {
+        "answer": "maturation",
+        "evidence": "Paragraph B: According to the Seattle professor, retaining a clear regional accent as an adult learner is not a sign of laziness or poor talent; rather, it is a completely normal outcome of natural human maturation that affects nearly all older students.",
+        "note": "符合 ONE WORD ONLY 限制，原文原词 maturation。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q8"
+      },
+      {
+        "answer": "intelligibility",
+        "evidence": "Paragraph D: While sounding native can be a pleasant bonus for the small minority who achieve it, she emphasises that intelligibility is the essential standard every adult learner can genuinely reach through patient practice.",
+        "note": "符合 ONE WORD ONLY 限制，原文原词 intelligibility。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q9"
+      },
+      {
+        "answer": "diet",
+        "evidence": "Paragraph E: When asked how busy adults can improve spoken delivery step by step, the California teacher compares pronunciation training to adopting a balanced healthy diet.",
+        "note": "符合 ONE WORD ONLY 限制，原文原词 diet。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q10"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph D: Whether you are giving your name at a busy coffee counter, ordering lunch, or explaining a work report to colleagues, clear delivery keeps everyday interaction comfortable.",
+        "note": "D 段提到的日常场景包括在繁忙的咖啡柜台报出名字（选项 1）。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: She advises learners to identify just one or two specific sound contrasts that regularly cause confusion—such as separating the opening sounds in light and right—and dedicate several weeks of careful practice to those sounds alone. Once those mouth movements feel automatic and relaxed, the student can shift attention to another problem area...",
+        "note": "E 段建议先专注练习一两个容易混淆的音素对比，熟练后再转向下一个问题（选项 2）。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph F: Because every adult has spent decades moving their tongue and lips according to the habits of their native language, changing those deeply fixed mouth patterns inevitably takes sustained time and repetition. ... No miracle programme can replace years of physical habit in a single week.",
+        "note": "几十年固化的口腔习惯无法在一周内改变（选项 3）。",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

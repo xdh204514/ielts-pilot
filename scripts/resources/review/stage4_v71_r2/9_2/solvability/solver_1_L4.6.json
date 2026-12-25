@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L4.6",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "导师 Owen Park 说“I see your point, Leo, yet that sounds overly ambitious.”",
+        "note": "Owen Park 先礼貌肯定再以 yet 引出 overly ambitious 委婉否定原计划。",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "男生回答“I couldn't agree with you more!”",
+        "note": "I couldn't agree with you more 为否定比较级表达最高级赞同，意为完全同意。",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Since Maya remained dubious about railway stations, both students reached a compromise and surveyed people outside the campus dining hall.",
+        "note": "两人折中后选择在校园食堂门前（outside the campus dining hall）调研。",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "She remained dubious about whether tired night-shift nurses would post envelopes back without reminders.",
+        "note": "Maya 怀疑疲惫的夜班护士在没有提醒的情况下是否会把信封寄回。",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "make a valid argument -> raise a well-founded point",
+        "note": "两者均表示提出有理有据的观点。",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "remain dubious about -> express concerns about accuracy",
+        "note": "remain dubious about 表示对某事持怀疑/担忧态度，匹配 express concerns about accuracy。",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "I couldn't agree more -> completely share the same view",
+        "note": "两者均表示完全赞同、持有完全一致的看法。",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "phone calls, mail, and tablet forms -> data collection methods",
+        "note": "电话、邮寄与平板表格均为具体的数据收集方式（上位概念改写）。",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "My main concern is that steep hills in the northern districts make road speeds very different from flat southern streets, which could affect your results.",
+        "note": "Dr. Adams 明确表示时间和审批文件都没问题，主要担忧不同区域坡度差异会影响结果。",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Fair enough, Sarah. Let's reach a compromise and interview cyclists during weekday lunch hours instead.",
+        "note": "Ben 接受了 Sarah 提出的折中方案，改为在工作日午休时间采访骑行者。",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "answer": "2",
+        "evidence": "I think we should replace them with shopper age charts. / I couldn't agree with you more, Chloe! Shopper age charts are much more relevant.",
+        "note": "Chloe 提议用顾客年龄图表替换旧天气表，Liam 当即表示完全赞同。",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Wouldn't it be wiser to record short voice notes with stall owners at the town square market on Saturday? / Agreed. Let's record brief voice notes at the town square on Saturday morning.",
+        "note": "Professor Clark 建议周六在镇广场市场向摊主录制简短语音笔记，两名学生均表示同意。",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq1"
+      },
+      {
+        "answer": "Both students reached a practical compromise and agreed to narrow the scope of their clinic survey.",
+        "evidence": "两名学生达成了切实可行的折中方案，并同意缩小诊所调研的范围。（主干：Both students reached a practical compromise and agreed to narrow the scope of their clinic survey.）",
+        "note": "排除干扰词块 happily approved 和 dubious timelines，按主谓宾及并列不定式语序组句。",
+        "unitKey": "L4.6/drill/7:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

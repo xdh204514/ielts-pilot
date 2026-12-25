@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.3",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s1",
+        "note": "作答：tunnels。空前为并列复数名词结构 stone channels, bridges, and ____，因此只能选复数名词 tunnels；词汇与指令均清晰无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s2",
+        "note": "作答：pressure。摘要中的 due to reduced ____ 对应例句中的因果表达 under reduced pressure，目标词 vacuum 和 distillation 已学，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s3",
+        "note": "作答：membrane。题目要求 ONE WORD ONLY 且原词零变形，thin ____ 需要单数名词，选 membrane（fine membrane 超字数，membranes 变形）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/microReading",
+        "note": "作答：Engineers boil salty water under lower pressure at lower heat. 本课目标词 desalination、irrigation、distillation、membrane、vacuum、brine、brackish 均在 targetVocab 内，其余词汇与句式符合 B1→B2 水平，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/0:paraphrase_reflex",
+        "note": "作答：man-made water channel -> artificial aqueduct；irrigate dry farmland -> agricultural irrigation；pipes, canals, and tunnels -> water transport structures；contain no excess salt -> clean fresh water。词汇与指令无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/1:svo_spotter",
+        "note": "作答：aqueducts（主语核心名词）、carried（谓语动词）、water（宾语核心名词）。句子结构清楚，无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/2:gap_completion",
+        "note": "作答：[0] irrigation，[1] tunnels，[2] ships，[3] Latin。文章与摘要均符合 B1→B2 水平，目标词 aqueduct 与 irrigation 已学，可依靠语法卡槽和逻辑线索准确定位原词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/3:gap_completion",
+        "note": "作答：[0] minerals，[1] brine，[2] brackish，[3] fuel。目标词 desalination、irrigation、distillation、membranes、brine、brackish、vacuum 已掌握，其余词汇无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/4:tfng_guided",
+        "note": "作答：TRUE。原文 1726–1738 与 seventy-four tall arches 对应题干的 lasted from 1726 to 1738 和 over seventy arches，语义明确无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "note": "作答：lower air pressure reduces the fuel energy that desalination plants need。能够区分单三动词 reduces 与干扰项 reduce/which boils seawater，词块语义和语序清楚。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

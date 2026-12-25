@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.7",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s1",
+        "note": "能顺畅理解句意并选出第一项（A figure showing the global share of geothermal electricity）。句中的 gigawatts 可通过 of electricity 语境推断为发电量单位，结合 0.3% of global demand 即可对应 global share，不构成理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s2",
+        "note": "能顺畅完成并选出第二项（A technical limit on using the planet's deepest heat reserve）。句中 does not yet allow 对应 technical limit，deep molten magma（其中 magma 为本课目标词）对应 deepest heat reserve。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s3",
+        "note": "能顺畅选出第三项（The opening clause stating that sunlight warms Earth's surface）。Although 引导让步状语从句作为背景，题干与正确答案表述清晰；第二项中的语法术语 predicate 略生僻，但结合 negative 及 rejecting sunlight 即可排除，不影响作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/microReading",
+        "note": "能顺畅读懂短文并选出第二项（通过区域供热管网直接为住宅与办公室提供供暖）。短文新词均在 targetVocab（geothermal, renewable, crust, radioactive, geyser, reservoir, turbine, magma）或 B1→B2 阶段合理词汇范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/0:paraphrase_reflex",
+        "note": "能顺畅完成四组同义配对：originally came from→two Greek words...；constant electrical supply→continuous electricity output...；current commercial limitation→nobody uses commercially yet；agricultural applications→greenhouse crops and drying harvests。词汇难度符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/1:svo_spotter",
+        "note": "指令清晰，能顺畅点选出主语核心名词 Engineers、谓语动词 drill、宾语核心名词 wells。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/2:multi_question_passage",
+        "note": "能顺畅阅读 A-D 段并完成 4 道段落细节配对题（q1: A, q2: B, q3: D, q4: B，理解 NB 可复选）。篇章词汇均在本课 targetVocab 与 B1→B2 词汇范围内，长难句结构（如让步从句、非谓语动词）也符合第 3 阶段水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/3:tfng_guided",
+        "note": "能顺畅判断为 FALSE。原文明确指出 internal geothermal heat inside the crust is not produced by solar radiation，且 80% 来自放射性衰变，与题干 created by sunlight 直接矛盾。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/4:tfng_guided",
+        "note": "能顺畅判断为 NOT GIVEN。原文分别提到冰岛地热集中供暖与美国地热储层分布，但完全未提及冰岛供暖费用与美国燃气供暖的价格对比。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/5:dual_mode_sentence_builder",
+        "note": "中文提示与指令清晰，能顺畅排除干扰词块并拼出正确句子：Although heat pumps require outside power to run, they can supply free hot water to homes in summer.",
+        "stuckWords": []
+      }
+    ]
+  }
+}

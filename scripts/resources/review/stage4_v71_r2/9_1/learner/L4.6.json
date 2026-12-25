@@ -1,0 +1,237 @@
+{
+  "unitId": "L4.6",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "例句与问答紧扣先肯定再转折的英式委婉否定，翻译、高亮和解析都很清楚，难度衔接自然。",
+        "itemId": "L4.6/slide/L4.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三类语气分类清晰，否定比较级解析很解惑；但 Spot on 偏地道口语，缺单独中文释义。",
+        "itemId": "L4.6/slide/L4.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "折中妥协逻辑直观，板书例句和中文译文完整，快速检测题干明确且解析直接对应原文。",
+        "itemId": "L4.6/slide/L4.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音清晰，补充了 Part 3 委婉指计划过大的语境义，很贴合本课场景。",
+        "itemId": "L4.6/vocab/lex:listen:scene_health_psychology:ambitious",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音清楚，给出高频搭配 not entirely convinced 及释义，易懂好记。",
+        "itemId": "L4.6/vocab/v6:vocab:L4.6:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词本身偏难，但音节重音清晰，并用熟悉的 doubtful 同义解释，降低了记忆门槛。",
+        "itemId": "L4.6/vocab/v6:vocab:L4.6:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义明确，提醒双写 p 及名词形式 approval，对听力拼写和后续做题都实用。",
+        "itemId": "L4.6/vocab/lex:listen:scene_employment:approve",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与词性标注完整，配套高频搭配 reach a compromise，契合本课核心考点。",
+        "itemId": "L4.6/vocab/lex:read:compromise",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解直观好记，学术“站得住脚”和“有效”两层含义都交代清楚。",
+        "itemId": "L4.6/vocab/lex:listen:scene_campus_research:valid",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "动词用法及搭配 narrow down the scope 一并给出中文释义，方便后续造句题。",
+        "itemId": "L4.6/vocab/lex:listen:scene_travel_transport:narrow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分清楚，特别提醒双写 n 和 -aire 结尾，对 A2/B1 拼写难点很有帮助。",
+        "itemId": "L4.6/vocab/lex:listen:scene_campus_research:questionnaire",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现全部8个目标词且有全篇译文，但 readily、briefings、exceed 未单注，解析未排干扰项。",
+        "itemId": "L4.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配贴合考点，但 well-founded 偏难，第2对 accuracy 未译且“系表⇄动宾”术语略抽象。",
+        "itemId": "L4.6/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现板书句型与本课目标词，难度平稳；连读提示实用，但“浊擦音/双元音”术语稍偏专业。",
+        "itemId": "L4.6/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "真实英音听写跨度较大，两空为课外 B2 词，虽有中文和拼写提示，对 A2/B1 仍偏吃力。",
+        "itemId": "L4.6/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长适中且考查本课词汇 valid/approve，连读提示有效，但“浊塞音”说法对初学者略专。",
+        "itemId": "L4.6/drill/3:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语境短小清晰，语法预判与双写 n 提示一步到位，紧扣本课核心拼写词 questionnaire。",
+        "itemId": "L4.6/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三人对话结构清楚，解析既给依据又排干扰项；仅 junctions、slopes 等少量 B2 词无注释。",
+        "itemId": "L4.6/drill/5:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣最高级赞同与委婉反问考点，但 stall、appendix 等词未注，解析也未顺带翻译 stall。",
+        "itemId": "L4.6/drill/6:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英提示和语序支架清楚，生词 scope 在词汇卡已教过，能有效巩固本课核心搭配。",
+        "itemId": "L4.6/drill/7:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧接 L4.5 推进至 Part 3 多人讨论态度与折中方案，整体坡度平稳、指令清晰，仅新重点强调“否定比较级表最高级赞同”一个易错结构（Wouldn't it be wiser to... 仅作固定建议提示词出现，无新语法堆砌）。主要可优化点：真实英音听写（drill/2）考查了两处未入词汇卡的 B2 拼写词，难度略跳升；少数板书与题干里的超纲词（如 Spot on、well-founded、stall、appendix）可补简注，语音/语法术语也可再口语化。",
+      "newGrammarPoints": [
+        "否定比较级表最高级赞同（I couldn't agree more）"
+      ],
+      "vetoes": []
+    }
+  }
+}

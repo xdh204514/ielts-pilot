@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.6",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "题干：'Raising city-centre parking fees is the only way to ease urban parking shortages.'；选项2：'While higher parking fees discourage long car visits, easing urban parking shortages also requires outer transit hubs and rail links.'",
+        "note": "选项2既先承认提高停车费的局部作用，又补充了其他治本方案，且精准对应“城市停车难”（parking fees / urban parking shortages）。",
+        "unitKey": "L5.6/slide/L5.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "题干：'Schools should invest more in sports fields rather than computer rooms.'；选项1：'Comparing outdoor sports fields with modern computer rooms shows how balanced budgets support both physical health and digital skills.'",
+        "note": "选项1将“运动场（sports fields）”与“电脑室（computer rooms）”双边同框对比，符合A rather than B法则。",
+        "unitKey": "L5.6/slide/L5.6_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "题干：'High schools should mandate unpaid weekend gardening for teenage pupils.'；选项0：'Forcing teenage pupils to join unpaid weekend gardening may turn voluntary care for green spaces into a tiring school duty.'",
+        "note": "选项0同时覆盖强制动作（Forcing）、目标人群（teenage pupils）和细分场景（unpaid weekend gardening）。",
+        "unitKey": "L5.6/slide/L5.6_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In practice, cities such as Vienna and Tokyo show that dependable, affordable rail networks attract drivers voluntarily rather than punishing ordinary working families.",
+        "note": "原文明确列举了 Vienna（维也纳）和 Tokyo（东京）。",
+        "unitKey": "L5.6/microReading::cc"
+      },
+      {
+        "answer": "Raising fuel taxes offers only a superficial fix, whereas expanding affordable rail networks provides a more viable solution.",
+        "evidence": "中文提示：提高燃油税仅能提供治标不治本的权宜之计，而扩建平价铁路网络才提供了更可行的解决方案。句法主干：Raising fuel taxes offers..., whereas expanding affordable rail networks provides...",
+        "note": "剔除干扰词块 viably solutions 与 offer superficial，按主从对比结构拼接。",
+        "unitKey": "L5.6/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Funding public museums through general taxes rather than admission fees ensures fair cultural access for low-income families.",
+        "evidence": "中文提示：（双边比较 A rather than B）通过公共税收而非门票收费来资助博物馆，能确保低收入家庭享有公平的文化获取机会。句法主干：Funding public museums through general taxes rather than admission fees ensures fair cultural access for low-income families.",
+        "note": "动名词短语作主语配单数谓语 ensures，剔除干扰词块 ensure fair access 与 rather of admission fees。",
+        "unitKey": "L5.6/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "While volunteering builds social empathy, high schools should not mandate unpaid work for every teenager.",
+        "evidence": "中文提示：（范围锁定：高中生 + 无偿劳动 + 强制）虽然志愿服务能培养社会同理心，但高中不应强制要求每位青少年参加无偿工作。句法主干：While volunteering builds social empathy, high schools should not mandate unpaid work for every teenager.",
+        "note": "英文中 While 让步状语从句不可与 but 连用，故剔除干扰项 but high schools 与 should not mandatory。",
+        "unitKey": "L5.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "viable",
+        "evidence": "zhChain[0]：在远郊缺乏切实可行的公共交通线路时；sentenceTemplate：Where outer suburbs lack [0] public transport",
+        "note": "wordBank 中 viable（切实可行的）修饰 public transport，且与示范文 lack viable train or express bus routes 一致。",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "shortcomings",
+        "evidence": "zhChain[1]：单独加税本身存在明显的政策短板；sentenceTemplate：fuel taxes alone have clear [1]",
+        "note": "wordBank 中 shortcomings（短板、局限性）作 have 的宾语，对应“政策短板”。",
+        "unitKey": "L5.6/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: only treats surface symptoms -> option 3: offers only a superficial fix",
+        "note": "“只处理表面症状”对应“仅提供治标不治本的权宜之计（superficial fix）”。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: choose public taxes instead of ticket fees -> option 1: use taxes rather than admission fees",
+        "note": "instead of 与 rather than、ticket fees 与 admission fees 同义改写。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: comprehensive and all-round -> option 0: holistic",
+        "note": "comprehensive and all-round（全面的）对应 holistic（整体的、综合的）。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: officially require unpaid service -> option 2: mandate unpaid service",
+        "note": "officially require（官方要求/强制）对应 mandate。",
+        "unitKey": "L5.6/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

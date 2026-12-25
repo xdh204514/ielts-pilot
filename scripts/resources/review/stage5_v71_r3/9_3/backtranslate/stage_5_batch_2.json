@@ -1,0 +1,14 @@
+{
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "Providing funding for free local museums both safeguards cultural heritage and helps create a more cohesive and sustainable city.",
+        "consistent": true,
+        "itemId": "L5.12/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.9",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "在双边讨论题中，考官要求你公允解释为什么社会上有一群聪明人支持甲方、另一群人支持乙方！",
+        "note": "第2段应站在甲方动保者视角用第三方归因句公允阐明其合理顾虑，避免直接批驳或第一人称矛盾。",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "为什么新手写双边讨论像“左右互搏精神分裂”（第 2 段说远程办公好，第 3 段说远程办公坏，都是以自己的口吻说的）？因为漏了归因主语！",
+        "note": "使用 Advocates of ... maintain that 等第三方客观归因壳可以将该群体观点与作者自身立场剥离。",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "首段末句 + 结论段首句双保险亮立场",
+        "note": "首段末句简要预示立场，结论段用明确第一人称标记总结裁决，结构紧凑清晰。",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "On the one hand, proponents of permanent telecommuting maintain that... On the other hand, executives skeptical of fully virtual teams, together with advocates of conventional workplaces, emphasise that... In my view, structured hybrid arrangements best reconcile both organisational imperatives...",
+        "note": "段落依次通过双方归因阐明远程办公与传统坐班的价值，再以 In my view 给出混合办公融合方案。",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "answer": "Proponents of remote working maintain that flexible schedules grant employees greater autonomy and eliminate daily commutes.",
+        "evidence": "远程办公的支持者认为，弹性时间表赋予了员工更大的自主权并省去了通勤。（主句主语 Proponents of remote working + 谓语 maintain that + 宾语从句 flexible schedules grant employees greater autonomy and eliminate daily commutes；排除干扰项 proponents for、grants employee）",
+        "note": "注意主谓一致（flexible schedules grant）及固定搭配（proponents of）。",
+        "unitKey": "L5.9/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, advocates of traditional offices stress that spontaneous face-to-face collaboration sparks team innovation.",
+        "evidence": "相反，传统办公室的拥护者强调，即兴的面对面协作能激发团队创新。（副词 Conversely, + 主语 advocates of traditional offices + 谓语 stress that + 从句 spontaneous face-to-face collaboration sparks team innovation；排除干扰项 advocates to、sparking team innovation）",
+        "note": "注意固定搭配 advocates of 及从句单数主语配三单谓语 sparks。",
+        "unitKey": "L5.9/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "In my view, hybrid work models best reconcile both priorities by safeguarding team cohesion and personal autonomy.",
+        "evidence": "在我看来，混合办公模式通过兼顾团队凝聚力与个人自主权，最能调和双方诉求。（In my view, + 复数主语 hybrid work models + best reconcile both priorities + 方式状语 by safeguarding team cohesion and personal autonomy；排除干扰项 reconciles both、by safeguard）",
+        "note": "注意复数主语 hybrid work models 搭配原形 best reconcile，介词 by 后接动名词 safeguarding。",
+        "unitKey": "L5.9/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "skeptical",
+        "evidence": "一方面部分城市规划者对保留破旧老街区的高昂维护费持怀疑态度；模板：While some planners remain [0] of costly preservation...",
+        "note": "remain skeptical of 为固定搭配，意为“对……持怀疑态度”。",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "reconcile",
+        "evidence": "我认为适度改造老建筑内部设施能最有效地调和商业活力与遗产保护；模板：...adaptive reuse projects can [1] urban growth with cultural heritage.",
+        "note": "reconcile A with B 意为“调和/兼顾 A 与 B”。",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "0",
+        "evidence": "people who support 对应 proponents of（……的支持者）",
+        "note": "同义词组配对。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "freedom to manage oneself 对应 personal autonomy（个人自主权）",
+        "note": "同义词组配对。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "working closely together 对应 collaboration（协作/合作）",
+        "note": "同义词配对。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "harmonise two competing goals 对应 reconcile both priorities（调和双方优先诉求/目标）",
+        "note": "同义词组配对。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

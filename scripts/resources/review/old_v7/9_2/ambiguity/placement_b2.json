@@ -1,0 +1,117 @@
+{
+  "unitId": "placement_b2",
+  "stageId": "placement",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_lis_a2_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_lis_a2_3::cat"
+      },
+      {
+        "alternativeAnswer": "3 (apparatus)",
+        "ambiguous": true,
+        "counterArgument": "在权威英语词典（Oxford English Dictionary、Oxford Dictionary of English、Merriam-Webster、Collins、American Heritage）中，apparatus 既可作不可数名词，也可作可数名词，且其标准复数形式明确包含零复数 apparatus（保留拉丁语第四变格复数形式，与 apparatuses 并列）。因此填入空处构成的 'Several laboratory apparatus were damaged during the overnight storm.' 在语法（搭配复数限定词 Several 与复数谓语 were damaged）、拼写、单字词数限制及科技术语搭配（laboratory apparatus）上均完全成立，不能将其视作如 equipments 或单数 instrument 一样的明显错项。",
+        "unitKey": "placement/cat_lis_b1_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_lis_b1_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_lis_b2_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_lis_c1_3::cat"
+      },
+      {
+        "alternativeAnswer": "2 (原文未提供足够依据判断)",
+        "ambiguous": true,
+        "counterArgument": "原文使用 'opens at 8:30 a.m. on weekdays, excluding public holidays'，并未出现 only，也未明说周末或公共节假日闭馆（closed）。从严格语义与句法辖域看，'on weekdays, excluding public holidays' 可以仅限定 'opens at 8:30 a.m.' 这一开门时间点（例如平时 8:30 开门，而周末与法定假日改在 10:00 开门或提供假日门诊，这在诊所、图书馆等机构说明中十分常见）。在题干强调“严格对比原文与题干陈述”及雅思阅读 TFNG 禁止过度脑补的原则下，原文并未显性排除诊所在周末和节假日以其他时段接诊的可能，因此“原文未提供足够依据判断（NOT GIVEN）”与标准答案（FALSE）处于典型边界模糊地带，均可自圆其说。",
+        "unitKey": "placement/cat_log_a2_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_a2_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_a2_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_b1_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_b1_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_b1_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_b2_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_b2_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_b2_3::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_c1_1::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_c1_2::cat"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "placement/cat_log_c1_3::cat"
+      }
+    ]
+  }
+}

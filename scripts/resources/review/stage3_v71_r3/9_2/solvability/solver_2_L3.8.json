@@ -1,0 +1,118 @@
+{
+  "solver": 2,
+  "unitId": "L3.8",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "During his early research, Robert Goddard received steady funding from the Smithsonian Institution to publish high-altitude rocket studies.",
+        "note": "例句中明确出现 Robert Goddard 与 Smithsonian Institution，对应选项 2（Robert Goddard 与 Smithsonian）。",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Many engineering historians rank Robert Goddard's 1926 rocket launch beside the Wright brothers' first powered aircraft.",
+        "note": "主语为 Many engineering historians，发出动词 rank，对应选项 0。",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "In 1908, Wilbur Wright completed ninety-metre public flights in France, whereas Orville Wright flew at home to convince the American army.",
+        "note": "Orville Wright 在国内试飞说服美国陆军，对应选项 1。",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "During those studies, the Smithsonian Institution provided funding and published his technical reports.",
+        "note": "原文直接说明史密森学会提供资金并出版技术报告，对应选项 0。",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "finance early scientific research work -> provide steady money and institutional support",
+        "note": "finance 对应 provide steady money and institutional support。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "publicly dispute a bold claim -> criticise a proposal as foolish in the press",
+        "note": "publicly dispute 对应 criticise ... in the press。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "gain little immediate attention -> few newspapers noted the historic event",
+        "note": "gain little immediate attention 对应 few newspapers noted the historic event。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "stay away from public publicity -> return home quietly without chasing fame",
+        "note": "stay away from public publicity 对应 return home quietly without chasing fame。",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0,1,4",
+        "evidence": "句法主干：主语核心名词 Orville (0) + 谓语动词 flew (1) + 宾语核心名词 machine (4)。",
+        "note": "tokens 中 2 (the) 为冠词、3 (small) 为修饰词，故核心宾语名词为 4 (machine)。",
+        "unitKey": "L3.8/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "Today, NASA officials honour Goddard as the father of modern rocket propulsion.",
+        "note": "NASA officials 赞誉戈达德为现代火箭推进之父，对应选项 3。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Meanwhile, Orville's successful flights back home persuaded the United States War Department to purchase a Wright aircraft.",
+        "note": "Orville Wright 在美国国内成功试飞说服战争部采购飞机，对应选项 1。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because that report also suggested that a rocket might someday reach the Moon, many newspaper writers sharply criticised Goddard in a fierce public dispute.",
+        "note": "Robert Goddard 因提议火箭可能登月而在报纸上遭到尖锐批评，对应选项 2。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Five years later, Wilbur Wright travelled to France, gave public demonstration flights ninety metres high, and won a manufacturing agreement from a French firm.",
+        "note": "Wilbur Wright 前往法国进行公开示范飞行并赢得法国公司的制造协议，对应选项 0。",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Although the Wright brothers completed their first four powered flights on that day in 1903, very few newspapers reported the historic achievement at the time.",
+        "note": "陈述与原文完全一致，按标准 TFNG 选项顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN）选 0。",
+        "unitKey": "L3.8/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "The Smithsonian Institution published several reports that described Goddard's mathematical theories for rocket flight.",
+        "evidence": "中文要求：史密森学会出版了数份描述戈达德火箭飞行数学理论的报告。",
+        "note": "排除干扰词块 flew a wooden glider 与 disputed his altitude，按主谓宾定语从句语序拼接并规范首字母大写与句号。",
+        "unitKey": "L3.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "gliders",
+        "evidence": "There, repeated trials with unpowered gliders helped them master steering, balance, and control in strong coastal winds.",
+        "note": "符合 ONE WORD ONLY 原词要求。",
+        "unitKey": "L3.8/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "army",
+        "evidence": "During that year, Wilbur flew high demonstrations in France while Orville completed successful trials in America for the army.",
+        "note": "符合 ONE WORD ONLY 原词要求。",
+        "unitKey": "L3.8/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "museum",
+        "evidence": "Today, visitors to a famous national museum in Washington can examine their historic machine alongside spacecraft.",
+        "note": "符合 ONE WORD ONLY 原词要求。",
+        "unitKey": "L3.8/drill/5:gap_completion::gap2"
+      }
+    ]
+  }
+}

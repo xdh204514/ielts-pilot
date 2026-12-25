@@ -1,0 +1,233 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "ed读音特殊项",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "音节易错词",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与下题前缀一致",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "词根独立构词",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见形容词后缀",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "唯一动词谓语",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频句法成分",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "三单形态特征",
+        "unitKey": "L1.4/slide/L1.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "完成时特征项",
+        "unitKey": "L1.6/slide/L1.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中过去式",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.6/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "排除绝对全称项",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "含0与叠数居中",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "排除绝对干扰项",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中项",
+        "unitKey": "L1.8/microReading::cc"
+      }
+    ]
+  }
+}

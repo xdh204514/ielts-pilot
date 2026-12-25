@@ -1,0 +1,289 @@
+{
+  "attempt": 3,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思经典双写拼写词",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "复数可数常漏s",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "同义替换是核心方法",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "图书馆按姓氏字母排",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "旧阅览室细节具体",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "档案室常见培训要求",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "班车服务常见压轴项",
+        "unitKey": "L6.5/drill/1:mcq_single::mcq2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "开篇先指出痛点问题",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "承接引出三大特征",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "分析母语干扰机制",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "细节表述最具体自然",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "听觉记忆目的表述佳",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "句末重音与降调特征",
+        "unitKey": "L6.5/drill/8:reading_endurance_sprint::L6.5_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "阅读均分20分钟",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "FALSE核心词",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "NG是最易错判定重点",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数值最常为正解",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "首段常先界定核心概念",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "第二段接续历史溯源",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "第三段转入公共借阅",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "体现公共借阅核心宗旨",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "指代明确且具学术对比",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "对应标题后半段细节",
+        "unitKey": "L6.6/drill/7:reading_endurance_sprint::L6.6_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "大作文建议用时40分",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "逗号粘连写作高频错",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "英式拼写符合雅思偏好",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数值常见为正解",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "首段常做宏观增长总览",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "先分述风电及土地复用",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "再转入光伏追踪板技术",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "风电农牧并用细节经典",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "句式唯一不同且涉并网",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "排除绝对词后选具体比",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "同课后续出现校准词根",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "考前提醒首重审题字数",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "考前冲刺常备写说模板",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "居中时间区间最合理",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "与后两题风电储能呼应",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq0"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除绝对词且需校准",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "科研讨论下步常做测试",
+        "unitKey": "L6.8/drill/0:mcq_single::mcq2"
+      }
+    ]
+  }
+}

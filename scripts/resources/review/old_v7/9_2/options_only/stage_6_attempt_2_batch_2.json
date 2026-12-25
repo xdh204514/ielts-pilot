@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "拼写完全正确",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "语法常识最合理",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "雅思全大写技巧",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "一词上限与干扰",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段引入现象",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "次段实验证据",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "三段信号与求偶",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "对应标题避极端",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "对应标题求偶线索",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "对应标题路面措施",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "机考标记策略",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "后题文本印证",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "绝对化选项唯一",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "反驳旧假设判错",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "早期压裂地震",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "封闭管道方案",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "岩石导热局限",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "地质常识最合理",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "对应岩石导热标题",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "对应无风寒潮标题",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "小作文达标即切",
+        "unitKey": "L6.7/slide/L6.7_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "修复逗号粘连",
+        "unitKey": "L6.7/slide/L6.7_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "主将从现铁律",
+        "unitKey": "L6.7/slide/L6.7_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "考前规划四段式",
+        "unitKey": "L6.7/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "首段纸张酸化成因",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "气相中和受挫",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "惰性液浴方案",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "化学常识硫酸断纤",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "遇水溶墨常识",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "低温减缓水解常识",
+        "unitKey": "L6.7/drill/5:reading_endurance_sprint::L6.7_sp_q13"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "上午模考下午复盘",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "同义替换录入复习",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "考前复盘调生物钟",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "闭环备考全流程",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高速干线接力模式",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "港口封闭场景应用",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "编队路面隐患",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "行业常识司机短缺",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q11"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "对应车辙桥梁标题",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "对应铁路货运竞争",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q13"
+      }
+    ]
+  }
+}

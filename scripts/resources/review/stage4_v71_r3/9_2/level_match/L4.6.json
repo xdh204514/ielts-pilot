@@ -1,0 +1,81 @@
+{
+  "lessonId": "L4.6",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/slide/L4.6_s1",
+        "note": "作答：Owen Park。题干和例句中的词汇与句式均在 B1–B2 范围内，overly ambitious 为本课讲解的委婉否定表达，能准确识别导师对 Leo 计划的委婉否定。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/slide/L4.6_s2",
+        "note": "作答：完全赞同删掉该节。本页教学已明确讲解 I couldn't agree with you more 表示 100% 完全赞成，无生词或指令障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/slide/L4.6_s3",
+        "note": "作答：校园食堂门前。例句中的 dubious 和 compromise 均为本课目标词，campus dining hall 等为基础常见词汇，能顺利对应。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/microReading",
+        "note": "作答：She worried that postal stamps would exceed their budget. 短文虽包含 targetVocab（questionnaire, ambitious, convinced, dubious, valid, narrow, compromise, approve）及 exceed, budget, briefings 等 B1–B2 词汇，均能理解，逻辑和提问清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/0:paraphrase_reflex",
+        "note": "作答配对：make a valid argument -> raise a well-founded point；remain dubious about -> express concerns about accuracy；I couldn't agree more -> completely share the same view；phone calls, mail, and tablet forms -> data collection methods。同义改写均在 B1–B2 及本课目标词范围内，理解无碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/1:sentence_dictation",
+        "note": "作答：[0] ambitious, [1] narrow。两空均为本课目标词，连读与重音提示清晰，句中其他词汇均为基础常见词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/2:sentence_dictation",
+        "note": "作答：[0] definitely, [1] efficient。虽然两空不是本课目标词，但均属于 B1–B2 常见词汇，且提示中已给出明确词义与拼写提示，定语从句与 whether 从句结构也符合本阶段语法水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/3:sentence_dictation",
+        "note": "作答：[0] valid, [1] approve。两空及句末 questionnaire 均为本课目标词，连读提示清楚，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/4:guided_listening_cloze",
+        "note": "作答：questionnaire。语法槽位提示和上下文都很清楚，目标词在本课 targetVocab 中。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/5:mcq_single",
+        "note": "作答：第 1 题选 The student approval form needs extra safety details.；第 2 题选 Interviewing cyclists during weekday lunch hours. 听力脚本中的 junctions, meet halfway, fair enough, compromise 等均符合 B1–B2 水平与本课考点，无生词卡顿。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/6:mcq_single",
+        "note": "作答：第 1 题选 Replacing old weather tables with shopper age charts.；第 2 题选 Recording brief voice notes with market stall owners. 对话中的 I couldn't agree with you more 与 Wouldn't it be wiser 均为本课核心信号词，其余词汇均在 B1–B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/7:dual_mode_sentence_builder",
+        "note": "作答：Both students reached a practical compromise and agreed to narrow the scope of their clinic survey.（排除干扰项 happily approved 和 dubious timelines）。中文提示清晰，the scope of 可对应“……的范围”，词块和语法均在本阶段掌握范围内。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

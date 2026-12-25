@@ -1,0 +1,94 @@
+{
+  "solver": 1,
+  "unitId": "L4.4",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "We initially worried about ticket prices, yet the real headache turned out to be insufficient visitor parking.",
+        "note": "initially worried 表示过去担忧/预期，转折词 yet 后才是实际问题 insufficient visitor parking。",
+        "unitKey": "L4.4/slide/L4.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "whereas family attendance exceeded every forecast, catching staff off guard.",
+        "note": "family attendance exceeded every forecast 同义改写为 An unexpected surge in family visitors；advertising budget stayed within limits 排除了超支选项。",
+        "unitKey": "L4.4/slide/L4.4_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Instead of revising the slides today, making the audio archive searchable is our immediate priority.",
+        "note": "making the audio archive searchable 同义改写为 Organising the recorded sound files so they can be searched。",
+        "unitKey": "L4.4/slide/L4.4_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "yet as it turned out, an unexpected surge in regional primary-school coach bookings caught front-of-house staff off guard and exposed insufficient cloakroom space for wet coats and lunch backpacks near the ground-floor lobby.",
+        "note": "insufficient cloakroom space for wet coats and lunch backpacks near the ground-floor lobby 对应选项 2（入口附近存放外套和包的储物空间不足）。",
+        "unitKey": "L4.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "our immediate priority ↔ what we must tackle first",
+        "note": "眼前最优先事项同义改写为必须最先处理的事务。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "an unexpected surge in bookings ↔ reservations rose unexpectedly",
+        "note": "bookings 对应 reservations，unexpected surge 对应 rose unexpectedly。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "insufficient parking spaces ↔ not enough room for visitors' cars",
+        "note": "insufficient 对应 not enough，parking spaces 对应 room for visitors' cars。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "coats, umbrellas, and backpacks ↔ items left in the cloakroom",
+        "note": "外套、雨伞和背包属于寄存在衣帽间的物品。",
+        "unitKey": "L4.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3,4",
+        "evidence": "词块列表：[\"The\", \"museum\", \"staff\", \"seriously\", \"overestimated\", \"the\", \"exhibition\", \"costs.\"]，对应句法中的程度副词修饰语（seriously）与核心谓语动词（overestimated）。",
+        "note": "在共同主语 The museum staff 之后，最需重划的 2 个差异程度词与动作词分别是 seriously (3) 和 overestimated (4)。",
+        "unitKey": "L4.4/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "1",
+        "evidence": "An unexpected wave of school coach tours arrived together at nine-thirty, and we simply had insufficient cloakroom racks for three hundred wet coats.",
+        "note": "门票收入超出预期且声呐屏运行完美，实际难题是衣帽间挂架空间不足。",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "Rather than hiring extra security or spending more on newspaper adverts next autumn, we've revised our booking system into staggered thirty-minute arrival slots.",
+        "note": "否定掉增聘安保和增加报纸广告后，最终方案是调整为错峰入场时间表。",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      },
+      {
+        "answer": "0",
+        "evidence": "When I tested a bridge sensor last night, though, low-frequency rumble from freight lorries completely masked the bats' faint echolocation clicks.",
+        "note": "通行许可已批且防水电池未超预算，真正原因是货运卡车的震动/低频轰鸣掩盖了蝙蝠回声定位叫声。",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq0"
+      },
+      {
+        "answer": "1",
+        "evidence": "Actually, Dr. Evans said slides can wait until Week Eight—making our raw sound recordings searchable by timestamp is what we must tackle first. / Fair point. Let's index those audio files into the database this afternoon and leave the angler interviews out altogether.",
+        "note": "男生先提议改幻灯片被女生否定，两人最终拍板先将原始音频编目索引入可检索数据库，并彻底放弃采访钓鱼者。",
+        "unitKey": "L4.4/drill/5:mcq_single::mcq1"
+      },
+      {
+        "answer": "We initially overestimated the publicity costs, yet the real challenge turned out to be insufficient cloakroom space.",
+        "evidence": "中文要求：我们起初高估了宣传成本，但真正的挑战结果却是衣帽间空间不足。句法主干：We initially overestimated the publicity costs, yet the real challenge turned out to be insufficient cloakroom space.",
+        "note": "排除干扰词块 revised breakthroughs 和 unexpected priority，按转折复合句语序拼接并在首字母大写、句末加句号。",
+        "unitKey": "L4.4/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

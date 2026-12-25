@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L4.3",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Weekend climbing classes were postponed because the centre faced an unexpected shortage of trained coaches.",
+        "note": "delayed 对应例句中的 postponed。",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Safety helmets are complimentary for beginners, whereas attending the ten-minute briefing is mandatory.",
+        "note": "at no extra cost 对应例句中的 complimentary。",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Club rules strictly prohibit glass bottles near the pool, and builders plan to renovate the indoor changing rooms.",
+        "note": "glass bottles near the pool 对应卷面 glass ____ are not permitted，空格应填 bottles。",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because builders need six weeks to renovate the wooden roof above our main pool, the committee has decided to postpone our annual swimming contest until the third weekend of November.",
+        "note": "postpone ... until the third weekend of November 对应 put back to November。",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "complimentary towels ⇄ towels provided free of charge",
+        "note": "complimentary 与 free of charge 同义替换。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "roof renovation work ⇄ builders renovate the roof",
+        "note": "名词短语 roof renovation work 改写为主动句 builders renovate the roof。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "mandatory safety briefing ⇄ no member may skip the briefing",
+        "note": "mandatory（强制的）对应 no member may skip（无人可以跳过）。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "glass bottles and outdoor shoes ⇄ banned poolside items",
+        "note": "具体列举（glass bottles and outdoor shoes）对应上位概括（banned poolside items）。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "postpone the opening event ⇄ put the launch back by a week",
+        "note": "postpone 对应 put ... back，opening event 对应 launch。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "a severe staff shortage ⇄ too few trained staff are available",
+        "note": "a severe staff shortage 对应 too few trained staff are available。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "items are not permitted ⇄ rules strictly prohibit those items",
+        "note": "被动否定 are not permitted 对应主动禁止 prohibit。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "cameras, tripods, and flash units ⇄ photography equipment",
+        "note": "具体摄影器材列举对应上位总称 photography equipment。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "Builders must renovate the pool roof, so the club has postponed the annual swimming contest.",
+        "evidence": "中文要求：施工人员必须翻新泳池屋顶，因此俱乐部推迟了年度游泳赛。句法主干：Builders must renovate the pool roof (主句1) + so (连接词) + the club has postponed the annual swimming contest (主句2)。",
+        "note": "剔除干扰词块 strictly prohibited 和 vacant shortages，按因果复句语序拼接并调整句首大写与句末标点。",
+        "unitKey": "L4.3/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

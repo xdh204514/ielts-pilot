@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "共存测试法比喻直观，例句附完整译文且含本课词 pedal，检测题指令与解析都非常清楚。",
+        "itemId": "L3.5/slide/L3.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "强加比较级讲解清晰，例句译文完整；检测题中 manufacture 略超纲未注，但结合解析可懂。",
+        "itemId": "L3.5/slide/L3.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "整体易懂，但讲解中 rivals 未附译文，且将“合作”归入“硬凑因果”略牵强，检测解析清楚。",
+        "itemId": "L3.5/slide/L3.5_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词拆解 handle+bar 直观好记，音标、音节与释义清楚，适合 A2/B1 学习。",
+        "itemId": "L3.5/vocab/L3.5_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借词根 ped 及 pedestrian 联想记忆很实用，兼顾名动词释义，清晰易懂。",
+        "itemId": "L3.5/vocab/L3.5_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单音节高频动作词，释义结合车把与方向盘场景，直观好懂，无学习障碍。",
+        "itemId": "L3.5/vocab/L3.5_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "雅思高频词，重音提示明确，释义贴合日常通勤语境，难度适中。",
+        "itemId": "L3.5/vocab/L3.5_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和刹车手柄场景说明都很清楚，便于在后文自行车阅读中识别。",
+        "itemId": "L3.5/vocab/L3.5_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "虽属主题专有词，但两音节发音规则、释义直观，在微阅读和练习中复现充分。",
+        "itemId": "L3.5/vocab/L3.5_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "既讲清轮毂本义又补充交通枢纽引申义，音节短小好记，实用性强。",
+        "itemId": "L3.5/vocab/L3.5_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单音节具体名词，释义紧扣自行车链条传动画面，音标清楚、容易记住。",
+        "itemId": "L3.5/vocab/L3.5_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "8个目标词全标注且附完整译文，篇幅坡度合理；sturdy、breakthrough等词可增单注。",
+        "itemId": "L3.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "errands/utility/compact略超纲；第三组单脚着地配不用完全下车且标“反义否定”较牵强。",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位提示顺带译出高轮自行车，解析紧扣强加比较陷阱；enlarged、considerable略超纲。",
+        "itemId": "L3.5/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "与上题形成 NG/FALSE 对比，定位提示、证据短语和共存冲突解析一致且清晰，词汇友好。",
+        "itemId": "L3.5/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与解析均指向首句充气轮胎，但 evidencePhrase 错配成第三句手刹控制杆，严重误导定位。",
+        "itemId": "L3.5/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 2
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三段6题解析到位，但无词注且upright/spectator/federal/lawmakers等超纲词偏多。",
+        "itemId": "L3.5/drill/4:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法骨架清楚，充分复现本课词汇；仅未说明三单 steers 为何加 s。",
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧承 L3.4，属阅读解题策略课，未引入新语法点（定语从句、比较级与 while 从句均为已学基础）。整体坡度流畅、共存测试法易上手；主要问题在 drill/3 的 evidencePhrase 错位指到第三句，以及 drill/4 较多 B2/C1 词未注和 drill/0 第三组改写标签牵强。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

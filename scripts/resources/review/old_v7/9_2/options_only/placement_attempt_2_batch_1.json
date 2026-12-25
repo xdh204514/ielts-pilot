@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见A2校园词汇",
+        "unitKey": "placement/cat_voc_a2_1::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见租房词义",
+        "unitKey": "placement/cat_voc_a2_2::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "图书馆常见行为",
+        "unitKey": "placement/cat_voc_a2_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "中性积极词义",
+        "unitKey": "placement/cat_voc_b1_1::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频规章词汇",
+        "unitKey": "placement/cat_voc_b1_2::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "交通扩建高频词",
+        "unitKey": "placement/cat_voc_b1_3::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "B2高频词词义",
+        "unitKey": "placement/cat_voc_b2_1::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "高频缓解类词汇",
+        "unitKey": "placement/cat_voc_b2_2::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "高频方位词义",
+        "unitKey": "placement/cat_voc_b2_3::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "C1经典词无处不在",
+        "unitKey": "placement/cat_voc_c1_1::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见搭配词义",
+        "unitKey": "placement/cat_voc_c1_2::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "C1经典词转瞬即逝",
+        "unitKey": "placement/cat_voc_c1_3::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "主语加谓语动词",
+        "unitKey": "placement/cat_gra_a2_1::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "一般过去时高频考",
+        "unitKey": "placement/cat_gra_a2_2::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "唯一语法正确句",
+        "unitKey": "placement/cat_gra_a2_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "让步转折句式特征",
+        "unitKey": "placement/cat_gra_b1_1::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "非限定定语从句指代",
+        "unitKey": "placement/cat_gra_b1_2::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "被动过去分词特征",
+        "unitKey": "placement/cat_gra_b1_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "动名词作主语指代",
+        "unitKey": "placement/cat_gra_b2_1::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "唯一语法正确句",
+        "unitKey": "placement/cat_gra_b2_2::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一正确且学术正式",
+        "unitKey": "placement/cat_gra_b2_3::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "否定倒装与克制表述",
+        "unitKey": "placement/cat_gra_c1_1::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "复杂定语从句先行词",
+        "unitKey": "placement/cat_gra_c1_2::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "具体研究结论对比",
+        "unitKey": "placement/cat_gra_c1_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "常见日期干扰项规律",
+        "unitKey": "placement/cat_lis_a2_2::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "选项交叉重叠度最高",
+        "unitKey": "placement/cat_lis_a2_3::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "复数形式且排除错词",
+        "unitKey": "placement/cat_lis_b1_2::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "折中价格常见正解",
+        "unitKey": "placement/cat_lis_b1_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "要素交叉重叠最高",
+        "unitKey": "placement/cat_lis_b2_3::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "学术讨论常见折中",
+        "unitKey": "placement/cat_lis_c1_3::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "TFNG高频难点",
+        "unitKey": "placement/cat_log_a2_1::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "图表概括黄金原则",
+        "unitKey": "placement/cat_log_a2_2::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "定位词选大写与数字",
+        "unitKey": "placement/cat_log_a2_3::cat"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "无比较即未提及原则",
+        "unitKey": "placement/cat_log_b1_1::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "因果链条关键中间项",
+        "unitKey": "placement/cat_log_b1_2::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "客观克制非绝对表述",
+        "unitKey": "placement/cat_log_b1_3::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "绝对词与反例矛盾",
+        "unitKey": "placement/cat_log_b2_1::cat"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "大作文结构最完整",
+        "unitKey": "placement/cat_log_b2_2::cat"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "口语P3抽象分析",
+        "unitKey": "placement/cat_log_b2_3::cat"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "先后不等于因果原则",
+        "unitKey": "placement/cat_log_c1_1::cat"
+      }
+    ]
+  }
+}

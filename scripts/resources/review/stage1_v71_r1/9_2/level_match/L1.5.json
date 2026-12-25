@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.5",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s1",
+        "note": "选 at。讲解清楚了 in / on / at 的地点分工，bus stop 是具体点位，词汇（wait, bus stop）都在 A2 基础范围内，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s2",
+        "note": "选 by bus。本页明确讲了“by + 交通工具（不加冠词）”，干扰项中的 busway 可结合 bus 理解且不影响排除，作答无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s3",
+        "note": "选 at。具体钟点 seven thirty 前用 at，句子词汇（train, leaves, seven thirty）都是 A2 常见词，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/microReading",
+        "note": "选“二十分钟”。文中 suburb、centre、morning、journey、district、facility、convenient 均为本课 targetVocab，其余词（如 cousin, weekday, business, daily, exercise）在 A2 合理范围内，能够结合上下文顺畅读懂并找到 twenty minutes by train。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/0:svo_spotter",
+        "note": "主语 The journey，谓语动词 takes，宾语 twenty minutes；剥离地点介词短语 to town 和方式介词短语 by bus.。结合上一课 SVO 与本课介词短语可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/1:svo_spotter",
+        "note": "主语 Many people，动词 meet，地点名词 centre（剥离时间介词短语 in the morning.，并定位 at the centre 中的地点名词）。指令明确，词汇无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "note": "拼出 we go to school by bus。结合了上一课主谓一致（we 配 go）和本课 by bus（不加冠词），无超纲词或理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "note": "拼出 this sports facility opens at seven in the morning。综合考查单数主语配 opens、时间点 at seven 与时段 in the morning，facility 和 morning 为本课目标词，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/4:causal_chain_builder",
+        "note": "[0] 填 suburb，[1] 填 journey（Direct trains from the suburb make the morning journey convenient.）。能借助中文提示和词库顺利完成；小瑕疵是中文提示写“直达公交”，英文模板写了 Direct trains（火车），且 make + 宾语 + 形容词（SVOC）上一课未专门讲过，但借助中文“让进城行程更方便”不会卡住。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/5:guided_listening_cloze",
+        "note": "填入 facility（A new sports facility opened in the east district.）。syntax 提示很清楚，facility 与 district 均为本课目标词，无生词或语法障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

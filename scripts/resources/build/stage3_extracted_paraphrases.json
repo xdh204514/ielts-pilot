@@ -1,0 +1,891 @@
+{
+  "unitId": "para_s3_open_v71",
+  "category": "reading_core",
+  "title": "阅读同义 V7.1 · 开源学术文本反抽同义库（Simple Wikipedia / VOA）",
+  "subtitle": "直接从第三阶改写自 Simple English Wikipedia (CC BY-SA 4.0) 与 VOA (Public Domain) 的阅读篇章中反抽并经 §9 独立核验的真实同义替换对",
+  "totalPairs": 52,
+  "upstreamHits": 0,
+  "harperIssues": 0,
+  "pairs": [
+    {
+      "pairId": "para_s3_v71_01",
+      "lessonId": "L3.1",
+      "stem": "collect loose sediment",
+      "paraphrase": "trap drifting mud",
+      "ruleType": "近义替换",
+      "zh": "收集松散泥沙 / 拦截漂移淤泥",
+      "contextExample": "collect loose sediment ⇄ trap drifting mud (L3.1: Mangrove trees and shrubs grow in salty water along a third of all tropical coasts.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:227340:rev:9267254",
+        "revid": 9267254,
+        "url": "https://simple.wikipedia.org/wiki/Mangrove",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Mangrove', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_02",
+      "lessonId": "L3.1",
+      "stem": "extend the shoreline",
+      "paraphrase": "coastal land expansion",
+      "ruleType": "词性转换",
+      "zh": "延伸海岸线（动词短语 ⇄ 名词短语）",
+      "contextExample": "extend the shoreline ⇄ coastal land expansion (L3.1: Mangrove trees and shrubs grow in salty water along a third of all tropical coasts.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:227340:rev:9267254",
+        "revid": 9267254,
+        "url": "https://simple.wikipedia.org/wiki/Mangrove",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Mangrove', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_03",
+      "lessonId": "L3.1",
+      "stem": "fish, shrimp, and crabs",
+      "paraphrase": "coastal marine creatures",
+      "ruleType": "上下义归纳",
+      "zh": "鱼、虾与螃蟹 ➔ 海岸海洋生物",
+      "contextExample": "fish, shrimp, and crabs ⇄ coastal marine creatures (L3.1: Mangrove trees and shrubs grow in salty water along a third of all tropical coasts.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:227340:rev:9267254",
+        "revid": 9267254,
+        "url": "https://simple.wikipedia.org/wiki/Mangrove",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Mangrove', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_04",
+      "lessonId": "L3.1",
+      "stem": "do not stay near the tree",
+      "paraphrase": "float far away in water",
+      "ruleType": "反义否定",
+      "zh": "不停留在树旁 ➔ 随水漂远",
+      "contextExample": "do not stay near the tree ⇄ float far away in water (L3.1: Mangrove trees and shrubs grow in salty water along a third of all tropical coasts.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:227340:rev:9267254",
+        "revid": 9267254,
+        "url": "https://simple.wikipedia.org/wiki/Mangrove",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Mangrove', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_05",
+      "lessonId": "L3.1",
+      "stem": "filter land runoff",
+      "paraphrase": "clean dirty surface water",
+      "ruleType": "近义替换",
+      "zh": "过滤陆地径流 / 净化污浊地表水",
+      "contextExample": "filter land runoff ⇄ clean dirty surface water (L3.1: Mangrove trees and shrubs grow in salty water along a third of all tropical coasts.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:227340:rev:9267254",
+        "revid": 9267254,
+        "url": "https://simple.wikipedia.org/wiki/Mangrove",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Mangrove', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_06",
+      "lessonId": "L3.1",
+      "stem": "erode the sandy shore",
+      "paraphrase": "gradual shoreline erosion",
+      "ruleType": "词性转换",
+      "zh": "侵蚀沙岸（动词 ⇄ 名词）",
+      "contextExample": "erode the sandy shore ⇄ gradual shoreline erosion (L3.1: Mangrove trees and shrubs grow in salty water along a third of all tropical coasts.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:227340:rev:9267254",
+        "revid": 9267254,
+        "url": "https://simple.wikipedia.org/wiki/Mangrove",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Mangrove', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_07",
+      "lessonId": "L3.1",
+      "stem": "trees and woody shrubs",
+      "paraphrase": "saltwater coastal plants",
+      "ruleType": "上下义归纳",
+      "zh": "乔木与木本灌木 ➔ 咸水海岸植物",
+      "contextExample": "trees and woody shrubs ⇄ saltwater coastal plants (L3.1: Mangrove trees and shrubs grow in salty water along a third of all tropical coasts.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:227340:rev:9267254",
+        "revid": 9267254,
+        "url": "https://simple.wikipedia.org/wiki/Mangrove",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Mangrove', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_08",
+      "lessonId": "L3.1",
+      "stem": "far from uncommon",
+      "paraphrase": "widespread in warm areas",
+      "ruleType": "反义否定",
+      "zh": "绝非罕见 ➔ 在温暖地区广泛分布",
+      "contextExample": "far from uncommon ⇄ widespread in warm areas (L3.1: Mangrove trees and shrubs grow in salty water along a third of all tropical coasts.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:227340:rev:9267254",
+        "revid": 9267254,
+        "url": "https://simple.wikipedia.org/wiki/Mangrove",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Mangrove', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_09",
+      "lessonId": "L3.2",
+      "stem": "give off extra heat",
+      "paraphrase": "release additional warmth",
+      "ruleType": "近义替换",
+      "zh": "散发额外热量 / 释放附加暖气",
+      "contextExample": "give off extra heat ⇄ release additional warmth (L3.2: An urban heat island is a built-up city area that stays noticeably warmer than the surrounding countryside.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:500415:rev:11010078",
+        "revid": 11010078,
+        "url": "https://simple.wikipedia.org/wiki/Urban_heat_island",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Urban heat island', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_10",
+      "lessonId": "L3.2",
+      "stem": "nearby countryside",
+      "paraphrase": "surrounding rural areas",
+      "ruleType": "近义替换",
+      "zh": "附近乡间 / 周边乡村地区",
+      "contextExample": "nearby countryside ⇄ surrounding rural areas (L3.2: An urban heat island is a built-up city area that stays noticeably warmer than the surrounding countryside.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:500415:rev:11010078",
+        "revid": 11010078,
+        "url": "https://simple.wikipedia.org/wiki/Urban_heat_island",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Urban heat island', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_11",
+      "lessonId": "L3.2",
+      "stem": "trees, grass, and crops",
+      "paraphrase": "natural vegetation",
+      "ruleType": "上下义归纳",
+      "zh": "树木、草地与农作物 ➔ 天然植被",
+      "contextExample": "trees, grass, and crops ⇄ natural vegetation (L3.2: An urban heat island is a built-up city area that stays noticeably warmer than the surrounding countryside.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:500415:rev:11010078",
+        "revid": 11010078,
+        "url": "https://simple.wikipedia.org/wiki/Urban_heat_island",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Urban heat island', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_12",
+      "lessonId": "L3.2",
+      "stem": "when there is little wind",
+      "paraphrase": "during calm weather",
+      "ruleType": "反义否定",
+      "zh": "风力微弱时 ➔ 无风天气期间",
+      "contextExample": "when there is little wind ⇄ during calm weather (L3.2: An urban heat island is a built-up city area that stays noticeably warmer than the surrounding countryside.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:500415:rev:11010078",
+        "revid": 11010078,
+        "url": "https://simple.wikipedia.org/wiki/Urban_heat_island",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Urban heat island', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_13",
+      "lessonId": "L3.3",
+      "stem": "man-made water channel",
+      "paraphrase": "artificial aqueduct",
+      "ruleType": "近义替换",
+      "zh": "人工输水道 / 人造引水渠",
+      "contextExample": "man-made water channel ⇄ artificial aqueduct (L3.3: Desalination is any industrial process that removes excess salt and minerals from salty water.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:56399:rev:11110656",
+        "revid": 11110656,
+        "url": "https://simple.wikipedia.org/wiki/Desalination",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Desalination', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_14",
+      "lessonId": "L3.3",
+      "stem": "water used for crops",
+      "paraphrase": "agricultural irrigation",
+      "ruleType": "词性转换",
+      "zh": "农作物用水 / 农业灌溉",
+      "contextExample": "water used for crops ⇄ agricultural irrigation (L3.3: Desalination is any industrial process that removes excess salt and minerals from salty water.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:56399:rev:11110656",
+        "revid": 11110656,
+        "url": "https://simple.wikipedia.org/wiki/Desalination",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Desalination', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_15",
+      "lessonId": "L3.3",
+      "stem": "pipes, canals, and tunnels",
+      "paraphrase": "water transport structures",
+      "ruleType": "上下义归纳",
+      "zh": "管道、运河与隧道 ➔ 输水工程结构",
+      "contextExample": "pipes, canals, and tunnels ⇄ water transport structures (L3.3: Desalination is any industrial process that removes excess salt and minerals from salty water.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:56399:rev:11110656",
+        "revid": 11110656,
+        "url": "https://simple.wikipedia.org/wiki/Desalination",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Desalination', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_16",
+      "lessonId": "L3.3",
+      "stem": "less than normal air pressure",
+      "paraphrase": "reduced atmospheric pressure",
+      "ruleType": "反义否定",
+      "zh": "低于正常气压 ➔ 降低后的大气压",
+      "contextExample": "less than normal air pressure ⇄ reduced atmospheric pressure (L3.3: Desalination is any industrial process that removes excess salt and minerals from salty water.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:56399:rev:11110656",
+        "revid": 11110656,
+        "url": "https://simple.wikipedia.org/wiki/Desalination",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Desalination', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_17",
+      "lessonId": "L3.4",
+      "stem": "lack sufficient sleep",
+      "paraphrase": "experience sleep deprivation",
+      "ruleType": "词性转换",
+      "zh": "缺乏充足睡眠 / 经历睡眠剥夺",
+      "contextExample": "lack sufficient sleep ⇄ experience sleep deprivation (L3.4: Sleep is a natural state of daily rest during which humans and most animals become unconscious.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:22224:rev:10975894",
+        "revid": 10975894,
+        "url": "https://simple.wikipedia.org/wiki/Sleep",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Sleep', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_18",
+      "lessonId": "L3.4",
+      "stem": "man-made dust samples",
+      "paraphrase": "synthetic laboratory material",
+      "ruleType": "近义替换",
+      "zh": "人造尘埃样本 / 人工合成实验材料",
+      "contextExample": "man-made dust samples ⇄ synthetic laboratory material (L3.4: Sleep is a natural state of daily rest during which humans and most animals become unconscious.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:22224:rev:10975894",
+        "revid": 10975894,
+        "url": "https://simple.wikipedia.org/wiki/Sleep",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Sleep', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_19",
+      "lessonId": "L3.4",
+      "stem": "check whether a theory is correct",
+      "paraphrase": "verify scientific findings",
+      "ruleType": "近义替换",
+      "zh": "检验理论是否正确 / 核实科学结论",
+      "contextExample": "check whether a theory is correct ⇄ verify scientific findings (L3.4: Sleep is a natural state of daily rest during which humans and most animals become unconscious.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:22224:rev:10975894",
+        "revid": 10975894,
+        "url": "https://simple.wikipedia.org/wiki/Sleep",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Sleep', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_20",
+      "lessonId": "L3.4",
+      "stem": "active after sunset",
+      "paraphrase": "nocturnal behaviour",
+      "ruleType": "词性转换",
+      "zh": "日落后活跃 / 夜行习性",
+      "contextExample": "active after sunset ⇄ nocturnal behaviour (L3.4: Sleep is a natural state of daily rest during which humans and most animals become unconscious.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:22224:rev:10975894",
+        "revid": 10975894,
+        "url": "https://simple.wikipedia.org/wiki/Sleep",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Sleep', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_21",
+      "lessonId": "L3.5",
+      "stem": "everyday commuting and errands",
+      "paraphrase": "utility cycling",
+      "ruleType": "上下义归纳",
+      "zh": "日常通勤与办事 / 实用骑行",
+      "contextExample": "everyday commuting and errands ⇄ utility cycling (L3.5: A bicycle is a human-powered land vehicle built around a strong frame, two wheels, two pedals, and a metal chain linked to cogs.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:3674:rev:11049825",
+        "revid": 11049825,
+        "url": "https://simple.wikipedia.org/wiki/Bicycle",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Bicycle', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_22",
+      "lessonId": "L3.5",
+      "stem": "sit at a lower height",
+      "paraphrase": "reduce the rider's seat level",
+      "ruleType": "词性转换",
+      "zh": "坐在更低高度 / 降低骑手座高",
+      "contextExample": "sit at a lower height ⇄ reduce the rider's seat level (L3.5: A bicycle is a human-powered land vehicle built around a strong frame, two wheels, two pedals, and a metal chain linked to cogs.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:3674:rev:11049825",
+        "revid": 11049825,
+        "url": "https://simple.wikipedia.org/wiki/Bicycle",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Bicycle', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_23",
+      "lessonId": "L3.5",
+      "stem": "put a foot on the ground",
+      "paraphrase": "stop without getting off fully",
+      "ruleType": "反义否定",
+      "zh": "单脚着地 / 无需完全下车即可停稳",
+      "contextExample": "put a foot on the ground ⇄ stop without getting off fully (L3.5: A bicycle is a human-powered land vehicle built around a strong frame, two wheels, two pedals, and a metal chain linked to cogs.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:3674:rev:11049825",
+        "revid": 11049825,
+        "url": "https://simple.wikipedia.org/wiki/Bicycle",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Bicycle', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_24",
+      "lessonId": "L3.5",
+      "stem": "store in a small space",
+      "paraphrase": "compact folding storage",
+      "ruleType": "近义替换",
+      "zh": "收纳于狭小空间 / 紧凑折叠存放",
+      "contextExample": "store in a small space ⇄ compact folding storage (L3.5: A bicycle is a human-powered land vehicle built around a strong frame, two wheels, two pedals, and a metal chain linked to cogs.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:3674:rev:11049825",
+        "revid": 11049825,
+        "url": "https://simple.wikipedia.org/wiki/Bicycle",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Bicycle', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_25",
+      "lessonId": "L3.6",
+      "stem": "rows of bushes beside fields",
+      "paraphrase": "natural wind protection",
+      "ruleType": "上下义归纳",
+      "zh": "田边灌木带 ➔ 天然防风屏障",
+      "contextExample": "rows of bushes beside fields ⇄ natural wind protection (L3.6: Soil erosion occurs when strong wind or flowing water removes the rich top layer of earth.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:15861:rev:10932132",
+        "revid": 10932132,
+        "url": "https://simple.wikipedia.org/wiki/Soil_erosion",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Soil erosion', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_26",
+      "lessonId": "L3.6",
+      "stem": "clearing forest trees",
+      "paraphrase": "widespread deforestation",
+      "ruleType": "词性转换",
+      "zh": "砍伐林木 / 大面积毁林",
+      "contextExample": "clearing forest trees ⇄ widespread deforestation (L3.6: Soil erosion occurs when strong wind or flowing water removes the rich top layer of earth.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:15861:rev:10932132",
+        "revid": 10932132,
+        "url": "https://simple.wikipedia.org/wiki/Soil_erosion",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Soil erosion', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_27",
+      "lessonId": "L3.6",
+      "stem": "soak up rain and cool air",
+      "paraphrase": "environmental benefits",
+      "ruleType": "上下义归纳",
+      "zh": "吸水并降温 ➔ 环境生态效益",
+      "contextExample": "soak up rain and cool air ⇄ environmental benefits (L3.6: Soil erosion occurs when strong wind or flowing water removes the rich top layer of earth.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:15861:rev:10932132",
+        "revid": 10932132,
+        "url": "https://simple.wikipedia.org/wiki/Soil_erosion",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Soil erosion', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_28",
+      "lessonId": "L3.6",
+      "stem": "thin versus thick soil layers",
+      "paraphrase": "two main roof categories",
+      "ruleType": "上下义归纳",
+      "zh": "浅层与厚层土壤 ➔ 两大屋顶分类",
+      "contextExample": "thin versus thick soil layers ⇄ two main roof categories (L3.6: Soil erosion occurs when strong wind or flowing water removes the rich top layer of earth.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:15861:rev:10932132",
+        "revid": 10932132,
+        "url": "https://simple.wikipedia.org/wiki/Soil_erosion",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Soil erosion', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_29",
+      "lessonId": "L3.7",
+      "stem": "the linguistic origin of the term",
+      "paraphrase": "two Greek words meaning earth and heat",
+      "ruleType": "上下义归纳",
+      "zh": "术语的语言词源 ⇄ 表示地球与热量的两个希腊词",
+      "contextExample": "the linguistic origin of the term ⇄ two Greek words meaning earth and heat (L3.7: Geothermal energy is a renewable resource produced by heat inside Earth's crust.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:231675:rev:11097812",
+        "revid": 11097812,
+        "url": "https://simple.wikipedia.org/wiki/Geothermal_energy",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Geothermal energy', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_30",
+      "lessonId": "L3.7",
+      "stem": "a constant electrical supply",
+      "paraphrase": "uninterrupted power output from stations",
+      "ruleType": "近义替换",
+      "zh": "稳定的电力供应 ⇄ 电站持续不间断的电力输出",
+      "contextExample": "a constant electrical supply ⇄ uninterrupted power output from stations (L3.7: Geothermal energy is a renewable resource produced by heat inside Earth's crust.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:231675:rev:11097812",
+        "revid": 11097812,
+        "url": "https://simple.wikipedia.org/wiki/Geothermal_energy",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Geothermal energy', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_31",
+      "lessonId": "L3.7",
+      "stem": "a current commercial limitation",
+      "paraphrase": "a method nobody uses commercially yet",
+      "ruleType": "反义否定",
+      "zh": "当前的商业局限 ⇄ 目前尚无人商业化采用的方法",
+      "contextExample": "a current commercial limitation ⇄ a method nobody uses commercially yet (L3.7: Geothermal energy is a renewable resource produced by heat inside Earth's crust.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:231675:rev:11097812",
+        "revid": 11097812,
+        "url": "https://simple.wikipedia.org/wiki/Geothermal_energy",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Geothermal energy', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_32",
+      "lessonId": "L3.7",
+      "stem": "direct agricultural applications",
+      "paraphrase": "growing greenhouse crops and drying harvests",
+      "ruleType": "上下义归纳",
+      "zh": "直接农业应用 ⇄ 温室种植与烘烤农作物",
+      "contextExample": "direct agricultural applications ⇄ growing greenhouse crops and drying harvests (L3.7: Geothermal energy is a renewable resource produced by heat inside Earth's crust.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:231675:rev:11097812",
+        "revid": 11097812,
+        "url": "https://simple.wikipedia.org/wiki/Geothermal_energy",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Geothermal energy', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_33",
+      "lessonId": "L3.8",
+      "stem": "finance early research work",
+      "paraphrase": "provide money and institutional support",
+      "ruleType": "近义替换",
+      "zh": "资助早期研究工作 ⇄ 提供资金与机构支持",
+      "contextExample": "finance early research work ⇄ provide money and institutional support (L3.8: In the early twentieth century, space travel seemed impossible to most observers.)",
+      "source": {
+        "origin": "voa_learning_english",
+        "id": "7979682",
+        "url": "https://learningenglish.voanews.com/a/american-inventors-rocket-scientist-robert-goddard/7979682.html",
+        "license": "Public-Domain",
+        "attribution": "VOA Learning English, 'American Inventors: Rocket Scientist Robert Goddard' (U.S. Government Work, Public Domain; non-wire verified)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_34",
+      "lessonId": "L3.8",
+      "stem": "publicly dispute a bold claim",
+      "paraphrase": "criticise a proposal as foolish in the press",
+      "ruleType": "近义替换",
+      "zh": "公开质疑大胆主张 ⇄ 在媒体上斥其设想荒谬",
+      "contextExample": "publicly dispute a bold claim ⇄ criticise a proposal as foolish in the press (L3.8: In the early twentieth century, space travel seemed impossible to most observers.)",
+      "source": {
+        "origin": "voa_learning_english",
+        "id": "7979682",
+        "url": "https://learningenglish.voanews.com/a/american-inventors-rocket-scientist-robert-goddard/7979682.html",
+        "license": "Public-Domain",
+        "attribution": "VOA Learning English, 'American Inventors: Rocket Scientist Robert Goddard' (U.S. Government Work, Public Domain; non-wire verified)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_35",
+      "lessonId": "L3.8",
+      "stem": "gain little immediate attention",
+      "paraphrase": "few newspapers noted the historic event",
+      "ruleType": "反义否定",
+      "zh": "最初几乎无人关注 ⇄ 很少有报纸报道该历史事件",
+      "contextExample": "gain little immediate attention ⇄ few newspapers noted the historic event (L3.8: In the early twentieth century, space travel seemed impossible to most observers.)",
+      "source": {
+        "origin": "voa_learning_english",
+        "id": "7979682",
+        "url": "https://learningenglish.voanews.com/a/american-inventors-rocket-scientist-robert-goddard/7979682.html",
+        "license": "Public-Domain",
+        "attribution": "VOA Learning English, 'American Inventors: Rocket Scientist Robert Goddard' (U.S. Government Work, Public Domain; non-wire verified)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_36",
+      "lessonId": "L3.8",
+      "stem": "refuse to chase personal fame",
+      "paraphrase": "return home quietly to refine designs",
+      "ruleType": "上下义归纳",
+      "zh": "不追逐个人名气 ⇄ 低调返回家乡继续改进设计",
+      "contextExample": "refuse to chase personal fame ⇄ return home quietly to refine designs (L3.8: In the early twentieth century, space travel seemed impossible to most observers.)",
+      "source": {
+        "origin": "voa_learning_english",
+        "id": "7979682",
+        "url": "https://learningenglish.voanews.com/a/american-inventors-rocket-scientist-robert-goddard/7979682.html",
+        "license": "Public-Domain",
+        "attribution": "VOA Learning English, 'American Inventors: Rocket Scientist Robert Goddard' (U.S. Government Work, Public Domain; non-wire verified)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_37",
+      "lessonId": "L3.9",
+      "stem": "easily damaged natural environments",
+      "paraphrase": "fragile marine ecosystems",
+      "ruleType": "近义替换",
+      "zh": "极易受损的自然环境 ⇄ 脆弱的海洋生态系统",
+      "contextExample": "easily damaged natural environments ⇄ fragile marine ecosystems (L3.9: The phrase biological variety first appeared in 1968, when an American wildlife scientist argued for stronger nature conservation.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:47219:rev:11108896",
+        "revid": 11108896,
+        "url": "https://simple.wikipedia.org/wiki/Biodiversity",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Biodiversity', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_38",
+      "lessonId": "L3.9",
+      "stem": "not enough sunlight for survival",
+      "paraphrase": "insufficient light to keep growing",
+      "ruleType": "反义否定",
+      "zh": "缺乏维持生存的阳光 ⇄ 光照不足以继续生长",
+      "contextExample": "not enough sunlight for survival ⇄ insufficient light to keep growing (L3.9: The phrase biological variety first appeared in 1968, when an American wildlife scientist argued for stronger nature conservation.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:47219:rev:11108896",
+        "revid": 11108896,
+        "url": "https://simple.wikipedia.org/wiki/Biodiversity",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Biodiversity', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_39",
+      "lessonId": "L3.9",
+      "stem": "formed by Earth's plate movements",
+      "paraphrase": "created through tectonic uplift",
+      "ruleType": "词性转换",
+      "zh": "由地球板块运动形成 ⇄ 通过地壳构造抬升生成",
+      "contextExample": "formed by Earth's plate movements ⇄ created through tectonic uplift (L3.9: The phrase biological variety first appeared in 1968, when an American wildlife scientist argued for stronger nature conservation.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:47219:rev:11108896",
+        "revid": 11108896,
+        "url": "https://simple.wikipedia.org/wiki/Biodiversity",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Biodiversity', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_40",
+      "lessonId": "L3.9",
+      "stem": "reduce coastal construction projects",
+      "paraphrase": "limit building near beaches with reefs",
+      "ruleType": "近义替换",
+      "zh": "减少沿海建设项目 ⇄ 限制有珊瑚礁的海滩周边建设",
+      "contextExample": "reduce coastal construction projects ⇄ limit building near beaches with reefs (L3.9: The phrase biological variety first appeared in 1968, when an American wildlife scientist argued for stronger nature conservation.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:47219:rev:11108896",
+        "revid": 11108896,
+        "url": "https://simple.wikipedia.org/wiki/Biodiversity",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Biodiversity', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_41",
+      "lessonId": "L3.10",
+      "stem": "protect cultural records for future readers",
+      "paraphrase": "preserve knowledge for coming generations",
+      "ruleType": "近义替换",
+      "zh": "为后代读者保护文化记录 ⇄ 为后世留存知识",
+      "contextExample": "protect cultural records for future readers ⇄ preserve knowledge for coming generations (L3.10: The printing press produces numerous identical copies of books and newspapers, and it helped spread literacy across Europe.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:32435:rev:11021549",
+        "revid": 11021549,
+        "url": "https://simple.wikipedia.org/wiki/Printing_press",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Printing press', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_42",
+      "lessonId": "L3.10",
+      "stem": "deliver books to remote villages",
+      "paraphrase": "take reading materials to rural areas",
+      "ruleType": "近义替换",
+      "zh": "向偏远村庄送书 ⇄ 将阅读资料带往农村地区",
+      "contextExample": "deliver books to remote villages ⇄ take reading materials to rural areas (L3.10: The printing press produces numerous identical copies of books and newspapers, and it helped spread literacy across Europe.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:32435:rev:11021549",
+        "revid": 11021549,
+        "url": "https://simple.wikipedia.org/wiki/Printing_press",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Printing press', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_43",
+      "lessonId": "L3.10",
+      "stem": "cost nothing to join locally",
+      "paraphrase": "provide free public library cards",
+      "ruleType": "反义否定",
+      "zh": "本地加入不花钱 ⇄ 免费办理公共图书馆借书证",
+      "contextExample": "cost nothing to join locally ⇄ provide free public library cards (L3.10: The printing press produces numerous identical copies of books and newspapers, and it helped spread literacy across Europe.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:32435:rev:11021549",
+        "revid": 11021549,
+        "url": "https://simple.wikipedia.org/wiki/Printing_press",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Printing press', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_44",
+      "lessonId": "L3.10",
+      "stem": "arrange stories alphabetically",
+      "paraphrase": "sort fiction by the writer's surname",
+      "ruleType": "上下义归纳",
+      "zh": "按字母顺序排列故事书 ⇄ 按作者姓氏归类小说",
+      "contextExample": "arrange stories alphabetically ⇄ sort fiction by the writer's surname (L3.10: The printing press produces numerous identical copies of books and newspapers, and it helped spread literacy across Europe.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:32435:rev:11021549",
+        "revid": 11021549,
+        "url": "https://simple.wikipedia.org/wiki/Printing_press",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Printing press', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_45",
+      "lessonId": "L3.11",
+      "stem": "zero fuel cost while operating",
+      "paraphrase": "no running fuel expenses during generation",
+      "ruleType": "近义替换",
+      "zh": "运行时零燃料成本 ⇄ 发电期间无日常燃料开支",
+      "contextExample": "zero fuel cost while operating ⇄ no running fuel expenses during generation (L3.11: Renewable energy comes from natural resources that replace themselves quickly.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:55907:rev:11103921",
+        "revid": 11103921,
+        "url": "https://simple.wikipedia.org/wiki/Renewable_energy",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Renewable energy', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_46",
+      "lessonId": "L3.11",
+      "stem": "follow the Sun across the sky",
+      "paraphrase": "use tracking systems to face daylight",
+      "ruleType": "上下义归纳",
+      "zh": "追踪太阳在天空中的轨迹 ⇄ 用追踪装置面向日光",
+      "contextExample": "follow the Sun across the sky ⇄ use tracking systems to face daylight (L3.11: Renewable energy comes from natural resources that replace themselves quickly.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:55907:rev:11103921",
+        "revid": 11103921,
+        "url": "https://simple.wikipedia.org/wiki/Renewable_energy",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Renewable energy', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_47",
+      "lessonId": "L3.11",
+      "stem": "stop light from reaching roots",
+      "paraphrase": "block sunlight to slow algae growth",
+      "ruleType": "近义替换",
+      "zh": "阻止光线触及根系 ⇄ 遮挡阳光以减缓藻类生长",
+      "contextExample": "stop light from reaching roots ⇄ block sunlight to slow algae growth (L3.11: Renewable energy comes from natural resources that replace themselves quickly.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:55907:rev:11103921",
+        "revid": 11103921,
+        "url": "https://simple.wikipedia.org/wiki/Renewable_energy",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Renewable energy', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_48",
+      "lessonId": "L3.11",
+      "stem": "achieve full oil independence",
+      "paraphrase": "reach complete domestic self-sufficiency in oil",
+      "ruleType": "词性转换",
+      "zh": "实现完全石油独立 ⇄ 达成国内石油完全自给自足",
+      "contextExample": "achieve full oil independence ⇄ reach complete domestic self-sufficiency in oil (L3.11: Renewable energy comes from natural resources that replace themselves quickly.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:55907:rev:11103921",
+        "revid": 11103921,
+        "url": "https://simple.wikipedia.org/wiki/Renewable_energy",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Renewable energy', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_49",
+      "lessonId": "L3.12",
+      "stem": "not showy or brightly coloured",
+      "paraphrase": "small and plain in appearance",
+      "ruleType": "反义否定",
+      "zh": "不显眼也不艳丽 ⇄ 外观小巧朴素",
+      "contextExample": "not showy or brightly coloured ⇄ small and plain in appearance (L3.12: Building and running a modern public transport network requires substantial funding.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:37503:rev:10954726",
+        "revid": 10954726,
+        "url": "https://simple.wikipedia.org/wiki/Public_transport",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Public transport', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_50",
+      "lessonId": "L3.12",
+      "stem": "carry grains between separate flowers",
+      "paraphrase": "transfer pollen from male to female parts",
+      "ruleType": "近义替换",
+      "zh": "在不同花朵间搬运颗粒 ⇄ 将花粉从雄蕊传至雌蕊",
+      "contextExample": "carry grains between separate flowers ⇄ transfer pollen from male to female parts (L3.12: Building and running a modern public transport network requires substantial funding.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:37503:rev:10954726",
+        "revid": 10954726,
+        "url": "https://simple.wikipedia.org/wiki/Public_transport",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Public transport', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_51",
+      "lessonId": "L3.12",
+      "stem": "financial help from public funds",
+      "paraphrase": "state grants and government subsidies",
+      "ruleType": "近义替换",
+      "zh": "来自公共资金的财政援助 ⇄ 国家拨款与政府补贴",
+      "contextExample": "financial help from public funds ⇄ state grants and government subsidies (L3.12: Building and running a modern public transport network requires substantial funding.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:37503:rev:10954726",
+        "revid": 10954726,
+        "url": "https://simple.wikipedia.org/wiki/Public_transport",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Public transport', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    },
+    {
+      "pairId": "para_s3_v71_52",
+      "lessonId": "L3.12",
+      "stem": "stamp a ticket before boarding",
+      "paraphrase": "validate a paper pass at the start",
+      "ruleType": "近义替换",
+      "zh": "上车前给车票打戳 ⇄ 出发时验票使其生效",
+      "contextExample": "stamp a ticket before boarding ⇄ validate a paper pass at the start (L3.12: Building and running a modern public transport network requires substantial funding.)",
+      "source": {
+        "origin": "simple_wikipedia",
+        "id": "page:37503:rev:10954726",
+        "revid": 10954726,
+        "url": "https://simple.wikipedia.org/wiki/Public_transport",
+        "license": "CC-BY-SA-4.0",
+        "attribution": "Wikipedia contributors, 'Public transport', Simple English Wikipedia (CC BY-SA 4.0)"
+      }
+    }
+  ]
+}

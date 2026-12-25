@@ -1,0 +1,9 @@
+{
+  "round": 1,
+  "batch": 5,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [],
+    "summary": "Audited all 120 lexicon entries for POS/meaning accuracy in `zh`, semantic consistency across `zh`/`exampleEn`/`exampleZh`, and natural grammatical English in `exampleEn`. All 120 entries passed with zero rejections."
+  }
+}

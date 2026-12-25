@@ -1,0 +1,160 @@
+{
+  "solver": 2,
+  "unitId": "L6.6",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Passage 2（剩 `22:00` 前收工 · 20 分钟）：用平行阅读法处理段落配对 + 人名观点配对；以及 Slide 3 提到“40 题必须 100% 填满”（microReading 原文亦指出：using the built-in 'Review' flag button immediately whenever any unordered paragraph-information item resists location past ninety seconds）。",
+        "note": "90 秒未果应先凭印象选最可能字母并点亮复查小旗，立刻推进后续高性价比题目，不留空也不死磕。",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "人名观点盯死让步从句逗号后的主句动词（`corroborate` 印证 vs `contradict` 反驳）！原句主句为：deep-core measurements confirm rapid shifts.",
+        "note": "跳过 Although 让步从句中的浅层样本怀疑陷阱，锁定主句结论“深层冰芯钻探测量数据证实了气候曾发生快速剧变”。",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "排除含极端绝对词（`all / only / completely eliminate`）的选项，优先选紧扣全文核心主题词的温和概括项",
+        "note": "选项 2 包含极端绝对表述 completely eliminate all future climate uncertainties worldwide，符合错误干扰项特征。",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "modern multi-kilometre deep-drilling measurements unequivocally corroborate abrupt decadal temperature jumps and directly contradict earlier textbook assumptions that pre-industrial climate change always unfolded gradually.",
+        "note": "题干 support 与原文 directly contradict 形成正面反义冲突，判 FALSE（选项 2）。",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "confirm with solid new data -> corroborate（原文：empirical ice-core data corroborate / deep-drilling measurements unequivocally corroborate）",
+        "note": "corroborate 意为“以新证据证实/印证”。",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "prove the exact opposite of -> directly contradict（原文：directly contradict earlier textbook assumptions）",
+        "note": "directly contradict 意为“直接反驳/证明正相反”。",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "open to unclear interpretations -> ambiguous（原文：ambiguous shallow cores）",
+        "note": "ambiguous 意为“模棱两可的、存在多种解释空间的”。",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "based on real observation tests -> empirical（原文：unprecedented empirical records）",
+        "note": "empirical 意为“基于实证/实际观测检验的”。",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Deep-drilling measurements in Antarctica corroborate abrupt pre-industrial temperature shifts... Meanwhile, Greenland ice cores also reveal unprecedented atmospheric carbon fluctuations alongside rapid North Atlantic warming episodes.",
+        "note": "NOT GIVEN（假设选项顺序为 0=TRUE, 1=FALSE, 2=NOT GIVEN）：原文分别陈述了南极与格陵兰冰芯的发现，但未比较两者谁在追踪古碳波动方面“更可靠”。",
+        "unitKey": "L6.6/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Although several geologists initially voiced strong skepticism over ambiguous shallow samples, modern deep-drilling measurements clearly corroborate abrupt temperature shifts and directly contradict gradualist assumptions.",
+        "note": "FALSE（假设选项顺序为 0=TRUE, 1=FALSE, 2=NOT GIVEN）：题干 backs up ... occurred slowly 与原文 directly contradict gradualist assumptions 及 corroborate abrupt temperature shifts 正面矛盾。",
+        "unitKey": "L6.6/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "5,7,11",
+        "evidence": "主句主干：measurements (5) ... corroborate (7) ... and contradict (11) ...（跳过让步从句 Although critics voiced skepticism,）。",
+        "note": "核心主语名词为 measurements（索引 5），两个并列谓语动词为 corroborate（索引 7）和 contradict（索引 11）。",
+        "unitKey": "L6.6/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "Although early historians voiced strong skepticism, recent empirical data clearly corroborate the rapid warming hypothesis.",
+        "evidence": "中文要求“尽管早期历史学家曾表达强烈怀疑，但近期的实证数据清晰印证了快速变暖假说”；句法主干：Although [让步从句], [主语 recent empirical data] [谓语 clearly corroborate] [宾语 the rapid warming hypothesis].",
+        "note": "排除干扰项 but recent data 与 clearly corroborating；English 中 Although 不与 but 连用。",
+        "unitKey": "L6.6/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "In conventional EGS designs, engineers pump high-pressure water down an injection borehole to widen hairline rock fissures—a process called hydroshearing... Yet induced micro-seismicity rattled residents near early pilot wells in Basel in 2006 and Pohang in 2017, prompting strict regulatory halts whenever subsurface fault lines slipped unexpectedly.",
+        "note": "Paragraph B 主旨对应扩缝深井与迫使试点项目叫停的诱发微震。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "next-generation geothermal developers are testing closed-loop 'advanced geothermal radiators' sealed entirely inside steel and rock-bonded cement casings... Working fluid circulates continuously inside this sealed subterranean heat exchanger, absorbing conductive warmth through pipe walls without ever contacting natural groundwater or pressurising geological faults.",
+        "note": "Paragraph C 主旨对应密封地下管网回路，避免流体接触地下水与断层受压。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "Experimental millimetre-wave gyrotron beams and plasma-pulse drills aim to spall or vaporise ultra-hard basement rock without mechanical friction, potentially halving borehole capital expenditure if field prototypes match laboratory penetration speeds.",
+        "note": "Paragraph E 后半段聚焦旨在大幅削减钻井成本的新型非接触式破岩技术。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Yet induced micro-seismicity rattled residents near early pilot wells in Basel in 2006 and Pohang in 2017, prompting strict regulatory halts whenever subsurface fault lines slipped unexpectedly.",
+        "note": "NOT GIVEN（假设选项顺序为 0=TRUE, 1=FALSE, 2=NOT GIVEN）：原文仅提及 Basel (2006) 与 Pohang (2017) 发生诱发微震并导致监管叫停，未提及或比较两地建筑维修费用。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Working fluid circulates continuously inside this sealed subterranean heat exchanger, absorbing conductive warmth through pipe walls without ever contacting natural groundwater or pressurising geological faults.",
+        "note": "FALSE（假设选项顺序为 0=TRUE, 1=FALSE, 2=NOT GIVEN）：原文明确说明循环工质“完全不接触天然地下水”（without ever contacting natural groundwater），与题干 mixes directly 矛盾。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q5"
+      },
+      {
+        "answer": "0",
+        "evidence": "Engineers compensate by pairing closed-loop wells with insulated municipal district-heating grids at moderate supply temperatures of seventy to eighty-five degrees Celsius—far easier to sustain for forty years than the superheated steam required to spin electrical turbines.",
+        "note": "TRUE（假设选项顺序为 0=TRUE, 1=FALSE, 2=NOT GIVEN）：区域供暖仅需 70-85°C 温和供水温度，低于驱动发电汽轮机所需的过热蒸汽温度。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "Experimental millimetre-wave gyrotron beams and plasma-pulse drills aim to spall or vaporise ultra-hard basement rock without mechanical friction, potentially halving borehole capital expenditure if field prototypes match laboratory penetration speeds.",
+        "note": "FALSE（假设选项顺序为 0=TRUE, 1=FALSE, 2=NOT GIVEN）：等离子体脉冲钻探仍处于实验/原型阶段（Experimental ... if field prototypes match...），并非已在慕尼黑商业供暖项目中取代机械硬质合金钻头。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q7"
+      },
+      {
+        "answer": "hydroshearing",
+        "evidence": "In conventional EGS designs, engineers pump high-pressure water down an injection borehole to widen hairline rock fissures—a process called hydroshearing—so water can percolate across hot granite toward a second extraction well.",
+        "note": "原文原词填空，符合 ONE WORD ONLY 限制。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q8"
+      },
+      {
+        "answer": "conduction",
+        "evidence": "Closed-loop conduction faces its own thermodynamic hurdle: solid rock conducts heat relatively slowly compared with convective water flowing through open fractures.",
+        "note": "原文原词填空，接在介词 by 后需名词 conduction，符合 ONE WORD ONLY 限制。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q9"
+      },
+      {
+        "answer": "gyrotron",
+        "evidence": "Experimental millimetre-wave gyrotron beams and plasma-pulse drills aim to spall or vaporise ultra-hard basement rock without mechanical friction...",
+        "note": "原文原词填空，符合 ONE WORD ONLY 限制。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q10"
+      },
+      {
+        "answer": "3",
+        "evidence": "For decades, energy planners elsewhere assumed that cities sitting atop stable continental granite or sedimentary basins lacked the volcanic plumbing needed to replicate that district-heating model.",
+        "note": "绝大多数城市位于稳定的大陆花岗岩或沉积盆地之上，缺乏浅层火山含水层（volcanic plumbing / aquifers）。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "If operators extract heat too aggressively from a narrow rock halo around a closed pipe, surrounding granite cools locally over several winters, causing outlet fluid temperatures to sag unless lateral loops span several kilometres of contact length.",
+        "note": "周围花岗岩会局部降温，导致出口流体温度下降。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "answer": "1",
+        "evidence": "During freezing January anticyclones when calm skies stall wind farms for days and millions of household electric heat pumps surge simultaneously... A base-load geothermal loop feeding insulated neighbourhood hot-water mains operates twenty-four hours a day regardless of cloud cover or blizzard winds...",
+        "note": "风电停摆的寒潮期间，地热供暖管网可全天候稳定供热，缓解电网冬季峰值负荷。",
+        "unitKey": "L6.6/drill/5:reading_endurance_sprint::L6.6_sp_q13"
+      }
+    ]
+  }
+}

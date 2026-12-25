@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L4.6",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "导师 Owen Park 说“I see your point, Leo, yet that sounds overly ambitious.”",
+        "note": "Owen Park uses polite acknowledgment (\"I see your point\") followed by \"yet\" and \"overly ambitious\" to give a polite British refusal.",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "女生提议删掉论文里的背景注释章节，男生回答“I couldn't agree with you more!” / “I couldn't agree more（否定比较级 = 100% 完全赞成！）”",
+        "note": "\"I couldn't agree with you more!\" expresses complete agreement with deleting the section.",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Since Maya remained dubious about railway stations, both students reached a compromise and surveyed people outside the campus dining hall.",
+        "note": "\"outside the campus dining hall\" corresponds to \"校园食堂门前\".",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Research partner Maya was not fully convinced by postal forms either. She remained dubious about whether tired night-shift nurses would post envelopes back without reminders.",
+        "note": "Direct paraphrase: \"doubted whether tired nurses would mail forms back\" matches \"remained dubious about whether tired night-shift nurses would post envelopes back\".",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "make a valid argument -> raise a well-founded point",
+        "note": "\"valid argument\" paraphrases \"well-founded point\".",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "remain dubious about -> express concerns about accuracy",
+        "note": "\"remain dubious about\" expresses doubt/concern, matching option 0 among the four choices.",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "I couldn't agree more -> completely share the same view",
+        "note": "\"I couldn't agree more\" expresses full agreement, matching \"completely share the same view\".",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "phone calls, mail, and tablet forms -> data collection methods",
+        "note": "The three listed items are examples of data collection methods.",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "My main concern is that steep hills in the northern districts make road speeds very different from flat southern streets, which could affect your results.",
+        "note": "Dr. Adams explicitly rules out time and paperwork (\"Time and paperwork are fine\") and points to steep hills vs. flat streets affecting results.",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Fair enough, Sarah. Let's reach a compromise and interview cyclists during weekday lunch hours instead.",
+        "note": "Both agree on interviewing cyclists during weekday lunch hours.",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "answer": "2",
+        "evidence": "I think we should replace them with shopper age charts. / I couldn't agree with you more, Chloe! Shopper age charts are much more relevant.",
+        "note": "\"them\" refers to \"old weather tables\" in Section Two, and Liam immediately agrees (\"I couldn't agree with you more\").",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Wouldn't it be wiser to record short voice notes with stall owners at the town square market on Saturday? / That's a good idea, Professor. / Agreed. Let's record brief voice notes at the town square on Saturday morning.",
+        "note": "Professor Clark proposes recording short voice notes with stall owners, and both students agree.",
+        "unitKey": "L4.6/drill/6:mcq_single::mcq1"
+      },
+      {
+        "answer": "Both students reached a practical compromise and agreed to narrow the scope of their clinic survey.",
+        "evidence": "中文要求：两名学生达成了切实可行的折中方案，并同意缩小诊所调研的范围。句法主干：Both students reached a practical compromise and agreed to narrow the scope of their clinic survey.",
+        "note": "Uses chunks [\"both students reached\", \"a practical compromise\", \"and agreed to narrow\", \"the scope of\", \"their clinic survey\"], excluding distractors \"happily approved\" and \"dubious timelines\".",
+        "unitKey": "L4.6/drill/7:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

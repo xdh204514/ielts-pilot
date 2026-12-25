@@ -1,0 +1,63 @@
+{
+  "stageId": "stage_1",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Wednesday（中间藏着不发音的 d，可按 Wed-nes-day 记形、读两拍 /ˈwenzdeɪ/）",
+        "note": "选项 0 为“2 个音节”。",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "当动作从过去持续到现在，或已完成且对现在仍有结果时（常见信号词：already、since 2020、over the past decade），使用现在完成时 have / has + 过去分词。",
+        "note": "选项 2 为“has opened”。",
+        "unitKey": "L1.6/slide/L1.6_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "The first morning lesson starts at half past eight in Building Two.",
+        "note": "half past eight 即八点半，对应选项 0。",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "要用【主语 + 系动词（be / feel / look / become）+ 表语（名词或形容词）】",
+        "note": "选项 1 为“表语”。",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "answer": "suburb",
+        "evidence": "从郊区进城的直达火车；Direct trains from the [0] into town",
+        "note": "从 wordBank 中选取对应“郊区”的词 suburb。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "journey",
+        "evidence": "让晨间通勤行程十分方便；make the morning [1] convenient",
+        "note": "从 wordBank 中选取对应“通勤行程”的词 journey。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "2",
+        "evidence": "英语最核心的动作句骨架是【主语 + 实义动词 + 宾语】。... 再去抓“动作落到谁身上”（宾语）",
+        "note": "“The advisor checks our weekly schedule.” 中 schedule 是动作 checks 的核心宾语，对应选项 2。",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "answer": "[1, 2, 3]",
+        "evidence": "请仅点选 3 个单个词（不含冠词 The 与宾语），依次对应【主语核心名词】【助动词 has】【过去分词核心动词】；tokens: [\"The\", \"library\", \"has\", \"expanded\", \"its\", \"rooms\", \"since\", \"2020.\"]",
+        "note": "索引 1 为 library，索引 2 为 has，索引 3 为 expanded。",
+        "unitKey": "L1.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "数字 0 常读作 oh（/əʊ/）；两个相同数字连着出现会读 double（如 double seven = 77）",
+        "note": "oh eight, double three 对应 0833，即选项 2。",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      }
+    ]
+  }
+}

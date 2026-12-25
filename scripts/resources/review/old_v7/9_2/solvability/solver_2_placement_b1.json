@@ -1,0 +1,154 @@
+{
+  "solver": 2,
+  "unitId": "placement_b1",
+  "stageId": "placement",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Please check your lecture schedule before Friday afternoon.",
+        "note": "schedule 在校园选课语境中意为“课程时间表”。",
+        "unitKey": "placement/cat_voc_a2_1::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "Two quiet single rooms are still available near the north gate.",
+        "note": "available 在租房语境中指“空置可租的”。",
+        "unitKey": "placement/cat_voc_a2_2::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Readers may renew borrowed textbooks online twice per semester.",
+        "note": "renew borrowed textbooks online 对应“在线续借所借书”。",
+        "unitKey": "placement/cat_voc_a2_3::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "Timber bridges are costly to maintain during freezing winters.",
+        "note": "maintain 意为“维护、保养”。",
+        "unitKey": "placement/cat_voc_b1_1::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "Safety goggles are mandatory inside all chemistry laboratories.",
+        "note": "mandatory 意为“强制性的、必须的”。",
+        "unitKey": "placement/cat_voc_b1_2::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "The municipal council voted to expand the suburban tram network.",
+        "note": "expand the suburban tram network 意为“扩建延伸线路网络”。",
+        "unitKey": "placement/cat_voc_b1_3::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Estuary water quality began to deteriorate after industrial discharge.",
+        "note": "deteriorate 意为“恶化、变糟”。",
+        "unitKey": "placement/cat_voc_b2_1::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "Subsidised commuter trains help alleviate peak-hour road congestion.",
+        "note": "alleviate 意为“缓解、减轻”。",
+        "unitKey": "placement/cat_voc_b2_2::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "The seedling nursery sits directly adjacent to the glasshouse.",
+        "note": "adjacent to 意为“紧邻在旁边”。",
+        "unitKey": "placement/cat_voc_b2_3::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "Microplastic fibres have become ubiquitous across polar marine sediments.",
+        "note": "ubiquitous 意为“无处不在的”。",
+        "unitKey": "placement/cat_voc_c1_1::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Unchecked property speculation can exacerbate regional wealth disparity.",
+        "note": "exacerbate 意为“使（问题、局势等）更恶化”。",
+        "unitKey": "placement/cat_voc_c1_2::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "Desert wildflowers bloom in ephemeral carpets after rare spring storms.",
+        "note": "ephemeral 意为“短暂的、转瞬即逝的”。",
+        "unitKey": "placement/cat_voc_c1_3::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "Students in the biology faculty submit lab reports every Friday.",
+        "note": "主干为核心主语 Students + 谓语动词 submit（in the biology faculty 为介词短语作后置定语）。",
+        "unitKey": "placement/cat_gra_a2_1::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "Three years ago, my roommate ______ a second-hand bicycle near campus.",
+        "note": "时间状语 Three years ago 决定谓语动词使用一般过去时 bought。",
+        "unitKey": "placement/cat_gra_a2_2::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "表达：『虽然这间公寓离地铁远，但租金很便宜。』",
+        "note": "although 不能与 but 连用，because 不能与 so 连用，despite 后不能直接跟完整从句，故选项 2 语法正确。",
+        "unitKey": "placement/cat_gra_a2_3::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "While rooftop solar panels require high initial spending, households save substantially on power bills over ten years.",
+        "note": "While 引导让步状语从句，主句才是作者强调的重心，即长期电费节省可观。",
+        "unitKey": "placement/cat_gra_b1_1::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "Fuel leaked into the tidal marsh, which alarmed coastal biologists.",
+        "note": "逗号隔开的非限制性定语从句 which 指代前面燃油泄漏污染潮汐湿地这一整件事。",
+        "unitKey": "placement/cat_gra_b1_2::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "The manuscripts preserved beneath the cathedral library contain medieval music.",
+        "note": "preserved beneath the cathedral library 为过去分词短语作后置定语，主句谓语动词为 contain。",
+        "unitKey": "placement/cat_gra_b1_3::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Subsidies introduced by regional authorities to promote carpooling among suburban commuters have largely failed to curb overall carbon emissions.",
+        "note": "句子核心主干为 Subsidies ... have largely failed to curb overall carbon emissions，主语是补贴。",
+        "unitKey": "placement/cat_gra_b2_1::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "表达：『铁路货运量稳步上升，在 2020 年达到 65% 的最高点。』",
+        "note": "主句 Rail freight rose steadily 接现在分词短语 reaching a peak of 65% in 2020 作结果状语，主语一致且无双谓语错误。",
+        "unitKey": "placement/cat_gra_b2_2::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "原意：『许多人认为大学应当培养毕业生的职场实用技能。』",
+        "note": "It is widely argued that... 为地道且语法正确的学术形式主语结构。",
+        "unitKey": "placement/cat_gra_b2_3::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rarely has technological innovation alone resolved urban housing shortages without concurrent reforms in municipal zoning laws.",
+        "note": "否定词 Rarely 置首引发部分倒装，核心意为单靠技术创新极少能解决住房短缺，必须同步改革市政规划法规。",
+        "unitKey": "placement/cat_gra_c1_1::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Their spawning streams blocked by concrete dams, wild salmon populations declined sharply across the river basin.",
+        "note": "独立主格结构中，过去分词 blocked 与其前面的名词短语 Their spawning streams 构成被动逻辑主谓关系。",
+        "unitKey": "placement/cat_gra_c1_2::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "What deep-sea core samples revealed was that coastal kelp forests sequester carbon far faster than terrestrial models had assumed.",
+        "note": "表语从句指出近海海藻林固碳速率远快于陆地模型原先的假定。",
+        "unitKey": "placement/cat_gra_c1_3::cat"
+      }
+    ]
+  }
+}

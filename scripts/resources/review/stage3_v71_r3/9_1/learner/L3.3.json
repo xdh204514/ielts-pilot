@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "语法卡槽规则和例句清晰，快测明确排除了两个干扰项，坡度自然。",
+        "itemId": "L3.3/slide/L3.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "逻辑连接词定位讲解清楚，例句译文与标注完整，快测解析到位。",
+        "itemId": "L3.3/slide/L3.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数与零变形红线清楚，解析到位；快测中 plants(水厂) 熟词僻义未注。",
+        "itemId": "L3.3/slide/L3.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分与词源释义齐全，词卡清楚好记。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了不可数属性与重音位置，对填空单复数判断很实用。",
+        "itemId": "L3.3/vocab/lex:listen:scene_environment_wildlife:irrigation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与释义清楚，5音节专业词较长，若补充词根 de-+sal 会更好记。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4音节科技术语偏学术，但音节拆分与蒸馏流程说明帮助理解。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单音节好记，注明不可数名词与淡化场景释义，很清晰。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与音节清楚；提示写“微咸水”略偏名词口径，词性标了adj.不影响理解。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“单 c 双 u”拼写提醒非常实用，音标与释义清楚。",
+        "itemId": "L3.3/vocab/v6:vocab:L3.3:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分与淡化场景说明清楚，容易理解记忆。",
+        "itemId": "L3.3/vocab/lex:read:membrane",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结构标注、全文译文和理解题解析清晰；concentrated、multistage等B2词未单注。",
+        "itemId": "L3.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课场景；artificial等B2词未预注，第4组“反义否定”略简略。",
+        "itemId": "L3.3/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确到词数与顺序，句子简短词汇友好，解析准确清楚。",
+        "itemId": "L3.3/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与解析清楚；新短文含 classified as、broad、picture(v.)等未注B2词。",
+        "itemId": "L3.3/drill/2:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接微阅读坡度顺畅，解析到位；但 extract、possess、considerable等B2词未注。",
+        "itemId": "L3.3/drill/3:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示与解析清晰，复习L3.2锚点自然；arches已在提示隐含，仅spanning等未注。",
+        "itemId": "L3.3/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法提示清晰，词汇全覆盖；缺少针对两个干扰块的错因解析。",
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为阅读填空题型技巧课，无新增语法点，所用单复数、不定式、连接词和定语从句均属已有知识迁移。整体承接L3.2定位法坡度合理，指令和解析清晰；主要改进点是两篇填空短文中少量B2词汇及熟词僻义（如plants、picture、treat）缺乏词汇注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

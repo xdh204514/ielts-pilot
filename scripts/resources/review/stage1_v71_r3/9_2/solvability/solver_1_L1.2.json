@@ -1,0 +1,76 @@
+{
+  "solver": 1,
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "按照词典读音，板书例句中的单词 “station”（/ˈsteɪʃən/）一共有几个音节？",
+        "note": "/ˈsteɪʃən/ 包含 /eɪ/ 与 /ə/ 两个元音音节（sta-tion），对应选项 0（2 个音节）。",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "以 -tion（如 station、question）或 -ment（如 movement、apartment）结尾的英文词绝大多数是名词，在句子中常站在冠词 a/an/the 后面，充当主语或宾语。",
+        "note": "-ment 是名词后缀，对应选项 1（名词）。",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "以 -able / -ible（如 comfortable、possible）或 -ive（如 active、effective）结尾的词通常是形容词……例句：This study plan is simple and effective.",
+        "note": "以 -ive 结尾且在例句中表示“有效的”的形容词是 effective，对应选项 2。",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "My sister lives in a quiet apartment near the south station with two old friends.",
+        "note": "原文明确提到 near the south station（南站附近），对应选项 2。",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "句法主干：主语核心名词 train（索引 1）+ 谓语动词 leaves（索引 2）+ 宾语核心名词 station（索引 4），对应词列 [\"The\", \"train\", \"leaves\", \"the\", \"station\", \"at\", \"noon.\"]",
+        "note": "不含冠词与时间状语，三个核心词索引依次为 1、2、4。",
+        "unitKey": "L1.2/drill/2:svo_spotter::indices"
+      },
+      {
+        "answer": "This chair is very comfortable.",
+        "evidence": "中文要求：这张椅子非常舒适。选用词块：this chair + is + very comfortable（主系表结构，单数主语配 is，comfortable 为形容词）。",
+        "note": "首字母大写并添加句末句号。",
+        "unitKey": "L1.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Any student can answer that simple question.",
+        "evidence": "中文要求：任何学生都可以回答那个简单的问题。选用词块：any student + can answer + that simple question（情态动词 can 后接动词原形 answer，单数名词 question 配 that）。",
+        "note": "首字母大写并添加句末句号。",
+        "unitKey": "L1.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "词干 effective 与同义改写选项 working well（索引 3）语义对应，均表示“有效的、起作用的”。",
+        "note": "effective = working well",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "词干 comfortable 与同义改写选项 nice to sit on（索引 1）语义对应（结合前文 Her wooden chair is simple but very comfortable）。",
+        "note": "comfortable = nice to sit on",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "词干 possible 与同义改写选项 able to happen（索引 0）语义对应，均表示“可能的”。",
+        "note": "possible = able to happen",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "词干 movement 与同义改写选项 change of position（索引 2）语义对应，均表示“移动、位置变化”。",
+        "note": "movement = change of position",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

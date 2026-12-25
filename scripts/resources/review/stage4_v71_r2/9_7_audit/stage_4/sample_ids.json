@@ -1,0 +1,22 @@
+{
+  "stageId": "stage_4",
+  "seed": 2026,
+  "sampleIds": [
+    "L4.2/vocab/lex:listen:scene_accommodation:deposit",
+    "L4.5/drill/4:guided_listening_cloze",
+    "L4.3/vocab/lex:listen:scene_business_economics:shortage",
+    "L4.1/drill/6:dual_mode_sentence_builder",
+    "L4.7/drill/1:sentence_dictation",
+    "L4.8/vocab/lex:listen:scene_business_economics:maintenance",
+    "L4.2/vocab/lex:listen:scene_campus_research:subsequent",
+    "L4.3/vocab/lex:listen:scene_employment:mandatory",
+    "L4.2/drill/4:gap_completion",
+    "L4.6/drill/2:sentence_dictation",
+    "L4.1/drill/4:map_labelling",
+    "L4.3/drill/1:paraphrase_reflex",
+    "L4.6/drill/0:paraphrase_reflex",
+    "L4.3/slide/L4.3_s3",
+    "L4.6/vocab/v6:vocab:L4.6:03",
+    "L4.4/vocab/v6:vocab:L4.4:03"
+  ]
+}

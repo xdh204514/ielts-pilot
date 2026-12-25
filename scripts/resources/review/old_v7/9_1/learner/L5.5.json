@@ -1,0 +1,207 @@
+{
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "三要素模板与题干清晰，解析有用；但讲解中 culminating in、distinct 等词缺少中文注释。",
+        "itemId": "L5.5/slide/L5.5_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主被动规律清晰，解析到位；但讲解和题干中 larva、hatches、limestone 等超纲词无注释。",
+        "itemId": "L5.5/slide/L5.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "同页塞入两项高阶非谓语且未讲悬垂分词与动名词原理，坡度骤升；withered、enzymes 等词无注释。",
+        "itemId": "L5.5/slide/L5.5_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联想 bicycle 直观易记，并顺带对比 linear，音标释义准确清晰。",
+        "itemId": "L5.5/vocab/v6:vocab:L5.5:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚，直接点明不加 of 并等同 consist of，避坑很实用。",
+        "itemId": "L5.5/vocab/starter:rvocab:0052",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借 tractor 联想法好记，贴合工业流程图首步语境，释义清晰。",
+        "itemId": "L5.5/vocab/starter:rvocab:0165",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用熟悉的 pure 推导词义，构词提示直观，难度贴合当前阶段。",
+        "itemId": "L5.5/vocab/v6:vocab:L5.5:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拆解 con+dense 并给出中文释义，结合水循环语境很好理解。",
+        "itemId": "L5.5/vocab/starter:rvocab:0060",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根清晰，明确给出替换 and then/next 的用法，迁移性强。",
+        "itemId": "L5.5/vocab/v6:vocab:L5.5:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词拆分清楚，搭配流程图结尾配送场景，易懂好记。",
+        "itemId": "L5.5/vocab/starter:rvocab:0121",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "C2 地质工程词密集（subterranean、borehole等）无词级注释，末句40词，难度骤升。",
+        "itemId": "L5.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与结构公式清晰，词块紧扣首张卡片 Overall 模板，过渡自然。",
+        "itemId": "L5.5/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与词块一一对应，语法提示明确，能有效辅助练熟 Once+过去分词句型。",
+        "itemId": "L5.5/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文对应清楚、练 prior to being 结构有提示兜底，但前页未讲透介词接动名词规则。",
+        "itemId": "L5.5/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "呼应自然主动与人工被动对比，复用前课干扰词很巧妙；vapour、reservoir 略超纲但可推断。",
+        "itemId": "L5.5/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写均附中文且精准覆盖本课核心词伙，指令明确、坡度平滑。",
+        "itemId": "L5.5/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "要求和清单清晰；但步骤及范文里 cullet、furnace、molten 等词缺注释，范文无译文。",
+        "itemId": "L5.5/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课词汇卡和多数操练设计扎实，且承接了 L5.4 的被动语态复习；但第 3 页一口气引入了「Once+过去分词省略（含防悬垂分词）」和「prior to+being+过去分词（介词接被动动名词）」两个高阶新语法点，对 A2/B1 学习者坡度过陡（触发 L-TWO-NEW-GRAMMAR），且微阅读充斥大量无词级注释的 C2 地热工程生词与超长难句。",
+      "newGrammarPoints": [
+        "Once + 过去分词（状语从句被动省略与主语一致/防悬垂分词）",
+        "prior to + being + 过去分词（介词短语接被动动名词）"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

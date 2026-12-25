@@ -1,0 +1,213 @@
+{
+  "unitId": "L2.6",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲法与例句清晰，但小测含turbines/aquatic/disrupt等多词未注释且无译文。",
+        "itemId": "L2.6/slide/L2.6_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "例句直观，但小测municipal bonds、toxic exhaust等词未注释，且缺译文。",
+        "itemId": "L2.6/slide/L2.6_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三层总装承接自然，小测复用带译文例句并逐一拆解四个动词角色，很易懂。",
+        "itemId": "L2.6/slide/L2.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分和词根记忆法都很清楚，双写c提示很实用。",
+        "itemId": "L2.6/vocab/starter:rvocab:0004",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "注释与同义替换清晰，但jeopardize属C1词汇，对A2-B1略难记。",
+        "itemId": "L2.6/vocab/v6:vocab:L2.6:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚易理解，但五音节C1长词对A2-B1学习者难度偏高。",
+        "itemId": "L2.6/vocab/starter:rvocab:0526",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "bio+divers构词直观，音节与雅思场景提示都很实用。",
+        "itemId": "L2.6/vocab/starter:listen:0296",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根记忆清晰，还提前给出口语阅读同义替换bound to happen。",
+        "itemId": "L2.6/vocab/starter:rvocab:0444",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和语境提示清楚，但mitigate为C1学术词，对A2-B1略陌生。",
+        "itemId": "L2.6/vocab/starter:rvocab:0225",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借熟词grade拆解de+grad+ation，很好理解且音节清晰。",
+        "itemId": "L2.6/vocab/starter:rvocab:0572",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节词难度适中，附带fragile ecosystems搭配很贴心。",
+        "itemId": "L2.6/vocab/starter:rvocab:0426",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4句连发24词嵌套且含20余个未注释C1-C2词如estuaries/mangrove，坡度过陡。",
+        "itemId": "L2.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与拆解清晰、15词长度适中，但treaties/logging/restrict无单独词注。",
+        "itemId": "L2.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主谓studies show易辨认、解析透彻，唯enforce/funded/transit未单独注释。",
+        "itemId": "L2.6/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英对应清晰，三步提示直击although禁加but与分词结果考点，支架到位。",
+        "itemId": "L2.6/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与中文匹配清楚，针对单复数与-ed/-ing干扰项设计合理；conservation较生。",
+        "itemId": "L2.6/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文逻辑链能帮选词，但缺少作答指令与错项解析（如can后为何不能用accelerates）。",
+        "itemId": "L2.6/drill/4:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课核心词且双语对照清楚，仅替换词alleviate偏C1且无音标注释。",
+        "itemId": "L2.6/drill/5:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为第二阶综合课，串联前五课已学的让步/条件状从、定从、宾从与分词，未引入新的独立语法点（无双新语法点问题）。整体指令清晰、拆句三步法实用，但微阅读与前两页小测堆砌了过多未注释的C1-C2领域词汇（如estuaries、mangrove、municipal bonds、turbines、aquatic），导致阅读与小测难度坡度偏陡，建议补齐keyVocab词注或降低非目标词难度。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

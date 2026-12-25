@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.10",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解与例句清晰，天平比喻好懂，解析也说明了干扰项；仅选项中 hurdles 等词未预先注释。",
+        "itemId": "L5.10/slide/L5.10_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "过渡句模板与解析清晰，题干指向明确；干扰项中 transparency 等词未注释，语法标签略偏专业。",
+        "itemId": "L5.10/slide/L5.10_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复数要求与 Beyond 句式讲得清楚；但干扰项含生词 bookkeeping，且解析未说明错项原因。",
+        "itemId": "L5.10/slide/L5.10_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与中文释义完整，点明及物用法及常搭语境（成本、步骤、风险），便于直接套用。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 transition 加后缀拆分直观，清楚点出「给弊端减重」的写作功能，好记实用。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用基础词 manage 加 -able 拆分易懂，兼顾音标与写作定位，贴合 A2–B1 水平。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 transform 与后缀拆分清晰，释义准确并点出给优势加码的用法，坡度合适。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "五音节难词拆成 un+precedent+ed 后立刻好记，音标与中文释义准确清楚。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分清楚，还给出常搭 economic prosperity 与低阶替换对照，非常实用。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "读音、重音与比喻义讲解明确，并贴心标注高频被动搭配 be eclipsed by，实用好懂。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "覆盖全部目标词并配全文译文，题解精准；但末两句较长未拆结构，且 security(抵押)等超纲义无单注。",
+        "itemId": "L5.10/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣卡片1句式，词汇均已注释，提示把单三、词性与形容词补语两类干扰项都讲透了。",
+        "itemId": "L5.10/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "巩固被动压倒句，坡度平滑；shortcomings 靠中文可猜，提示漏说干扰项 efficient 词性错误。",
+        "itemId": "L5.10/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "迁移到旅游话题坡度尚可，但解析只列句式骨架，未解释为何排除 generating by 及主谓单三对应。",
+        "itemId": "L5.10/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文逻辑链与填空清晰，复现上课词 reconciles 很棒；仅干扰词 demolished 未注且无错因解析。",
+        "itemId": "L5.10/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课核心词，附中文释义与改写类型标签，指令直观、难度适中。",
+        "itemId": "L5.10/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示清楚但漏提必用词 transformative；范文无译文且含 aviation、peers 等生词，自查略费力。",
+        "itemId": "L5.10/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧接 L5.9 双边讨论自然过渡到利弊权重题，仅引入 1 个新结构（Beyond + 动名词），其余均依托已学让步从句、被动语态与高频写作词推进，指令清晰、坡度合理。主要可优化点：写作范文缺中文译文且含较多未注释 B2/C1 词（如 aviation、peers、on equal terms），微阅读末两句偏长未做结构切分，以及 Drill 2 的语法提示漏讲了 generating by 的错因。",
+      "newGrammarPoints": [
+        "Beyond + 动名词作递进状语"
+      ],
+      "vetoes": []
+    }
+  }
+}

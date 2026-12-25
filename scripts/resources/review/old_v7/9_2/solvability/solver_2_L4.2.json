@@ -1,0 +1,100 @@
+{
+  "solver": 2,
+  "unitId": "L4.2",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "第三列写着『 pay an initial ____ 』；explanation: 扫顶行横表头定词性，圈同行左边已知格作路标",
+        "note": "an 已与元音开头的 initial 搭配，空格只需抓单数付款类名词",
+        "unitKey": "L4.2/slide/L4.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In the subsequent stage, crushed glass passes through a magnetic filter before entering the packaging line.",
+        "note": "magnetic 后对应名词 filter",
+        "unitKey": "L4.2/slide/L4.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Applicants must register online by Friday to receive a printed safety brochure before checking parcel dimensions.",
+        "note": "brochure 读作 /ˈbrəʊʃə(r)/，表示宣传小册子",
+        "unitKey": "L4.2/slide/L4.2_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "which then tumbles through a rotating magnetic steel filter designed to trap aluminium rings and tin bottle lids.",
+        "note": "原文 rotating magnetic steel filter 对应 Step 2 rotating steel ____",
+        "unitKey": "L4.2/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "in the next step <-> during the subsequent stage",
+        "note": "同义改写配对：下一步/随后阶段",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "safety inspection of bottles <-> cameras carefully inspect each bottle",
+        "note": "同义改写配对：名词短语 inspection 转为动词短语 inspect",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "length, width, and height <-> maximum parcel dimensions",
+        "note": "同义改写配对：长宽高对应 dimensions",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "refundable deposit <-> upfront money returned afterwards",
+        "note": "同义改写配对：可退押金对应事后退还的预付款",
+        "unitKey": "L4.2/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "ceramics",
+        "evidence": "They inspect every bottle by transparency so compressed air jets can eject broken ceramics before crushing begins.",
+        "note": "ONE WORD ONLY，eject broken ceramics 对应 remove broken [0]",
+        "unitKey": "L4.2/drill/4:gap_completion::gap0"
+      },
+      {
+        "answer": "filter",
+        "evidence": "The crushed granules pass through a rotating magnetic filter that pulls out steel and tin lids",
+        "note": "ONE WORD ONLY，rotating magnetic filter 对应 rotating magnetic [1]",
+        "unitKey": "L4.2/drill/4:gap_completion::gap1"
+      },
+      {
+        "answer": "packaging",
+        "evidence": "and finally warm air dries the clean glass prior to cardboard packaging.",
+        "note": "ONE WORD ONLY，prior to cardboard packaging 对应 prior to cardboard [2]",
+        "unitKey": "L4.2/drill/4:gap_completion::gap2"
+      },
+      {
+        "answer": "deposit",
+        "evidence": "though Pottery learners must pay a refundable deposit of fifteen pounds for locker keys.",
+        "note": "ONE WORD AND/OR A NUMBER，Pay a refundable [0] of £15",
+        "unitKey": "L4.2/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "brochure",
+        "evidence": "everyone who books online collects a printed safety brochure at the studio gate.",
+        "note": "ONE WORD AND/OR A NUMBER，Collect printed safety [1] at gate",
+        "unitKey": "L4.2/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "40",
+        "evidence": "your maximum sculpture width is 40 centimetres so pieces fit safely onto our shelves.",
+        "note": "ONE WORD AND/OR A NUMBER，Maximum width allowed: [2] cm",
+        "unitKey": "L4.2/drill/5:gap_completion::gap2"
+      },
+      {
+        "answer": "Prior to cardboard packaging, optical cameras carefully inspect each bottle and filter impurities in the subsequent stage.",
+        "evidence": "中文要求：在进行纸板包装之前，光学摄像头会仔细检查每个瓶子，并在随后的阶段过滤杂质。句法主干：时间状语 + 主语 + 并列谓语 + 时间状语",
+        "note": "由词块按语序拼接，剔除干扰项 printed brochures 与 refundable deposits",
+        "unitKey": "L4.2/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

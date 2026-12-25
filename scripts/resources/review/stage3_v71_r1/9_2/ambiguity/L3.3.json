@@ -1,0 +1,123 @@
+{
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/1:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/2:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/2:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/2:gap_completion::gap2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/2:gap_completion::gap3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/3:gap_completion::gap0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/3:gap_completion::gap1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/3:gap_completion::gap2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L3.3/drill/3:gap_completion::gap3"
+      },
+      {
+        "alternativeAnswer": "NOT GIVEN",
+        "ambiguous": true,
+        "counterArgument": "原文写的是 'completed a historic stone aqueduct between 1726 and 1738'，存在三重可合理判为 NOT GIVEN 的漏洞：① 动词 'completed' 是终结性动词（不同于前句的 'constructed ... between 1731 and 1748'），搭配 'between 1726 and 1738' 字面可理解为在 1726–1738 这一时间段内完工，并未明确开工时间或持续工期；② 即便按 1726 年开工、1738 年完工理解，原文仅给出年份而无月份，实际工期可在 11 年出头（如 1726 年底至 1738 年初）到近 13 年（如 1726 年初至 1738 年底）之间，题干不加 about/roughly 就断言精确 'took twelve years'，在严格雅思 TFNG 标准下超出原文可证范围；③ 题干用一般现在时 'features' 暗示目前仍保留逾七十座石拱，而原文片段仅用过去时交代 18 世纪完工情况，未确认其现存状态。因此 TRUE 与 NOT GIVEN 均能自圆其说。",
+        "unitKey": "L3.3/drill/4:tfng_guided::tfng"
+      },
+      {
+        "alternativeAnswer": "By heating seawater under reduced pressure, vacuum distillation saves energy.",
+        "ambiguous": true,
+        "counterArgument": "给定 4 个正确词块均为无大写、无标点的纯词块，其中方式状语 'by heating seawater' + 'under reduced pressure' 在英语中完全可以合法前置，组成 'By heating seawater under reduced pressure, vacuum distillation saves energy.'。该语序在英语语法与学术表达上完全自然地道，且忠实于中文提示『真空蒸馏通过在降低的气压下加热海水来节省能源』。尤其是在 dual_mode_sentence_builder 的自由输入模式下（且 grammarHint 仅为提示而非题干硬性语序约束），该前置语序与标准答案同样成立，却未列入可接受答案。",
+        "unitKey": "L3.3/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

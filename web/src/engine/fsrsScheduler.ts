@@ -1,5 +1,6 @@
-import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs';
+import { createEmptyCard, fsrs, Rating, type Card, type Grade, type State } from 'ts-fsrs';
 import { db, generateUuidV7 } from '../db/db';
+import { advanceSpellingRamp } from './spellingRamp';
 import type { CardKind, FsrsCardRecord, ReviewLogRecord } from '../types/pack';
 
 export function requiresMandatoryTyping(cardKind: CardKind): boolean {
@@ -28,17 +29,23 @@ const scheduler = fsrs({
   enable_short_term: true,
 });
 
+const MS_PER_DAY = 86_400_000;
+
+function computeElapsedDays(lastReviewMs: number | undefined, nowMs: number): number {
+  if (typeof lastReviewMs !== 'number' || !Number.isFinite(lastReviewMs)) return 0;
+  return Math.max(0, Math.round((nowMs - lastReviewMs) / MS_PER_DAY));
+}
+
 export function toTsFsrsCard(rec: FsrsCardRecord): Card {
   return {
     due: new Date(rec.due),
     stability: rec.stability,
     difficulty: rec.difficulty,
-    elapsed_days: rec.elapsed_days,
     scheduled_days: rec.scheduled_days,
     learning_steps: rec.learning_steps ?? 0,
     reps: rec.reps,
     lapses: rec.lapses,
-    state: rec.state,
+    state: (rec.state >= 0 && rec.state <= 3 ? rec.state : 0) as State,
     last_review: rec.last_review ? new Date(rec.last_review) : undefined,
   };
 }
@@ -161,14 +168,23 @@ export async function gradeFsrsCard(
     4: Rating.Easy,
   };
   const next = scheduler.next(toTsFsrsCard(rec), now, gradeMap[ratingNum]).card;
+  const nextRamp =
+    rec.snapshot.cardKind === 'listening_spell'
+      ? advanceSpellingRamp(
+          { tier: rec.spellingTier, consecutiveCorrect: rec.spellingStreak },
+          Boolean((options?.spellOk ?? true) && ratingNum >= 3)
+        )
+      : null;
 
   const updatedRecord: FsrsCardRecord = {
     ...rec,
     errataUpdated: false,
+    spellingTier: nextRamp ? nextRamp.tier : rec.spellingTier,
+    spellingStreak: nextRamp ? nextRamp.consecutiveCorrect : rec.spellingStreak,
     due: next.due.getTime(),
     stability: next.stability,
     difficulty: next.difficulty,
-    elapsed_days: next.elapsed_days,
+    elapsed_days: computeElapsedDays(rec.last_review, nowMs),
     scheduled_days: next.scheduled_days,
     learning_steps: next.learning_steps ?? 0,
     reps: next.reps,
@@ -223,8 +239,10 @@ export function replayCardFromLogs(baseRec: FsrsCardRecord, logs: ReviewLogRecor
     4: Rating.Easy,
   };
 
+  let prevReviewMs: number | undefined;
   for (const log of sorted) {
     const clampedTs = Math.max(lastTs + 1, log.clientTs);
+    prevReviewMs = card.last_review ? card.last_review.getTime() : undefined;
     lastTs = clampedTs;
     card = scheduler.next(card, new Date(clampedTs), gradeMap[log.rating]).card;
   }
@@ -234,7 +252,7 @@ export function replayCardFromLogs(baseRec: FsrsCardRecord, logs: ReviewLogRecor
     due: card.due.getTime(),
     stability: card.stability,
     difficulty: card.difficulty,
-    elapsed_days: card.elapsed_days,
+    elapsed_days: computeElapsedDays(prevReviewMs, lastTs),
     scheduled_days: card.scheduled_days,
     learning_steps: card.learning_steps ?? 0,
     reps: card.reps,

@@ -1,0 +1,204 @@
+{
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解清晰，例句有译文和成分标注；检测题顺滑考查ir-与-ible猜词，解析拆解到位，难度衔接自然。",
+        "itemId": "L1.3/slide/L1.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组前缀对比直观，例句和译文配套清楚；检测题生词友好，解析点明under-与over-反义对比，很实用。",
+        "itemId": "L1.3/slide/L1.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三类后缀讲解清晰，题干wetland等词未单注但可借选项理解，解析清楚点明动词词性与位置。",
+        "itemId": "L1.3/slide/L1.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词缀拆解清楚，顺接上一课-able后缀，附常见搭配，易懂好记。",
+        "itemId": "L1.3/vocab/starter:listen:0305",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用de-+forest+-ation拆解长词，衔接上一课切音节与名词后缀，释义直观。",
+        "itemId": "L1.3/vocab/starter:rvocab:0571",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分与over-+crowd+-ed拆解明确，词根基础，A2/B1学生可直接掌握。",
+        "itemId": "L1.3/vocab/v6:vocab:L1.3:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拆解时同步注释了词根estimate（评估估计），音节和音标清晰，没有理解门槛。",
+        "itemId": "L1.3/vocab/starter:rvocab:0333",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借助熟悉词lead拆解misleading，比喻生动，音节、音标与中文释义齐全。",
+        "itemId": "L1.3/vocab/v6:vocab:L1.3:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拆解中注释了sufficient（充足的）并给出not enough替换，清晰实用。",
+        "itemId": "L1.3/vocab/v6:vocab:L1.3:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "关联熟词pure说明-ify动词化规律，音节和释义清晰，迁移记忆轻松。",
+        "itemId": "L1.3/vocab/v6:vocab:L1.3:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "把eco、log、-ist三部分都做了通俗注释，长词瞬间变透明，坡度合理。",
+        "itemId": "L1.3/vocab/starter:rvocab:0586",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干解析清楚，但第3句23词且含定语从句与远距并列，habitats/restore等词未单注。",
+        "itemId": "L1.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，但答案动词condemn和rapid/tropical均超出A2-B1且题前无注释，易卡壳。",
+        "itemId": "L1.3/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组均为本课核心词，配有中文对照与规则标签；改写中的scale和impression偏B1/B2但尚可推断。",
+        "itemId": "L1.3/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空线索较清晰，但中英文句意略有出入，alongside/wetlands无单注，且仅给范句缺少错因解析。",
+        "itemId": "L1.3/drill/2:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与结构拆解非常清晰，词汇全覆盖且干扰项贴合本课词缀，若补充干扰项错因说明会更好。",
+        "itemId": "L1.3/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示很贴心，能避开中式“用…来净化”语序坑，词汇衔接自然；若点明pure与purify词性差更佳。",
+        "itemId": "L1.3/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课顺接L1.2词性后缀，聚焦单一构词法主题（前缀表方向褒贬+高频后缀拓展），未堆叠新句法点，讲解、词汇卡和造句练习对A2/B1学习者整体友好。主要短板在于0:svo_spotter把超纲且未注释的condemn当作必选核心动词，以及微阅读第3句偏长偏复杂、部分B2词缺单注，填空题缺少错因解析。",
+      "newGrammarPoints": [
+        "高频词缀构词法（否定/反向/程度/方向前缀与动词/人物等后缀拓展）"
+      ],
+      "vetoes": []
+    }
+  }
+}

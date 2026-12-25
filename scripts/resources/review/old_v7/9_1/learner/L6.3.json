@@ -1,0 +1,202 @@
+{
+  "unitId": "L6.3",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与中文拆解清晰，核心词均有词卡和译文支撑；例句略长且含高阶词但坡度可控，解析明确点出首尾扣题要点。",
+        "itemId": "L6.3/slide/L6.3_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和解析很清晰，逐一排除了误区；但四格英文示范词 sipped、misty、stalls 缺行内注释。",
+        "itemId": "L6.3/slide/L6.3_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清晰实用；但页面只讲满2分钟被打断，快检却突考提前讲完如何续命，衔接稍跳步，选项英文亦无译文。",
+        "itemId": "L6.3/slide/L6.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词卡音标、音节和搭配清晰，词根 de+tour 拆解直观好记，适合当前阶段学习。",
+        "itemId": "L6.3/vocab/starter:listen:0618",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分和词源助记清晰；但该词属五音节 C2 偏难词，对 A2–B1 考生发音拼写门槛偏高。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "依托熟词 commercial 拓展较易上手，词性、音标与高频搭配 overly commercialised 清晰实用。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节较易读记，词卡给出音标与替换 quiet 的口语场景，词根联想直观有帮助。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 im+pro+vise（不预先看稿）拆解极其形象，帮助 A2–B1 学习者快速记住该高阶动词。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双音节发音友好，词义与人物母题场景对应清晰，史诗词源提示便于记忆。",
+        "itemId": "L6.3/vocab/starter:listen:0475",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟词根 memor+able 构成，坡度非常友好，替换 unforgettable 的口语建议很实用。",
+        "itemId": "L6.3/vocab/v6:vocab:L6.3:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "名义“微阅读”却超750词且末段550词不分段，含大量未注C1/C2学术词且译文为节选，对A2-B1坡度断崖。",
+        "itemId": "L6.3/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 1,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三句短句长度友好且逐句配译文，复现本课5个核心词，坡度自然；stumbled upon/misty可借译文理解。",
+        "itemId": "L6.3/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三句人物母题跟读短句长度适中、用词贴近 A2–B1 水平，核心词有词卡且逐句配译文，坡度很稳。",
+        "itemId": "L6.3/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和语法框架清晰，复用课件例句坡度合适；唯独缺少对干扰项错因（时态与词性）的作答后解析。",
+        "itemId": "L6.3/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法提示点明了单三使役结构，复用课件二例句坡度合理；jotting down 缺词卡，也缺独立错因解析。",
+        "itemId": "L6.3/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组短词伙改写精准复现本课词汇，附中文释义与升级标签，指令明确、坡度舒适。",
+        "itemId": "L6.3/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "约800词C2冰川考古长文零词注，含上百专业生词甚至填空考化学名，坡度断崖；仅中文解析定位清晰较有帮助。",
+        "itemId": "L6.3/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 1,
+          "gradient": 1,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦口语 Part 2 串题与 60 秒白板策略，所用一般过去时、动名词作主语、使役动词及条件展望钩均为前序已学语法的复用，未引入新语法点。课件、词卡与口语类练习整体清晰友好；但微阅读（750+词、550词单段、大量未注高阶词且译文删减）和耐力阅读（800词 C2 冰川考古零注释）对 A2–B1 学生存在明显词汇与难度断崖。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

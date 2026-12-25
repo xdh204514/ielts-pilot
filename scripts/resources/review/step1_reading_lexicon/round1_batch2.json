@@ -1,0 +1,22 @@
+{
+  "round": 1,
+  "batch": 2,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "(1) Mistranslation/misleading gloss in `zh`: `forward` (adv.) is glossed with \"往后\" alongside \"向前，提前\". Standalone \"往后\" primarily means \"backward\" (the opposite of forward), which is inaccurate and confusing outside fixed phrases like \"从今往后\".",
+        "word": "forward"
+      },
+      {
+        "reason": "(2) Semantic inconsistency between `zh` and `exampleEn`/`exampleZh`: `zh` gives \"在……之上，一……就\", neither of which reflects how `upon` is used in `depend upon` (\"取决于\" / reliance) in the example sentence.",
+        "word": "upon"
+      },
+      {
+        "reason": "(1) Wrong POS: `former` is declared as `det.`, but in both its `zh` meaning (\"前任的，昔日的，从前的\") and `exampleEn` (\"A former museum director...\", preceded by the determiner `A`), it is an adjective (`adj.`), not a determiner.",
+        "word": "former"
+      }
+    ],
+    "summary": "Reviewed all 120 bilingual lexicon entries against criteria (1)-(3). 117 entries passed and 3 entries were rejected (`forward`, `upon`, `former`) due to misleading/inconsistent `zh` glosses or wrong `pos`."
+  }
+}

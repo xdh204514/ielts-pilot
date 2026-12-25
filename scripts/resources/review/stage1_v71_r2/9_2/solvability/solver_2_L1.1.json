@@ -1,0 +1,46 @@
+{
+  "solver": 2,
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Students pick up an English book at the front desk.",
+        "note": "UNSOLVABLE: 按题干“紧邻的词发生辅元连读（前词尾辅音 + 后词首元音）”统计，例句中实际有 4 处：pick up (/k/+/ʌ/)、up an (/p/+/ə/)、an English (/n/+/ɪ/)、book at (/k/+/ə/)；但选项仅给出 1 处、2 处、3 处，缺少“4 处”。按最接近且可能未计入介词短语前边界 book at 的选项暂选 2（3 处）。",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "例如短元音 /ɪ/ 与长元音 /iː/（ship 船 vs sheep 绵羊，sit 坐 vs seat 座位）",
+        "note": "seat 发音为 /siːt/，与 sheep (/ʃiːp/) 同含长元音 /iː/。",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "① 清辅音后读轻促的 /t/（如 worked、helped）",
+        "note": "work 词尾为清辅音 /k/，加 -ed 后读作 /t/，不增加音节。",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "First, all students mark each strong syllable with a pencil.",
+        "note": "原文明确提到学生用 pencil（铅笔）标出每个重读音节。",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "answer": "The school needed a new teacher.",
+        "evidence": "中文提示：那所学校当时需要一位新老师。句法主干：主语(The school) + 过去式谓语(needed) + 宾语(a new teacher)",
+        "note": "由“当时”确定时态为一般过去时 needed，由“一位新老师”确定宾语为 a new teacher。",
+        "unitKey": "L1.1/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Students practise clear pronunciation by repeating together every day.",
+        "evidence": "中文提示：学生们通过每天一起跟读来练习清晰的发音。句法主干：主语(Students) + 谓语(practise) + 宾语(clear pronunciation) + 方式状语(by repeating together) + 时间状语(every day)",
+        "note": "主语 Students 为复数故谓语用 practise；介词 by 后接动名词 repeating；方式状语通常置于时间状语之前。",
+        "unitKey": "L1.1/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

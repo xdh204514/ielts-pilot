@@ -1,0 +1,65 @@
+{
+  "attempt": 2,
+  "batchIdx": 3,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "原理描述具体准确",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "表述客观无极端词",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "背景引入且呼应后题",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "合史实且呼应后题",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "承接前题推进至普及",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "符合天文测距法缺点",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "符合双金属补偿原理",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "符合评委会质疑史实",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      }
+    ]
+  }
+}

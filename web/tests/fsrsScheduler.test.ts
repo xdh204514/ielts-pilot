@@ -136,5 +136,26 @@ describe('fsrsScheduler engine & B8 self-grading constraints', () => {
     ]);
     expect(replayed.reps).toBe(2);
     expect(replayed.due).toBeGreaterThan(t0);
+    expect(Number.isFinite(replayed.elapsed_days)).toBe(true);
+  });
+
+  it('FSRS-6 (ts-fsrs 6.x) upgrades legacy IndexedDB cards cleanly while keeping elapsed_days schema compatibility', async () => {
+    const lastReview = 1_700_000_000_000;
+    const reviewNow = lastReview + 5 * 86_400_000;
+    const legacyCard: FsrsCardRecord = {
+      ...makeFreshCard('card:legacy_v5', reviewNow),
+      last_review: lastReview,
+      elapsed_days: 2,
+    };
+    await db.fsrsCards.put(legacyCard);
+
+    await gradeFsrsCard(legacyCard, 3, undefined, { now: new Date(reviewNow) });
+    const upgraded = await db.fsrsCards.get(legacyCard.cardId);
+    expect(upgraded).toBeDefined();
+    expect(upgraded?.reps).toBe(3);
+    expect(upgraded?.elapsed_days).toBe(5);
+    expect(upgraded?.due).toBeGreaterThan(reviewNow);
+    expect(Number.isFinite(upgraded?.stability)).toBe(true);
+    expect(Number.isFinite(upgraded?.difficulty)).toBe(true);
   });
 });

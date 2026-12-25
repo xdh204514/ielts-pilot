@@ -1,0 +1,57 @@
+{
+  "stageId": "stage_1",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "① at 接具体钟点（at eight o'clock、at noon）",
+        "note": "seven thirty 为具体钟点，对应选项索引 1（at）。",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "以 -able / -ible（如 comfortable、possible）或 -ive（如 active、effective）结尾的词通常是形容词，专门用来修饰名词或跟在 be 动词后面描述事物特征。",
+        "note": "comfortable 为形容词，对应选项索引 2（形容词）。",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "answer": "This sports facility opens at seven in the morning.",
+        "evidence": "中文要求：“这座体育场馆早上七点开门。”；句法主干：This sports facility（第三人称单数主语）+ opens（谓语动词三单）+ at seven in the morning（时间状语）。",
+        "note": "剔除干扰项 on seven、open，按正确语序拼接并首字母大写、加句号。",
+        "unitKey": "L1.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Visitors leave heavy luggage at the north entrance.",
+        "evidence": "中文要求：“游客们在北入口寄存沉重的行李。”；句法主干：Visitors（复数主语）+ leave（复数谓语动词）+ heavy luggage（不可数名词宾语）+ at the north entrance（地点状语）。",
+        "note": "剔除干扰项 heavy luggages、leaves，按正确语序拼接并首字母大写、加句号。",
+        "unitKey": "L1.8/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "只要句子里出现明确的过去时间点（yesterday、last year、in 2018），动作已经结束在过去，必须使用一般过去时（动词过去式，如 travelled、expanded、built）。",
+        "note": "in 2019 为明确的过去时间点，应选一般过去时 travelled，对应选项索引 1。",
+        "unitKey": "L1.6/slide/L1.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "板书例句：“Students pick up an English book at the front desk.”；其中紧邻的“前词尾辅音 + 后词首元音”组合有 pick up（/k/+/ʌ/）、up an（/p/+/ə/）、an English（/n/+/ɪ/）、book at（/k/+/ə/）。",
+        "note": "UNSOLVABLE: 严格按题干定义“紧邻的词发生辅元连读（前词尾辅音 + 后词首元音）”，例句中共有 4 处（pick up、up an、an English、book at），但选项仅包含 1 处、2 处、3 处，缺少“4 处”选项；暂取最接近选项索引 2（3 处）。",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "answer": "finished",
+        "evidence": "中文因果链第 1 步：“工人在 2019 年建成新自习室”；句法主干：Workers [0] the hall in 2019（明确过去时间 in 2019 搭配一般过去时动词）。",
+        "note": "从 wordBank 中选用 finished 构成一般过去时谓语。",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "improved",
+        "evidence": "中文因果链第 2 步：“小镇如今显著改善了图书馆服务”；句法主干：and the town has [1] library services.（has + 过去分词构成现在完成时）。",
+        "note": "从 wordBank 中选用 improved 构成现在完成时谓语。",
+        "unitKey": "L1.6/drill/1:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

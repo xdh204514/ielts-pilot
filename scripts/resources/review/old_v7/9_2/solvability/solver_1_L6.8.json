@@ -1,0 +1,154 @@
+{
+  "solver": 1,
+  "unitId": "L6.8",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "盲刷 12 套不复盘不如吃透 4 套：每周精模考 2~3 套，严格按真实考场上午 09:00–11:40 连续完成 听力(30m) + 阅读(60m) + 写作(60m) 全程零暂停、零查词，锻造整整 150 分钟的高专注考场耐力（stamina）并校准配速（calibrate）！",
+        "note": "上午 9:00–11:40 三科连考 + 下午四维错因诊断并回流间隔复习队列。",
+        "unitKey": "L6.8/slide/L6.8_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "2. [同义替换盲区]：定位到了原文句，但没认出题干与原文是一对同义改写（synonymous）；",
+        "note": "贴上同义替换盲区标签并成对录入回流舱巩固。",
+        "unitKey": "L6.8/slide/L6.8_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "考前最后 48 小时稳态铁律：不再开任何生僻新卷制造焦虑！只需：① 清空 FSRS 当日到期错词队列；② 默写一遍小作文 4 图型与大作文 4 问法骨架；③ 开口顺一遍 4 张口语母题白板卡，早睡早起，水到渠成（culminate in）拿下目标分！",
+        "note": "清空到期复习队列、复盘作文骨架与口语母题卡、调整生物钟。",
+        "unitKey": "L6.8/slide/L6.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Completing timed Cambridge mock examinations under authentic morning conditions forges the sustained cognitive stamina required to calibrate your exam-day pacing across one hundred and fifty uninterrupted minutes of Listening, Reading, and Writing. Rather than chasing superficial test volume, high-achieving candidates conduct methodical diagnostic audits every afternoon to isolate missed synonymous expressions, syntactic polarity reversals, and orthographic slips. When every logged weakness feeds directly into algorithmic spaced review, durable long-term lexical retention naturally culminates in composed target-band performance.",
+        "note": "三步飞轮：上午九点全真三科连考 -> 下午四维错因诊断 -> 间隔重复长期巩固。",
+        "unitKey": "L6.8/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "carrying the exact same meaning <-> synonymous (option 2)",
+        "note": "同义配对：synonymous 意为“同义的”。",
+        "unitKey": "L6.8/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "fine-tune and adjust accurately <-> calibrate (option 3)",
+        "note": "同义配对：calibrate 意为“校准、微调”。",
+        "unitKey": "L6.8/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "systematic and well-organised <-> methodical (option 1)",
+        "note": "同义配对：methodical 意为“有条理的、系统化的”。",
+        "unitKey": "L6.8/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "eventually reach a triumphant peak in <-> culminate in (option 0)",
+        "note": "同义配对：culminate in 意为“最终达到……（高潮/结果）”。",
+        "unitKey": "L6.8/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Empirical tracking of score trajectories shows that unexamined repetition rarely shifts a stagnant reading or listening band. Rather than chasing sheer test volume, successful candidates conduct methodical diagnostic checks to capture missed synonymous expressions and feed every logged mistake into spaced review.",
+        "note": "TFNG 选项顺序为 TRUE(0) / FALSE(1) / NOT GIVEN(2)，原文明确否定单纯刷题量是提分主因，故为 FALSE (1)。",
+        "unitKey": "L6.8/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "Successful candidates conduct methodical diagnostic reviews to capture missed synonymous expressions.",
+        "evidence": "中文要求：成功的考生会进行有条不紊的诊断式复盘，以捕捉漏认的同义替换表达。句法主干：主语(Successful candidates) + 谓语(conduct) + 宾语(methodical diagnostic reviews) + 目的状语(to capture missed synonymous expressions)。",
+        "note": "剔除干扰项 conducts methodically 与 synonymously expression。",
+        "unitKey": "L6.8/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Feeding genuine exam errors into spaced-repetition schedules maximises long-term retention and culminates in target-band success.",
+        "evidence": "中文要求：将真题错题汇入间隔重复计划，能最大化长期记忆留存并最终水到渠成斩获目标分。句法主干：动名词主语(Feeding genuine exam errors into spaced-repetition schedules) + 并列谓语(maximises long-term retention and culminates in target-band success)。",
+        "note": "剔除干扰项 maximise retention 与 culminate to。",
+        "unitKey": "L6.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "At automated seaports in Rotterdam, Qingdao, and Singapore, battery-electric Automated Guided Vehicles, or AGVs, already shuttle forty-foot shipping containers between quay cranes and stacking yards around the clock without onboard cab seats... AGV fleets coordinate trajectories through a central scheduling algorithm that eliminates idle crane waiting queues.",
+        "note": "Paragraph B 对应标题 2（Driverless electric port shuttles coordinated by central terminal software）。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Tightly spaced forty-tonne axles concentrate repetitive wheel loads along identical asphalt ruts and impose concentrated bending stresses on older medium-span highway bridges, while passenger motorists frequently struggle to merge across multi-truck walls near highway exit ramps.",
+        "note": "Paragraph D 对应标题 1（Bridge stress, asphalt rutting, and merging friction from truck platoons）。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "The highest societal payoff emerges when automated drayage shuttles feed zero-emission intermodal rail terminals seamlessly—bridging the expensive first- and last-mile gap between port cranes, rail flatcars, and regional distribution warehouses without clogging national highways.",
+        "note": "Paragraph F 对应标题 3（Integrating automated short-haul shuttles with energy-efficient freight rail）。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "When state-of-charge drops below twenty-five percent, vehicles detour autonomously to robotic battery-swapping bays and resume container transfers within six minutes.",
+        "note": "TRUE (0)：below twenty-five percent = below a quarter，within six minutes = quickly。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "At automated seaports in Rotterdam, Qingdao, and Singapore, battery-electric Automated Guided Vehicles, or AGVs, already shuttle forty-foot shipping containers between quay cranes and stacking yards around the clock without onboard cab seats.",
+        "note": "NOT GIVEN (2)：原文仅并列提及鹿特丹、青岛和新加坡，未比较每台岸桥每小时的集装箱吞吐效率。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q5"
+      },
+      {
+        "answer": "1",
+        "evidence": "Extending automation beyond fenced port gates onto public expressways favours a 'hub-to-hub' relay architecture rather than eliminating human truckers altogether. Under this division of labour, local drivers steer heavy tractors through complex urban industrial estates, school zones, and loading docks to deliver trailers at perimeter transfer hubs beside motorway interchanges.",
+        "note": "FALSE (1)：城市街道及装卸码头仍由人类本地司机驾驶，并非被淘汰。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "...electrified freight railways, which move cargo at roughly one-quarter the energy per tonne-kilometre of rubber tyres on asphalt.",
+        "note": "TRUE (0)：one-quarter the energy 等价于 four times less energy。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q7"
+      },
+      {
+        "answer": "platooning",
+        "evidence": "Aerodynamic platooning—linking two or three heavy trucks electronically at sub-second following gaps via ultra-low-latency vehicle-to-vehicle radio—promised fuel savings of eight to twelve percent by reducing slipstream drag during wind-tunnel trials.",
+        "note": "ONE WORD ONLY，原文原词 platooning。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q8"
+      },
+      {
+        "answer": "spoofing",
+        "evidence": "Simultaneously, fleet operators must harden vehicle-to-cloud dispatch links against spoofing attacks, ensuring a compromised signal triggers a controlled minimum-risk pull-over onto highway hard shoulders.",
+        "note": "ONE WORD ONLY，原文原词 spoofing。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q9"
+      },
+      {
+        "answer": "drayage",
+        "evidence": "The highest societal payoff emerges when automated drayage shuttles feed zero-emission intermodal rail terminals seamlessly—bridging the expensive first- and last-mile gap between port cranes, rail flatcars, and regional distribution warehouses without clogging national highways.",
+        "note": "ONE WORD ONLY，原文原词 drayage。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q10"
+      },
+      {
+        "answer": "1",
+        "evidence": "Predictable highway geometry and acute shortages of long-haul truck drivers across ageing economies give freight automation an immediate operational rationale.",
+        "note": "选项 1 对应可预测的公路布局与司机短缺。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q11"
+      },
+      {
+        "answer": "2",
+        "evidence": "Tightly spaced forty-tonne axles concentrate repetitive wheel loads along identical asphalt ruts and impose concentrated bending stresses on older medium-span highway bridges...",
+        "note": "选项 2 对应密集车轴加深路面车辙并增大老旧桥梁应力。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q12"
+      },
+      {
+        "answer": "3",
+        "evidence": "From a climate and rail-policy standpoint, sustainable freight scholars caution against subsidising autonomous road trucking if ultra-cheap unmanned lorries siphon container volume away from electrified freight railways, which move cargo at roughly one-quarter the energy per tonne-kilometre of rubber tyres on asphalt.",
+        "note": "选项 3 对应低价无人卡车可能分流更清洁的电气化铁路货运量。",
+        "unitKey": "L6.8/drill/5:reading_endurance_sprint::L6.8_sp_q13"
+      }
+    ]
+  }
+}

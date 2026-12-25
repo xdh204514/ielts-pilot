@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "方法清晰易懂；但选项含未注词 runoff/stony，且解析提及例句未出现的“海平面上升速度”，略微跳步。",
+        "itemId": "L3.9/slide/L3.9_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "干扰项分类清楚，例句注释到位；但选项 3 含超纲未注词 bleach，且解析未点明选项对应哪类陷阱。",
+        "itemId": "L3.9/slide/L3.9_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主旨题策略清楚；但选项 2 的 plate uplift 缺注释，解析未简述其余两项为何偏离例句。",
+        "itemId": "L3.9/slide/L3.9_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词根拆解清晰，词义准确，易于记忆。",
+        "itemId": "L3.9/vocab/lex:read:biodiversity",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分直观明了，音标词性完整，符合本课生态主题。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根提示易记，音节与中文释义准确，难度适中。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音提示与派生来源清楚，释义准确，便于阅读识别。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "专业地质词给出了常用搭配 tectonic plates 及中文，帮我提前扫除阅读障碍。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与高频搭配 invasive species 清晰实用，紧扣生态阅读考点。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "生物专有名词用通俗中文解释清楚，有效降低后文阅读门槛。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚，还提前补充了 calcium carbonate（碳酸钙），非常贴心。",
+        "itemId": "L3.9/vocab/v6:vocab:L3.9:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅句长适中，含目标词高亮与全文译文；少数 B2 词如 geology/organisms 缺词级注释，解析未排错。",
+        "itemId": "L3.9/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对直观且附中文对照；但 uplift/insufficient 做题前未注，且第 3 组标“词性转换”略显牵强。",
+        "itemId": "L3.9/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确无歧义，词汇均已掌握，解析清楚交代主干词与修饰成分的区别。",
+        "itemId": "L3.9/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位清楚、四题解析排雷细致；但原文与题干选项含 colonial、crust、bleach 等未注超纲词。",
+        "itemId": "L3.9/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与解析都很清晰，紧扣前文内容，坡度平稳；仅 continental shelves 等个别词缺注释。",
+        "itemId": "L3.9/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "两句复现微阅读内容，提示明确、同义对照解析清晰；仅 publication/geology 缺词级注释。",
+        "itemId": "L3.9/drill/4:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法结构提示清晰，目标词复现充分，干扰词易于排除，拼句难度适中。",
+        "itemId": "L3.9/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为 Stage 3 阅读单选题策略课，未引入新的语法点（主干识别与拼句中的现在进行时、that 定语从句均属前期已学语法的复习运用）。整体指令清晰、从板书到微阅读再到四段实战的难度坡度顺畅，主要不足在于长阅读及题干选项中存在若干未注的 C1/科普超纲词（如 colonial、continental shelves、crust、bleach、penetrate、collisions），部分板书检测题的解析也可更贴合干扰项排雷方法。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

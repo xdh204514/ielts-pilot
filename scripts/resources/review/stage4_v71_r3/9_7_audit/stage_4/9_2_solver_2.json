@@ -1,0 +1,87 @@
+{
+  "stageId": "stage_4",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "initiative",
+        "evidence": "It began under a local initiative that rewarded builders who accommodated native bees on flat roofs.",
+        "note": "",
+        "unitKey": "L4.8/drill/6:gap_completion::gap0"
+      },
+      {
+        "answer": "phenomenon",
+        "evidence": "Moving on to summer cooling, electronic sensors recorded a clear cooling phenomenon during hot July weeks as roof plants released stored moisture.",
+        "note": "",
+        "unitKey": "L4.8/drill/6:gap_completion::gap1"
+      },
+      {
+        "answer": "maintenance",
+        "evidence": "By contrast with bare flat roofs, protective soil layers cut annual maintenance costs by half and came with a twenty-year leak warranty.",
+        "note": "",
+        "unitKey": "L4.8/drill/6:gap_completion::gap2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rooftop air vents stay six degrees cooler, cutting building cooling power use by a quarter.",
+        "note": "",
+        "unitKey": "L4.8/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "a municipal government scheme ↔ a new city-wide initiative",
+        "note": "",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "routine building upkeep ↔ maintain the roof annually",
+        "note": "",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "twenty-year leak warranty ↔ guaranteed not to leak for twenty years",
+        "note": "",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "bees, butterflies, and songbirds ↔ urban rooftop wildlife",
+        "note": "",
+        "unitKey": "L4.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "[0, 4]",
+        "evidence": "So the two changes actually running right now are adding extra group study tables on the third floor and setting up self-service printing desks near the exit? / Exactly. Both of those went live on Monday morning.",
+        "note": "",
+        "unitKey": "L4.5/drill/5:mcq_multi::multi"
+      },
+      {
+        "answer": "Digital cameras inspect each glass bottle and then steel filters remove metal lids.",
+        "evidence": "中文提示：数码摄像头会检查每个玻璃瓶，随后钢制过滤器会去除金属瓶盖。（主谓宾1: Digital cameras inspect each glass bottle + 连接词: and then + 主谓宾2: steel filters remove metal lids）",
+        "note": "",
+        "unitKey": "L4.2/drill/6:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "一旦听到教授说出 Turning now to... / Moving on to... / Let us now examine...，无论上一空填没填完，视线立刻空降到对应小标题接住下一题。题干路标词明确对应 river valleys（River Valleys）。",
+        "note": "",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "An unexpected power fault meant our ticket scanners stopped working for twenty minutes at the south entrance, leaving queues outside.",
+        "note": "",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq0"
+      },
+      {
+        "answer": "2",
+        "evidence": "Instead of moving the stage into the indoor sports hall or changing ticket prices, we have revised our park layout to create a shaded picnic lawn for visiting families.",
+        "note": "",
+        "unitKey": "L4.4/drill/4:mcq_single::mcq1"
+      }
+    ]
+  }
+}

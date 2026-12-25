@@ -146,7 +146,7 @@ describe('B5 & D7 Honest Lesson Settlement and Per-Lesson 3-Star Attribution', (
       await recordItemOutcome({
         itemId: `free_lis_${i}`,
         module: 'listening',
-        chapterId: 'listen_ch01',
+        chapterId: 'scene_accommodation',
         isCorrect: true,
       });
     }
@@ -160,7 +160,7 @@ describe('B5 & D7 Honest Lesson Settlement and Per-Lesson 3-Star Attribution', (
       await recordItemOutcome({
         itemId: `l27_lis_${i}`,
         module: 'listening',
-        chapterId: 'listen_ch01',
+        chapterId: 'scene_accommodation',
         isCorrect: i < 12,
         lessonId: 'L2.7',
       });
@@ -175,7 +175,7 @@ describe('B5 & D7 Honest Lesson Settlement and Per-Lesson 3-Star Attribution', (
       await recordItemOutcome({
         itemId: `l28_lis_${i}`,
         module: 'listening',
-        chapterId: 'listen_ch01',
+        chapterId: 'scene_accommodation',
         isCorrect: i < 11,
         lessonId: 'L2.8',
       });

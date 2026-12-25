@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.7",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s1",
+        "note": "作答正确：选第1项“This is because cutting two hours of daily travel allows staff to get regular rest and begin tasks with sharper focus.”。该句用 This is because 解释了远程办公如何改变时间分配与作息，属于“中间运作机制”。题干和选项中的词汇（如 flexible, arrangements, boost, productivity 等）均在 B2 水平与本课目标词范围内，无阅读或理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s2",
+        "note": "作答正确：选第2项“For instance, weekday congestion fees in major European capitals have clearly reduced private car use in city centres.”。该句以 For instance 开头且为普遍可验证的现实场景，符合第4步 Micro-Example。词汇（如 punctual, urban districts, congestion fees）与语法均契合 B2 水平，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s3",
+        "note": "作答正确：选第3项“exacerbate urban housing inequality”。结合本课讲解的负向恶化动词 exacerbate（使原有问题雪上加霜），能准确对应“使城市住房不平等雪上加霜”。所有核心词均为本课 targetVocab 或 B2 常见词汇，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/microReading",
+        "note": "作答正确：选第1项“健走或游泳”（对应原文中的“thirty-minute midday walking or swimming sessions”）。短文中出现的 productivity, exacerbate, sedentary, erode, incentivises, alleviate, foster 均为本课 targetVocab，其余词汇及定语从句、非谓语等结构均处于 B2 正常范围内，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/0:dual_mode_sentence_builder",
+        "note": "作答正确：拼出“Subsidising public transport fares incentivises private motorists to switch to public rail travel, thereby alleviating peak-hour road congestion.”，排除主谓不一致的干扰项 incentivise motorists 和分词形式错误的 thereby alleviated。动名词作主语与 thereby -ing 结果状语均在本课例句中示范过，无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/1:dual_mode_sentence_builder",
+        "note": "作答正确：拼出“Excessive viewing of algorithm-recommended short videos exacerbates sedentary habits and gradually erodes adolescents' capacity for deep focus.”，排除干扰项 fosters sedentary habits 和时态/并列结构不匹配的 gradually eroding。词块与中文提示高度对应，核心动词均为本课 targetVocab，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/2:dual_mode_sentence_builder",
+        "note": "作答正确：拼出“For instance, public bike-sharing schemes near underground stations enable commuters to complete short final journeys effortlessly.”，排除主谓不一致的 enables commuter 以及本课明确禁止的虚假数据干扰项 a 93% survey claims。相关表达已在教学例句中出现，完成顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/3:causal_chain_builder",
+        "note": "作答正确：[0] 填 alleviate，[1] 填 foster（“...helps secondary pupils alleviate exam stress while allowing schools to foster strong teamwork.”）。提示与词库均为本课 targetVocab 及常规 B1/B2 词汇，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/4:paraphrase_reflex",
+        "note": "作答正确：reduce heavy pressure -> alleviate the burden；develop positive habits -> foster positive habits；make a severe problem worse -> exacerbate the problem；slowly weaken social trust -> gradually erode social trust。配对语义清晰，均为本课 targetVocab 与 B2 常见表达，无超纲词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/5:paragraph_writing",
+        "note": "作答完成（示例 83 词）：“Government investment in affordable rail networks and safe cycle lanes can significantly improve urban commuting efficiency and public health. This is because lower fares and dedicated cycling routes incentivise private motorists to abandon congested roads for greener, more active daily travel. Consequently, cities can alleviate peak-hour traffic bottlenecks while encouraging residents to reduce sedentary habits through regular cycling and walking. For instance, European cities that expand protected bike paths alongside subsidised metro systems often experience smoother rush-hour traffic and healthier citizens.” 严格遵循四步因果公式，包含必用词 incentivise 与 alleviate，字数与中文提示要求明确，无超纲卡点。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "attempt": 3,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "正确拼写",
+        "unitKey": "L2.11/slide/L2.11_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "复数变形规则",
+        "unitKey": "L2.11/slide/L2.11_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "三词均拼写正确",
+        "unitKey": "L2.11/slide/L2.11_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "语意最连贯完整",
+        "unitKey": "L2.11/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间值直觉",
+        "unitKey": "L2.12/slide/L2.12_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "跨题选项语义呼应",
+        "unitKey": "L2.12/slide/L2.12_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "复数变形规则",
+        "unitKey": "L2.12/slide/L2.12_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应铁路与优先",
+        "unitKey": "L2.12/microReading::cc"
+      }
+    ]
+  }
+}

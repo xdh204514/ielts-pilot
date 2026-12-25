@@ -1,0 +1,215 @@
+{
+  "unitId": "L2.12",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚，改口套路好懂；但测题里 grant、rural startups 缺释义。",
+        "itemId": "L2.12/slide/L2.12_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析清楚；但测题写 rural 与例句 rail 不一致易困惑，且讲解中英文对话和副词缺中文注释。",
+        "itemId": "L2.12/slide/L2.12_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "二阶总复习梳理清晰，例句译注完整，测题与解析紧扣复数 are 和辅音+y变 ies，易懂实用。",
+        "itemId": "L2.12/slide/L2.12_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解与“零复数”提醒很实用；词本身偏抽象学术，比上节生活职场词略难但能消化。",
+        "itemId": "L2.12/vocab/starter:listen:0331",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、词根和常考复数提醒都清楚，虽偏政策类书面词，但有 regular 联想较容易记。",
+        "itemId": "L2.12/vocab/v6:vocab:L2.12:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与复数 subsidies 提醒很实用，但拆解里的 sid 未标词根含义，词本身对 A2/B1 略偏难。",
+        "itemId": "L2.12/vocab/starter:listen:0060",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分、prior 词根联想与复数 priorities 提醒都很清楚，A2/B1 轻松掌握。",
+        "itemId": "L2.12/vocab/v6:vocab:L2.12:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接上节银行金融主题过渡极顺滑，由 finance 推导形容词后缀清楚好记。",
+        "itemId": "L2.12/vocab/v6:vocab:L2.12:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义清楚且给出 carry out 替换很实用；属偏学术动词，比上节生存词难度略升。",
+        "itemId": "L2.12/vocab/starter:rvocab:0189",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、中文释义及复数 strategies 提醒都很清楚，难度适中容易吸收。",
+        "itemId": "L2.12/vocab/v6:vocab:L2.12:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "“十字路口”词根记忆生动，对标 very important 一秒理解，难度平顺。",
+        "itemId": "L2.12/vocab/starter:rvocab:0393",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目与解析清楚，但含 allocated/freight/strain 等十余未注超纲词，生词坡度突升。",
+        "itemId": "L2.12/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写难度合适，但提示用“齿间摩擦音”“塞音”略晦涩，submit 无注释。",
+        "itemId": "L2.12/drill/0:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长与词难适中，精准巩固转折排雷与目标词，复数尾音提示实用好懂。",
+        "itemId": "L2.12/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合听音排雷与语法反推复数，指令明确，空后 are 提示能直接防错。",
+        "itemId": "L2.12/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析精准，句型紧扣讲义三刀法；但全句无译文，approved、deliver(带来)等缺释义。",
+        "itemId": "L2.12/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与干扰项很实用，提示点破 although 禁加 but 与单数 remains；仅动名词主语讲义未复习。",
+        "itemId": "L2.12/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组替换中英清晰实用；但 of vital importance 未说明 of+名词表形容词，对 A2/B1 略陡。",
+        "itemId": "L2.12/drill/5:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课定位二阶通关复习，语法负担轻，仅新引入听力干扰项排除（改口修正与过去/现行时态对比），其余复合句与单复数均为已学整合，未超载。主要扣分在微阅读：百词政策审计文塞入十余个未注释的 B2/C1 生词（如 allocated、freight、strain、corridor、commuters、substantial、hubs），生词坡度明显跳升；此外 Slide 2 随堂测题干 rural 与例句 rail 存在笔误不一致，建议补全阅读生词注释并修正笔误。",
+      "newGrammarPoints": [
+        "过去与现行时态对比及转折自我修正排除（used to / originally ... but now / actually / sorry, I meant ... instead）"
+      ],
+      "vetoes": []
+    }
+  }
+}

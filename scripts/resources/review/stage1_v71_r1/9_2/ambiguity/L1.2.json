@@ -1,0 +1,75 @@
+{
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/slide/L1.2_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/slide/L1.2_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/slide/L1.2_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "[0, 1, 2, 3, 4]",
+        "ambiguous": true,
+        "counterArgument": "题干要求点选充当【主语】【谓语动词】【核心宾语】的“三个核心成分”，但并未限定“每个成分只选 1 个中心词（不含冠词）”或“仅点选 3 个词”。在英语语法中，“成分”指句法短语成分，单数可数名词不能脱离冠词独立作主语或宾语，因此完整主语是名词短语 “The train”（索引 0、1），谓语动词是 “leaves”（索引 2），完整核心宾语是名词短语 “the station”（索引 3、4）；且本课前置幻灯片（如 L1.2_s1 的 “Her small apartment”、L1.2_s2 的 “Any student” 与 “that simple question”）及微阅读（如 “My sister”、“a hard question”）均将冠词/限定词划入主语和宾语成分。因此选择完整 SVO 成分 [0, 1, 2, 3, 4] 在英语语法与本课教学口径下同样完全成立，与仅选中心词的标答 [1, 2, 4] 构成真实歧义。",
+        "unitKey": "L1.2/drill/2:svo_spotter::indices"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.2/drill/5:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

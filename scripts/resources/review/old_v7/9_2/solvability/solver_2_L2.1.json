@@ -1,0 +1,82 @@
+{
+  "solver": 2,
+  "unitId": "L2.1",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Local authorities introduced a policy which reduces traffic congestion.",
+        "note": "which紧跟在先行词a policy后面，引导定语从句修饰该政策。",
+        "unitKey": "L2.1/slide/L2.1_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "The government invested in metro networks, ______ eased traffic congestion. / 写作铁律：逗号后面只能用 , which 或 , who，绝对禁止写 , that ❌",
+        "note": "逗号后引导非限制性定语从句指代前文事物或整件事只能用which，不能用that。",
+        "unitKey": "L2.1/slide/L2.1_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Vehicles that burn diesel fuel produce harmful emissions.",
+        "note": "that burn diesel fuel为嵌入主语后的定语从句，主句真正谓语动词为produce。",
+        "unitKey": "L2.1/slide/L2.1_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Older trucks which release toxic emissions now pay daily charges in central streets where electronic sensors monitor traffic flow.",
+        "note": "剥离定语从句which release toxic emissions后，主句主干为Older trucks now pay daily charges...",
+        "unitKey": "L2.1/microReading::cc"
+      },
+      {
+        "answer": "1,7",
+        "evidence": "Local residents [who commute along crowded highways] demand cleaner buses. (主句核心主语: residents; 主句谓语动词: demand)",
+        "note": "剥离who引导的定语从句后，主句核心主语为索引1的residents，主句谓语动词为索引7的demand。",
+        "unitKey": "L2.1/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "Rangers preserve coastal habitats where migratory birds breed safely. (先行词: habitats)",
+        "note": "where引导定语从句修饰前面索引3的地点名词habitats。",
+        "unitKey": "L2.1/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Local authorities introduced a transport policy which limits severe road congestion.",
+        "evidence": "中文提示：地方当局出台了一项限制严重道路拥堵的交通政策。主句主干：Local authorities introduced a transport policy + 定语从句 which limits severe road congestion.",
+        "note": "选用指物关系代词which及不可数名词congestion，排除干扰项who limits与severe road congestions。",
+        "unitKey": "L2.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Urban residents who live near busy highways suffer from heavy air pollution.",
+        "evidence": "中文提示：居住在繁忙高速公路附近的城市居民饱受严重空气污染之苦。主句主干：Urban residents [who live near busy highways] suffer from heavy air pollution.",
+        "note": "选用指人关系代词who及不可数名词pollution，排除干扰项which live与heavy air pollutions。",
+        "unitKey": "L2.1/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "preserve habitats <-> protect natural homes from damage",
+        "note": "preserve对应protect，habitats对应natural homes。",
+        "unitKey": "L2.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "toxic emissions <-> harmful exhaust gases",
+        "note": "toxic对应harmful，emissions对应exhaust gases。",
+        "unitKey": "L2.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "traffic congestion <-> heavy road jams",
+        "note": "traffic congestion对应heavy road jams。",
+        "unitKey": "L2.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "local authorities <-> city council or government",
+        "note": "local authorities对应city council or government。",
+        "unitKey": "L2.1/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

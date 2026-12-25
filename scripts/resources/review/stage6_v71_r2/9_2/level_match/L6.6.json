@@ -1,0 +1,81 @@
+{
+  "lessonId": "L6.6",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s1",
+        "note": "作答：22 分钟。指令与例句清晰，targetVocab（chronological）在语境中可顺利理解，无阅读或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s2",
+        "note": "作答：corroborate。讲解已明确给出主句核心实证动词及中文释义，结合例句可准确识别主句谓语动词，符合 B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s3",
+        "note": "作答：与原文表述矛盾，判 FALSE。板书对 TRUE / FALSE / NOT GIVEN 的区分界线清晰，题目逻辑明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/microReading",
+        "note": "作答：每年约五十米（原文：roughly fifty metres per year）。文章包含本课目标词（glacier, chronological, sceptical, empirical, ambiguous, corroborate, contradict），其余词汇与从句结构均在 B2 范围内，阅读顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/0:paraphrase_reflex",
+        "note": "作答：confirm with fresh evidence → corroborate；prove the opposite of → contradict；unclear and open to two readings → ambiguous；based on real observation and experiments → empirical。题干为常见基础词汇，顺利完成配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/1:tfng_guided",
+        "note": "作答：NOT GIVEN。原文仅提及两地均钻取冰芯并保存远古气泡，未比较两地气候数据的准确度高低；词汇与语法均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/2:tfng_guided",
+        "note": "作答：FALSE。原文用 directly contradict 明确反驳旧假设，而题干声称 support（支持），构成直接矛盾；词汇均属目标词或 B2 范围。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/3:svo_spotter",
+        "note": "作答：records、corroborate、contradict。指令要求明确（3 个单个中心词，含主语中心词与两个并列谓语动词），无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "note": "作答：although early scholars remained sceptical, recent empirical data clearly corroborate rapid warming（按语序排除干扰项 remains sceptical、clearly corroborating）。中英文提示清楚，难度适配 B2。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/5:dual_mode_sentence_builder",
+        "note": "作答：computer-based reading offers zero extra transfer time, so strict passage pacing prevents unfinished final questions（按单复数排除干扰项 offer... 与 prevent...）。指令与词块清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/6:sentence_dictation",
+        "note": "作答：[0] chronological，[1] empirical。两空均考查本课目标词，且语音提示清楚，其余句子成分均为常用 B1/B2 词汇。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/7:reading_endurance_sprint",
+        "note": "作答完成 13 题（q1: Focused special collections...；q2: The core public mission...；q3: Ancient archives...；q4: TRUE；q5: FALSE；q6: NOT GIVEN；q7: TRUE；q8: copyright；q9: clay；q10: contactless；q11: D项 rotating book collections...；q12: A项 education researchers...；q13: B项 Scholars safeguarded...）。全文较长但难词均已在 keyVocab 中给出中文注释，整体词汇和长难句处于 B2 可顺畅应对的水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

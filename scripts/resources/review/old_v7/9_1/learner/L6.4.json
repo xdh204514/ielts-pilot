@@ -1,0 +1,202 @@
+{
+  "unitId": "L6.4",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与例句清晰；选项中dwellers等词未注释，解析未点明C项为小作文图表语体，且将dwellers译作通勤族略偏。",
+        "itemId": "L6.4/slide/L6.4_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、中文选项与解析都很清晰，三步框架易上手；但正文里的gravitate towards超纲且缺少中文注释。",
+        "itemId": "L6.4/slide/L6.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，解析把换题误区、沉默扣分和救场原理讲透；仅选项中intriguing angle等词未加注释。",
+        "itemId": "L6.4/slide/L6.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节音标与词根清晰，贴合Part 3场景；未提示不规则复数phenomena，后文拼句干扰项有涉及。",
+        "itemId": "L6.4/vocab/starter:rvocab:2350",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分直观，给出a generational divide/shift核心搭配，易懂易用。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、词根与搭配feel nostalgic for标注明确，适合直接套进长辈话题。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出可自由支配与一次性双义，并点明disposable income高频搭配，清晰实用。",
+        "itemId": "L6.4/vocab/starter:listen:1342",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根释义直观，举例覆盖VR、线上课与展览场景，学习者容易理解并记忆。",
+        "itemId": "L6.4/vocab/v6:vocab:L6.4:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根tang(触摸)助记形象，点明纸书与实体店对比场景，释义准确易记。",
+        "itemId": "L6.4/vocab/starter:rvocab:0520",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与词根提示清楚，标出become obsolete固定搭配，紧扣未来预测题型。",
+        "itemId": "L6.4/vocab/starter:rvocab:0467",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "全文超700词且末段不分段、学术超纲词密集，难度陡升；后半段约270词缺失中文译文与注释。",
+        "itemId": "L6.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "场景指令清晰，3句短句紧扣本课目标词与代际对比结构，逐句配中文对照，坡度平缓易跟读。",
+        "itemId": "L6.4/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "冷门题救场场景明确，3句示范复现本课核心词与缓冲句，附完整中文对照，难度适中。",
+        "itemId": "L6.4/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣第一页例句，指令清楚；但缺干扰项解析，误选is stemmed from或phenomena时不知错因。",
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用第三页例句，但中文与语法提示漏写historic；且缺干扰项错因解析，误选时不够助学。",
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组同义替换紧扣本课词汇卡，英文释义通俗易懂且附中文与替换类型标签，巩固效果好。",
+        "itemId": "L6.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "口语课突插950词海洋化学阅读，大量专业超纲词零注释(还考填halophilic)，坡度过陡；解析定位准。",
+        "itemId": "L6.4/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 1,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦口语 Part 3 社会视角、代际对比与缓冲救场策略及 7 个核心词，未引入新语法点（复用已学的对比连接与将来时等基础结构）。三页讲解、词汇卡及跟读/拼句/同义替换整体指令清晰、衔接顺畅；主要痛点集中在两个阅读条目：微阅读篇幅过长（700+词）且末段约 270 词缺少译文与学术词注释；末尾阅读冲刺脱离本课口语主题，堆叠数十个无注释的高分子化学与海洋生物超纲词（并直接考查填空 halophilic），对 A2/B1 学习者坡度过陡。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

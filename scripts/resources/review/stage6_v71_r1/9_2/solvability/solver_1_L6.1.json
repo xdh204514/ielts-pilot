@@ -1,0 +1,148 @@
+{
+  "solver": 1,
+  "unitId": "L6.1",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Honestly, my old laptop froze before the final talk, so I borrowed a spare screen.",
+        "note": "froze is the past-tense verb describing the laptop freezing before the presentation.",
+        "unitKey": "L6.1/slide/L6.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "3. 结尾回想并总结收获：**`Looking back,`**（回想起来…） / Looking back, solving that problem gave me genuine confidence for later talks.",
+        "note": "Looking back, introduces the closing reflection and takeaway.",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "After I checked a short guide online, I restarted the laptop and felt relieved.",
+        "note": "checked appears first in the subordinate clause (After I checked a short guide online).",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In a practical shadowing routine, learners choose a short audio or video recording that lasts between thirty seconds and two minutes on a topic they genuinely enjoy.",
+        "note": "Matches 30 秒至 2 分钟 (between thirty seconds and two minutes).",
+        "unitKey": "L6.1/microReading::cc"
+      },
+      {
+        "answer": "Honestly, my old laptop froze before the final talk, which left me in an awkward spot.",
+        "evidence": "中文提示：说实话，我的旧笔记本在最终汇报前死机了，这让我陷入了尴尬的境地。句法主干：Honestly, [my old laptop] [froze] [before the final talk], [which left me in an awkward spot].",
+        "note": "Excluded distractor chunks 'freezes yesterday' and 'in a awkward spot'.",
+        "unitKey": "L6.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Instead of panicking, I checked a short guide and felt hugely relieved after restarting the laptop.",
+        "evidence": "中文提示：我并没有惊慌，而是查看了一篇简短指南，并在重启笔记本后感到非常放心。句法主干：Instead of panicking, [I] [checked a short guide] and [felt hugely relieved] [after restarting the laptop].",
+        "note": "Excluded distractor chunks 'feel hugely relieved' and 'instead of panic'.",
+        "unitKey": "L6.1/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "结尾回想并总结收获：**`Looking back,`**（回想起来…）",
+        "note": "'when I reflect on that memory' paraphrases 'looking back'.",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "转折引出应对动作：**`Instead of panicking,`**",
+        "note": "'staying calm under sudden stress' paraphrases 'instead of panicking'.",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "When learners practise forty-five-second recordings at home using short shadowed clips and natural discourse markers, their speech sounds spontaneous and engaging from the opening question.",
+        "note": "'unplanned and natural' defines 'spontaneous'.",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Many English learners improve their spoken clarity when they listen closely to fluent speakers and match the natural rise and fall of real conversation... expressive intonation",
+        "note": "'the rise and fall of voice pitch' defines 'intonation'.",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: Adults who stay awake for long periods struggle to recall recent facts, maintain steady concentration, or keep a balanced mood... Extended lack of sleep can also cause physical discomfort such as headaches, sore shoulders, and heightened irritability. Inside the body, insufficient rest disrupts vital repair work...",
+        "note": "Paragraph B covers both cognitive/mood impairments and physical consequences of sleep shortage.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph D: The fourth stage of each cycle is rapid eye movement sleep... A healthy adult normally enters the first rapid eye movement phase roughly ninety minutes after falling asleep, and the cycle repeats at similar ninety-minute intervals across the night. Notably, these dreaming periods grow progressively longer during the second half of the night, supporting creative problem-solving, emotional regulation, and smooth procedural skills.",
+        "note": "Paragraph D details the 90-minute timing/duration of REM sleep and its mental/skill benefits.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "answer": "4",
+        "evidence": "Paragraph E: Sleep specialists observe that a brief early-afternoon nap lasting between fifteen and thirty minutes refreshes attention without dragging the brain into deep slow-wave sleep... In warmer regions such as Spain and parts of Latin America, a traditional afternoon rest called a siesta developed as a practical response to fierce midday heat.",
+        "note": "Paragraph E discusses recommended nap durations (15–30 vs 30–60 minutes) and the siesta tradition.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph A: Although a sleeping person cannot respond immediately to ordinary surrounding events, sleep differs sharply from hibernation or a medical coma because a sleeper can be woken rapidly by a loud sound or gentle shake.",
+        "note": "Standard IELTS TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN); statement is TRUE.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph D: Notably, these dreaming periods grow progressively longer during the second half of the night, supporting creative problem-solving, emotional regulation, and smooth procedural skills.",
+        "note": "Standard IELTS TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN); statement directly contradicts the passage (longer, not shorter), so FALSE.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph F: Unlike humans who usually sleep once every twenty-four hours, domestic cats take multiple brief rest periods spread throughout day and night, totalling fifteen hours or more in a single day.",
+        "note": "Standard IELTS TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN); passage mentions cats' total sleep duration and frequency, with no comparison of slow-wave sleep depth against wild mammals of similar weight, so NOT GIVEN.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph E: In warmer regions such as Spain and parts of Latin America, a traditional afternoon rest called a siesta developed as a practical response to fierce midday heat. Local shops and offices historically closed during the hottest hours so residents could finish work in the cooler morning and early evening.",
+        "note": "Standard IELTS TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN); statement is TRUE.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q7"
+      },
+      {
+        "answer": "nocturnal",
+        "evidence": "Paragraph A: some species rest during daylight and stay alert after sunset, a pattern known as nocturnal behaviour that early mammals used widely to avoid daytime predators.",
+        "note": "ONE WORD ONLY verbatim from Paragraph A.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q8"
+      },
+      {
+        "answer": "appetite",
+        "evidence": "Paragraph B: and hormone signals that guide physical growth and daily appetite become unstable.",
+        "note": "ONE WORD ONLY verbatim from Paragraph B.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q9"
+      },
+      {
+        "answer": "yawning",
+        "evidence": "Paragraph F: Many social animals also display clear behavioural cues before resting; yawning, for example, often signals to nearby group members that a shift towards rest is approaching.",
+        "note": "ONE WORD ONLY verbatim from Paragraph F.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: In addition, the immune system relies on sleep to release protective proteins that help fight inflammation and defend organs against infection.",
+        "note": "Option 0 accurately paraphrases the Paragraph B sentence.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: The third stage brings deep slow-wave rest characterised by large delta waves on brain monitors. Waking someone during this deep phase is unusually difficult, and common nighttime events such as talking aloud or walking while asleep tend to happen here.",
+        "note": "Option 1 captures both large delta waves and walking while asleep (sleepwalking).",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: By contrast, sleeping for thirty to sixty minutes in the afternoon often leaves people feeling confused and heavy-headed upon waking, and it can reduce sleep pressure enough to make falling asleep at night harder.",
+        "note": "A 45-minute nap falls within 30 to 60 minutes; 'confused and heavy-headed upon waking' matches grogginess on waking, and 'make falling asleep at night harder' matches making night sleep harder.",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q13"
+      }
+    ]
+  }
+}

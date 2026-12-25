@@ -1,0 +1,124 @@
+{
+  "solver": 1,
+  "unitId": "L3.1",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Mangrove roots collect fine sediment, filter dirty coastal runoff, and protect nearby coral reefs.",
+        "note": "'shield coastal reefs against damage' paraphrases 'protect nearby coral reefs'.",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Dense mangrove habitats shelter coral-reef fish, shrimp, and crabs along tropical shores.",
+        "note": "'marine wildlife' is the accurate hypernym for coral-reef fish, shrimp, and crabs.",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "mangrove forests are far from uncommon along tropical coasts",
+        "note": "'far from uncommon' means widespread/common, and 'tropical coasts' corresponds to 'warm coastal regions'.",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Strong storm waves do not easily erode coasts protected by healthy mangrove belts.",
+        "note": "Option 1 accurately paraphrases the sentence about storm waves and mangrove belts; options 0 and 2 contradict the passage.",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "collect loose sediment -> trap drifting mud",
+        "note": "'collect' = 'trap'; 'loose sediment' = 'drifting mud'.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "extend the shoreline -> coastal land expansion",
+        "note": "Verb phrase 'extend the shoreline' converts to noun phrase 'coastal land expansion'.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "fish, shrimp, and crabs -> coastal marine creatures",
+        "note": "Hypernym categorization from specific sea animals to 'coastal marine creatures'.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "do not stay near the tree -> float far away in water",
+        "note": "Negation + antonym paraphrase ('do not stay near' = 'float far away').",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3",
+        "evidence": "filter land runoff -> clean dirty surface water",
+        "note": "'filter' = 'clean'; 'land runoff' = 'dirty surface water'.",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "erode the sandy shore -> gradual shoreline erosion",
+        "note": "Verb phrase 'erode the sandy shore' converts to noun phrase 'gradual shoreline erosion'.",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "trees and woody shrubs -> saltwater coastal plants",
+        "note": "Hypernym categorization in the mangrove context ('trees and woody shrubs' -> 'saltwater coastal plants').",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "far from uncommon -> widespread in warm areas",
+        "note": "Litotes 'far from uncommon' matches 'widespread'.",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "At the same time, the thick coastal woods form a sheltered nursery where many coral-reef fish, shrimp, and crabs grow safely away from large ocean predators.",
+        "note": "Assumed standard TFNG option order [TRUE, FALSE, NOT GIVEN]; statement matches 'sheltered nursery', 'grow safely', and 'coral-reef fish, shrimp, and crabs' (marine wildlife).",
+        "unitKey": "L3.1/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "When water levels are high, however, fallen seeds do not take root immediately and instead drift far from the parent tree.",
+        "note": "Assumed standard TFNG option order [TRUE, FALSE, NOT GIVEN]; statement ('always remain beside the parent tree and root right away') directly contradicts the passage.",
+        "unitKey": "L3.1/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "During high tide, mangrove seeds do not remain beneath the parent tree but drift far away.",
+        "evidence": "中文提示：涨潮时，红树种子不会停留在母树下方，而是漂向远方。主干：mangrove seeds (plural) + do not remain ... but drift ...",
+        "note": "Excluded distractors 'does not remain' (subject-verb disagreement) and 'erode the coral reef'.",
+        "unitKey": "L3.1/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "Because wet sea mud holds almost no air, these trees grow special aerial roots that rise vertically out of the soil. Covered in tiny pores, these breathing tubes absorb oxygen directly from the open air.",
+        "note": "Paragraph A directly states aerial roots absorb oxygen because wet sea mud holds almost no air.",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "While most upright roots reach up to thirty centimetres in height, certain mangrove species produce tall tubes exceeding three metres.",
+        "note": "TRUE: 'certain mangrove species produce tall tubes exceeding three metres' matches 'some mangrove species grow taller than three metres'.",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "As twisted roots slow passing ocean currents, fine sediment and organic matter settle steadily between the stems. Gradually, these small mounds of trapped soil rise above the water surface and create firm ground where other island plants can take hold.",
+        "note": "Option 1 accurately summarizes 'twisted roots... fine sediment... trapped soil rise above the water surface'.",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "No mention in Paragraphs A or B of mangrove seed survival duration in cold ocean currents versus warm tropical rivers.",
+        "note": "NOT GIVEN: comparison between cold ocean currents and warm tropical rivers for seed survival is absent from the passage.",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "unitId": "L6.7",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "20+40配速讲得直白，目标词与例句译文齐全，承接上节阅读配速顺畅，解析清楚点明权重依据。",
+        "itemId": "L6.7/slide/L6.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四大排雷点清晰实用，解析准确说明动名词单数谓语；但GRA缩写和题干off-topic未当页注中文。",
+        "itemId": "L6.7/slide/L6.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "机考优势与主将从现规则清楚；题干overtake等词未注义，且解析未说明为何排除has stabilised。",
+        "itemId": "L6.7/slide/L6.7_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、音标与中文释义准确清楚，贴合本课简明提纲语境，便于记忆。",
+        "itemId": "L6.7/vocab/lex:listen:scene_campus_research:concise",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分与首音节读音提示贴心，词义和论证语境说明清楚，符合本阶水平。",
+        "itemId": "L6.7/vocab/lex:listen:scene_campus_research:coherent",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四音节划分、重音与写作科技语境说明明确，词义准确，易于吸收。",
+        "itemId": "L6.7/vocab/lex:read:eliminate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出词根rect联想和重音提示，能帮A2-B1学习者快速记住高频进阶词。",
+        "itemId": "L6.7/vocab/lex:listen:scene_employment:rectify",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解清晰，还附disparity between A and B搭配，非常实用。",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词缀拆分直观，直指小作文数据超越高频场景，音标与释义无障碍。",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确区分英式stabilise与美式拼写并标注重音，贴合雅思备考需求。",
+        "itemId": "L6.7/vocab/v6:vocab:L6.7:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词、keyVocab及全文译文齐全，理解题解析准；但约800词偏长，sturdy/rigid等词未单注。",
+        "itemId": "L6.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文句意和拼句任务清晰，紧扣分号改写逗号粘连，提示准确点破两个干扰项错因。",
+        "itemId": "L6.7/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现板书2例句结构，重点练动名词单三与词性，语法提示对干扰项解释透彻。",
+        "itemId": "L6.7/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "串联本课三核心词与板书3主将从现规则，提示清楚排除主动进行与从句将来时。",
+        "itemId": "L6.7/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组同义替换全部对应本课词汇卡，英文释义简明易懂，附中文词义方便巩固。",
+        "itemId": "L6.7/drill/3:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三空听写紧扣本课高频词，模板与中文词性语义提示清晰，句长与难度适中。",
+        "itemId": "L6.7/drill/4:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接L6.6模考配速，13题解析定位精准；但thermal、grids、mounts、posting等词未注。",
+        "itemId": "L6.7/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、图表与自查单清晰；范文缺中文要点，且fourfold/marginal/edged down未注。",
+        "itemId": "L6.7/drill/6:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与时间拆解清晰；范文缺要点译注，且含upkeep、freight、sprawling等较多C1生词。",
+        "itemId": "L6.7/drill/7:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课属考前冲刺（三），板书2的逗号粘连、单数名词冠词、动名词主语单三与小作文主语错位均是前面课程语法的考前排雷复盘，仅板书3专项新强化 Task 1 预测句“主将从现”搭配（1项），未触发超载否决。整体指令清晰、承接 L6.6 模考节奏自然；主要可优化处在于微阅读偏长，以及两篇全真范文（尤其 Task 2）含较多未注 C1 词汇且缺少中文亮点拆解，A2–B1 学习者对照复盘会略吃力。",
+      "newGrammarPoints": [
+        "Task 1 预测时间状语从句“主将从现”（is projected/forecast to 搭配 before/when/once/until 接一般现在时）"
+      ],
+      "vetoes": []
+    }
+  }
+}

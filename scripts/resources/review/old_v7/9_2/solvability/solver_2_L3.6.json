@@ -1,0 +1,112 @@
+{
+  "solver": 2,
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Conventional management theory prized strict hierarchy; however, empirical studies show workplace autonomy boosts innovation.",
+        "note": "However introduces the contrasting core argument: empirical studies challenge traditional hierarchy with workplace autonomy (employee independence).",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Consequently, the three-year hospital trial demonstrated that predictable shift rotation halves staff burnout.",
+        "note": "The final concluding sentence links predictable shift rotation (stable scheduling) to halved staff burnout (reduced employee exhaustion).",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "一旦在段落中部看到 `For instance / Specifically / To illustrate / In a Dublin survey...`，脑海里立刻拉起警戒线：后面所有的具体城市名、具体百分比、具体公司名都只是伺候前面主题句的『小跟班』！如果某个 Heading 选项把例子里的局部细节原词抄了上去，99% 是以偏概全的诱饵，当场划掉！",
+        "note": "To illustrate signals a supporting example; the heading should come from the preceding topic sentence referenced by 'this effect'.",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "For decades, the prevailing assumption in organisational sociology held that conventional desk-bound supervision and rigid corporate hierarchy were indispensable for sustained output. However, multi-year empirical findings gathered across forty European technology firms now directly contradict this command-and-control hierarchy model.",
+        "note": "Option 0 is a local example detail (Helsinki) and Option 1 is the refuted view; Option 2 captures the main 'however' reversal.",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "answer": "5,6",
+        "evidence": "Tokens after 'however,': [5] 'autonomy' (core subject noun) and [6] 'boosts' (core predicate verb) in 'however, autonomy boosts team output.'",
+        "note": "In the main clause after 'however,', 'autonomy' (index 5) is the subject and 'boosts' (index 6) is the main verb.",
+        "unitKey": "L3.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "prevailing belief <-> widespread traditional assumption",
+        "note": "'prevailing belief' paraphrases to 'widespread traditional assumption' (index 2).",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "directly contradict <-> clear contradiction of",
+        "note": "'directly contradict' paraphrases to 'clear contradiction of' (index 0).",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "flexible hours and remote days <-> scheduling autonomy",
+        "note": "'flexible hours and remote days' paraphrases to 'scheduling autonomy' (index 3).",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "abandoned rigid hierarchy <-> moved away from strict top-down control",
+        "note": "'abandoned rigid hierarchy' paraphrases to 'moved away from strict top-down control' (index 1).",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Architects who pioneered open-plan corporate floors in the 1970s assumed that removing interior walls would naturally foster spontaneous brainstorming across departments. Yet empirical tracking using wearable microphones has overturned this prevailing belief. Face-to-face conversations actually dropped by nearly seventy percent after walls came down...",
+        "note": "Paragraph A contrasts the assumed social benefits of open-plan offices with empirical data showing a 70% drop in face-to-face conversations.",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Consequently, the pilot study demonstrated that offering workers spatial autonomy restored both focused productivity and genuine team dialogue.",
+        "note": "Paragraph B describes a six-month trial where flexible workspace options (solo booths and group rooms) improved both focus and teamwork.",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Face-to-face conversations actually dropped by nearly seventy percent after walls came down, as distracted employees retreated behind headphones and instant messaging to shield their concentration from constant background chatter.",
+        "note": "The passage states conversations dropped by nearly 70%, directly contradicting 'increase dramatically', so FALSE (index 1).",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Municipal lighting engineers in the early twentieth century assumed that brighter streetlamps universally improved urban safety and civic prosperity. However, satellite radiance surveys and ecological field audits now contradict this prevailing view.",
+        "note": "Paragraph A presents survey and audit evidence overturning traditional assumptions about bright urban lighting (index 2).",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "answer": "4",
+        "evidence": "Artificial skyglow interferes directly with seasonal navigation cues used by migratory songbirds crossing metropolitan coastlines. Drawn off course by illuminated glass skyscrapers during misty autumn nights, tens of thousands of exhausted warblers circle bright beacons until dawn.",
+        "note": "Paragraph B focuses on how illuminated city skylines disorient migrating night birds (index 4).",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "answer": "0",
+        "evidence": "To evaluate smarter municipal lighting, optical physicists retrofitted twelve residential districts in Leiden with motion-adaptive amber streetlamps shielded to point strictly downward... Consequently, the two-year trial demonstrated that shielded adaptive fixtures cut electricity consumption in half while restoring dark nocturnal habitats.",
+        "note": "Paragraph C reports the two-year field trial in Leiden supporting downward-shielded adaptive streetlamps (index 0).",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "answer": "0",
+        "evidence": "For example, a three-year audit of Helsinki engineering firms recorded twenty-four percent fewer patent delays after flexible hours began.",
+        "note": "24% fewer patent delays matches 'dropped by nearly a quarter', so TRUE (index 0 in standard TRUE/FALSE/NOT GIVEN order).",
+        "unitKey": "L3.6/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Conventional management theory prized rigid hierarchy; however, empirical studies directly contradict this prevailing assumption.",
+        "evidence": "中文提示：传统管理理论推崇森严的等级制度，然而实证研究反驳了这一盛行假设。主干为 Conventional management theory prized rigid hierarchy; however, empirical studies directly contradict this prevailing assumption.",
+        "note": "Ordered the 5 matching chunks into a complete sentence with initial capitalization and final period, excluding the two distractors ('for instance Dublin' and 'collaborative autonomy').",
+        "unitKey": "L3.6/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

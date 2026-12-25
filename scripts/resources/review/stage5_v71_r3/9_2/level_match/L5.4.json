@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.4",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s1",
+        "note": "作答选择第一项：The old market is scheduled to be redeveloped into a student hub. 讲解中明确区分了三类年份组合的时态，“Now vs Proposed Redevelopment for 2030”属于未来规划图，对应 is scheduled / planned to be redeveloped；句中的 campus、layout、proposed、student hub 均为 B2 水平常见词，redeveloped/amenities/intact 为本课目标词，无阅读或理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s2",
+        "note": "作答选择第三项：the old market in the north-western corner of the town。根据本页方位介词规则，“位于版图内部角落”需用介词 in 搭配连字符方位词 north-western corner；句子结构与词汇（ferry terminal 等）符合 B2 水平，adjacent 和 pedestrian 为本课目标词，题意清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/slide/L5.4_s3",
+        "note": "作答选择第二项：The northern brick hall was expanded eastward beside a design studio. 题干说明礼堂“未被拆除”且“向东扩建占地面积”，对应“扩建、延伸”类被动词伙 be expanded eastward；讲解中 felled 通过中文“清除林地农田”给出明确上下文释义，其余词汇均在 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/microReading",
+        "note": "作答选择：艺术博物馆。原文“Along the southern coast, the old brick warehouse has been repurposed into an art museum...”直接给出对应信息。语篇中现在完成被动、过去分词定语（formerly located adjacent to...）和定语从句均属 B2 基础语法，词汇除本课目标词外均为 B1-B2 常见词，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/0:dual_mode_sentence_builder",
+        "note": "拼句答案：the old factories in the north-eastern corner were demolished to make way for new residential apartments and leisure amenities. 能够准确排除语法错误干扰项 on north-east corner 和 demolished themselves，中文提示与词块无超纲词汇。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/1:dual_mode_sentence_builder",
+        "note": "拼句答案：meanwhile, the historic warehouse adjacent to the harbour has been repurposed into a modern art museum. 能借助本课“紧邻 adjacent to”和现在完成被动 has been repurposed 排除 adjacent with 和主动形式 has repurposed，题干与词块理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/2:dual_mode_sentence_builder",
+        "note": "拼句答案：the central station is scheduled to be redeveloped next year, while the public library will remain intact. 根据未来规划时态规则选出 is scheduled to be redeveloped next year,，并识别出 remain 为系动词不可用被动 will be remained intact，无超纲词或指令不清问题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/3:svo_spotter",
+        "note": "作答点选 3 个中心词：harbour（主语中心名词）、features（核心谓语动词）、amenities.（宾语中心名词）。动词 feature（设有、以……为特色）在 B2 阶段常见，amenities 为本课目标词，句子结构与题目要求清晰明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/4:paraphrase_reflex",
+        "note": "配对作答：knocked down completely -> demolished；converted for a new function -> repurposed；located right next to -> adjacent to；underwent no changes -> remained intact。题干短语（包括 underwent）符合 B2 词汇水平，配对目标即本课核心词汇与词伙。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.4/drill/5:paragraph_writing",
+        "note": "试写段落（72 词，含 demolished 与 repurposed，采用 2005 至 Present 对应的现在完成被动语态）：In the north-western corner of the riverside area, two old coal warehouses have been demolished to make way for new residential flats. Directly adjacent to the eastern bridge, the former timber mill has been repurposed into a community science museum. Along the river, the original freight road has been converted into a tree-lined pedestrian walkway with cafes. Meanwhile, in the south-western corner, the historic brick clock tower has remained intact. 题中较生僻的专业名词（coal warehouses, timber mill, freight road 等）均已附带中文注释，指令、词数及必用词要求明确。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "solver": 2,
+  "unitId": "placement_b2",
+  "stageId": "placement",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Oh, wait—my train arrives late that night, so put me down for the 14th instead.",
+        "note": "租客最初打算 5 月 13 日搬入，但因火车晚点改约 5 月 14 日。",
+        "unitKey": "placement/cat_lis_a2_2::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "Sorry, my mistake—it should be MK4 8DP, D for Delta.",
+        "note": "访客纠正先前口误的 MK4 8PB，明确更正为 MK4 8DP。",
+        "unitKey": "placement/cat_lis_a2_3::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Several laboratory ________ were damaged during the overnight storm.",
+        "note": "空前限定词 Several 要求可数名词复数，空后复数谓语 were damaged 进一步验证需填复数形式 instruments；equipments 为不可数名词误加复数，instrument 为单数，apparatus 通常不可数或作集合名词不与 several 搭配。",
+        "unitKey": "placement/cat_lis_b1_2::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "though throughout October admission is waived for degree holders and students alike.",
+        "note": "十月期间无论学位持有者还是在校学生均免收门票（admission is waived）。",
+        "unitKey": "placement/cat_lis_b1_3::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "Walk straight from the South Gate; the café sits just past the fountain on the left-hand bend.",
+        "note": "just past the fountain 对应“越过喷泉之后”，on the left-hand bend 对应“左侧拐弯处”。",
+        "unitKey": "placement/cat_lis_b2_3::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "so citing the environment agency's archive dataset is our only realistic route. Liam: Fair point, let's go with that.",
+        "note": "光谱仪约满且不能推迟初稿，两人一致同意引用环保署归档数据集。",
+        "unitKey": "placement/cat_lis_c1_3::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "【原文】The campus health clinic opens at 8:30 a.m. on weekdays, excluding public holidays. 【题干】The campus health clinic welcomes patients every single day of the year.",
+        "note": "原文明确限定工作日开放且不含法定节假日，与题干“全年每一天”直接矛盾（FALSE）。",
+        "unitKey": "placement/cat_log_a2_1::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "考察 Task 1 Overall 概述段的写法准则：2010–2020 年纸质书销量从 80 万册降至 35 万册",
+        "note": "Overall 段应提炼核心宏观趋势（整体显著下滑），不可逐年罗列数据、只写起点或主观脑补原因。",
+        "unitKey": "placement/cat_log_a2_2::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "题干：Why did glassmakers relocate to Murano in 1291?",
+        "note": "大写专有地名 Murano 和年份 1291 在原文中不易发生同义改写，是最稳定的扫读定位词。",
+        "unitKey": "placement/cat_log_a2_3::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "【原文】Both cargo barges and freight trains transport grain across the delta, easing winter shortages.",
+        "note": "原文只说明驳船和货运火车都在运粮，并未对比两者的运费成本高低，属于 NOT GIVEN（未提及）。",
+        "unitKey": "placement/cat_log_b1_1::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "远程办公制度普及 ➔ 【 ？ 】 ➔ 早晚高峰机动车尾气排放下降",
+        "note": "只有“大幅削减员工每日往返写字楼的私家车通勤”能在远程办公与高峰期机动车尾气下降之间建立严密因果桥梁。",
+        "unitKey": "placement/cat_log_b1_2::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Yet chronic boiler explosions and ruinous coal consumption kept transoceanic merchants loyal to sailing clippers for another four decades..",
+        "note": "转折句指出长期锅炉爆炸和高额耗煤（早期技术缺陷）导致远洋商人在随后四十年继续依赖帆船，即蒸汽船未能立即取代远洋帆船。",
+        "unitKey": "placement/cat_log_b1_3::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "【原文】Early desalination plants relied predominantly on thermal distillation, although several pilot sites tested membrane filters. 【题干】Early desalination plants relied exclusively on thermal distillation.",
+        "note": "原文用 predominantly（主要）并补充少数试点使用膜过滤，与题干的绝对词 exclusively（唯一/仅仅）直接矛盾（FALSE）。",
+        "unitKey": "placement/cat_log_b2_1::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "考察利弊权重比较题（outweigh）的任务回应硬性要求：Do the advantages outweigh the disadvantages?",
+        "note": "题目要求权衡利弊两方面；只写好处、对弊端只字不提且无比较会因未完整回应题目要求而被压分。",
+        "unitKey": "placement/cat_log_b2_2::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "Part 3 需跳出个人叙事，从社会经济与产业变化展开分析：\"Why do fewer young people mend broken items today?\"",
+        "note": "从大规模生产使新品价格低廉（经济）及电子产品高度集成难拆修（产业/产品设计）作答，最契合 Part 3 社会视角与深度分析要求。",
+        "unitKey": "placement/cat_log_b2_3::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "【原文】In 1998, the city introduced congestion charges; within two years, suburban retail vacancy rates climbed by 14%. 【题干】The 1998 congestion charges directly caused the 14% rise in suburban retail vacancy rates.",
+        "note": "原文仅陈述两件先后发生的事实，未建立因果关联；题干将其强行归因为直接因果（directly caused），属于 NOT GIVEN（未提及）。",
+        "unitKey": "placement/cat_log_c1_1::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "考察 Admittedly 退一步承认后，如何用 However 精准瓦解对方核心前提：针对『博物馆免费会导致经费枯竭』",
+        "note": "先让步承认门票收入减少，再指出政府财政拨款与文创增收能填补缺口，直接瓦解对方“免费必然导致经费枯竭”的因果前提。",
+        "unitKey": "placement/cat_log_c1_2::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "题目：Youth physical fitness is declining in many cities. What are the causes and what measures could address it?",
+        "note": "Causes & Solutions 报告类大作文首段应当同义改写现象，并清晰预告主体段将分别分析成因与解决对策。",
+        "unitKey": "placement/cat_log_c1_3::cat"
+      }
+    ]
+  }
+}

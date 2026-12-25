@@ -1,0 +1,40 @@
+{
+  "solver": 1,
+  "unitId": "L2.9",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "录音说 “Wait right outside the main reception.”；讲解部分亦指出“前台接待处 `reception`”。",
+        "note": "选项 1 为正确拼写且符合单数语境的 \"reception\"。",
+        "unitKey": "L2.9/slide/L2.9_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "题干中直接给出正确拼写：“展馆/亭阁”（pavilion）与“纪念品”（souvenir）。",
+        "note": "选项 2 \"pavilion, souvenir\" 拼写完全正确。",
+        "unitKey": "L2.9/slide/L2.9_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Ticket prices cover coach transport and museum entry, but personal travel insurance is extra.",
+        "note": "\"is extra\" 表示额外付费，不包含在门票总价之内。",
+        "unitKey": "L2.9/slide/L2.9_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Complimentary refreshments are served on the upper deck during the return voyage, and guests can buy a ceramic souvenir before returning downtown.",
+        "note": "原文指出在返程航行期间上层甲板提供免费茶点（Complimentary refreshments）。",
+        "unitKey": "L2.9/microReading::cc"
+      },
+      {
+        "answer": "Every passenger can collect a printed tour itinerary at the hotel reception.",
+        "evidence": "中文提示：每位乘客都可以在酒店前台领取一份印好的旅行日程表。句法主干：Every passenger (主语) + can collect (谓语) + a printed tour itinerary (宾语) + at the hotel reception (地点状语)。",
+        "note": "排除了语法错误的干扰项 \"every passengers\" 和拼写错误的干扰项 \"a printed tour itinery\"。",
+        "unitKey": "L2.9/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

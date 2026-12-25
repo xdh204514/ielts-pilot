@@ -1,0 +1,30 @@
+{
+  "round": 1,
+  "batch": 16,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "`zh` includes \"乘雪橇滑行\", which is a mistranslation (that means riding a sled/sleigh, not skiing on skis).",
+        "word": "ski"
+      },
+      {
+        "reason": "`exampleEn` uses \"expand electric production\" to mean expanding electric vehicle production (\"扩大电动汽车生产\"), which is unnatural/elliptical English and reads like electricity generation.",
+        "word": "maker"
+      },
+      {
+        "reason": "`exampleEn` has a number agreement error: plural \"Passengers ... their seat belt\" should be \"their seat belts\".",
+        "word": "belt"
+      },
+      {
+        "reason": "`exampleEn` has an ungrammatical/unnatural time phrase \"since nineteen\" (missing \"age\" or \"she was\", i.e. \"since age nineteen\" or \"since she was nineteen\").",
+        "word": "pro"
+      },
+      {
+        "reason": "`exampleEn` uses the unnatural/illogical collocation \"reduced street congestion altogether\" (\"altogether\" = completely, which does not pair with \"reduce\"; likely Chinglish from \"彻底缓解\").",
+        "word": "altogether"
+      }
+    ],
+    "summary": "Audited all 120 entries against criteria (1)-(3) and rejected 5 entries (`ski`, `maker`, `belt`, `pro`, `altogether`) due to a `zh` mistranslation and unnatural/ungrammatical English in `exampleEn`."
+  }
+}

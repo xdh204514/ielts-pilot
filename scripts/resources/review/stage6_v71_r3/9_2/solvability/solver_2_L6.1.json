@@ -1,0 +1,148 @@
+{
+  "solver": 2,
+  "unitId": "L6.1",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "把复杂经历拆成 8~14 词的清晰短句",
+        "note": "选项 0 为“8~14 词”。",
+        "unitKey": "L6.1/slide/L6.1_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "1. 坦诚开篇表态：**`Honestly,`**；客观让步评价：**`To be fair,`**",
+        "note": "选项 2 为“To be fair,”。",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "After I checked a short guide online, I restarted the laptop and felt relieved.",
+        "note": "选项 2 为“checked”，位于时间状语从句 After I checked a short guide online 中。",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In a practical shadowing routine, learners choose a short audio or video recording that lasts between thirty seconds and two minutes on a topic they genuinely enjoy.",
+        "note": "选项 0 为“30 秒至 2 分钟”，对应 thirty seconds and two minutes。",
+        "unitKey": "L6.1/microReading::cc"
+      },
+      {
+        "answer": "Honestly, my old laptop froze before the final talk, which left me in an awkward spot.",
+        "evidence": "中文提示：说实话，我的旧笔记本在最终汇报前死机了，这让我陷入了尴尬的境地。",
+        "note": "排除干扰词块 freezes yesterday 和 in a awkward spot，按自然过去时叙事语序拼接。",
+        "unitKey": "L6.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Instead of panicking, I checked a short guide and felt hugely relieved after restarting the laptop.",
+        "evidence": "中文提示：我并没有惊慌，而是查看了一篇简短指南，并在重启笔记本后感到非常放心。",
+        "note": "排除干扰词块 instead of panic 和 feel hugely relieved，按过去时语序拼接。",
+        "unitKey": "L6.1/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "stem: thinking back on a past event -> looking back",
+        "note": "选项 2 为“looking back”，与回想过去事件同义。",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "stem: avoiding sudden fear under stress -> instead of panicking",
+        "note": "选项 3 为“instead of panicking”，与压力下避免惊慌同义。",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "stem: natural and unplanned -> spontaneous",
+        "note": "选项 1 为“spontaneous”，与自然且非事先计划同义。",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "stem: the rise and fall of vocal pitch -> intonation",
+        "note": "选项 0 为“intonation”，与声调升降变化同义。",
+        "unitKey": "L6.1/drill/4:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Although scientists still debate every biological reason why sleep evolved, medical evidence proves that missing regular rest quickly impairs daily performance... Extended lack of sleep can also cause physical discomfort such as headaches, sore shoulders, and heightened irritability.",
+        "note": "Paragraph B 集中讨论缺觉对认知表现与身体健康的负面影响，对应选项 1。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "answer": "4",
+        "evidence": "The fourth stage of each cycle is rapid eye movement sleep... Most vivid dreaming takes place during this stage... A healthy adult normally enters the first rapid eye movement phase roughly ninety minutes after falling asleep... supporting creative problem-solving, emotional regulation, and smooth procedural skills.",
+        "note": "Paragraph D 阐述做梦阶段（REM 睡眠）的时间规律与心理益处，对应选项 4。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Sleep specialists observe that a brief early-afternoon nap lasting between fifteen and thirty minutes refreshes attention... In warmer regions such as Spain and parts of Latin America, a traditional afternoon rest called a siesta developed as a practical response to fierce midday heat.",
+        "note": "Paragraph E 讲述午睡时长差异与西语区传统午休习俗，对应选项 0。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Although a sleeping person cannot respond immediately to ordinary surrounding events, sleep differs sharply from hibernation or a medical coma because a sleeper can be woken rapidly by a loud sound or gentle shake.",
+        "note": "按标准 TFNG 选项顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN），原句明确指出睡眠者可被迅速唤醒从而与冬眠或昏迷截然不同，选 TRUE (0)。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Notably, these dreaming periods grow progressively longer during the second half of the night, supporting creative problem-solving, emotional regulation, and smooth procedural skills.",
+        "note": "按标准 TFNG 选项顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN），原文为越来越长（grow progressively longer），与题干 shorter 矛盾，选 FALSE (1)。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Unlike humans who usually sleep once every twenty-four hours, domestic cats take multiple brief rest periods spread throughout day and night, totalling fifteen hours or more in a single day.",
+        "note": "按标准 TFNG 选项顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN），原文仅比较家猫与人类的睡眠分段，未提及家猫与同等体重野生哺乳动物慢波睡眠深度的对比，选 NOT GIVEN (2)。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "In warmer regions such as Spain and parts of Latin America, a traditional afternoon rest called a siesta developed as a practical response to fierce midday heat. Local shops and offices historically closed during the hottest hours so residents could finish work in the cooler morning and early evening.",
+        "note": "按标准 TFNG 选项顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN），题干与原文完全一致，选 TRUE (0)。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q7"
+      },
+      {
+        "answer": "nocturnal",
+        "evidence": "some species rest during daylight and stay alert after sunset, a pattern known as nocturnal behaviour that early mammals used widely to avoid daytime predators.",
+        "note": "严格一词，原文原词 nocturnal。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q8"
+      },
+      {
+        "answer": "appetite",
+        "evidence": "Inside the body, insufficient rest disrupts vital repair work: muscle tissue recovers more slowly, and hormone signals that guide physical growth and daily appetite become unstable.",
+        "note": "严格一词，原文原词 appetite。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q9"
+      },
+      {
+        "answer": "yawning",
+        "evidence": "Many social animals also display clear behavioural cues before resting; yawning, for example, often signals to nearby group members that a shift towards rest is approaching.",
+        "note": "严格一词，原文原词 yawning。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "In addition, the immune system relies on sleep to release protective proteins that help fight inflammation and defend organs against infection.",
+        "note": "选项 0 对应 Paragraph B 中的免疫系统释放保护性蛋白抗病过程。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "In the second stage, heart rate and breathing settle into a calm rhythm while core body temperature drops slightly and awareness of the room fades.",
+        "note": "选项 1 直接对应 Paragraph C 第二阶段的心率与呼吸平稳。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "By contrast, sleeping for thirty to sixty minutes in the afternoon often leaves people feeling confused and heavy-headed upon waking, and it can reduce sleep pressure enough to make falling asleep at night harder.",
+        "note": "45 分钟属于 30 至 60 分钟区间，选项 2 对应醒后头昏及夜间更难入睡。",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q13"
+      }
+    ]
+  }
+}

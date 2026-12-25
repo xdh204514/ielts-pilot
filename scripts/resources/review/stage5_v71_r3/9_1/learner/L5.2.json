@@ -1,0 +1,208 @@
+{
+  "unitId": "L5.2",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句有翻译和拆解；但 modest、gradual、witnessed 未注中文，解析未辨析干扰项。",
+        "itemId": "L5.2/slide/L5.2_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清楚；但单页兼教分词逻辑主语与三动词，坡度偏陡，high-street 未单注。",
+        "itemId": "L5.2/slide/L5.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰且内嵌词注；但 surged 与不规则分词 forecast 未单注，选项仅换主宾语。",
+        "itemId": "L5.2/slide/L5.2_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词源拆解与客流量语境说明清楚；但 patronage 属 C1 偏高阶词，对 A2–B1 略陡。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音和释义清晰，难度合适；但提示中搭配词 surge 未注中文，未关联 drama。",
+        "itemId": "L5.2/vocab/lex:read:dramatic",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 sur+pass 拆解直观，直接衔接折线交叉分词 surpassing，坡度与助记俱佳。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和重音清楚，提醒不及物且勿叠加 rapidly 非常实用；词频略高阶但支撑到位。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、不及物属性与 between A and B 搭配实用；仅 mildly 未在卡内注中文。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清楚标注英式拼写、重音及 stabilise at 搭配，难度契合动态图场景，易懂好记。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "pro+ject 词根区分“项目”义，并直接给出 be projected to 核心预测搭配。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目与解析清楚，附全文翻译；但句均26词偏陡，含未教的 after which 及 diesel 未单注。",
+        "itemId": "L5.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示清晰，解析详尽排除两项干扰；但首题即叠加形名转换与现在分词两套新结构，22词句略陡。",
+        "itemId": "L5.2/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与坡度合适；但提示仅给语序，未解释 plummeted rapidly 与 stabilised into 错因。",
+        "itemId": "L5.2/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长与坡度合适，紧扣时态切换并点破 will projected 错因；offshore 略偏高阶。",
+        "itemId": "L5.2/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令精准限定3个中心词，难度适中；但名词 surge 未入词卡注释，解析略简。",
+        "itemId": "L5.2/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课4组核心升级，附中文与改写类型，坡度顺畅；仅 overtake、levelled off 未单注。",
+        "itemId": "L5.2/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示和清单清楚；但无分步支架且需整合三套新结构，范文无译文且含未注 Conversely、adoption。",
+        "itemId": "L5.2/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课在一节课内同时引入三项新语法结构（趋势名词化转换、现在分词作伴随状语、未来预测被动不定式与时态切换），触发单课多新语法点否决项；整体中文指令清晰、核心词卡齐全，但微阅读与写作产出句长偏长、含少量未单注高阶词，建议拆分以平缓 A2–B1 坡度。",
+      "newGrammarPoints": [
+        "趋势名词化转换（动词+副词 ⇄ experience/show/witness + 形容词 + 趋势名词）",
+        "现在分词作伴随状语表交叉反超（, surpassing... 逻辑主语一致）",
+        "未来预测被动不定式结构与历史/未来时态切换（be projected / forecast to + V）"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

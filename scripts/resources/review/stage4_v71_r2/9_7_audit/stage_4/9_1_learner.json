@@ -1,0 +1,190 @@
+{
+  "stageId": "stage_4",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "音节、重音、词义和租房押金考场场景标注清楚，难度贴合阶段四，拼写提示实用。",
+        "itemId": "L4.2/vocab/lex:listen:scene_accommodation:deposit",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法槽位提示有助锁定词性与词义，但 dense、genuinely 未注中文，也缺双写拼写提醒。",
+        "itemId": "L4.5/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根后缀拆解直观，直接点出与 lack 的同义替换，紧扣本课考点且易于记忆。",
+        "itemId": "L4.3/vocab/lex:listen:scene_business_economics:shortage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与句型语序很清晰，意群拆分合理；干扰块含生词 junctions 且未解释排除原因。",
+        "itemId": "L4.1/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "停顿与不可数提示有用，但句中 scatters 等较高阶词缺注释，且未给目标词拼写/词义提示。",
+        "itemId": "L4.7/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清晰，重点提醒中间拼作 te 而非 tain 且不可数，精准命中常见拼写坑。",
+        "itemId": "L4.8/vocab/lex:listen:scene_business_economics:maintenance",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音和词义清楚，点明流程图跳框路标作用，与本课练习衔接紧密。",
+        "itemId": "L4.2/vocab/lex:listen:scene_campus_research:subsequent",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四音节划分与首重音清楚，标明常替换 required，紧贴本课同义替换训练目标。",
+        "itemId": "L4.3/vocab/lex:listen:scene_employment:mandatory",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数限制、流程箭头和解析都很清楚；少量工艺词如 prior to、crushed 未注中文，但定位容易。",
+        "itemId": "L4.2/drill/4:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "真实英音过渡自然，已注释 questioned whether，并精准提示两空词义及拼写陷阱。",
+        "itemId": "L4.6/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "方位路线清晰、起点重置提示到位，难度适中；解析里带 (2,4) 坐标对学生略显技术化。",
+        "itemId": "L4.1/drill/4:map_labelling",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换与本课词汇和板书高度呼应，中文释义和转换规则标注清晰，坡度合理。",
+        "itemId": "L4.3/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "Part 3 潜台词配对实用，坡度较合理；well-founded 偏难，第二组中文略去 accuracy。",
+        "itemId": "L4.6/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书高亮对照、整句翻译与随堂测指令非常清楚，解析讲透替换关系与单复数原因。",
+        "itemId": "L4.3/slide/L4.3_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、词义清楚，借熟词 doubtful 搭桥降低陌生感；词频偏 C1 但配合本课合理。",
+        "itemId": "L4.6/vocab/v6:vocab:L4.6:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复合词 break+through 拆解一目了然，重音和释义准确，符合阶段四词汇难度。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批为 stage_4（L4.1–L4.8）10% 阶段抽检，聚焦雅思听力定位、同义替换与学术听写技巧；涉及的被动语态、词性槽位、不可数名词均属前置语法在听力中的复习应用，无单课引入两个及以上新语法点。整体指令清晰、坡度合理，仅少数高阶听写题（如 L4.5、L4.7）的语境生词注释可再补充。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

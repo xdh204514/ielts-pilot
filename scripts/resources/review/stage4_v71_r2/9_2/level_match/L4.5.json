@@ -1,0 +1,81 @@
+{
+  "lessonId": "L4.5",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s1",
+        "note": "用时态卡尺直接排除过去时（used to be）和将来时（will start next autumn），选出本学期必修的 River Ecology。compulsory 为本课目标词，opt out 在 though ... now 的转折语境下可轻松理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s2",
+        "note": "结合例句中的 though 转折和本课目标词 inaccurate，可对应到“地图数据有误”；concise 也在本课目标词范围内，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/slide/L4.5_s3",
+        "note": "avoids technical terms 与本课目标词 accessible 对应“通俗易懂”，题干和选项清晰明确，无生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/microReading",
+        "note": "短文主要考察本课目标词（implement, compulsory, omit, inaccurate, concise, accessible, practical, extend）及“已落地/过去曾是/未来假设/现行安排”的时态对比，顺利选出 Assistants hold help sessions on Wednesday lunchtimes.，B1-B2 水平可以读懂全部内容。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/0:paraphrase_reflex",
+        "note": "四个词组均与本课核心同义改写训练及目标词（accessible, omit/omission, inaccurate, practical）直接对应，配对顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/1:svo_spotter",
+        "note": "中文指令明确要求点选 2 个单个词，能准确选出时间副词 currently 和形容词 compulsory，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/2:sentence_dictation",
+        "note": "句子结构为 used to be ... whereas now ...，所填两空均为本课目标词 compulsory 和 omit，语音提示清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/3:sentence_dictation",
+        "note": "句意和结构简单，两个空对应基础高频名词 internet 和 connection，无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/4:guided_listening_cloze",
+        "note": "根据前文 Unlike dense academic articles 的对比语境及语法提示，可顺畅锁定空缺形容词为本课目标词 accessible。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/5:mcq_multi",
+        "note": "运用时态与态度卡尺：排除推迟的（postponed）、放弃的（dropped the plan）和下学期安装的（next term），选出正在运行的 B（online booking page）和 D（concise two-page reading leaflet），对话逻辑清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/6:matching",
+        "note": "三本参考书在对话中按顺序原词出现，评价部分分别通过 inaccurate→contain clear errors、avoids technical terms/beginners→clear, simple language、small rural towns rather than major cities 完成同义改写配对，符合 B1-B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.5/drill/7:dual_mode_sentence_builder",
+        "note": "根据中文提示可准确排除了干扰词块并拼出完整句子：The old textbook contains inaccurate figures, so tutors now recommend this concise and accessible guide.，核心词均为本课目标词及阶段内常用词。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

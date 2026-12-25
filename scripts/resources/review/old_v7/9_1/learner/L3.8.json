@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.8",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "策略和例句清晰易懂，解析直击考点；小测题干中 disrupt monsoons 未加词注，但不影响作答。",
+        "itemId": "L3.8/slide/L3.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "态度动词红黑榜与反坑解析极有帮助；小测英文选项含 substitute、lasting 等超纲词未注释。",
+        "itemId": "L3.8/slide/L3.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "极性标记与正话反说拆解非常清楚，例句生词均配注与译文，坡度平滑，解析直白好懂。",
+        "itemId": "L3.8/slide/L3.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解与美式拼写提示清晰，附 remain sceptical about 高频搭配，便于记牢。",
+        "itemId": "L3.8/vocab/starter:rvocab:0507",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 voice 联想 voc 词根直观好记，音节、音标与动名词性释义清楚，契合本课主题。",
+        "itemId": "L3.8/vocab/starter:rvocab:0013",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根助记直观，给出 question/challenge 同义替换，便于配对题秒认立场。",
+        "itemId": "L3.8/vocab/starter:rvocab:1374",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根与学术辩论语境贴合，注明等于 argue firmly，释义简明，易区分于普通 say。",
+        "itemId": "L3.8/vocab/starter:rvocab:0073",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "专门点出动词用法及 caution against doing 搭配，帮 A2-B1 避开只认名词的盲区。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "con+sens 词根清晰好记，配 reach a consensus 搭配，释义准确无歧义。",
+        "itemId": "L3.8/vocab/starter:rvocab:1344",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用『打发走』讲透 dismiss 的驳回义并标注 = reject，有效预防态度反转陷阱。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借支票背面签字联想『背书/赞同』生动好记，附 back/approve 替换，实用性强。",
+        "itemId": "L3.8/vocab/starter:rvocab:0141",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "虽有目标词标色和全译，但含约二十个 C1/C2 术语无词注，且 36–39 词长难句密集，坡度过陡。",
+        "itemId": "L3.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短语配对量适中，但 lingering 未译、hypothesis 等偏难，且 dismiss 标反义否定略误导。",
+        "itemId": "L3.8/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清楚，但必选词 assertions 属 C1 未注释，『名词外壳』说法对 A2-B1 略抽象。",
+        "itemId": "L3.8/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干与解析清楚，但双段含 blitzkrieg、aridification、scarce 等大量未注超纲词。",
+        "itemId": "L3.8/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用上题语境且有步骤提示，解析到位；但背景句密集出现 Pleistocene、isotope 等未注难词。",
+        "itemId": "L3.8/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法框架清楚，组块长度适中，精准巩固本课 endorse、sceptical 等核心词。",
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "790词堆满大量未注C2生化地质术语，坡度陡升；且 q6/q9/q10/q13 解析均误把段中句写为末句。",
+        "itemId": "L3.8/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 1,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦 Matching Features 策略与 8 个态度核心词，未引入新语法点（While 让步、倒装与强调句属复习复现）。讲解板、词汇卡与造句清晰友好，但微阅读、双段练习与长篇冲刺存在大量未注释 C1/C2 专业术语且长难句偏密，长篇冲刺还有 4 题将段中证据误标为『末句』，对 A2–B1 坡度偏陡。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "unitId": "L1.2",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和例句很清楚，衔接L1.1自然；解析若点明/eɪ/和/ə/两个元音音素、区分字母数会更解惑。",
+        "itemId": "L1.2/slide/L1.2_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "名词后缀规则清楚，例句简单有译文，解析兼顾构词与冠词后位置，很容易理解。",
+        "itemId": "L1.2/slide/L1.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "形容词后缀讲解清晰，例句难度适中，解析讲清词根加后缀及系动词后用法。",
+        "itemId": "L1.2/slide/L1.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分、音标、词性与中文释义完整，重音和-tion提示清晰易懂。",
+        "itemId": "L1.2/vocab/L1.2_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "切分与音标匹配，提示qu组合与-tion结尾，符合A2-B1水平。",
+        "itemId": "L1.2/vocab/L1.2_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "3音节切分与板书一致，重音标示准确，-ment词性提示有帮助。",
+        "itemId": "L1.2/vocab/L1.2_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "move+ment构词直观，音节、音标与中文释义齐全，坡度平稳。",
+        "itemId": "L1.2/vocab/L1.2_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词和释义清楚，但切分是4块而音标/ˈkʌmftəbəl/仅3音节，未说明省音易让人困惑。",
+        "itemId": "L1.2/vocab/L1.2_v5",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "3音节切分与音标吻合，双写s和-ible提示实用，释义清楚。",
+        "itemId": "L1.2/vocab/L1.2_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "act+ive构词清晰，音标、音节和释义完整，难度合适。",
+        "itemId": "L1.2/vocab/L1.2_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "effect+ive构词清楚，3音节与音标一致，释义准确易记。",
+        "itemId": "L1.2/vocab/L1.2_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文约60词、句长适中，8个目标词全覆盖且附全文译文，理解题与解析都很清楚。",
+        "itemId": "L1.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现L1.1最小对立词题型，每词均附音标与中文，口型提示具体好懂。",
+        "itemId": "L1.2/drill/0:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣微阅读语境与音节切分，词性提示明确，生词量低，衔接自然。",
+        "itemId": "L1.2/drill/1:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确排除冠词与时间短语，句短易读；解析若补充说明at noon作时间状语而非宾语更好。",
+        "itemId": "L1.2/drill/2:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用板书例句，中文提示与主系表提示直接对应干扰项are和very comfort，坡度平滑。",
+        "itemId": "L1.2/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用板书例句且难度合理，但提示未点明can接原形和those配复数，错选干扰项时帮助略弱。",
+        "itemId": "L1.2/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对目标清楚，难度衔接合理；pleasant对偏A2学习者略生，若附注释更友好。",
+        "itemId": "L1.2/drill/5:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写仅挖空2个高频目标词，音节重音拼写提示实用，巩固效果好。",
+        "itemId": "L1.2/drill/6:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "整体衔接L1.1非常平稳，仅围绕“高频词性后缀辨识”1个新语法/构词点展开（音节切分属语音拼读策略），无语法过载；指令清晰、8个核心词与短文均在A2–B1舒适区内。仅comfortable四块切分与三音节音标缺省音说明、个别练习解析对干扰项解释略简，建议微调。",
+      "newGrammarPoints": [
+        "高频词性后缀辨识（名词 -tion/-ment 与形容词 -able/-ible/-ive）"
+      ],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "unitId": "L5.3",
+  "stageId": "stage_5",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "快测准确；板书例句 The figure...constituted 29% 搭配不当，figure 宜配 stood at。",
+        "itemId": "L5.3/slide/L5.3_s1",
+        "objectiveIds": [
+          "L5.3_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/slide/L5.3_s2",
+        "objectiveIds": [
+          "L5.3_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/slide/L5.3_s3",
+        "objectiveIds": [
+          "L5.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/starter:rvocab:0067",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/starter:rvocab:0125",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/starter:rvocab:1373",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/starter:rvocab:0458",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/starter:rvocab:0464",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "pos 漏标 adv.（助记含『地』），且 twofold gap 不如 twofold difference 地道。",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:06",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题键无误；但标题『四国城乡』与文不符，twofold proportion 欠妥，末句超60%不实且漏译。",
+        "itemId": "L5.3/microReading",
+        "objectiveIds": [
+          "L5.3_s1",
+          "L5.3_s2",
+          "L5.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 3,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/drill/0:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L5.3_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/drill/1:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L5.3_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案唯一准确；静态语境用 remained 略含时间延续义，干扰项 was 18% country 偏生硬。",
+        "itemId": "L5.3/drill/2:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L5.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "静态对比错用因果链题型与 as；句模漏译『城市近1/4』并凭空加2%，单边数据无法支撑 disparity。",
+        "itemId": "L5.3/drill/3:causal_chain_builder",
+        "objectiveIds": [
+          "L5.3_s2",
+          "L5.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 3,
+          "key_correctness": 3,
+          "task_fidelity": 2
+        },
+        "vetoes": [
+          "E-TYPE-MISMATCH"
+        ]
+      },
+      {
+        "comment": "OK",
+        "itemId": "L5.3/drill/4:paraphrase_reflex",
+        "objectiveIds": [
+          "L5.3_s2",
+          "L5.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "范文数据错：Milan喷泉为4%却写under 4%；且2024年误用现在时，respectively未用于中次项。",
+        "itemId": "L5.3/drill/5:paragraph_writing",
+        "objectiveIds": [
+          "L5.3_s1",
+          "L5.3_s2",
+          "L5.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 2,
+          "task_fidelity": 4
+        },
+        "vetoes": [
+          "E-WRONG-KEY"
+        ]
+      }
+    ]
+  }
+}

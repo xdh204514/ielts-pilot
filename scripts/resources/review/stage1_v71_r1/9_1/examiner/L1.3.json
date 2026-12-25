@@ -1,0 +1,244 @@
+{
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "OK",
+        "itemId": "L1.3/slide/L1.3_s1",
+        "objectiveIds": [
+          "L1.3_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书与答案准确，但快检题干括号内给出“重写”，直接泄露 re- 含义，削弱考查效度。",
+        "itemId": "L1.3/slide/L1.3_s2",
+        "objectiveIds": [
+          "L1.3_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.3/slide/L1.3_s3",
+        "objectiveIds": [
+          "L1.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与词缀信息准确；unhappy 属入门基础词，仅作否定前缀基础示例。",
+        "itemId": "L1.3/vocab/L1.3_v1",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.3/vocab/L1.3_v2",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.3/vocab/L1.3_v3",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义准确，但 morphemeTip 仅写 re + turn，未注明 re- 表“回/归还”略欠透明。",
+        "itemId": "L1.3/vocab/L1.3_v4",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.3/vocab/L1.3_v5",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.3/vocab/L1.3_v6",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.3/vocab/L1.3_v7",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "信息准确；teacher 属入门基础词，仅作 -er 后缀示例，距雅思核心词偏浅。",
+        "itemId": "L1.3/vocab/L1.3_v8",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题答案正确但未考词缀；多处语法角色误标，如表语标object、It was标verb、and will标连词。",
+        "itemId": "L1.3/microReading",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 3,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "索引与解析正确，但题干提示“前缀 re- 动词”泄题，且仅考简单句主谓宾，未真正考查词缀义项。",
+        "itemId": "L1.3/drill/0:svo_spotter",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 4,
+          "ielts_relevance": 3,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L1.3/drill/1:paraphrase_reflex",
+        "objectiveIds": [
+          "L1.3_s1",
+          "L1.3_s2",
+          "L1.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案唯一且准确考查 -ful/-less 对照；题型称因果链但未考因果连接词，且空前 A 略排除了 unusual。",
+        "itemId": "L1.3/drill/2:causal_chain_builder",
+        "objectiveIds": [
+          "L1.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案准确唯一，但 grammarHint 直接给出 is 与 -ful 略泄题，且句子偏浅仅作基础词性铺垫。",
+        "itemId": "L1.3/drill/3:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L1.3_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 3,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "完整句与语块正确唯一，但 length 标为 7 与实际 8 词不符；提示点出 re- 动词略泄题。",
+        "itemId": "L1.3/drill/4:dual_mode_sentence_builder",
+        "objectiveIds": [
+          "L1.3_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 3,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词性预判与听写答案准确唯一；未明示字数限制且录音与题干逐字一致，略低于真题听力改写要求。",
+        "itemId": "L1.3/drill/5:guided_listening_cloze",
+        "objectiveIds": [
+          "L1.3_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

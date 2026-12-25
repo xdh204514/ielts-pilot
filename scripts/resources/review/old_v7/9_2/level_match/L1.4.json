@@ -1,0 +1,67 @@
+{
+  "lessonId": "L1.4",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/slide/L1.4_s1",
+        "note": "作答：register。讲解清晰，例句均为基础词与本课目标词（confirm/campus/schedule）。题干中的 freshmen（大一新生）在 A2 阶段偏生疏，但不妨碍根据句型位置和目标词 register 选出谓语动词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/slide/L1.4_s2",
+        "note": "作答：因为 written 只是修饰 assignment 的分词定语，真谓语是 check。本课已用中文讲明“简单句只能有一个真谓语动词”，例句中 advisors 与 assignment 为本课目标词，academic 在语境中可理解，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/slide/L1.4_s3",
+        "note": "作答：主语后直接表达当前需求的 need。考查本课“to + 动词原形不是主干谓语”的目标技能；例句中的 undergraduate 与题干中的 applicants 对 A2 考生略超纲，但选项已用中文清楚说明各词在句中的成分，未造成做题卡顿。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L1.4/microReading",
+        "note": "作答：确认一份兼顾各门功课、安排均衡的每周课程日程表。虽然可以靠第三句中的本课目标词（advisor/confirm/schedule）匹配选出正确答案，但阅读短文时第 1 句的 upperclassmen、第 2 句的 departmental 和第 4 句的 portal 均属于未注释的超纲词（B2/大学校园词汇），妨碍对这几句原文的顺畅理解。",
+        "stuckWords": [
+          "upperclassmen",
+          "departmental",
+          "portal"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/0:svo_spotter",
+        "note": "作答：advisors, review。advisors 和 schedule 为本课目标词，experienced 与 review 对 A2 处于临界水平但结合语序与词性位置可顺利识别为主语名词与核心谓语动词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/1:svo_spotter",
+        "note": "作答：decide。能够应用本课所学的“避开 to + 动词原形假谓语”规则，在 decide 与 to submit 之间准确选出唯一主干谓语 decide。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/2:dual_mode_sentence_builder",
+        "note": "作答：International freshmen register their core courses on the campus website. 中文提示明确给出了词块对应含义，考查主语复数搭配原形动词 register（排除 registers/to register）及 SVO+地点状语语序，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/3:dual_mode_sentence_builder",
+        "note": "作答：Academic advisors help new students to confirm a weekly schedule before Friday. 中文提示和本课目标词（advisor/confirm/schedule）消除了生词障碍，重点考查复数主语搭配 help（排除 helps）及“help sb to do”结构（排除 confirming）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.4/drill/4:causal_chain_builder",
+        "note": "作答：[0]=register, [1]=schedule, [2]=submit。三个空均为本课目标词，且与中文流程一一对应，作答无障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

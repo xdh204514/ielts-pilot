@@ -1,0 +1,154 @@
+{
+  "solver": 1,
+  "unitId": "L6.3",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "更高效的策略是打磨 **人物、地点、物品、事件** 四张真实核心故事卡：中间复用真实五感画面细节，**只在开头首句和结尾总结显式换壳扣题**。",
+        "note": "选项2为“开头首句与结尾总结扣题”。",
+        "unitKey": "L6.3/slide/L6.3_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "③ 2 个五感形容词（`tranquil / memorable`）",
+        "note": "选项1为“五感画面形容词”。",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "如果讲到 1 分 35 秒发现四格笔记已经说完，立刻顺滑接上一句 **未来展望延伸钩**：**`If I get another chance next summer, I would love to bring my mentor back...`**，轻松自然续航至两分钟。",
+        "note": "选项1为“If I get another chance next summer, I would love to return.”。",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Each pair races against a sixty-second clock to solve as many slips as possible before the other two teammates take their turn, and the team with the highest score wins.",
+        "note": "选项2为“60 秒”。",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "answer": "It rained heavily, so we turned off the highway, found a tranquil tea house, and shared warm tea.",
+        "evidence": "当时雨下得很大，所以我们拐离高速公路，找到一家宁静的茶馆并分享了热茶。（一般过去时并列连动：It rained heavily, so we turned off..., found..., and shared...）",
+        "note": "排除一般现在时干扰项 turn / find。",
+        "unitKey": "L6.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "To describe a memorable place, taking that unexpected detour led us away from overly commercialised streets.",
+        "evidence": "要描述一个难忘的地方，那次意外绕道带我们避开了过度商业化的街区。（目的状语不定式 + 动名词主语 + 过去时谓语 + 过去分词作定语）",
+        "note": "排除一般现在时干扰项 lead us away from 和动词原形干扰项 overly commercialise streets。",
+        "unitKey": "L6.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "If I get another chance next summer, I would love to bring my mentor back to that tranquil riverside village.",
+        "evidence": "如果明年夏天还有机会，我非常想带我的导师回到那座宁静的临江村落。（if 条件从句用一般现在时 get，主句用 would love to bring）",
+        "note": "排除条件句用 will get 及 would love bringing 干扰项。",
+        "unitKey": "L6.3/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "a lucky and unexpected pleasant discovery during travel -> a moment of pure serendipity",
+        "note": "选项1为“a moment of pure serendipity”。",
+        "unitKey": "L6.3/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "a calm, peaceful, and quiet riverside place without crowds -> a tranquil riverside country village",
+        "note": "选项2为“a tranquil riverside country village”。",
+        "unitKey": "L6.3/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "to speak naturally in Part 2 without memorised scripts -> to improvise smoothly from keywords",
+        "note": "选项3为“to improvise smoothly from keywords”。",
+        "unitKey": "L6.3/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "a knowledgeable, supportive, and patient guide offering clear advice -> a patient supportive university mentor",
+        "note": "选项0为“a patient supportive university mentor”。",
+        "unitKey": "L6.3/drill/5:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "5",
+        "evidence": "Earth scientists classify frozen ice fields into two main types based on their size and surrounding landscape: continental ice sheets and mountain glaciers.",
+        "note": "Paragraph C 对比大陆冰盖与山地冰川，对应选项5（Continental ice sheets compared with mountain glaciers）。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "deep ice fields serve as priceless frozen records for climate scientists... researchers can study past air temperatures and carbon levels stretching back hundreds of thousands of years. In recent decades, however, field surveys and satellite pictures have shown that ice fields across the world are melting noticeably faster than historical records show.",
+        "note": "Paragraph E 讲述冰芯中的史前气候记录及近年加速融化，对应选项3（Prehistoric climate clues and recent faster melting）。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Visitors standing beside a deep crack or a freshly broken iceberg are often struck by the bright blue colour shining from within the ice. This vivid shade is not caused by dissolved minerals or tiny water plants, but by the simple physics of how pure water absorbs sunlight.",
+        "note": "Paragraph F 解释致密冰川呈亮蓝色的光学原因，对应选项1（Why dense glacial ice displays a bright blue shade）。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Globally, frozen ice fields play a vital role in the global water supply because they form the largest reserves of fresh water on Earth, whereas the oceans hold the planet's largest reserves of salty water.",
+        "note": "TFNG 按标准顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN；本题为 TRUE (0)。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q4"
+      },
+      {
+        "answer": "2",
+        "evidence": "Today, huge continental ice sheets still cover most of Greenland and Antarctica.",
+        "note": "TFNG 按标准顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN；原文未比较格陵兰与南极冰盖的厚度，为 NOT GIVEN (2)。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "In recent decades, however, field surveys and satellite pictures have shown that ice fields across the world are melting noticeably faster than historical records show.",
+        "note": "TFNG 按标准顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN；原文未比较卫星图像与实地考察的成本，为 NOT GIVEN (2)。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "This vivid shade is not caused by dissolved minerals or tiny water plants, but by the simple physics of how pure water absorbs sunlight.",
+        "note": "TFNG 按标准顺序 0=TRUE, 1=FALSE, 2=NOT GIVEN；题干称主要由微小矿物质引起，与原文“not caused by dissolved minerals”矛盾，为 FALSE (1)。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q7"
+      },
+      {
+        "answer": "gravity",
+        "evidence": "Once the ice mass becomes thick and heavy enough, gravity pulls the entire frozen body slowly down the slope.",
+        "note": "ONE WORD ONLY，摘自 Paragraph A 原词 gravity。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q8"
+      },
+      {
+        "answer": "icebergs",
+        "evidence": "Where their outer edges slide down into coastal seas, massive blocks break along deep cracks and float away into open water as icebergs.",
+        "note": "ONE WORD ONLY，摘自 Paragraph C 原词 icebergs（与题干复数形式一致）。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q9"
+      },
+      {
+        "answer": "bedrock",
+        "evidence": "As a mountain glacier moves down a slope over thousands of years, frozen stones trapped inside its base scrape against solid bedrock like giant sheets of rough paper.",
+        "note": "ONE WORD ONLY，摘自 Paragraph D 原词 bedrock。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q10"
+      },
+      {
+        "answer": "2",
+        "evidence": "As ice glides away from the upper slopes, fresh winter snowfall continually refills the upper snow zone near the peaks, allowing a healthy ice sheet to maintain its overall balance.",
+        "note": "选项2为“Fresh winter snow continually refills the upper zone.”。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q11"
+      },
+      {
+        "answer": "3",
+        "evidence": "Mountain ice streams slide slowly through steep valleys until they reach warmer lower ground where summer temperatures melt the ice completely into running streams.",
+        "note": "选项3为“Warmer summer air on lower ground melts the ice away.”。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q12"
+      },
+      {
+        "answer": "0",
+        "evidence": "Therefore, thin snowy ice looks white because tiny bubbles reflect every colour evenly, whereas the thicker and denser an ice field becomes, the deeper its blue colour appears.",
+        "note": "选项0为“Tiny air bubbles inside thin snow reflect every colour.”。",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q13"
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "At high tide, mangrove seeds do not stay underneath the parent tree, but instead drift far away.",
+        "consistent": true,
+        "itemId": "L3.1/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "In rural areas, solar energy evaporates moisture from vegetation and damp soil.",
+        "consistent": true,
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Vacuum distillation saves energy by heating seawater under lowered air pressure.",
+        "consistent": true,
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Lack of sleep not only impairs focus, but also lowers the body's ability to fight off infections.",
+        "consistent": true,
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "On a tandem bike, the rider in front steers the handlebars while both people pedal together.",
+        "consistent": true,
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Green roofs not only absorb rainwater, but also help reduce urban air temperatures.",
+        "consistent": true,
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Although heat pumps need external electricity to operate, they can provide homes with free hot water during the summer.",
+        "consistent": true,
+        "itemId": "L3.7/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The Smithsonian Institution funded Goddard's experiments and published his reports during his early research.",
+        "consistent": true,
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Many countries are restricting construction near beaches in order to protect delicate coral ecosystems.",
+        "consistent": true,
+        "itemId": "L3.9/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Public libraries help students develop good reading habits and preserve precious cultural records for future generations.",
+        "consistent": true,
+        "itemId": "L3.10/drill/5:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "In a closed hydroponic system, an electric motor continuously circulates nutrient-rich water through a filtered tank.",
+        "consistent": true,
+        "itemId": "L3.11/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Wind-pollinated flowers typically stay small and plain, and produce large amounts of lightweight pollen that can drift through the air.",
+        "consistent": true,
+        "itemId": "L3.12/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      }
+    ]
+  }
+}

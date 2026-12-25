@@ -1,0 +1,248 @@
+{
+  "stageId": "stage_5",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，例句高亮拆解直观，解析能区分中心句与例证；选项全英文且个别词无注释，坡度略升但可控。",
+        "itemId": "L5.7/slide/L5.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词卡音标、音节及“人工建筑”适用范围清晰，坡度合理；提示中搭配 make way for 若附中文会更友好。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "破题公式与题干要求明确，解析精准指出干扰项跑题点；选项中个别交通类词组无注释，整体坡度合理。",
+        "itemId": "L5.6/slide/L5.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "问题清楚、目标词覆盖较好且有译文，篇幅坡度平稳；少数副词及名词未标注释，解析引原文清晰但未析干扰项。",
+        "itemId": "L5.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与静态图规则清晰，选项简短坡度友好；例句中部分学术词仅靠整句译文覆盖，解析准确但略简略。",
+        "itemId": "L5.3/slide/L5.3_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音标与重音提示清晰，适合动态趋势写作；提示中搭配词 surge 偏难，若加中文注释会更易吸收。",
+        "itemId": "L5.2/vocab/lex:read:dramatic",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题清晰，解析引用数据充分；首句较长对本阶起步坡度略陡，且 accounted for 等搭配未单独注释。",
+        "itemId": "L5.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点选规则与顺序非常明确，句子短而干净，解析清楚区分中心词与修饰语；shifts 一词在练习内无单独释义。",
+        "itemId": "L5.1/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 ex+tract 拆解直观易记，音标、词性及工业流程图适用语境齐全，难度衔接自然。",
+        "itemId": "L5.5/vocab/lex:read:extract",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令一致清晰，句内词汇均已学或基础词；相比L5.1增加句首状语与名词定语，坡度顺滑，解析能纠偏。",
+        "itemId": "L5.3/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚，有助于掌握静态对比高阶词；但常搭词组中的 stark 偏难且未单注中文。",
+        "itemId": "L5.3/vocab/v6:vocab:L5.3:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根与后缀拆解明晰，并直接对标熟悉的 and then/next，注释完整，适合流程图衔接升级。",
+        "itemId": "L5.5/vocab/lex:read:subsequently",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 col+labor 透明好记，对标熟悉的 working together，音标音节与释义完备。",
+        "itemId": "L5.9/vocab/v6:vocab:L5.9:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与抽象搭配对象（公信力、专注力等）用中文点明，易懂无生词障碍；属偏高阶动词，坡度合理。",
+        "itemId": "L5.7/vocab/v6:vocab:L5.7:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音、词义及核心介词搭配 allocate ... to 均清晰呈现，与本课写作任务衔接紧密。",
+        "itemId": "L5.12/vocab/lex:read:allocate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 patron 与后缀均有注释，场景限定明确；但 patronage 本身属偏生僻高阶词，对B1略偏难。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "改写配对附中文与规则标签，紧扣本课词；题面未含单独指令文本，且个别题干词（comprehensive）略偏难。",
+        "itemId": "L5.6/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音、英式拼写提醒及 stabilise at 搭配都很实用，注释完整，契合图表趋势学习坡度。",
+        "itemId": "L5.2/vocab/v6:vocab:L5.2:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "过渡句模板与设问清楚，解析对比了干扰项论点；干扰项中 banknotes、tax transparency 未注中文。",
+        "itemId": "L5.10/slide/L5.10_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作要求与自查清单明确，但题干及范文无译文，范文含 mitigates、equitable 等难词，通关坡度偏陡。",
+        "itemId": "L5.12/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "设问清晰、解析引原文精准，核心高阶词多已标注并配译文；但 Granted、security（抵押）未单注。",
+        "itemId": "L5.10/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本次为 stage_5（L5.1–L5.12）跨课抽检。SVO主干、被动语态、while/whereas 对比及动名词主语均属前阶或本阶前课已学语法的写作应用；抽检样本中未见任何单课同时引入两个及以上新语法点（L5.7 的 thereby+分词与 L5.12 的 Such+概括名词分属不同课），整体语法负荷与难度推进对按序学至第 5 阶的 A2/B1 学习者基本合理。主要可改进处在于 L5.12 通关写作题缺少范文中文译文与难词注释，以及少量词卡搭配词与测试选项存在未注生词。",
+      "newGrammarPoints": [
+        "L5.7: thereby + 现在分词结果状语",
+        "L5.12: Such + 概括名词指代衔接"
+      ],
+      "vetoes": []
+    }
+  }
+}

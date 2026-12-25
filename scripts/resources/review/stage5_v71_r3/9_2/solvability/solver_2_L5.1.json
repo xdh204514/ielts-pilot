@@ -1,0 +1,82 @@
+{
+  "solver": 2,
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "题干：“波兰（Poland）从 21% 升至 78% 并最终领先，西班牙（Spain）从 16% 升至 61%，丹麦（Denmark）从 34% 降至 19%。” 选项 0：“Overall, renewable power expanded in Poland and Spain while declining in Denmark, with Poland ending as the leading user of clean power.”",
+        "note": "波兰与西班牙上升、丹麦下降，波兰最终占比最高，且不含具体数字。",
+        "unitKey": "L5.1/slide/L5.1_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "原题：“The line graph shows the percentage of factories producing glass in four towns between 1995 and 2015.” 选项 1：“The line graph illustrates shifts in the proportion of factories producing glass across four towns over two decades.”",
+        "note": "保留了核心统计对象 factories producing glass，同时按四槽位同义改写。",
+        "unitKey": "L5.1/slide/L5.1_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "题干：“私家车（car）份额持续下降，而铁路（rail）份额保持不变。” 选项 2：“Conversely, car travel declined steadily over the same twenty-year period while rail usage remained unchanged.”",
+        "note": "客观对比私家车下降与铁路保持不变的趋势，符合图表描述且无主观臆测。",
+        "unitKey": "L5.1/slide/L5.1_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 2000, private cars accounted for just over half of daily journeys at 52%, whereas train travel stood at roughly 24% and local buses carried 21% of passengers.",
+        "note": "2000 年私家车占比 52%，高于铁路（24%）和当地公交（21%）。",
+        "unitKey": "L5.1/microReading::cc"
+      },
+      {
+        "answer": "The line graph illustrates shifts in the proportion of households using clean energy across three European nations over two decades.",
+        "evidence": "中文要求：“该折线图展示了二十年间三个欧洲国家使用清洁能源的家庭比例变化。”（主干：The line graph illustrates shifts in the proportion of households...）",
+        "note": "排除干扰词块 was illustrated 和 during twenty years ago。",
+        "unitKey": "L5.1/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Overall, solar power generation followed a steady upward trajectory, whereas coal usage declined steadily.",
+        "evidence": "中文要求：“总体而言，太阳能发电呈稳步上升轨迹，而煤炭使用率则持续下降。”（主干：Overall, solar power generation followed a steady upward trajectory, whereas coal usage declined steadily.）",
+        "note": "排除干扰词块 upwardly trajectories 和 by 48.5% because of tax。",
+        "unitKey": "L5.1/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, online shopping expanded rapidly, eventually outstripping physical shops to become the predominant sales channel.",
+        "evidence": "中文要求：“相反，线上购物迅速扩张，最终超越实体商店成为主导零售渠道。”（主干：Conversely, online shopping expanded rapidly, eventually outstripping... to become...）",
+        "note": "排除干扰词块 eventually outstripped 和 predominantly channel。",
+        "unitKey": "L5.1/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2,3,4",
+        "evidence": "句法主干：graph (主语中心名词, index 2) + illustrates (核心谓语动词, index 3) + shifts (宾语中心名词, index 4)。",
+        "note": "对应 tokens[2]=\"graph\"、tokens[3]=\"illustrates\"、tokens[4]=\"shifts\"。",
+        "unitKey": "L5.1/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "shows changes in -> illustrates shifts in (option index 3)",
+        "note": "shows 对应 illustrates，changes in 对应 shifts in。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "the percentage of -> the proportion of (option index 0)",
+        "note": "百分比的标准同义改写为 proportion。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "between 2000 and 2020 -> over a twenty-year period (option index 2)",
+        "note": "2000 至 2020 年共二十年，对应 over a twenty-year period。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "the largest category -> the predominant category (option index 1)",
+        "note": "占比最大类别对应 predominant（占主导地位的）。",
+        "unitKey": "L5.1/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

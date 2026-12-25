@@ -1,0 +1,118 @@
+{
+  "solver": 1,
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Many residents assume green roofs are simple potted gardens, yet true green roofs rely on built-in soil and drainage layers. (题干补充：后文依次介绍防水层、防根膜与灌溉管网)",
+        "note": "转折句后指出真正绿色屋顶依靠内置结构层，结合后文各结构层介绍，对应选项0。",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Together, thick bushes, hillside terraces, and contour rows help farmers conserve soil against wind and rain.",
+        "note": "段尾收束句将前文具体农业防风固土措施概括为保护农田土壤的实用方法，对应选项1。",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Soil erosion damages farmland worldwide; for instance, severe dust storms ruined Midwestern American farms in the 1930s. (题干明确该段通篇论述水土流失对全球农作物产量与建筑地基的危害)",
+        "note": "排除仅占一句的1930年代美国中西部沙尘暴局部例子，紧扣全段对农田和建筑危害的主旨，选2。",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Soil erosion occurs when strong wind or flowing water removes the rich top layer of earth... Deforestation is one major cause of rapid land loss... However, local communities can conserve fragile soils in several practical ways.",
+        "note": "全文前半部分讲水土流失的危害与成因（如森林砍伐），后半部分讲多种实用护土方法，选项1概括全篇主旨；0和2均为局部细节。",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "answer": "2,3,5",
+        "evidence": "Deep tree roots hold surface soil against heavy rain. — 主语核心名词 roots (2)，谓语动词 hold (3)，宾语核心名词 soil (5)。",
+        "note": "不含修饰语 Deep/tree/surface 及介词短语 against heavy rain。",
+        "unitKey": "L3.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "rows of bushes beside fields ↔ natural wind protection（农田旁的灌木带可减缓强风，起自然防风作用）。",
+        "note": "同义改写配对：0->2 natural wind protection。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "clearing forest trees ↔ widespread deforestation（砍伐森林树木对应大规模森林砍伐）。",
+        "note": "同义改写配对：1->0 widespread deforestation。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "soak up rain and cool air ↔ environmental benefits（吸收雨水与降温属于环境效益）。",
+        "note": "同义改写配对：2->3 environmental benefits。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "thin versus thick soil layers ↔ two main roof categories（浅层与深层土壤对应两种主要绿色屋顶类型）。",
+        "note": "同义改写配对：3->1 two main roof categories。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "However, environmental scientists stress that deforestation is a primary driver behind rapid erosion... Once hills are cleared of trees, bare earth washes down slopes quickly during every storm.",
+        "note": "Paragraph B 首句提出常见归因，第二句 However 转折点出森林砍伐才是加速水土流失的主因，选0。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Consequently, combining living plants with careful landscape design remains the most reliable way to conserve soil.",
+        "note": "Paragraph C 分别介绍灌木防风带、梯田、等高线种植与海岸防护墙，段尾 Consequently 总结为结合植被与工程设计护土，选2。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "On steep hills, workers cut flat terraces into the land or plant rows across the slope along contour lines rather than straight up and down.",
+        "note": "原文明确是 across the slope along contour lines rather than straight up and down，与题干 straight up and down 直接矛盾，故为 FALSE (1)。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "On steep hills, workers cut flat terraces into the land... Along exposed coasts, wooden barriers and stone walls shield soft cliffs from ocean waves.",
+        "note": "原文未提及小麦（wheat）及梯田与海岸防护工程的单位产量比较，故为 NOT GIVEN (2)。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "3",
+        "evidence": "A genuine green roof is built as a connected system made up of a protective roof barrier, a drainage layer, soil, living plants, and an irrigation network.",
+        "note": "Paragraph A 重点界定真正绿色屋顶的构成系统与结构层，选3。",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Cities and building owners install green roofs for a wide range of environmental and human benefits.",
+        "note": "Paragraph B 首句定调绿色屋顶对城市环境与建筑使用者的多重益处，选0。",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Engineers divide green roofs into two distinct categories based on soil thickness and upkeep.",
+        "note": "Paragraph C 首句总领，随后分别对比 intensive 与 extensive 两种类型的土层厚度、重量与维护差异，选2。",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Intensive roofs require soil at least twelve point eight centimetres deep and can support a rich variety of plants, though they add extra weight and need frequent care. Extensive roofs use shallower soil layers ranging from two to twelve point seven centimetres, making them lighter and easier to maintain across broad commercial roofs.",
+        "note": "按标准 TFNG 选项顺序 (0=TRUE, 1=FALSE, 2=NOT GIVEN) 作答；原文指出粗放型屋顶更轻且更易维护，而集约型屋顶增加额外重量且需要频繁护理，故陈述为 TRUE (0)。",
+        "unitKey": "L3.6/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Green roofs not only absorb rainwater but also help lower urban air temperatures.",
+        "evidence": "中文要求：绿色屋顶不仅能吸收雨水，还能帮助降低城市空气温度。句法主干：Green roofs (复数主语) + not only absorb rainwater but also help lower (并列谓语，排除单数干扰项 only absorbs rainwater) + urban air temperatures (宾语，排除干扰项 along steep hillsides)。",
+        "note": "由 chunkPool 中所需词块按语序拼接而成，首字母大写并加句末句号。",
+        "unitKey": "L3.6/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

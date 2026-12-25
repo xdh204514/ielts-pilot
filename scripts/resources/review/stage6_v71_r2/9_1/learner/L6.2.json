@@ -1,0 +1,215 @@
+{
+  "unitId": "L6.2",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清楚，例句衔接上课短句长度；解析“方式范围介词短语”略偏术语，未点出动名词特征。",
+        "itemId": "L6.2/slide/L6.2_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三组态度壳实用好懂，解析逐项辨析很清楚；板书例句中的 venues 未注中文。",
+        "itemId": "L6.2/slide/L6.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由上课过去时自然过渡到今昔对比，例句与注释清楚；自测干扰项未在例句出现，解析略简。",
+        "itemId": "L6.2/slide/L6.2_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音、释义与高频搭配齐全，贴合日常忙碌话题。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清晰易记，并提示可替换 relax，帮助建立口语词汇升级意识。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了英美拼写差异及典型室内语境，清晰好学。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音与常见搭配语境（街区、市场、色彩）清楚实用。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "兼顾名动两用与重音位置，日常通勤场景一目了然。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点明英式 -ise 拼写与同源词 priority，便于口语和拼写记忆。",
+        "itemId": "L6.2/vocab/v6:vocab:L6.2:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 reason 加后缀 -able 拆解直观，释义准确易掌握。",
+        "itemId": "L6.2/vocab/lex:read:reasonable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅逾830词且含30+词长句与倒装，Crucially/consonant等二十余超纲词未注。",
+        "itemId": "L6.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三句9-13词短句衔接上课节奏，复现本课4个目标词并附逐句中译，易跟读。",
+        "itemId": "L6.2/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三句短话操练今昔对比很顺口；workload 与 stay sharp 虽有句译但无单独词注。",
+        "itemId": "L6.2/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示清楚且精准点破主谓一致与 way to do 两个干扰项，复现3个目标词。",
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书今昔对比句式；提示中“缺助动词的 prioritising”表述略易误导用进行时。",
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换全部对应本课词汇，英文释义通俗，训练快反很顺手。",
+        "itemId": "L6.2/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "14词短句只挖两空，语音提示主动提醒英式 -ise 拼写，对考生友好。",
+        "itemId": "L6.2/drill/5:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析逐题定位清晰；全篇790词13题负荷较大，uniform/batch/municipal等未注。",
+        "itemId": "L6.2/drill/6:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课新引入1个核心语法点（今昔对比结构），动名词短语作主语属于前序复现；板书、词汇与口语/句式/听写练习指令清晰、坡度平顺，但微阅读篇幅过长（逾830词）且大量B2/C1词未注，难度跳升明显。",
+      "newGrammarPoints": [
+        "今昔对比结构（I used to + 动词原形, whereas nowadays + 一般现在时）"
+      ],
+      "vetoes": []
+    }
+  }
+}

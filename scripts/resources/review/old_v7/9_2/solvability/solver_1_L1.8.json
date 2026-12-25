@@ -1,0 +1,40 @@
+{
+  "solver": 1,
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "① 星期三 Wed·nes·day（中间藏着不发音的 d...）；② 二月 Feb·ru·ar·y（前有 r 后也有 r，绝不能写成 Febuary！）。所有星期和月份首字母必须大写！ / Example: The annual photography exhibition opens on Wednesday, 14 February.",
+        "note": "",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "equipment（设备器材）... 全部是【抽象总称不可数名词】！请刻进骨子里：它们前面永远不加 a / an，词尾永远不加 -s！ / Example: Visitors leave heavy luggage in lockers and rent audio equipment at the entrance.",
+        "note": "",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "ONE WORD ONLY 遇到 main entrance 时必须砍掉修饰词，只填核心灵魂名词 entrance！",
+        "note": "",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "For safety reasons, tourists must store heavy luggage in basement lockers, and amateur photographers can borrow lighting equipment during the October workshop.",
+        "note": "",
+        "unitKey": "L1.8/microReading::cc"
+      },
+      {
+        "answer": "On Wednesday mornings, tourists must store heavy luggage at the north entrance.",
+        "evidence": "中文要求：在周三上午，游客必须在美术馆北入口寄存沉重的行李。句法主干：时间状语 (On Wednesday mornings,) + 主语 (tourists) + 谓语 (must store) + 宾语 (heavy luggage) + 地点状语 (at the north entrance)。排除拼写和语法干扰项 on Wensday mornings, 与 heavy luggages。",
+        "note": "chunkPool 中未提供对应“美术馆”的词块，仅提供地点词块 at the north entrance，但依给定词块可唯一组成该句。",
+        "unitKey": "L1.8/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

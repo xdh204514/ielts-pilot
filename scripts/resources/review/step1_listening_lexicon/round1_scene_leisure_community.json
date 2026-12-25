@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "sceneId": "scene_leisure_community",
+  "result": {
+    "checkedCount": 70,
+    "rejected": [
+      {
+        "reason": "Unnatural/illogical context sentence: paying a refundable fee 'when returning the kayak paddle' makes no sense (deposits/refundable fees are paid when collecting/hiring equipment, not upon return) and contradicts speakText ('when collecting their life jackets and paddles').",
+        "word": "refundable"
+      }
+    ],
+    "summary": "Reviewed all 70 IELTS Listening spelling items for scene_leisure_community. 69 items passed all criteria (spelling, answer variants, Chinese gloss, POS, naturalness, and IELTS Listening relevance). 1 item ('refundable') was rejected due to an illogical context sentence that also contradicts the audio script."
+  }
+}

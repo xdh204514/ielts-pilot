@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.12",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "While public schools demand equitable tax funding, national sports stadiums also encourage youth exercise and unite regional communities.",
+        "note": "Matches the essay prompt on schools vs national sports stadiums and applies both fiscal equity (equitable tax funding) and social cohesion/health prevention (encourage youth exercise, unite regional communities).",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Secondary schools are adding hands-on career workshops for sixteen-year-old pupils. -> Such early career workshops not only guide teenagers towards useful skills but also lower youth unemployment.",
+        "note": "'Such early career workshops' accurately refers back to 'hands-on career workshops for sixteen-year-old pupils' using the 'Such + noun phrase' cohesive referencing pattern.",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "False health rumours proliferate rapidly online; left unchecked, they weaken trust in public doctors.",
+        "note": "Demonstrates active/intransitive use of 'proliferate' and connects two independent clauses with a semicolon to avoid a comma splice.",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "In financial terms, every pound invested in early health checks saves several pounds in emergency care years later, preserving hospital beds for sudden accidents while extending active retirement.",
+        "note": "'sudden accidents' corresponds to '突发意外事故'.",
+        "unitKey": "L5.12/microReading::cc"
+      },
+      {
+        "answer": "Allocating more public tax revenue to preventive healthcare mitigates hospital crowding and supports equitable community health.",
+        "evidence": "中文要求：将更多公共税收划拨给预防性医疗，能够减轻医院拥挤并促进公平的社区健康。句法主干：动名词短语作主语（Allocating...）+ 单数并列谓语（mitigates... and supports...）。",
+        "note": "Uses singular verb 'mitigates' with the gerund subject and adjective 'equitable' before 'community health', excluding distractors 'mitigate hospital' and 'equitably community'.",
+        "unitKey": "L5.12/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "False health rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public trust.",
+        "evidence": "中文要求：虚假健康谣言在网上迅速泛滥；若放任不管，此类不实信息对公众信任极为有害。句法主干：独立句1（False health rumours proliferate rapidly online;）+ 状语与独立句2（left unchecked, such misinformation proves deeply detrimental to public trust.）。",
+        "note": "Uses intransitive active 'proliferate rapidly online;' with semicolon and 'detrimental to', excluding distractors 'are proliferated' and 'detrimentally to'.",
+        "unitKey": "L5.12/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Funding free local museums preserves cultural heritage and builds a more cohesive and sustainable city.",
+        "evidence": "中文要求：资助免费地方博物馆既能保护文化遗产，又能构建更具凝聚力和可持续性的城市。句法主干：动名词短语作主语（Funding free local museums）+ 单数并列谓语（preserves... and builds...）。",
+        "note": "Uses singular verb 'preserves' with the gerund subject and adjective 'a more cohesive and sustainable city', excluding distractors 'preserve cultural' and 'cohesively city'.",
+        "unitKey": "L5.12/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "allocate",
+        "evidence": "选择将公共资金划拨给偏远乡村数字课堂 -> Choosing to [0] public funds to rural digital classrooms",
+        "note": "'allocate ... to' means '将……划拨给……' and fits after 'Choosing to'.",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "equitable",
+        "evidence": "从而确保偏远乡村儿童享有更加公平合理的学习机会 -> ensures more [1] learning opportunities for children in remote villages.",
+        "note": "'equitable' means '公平合理的' and modifies 'learning opportunities'.",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "2",
+        "evidence": "assign government money to <-> allocate public funds to",
+        "note": "'allocate public funds to' paraphrases 'assign government money to'.",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "reduce severe disaster risks <-> mitigate disaster risks",
+        "note": "'mitigate disaster risks' paraphrases 'reduce severe disaster risks'.",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "harmful and damaging to <-> detrimental to",
+        "note": "'detrimental to' paraphrases 'harmful and damaging to'.",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "multiply and spread wildly <-> proliferate rapidly",
+        "note": "'proliferate rapidly' paraphrases 'multiply and spread wildly'.",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "unitId": "L4.8",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "连读失爆讲解与拼写口诀清晰实用；例句有整句译文，唯municipal和scheme未单独标词义。",
+        "itemId": "L4.8/slide/L4.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "跨区抢读策略明确好懂，快测解析到位；例句中outlast、conventional、tar缺逐词注释。",
+        "itemId": "L4.8/slide/L4.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四步精听法清晰可操作，衔接L4.7单复数考点，解析把phenomenon单复数讲得很透彻。",
+        "itemId": "L4.8/slide/L4.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分与双c双m拼写提示清晰实用，词义准确，契合本课听力拼写目标。",
+        "itemId": "L4.8/vocab/starter:rvocab:0005",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解与音标释义清楚，同义提示eco-friendly直观易懂。",
+        "itemId": "L4.8/vocab/starter:rvocab:0519",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、词根及高频同义替换提示明确，帮助建立听力替换意识。",
+        "itemId": "L4.8/vocab/v6:vocab:L4.8:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确提示ph发音与不规则复数phenomena，紧扣Part 4高频易错点。",
+        "itemId": "L4.8/vocab/starter:rvocab:2350",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点出maintain变maintenance的元音拼写变化，针对性强、易记。",
+        "itemId": "L4.8/vocab/starter:listen:0275",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆分清晰，特意提醒结尾不发音字母ue，减少听写拼错。",
+        "itemId": "L4.8/vocab/starter:listen:0093",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提醒不发音但必写的u，并给同义词warranty，音义拼写覆盖完整。",
+        "itemId": "L4.8/vocab/starter:listen:0107",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "区分统计数据作复数与统计学作单数的用法，对听力语法双保险很有帮助。",
+        "itemId": "L4.8/vocab/starter:listen:0175",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "数十个C1/C2专业词无逐词注释（如bitumen、retrofit），且多句超35–46词，难度骤升。",
+        "itemId": "L4.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组替换紧扣本课核心词，upkeep缺独立注释，第3组标「反义否定」若简释防漏=不漏会更清楚。",
+        "itemId": "L4.8/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣首张幻灯片例句与目标词，语音提示精准指出辅元连读与to弱读，坡度自然。",
+        "itemId": "L4.8/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词与难度合适，但语音提示用「清擦音簇」「央元音」等偏专业术语，A2/B1较难直观理解。",
+        "itemId": "L4.8/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "冠词单复数语法提示清晰有效，唯句中intriguing与logs无注释，但不影响精准作答。",
+        "itemId": "L4.8/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令要求选「时态与否定陷阱」限定词，但句中无否定词，答案却是动词surprised与both，误导作答。",
+        "itemId": "L4.8/drill/4:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 2
+        },
+        "vetoes": [
+          "L-INSTRUCTION-UNCLEAR"
+        ]
+      },
+      {
+        "comment": "三空紧扣目标词与L4.7考点，解析全面；少数词如audit、thermal无注释但不妨碍定位。",
+        "itemId": "L4.8/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音稿与选项含多处无注释C1/C2词（acoustic、pollinators、off guard等），拉高理解门槛。",
+        "itemId": "L4.8/drill/6:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "大量高阶词无注释（lush、thrives、scorched等），且解析用「索引0/4/2」不直观。",
+        "itemId": "L4.8/drill/7:matching",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与句型拆分清楚，综合复用5个本课目标词，支架充分、衔接流畅。",
+        "itemId": "L4.8/drill/8:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为第四阶听力通关综合课，聚焦连读失爆语音、跨区抢读策略与精听SOP，复习L4.7单复数规则并补充phenomenon/statistics词形，未引入新语法点（无双新语法问题）。主要障碍在于微阅读、Part 3单选与配对题中堆砌大量无注释的C1/C2建筑植物专业词及超长句，且drill 4指令与答案错配（「时态与否定陷阱」与实际目标词不符），建议降低非目标词难度、补充词汇注释并修正drill 4题干。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

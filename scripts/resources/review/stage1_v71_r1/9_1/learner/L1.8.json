@@ -1,0 +1,215 @@
+{
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和拼写讲解很清楚；解析给出分音节拼法但未直指 Febrary 漏写 u，略可补充。",
+        "itemId": "L1.8/slide/L1.8_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "规则清晰、例词均有中文注释，解析逐一排除两个错项，对新手非常友好。",
+        "itemId": "L1.8/slide/L1.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题目清楚易懂，但讲解把名词 prize 归入“动词浊尾音 /z/”括号示例里，略易混淆。",
+        "itemId": "L1.8/slide/L1.8_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与中文释义完整，明确点出不发音字母 d，紧扣本课拼写难点。",
+        "itemId": "L1.8/vocab/L1.8_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音标及重音提示清晰，强调两个 r 很实用，难度契合 A2–B1 水平。",
+        "itemId": "L1.8/vocab/L1.8_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "3 音节划分与第 2 音节重音清晰，提醒首字母大写，便于巩固月份拼读。",
+        "itemId": "L1.8/vocab/L1.8_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标和重音明确，专门提示 eu 元音顺序，直击中国学生常见拼写痛点。",
+        "itemId": "L1.8/vocab/L1.8_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与中文释义清楚，双写字母 l 的拼写提示实用，词汇难度衔接自然。",
+        "itemId": "L1.8/vocab/L1.8_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰区分后缀 -ance 与 -ence，音标和重音提示到位，贴合听力高频词。",
+        "itemId": "L1.8/vocab/L1.8_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英文均标明不可数，并提醒双写 g 与不加 -s，与本课语法点高度呼应。",
+        "itemId": "L1.8/vocab/L1.8_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明不可数并对比动词 advise /z/，一举串联拼写、语法与语音辨析。",
+        "itemId": "L1.8/vocab/L1.8_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "短文篇幅和难度适中、目标词全覆盖，但解析引用的第三句与原文措辞不一致，对照时略感困惑。",
+        "itemId": "L1.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "每组词均配音标与中文，/l/ 与 /r/ 发音提示具体，/s/ 与 /z/ 可略补清浊辨别法。",
+        "itemId": "L1.8/drill/0:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长适中、目标明确，提示覆盖大写与易漏字母；若错答可补充具体词的拼写点拨。",
+        "itemId": "L1.8/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句型简单、生词全覆盖，准确提醒不可数不加 -s；若顺带提示 advice 尾音 -ce 更好。",
+        "itemId": "L1.8/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语境复现微阅读表达，提示兼顾冠词方位结构与 -ance 拼写，指引非常清楚。",
+        "itemId": "L1.8/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和句型公式清晰，干扰项精准考查主谓一致与不可数名词，坡度平缓。",
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "承接上题适当加长，明确提示地点状语后置以避开中式语序；可略补不可数不加 -s 提醒。",
+        "itemId": "L1.8/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧承 L1.7 拼读训练，仅引入 1 个新语法点（不可数名词不加 -s、不接 a/an 及数量搭配），星期月份大小写属拼写规范、/l/-/r/ 与 /s/-/z/ 属语音收官，A2–B1 负荷适中、词句复现流畅。两处细节可打磨：微阅读解析误引第三句原文，以及第三张看板将名词 prize 归在“动词浊尾音 /z/”示例括号内。",
+      "newGrammarPoints": [
+        "不可数名词的数与限定词用法（绝不加 -s、不接 a/an，可用 some 或 a piece of）"
+      ],
+      "vetoes": []
+    }
+  }
+}

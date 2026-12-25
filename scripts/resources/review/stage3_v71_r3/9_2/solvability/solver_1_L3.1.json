@@ -1,0 +1,124 @@
+{
+  "solver": 1,
+  "unitId": "L3.1",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Mangrove roots filter dirty runoff and protect nearby coral reefs.",
+        "note": "'the protection of coastal reefs' corresponds to 'protect nearby coral reefs' via noun-to-verb conversion (protection -> protect) and synonym substitution (coastal -> nearby coral).",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Dense mangrove habitats shelter coral-reef fish, shrimp, and crabs along tropical shores.",
+        "note": "'coral-reef fish, shrimp, and crabs' are specific marine animals, which map to the hypernym 'saltwater marine wildlife'.",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "tidal water levels in the bay did not vary noticeably during calm months",
+        "note": "'did not vary noticeably' (negation + antonym) has the same polarity and meaning as 'stayed quite stable'.",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "When ripe seeds drop at low tide, they develop roots as soon as they touch soft coastal soil.",
+        "note": "'develop roots as soon as they touch soft coastal soil' paraphrases 'grow roots right away in soft soil where they drop'.",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "collect loose sediment <-> trap drifting mud",
+        "note": "'collect' paraphrases 'trap', and 'loose sediment' paraphrases 'drifting mud'.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "extend the shoreline <-> coastal land expansion",
+        "note": "'extend' maps to nominalization 'expansion', and 'shoreline' maps to 'coastal land'.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "fish, shrimp, and crabs <-> coastal marine creatures",
+        "note": "Hyponym list 'fish, shrimp, and crabs' maps to hypernym 'coastal marine creatures'.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "do not stay near the tree <-> float far away in water",
+        "note": "Negation + antonym 'do not stay near' matches 'float far away'.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3",
+        "evidence": "filter land runoff <-> clean dirty surface water",
+        "note": "'filter' paraphrases 'clean', and 'land runoff' paraphrases 'dirty surface water'.",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "erode the sandy shore <-> gradual shoreline erosion",
+        "note": "Verb-object 'erode the sandy shore' converts to noun phrase 'gradual shoreline erosion'.",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "coastal trees and shrubs <-> shoreline woody plants",
+        "note": "'coastal' maps to 'shoreline', and 'trees and shrubs' maps to hypernym 'woody plants'.",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "far from uncommon <-> quite widespread",
+        "note": "Double negative 'far from uncommon' means common / 'quite widespread'.",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "At the same time, the thick coastal woods form a safe home where many coral-reef fish, shrimp, and crabs grow away from large ocean fish.",
+        "note": "TRUE: 'safe home where many coral-reef fish, shrimp, and crabs grow' matches 'safe growing area for several kinds of marine wildlife'.",
+        "unitKey": "L3.1/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "When water levels are high, however, fallen seeds do not take root immediately and instead drift far from the parent tree.",
+        "note": "FALSE: the statement claims seeds 'always remain beside the parent tree and root right away' during high tide, which directly contradicts the passage.",
+        "unitKey": "L3.1/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Mangrove roots trap drifting mud that slowly builds small coastal islands.",
+        "evidence": "中文要求：红树根系拦截漂移的淤泥，这些淤泥缓缓形成小型海岸岛屿。句法主干：Mangrove roots (复数主语) + trap (复数谓语) + drifting mud (不可数宾语) + that slowly builds small coastal islands (修饰 mud 的单数谓语定语从句)。",
+        "note": "Excluded distractors 'traps' (wrong agreement with plural 'mangrove roots') and 'which quickly erode' (opposite meaning to 中文提示).",
+        "unitKey": "L3.1/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "Mangroves occupy nearly a third of all tropical coastlines, where salt water floods the ground twice a day.",
+        "note": "TRUE: 'nearly a third of all tropical coastlines' matches 'almost one third of tropical coastlines', and 'floods the ground twice a day' matches 'covers the ground twice a day'.",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Covered in tiny pores, these breathing tubes absorb oxygen directly from the open air. While most upright roots reach up to thirty centimetres in height, certain mangrove species produce tall tubes over three metres high.",
+        "note": "Matches Paragraph A directly; other options either refer to Paragraph B (0, 1) or are absent from Paragraph A (3).",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "In addition, healthy mangrove belts protect sandy shores from heavy storm waves.",
+        "note": "Direct paraphrase in Paragraph B ('sandy shores' -> 'sandy beaches', 'heavy storm waves' -> 'heavy ocean storm waves').",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "When seeds drop at low tide, they hit bare mud and grow roots quickly in the exact spot where they fall. (Neither Paragraph A nor Paragraph B mentions cold ocean currents, warm tropical rivers, or seed survival times in them.)",
+        "note": "NOT GIVEN: there is no comparison of seed survival duration between cold ocean currents and warm tropical rivers anywhere in the passage.",
+        "unitKey": "L3.1/drill/5:multi_question_passage::q4"
+      }
+    ]
+  }
+}

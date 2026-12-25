@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "comprising [七/八] distinct stages（注意 comprise 直接接宾语，绝不写 comprise of！）",
+        "note": "comprise 为及物动词，直接接宾语，不能加 of；consist of 不能用被动语态 is consisted of。",
+        "unitKey": "L5.5/slide/L5.5_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "流程图一律用一般现在时（恒常规律），但主被动必须看谁在动：... 自然水循环/昆虫鱼类生命周期图：... 必须用主动语态（... The larva hatches and emerges）！",
+        "note": "生命周期图描述自然规律，应使用一般现在时主动语态（hatches... feeds on）。",
+        "unitKey": "L5.5/slide/L5.5_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "承上启下分词壳：Once sorted and crushed, the plastic shreds are washed thoroughly to remove impurities.（省掉重复的主语和 is/are，直接拿 7.5 分 GRA！）",
+        "note": "Once + 过去分词（withered）省略了主语 the tea leaves 和系动词 are，主句主语必须保持一致为 the tea leaves。",
+        "unitKey": "L5.5/slide/L5.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Overall, geothermal power production is a continuous cyclical process comprising six interconnected stages... Once forced through permeable volcanic fissures, the pressurized water absorbs intense thermal energy... Surface water... is filtered and purified... prior to being pumped... high-pressure steam spins a generator turbine.",
+        "note": "范文 Overall 段交代了闭环性质（continuous cyclical process）与总阶段数（six interconnected stages），主体段结合分词壳（Once forced, prior to being pumped）与定语/状语从句灵活切换一般现在时被动与主动语态。",
+        "unitKey": "L5.5/microReading::cc"
+      },
+      {
+        "answer": "Overall, the diagram illustrates a linear manufacturing process comprising seven main stages, beginning with raw clay extraction.",
+        "evidence": "中文提示：总体而言，该图展示了一个包含七个主要阶段的线性制造流程，始于黏土开采。句法主干：Overall, the diagram illustrates [a linear manufacturing process] [comprising seven main stages], [beginning with raw clay extraction].",
+        "note": "排除错误干扰项 comprising of seven 和过去时态 began with clay。",
+        "unitKey": "L5.5/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Once sorted by colour and crushed into shreds, the recycled plastic is thoroughly washed to purify the raw material.",
+        "evidence": "中文提示：回收塑料一旦按颜色分拣并粉碎成碎片，就会被彻底清洗以提纯原料。句法主干：Once sorted by colour and crushed into shreds, the recycled plastic is thoroughly washed to purify the raw material.",
+        "note": "排除干扰项 once sorting（应用过去分词表被动）和 washes thoroughly（塑料作主语应用被动语态）。",
+        "unitKey": "L5.5/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Subsequently, the finished bottles are labelled prior to being packaged and distributed to retail supermarkets.",
+        "evidence": "中文提示：随后，成品瓶子在被包装并配送到零售超市之前，会贴上产品标签。句法主干：Subsequently, the finished bottles are labelled prior to being packaged and distributed to retail supermarkets.",
+        "note": "排除干扰项 prior to package 和 are distributing，prior to 为介词，后接动名词被动形式 being packaged and distributed。",
+        "unitKey": "L5.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "condense",
+        "evidence": "海洋表层水受热蒸发并在高空遇冷凝结成雨滴；After rising vapour begins to [0] into rainfall",
+        "note": "词库中表示“凝结”的动词原形为 condense，与 begins to 构成不定式。",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "distributed",
+        "evidence": "最终通过市政管网被安全输送至千家万户；reservoir water is purified and [1] to urban households.",
+        "note": "词库中表示“输送/配送”的过去分词为 distributed，与 is purified 并列构成一般现在时被动语态。",
+        "unitKey": "L5.5/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "3",
+        "evidence": "consists of eight stages <-> comprises eight stages",
+        "note": "consist of 的同义及物动词替换为 comprise（不加 of）。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "after that step <-> subsequently",
+        "note": "表示“在那一步之后/随后”的同义副词为 subsequently。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "before it is packed <-> prior to being packaged",
+        "note": "before + 被动从句的同义介词短语结构为 prior to being + 过去分词。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "sent out to shops <-> distributed to retailers",
+        "note": "sent out（配送）对应 distributed，shops（商店）对应 retailers（零售商）。",
+        "unitKey": "L5.5/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

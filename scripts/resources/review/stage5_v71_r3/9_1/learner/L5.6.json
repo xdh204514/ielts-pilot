@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.6",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书与指令清楚，但自测含 shortages、collisions 等未注词，且解析先用了未定义的 TR。",
+        "itemId": "L5.6/slide/L5.6_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书与解析清晰并解释了 TR，但自测选项含 stamina、municipal 等多个未注超纲词。",
+        "itemId": "L5.6/slide/L5.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三类限定词清楚易懂，自测句式平易，仅作答前未注 optional/voluntary，解析已补释义。",
+        "itemId": "L5.6/slide/L5.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 ex+ceed 拆解清晰，音标、释义与大作文常用搭配完整，容易理解记忆。",
+        "itemId": "L5.6/vocab/lex:read:exceed",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，音标释义明确，搭配贴合本课单一手段审题语境，难度合适。",
+        "itemId": "L5.6/vocab/v6:vocab:L5.6:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义和重音清楚，但提示中 workable、alternative 未标中文，缺少词根助记。",
+        "itemId": "L5.6/vocab/lex:read:viable",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音、中文释义与搭配 a superficial fix 清楚实用，若补上词根拆解会更易记忆。",
+        "itemId": "L5.6/vocab/v6:vocab:L5.6:04",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "希腊词源 holos 助记直观，重音、释义与搭配完整，贴合本课综合施策表达。",
+        "itemId": "L5.6/vocab/v6:vocab:L5.6:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰标注动词词性与接名词/that 从句用法，直接帮我避开词性误用，非常实用。",
+        "itemId": "L5.6/vocab/v6:vocab:L5.6:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示常用复数并替换 bad points，精准契合 A2–B1 写作提分需求，清晰易记。",
+        "itemId": "L5.6/vocab/v6:vocab:L5.6:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且配全文译文，题干解析清晰；但长难句密集（句均约26词），个别 B2 词未单注。",
+        "itemId": "L5.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书1，生词与坡度友好；但提示直接剧透整句答案，未解释干扰项错因。",
+        "itemId": "L5.6/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与词汇衔接板书2很顺畅，解析直指单数谓语与 rather than 固定搭配错因。",
+        "itemId": "L5.6/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧贴板书3，提示点破 While 不加 but 及情态动词后用原形 mandate，很有帮助。",
+        "itemId": "L5.6/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文因果链与目标词对应清楚，仅需填两空难度可控；但模板句达30词较长且缺干扰项错因解析。",
+        "itemId": "L5.6/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课目标词做改写，配中文与规则标签较清晰；但题干含 symptoms、comprehensive 略超纲。",
+        "itemId": "L5.6/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令、原题注释和自查清单明确；但前面未专门教开头段结构，范文缺中文译文且含若干未注 B2 词。",
+        "itemId": "L5.6/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课以 Task 2 审题策略为主，新引入的语法表达仅 A rather than B 比较结构（其余动名词主语、while/whereas 等属已学复现），无语法过载；从 L5.5 过渡到本课整体坡度合理，指令均清晰易懂。主要改进点：标题提及“考官四维评分红线”但正文只讲了 TR（且板书1解析提前出现未定义的 TR），板书1–2自测选项及范文含少量未注 B2/C1 生词，句型重组第0题与因果链缺少干扰项错因解析。",
+      "newGrammarPoints": [
+        "A rather than B 比较结构"
+      ],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "solver": 2,
+  "unitId": "L3.2",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "按视觉辨识度把定位锚点分三级：【一级铁锚】数字、温度、百分比与大写专名（如 3 °C / UHI），在段落中一眼跳出且几乎不改写；【二级铜锚】具体材料与器物名词（如 asphalt / concrete），很难用宽泛词替掉；",
+        "note": "1 to 6 °C 为温度数字（一级铁锚），asphalt 为具体材料名词（二级铜锚）。",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "【四大顺序题型】填空题、T/F/NG 判断题、单选题与句首配句尾，答案严格按原文先后顺序出现，可用上下题锚点夹逼定位；",
+        "note": "摘要填空题、正误判断题与细节单选题均属于四大顺序题型。",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "原文写『The urban heat island effect becomes stronger at night when wind speed drops.』，若题干改为『The effect grows weaker on calm nights.』；定位后必须立刻剥离修饰语，抓出全句的【主语核心词—谓语动词—宾语核心词】主干，核对动作方向、程度强弱与比较关系是否被题干悄悄篡改。",
+        "note": "at night when wind speed drops 对应 on calm nights（定位锚点命中），但 becomes stronger 被篡改为 grows weaker（强弱方向相反）。",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Because these heavy building materials release stored warmth much more slowly than trees, the heat island effect grows strongest at night when winds are weak.",
+        "note": "重型建筑材料（concrete walls 和 dark asphalt paving）释放白天吸收的太阳热量非常缓慢，导致无风夜晚热岛效应最显著。",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "answer": "2,3,5",
+        "evidence": "句法主干：surfaces (主语核心名词, index 2) + absorb (谓语动词, index 3) + sunlight (宾语核心名词, index 5)。",
+        "note": "tokens: 0=Dark, 1=asphalt, 2=surfaces, 3=absorb, 4=intense, 5=sunlight, 6=across, 7=modern, 8=cities.",
+        "unitKey": "L3.2/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "句法主干：urbanisation (主语核心名词, index 1) + replaces (谓语动词, index 2) + vegetation (宾语核心名词, index 4)。",
+        "note": "tokens: 0=Rapid, 1=urbanisation, 2=replaces, 3=natural, 4=vegetation, 5=with, 6=dense, 7=concrete, 8=blocks.",
+        "unitKey": "L3.2/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "give off extra heat ↔ release additional warmth",
+        "note": "give off 对应 release，extra heat 对应 additional warmth。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "nearby countryside ↔ surrounding rural areas",
+        "note": "nearby 对应 surrounding，countryside 对应 rural areas。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "trees, grass, and crops ↔ natural vegetation",
+        "note": "trees, grass, and crops（具体植物列举）概括为 natural vegetation（自然植被）。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "when there is little wind ↔ during calm weather",
+        "note": "when there is little wind（几乎无风时）同义改写为 during calm weather（平静无风的天气期间）。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "During warm daylight hours, incoming solar energy behaves very differently in towns and farmland. In open rural regions, a large share of solar heat evaporates water from moist soil and living vegetation, keeping ground surfaces cooler. Cities hold far less open soil and greenery, so urban roofs and asphalt roads absorb most incoming sunlight. Without enough natural moisture to cool the air, city surface temperatures climb sharply during summer afternoons.",
+        "note": "原文仅讨论城市与乡村表面对太阳能的吸收、蒸发与温度变化，完全未提及市政当局的经费支出及道路维修或公园维护费用，故为 NOT GIVEN（按标准 TFNG 选项顺序 TRUE=0, FALSE=1, NOT GIVEN=2）。",
+        "unitKey": "L3.2/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "In rural areas, solar energy evaporates water from vegetation and moist soil.",
+        "evidence": "对应中文要求：在乡村地区，太阳能从植被和湿润土壤中蒸发水分。句法主干：solar energy (S) + evaporates (V) + water (O)。",
+        "note": "主语 solar energy 为不可数名词单数概念，故谓语动词选用第三人称单数 evaporates water，排除干扰项 evaporate water 与 concrete walls absorb。",
+        "unitKey": "L3.2/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "Because concrete walls and dark roofs release stored warmth much more slowly than living trees do, urban centres can remain around three degrees Celsius warmer than nearby countryside after sunset.",
+        "note": "原文为 release stored warmth much more slowly（慢得多），题干改为 lose heat faster（更快），与原文直接矛盾，选 FALSE（index 1）。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Weather experts observe that this temperature gap becomes most obvious at night when wind speeds drop.",
+        "note": "temperature gap 对应 urban heat differences，most obvious 对应 stand out most clearly，at night when wind speeds drop 对应 during calm nights，选 TRUE（index 0）。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph C: Motor vehicles, factories, and both industrial and domestic cooling units discharge steady streams of waste heat into narrow streets.",
+        "note": "Paragraph C 明确提及 domestic cooling units（对应 domestic cooling equipment）排放 waste heat 到街道，选项中 Paragraph C 位于索引 1。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: Across rural valleys, much of the sun's energy evaporates moisture from crops, grass, and damp soil, creating steady natural cooling.",
+        "note": "植物与湿润土壤中的水分蒸发消耗了大量太阳能量，从而形成稳定的自然降温。",
+        "unitKey": "L3.2/drill/5:multi_question_passage::q4"
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "unitId": "L5.11",
+  "stageId": "stage_5",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "Lawmakers should legislate against junk-food adverts to tackle these root causes, while subsidising fresh fruit for low-income families.",
+        "ambiguous": true,
+        "counterArgument": "使用完全相同的 5 个目标词块且无需使用任何干扰词块，可将目的状语词块 \"to tackle these root causes,\" 置于主句谓语短语之后、\", while subsidising...\" 分词从句之前，组成 \"Lawmakers should legislate against junk-food adverts to tackle these root causes, while subsidising fresh fruit for low-income families.\"。该语序在英语语法上完全正确（主语 Lawmakers 清晰兼作 while subsidising 的逻辑主语，且 \", while + V-ing\" 在本课 microReading 中亦同样使用，逗号落点自然无误），语义忠实于中文提示（英语中目的不定式常后置于主句动词短语后而非像中文一样必须前置）。在未查看或隐藏 grammarHint 的作答场景下，学生完全可能拼出这一自然且符合雅思写作标准的正确语序，若仅按唯一标准句判错则存在真实歧义。",
+        "unitKey": "L5.11/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L5.11/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

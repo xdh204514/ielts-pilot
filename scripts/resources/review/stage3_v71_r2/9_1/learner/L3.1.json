@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.1",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与板书拆解清晰，例句友好，生词均有中文对应，解析讲透了词性转换和干扰项排除。",
+        "itemId": "L3.1/slide/L3.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "上下义归纳通俗易懂，解析清楚；仅干扰项 migratory 未提前注释，但靠 birds 仍可排除。",
+        "itemId": "L3.1/slide/L3.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚，解析精准点出极性看反与过度限定陷阱；小测中 steady、stable 未前置注释。",
+        "itemId": "L3.1/slide/L3.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、词性与释义齐全，补充了重音位置和海岸红树林语境，清晰好记。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确，还直接关联了本课上下义考点（与 trees 并列归为海岸植物），很实用。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明了三音节重音及不可数名词属性，释义清晰，能帮学生避免单复数误用。",
+        "itemId": "L3.1/vocab/lex:listen:scene_environment_wildlife:sediment",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 shore+line 构词拆解好记，还附带了 coast 等常见同义替换提示。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确提示重音在第二音节，释义贴合海岸冲蚀场景，清晰易懂。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音清楚，直接给出 aerial roots 气生根搭配，方便阅读直接套用。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合植物气孔与皮肤毛孔说明词义，形象直观，无理解障碍。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 run+off 拆解词义直观好记，与本课生态阅读语境高度契合。",
+        "itemId": "L3.1/vocab/v6:vocab:L3.1:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法角色拆分与全篇译文友好，理解题解析透彻；但 hardy、thrive、ripe、vital 缺行内注释。",
+        "itemId": "L3.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对紧扣微阅读与四大变形，上手轻松；但 extend 配 expansion 非严格同根转换，未作说明。",
+        "itemId": "L3.1/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "比基础配对稳步进阶；widespread 此前未注释，far from uncommon 缺双重否定拆解。",
+        "itemId": "L3.1/drill/1:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "分步定位提示明确，词汇多复现前文无生词负担，解析附译文并讲清上下义与近义对应。",
+        "itemId": "L3.1/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "引导提示清晰，紧扣反义否定考点；但 exposed 与动词 root 缺注释，解析英文原句未译。",
+        "itemId": "L3.1/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英文提示清晰，主谓一致与定语从句衔接自然；若补充解释干扰块 erode 的语义排除会更好。",
+        "itemId": "L3.1/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位清楚，但无译文且 species、occupy、absorb 等未注释，首次考未提及且解析原句未译。",
+        "itemId": "L3.1/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读四大同义替换策略，未引入新语法点（定语从句、状语从句与分词修饰均沿用第二阶基础），整体指令清晰、主题连贯、坡度合理。主要待改进处是微阅读与双段精练中存在较多未注释的 B2 生词（如 hardy、thrive、species、occupy、absorb、stems 等），以及末题首次考查 NOT GIVEN 前缺少引导练且部分解析未附原句译文。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

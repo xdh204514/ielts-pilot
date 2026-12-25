@@ -1,0 +1,73 @@
+{
+  "lessonId": "L1.5",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s1",
+        "note": "作答：选第1项“Commuters travel.”。例句中 During / from / across / by 四个介词短语剥离后主干清晰；commuters 可由本课目标词 commute 推出，rush hours 虽略偏 B1 但不影响识别 During... 介词短语和作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s2",
+        "note": "作答：选第3项“因为 stations 属于介词 near 的修饰挂件，真正的主语是单数 facility”。题干已明示 attracts 是单数动词，结合本课主谓分离括号法可顺畅判断主语为单数 facility。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/slide/L1.5_s3",
+        "note": "作答：选第2项“Pedestrians walk across busy streets without traffic signals.”。中文题干已给出“交通信号”对应 traffic signals，按本课“先立主谓宾，后挂地点和方式”语序规则即可顺畅选出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L1.5/microReading",
+        "note": "作答：选第3项“A public sports facility serves busy office workers.”。虽然靠“剥离 Near... 和 with... 介词短语”的规则能机械选出第2句主干，但作为 A2 水平考生阅读整段微阅读原文时，多处未注释的 B1-B2/C1 超纲词（如 dusk、shaded、terminal、vehicles、financial、residents）直接妨碍对原文句意的理解，尤其 terminal 就在被考查的目标句中。",
+        "stuckWords": [
+          "dusk",
+          "shaded",
+          "terminal",
+          "vehicles",
+          "financial",
+          "residents"
+        ]
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L1.5/drill/0:svo_spotter",
+        "note": "尝试作答：主语核心名词 cost，谓语动词 remains。作为 A2 考生，跳过 of... 和 in... 后剩下 remains affordable，但 remains（B1）和 affordable（B2）均未注释且超出 A2 词汇范围，且 remains 以 -s 结尾容易与复数名词混淆，不认识这两个词时无法确定哪个是真谓语动词、整句在说什么。",
+        "stuckWords": [
+          "remains",
+          "affordable"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/1:svo_spotter",
+        "note": "作答：主语核心名词 Commuters，核心谓语动词 travel。剥离 on the outskirts、across the district、without delay 三个介词挂件后主干清楚，Commuters 由本课目标词 commute 派生且在概念1例句中出现过，travel 为基础词，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "note": "作答：residents + in quiet suburbs + commute + to the business district + by subway + every morning（句首 residents 需注意首字母大写）。因中文提示已给出“居民”，residents 不构成理解障碍，可按“主语+定语挂件+动词+地点/方向+方式+时间”顺畅拼出（并排除 commutes 和中式语序干扰项）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "note": "作答：the new fitness facility + near the subway station + attracts + many pedestrians。中文提示给出了“健身”和“吸引了”，结合本课单复数主谓一致规则可顺畅排除 attract 和 many pedestrian 干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.5/drill/4:causal_chain_builder",
+        "note": "作答：[0] convenient，[1] outskirts，[2] commute。三个空位均可结合中文链条前两步与本课目标词顺畅填入；小瑕疵是 smoothly 对 A2 略偏高（但不影响选词），且中文因果链第3条“中心商业区保护行人安全”在英文句子模板中并未体现。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

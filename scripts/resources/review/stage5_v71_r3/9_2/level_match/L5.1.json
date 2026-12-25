@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.1",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/slide/L5.1_s1",
+        "note": "能顺利理解题干与选项，选出第 1 项（波兰和西班牙上升、丹麦下降，波兰最终领先，且不含具体百分比）。所有词汇均为 B2 常见词或本课目标词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/slide/L5.1_s2",
+        "note": "能顺利按四槽位改写公式排除改变了核心统计对象的干扰项（households recycling / residents buying），选出第 2 项（factories producing glass）。词汇与语法均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/slide/L5.1_s3",
+        "note": "能理解客观对比要求，结合数据（私家车下降、铁路不变）选出第 3 项（Conversely, car travel declined steadily ... while rail usage remained unchanged）。本课目标词 conversely 已在讲解中给出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/microReading",
+        "note": "能读懂示范短文，定位 2000 年数据（private cars 52%, train 24%, local buses 21%），选出「私家车出行」。文中 illustrates, proportion, upward trajectory, outstripping, predominant, conversely 均为本课 targetVocab，其余词汇在 B2 水平范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/0:dual_mode_sentence_builder",
+        "note": "能按中文提示与四槽位语序拼出完整句子：The line graph illustrates shifts in the proportion of households using clean energy across three European nations over two decades. 能够识别并排除被动语态和时间状语错误干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/1:dual_mode_sentence_builder",
+        "note": "能拼出完整句子：Overall, solar power generation followed a steady upward trajectory, whereas coal usage declined steadily. 能够排除含具体数字及主观原因推断和词性错误的干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/2:dual_mode_sentence_builder",
+        "note": "能拼出完整句子：Conversely, online shopping expanded rapidly, eventually outstripping physical shops to become the predominant sales channel. 分词结构作结果状语与示范文一致，符合 B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/3:svo_spotter",
+        "note": "题目要求明确，能识别主语中心名词 graph、核心谓语动词 illustrates 与宾语中心名词 shifts。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/4:paraphrase_reflex",
+        "note": "指令清晰，能准确完成四组同义改写配对（shows changes in ↔ illustrates shifts in；the percentage of ↔ the proportion of；between 2000 and 2020 ↔ over a twenty-year period；the largest category ↔ the predominant category）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.1/drill/5:paragraph_writing",
+        "note": "能看懂折线图数据趋势（Denmark 24→79 升至最高，Spain 14→64 持续上升并反超 Poland，Poland 31→19 持续下降）并按要求写出 1 句首段改写 + 2 句不含具体数字、使用 upward trajectory 和 predominant 的 Overall 段落，词数控制在 45–95 词范围内。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

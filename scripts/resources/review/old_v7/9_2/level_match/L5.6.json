@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.6",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s1",
+        "note": "作答选第3项（反驳绝对限定词：承认严罚能有效震慑违规，但指出须配合驾驶培训与道路安全设计才能多维治本）。题干与选项词汇均为B1-B2基础词汇，targetVocab（superficial, viable, holistic）已在讲解区结合语境和中文注释讲清，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s2",
+        "note": "作答选第2项（横向对比小学阶段的语音模仿优势与中学阶段的课业挤压短板，论证提早引入外语启蒙更为可行）。选项清晰，targetVocab（shortcoming, outweigh）已有中文说明，例句中的equitable结合后文for all citizens及前文excludes low-income families也可理解，不影响作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s3",
+        "note": "作答选第1项（强制摊派无偿时长易把真诚助人异化为凑学分的形式主义，还会挤占高中生繁重的备考与睡眠时间）。题干已对mandatory加注中文（强制），无超纲生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/microReading",
+        "note": "作答选第3项（先承认涨税能短期抑制非必要休闲自驾，再指出缺乏公交替代时单靠重税只是治标，顺势引出综合交通方案）。短文虽出现discretionary、statutes、punitive、sprawling等偏C1的词，但结合weekend leisure trips、mandate、petrol surcharges、penalise等上下文和targetVocab（exclusive, superficial, viable, mandate, holistic, outweigh, shortcoming），B2考生可顺畅把握论证结构并选出正确答案，未形成真正卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/0:dual_mode_sentence_builder",
+        "note": "拼句：Raising fuel taxes offers only a superficial fix, whereas expanding affordable metro networks provides a more viable solution. 干扰项offer superficial和viably solutions可利用词性与单复数搭配排除，难度匹配B2阶段目标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/1:dual_mode_sentence_builder",
+        "note": "拼句：Rather than relying exclusively on harsh prison sentences, governments should adopt a holistic strategy combining policing with job training. 干扰项rely exclusive和should adopted可用介词后接动名词及情态动词后接原形排除，词汇与语法均在B2范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/2:dual_mode_sentence_builder",
+        "note": "拼句：While volunteering builds civic empathy, high schools should not mandate unpaid labour for all teenagers. 干扰项but high schools（考查避免while...but...连用）与should not mandatory（考查情态动词后接动词原形）设计合理，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/3:causal_chain_builder",
+        "note": "填空：[0] shortcomings, [1] outweigh。句子模板结构为Despite + 名词短语, 主句，其中equity对应中文提示里的“普惠”，两处空位均直接考查本课targetVocab，无超纲词或未教语法。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/4:paraphrase_reflex",
+        "note": "配对：only treats surface symptoms -> offers a superficial fix；practical and workable -> viable；comprehensive and all-round -> holistic；officially force schools to -> mandate schools to。题干解释词均为B1-B2常见词，能顺畅完成匹配。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/5:paragraph_writing",
+        "note": "题目指令与词数要求明确（2-3句、75-105词，允许55-120词，必用superficial和holistic），题干中的imposing heavy fines、littering、illegal dumping均属B2阶段可理解词汇。可按“背景改写+承认重罚短期有限作用但治标+提出需结合教育与设施的综合方案”完成开头段写作，无障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "unitId": "L4.7",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和解析都很清楚，空降小标题策略实用；例句有完整译文，仅题干中 retain 等词未注释但不影响理解。",
+        "itemId": "L4.7/slide/L4.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "路标归类清晰，解析同义替换到位；题干中 fatal、absence 等超纲词未提前注释，略增理解成本。",
+        "itemId": "L4.7/slide/L4.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单复数与不可数规则实用，解析点出拼写误区；题干 flightless、introduced 未注释但不影响作答。",
+        "itemId": "L4.7/slide/L4.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分与词根提示清晰，结尾 -tor 易错拼写提醒对听力填空很有帮助。",
+        "itemId": "L4.7/vocab/v6:vocab:L4.7:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义、音标与词根联想清晰好记，贴合 Part 4 生态主题，难度适中。",
+        "itemId": "L4.7/vocab/starter:listen:0301",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根助记生动，还标明了不可数名词属性，与本课单复数避坑点呼应紧密。",
+        "itemId": "L4.7/vocab/starter:listen:0297",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分和词根释义清楚，补充了高频搭配 vulnerable to，非常实用。",
+        "itemId": "L4.7/vocab/starter:rvocab:0532",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词直白易记，直接点出同义词 disadvantage 及路标作用，便于考场反应。",
+        "itemId": "L4.7/vocab/starter:rvocab:2524",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根助记清楚，释义覆盖候鸟迁徙与人口移居两个常见考境。",
+        "itemId": "L4.7/vocab/starter:listen:0302",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由常见词 moist 推导很轻松，明确标注不可数必拼词，切合本课目标。",
+        "itemId": "L4.7/vocab/v6:vocab:L4.7:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "学术词用 sed≈sit 联想降低记忆门槛，标明不可数属性，对听力拼写实用。",
+        "itemId": "L4.7/vocab/starter:listen:0310",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干解析清楚，但长句达44词且密布 brackish、avian、silt 等大量无注释超纲词，坡度骤升。",
+        "itemId": "L4.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义配对实用，坡度合适；但 feral、retain 未提前注释，且第3组标为“反义否定”不够准确。",
+        "itemId": "L4.7/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写指令清晰，句长和生词复用恰当；语音提示点出不可数不加 -s 很实用，仅“摩擦音衔接”术语略专业。",
+        "itemId": "L4.7/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与语法提示清晰，能直接帮我避开漏写 -s 的坑；句中 ground-nesting、feral 未在词汇卡注释。",
+        "itemId": "L4.7/drill/2:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长适中、指令清楚，但 retain、concrete 无词汇卡注释；提示称“无不定冠词即锁定不可数”略不够严谨。",
+        "itemId": "L4.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与词块切分清楚，坡度合理；seedlings 无词汇卡注释，提示里提及“表语从句”本课未讲但不妨碍组句。",
+        "itemId": "L4.7/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课以 Part 4 路标词听力策略为核心，仅引入 1 个考场化语法应用点（无冠词可数名词复数 `-s` 与生态不可数名词辨析），drill/4 提及的 that 表语从句仅为旧句型复用，没有多语法超载问题。全课指令清楚、词汇卡和练习题坡度较好，但微阅读（L4.7/microReading）短板突出：单句长达 40–44 词且密集出现 intertidal、brackish、avian、silt、scouring、subsurface、burrowing 等大量无注释超纲专业词，对 A2/B1 学习者坡度骤升，建议精简句长与生词或补充词义注释。",
+      "newGrammarPoints": [
+        "无冠词可数名词复数与生态高频不可数名词辨析"
+      ],
+      "vetoes": []
+    }
+  }
+}

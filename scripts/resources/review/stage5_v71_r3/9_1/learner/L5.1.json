@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.1",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "规则和示例清晰，但检测选项含未讲的 with+V-ing 结构及未注词 expanded，略有坡度，解析清楚。",
+        "itemId": "L5.1/slide/L5.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四槽位对照清晰好上手；选项中的 households/residents 未注词但能靠题干匹配，解析明确。",
+        "itemId": "L5.1/slide/L5.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "避坑红线与 Conversely 用法清楚，例句译文完整，选项与题干对应直观，解析能帮我理清错因。",
+        "itemId": "L5.1/slide/L5.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节切分和双写 l 拼写提醒很实用，是 Task 1 破冰核心高频词，难度适中。",
+        "itemId": "L5.1/vocab/lex:read:illustrate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义、重音和 the proportion of 搭配一目了然，替换 percentage 非常实用，坡度合理。",
+        "itemId": "L5.1/vocab/lex:read:proportion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和 Overall 用法清楚，但四音节 C1 词作为破冰词略偏难，若补词根记忆提示会更好背。",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:03",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词拆解（up+-ward）和常见搭配都很清晰，对 A2/B1 学习者非常友好。",
+        "itemId": "L5.1/vocab/lex:read:upward",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和搭配明确，但四音节 C1 词拼写记忆负担略重，在 Task 1 第一课稍显跳升。",
+        "itemId": "L5.1/vocab/lex:read:trajectory",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "过去式双写 p 提醒很贴心，虽属偏高阶的 C1 词，但音节短、注释清晰，能够跟上。",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音、语义及“句首加逗号”用法讲得清楚，虽属偏学术词但容易直接套用。",
+        "itemId": "L5.1/vocab/v6:vocab:L5.1:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7 个目标词标注全且配全文译文，解析清楚；但单句偏长且后两句提前引入未讲的细节数据句式，坡度稍陡。",
+        "itemId": "L5.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣首段四槽位公式，中文提示词义全覆盖，难度平滑；提示若补一句排除干扰项的理由会更有帮助。",
+        "itemId": "L5.1/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "完美复现 Overall 对比模板，干扰项巧考无数字和禁脑补红线；若提示中顺带点明错因会更透彻。",
+        "itemId": "L5.1/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示把分词主动结果和词性错因讲得很透彻；但正文三页未教现在分词作结果状语，此处突然设坑坡度偏陡。",
+        "itemId": "L5.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确限定“3 个单个中心词且不含修饰词”，不易误点；词汇熟、坡度稳，解析点明主宾中心词。",
+        "itemId": "L5.1/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4 组高频同义替换紧扣首段和 Overall 必备表达，附中文释义与改写类型，直观好练。",
+        "itemId": "L5.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务与自查清单清晰；但范文缺译文，含未注词 adoption/claim 及未讲的 with 复合结构，略偏难。",
+        "itemId": "L5.1/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课核心是 Task 1 首段四槽位改写与 Overall 写作规范，本身偏语篇与词汇替换，并非多语法新授课；仅在 drill/2 实质引入并考查了“现在分词作结果状语”这 1 个新语法点，未触及双新语法否决线。不过 L5.1_s1 选项与 drill/5 范文顺带出现了未讲解的 with+名词+V-ing 复合结构，且生词含 predominant/trajectory/outstrip 等 C1 词、微阅读提前带入细节数据句，作为小作文破冰课坡度略偏紧，但整体指令清楚、支架较全，A2/B1 学习者借助中文译文与提示可以跟上。",
+      "newGrammarPoints": [
+        "现在分词作结果状语（主句后接 V-ing 表主动顺带结果）"
+      ],
+      "vetoes": []
+    }
+  }
+}

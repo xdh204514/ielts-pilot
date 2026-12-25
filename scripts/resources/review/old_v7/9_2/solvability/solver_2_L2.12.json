@@ -1,0 +1,70 @@
+{
+  "solver": 2,
+  "unitId": "L2.12",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "The government grant covers thirty percent of costs—wait, sorry, I meant forty percent for rural startups.",
+        "note": "说话人用 \"wait, sorry, I meant\" 进行了自我修正，将 30% 更正为 40%。",
+        "unitKey": "L2.12/slide/L2.12_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Regional subsidies used to fund stadiums, but actually they prioritize rail infrastructure instead.",
+        "note": "题干询问 Current funding focus（现行重点），而 used to 引出的是过去旧做法，but actually... instead 后才是现行重点。",
+        "unitKey": "L2.12/slide/L2.12_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Top national ______ are clean energy and rural railways. / 查可数复数 -s/-ies（subsidies/priorities/strategies）",
+        "note": "空后系动词为 are，且并列列举了两项（clean energy and rural railways），需用 priority 的正确复数形式 priorities。",
+        "unitKey": "L2.12/slide/L2.12_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Regional authorities originally planned luxury highway tunnels across coastal hills, but actually public rail infrastructure became their top priority instead.",
+        "note": "originally planned 为原定方案，but actually... instead 指出最终头号优先事项是 public rail infrastructure（公共铁路基础设施）。",
+        "unitKey": "L2.12/microReading::cc"
+      },
+      {
+        "answer": "8,13",
+        "evidence": "主句核心主语名词为 strategies（index 8），主句核心谓语动词为 deliver（index 13）；句法主干为 new strategies deliver lasting benefits.",
+        "note": "While subsidies approved last year helped farmers, 为让步状语从句，that upgrade rural infrastructure 为定语从句修饰 strategies。",
+        "unitKey": "L2.12/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "Although financial subsidies strain annual budgets, upgrading rail infrastructure remains a national priority.",
+        "evidence": "中文要求：虽然财政补贴给年度预算带来压力，但升级铁路基础设施依然是一项国家优先事项。句法主干：Although [subject: financial subsidies] [verb: strain] annual budgets, [subject: upgrading rail infrastructure] [verb: remains] a national priority.",
+        "note": "排除干扰项 but upgrading rail infrastructure（although 不与 but 连用）及 remain（动名词短语作主语，谓语需用单数 remains）。",
+        "unitKey": "L2.12/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "0",
+        "evidence": "top priority = the most important issue（同义改写配对）",
+        "note": "top priority（头号优先事项）对应 the most important issue（最重要的问题/事项）。",
+        "unitKey": "L2.12/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "implement regulations = enforce official rules（同义改写配对）",
+        "note": "implement（实施/执行）对应 enforce，regulations（法规）对应 official rules。",
+        "unitKey": "L2.12/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "originally planned = intended at first（同义改写配对）",
+        "note": "originally（最初）对应 at first，planned（计划）对应 intended。",
+        "unitKey": "L2.12/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "crucial = of vital importance（同义改写配对）",
+        "note": "crucial（至关重要的）对应 of vital importance。",
+        "unitKey": "L2.12/drill/5:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

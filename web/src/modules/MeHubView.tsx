@@ -231,7 +231,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold inline-flex items-center gap-1.5 transition"
               >
                 <NotebookPen className="w-4 h-4" />
-                <span>录入剑桥真题模考错题</span>
+                <span>录入限时模考错题</span>
               </button>
               <button
                 type="button"
@@ -322,7 +322,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
         </div>
       )}
 
-      {/* 2. 4,480 VOCAB CATALOG (Flattened — no outer redundant mode bar) */}
+      {/* 2. 3-TIER VOCAB CATALOG (Flattened — no outer redundant mode bar) */}
       {section === 'catalog' && (
         <FsrsView
           embeddedMode
@@ -582,15 +582,41 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                 <strong>应用源代码（Code）：</strong> 采用 <code>MIT License</code> 开源发布。
               </li>
               <li>
-                <strong>自编课程、阅读篇目与四千词库（Content）：</strong> 全部为原创自编练习材料（非剑桥官方真题或商业图书词表），采用{' '}
-                <code>CC BY-NC-SA 4.0</code>（知识共享 署名-非商业性使用-相同方式共享 4.0）许可发布。
+                <strong>课程内容与词库（Content）：</strong> 由开源词表与原创自编练习材料融合构建，采用{' '}
+                <code>CC BY-SA 4.0</code>（知识共享 署名-相同方式共享 4.0）许可发布（详见仓库 <code>LICENSE-CONTENT</code>）。所有自编文本与中文释义均在数据层标注 <code>self_generated</code>，不声称为官方真题。
               </li>
               <li>
-                <strong>核心依赖致谢：</strong> <code>ts-fsrs</code> (MIT)、<code>Dexie.js</code> (Apache-2.0)、
-                <code>React</code> (MIT)、<code>Zod</code> (MIT)；连词成句交互形式受开源语言学习社区启发，未复制任何上游 AGPL 代码或语料。
+                <strong>合成语音与在线语音说明：</strong> 预生成听力音频由 <code>Kokoro-82M</code>（Apache-2.0）离线合成并在界面明确标注「合成语音（Kokoro）」；临时查词优先本地预生成音频，其次在「自动优选音源」下按需兜底在线发音或切换「仅系统离线语音」。
+              </li>
+            </ul>
+          </div>
+
+          <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+            <div className="font-bold text-slate-800 dark:text-slate-100">开源数据与组件鸣谢（Attribution）</div>
+            <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
+              <li>
+                <strong>NGSL 1.01 &amp; NAWL 1.0</strong> — Browne, C., Culligan, B., &amp; Phillips, J. (<code>CC BY-SA 4.0</code>) · 通用与学术阅读核心词表
               </li>
               <li>
-                <strong>语音接口说明：</strong> 在「自动优选音源」模式下会尝试调用公开发音接口加速在线朗读，第三方公开接口可用性可能随外部策略变化；你可随时在「我的 → 偏好设置」切换为「仅系统离线语音」获得 100% 本地离线发音。
+                <strong>CEFR-J Vocabulary Profile 1.5</strong> — Tono Laboratory, TUFS (学术与商业免费，需署名) &amp; <strong>Octanove C1/C2 1.0</strong> (<code>CC BY-SA 4.0</code>) · 词汇分级
+              </li>
+              <li>
+                <strong>ipa-dict (en_UK)</strong> (<code>MIT</code>) &amp; <strong>CMU Pronouncing Dictionary</strong> (<code>BSD-2-Clause</code>) · 英式音标、音节重音与最小对立词
+              </li>
+              <li>
+                <strong>ECDICT</strong> (<code>MIT</code>) · 仅使用词频/词性/考试标签元数据与兜底音标（零照搬中文释义）
+              </li>
+              <li>
+                <strong>Tatoeba</strong> (<code>CC BY 2.0 FR</code>) · 例句库（每条在题目详情内展示句子编号与作者署名）
+              </li>
+              <li>
+                <strong>VOA Learning English</strong> (<code>Public Domain</code>，不含 AP/Reuters) &amp; <strong>Simple English Wikipedia</strong> (<code>CC BY-SA 4.0</code>) · 阅读改写素材来源
+              </li>
+              <li>
+                <strong>Kokoro-82M</strong> (<code>Apache-2.0</code>) &amp; <strong>Automattic Harper</strong> (<code>Apache-2.0</code>) · 预生成听力语音与本地语法提示
+              </li>
+              <li>
+                <strong>前端核心依赖：</strong> <code>React</code> (MIT)、<code>Dexie.js</code> (Apache-2.0)、<code>ts-fsrs</code> (MIT)、<code>Zod</code> (MIT)、<code>Tailwind CSS</code> (MIT)。所有 GPL / AGPL 及无许可证项目仅参考交互思路，零代码与零数据复制。
               </li>
             </ul>
           </div>

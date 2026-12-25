@@ -1,0 +1,84 @@
+{
+  "lessonId": "L4.6",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/slide/L4.6_s1",
+        "note": "作答选第 2 项（委婉否定，潜台词是调研摊子铺得太大、期限内做不完，必须缩减规模）。讲解把 Part 3 导师的委婉否定和本课目标词 ambitious 解释得很清楚，没有生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/slide/L4.6_s2",
+        "note": "作答选第 1 项（两人完全达成共识，一致同意把历史背景这一章节直接删掉）。否定比较级 I couldn't agree more 在讲解中明确点出表示 100% 赞同，题干清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/slide/L4.6_s3",
+        "note": "作答选第 3 项（采纳女生反问句里的委婉提议，先找十名同班同学做小规模预测试）。结合上一页学过的 Wouldn't it be wiser to... 反问委婉建议和选项中文提示，能够顺畅理解 pilot the survey 和 Good call 的意思。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/microReading",
+        "note": "作答选第 1 项（She doubted whether busy nurses would actually reply to mailed forms.）。文中核心句用到了本课目标词 convinced、dubious、valid、narrow、compromise、approve、questionnaire，定位 Maya 的反对原因很顺畅；后文有个别偏冷的词（如 ward matrons），但不影响理解主旨和答题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/0:paraphrase_reflex",
+        "note": "配对作答：sounds overly ambitious → the scope is too broad to finish in time；remain dubious about → express doubt over reliability；I couldn't agree more → completely share the same view；make a valid argument → raise a well-founded point。核心词均为本课目标词，同义改写表达清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/1:sentence_dictation",
+        "note": "填空作答：[0] ambitious，[1] narrow。两个空都是本课目标词，连读提示清晰，句式和词义都在 B1→B2 掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/2:sentence_dictation",
+        "note": "填空作答：[0] valid，[1] approve。两空均为本课目标词，语流连读提醒明确，句子其余词汇（argument、revised、questionnaire）都熟悉。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/3:guided_listening_cloze",
+        "note": "填空作答：questionnaire。属于本课目标词，中文语法槽位提示明确，pilot 和 clinic patients 在本课前文与当前阶段也可理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/4:mcq_single",
+        "note": "Q1 选第 3 项（She considers the proposed scale unrealistic within a six-week term.）；Q2 选第 1 项（Distributing a short digital form across three neighbourhood clinics.）。对话围绕医院问卷展开，场景贴近前文，目标词（ambitious、convinced、dubious、valid、compromise、narrow）信号明确，无超纲阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L4.6/drill/5:mcq_single",
+        "note": "Q1 可通过前两轮对话猜选第 3 项（Cutting the nineteenth-century shipping section from their draft.），Q2 靠排除法和 ten...nearby...first 词面对应勉强选第 1 项（Testing their soil corer method on ten nearby estuary plots first.）。但这是一道听力单选，音频和选项里出现了多个未加注释的高阶/专业地理与采样生词（如 estuary、hand-corer / sediment corers / soil corer、calibrate、rig、mudflats、tariffs、gales），直接卡住对关键建议句和干扰选项的理解。",
+        "stuckWords": [
+          "estuary",
+          "hand-corer",
+          "sediment corers",
+          "calibrate",
+          "rig",
+          "mudflats",
+          "tariffs",
+          "gales"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.6/drill/6:dual_mode_sentence_builder",
+        "note": "拼句作答：I am not entirely convinced by this overly ambitious plan unless we narrow the scope of our questionnaire（排除干扰词块 valid compromises、happily approved）。句型和词汇均在本课目标与 B1→B2 范围内。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

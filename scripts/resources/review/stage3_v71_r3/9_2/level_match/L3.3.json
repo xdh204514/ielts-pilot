@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.3",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s1",
+        "note": "作答：tunnels。根据并列结构 `stone channels, bridges, and ____`，前面都是复数可数名词，只有 `tunnels` 符合复数名词语法卡槽。题目指令和词汇均处于 B1→B2 水平，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s2",
+        "note": "作答：energy。对照板书例句 `saves energy because water boils at a lower temperature under reduced pressure`，摘要中的 `saves valuable ____` 对应 `energy`（`vacuum` 和 `distillation` 为本课目标词，其余词汇均在 B1 范围内）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/slide/L3.3_s3",
+        "note": "作答：a membrane。题目要求 ONE WORD ONLY，`a membrane` 包含两个词，直接违反字数上限规定。`membrane` 为本课目标词，其余词汇简单清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/microReading",
+        "note": "作答：Engineers boil salty water under lower pressure at lower heat. 原文提到在传统真空蒸馏中工程师在较低气压下煮沸咸水，因为气压更低降低了沸点从而节省燃料能源。本课目标词（desalination, irrigation, distillation, membrane, vacuum, brine, brackish）均有上下文支撑，其余词汇和从句结构符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/0:paraphrase_reflex",
+        "note": "配对作答：man-made water channel -> artificial aqueduct；irrigate dry farmland -> agricultural irrigation；pipes, canals, and tunnels -> water transport structures；contain no excess salt -> clean fresh water。目标词和同义改写均能顺利匹配。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/1:svo_spotter",
+        "note": "作答：aqueducts（主语核心名词）、carried（谓语动词）、water（宾语核心名词）。句型简单明确，`aqueducts` 为本课目标词，无生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/2:gap_completion",
+        "note": "作答：[0] irrigation（对应 farm irrigation）；[1] tunnels（对应 underground tunnels）；[2] ships（对应 carry small boats and heavy ships）；[3] Latin（对应 two Latin roots）。全篇句式和词汇均在 B1→B2 可理解范围内，定位线索清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/3:gap_completion",
+        "note": "作答：[0] minerals（对应 excess salt and other minerals）；[1] brine（对应 liquid brine）；[2] brackish（对应 brackish river water）；[3] fuel（对应 saving considerable fuel）。本课目标词（desalination, irrigation, distillation, membranes, brine, brackish, vacuum）与常规 B1→B2 词汇结合自然，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/4:tfng_guided",
+        "note": "作答：TRUE。原文明确写出墨西哥中部石质引水渠于 1726 年动工、1738 年完工，共有 74 个高拱门（seventy-four tall arches），与题干中的 `1726 to 1738` 及 `over seventy arches` 一致。文本清晰，无超纲词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.3/drill/5:dual_mode_sentence_builder",
+        "note": "拼句作答：Lower air pressure reduces the fuel energy that desalination plants need.（干扰项为 `reduce` 和 `which boils seawater`）。定语从句与主谓单复数一致均属于 B1→B2 核心语法范围，中文提示与指令明确。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

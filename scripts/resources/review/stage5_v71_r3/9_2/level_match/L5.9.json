@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.9",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s1",
+        "note": "选第3项（Critics of modern zoos maintain that confined enclosures restrict wild animals' natural behaviour and raise stress.）。虽然我本人支持乙方，但第2段需先公允阐明甲方“限制动物天性并增加压力”的合理顾虑；第1项写的是乙方观点，第2项说的是资金问题而非题干给定的甲方核心理由。词汇和指令在B2水平下均能顺畅理解（proponents为本课目标词，enclosures结合动物园语境可推测且不影响判断）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s2",
+        "note": "选第1项（Advocates of free university tuition maintain that...）。句首使用本课学到的第三方客观归因主语 Advocates of ... maintain that ... 来转述支持方观点；第2项是个人观点 In my opinion，第3项是客观背景陈述。题干与选项无超纲词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s3",
+        "note": "选第2项（In my view, staggered morning start times best reconcile both priorities by easing rush-hour travel while keeping team meetings.）。题干已用中文注释了 staggered morning start times，结合本课 In my view + reconcile 框架能轻松对应到“缓解高峰通勤并保留团队会议”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/microReading",
+        "note": "选“职场新人”。原文第二句明确写到 helps young staff learn practical habits from senior colleagues。文中出现的多为本课目标词（proponents, autonomy, sceptical, advocates, collaboration, reconcile, safeguarding），其余词汇和长难句均在B2可理解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/0:dual_mode_sentence_builder",
+        "note": "拼句结果：Proponents of remote working maintain that flexible schedules grant employees greater autonomy and eliminate daily commutes. 词块搭配与干扰项（grants employee、proponents for）区分清晰，语法和词汇无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/1:dual_mode_sentence_builder",
+        "note": "拼句结果：Conversely, advocates of traditional offices stress that direct face-to-face collaboration sparks team innovation. 本课目标词和主谓一致/介词辨析（advocates of vs advocates to，sparks vs sparking）考查明确，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/2:dual_mode_sentence_builder",
+        "note": "拼句结果：In my view, hybrid work models best reconcile both priorities by safeguarding team unity and personal autonomy. 句式与本课板书例句一致，能顺畅排除单数动词 reconciles 和介词后原形 safeguard 的干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/3:causal_chain_builder",
+        "note": "填空结果：[0] sceptical，[1] reconcile。干扰项 indispensable 和 disregard 是上一课 L5.8 学过的词，句意和固定搭配（remain sceptical of / reconcile ... with ...）都很清晰，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/4:paraphrase_reflex",
+        "note": "配对结果：people who support -> proponents of；independence in daily choices -> personal autonomy；working closely together -> collaboration；harmonise two competing goals -> reconcile both priorities。对应关系明确，无生词卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/5:paragraph_writing",
+        "note": "可顺利按要求写出约65词结论段（例如：In conclusion, advocates of urban redevelopment understandably emphasise that modern apartments provide safer utilities and meet rising housing demand. Meanwhile, supporters of preservation reasonably contend that heritage architecture safeguards local cultural identity. In my view, municipal authorities can best reconcile both priorities by upgrading the internal utilities of historic buildings while preserving their traditional facades.）。生词 utilities 题干已给出中文注释“水电设施”，写作要求清晰明确。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

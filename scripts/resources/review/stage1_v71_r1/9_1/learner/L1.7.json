@@ -1,0 +1,202 @@
+{
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "题干与例句清楚，重音和长短元音对比直观，discount有词卡，解析直接点明两词重音区别。",
+        "itemId": "L1.7/slide/L1.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "规则与例句一目了然，oh/double/triple均有中文说明，解析逐段拆解8803非常清楚。",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干明确，核心词均随文及词卡注释，解析拆解了英式邮编前后端结构，便于区分干扰项。",
+        "itemId": "L1.7/slide/L1.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分和释义完整，post+code构词与英美用法对比清晰易记。",
+        "itemId": "L1.7/vocab/L1.7_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置标注清楚，释义准确并结合租房预订场景，符合本课难度坡度。",
+        "itemId": "L1.7/vocab/L1.7_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、重音和中文释义齐全，提示Part 1高频场景，A2-B1学习者容易掌握。",
+        "itemId": "L1.7/vocab/L1.7_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词条本身清楚，但搭配示例reference number未附中文释义，A2水平可能不认识reference。",
+        "itemId": "L1.7/vocab/L1.7_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词提示与student discount搭配均带中文，音标释义完整，便于记忆。",
+        "itemId": "L1.7/vocab/L1.7_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节拆分与首音节重音清晰，结合街道名拼写考点，释义明确且难度适中。",
+        "itemId": "L1.7/vocab/L1.7_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标与释义完整，顺带提示复数minutes形式，能直接衔接后面的造句练习。",
+        "itemId": "L1.7/vocab/L1.7_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅短、句型复现L1.6一般过去时，7个目标词全覆盖且配全文翻译，理解题解析引用原文清楚。",
+        "itemId": "L1.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "每组词均有音标与中文，难度合适；但cap/cab与bat/bad在词尾，仅提示送气未提元音长短差异。",
+        "itemId": "L1.7/drill/0:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句子和辨音提示贴合本课，但未说明数字空须填英文词fifteen/thirty而非15/30，易因格式出错。",
+        "itemId": "L1.7/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示写“常见金额单位”，但第2空答案是deposit（押金）而非货币单位，容易误导听力预期且无助纠错。",
+        "itemId": "L1.7/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "上下文简明，词卡已覆盖postcode，提示同时给出语法位置和复合名词线索，做错也容易理解。",
+        "itemId": "L1.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和词块清晰、长度适中，但提示只讲语序，未解释为何不选runs及minute须用复数。",
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚、贴合填表场景，坡度自然；提示点出祈使句和并列宾语，但未说明为何不选writes与复数。",
+        "itemId": "L1.7/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦听力数字重音、电话号码读法与拼读邮编格式，未引入新的语法点（主要复现L1.6学过的一般现在时、一般过去时及基础祈使句/复数）。整体坡度平稳、生词注释充分；主要问题是L1.7/drill/2的提示误将deposit说成“常见金额单位”，另建议在数字听写题明确要求填英文单词还是阿拉伯数字，并补充造句题干扰项解析。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

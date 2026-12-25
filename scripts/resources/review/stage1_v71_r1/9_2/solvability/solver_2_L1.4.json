@@ -1,0 +1,70 @@
+{
+  "solver": 2,
+  "unitId": "L1.4",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "在句子 “The advisor checks our weekly schedule.” 中，核心谓语动词是 checks。",
+        "note": "",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "“当句子不是讲‘做某个动作’，而是讲‘是什么’或‘怎么样’时，要用【主语 + 系动词（be / feel / look / become）+ 表语（名词或形容词）】”，选项 0 “Today's lesson ___ very clear.” 缺少系动词 is。",
+        "note": "",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "“在一般现在时里，只要主语是单数第三人称（he / she / it / a student / the library），后面的实义动词必须加 -s 或 -es”，Every student 为单数第三人称主语，应填 finishes。",
+        "note": "",
+        "unitKey": "L1.4/slide/L1.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "The first morning lesson starts at half past eight in Building Two.",
+        "note": "",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "主谓宾（SVO）主干：advisor（主语核心词，索引 1）+ explains（谓语动词，索引 2）+ schedule（宾语核心词，索引 4）。",
+        "note": "",
+        "unitKey": "L1.4/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2,3,5",
+        "evidence": "主系表（SVC）主干：library（主语核心词，索引 2）+ is（系动词，索引 3）+ quiet.（形容词表语，索引 5）。",
+        "note": "",
+        "unitKey": "L1.4/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Many people make similar mistakes.",
+        "evidence": "中文提示“许多人会犯相似的错误。”对应复数主语 many people + 原形动词 make + 复数宾语 similar mistakes。",
+        "note": "",
+        "unitKey": "L1.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "That student finishes her homework every day.",
+        "evidence": "中文提示“那位学生每天完成她的家庭作业。”对应单数第三人称主语 that student + 单三动词 finishes + 不可数名词宾语 her homework + 时间状语 every day。",
+        "note": "",
+        "unitKey": "L1.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "schedule",
+        "evidence": "因果链“清晰的每周课表 -> 帮助学生按时完成作业”与模板“A clear [0] helps each student finish [1] on time.”，结合词库 [\"schedule\", \"homework\", \"campus\"]，[0] 对应“课表” schedule。",
+        "note": "",
+        "unitKey": "L1.4/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "homework",
+        "evidence": "因果链“清晰的每周课表 -> 帮助学生按时完成作业”与模板“A clear [0] helps each student finish [1] on time.”，结合词库 [\"schedule\", \"homework\", \"campus\"]，[1] 对应“作业” homework。",
+        "note": "",
+        "unitKey": "L1.4/drill/4:causal_chain_builder::slot1"
+      }
+    ]
+  }
+}

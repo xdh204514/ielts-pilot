@@ -16,6 +16,11 @@ import {
   stripLeadingOptionalBracket,
   type PureSpellDiffResult,
 } from '../engine/spellDiff';
+import {
+  normalizeSpellingRamp,
+  spellingTierLabel,
+  type SpellingRampState,
+} from '../engine/spellingRamp';
 import type { ErrorTag, UserProfileRecord } from '../types/pack';
 
 interface ListeningViewProps {
@@ -46,10 +51,10 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
       ? 'practice'
       : 'chapters'
   );
-  const [activeChapterOrTag, setActiveChapterOrTag] = useState<string>(initialFilterTag || 'listen_ch01');
+  const [activeChapterOrTag, setActiveChapterOrTag] = useState<string>(initialFilterTag || 'scene_accommodation');
   const [mistakesOnly, setMistakesOnly] = useState(false);
 
-  const [mode, setMode] = useState<'blind' | 'follow'>('blind');
+  const [mode, setMode] = useState<'auto' | 'follow' | 'masked' | 'blind'>('auto');
   const [speed, setSpeed] = useState<1.0 | 1.2 | 1.4>(profile?.defaultSpeed || 1.2);
   const [accent, setAccent] = useState<'en-GB' | 'en-AU'>(profile?.accent || 'en-GB');
 
@@ -91,10 +96,21 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
     return m;
   }, [progressRows]);
 
+  const rampMap = useMemo(() => {
+    const m = new Map<string, SpellingRampState>();
+    for (const p of progressRows || []) {
+      m.set(
+        p.itemId,
+        normalizeSpellingRamp({ tier: p.spellingTier, consecutiveCorrect: p.spellingStreak })
+      );
+    }
+    return m;
+  }, [progressRows]);
+
   const chapterStats = useMemo(() => {
     const stats: Record<string, { total: number; mastered: number; mistake: number }> = {};
     for (const item of allItems || []) {
-      const cid = item.chapterId || 'listen_ch10';
+      const cid = item.chapterId || 'scene_accommodation';
       if (!stats[cid]) stats[cid] = { total: 0, mastered: 0, mistake: 0 };
       stats[cid].total++;
       const st = progressMap.get(item.itemId);
@@ -280,9 +296,10 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
     focusStageInput();
   }, [activeLessonId, batchSolved, currentItem, focusStageInput, needsRetype, onNotify, speakCurrent, typed, useSoftKeyboard]);
 
-  // ==================== VIEW 1: CLEAN UNIFIED 15-CHAPTER DIRECTORY LIST ====================
+  // ==================== VIEW 1: CLEAN UNIFIED SCENARIO DIRECTORY LIST ====================
   if (viewMode === 'chapters') {
-    const totalWords = allItems?.length || 1420;
+    const totalWords = allItems?.length || 0;
+    const totalScenes = chapters?.length || 0;
     const totalMastered = Object.values(chapterStats).reduce((s, x) => s + x.mastered, 0);
     const totalMistakes = Object.values(chapterStats).reduce((s, x) => s + x.mistake, 0);
 
@@ -290,7 +307,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
       <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden animate-fade-up">
         <div className="p-5 border-b border-slate-200/80 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div className="space-y-0.5">
-            <h2 className="text-base font-extrabold">🎧 听力必拼语料目录（15 章 · {totalWords} 词）</h2>
+            <h2 className="text-base font-extrabold">🎧 听力拼写核心词（{totalScenes} 个场景 · {totalWords} 词）</h2>
             <p className="text-xs text-slate-500">
               每组 15 词微闯关，拼错即刻原音纠偏并自动汇入复习曲线
             </p>
@@ -424,7 +441,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
             onClick={() => setViewMode('chapters')}
             className="px-4 py-2.5 rounded-2xl border border-slate-300 dark:border-slate-700 font-semibold"
           >
-            返回 15 章地图
+            返回场景地图
           </button>
           {onAdvanceFlow && (
             <button
@@ -441,7 +458,18 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   }
 
   const canonicalTarget = stripLeadingOptionalBracket(currentItem.answers[0]);
-  const showTargetLetters = mode === 'follow' || peeking || needsRetype;
+  const itemRamp = rampMap.get(currentItem.itemId) ?? { tier: 1 as const, consecutiveCorrect: 0 };
+  const activeTier: 1 | 2 | 3 =
+    mode === 'auto'
+      ? itemRamp.tier
+      : mode === 'follow'
+        ? 1
+        : mode === 'masked'
+          ? 2
+          : 3;
+  const tierMeta = spellingTierLabel(activeTier);
+  const showTargetLetters = activeTier === 1 || peeking || needsRetype;
+  const showMaskedFirstLetter = activeTier === 2 && !showTargetLetters;
   const hasContext = Boolean(currentItem.contextBefore || currentItem.contextAfter);
 
   return (
@@ -466,30 +494,28 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
 
         <div className="flex flex-wrap items-center gap-2" onClick={(e) => e.stopPropagation()}>
           <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
-            <button
-              type="button"
-              onClick={() => {
-                setMode('blind');
-                focusStageInput();
-              }}
-              className={`px-2.5 py-1 rounded-lg font-semibold ${
-                mode === 'blind' ? 'bg-blue-600 text-white' : ''
-              }`}
-            >
-              🙈 盲听默写
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMode('follow');
-                focusStageInput();
-              }}
-              className={`px-2.5 py-1 rounded-lg font-semibold ${
-                mode === 'follow' ? 'bg-blue-600 text-white' : ''
-              }`}
-            >
-              👁️ 看词跟打
-            </button>
+            {(
+              [
+                ['auto', '📶 三档爬坡'],
+                ['follow', '1·跟打'],
+                ['masked', '2·遮盖'],
+                ['blind', '3·盲打'],
+              ] as const
+            ).map(([mKey, mLabel]) => (
+              <button
+                key={mKey}
+                type="button"
+                onClick={() => {
+                  setMode(mKey);
+                  focusStageInput();
+                }}
+                className={`px-2 py-1 rounded-lg font-semibold ${
+                  mode === mKey ? 'bg-blue-600 text-white' : ''
+                }`}
+              >
+                {mLabel}
+              </button>
+            ))}
           </div>
 
           <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
@@ -552,6 +578,13 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
               ))}
             </div>
             <span className="font-mono text-slate-500">本组 {batchSolved}/15</span>
+            <span
+              className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-bold text-[11px]"
+              title={tierMeta.desc}
+            >
+              {tierMeta.badge}
+              {activeTier < 3 ? ` · 连对 ${itemRamp.consecutiveCorrect}/2 升档` : ''}
+            </span>
             {lastLatencyMs !== null && (
               <span
                 className={`px-2 py-0.5 rounded-full font-mono text-[11px] ${
@@ -631,18 +664,25 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
               {Array.from({ length: Math.max(canonicalTarget.length, typed.length) }).map((_, cIdx) => {
                 const userCh = typed[cIdx];
                 const isCursor = cIdx === typed.length;
+                const isFirstReveal =
+                  showMaskedFirstLetter &&
+                  !userCh &&
+                  (cIdx === 0 || canonicalTarget[cIdx - 1] === ' ') &&
+                  cIdx < canonicalTarget.length;
                 return (
                   <span
                     key={cIdx}
                     className={`min-w-[24px] sm:min-w-[36px] h-12 sm:h-16 flex items-center justify-center border-b-4 transition ${
                       userCh
                         ? 'border-blue-600 text-slate-900 dark:text-white'
-                        : isCursor
-                          ? 'border-blue-500 animate-pulse text-blue-500'
-                          : 'border-slate-200 dark:border-slate-800 text-transparent'
+                        : isFirstReveal
+                          ? 'border-indigo-400 text-indigo-400/80'
+                          : isCursor
+                            ? 'border-blue-500 animate-pulse text-blue-500'
+                            : 'border-slate-200 dark:border-slate-800 text-transparent'
                     }`}
                   >
-                    {userCh ? (userCh === ' ' ? '␣' : userCh) : '_'}
+                    {userCh ? (userCh === ' ' ? '␣' : userCh) : isFirstReveal ? canonicalTarget[cIdx] : '_'}
                   </span>
                 );
               })}
@@ -655,9 +695,13 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
               <span>
                 <strong className="font-mono">{currentItem.phonetic}</strong> · {currentItem.pos} {currentItem.zh}
               </span>
+            ) : showMaskedFirstLetter ? (
+              <span>
+                <strong>2档遮盖默写</strong> · 词性 {currentItem.pos} · 首字母已提示 · 共 {canonicalTarget.length} 个字符（听音补全，按 Enter 提交）
+              </span>
             ) : (
               <span>
-                词性提示：<strong>{currentItem.pos}</strong> · 共 {canonicalTarget.length} 个字符（直接敲击键盘输入，按 Enter 提交）
+                <strong>3档考场盲打</strong> · 词性 {currentItem.pos} · 共 {canonicalTarget.length} 个字符（纯听音输入，按 Enter 提交）
               </span>
             )}
           </div>

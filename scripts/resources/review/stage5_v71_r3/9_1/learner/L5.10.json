@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.10",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和中文译文很清晰，减重结构易懂；干扰项中 hurdles 与 terminals 未注释，但不影响做题。",
+        "itemId": "L5.10/slide/L5.10_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "过渡句型和题干说明清晰，核心词及税务透明度均有注释，解析对照各选项明确。",
+        "itemId": "L5.10/slide/L5.10_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复数法则和解析都很清楚；但选项三 bookkeeping、vendors 超纲未注。",
+        "itemId": "L5.10/slide/L5.10_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分及“必然涉及成本/风险”的语境释义清楚，适合 Task 2 过渡衔接。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆分清晰，直接点明用于给弊端减重，易于记忆和迁移使用。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟悉基础词 manage 派生，释义与功能提示明确，A2/B1 极易上手。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词拆解直观，义项清晰并标明用于给核心优势加码，坡度自然。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节较长但拆分与词根 precedent(先例) 注释清楚，能帮学生快速理解记牢。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根清晰，还给出 economic prosperity 搭配与替换提示，很实用。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与重音提示明确，点出常用于被动 be eclipsed by，衔接板书很顺畅。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且有译文，但 security(抵押)、overwhelmingly 等超纲未注，长句较密。",
+        "itemId": "L5.10/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书一例句，词汇全覆盖，语法提示逐一说明主谓一致、词性与宾补误区，很清晰。",
+        "itemId": "L5.10/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书二，难度平滑；但提示未点明干扰项 efficient 词性本身缺名词的问题。",
+        "itemId": "L5.10/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "过去分词定语较难，提示仅给结构式，未解释为何排除 generating by 和 far exceed。",
+        "itemId": "L5.10/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "逻辑链清晰易懂，但词库中 demolished 超纲未注，且缺少解析说明为何排除干扰词。",
+        "itemId": "L5.10/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义升级短语短小精悍，均附中文与改写类型，能直接巩固本课核心词。",
+        "itemId": "L5.10/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作指令与核对清单明确；但范文无译文且含 peers、aviation、ecological 等未注超纲词。",
+        "itemId": "L5.10/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "整体紧承 L5.9 大作文教学，主攻利弊显式称重篇章策略与 7 个高频学术词，仅引入 Beyond + 动名词 1 个新语法结构（让步从句、被动语态及过去分词定语均属复习）。指令整体清晰，坡度基本平稳；主要可优化点是微阅读、写作范文及部分干扰项中存在未注释的 B2/C1 词，以及少数练习缺少针对干扰项的错因解析。",
+      "newGrammarPoints": [
+        "Beyond + 动名词（介词短语引出递进第二重优势）"
+      ],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "共存测试法通俗直观，指令清晰，例句带译文与高亮，三项解析清楚区分 T/F/NG。",
+        "itemId": "L3.5/slide/L3.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "强加比较级套路讲得很透彻，例句配译文容易懂，三选一解析逐项对应，上手顺畅。",
+        "itemId": "L3.5/slide/L3.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与三项解析清晰，但讲解里 aimed to beat rivals 未附中文，A2 读着略卡。",
+        "itemId": "L3.5/slide/L3.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复合词拆解 handle+bar 直观好记，音标、音节和释义完整，难度贴合本课主题。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联想与名动双释义很实用，有助看懂后文 pedalling；仅 pos 栏未补 v.。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单音节词拼读友好，释义准确并附常见动宾搭配，A2/B1 容易掌握。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "核心雅思高频词，标明重音位置与清晰中文释义，能顺畅衔接微阅读与练习。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标出首音节重音并结合车把刹车场景解释，具体形象，便于在阅读中识别。",
+        "itemId": "L3.5/vocab/lex:read:lever",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和释义清晰易懂；属自行车专有词略偏冷门，但搭配后文很好记。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单音节词易读易记，同时给出轮毂本义与枢纽引申义，实用且无理解障碍。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三字母单音节词拼读简单、中文释义清楚，虽略偏机械冷门但不影响理解。",
+        "itemId": "L3.5/vocab/v6:vocab:L3.5:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且带译文，坡度与解析好；仅 sturdy、rear、schemes 等 B2 词缺单列注释。",
+        "itemId": "L3.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务清楚、坡度合理，提供类型与译文；但 off-road 等缺前置注释，第三组多出停车语境未细说。",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示和解析很清晰，但段落含多个未注释 B2 词（如 enlarged、considerable），阅读略吃力。",
+        "itemId": "L3.5/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示明确且复用本课词，解析紧扣共存测试法；仅 rear 与“驱动”义 drove 未单注，整体坡度很顺。",
+        "itemId": "L3.5/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示直指主观动机核查，解析到位；仅 reliably、specifically 等个别 B2 词缺注释，整体顺畅。",
+        "itemId": "L3.5/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚、解析精准；但三段中 mudguards、racks、residents 等未注超纲词较多，词汇坡度略陡。",
+        "itemId": "L3.5/drill/4:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和语法框架很清楚，词汇均已学过，难度顺滑；若补一句干扰项错因解析会更有帮助。",
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读解题逻辑（共存测试法与三类 NG 陷阱），未引入新语法点，紧承 L3.4 坡度较稳；指令与解析清晰，仅练习 1 和练习 4 存在若干未注释的 B2/C1 词（如 enlarged、considerable、mudguards、residents），建议补充词汇注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "round": 1,
+  "sceneId": "scene_health_psychology",
+  "result": {
+    "checkedCount": 73,
+    "rejected": [
+      {
+        "reason": "Ungrammatical context sentence: 'every Thursday mornings' mixes singular 'every' with plural 'mornings' (speakText correctly uses singular 'every Thursday morning').",
+        "word": "Thursday"
+      },
+      {
+        "reason": "Dangling participle makes the context sentence unnatural/grammatically flawed: 'Patients must report any food or seasonal allergies before prescribing any new medication' implies the patients are prescribing the medication.",
+        "word": "allergies"
+      },
+      {
+        "reason": "Illogical/unnatural context sentence: 'The allergy clinic tests for lactose intolerance by keeping a detailed two-week food diary' implies the clinic keeps the food diary rather than the patients (speakText says 'by asking patients to keep').",
+        "word": "intolerance"
+      },
+      {
+        "reason": "Unnatural context sentence: 'Please address the envelope to OX2 6HT' uses a standalone postcode as the sole addressee of an envelope.",
+        "word": "OX2 6HT"
+      }
+    ],
+    "summary": "Reviewed all 73 IELTS Listening spelling items for scenario scene_health_psychology. Rejected 4 items due to grammatical errors or unnatural/illogical context sentences ('Thursday', 'allergies', 'intolerance', and 'OX2 6HT'); the remaining 69 items have accurate spellings, valid IELTS answer variants, matching POS/Chinese glosses, and natural contexts."
+  }
+}

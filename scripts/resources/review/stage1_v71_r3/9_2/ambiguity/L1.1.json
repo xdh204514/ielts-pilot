@@ -1,0 +1,45 @@
+{
+  "unitId": "L1.1",
+  "stageId": "stage_1",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/slide/L1.1_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/slide/L1.1_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/slide/L1.1_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L1.1/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "alternativeAnswer": "Every day students repeat short dialogues together in class.",
+        "ambiguous": true,
+        "counterArgument": "使用题目给定的相同词块可拼出“Every day students repeat short dialogues together in class.”（在自由输入模式下也可写作“Every day, students repeat short dialogues together in class.”）。在英语语法与雅思评分标准下，时间状语 every day 置于句首完全合法、自然（两词短时间状语前置后不加逗号在标准英语中同样可接受），且语义完全忠实于中文提示“学生们每天在课堂上一起重复简短的对话。”。尽管 grammarHint 中标注了“固定语序：主语 + 动词 + 宾语 + 地点短语 + 时间短语。”，但该约束仅位于提示字段而非 zhPrompt 题干中，且“主谓宾 + 地点 + 时间”在英语语法中并非唯一合法的“固定语序”；若系统仅接受单一 standardKey，将时间状语前置的正确作答会被误判。",
+        "unitKey": "L1.1/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

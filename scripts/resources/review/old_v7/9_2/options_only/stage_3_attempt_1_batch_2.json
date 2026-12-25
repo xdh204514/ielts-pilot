@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "跨段分布常见设题",
+        "unitKey": "L3.7/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "观点句优于背景句",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "科学谨慎否定表述",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "观点题指向学者",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体人名与头衔",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "random",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "random",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "热泉生物核心机制",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "热泉群落发现开头",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "其余选项明显荒谬",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "符合海洋扩散常识",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "嗜热酶耐高温常识",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "采矿羽流生态风险",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "罗马混凝土常识",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "偷换与夸大陷阱剖析",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "主旨标题最贴合",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "自愈合化学机制",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "甲虫仿生集水原理",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "材料耐候性缺陷",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "科普文常见写作目的",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "城市微森林功能常识",
+        "unitKey": "L3.10/slide/L3.10_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "细节同义改写特征",
+        "unitKey": "L3.10/slide/L3.10_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "偷换主语陷阱解析",
+        "unitKey": "L3.10/slide/L3.10_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "植物互补生态逻辑",
+        "unitKey": "L3.10/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "透水路面真实功效",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "排除绝对词选客观限制",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "孔隙堵塞维护常识",
+        "unitKey": "L3.10/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "雅思阅读顺序原则",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "平行阅读递补策略",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "三明治夹逼回查法",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "平行阅读顺手做填空",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "海水温室核心原理",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "蜂窝湿帘降温原理",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "客观经济成本限制",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "主句表达核心主旨",
+        "unitKey": "L3.12/slide/L3.12_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "已证实与未证实矛盾",
+        "unitKey": "L3.12/slide/L3.12_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "科学精读复盘方法",
+        "unitKey": "L3.12/slide/L3.12_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "避开绝对词与疑假项",
+        "unitKey": "L3.12/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "现代农业水土不服主题",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q2"
+      }
+    ]
+  }
+}

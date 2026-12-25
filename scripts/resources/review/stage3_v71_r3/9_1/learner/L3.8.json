@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.8",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "中文指令与例句翻译清楚，大写铁锚法好懂，快检题坡度平滑，解析直接指出对应锚点。",
+        "itemId": "L3.8/slide/L3.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书态度动词释义清楚，但英文选项含超纲词未注，解析仅说明正确项主谓，若补充选项中文会更好。",
+        "itemId": "L3.8/slide/L3.8_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "按人名销账法非常实用，例句标出 whereas 对比信号并配全译，快检选项全中文，解析明确区分兄弟分工。",
+        "itemId": "L3.8/slide/L3.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "propulsion 虽属高阶主题词，但词根词缀拆解直观，音标与中文释义清晰，便于记忆。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "aviation 音节切分、重音提示与释义清晰，紧扣本课航空主题，学习负担适中。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "pioneer 重音位置和词义说明清楚，属于雅思高频人物词，衔接本课阅读很自然。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "inventor 通过 invent 加 -or 构词提示直观易懂，对 A2–B1 学生十分友好。",
+        "itemId": "L3.8/vocab/v6:vocab:L3.8:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "altitude 音节与首音节重音标示明确，语境释义贴合飞行高度，难度适中。",
+        "itemId": "L3.8/vocab/lex:read:altitude",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "dispute 明确给出名动双词性与重音提示，紧扣本课质疑态度词考点，清楚好学。",
+        "itemId": "L3.8/vocab/lex:read:dispute",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "institution 四音节切分与重音说明清楚，直接对应文中史密森学会，实用性强。",
+        "itemId": "L3.8/vocab/lex:read:institution",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "demonstration 由动词派生解释清晰，词义贴合试飞示范语境，易于理解。",
+        "itemId": "L3.8/vocab/lex:read:demonstration",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅与句长适中，8 个目标词全覆盖并附全文中文翻译，理解题解析引原文并逐项排错，很有帮助。",
+        "itemId": "L3.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四连配紧扣后文替换，附中文对照有帮助，但动词 finance 与 publicity 未提前注，解析若点明词对更好。",
+        "itemId": "L3.8/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确要求不含冠词和修饰词，例句简单无生词，解析讲清主干与修饰成分，做起来很顺手。",
+        "itemId": "L3.8/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚且复用微阅读降低坡度，解析定位精准；但 gliders、manufacturing 等少数超纲词缺少注释。",
+        "itemId": "L3.8/drill/2:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示清楚、篇幅友好，但题干超纲词 coverage 未注，解析若明确译出其“报道”含义会更有帮助。",
+        "itemId": "L3.8/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文题干与语法结构提示非常清楚，词汇均在微阅读出现过，定语从句属旧知复习，拼句坡度合适。",
+        "itemId": "L3.8/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数限制与解析清楚并补注滑翔机，但单段密集出现 ridge、trials、gliders、refine 等未注超纲词。",
+        "itemId": "L3.8/drill/5:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦雅思人名与机构观点配对技巧，未引入新语法点（SVO、定语从句及 whereas 对比均属旧知复用）；整体指令清楚，承接 L3.7 乱序配对坡度平稳，微阅读与实战题材联动有效降低了生词阻力，仅部分练习题中的少量 B2 词汇（如 coverage、gliders、trials、ridge）建议补充注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

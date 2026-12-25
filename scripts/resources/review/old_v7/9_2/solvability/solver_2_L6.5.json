@@ -1,0 +1,142 @@
+{
+  "solver": 2,
+  "unitId": "L6.5",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Please note that campus accommodation requires advance confirmation, whereas shuttle maintenance occurs every Tuesday.",
+        "note": "Option 2 has all three high-error IELTS Listening words spelled correctly: accommodation (double c, double m), maintenance (-ten-), environment (-ron-).",
+        "unitKey": "L6.5/slide/L6.5_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "圈出空前限定词：看到 `a / an / each` 锁死**单数可数名词**",
+        "note": "'an' agrees phonetically with the immediately following adjective 'original', and 'an original ____' requires a singular countable noun without plural -s.",
+        "unitKey": "L6.5/slide/L6.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "① 填空统一用标准首字母大写或 **全大写（ALL CAPS）** 规避专名漏大写",
+        "note": "Using ALL CAPS consistently avoids missing capitalization on proper nouns in computer-delivered IELTS Listening and is officially accepted.",
+        "unitKey": "L6.5/slide/L6.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "when a stem reads 'Friday's opening lecture will take place in the ____' under a ONE WORD ONLY instruction, typing 'central auditorium' forfeits the mark despite accurate comprehension, whereas stripping the modifier to enter 'auditorium' (or 'AUDITORIUM' in all-caps) secures full credit.",
+        "note": "Seminar Hall B was invalidated by emergency air-conditioning maintenance, and ONE WORD ONLY requires dropping the modifier 'central' to keep 'auditorium'.",
+        "unitKey": "L6.5/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "'mandatory prior requirement' in the prompt versus 'strict prerequisite' in the audio",
+        "note": "compulsory prior requirement -> mandatory prerequisite (index 3 in paraphraseOptions).",
+        "unitKey": "L6.5/drill/2:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Before downloading your updated conference itinerary from the delegate portal",
+        "note": "detailed travel schedule -> updated itinerary (index 0 in paraphraseOptions).",
+        "unitKey": "L6.5/drill/2:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "all delegate dietary or medical records are kept strictly confidential.",
+        "note": "kept strictly private -> kept confidential (index 1 in paraphraseOptions).",
+        "unitKey": "L6.5/drill/2:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "'claiming money back' versus 'travel reimbursement'",
+        "note": "claiming travel money back -> travel reimbursement (index 2 in paraphraseOptions).",
+        "unitKey": "L6.5/drill/2:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "Retaining your original hotel invoice remains a strict prerequisite for travel reimbursement.",
+        "evidence": "中文要求：保留酒店原始发票依然是申请差旅报销的严格先决条件。句法主干：动名词短语 Retaining your original hotel invoice 作主语，谓语用单数 remains a strict prerequisite，介词短语 for travel reimbursement 作补语/修饰。",
+        "note": "Excluded distractors 'remain a' (plural verb) and 'reimbursements for' (incorrect order/plural).",
+        "unitKey": "L6.5/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "males holding territories beside busy ring roads sing at a measurably higher minimum pitch than forest conspecifics... confirmed upward pitch adjustment alongside louder amplitude—known as the Lombard effect",
+        "note": "Paragraph B focuses on upward pitch shifts and volume boosts (Lombard effect) across city birds.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "shrinking effective broadcast radius... when urban males sacrifice their deepest notes to remain audible over lorries, females sometimes judge those clipped high-pitched songs as less attractive than full-spectrum repertoire recordings.",
+        "note": "Paragraph D explains the trade-offs of dropping low notes: reduced signal range and reduced mate appeal.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q2"
+      },
+      {
+        "answer": "4",
+        "evidence": "non-learning species such as mourning doves, cuckoos, and certain owls produce innate, genetically fixed low-pitched coos below one kilohertz... Ecological census data along highway gradients consistently show these low-voiced, inflexible specialists vanishing from noisy urban cores first",
+        "note": "Paragraph E explains why species with genetically fixed low calls disappear from noisy urban areas.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Anthropogenic urban noise concentrates its acoustic energy overwhelmingly below two kilohertz",
+        "note": "FALSE (index 1 under standard IELTS TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN; note that material.questions omits an explicit options array for tfng items). Passage states urban noise concentrates below 2 kHz, contradicting 'above four kilohertz'.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "When pandemic lockdowns abruptly halved commuter traffic across San Francisco in spring 2020, white-crowned sparrows immediately dropped their minimum frequencies and expanded vocal bandwidth back toward historical rural norms heard fifty years earlier.",
+        "note": "TRUE (index 0 under standard IELTS TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN; note that material.questions omits an explicit options array for tfng items).",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Subsequent recordings across blackbirds, house finches, and silvereyes on four continents confirmed upward pitch adjustment alongside louder amplitude—known as the Lombard effect—and faster staccato note delivery.",
+        "note": "NOT GIVEN (index 2 under standard IELTS TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN; note that material.questions omits an explicit options array for tfng items). Both silvereyes and house finches exhibit louder amplitude, but the passage makes no volume comparison between them or between Australia and North America.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "non-learning species such as mourning doves, cuckoos, and certain owls produce innate, genetically fixed low-pitched coos below one kilohertz... consistently show these low-voiced, inflexible specialists vanishing from noisy urban cores first",
+        "note": "FALSE (index 1 under standard IELTS TFNG order 0=TRUE, 1=FALSE, 2=NOT GIVEN; note that material.questions omits an explicit options array for tfng items). Mourning doves and cuckoos have genetically fixed low calls and cannot adjust their pitch flexibly.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q7"
+      },
+      {
+        "answer": "Lombard effect",
+        "evidence": "confirmed upward pitch adjustment alongside louder amplitude—known as the Lombard effect—and faster staccato note delivery.",
+        "note": "Two words from Paragraph B; matches 'NO MORE THAN TWO WORDS'.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q8"
+      },
+      {
+        "answer": "attenuate",
+        "evidence": "Physics dictates that high-frequency sound waves attenuate faster through leafy park foliage and scatter more readily off brick facades than deeper wavelengths",
+        "note": "One word from Paragraph D; matches 'ONE WORD ONLY'.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q9"
+      },
+      {
+        "answer": "logarithmic",
+        "evidence": "Because decibel scales are logarithmic, even a six-decibel reduction halves perceived sound pressure",
+        "note": "One word from Paragraph F; matches 'ONE WORD ONLY'.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "Yet cross-fostering studies also show that nestlings tutored exclusively by city fathers memorise shifted song templates culturally",
+        "note": "Matches option 0: young birds culturally learn shifted songs from urban tutors.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "female songbirds in several species evaluate low-pitched, wide-bandwidth trills as honest physiological indicators of male body size, vocal-tract maturity, and neuromuscular vigour. Playback trials demonstrate that when urban males sacrifice their deepest notes to remain audible over lorries, females sometimes judge those clipped high-pitched songs as less attractive",
+        "note": "Matches option 1: females interpret deep, wide-bandwidth trills as signs of male vigour.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "Replacing coarse concrete highway surfaces with sound-absorbing porous asphalt, lowering ring-road speed limits during pre-dawn spring breeding hours, and planting dense multi-layered shrub berms beside park boundaries can trim low-frequency noise intrusion by six to ten decibels.",
+        "note": "Matches option 2: laying sound-absorbing porous asphalt and lowering pre-dawn speed limits.",
+        "unitKey": "L6.5/drill/5:reading_endurance_sprint::L6.5_sp_q13"
+      }
+    ]
+  }
+}

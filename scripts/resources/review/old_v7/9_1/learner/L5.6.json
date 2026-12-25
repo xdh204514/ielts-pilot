@@ -1,0 +1,202 @@
+{
+  "unitId": "L5.6",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与破题逻辑清晰，核心词均有词汇卡及译文对照，解析兼顾正误选项，衔接上节坡度平滑。",
+        "itemId": "L5.6/slide/L5.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "规则与题干清晰、解析到位，但首提 TR 及英文评分语与例句词 equitable 未加注，稍增负担。",
+        "itemId": "L5.6/slide/L5.6_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "画圈法直观好懂，mandatory 随文有注、解析点明两类偏题错因；仅 empathy 与 TR 未单注。",
+        "itemId": "L5.6/slide/L5.6_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解 out+weigh 直观好记，音节与中文释义准确，符合当前阶段词汇坡度。",
+        "itemId": "L5.6/vocab/starter:rvocab:0243",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根紧扣反驳 only way 场景，但搭配示例中的 remedy 未注中文，对 A2/B1 略生僻。",
+        "itemId": "L5.6/vocab/starter:rvocab:0418",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与词根提示清楚，给出 workable/good 替换对照便于上手，属进阶高分词但支架充足。",
+        "itemId": "L5.6/vocab/starter:rvocab:0529",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分与词根提示直观，中文“治标不治本”精准对应大作文语境，作为进阶词易于消化。",
+        "itemId": "L5.6/vocab/starter:rvocab:0516",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "借同源词 whole 记忆 holistic 很友好，搭配清晰，虽为高分词但借助提示坡度尚可。",
+        "itemId": "L5.6/vocab/starter:rvocab:1729",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 force/make 对照理解 mandate 很清楚，若顺带注明形容词 mandatory 会更贴合本课。",
+        "itemId": "L5.6/vocab/starter:rvocab:1449",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟悉词 short+coming 合成，提示常用复数替换 bad points，好懂好记且坡度平缓。",
+        "itemId": "L5.6/vocab/v6:vocab:L5.6:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "大量 C1/C2 词未注释（如 discretionary、statutes），且末句漏译，句长陡增坡度过陡。",
+        "itemId": "L5.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "直接复现板书例句并附句式支架，词块清晰、干扰项针对性强，坡度衔接自然。",
+        "itemId": "L5.6/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示清楚，但 harsh/policing 未注，且句首 Rather than doing 正课未示范，坡度略跳。",
+        "itemId": "L5.6/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书 3 例句，干扰项精准针对中式错句；仅词块中 civic 未注释且未体现在中文题干里。",
+        "itemId": "L5.6/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "两空紧扣本课核心词，但中文链中“打破城乡壁垒”一句未对应英文模板，且 equity 等词未注释。",
+        "itemId": "L5.6/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课 4 个目标词做短语级学术升级，节奏合理；仅原词组中 comprehensive、symptoms 未单注。",
+        "itemId": "L5.6/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "正课未教开头段结构即要求写 75–105 词；题干及范文大量超纲词无注释无译文，坡度过陡。",
+        "itemId": "L5.6/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦 Task 2 审题策略，未正式引入新语法点（复用既有对比/让步/分词句式，仅练 1 首次出现句首 Rather than doing）。前段板书、词汇卡与句型练习节奏良好，但微阅读和段落写作突然跃升至 C1/C2 难度，大量超纲词无注释、微阅读末句漏译且写作范文无译文，同时正课未教开头段写法、未解释“TR”术语，导致后半程对 A2/B1 学习者坡度过陡。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

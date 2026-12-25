@@ -1,0 +1,154 @@
+{
+  "solver": 1,
+  "unitId": "placement_b1",
+  "stageId": "placement",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Please check your lecture schedule before Friday afternoon.",
+        "note": "",
+        "unitKey": "placement/cat_voc_a2_1::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "Two quiet single rooms are still available near the north gate.",
+        "note": "",
+        "unitKey": "placement/cat_voc_a2_2::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Readers may renew borrowed textbooks online twice per semester.",
+        "note": "",
+        "unitKey": "placement/cat_voc_a2_3::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "Timber bridges are costly to maintain during freezing winters.",
+        "note": "",
+        "unitKey": "placement/cat_voc_b1_1::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "Safety goggles are mandatory inside all chemistry laboratories.",
+        "note": "",
+        "unitKey": "placement/cat_voc_b1_2::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "The municipal council voted to expand the suburban tram network.",
+        "note": "",
+        "unitKey": "placement/cat_voc_b1_3::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Estuary water quality began to deteriorate after industrial discharge.",
+        "note": "",
+        "unitKey": "placement/cat_voc_b2_1::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "Subsidised commuter trains help alleviate peak-hour road congestion.",
+        "note": "",
+        "unitKey": "placement/cat_voc_b2_2::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "The seedling nursery sits directly adjacent to the glasshouse.",
+        "note": "",
+        "unitKey": "placement/cat_voc_b2_3::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "Microplastic fibres have become ubiquitous across polar marine sediments.",
+        "note": "",
+        "unitKey": "placement/cat_voc_c1_1::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Unchecked property speculation can exacerbate regional wealth disparity.",
+        "note": "",
+        "unitKey": "placement/cat_voc_c1_2::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "Desert wildflowers bloom in ephemeral carpets after rare spring storms.",
+        "note": "",
+        "unitKey": "placement/cat_voc_c1_3::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "Students in the biology faculty submit lab reports every Friday.",
+        "note": "",
+        "unitKey": "placement/cat_gra_a2_1::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "Three years ago, my roommate ______ a second-hand bicycle near campus.",
+        "note": "",
+        "unitKey": "placement/cat_gra_a2_2::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "表达：『虽然这间公寓离地铁远，但租金很便宜。』 (Although与but不可连用，Because与so不可连用，Despite后不接完整从句)",
+        "note": "",
+        "unitKey": "placement/cat_gra_a2_3::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "While rooftop solar panels require high initial spending, households save substantially on power bills over ten years.",
+        "note": "",
+        "unitKey": "placement/cat_gra_b1_1::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "Fuel leaked into the tidal marsh, which alarmed coastal biologists.",
+        "note": "",
+        "unitKey": "placement/cat_gra_b1_2::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "The manuscripts preserved beneath the cathedral library contain medieval music.",
+        "note": "",
+        "unitKey": "placement/cat_gra_b1_3::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Subsidies introduced by regional authorities to promote carpooling among suburban commuters have largely failed to curb overall carbon emissions.",
+        "note": "",
+        "unitKey": "placement/cat_gra_b2_1::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "表达：『铁路货运量稳步上升，在 2020 年达到 65% 的最高点。』 (主句 + 现在分词短语 reaching a peak of 65% in 2020 作伴随/结果状语)",
+        "note": "",
+        "unitKey": "placement/cat_gra_b2_2::cat"
+      },
+      {
+        "answer": "0",
+        "evidence": "原意：『许多人认为大学应当培养毕业生的职场实用技能。』 (It is widely argued that ... 形式主语结构)",
+        "note": "",
+        "unitKey": "placement/cat_gra_b2_3::cat"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rarely has technological innovation alone resolved urban housing shortages without concurrent reforms in municipal zoning laws.",
+        "note": "",
+        "unitKey": "placement/cat_gra_c1_1::cat"
+      },
+      {
+        "answer": "2",
+        "evidence": "Their spawning streams blocked by concrete dams, wild salmon populations declined sharply across the river basin.",
+        "note": "",
+        "unitKey": "placement/cat_gra_c1_2::cat"
+      },
+      {
+        "answer": "3",
+        "evidence": "What deep-sea core samples revealed was that coastal kelp forests sequester carbon far faster than terrestrial models had assumed.",
+        "note": "",
+        "unitKey": "placement/cat_gra_c1_3::cat"
+      }
+    ]
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "solver": 2,
+  "unitId": "L6.6",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "建议分配 **Passage 1 用 18 分钟、Passage 2 用 20 分钟、Passage 3 用 22 分钟**。",
+        "note": "Option 2 is \"22 分钟\".",
+        "unitKey": "L6.6/slide/L6.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Although early critics remained sceptical, deep ice measurements clearly corroborate rapid warming. (以及讲解中的: （`corroborate` 证实 / `contradict` 反驳）)",
+        "note": "Option 0 is \"corroborate\".",
+        "unitKey": "L6.6/slide/L6.6_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "NOT GIVEN：原文提到了相关对象，但对题干强加的比较关系、排名、费用或未提及原因完全只字未提。",
+        "note": "Option 1 is \"原文未提及该比较，判 NG\".",
+        "unitKey": "L6.6/slide/L6.6_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Water absorbs lower-energy colours such as red and yellow swiftly as sunlight enters dense ice, whereas high-energy blue light travels much deeper before reflecting back out.",
+        "note": "Option 2 is \"蓝光能量最高且不易被致密冰水吸收\".",
+        "unitKey": "L6.6/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "\"confirm with fresh evidence\" corresponds to \"corroborate\" (cf. L6.6_s2: \"`corroborate` 证实\" and microReading: \"detailed laboratory readings of ancient trapped air bubbles now corroborate evidence\").",
+        "note": "paraphraseOptions[2] = \"corroborate\".",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "\"prove the opposite of\" corresponds to \"contradict\" (cf. L6.6_s2: \"`contradict` 反驳\" and microReading: \"directly contradict older textbook assumptions\").",
+        "note": "paraphraseOptions[3] = \"contradict\".",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "\"open to more than one meaning\" corresponds to \"ambiguous\" (cf. microReading: \"Where early surface observations once looked ambiguous\").",
+        "note": "paraphraseOptions[1] = \"ambiguous\".",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "\"based on real observation\" corresponds to \"empirical\" (cf. microReading: \"modern deep drilling delivers hard empirical measurements\").",
+        "note": "paraphraseOptions[0] = \"empirical\".",
+        "unitKey": "L6.6/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Continental glaciers still cover large parts of Greenland and Antarctica today, and deep ice cores drilled in both regions preserve ancient air bubbles from prehistoric atmospheres.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). The passage mentions both regions but makes no comparison of accuracy -> NOT GIVEN.",
+        "unitKey": "L6.6/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Although initial shallow observations looked ambiguous, modern empirical readings from deep ice cores directly contradict older textbook assumptions that ancient temperatures always shifted gradually.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). Statement says \"support\", which directly contradicts \"directly contradict\" -> FALSE.",
+        "unitKey": "L6.6/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "6,8,12",
+        "evidence": "主句为 \"deep measurements clearly corroborate rapid warming and contradict older models.\"；主语中心词为 measurements (index 6)，两个并列谓语动词为 corroborate (index 8) 和 contradict (index 12)。",
+        "note": "3 single head tokens in order: measurements (6), corroborate (8), contradict (12).",
+        "unitKey": "L6.6/drill/3:svo_spotter::indices"
+      },
+      {
+        "answer": "Although early scholars remained sceptical, recent empirical data clearly corroborate rapid warming.",
+        "evidence": "中文要求：“尽管早期学者持怀疑态度，但近期的实证数据清晰印证了快速变暖。” 句法主干：Although [让步从句], [主语 recent empirical data] + [谓语 clearly corroborate] + [宾语 rapid warming].",
+        "note": "Assembled from chunkPool excluding distractors \"clearly corroborating\" and \"remains sceptical\".",
+        "unitKey": "L6.6/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph D: \"A third group includes special libraries... concentrates tightly on a single subject area, famous author, or private organisation... running a complex library demands specialist training: professional librarians commonly complete a graduate university degree in library science...\"",
+        "note": "Option 3 is \"Focused special collections and professional librarian training\".",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph A: \"Although libraries and bookshops both display long rows of printed titles, they perform completely separate social roles. A bookshop sells books for private ownership, whereas a library lends materials repeatedly to a wide community so knowledge stays affordable and accessible to everyone.\"",
+        "note": "Option 0 is \"The core public mission separating libraries from bookshops\".",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q2"
+      },
+      {
+        "answer": "4",
+        "evidence": "Paragraph E: \"The earliest known library was uncovered in ancient Iraq, where writers recorded laws, business accounts, and stories on baked clay tablets more than five thousand years ago. ... scholars safeguarded precious handwritten books in Byzantium and across thriving Islamic cities...\"",
+        "note": "Option 4 is \"Ancient archives from Sumerian tablets to Islamic scholarship\".",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph B: \"The most familiar branch to ordinary citizens is the local public library, which any local resident can join without paying a registration fee. With a free library card, local readers can take novels, biographies, or language courses home for several weeks before returning them to the desk.\"",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN) -> TRUE.",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph B: \"Fictional stories are normally placed on shelves in alphabetical order using the author's family name, whereas factual study books receive structured subject numbers under the Dewey system so related topics sit side by side.\"",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN) -> FALSE (fiction uses alphabetical order by author's family name, not Dewey numbers).",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E: \"Egypt's celebrated Library of Alexandria grew into the largest learning centre of the Mediterranean world until it suffered destruction during Roman rule around thirty years before the common era. Soon afterwards, Rome established its own first public library under a Roman military leader, eventually expanding to twenty-eight public halls across the capital.\"",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). No comparison of total scrolls stored is given -> NOT GIVEN.",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph D: \"Others belong directly to commercial businesses, hospitals, or government departments and remain closed to outside tourists. For instance, major entertainment parks and engineering firms maintain private internal libraries exclusively for their own designers, writers, and technical staff.\"",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN) -> TRUE.",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q7"
+      },
+      {
+        "answer": "copyright",
+        "evidence": "Paragraph C: \"Some nations also name select copyright libraries, which receive one legal deposit copy of every single book published inside that country so the entire national printed heritage survives complete for future scholars.\"",
+        "note": "ONE WORD ONLY exact match from Paragraph C.",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q8"
+      },
+      {
+        "answer": "clay",
+        "evidence": "Paragraph E: \"The earliest known library was uncovered in ancient Iraq, where writers recorded laws, business accounts, and stories on baked clay tablets more than five thousand years ago.\"",
+        "note": "ONE WORD ONLY exact match from Paragraph E.",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q9"
+      },
+      {
+        "answer": "contactless",
+        "evidence": "Paragraph F: \"library directors faced difficult choices over which indoor reading rooms to close for a period and which contactless pickup or online services to speed up.\"",
+        "note": "ONE WORD ONLY exact match from Paragraph F.",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q10"
+      },
+      {
+        "answer": "3",
+        "evidence": "Paragraph B: \"In quiet countryside districts located far from busy city streets, specially fitted vans known as mobile libraries deliver rotating book collections directly to remote village squares each week.\"",
+        "note": "Option 3 is \"To show how books reach remote villages far away.\"",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "Paragraph C: \"They seldom stock general picture books or popular children's stories unless education scholars are studying them as research data.\"",
+        "note": "Option 0 is \"When education researchers are studying those books as academic data.\"",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q12"
+      },
+      {
+        "answer": "1",
+        "evidence": "Paragraph E: \"Following the shift of government power eastward after 330 AD, scholars safeguarded precious handwritten books in Byzantium and across thriving Islamic cities, where scientists and philosophers preserved and exchanged texts with Christian religious centres.\"",
+        "note": "Option 1 is \"Scholars preserved and copied texts across Byzantium and Islamic cities.\"",
+        "unitKey": "L6.6/drill/6:reading_endurance_sprint::L6.6_sp_q13"
+      }
+    ]
+  }
+}

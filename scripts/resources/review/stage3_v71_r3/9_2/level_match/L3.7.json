@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.7",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s1",
+        "note": "选 A figure showing the global share of geothermal electricity。例句中 0.3% of global demand 对应题干中的 global share，句式与词汇（含 gigawatts 由语境 electricity 辅助理解）均在 B1-B2 水平内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s2",
+        "note": "选 A technical limit on using the planet's deepest heat reserve。例句中 does not yet allow 对应 technical limit，deep molten magma（magma 为本课目标词）对应 deepest heat reserve，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/slide/L3.7_s3",
+        "note": "选 The opening clause stating that sunlight warms Earth's surface。Although 引导的让步状语从句交代背景，主句才给出否定结论，指令和选项表述清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/microReading",
+        "note": "选“通过区域供热管网直接为住宅与办公室提供供暖”。对应原文 In Iceland, district heating networks warm homes and offices directly from local geothermal sites，目标词外其余词汇均为 B1-B2 常见词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/0:paraphrase_reflex",
+        "note": "四组配对清晰：where the term originally came from → two Greek words meaning earth and heat；a constant daily electrical supply → continuous electricity output from geothermal plants；a current commercial limitation → a method nobody uses commercially yet；direct local agricultural applications → growing warm greenhouse crops and drying harvests。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/1:svo_spotter",
+        "note": "依次点选 Engineers（主语核心名词）、drill（谓语动词）、wells（宾语核心名词），题目要求明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/2:multi_question_passage",
+        "note": "作答：q1→Paragraph D（hot dry rock 与 magma 均未商业化），q2→Paragraph A（词源与地热形成比例），q3→Paragraph B（2007年占全球发电0.3%），q4→Paragraph B（蒸汽直接推动涡轮或热水加热二次液体发电，体现 NB 复选）。文本结构清晰，未见超纲生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/3:tfng_guided",
+        "note": "判断为 FALSE。原文明确指出 internal geothermal heat inside the crust is not produced by solar radiation，且说明来自地球形成与矿物放射性衰变，与题干 sunlight warming 矛盾。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/4:tfng_guided",
+        "note": "判断为 NOT GIVEN。原文只提到冰岛用区域供热以及美国热储分布地点，完全未对比冰岛地热供暖与美国燃气供暖的费用高低。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.7/drill/5:dual_mode_sentence_builder",
+        "note": "拼句为：Although heat pumps require outside power to run, they can supply free hot water to homes in summer.（剔除干扰项 inside deep magma 与 from ancient springs），词块含义与语序清晰。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

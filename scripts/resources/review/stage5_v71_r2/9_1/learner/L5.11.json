@@ -1,0 +1,202 @@
+{
+  "unitId": "L5.11",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清楚且承接上课平滑；选项中 stems from、scarce 等词未注释，解析未说明干扰项错因。",
+        "itemId": "L5.11/slide/L5.11_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "解析到位、正误分明；但正文讲两句递进，例句突用同位语挂件略跳，选项 rigid 等词未注释。",
+        "itemId": "L5.11/slide/L5.11_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "一锁配一匙清晰且解析扎实；但正确选项含 cutlery、municipal 等超纲词未注释，理解稍费力。",
+        "itemId": "L5.11/slide/L5.11_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节、重音与固定搭配 be attributable to 标注清晰，贴合本课归因句式。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确标出动词重音与被动搭配 be compounded by，能帮学习者避开词性读音误区。",
+        "itemId": "L5.11/vocab/lex:read:compound",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重点提示不及物用法 legislate against 及不接直接宾语的易错点，非常实用。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰标注及物性、英式拼写 -ise 及政府补贴语境，容易理解记忆。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音与高频搭配 implement policies/reforms 清楚实用，难度契合本课。",
+        "itemId": "L5.11/vocab/lex:read:implement",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明可数名词属性并给出高频写作框架 act as a strong deterrent，非常实用。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音与固定搭配 concerted efforts/action 清晰，紧扣报告题多方协同语境。",
+        "itemId": "L5.11/vocab/v6:vocab:L5.11:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "7个目标词全覆盖且配全文译文，理解题定位清晰；首句与第三句达35词，多层修饰略长。",
+        "itemId": "L5.11/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣首页例句、坡度友好；但语法提示几乎直接给出完整答案，未解释干扰项为何错误。",
+        "itemId": "L5.11/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣第二页句式、词义清楚；但提示直接给答案，未解释为何用被动 compounded by 而非主动。",
+        "itemId": "L5.11/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法提示把两处干扰项讲得非常透彻；但第三页只展示了 while 从句，此处转考分词略提档。",
+        "itemId": "L5.11/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "迁移至网络诈骗话题清晰自然；词库干扰词 shortcoming 未注释，且缺少错选原因说明。",
+        "itemId": "L5.11/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基础表达到本课学术词块的升级对照清晰，附中文释义与改写类型，坡度衔接很顺畅。",
+        "itemId": "L5.11/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复用第三页话题且注释了 revenue/labelled，自查表实用；范文含 cutlery 未注且缺译文。",
+        "itemId": "L5.11/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课属 Stage 5 Task 2 报告类写作语篇结构与学术搭配课，未系统引入新语法点（同位语+过去分词、while+现在分词均为复用前序语法）。整体紧承 L5.10、目标词复现充分、支架完整，仅需留意个别检测选项及范文中的超纲词注释（如 cutlery、municipal）以及前两道组句题的干扰项解析。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

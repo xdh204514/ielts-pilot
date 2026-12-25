@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.9",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Critics of modern zoos maintain that confined enclosures restrict wild animals' natural behaviour and raise stress.",
+        "note": "对应甲方「动物园限制动物天性并增加压力，应当关闭」的观点，符合第2段公允阐明甲方合理顾虑的要求。",
+        "unitKey": "L5.9/slide/L5.9_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "On the one hand, proponents / advocates of X maintain that...；选项0为 Advocates of free university tuition maintain that removing fees opens higher education to talented pupils from modest homes.",
+        "note": "选项0使用第三方客观归因主语 Advocates of free university tuition maintain that... 来转述支持方观点。",
+        "unitKey": "L5.9/slide/L5.9_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "In my view, structured hybrid schedules best reconcile both priorities by pairing shared office days with flexible remote focus.",
+        "note": "对应作者主张的「每周安排共享坐班日与弹性居家日相结合的混合制度」。",
+        "unitKey": "L5.9/slide/L5.9_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "flexible hours grant office workers greater personal autonomy while removing two hours of tiring daily travel so parents can balance family care with quiet concentration.",
+        "note": "原文明确指出 parents（在职父母）。",
+        "unitKey": "L5.9/microReading::cc"
+      },
+      {
+        "answer": "Proponents of remote working maintain that flexible schedules grant employees greater autonomy and eliminate daily commutes.",
+        "evidence": "（第 2 段公允呈现甲方合理依据）远程办公的支持者认为，弹性时间表赋予了员工更大的自主权并消除了日常通勤。",
+        "note": "由正确词块按主谓宾及并列结构拼出完整句，排除 grants employee 与 proponents for 干扰项。",
+        "unitKey": "L5.9/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conversely, advocates of traditional offices stress that direct face-to-face collaboration sparks team innovation.",
+        "evidence": "相反，传统办公室的拥护者强调，直接的面对面协作能激发团队创新。",
+        "note": "由正确词块拼出完整句，排除 advocates to 与 sparking team innovation 干扰项。",
+        "unitKey": "L5.9/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "In my view, hybrid work models best reconcile both priorities by safeguarding team unity and personal autonomy.",
+        "evidence": "在我看来，混合办公模式通过保障团队凝聚力与个人自主权，最能调和双方诉求。",
+        "note": "由正确词块拼出完整句，排除 reconciles both 与 by safeguard 干扰项。",
+        "unitKey": "L5.9/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "sceptical",
+        "evidence": "尽管部分规划者对高昂的老建筑维护成本持怀疑态度 / While some planners remain [0] of high maintenance costs",
+        "note": "固定搭配 remain sceptical of，对应词库中的 sceptical。",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "reconcile",
+        "evidence": "因此在我看来这种方法能有效调和城市发展与文化遗产 / in my view this approach can [1] urban growth with heritage.",
+        "note": "固定搭配 reconcile A with B，对应词库中的 reconcile。",
+        "unitKey": "L5.9/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "0",
+        "evidence": "people who support -> proponents of",
+        "note": "词义与同义改写完全匹配。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "independence in daily choices -> personal autonomy",
+        "note": "词义与同义改写完全匹配。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "working closely together -> collaboration",
+        "note": "词义与同义改写完全匹配。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "harmonise two competing goals -> reconcile both priorities",
+        "note": "词义与同义改写完全匹配。",
+        "unitKey": "L5.9/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

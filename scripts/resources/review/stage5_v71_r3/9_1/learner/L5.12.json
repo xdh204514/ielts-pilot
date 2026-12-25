@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.12",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚，例句配译文易懂；但选项中 municipal 等超纲词缺注释。",
+        "itemId": "L5.12/slide/L5.12_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指代讲解与解析清楚；但 hands-on、fraud 未注，left unchecked 略陡。",
+        "itemId": "L5.12/slide/L5.12_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "作为总复习指令和解析明确；但选项含 broadband、commuters 等未注词，单页信息略密。",
+        "itemId": "L5.12/slide/L5.12_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标、释义与搭配 allocate ... to 清晰，核心写作词难度合适。",
+        "itemId": "L5.12/vocab/lex:read:allocate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义和重音标注清楚，适用语境明确；词偏 C1 书面语，略缺词根记忆提示。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与搭配 equitable access 清晰；属偏高阶四音节词，若点出与 equal 关联更好记。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "高频核心词，给出 sustain+able 构词与重音位置，A2/B1 很容易掌握。",
+        "itemId": "L5.12/vocab/lex:listen:scene_business_economics:sustainable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清楚区分修饰社会与文章两种义项，音标完整；词偏学术，难度总体可接受。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "醒目标注不及物与零被动很实用；四音节 C1 词对 A2/B1 较生僻，记忆门槛偏高。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解、低阶词 bad/harmful 对照及固定搭配齐全，学起来很省力。",
+        "itemId": "L5.12/vocab/v6:vocab:L5.12:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且配全译与清晰题解；但首两句超30词，surge、left unchecked 未单注。",
+        "itemId": "L5.12/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣例句与目标词，指令和坡度顺滑；语法提示讲了单三谓语，未说明干扰项 equitably 为何错。",
+        "itemId": "L5.12/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "两处干扰项都在提示里讲透了，很有帮助；复用第2页句型，但 left unchecked 仍缺语法说明。",
+        "itemId": "L5.12/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "句长适中、与前页例句衔接自然；提示虽给出正确语序，但未点明副词 cohesively 错因。",
+        "itemId": "L5.12/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文因果链与词库目标词清晰，坡度合理；但缺少错题解析，选错时只能对照范句自查。",
+        "itemId": "L5.12/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组短语短小精悍、含中文与替换类型，节奏轻松；题干 assign、multiply 对 A2 略生。",
+        "itemId": "L5.12/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作指令、字数和自查清单都很明确；但范文未配中译，含 arenas、accessible 等未注词。",
+        "itemId": "L5.12/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课作为第5阶通关课，仅新引入「Such/This + 概括名词」无痕指代1个新衔接语法点（第3页三条句法铁律为第5阶总验收复习），未超载。全课指令清晰、目标词复现闭环好；主要可优化处在于部分自测选项、微阅读与范文夹杂未单注的 B2/C1 词及未讲解的 left unchecked 分词短语，且微阅读首两句偏长、因果链填空缺错因解析。",
+      "newGrammarPoints": [
+        "「Such/This + 概括名词」无痕指代衔接"
+      ],
+      "vetoes": []
+    }
+  }
+}

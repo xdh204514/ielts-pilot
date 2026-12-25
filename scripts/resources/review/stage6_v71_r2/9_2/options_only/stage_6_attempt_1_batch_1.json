@@ -1,0 +1,289 @@
+{
+  "attempt": 1,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "常见动词直觉",
+        "unitKey": "L6.1/slide/L6.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "叙事反思过渡词",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "具体动作词",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中时长直觉",
+        "unitKey": "L6.1/microReading::cc"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "首段常作概念界定",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "非梦睡眠在前",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "做梦阶段承接",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "入睡初期特征",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "深睡阶段特征",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "短睡效果常见考点",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "地道口语动词短语",
+        "unitKey": "L6.2/slide/L6.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "口语高频地道表达",
+        "unitKey": "L6.2/slide/L6.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "具体休闲搭配",
+        "unitKey": "L6.2/slide/L6.2_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "后文选项词串呼应",
+        "unitKey": "L6.2/microReading::cc"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "首段先界定概念",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "流程先分类塑材",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "流程接清洗烘干",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q3"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "非整十数值像原文",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "因果细节最具体",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "再生塑料特性细节",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "五感细节高频考点",
+        "unitKey": "L6.3/slide/L6.3_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "叙事时态核心考点",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "回望感悟收尾地道",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数值偏好",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "choice": [
+          4
+        ],
+        "cue": "冰川形成在首段",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q1"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "分类对比紧随其后",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "地质侵蚀承接运动",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "典型冰川侵蚀机制",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "致密冰形成前置因",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "蓝光穿透物理原理",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见指代概括词",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "高阶情感表达",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "Part3宏观视角",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中选项直觉",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "choice": [
+          5
+        ],
+        "cue": "首段破除口音偏见",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "界定清晰度标准",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "生理年龄客观限制",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "日常可懂度具体例",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "渐进纠音实操建议",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "不切实际目标倦怠",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "solver": 2,
+  "unitId": "L3.11",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "文章只按自然段从 A 到 F 读 **1 遍**，左手收段落主旨，右手把落在该段的细节题全部一锅端！",
+        "note": "Option 0 correctly captures linear paragraph progression and internal sequential ordering of detail question types; options 1 and 2 are clearly false.",
+        "unitKey": "L3.11/slide/L3.11_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "眼睛撞上购物篮里的 `1992`，当场填出 Q6，并**立刻把下一题 Q7 的新锚点装进购物篮递补**；④【推进 B 段】",
+        "note": "Replenishing the basket with the next sequential question's anchor (Q11) before moving to Paragraph C.",
+        "unitKey": "L3.11/slide/L3.11_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "如果你在 C 段突然先撞上了 **Q8 的铁锚**，立刻触发警报：说明刚才被改写的 **Q7 100% 就藏在上一题 Q6 和当前 C 段 Q8 中间的三明治夹层里**，倒回五六行一抓一个准！",
+        "note": "Using the sandwich back-check strategy between the end of Q6 and the Q8 anchor (Oman).",
+        "unitKey": "L3.11/slide/L3.11_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "To eliminate redundant grid wiring and imported diesel generators, agricultural engineers devised a systematic seawater-greenhouse loop... a front wall of porous honeycomb cardboard evaporators — moistened continuously by solar-pumped ocean water — that cools scorching desert gusts while allowing rear condensers to extract pure vapour from humidified air currents.",
+        "note": "Captures both the off-grid seawater-greenhouse heading and the exact gap word 'vapour'.",
+        "unitKey": "L3.11/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "a major energy bottleneck <-> a severe power constraint",
+        "note": "energy -> power, bottleneck -> constraint, major -> severe.",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "eliminate redundant steps <-> the elimination of unnecessary stages",
+        "note": "eliminate -> the elimination of, redundant -> unnecessary, steps -> stages.",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "tomatoes, cucumbers, and peppers <-> greenhouse vegetable crops",
+        "note": "Concrete examples paraphrased by superordinate category.",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "operated off-grid independently <-> functioned without external power cables",
+        "note": "operated -> functioned, off-grid independently -> without external power cables.",
+        "unitKey": "L3.11/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1,6",
+        "evidence": "tokens[1]=\"salt-crusted\"（连字符器物铜锚），tokens[6]=\"Alvarez\"（大写学者姓氏铁锚）",
+        "note": "Index 1 is the hyphenated modifier/equipment anchor 'salt-crusted'; index 6 is the capitalized scholar surname 'Alvarez'.",
+        "unitKey": "L3.11/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "The structure operates through a systematic two-wall cooling loop. Hot coastal wind first passes through front honeycomb cardboard pads soaked in pumped seawater, humidifying and cooling the interior air... At the rear of the greenhouse, solar-heated vapour hits chilled condenser pipes cooled by deep ocean water, enabling farmers to extract over two thousand litres of distilled freshwater daily",
+        "note": "Paragraph B focuses entirely on the evaporation/cooling front wall and condensation/freshwater rear wall cycle.",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "Hot coastal wind first passes through front honeycomb cardboard pads soaked in pumped seawater, humidifying and cooling the interior air by fifteen degrees so sensitive crops thrive without wilting.",
+        "note": "Direct paraphrase of 'humidifying and cooling the interior air' into 'add moisture and lower incoming air temperatures'.",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "While water economist Dr. Nadia Farah endorses the greenhouse's zero-waste salt loop, she cautions that imported polymer condenser pipes still require careful budget allocation for rural co-operatives.",
+        "note": "Matches 'imported polymer condenser pipes still require careful budget allocation for rural co-operatives'.",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Surplus salt left behind on evaporation ponds is harvested and sold to regional food markets, eliminating redundant brine waste that typically harms coral reefs.",
+        "note": "Statement directly agrees with Paragraph C (TRUE = 0).",
+        "unitKey": "L3.11/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "panels",
+        "evidence": "erected a pilot solar desalination greenhouse powered entirely by rooftop photovoltaic panels.",
+        "note": "Exact single word from passage matching 'rooftop photovoltaic [0]'.",
+        "unitKey": "L3.11/drill/3:gap_completion::gap0"
+      },
+      {
+        "answer": "cardboard",
+        "evidence": "Daytime sea breezes pass through porous cardboard pads at the windward entrance",
+        "note": "Exact single word from passage matching 'wet [1] pads at the front'.",
+        "unitKey": "L3.11/drill/3:gap_completion::gap1"
+      },
+      {
+        "answer": "seaflakes",
+        "evidence": "Excess mineral brine crystallises inside shallow solar basins into culinary seaflakes sold to Muscat restaurants.",
+        "note": "Exact single word from passage matching 'edible [2]' (culinary seaflakes).",
+        "unitKey": "L3.11/drill/3:gap_completion::gap2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Conventional reverse-osmosis desalination remains unaffordable in rural Somaliland because diesel generators create a crippling fuel bottleneck. Transporting fuel drums over unpaved mountain tracks doubles the operating cost of each cubic metre of water.",
+        "note": "Statement matches passage (TRUE). Assumed standard TFNG option indices: 0=TRUE, 1=FALSE, 2=NOT GIVEN.",
+        "unitKey": "L3.11/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "By synchronizing main-idea scanning with anchor retrieval, candidates can eliminate redundant rereading.",
+        "evidence": "中文提示：通过将主旨扫读与锚点检索同步协调，考生能够彻底消除多余的返工重读。句法主干：By + V-ing 方式状语 + 主句（candidates can eliminate redundant rereading）；排除干扰项 allocated bottlenecks 与 extracting desalination。",
+        "note": "Capitalized initial 'By' and added period at end using exact valid chunks from chunkPool.",
+        "unitKey": "L3.11/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

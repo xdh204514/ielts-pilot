@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "reviewStatus": "approved_9_1_round2",
+  "policy": "Standard productive English prefixes, suffixes, and established neoclassical combining forms (Oxford/Merriam-Webster). Revised per 9.1 Examiner + Native Editor Round 1 review. Any morpheme split outside this whitelist + verified free English base words is rejected by objective metric 9.3.",
+  "prefixes": [
+    "a-", "ab-", "ad-", "ambi-", "an-", "ante-", "anti-", "auto-", "be-", "bi-", "bio-", "circum-",
+    "co-", "col-", "com-", "con-", "contra-", "cor-", "counter-", "de-", "di-", "dia-", "dis-",
+    "dys-", "e-", "eco-", "em-", "en-", "epi-", "ex-", "extra-", "fore-", "geo-", "hemi-",
+    "hetero-", "homo-", "hydro-", "hyper-", "hypo-", "il-", "im-", "in-", "infra-", "inter-",
+    "intra-", "intro-", "ir-", "macro-", "mal-", "meta-", "micro-", "mid-", "mis-", "mono-",
+    "multi-", "neo-", "non-", "ob-", "omni-", "out-", "over-", "pan-", "para-", "per-", "peri-",
+    "poly-", "post-", "pre-", "pro-", "proto-", "pseudo-", "re-", "retro-", "se-", "semi-",
+    "sub-", "super-", "sur-", "sym-", "syn-", "tele-", "thermo-", "trans-", "tri-", "ultra-",
+    "un-", "under-", "uni-"
+  ],
+  "suffixes": [
+    "-able", "-age", "-al", "-an", "-ance", "-ancy", "-ant", "-ar", "-ary", "-ate", "-ation",
+    "-ative", "-cide", "-cracy", "-crat", "-cy", "-dom", "-ed", "-ee", "-eer", "-en", "-ence",
+    "-ency", "-ent", "-eous", "-er", "-ern", "-ery", "-es", "-ese", "-esque", "-ess", "-est",
+    "-ette", "-fold", "-ful", "-fy", "-gram", "-graph", "-graphy", "-hood", "-ia", "-ial", "-ian",
+    "-ible", "-ic", "-ical", "-ice", "-ics", "-id", "-ify", "-ile", "-ine", "-ing", "-ion",
+    "-ious", "-ise", "-ish", "-ism", "-ist", "-ite", "-ition", "-itive", "-itude", "-ity", "-ive",
+    "-ize", "-less", "-let", "-ling", "-logy", "-ly", "-ment", "-meter", "-metre", "-metry",
+    "-most", "-ness", "-nomy", "-ology", "-or", "-ory", "-osis", "-ous", "-pathy", "-phile",
+    "-phobia", "-phone", "-ry", "-s", "-scope", "-ship", "-sion", "-sis", "-some", "-th", "-tion",
+    "-tude", "-ty", "-ual", "-ure", "-ward", "-wards", "-wise", "-y"
+  ],
+  "roots": [
+    "act", "ann", "aqu", "aud", "bell", "bene", "bio", "cap", "ced", "ceed", "cent", "cept", "chron",
+    "cid", "cis", "claim", "clam", "clar", "clud", "clus", "cogn", "corp", "cred", "cur", "curr",
+    "cycl", "dem", "dict", "doc", "duc", "duct", "dur", "equ", "fac", "fact", "fer", "fid", "fin",
+    "flect", "flex", "flu", "form", "fort", "fract", "frag", "fund", "gen", "geo", "grad", "gram",
+    "graph", "grat", "gress", "hydr", "ject", "jud", "junct", "jur", "lect", "leg", "lev", "liber",
+    "liter", "lith", "loc", "log", "loqu", "luc", "lumin", "magn", "man", "mar", "mater", "med",
+    "mem", "ment", "meter", "metr", "migr", "min", "miss", "mit", "mob", "mod", "morph", "mort",
+    "mot", "mov", "mut", "nat", "nav", "neg", "nom", "norm", "not", "nov", "numer", "onym", "oper",
+    "opt", "ord", "pac", "par", "part", "pass", "path", "pater", "patr", "ped", "pel", "pend",
+    "pens", "pet", "phil", "phon", "photo", "phys", "plac", "plan", "ple", "plen", "plex", "plic",
+    "plur", "polis", "polit", "pon", "popul", "port", "pos", "pot", "prehend", "press", "prim",
+    "priv", "prob", "psych", "publ", "puls", "punct", "pur", "put", "quer", "quest", "quir",
+    "radi", "radic", "ration", "rect", "reg", "rupt", "san", "satis", "sci", "scrib", "script",
+    "sect", "sed", "sens", "sent", "sequ", "serv", "sid", "sign", "simil", "simul", "sist", "soci",
+    "sol", "solv", "son", "soph", "spec", "spect", "sper", "spir", "spond", "sta", "stat", "strict",
+    "string", "struct", "sum", "sumpt", "surg", "tact", "tain", "tang", "techn", "tempor", "ten",
+    "tend", "tens", "term", "terr", "test", "text", "theo", "therm", "tort", "tract", "trib",
+    "trud", "trus", "turb", "urb", "util", "vac", "val", "var", "ven", "vent", "ver", "verb",
+    "vers", "vert", "vest", "via", "vict", "vid", "vinc", "vis", "vit", "viv", "voc", "vok", "vol",
+    "volv", "vor"
+  ]
+}

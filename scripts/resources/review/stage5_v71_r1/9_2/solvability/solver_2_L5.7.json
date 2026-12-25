@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L5.7",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "This is because cutting two hours of daily travel allows staff to get regular rest and begin tasks with sharper focus.",
+        "note": "Option 0 explains how remote working changes daily time allocation and staff rest/focus (Mechanism), whereas Option 1 is the Topic Sentence and Option 2 is a Micro-Example.",
+        "unitKey": "L5.7/slide/L5.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "For instance, weekday congestion fees in major European capitals have clearly reduced private car use in city centres.",
+        "note": "Option 1 starts with 'For instance' and gives a general, verifiable real-world example, whereas Option 0 is a Result and Option 2 is a Topic Sentence.",
+        "unitKey": "L5.7/slide/L5.7_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "exacerbate urban housing inequality",
+        "note": "Matches '使原本存在的城市住房不平等雪上加霜' and the teaching definition of 'exacerbate'.",
+        "unitKey": "L5.7/slide/L5.7_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "For instance, technology and engineering companies that arrange thirty-minute midday walking or swimming sessions consistently foster stronger team spirit and sharper problem-solving accuracy across all departments.",
+        "note": "'walking or swimming' corresponds to '健走或游泳'.",
+        "unitKey": "L5.7/microReading::cc"
+      },
+      {
+        "answer": "Subsidising public transport fares incentivises private drivers to switch to rail networks, thereby alleviating peak-hour road congestion.",
+        "evidence": "中文提示：补贴公共交通票价能激励私家车主改乘铁路，从而缓解高峰期道路拥堵；句法主干：Subsidising public transport fares (S) + incentivises (V) + private drivers (O) + to switch to rail networks (OC), thereby alleviating peak-hour road congestion (Result participle clause).",
+        "note": "Selected correct chunks excluding distractors 'incentivise motorists' and 'thereby alleviated'.",
+        "unitKey": "L5.7/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Excessive viewing of algorithm-recommended short videos exacerbates sedentary habits and gradually erodes adolescents' capacity for deep focus.",
+        "evidence": "中文提示：过度观看算法推荐的短视频会加剧久坐习惯，并逐渐侵蚀青少年的专注力；句法主干：Excessive viewing of algorithm-recommended short videos (S) + exacerbates (V1) + sedentary habits (O1) + and gradually erodes (V2) + adolescents' capacity for deep focus (O2).",
+        "note": "Selected correct chunks excluding distractors 'fosters sedentary habits' and 'gradually eroding'.",
+        "unitKey": "L5.7/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "For instance, public bike-sharing schemes near underground stations enable commuters to complete short final journeys effortlessly.",
+        "evidence": "中文提示：例如，地铁站附近的市政共享单车项目让通勤者能够轻松完成最后一段短途出行；句法主干：For instance, public bike-sharing schemes near underground stations (S) + enable (V) + commuters (O) + to complete short final journeys effortlessly (OC).",
+        "note": "Selected correct chunks excluding distractors 'enables commuter' and 'a 93% survey claims'.",
+        "unitKey": "L5.7/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "alleviate",
+        "evidence": "帮助中学生有效缓解考试压力 — Keeping daily outdoor sports classes helps secondary pupils [0] exam stress",
+        "note": "'alleviate' means to relieve pressure/stress.",
+        "unitKey": "L5.7/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "foster",
+        "evidence": "同时助力学校培养稳固的团队合作精神 — while allowing schools to [1] strong teamwork.",
+        "note": "'foster' means to cultivate or develop teamwork.",
+        "unitKey": "L5.7/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "1",
+        "evidence": "reduce heavy pressure <-> alleviate the burden",
+        "note": "Option 1 ('alleviate the burden') accurately paraphrases 'reduce heavy pressure'.",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "develop positive habits <-> foster positive habits",
+        "note": "Option 2 ('foster positive habits') accurately paraphrases 'develop positive habits'.",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "make a severe problem worse <-> exacerbate the problem",
+        "note": "Option 0 ('exacerbate the problem') accurately paraphrases 'make a severe problem worse'.",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "slowly weaken social trust <-> gradually erode social trust",
+        "note": "Option 3 ('gradually erode social trust') accurately paraphrases 'slowly weaken social trust'.",
+        "unitKey": "L5.7/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.2",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s1",
+        "note": "作答：Green tea consumption experienced a sharp decline over the fifteen-year period. 本题直接套用本页句式 B（experienced + 形容词 + 趋势名词）并对应“急剧跌至”，词汇和指令对 B2 学生均清晰无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s2",
+        "note": "作答：Audio book sales climbed steadily over the decade, surpassing digital sales in 2016. 题干已将 audio book 和 digital 注释，直接应用本页 surpassing 分词伴随句型即可选出，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/slide/L5.2_s3",
+        "note": "作答：Hydro power is projected to surpass wind power by 2035. 专有名词已在题干中标注，使用本页的客观预测被动结构即可准确作答，无生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/microReading",
+        "note": "作答：城市铁路份额。短文虽密集出现 dramatic、patronage、surpassing、fluctuated、plummeted、projected、stabilise 等词，但均属于本课 targetVocab 或 B2 阶段常见词汇，配合上下文可顺畅定位 2030–2035 年间在 65% 附近企稳的指标。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/0:dual_mode_sentence_builder",
+        "note": "作答：Between 2010 and 2020, the share of urban rail travel experienced a sharp rise, eventually surpassing private car usage to reach 64%. 干扰项（sharply rise / surpassed by private cars）考查本课形容词+名词句型与分词主动逻辑主语，B2 水平可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/1:dual_mode_sentence_builder",
+        "note": "作答：After fluctuating mildly for five years, print newspaper sales plummeted and eventually stabilised at roughly 15%. 干扰项（stabilised into / plummeted rapidly）正好对应本课讲授的介词搭配与 plummet 语义禁忌，词块词汇均在 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/2:dual_mode_sentence_builder",
+        "note": "作答：Offshore wind output doubled before 2024 and is projected to surpass coal power before 2035. 中文提示与英文词块对应明确，能清晰排除语法错误的 will projected to 与时态不符的 surpassed in 2035。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/3:svo_spotter",
+        "note": "作答：主语中心名词 travel、谓语动词 experienced、宾语中心名词 surge。指令明确限定“仅点选 3 个单个中心词（不含冠词与修饰词）”，句子结构清晰，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/4:paraphrase_reflex",
+        "note": "作答：increased sharply → experienced a dramatic rise；fell very suddenly → plummeted；levelled off after rising → stabilised；is expected to overtake coal by 2035 → is projected to surpass coal by 2035。四组同义改写均直接对应本课讲解，overtake 属 B2 词汇且语境明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.2/drill/5:paragraph_writing",
+        "note": "作答示例（69 词）：Between 2012 and 2024, the share of electric vans in the urban delivery fleet experienced a dramatic rise from 8% to 54%, surpassing diesel vans before 2024. By contrast, diesel van usage plummeted from 72% to 26% over the same period, whereas hybrid vans fluctuated mildly between 18% and 20%. Looking ahead, electric vans are projected to climb further and stabilise at 68% between 2030 and 2035. 题干已注释 delivery fleet 与 hybrid vans，结构指引清楚，字数（45–95 词）与必用词要求合理。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

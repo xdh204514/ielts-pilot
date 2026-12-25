@@ -1,0 +1,94 @@
+{
+  "solver": 2,
+  "unitId": "L4.5",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "River Ecology is compulsory this term",
+        "note": "Soil Chemistry is past tense (used to be), Data Mapping is future (will start next autumn); only River Ecology is compulsory this term.",
+        "unitKey": "L4.5/slide/L4.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "As for the Coastal Geology textbook, its chapters are concise, though several map figures are inaccurate.",
+        "note": "several map figures are inaccurate 对应“地图数据有误”。",
+        "unitKey": "L4.5/slide/L4.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "The Field Manual avoids heavy terms, making complex steps genuinely accessible and practical for beginners.",
+        "note": "avoids heavy terms... genuinely accessible for beginners 对应“通俗易懂”。",
+        "unitKey": "L4.5/slide/L4.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "We have also opened an online booking page so teams can reserve water kits two days ahead.",
+        "note": "Coastal camp extension is hypothetical next summer; Soil Lab Workbook last three chapters may be omitted; online booking for water kits two days ahead is active this term.",
+        "unitKey": "L4.5/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "written in accessible language -> easy for beginners to understand",
+        "note": "accessible language 同义改写为 easy for beginners to understand。",
+        "unitKey": "L4.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "decided to omit chapter four -> the omission of section four",
+        "note": "omit chapter four 同义改写为 the omission of section four。",
+        "unitKey": "L4.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "contains inaccurate figures -> numbers are not reliable",
+        "note": "inaccurate figures 同义改写为 numbers are not reliable。",
+        "unitKey": "L4.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "checklists, maps, and water kits -> practical fieldwork tools",
+        "note": "checklists, maps, and water kits 概括为 practical fieldwork tools。",
+        "unitKey": "L4.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "4,5",
+        "evidence": "句法关键词：时间副词 \"currently\"（目前/当前）与形容词 \"compulsory\"（必修/强制），对应题干 \"Which TWO modules are currently compulsory for new students?\"",
+        "note": "token 4 为 currently，token 5 为 compulsory。",
+        "unitKey": "L4.5/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "1,3",
+        "evidence": "So the two changes actually running right now are the online booking page for quiet study rooms and the concise two-page reading leaflet? / Exactly. Both of those went live on Monday morning.",
+        "note": "Sunday hours 被推迟，printed guide 可省略，laptop deposit 计划被放弃；线上自习室预约和两页阅读手册已在周一上午上线。",
+        "unitKey": "L4.5/drill/5:mcq_multi::multi"
+      },
+      {
+        "answer": "3",
+        "evidence": "Yes, I started with the Urban Weather Atlas. The colour maps look neat, though almost half of its rainfall tables are inaccurate.",
+        "note": "rainfall tables are inaccurate 对应 It relies on data tables that contain clear errors.",
+        "unitKey": "L4.5/drill/6:matching::item0"
+      },
+      {
+        "answer": "0",
+        "evidence": "I read the Field Survey Handbook last night and loved how it avoids complex terms. Even total beginners can follow the step-by-step instructions easily.",
+        "note": "avoids complex terms / total beginners can follow easily 对应 It explains complex methods in beginner-friendly language.",
+        "unitKey": "L4.5/drill/6:matching::item1"
+      },
+      {
+        "answer": "4",
+        "evidence": "The first two chapters are solid, yet chapters four to six repeat the same transport case over and over, so our tutor advised us to omit those middle sections.",
+        "note": "repeat... omit those middle sections 对应 It includes repeated sections that readers can skip.",
+        "unitKey": "L4.5/drill/6:matching::item2"
+      },
+      {
+        "answer": "The old textbook contains inaccurate figures, so tutors now recommend this concise and accessible guide.",
+        "evidence": "对应中文要求：“旧教材包含不准确的数据，因此导师们现在推荐这本简明且通俗易懂的指南。” 句法主干：The old textbook contains inaccurate figures, so tutors now recommend this concise and accessible guide.",
+        "note": "排除干扰词块 extended next summer 与 compulsory omissions，按因果从句语序拼接并首字母大写、句末加句号。",
+        "unitKey": "L4.5/drill/7:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

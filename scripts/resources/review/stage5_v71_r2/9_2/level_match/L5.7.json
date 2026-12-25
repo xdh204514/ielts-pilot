@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.7",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s1",
+        "note": "题干和选项清晰，选择第一项（This is because... 解释减少通勤时间如何让员工获得休息并提升专注力），词汇如 productivity 属于本课目标词，subsidising 在讲解中已给出中文释义“补贴票价”，无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s2",
+        "note": "四步公式讲解清楚，选择第二项（For instance, weekday congestion fees...），句中词汇与语法均在 B2 水平范围内，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s3",
+        "note": "本页讲解了五个推进动词的中文含义，选择第三项 exacerbate urban housing inequality，targetVocab 之外的词汇均属 B2 常见词，顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/microReading",
+        "note": "短文核心词（productivity, exacerbate, sedentary, erode, incentivises, alleviate, foster）均为本课目标词，其余表达符合 B2 阅读水平，可准确定位到 walking or swimming sessions，选择“健走或游泳”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/0:dual_mode_sentence_builder",
+        "note": "指令明确，能顺利排出 Subsidising public transport fares incentivises private motorists to switch to public rail travel, thereby alleviating peak-hour road congestion. 并排除主谓不一致与过去分词干扰项，无超纲词或未学语法卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/1:dual_mode_sentence_builder",
+        "note": "能顺利排出 Excessive viewing of algorithm-recommended short videos exacerbates sedentary habits and gradually erodes adolescents' capacity for deep focus. 相关词汇（如 algorithm-recommended、adolescents'）在前文例句中已出现或属于 B2 词汇，指令清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/2:dual_mode_sentence_builder",
+        "note": "能识别并排除虚假数据干扰项 a 93% survey claims，正确拼出 For instance, public bike-sharing schemes near underground stations enable commuters to complete short final journeys effortlessly. 词汇与语法均在 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/3:causal_chain_builder",
+        "note": "结合中文因果链可顺畅填入 [0]=alleviate、[1]=foster，词库均为本课 targetVocab，模板句法结构清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/4:paraphrase_reflex",
+        "note": "四个词组均可直接与目标推进动词短语完成同义配对（reduce heavy pressure -> alleviate the burden 等），词义与搭配均在 B2 及本课目标词范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/5:paragraph_writing",
+        "note": "写作任务指令明确，能依据本课四步因果公式（Topic Sentence -> Mechanism -> Result -> Micro-Example）写出 70–100 词的主体段并包含 incentivise 与 alleviate，无超纲障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

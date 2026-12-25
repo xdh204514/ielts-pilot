@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.2",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s1",
+        "note": "作答：Part 1 日常快答。讲解与题干清晰，例句中的 commute 和 hectic 属于本课 targetVocab，无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s2",
+        "note": "作答：It is not quite my cup of tea. 三组态度表达解释明确，unwind 为本课 targetVocab，B2 水平可顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/slide/L6.2_s3",
+        "note": "作答：whereas。句型模板与中文提问清楚，prioritise 为本课 targetVocab，无超纲词汇或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/microReading",
+        "note": "作答：light 与 right 的开头辅音。短文语言在 B2 范围内，本课 targetVocab（reasonable、hectic、commute、vibrant、cosy、unwind、prioritise）均结合语境自然复现，题干定位明确，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/0:speaking_short_shadow",
+        "note": "跟读完成三句（definitely / commute / cosy / unwind 句型）。句子附带完整中文对照，词汇与句式符合 B2 及本课目标，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/1:speaking_short_shadow",
+        "note": "跟读完成三句（used to / nowadays I prioritise 对比句型）。句意、时态及中文对照均清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/2:dual_mode_sentence_builder",
+        "note": "作答：after a hectic day, sitting in a cosy cafe is my go-to way to unwind（排除干扰项 to unwinding 与 are my go-to way）。指令清楚，考查动名词作主语与本课表达，B2 可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/3:dual_mode_sentence_builder",
+        "note": "作答：I used to watch films late at night, whereas nowadays I prioritise going to bed early before my morning commute（排除干扰项 I use to watching 与 whereas nowadays I prioritising）。考点紧扣本课句型，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/4:paraphrase_reflex",
+        "note": "作答：very busy and full of tasks -> hectic；relax after a tiring workday -> unwind；warm and comfortable indoors -> cosy；lively and full of energy -> vibrant。四个选项均为本课 targetVocab，释义准确无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/5:sentence_dictation",
+        "note": "作答：[0] commute，[1] prioritise。两处填空均为本课 targetVocab，语音提示明确，其余句干词均为 B2 基础词汇，可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.2/drill/6:reading_endurance_sprint",
+        "note": "作答：q1 选 Defining recycling and distinguishing it from reuse；q2 选 Manual and automated sorting of household plastic types；q3 选 Turning clean plastic pellets into weatherproof products；q4 False；q5 True；q6 Not Given；q7 False；q8 composting；q9 symbols；q10 pellets；q11 About seven percent of the daily waste total.；q12 Remaining dirt can weaken the final recycled product.；q13 It resists damp ground conditions and insect damage. 篇章改编自 Simple English Wikipedia，专业名词（如 composting、pellets）均有上下文解释，整体词汇与从句结构符合 Stage 6（B2）水平，无超纲阻塞。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

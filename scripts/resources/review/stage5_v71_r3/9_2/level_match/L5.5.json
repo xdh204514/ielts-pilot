@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.5",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/slide/L5.5_s1",
+        "note": "选第2项（starting with bottle sorting and ending with supermarket delivery）。题干明确给出第1步是 bottle sorting、第6步是 supermarket delivery，套用三要素模板即可直接匹配。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/slide/L5.5_s2",
+        "note": "选第1项（Surface seawater evaporates under sunlight and rises into cooler air to form rain clouds.）。自然水循环用一般现在时主动，evaporate 本页已讲解，其余词在 B2 水平下都能顺利理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/slide/L5.5_s3",
+        "note": "选第3项（Once measured for thickness, the glass panels are tested for heat resistance prior to being checked for surface cracks.）。按本页“Once 步骤1 + 主句步骤2 + prior to being 步骤3”公式即可准确排对顺序，关键英文短语题干也已标出。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/microReading",
+        "note": "选第2项（细砂过滤滤网）。原文第三句提到“ocean water is pumped through fine sand screens to extract solid waste”，本课目标词 cyclical、comprise、extract、subsequently、condense、purify、distribute 都在语境中自然出现，整体阅读顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/0:dual_mode_sentence_builder",
+        "note": "拼出：Overall, the diagram illustrates a linear manufacturing process comprising seven main stages, beginning with raw clay extraction。利用本课学习的 comprise 不加 of 及线性流程 Overall 句型即可排除干扰项完成拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/1:dual_mode_sentence_builder",
+        "note": "拼出：Once sorted by colour and crushed into pieces, the recycled plastic is thoroughly washed to purify the raw material。考查 Once + 过去分词与被动语态及本课目标词 purify，语法与词汇都在 B2 掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/2:dual_mode_sentence_builder",
+        "note": "拼出：The finished bottles are subsequently labelled and sealed in crates, which are then distributed to local supermarkets。结合中文提示“货箱”可理解 crates，非限制性定语从句和被动语态（subsequently、distributed）衔接顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/3:causal_chain_builder",
+        "note": "[0] 填 condenses，[1] 填 distributed。主语 rising water vapour 对应主动凝结（condenses），collected reservoir water 对应被动配送（is purified and distributed），词汇 reservoir 和 droplets 在 B2 水平能理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/4:paraphrase_reflex",
+        "note": "配对完成：consists of eight stages ↔ comprises eight stages；after that step ↔ subsequently；before it is packed ↔ prior to being packaged；sent out to shops ↔ distributed to local retailers。均为本课核心同义替换，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.5/drill/5:paragraph_writing",
+        "note": "题目要求清晰，关键工业词汇（furnace 熔炉、moulds 模具、molten glass 熔融玻璃）已有中文注释，其余步骤词（collection points、water jets、grinds、automated）在 B2 水平均可理解，可按要求写出含 comprising 和 subsequently 的 45–100 词 Overall + 工序段。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

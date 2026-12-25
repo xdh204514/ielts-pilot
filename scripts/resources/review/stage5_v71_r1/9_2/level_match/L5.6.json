@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.6",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s1",
+        "note": "作答：选第3项「While strict penalties deter careless driving, road safety also demands better driver training and safer street design.」。该句先承认严厉惩罚的威慑作用，再用 also demands 引入其他必要措施，精准破除了题干中「the only」绝对词陷阱；题干与选项词汇均在 B2 水平范围内，理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s2",
+        "note": "作答：选第2项「Comparing primary speech imitation with heavy secondary exam schedules favours an earlier start to language study.」。该选项同时将 primary 与 secondary 放在同一框架内对比，符合「A rather than B」双边同框要求；词汇与句型均易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/slide/L5.6_s3",
+        "note": "作答：选第1项「Forcing secondary pupils to complete unpaid community service may turn genuine kindness into a rushed chore.」。其中 Forcing 对应强制（mandate），secondary pupils 对应高中生，unpaid community service 对应无偿社区服务，三个限定词齐全，理解无困难。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/microReading",
+        "note": "作答：选第3项「维也纳与东京」。文中的核心新词（exclusive, superficial, viable, mandate, holistic, shortcomings, exceed）均属于本课 targetVocab，结合教学卡片与上下文可顺畅读懂并定位到 Vienna and Tokyo。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/0:dual_mode_sentence_builder",
+        "note": "作答：Raising fuel taxes offers only a superficial fix, whereas expanding affordable rail networks provides a more viable solution.（排除干扰项 viably solutions 和 offer superficial）。中文提示与英文词块对应清晰，语法与词汇均在掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/1:dual_mode_sentence_builder",
+        "note": "作答：Funding public museums through general taxes rather than admission fees ensures fair cultural access for low-income families.（排除干扰项 ensure fair access 和 rather of admission fees）。语序和介词搭配清晰，能顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/2:dual_mode_sentence_builder",
+        "note": "作答：While volunteering builds civic empathy, but high schools should not mandate unpaid work for every teenager.（排除干扰项 should not mandatory 和 high schools；注：按中文“虽然……但……”提示和现有词块组合，需选用 but high schools 才能拼出完整句子，词块本身无生词或指令障碍）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/3:causal_chain_builder",
+        "note": "作答：[0] viable，[1] shortcomings。完整句子为 Where outer suburbs lack viable public transport, fuel taxes alone expose clear shortcomings, so cities need holistic plans whose long-term gains exceed early costs. 所填词均为本课目标词，语境明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/4:paraphrase_reflex",
+        "note": "作答：only treats surface symptoms -> offers only a superficial fix；practical and workable -> viable；comprehensive and all-round -> holistic；officially require unpaid service -> mandate unpaid service。词义配对清楚，无超纲词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.6/drill/5:paragraph_writing",
+        "note": "作答示例：It is often argued that imposing heavy fines for littering is the sole effective way to maintain urban cleanliness. While strict financial penalties can deter careless behaviour temporarily, relying on punishment alone offers only a superficial fix. Therefore, I believe that a holistic approach combining public education and accessible waste bins is far more viable.（57词，包含 superficial 与 holistic，结构清晰）。题目要求和字数限制明确，写作无障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

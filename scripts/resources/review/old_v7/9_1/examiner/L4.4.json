@@ -1,0 +1,245 @@
+{
+  "unitId": "L4.4",
+  "stageId": "stage_4",
+  "role": "examiner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "板书讲30秒审题划词，但例句与随堂测实际考查initially原词诱饵反转，与本页标题略有错位",
+        "itemId": "L4.4/slide/L4.4_s1",
+        "objectiveIds": [
+          "L4.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "板书称『正确选项绝不读卷面原词』过于绝对，雅思真题正确项常保留部分原词并改写核心谓语",
+        "itemId": "L4.4/slide/L4.4_s2",
+        "objectiveIds": [
+          "L4.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标题强调双人对话否决，但例句与随堂测实为单人独白Instead of句型，未能体现双人交互",
+        "itemId": "L4.4/slide/L4.4_s3",
+        "objectiveIds": [
+          "L4.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义音标准确，但提示称『后面必跟but/actually反转』偏绝对，雅思流程描述中也表第一阶段",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:01",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.4/vocab/starter:rvocab:0245",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.4/vocab/starter:rvocab:2445",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:04",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.4/vocab/starter:rvocab:0301",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:06",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:07",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标题称『对话/Dialogue』但正文实为单人独白；微阅读内标注『听辨单选』亦略显不符，题目答案本身正确唯一",
+        "itemId": "L4.4/microReading",
+        "objectiveIds": [
+          "L4.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "OK",
+        "itemId": "L4.4/drill/0:paraphrase_reflex",
+        "objectiveIds": [
+          "L4.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "选词唯一，但真实考场通常还需划核心宾语costs，且解析假设exhibition共有而题干未交代",
+        "itemId": "L4.4/drill/1:svo_spotter",
+        "objectiveIds": [
+          "L4.4_s1"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案唯一准确，但语音提示误将不定式符号to称为介词；纯原词听写较贴近基础词汇解码",
+        "itemId": "L4.4/drill/2:sentence_dictation",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 4,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案唯一准确，但未标明字数限制且题干与录音完全原词一致，属听写填空而非雅思同义改写填空",
+        "itemId": "L4.4/drill/3:guided_listening_cloze",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "答案唯一贴合考点；小瑕疵：Part 2多为独白，Q2提directors原文未见，Q1解析『转折后』略宽泛",
+        "itemId": "L4.4/drill/4:mcq_single",
+        "objectiveIds": [
+          "L4.4_s1",
+          "L4.4_s2"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 4,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型、答案与考点俱佳；仅小瑕疵：脚本只标A/B未出现Hannah人名，但题干与解析均提及Hannah",
+        "itemId": "L4.4/drill/5:mcq_single",
+        "objectiveIds": [
+          "L4.4_s1",
+          "L4.4_s2",
+          "L4.4_s3"
+        ],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 5,
+          "key_correctness": 5,
+          "task_fidelity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼句答案唯一准确，但中译英连词成句非雅思听力真实题型，主要起本课反转句型与词汇内化作用",
+        "itemId": "L4.4/drill/6:dual_mode_sentence_builder",
+        "objectiveIds": [],
+        "scores": {
+          "answer_uniqueness": 5,
+          "ielts_relevance": 4,
+          "key_correctness": 5,
+          "task_fidelity": 5
+        },
+        "vetoes": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "solver": 2,
+  "unitId": "L3.9",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Reefs that failed to grow upward quickly enough after the last ice age drowned because too little sunlight reached them.",
+        "note": "Option 0 accurately paraphrases failed upward growth and insufficient sunlight leaving reefs beneath deep, dark water.",
+        "unitKey": "L3.9/slide/L3.9_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Muddy runoff from nearby land clouds coastal water and cuts off the sunlight that shallow corals need to survive.",
+        "note": "Option 1 directly matches the mechanism described in the example sentence.",
+        "unitKey": "L3.9/slide/L3.9_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Because reefs support rich marine biodiversity yet face coastal pollution and ship damage, many nations now limit shoreline building.",
+        "note": "Option 2 covers all three parts of the sentence: reef value (biodiversity), coastal threats (pollution and ship damage), and building limits.",
+        "unitKey": "L3.9/slide/L3.9_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In the United States, an older phrase called 'natural heritage' is even broader, because it covers geology and physical features as well as living organisms.",
+        "note": "Option 0 matches 'geology and physical features as well as living organisms'.",
+        "unitKey": "L3.9/microReading::cc"
+      },
+      {
+        "answer": "2",
+        "evidence": "easily damaged natural environments <-> fragile marine ecosystems",
+        "note": "Paraphrase match for 'easily damaged natural environments'.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "not enough sunlight for survival <-> insufficient light to keep growing",
+        "note": "Paraphrase match for 'not enough sunlight for survival'.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "formed by Earth's plate movements <-> created through tectonic uplift",
+        "note": "Paraphrase match for 'formed by Earth's plate movements'.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "reduce coastal construction projects <-> limit building near beaches with reefs",
+        "note": "Paraphrase match for 'reduce coastal construction projects'.",
+        "unitKey": "L3.9/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "句法主干：oceans (主语核心名词, index 1) + support (谓语动词, index 2) + reefs (宾语核心名词, index 4)",
+        "note": "Tokens: 0='Warm', 1='oceans', 2='support', 3='fragile', 4='reefs', 5='near', 6='tropical', 7='coasts.'",
+        "unitKey": "L3.9/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "0",
+        "evidence": "In healthy reefs, stony corals dominate because colonial polyps build hard outer skeletons from calcium carbonate.",
+        "note": "Option 0 directly matches Paragraph A.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "1",
+        "evidence": "The vast majority of these distant coral islands have volcanic origins, growing in wide rings around volcanic peaks rising from the ocean floor.",
+        "note": "Option 1 matches 'volcanic peaks rising from the ocean floor' for the vast majority of open-sea coral islands.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "2",
+        "evidence": "Shallow reefs are also difficult for ship crews to spot, so ships frequently strike them, damaging both ship bottoms and coral walls.",
+        "note": "Option 2 matches 'difficult for ship crews to spot'.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "3",
+        "evidence": "To protect marine biodiversity and limit habitat loss, many governments now restrict coastal building near reef beaches and enforce stricter rules for boats operating nearby.",
+        "note": "Option 3 matches restricting coastal building and tightening rules for nearby boats.",
+        "unitKey": "L3.9/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Most present-day coral reefs began growing after the last ice age, when melting ice caused sea levels to rise and cover continental shelves. Reefs that kept pace with rising water survived, whereas reefs that grew too slowly became drowned reefs beneath deep water with insufficient sunlight.",
+        "note": "Statement claims falling sea levels and exposure to dry air, contradicting rising sea levels and being beneath deep water (FALSE = index 1 under standard [TRUE, FALSE, NOT GIVEN] ordering; options list is implicit in tfng_guided).",
+        "unitKey": "L3.9/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "0",
+        "evidence": "A related phrase in the United States, 'natural heritage', is older than biodiversity and is broader in meaning because it also includes geology and physical land features.",
+        "note": "Statement matches 'older than biodiversity' and 'broader in meaning' (TRUE = index 0 under standard [TRUE, FALSE, NOT GIVEN] ordering; options list is implicit in tfng_guided).",
+        "unitKey": "L3.9/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "National governments are limiting coastal projects that release pollution onto fragile coral reefs.",
+        "evidence": "中文要求：各国政府正在限制那些会向脆弱珊瑚礁排放污染物的沿海项目。",
+        "note": "Ordered from chunkPool excluding distractors ('volcanic ocean floors', 'invasive carbonate species').",
+        "unitKey": "L3.9/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "round": 1,
+  "batch": 15,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "(1) `zh` includes the verb/noun '比较' instead of the prepositional meaning of `versus` ('与……相对，对阵，与……相比'). (2) `exampleZh` merges 'compared ... versus ...' into '比较了……与……的差异' without conveying the contrastive sense of `versus`. (3) 'compared public funding versus private investment' in `exampleEn` is redundant/non-standard in formal English (should be 'compared public funding with private investment' or 'examined public funding versus private investment').",
+        "word": "versus"
+      }
+    ],
+    "summary": "Audited all 120 bilingual lexicon entries against criteria (1)-(3). 119 entries passed; 1 entry ('versus') was rejected for inaccurate prepositional gloss ('比较'), semantic mismatch in `exampleZh`, and non-standard 'compare X versus Y' phrasing in `exampleEn`."
+  }
+}

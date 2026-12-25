@@ -1,0 +1,69 @@
+{
+  "lessonId": "L4.3",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s1",
+        "note": "作答：shortened。板书例句中的 were shortened from two hours to ninety minutes 直接对应题干的 cut from two hours to ninety minutes，句意和词汇均在 B1→B2 水平内，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s2",
+        "note": "作答：affordable。板书讲解已给出 affordable ⇄ reasonably priced，例句与题干结构清晰，词汇均在掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/slide/L4.3_s3",
+        "note": "作答：bottles。板书说明了 not permitted ⇄ prohibit，结合例句 prohibit glass bottles near the pool 可顺利选出 bottles。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/microReading",
+        "note": "作答：November。文中 postpone our annual swimming contest until the third weekend of November 对应题干 Yearly swimming contest put back to ____，即便 put back 不太熟悉也可结合上下文及月份选项准确判断，其余词汇（含本课目标词）均可理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/0:paraphrase_reflex",
+        "note": "作答配对：reasonably priced passes ↔ affordable membership tickets；complete roof repair work ↔ builders renovate the roof；mandatory safety induction ↔ no member is permitted to skip it；helmets, gloves, and knee pads ↔ protective climbing gear。指令清楚，均可根据本课目标词与语境顺利配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/1:paraphrase_reflex",
+        "note": "作答配对：postpone the opening event ↔ put the launch back by a week；a severe staff shortage ↔ too few trained staff are available；items are not permitted ↔ rules strictly prohibit those items；cameras, tripods, and flash units ↔ photography equipment。核心同义改写均清晰可辨，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/2:sentence_dictation",
+        "note": "作答：[0] mandatory，[1] affordable。两空均为本课目标词，结合语音重音与拼写提示可顺利完成听写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/3:guided_listening_cloze",
+        "note": "作答：shortage。语法提示与录音中的 because of an unexpected shortage of... 对应卷面 due to an unexpected ____ of...，定位准确，无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/4:guided_listening_cloze",
+        "note": "作答：prohibit。由 strictly 和录音 strictly prohibit glass bottles 可顺利锁定原形动词 prohibit，题干替换词汇（Updated→New、bottles→containers）均在 B1→B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.3/drill/5:dual_mode_sentence_builder",
+        "note": "作答：builders must renovate the pool roof, so the club has postponed the annual swimming contest（排除干扰项 strictly prohibited、vacant shortages）。中文提示与词块语法清楚，核心词均为本课目标词。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

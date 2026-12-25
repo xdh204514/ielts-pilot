@@ -2890,7 +2890,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                         "说明各题答案全部集中于同一段落，遇到拿不准的配对题干直接统一填写首段字母即可",
                     ],
                     "correctIndex": 1,
-                    "why": "剑桥真题统计铁律：只要印了 NB，98% 的情况下必有一个字母出现两次（同时有 1~2 个段落是空包弹一次都不选），千万别因为『B 段已经选过了』就不敢再选 B！",
+                    "why": "雅思阅读统计规律：只要印了 NB，绝大多数情况下必有一个字母出现两次（同时有 1~2 个段落一次都不选），千万别因为『B 段已经选过了』就不敢再选 B！",
                 },
             },
         ],
@@ -5246,8 +5246,8 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
                 "badge": "提分飞轮 3/3",
                 "headline": "阅读 6.0 ➔ 7.5+ 的真正秘密：每刷一篇必攒『英英同义账本』！",
                 "explanation": (
-                    "盲目刷完 20 套剑桥真题却从不复盘同义替换的人，分数永远卡在 5.5~6.0！"
-                    "从今天起，每在双栏阅读舱或剑桥真题集做完一篇阅读，必须花 **5 分钟填一张同义对账单**："
+                    "盲目刷完 20 套模考卷却从不复盘同义替换的人，分数永远卡在 5.5~6.0！"
+                    "从今天起，每在双栏阅读舱或限时模考做完一篇阅读，必须花 **5 分钟填一张同义对账单**："
                     "左边抄题干词（如 `acute shortage / financially viable`），右边抄让你找到答案的原文词（如 `severe scarcity / economically feasible`）。"
                     "攒满 300 组 高频核心映射后，你上考场看题干就能预判原文长什么样，正式迈入阅读 7.5+ 降维打击区！"
                 ),
@@ -5805,7 +5805,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "通关听力必拼词库 Ch.04 方位地图词 + 完成 3 套平面地图听音锁位",
+        "star3Homework": "通关听力拼写「旅游与交通 / 场馆导览」方位地图词 + 完成 3 套平面地图听音锁位",
         "slides": [
             {
                 "slideId": "L4.1_s1",
@@ -6279,7 +6279,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 90,
         "arenaJumpModule": "listening",
-        "star3Homework": "通关听力必拼词库 Ch.12~13 场景核心词 + 完成表格与流程图连续听写 3 套",
+        "star3Homework": "通关听力拼写「文体场馆与求职办事」场景核心词 + 完成表格与流程图连续听写 3 套",
         "slides": [
             {
                 "slideId": "L4.2_s1",
@@ -7954,7 +7954,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 95,
         "arenaJumpModule": "listening",
-        "star3Homework": "巩固听力必拼词库 Ch.03/14 学术讨论词 + 完成 Part 3 态度判别精听 4 篇",
+        "star3Homework": "巩固听力拼写「校园研究与自然生态」学术讨论词 + 完成 Part 3 态度判别精听 4 篇",
         "slides": [
             {
                 "slideId": "L4.6_s1",
@@ -8404,7 +8404,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
         "estimatedMinutes": 30,
         "practiceMinutes": 95,
         "arenaJumpModule": "listening",
-        "star3Homework": "通关听力必拼词库 Ch.14~15 Part 4 学术词 + 完成讲座独白连续填词 4 篇",
+        "star3Homework": "通关听力拼写「自然生态 / 历史建筑 / 科技工程」Part 4 学术词 + 完成讲座独白连续填词 4 篇",
         "slides": [
             {
                 "slideId": "L4.7_s1",
@@ -8857,7 +8857,7 @@ LESSONS_STAGE_3_4_V6: list[dict] = [
             {
                 "slideId": "L4.8_s3",
                 "badge": "提分闭环 3/3",
-                "headline": "告别无效刷套卷：剑桥真题『四步精听错题清零 SOP』！",
+                "headline": "告别无效刷套卷：全真听力『四步精听错题清零 SOP』！",
                 "explanation": (
                     "刷完一套剑桥听力只对个分数（比如对 26 个 = 6.0 分）就扔掉，再刷十套还是 6.0！"
                     "每一篇错超 2 题的 Section，按这四步吃干榨净："

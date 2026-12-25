@@ -1,0 +1,94 @@
+{
+  "lessonId": "L3.1",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/slide/L3.1_s1",
+        "note": "作答：选 deteriorated rapidly。讲解清楚，例句中的 wetland、chemical fertilisers、nearby streams 在 B1→B2 范围内，deteriorate 是本课目标词，能够直接匹配题干的 rapid decline in water quality。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/slide/L3.1_s2",
+        "note": "作答：选 domestic livestock。讲解中已经直接给出了 cattle, sheep, and goats 对应 domestic livestock（家畜）的例子，题目要求明确，可顺利作答。例句里的 hoverflies 和 orchards 稍生僻，但不影响理解本题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/slide/L3.1_s3",
+        "note": "作答：选『判 FALSE，原文双重否定表示损失极大，与题干所称影响极小正面冲突』。知识点解释得很清楚，题目和选项无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.1/microReading",
+        "note": "倾向选 C（Native alpine plants used to be plentiful before intensive grazing spread），对应原文 indigenous wildflowers remained remarkably abundant。但整段短文及选项 A、C 中存在大量未注释的 C1/C2 农业与生态专有词（如 grazing/grazed、nomadic、perennial、precipitation、pastures、hooves、manure、pollinator、botanists、endemic、quotas），刚进入第三阶 B1→B2 水平阅读时会频繁卡壳，影响对整段逻辑和选项的准确把握。",
+        "stuckWords": [
+          "nomadic",
+          "grazed",
+          "perennial",
+          "precipitation",
+          "pastures",
+          "hooves",
+          "manure",
+          "pollinator",
+          "botanists",
+          "endemic",
+          "quotas",
+          "grazing"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/0:paraphrase_reflex",
+        "note": "作答：indigenous species -> native wildlife；deteriorated rapidly -> experienced a sharp decline；cattle, sheep, and goats -> domestic livestock；did not fluctuate -> remained stable。词汇均为本课目标词、讲义已教内容或基础词，可顺畅配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/1:paraphrase_reflex",
+        "note": "作答：abundant resources -> plentiful supplies；accelerate soil loss -> rapid acceleration of erosion；bees, moths, and hoverflies -> pollinating insects；far from negligible -> substantial and significant。虽然 hoverflies 和 pollinating 略生，但通过 bees 与 insects、accelerate 与 acceleration 及讲义教过的 substantial 可以顺利排除并准确配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.1/drill/2:tfng_guided",
+        "note": "作答：判断为 TRUE（原文 seasonal rainfall in the basin did not fluctuate between 1990 and 2020 对应题干 remained stable over the thirty-year period）。虽然能抓到第二句关键词作答，但原文 4 句话中有 3 句充斥未注释的 C1/C2 水文工程专业词（hydrological、subterranean、aquifers、artesianally、submersible、irrigation、bores）及地理词 basin，严重妨碍对短文整体语境的理解。",
+        "stuckWords": [
+          "hydrological",
+          "subterranean",
+          "aquifers",
+          "basin",
+          "artesianally",
+          "submersible",
+          "irrigation",
+          "bores"
+        ]
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L3.1/drill/3:tfng_guided",
+        "note": "作答：判断为 FALSE（原文 far from negligible mortality rates 与题干 only minimal deaths 相反）。但核心句中的 mortality（决定能否对应题干 deaths）和 marsupials 未作注释，且全文还有 secrete、potent、cardiac、glands、amphibians、billabongs 等大量超纲词，对 B1→B2 考生造成明显阅读障碍。",
+        "stuckWords": [
+          "amphibians",
+          "secrete",
+          "potent",
+          "cardiac",
+          "glands",
+          "marsupials",
+          "mortality",
+          "billabongs"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.1/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Although seasonal rainfall did not fluctuate, intensive livestock farming accelerated pasture deterioration along steep slopes.（排除干扰项 remained negligible 和 because indigenous insects）。中文提示明确，词块均为目标词或已学句型结构，可顺利拼出完整句子。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

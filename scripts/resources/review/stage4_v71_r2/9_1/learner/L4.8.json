@@ -1,0 +1,257 @@
+{
+  "unitId": "L4.8",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "三大语流规律与例句清楚，解析点明排除项；唯讲解中 municipal 和 scheme 缺中文释义。",
+        "itemId": "L4.8/slide/L4.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "跨区抢读时间轴清晰实用，例句生词均有词汇卡与译文，检测题指令与解析明确。",
+        "itemId": "L4.8/slide/L4.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四步精听流程具体可操作，例句配完整译文便于理解 moisture，解析直击第 3 步要点。",
+        "itemId": "L4.8/slide/L4.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分、音标与双写 cc/mm 拼写提示清晰，符合第四阶听力词难度。",
+        "itemId": "L4.8/vocab/lex:listen:scene_accommodation:accommodate",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音定位、音节拆分与环保场景义项明确，符合雅思听力收官词汇坡度。",
+        "itemId": "L4.8/vocab/lex:listen:scene_business_economics:sustainable",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与同义替换提示实用，能直接衔接本课板书与讲座填空场景。",
+        "itemId": "L4.8/vocab/lex:listen:scene_business_economics:initiative",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清晰标注单数结尾 -non 与不规则复数 phenomena，自然衔接 L4.7 单复数考点。",
+        "itemId": "L4.8/vocab/lex:listen:scene_environment_wildlife:phenomenon",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重点提醒不可数属性与中间拼作 te 而非 tain，对备考拼写纠错很有帮助。",
+        "itemId": "L4.8/vocab/lex:listen:scene_business_economics:maintenance",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "双写 l 与结尾 ue 不发音提示准确直观，难度对 A2-B1 友好。",
+        "itemId": "L4.8/vocab/lex:listen:scene_business_economics:colleague",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "末音节重音与不发音字母 u 提醒很实用，词性及保修单义项标注完整。",
+        "itemId": "L4.8/vocab/lex:read:guarantee",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "清楚区分统计数据（复数）与统计学（单数）用法，衔接单复数双保险。",
+        "itemId": "L4.8/vocab/lex:listen:scene_campus_research:statistics",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅句长平稳，目标词全覆盖并配译文；但 vents、shield、warranty 等 B2 词未单独注释。",
+        "itemId": "L4.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文释义完整；但标题提“对照文本双色标注”易让人找原文，且第 3 组标“反义否定”略勉强。",
+        "itemId": "L4.8/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书例句操练辅元连读与 to 弱读，词汇全覆盖，语音提示直指听辨难点。",
+        "itemId": "L4.8/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "针对失爆、词尾 /-ks/ 与弱读音节给出精准提示，目标词复现自然，坡度合理。",
+        "itemId": "L4.8/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "真实加拿大原声练连读很好，但句子偏简单且脱离本课主题，提示未说明第 2 空 Church 大写。",
+        "itemId": "L4.8/drill/3:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "聚焦单数冠词 a 锁死 phenomenon 原形，指令清晰，有效巩固 L4.7 单复数考点。",
+        "itemId": "L4.8/drill/4:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点选词数与词性要求极明确，衔接 Part 3 抢读；唯解析用从 0 起算的“索引 5/6”偏技术化。",
+        "itemId": "L4.8/drill/5:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "字数限制与笔记结构清楚，解析覆盖连读、单数与拼写；题干 Policy driver 及 bare 缺注释。",
+        "itemId": "L4.8/drill/6:gap_completion",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三人对话紧扣 both 排雷，解析清晰；但选项 Crane hire 及原文 Spot on、damp 无前置注释。",
+        "itemId": "L4.8/drill/7:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "配对指令与解析清楚，但干期 dry spells、shallow、beams 等 B2 词未注，词汇提示藏在解析里。",
+        "itemId": "L4.8/drill/8:matching",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序拆分清楚，复现 4 个目标词；但语法提示直接给出完整答案且未说明干扰项错因。",
+        "itemId": "L4.8/drill/9:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课为第四阶听力通关复习课，聚焦语流连读/失爆/弱读、30 秒跨区抢读与四步精听流程，未引入新语法点（单复数复盘承接 L4.7）；相比上一课难度坡度平缓、目标词复现充分，主要可优化点是 Part 3 单选与配对题中若干 B2 场景词（如 Crane hire、Spot on、damp、dry spells、shallow、beams）缺少做题前的中文注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

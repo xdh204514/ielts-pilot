@@ -1,0 +1,76 @@
+{
+  "solver": 1,
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "During rush hours, commuters from quiet suburbs travel across the city by subway.",
+        "note": "去掉四个介词短语(During rush hours / from quiet suburbs / across the city / by subway)后，主干为 Commuters travel.",
+        "unitKey": "L1.5/slide/L1.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "The sports facility near central subway stations attracts many pedestrians. / 主谓一致永远只看【括号左边那个真主语】！",
+        "note": "near central subway stations 为介词短语修饰语，真主语是单数名词 facility，故谓语用 attracts。",
+        "unitKey": "L1.5/slide/L1.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "先把主谓宾立稳，再按【方向/地点 ➔ 方式 ➔ 时间】依次挂在句尾！",
+        "note": "主谓(Pedestrians walk) + 地点/方向(across busy streets) + 方式/伴随(without traffic signals)。",
+        "unitKey": "L1.5/slide/L1.5_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Near the terminal, a public sports facility with convenient showers serves busy office workers.",
+        "note": "去掉介词短语 Near the terminal 与 with convenient showers 后，主谓宾主干为 A public sports facility serves busy office workers.",
+        "unitKey": "L1.5/microReading::cc"
+      },
+      {
+        "answer": "1,8",
+        "evidence": "The cost (of public facilities) (in outer suburbs) remains affordable.",
+        "note": "主语核心名词为索引 1 的 cost，谓语动词为索引 8 的 remains。",
+        "unitKey": "L1.5/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "0,4",
+        "evidence": "Commuters (on the outskirts) travel (across the district) (without delay.)",
+        "note": "主语核心名词为索引 0 的 Commuters，核心谓语动词为索引 4 的 travel。",
+        "unitKey": "L1.5/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Residents in quiet suburbs commute to the business district by subway every morning.",
+        "evidence": "安静郊区的居民每天早上乘地铁前往商业区通勤。 / 主语(Residents in quiet suburbs) + 谓语(commute) + 方向(to the business district) + 方式(by subway) + 时间(every morning)",
+        "note": "主语 Residents 为复数，匹配谓语 commute，句尾按方向/地点 -> 方式 -> 时间排列。",
+        "unitKey": "L1.5/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "The new fitness facility near the subway station attracts many pedestrians.",
+        "evidence": "地铁站附近的新健身设施吸引了许多行人。 / 主语(The new fitness facility near the subway station) + 谓语(attracts) + 宾语(many pedestrians)",
+        "note": "主语核心名词 facility 为单数，谓语用 attracts，many 后接复数名词 pedestrians。",
+        "unitKey": "L1.5/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "convenient",
+        "evidence": "With a [0] train station on the [1], residents [2] smoothly to the central district. / 市郊开通便捷快轨车站",
+        "note": "词库中修饰 train station 且对应“便捷”的形容词为 convenient。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "outskirts",
+        "evidence": "With a [0] train station on the [1], residents [2] smoothly to the central district. / 市郊开通便捷快轨车站",
+        "note": "介词短语 on the outskirts 表示“在市郊”。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "commute",
+        "evidence": "With a [0] train station on the [1], residents [2] smoothly to the central district. / 居民每天乘火车高效通勤",
+        "note": "主语 residents 为复数，后接动词原形 commute 搭配 to the central district。",
+        "unitKey": "L1.5/drill/4:causal_chain_builder::slot2"
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "round": 1,
+  "sceneId": "scene_travel_transport",
+  "result": {
+    "checkedCount": 71,
+    "rejected": [
+      {
+        "reason": "Mismatched POS and inaccurate Chinese gloss: pos is 'adj.', but zh '狭窄的通道或街道' translates it as a noun phrase instead of an adjective ('狭窄的').",
+        "word": "narrow"
+      },
+      {
+        "reason": "Inaccurate Chinese gloss: 'autumn' means '秋季/秋天', not '秋季旅游淡旺季' (which also conflicts with 'Off-peak' in the sentence).",
+        "word": "autumn"
+      },
+      {
+        "reason": "Inaccurate Chinese gloss: in 'For your convenience, ...', 'convenience' means '方便/便利', not '出行便利设施' (amenities/facilities). Also missing comma after gap in contextAfter.",
+        "word": "convenience"
+      },
+      {
+        "reason": "Mismatched POS and inaccurate Chinese gloss: pos is 'adj.', but zh '历史悠久的古代' ends with a noun ('古代') instead of an adjective gloss ('古老的/历史悠久的').",
+        "word": "ancient"
+      },
+      {
+        "reason": "Inaccurate Chinese gloss: the context is 'Winter ferry timetables begin on 14th October', not a departure ('出发').",
+        "word": "14th October"
+      },
+      {
+        "reason": "Inaccurate Chinese gloss: the context is a 'coastal sailing excursion', not a camp opening ('开营').",
+        "word": "12th July"
+      },
+      {
+        "reason": "Inaccurate Chinese gloss: the context is about a 'heritage steam train', not a ship or flight ('停航日').",
+        "word": "Wednesday"
+      },
+      {
+        "reason": "Inaccurate Chinese gloss: the context is about 'Guided boat trips', not a museum or indoor venue closing ('闭馆期').",
+        "word": "November"
+      },
+      {
+        "reason": "Unnatural English in speakText: 'quarter to three p.m.' is unidiomatic (analog time expressions do not take 'a.m./p.m.'; use 'quarter to three in the afternoon' or 'two forty-five p.m.'), and 'return to the quay at ... in front of the clock tower' is awkwardly ordered.",
+        "word": "2:45 p.m."
+      }
+    ],
+    "summary": "Reviewed 71 IELTS Listening items for scene_travel_transport; rejected 9 items due to POS/gloss mismatches, inaccurate contextual Chinese glosses, or unnatural phrasing."
+  }
+}

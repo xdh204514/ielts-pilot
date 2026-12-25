@@ -1,0 +1,204 @@
+{
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清晰，生词 suburb 有词卡与译文注释，坡度平缓；解析点明了 in 的理由，若补充排除 on/at 会更好。",
+        "itemId": "L1.5/slide/L1.5_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和注释清楚，坡度合适；但自测题只考词义未考“不加冠词”，解析仅重复板书答案，帮助有限。",
+        "itemId": "L1.5/slide/L1.5_s2",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，目标词均有词卡注释，例句与测验衔接自然，解析同时说明了 at、on、in 的分工，很清楚。",
+        "itemId": "L1.5/slide/L1.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分、重音提示与中文释义完整，适合 A2/B1 衔接本课地点表达。",
+        "itemId": "L1.5/vocab/L1.5_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和释义清晰，补充了“行政区或片区”的语境说明，难度贴合 B1。",
+        "itemId": "L1.5/vocab/L1.5_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4 音节拆分与次音节重音提示实用，还补充了复数 facilities，便于认读和拼写。",
+        "itemId": "L1.5/vocab/L1.5_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与发音提示准确清楚，贴合通勤主题，A2/B1 容易掌握。",
+        "itemId": "L1.5/vocab/L1.5_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基础高频词，音节与释义清楚，并给出常用搭配 in the morning 呼应本课时间介词。",
+        "itemId": "L1.5/vocab/L1.5_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置和 -ient 拼写提醒很实用，释义清楚，难度符合 B1 进阶。",
+        "itemId": "L1.5/vocab/L1.5_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与读音清楚，特别提示了雅思常见的英式拼写 centre 与美式 center 的区别。",
+        "itemId": "L1.5/vocab/L1.5_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅短小、句长适中，7 个目标词均有标注且附全文译文；理解题指令明确，解析定位原句很清楚。",
+        "itemId": "L1.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，提前排除了冠词和数词歧义；生词已注释，难度衔接自然，解析清楚区分了主干与修饰语。",
+        "itemId": "L1.5/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写提示明确说明空位数量、词数和语义线索，词汇均在范围内，紧扣板书地点介词，坡度平稳。",
+        "itemId": "L1.5/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和语序说明清楚，零超纲词，短句练习巩固了无冠词 by bus 与主谓一致，坡度友好。",
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示明确点了“小时间在前、大时间在后”与三单一致，生词有词卡，紧扣板书时间介词，坡度合理。",
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "凭中文链和词库可知选词填空，词汇有注释；模板含未讲的 make+宾+形 与 from...into，难度略升。",
+        "itemId": "L1.5/drill/4:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法和词义提示明确，facility 与 district 均有词卡注释，句子简短贴合地点介词，听写坡度合理。",
+        "itemId": "L1.5/drill/5:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课承接 L1.4 的 SVO/SVC 主干，聚焦单一新语法点“介词短语作修饰语”（涵盖地点、出行方式、时间三类常用挂件），整体指令清晰、目标词注释完整、难度坡度合理。小瑕疵在于第 2 张板书自测未真正考查“无冠词”规则，且 drill/4 的模板顺带出现了未讲授的 make+宾+形 与 from...into 结构（仅作背景框架，不影响选词作答）。",
+      "newGrammarPoints": [
+        "介词短语作修饰语（地点 in/on/at、出行方式 by、时间 at/on/in）"
+      ],
+      "vetoes": []
+    }
+  }
+}

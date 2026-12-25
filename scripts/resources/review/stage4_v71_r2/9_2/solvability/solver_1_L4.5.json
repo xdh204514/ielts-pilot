@@ -1,0 +1,94 @@
+{
+  "solver": 1,
+  "unitId": "L4.5",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "River Ecology is compulsory this term",
+        "note": "Coastal Geography used to be compulsory (past) and Urban History starts next autumn (future), so River Ecology (index 0) is compulsory this term.",
+        "unitKey": "L4.5/slide/L4.5_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "As for the Coastal Geology textbook, its chapters are concise, though several map data tables are inaccurate.",
+        "note": "'several map data tables are inaccurate' corresponds to '地图数据有误' (index 2).",
+        "unitKey": "L4.5/slide/L4.5_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "The Field Manual avoids technical terms, making complex steps genuinely accessible and practical for beginners.",
+        "note": "'avoids technical terms... genuinely accessible for beginners' corresponds to '通俗易懂' (index 1).",
+        "unitKey": "L4.5/slide/L4.5_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Assistants will also hold optional drop-in help sessions every Wednesday lunchtime in Room 204.",
+        "note": "Option 0 is conditional/future ('might extend... next summer') and option 2 contradicts 'before five o'clock on Friday'. Option 1 matches the current schedule.",
+        "unitKey": "L4.5/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "written in accessible language <-> easy for beginners to understand",
+        "note": "Paraphrase match for 'written in accessible language'.",
+        "unitKey": "L4.5/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "decided to omit chapter four <-> the omission of section four",
+        "note": "Paraphrase match for 'decided to omit chapter four'.",
+        "unitKey": "L4.5/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "contains inaccurate figures <-> numbers are not reliable",
+        "note": "Paraphrase match for 'contains inaccurate figures'.",
+        "unitKey": "L4.5/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "checklists, maps, and water kits <-> practical fieldwork tools",
+        "note": "Paraphrase match for 'checklists, maps, and water kits'.",
+        "unitKey": "L4.5/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "4,5",
+        "evidence": "currently, compulsory",
+        "note": "Index 4 ('currently') is the time adverb meaning '目前/当前', and index 5 ('compulsory') is the adjective meaning '必修/强制'.",
+        "unitKey": "L4.5/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "1,3",
+        "evidence": "So the two changes actually running right now are the online booking page for quiet rooms and the concise two-page reading leaflet? / Exactly. Both of those went live on Monday morning.",
+        "note": "Options 0 and 4 are postponed/next term, and option 2 was dropped. Options 1 and 3 went live this term.",
+        "unitKey": "L4.5/drill/5:mcq_multi::multi"
+      },
+      {
+        "answer": "3",
+        "evidence": "Yes, I started with the Urban Weather Atlas. The colour maps look neat, though almost half of its rainfall tables are inaccurate.",
+        "note": "'almost half of its rainfall tables are inaccurate' paraphrases 'It relies on rainfall tables that contain clear errors.' (index 3).",
+        "unitKey": "L4.5/drill/6:matching::item0"
+      },
+      {
+        "answer": "0",
+        "evidence": "I read the Field Survey Handbook last night and loved how it avoids technical terms. Even total beginners can follow the step-by-step instructions easily.",
+        "note": "'avoids technical terms. Even total beginners can follow the step-by-step instructions easily.' paraphrases 'It explains complex methods in clear, simple language.' (index 0).",
+        "unitKey": "L4.5/drill/6:matching::item1"
+      },
+      {
+        "answer": "2",
+        "evidence": "yet most of its case studies focus mainly on small rural towns rather than major cities, so it misses our urban topic.",
+        "note": "Matches 'It focuses mainly on small rural towns rather than cities.' (index 2).",
+        "unitKey": "L4.5/drill/6:matching::item2"
+      },
+      {
+        "answer": "The old textbook contains inaccurate figures, so tutors now recommend this concise and accessible guide.",
+        "evidence": "中文要求：旧教材包含不准确的数据，因此导师们现在推荐这本简明且通俗易懂的指南。",
+        "note": "Selected the 5 matching chunks excluding the two distractors ('extended next summer', 'compulsory omissions'), capitalized the initial letter, and added a period.",
+        "unitKey": "L4.5/drill/7:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

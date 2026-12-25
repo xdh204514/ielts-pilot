@@ -1,0 +1,213 @@
+{
+  "unitId": "L4.4",
+  "stageId": "stage_4",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "两步划词法清楚好懂；快检题能锁定转折后问题，若解析顺带点明前半句干扰及 breakdown 释义会更好。",
+        "itemId": "L4.4/slide/L4.4_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧接上节同义替换，思路清楚；但题干和选项中的 exceeded、attendance 未给注释，解析也没翻译。",
+        "itemId": "L4.4/slide/L4.4_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰、例句译文与标注到位，解析点明否定与优先信号；若例句直接用双人对话会更贴合标题。",
+        "itemId": "L4.4/slide/L4.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词义清晰，结合单选前期干扰项给出场景提示，A2/B1 容易记住。",
+        "itemId": "L4.4/vocab/lex:listen:scene_health_psychology:initially",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词拆解直观，对词根 estimate 有注释并顺带给出反义词，记忆负担小。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复合词拆解清楚并标注首音节重音，对 A2/B1 来说非常容易理解记忆。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "前缀词根拆分清晰，并直接给出听力高频替换 not enough，实用性强。",
+        "itemId": "L4.4/vocab/lex:listen:scene_science_technology:insufficient",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音清楚，同时提醒“修订”与英式“复习”两层含义，贴合雅思场景。",
+        "itemId": "L4.4/vocab/lex:read:revise",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词缀拆解直观，且补充了听力同义解释 came as a surprise，很实用。",
+        "itemId": "L4.4/vocab/v6:vocab:L4.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置明确，补充同义表达 what matters most，与本课定案信号紧密呼应。",
+        "itemId": "L4.4/vocab/lex:listen:scene_employment:priority",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词复现完整且有全文译文；但选项 forecast 等词未注，解析只给正确依据，未排雷 A 项干扰。",
+        "itemId": "L4.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义换装紧扣本课目标词，均附中文译文与转换类型，衔接 L4.3 坡度自然、清晰好懂。",
+        "itemId": "L4.4/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "点选要求极其明确，无生词障碍；但解析里的“索引 3/4”是从 0 计数的程序术语，对学生略显突兀。",
+        "itemId": "L4.4/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现板书 1 例句，仅挖空 2 个本课目标词，弱读与重音提示清晰，听写难度恰当。",
+        "itemId": "L4.4/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣板书 3 否决定案句型，单空聚焦目标词 priority，语法提示精准好用。",
+        "itemId": "L4.4/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "逐项排雷解析清楚，坡度平稳；但 held up、layout、shaded lawn 缺少注释。",
+        "itemId": "L4.4/drill/4:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣双人否决套路，解析详尽；但 dim、scheme 等词未注，且脚本未出现 Hannah。",
+        "itemId": "L4.4/drill/5:mcq_single",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序框架明确，复现核心词汇与板书句式，作为收尾造句练习坡度自然。",
+        "itemId": "L4.4/drill/6:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦听力 Part 2/3 单选审题与干扰排雷策略，承接 L4.3 同义转换，坡度平稳；未引入新语法点，仅复用前序阶段已学的转折并列句与动名词作主语结构。整体指令清晰、解析到位，仅少数 B2 词汇（如 exceeded、layout、shaded lawn、dim、scheme）可补充简短注释。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

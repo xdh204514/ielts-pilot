@@ -1,0 +1,69 @@
+{
+  "lessonId": "L1.6",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s1",
+        "note": "作答：buys。题干与选项词汇均为基础 A1/A2 词（club, new, books, every week），中文指令清晰，按一般现在时第三人称单数规则可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "note": "作答：travelled。travel 为本课目标词，句子结构与过去时间点 in 2019 清晰明了，无超纲词或未教语法阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "note": "作答：has opened。句子与时间标志 since 2020 清晰，词汇均为基础词，直接考查本课现在完成时核心结构。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/microReading",
+        "note": "作答：2019 年。短文中 finish, decade, slowly, expand, improve, change, travel 均为本课 targetVocab，其余词汇（library, serves, local, study hall, nearby, villages 等）在 A2 水平及上下文中均可顺畅理解，不影响定位 2019 年建成自习室。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "note": "作答：主语 The library，助动词 has，过去分词核心动词 expanded。句子短小清晰，expanded 为本课目标词，指令明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "note": "作答：[0] finished，[1] improved。结合中文因果链提示与词库选项，能顺利理解句意并选出对应时态的动词形式（comfort 在“reading comfort”中结合中文“学习环境得到改善”可顺畅理解，不构成阻碍）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "note": "作答：I have finished my homework。所有词块均为基础词汇与本课目标词 finish，干扰项聚焦于 have/has 和动词过去分词搭配，属于本课教学目标范围。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "note": "作答：the town has slowly improved its roads over the decade。slowly, improved, decade 均为本课目标词，副词位置已打包在词块 has slowly improved 中，无超纲语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/4:guided_listening_cloze",
+        "note": "作答：travelled。句型包含上节课学过的出行方式 by train 及明确过去年份 in 2019，travel 为本课目标词，语法提示清晰明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L1.6/drill/5:speaking_short_shadow",
+        "note": "已完成三句跟读。三句话分别对应一般现在、一般过去与现在完成时；虽第二句出现 coastal，但紧邻完整中文对照“海滨小镇”，不构成理解阻碍，其余均为基础词或本课目标词。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

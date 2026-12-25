@@ -1,0 +1,204 @@
+{
+  "unitId": "L2.1",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "拖车比喻直观，例句词汇均已覆盖，题干与解析清楚易懂，入门坡度非常友好。",
+        "itemId": "L2.1/slide/L2.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单页塞入四挂钩、“不缺主宾”与逗号规则且缺逗号例句，坡度偏紧；解析很到位，少数B2词无词卡注释。",
+        "itemId": "L2.1/slide/L2.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "括号跳过法直观好懂，主干解析清楚；唯题干diesel全程无释义、Vehicles到解析才译出。",
+        "itemId": "L2.1/slide/L2.1_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词根拆解清晰，reside已附中文释义，难度契合A2–B1。",
+        "itemId": "L2.1/vocab/v6:vocab:L2.1:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，并贴心提示环保题常考复数emissions，清晰易记。",
+        "itemId": "L2.1/vocab/starter:rvocab:0592",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义与词根清楚，顺带呼应上一课不可数名词铁律，衔接自然。",
+        "itemId": "L2.1/vocab/v6:vocab:L2.1:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根形象，挂钩熟词traffic jam并提醒不可数，好记实用。",
+        "itemId": "L2.1/vocab/starter:rvocab:1852",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确，补充高频写作词伙local authorities替代government，很实用。",
+        "itemId": "L2.1/vocab/v6:vocab:L2.1:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标音节清晰，主动提醒复数policies拼写变化，贴合考场需求。",
+        "itemId": "L2.1/vocab/v6:vocab:L2.1:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根与中文释义直观清晰，贴合环保高频话题，无理解障碍。",
+        "itemId": "L2.1/vocab/starter:listen:0301",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "pre+serve拆解形象，点出保护生态或古迹的语境，易懂好记。",
+        "itemId": "L2.1/vocab/starter:rvocab:0262",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "十余个B2/C1词（freight/municipal等）无词注，且未教即现过去分词后置定语，坡度骤升。",
+        "itemId": "L2.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，句式紧扣板书3；但commute/demand无词注且缺句意翻译，辨动词略有阻力。",
+        "itemId": "L2.1/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，但9词句含Rangers/migratory/coastal/breed四个未注B2/C1词。",
+        "itemId": "L2.1/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与词汇清楚，衔接板书1且兼顾不可数复习；提示未显式说明干扰项错因。",
+        "itemId": "L2.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，词汇已覆盖，紧扣板书3，且提示明确点出不可数宾语，很实用。",
+        "itemId": "L2.1/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课核心词且带中文对照；toxic/exhaust/council未入词卡，“上下义替换”略抽象。",
+        "itemId": "L2.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课显性引入1个新语法点（定语从句：who/which/that/where分工、限制与非限制逗号规则及主语后置定从抓真谓语），未触发多语法点否决。但整体难度与词汇坡度有两处明显短板：一是板书2单页塞入关系副词where（“从句不缺主宾”）与非限制性定从（含, which指代整句），缺少逗号例句与后续练习；二是微阅读和练习1大量出现未注释的B2/C1词（如freight/municipal/rangers/migratory等），且微阅读在未讲解的情况下两次使用过去分词作后置定语（collected from.../supported by...），对刚结束第一阶的A2–B1学习者跳跃偏大。",
+      "newGrammarPoints": [
+        "定语从句（who/which/that/where，含限制性与非限制性）"
+      ],
+      "vetoes": []
+    }
+  }
+}

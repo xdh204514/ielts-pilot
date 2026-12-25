@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.5",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "共存测试法形象好懂，例句短且有完整中文与词块标注，解析能帮我避开常识脑补。",
+        "itemId": "L3.5/slide/L3.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "强加比较级陷阱清晰直观，例句含完整中译及拆解；提醒别只靠双定位词瞎推很实用。",
+        "itemId": "L3.5/slide/L3.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主观意图与先后≠因果讲得很透彻，但讲解中的 triggered 与题干 hike 未附中文注释。",
+        "itemId": "L3.5/slide/L3.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与词根拆解清楚，附带雅思常见替换 city/local council，好记实用。",
+        "itemId": "L3.5/vocab/starter:rvocab:1460",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根『底下托住』联想补贴很形象，音节划分与释义清晰，适合 A2–B1 记忆。",
+        "itemId": "L3.5/vocab/starter:rvocab:1504",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解生动直观，直接对应本课交通拥堵语境，难度衔接合理。",
+        "itemId": "L3.5/vocab/starter:rvocab:1852",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根清晰且点明 NG 题主观态度词用法及 unwilling 替换，学完就能用在做题上。",
+        "itemId": "L3.5/vocab/starter:rvocab:0500",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "『流回金库』词源解释好记，涵盖财政收入与收益常见义项，清晰无负担。",
+        "itemId": "L3.5/vocab/starter:listen:0329",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "结合 commute 词义拆解『通勤族』直观易懂，音节与音标标注完整。",
+        "itemId": "L3.5/vocab/starter:listen:0613",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "ped 词根好记，同时标明名词和形容词词性并提示读写双科高频，实用。",
+        "itemId": "L3.5/vocab/starter:listen:0623",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "合成词拆解配『天平压过对方』比喻非常贴合本课比较陷阱，一眼看懂。",
+        "itemId": "L3.5/vocab/starter:rvocab:0243",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "ring-fenced、gauges 等超纲词未注释且过密，长句倒装令坡度突增；解析可简补 AC 错因。",
+        "itemId": "L3.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义配对紧扣本课词汇与逻辑，但 transit、abandon 未注释，第 4 组标『反义否定』略不够准确。",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与解析实用，紧扣强加比较陷阱；但 auditors、breakdown、grants 等 B2/C1 词未注释。",
+        "itemId": "L3.5/drill/1:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示和解析清楚，但 omnibuses、tenement、proprietors 等生僻超纲词过多且无注释。",
+        "itemId": "L3.5/drill/2:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用 FALSE 题对比 NG 陷阱设计很好，解析透彻；但 treasury ledgers、gantry 等超纲词无注释。",
+        "itemId": "L3.5/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 2,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "六题综合靶场思路好，但 arteries、recessed、asphalt、paving 等超纲词多且无注释，影响定位。",
+        "itemId": "L3.5/drill/4:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和句型骨架清楚，组块复现本课核心词，干扰项紧扣陷阱，难度对 A2–B1 很友好。",
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读 NOT GIVEN 判题逻辑，未引入新语法点（微阅读中的强调句与倒装句属前期句式复现）。板书讲解、词汇卡与造句练习非常清晰友好，但微阅读及多篇阅读练习文本中出现大量未注释的 C1/C2 超纲生词（如 ring-fenced、omnibuses、tenement、gantry、asphalt、recessed 等），且微阅读长难句密度骤升，对 A2–B1 学生而言阅读坡度偏陡，建议补充 keyVocab 注释或适度精简非目标生僻词。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.9",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s1",
+        "note": "作为B2阶段考生，能够理解题干中双边讨论第2段需公允呈现甲方立场的指令，并正确选出第3项（Critics of zoos maintain that...）。例句与选项中的词汇（如 anchor, confined enclosures）在B2词汇及语境支撑下均可顺畅理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s2",
+        "note": "能够清晰辨别“第三方客观归因主语”与作者个人观点及背景陈述的区别，正确选出第1项（Advocates of free university tuition maintain that...）。advocates 为本课目标词，其余词汇均在B2合理范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/slide/L5.9_s3",
+        "note": "能准确识别回应“give your own opinion”的个人裁决句，选出第2项（In my view, structured hybrid schedules best reconcile both needs...）。reconcile、safeguarding、autonomy 均为本课目标词，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/microReading",
+        "note": "短文结合了本课目标词（proponents, autonomy, sceptical, advocates, collaboration, reconcile, safeguarding），句式与话题贴合B2考生水平，能顺利定位到“design reviews and staff coaching”并选出“设计评审与员工指导”。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/0:dual_mode_sentence_builder",
+        "note": "能根据中文提示利用本课目标词块顺利拼出句子“proponents of remote working maintain that flexible schedules grant employees greater autonomy and eliminate daily commutes”，也能识别 grants employee 与 proponents for 两处干扰项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/1:dual_mode_sentence_builder",
+        "note": "能正确拼出“conversely, advocates of traditional offices stress that direct face-to-face collaboration sparks team innovation”，干扰项（sparking team innovation, advocates to）考查的搭配与谓语语法符合B2要求。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/2:dual_mode_sentence_builder",
+        "note": "能正确拼出“in my view, hybrid work models best reconcile both priorities by safeguarding team unity and personal autonomy”，并排除主谓一致和介词后动词形态干扰项，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/3:causal_chain_builder",
+        "note": "结合中文提示链与句型模板，能准确填入 [0] sceptical 与 [1] reconcile，并区分前课学过的干扰词（indispensable, disregard）。模板中的让步状语与非限制性定语从句均在B2掌握范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/4:paraphrase_reflex",
+        "note": "能够顺利将四个英文释义词块与本课核心表达配对：people who support -> proponents of；independence in daily choices -> personal autonomy；working closely together -> collaboration；harmonise two competing goals -> reconcile both priorities。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.9/drill/5:paragraph_writing",
+        "note": "题目要求清晰，规定词数（45–95词）与必用词（advocates, reconcile）均明确。可写出约60词结论段：“In conclusion, while urban developers emphasise the urgent need for modern apartments, advocates of heritage preservation rightly highlight the cultural identity embedded in historic architecture. In my view, municipal authorities can best reconcile both priorities by adapting older structures for contemporary residential use rather than demolishing them completely, thereby safeguarding local heritage while meeting growing housing demand.”",
+        "stuckWords": []
+      }
+    ]
+  }
+}

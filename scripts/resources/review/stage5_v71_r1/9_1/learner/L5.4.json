@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.4",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "题干和解析很清楚，能分清三种年份对应的被动时态；单页塞入三种时态略密，且 layout、hub 等词未单注。",
+        "itemId": "L5.4/slide/L5.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "方位挂件清晰，解析区分到位；但未解释 parallel 前为何用 running，选项 coastal 也未注释。",
+        "itemId": "L5.4/slide/L5.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标题写「拆改扩清」却未讲「扩」略困惑；felled 易误当 fall 过去式，建议补注；解析清楚。",
+        "itemId": "L5.4/slide/L5.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和重音清晰，点明了仅用于人工建筑及常用搭配，很好上手。",
+        "itemId": "L5.4/vocab/L5.4_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "re+purpose 构词拆解一目了然，给出 be repurposed into 搭配，易记实用。",
+        "itemId": "L5.4/vocab/L5.4_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确，特别强调固定搭配 adjacent to，能帮我避开介词错用。",
+        "itemId": "L5.4/vocab/L5.4_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用熟悉的 develop 拆解 redevelop，音节与适用场景清楚，无理解障碍。",
+        "itemId": "L5.4/vocab/L5.4_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "区分了名词与定语形容词用法，并附 pedestrian zone 高频搭配，清晰实用。",
+        "itemId": "L5.4/vocab/L5.4_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "in+tact 词根助记很直观，提示常搭 remain intact，契合地图题需求。",
+        "itemId": "L5.4/vocab/L5.4_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明复数形式和重音位置，用商店、公园举例说明，意思具体好懂。",
+        "itemId": "L5.4/vocab/L5.4_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "多处超纲词缺单注，长句较密；今昔图里混用 were demolished 未说明，易与前页规则混淆。",
+        "itemId": "L5.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文题干和句型提示清楚，坡度合适；若能补充解释两处干扰块为何错会更有帮助。",
+        "itemId": "L5.4/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣现在完成被动与 adjacent to，坡度顺畅；缺少对干扰项错因的文字解析。",
+        "itemId": "L5.4/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "未来规划句型提示清楚，但未解释为何 remain 不能用被动（will be remained 错因）。",
+        "itemId": "L5.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令非常明确，解析清楚区分修饰词；可补充说明 into 短语非宾语，并注 Coastal。",
+        "itemId": "L5.4/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣本课核心替换并标明改写类型，但题干 underwent 超纲且本课此前未出现。",
+        "itemId": "L5.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "写作指令与自查清单清晰，但题干 timber mill、freight lane 全课无注释，范文也缺译文。",
+        "itemId": "L5.4/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课主线清晰，仅引入 1 个核心新语法结构（未来规划被动 be scheduled/planned to be + 过去分词及地图年份—时态对应规则，其余被动与方位词属前课基础应用或词伙搭配），词汇卡和造句梯度较好。主要待改进处：段落写作题中的 timber mill、freight lane 及微阅读多处 B2/C1 词缺少注释，微阅读今昔图混用 were demolished 未说明，第 3 页标题多写了未讲的「扩」，且造句题 2 未解释 remain 不能用被动。",
+      "newGrammarPoints": [
+        "地图未来规划被动结构（be scheduled/planned to be + 过去分词）及年份—被动时态对应法则"
+      ],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "round": 1,
+  "batch": 1,
+  "result": {
+    "checkedCount": 120,
+    "rejected": [
+      {
+        "reason": "Wrong declared POS: `pos` is set to `num.`, whereas in \"in the next session\" `next` is an adjective/determiner (`adj.`/`det.`), not a numeral.",
+        "word": "next"
+      },
+      {
+        "reason": "Inaccurate verb gloss in `zh`: \"提供，提出，主动\" includes \"主动\", which is an adjective/adverb (\"proactive/voluntarily\") rather than a valid verb translation of `offer` (likely truncated from \"主动提出\").",
+        "word": "offer"
+      },
+      {
+        "reason": "Unnatural/Chinglish phrasing in `exampleEn`: \"From an economic view\" is non-idiomatic; natural English uses \"From an economic point of view\" or \"From an economic perspective\".",
+        "word": "view"
+      },
+      {
+        "reason": "Unnatural collocation in `exampleEn`: \"blocks traffic sound\" uses uncountable \"traffic sound\" (and `exampleZh` translates it as \"交通噪音\"), whereas natural English uses \"traffic noise\" or \"the sound of traffic\".",
+        "word": "sound"
+      }
+    ],
+    "summary": "Audited 120 lexicon entries against POS accuracy, semantic consistency between zh/exampleEn/exampleZh, and naturalness/grammar of exampleEn. Found 4 entries failing criteria (next, offer, view, sound) and passed 116 entries."
+  }
+}

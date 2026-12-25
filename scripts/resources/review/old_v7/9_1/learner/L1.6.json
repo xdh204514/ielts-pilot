@@ -1,0 +1,197 @@
+{
+  "unitId": "L1.6",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "讲解和解析很清楚，承接上课的地点挂件很顺滑；例句中 commute 没中文注释，题干“改变了”略显完成感。",
+        "itemId": "L1.6/slide/L1.6_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "规则清晰，但选项提前出现未讲的现在完成时，解析未驳斥 declines 选项，且 revenue 无单独注释。",
+        "itemId": "L1.6/slide/L1.6_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "路标词总结实用，但正文未讲 have/has 单复数规则就直接考集合名词 government，坡度偏陡。",
+        "itemId": "L1.6/slide/L1.6_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、词根拆解和过去式/过去分词标注齐全，难度适合 A2–B1 备考学习。",
+        "itemId": "L1.6/vocab/starter:rvocab:0161",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根联想形象，补充了词性兼类和过去式，紧扣小作文需求且易记。",
+        "itemId": "L1.6/vocab/starter:rvocab:0088",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 trans+form 直观易懂，附带过去式变化，符合当前水平。",
+        "itemId": "L1.6/vocab/starter:rvocab:0330",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确标出不规则变化 overtook/overtaken 及折线图用法，非常实用。",
+        "itemId": "L1.6/vocab/v6:vocab:L1.6:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根助记清晰，释义和过去式完整，与本课例句和跟读紧密配合。",
+        "itemId": "L1.6/vocab/starter:rvocab:0217",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分和词根后缀拆解清楚，贴合图表平缓变化表达，难度适中。",
+        "itemId": "L1.6/vocab/v6:vocab:L1.6:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义准确且直接给出本课高频搭配 over the past decade，记忆负担小。",
+        "itemId": "L1.6/vocab/v6:vocab:L1.6:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "理解题清楚，但 municipal、archives、hubs、loans 超纲且无注释，首两句偏密。",
+        "itemId": "L1.6/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确给出点选3词，词汇无超纲、句式贴近课件；略用“复合谓语”术语，解析未说明为何不选 city。",
+        "itemId": "L1.6/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主题称三大时态且中文链有3条，但英文模板只留2空、漏掉第3条令人困惑；且缺少错因解析，仅给参考句。",
+        "itemId": "L1.6/drill/1:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 2,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 2
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英对应清楚，直接复用微阅读语料坡度顺畅；grammarHint 点明过去式，若补充排除完成时原因更好。",
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示和解析同时讲清时态与单复数；have gradually expanded 语序未讲，幸好整块给出。",
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三句短话长度适中、紧扣口语场景，括号时态提示很贴心；仅 council 略偏高但译文已对照给出。",
+        "itemId": "L1.6/drill/4:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课一次性新引入一般现在时、一般过去时、现在完成时三大时态，对 A2–B1 学员认知负荷过重，触发一课多语法点否决。词汇卡和大部分练习设计扎实，但微阅读夹杂 municipal、archives、hubs、loans 等未注释超纲词，且 causal_chain_builder 存在 3 条中文链对 2 个英文空的漏空问题并缺少错因解析，建议拆分时态并修复该练习与词汇注释。",
+      "newGrammarPoints": [
+        "一般现在时",
+        "一般过去时",
+        "现在完成时"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

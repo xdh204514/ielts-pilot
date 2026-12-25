@@ -1,0 +1,118 @@
+{
+  "solver": 2,
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Many visitors believe coastal marshes are useless land, yet these wetlands store floodwater and shelter young fish.",
+        "note": "Option 0 (\"How early visitors viewed muddy coastal marshes\") reproduces the initial misconception before \"yet\" and must be eliminated.",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Together, roof tanks, stone pools, and underground pipes help dry towns store seasonal rain.",
+        "note": "The concluding summary sentence synthesizes the specific devices as methods for storing seasonal rainwater (Option 1).",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "River flooding damages rural towns across Asia; for example, heavy autumn rain flooded three rice valleys in 1998.",
+        "note": "Option 2 (\"Rice harvest losses during the 1998 floods\") only covers the single local example sentence rather than the whole paragraph.",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Erosion can also carve deep underground holes that weaken nearby buildings, although paved cities usually suffer fewer sudden collapses.",
+        "note": "Besides harming crops, erosion weakens nearby buildings by carving deep underground holes (Option 1). Options 0 and 2 describe conservation solutions after \"However\".",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "answer": "2,3,5",
+        "evidence": "句法主干：主语核心名词 roots (index 2) + 谓语动词 hold (index 3) + 宾语核心名词 soil (index 5)。",
+        "note": "Tokens: 0=Deep, 1=tree, 2=roots, 3=hold, 4=surface, 5=soil, 6=against, 7=heavy, 8=rain. Excluding modifiers and prepositional phrase leaves indices 2, 3, 5.",
+        "unitKey": "L3.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "rows of bushes beside fields <-> natural wind protection",
+        "note": "Windbreak bushes planted alongside fields provide natural protection against wind (Option 2).",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "clearing forest trees <-> widespread deforestation",
+        "note": "Removing forest trees is paraphrased as widespread deforestation (Option 0).",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "soak up rain and cool the air <-> environmental benefits",
+        "note": "Absorbing rainwater and cooling surrounding air are environmental benefits (Option 3).",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "thin versus thick soil layers <-> two main roof categories",
+        "note": "Shallow versus deep soil layers distinguish the two main categories of green roofs (Option 1).",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "However, environmental scientists stress that deforestation is a primary cause behind rapid erosion. ... Once hills are cleared of trees, bare earth washes down slopes quickly during every storm.",
+        "note": "After \"However\", Paragraph B focuses on deforestation/removing forest cover as a primary cause of rapid erosion (Option 0).",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "Farmers can plant thick rows of bushes beside crop fields... On steep hills, workers cut flat terraces... Along exposed coasts, wooden barriers and stone walls protect soft cliffs... Consequently, combining living plants with careful landscape design remains the most reliable way to conserve soil.",
+        "note": "Paragraph C covers farming planting methods and coastal barriers used to conserve soil (Option 3).",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "On steep hills, workers cut flat terraces into the land or plant rows across the slope along contour lines rather than straight up and down.",
+        "note": "The passage explicitly states rows are planted across the slope \"rather than straight up and down\", so the statement is FALSE (index 1).",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "Consequently, combining living plants with careful landscape design remains the most reliable way to conserve soil.",
+        "note": "The passage concludes that combining living plants with careful landscape design—not stone walls alone—is the most reliable way, so FALSE (index 1).",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "3",
+        "evidence": "Engineers divide green roofs into two separate types based on soil depth and regular care. Intensive green roofs have deep soil layers of at least 12.8 centimetres... Extensive green roofs are much shallower, measuring between 2 and 12.7 centimetres in depth.",
+        "note": "Paragraph A compares deep-soil (intensive) and shallow-soil (extensive) green roof designs (Option 3).",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "answer": "0",
+        "evidence": "Cities and building owners install green roofs for a wide range of environmental and human benefits.",
+        "note": "Paragraph B details environmental (rain absorption, insulation, wildlife, cooling) and human (stress reduction) benefits (Option 0).",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "answer": "2",
+        "evidence": "A genuine green roof operates as a connected system made up of a protective roof barrier, a drainage layer, soil, living plants, and a watering network.",
+        "note": "Paragraph C explains the connected structural layers forming a true green roof (Option 2). Option 1 is only a minor final-sentence detail.",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "answer": "0",
+        "evidence": "By contrast, extensive roofs use shallower soil layers ranging from 2 to 12.7 centimetres, making them lighter and requiring far less regular maintenance than intensive roofs across broad commercial buildings.",
+        "note": "Matches the passage directly -> TRUE (index 0 in standard [\"TRUE\", \"FALSE\", \"NOT GIVEN\"] order).",
+        "unitKey": "L3.6/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Green roofs not only absorb rainwater but also help lower urban air temperatures.",
+        "evidence": "中文要求：绿色屋顶不仅能吸收雨水，还能帮助降低城市空气温度。句法结构：Green roofs (主语) + not only absorb rainwater (并列谓语1) + but also help lower (并列谓语2) + urban air temperatures (宾语)。",
+        "note": "Selected the 4 matching chunks in order, capitalized the first word, added period, and excluded the distractors \"along steep hillsides\" and \"only absorbs rainwater\".",
+        "unitKey": "L3.6/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

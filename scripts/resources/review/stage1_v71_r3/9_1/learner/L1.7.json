@@ -1,0 +1,224 @@
+{
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和重音对比规则清晰，例句带译文与音标，解析直接点明首音节重读差异，好懂。",
+        "itemId": "L1.7/slide/L1.7_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "oh、double、triple 规则直观，例句和拆解式解析一步到位，做题无障碍。",
+        "itemId": "L1.7/slide/L1.7_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英式两段邮编格式说明清楚，核心词均有释义，解析用实例巩固后段顺序，易理解。",
+        "itemId": "L1.7/slide/L1.7_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节切分、英式音标和中文释义清楚，补充英美邮编说法对比，贴合雅思听力。",
+        "itemId": "L1.7/vocab/L1.7_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音位置标示明确，结合租房与预订押金场景帮助记忆，符合 A2/B1 难度。",
+        "itemId": "L1.7/vocab/L1.7_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和 Part 1 高频考点提示明确，释义简洁，衔接本课拼读主题自然。",
+        "itemId": "L1.7/vocab/L1.7_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主词注释清楚，但提示中搭配 reference number 未附中文释义，A2 学习者可能陌生。",
+        "itemId": "L1.7/vocab/L1.7_v4",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解简明，例示学生折扣 student discount 且带中文，实用易记。",
+        "itemId": "L1.7/vocab/L1.7_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三音节重音标示清晰，点明街道名常考拼写，释义准确，坡度平缓。",
+        "itemId": "L1.7/vocab/L1.7_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标明确防读错，同时提示复数 minutes 形式，能直接衔接后续造句练习。",
+        "itemId": "L1.7/vocab/L1.7_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四句短文自然覆盖全部 7 个目标词，复现上节一般过去时，配全文译文与原文解析，坡度舒适。",
+        "itemId": "L1.7/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "每组词均带音标和中文释义，但词尾 cap/cab、bat/bad 仅提送气不够，可补元音长短差异。",
+        "itemId": "L1.7/drill/0:minimal_pair",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写任务可懂，但未注明填英文拼写还是阿拉伯数字，备考生易按习惯填 15/30 致误判。",
+        "itemId": "L1.7/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 3
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确要求填 4 位阿拉伯数字，生词 booking 前文已见，提示兼顾 0 与重复数字，清晰顺手。",
+        "itemId": "L1.7/drill/2:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "限填 1 词指令明确，语法提示结合物主代词与邮编特征，定位目标词清楚有效。",
+        "itemId": "L1.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语序清晰，干扰项紧扣单三与复数；提示解释了动词原形，若补复数 minutes 更佳。",
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和块序清楚，自然复现 surname 与 postcode；提示若补祈使句用原形更能帮纠错。",
+        "itemId": "L1.7/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确写 5 位阿拉伯数字，从 double 进阶到 triple 坡度平缓，提示“三连读”略口语但不碍理解。",
+        "itemId": "L1.7/drill/6:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "限填词数与填空位置清楚，复现本课核心词 surname 和 postcode，难度衔接自然。",
+        "itemId": "L1.7/drill/7:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦听力数字重音、电话读法与拼读邮编规范，未引入新语法点，例句自然复现 L1.6 已学一般现在时与一般过去时，难度坡度平缓、目标词注释完整。主要改进点：Drill 1 需明确要求填英文数字拼写以免误填 15/30；词汇卡 number 中的 reference number 建议补中文释义；最小对立对与造句提示可补充词尾元音长短、祈使句原形等纠错点。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "solver": 1,
+  "unitId": "L6.3",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "更高效的策略是打磨 **人物、地点、物品、事件** 四张真实核心故事卡：中间复用真实五感画面细节，**只在开头首句和结尾总结显式换壳扣题**。",
+        "note": "Option 2 ('开头首句与结尾总结扣题') matches the rule in the second sentence of the explanation.",
+        "unitKey": "L6.3/slide/L6.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "② 3~4 个过去式核心动词（如 `rained / turned / found / shared`，专门用于在开口时稳住过去时态）",
+        "note": "Option 0 ('过去式核心动词') directly corresponds to box ②.",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "如果讲到 1 分 35 秒发现四格笔记已经说完，立刻顺滑接上一句 **未来展望延伸钩**：**`If I get another chance next summer, I would love to bring my family there...`**",
+        "note": "Option 1 ('If I get another chance next summer, I would love to return.') matches the future-return extension hook.",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Each pair races against a sixty-second clock to solve as many slips as possible before the other two teammates take their turn, and the team with the highest score wins.",
+        "note": "Option 2 ('60 秒') matches 'a sixty-second clock'.",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "answer": "Jotting down ten past-tense action words on a whiteboard lets you improvise smoothly for two full minutes.",
+        "evidence": "中文要求：在白板上快速记下十个过去式动作词，能让你顺畅即兴讲满两分钟。句法主干：动名词短语主语 (Jotting down ten past-tense action words on a whiteboard) + 单数谓语 (lets you improvise smoothly) + 时间状语 (for two full minutes)。",
+        "note": "Filtered out distractors 'at two full minutes' and 'let you improvising'.",
+        "unitKey": "L6.3/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Taking that unexpected detour turned into pure serendipity because we escaped overly commercialised streets.",
+        "evidence": "中文要求：那次意料之外的改道变成了一场纯粹的机缘巧合，因为我们避开了过度商业化的街区。句法主干：动名词短语主语 (Taking that unexpected detour) + 过去式谓语 (turned into pure serendipity) + 原因状语从句 (because we escaped overly commercialised streets)。",
+        "note": "Filtered out distractors 'overly commercialise streets' and 'turn into pure serendipity'.",
+        "unitKey": "L6.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "If I get another chance next summer, I would love to bring my mentor back to that tranquil riverside village.",
+        "evidence": "中文要求：如果明年夏天还有机会，我非常想带我的导师回到那座宁静的临江村落。句法主干：一般现在时条件状语从句 (If I get another chance next summer,) + 主句 (I would love to bring my mentor back to that tranquil riverside village)。",
+        "note": "Filtered out distractors 'I would love bringing' and 'if I will get another chance next summer,'.",
+        "unitKey": "L6.3/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "'a lucky unexpected discovery' corresponds to 'pure serendipity' (Option 1).",
+        "note": "Synonym match for serendipity.",
+        "unitKey": "L6.3/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "'calm and peaceful' corresponds to 'tranquil' (Option 2).",
+        "note": "Synonym match for tranquil.",
+        "unitKey": "L6.3/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "'speak naturally without a full script' corresponds to 'improvise' (Option 3).",
+        "note": "Synonym match for improvise.",
+        "unitKey": "L6.3/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "'an experienced guide who supports you' corresponds to 'a mentor' (Option 0).",
+        "note": "Synonym match for a mentor.",
+        "unitKey": "L6.3/drill/5:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3",
+        "evidence": "deep ice cores protect ancient snow grains alongside tiny air bubbles trapped directly from prehistoric skies... In recent decades, however, field surveys and satellite pictures have shown that ice fields across the world are melting noticeably faster than historical records show.",
+        "note": "Paragraph E matches heading 3 ('Prehistoric climate clues and recent faster melting').",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Many ice streams advance at an average speed of roughly fifty metres per year... Globally, frozen ice fields play a vital role in the global water supply because they form the largest reserves of fresh water on Earth",
+        "note": "Paragraph B matches heading 2 ('Flow rates and glaciers as major freshwater reserves').",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Over time, this steady grinding widens narrow river valleys into broad U-shaped basins and smooths steep mountain ridges... slow rivers of ice shaped many famous mountain landscapes across Europe, North America, and Asia",
+        "note": "Paragraph D matches heading 0 ('Geological carving and reshaping of mountain valleys').",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "Today, huge continental ice sheets still cover most of Greenland and Antarctica.",
+        "note": "Assumed standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). Paragraph C mentions both Greenland and Antarctica have huge continental ice sheets, but never compares their thickness, so NOT GIVEN (2).",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q4"
+      },
+      {
+        "answer": "0",
+        "evidence": "Globally, frozen ice fields play a vital role in the global water supply because they form the largest reserves of fresh water on Earth, whereas the oceans hold the planet's largest reserves of salty water.",
+        "note": "Assumed standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). Matches 'largest reserves of fresh water on Earth' -> TRUE (0).",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q5"
+      },
+      {
+        "answer": "1",
+        "evidence": "This vivid shade is not caused by dissolved minerals or tiny water plants, but by the simple physics of how pure water absorbs sunlight.",
+        "note": "Assumed standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). Directly contradicts 'not caused by dissolved minerals' -> FALSE (1).",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q6"
+      },
+      {
+        "answer": "1",
+        "evidence": "By drilling long round samples from deep ice sheets and testing the trapped gases in laboratories, researchers can study past air temperatures and carbon levels stretching back hundreds of thousands of years. In recent decades, however, field surveys and satellite pictures have shown that ice fields across the world are melting noticeably faster than historical records show.",
+        "note": "Assumed standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN). Researchers determine ancient air data by drilling ice samples and testing trapped gases in labs, whereas satellite pictures are used to track melting speed, contradicting 'without drilling ice samples' -> FALSE (1).",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q7"
+      },
+      {
+        "answer": "gravity",
+        "evidence": "Once the ice mass becomes thick and heavy enough, gravity pulls the entire frozen body slowly down the slope.",
+        "note": "ONE WORD ONLY from Paragraph A.",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q8"
+      },
+      {
+        "answer": "icebergs",
+        "evidence": "Where their outer edges slide down into coastal seas, massive blocks break along deep cracks and float away into open water as icebergs.",
+        "note": "ONE WORD ONLY from Paragraph C.",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q9"
+      },
+      {
+        "answer": "bedrock",
+        "evidence": "As a mountain glacier moves down a slope over thousands of years, frozen stones trapped inside its base scrape against solid bedrock like giant sheets of rough paper. Over time, this steady grinding widens narrow river valleys into broad U-shaped basins and smooths steep mountain ridges.",
+        "note": "ONE WORD ONLY from Paragraph D.",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q10"
+      },
+      {
+        "answer": "2",
+        "evidence": "As ice glides away from the upper slopes, fresh winter snowfall continually refills the upper snow zone near the peaks, allowing a healthy ice sheet to maintain its overall balance.",
+        "note": "Option 2 ('Fresh winter snow continually refills the upper zone.') directly paraphrases Paragraph B.",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q11"
+      },
+      {
+        "answer": "3",
+        "evidence": "Mountain ice streams slide slowly through steep valleys until they reach warmer lower ground where summer temperatures melt the ice completely into running streams.",
+        "note": "Option 3 ('Warmer summer air on lower ground melts the ice away.') directly paraphrases Paragraph C.",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q12"
+      },
+      {
+        "answer": "0",
+        "evidence": "Therefore, thin snowy ice looks white because tiny bubbles reflect every colour evenly, whereas the thicker and denser an ice field becomes, the deeper its blue colour appears.",
+        "note": "Option 0 ('Tiny air bubbles inside thin snow reflect every colour.') directly paraphrases Paragraph F.",
+        "unitKey": "L6.3/drill/7:reading_endurance_sprint::L6.3_sp_q13"
+      }
+    ]
+  }
+}

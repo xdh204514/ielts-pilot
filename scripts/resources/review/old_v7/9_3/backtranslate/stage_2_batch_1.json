@@ -1,0 +1,116 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "Local governments rolled out a transportation policy that curbs severe traffic congestion.",
+        "consistent": true,
+        "itemId": "L2.1/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "City dwellers living close to busy motorways suffer from severe air pollution.",
+        "consistent": true,
+        "itemId": "L2.1/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Researchers examined whether early musical training can enhance learning results.",
+        "consistent": true,
+        "itemId": "L2.2/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Scientists came to a clear agreement that adequate sleep safeguards memory.",
+        "consistent": true,
+        "itemId": "L2.2/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Even though electric buses demand substantial upfront investment, cities can cut down on long-term upkeep expenses.",
+        "consistent": true,
+        "itemId": "L2.3/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Senior citizens favor print newspapers, while younger people depend on digital news feeds.",
+        "consistent": true,
+        "itemId": "L2.3/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Electronic parts produced in automated factories satisfy stringent worldwide standards.",
+        "consistent": true,
+        "itemId": "L2.4/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Modern factories automate hazardous assembly lines, thereby removing expensive human mistakes.",
+        "consistent": true,
+        "itemId": "L2.4/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "It is generally recognized that getting enough rest safeguards brain health.",
+        "consistent": true,
+        "itemId": "L2.5/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "In order to verify this hypothesis, three memory experiments were carried out in a university lab.",
+        "consistent": true,
+        "itemId": "L2.5/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Even though rapid urban growth appears unavoidable, cities that modernize eco-friendly public transit can lower carbon emissions, thereby reducing air pollution.",
+        "consistent": true,
+        "itemId": "L2.6/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Protection policies supported by coastal countries curb industrial pollution, thus safeguarding delicate marine biodiversity.",
+        "consistent": true,
+        "itemId": "L2.6/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Every new renter checks the kitchen appliances prior to signing a lease with the landlord.",
+        "consistent": true,
+        "itemId": "L2.7/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Graduate students review their thesis outline with their advisor ahead of the Friday deadline.",
+        "consistent": true,
+        "itemId": "L2.8/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Each passenger is able to pick up a printed travel itinerary at the hotel front desk.",
+        "consistent": true,
+        "itemId": "L2.9/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The doctor at the clinic examined her allergy symptoms and gave her a prescription for the pharmacy.",
+        "consistent": true,
+        "itemId": "L2.10/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Experienced colleagues show new job applicants how to handle a tight departmental budget.",
+        "consistent": true,
+        "itemId": "L2.11/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Even though financial subsidies put pressure on annual budgets, modernizing railway infrastructure stays a national priority.",
+        "consistent": true,
+        "itemId": "L2.12/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s1",
+        "note": "选第一项 \"The structural layers that make up a true green roof\"。题干和例句用转折词 yet 引出真正绿色屋顶依靠 built-in soil 和本课目标词 drainage（排水层）等结构层，后文继续展开各结构层，符合“转折定乾坤”。词汇和指令均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s2",
+        "note": "选第二项 \"Practical farming techniques used to prevent soil loss\"。段尾用 Together 总结防风灌木、梯田（targetVocab: terraces）和等高线（targetVocab: contour）对保护土壤（targetVocab: conserve）的作用，直接对应实用农业护土技术。词汇和指令均清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/slide/L3.6_s3",
+        "note": "选第三项 \"The serious damage that soil erosion causes to farms and structures\"。本课目标词 erosion 对应水土流失，1930 年代中西部沙尘暴只是中间局部例子，排除局部细节干扰项即可选出全段主旨。无超纲词或理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/microReading",
+        "note": "选第二项 \"What causes soil erosion and how practical methods protect land from loss\"。短文前半段讲风、水和砍伐森林（targetVocab: deforestation）导致水土流失（erosion）及其危害，后半段通过 However 转折并列举灌木、梯田（terraces）、等高线（contour）等保护（conserve）措施，段尾收束。第一、三项均为局部例子。全文词汇处于 B1-B2 合理范围，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/0:svo_spotter",
+        "note": "依次点选 roots（主语核心名词）、hold（谓语动词）、soil（宾语核心名词）。句意和词性划分明确，基础词无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/1:paraphrase_reflex",
+        "note": "配对为：rows of bushes beside fields -> natural wind protection；clearing forest trees -> widespread deforestation（目标词）；soak up rain and cool air -> environmental benefits；thin versus thick soil layers -> two main roof categories。同义替换逻辑清楚，无超纲词。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/2:multi_question_passage",
+        "note": "q1 选第一项 \"Why removing forest cover accelerates soil loss\"（B 段转折后强调 deforestation 是主因）；q2 选第三项 \"Practical planting and structural methods for conserving soil\"（C 段段尾 Consequently 总结）；q3 选 FALSE（原文为 along contour lines rather than straight up and down，与题干相反）；q4 选 NOT GIVEN（原文未比较梯田和海岸屏障的小麦产量，运用上节课的比较级陷阱判断）。文章与题目词汇均在 B1-B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/3:matching_headings",
+        "note": "Paragraph A -> \"The structural components that define a true green roof\"（转折后说明真实绿顶的系统组成，含目标词 drainage）；Paragraph B -> \"How green roofs benefit urban environments and building users\"（首句定调并展开益处，含目标词 insulation、municipal）；Paragraph C -> \"The two main types of green roof and their differences\"（首句分类并对比粗放型与密集型）。其余两项分别为局部细节和拼凑干扰项。可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/4:tfng_guided",
+        "note": "判断为 TRUE。原文提到 Extensive roofs 土壤更浅，making them lighter and easier to maintain，与题干 lighter and need less upkeep 同义替换（upkeep 在前文和语境中也可理解）。无语法或生词阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.6/drill/5:dual_mode_sentence_builder",
+        "note": "拼句为：\"Green roofs not only absorb rainwater but also help lower urban air temperatures.\" 排除干扰词块 along steep hillsides 和主谓不一致的 only absorbs rainwater。not only... but also... 为已学基础语法，指令明确。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

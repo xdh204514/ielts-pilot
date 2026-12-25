@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L4.3",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Weekend climbing classes were postponed because the centre faced an unexpected shortage of certified coaches.",
+        "note": "",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Safety helmets are complimentary for beginners, whereas attending the ten-minute briefing is mandatory.",
+        "note": "",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Club rules strictly prohibit glass bottles poolside while crews renovate the indoor changing rooms.",
+        "note": "",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Because structural contractors need six weeks to renovate the timber beams supporting our main pool roof, the committee has decided to postpone our popular annual swimming gala from late September until the third weekend of November.",
+        "note": "",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "complimentary refreshments ⇄ snacks provided free of charge",
+        "note": "",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "roof renovation work ⇄ contractors renovate the roof",
+        "note": "",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "mandatory safety briefing ⇄ no one may skip the induction",
+        "note": "",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "held once every twelve months ⇄ an annual tournament",
+        "note": "",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "postpone the opening ceremony ⇄ put the launch back by a week",
+        "note": "",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "due to a lack of staff ⇄ facing an acute staff shortage",
+        "note": "",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "two unfilled job openings ⇄ two positions remain vacant",
+        "note": "",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "cameras, tripods, and flashlights ⇄ prohibited photography gear",
+        "note": "",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "While contractors renovate the indoor changing rooms, we must postpone the annual swimming gala.",
+        "evidence": "中文提示：在承包商翻新室内更衣室期间，我们必须将一年一度的游泳盛会推迟。（主句：we must postpone the annual swimming gala；时间状语从句：while contractors renovate the indoor changing rooms）",
+        "note": "",
+        "unitKey": "L4.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.4",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/slide/L3.4_s1",
+        "note": "作答：选第3项「范围与语义均等价，应判定为 TRUE」。例句中的 Most animals and birds 对应题干 The majority of birds and animals，regular sleep cycles 对应 regular sleep patterns，help their brains function properly 对应 support healthy brain activity，词汇和语法都在 B1→B2 范围内，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/slide/L3.4_s2",
+        "note": "作答：选第1项「比较极性正面冲突，应判定为 FALSE」。例句说从正常睡眠醒来 much easier，题干改为 harder，比较方向相反；hibernation 为本课目标词，coma 可结合上下文大致理解为深度昏迷状态，不影响比较极性的判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/slide/L3.4_s3",
+        "note": "作答：选第2项「绝对词范围正面冲突，应判定为 FALSE」。例句明确提到 NASA、European space missions 和地表探测车多种来源，题干使用了 exclusively（教案已注释），与原文冲突；词汇与句型均易理解。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/microReading",
+        "note": "作答：选第1项「The immune system releases protective compounds during rest to fight infection.」。原文出现的新词（unconscious, hibernation, deprivation, nocturnal, immune）均为本课目标词，其余词汇和长难句（如 during which、whereas、现在分词作结果状语）在 B1→B2 水平下均可顺畅读懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/0:paraphrase_reflex",
+        "note": "作答：lack sufficient sleep -> experience sleep deprivation；man-made dust samples -> synthetic laboratory material；check whether a theory is correct -> verify scientific findings；active after sunset -> nocturnal behaviour。考查的都是本课目标词与同义替换，英文和中文指令清晰，无卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/1:tfng_guided",
+        "note": "作答：TRUE。原文说睡 30 到 60 分钟（对应 up to an hour）会让人 dazed and less focused（对应 reduce mental focus）。dazed 可通过并列的 less focused 推出大意，不影响准确判断。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/2:tfng_guided",
+        "note": "作答：FALSE。原文说 Rather than shrinking, ... grow longer during the second half of the night，题干改为 become shorter，属于动作/变化方向正面冲突。词汇和结构都清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/3:tfng_guided",
+        "note": "作答：FALSE。原文明确指出研究结合了 several space missions rather than a single agency（包括 NASA 卫星、两颗欧空局卫星和火星车），题干中的 only 与之直接冲突。词汇均在 B1→B2 合理范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection.（排除干扰项 only weakens concentration 与 during deep hibernation）。not only...but also... 为已掌握的常见句型，deprivation 为本课目标词，拼句顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/5:multi_question_passage",
+        "note": "作答：q1 TRUE；q2 NOT GIVEN（未比较两校出资）；q3 FALSE（alone 与实验室即可给出 final confirmation 和原文需等待毅力号带回样本并进一步验证冲突）；q4 选第3项（Synthetic dust created to resemble Martian material）；q5 选第2项（It indicates that oxygen and liquid water once existed there.）。文中 oxide, synthetic, verify 均为本课目标词，hematite 已由 a dry iron mineral called hematite 说明，其余词汇与语法均符合 B1→B2 阶段水平。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

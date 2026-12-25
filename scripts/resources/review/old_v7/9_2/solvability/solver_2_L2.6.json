@@ -1,0 +1,100 @@
+{
+  "solver": 2,
+  "unitId": "L2.6",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "While older dams disrupt fish migration, modern turbines that monitor river flow preserve aquatic habitats.",
+        "note": "While 引导句首让步状语从句，that monitor river flow 为修饰 modern turbines 的定语从句，主句核心主语为 modern turbines，核心谓语为 preserve。",
+        "unitKey": "L2.6/slide/L2.6_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Clean transit systems funded by municipal bonds reduce road traffic, lowering toxic exhaust in crowded suburbs.",
+        "note": "主句末尾逗号后接现在分词短语 lowering...，作结果/伴随状语，说明主句动作 reduce road traffic 所带来的自然结果。",
+        "unitKey": "L2.6/slide/L2.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Although rapid urban expansion seems inevitable in developing regions, metropolitan councils that upgrade electric rail networks can curb fuel consumption, preventing severe habitat degradation.",
+        "note": "seems 在 Although 让步状从内，upgrade 在 that 定语从句内，preventing 为非谓语现在分词，只有 can curb 是主句顶层真谓语。",
+        "unitKey": "L2.6/slide/L2.6_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Even though restoration budgets remain tight, regional initiatives that reward clean manufacturing demonstrate that coordinated policies effectively mitigate long-term environmental risks for future generations.",
+        "note": "剥离 Even though 让步状从与 that reward clean manufacturing 定语从句后，主句核心主谓宾为 regional initiatives demonstrate that coordinated policies effectively mitigate long-term environmental risks...，与选项 1 一致。",
+        "unitKey": "L2.6/microReading::cc"
+      },
+      {
+        "answer": "4,8",
+        "evidence": "Although budgets remain tight, treaties (4) which restrict logging protect (8) fragile wetlands, mitigating coastal flood risks.",
+        "note": "Although budgets remain tight 为让步状从；which restrict logging 为定语从句；主句核心主语为 treaties（索引 4），核心谓语动词为 protect（索引 8）。",
+        "unitKey": "L2.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "5,9",
+        "evidence": "If cities enforce clean rules, studies (5) funded by universities show (9) that transit upgrades mitigate pollution.",
+        "note": "If cities enforce clean rules 为条件状从；funded by universities 为过去分词后置定语；顶层主句核心主语为 studies（索引 5），核心谓语动词为 show（索引 9）。",
+        "unitKey": "L2.6/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "Although rapid urban expansion seems inevitable, cities that upgrade green transit can reduce carbon emissions, mitigating air pollution.",
+        "evidence": "中文要求：尽管快速的城市扩张看似不可避免，但升级绿色公共交通的城市能够减少碳排放，从而减轻空气污染。句法主干：Although rapid urban expansion seems inevitable, cities [that upgrade green transit] can reduce carbon emissions, mitigating air pollution.",
+        "note": "英文中 Although 不与 but 连用，排除干扰项 but cities that upgrade；句尾“从而减轻空气污染”需用现在分词短语 mitigating air pollution，排除干扰项 mitigate air pollution。",
+        "unitKey": "L2.6/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Conservation policies backed by coastal nations restrict industrial pollution, protecting fragile marine biodiversity.",
+        "evidence": "中文要求：由沿海国家支持的保护政策限制工业污染，从而保护了脆弱的海洋生物多样性。句法主干：Conservation policies [backed by coastal nations] restrict industrial pollution, protecting fragile marine biodiversity.",
+        "note": "“由沿海国家支持的”需用被动过去分词 backed by coastal nations（排除 backing by coastal nations）；复数主语 conservation policies 需搭配复数谓语 restrict（排除 restricts）。",
+        "unitKey": "L2.6/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "accelerate",
+        "evidence": "Although industrial growth seems inevitable, unchecked waste can [0] habitat loss ...（对应中文：但失控排污会加速栖息地退化）",
+        "note": "情态动词 can 后接动词原形，对应“加速”为 accelerate（排除三单 accelerates）。",
+        "unitKey": "L2.6/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "jeopardize",
+        "evidence": "... unchecked waste can [0] habitat loss and [1] marine wildlife ...（对应中文：进而严重危及脆弱的海洋生物多样性）",
+        "note": "and 并列连接 can 后的两个动词原形，对应“危及”为 jeopardize。",
+        "unitKey": "L2.6/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "mitigate",
+        "evidence": "... so green policies must [2] ecological risks.（对应中文：因此绿色监管政策对于减轻长期生态风险至关重要）",
+        "note": "情态动词 must 后接动词原形，对应“减轻”为 mitigate。",
+        "unitKey": "L2.6/drill/4:causal_chain_builder::slot2"
+      },
+      {
+        "answer": "2",
+        "evidence": "inevitable <-> bound to happen",
+        "note": "inevitable（不可避免的）同义改写为 bound to happen（必然发生的），对应索引 2。",
+        "unitKey": "L2.6/drill/5:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "mitigate ecological risks <-> alleviate environmental threats",
+        "note": "mitigate（减轻）对应 alleviate，ecological risks（生态风险）对应 environmental threats，索引 1。",
+        "unitKey": "L2.6/drill/5:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "jeopardize biodiversity <-> endanger biological variety",
+        "note": "jeopardize（危及）对应 endanger，biodiversity（生物多样性）对应 biological variety，索引 0。",
+        "unitKey": "L2.6/drill/5:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "habitat degradation <-> ecosystem decline and damage",
+        "note": "habitat degradation（栖息地退化）对应 ecosystem decline and damage（生态系统衰退与破坏），索引 3。",
+        "unitKey": "L2.6/drill/5:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

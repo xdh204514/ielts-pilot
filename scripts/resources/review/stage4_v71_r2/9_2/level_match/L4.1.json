@@ -1,0 +1,75 @@
+{
+  "lessonId": "L4.1",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/slide/L4.1_s1",
+        "note": "作答：East Car Park。题目用中文解释了“重置起点”的方法，例句中的 return to、car park、main gate、courtyard 都是基础词汇，能顺畅选出答案。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/slide/L4.1_s2",
+        "note": "作答：A 室。讲义已清楚讲解 adjacent to 表示同侧紧邻，题干方位描述清晰，无生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/slide/L4.1_s3",
+        "note": "作答：right on the bend。on the bend 是本页刚学的核心表达，例句中的 pine trail 和 river path 结合上下文很好理解，能够顺利作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/microReading",
+        "note": "作答：the stone toolshed。短文围绕本课目标词（entrance、reception、corridor、circular、adjacent、junction、pavilion、opposite）展开，其余词汇如 tropical、wheelchair、herb、mill 等处于本阶段可理解范围且不妨碍定位答案，句型也都是常规简单句与基础定语从句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/0:paraphrase_reflex",
+        "note": "作答：immediately adjacent to -> right next door to；directly opposite the pond -> directly facing the pond；where the two trails meet -> at the path junction；not far past reception -> just beyond the front desk。全部为本课刚学的同义替换与基础介词短语，配对顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/1:sentence_dictation",
+        "note": "作答：[0] entrance，[1] corridor。两处填空均为本课 targetVocab，语音连读与失爆提示也很清晰，句中其他词均无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/2:sentence_dictation",
+        "note": "作答：[0] pavilion，[1] adjacent。两处填空均为本课 targetVocab，连读弱读提示明确，句子结构简单清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/3:guided_listening_cloze",
+        "note": "作答：junction。语法槽位提示很清楚（the + 单数名词 + of），目标词为本课 targetVocab，上下文没有超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/4:map_labelling",
+        "note": "作答：Glass Orchid House -> B；Bamboo Tea Pavilion -> E；Herb Garden -> F。对话指令明确，使用本课刚学的起点重置和 adjacent to / north of / corner 等方位表达即可准确定位，Orchid 等专有名词直接对应题目地名，不影响理解方位。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/5:map_labelling",
+        "note": "作答：Cloakroom -> A；Marine Room -> D；Children's Zone -> F。对话逻辑清晰，briefing、occupies 等词在语境中易于理解，Cloakroom 等题目地名直接对应图上位置，利用本课所学的基准点与方位表达可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.1/drill/6:dual_mode_sentence_builder",
+        "note": "作答：the wooden tea pavilion stands directly opposite the old stone mill and adjacent to the rose garden。中文提示清晰，词块均由本课目标词和基础词汇构成，能顺利排除干扰项并拼出完整句子。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

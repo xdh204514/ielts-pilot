@@ -1,0 +1,80 @@
+{
+  "lessonId": "L6.5",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s1",
+        "note": "B2 水平可顺畅理解教学讲解与题干，targetVocab（accommodation, maintenance）与常见易错词 environment 均可正常识别，选第 3 项，无超纲阻碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s2",
+        "note": "指令与语法预判逻辑清晰，delegate、retain 与本课目标词 prerequisite、confidential、reimbursement 均无理解障碍，能明确选出第 1 项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/slide/L6.5_s3",
+        "note": "中英文说明清楚，venue、keynote 与目标词 auditorium 均在 B2 正常理解范围内，选第 2 项（全大写）。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/microReading",
+        "note": "虽然语篇中出现少数未注释的高阶词汇（如 phonological、orthographic、elided、turnstiles），但结合上下文及前三页的中文讲解仍可整体读懂，且关于会议场地改期与 ONE WORD ONLY 规则的题目（选第 2 项）可顺畅作答，未构成实质卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/0:sentence_dictation",
+        "note": "句意与语音提示清晰，目标挖空词 accommodation 和 itinerary 属于本课 targetVocab，其余词汇均在 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/1:sentence_dictation",
+        "note": "语音弱读/失爆提示明确，挖空词 maintenance 与 auditorium 均为本课 targetVocab，其余词汇（routine, keynote, relocate）B2 可掌握。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/2:paraphrase_reflex",
+        "note": "同义替换配对要求明确，选项均对应本课目标词（itinerary, confidential, reimbursement, prerequisite），其余词汇属 B2 常见范围，可顺利完成配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/3:guided_listening_cloze",
+        "note": "语法槽位提示清晰，核心考查本课目标词 prerequisite 及空前冠词搭配，周围词汇均在 B2 水平内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.5/drill/4:dual_mode_sentence_builder",
+        "note": "中文提示与词块拼句指令明确，核心词汇 prerequisite、reimbursement 属本课 targetVocab，retaining、invoice 等词汇 B2 可理解，能顺利排句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L6.5/drill/5:reading_endurance_sprint",
+        "note": "作为 B2 水平考生，这篇生态声学长阅读中密集出现大量未作词义注释的 C1–C2 专业学术词（如 A 段的 stridulation、transects，B 段的 conspecifics、staccato，C 段的 fledging，D 段的 attenuate，E 段的 oscine、syringeal，F 段的 berms、logarithmic），严重影响对关键细节句（如 E 段鸟类发声器官机制、D 段高频声波衰减）的理解；其中第 9 题（ONE WORD ONLY）直接需要填写未注释的 C2 动词 attenuate，第 10 题需要填写未注释的专业词 logarithmic，构成明显的超纲词汇阻碍。",
+        "stuckWords": [
+          "stridulation",
+          "transects",
+          "conspecifics",
+          "staccato",
+          "fledging",
+          "attenuate",
+          "oscine",
+          "syringeal",
+          "berms",
+          "logarithmic"
+        ]
+      }
+    ]
+  }
+}

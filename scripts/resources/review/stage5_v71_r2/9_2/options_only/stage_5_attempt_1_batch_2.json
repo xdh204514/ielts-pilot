@@ -1,0 +1,65 @@
+{
+  "attempt": 1,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "雅思教育高频",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "经济育儿关联",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "塑料治理常规",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "膳食主题核心",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "太空医疗经典题",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "环保出行高频",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "结构完整清晰",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "random",
+        "unitKey": "L5.12/microReading::cc"
+      }
+    ]
+  }
+}

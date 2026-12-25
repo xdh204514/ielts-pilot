@@ -1,0 +1,100 @@
+{
+  "solver": 2,
+  "unitId": "L3.1",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "Wetland water quality deteriorated rapidly after chemical fertilisers entered nearby streams.",
+        "note": "deteriorated rapidly is the academic synonym/word-class paraphrase for experienced a rapid decline.",
+        "unitKey": "L3.1/slide/L3.1_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "cattle, sheep, and goats -> domestic livestock（分类大帽子/上义词）",
+        "note": "domestic livestock is the hypernym encompassing cattle, sheep, and goats.",
+        "unitKey": "L3.1/slide/L3.1_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "was far from negligible (double negative / litotes = substantial) vs had a minimal impact",
+        "note": "far from negligible means substantial, which directly contradicts minimal impact, so it is FALSE.",
+        "unitKey": "L3.1/slide/L3.1_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "For centuries, indigenous wildflowers remained remarkably abundant across high alpine valleys where nomadic shepherds grazed small flocks only during late summer. ... It was the rapid expansion of commercial livestock farming — rather than any measurable drop in regional precipitation — that caused fragile upland pastures to deteriorate after 1980.",
+        "note": "Native alpine plants = indigenous wildflowers; used to be plentiful = remained remarkably abundant; before intensive grazing spread = before the rapid expansion of commercial livestock farming. Options 0 and 1 contradict the text.",
+        "unitKey": "L3.1/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "indigenous species = native wildlife",
+        "note": "indigenous paraphrases native; species paraphrases wildlife.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "deteriorated rapidly = experienced a sharp decline",
+        "note": "deteriorated rapidly paraphrases experienced a sharp decline.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "cattle, sheep, and goats = domestic livestock",
+        "note": "Hypernym categorization from specific farm animals to domestic livestock.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "did not fluctuate = remained stable",
+        "note": "Negated antonym paraphrase.",
+        "unitKey": "L3.1/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3",
+        "evidence": "abundant resources = plentiful supplies",
+        "note": "abundant -> plentiful; resources -> supplies.",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "accelerate soil loss = rapid acceleration of erosion",
+        "note": "Word-class shift (verb accelerate -> noun acceleration) and synonym (soil loss -> erosion).",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "bees, moths, and hoverflies = pollinating insects",
+        "note": "Hypernym categorization from specific insects to pollinating insects.",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "far from negligible = substantial and significant",
+        "note": "Double negative paraphrase.",
+        "unitKey": "L3.1/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "While seasonal rainfall in the basin did not fluctuate between 1990 and 2020, deep groundwater reserves deteriorated sharply due to unregulated agricultural pumping for export orchards.",
+        "note": "TRUE (assuming standard TFNG option order 0: TRUE, 1: FALSE, 2: NOT GIVEN, as options are omitted from material). 1990 to 2020 matches the thirty-year period, and did not fluctuate matches remained stable.",
+        "unitKey": "L3.1/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Once invasive cane toads colonised the northern wetlands, native frogs, lizards, and small marsupials suffered far from negligible mortality rates.",
+        "note": "FALSE (assuming standard TFNG option order 0: TRUE, 1: FALSE, 2: NOT GIVEN, as options are omitted from material). far from negligible mortality rates directly contradicts only minimal deaths.",
+        "unitKey": "L3.1/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Although seasonal rainfall did not fluctuate, intensive livestock farming accelerated pasture deterioration along steep slopes.",
+        "evidence": "中文提示：尽管季节性降雨并未波动，集约化畜牧养殖仍加速了陡坡上的草场恶化。句法主干：Concessive clause (Although + S + V) + Main clause (S + V + O + adverbial of place).",
+        "note": "Assembled from chunkPool excluding distractors (remained negligible, because indigenous insects), capitalized first letter and ended with a period.",
+        "unitKey": "L3.1/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

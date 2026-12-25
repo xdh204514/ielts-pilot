@@ -1,0 +1,204 @@
+{
+  "unitId": "L6.1",
+  "stageId": "stage_6",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和例句很清楚，解析到位；但自测选项中的 whipping up、culinary 等超纲词未附中文注释。",
+        "itemId": "L6.1/slide/L6.1_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四个口语路标实用易懂，解析清楚区分口语与书面腔；干扰项中的 resilience、trajectory 未注。",
+        "itemId": "L6.1/slide/L6.1_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "过去时纠偏和顺嘴自纠很实用，无生词障碍；解析未说明 B 项全用过去完成时为何不当，稍有欠缺。",
+        "itemId": "L6.1/slide/L6.1_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分、音标、词根助记和中文释义齐全，口语高频词，难度适中。",
+        "itemId": "L6.1/vocab/starter:rvocab:0510",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词源助记生动，特别提醒 panicked/panicking 加 k 拼写易错点，非常实用。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟词 tutor 引出 tutorial，音标、搭配与场景提示清晰，易于记忆。",
+        "itemId": "L6.1/vocab/starter:listen:0322",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，音标与释义准确，贴合本课讲经历的情绪表达需求。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "高频口语情绪词，音节、音标和中文释义清楚，难度符合当前阶段。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确给出替换 real/true 的口语提分用法，助记和释义简洁易懂。",
+        "itemId": "L6.1/vocab/starter:rvocab:0428",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由基础词 reward 拓展而来，音标和场景定位清晰，学习无压力。",
+        "itemId": "L6.1/vocab/v6:vocab:L6.1:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅近 800 词且满篇 C2 语言学术语无注释，译文还大幅删减，难度断崖跳升，完全不像微阅读。",
+        "itemId": "L6.1/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 1,
+          "gradient": 1,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，三句短句紧扣本课目标词与过去时，附逐句译文，跟读坡度友好。",
+        "itemId": "L6.1/drill/0:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "生活化周末话题自然好开口，复用本课词汇与路标词，中英对照清楚，坡度恰当。",
+        "itemId": "L6.1/drill/1:speaking_short_shadow",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼句清晰，但刚强调戒掉定从又练非限制性定从略突兀，且未明说干扰项的时态与冠词错因。",
+        "itemId": "L6.1/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "坡度合理，但中文多出“一步步”而词块无对应项易困惑；提示未明说干扰项词性错因。",
+        "itemId": "L6.1/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课词伙，坡度舒适（仅 I did not lose calm 略生硬，不影响理解）。",
+        "itemId": "L6.1/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型指令和定位解析清楚，但近 800 词 C2 神经科学长文零注释且与口语课脱节，难度断崖跳升。",
+        "itemId": "L6.1/drill/5:reading_endurance_sprint",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 1,
+          "gradient": 1,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课仅新引入口语话语标记/自然路标短语（一般过去时、动名词主语与非限制性定从均为前五阶已学内容的口语复现与纠偏），未触发多新语法点否决。看板、词汇卡、跟读与改写练习对 A2–B1 友好；但微阅读与耐力阅读两篇近 800 词的 C2 学术论文级长文严重超纲、缺乏词汇注释且与口语破冰课坡度严重脱节。",
+      "newGrammarPoints": [
+        "口语话语标记/自然路标短语"
+      ],
+      "vetoes": []
+    }
+  }
+}

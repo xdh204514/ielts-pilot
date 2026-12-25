@@ -1,0 +1,65 @@
+{
+  "attempt": 3,
+  "batchIdx": 2,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          1
+        ],
+        "cue": "因果对策主旨句",
+        "unitKey": "L5.11/slide/L5.11_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "反义对照且逻辑自洽",
+        "unitKey": "L5.11/slide/L5.11_s2::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "可行政策经济组合",
+        "unitKey": "L5.11/slide/L5.11_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "因果对应靶向破解",
+        "unitKey": "L5.11/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "让步加主力平衡论证",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "学术表达与衔接指代",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "唯一无语法错误项",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "主谓一致与指代衔接",
+        "unitKey": "L5.12/microReading::cc"
+      }
+    ]
+  }
+}

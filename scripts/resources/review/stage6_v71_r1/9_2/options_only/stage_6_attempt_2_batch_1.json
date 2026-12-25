@@ -1,0 +1,289 @@
+{
+  "attempt": 2,
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          0
+        ],
+        "cue": "常见故障动词",
+        "unitKey": "L6.1/slide/L6.1_s1::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "反思回顾标志词",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "结尾感受词",
+        "unitKey": "L6.1/slide/L6.1_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "中间时长最稳妥",
+        "unitKey": "L6.1/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "开篇区分睡眠概念",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "按睡眠阶段顺序",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "紧接REM阶段",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "符合睡眠免疫常识",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q11"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "深睡脑波梦游常识",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q12"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "长午睡易困倦常识",
+        "unitKey": "L6.1/drill/6:reading_endurance_sprint::L6.1_sp_q13"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "结合下题Part1回答",
+        "unitKey": "L6.2/slide/L6.2_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "地道高分惯用表达",
+        "unitKey": "L6.2/slide/L6.2_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "对比连接词常考亮点",
+        "unitKey": "L6.2/slide/L6.2_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "常见咬舌音难点",
+        "unitKey": "L6.2/microReading::cc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "开篇定义回收复用",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "承接垃圾量与原则",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q2"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "阐述回收节能意义",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q3"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "塑料垃圾占比常识",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q11"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "杂质削弱再生品质量",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q12"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应前题防潮耐候",
+        "unitKey": "L6.2/drill/6:reading_endurance_sprint::L6.2_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "具体例句细节最像",
+        "unitKey": "L6.3/slide/L6.3_s1::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "与五感教学重点一致",
+        "unitKey": "L6.3/slide/L6.3_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "反思收尾契合主题",
+        "unitKey": "L6.3/slide/L6.3_s3::qc"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "居中数值最稳妥",
+        "unitKey": "L6.3/microReading::cc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "开篇讲冰川形成原理",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q1"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "比较冰川主要类型",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q2"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "讲冰川流速与储量",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "积累区靠降雪补给",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "消融区因升温融化",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "气泡均匀反射色光",
+        "unitKey": "L6.3/drill/6:reading_endurance_sprint::L6.3_sp_q13"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "Part3常考因果表达",
+        "unitKey": "L6.4/slide/L6.4_s1::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "偏爱新鲜体验语料",
+        "unitKey": "L6.4/slide/L6.4_s2::qc"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "Part3宏观视角标志语",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "对应第三阶抽象评价",
+        "unitKey": "L6.4/microReading::cc"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "破除口音误区开篇",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q1"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "解释生理年龄限制",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q2"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "定义清晰沟通标准",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "呼应日常沟通场景",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q11"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "呼应攻克一两个难音",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q12"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "呼应拒绝速成广告",
+        "unitKey": "L6.4/drill/6:reading_endurance_sprint::L6.4_sp_q13"
+      }
+    ]
+  }
+}

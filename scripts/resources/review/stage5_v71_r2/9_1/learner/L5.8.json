@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.8",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令与解析清楚；讲解写 acknowledge that 而例句接名词短语略有出入，选项 medium 等词无注释。",
+        "itemId": "L5.8/slide/L5.8_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析明确，衔接自然；例句首次用分号接 however 未在正文说明，选项 seminars 无注释。",
+        "itemId": "L5.8/slide/L5.8_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和解析清楚，承接顺畅；选项中 diplomatic、drafting 及正文中 maintain 缺少注释。",
+        "itemId": "L5.8/slide/L5.8_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和搭配完整，借助 knowledge 记词很实用，符合本阶段难度。",
+        "itemId": "L5.8/vocab/lex:read:acknowledge",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义、音标与固定搭配清晰，对比 I think that 帮助理解用法，梯度合理。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "构词和双写 t 拼写提示对备考很实用，句首让步功能讲得清楚，难度适中。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "dis+regard 词根拆解直观好记，例句搭配明确，难度衔接顺畅。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分和替换 very important 清晰，但五音节 C1 词偏长，若有词根拆解会更好记。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、介词 for 搭配标注清晰；作为 C1 长词稍有挑战，若补上 pre- 词根提示会更友好。",
+        "itemId": "L5.8/vocab/lex:listen:scene_campus_research:prerequisite",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音和教育类搭配 cultivate critical thinking 清晰实用，难度合理。",
+        "itemId": "L5.8/vocab/v6:vocab:L5.8:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全标、译文和解析清楚；末句 33 词偏长，automated、whereas 等词无词级注释。",
+        "itemId": "L5.8/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与句型框架清楚，生词已覆盖；但未解析干扰项 but I contend 等为何出错。",
+        "itemId": "L5.8/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，提示点出了分号避逗号粘连的易错点；但未说明 how rapid 为何不能替代 how rapidly。",
+        "itemId": "L5.8/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示明确、词汇无障碍、难度衔接平滑；仅缺少对两个干扰项语法错误的直接说明。",
+        "itemId": "L5.8/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文逻辑链和模板清楚；但干扰词 Conversely 属 C1 词且无注释，也缺少错因解析。",
+        "itemId": "L5.8/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义改写紧扣本课核心词，配有中文和替换类型标注，复习节奏轻快清晰。",
+        "itemId": "L5.8/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "任务要求、字数和自查清单清楚；范文无译文且第二句动名词从句主语较长，对 A2/B1 略有挑战。",
+        "itemId": "L5.8/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧承 L5.7 的 Task 2 主体段训练，聚焦 Agree/Disagree 题型的 80/20 立场与段内让步反驳策略，整体指令清晰、坡度合理。语法上复用了前面阶段学过的 while/although 让步从句、宾语从句与分词结果状语，仅集中引入 1 个新的句法衔接点（评注副词 Admittedly 与分号衔接 however 的段内让步反驳结构），未超载。主要可优化点：部分练习干扰词（如 Conversely）及少量 B2 词缺少注释，句子拼装与因果链练习可补充简短错因解析。",
+      "newGrammarPoints": [
+        "评注副词 Admittedly 与分号衔接 however 的段内让步反驳结构"
+      ],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L2.7",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.7/slide/L2.7_s1",
+        "note": "作答：填入单数角色名词 landlord。根据教学卡片中房东 landlord 可同义替换为 the owner of the property，题干中 The owner of the flat 对应 landlord，指令与词汇均清晰顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.7/slide/L2.7_s2",
+        "note": "作答：vacuum。教学卡片明确提示 vacuum 是单 c 双写 uu，题干词汇简单（broken, cleaner, cupboard），作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.7/slide/L2.7_s3",
+        "note": "作答：terrace。教学卡片明确给出露台 terrace 双写 r，题干有中文括号释义，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.7/microReading",
+        "note": "作答：furniture 属于不可数集合名词，而电器与厨具均为可数名词故用复数。虽然题目本身仅凭 L2.7_s2 的单复数规则即可选出正确答案，且 L2.6 已学过让步状语从句、定语从句与分词结构（facing, leading to, listed on），但阅读短文中有多个未注释的 B2/超纲词汇（stainless, spotless, cordless, quarterly, portal）妨碍我对原文细节的完整理解。",
+        "stuckWords": [
+          "stainless",
+          "spotless",
+          "cordless",
+          "quarterly",
+          "portal"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.7/drill/0:sentence_dictation",
+        "note": "作答：[0] landlord, [1] furniture, [2] mattress。挖空均为本课 targetVocab，其余词汇（replaced, bought, firm）在 A2+/B1 范围内，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.7/drill/1:sentence_dictation",
+        "note": "作答：[0] appliances, [1] utensils, [2] terrace。挖空与主语 Tenants 均为本课 targetVocab，其余词汇为基础词，考查复数词尾听辨，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.7/drill/2:guided_listening_cloze",
+        "note": "作答：vacuum。前后语境（flat, cleaner, living room, carpet）均为常见词汇，重点考查本课目标词 vacuum 的听音与拼写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.7/drill/3:guided_listening_cloze",
+        "note": "作答：mattress。语境词汇（upstairs, bedroom, comfortable, wooden, desk）在 A2+/B1 范围内，重点考查本课目标词 mattress 的双写拼写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.7/drill/4:dual_mode_sentence_builder",
+        "note": "作答：Each new tenant inspects the kitchen appliances with the landlord before signing a contract. 结合中文提示，inspect（检查）与 contract（合同）含义明确，干扰项重点考查三单一致与 furniture 不可数规则，作答顺畅。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "solver": 2,
+  "unitId": "L3.8",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "如果某位学者在 B 段和 E 段出现了两次，**第二次出现（尤其是带 `However, Sato cautions...` 处）往往才是真考点**！",
+        "note": "",
+        "unitKey": "L3.8/slide/L3.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Atmospheric chemist Clara Lin dismissed claims that sea-salt spraying could permanently replace carbon cuts.",
+        "note": "",
+        "unitKey": "L3.8/slide/L3.8_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Although early models achieved broad consensus, Dr. Patel cautions against deploying reflectors without international treaties.",
+        "note": ",unitKey:",
+        "unitKey": "L3.8/slide/L3.8_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Not only do several Great Barrier Reef biologists openly endorse his localised summer cooling trials, but they also contend that temporary cloud shading buys vital decades while nations decarbonise heavy industry.",
+        "note": "",
+        "unitKey": "L3.8/microReading::cc"
+      },
+      {
+        "answer": "1",
+        "evidence": "publicly endorse the plan -> express official support for the scheme",
+        "note": "",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "remain sceptical about -> voice lingering scepticism over",
+        "note": "",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "dismiss the hypothesis -> reject the theory as unconvincing",
+        "note": "",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "droughts, floods, and monsoon shifts -> unintended climatic disruptions",
+        "note": "",
+        "unitKey": "L3.8/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "3,4",
+        "evidence": "核心态度动词 dismissed (index 3) 与被否定的名词外壳 assertions (index 4)：\"Professor Novak firmly dismissed assertions that artificial reefs restore deep-sea biodiversity.\"",
+        "note": "",
+        "unitKey": "L3.8/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "1",
+        "evidence": "By contrast, geologist Dr. Hannah Cole disputes this overkill thesis, noting that fossil sites contain remarkably few spear-marked bones to prove widespread hunting.",
+        "note": "",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "A third perspective comes from Melbourne botanist Professor Priya Nair, who strongly cautions against blaming any single historical culprit.",
+        "note": "",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Today, growing international archaeological consensus openly endorses Nair's combined climate-and-human pressure model over older single-cause explanations.",
+        "note": "",
+        "unitKey": "L3.8/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "1",
+        "evidence": "While she acknowledges small-scale human hunting around shrinking waterholes, Nair argues that relentless continental aridification starved herbivore herds first.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN) matching L3.8/drill/2::q3.",
+        "unitKey": "L3.8/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "While several biologists endorse local cooling trials, climatologists remain deeply sceptical about their long-term risks.",
+        "evidence": "中文要求：尽管数位生物学家支持局部降温试验，气候学家仍对其长期风险深表怀疑。句法主干：While + 主句1 (several biologists endorse local cooling trials), 主句2 (climatologists remain deeply sceptical about their long-term risks).",
+        "note": "",
+        "unitKey": "L3.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "Instead, an enlarged internal organ termed the trophosome houses billions of symbiotic bacteria per gram of tissue... supplying their invertebrate hosts with steady metabolic nutrition through chemosynthesis rather than photosynthesis.",
+        "note": "",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "answer": "2",
+        "evidence": "The discovery ignited a fierce debate over where cellular life first originated on early Earth. Geochemist Dr. Michael Russell contends... Conversely, prebiotic chemist Professor Jeffrey Bada disputes the deep-vent origin hypothesis...",
+        "note": "",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Marine conservationist Dr. Diva Amon strongly cautions against premature commercial extraction, pointing out that suspended sediment plumes discharged by collector vessels could drift across active vents miles downstream, smothering filter-feeding fauna long before baseline biodiversity catalogues are complete.",
+        "note": "",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Until the late 1970s, marine textbooks treated the abyssal ocean floor below two thousand metres as a sparsely populated desert dependent entirely on organic detritus—dead plankton and whale carcasses—drifting slowly downward from sunlit surface waters.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN).",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "Microbiologist Dr. Colleen Cavanaugh demonstrated that adult Riftia tube worms lack mouths, stomachs, and digestive tracts altogether.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN).",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "answer": "1",
+        "evidence": "Conversely, prebiotic chemist Professor Jeffrey Bada disputes the deep-vent origin hypothesis, arguing that intense thermal gradients near volcanic conduits would rapidly hydrolyse fragile RNA chains",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN).",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "answer": "2",
+        "evidence": "Paragraph E states: \"Once gene sequences for these resilient catalysts are cloned inside laboratory fermentation vats, manufacturers can brew industrial supplies indefinitely without harvesting additional wild organisms from fragile ridge habitats.\" There is no mention of pharmaceutical firms paying royalties to Pacific island nations.",
+        "note": "Assuming standard TFNG option order (0=TRUE, 1=FALSE, 2=NOT GIVEN).",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "answer": "trophosome",
+        "evidence": "Instead, an enlarged internal organ termed the trophosome houses billions of symbiotic bacteria per gram of tissue, accounting for nearly half of the worm's total body mass.",
+        "note": "",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "answer": "lipid droplets",
+        "evidence": "Stored lipid droplets allow these drifting larvae to enter a low-metabolism arrest state for up to five weeks until chemical sensors detect dissolved sulfide rising from a newly formed vent field.",
+        "note": "",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "answer": "polymerases",
+        "evidence": "Thermostable polymerases harvested around deep-sea vents withstand repeated ninety-five-degree bursts intact, accelerating forensic diagnostics, viral screening, and ancient fossil sequencing worldwide.",
+        "note": "",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "answer": "3",
+        "evidence": "Plankton nets towed above mid-ocean ridges by Dr. Lauren Mullineaux captured microscopic tube-worm larvae riding buoyant warm-water plumes into deep geostrophic currents.",
+        "note": "",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "answer": "0",
+        "evidence": "Because proteins from ordinary bacteria denature rapidly near boiling temperatures, early DNA amplification required technicians to replenish degraded catalysts manually after every single heating cycle. Thermostable polymerases harvested around deep-sea vents withstand repeated ninety-five-degree bursts intact",
+        "note": "",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "answer": "1",
+        "evidence": "Marine conservationist Dr. Diva Amon strongly cautions against premature commercial extraction, pointing out that suspended sediment plumes discharged by collector vessels could drift across active vents miles downstream, smothering filter-feeding fauna long before baseline biodiversity catalogues are complete.",
+        "note": "",
+        "unitKey": "L3.8/drill/5:reading_endurance_sprint::q13"
+      }
+    ]
+  }
+}

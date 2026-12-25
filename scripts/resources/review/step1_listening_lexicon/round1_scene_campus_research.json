@@ -1,0 +1,22 @@
+{
+  "round": 1,
+  "sceneId": "scene_campus_research",
+  "result": {
+    "checkedCount": 72,
+    "rejected": [
+      {
+        "reason": "Answer variants \"two hundred and fifty\" (4 words) and \"two hundred fifty\" (3 words) violate wordLimit \"ONE WORD AND/OR A NUMBER\" under IELTS Listening rules.",
+        "word": "250"
+      },
+      {
+        "reason": "Answer variant \"thirty five\" (unhyphenated, 2 words) violates wordLimit \"ONE WORD AND/OR A NUMBER\" under IELTS Listening rules (only \"35\" and hyphenated \"thirty-five\" are valid).",
+        "word": "35"
+      },
+      {
+        "reason": "Answer variant \"one thousand two hundred\" (4 words) violates wordLimit \"ONE WORD AND/OR A NUMBER\" under IELTS Listening rules.",
+        "word": "1,200"
+      }
+    ],
+    "summary": "Reviewed all 72 items for scenario scene_campus_research. 69 items passed all IELTS Listening examiner and native editor checks; 3 number items (250, 35, 1,200) were rejected for including multi-word written-out answer variants that violate their stated \"ONE WORD AND/OR A NUMBER\" word limit."
+  }
+}

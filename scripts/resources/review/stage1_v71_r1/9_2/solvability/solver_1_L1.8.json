@@ -1,0 +1,46 @@
+{
+  "solver": 1,
+  "unitId": "L1.8",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "② February（第一个 r 常弱读，切勿漏写成 Febuary）。",
+        "note": "Option 2 (\"February\") is the correct spelling.",
+        "unitKey": "L1.8/slide/L1.8_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "advice（建议）、luggage（行李）、information（信息）、furniture（家具）、homework（作业）在英语中都是不可数名词：前面不能直接加 a/an，词尾也绝不能加 -s；要表示数量可以用 some 或 a piece of。",
+        "note": "Option 0 (\"some good advice\") is correct because \"advice\" is uncountable.",
+        "unitKey": "L1.8/slide/L1.8_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "以及名词清尾音 /s/ 与动词浊尾音 /z/（如 advice /s/ 名词建议 vs advise /z/ 动词建议，price 价格 vs prize 奖品）。",
+        "note": "Option 1 (\"price\") ends with the voiceless fricative /s/.",
+        "unitKey": "L1.8/slide/L1.8_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "All guests leave large bags and luggage at the north entrance before going inside.",
+        "note": "Option 2 (\"北入口\") matches \"at the north entrance\" in the passage.",
+        "unitKey": "L1.8/microReading::cc"
+      },
+      {
+        "answer": "I need some good advice.",
+        "evidence": "中文提示：我需要一些好建议。句法主干：主语 (I) + 谓语 (need) + 不可数名词短语宾语 (some good advice)。",
+        "note": "Excludes distractors \"needs\" (wrong agreement with \"I\") and \"some good advices\" (uncountable noun cannot take -s).",
+        "unitKey": "L1.8/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Visitors leave heavy luggage at the north entrance.",
+        "evidence": "中文提示：游客们在北入口寄存沉重的行李。句法主干：复数主语 (Visitors) + 谓语 (leave) + 不可数名词短语宾语 (heavy luggage) + 地点状语 (at the north entrance)。",
+        "note": "Excludes distractors \"leaves\" (wrong agreement with plural \"visitors\") and \"heavy luggages\" (uncountable noun cannot take -s).",
+        "unitKey": "L1.8/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "unitId": "L2.5",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清楚；单页同推被动与to do略密，trials和plant(工厂)未注，解析未说明干扰项错因。",
+        "itemId": "L2.5/slide/L2.5_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与解析清楚；题干urban economists未注，讲解中顺带出现未学过的has been被动。",
+        "itemId": "L2.5/slide/L2.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，超纲词均有中文释义，解析逐一拆解错因很实用；但单页混讲两类无关红线。",
+        "itemId": "L2.5/slide/L2.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解直观，音标与例句句壳贴合本课重点，A2/B1易于记忆。",
+        "itemId": "L2.5/vocab/starter:rvocab:0009",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根与黄金搭配清晰实用，动词重音标注准确，难度衔接自然。",
+        "itemId": "L2.5/vocab/v6:vocab:L2.5:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清晰，贴心补充英式拼写analyse，适合雅思备考。",
+        "itemId": "L2.5/vocab/v6:vocab:L2.5:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根提示清楚，并关联熟悉的show/prove，容易理解掌握。",
+        "itemId": "L2.5/vocab/starter:rvocab:0093",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根记忆清晰，醒目标注不可数铁律，与本课避坑点呼应紧密。",
+        "itemId": "L2.5/vocab/v6:vocab:L2.5:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解有助于记忆；属偏学术高阶词，若补充复数形式会更贴心。",
+        "itemId": "L2.5/vocab/starter:listen:0317",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "英音重音、易漏拼字母和复数变化提示非常实用，贴合备考痛点。",
+        "itemId": "L2.5/vocab/v6:vocab:L2.5:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根与替换big/important的提示很直观，易于A2/B1掌握。",
+        "itemId": "L2.5/vocab/v6:vocab:L2.5:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "cognitive、neurologists、fatigue等十余个超纲词未注，且长句多层嵌套，坡度陡升。",
+        "itemId": "L2.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确到词数与词性，坡度平缓；句尾C1词chronic未注释，且未给全句中文翻译。",
+        "itemId": "L2.5/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主题提口语升级但未给口语原句；仅有范句无解析，未解释干扰项acknowledge与evidences错因。",
+        "itemId": "L2.5/drill/1:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "坡度合适；提示直接给出完整答案，但未解释干扰项widely acknowledge/protect的错因。",
+        "itemId": "L2.5/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "坡度与前文衔接紧密；提示点明复数过去时被动，能帮助排除干扰项，但几乎直接给出答案。",
+        "itemId": "L2.5/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组同义替换紧扣本课核心词伙，中英对照与规则类型标注清楚，难度适中。",
+        "itemId": "L2.5/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课在单节内同时引入被动语态、to do 目的状语、It is + 过去分词 + that 形式主语三个新语法点（另含不可数名词红线及现在完成时被动例句），对 A2/B1 学习者负担过重，触发 L-TWO-NEW-GRAMMAR 否决；微阅读存在十余个未注释 B2/C1 词且长难句多层嵌套，坡度突升明显。其余词汇卡、概念检测和练习题整体指令清楚，衔接较好。",
+      "newGrammarPoints": [
+        "被动语态（be + 过去分词，含不及物动词无被动）",
+        "to do 目的状语（不定式表目的）",
+        "It is + 过去分词 + that 从句（形式主语）"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

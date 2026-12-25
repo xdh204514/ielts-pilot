@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L1.3",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "usual → unusual（不寻常的）",
+        "note": "",
+        "unitKey": "L1.3/slide/L1.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "② 表示“返回、归还”，如 return（返回、归还图书）。",
+        "note": "",
+        "unitKey": "L1.3/slide/L1.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "加上 -less 变成“缺乏……的”（如 careless 粗心的）",
+        "note": "",
+        "unitKey": "L1.3/slide/L1.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "his teacher saw three careless mistakes on his short paper.",
+        "note": "",
+        "unitKey": "L1.3/microReading::cc"
+      },
+      {
+        "answer": "1,2,4",
+        "evidence": "主语核心名词：student (1)；谓语动词：rewrites (2)；宾语核心名词：paragraph (4)",
+        "note": "",
+        "unitKey": "L1.3/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "unhappy 对应同义改写 not happy（选项索引 3）",
+        "note": "",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "rewrite 对应同义改写 write again（选项索引 1）",
+        "note": "",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "careless 对应同义改写 not careful（选项索引 2）",
+        "note": "",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "useful 对应同义改写 helpful in practice（选项索引 0）",
+        "note": "",
+        "unitKey": "L1.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "careful",
+        "evidence": "zhChain：学生写完后仔细检查；sentenceTemplate：A [0] student checks every line",
+        "note": "",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "careless",
+        "evidence": "zhChain：从而减少粗心错误；sentenceTemplate：and avoids [1] mistakes.",
+        "note": "",
+        "unitKey": "L1.3/drill/2:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "My dictionary is very useful.",
+        "evidence": "中文提示：我的词典非常有用。（主系表结构：My dictionary + is + very useful.）",
+        "note": "",
+        "unitKey": "L1.3/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Students must return borrowed books to the library.",
+        "evidence": "中文提示：学生们必须向图书馆归还借来的书。（主谓宾状结构：Students + must return + borrowed books + to the library.）",
+        "note": "",
+        "unitKey": "L1.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.5",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s1",
+        "note": "顺利作答，选第 2 项（The German professor built a metal bicycle with two pedals in 1817.）。该句在材质（metal vs wooden）和踏板（with two pedals vs no pedals）上与例句水火不容，无法共存，属于 FALSE；题目词汇和中文讲解都清晰易懂。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s2",
+        "note": "顺利作答，选第 3 项（Road bicycles cost more to build than mountain bicycles.）。例句只比较了车架重量和轮胎宽度，未提及造价高低，属于强加比较维度的 NOT GIVEN；词汇和句式均在 B1–B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/slide/L3.5_s3",
+        "note": "顺利作答，选第 1 项（The Scottish inventor worked with the British engineer in 1888.）。原文只先后交代了 1885 年和 1888 年的发明时间，未提及两人合作，属于脑补合作关系的 NOT GIVEN；理解无障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/microReading",
+        "note": "顺利作答，选第 3 项（It used a huge metal front wheel to achieve higher speeds.）。文中 pedal、cog、commute、handlebar、steer、lever、hub、tandem 均为本课目标词，其余词汇（如 breakthrough、rental schemes、sturdy）结合上下文均可顺畅理解，无超纲语法。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/0:paraphrase_reflex",
+        "note": "顺利完成配对：daily commuting and shopping → everyday city travel；sit closer to the ground → lower the rider's seat height；do not need to get off fully → stay partly seated when stopping；far lighter than mountain bikes → weigh much less than off-road bikes。表达清晰自然，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/1:tfng_guided",
+        "note": "顺利作答，判断为 NOT GIVEN。原文仅提到法国发明者与后来全金属大前轮设计（penny-farthing），并未比较该车型在英国和法国的受欢迎程度（强加比较陷阱）。penny-farthing 可由上文“dramatically enlarged front wheel”推出指代，不影响作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/2:tfng_guided",
+        "note": "顺利作答，判断为 FALSE。原文明确指出安全车通过金属链条驱动后轮（turning the rear wheel through a metal chain），与题干“不通过链条直接驱动前轮”正面冲突。词汇和定语从句均符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/3:tfng_guided",
+        "note": "顺利作答，判断为 NOT GIVEN。原文只提到发明者引入充气轮胎是为了在粗糙石板路上骑行更平顺，并未说明其目的是“专门为了让车手赢下欧洲公路赛事”（脑补主观意图陷阱）。hub、lever、pedal 均为本课目标词，理解顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/4:multi_question_passage",
+        "note": "顺利完成全部 6 题：q1 NOT GIVEN（未比较游客与当地居民租借频率）；q2 TRUE（B 段明确写出公路车车架更轻以实现高效长途骑行）；q3 NOT GIVEN（未比较欧洲销量）；q4 FALSE（C 段写由前座骑手控制 handlebar 转向，而非后座）；q5 TRUE（C 段明确可结合脚踏与 hub 电机助力）；q6 NOT GIVEN（C 段未提及摩托车公司投诉）。文中 mudguards 可由“keep rainwater and dirt off”推出词义，整体词汇与句式匹配 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.5/drill/5:dual_mode_sentence_builder",
+        "note": "顺利拼句完成：Road bicycles use lighter metal frames that help riders travel longer distances.（排除干扰项 uses 和 heavier wooden wheels）。主谓一致、比较级与定语从句均符合 B1–B2 水平，指令明确。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

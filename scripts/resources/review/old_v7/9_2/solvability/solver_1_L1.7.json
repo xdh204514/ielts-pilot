@@ -1,0 +1,40 @@
+{
+  "solver": 1,
+  "unitId": "L1.7",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "“几十（-ty）”重音狠狠砸在第一音节，尾巴极短促干脆（FOR-ty ·，注意 forty 拼写没有字母 u）！ / “FIF-ty dollars”",
+        "note": "\"FIF-ty\" has stress on the first syllable (-ty), meaning 50 rather than 15 (fif-TEEN).",
+        "unitKey": "L1.7/slide/L1.7_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "① 数字 0 在号码串里 90% 读成英文字母 O 的音“oh”；② 两个相同数字连报读 double（double seven = 77），三个连报读 triple（triple eight = 888）",
+        "note": "\"R - F - oh - triple four - nine\" transcribes to R, F, 0, 444, 9 -> RF04449.",
+        "unitKey": "L1.7/slide/L1.7_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "前半段“1~2个大写字母 + 1~2个数字”，中间空一格，后半段“1个数字 + 2个大写字母”。",
+        "note": "\"GL52 9AT\" matches the uppercase letters+digits, space, digit+uppercase letters format.",
+        "unitKey": "L1.7/slide/L1.7_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Visitors pay a minimum deposit of thirty pounds, and college students claim a fifteen percent discount with their online booking reference.",
+        "note": "\"thirty pounds\" = 30 英镑, \"fifteen percent discount\" = 15% 折扣.",
+        "unitKey": "L1.7/microReading::cc"
+      },
+      {
+        "answer": "Every guest must spell their surname and postcode clearly on the registration form.",
+        "evidence": "中文要求：每位客人必须在登记表上清晰拼写他们的姓氏和邮政编码。句法主干：Every guest (主语) + must spell (谓语) + their surname and postcode (宾语) + clearly (方式状语) + on the registration form (地点状语)。",
+        "note": "Unused distractor chunks: \"must spells\" (ungrammatical after modal \"must\") and \"post code\" (already covered in \"their surname and postcode\").",
+        "unitKey": "L1.7/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

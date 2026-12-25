@@ -1,0 +1,40 @@
+{
+  "solver": 1,
+  "unitId": "L2.8",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "文具 stationery：中间是 er（联想到钢笔 pen ➔ stationery 文具；而带 ar 的 stationary 是形容词“静止不动的”！）",
+        "note": "",
+        "unitKey": "L2.8/slide/L2.8_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "一旦过期（overdue）未还，必须缴纳每日罚款 fine / penalty（复数 penalties）！ / “You will be charged a daily penalty if the journal is overdue.”",
+        "note": "",
+        "unitKey": "L2.8/slide/L2.8_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "1. 考核评估 assessment：两组双写 ss + ss（包括平时测验加期末论文）；2. 学位大论文 dissertation：双写 ss",
+        "note": "",
+        "unitKey": "L2.8/slide/L2.8_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Every candidate must upload chapters before the May deadline, unless a formal extension is granted for medical reasons.",
+        "note": "",
+        "unitKey": "L2.8/microReading::cc"
+      },
+      {
+        "answer": "Postgraduate students discuss their dissertation outline with a tutor before the Friday deadline.",
+        "evidence": "中文提示：研究生在周五截止日期前与导师讨论他们的学位论文提纲。句法主干：Postgraduate students (主语) + discuss (谓语) + their dissertation outline (宾语) + with a tutor (状语) + before the Friday deadline (时间状语)，同时排除拼写干扰项 their disertation outline 和 before the Friday dead line。",
+        "note": "",
+        "unitKey": "L2.8/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

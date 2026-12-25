@@ -1,0 +1,65 @@
+{
+  "attempt": 3,
+  "batchIdx": 3,
+  "model": "flash",
+  "result": {
+    "guesses": [
+      {
+        "choice": [
+          2
+        ],
+        "cue": "正向具体机制",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q3"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "客观局限中立表述",
+        "unitKey": "L3.12/drill/0:multi_question_passage::q4"
+      },
+      {
+        "choice": [
+          1
+        ],
+        "cue": "首段背景介绍套路",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "核心技术突破主题",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "抽象概括发展脉络",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "choice": [
+          2
+        ],
+        "cue": "合理客观缺点排除极端",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "choice": [
+          3
+        ],
+        "cue": "科学原理准确表述",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "choice": [
+          0
+        ],
+        "cue": "严谨态度无极端词",
+        "unitKey": "L3.12/drill/5:reading_endurance_sprint::q13"
+      }
+    ]
+  }
+}

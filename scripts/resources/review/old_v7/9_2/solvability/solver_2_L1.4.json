@@ -1,0 +1,76 @@
+{
+  "solver": 2,
+  "unitId": "L1.4",
+  "stageId": "stage_1",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "New freshmen register online courses.",
+        "note": "register 是整句的核心谓语动词；freshmen 是主语，courses 是宾语。",
+        "unitKey": "L1.4/slide/L1.4_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Academic advisors check every written assignment.",
+        "note": "written 是修饰 assignment 的过去分词定语，句子的主干谓语动词是 check。",
+        "unitKey": "L1.4/slide/L1.4_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Applicants need to confirm their email.",
+        "note": "need 是主语 Applicants 后的真谓语动词；to confirm 是带 to 的不定式（作宾语），不能作主干谓语。",
+        "unitKey": "L1.4/slide/L1.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Next, a patient academic advisor helps each student to confirm a balanced weekly schedule.",
+        "note": "原文明确提到学业导师帮助每位学生确认均衡的每周课程表。",
+        "unitKey": "L1.4/microReading::cc"
+      },
+      {
+        "answer": "1,2",
+        "evidence": "Experienced advisors review every student schedule carefully.",
+        "note": "核心主语名词为 advisors（索引 1），核心谓语动词为 review（索引 2）。",
+        "unitKey": "L1.4/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "International freshmen decide to submit their assignment early.",
+        "note": "唯一主干谓语动词为 decide（索引 2），to submit 为不定式。",
+        "unitKey": "L1.4/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "International freshmen register their core courses on the campus website.",
+        "evidence": "中文要求：国际新生在校园网站上注册他们的核心课程。句法主干：International freshmen (主语) + register (谓语) + their core courses (宾语) + on the campus website (地点状语)。",
+        "note": "复数主语 international freshmen 搭配动词原形 register，排除干扰词组 to register 和 registers。",
+        "unitKey": "L1.4/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Academic advisors help new students to confirm a weekly schedule before Friday.",
+        "evidence": "中文要求：学业导师帮助新生在周五前确认每周课表。句法主干：Academic advisors (主语) + help (谓语) + new students (宾语) + to confirm a weekly schedule (宾补) + before Friday (时间状语)。",
+        "note": "复数主语 academic advisors 搭配 help，后接宾语 new students 及不定式宾补 to confirm a weekly schedule，排除干扰词 confirming 和 helps。",
+        "unitKey": "L1.4/drill/3:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "register",
+        "evidence": "新生在线注册必修课程 / Freshmen [0] core courses online (wordBank: register)",
+        "note": "对应“注册必修课程”，主语 Freshmen 为复数，用动词原形 register。",
+        "unitKey": "L1.4/drill/4:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "schedule",
+        "evidence": "与导师沟通确认每周课表 / confirm their weekly [1] (wordBank: schedule)",
+        "note": "对应“每周课表”，填名词 schedule。",
+        "unitKey": "L1.4/drill/4:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "submit",
+        "evidence": "按时在门户网站提交首份作业 / and [2] every assignment on time. (wordBank: submit)",
+        "note": "对应“提交”，与前面的 register、confirm 并列，填动词原形 submit。",
+        "unitKey": "L1.4/drill/4:causal_chain_builder::slot2"
+      }
+    ]
+  }
+}

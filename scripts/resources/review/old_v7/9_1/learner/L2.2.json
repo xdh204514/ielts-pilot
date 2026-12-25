@@ -1,0 +1,207 @@
+{
+  "unitId": "L2.2",
+  "stageId": "stage_2",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令清楚；单页打包主宾从句及三引导词，例句与检测跨度略陡；解析未排whether，少数超纲词无单词注释。",
+        "itemId": "L2.2/slide/L2.2_s1",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与等号比喻直观，检测紧扣例句且解析到位；紧接s1切入同位语从句略赶，trials等词仅靠整句译文。",
+        "itemId": "L2.2/slide/L2.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "辨析口诀实用且衔接L2.1；但检测句缺译文且linguists未注，解析未排除宾语从句干扰项。",
+        "itemId": "L2.2/slide/L2.2_s3",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和词根清晰，结合note与the notion that搭配，好记实用。",
+        "itemId": "L2.2/vocab/v6:vocab:L2.2:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义点出“未经证实的假定”，配合assume和同位语搭配提示，清晰易懂。",
+        "itemId": "L2.2/vocab/starter:rvocab:2251",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "con+sense词根拆解直观，附reach a consensus搭配，助记效果好。",
+        "itemId": "L2.2/vocab/starter:rvocab:1344",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分与contro+vers词根形象易记，贴合学术语境。",
+        "itemId": "L2.2/vocab/starter:rvocab:2480",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节和音标清晰，特别提醒不规则复数phenomena，备考很实用。",
+        "itemId": "L2.2/vocab/starter:rvocab:2350",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根“追踪脚印”生动好记，并关联whether宾语从句用法，衔接紧。",
+        "itemId": "L2.2/vocab/starter:rvocab:0209",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标释义清楚，补充英式拼写sceptical及态度题考点，非常实用。",
+        "itemId": "L2.2/vocab/v6:vocab:L2.2:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "out+come合成拆解一看就懂，点明可替换result，简单好记。",
+        "itemId": "L2.2/vocab/v6:vocab:L2.2:08",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清晰，但百词短文含20余个未注B2/C1词且句均20词，还夹杂未学分词后置定语，生词与语法坡度过陡。",
+        "itemId": "L2.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确，句长适中且呼应L2.1；但widespread/boost/clinical未注，解析亦未译。",
+        "itemId": "L2.2/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰且仅选1词，句长与坡度友好，解析直指observed陷阱；仅observed未单独注释。",
+        "itemId": "L2.2/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语块难度友好，词汇全覆盖；但缺错因解析，误选what或improve（三单）时不够解惑。",
+        "itemId": "L2.2/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣例句与目标词，坡度平滑、指令明确；但缺错因解析，未说明为何不能选which或protect。",
+        "itemId": "L2.2/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词复现好、坡度合适；但中文第3步与英文a new [2]略不一致，且无错因解析，仅靠范句对照。",
+        "itemId": "L2.2/drill/4:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课在单课内同时引入主语/宾语从句（含that/whether/what三类引导词及what残缺句规则）与同位语从句（含与定语从句辨析）两大新语法点，对A2–B1学习者认知负荷过重；此外微阅读生词密度过高且混入未教的分词后置定语，建议拆分语法课并为微阅读补充超纲词注释。",
+      "newGrammarPoints": [
+        "主语从句与宾语从句（that / whether / what 引导词分工）",
+        "同位语从句（抽象名词 + that，及与定语从句辨析）"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

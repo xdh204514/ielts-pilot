@@ -1,0 +1,88 @@
+{
+  "solver": 1,
+  "unitId": "L5.12",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "While public healthcare demands equitable tax funding, satellite research also builds weather tools that protect farming and disaster relief.",
+        "note": "选项 2 同时体现了财政民生（public healthcare demands equitable tax funding）与科技预防可持续（satellite research builds weather tools that protect farming and disaster relief）。",
+        "unitKey": "L5.12/slide/L5.12_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "City councils are building protected cycle lanes across central districts. -> Such green transport investment not only mitigates air pollution but also encourages healthy daily cycling.",
+        "note": "Such green transport investment 精准概括回指前句修建受保护自行车道（protected cycle lanes）的绿色交通投入。",
+        "unitKey": "L5.12/slide/L5.12_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Allocating public funds to rural broadband bridges the digital divide and fosters equitable learning.",
+        "note": "句中以动名词短语 Allocating public funds to rural broadband 作主语，搭配第三人称单数并列谓语 bridges 和 fosters。",
+        "unitKey": "L5.12/slide/L5.12_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "By funding free local clinics, routine vaccine drives, and safe walking trails, governments effectively mitigate long-term illness before costly hospital treatment becomes necessary.",
+        "note": "free local clinics（社区诊所）、routine vaccine drives（疫苗接种）和 safe walking trails（步行道）对应选项 2。",
+        "unitKey": "L5.12/microReading::cc"
+      },
+      {
+        "answer": "Allocating more public tax revenue to preventive healthcare mitigates hospital crowding and supports equitable community health.",
+        "evidence": "中文要求：将更多公共税收划拨给预防性医疗，能够减轻医院拥挤并促进公平的社区健康。句法主干：Allocating more public tax revenue to preventive healthcare (动名词短语主语) + mitigates hospital crowding and supports equitable community health (单数并列谓语)。",
+        "note": "剔除干扰词块 mitigate hospital 与 equitably community，按动名词单数主语一致性拼出完整句子。",
+        "unitKey": "L5.12/drill/0:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "False health rumours proliferate rapidly online; left unchecked, such misinformation proves deeply detrimental to public trust.",
+        "evidence": "中文要求：虚假健康谣言在网上迅速泛滥；若放任不管，此类不实信息对公众信任极为有害。句法主干：False health rumours proliferate rapidly online; + left unchecked, such misinformation proves deeply detrimental to public trust.",
+        "note": "剔除被动语态干扰项 are proliferated 与副词干扰项 detrimentally to，使用分号连接两独立句。",
+        "unitKey": "L5.12/drill/1:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "Funding free local museums preserves cultural heritage and builds a more cohesive and sustainable city.",
+        "evidence": "中文要求：资助免费地方博物馆既能保护文化遗产，又能构建更具凝聚力和可持续性的城市。句法主干：Funding free local museums (动名词短语主语) + preserves cultural heritage and builds a more cohesive and sustainable city (单数并列谓语)。",
+        "note": "剔除复数动词干扰项 preserve cultural 与副词干扰项 cohesively city。",
+        "unitKey": "L5.12/drill/2:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "allocate",
+        "evidence": "Choosing to [0] public funds to rural digital classrooms（对应中文：选择将公共资金划拨给偏远乡村数字课堂）",
+        "note": "由 wordBank 选取 allocate，构成 allocate ... to 固定搭配。",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot0"
+      },
+      {
+        "answer": "equitable",
+        "evidence": "ensures more [1] learning opportunities for village pupils（对应中文：从而确保乡村学童享有更加公平合理的学习机会）",
+        "note": "由 wordBank 选取形容词 equitable 修饰 learning opportunities。",
+        "unitKey": "L5.12/drill/3:causal_chain_builder::slot1"
+      },
+      {
+        "answer": "2",
+        "evidence": "assign government money to <-> allocate public funds to",
+        "note": "assign government money to 同义改写为 allocate public funds to。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "reduce severe disaster risks <-> mitigate disaster risks",
+        "note": "reduce severe disaster risks 同义改写为 mitigate disaster risks。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "harmful and damaging to <-> detrimental to",
+        "note": "harmful and damaging to 同义改写为 detrimental to。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "multiply and spread wildly <-> proliferate rapidly",
+        "note": "multiply and spread wildly 同义改写为 proliferate rapidly。",
+        "unitKey": "L5.12/drill/4:paraphrase_reflex::pair3"
+      }
+    ]
+  }
+}

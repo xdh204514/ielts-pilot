@@ -1,0 +1,192 @@
+{
+  "totalItems": 672,
+  "matrixCoverage": {
+    "coveredCells": 95,
+    "totalCells": 95,
+    "coverageRate": 1.0,
+    "byScene": {
+      "scene_accommodation": {
+        "totalItems": 68,
+        "microContextCount": 68,
+        "cellCounts": {
+          "plural": 7,
+          "double_consonant": 13,
+          "silent_letter": 9,
+          "able_ible": 6,
+          "ance_ence": 8,
+          "ei_ie": 11,
+          "numbers": 15,
+          "dates": 6,
+          "days_months": 12,
+          "letter_spelling": 12,
+          "currency_time": 5
+        },
+        "allCellsGe3": true
+      },
+      "scene_travel_transport": {
+        "totalItems": 70,
+        "microContextCount": 70,
+        "cellCounts": {
+          "plural": 7,
+          "double_consonant": 13,
+          "silent_letter": 12,
+          "able_ible": 6,
+          "ance_ence": 6,
+          "ei_ie": 10,
+          "numbers": 15,
+          "dates": 6,
+          "days_months": 12,
+          "letter_spelling": 12,
+          "currency_time": 5
+        },
+        "allCellsGe3": true
+      },
+      "scene_leisure_community": {
+        "totalItems": 69,
+        "microContextCount": 69,
+        "cellCounts": {
+          "plural": 8,
+          "double_consonant": 10,
+          "silent_letter": 9,
+          "able_ible": 5,
+          "ance_ence": 6,
+          "ei_ie": 8,
+          "numbers": 15,
+          "dates": 6,
+          "days_months": 12,
+          "letter_spelling": 12,
+          "currency_time": 6
+        },
+        "allCellsGe3": true
+      },
+      "scene_employment": {
+        "totalItems": 69,
+        "microContextCount": 69,
+        "cellCounts": {
+          "plural": 7,
+          "double_consonant": 14,
+          "able_ible": 6,
+          "ance_ence": 7,
+          "ei_ie": 10,
+          "numbers": 12,
+          "dates": 6,
+          "days_months": 12,
+          "letter_spelling": 12,
+          "currency_time": 6
+        },
+        "allCellsGe3": true
+      },
+      "scene_campus_research": {
+        "totalItems": 69,
+        "microContextCount": 69,
+        "cellCounts": {
+          "plural": 7,
+          "double_consonant": 11,
+          "silent_letter": 11,
+          "able_ible": 7,
+          "ance_ence": 6,
+          "ei_ie": 7,
+          "numbers": 12,
+          "dates": 6,
+          "days_months": 12,
+          "letter_spelling": 12,
+          "currency_time": 6
+        },
+        "allCellsGe3": true
+      },
+      "scene_health_psychology": {
+        "totalItems": 69,
+        "microContextCount": 69,
+        "cellCounts": {
+          "plural": 6,
+          "double_consonant": 10,
+          "silent_letter": 10,
+          "able_ible": 6,
+          "ance_ence": 6,
+          "ei_ie": 9,
+          "numbers": 14,
+          "dates": 6,
+          "days_months": 11,
+          "letter_spelling": 9,
+          "currency_time": 6
+        },
+        "allCellsGe3": true
+      },
+      "scene_environment_wildlife": {
+        "totalItems": 70,
+        "microContextCount": 70,
+        "cellCounts": {
+          "plural": 15,
+          "double_consonant": 12,
+          "silent_letter": 12,
+          "able_ible": 7,
+          "ance_ence": 7,
+          "ei_ie": 12,
+          "numbers": 6,
+          "days_months": 6
+        },
+        "allCellsGe3": true
+      },
+      "scene_history_architecture": {
+        "totalItems": 63,
+        "microContextCount": 63,
+        "cellCounts": {
+          "plural": 10,
+          "double_consonant": 10,
+          "silent_letter": 11,
+          "ance_ence": 7,
+          "ei_ie": 10,
+          "numbers": 6,
+          "dates": 5
+        },
+        "allCellsGe3": true
+      },
+      "scene_science_technology": {
+        "totalItems": 64,
+        "microContextCount": 64,
+        "cellCounts": {
+          "plural": 8,
+          "double_consonant": 13,
+          "silent_letter": 11,
+          "able_ible": 8,
+          "ance_ence": 9,
+          "ei_ie": 9,
+          "numbers": 4
+        },
+        "allCellsGe3": true
+      },
+      "scene_business_economics": {
+        "totalItems": 61,
+        "microContextCount": 61,
+        "cellCounts": {
+          "plural": 8,
+          "double_consonant": 15,
+          "silent_letter": 9,
+          "able_ible": 6,
+          "ance_ence": 8,
+          "ei_ie": 13,
+          "numbers": 4,
+          "currency_time": 5
+        },
+        "allCellsGe3": true
+      }
+    }
+  },
+  "stage46BackVerification": {
+    "totalRequired": 46,
+    "coveredCount": 46,
+    "missing": []
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "newlyApproved": 659,
+      "rejected": 48
+    },
+    {
+      "round": 2,
+      "newlyApproved": 13,
+      "rejected": 0
+    }
+  ]
+}

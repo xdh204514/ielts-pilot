@@ -1,0 +1,204 @@
+{
+  "unitId": "L1.5",
+  "stageId": "stage_1",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "地点介词分工清晰，例句承接上课主干结构。解析明确指出具体点位用at，若顺带排除wait for干扰更佳。",
+        "itemId": "L1.5/slide/L1.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "规则讲解清楚，但干扰项busway较生僻且无注释，解析只解释了by a bus，未说明该干扰项。",
+        "itemId": "L1.5/slide/L1.5_s2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "时间介词三档规律直观好记，例句复现本课词汇与三单变化，题目指令和解析都很清楚。",
+        "itemId": "L1.5/slide/L1.5_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节拆分与词义清晰，难度符合A2–B1，实用度高。",
+        "itemId": "L1.5/vocab/L1.5_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义贴合雅思城市话题，重音与音节提示清晰，易于掌握。",
+        "itemId": "L1.5/vocab/L1.5_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节拆分和重音标明到位，还补充了复数facilities，很实用。",
+        "itemId": "L1.5/vocab/L1.5_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "读音提示与中文释义清楚，难度适中，衔接本课通勤语境。",
+        "itemId": "L1.5/vocab/L1.5_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "基础词但关联了常用搭配in the morning，符合本课目标。",
+        "itemId": "L1.5/vocab/L1.5_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "拼写提醒实用，但音标/kənˈviːniənt/呈4音节而提示写3音节，略有出入。",
+        "itemId": "L1.5/vocab/L1.5_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示了英式centre与美式center拼写区别，对雅思备考很有帮助。",
+        "itemId": "L1.5/vocab/L1.5_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "篇幅坡度自然，目标词全覆盖，题解清晰；唯He walks标verb、convenient标object略易混。",
+        "itemId": "L1.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，紧扣剥离介词挂件找SVO主干的目标，解析明确区分修饰语与主干。",
+        "itemId": "L1.5/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令写明了点选地点名词centre，知道如何作答；但与本课剥离地点介词挂件的说法略有反差，解析清晰。",
+        "itemId": "L1.5/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英提示清楚，同时巩固主谓一致与by bus无冠词；但缺少错项goes和by a bus的专门解析。",
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语序提示清晰，衔接上课三单与本课时间介词；未对干扰项open和on seven给出错因解析。",
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文写“直达公交”，英文模板却是Direct trains，中英矛盾易误导；且无解析，Direct无注释。",
+        "itemId": "L1.5/drill/4:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 2
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语法提示清楚指向单数名词facility，词汇均已学过，句长适中；仅过去式opened略跳脱本课现在时语境。",
+        "itemId": "L1.5/drill/5:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课紧承 L1.4 的 SVO/SVC 主干，只聚焦 1 个核心新语法点——介词短语作修饰挂件（地点 in/on/at、出行方式 by、时间 at/on/in），篇幅、句长与生词坡度适合 A2–B1 备考者。整体清晰好懂，但需修正 L1.5/drill/4 中中文“公交”与英文“trains”的明显矛盾，处理 L1.5_s2 干扰项 busway 无注释的问题，以及微阅读中 He walks/convenient 的语法角色标注偏差。",
+      "newGrammarPoints": [
+        "介词短语（用 in/on/at/by 表达地点、时间与出行方式）"
+      ],
+      "vetoes": []
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "solver": 2,
+  "unitId": "L3.3",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "1",
+        "evidence": "Dry cave air helped preserve fragile papyrus fragments and vivid mineral pigments for millennia.",
+        "note": "mineral 后缺复数名词，对应原词 pigments（选项索引 1）。",
+        "unitKey": "L3.3/slide/L3.3_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Scrolls buried near coastal marshes rotted quickly because damp salt corroded the parchment.",
+        "note": "owing to corrosive 后接名词 salt（选项索引 0），对应原句 because damp salt corroded。",
+        "unitKey": "L3.3/slide/L3.3_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Archaeologists excavated an intact bronze seal bearing a royal inscription in 1998.",
+        "note": "ONE WORD ONLY 且前面有 a royal，需填单数名词原词 inscription（选项索引 2）。",
+        "unitKey": "L3.3/slide/L3.3_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Not only did this stable microclimate keep delicate mineral pigments such as lapis lazuli and cinnabar remarkably intact across twenty-two centuries... Beneath the lowest stone bench, one prized bronze artifact even carried a legible royal inscription recording provincial grain taxes",
+        "note": "依次对应 intact 与 inscription（选项索引 2）。",
+        "unitKey": "L3.3/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "unearthed by researchers <-> excavated by archaeologists",
+        "note": "同义改写配对：unearthed = excavated，researchers = archaeologists（索引 0）。",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "2",
+        "evidence": "corrosive salt damage <-> damp salt corroded the surface",
+        "note": "同义改写配对：corrosive salt damage 对应 damp salt corroded the surface（索引 2）。",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "coins, pottery, and bronze seals <-> ancient artifacts",
+        "note": "上下义同义改写配对：coins, pottery, and bronze seals 概括为 ancient artifacts（索引 3）。",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "remained completely intact <-> escaped any structural damage",
+        "note": "同义改写配对：remained completely intact 对应 escaped any structural damage（索引 1）。",
+        "unitKey": "L3.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "8",
+        "evidence": "Inside sealed jars, dry air preserved fragile linen fragments for centuries.",
+        "note": "fragile linen ____ from decay 的复数名词槽位对应索引 8 的 fragments。",
+        "unitKey": "L3.3/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "decayed",
+        "evidence": "Unlike humid lowland graves where organic textiles decayed within decades",
+        "note": "ONE WORD ONLY，原词动词过去式 decayed 对应 rapidly ____。",
+        "unitKey": "L3.3/drill/2:gap_completion::gap0"
+      },
+      {
+        "answer": "pigments",
+        "evidence": "recovering vivid blue dye pigments derived from wild woad plants.",
+        "note": "ONE WORD ONLY，bright blue ____ 对应名词中心词 pigments。",
+        "unitKey": "L3.3/drill/2:gap_completion::gap1"
+      },
+      {
+        "answer": "radar",
+        "evidence": "conservation teams deploy solar-powered ground radar to locate endangered chambers",
+        "note": "ONE WORD ONLY，solar-powered ____ 对应中心词 radar。",
+        "unitKey": "L3.3/drill/2:gap_completion::gap2"
+      },
+      {
+        "answer": "volcanic tuff",
+        "evidence": "Buried beneath twenty metres of solidified volcanic tuff, the brittle cylinders survived groundwater seepage",
+        "note": "NO MORE THAN TWO WORDS，hardened 对应 solidified，填入 volcanic tuff（2词）。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap0"
+      },
+      {
+        "answer": "illegible flakes",
+        "evidence": "shattering delicate outer layers into illegible flakes.",
+        "note": "NO MORE THAN TWO WORDS，reduced their fragile exteriors to 对应 shattering delicate outer layers into，填入 illegible flakes（2词）。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap1"
+      },
+      {
+        "answer": "machine-learning algorithms",
+        "evidence": "physicists have combined high-energy X-ray tomography with machine-learning algorithms to read trace carbon ink without unrolling a single fragile sheet.",
+        "note": "NO MORE THAN TWO WORDS，带连字符词 machine-learning 计为 1 词，共 2 词。",
+        "unitKey": "L3.3/drill/3:gap_completion::gap2"
+      },
+      {
+        "answer": "1",
+        "evidence": "Once warm oxygen and seasonal meltwater penetrate the protective larch timber walls, soil bacteria rapidly destroy ancient leather and wool artifacts.",
+        "note": "题干称 remain undamaged，与原文 rapidly destroy 矛盾，故为 FALSE（按 TRUE=0, FALSE=1, NOT GIVEN=2 选索引 1）。",
+        "unitKey": "L3.3/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Owing to minimal moisture inside the arid caves, fragile linen fragments were preserved intact.",
+        "evidence": "由于干旱的洞穴内几乎没有湿气，脆弱的亚麻残片得以完好无损地保存下来。",
+        "note": "原因状语前置（Owing to minimal moisture inside the arid caves,）+ 主谓补（fragile linen fragments were preserved intact.），剔除干扰项 excavated pigments 与 although royal inscriptions。",
+        "unitKey": "L3.3/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

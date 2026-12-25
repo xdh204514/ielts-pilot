@@ -1,0 +1,69 @@
+{
+  "lessonId": "L3.4",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/slide/L3.4_s1",
+        "note": "作答第3项（Most animals and birds have regular sleep cycles that assist their brains.）。板书讲解清晰，assist对应原文help，且保留了most，符合范围对等与同义复述。无超纲生词或语法障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/slide/L3.4_s2",
+        "note": "作答第1项（People wake up with more difficulty from normal sleep than from a coma.）。原文说easier than，该选项改为with more difficulty，构成比较极性正面冲突（FALSE）。coma可结合hibernation理解为深度昏迷状态，不影响解题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/slide/L3.4_s3",
+        "note": "作答第2项（与原文矛盾，应判定为 FALSE）。板书已注释exclusively（独家），原文明确提到NASA卫星、ESA轨道器及火星车三种数据来源，与exclusively直接冲突。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/microReading",
+        "note": "作答第1项（It relaxes active muscles so bodies recover lost daytime energy.）。unconscious、hibernation、nocturnal、deprivation、immune均为本课目标词，其余词汇和从句结构符合B1→B2水平，能顺利定位deep sleep对应句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/0:paraphrase_reflex",
+        "note": "配对结果：the majority of animals -> most animal species；lack sufficient sleep -> suffer sleep deprivation；man-made dust samples -> synthetic laboratory dust；confirm a scientific theory -> verify a proposed explanation。涉及的目标词均已学，指令清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/1:tfng_guided",
+        "note": "判定为 TRUE。原文forty-five to sixty minutes与less focused分别对应题干的forty-five and sixty minutes与reduce mental focus afterwards，语义等价，词汇和句子结构都在B1→B2范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/2:tfng_guided",
+        "note": "判定为 FALSE。原文Rather than shrinking, ... grow longer与题干become shorter形成动作极性反义对撞，上下文含义清楚，无生词障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/3:tfng_guided",
+        "note": "判定为 FALSE。题干使用绝对词only且限定为American satellites，与原文several space missions rather than a single agency及欧洲航天局卫星、火星车信息正面冲突。无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/4:dual_mode_sentence_builder",
+        "note": "拼句结果：Sleep deprivation not only weakens concentration but also reduces the body's ability to fight infection. 剔除了干扰项only weakens concentration和during deep hibernation，词块及not only...but also...句型均已掌握。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L3.4/drill/5:multi_question_passage",
+        "note": "作答：q1 TRUE，q2 NOT GIVEN，q3 FALSE，q4 第3项（A dry iron mineral known to scientists as hematite），q5 第2项（Laboratory mixtures of synthetic dust matching Martian material）。oxide、synthetic、verify为本课目标词，hematite原文已通过a dry iron mineral called hematite解释，Reconnaissance为专有名词不影响理解，整体阅读顺畅。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

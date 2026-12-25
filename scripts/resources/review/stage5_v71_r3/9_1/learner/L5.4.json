@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.4",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和解析很清楚，三组年份时态对比明了；单页信息略密，题干中Layout和student hub未加注。",
+        "itemId": "L5.4/slide/L5.4_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "三大方位表达直观、解析到位；选项coastal未注，且running parallel未说明分词用法。",
+        "itemId": "L5.4/slide/L5.4_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四类城建被动词伙分类清晰、解析到位；一次给词较多，且felled未注明“砍伐”，易与fall过去式混淆。",
+        "itemId": "L5.4/slide/L5.4_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、重音与适用对象说明清晰，附高频搭配be demolished to make way for，很实用。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:01",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用re+purpose拆词非常直观，点明保留结构改用途及搭配be repurposed into，易记。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "发音、词义清晰，明确强调固定搭配介词to（adjacent to），能有效防错。",
+        "itemId": "L5.4/vocab/lex:listen:scene_accommodation:adjacent",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用re+develop构词拆解清晰，A2-B1学习者一看即懂，贴合地图题高频场景。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "明确区分名词与定语形容词用法，并附pedestrian zone搭配与重音提示，易掌握。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:05",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "in+tact词根助记直观，附地图题高频搭配remain intact，释义准确易记。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:06",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注复数用法与重音，并用商店公园球场举例说明词义，直观好懂。",
+        "itemId": "L5.4/vocab/v6:vocab:L5.4:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "有全文译文且题干解析清楚，但末段长句较密并叠用分词，accessible、tree-lined等B2词缺单注。",
+        "itemId": "L5.4/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示与语法框架清楚，干扰项切中易错点；若能简短说明两个干扰项错因会更有帮助。",
+        "itemId": "L5.4/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "衔接上一题练现在完成被动，提示清楚、坡度平滑；若补充干扰项adjacent with等的错因解析更好。",
+        "itemId": "L5.4/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "紧扣未来规划被动，且提示明确解释remain系动词不用被动；该点前文未讲但有提示兜底，整体顺畅。",
+        "itemId": "L5.4/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令明确限定点选3个中心词，句长适中解析清楚；动词features此前未注释，仅在解析中释义。",
+        "itemId": "L5.4/drill/3:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "4组改写紧扣核心词且标明中文与类型；词干underwent偏难未注，靠no changes仍可判断。",
+        "itemId": "L5.4/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "要点与难点名词注释贴心，字数和范文坡度好；自查清单第1条说全程被动与remain intact主动略冲突。",
+        "itemId": "L5.4/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "整体教学指令清晰、练习梯度由词到句再到段落衔接顺畅。本课实质仅引入1个新语法点（地图题多时态被动对应，核心新结构为未来规划被动不定式 be scheduled/planned to be + 过去分词；一般过去被动与现在完成被动属前期语法在本场景复用，方位挂件与改造动词属词伙搭配）。主要改进空间在微阅读中未单注的B2词较多且部分长句叠用非谓语，以及个别词（felled、动词features、underwent）与写作清单“全程被动”表述的小瑕疵。",
+      "newGrammarPoints": [
+        "地图变迁题多时态被动选择（重点新引未来规划被动不定式 be scheduled/planned to be + 过去分词）"
+      ],
+      "vetoes": []
+    }
+  }
+}

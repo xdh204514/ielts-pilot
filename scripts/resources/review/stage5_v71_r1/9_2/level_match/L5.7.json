@@ -1,0 +1,69 @@
+{
+  "lessonId": "L5.7",
+  "stageId": "stage_5",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s1",
+        "note": "能顺畅作答。选第一项（This is because cutting two hours of daily travel...），符合“机制解释句”解释时间分配与精力变化的功能；其余两项分别为中心句和微例。词句均为 B2 常见表达（productivity 为本课目标词），无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s2",
+        "note": "能顺畅作答。选第二项（For instance, weekday congestion fees...），符合第 4 步“普遍可验证现实微例”要求；第一项为 Consequently 引导的结果句，第三项为中心句。词汇（如 punctual, urban districts）均在 B2 范围内，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/slide/L5.7_s3",
+        "note": "能顺畅作答。选第三项（exacerbate urban housing inequality），准确对应“使原本存在的城市住房不平等雪上加霜”。考查本课目标词 exacerbate 与 alleviate、foster 的语义区分，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/microReading",
+        "note": "能顺畅读懂并选出第一项“健走或游泳”（对应原文 thirty-minute midday walking or swimming sessions）。文本虽包含全部本课目标词，但均在本课前面已讲解且结合上下文极易理解，其余词汇与长难句（如非限制性定语从句、分词短语）均符合 B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/0:dual_mode_sentence_builder",
+        "note": "能顺畅完成拼句：Subsidising public transport fares incentivises private drivers to switch to rail networks, thereby alleviating peak-hour road congestion. 能够识别单复数主谓一致（动名词主语配 incentivises）及 thereby + -ing 结构，指令和词块均无超纲问题。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/1:dual_mode_sentence_builder",
+        "note": "能顺畅完成拼句：Excessive viewing of algorithm-recommended short videos exacerbates sedentary habits and gradually erodes adolescents' capacity for deep focus. 能排除语义相反的 fosters 和结构不对应的逐渐分词干扰项，词汇均在 B2 水平及中文提示覆盖范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/2:dual_mode_sentence_builder",
+        "note": "能顺畅完成拼句：For instance, public bike-sharing schemes near underground stations enable commuters to complete short final journeys effortlessly. 能识别出主谓单复数错误（enables commuter）和编造数据干扰项（a 93% survey claims），无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/3:causal_chain_builder",
+        "note": "能顺畅填入 [0] alleviate、[1] foster。模板句式清晰，wordBank 为本课核心正负向动词，题目要求明确。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/4:paraphrase_reflex",
+        "note": "能顺畅完成全部同义配对：reduce heavy pressure -> alleviate the burden；develop positive habits -> foster positive habits；make a severe problem worse -> exacerbate the problem；slowly weaken social trust -> gradually erode social trust。词汇（如 burden）处于 B2 合理范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L5.7/drill/5:paragraph_writing",
+        "note": "能理解写作要求并按“中心句—机制—结果—微例”四步公式写出 80 词左右的合规主体段，自然融入目标词 incentivise 与 alleviate，且避免编造虚假数据。题目字数和结构要求清晰，无超纲障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

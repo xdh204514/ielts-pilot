@@ -1,0 +1,67 @@
+{
+  "lessonId": "L2.8",
+  "stageId": "stage_2",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L2.8/slide/L2.8_s1",
+        "note": "作答：stationery。讲义用 pen 的 e 联想解释了 stationery（文具）和 stationary（静止的）的区别，例句和题干词都基础易懂，可顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.8/slide/L2.8_s2",
+        "note": "作答：借阅的学术期刊一旦超期未还将会按天收取逾期罚金。讲义已清楚讲解 overdue 和 penalty；journal 在三个中文选项中均已体现为“学术期刊”，结合语境可顺畅作答。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.8/slide/L2.8_s3",
+        "note": "作答：assessment, dissertation。题目直接考查本课双写拼写目标词，讲义讲解清晰，无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L2.8/microReading",
+        "note": "作答：因医疗健康原因向院系申请并获得了正式批准的延期。虽然最后一句（含 deadline、extension 等目标词）足够用来选出答案，但原文第 2、4 句出现未注释的超纲词 cubicles（C1）、verify（B2）、statistical（B2），超出 A2+→B1 词汇范围，读原文时会卡住。",
+        "stuckWords": [
+          "cubicles",
+          "verify",
+          "statistical"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.8/drill/0:sentence_dictation",
+        "note": "作答：Freshmen attend orientation in the auditorium and receive a course syllabus. 挖空全部是本课目标词，其余语境词均在 A2/B1 范围内，发音提示清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.8/drill/1:sentence_dictation",
+        "note": "作答：You must request an extension for your dissertation before the Friday deadline. 挖空均为本课目标词，周围词基础清晰，可顺畅听写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.8/drill/2:guided_listening_cloze",
+        "note": "作答：stationery。语境中 Folders, pens, and other office 结合语法提示很容易预判为集合名词 stationery，其余词（ground floor, bookshop）符合 A2/B1 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.8/drill/3:guided_listening_cloze",
+        "note": "作答：assessment。句中 accounts for 虽偏 B1/B2，但结合 grammarTip 对主谓一致的说明与前文 classroom、final grade，可以顺利定位到不可数目标词 assessment。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L2.8/drill/4:dual_mode_sentence_builder",
+        "note": "作答：postgraduate students discuss their dissertation outline with a tutor before the Friday deadline。中文提示给出了“研究生”“提纲”对应词义，干扰项聚焦 dissertation 拼写和 deadline 连写，符合本课教学目标且指令明确。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

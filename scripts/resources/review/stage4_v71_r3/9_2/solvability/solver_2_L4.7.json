@@ -1,0 +1,82 @@
+{
+  "solver": 2,
+  "unitId": "L4.7",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "听到教授说“Moving on to how river valleys store rainwater...” + 一旦听到教授说出 Turning now to... / Moving on to... / Let us now examine...，无论上一空填没填完，视线立刻空降到对应小标题接住下一题。",
+        "note": "Solvable",
+        "unitKey": "L4.7/slide/L4.7_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Concrete walls block waves quickly; by contrast, coastal wetlands trap river sediment and keep soil moisture.",
+        "note": "Solvable",
+        "unitKey": "L4.7/slide/L4.7_s2::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "空前无冠词，指代外来老鼠与野猫等捕食者 + 若空前没有 a / an / one 且所填词是可数名词（如 predator / habitat），单数裸奔在语法上不成立，通常需写复数 predators",
+        "note": "Solvable",
+        "unitKey": "L4.7/slide/L4.7_s3::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Each summer, heavy seasonal rainfall also brings fresh water into coastal mud so young mangrove trees can grow quickly.",
+        "note": "Solvable",
+        "unitKey": "L4.7/microReading::cc"
+      },
+      {
+        "answer": "0",
+        "evidence": "a major disadvantage ↔ one clear drawback",
+        "note": "Solvable",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "3",
+        "evidence": "seasonal bird movement ↔ birds migrate every winter",
+        "note": "Solvable",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "soil dries out quickly ↔ soil cannot hold moisture",
+        "note": "Solvable",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "rats, wild cats, and crabs ↔ natural and introduced predators",
+        "note": "Solvable",
+        "unitKey": "L4.7/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "sediment",
+        "evidence": "Turning now to natural flood control, dense reeds slow fast river water and trap heavy sediment before it blocks narrow farm drains.",
+        "note": "Solvable",
+        "unitKey": "L4.7/drill/5:gap_completion::gap0"
+      },
+      {
+        "answer": "moisture",
+        "evidence": "By contrast, straight concrete channels carry water away too quickly and cannot store underground moisture for nearby crops in July.",
+        "note": "Solvable",
+        "unitKey": "L4.7/drill/5:gap_completion::gap1"
+      },
+      {
+        "answer": "predators",
+        "evidence": "Moving on to wildlife recovery, one clear drawback of newly cleared mud banks is that young wild birds face hungry predators unless tall reeds grow back quickly.",
+        "note": "Solvable",
+        "unitKey": "L4.7/drill/5:gap_completion::gap2"
+      },
+      {
+        "answer": "One major drawback of concrete walls is that they fail to retain soil moisture.",
+        "evidence": "中文要求：“混凝土墙的一个主要弊端是它们无法留住土壤水分。”；句法主干：One major drawback of concrete walls (主语) + is (系动词) + that they fail to retain soil moisture (表语从句)。",
+        "note": "Solvable",
+        "unitKey": "L4.7/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

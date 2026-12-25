@@ -1,0 +1,190 @@
+{
+  "stageId": "stage_4",
+  "kind": "9_1",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "四连配指令清楚，词义全有中文对照，坡度适中；替换规则实用，唯“上下义归纳”术语略专业，但结合例句能看懂。",
+        "itemId": "L4.3/drill/0:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节与词性完整，重音和高频搭配 reach a compromise 说明清楚，难度合适。",
+        "itemId": "L4.6/vocab/L4.6_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "填空指引清楚，单复数提示实用；但 introduced 此处指“外来引进的”未注释，易误解，缺全句中文。",
+        "itemId": "L4.7/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词汇卡信息完整，重音清晰并给出 pond、path 等地图高频搭配，贴合 L4.1 难度。",
+        "itemId": "L4.1/vocab/L4.1_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词义和场景清楚，难度适中；唯提示中 /ˈsteɪ/ 与音节拆法 sus-tain 略有不对应。",
+        "itemId": "L4.8/vocab/L4.8_v2",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文提示和因果语序拆解清楚，难度平稳；干扰块 vacant、prohibited 未附注，但不影响做题。",
+        "itemId": "L4.3/drill/5:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "听写模板清楚，句中词汇均在水平内，连读与失爆提示对听辨有帮助；若补上第二空拼写提醒会更周全。",
+        "itemId": "L4.1/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标、音节和释义准确，专门提醒英式拼写 -logue，对雅思听力拼写很有帮助。",
+        "itemId": "L4.2/vocab/L4.2_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清楚，连读重音提示有用；但 overly 未注释，句偏长，“浊擦音”略专业且未提示第二空。",
+        "itemId": "L4.6/drill/1:sentence_dictation",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义形象，标明不可数名词和重音位置很实用；词汇偏学术但作为 L4.7 专项词汇卡可接受。",
+        "itemId": "L4.7/vocab/L4.7_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根词缀拆解直观，区分了“论点合理”和“证件有效”两类用法，记忆很轻松。",
+        "itemId": "L4.6/vocab/L4.6_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "直接点出双写 l 和结尾 ue 不发音的常见拼读坑，信息清晰，难度友好。",
+        "itemId": "L4.8/vocab/L4.8_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "语境自然，生词可控；提示准确指出 Instead of 排除干扰及形容词后填单数名词的规律。",
+        "itemId": "L4.4/drill/3:guided_listening_cloze",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干清楚，解析逐项排错到位；目标词和全文翻译够用，篇幅略长，drop-in 等校园词需靠译文理解。",
+        "itemId": "L4.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音标重音清楚，补充反义词 lengthy 帮助理解同反义替换，难度匹配 L4.5。",
+        "itemId": "L4.5/vocab/L4.5_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节与重音明确，点出其“引导单选前期干扰项”的考场功能，对雅思听力很实用。",
+        "itemId": "L4.4/vocab/L4.4_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本批为 stage_4 跨课（L4.1–L4.8）10% 抽检，聚焦雅思听力替换、学术词汇与微阅读；所涉因果并列、单复数预判、转折排除等均为前面阶段学过的 A2–B1 语法复习，未见单课引入两个及以上新语法点，整体坡度平稳、指令清晰。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

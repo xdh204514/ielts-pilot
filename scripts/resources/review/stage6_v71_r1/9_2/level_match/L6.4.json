@@ -1,0 +1,75 @@
+{
+  "lessonId": "L6.4",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s1",
+        "note": "作答：stems from。板书讲解和例句把“社会现象”与“成因”的连接方式交代得很清楚，targetVocab 中的 phenomenon 和 disposable 也在教学语境中容易理解，句法符合 B2 水平，顺畅完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s2",
+        "note": "作答：feeling nostalgic for historic streets。例句直接对应“年长居民”对历史老街的怀旧情感，generational 与 nostalgic 属于本课目标词，结合中文讲解无理解障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/slide/L6.4_s3",
+        "note": "作答：Off the top of my head,。中文讲解已明确标出该缓冲短语及其含义，interactive、tangible、obsolete 为本课目标词，其余词汇与让步结构均在 B2 范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/microReading",
+        "note": "作答：第一阶的具体细节提问。文章用 Suzanne Meyer 的三步提问阶梯类比 Part 2 到 Part 3 的过渡，第一阶明确提到询问具体食物和测量时间；全文词汇与从句结构处于 B2 水平，且融入了本课目标词，阅读顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/0:speaking_short_shadow",
+        "note": "跟读完成。三句短句均附有中文翻译，围绕 generational 和 nostalgic 等本课目标词展开，语法和其余词汇均为 B2 常见表达，没有卡点。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/1:speaking_short_shadow",
+        "note": "跟读完成。三句短句附带中文对照，核心包含 Off the top of my head、interactive 和 tangible，句子结构清晰，无超纲生词或难句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/2:dual_mode_sentence_builder",
+        "note": "拼句：this phenomenon largely stems from rising disposable income and heavy work pressure among young urban commuters（排除干扰项 stem from、disposables income）。中文提示明确，语法与词块边界清楚。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/3:dual_mode_sentence_builder",
+        "note": "拼句：off the top of my head, virtual tours offer interactive previews, yet tangible historic objects will never become obsolete（排除干扰项 offers interactive preview、never becoming obsolete）。句式已在前面幻灯片学过，顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/4:paraphrase_reflex",
+        "note": "配对：money left to spend freely after tax → disposable income；a difference in attitudes between age groups → generational divide；real and able to be touched → tangible；no longer used because newer tools exist → obsolete。英文释义直白易懂，可准确完成配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/5:sentence_dictation",
+        "note": "听写填空：[0] phenomenon，[1] nostalgic。结合语音提示和句子语境，可拼出两个本课目标词，其余词汇均在 B2 基础范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.4/drill/6:reading_endurance_sprint",
+        "note": "作答：q1 选 Biological age limits on acquiring a native accent；q2 选 Tackling one or two difficult sounds step by step；q3 选 Why setting achievable targets prevents learner burnout；q4 TRUE；q5 FALSE；q6 NOT GIVEN；q7 TRUE；q8 maturation；q9 intelligibility；q10 diet；q11 选 Being understood smoothly at a busy coffee counter.；q12 选 Practising one or two tricky sounds before moving on.；q13 选 Decades of mouth habits cannot change in one week.。文章整体词汇和长难句符合 Stage 6（B2）阅读耐力训练要求，maturation 和 intelligibility 虽偏学术但可通过词根及上下文（clarity / understand smoothly）明确理解并定位，未造成理解障碍。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

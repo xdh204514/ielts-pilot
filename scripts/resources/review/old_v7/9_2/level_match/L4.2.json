@@ -1,0 +1,83 @@
+{
+  "lessonId": "L4.2",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s1",
+        "note": "作答：选择第1项『看清空前印有 an initial 已接住元音，只需紧抓后面的单数付款类名词』。题干和例句中的词汇（pottery、refundable、initial 等）及教学说明符合 B1→B2 水平，本课目标词 deposit 在例句语境中易懂，指令清晰。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s2",
+        "note": "作答：选择第3项『filter』。目标词 subsequent、filter、packaging 为本课新学词，其余词汇（magnetic、crushed、caps 等）在 B1→B2 范围内，能根据被动语态提示顺利定位答案。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/slide/L4.2_s3",
+        "note": "作答：选择第2项『brochure』。考查目标词 brochure 的拼写，例句中的 register、dimension 亦为本课目标词，其余词汇如 applicants、parcel 均在 B1→B2 可理解范围内。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "out_of_scope_vocab",
+        "itemId": "L4.2/microReading",
+        "note": "题目选项可通过『rotating steel ____』猜出应选『filter』，但阅读原文中集中出现大量未作注释的 C1/C2 工业与物流专业生词（cullet、municipal、pallet、opaque、kilns、granules、audits 等），在 B1→B2 水平下阅读时严重卡顿，无法顺畅理解各工序细节。",
+        "stuckWords": [
+          "cullet",
+          "municipal",
+          "pallet",
+          "opaque",
+          "kilns",
+          "granules",
+          "audits"
+        ]
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/0:paraphrase_reflex",
+        "note": "作答：in the next step → during the subsequent stage；safety inspection of bottles → cameras carefully inspect each bottle；length, width, and height → maximum parcel dimensions；refundable deposit → upfront money returned afterwards。目标词均在本课范围内，upfront 虽偏 B2 但结合 money returned afterwards 语义明确，不影响配对。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/1:sentence_dictation",
+        "note": "作答：[0] filter，[1] packaging。均为本课目标词，句子结构（Once crushed 过去分词状语）与其余词汇（fragments、pass through、fine）符合 B1→B2 水平。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/2:guided_listening_cloze",
+        "note": "作答：brochure。语境与语法提示清晰，仅涉及目标词 registers 与 brochure，其余均为基础词汇。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/3:guided_listening_cloze",
+        "note": "作答：subsequent。定冠词 the 与名词 stage 之间的槽位及工序提示非常明确；句中 glaze 较偏门但位于非空格部分，不影响锁定并听写本课目标词 subsequent。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/4:gap_completion",
+        "note": "作答：[0] ceramics，[1] filter，[2] packaging。录音中的 granules 和 eject 稍偏高阶，但 [1]、[2] 为本课目标词，[0] 的 ceramics 在前文 microReading 中已出现且属雅思听力常见 B2 词，结合『air jets remove broken [0]』可完成听写。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/5:gap_completion",
+        "note": "作答：[0] deposit，[1] brochure，[2] 40。表格横纵坐标提示清晰，[0]、[1] 为本课目标词，[2] 为数字，录音中 Kiln Firing 作为表格行标题不影响定位答案 40。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L4.2/drill/6:dual_mode_sentence_builder",
+        "note": "作答：Prior to cardboard packaging, optical cameras carefully inspect each bottle and filter impurities in the subsequent stage. 词块包含本课目标词，impurities 结合中文提示『杂质』可准确对应，语序与指令明确。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "solver": 1,
+  "unitId": "L3.6",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Many visitors believe coastal marshes are useless land, yet these wetlands store floodwater and shelter young fish. (题干补充：后文接着介绍湿地如何净化雨水并吸引候鸟)",
+        "note": "转折词 yet 之后点明湿地对水(store floodwater / 净化雨水)和野生生物(shelter young fish / 吸引候鸟)的益处，对应选项 0。",
+        "unitKey": "L3.6/slide/L3.6_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Together, roof tanks, stone pools, and underground pipes help dry towns store seasonal rain.",
+        "note": "段尾收束句将屋顶水箱、石池和地下输水管总结为储存季节性雨水的实用方法，对应选项 1。",
+        "unitKey": "L3.6/slide/L3.6_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "River flooding damages rural towns across Asia; for example, heavy autumn rain flooded three rice valleys in 1998.",
+        "note": "1998 年三个稻谷山谷受灾仅为局部例证，全段中心主旨是河流泛滥对亚洲乡村城镇的破坏，对应选项 2。",
+        "unitKey": "L3.6/slide/L3.6_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Erosion can also carve deep underground holes that weaken nearby buildings, although paved cities usually suffer fewer sudden collapses.",
+        "note": "题目限定在 However 之前的内容，除农作物受损外，文中明确提到侵蚀会冲刷出地下深洞从而削弱附近建筑。",
+        "unitKey": "L3.6/microReading::cc"
+      },
+      {
+        "answer": "2,3,5",
+        "evidence": "Deep tree roots (主语核心名词: roots) hold (谓语动词: hold) surface soil (宾语核心名词: soil) against heavy rain.",
+        "note": "tokens 索引 2 为 roots，索引 3 为 hold，索引 5 为 soil。",
+        "unitKey": "L3.6/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "2",
+        "evidence": "rows of bushes beside fields ↔ natural wind protection (结合前文防风作用：slow strong winds)",
+        "note": "田边灌木丛的作用是减缓强风，对应选项 2 natural wind protection。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "clearing forest trees ↔ widespread deforestation",
+        "note": "砍伐森林树木同义改写为大规模毁林（选项 0）。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "3",
+        "evidence": "soak up rain and cool the air ↔ environmental benefits",
+        "note": "吸收雨水与降温属于绿色屋顶的环境效益，对应选项 3。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "1",
+        "evidence": "thin versus thick soil layers ↔ two main roof categories",
+        "note": "薄土层与厚土层之分对应绿色屋顶的两种主要类型（粗放型与集约型），对应选项 1。",
+        "unitKey": "L3.6/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "However, environmental scientists stress that deforestation is a primary cause behind rapid erosion. ... Once hills are cleared of trees, bare earth washes down slopes quickly during every storm.",
+        "note": "Paragraph B 以 However 转折引出全段核心：森林砍伐是导致快速水土流失的主要原因，对应选项 0。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q1"
+      },
+      {
+        "answer": "3",
+        "evidence": "Consequently, combining living plants with careful landscape design remains the most reliable way to conserve soil.",
+        "note": "Paragraph C 分别介绍灌木防风带、梯田/等高线种植以及海岸木质与石质护墙，并在段尾总结为水土保持的方法，对应选项 3。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q2"
+      },
+      {
+        "answer": "1",
+        "evidence": "On steep hills, workers cut flat terraces into the land or plant rows across the slope along contour lines rather than straight up and down.",
+        "note": "原文明确指出等高线种植是横向沿等高线种植，而不是“straight up and down”，与题干矛盾，故为 FALSE（索引 1）。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q3"
+      },
+      {
+        "answer": "2",
+        "evidence": "On steep hills, workers cut flat terraces into the land... Along exposed coasts, wooden barriers and stone walls protect soft cliffs from ocean waves.",
+        "note": "原文未提及小麦产量（wheat harvests），也未将梯田耕作与海岸防护工程的单位产量作比较，故为 NOT GIVEN（索引 2）。",
+        "unitKey": "L3.6/drill/2:multi_question_passage::q4"
+      },
+      {
+        "answer": "3",
+        "evidence": "Engineers divide green roofs into two separate types based on soil depth and regular care. ... Intensive green roofs have deep soil layers ... Extensive green roofs are much shallower...",
+        "note": "Paragraph A 对比了深土层（厚）集约型屋顶与浅土层（薄）粗放型屋顶设计，对应选项 3。",
+        "unitKey": "L3.6/drill/3:matching_headings::item0"
+      },
+      {
+        "answer": "2",
+        "evidence": "A genuine green roof operates as a connected system made up of a protective roof barrier, a drainage layer, soil, living plants, and a watering network.",
+        "note": "Paragraph B 重点说明真正绿色屋顶是由保护层、排水层、土壤、植物和灌溉网络构成的结构系统，对应选项 2。",
+        "unitKey": "L3.6/drill/3:matching_headings::item1"
+      },
+      {
+        "answer": "0",
+        "evidence": "Cities and building owners install green roofs for a wide range of environmental and human benefits.",
+        "note": "Paragraph C 首句即亮明主旨，论述绿色屋顶的环境与人文益处，对应选项 0。",
+        "unitKey": "L3.6/drill/3:matching_headings::item2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Intensive roofs require soil at least 12.8 centimetres deep and can support a rich variety of plants, though they add extra weight and need frequent care. Extensive roofs use shallower soil layers ranging from 2 to 12.7 centimetres, making them lighter and easier to maintain across broad commercial roofs.",
+        "note": "题干描述与原文完全一致（lighter and easier to maintain），按标准 TFNG 选项顺序 [\"TRUE\", \"FALSE\", \"NOT GIVEN\"] 选索引 0（注：该题材料中未显式列出 options 数组，仅提供 optionCount: 3）。",
+        "unitKey": "L3.6/drill/4:tfng_guided::tfng"
+      },
+      {
+        "answer": "Green roofs not only absorb rainwater but also help lower urban air temperatures.",
+        "evidence": "中文要求：绿色屋顶不仅能吸收雨水，还能帮助降低城市空气温度；句法主干：Green roofs (主语) + not only absorb rainwater but also help lower (并列谓语) + urban air temperatures (宾语)。",
+        "note": "排除干扰项 \"along steep hillsides\" 与主谓不一致的 \"only absorbs rainwater\"。",
+        "unitKey": "L3.6/drill/5:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

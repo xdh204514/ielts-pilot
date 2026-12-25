@@ -1,0 +1,88 @@
+{
+  "solver": 2,
+  "unitId": "L4.3",
+  "stageId": "stage_4",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Weekend climbing classes were postponed because the centre faced an unexpected shortage of certified coaches.",
+        "note": "delayed 与 postponed 为同义替换。",
+        "unitKey": "L4.3/slide/L4.3_s1::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Safety helmets are complimentary for beginners, whereas attending the ten-minute briefing is mandatory.",
+        "note": "complimentary 与 at no extra cost 为同义替换。",
+        "unitKey": "L4.3/slide/L4.3_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Club rules strictly prohibit glass bottles poolside while crews renovate the indoor changing rooms.",
+        "note": "题干已有 glass 且限制 ONE WORD ONLY，故填 bottles。",
+        "unitKey": "L4.3/slide/L4.3_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "Because structural contractors need six weeks to renovate the timber beams supporting our main pool roof, the committee has decided to postpone our popular annual swimming gala from late September until the third weekend of November.",
+        "note": "put back to 对应 postpone ... until，最终时间月份为 November。",
+        "unitKey": "L4.3/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "complimentary refreshments ⇄ snacks provided free of charge",
+        "note": "complimentary 对应 free of charge，refreshments 对应 snacks。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "roof renovation work ⇄ contractors renovate the roof",
+        "note": "名词短语改写为主谓宾主动句。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "mandatory safety briefing ⇄ no one may skip the induction",
+        "note": "mandatory 对应 no one may skip，briefing 对应 induction。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "held once every twelve months ⇄ an annual tournament",
+        "note": "once every twelve months 对应 annual。",
+        "unitKey": "L4.3/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "2",
+        "evidence": "postpone the opening ceremony ⇄ put the launch back by a week",
+        "note": "postpone 对应 put ... back，opening ceremony 对应 launch。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "0",
+        "evidence": "due to a lack of staff ⇄ facing an acute staff shortage",
+        "note": "lack of staff 对应 staff shortage。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "1",
+        "evidence": "two unfilled job openings ⇄ two positions remain vacant",
+        "note": "unfilled job openings 对应 positions remain vacant。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "3",
+        "evidence": "cameras, tripods, and flashlights ⇄ prohibited photography gear",
+        "note": "具体器材列举对应上位概括词 photography gear。",
+        "unitKey": "L4.3/drill/1:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "While contractors renovate the indoor changing rooms, we must postpone the annual swimming gala.",
+        "evidence": "中文提示：在承包商翻新室内更衣室期间，我们必须将一年一度的游泳盛会推迟。句法主干：While contractors renovate the indoor changing rooms（时间状语从句）+ we must postpone the annual swimming gala（主句）。",
+        "note": "排除干扰词块 vacant shortages 和 strictly prohibited。",
+        "unitKey": "L4.3/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

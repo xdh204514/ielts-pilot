@@ -1,0 +1,207 @@
+{
+  "unitId": "L5.5",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "指令和解析清楚，衔接上课Overall顺畅；仅raw clay、mining等偏难词缺行内注释。",
+        "itemId": "L5.5/slide/L5.5_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令和解析清楚，主被动对比清晰；但limestone、rollers等超纲词未注释，evaporate未入词卡。",
+        "itemId": "L5.5/slide/L5.5_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "一页塞入两套B2级非谓语新结构且抛“悬垂分词”无反例，坡度偏陡；选项ground缺注释，解析未说明错项原因。",
+        "itemId": "L5.5/slide/L5.5_s3",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清晰，顺带对比并注释了linear，音标释义准确，符合流程图学习坡度。",
+        "itemId": "L5.5/vocab/L5.5_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "直接用consist of对照释义并提醒禁写comprise of，重点突出、易于吸收。",
+        "itemId": "L5.5/vocab/L5.5_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根ex+tract拆解直观好记，释义与工业流程图起始步骤贴合。",
+        "itemId": "L5.5/vocab/L5.5_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分与重音提示明确，释义简洁准确，便于记忆（若补pure词根更佳）。",
+        "itemId": "L5.5/vocab/L5.5_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "con+dense词根联想生动，精准区分气体凝结与浓缩含义，实用性强。",
+        "itemId": "L5.5/vocab/L5.5_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚，直接关联替换and then/next，对A2/B1提分很有帮助。",
+        "itemId": "L5.5/vocab/L5.5_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节重音与高频场景说明清晰，释义准确，收尾工序搭配明确。",
+        "itemId": "L5.5/vocab/L5.5_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词覆盖全且有全文译文与清晰解析；但句长偏长（末句29词）且coils、evaporates等技术词缺逐词注释。",
+        "itemId": "L5.5/microReading",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题干和坡度合适；但grammarHint直接给出全句，未解释为何排除comprising of与began。",
+        "itemId": "L5.5/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单练Once+过去分词坡度合理，sorted等可对照中文理解；但提示剧透全句且未解释错项。",
+        "itemId": "L5.5/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "单练prior to being，词汇与坡度合理；但提示直接剧透答案，未解释错项原因。",
+        "itemId": "L5.5/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 3,
+          "gloss_coverage": 5,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "主被动对比清晰、难度适中；但evaporate缺词卡注释，“多层滤池”中英略不对应，且缺错项解析。",
+        "itemId": "L5.5/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 4,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组替换紧扣本课核心表达且均有中文注释，坡度舒适；仅第3组标注“词性转换”对句式变化解释略笼统。",
+        "itemId": "L5.5/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤含furnace、moulds、grinds/ground等未注释超纲词，同时要求产出两套新结构，坡度过陡。",
+        "itemId": "L5.5/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课在复习一般现在时主动/被动语态与拓展 Task 1 Overall 模板（含 comprising/beginning with 分词短语）的基础上，于 Slide 3 同时引入了两个 B2 级新语法点：「Once + 过去分词」状语省略结构（及主语一致/防悬垂分词）与「prior to + being + 过去分词」被动动名词结构，并在末题写作中叠加未注释工艺超纲词（furnace、moulds、grinds/ground 等）要求综合产出，对 A2/B1 学习者造成语法与词汇双过载。建议精简为单一新衔接语法点，并补齐流程图技术词注释与拼句题错项解析。",
+      "newGrammarPoints": [
+        "「Once + 过去分词」状语从句省略结构（含主语一致/防悬垂分词）",
+        "「prior to + being + 过去分词」介词短语+被动动名词结构"
+      ],
+      "vetoes": [
+        "L-TWO-NEW-GRAMMAR"
+      ]
+    }
+  }
+}

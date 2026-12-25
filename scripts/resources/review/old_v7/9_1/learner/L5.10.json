@@ -1,0 +1,204 @@
+{
+  "unitId": "L5.10",
+  "stageId": "stage_5",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "天平倾斜法讲解直观，例句有结构标注和译文，自测题清晰且解析讲透了后置重心原则。",
+        "itemId": "L5.10/slide/L5.10_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "过渡句型与反面翻转讲解清晰，但标题里的 pale in comparison 未给释义和例句，A2/B1 难懂。",
+        "itemId": "L5.10/slide/L5.10_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复数策略实用，解析清晰；例句里 accelerating、retail、entrepreneurs 偏难，缺单独词注。",
+        "itemId": "L5.10/slide/L5.10_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节、音标与构词助记清楚，还给出替换 bring bad things 的实用提示，便于记忆。",
+        "itemId": "L5.10/vocab/starter:rvocab:0148",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根 transition 注释明确，直接点出给弊端“减重”的用法场景，非常清晰。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:02",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由熟词 manage 派生，释义、音标与“减重”定位一目了然，适合当前水平。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:03",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由 transform 派生，结构拆解与“给优势加码”的功能说明清楚好记。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:04",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词虽偏长，但五音节切分和 precedent 词根注释到位，A2/B1 能顺利掌握。",
+        "itemId": "L5.10/vocab/starter:rvocab:0526",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "给出 prosper 词根、高频搭配 economic prosperity 及简单词替换，实用好懂。",
+        "itemId": "L5.10/vocab/starter:rvocab:1482",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "用熟词 over+shadow 拆解非常形象，准确传达“分量上远远盖过”的核心含义。",
+        "itemId": "L5.10/vocab/v6:vocab:L5.10:07",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "后两句漏译且缺切分，含 statutory、unbanked、collateral 等大量未注超纲词与长难句，坡度突升。",
+        "itemId": "L5.10/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 2,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中英文提示清楚，紧扣本课目标词与减重句型，干扰项设置合理，难度衔接顺畅。",
+        "itemId": "L5.10/drill/0:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "直接操练第3段黄金碾压过渡句，词汇均已学过或对应中文提示，坡度平缓清晰。",
+        "itemId": "L5.10/drill/1:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "迁移到国际旅游话题，提示特意标出复杂主语与单三谓语，生词少、坡度合适。",
+        "itemId": "L5.10/drill/2:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "中文逻辑链第2步在英文模板中缺失略显跳脱，干扰词 demolishes 未注释，但两空仍容易作答。",
+        "itemId": "L5.10/drill/3:causal_chain_builder",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 4
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "四组改写紧扣本课核心词，附带中文释义和改写类型标签，清晰易练。",
+        "itemId": "L5.10/drill/4:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令与清单明确，但学术会议话题缺词库，范文无译文且含 empirical、symposia 等大量未注超纲词。",
+        "itemId": "L5.10/drill/5:paragraph_writing",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 2,
+          "gradient": 3,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦大作文利弊权重的语篇结构与词汇表达，未引入多个新语法点（仅在幻灯片3引入 Beyond + V-ing 递进短语，其余让步、被动语态、过去分词后置定语均为复习）。主要问题集中在微阅读后两句漏译且堆积大量金融/法律类未注释超纲词与长难句，以及段落写作范文超纲词偏多且缺少词库和译文支持。",
+      "newGrammarPoints": [
+        "Beyond + V-ing 递进介词短语"
+      ],
+      "vetoes": []
+    }
+  }
+}

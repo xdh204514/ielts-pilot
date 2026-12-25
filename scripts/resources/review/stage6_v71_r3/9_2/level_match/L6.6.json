@@ -1,0 +1,81 @@
+{
+  "lessonId": "L6.6",
+  "stageId": "stage_6",
+  "model": "flash",
+  "result": {
+    "items": [
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s1",
+        "note": "题目与板书讲解清晰明确，Passage 3 配速目标为 22 分钟；例句中的 chronological 为本课目标词，其余词汇与句式均在 B2 阶段正常范围内，作答顺畅。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s2",
+        "note": "板书清楚拆解了让步句与主句核心动词的识别方法，目标动词 corroborate（印证/证实）及例句词义均有中文提示，可直接选出正确答案。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/slide/L6.6_s3",
+        "note": "TRUE/FALSE/NOT GIVEN 核验界线说明清晰，例句中 ambiguous 与 contradict 均为本课目标词且在板书中已解释，可直接判断矛盾情况应选 FALSE。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/microReading",
+        "note": "短文围绕冰川形成、气候实证与阅读配速展开，本课目标词（glacier, chronological, sceptical, empirical, ambiguous, corroborate, contradict）结合上下文易于理解，其余词汇属于 B2 常见学术词汇，能够顺利定位每年约五十米并选出正确选项。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/0:paraphrase_reflex",
+        "note": "4 个目标词（empirical, ambiguous, corroborate, contradict）与英文释义短语均可准确配对，题干英语表达简明无超纲障碍。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/1:tfng_guided",
+        "note": "题干与原句仅涉及普通科普表达（glacier 为本课目标词），可清晰识别原文未比较南极与格陵兰冰芯的准确度，判为 NOT GIVEN。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/2:tfng_guided",
+        "note": "原句与题干中的 ambiguous, empirical, contradict 均为本课目标词，句意明确，可直接判断 directly contradict 与 support 构成直接反义矛盾，判为 FALSE。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/3:svo_spotter",
+        "note": "中文指令清晰，句型为本课刚讲解的 Although 让步状语从句+主句并列谓语结构，可顺利点选主语中心词 records 与两个并列谓语动词 corroborate、contradict。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/4:dual_mode_sentence_builder",
+        "note": "中文提示与词块清晰，结合本课目标词 empirical, corroborate, sceptical 及让步句语法即可排除时态和分词干扰项并完成拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/5:dual_mode_sentence_builder",
+        "note": "语义贴合本课配速纪律，词块与主谓一致干扰项（offer/offers, prevent/prevents）均符合 B2 语法与词汇水平，能顺利完成拼句。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/6:sentence_dictation",
+        "note": "两个听写空对应的 chronological 和 empirical 均为本课目标词，且音节与中文提示明确，其余句意基础直观，可顺利完成。",
+        "stuckWords": []
+      },
+      {
+        "blockerType": "none",
+        "itemId": "L6.6/drill/7:reading_endurance_sprint",
+        "note": "全篇（A–F 段）主题熟悉、结构清晰，且较难词汇（如 accessible, biographies, alphabetical, legal deposit, safeguarded, contactless, catalogues）已在 keyVocab 中给出中文释义，13 道标题配对、TFNG、单字填空与单选题均能按 18 分钟冲刺节奏顺畅作答。",
+        "stuckWords": []
+      }
+    ]
+  }
+}

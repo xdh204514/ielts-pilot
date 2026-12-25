@@ -1,0 +1,213 @@
+{
+  "unitId": "L3.2",
+  "stageId": "stage_3",
+  "role": "learner",
+  "model": "inherit",
+  "result": {
+    "items": [
+      {
+        "comment": "三级定位清晰好懂，例题解析到位；但正文 UHI 及例题 paving、incoming 未给中文注释。",
+        "itemId": "L3.2/slide/L3.2_s1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "顺序与乱序题型归类清晰，例句配译文与标注，快测解析能直接帮我巩固记忆。",
+        "itemId": "L3.2/slide/L3.2_s2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "定位与考点的区分非常实用，例句注释完整，解析点明 stronger 与 weaker 的反义篡改。",
+        "itemId": "L3.2/slide/L3.2_s3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "词根拆解清楚并关联反义词 rural，音标释义准确，易掌握。",
+        "itemId": "L3.2/vocab/L3.2_v1",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "作为本课材料定位锚点，音节重音与语境说明到位，及时扫清障碍。",
+        "itemId": "L3.2/vocab/L3.2_v2",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "音节划分、重音位置与建筑语境交代清楚，释义简洁易记。",
+        "itemId": "L3.2/vocab/L3.2_v3",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标注了多音节重音并用物理过程解释词义，方便理解记忆。",
+        "itemId": "L3.2/vocab/L3.2_v4",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "标明不可数并衔接上节课上下义归纳（trees/grass/crops），记忆高效。",
+        "itemId": "L3.2/vocab/L3.2_v5",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "由 urban 派生并提示英式拼写 -isation，贴合雅思备考且坡度自然。",
+        "itemId": "L3.2/vocab/L3.2_v6",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "重音和用法说明清晰，附带高频替换 take in，助力考点识别。",
+        "itemId": "L3.2/vocab/L3.2_v7",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "释义明确并补充替换 countryside，与 urban 成对记忆很轻松。",
+        "itemId": "L3.2/vocab/L3.2_v8",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "目标词全覆盖且有全文译文，但 moist、paving 及选项 fade away 无注释，解析未排干扰项。",
+        "itemId": "L3.2/microReading",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令限定只选单个中心词，难度平稳，解析结合锚点讲清主谓宾；仅 intense 未注释。",
+        "itemId": "L3.2/drill/0:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "指令清晰，词汇均已学过，解析说明 with 短语为介词状语，能避免误选宾语。",
+        "itemId": "L3.2/drill/1:svo_spotter",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "复现上节课同义替换，但第 1 组译成“暖气”略生硬，第 4 组标“反义否定”缺对应说明。",
+        "itemId": "L3.2/drill/2:paraphrase_reflex",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "步骤提示明确，解析直击未提及经费比较判 NG；段中 greenery、moisture 缺注释。",
+        "itemId": "L3.2/drill/3:tfng_guided",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 4,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "提示与结构拆解清晰，词汇无障碍；若补一句 solar energy 不可数需三单，纠错更透彻。",
+        "itemId": "L3.2/drill/4:dual_mode_sentence_builder",
+        "scores": {
+          "explanation_helpfulness": 4,
+          "gloss_coverage": 5,
+          "gradient": 5,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      },
+      {
+        "comment": "题型标签与解析很扎实，但 B/C 段 discharge、metropolitan 等超纲词缺注释，略吃力。",
+        "itemId": "L3.2/drill/5:multi_question_passage",
+        "scores": {
+          "explanation_helpfulness": 5,
+          "gloss_coverage": 3,
+          "gradient": 4,
+          "instruction_clarity": 5
+        },
+        "vetoes": []
+      }
+    ],
+    "lesson": {
+      "comment": "本课聚焦阅读扫读定位与题型顺序策略，未引入新语法点，衔接 L3.1 同义替换自然顺畅。全课指令清楚、梯度由浅入深、多数解析实用；主要改进空间是微阅读、TFNG 及末篇实战阅读中存在少量未注释的 B2/C1 词（如 paving、greenery、discharge、metropolitan），以及改写配对和组句题可补充少量纠错说明。",
+      "newGrammarPoints": [],
+      "vetoes": []
+    }
+  }
+}

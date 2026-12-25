@@ -1,0 +1,82 @@
+{
+  "solver": 1,
+  "unitId": "L3.2",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "2",
+        "evidence": "【一级铁锚】年代数字（1858 / 35%）、大写专名（Cyrus Field / Lloyds）——视觉跳出，极少改写",
+        "note": "Suez Canal 为大写专名，1869 为年代数字，二者均属于一级铁锚。",
+        "unitKey": "L3.2/slide/L3.2_s1::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "【四大顺序题型（优先做，可用三明治夹逼定位）】① 填空题 ② T/F/NG 判断题 ③ 单选题 ④ 句首配句尾题；【四大乱序题型（捆绑平行做或最后收尾）】⑤ List of Headings ⑥ 人名观点配对 ⑦ 多选题 ⑧ Which paragraph contains...（最后做！）。",
+        "note": "先做顺序题型 Q19-23 T/F/NG，熟悉各段内容后再做乱序的 Q14-18 段落细节配对。",
+        "unitKey": "L3.2/slide/L3.2_s2::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Optical semaphore towers became obsolete shortly after electric telegraphs gained patent protection.",
+        "note": "原文谓语为 became obsolete（迅速被淘汰）且时间为 shortly after，与题干 remained widely used long after 正面冲突。",
+        "unitKey": "L3.2/slide/L3.2_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 1851, British engineers helped pioneer an armoured submarine telegraph apparatus across the English Channel, linking London stockbrokers directly with Paris exchanges. It was only after chemists secured crucial patent rights for gutta-percha rubber — a natural Malaysian tree latex impervious to cold saltwater — that deep-ocean copper wires survived crushing seabed pressures without short-circuiting.",
+        "note": "利用 1851 与 English Channel 等一级铁锚快速定位段落位置，随后锁定专有材料词 gutta-percha。",
+        "unitKey": "L3.2/microReading::cc"
+      },
+      {
+        "answer": "1,3",
+        "evidence": "请点击选出下面题干里最不容易被改写的 2 个『一级铁锚词』（1 个年份数字 + 1 个大写人名）：tokens[1]='1866,'（年份数字），tokens[3]='Brunel'（大写人名）。",
+        "note": "0 起索引中，1 为 '1866,'，3 为 'Brunel'。",
+        "unitKey": "L3.2/drill/0:svo_spotter::indices"
+      },
+      {
+        "answer": "4,5",
+        "evidence": "请选出下面题干中最具辨识度、最难被换掉的 2 个『具体技术器物名词』：tokens[4]='copper'，tokens[5]='telegraphs'。",
+        "note": "0 起索引中，4 为 'copper'，5 为 'telegraphs'，共同构成具体技术器物名词短语。",
+        "unitKey": "L3.2/drill/1:svo_spotter::indices"
+      },
+      {
+        "answer": "3",
+        "evidence": "hilltop optical semaphore beacons rapidly became obsolete ...（对应 paraphraseOptions[3] = 'fell out of use'）",
+        "note": "became obsolete 与 fell out of use 均表示“过时、被淘汰停止使用”。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "British engineers helped pioneer an armoured submarine telegraph apparatus ...（对应 paraphraseOptions[1] = 'the pioneering introduction of'）",
+        "note": "helped pioneer 与 the pioneering introduction of 对应“率先开创/引入”。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "0",
+        "evidence": "perishable merchandise such as tea and grain（对应 paraphraseOptions[0] = 'perishable merchandise'）",
+        "note": "tea, grain, and fresh fruit 属于易腐商品（perishable merchandise）的具体例证。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "2",
+        "evidence": "without chronological order（不按时间顺序）对应 paraphraseOptions[2] = 'arranged randomly across time'",
+        "note": "without chronological order 与 arranged randomly across time（按时间随机排列）语义一致。",
+        "unitKey": "L3.2/drill/2:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "In 1851, British engineers helped pioneer an armoured undersea apparatus across the English Channel, transmitting market prices in minutes regardless of visibility. Consequently, visual coastal beacons rapidly became obsolete within a single decade as port authorities dismantled hilltop signal stations.",
+        "note": "按雅思 T/F/NG 题型标准选项顺序（0=TRUE, 1=FALSE, 2=NOT GIVEN），题干各要素与原文完全同义对应，故为 TRUE（0）。",
+        "unitKey": "L3.2/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Once inventors secured patent rights for gutta-percha rubber, visual coastal beacons rapidly became obsolete.",
+        "evidence": "中文提示：一旦发明家获得了古塔胶的专利权，沿海视觉信号塔很快就被时代淘汰了。句法主干：时间状语从句（Once inventors secured patent rights for gutta-percha rubber,）+ 主句（visual coastal beacons rapidly became obsolete.），排除干扰项 pioneering maritime ships 与 remained chronological。",
+        "note": "已按英文规范首字母大写并添加句末句号。",
+        "unitKey": "L3.2/drill/4:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

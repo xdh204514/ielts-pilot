@@ -1,0 +1,27 @@
+{
+  "stageId": "stage_5",
+  "seed": 2026,
+  "sampleIds": [
+    "L5.12/vocab/L5.12_v5",
+    "L5.11/drill/0:dual_mode_sentence_builder",
+    "L5.12/slide/L5.12_s3",
+    "L5.2/vocab/L5.2_v5",
+    "L5.1/drill/2:dual_mode_sentence_builder",
+    "L5.10/vocab/L5.10_v3",
+    "L5.11/vocab/L5.11_v5",
+    "L5.11/slide/L5.11_s3",
+    "L5.1/drill/4:paraphrase_reflex",
+    "L5.4/drill/4:paraphrase_reflex",
+    "L5.7/drill/3:causal_chain_builder",
+    "L5.1/vocab/L5.1_v1",
+    "L5.5/vocab/L5.5_v3",
+    "L5.2/vocab/L5.2_v3",
+    "L5.2/drill/3:svo_spotter",
+    "L5.7/slide/L5.7_s3",
+    "L5.8/drill/2:dual_mode_sentence_builder",
+    "L5.3/drill/3:svo_spotter",
+    "L5.3/slide/L5.3_s3",
+    "L5.8/drill/1:dual_mode_sentence_builder",
+    "L5.11/vocab/L5.11_v1"
+  ]
+}

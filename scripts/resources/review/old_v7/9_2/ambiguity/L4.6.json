@@ -1,0 +1,87 @@
+{
+  "unitId": "L4.6",
+  "stageId": "stage_4",
+  "model": "inherit",
+  "result": {
+    "verdicts": [
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/slide/L4.6_s1::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/slide/L4.6_s2::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/slide/L4.6_s3::qc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/microReading::cc"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/drill/4:mcq_single::mcq0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/drill/4:mcq_single::mcq1"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq0"
+      },
+      {
+        "alternativeAnswer": "",
+        "ambiguous": false,
+        "counterArgument": "No valid alternative",
+        "unitKey": "L4.6/drill/5:mcq_single::mcq1"
+      },
+      {
+        "alternativeAnswer": "Unless we narrow the scope of our questionnaire, I am not entirely convinced by this overly ambitious plan.",
+        "ambiguous": true,
+        "counterArgument": "在英语语法中，unless 引导的条件状语从句可以自然地前置放在主句之前（加逗号），语义与标准答案完全一致。本题中文提示为『除非我们缩小问卷范围，否则我并不完全信服这个过于庞大的计划』，本身即采用『条件从句在前、主句在后』的语序；且给定词块恰好沿主从句边界完整切分（主句两块：I am not entirely convinced / by this overly ambitious plan；从句三块：unless we narrow / the scope of / our questionnaire），主句首词 I 在句中也本就大写，所有词块均不含标点。因此前置 unless 从句构成的 'Unless we narrow the scope of our questionnaire, I am not entirely convinced by this overly ambitious plan.' 在英语语法、雅思表达及中文忠实度上均完全成立，仅靠单一语序作为标准答案存在歧义（grammarHint 仅列出句型成分，不应构成排除合法从句前置的语法理由，尤其在双模式自由输入场景下）。",
+        "unitKey": "L4.6/drill/6:dual_mode_sentence_builder::sentence"
+      }
+    ]
+  }
+}

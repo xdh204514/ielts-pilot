@@ -1,0 +1,160 @@
+{
+  "solver": 2,
+  "unitId": "L3.4",
+  "stageId": "stage_3",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "0",
+        "evidence": "Mild cognitive fatigue caused by jet lag is predominantly reversible within forty-eight hours.",
+        "note": "predominantly = in most cases; reversible = can recover; forty-eight hours = two days; mild cognitive fatigue caused by jet lag = mild jet-lag mental tiredness.",
+        "unitKey": "L3.4/slide/L3.4_s1::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "② `chronic / permanent`（长期慢性的/永久的）vs `temporary / reversible`（短暂可逆的）",
+        "note": "reversible and permanent are mutually exclusive states, so the statement directly contradicts the passage (FALSE).",
+        "unitKey": "L3.4/slide/L3.4_s2::qc"
+      },
+      {
+        "answer": "2",
+        "evidence": "Memory consolidation relies predominantly on deep slow-wave sleep alongside daytime aerobic exercise.",
+        "note": "The passage explicitly mentions predominantly (not exclusively) and adds alongside daytime aerobic exercise, directly refuting exclusively.",
+        "unitKey": "L3.4/slide/L3.4_s3::qc"
+      },
+      {
+        "answer": "1",
+        "evidence": "Rarely does cellular restoration occur exclusively during uninterrupted overnight sleep, however, because twenty-minute afternoon naps can also stimulate synaptic repair and clear metabolic waste from fatigued cortical tissue.",
+        "note": "The passage directly denies that restoration happens solely/exclusively during overnight sleep, noting afternoon naps also stimulate synaptic repair.",
+        "unitKey": "L3.4/microReading::cc"
+      },
+      {
+        "answer": "3",
+        "evidence": "Stem: \"predominantly relies on\" <-> Option 3: \"depends mainly on\"",
+        "note": "predominantly = mainly; relies on = depends on.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair0"
+      },
+      {
+        "answer": "1",
+        "evidence": "Stem: \"inhibit hormone release\" <-> Option 1: \"inhibition of secretion\"",
+        "note": "inhibit = inhibition; release = secretion.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair1"
+      },
+      {
+        "answer": "2",
+        "evidence": "Stem: \"exclusively and solely\" <-> Option 2: \"without any other contributing factor\"",
+        "note": "exclusively and solely = without any other contributing factor.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair2"
+      },
+      {
+        "answer": "0",
+        "evidence": "Stem: \"memory, attention, and reasoning\" <-> Option 0: \"cognitive functions\"",
+        "note": "memory, attention, and reasoning are core cognitive functions.",
+        "unitKey": "L3.4/drill/0:paraphrase_reflex::pair3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Fortunately, such memory deficits prove predominantly reversible when sleep-deprived participants resume regular rest schedules for at least one week.",
+        "note": "Standard TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). predominantly reversible = in the majority of cases ... can be restored to normal.",
+        "unitKey": "L3.4/drill/1:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Yet electroencephalogram recordings confirm that high evening doses actively inhibit deep restorative sleep stages throughout the following night.",
+        "note": "Standard TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). inhibit directly contradicts stimulate (FALSE).",
+        "unitKey": "L3.4/drill/2:tfng_guided::tfng"
+      },
+      {
+        "answer": "1",
+        "evidence": "Neurologists note that synaptic recovery does not occur exclusively during night sleep, because brief afternoon naps also stimulate neural repair.",
+        "note": "Standard TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). does not occur exclusively during night sleep directly contradicts happens only when a person sleeps at night (FALSE).",
+        "unitKey": "L3.4/drill/3:tfng_guided::tfng"
+      },
+      {
+        "answer": "Chronic sleep loss can inhibit short-term memory, yet such cognitive fatigue remains predominantly reversible.",
+        "evidence": "中文要求：长期睡眠不足会抑制短期记忆，但这种认知疲劳在绝大多数情况下是可逆的。句法主干：Chronic sleep loss (S) can inhibit (V) short-term memory (O), yet such cognitive fatigue (S) remains (V) predominantly reversible (C).",
+        "note": "Excluded distractors: \"with regular rest\", \"stimulates exclusively\", \"permanent mental deficits\".",
+        "unitKey": "L3.4/drill/4:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "1",
+        "evidence": "Empirical pedestrian-level measurements across Tokyo and Phoenix, however, directly contradict the belief that rooftop paint alone cools sidewalks fifty metres below.",
+        "note": "Paragraph B centers on why reflective roof coatings alone fail to cool street-level air.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q1"
+      },
+      {
+        "answer": "0",
+        "evidence": "By contrast, shaded courtyards paved with permeable pale granite blocks allow stored rainwater to evaporate slowly through mineral pores... Field sensors installed across twelve refurbished plazas in Seville recorded afternoon surface temperatures fourteen degrees lower than adjacent asphalt lanes, while overhead deciduous tree canopies reduced pedestrian radiant heat stress by nearly forty percent.",
+        "note": "Paragraph D focuses on cooling plazas via permeable granite paving and deciduous tree shade.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q2"
+      },
+      {
+        "answer": "3",
+        "evidence": "Consequently, heritage architects focus on micro-scale interventions: replacing dark slate roofs with pale terracotta tiles, unsealing paved schoolyards, and suspending lightweight seasonal fabric sails above narrow shopping alleys during July and August.",
+        "note": "Paragraph E discusses micro-scale cooling adaptations in constrained historic city cores.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q3"
+      },
+      {
+        "answer": "0",
+        "evidence": "Conventional municipal responses over the past three decades have relied predominantly on mechanical air-conditioning inside sealed glass towers. Yet this energy-intensive strategy triggers a self-reinforcing feedback loop: rooftop chiller units pump waste heat directly into narrow street canyons, raising outdoor ambient temperatures further",
+        "note": "Standard TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). Pumping waste heat raises outdoor ambient temperatures further (TRUE).",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q4"
+      },
+      {
+        "answer": "1",
+        "evidence": "High-albedo roof membranes do bounce up to eighty percent of incoming solar radiation back toward the sky",
+        "note": "Standard TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). Up to 80% contradicts no more than 20% (FALSE).",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q5"
+      },
+      {
+        "answer": "2",
+        "evidence": "To flush trapped thermal plumes out of dense districts, wind-engineering teams in Stuttgart and Singapore pioneered stepped urban ventilation corridors aligned with nocturnal valley winds or coastal land-sea breezes. Using scale models inside boundary-layer wind tunnels...",
+        "note": "Standard TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). Paragraph C mentions both Stuttgart and Singapore but never compares their municipal budgets (NOT GIVEN).",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q6"
+      },
+      {
+        "answer": "0",
+        "evidence": "In Melbourne and Rotterdam, developers proposing towers above sixty metres must submit digital microclimate audits demonstrating that their designs neither block established nocturnal wind corridors nor cast turbulent downdrafts onto public plazas.",
+        "note": "Standard TFNG index mapping assumed (0=TRUE, 1=FALSE, 2=NOT GIVEN). Exact match for Rotterdam, >60m, mandatory microclimate audits (TRUE).",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q7"
+      },
+      {
+        "answer": "pressure differentials",
+        "evidence": "Using scale models inside boundary-layer wind tunnels, architects discovered that staggering building heights — placing low podium blocks upwind of taller towers — creates pressure differentials that draw cool airflow down into pedestrian avenues.",
+        "note": "NO MORE THAN TWO WORDS; exact wording from Paragraph C fitting \"generates [0] that pull\".",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q8"
+      },
+      {
+        "answer": "granite",
+        "evidence": "By contrast, shaded courtyards paved with permeable pale granite blocks allow stored rainwater to evaporate slowly through mineral pores... Field sensors installed across twelve refurbished plazas in Seville recorded afternoon surface temperatures fourteen degrees lower than adjacent asphalt lanes",
+        "note": "ONE WORD ONLY; exact wording from Paragraph D.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q9"
+      },
+      {
+        "answer": "sails",
+        "evidence": "and suspending lightweight seasonal fabric sails above narrow shopping alleys during July and August.",
+        "note": "ONE WORD ONLY; exact wording from Paragraph E fitting \"lightweight fabric [0]\".",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q10"
+      },
+      {
+        "answer": "0",
+        "evidence": "Where postwar zoning codes once permitted continuous slab blocks along riverfronts, revised planning ordinances now mandate thirty-metre open breezeways linking hillside forests directly to downtown squares.",
+        "note": "Continuous slab blocks obstructed open breezeways between hillside forests and downtown squares.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q11"
+      },
+      {
+        "answer": "1",
+        "evidence": "medieval and nineteenth-century districts feature fragmented private land parcels and protected heritage facades. Demolishing commercial buildings to carve wide wind corridors entails prohibitive compensation expenditure that few municipal budgets can absorb.",
+        "note": "Fragmented private land (divided ownership) and protected heritage facades make demolition prohibitively expensive.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q12"
+      },
+      {
+        "answer": "2",
+        "evidence": "While environmental economist Dr. Henrik Lindqvist endorses mandatory microclimate modelling as cost-effective preventative planning, he cautions that computer simulations remain unreliable unless calibrated against long-term weather data from street-level sensor networks.",
+        "note": "Directly matches Option 2: unreliable unless verified/calibrated against street-level sensor data.",
+        "unitKey": "L3.4/drill/5:reading_endurance_sprint::q13"
+      }
+    ]
+  }
+}

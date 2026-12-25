@@ -1,0 +1,86 @@
+{
+  "batchIdx": 1,
+  "model": "flash",
+  "result": {
+    "checks": [
+      {
+        "backTranslation": "New students enhance their English pronunciation by reading along with brief conversations.",
+        "consistent": true,
+        "itemId": "L1.1/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "On-campus housing requires an online application form submitted in advance.",
+        "consistent": true,
+        "itemId": "L1.2/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Shared apartments offer international students an affordable option.",
+        "consistent": true,
+        "itemId": "L1.2/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Many planners underestimate the housing pressure in overcrowded cities.",
+        "consistent": true,
+        "itemId": "L1.3/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Modern filtration equipment uses renewable solar power to clean polluted river water.",
+        "consistent": true,
+        "itemId": "L1.3/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "New international students enroll in their core courses on the campus website.",
+        "consistent": true,
+        "itemId": "L1.4/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Academic advisors assist new students in confirming their weekly timetable by Friday.",
+        "consistent": true,
+        "itemId": "L1.4/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "People living in quiet suburbs take the subway to commute to the business district every morning.",
+        "consistent": true,
+        "itemId": "L1.5/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "The new fitness facility close to the subway station draws many passersby.",
+        "consistent": true,
+        "itemId": "L1.5/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "In 2018, digital downloads eventually surpassed print book borrowings.",
+        "consistent": true,
+        "itemId": "L1.6/drill/2:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Over the last ten years, public libraries have steadily expanded their digital databases.",
+        "consistent": true,
+        "itemId": "L1.6/drill/3:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "Each guest must clearly spell out their last name and postal code on the registration form.",
+        "consistent": true,
+        "itemId": "L1.7/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": ""
+      },
+      {
+        "backTranslation": "On Wednesday mornings, visitors must deposit heavy luggage at the north entrance of the art gallery.",
+        "consistent": false,
+        "itemId": "L1.8/drill/4:dual_mode_sentence_builder",
+        "mismatchReason": "referenceEn 漏译了关键地点信息“美术馆”（of the art gallery），仅保留了“at the north entrance”。"
+      }
+    ]
+  }
+}

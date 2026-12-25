@@ -1,0 +1,57 @@
+{
+  "stageId": "stage_6",
+  "kind": "solv",
+  "model": "flash",
+  "result": {
+    "answers": [
+      {
+        "answer": "accommodation",
+        "evidence": "Yes, your seminar pass is active, and we have reserved your campus accommodation in North Hall from Tuesday to Friday.",
+        "note": "ONE WORD ONLY, exact word from audioScript matching 'Campus [0] booked in North Hall'.",
+        "unitKey": "L6.5/drill/0:gap_completion::gap0"
+      },
+      {
+        "answer": "deposit",
+        "evidence": "No, we only ask for a refundable deposit of forty pounds when you collect your key at reception.",
+        "note": "ONE WORD ONLY, exact word from audioScript matching 'a £40 refundable [1]'.",
+        "unitKey": "L6.5/drill/0:gap_completion::gap1"
+      },
+      {
+        "answer": "itinerary",
+        "evidence": "We have printed a full conference itinerary that will be inside your welcome pack at the main desk.",
+        "note": "ONE WORD ONLY, exact word from audioScript matching 'Printed conference [2]'.",
+        "unitKey": "L6.5/drill/0:gap_completion::gap2"
+      },
+      {
+        "answer": "receipt",
+        "evidence": "Make sure you keep your original rail receipt because our finance office requires it for every claim.",
+        "note": "ONE WORD ONLY, exact word from audioScript matching 'original train [3]'.",
+        "unitKey": "L6.5/drill/0:gap_completion::gap3"
+      },
+      {
+        "answer": "1",
+        "evidence": "3. 结尾回想并总结收获：**`Looking back,`**（回想起来…） / Looking back, solving that problem gave me genuine confidence for later talks.",
+        "note": "Option index 1 corresponds to 'Looking back,'.",
+        "unitKey": "L6.1/slide/L6.1_s2::qc"
+      },
+      {
+        "answer": "Keeping your original hotel receipt remains a strict prerequisite for travel reimbursement.",
+        "evidence": "中文要求：保留你的原始酒店收据依然是差旅报销的严格先决条件。句法主干：动名词短语主语 (Keeping your original hotel receipt) + 单数系动词 (remains) + 表语 (a strict prerequisite) + 介词短语 (for travel reimbursement)。",
+        "note": "Excluded distractors 'remain' and 'strict prerequisites' due to singular gerund subject agreement.",
+        "unitKey": "L6.5/drill/5:dual_mode_sentence_builder::sentence"
+      },
+      {
+        "answer": "2",
+        "evidence": "先自然抛出缓冲短语 **`Off the top of my head,`**（凭第一直觉来说）赢得三秒构思时间 / Off the top of my head, virtual tours offer interactive previews, yet tangible objects will rarely become obsolete.",
+        "note": "Option index 2 corresponds to 'Off the top of my head,'.",
+        "unitKey": "L6.4/slide/L6.4_s3::qc"
+      },
+      {
+        "answer": "0",
+        "evidence": "At the first stage, students compose concrete detail questions asking what specific foods appear in the passage or when researchers measured performance.",
+        "note": "Option index 0 corresponds to '第一阶的具体细节提问'.",
+        "unitKey": "L6.4/microReading::cc"
+      }
+    ]
+  }
+}
