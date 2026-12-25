@@ -51,11 +51,37 @@ export const SlideHighlightSchema = z.object({
   label: z.string(),
 });
 
+export const TutorAudioPairSchema = z.object({
+  labelLeft: z.string(),
+  sayLeft: z.string(),
+  speedLeft: z.number().optional(),
+  labelRight: z.string(),
+  sayRight: z.string(),
+  speedRight: z.number().optional(),
+});
+export type TutorAudioPair = z.infer<typeof TutorAudioPairSchema>;
+
+export const SlideTutorGuideSchema = z.object({
+  plainAnalogy: z.string(),
+  stepByStep: z.array(z.string()).min(2),
+  audioCompare: TutorAudioPairSchema.optional(),
+  commonQuestions: z
+    .array(
+      z.object({
+        q: z.string(),
+        a: z.string(),
+      })
+    )
+    .default([]),
+});
+export type SlideTutorGuide = z.infer<typeof SlideTutorGuideSchema>;
+
 export const LessonSlideSchema = z.object({
   slideId: z.string(),
   badge: z.string(),
   headline: z.string(),
   explanation: z.string(),
+  tutorGuide: SlideTutorGuideSchema.optional(),
   visualExample: z
     .object({
       sentence: z.string(),

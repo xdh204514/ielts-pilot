@@ -8,6 +8,7 @@ import {
   recordPracticeActivity,
 } from '../db/db';
 import { LocalGrammarHintsPanel } from '../components/LocalGrammarHintsPanel';
+import { LookupText } from '../components/LookupText';
 import { Tooltip } from '../components/Tooltip';
 import { playSuccessDing } from '../engine/soundEffects';
 import { runLocalWritingCheck } from '../engine/writingCheck';
@@ -500,7 +501,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
             <div className="lg:col-span-5 lg:h-full lg:overflow-y-auto p-5 space-y-4 text-sm">
               <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">
                 <div className="font-academic-serif font-bold text-[15px] sm:text-base leading-relaxed">
-                  {currentPrompt.prompt}
+                  <LookupText text={currentPrompt.prompt} />
                 </div>
 
                 {currentPrompt.visualKind === 'svg' && currentPrompt.visualData && (
@@ -546,7 +547,9 @@ export const WritingView: React.FC<WritingViewProps> = ({
                         className="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800"
                       >
                         <div className="min-w-0 space-y-0.5">
-                          <div className="font-mono font-semibold leading-snug break-words">{col.phrase}</div>
+                          <div className="font-mono font-semibold leading-snug break-words">
+                            <LookupText text={col.phrase} />
+                          </div>
                           <div className="text-slate-500 dark:text-slate-400 leading-snug">{col.zh}</div>
                         </div>
                         <button

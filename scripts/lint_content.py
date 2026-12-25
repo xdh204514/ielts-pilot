@@ -1308,6 +1308,10 @@ def evaluate_all_rules(
         for row in rv_data.get("items", []):
             check_source_obj(rv_rel, row.get("itemId", row.get("word", "?")), row)
 
+    if "lookup_dict.json" in extra_packs:
+        ld_path, ld_data = extra_packs["lookup_dict.json"]
+        check_source_obj(rel_path(ld_path), "lookup_dict_pack", ld_data)
+
     r_src.total_count = src_checked
     r_src.hit_count = len(r_src.hits)
     r_src.passed = r_src.hit_count == 0

@@ -18,4 +18,5 @@ __pycache__/
 # Open-resource raw downloads & local build tools (re-fetched on build machine)
 scripts/resources/fetch/cache/
 scripts/resources/fetch/tools/
+scripts/resources/build/lookup_staging/
 

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { playPronunciation } from '../../../engine/audioEngine';
 import { shuffleOptions } from '../../../engine/shuffle';
 import { playErrorThud, playSuccessDing } from '../../../engine/soundEffects';
@@ -140,7 +141,7 @@ export const Step3MicroReading: React.FC<Step3MicroReadingProps> = ({
             (半透明括号 = 从句/介词挂件，可先跳过看主干)
           </span>
           <span className="text-amber-600 dark:text-amber-400 font-bold">
-            ✨ 点击星标新词回看音节拆解
+            ✨ 点击任意英文单词查词，星标词可回看音节拆解
           </span>
         </div>
       )}
@@ -191,7 +192,7 @@ export const Step3MicroReading: React.FC<Step3MicroReadingProps> = ({
                     : ''
                 }`}
               >
-                {seg.text}
+                {matchedDrill ? seg.text : <LookupText text={seg.text} />}
                 {matchedDrill && <sup className="text-[11px] ml-0.5 select-none">✨</sup>}
               </span>
               {svoBackboneOn && GRAMMAR_INLINE_LABELS[role] && role !== 'modifier' && (

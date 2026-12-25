@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
+import { openGlobalWordLookup } from '../../../engine/wordLookup';
 import {
   findEvidenceTokenIndices,
   isEvidenceSelectionMatch,
@@ -159,7 +161,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
       </div>
 
       <div className="p-3.5 rounded-xl border border-blue-500/25 bg-blue-600/5 text-xs sm:text-sm font-bold">
-        📝 题干陈述：{drill.statement}
+        📝 题干陈述：<LookupText text={drill.statement} />
       </div>
 
       {drill.step1Hint && (
@@ -202,6 +204,11 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
             <span
               key={`${tok}_${idx}`}
               data-token-idx={idx}
+              data-read-token={idx}
+              onDoubleClick={(e) => {
+                e.stopPropagation();
+                openGlobalWordLookup(tok, e.currentTarget.getBoundingClientRect());
+              }}
               onPointerDown={() => {
                 if (evidenceLocked) return;
                 isDraggingRef.current = true;

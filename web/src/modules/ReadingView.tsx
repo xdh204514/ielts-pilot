@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { LookupText } from '../components/LookupText';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -9,6 +10,7 @@ import {
   recordPracticeActivity,
 } from '../db/db';
 import { playErrorThud, playSuccessDing } from '../engine/soundEffects';
+import { openGlobalWordLookup } from '../engine/wordLookup';
 import type { ErrorTag } from '../types/pack';
 
 interface ReadingViewProps {
@@ -389,8 +391,8 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
               {anchorIdx !== null
                 ? '请点击终点词完成高亮...'
                 : selectedWordCount > 0
-                  ? `已标记 ${selectedWordCount} 词`
-                  : '用鼠标拖拽或点首尾词涂荧光笔'}
+                  ? `已标记 ${selectedWordCount} 词（双击或长按单词可查词）`
+                  : '拖拽涂荧光笔 · 双击或长按单词查词'}
             </span>
           </div>
 
@@ -428,6 +430,10 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
                   data-read-token={wIdx}
                   onPointerDown={(e) => handleTokenPointerDown(e, wIdx)}
                   onPointerEnter={() => handleTokenPointerEnter(wIdx)}
+                  onDoubleClick={(e) => {
+                    e.stopPropagation();
+                    openGlobalWordLookup(tok, e.currentTarget.getBoundingClientRect());
+                  }}
                   className={tokenCls}
                 >
                   {tok}
@@ -456,7 +462,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-academic-serif text-base font-bold leading-relaxed">
-              {(idx % filtered.length) + 1}. {item.statement}
+              {(idx % filtered.length) + 1}. <LookupText text={item.statement} />
             </div>
 
             <div className="space-y-2 text-sm">

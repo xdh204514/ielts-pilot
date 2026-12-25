@@ -511,3 +511,89 @@ export async function runDirectApiSpeakingReview(params: {
   );
   return parseDirtySpeakingReviewText(rawReply);
 }
+
+// ==================== Grounded Zero-Base Slide Tutor Follow-Up ====================
+export interface SlideTutorAskParams {
+  lessonTitle: string;
+  headline: string;
+  explanation: string;
+  exampleSentence?: string;
+  plainAnalogy?: string;
+  stepByStep?: string[];
+  question: string;
+}
+
+export function buildSlideTutorSlideContext(params: Omit<SlideTutorAskParams, 'question'>): string {
+  const lines = [
+    `所属课程：${params.lessonTitle}`,
+    `当前知识点：${params.headline}`,
+    `教材核心讲解：${params.explanation}`,
+  ];
+  if (params.exampleSentence) {
+    lines.push(`结构例句：${params.exampleSentence}`);
+  }
+  if (params.plainAnalogy) {
+    lines.push(`白话比喻锚点：${params.plainAnalogy}`);
+  }
+  if (params.stepByStep && params.stepByStep.length > 0) {
+    lines.push(`拆解步骤：\n- ${params.stepByStep.join('\n- ')}`);
+  }
+  return lines.join('\n');
+}
+
+export function buildSlideTutorClipboardPrompt(params: SlideTutorAskParams): string {
+  return [
+    '你是一位极度耐心、擅长给英语零基础小白讲课的雅思辅导助教。',
+    '请严格基于下方【当前教案卡片】，禁用生硬语言学术语，用大白话生活比喻和初一难度小例子（每个英文词旁附中文意思），帮我解答最下方的问题：',
+    '',
+    '【当前教案卡片】',
+    buildSlideTutorSlideContext(params),
+    '',
+    `【我的疑问】：${params.question}`,
+  ].join('\n');
+}
+
+export async function askSlideTutor(
+  params: SlideTutorAskParams
+): Promise<{ answer: string; sourceLabel: string }> {
+  const slideContext = buildSlideTutorSlideContext(params);
+
+  // 1. Prefer user's own configured & unlocked BYOK key if available
+  if (isByokConfigured() && isVaultSessionUnlocked()) {
+    const systemPrompt = [
+      '你是一位极度耐心、擅长给英语零基础小白讲课的雅思辅导助教。',
+      '请严格只依据下方提供的【本卡标准讲义】回答学员的追问，绝对禁止编造讲义之外的语音或语法规则！',
+      '回答铁律：',
+      '1. 禁用生硬语言学术语，必须用大白话和生活比喻解释；',
+      '2. 举英文小例子只能用初一难度基础词，且每个英文词旁边必须括注中文意思；',
+      '3. 控制在 180 字以内，分 2~3 行清爽作答，直接切入问题，不要客套寒暄。',
+      '',
+      '【本卡标准讲义】',
+      slideContext,
+    ].join('\n');
+    const answer = await callOpenAiCompatible(systemPrompt, params.question);
+    return { answer: answer.trim(), sourceLabel: '个人直连模型' };
+  }
+
+  // 2. Try zero-config Cloudflare Pages Edge Function (/api/tutor)
+  try {
+    const resp = await fetch('/api/tutor', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: params.question,
+        slideContext,
+      }),
+    });
+    if (resp.ok) {
+      const data = (await resp.json()) as { answer?: string; model?: string };
+      if (data?.answer) {
+        return { answer: data.answer.trim(), sourceLabel: '在线免费助教' };
+      }
+    }
+  } catch {
+    // Fall through to copy/BYOK guidance
+  }
+
+  throw new Error('TUTOR_FALLBACK_COPY');
+}

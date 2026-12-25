@@ -1,0 +1,43 @@
+import React from 'react';
+import { openGlobalWordLookup, sanitizeLookupToken } from '../engine/wordLookup';
+
+interface LookupTextProps {
+  text: string;
+  className?: string;
+}
+
+// Matches English words (including internal apostrophes/hyphens like don't, pho-tog-ra-phy, wind-borne)
+const WORD_SPLIT_RE = /([A-Za-z][A-Za-z'’·-]{0,28})/g;
+
+export const LookupText: React.FC<LookupTextProps> = ({ text, className }) => {
+  if (!text) return null;
+  const parts = text.split(WORD_SPLIT_RE);
+
+  return (
+    <span className={className}>
+      {parts.map((seg, idx) => {
+        if (idx % 2 === 1) {
+          // Strip middle-dot syllable markers like PHO·to·graph -> photograph for lookup!
+          const deSyllabled = seg.replace(/·/g, '');
+          const clean = sanitizeLookupToken(deSyllabled);
+          if (clean && (clean.length >= 2 || clean.toLowerCase() === 'a' || clean === 'I')) {
+            return (
+              <span
+                key={idx}
+                data-lookup-word={clean}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  openGlobalWordLookup(clean, e.currentTarget.getBoundingClientRect());
+                }}
+                className="rounded-xs px-[1px] -mx-[1px] cursor-pointer decoration-slate-400/70 dark:decoration-slate-500/70 decoration-dotted underline-offset-4 hover:underline hover:bg-blue-500/12 hover:text-blue-700 dark:hover:text-blue-300 active:bg-blue-500/20 transition-colors"
+              >
+                {seg}
+              </span>
+            );
+          }
+        }
+        return <React.Fragment key={idx}>{seg}</React.Fragment>;
+      })}
+    </span>
+  );
+};

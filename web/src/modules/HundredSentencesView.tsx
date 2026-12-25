@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { DualModeSentenceBuilder } from '../components/DualModeSentenceBuilder';
+import { LookupText } from '../components/LookupText';
 import { Tooltip } from '../components/Tooltip';
 import {
   loadHundredSentencesV6,
@@ -259,7 +260,9 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                 return (
                   <span key={i} className="mr-1.5 inline">
                     {backboneOn && role === 'modifier' && <span className="opacity-45">(</span>}
-                    <span className={cls}>{seg.text}</span>
+                    <span className={cls}>
+                      <LookupText text={seg.text} />
+                    </span>
                     {backboneOn && ROLE_LABELS[role] && role !== 'modifier' && (
                       <sup className="ml-0.5 px-1 rounded text-[10px] font-sans font-extrabold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 select-none">
                         {ROLE_LABELS[role]}

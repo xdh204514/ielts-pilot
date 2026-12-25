@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { LookupText } from '../../components/LookupText';
 import { db } from '../../db/db';
 import { playPronunciation } from '../../engine/audioEngine';
 import { analyzeSpeakingTranscript } from '../../engine/speakingMetrics';
@@ -178,7 +179,9 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
               </span>
             )}
           </div>
-          <div className="font-semibold text-slate-800 dark:text-slate-200">{slot.promptText}</div>
+          <div className="font-semibold text-slate-800 dark:text-slate-200">
+            <LookupText text={slot.promptText} />
+          </div>
           <div className="text-slate-500">{slot.hint}</div>
         </div>
 

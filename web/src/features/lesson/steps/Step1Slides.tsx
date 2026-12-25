@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { LookupText } from '../../../components/LookupText';
 import { playPronunciation } from '../../../engine/audioEngine';
 import { shuffleOptions } from '../../../engine/shuffle';
 import { playErrorThud, playKeyClick, playSuccessDing } from '../../../engine/soundEffects';
 import type { InteractiveLesson } from '../../../types/curriculum';
+import { SlideTutorDrawer } from './SlideTutorDrawer';
 
 const ROLE_CHIP_STYLES: Record<string, string> = {
   subject: 'bg-blue-600/12 text-blue-700 dark:text-blue-300 border-blue-500/35',
@@ -106,17 +108,25 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
       </div>
 
       <div className="space-y-3">
-        <h3 className="text-base sm:text-xl font-extrabold leading-snug">{currentSlide.headline}</h3>
-        <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 whitespace-pre-line leading-relaxed bg-slate-50/80 dark:bg-slate-950 p-4 rounded-2xl border border-slate-200/70 dark:border-slate-800">
-          {currentSlide.explanation}
+        <h3 className="text-base sm:text-xl font-extrabold leading-snug">
+          <LookupText text={currentSlide.headline} />
+        </h3>
+        <div className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-200 whitespace-pre-line leading-7 bg-slate-50/80 dark:bg-slate-950 p-4 sm:p-5 rounded-2xl border border-slate-200/70 dark:border-slate-800">
+          <LookupText text={currentSlide.explanation} />
         </div>
+
+        <SlideTutorDrawer
+          lessonTitle={`${lesson.lessonId} ${lesson.title}`}
+          slide={currentSlide}
+          onNotify={onNotify}
+        />
       </div>
 
       {currentSlide.visualExample && (
         <div className="p-4 sm:p-5 rounded-2xl border border-blue-500/25 bg-blue-600/5 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-extrabold text-blue-700 dark:text-blue-300">
-              🔬 结构透视例句
+              🔬 结构透视例句（点击任意单词查词）
             </span>
             <button
               type="button"
@@ -133,8 +143,8 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
             </button>
           </div>
 
-          <div className="text-sm sm:text-base font-serif font-medium leading-relaxed text-slate-900 dark:text-white">
-            {currentSlide.visualExample.sentence}
+          <div className="text-base sm:text-lg font-serif font-medium leading-relaxed text-slate-900 dark:text-white">
+            <LookupText text={currentSlide.visualExample.sentence} />
           </div>
 
           {currentSlide.visualExample.highlights.length > 0 && (
@@ -147,7 +157,9 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
                   }`}
                 >
                   <span className="font-extrabold">[{h.label}]</span>
-                  <span className="font-serif">{h.text}</span>
+                  <span className="font-serif">
+                    <LookupText text={h.text} />
+                  </span>
                 </div>
               ))}
             </div>
@@ -228,9 +240,9 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
           )}
 
           {slidePassed && (
-            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs leading-relaxed">
+            <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-xs sm:text-sm leading-relaxed">
               💡 <strong>点拨：</strong>
-              {currentSlide.quickCheck.why}
+              <LookupText text={currentSlide.quickCheck.why} />
             </div>
           )}
         </div>

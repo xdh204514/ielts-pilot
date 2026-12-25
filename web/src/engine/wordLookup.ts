@@ -1,0 +1,311 @@
+export interface LookupDictEntry {
+  p?: string; // IPA phonetic, e.g. "/fəˈtɒɡrəfi/"
+  s?: string; // Stressed syllable breakdown, e.g. "pho·TOG·ra·phy"
+  pos?: string; // Part of speech, e.g. "n. / v."
+  zh: string; // Concise Chinese definitions
+  cefr?: string; // CEFR level, e.g. "A1" .. "C2"
+  note?: string; // Optional usage / collocation / root tip
+}
+
+export interface LookupDictPack {
+  version: string;
+  entries: Record<string, LookupDictEntry>;
+  inflections: Record<string, [string, string]>; // inflected -> [lemma, grammarTag]
+}
+
+export interface WordLookupResult {
+  queryToken: string;
+  headword: string;
+  inflectionNote?: string;
+  phonetic: string;
+  syllables: string;
+  pos: string;
+  zh: string;
+  cefr: string;
+  note: string;
+  compoundParts?: Array<{ word: string; pos: string; zh: string }>;
+}
+
+export interface GlobalWordLookupPayload {
+  word: string;
+  anchorRect?: {
+    top: number;
+    left: number;
+    right: number;
+    bottom: number;
+    width: number;
+    height: number;
+  } | null;
+}
+
+type LookupOpenListener = (payload: GlobalWordLookupPayload) => void;
+const listeners = new Set<LookupOpenListener>();
+
+export function subscribeGlobalWordLookup(fn: LookupOpenListener): () => void {
+  listeners.add(fn);
+  return () => {
+    listeners.delete(fn);
+  };
+}
+
+export function openGlobalWordLookup(
+  rawWord: string,
+  rect?: DOMRect | GlobalWordLookupPayload['anchorRect'] | null
+): void {
+  const cleaned = sanitizeLookupToken(rawWord);
+  if (!cleaned) return;
+  const anchorRect = rect
+    ? {
+        top: rect.top,
+        left: rect.left,
+        right: rect.right,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height,
+      }
+    : null;
+  for (const fn of listeners) {
+    fn({ word: cleaned, anchorRect });
+  }
+}
+
+export function sanitizeLookupToken(raw: string): string {
+  if (!raw) return '';
+  const trimmed = raw
+    .trim()
+    .replace(/^[“”"‘’'([<{]+|[”"’')\]>.,!?;:/]+$/g, '')
+    .replace(/’/g, "'");
+  if (!/^[A-Za-z][A-Za-z'-]{0,28}$/.test(trimmed)) return '';
+  return trimmed;
+}
+
+let cachedDict: LookupDictPack | null = null;
+let inflightLoad: Promise<LookupDictPack> | null = null;
+
+export function injectLookupDictForTests(pack: LookupDictPack | null): void {
+  cachedDict = pack;
+  inflightLoad = null;
+}
+
+export async function loadLookupDictionary(): Promise<LookupDictPack> {
+  if (cachedDict) return cachedDict;
+  if (inflightLoad) return inflightLoad;
+  inflightLoad = fetch('./packs/lookup_dict.json')
+    .then(async (res) => {
+      if (!res.ok) throw new Error(`词典包加载失败 (${res.status})`);
+      const data = (await res.json()) as LookupDictPack;
+      cachedDict = data;
+      return data;
+    })
+    .finally(() => {
+      inflightLoad = null;
+    });
+  return inflightLoad;
+}
+
+const CLITIC_SUFFIXES: Array<[string, string]> = [
+  ["'s", '所有格 / 缩写'],
+  ["s'", '复数所有格'],
+  ["n't", '否定缩写'],
+  ["'re", '缩写 (+are)'],
+  ["'ve", '缩写 (+have)'],
+  ["'ll", '缩写 (+will)'],
+  ["'d", '缩写 (+would/had)'],
+  ["'m", '缩写 (+am)'],
+];
+
+function generateUkUsAlternates(word: string): string[] {
+  const alts: string[] = [];
+  const push = (w: string) => {
+    if (w && w !== word && !alts.includes(w)) alts.push(w);
+  };
+  if (word.endsWith('ise')) push(word.slice(0, -3) + 'ize');
+  if (word.endsWith('ize')) push(word.slice(0, -3) + 'ise');
+  if (word.endsWith('isation')) push(word.slice(0, -7) + 'ization');
+  if (word.endsWith('ization')) push(word.slice(0, -7) + 'isation');
+  if (word.endsWith('our') && word.length > 4) push(word.slice(0, -3) + 'or');
+  if (word.endsWith('or') && word.length > 4) push(word.slice(0, -2) + 'our');
+  if (word.endsWith('re') && word.length > 4) push(word.slice(0, -2) + 'er');
+  if (word.endsWith('ogue')) push(word.slice(0, -4) + 'og');
+  if (word.endsWith('amme')) push(word.slice(0, -4) + 'am');
+  return alts;
+}
+
+function generateSuffixCandidates(word: string): Array<[string, string]> {
+  const out: Array<[string, string]> = [];
+  const add = (cand: string, note: string) => {
+    if (cand.length >= 2 && !out.some((x) => x[0] === cand)) {
+      out.push([cand, note]);
+    }
+  };
+
+  // Clitics
+  for (const [suf, label] of CLITIC_SUFFIXES) {
+    if (word.endsWith(suf) && word.length > suf.length + 1) {
+      add(word.slice(0, -suf.length), label);
+    }
+  }
+
+  // Plurals / 3rd singular
+  if (word.endsWith('ies') && word.length > 4) {
+    add(word.slice(0, -3) + 'y', '复数 / 第三人称单数');
+  }
+  if (word.endsWith('ves') && word.length > 4) {
+    add(word.slice(0, -3) + 'f', '名词复数');
+    add(word.slice(0, -3) + 'fe', '名词复数');
+  }
+  if (word.endsWith('es') && word.length > 3) {
+    add(word.slice(0, -2), '复数 / 第三人称单数');
+    add(word.slice(0, -1), '复数 / 第三人称单数');
+  } else if (word.endsWith('s') && !word.endsWith('ss') && word.length > 2) {
+    add(word.slice(0, -1), '复数 / 第三人称单数');
+  }
+
+  // Past / participle (-ed)
+  if (word.endsWith('ied') && word.length > 4) {
+    add(word.slice(0, -3) + 'y', '过去式 / 过去分词');
+  } else if (word.endsWith('ed') && word.length > 3) {
+    const stem = word.slice(0, -2);
+    add(stem, '过去式 / 过去分词');
+    add(stem + 'e', '过去式 / 过去分词');
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      add(stem.slice(0, -1), '过去式 / 过去分词');
+    }
+  }
+
+  // Present participle / gerund (-ing)
+  if (word.endsWith('ing') && word.length > 4) {
+    const stem = word.slice(0, -3);
+    add(stem, '现在分词 / 动名词');
+    add(stem + 'e', '现在分词 / 动名词');
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      add(stem.slice(0, -1), '现在分词 / 动名词');
+    }
+  }
+
+  // Comparatives & adverbs
+  if (word.endsWith('ier') && word.length > 4) add(word.slice(0, -3) + 'y', '比较级');
+  if (word.endsWith('iest') && word.length > 5) add(word.slice(0, -4) + 'y', '最高级');
+  if (word.endsWith('er') && word.length > 4) {
+    const stem = word.slice(0, -2);
+    add(stem, '比较级 / 派生词');
+    add(stem + 'e', '比较级 / 派生词');
+    if (stem.length >= 3 && stem[stem.length - 1] === stem[stem.length - 2]) {
+      add(stem.slice(0, -1), '比较级');
+    }
+  }
+  if (word.endsWith('est') && word.length > 5) {
+    const stem = word.slice(0, -3);
+    add(stem, '最高级');
+    add(stem + 'e', '最高级');
+  }
+  if (word.endsWith('ily') && word.length > 4) {
+    add(word.slice(0, -3) + 'y', '副词派生 (-ly)');
+  } else if (word.endsWith('ly') && word.length > 4) {
+    add(word.slice(0, -2), '副词派生 (-ly)');
+  }
+
+  return out;
+}
+
+function toResult(
+  queryToken: string,
+  headword: string,
+  entry: LookupDictEntry,
+  inflectionNote?: string
+): WordLookupResult {
+  return {
+    queryToken,
+    headword,
+    inflectionNote,
+    phonetic: entry.p || '',
+    syllables: entry.s || headword,
+    pos: entry.pos || '',
+    zh: entry.zh,
+    cefr: entry.cefr || '',
+    note: entry.note || '',
+  };
+}
+
+export function resolveWordSync(
+  rawToken: string,
+  dict: LookupDictPack
+): WordLookupResult | null {
+  const clean = sanitizeLookupToken(rawToken);
+  if (!clean) return null;
+  const lower = clean.toLowerCase();
+
+  // 1. Direct exact headword match
+  if (dict.entries[lower]) {
+    return toResult(clean, lower, dict.entries[lower]);
+  }
+
+  // 2. Explicit irregular / precomputed inflection table
+  const inf = dict.inflections[lower];
+  if (inf && dict.entries[inf[0]]) {
+    return toResult(
+      clean,
+      inf[0],
+      dict.entries[inf[0]],
+      inf[0] !== lower ? inf[1] : undefined
+    );
+  }
+
+  // 3. UK <-> US spelling alternates
+  for (const alt of generateUkUsAlternates(lower)) {
+    if (dict.entries[alt]) {
+      return toResult(clean, alt, dict.entries[alt], '英美拼写同源');
+    }
+    const altInf = dict.inflections[alt];
+    if (altInf && dict.entries[altInf[0]]) {
+      return toResult(clean, altInf[0], dict.entries[altInf[0]], altInf[1]);
+    }
+  }
+
+  // 4. Rule-based morphological suffix stripping (plus UK/US alternates on stripped stem)
+  for (const [cand, note] of generateSuffixCandidates(lower)) {
+    if (dict.entries[cand]) {
+      return toResult(clean, cand, dict.entries[cand], note);
+    }
+    for (const alt of generateUkUsAlternates(cand)) {
+      if (dict.entries[alt]) {
+        return toResult(clean, alt, dict.entries[alt], note);
+      }
+    }
+  }
+
+  // 5. Hyphenated compound decomposition (e.g. "wind-borne" -> "wind" + "borne")
+  if (lower.includes('-')) {
+    const parts = lower.split('-').filter(Boolean);
+    const resolvedParts: Array<{ word: string; pos: string; zh: string }> = [];
+    for (const p of parts) {
+      const sub = resolveWordSync(p, dict);
+      if (sub) {
+        resolvedParts.push({ word: sub.headword, pos: sub.pos, zh: sub.zh });
+      }
+    }
+    if (resolvedParts.length >= 1) {
+      return {
+        queryToken: clean,
+        headword: lower,
+        inflectionNote: '复合构词拆解',
+        phonetic: '',
+        syllables: parts.join(' · '),
+        pos: '复合词',
+        zh: resolvedParts.map((r) => `${r.word}（${r.zh.split(/[；;，,]/)[0]}）`).join(' + '),
+        cefr: '',
+        note: '连字符复合词：可按前后词素组合理解整体含义',
+        compoundParts: resolvedParts,
+      };
+    }
+  }
+
+  return null;
+}
+
+export async function lookupEnglishWord(rawToken: string): Promise<WordLookupResult | null> {
+  const clean = sanitizeLookupToken(rawToken);
+  if (!clean) return null;
+  const dict = await loadLookupDictionary();
+  return resolveWordSync(clean, dict);
+}

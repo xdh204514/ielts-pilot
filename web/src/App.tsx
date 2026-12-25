@@ -20,6 +20,7 @@ import {
   type MeSectionId,
   type PracticeModuleId,
 } from './app/Router';
+import { GlobalWordLookupLayer } from './components/GlobalWordLookupLayer';
 import { IpadInstallBanner } from './components/IpadInstallBanner';
 import { Tooltip } from './components/Tooltip';
 import {
@@ -453,12 +454,16 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      <IpadInstallBanner
-        isTouchTablet={isTouchDevice}
-        isStandalone={isStandalone}
-        onNotify={notify}
-        onDataRestored={() => void refreshPlan(true)}
-      />
+      {!isImmersiveShell && (
+        <IpadInstallBanner
+          isTouchTablet={isTouchDevice}
+          isStandalone={isStandalone}
+          onNotify={notify}
+          onDataRestored={() => void refreshPlan(true)}
+        />
+      )}
+
+      <GlobalWordLookupLayer accent={profile?.accent || 'en-GB'} onNotify={notify} />
 
       {profile &&
         !profile.backupReminderDisabled &&
