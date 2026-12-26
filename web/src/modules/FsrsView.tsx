@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Check, Volume2 } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, PenLine, Volume2 } from 'lucide-react';
 import { AntiCheatKeyboard } from '../components/AntiCheatKeyboard';
+import { LocalGrammarHintsPanel } from '../components/LocalGrammarHintsPanel';
 import {
   computeRealtimeAtomWeakWeights,
   db,
@@ -10,6 +11,7 @@ import {
   recordMistakeEvent,
   recordPracticeActivity,
   setAtomCooldown,
+  updateCardMySentence,
   type AtomWeakSignal,
 } from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
@@ -154,6 +156,12 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const [showSpellHint, setShowSpellHint] = useState(false);
   const [showClozeHint, setShowClozeHint] = useState(false);
   const [liveRootInfo, setLiveRootInfo] = useState<RootLookupEntry | null>(null);
+  const [showMySentenceEditor, setShowMySentenceEditor] = useState(false);
+  const [mySentenceDraft, setMySentenceDraft] = useState('');
+  const [savingMySentence, setSavingMySentence] = useState(false);
+  const [expandedDeckCardId, setExpandedDeckCardId] = useState<string | null>(null);
+  const [deckSentenceDraft, setDeckSentenceDraft] = useState('');
+  const [savingDeckSentence, setSavingDeckSentence] = useState(false);
   const [spellOk, setSpellOk] = useState(true);
   const [shakeError, setShakeError] = useState(false);
   const [diffResult, setDiffResult] = useState<PureSpellDiffResult | null>(null);
@@ -242,6 +250,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     setShowSpellHint(false);
     setShowClozeHint(false);
     setLiveRootInfo(null);
+    setShowMySentenceEditor(false);
+    setMySentenceDraft(currentCard?.snapshot.mySentence || '');
+    setSavingMySentence(false);
   }, [currentCard?.cardId]);
 
   // Hydrate root lookup index STRICTLY AFTER flip (`flipped === true` per ADR-06 / Guardrails §1.1)
@@ -984,22 +995,120 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     </div>
                   )}
 
-                  {/* Multi-context Word Passport encounters (post-flip only) */}
-                  {currentCard.snapshot.encounters && currentCard.snapshot.encounters.length > 0 && (
-                    <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-1.5">
-                      <div className="font-bold text-slate-700 dark:text-slate-200">
-                        🛂 单词护照 · 历史偶遇语境
+                  {/* Multi-context Word Passport encounters + optional mySentence (strictly post-flip) */}
+                  <div
+                    data-fsrs-word-passport="true"
+                    className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-2.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                        <span>🛂 单词护照</span>
+                        {currentCard.snapshot.encounters && currentCard.snapshot.encounters.length > 0 && (
+                          <span className="px-1.5 py-0.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono text-[10px]">
+                            {currentCard.snapshot.encounters.length} / 5 语境
+                          </span>
+                        )}
                       </div>
-                      {currentCard.snapshot.encounters.map((enc, idx) => (
-                        <div key={idx} className="text-slate-600 dark:text-slate-300">
-                          <span className="font-semibold text-blue-600 dark:text-blue-400">
-                            [{enc.sourceLabel}]
-                          </span>{' '}
-                          {enc.sentence}
-                        </div>
-                      ))}
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (!showMySentenceEditor) {
+                            setMySentenceDraft(currentCard.snapshot.mySentence || '');
+                          }
+                          setShowMySentenceEditor((v) => !v);
+                        }}
+                        className="px-2.5 py-1 rounded-lg border border-blue-500/35 bg-blue-500/8 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1 hover:bg-blue-500/15 transition"
+                      >
+                        <PenLine className="w-3 h-3" />
+                        <span>
+                          {showMySentenceEditor
+                            ? '收起造句区'
+                            : currentCard.snapshot.mySentence
+                              ? '编辑我的例句'
+                              : '顺手造一句'}
+                        </span>
+                      </button>
                     </div>
-                  )}
+
+                    {currentCard.snapshot.encounters && currentCard.snapshot.encounters.length > 0 ? (
+                      <div className="space-y-1.5">
+                        {currentCard.snapshot.encounters.map((enc, idx) => (
+                          <div
+                            key={`${enc.addedAt}_${idx}`}
+                            className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-200 leading-relaxed"
+                          >
+                            <span className="inline-block px-1.5 py-0.5 mr-1.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 font-semibold text-[10px]">
+                              {enc.sourceLabel}
+                            </span>
+                            <span>{enc.sentence}</span>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="text-[11px] text-slate-500">
+                        在阅读、听力、词根或 BYOC 语料台查词/加词命中本词时，会自动追加真实偶遇原句（最多保留最近 5 条）。
+                      </div>
+                    )}
+
+                    {currentCard.snapshot.mySentence && !showMySentenceEditor && (
+                      <div
+                        data-fsrs-my-sentence="true"
+                        className="p-2.5 rounded-lg bg-emerald-500/8 border border-emerald-500/25 text-slate-700 dark:text-slate-200 space-y-1"
+                      >
+                        <div className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+                          ✍️ 我的自造例句
+                        </div>
+                        <div className="leading-relaxed">{currentCard.snapshot.mySentence}</div>
+                      </div>
+                    )}
+
+                    {showMySentenceEditor && (
+                      <div
+                        data-fsrs-my-sentence-editor="true"
+                        className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-blue-500/30 space-y-2.5"
+                      >
+                        <textarea
+                          rows={2}
+                          value={mySentenceDraft}
+                          onChange={(e) => setMySentenceDraft(e.target.value)}
+                          placeholder={`试着用 "${currentCard.snapshot.word}" 写一句贴合你工作/生活/雅思话题的英文例句...`}
+                          className="w-full p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs text-slate-800 dark:text-slate-100 focus:outline-none focus:border-blue-500"
+                        />
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-[11px] text-slate-400">
+                            可选自造句会随 V8 备份完整导出，翻面前绝不剧透
+                          </span>
+                          <button
+                            type="button"
+                            disabled={savingMySentence}
+                            onClick={async () => {
+                              setSavingMySentence(true);
+                              try {
+                                await updateCardMySentence(currentCard.cardId, mySentenceDraft);
+                                onNotify(
+                                  mySentenceDraft.trim()
+                                    ? `已保存「${currentCard.snapshot.word}」的自造例句至单词护照！`
+                                    : '已清空该词的自造例句。'
+                                );
+                                setShowMySentenceEditor(false);
+                              } finally {
+                                setSavingMySentence(false);
+                              }
+                            }}
+                            className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold disabled:opacity-40"
+                          >
+                            {savingMySentence ? '保存中...' : '保存我的例句'}
+                          </button>
+                        </div>
+                        <LocalGrammarHintsPanel
+                          key={`review_harper_${currentCard.cardId}`}
+                          text={mySentenceDraft}
+                          compact
+                          buttonLabel="🔍 Harper 检查我的造句"
+                        />
+                      </div>
+                    )}
+                  </div>
 
                   {/* FSRS Grade Buttons */}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
@@ -1101,46 +1210,142 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               {filteredDeckCards.map((c) => {
                 const st = classifyVocabRowStatus(c);
+                const isExpanded = expandedDeckCardId === c.cardId;
+                const encounterCount = c.snapshot.encounters?.length || 0;
                 return (
                   <div
                     key={c.cardId}
-                    className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-start justify-between gap-3 text-xs"
+                    className="p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-2.5 text-xs"
                   >
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="font-extrabold text-sm text-slate-900 dark:text-white truncate">
-                          {c.snapshot.word}
-                        </span>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500">
-                          {CARD_TYPE_LABELS[c.cardType]}
-                        </span>
-                        {c.snapshot.topicTag && (
-                          <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">
-                            {formatUnifiedTopicLabel(c.snapshot.topicTag)}
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span className="font-extrabold text-sm text-slate-900 dark:text-white truncate">
+                            {c.snapshot.word}
                           </span>
-                        )}
+                          <span className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[10px] font-bold text-slate-500">
+                            {CARD_TYPE_LABELS[c.cardType]}
+                          </span>
+                          {c.snapshot.topicTag && (
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">
+                              {formatUnifiedTopicLabel(c.snapshot.topicTag)}
+                            </span>
+                          )}
+                          {encounterCount > 0 && (
+                            <span className="px-1.5 py-0.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 text-[10px] font-semibold">
+                              🛂 {encounterCount} 语境
+                            </span>
+                          )}
+                          {c.snapshot.mySentence && (
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-600/10 text-emerald-700 dark:text-emerald-300 text-[10px] font-semibold">
+                              ✍️ 已造句
+                            </span>
+                          )}
+                        </div>
+                        <div className="text-slate-600 dark:text-slate-300 line-clamp-1">
+                          {c.snapshot.prompt}
+                        </div>
                       </div>
-                      <div className="text-slate-600 dark:text-slate-300 line-clamp-1">
-                        {c.snapshot.prompt}
+                      <div className="shrink-0 text-right space-y-1">
+                        <span
+                          className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${
+                            st === 'mastered'
+                              ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
+                              : 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
+                          }`}
+                        >
+                          {st === 'mastered' && <Check className="w-3 h-3" />}
+                          {st === 'mastered'
+                            ? `已稳固 (${Math.round(c.stability)}d)`
+                            : `复习中 (S=${Math.round(c.stability)}d)`}
+                        </span>
+                        <div className="text-[10px] text-slate-400">
+                          {c.due <= nowCutoff ? '今日到期' : formatNextDueLabel(c.due, nowCutoff)}
+                        </div>
                       </div>
                     </div>
-                    <div className="shrink-0 text-right space-y-1">
-                      <span
-                        className={`inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                          st === 'mastered'
-                            ? 'bg-emerald-500/12 text-emerald-700 dark:text-emerald-300'
-                            : 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
-                        }`}
+
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          if (isExpanded) {
+                            setExpandedDeckCardId(null);
+                          } else {
+                            setExpandedDeckCardId(c.cardId);
+                            setDeckSentenceDraft(c.snapshot.mySentence || '');
+                          }
+                        }}
+                        className="text-[11px] font-bold text-blue-600 dark:text-blue-400 inline-flex items-center gap-1 hover:underline"
                       >
-                        {st === 'mastered' && <Check className="w-3 h-3" />}
-                        {st === 'mastered'
-                          ? `已稳固 (${Math.round(c.stability)}d)`
-                          : `复习中 (S=${Math.round(c.stability)}d)`}
-                      </span>
-                      <div className="text-[10px] text-slate-400">
-                        {c.due <= nowCutoff ? '今日到期' : formatNextDueLabel(c.due, nowCutoff)}
-                      </div>
+                        <span>{isExpanded ? '收起单词护照' : '护照语境 / 造句'}</span>
+                        {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
+                      </button>
                     </div>
+
+                    {isExpanded && (
+                      <div className="pt-2 border-t border-slate-200/80 dark:border-slate-800 space-y-2.5">
+                        {c.snapshot.encounters && c.snapshot.encounters.length > 0 ? (
+                          <div className="space-y-1">
+                            <div className="font-bold text-slate-600 dark:text-slate-300 text-[11px]">
+                              🛂 偶遇语境（{c.snapshot.encounters.length} / 5）
+                            </div>
+                            {c.snapshot.encounters.map((enc, idx) => (
+                              <div
+                                key={`${enc.addedAt}_${idx}`}
+                                className="p-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 text-[11px] text-slate-700 dark:text-slate-200"
+                              >
+                                <span className="font-semibold text-blue-600 dark:text-blue-400">
+                                  [{enc.sourceLabel}]
+                                </span>{' '}
+                                {enc.sentence}
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <div className="text-[11px] text-slate-400">
+                            暂无跨模块偶遇原句记录。
+                          </div>
+                        )}
+
+                        <div className="space-y-2">
+                          <div className="font-bold text-slate-600 dark:text-slate-300 text-[11px]">
+                            ✍️ 顺手造一句（可选）
+                          </div>
+                          <textarea
+                            rows={2}
+                            value={deckSentenceDraft}
+                            onChange={(e) => setDeckSentenceDraft(e.target.value)}
+                            placeholder={`用 "${c.snapshot.word}" 写一句你自己的英文例句...`}
+                            className="w-full p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs"
+                          />
+                          <div className="flex justify-end">
+                            <button
+                              type="button"
+                              disabled={savingDeckSentence}
+                              onClick={async () => {
+                                setSavingDeckSentence(true);
+                                try {
+                                  await updateCardMySentence(c.cardId, deckSentenceDraft);
+                                  onNotify(`已更新「${c.snapshot.word}」的自造例句`);
+                                } finally {
+                                  setSavingDeckSentence(false);
+                                }
+                              }}
+                              className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-[11px] disabled:opacity-40"
+                            >
+                              {savingDeckSentence ? '保存中...' : '保存例句'}
+                            </button>
+                          </div>
+                          <LocalGrammarHintsPanel
+                            key={`deck_harper_${c.cardId}`}
+                            text={deckSentenceDraft}
+                            compact
+                            buttonLabel="🔍 Harper 检查我的造句"
+                          />
+                        </div>
+                      </div>
+                    )}
                   </div>
                 );
               })}

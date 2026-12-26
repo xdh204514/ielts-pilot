@@ -1,0 +1,16 @@
+{
+  "itemId": "al_p3_01",
+  "contentHash": "7f04f98755452a7d581cb728b21ff7f1a55c7f9dd1d5c68106245028ccc55247",
+  "riskLevel": "high",
+  "category": "v82_academic_listening",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": true,
+  "cacheHit": true,
+  "reviewMode": "cache",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

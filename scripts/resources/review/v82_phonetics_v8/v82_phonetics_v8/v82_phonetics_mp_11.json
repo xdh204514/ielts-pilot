@@ -1,0 +1,16 @@
+{
+  "itemId": "v82_phonetics:mp_11",
+  "contentHash": "40d1dddf7ebbb4b9026af74ceb941c000498b256e98577ffa9b29afd7d2b0ae9",
+  "riskLevel": "low",
+  "category": "v82_minimal_pair_group",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": true,
+  "reviewMode": "cache",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

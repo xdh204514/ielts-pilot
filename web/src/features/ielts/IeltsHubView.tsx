@@ -29,6 +29,9 @@ const WritingView = lazyWithRetry(() =>
 const SpeakingView = lazyWithRetry(() =>
   import('../../modules/SpeakingView').then((m) => ({ default: m.SpeakingView }))
 );
+const AcademicListeningPanel = lazyWithRetry(() =>
+  import('./AcademicListeningPanel').then((m) => ({ default: m.AcademicListeningPanel }))
+);
 
 interface IeltsHubViewProps {
   skill: IeltsSkillTabId;
@@ -73,7 +76,7 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
   const [drillsPack, setDrillsPack] = useState<V8IeltsDrillsPack | null>(null);
   const [showGuides, setShowGuides] = useState(false);
   const [activeGuideIdx, setActiveGuideIdx] = useState(0);
-  const [skillMode, setSkillMode] = useState<'arena' | 'drills'>('arena');
+  const [skillMode, setSkillMode] = useState<'arena' | 'part34' | 'drills'>('arena');
   const [activeDrillIdx, setActiveDrillIdx] = useState(0);
   const [drillSolved, setDrillSolved] = useState(false);
 
@@ -187,7 +190,7 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
         <div className="space-y-4">
           {/* Top toolbar: Mode switch + Collapsible Exam Guide Card */}
           <div className="flex flex-wrap items-center justify-between gap-2.5">
-            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
+            <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold gap-0.5">
               <button
                 type="button"
                 onClick={() => setSkillMode('arena')}
@@ -197,6 +200,17 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
               >
                 核心工坊专项
               </button>
+              {skill === 'listening' && (
+                <button
+                  type="button"
+                  onClick={() => setSkillMode('part34')}
+                  className={`px-3.5 py-1.5 rounded-lg ${
+                    skillMode === 'part34' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+                  }`}
+                >
+                  🎧 Part 3/4 学术精听
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setSkillMode('drills')}
@@ -279,6 +293,16 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
               )}
               {skill === 'writing' && <WritingView onNotify={onNotify} />}
               {skill === 'speaking' && <SpeakingView onNotify={onNotify} />}
+            </Suspense>
+          )}
+
+          {/* Mode A2: V8.2 Academic Listening Part 3/4 Coherent Passages */}
+          {skill === 'listening' && skillMode === 'part34' && (
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 Part 3/4 学术精听工坊...</div>}>
+              <AcademicListeningPanel
+                useSoftKeyboard={useSoftKeyboard}
+                onNotify={onNotify}
+              />
             </Suspense>
           )}
 

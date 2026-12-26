@@ -1,0 +1,48 @@
+{
+  "itemId": "v82_phonetics:mp_04",
+  "contentHash": "d9caebb867302e4b4ae5d84b987de6bd5a4a958b0267c42961fdc2512f5356d5",
+  "riskLevel": "low",
+  "category": "v82_minimal_pair_group",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "UK IPA transcriptions (/vest/, /west/, /viːl/, /wiːl/, /vet/, /wet/, /vɜːs/, /wɜːs/) are accurate for standard non-rhotic UK pronunciation and consistently reflect the /v/ vs /w/ contrast.",
+            "All eight words are common, everyday or IELTS-relevant vocabulary with clean, natural Chinese glosses.",
+            "The tip gives clear, practical articulatory guidance targeting a known Chinese-learner confusion (/v/ vs /w/) without leaking targetSide."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 136,
+          "raw": {
+            "fix": "",
+            "id": "v82_phonetics:mp_04",
+            "reasons": [
+              "UK IPA transcriptions (/vest/, /west/, /viːl/, /wiːl/, /vet/, /wet/, /vɜːs/, /wɜːs/) are accurate for standard non-rhotic UK pronunciation and consistently reflect the /v/ vs /w/ contrast.",
+              "All eight words are common, everyday or IELTS-relevant vocabulary with clean, natural Chinese glosses.",
+              "The tip gives clear, practical articulatory guidance targeting a known Chinese-learner confusion (/v/ vs /w/) without leaking targetSide."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

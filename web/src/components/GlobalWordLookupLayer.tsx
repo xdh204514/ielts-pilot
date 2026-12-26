@@ -2,10 +2,12 @@ import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from
 import { createPortal } from 'react-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { BookPlus, Check, Search, Turtle, Volume2, X } from 'lucide-react';
-import { addOrGetFsrsCard, db } from '../db/db';
+import { addOrGetFsrsCard, appendWordEncounter, db } from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
 import { playSuccessDing } from '../engine/soundEffects';
 import {
+  extractSentenceContainingWord,
+  inferLookupSourceLabelFromContext,
   lookupEnglishWord,
   sanitizeLookupToken,
   subscribeGlobalWordLookup,
@@ -32,9 +34,25 @@ function isInsideForbiddenLookupZone(node: Node | null): boolean {
   return false;
 }
 
+function extractContextMetaFromNode(
+  node: Node | null,
+  word: string
+): { contextSentence?: string; sourceLabel: string } {
+  const el = node instanceof HTMLElement ? node : node?.parentElement || null;
+  const sourceLabel = inferLookupSourceLabelFromContext(el);
+  const block = el?.closest('p, li, blockquote, td, article, section, [data-lookup-block="true"], div') as
+    | HTMLElement
+    | null;
+  const rawText = block?.textContent || el?.textContent || '';
+  const contextSentence = extractSentenceContainingWord(rawText, word);
+  return { contextSentence, sourceLabel };
+}
+
 function extractWordAtPoint(clientX: number, clientY: number): {
   word: string;
   rect: DOMRect | null;
+  contextSentence?: string;
+  sourceLabel?: string;
 } | null {
   if (typeof document === 'undefined') return null;
   const hit = document.elementFromPoint(clientX, clientY) as HTMLElement | null;
@@ -43,11 +61,15 @@ function extractWordAtPoint(clientX: number, clientY: number): {
   // 1. Direct LookupText or reading token element
   const explicitWord = hit.getAttribute('data-lookup-word');
   if (explicitWord) {
-    return { word: explicitWord, rect: hit.getBoundingClientRect() };
+    const meta = extractContextMetaFromNode(hit, explicitWord);
+    return { word: explicitWord, rect: hit.getBoundingClientRect(), ...meta };
   }
   if (hit.hasAttribute('data-read-token')) {
     const clean = sanitizeLookupToken(hit.textContent || '');
-    if (clean) return { word: clean, rect: hit.getBoundingClientRect() };
+    if (clean) {
+      const meta = extractContextMetaFromNode(hit, clean);
+      return { word: clean, rect: hit.getBoundingClientRect(), ...meta };
+    }
   }
 
   // 2. Caret word extraction from text node at (clientX, clientY)
@@ -80,7 +102,8 @@ function extractWordAtPoint(clientX: number, clientY: number): {
     while (e < txt.length && /[A-Za-z'’-]/.test(txt[e])) e++;
     const clean = sanitizeLookupToken(txt.slice(s, e));
     if (clean && clean.length >= 2) {
-      return { word: clean, rect: hit.getBoundingClientRect() };
+      const meta = extractContextMetaFromNode(textNode, clean);
+      return { word: clean, rect: hit.getBoundingClientRect(), ...meta };
     }
   }
 
@@ -101,12 +124,16 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     top: number;
     left: number;
     rect: DOMRect;
+    contextSentence?: string;
+    sourceLabel?: string;
   } | null>(null);
   const [popoverPos, setPopoverPos] = useState<{ top: number; left: number } | null>(null);
+  const [passportRecordedCount, setPassportRecordedCount] = useState<number | null>(null);
 
   const cardRef = useRef<HTMLDivElement | null>(null);
   const longPressTimerRef = useRef<number | null>(null);
   const pressOriginRef = useRef<{ x: number; y: number } | null>(null);
+  const lastRecordedKeyRef = useRef<string>('');
 
   const targetItemId = result ? `lookup_vocab:${result.headword}` : '';
   const existingCard = useLiveQuery(
@@ -118,16 +145,54 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
         .first();
       if (byLookup) return byLookup;
       const vocabCards = await db.fsrsCards.where('cardType').equals('vocab').toArray();
-      return vocabCards.find(
-        (c) => (c.snapshot.answers[0] || '').toLowerCase() === result.headword.toLowerCase()
+      const matchedVocab = vocabCards.find(
+        (c) =>
+          (c.snapshot.word || '').toLowerCase() === result.headword.toLowerCase() ||
+          (c.snapshot.answers[0] || '').toLowerCase() === result.headword.toLowerCase()
+      );
+      if (matchedVocab) return matchedVocab;
+      const spellCards = await db.fsrsCards.where('cardType').equals('spell').toArray();
+      return spellCards.find(
+        (c) =>
+          (c.snapshot.word || '').toLowerCase() === result.headword.toLowerCase() ||
+          (c.snapshot.answers[0] || '').toLowerCase() === result.headword.toLowerCase()
       );
     },
     [result?.headword]
   );
 
+  // V8.2 Word Passport: auto-append real encounter context whenever lookup hits an existing FSRS card
+  useEffect(() => {
+    if (!existingCard || !activeQuery?.contextSentence) {
+      setPassportRecordedCount(null);
+      return;
+    }
+    const cleanSent = activeQuery.contextSentence.trim();
+    if (!cleanSent) return;
+    const dedupeKey = `${existingCard.cardId}::${cleanSent.toLowerCase()}`;
+    if (lastRecordedKeyRef.current === dedupeKey) return;
+    lastRecordedKeyRef.current = dedupeKey;
+
+    let alive = true;
+    void appendWordEncounter(existingCard.cardId, {
+      sourceLabel: activeQuery.sourceLabel || inferLookupSourceLabelFromContext(null),
+      sentence: cleanSent,
+    })
+      .then((updated) => {
+        if (alive && updated) {
+          setPassportRecordedCount((updated.snapshot.encounters || []).length);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [existingCard?.cardId, activeQuery?.contextSentence, activeQuery?.sourceLabel]);
+
   const openCardForWord = useCallback((payload: GlobalWordLookupPayload) => {
     setSelectionChip(null);
     setPlayingSpeed(null);
+    setPassportRecordedCount(null);
     setActiveQuery(payload);
     setLoading(true);
     void lookupEnglishWord(payload.word)
@@ -158,9 +223,12 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       const clean = sanitizeLookupToken(raw.replace(/·/g, ''));
       if (clean && clean.length >= 2) {
         const range = sel && sel.rangeCount > 0 ? sel.getRangeAt(0) : null;
+        const meta = extractContextMetaFromNode(e.target as Node | null, clean);
         openCardForWord({
           word: clean,
           anchorRect: range ? range.getBoundingClientRect() : null,
+          contextSentence: meta.contextSentence,
+          sourceLabel: meta.sourceLabel,
         });
       }
     };
@@ -178,7 +246,12 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
         longPressTimerRef.current = window.setTimeout(() => {
           const hit = extractWordAtPoint(e.clientX, e.clientY);
           if (hit) {
-            openCardForWord({ word: hit.word, anchorRect: hit.rect });
+            openCardForWord({
+              word: hit.word,
+              anchorRect: hit.rect,
+              contextSentence: hit.contextSentence,
+              sourceLabel: hit.sourceLabel,
+            });
           }
         }, 460);
       }
@@ -204,11 +277,14 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
         if (!clean || clean.length < 2) return;
         const rect = sel.getRangeAt(0).getBoundingClientRect();
         if (rect.width === 0 && rect.height === 0) return;
+        const meta = extractContextMetaFromNode(sel.anchorNode, clean);
         setSelectionChip({
           word: clean,
           top: Math.max(12, rect.top - 40),
           left: Math.min(window.innerWidth - 110, Math.max(12, rect.left + rect.width / 2 - 48)),
           rect,
+          contextSentence: meta.contextSentence,
+          sourceLabel: meta.sourceLabel,
         });
       }, 40);
     };
@@ -270,9 +346,12 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   const handleEnrollWord = async () => {
     if (!result) return;
     const word = result.headword;
-    await addOrGetFsrsCard({
-      source: 'lookup_dict',
+    const resolvedSource = activeQuery?.sourceLabel || inferLookupSourceLabelFromContext(null);
+    const contextSentence = activeQuery?.contextSentence?.trim() || undefined;
+    const res = await addOrGetFsrsCard({
+      source: resolvedSource,
       itemId: targetItemId,
+      cardType: 'vocab',
       snapshot: {
         word,
         cardKind: 'reading_synonym',
@@ -281,6 +360,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
         phonetic: result.phonetic || undefined,
         pos: result.pos || undefined,
         zhHint: result.zh,
+        contextSentence,
         syllables: result.syllables && result.syllables !== word ? result.syllables.split('·') : undefined,
         morphemeTip: result.note || undefined,
         rootFormula: result.rootInfo
@@ -289,10 +369,17 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
         rootSiblings: result.rootInfo?.siblings,
         detail: `${result.pos ? `${result.pos} ` : ''}${result.zh}${result.note ? ` · ${result.note}` : ''}`,
       },
+      encounter: contextSentence
+        ? { sourceLabel: resolvedSource, sentence: contextSentence }
+        : undefined,
     });
     playSuccessDing();
     onCardEnrolled?.();
-    onNotify(`已将「${word}」加入我的背词复习库（今日待复习已同步更新）`);
+    onNotify(
+      res.created
+        ? `已将「${word}」加入我的背词复习库（今日待复习已同步更新）`
+        : `「${word}」已在复习库，已将本次偶遇原句记入单词护照！`
+    );
   };
 
   if (typeof document === 'undefined') return null;
@@ -306,7 +393,12 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
           data-word-lookup-card="true"
           style={{ top: `${selectionChip.top}px`, left: `${selectionChip.left}px` }}
           onClick={() =>
-            openCardForWord({ word: selectionChip.word, anchorRect: selectionChip.rect })
+            openCardForWord({
+              word: selectionChip.word,
+              anchorRect: selectionChip.rect,
+              contextSentence: selectionChip.contextSentence,
+              sourceLabel: selectionChip.sourceLabel,
+            })
           }
           className="fixed z-[108] px-3 py-1.5 rounded-full bg-slate-900 dark:bg-blue-600 text-white text-xs font-bold shadow-xl inline-flex items-center gap-1.5 animate-fade-up"
         >
@@ -486,6 +578,15 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                 {result.note && (
                   <div className="text-xs text-slate-600 dark:text-slate-300 bg-amber-500/8 border border-amber-500/20 rounded-xl px-3 py-2 leading-relaxed">
                     用法提示：{result.note}
+                  </div>
+                )}
+
+                {existingCard && passportRecordedCount !== null && (
+                  <div
+                    data-lookup-passport-toast="true"
+                    className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-3 py-2"
+                  >
+                    🛂 单词护照已自动收录本次偶遇原句（共 {passportRecordedCount} / 5 条语境）
                   </div>
                 )}
 

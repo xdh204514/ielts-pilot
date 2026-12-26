@@ -35,6 +35,12 @@ const QuickVocabScreener = lazyWithRetry(() =>
 const RootsWorkshopView = lazyWithRetry(() =>
   import('./RootsWorkshopView').then((m) => ({ default: m.RootsWorkshopView }))
 );
+const ByocStudioView = lazyWithRetry(() =>
+  import('./ByocStudioView').then((m) => ({ default: m.ByocStudioView }))
+);
+const PhoneticsClinicPanel = lazyWithRetry(() =>
+  import('./PhoneticsClinicPanel').then((m) => ({ default: m.PhoneticsClinicPanel }))
+);
 
 interface FoundationHubViewProps {
   tab: FoundationTabId;
@@ -53,8 +59,8 @@ const FOUNDATION_TABS: Array<{
   desc: string;
 }> = [
   { id: 'vocab', Icon: BookOpen, label: '词汇阶梯', desc: 'NGSL→NAWL 三阶选词进水口 · 快筛唤醒 · 词根 · 同义 · 词伙' },
-  { id: 'clinic', Icon: Stethoscope, label: '听辨与句法诊所', desc: '6 拼写红线 · 百句剥壳树 · 5 中式输出排雷卡' },
-  { id: 'immersion', Icon: Headphones, label: '真实语境输入', desc: '《走遍美国》情景剧场 · 个人英文书签库' },
+  { id: 'clinic', Icon: Stethoscope, label: '听辨与句法诊所', desc: '6 拼写红线 · 14 组辨音与重音卡 · 百句剥壳树 · 5 排雷卡' },
+  { id: 'immersion', Icon: Headphones, label: '真实语境输入', desc: '《走遍美国》情景剧场 · 个人英文书签库 · BYOC 语料吸收台' },
 ];
 
 /**
@@ -91,8 +97,22 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
       setVocabPane(sub);
     }
   }, [sub]);
-  const [immersionPane, setImmersionPane] = useState<'fausa' | 'vault'>('fausa');
-  const [clinicView, setClinicView] = useState<'overview' | 'sentences100'>('overview');
+  const [immersionPane, setImmersionPane] = useState<'fausa' | 'vault' | 'byoc'>(
+    sub === 'byoc' ? 'byoc' : sub === 'vault' ? 'vault' : 'fausa'
+  );
+  useEffect(() => {
+    if (sub === 'byoc' || sub === 'vault' || sub === 'fausa') {
+      setImmersionPane(sub);
+    }
+  }, [sub]);
+  const [clinicView, setClinicView] = useState<'overview' | 'phonetics' | 'sentences100'>(
+    sub === 'phonetics' ? 'phonetics' : sub === 'sentences100' ? 'sentences100' : 'overview'
+  );
+  useEffect(() => {
+    if (sub === 'phonetics' || sub === 'sentences100' || sub === 'overview') {
+      setClinicView(sub);
+    }
+  }, [sub]);
 
   const [spellingUnits, setSpellingUnits] = useState<ClinicSpellingUnit[]>([]);
   const [outputCards, setOutputCards] = useState<ClinicOutputCard[]>([]);
@@ -470,7 +490,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
       {tab === 'clinic' && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
+            <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold gap-0.5">
               <button
                 type="button"
                 onClick={() => setClinicView('overview')}
@@ -478,7 +498,16 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   clinicView === 'overview' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
                 }`}
               >
-                红线诊所总览（{spellingUnits.length + outputCards.length} 微单元）
+                红线诊所总览（{spellingUnits.length + outputCards.length + 1} 微单元）
+              </button>
+              <button
+                type="button"
+                onClick={() => setClinicView('phonetics')}
+                className={`px-3 py-1.5 rounded-lg ${
+                  clinicView === 'phonetics' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+                }`}
+              >
+                🎧 辨音与重音速查（14 组 + 4 律）
               </button>
               <button
                 type="button"
@@ -496,7 +525,32 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
             <div className="space-y-6">
               <div className="space-y-3">
                 <div className="text-sm font-extrabold flex items-center gap-2">
-                  <span>🎧 听辨与拼写红线诊所（6 微单元 · 激活 672 词 11 类机械标签）</span>
+                  <span>🎧 听辨与拼写红线诊所（6 拼写微单元 + 最小对立音与重音速查）</span>
+                </div>
+                {/* V8.2 Phonetics Depth Entry Card */}
+                <div className="p-4 rounded-2xl border border-violet-500/35 bg-violet-50/50 dark:bg-violet-950/20 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-extrabold text-sm text-violet-900 dark:text-violet-200">
+                        最小对立音辨音与重音速查（14 组辨音 + 4 条重音律）
+                      </span>
+                      {atomStatusMap.get('atom:clinic:phonetics_minimal_pairs')?.status === 'mastered' && (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">
+                          已通关
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-slate-600 dark:text-slate-300">
+                      精准攻克 /iː/ vs /ɪ/、/æ/ vs /e/、/θ/ vs /s/、/v/ vs /w/、-teen vs -ty 等 14 组高频辨音痛点，附 4 条音节重音速查卡。
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setClinicView('phonetics')}
+                    className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold shrink-0"
+                  >
+                    进入辨音与重音诊所 →
+                  </button>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {spellingUnits.map((u) => {
@@ -582,6 +636,13 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 </div>
               )}
             </div>
+          ) : clinicView === 'phonetics' ? (
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载辨音与重音诊所...</div>}>
+              <PhoneticsClinicPanel
+                onBack={() => setClinicView('overview')}
+                onNotify={onNotify}
+              />
+            </Suspense>
           ) : (
             <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载百句长难句树...</div>}>
               <HundredSentencesView />
@@ -590,10 +651,10 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         </div>
       )}
 
-      {/* 3. AUTHENTIC IMMERSION (FAUSA + Bookmark Vault) */}
+      {/* 3. AUTHENTIC IMMERSION (FAUSA + Bookmark Vault + BYOC Studio) */}
       {tab === 'immersion' && (
         <div className="space-y-4">
-          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold">
+          <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold gap-0.5">
             <button
               type="button"
               onClick={() => setImmersionPane('fausa')}
@@ -602,6 +663,15 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
               }`}
             >
               《走遍美国》情景剧场（全 26 集）
+            </button>
+            <button
+              type="button"
+              onClick={() => setImmersionPane('byoc')}
+              className={`px-3.5 py-1.5 rounded-lg ${
+                immersionPane === 'byoc' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+              }`}
+            >
+              ✨ BYOC 个人语料吸收台
             </button>
             <button
               type="button"
@@ -621,6 +691,8 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 onSelectActRoute={(actId) => onSelectFausaAct(actId)}
                 onNotify={onNotify}
               />
+            ) : immersionPane === 'byoc' ? (
+              <ByocStudioView onNotify={onNotify} />
             ) : (
               <BookmarkVaultView onNotify={onNotify} />
             )}

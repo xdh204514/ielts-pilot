@@ -6,6 +6,7 @@ export interface DrillComponentProps<K extends DrillKind = DrillKind> {
   drill: Extract<ScaffoldedDrill, { kind: K }>;
   drillIndex: number;
   lessonId: string;
+  spriteStageId?: string;
   attemptNumber?: number;
   isActive?: boolean;
   externalKeyboardDetected?: boolean;

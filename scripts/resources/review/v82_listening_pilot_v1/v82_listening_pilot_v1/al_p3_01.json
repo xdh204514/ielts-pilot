@@ -1,0 +1,123 @@
+{
+  "itemId": "al_p3_01",
+  "contentHash": "7f04f98755452a7d581cb728b21ff7f1a55c7f9dd1d5c68106245028ccc55247",
+  "riskLevel": "high",
+  "category": "v82_academic_listening",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Realistic Part 3 academic fieldwork discussion featuring clear multi-option distractors, peer challenges, and explicit agreement shifts across all five questions (e.g., tidal currents vs. floating seaweed; 20 cm and 2 cm rejected before agreeing on 5 cm; paper filters/oven rejected for salt-water flotation; fleece jackets vs. plain cotton coats; table/bar chart vs. annotated estuary diagram).",
+            "All five questions follow strict chronological order (turns 1, 4, 6, 7, 8), have unambiguous single answers matching the provided answer keys and verbatim evidence quotes, and maintain consistent British English and speaker attribution.",
+            "Gap-completion items (cotton, diagram) are exact verbatim single-word extractions from the script that fit grammatically and reinforce authentic IELTS traps (distractor avoidance, double-consonant spelling, and word-limit discipline)."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 220,
+          "raw": {
+            "fix": "",
+            "id": "al_p3_01",
+            "reasons": [
+              "Realistic Part 3 academic fieldwork discussion featuring clear multi-option distractors, peer challenges, and explicit agreement shifts across all five questions (e.g., tidal currents vs. floating seaweed; 20 cm and 2 cm rejected before agreeing on 5 cm; paper filters/oven rejected for salt-water flotation; fleece jackets vs. plain cotton coats; table/bar chart vs. annotated estuary diagram).",
+              "All five questions follow strict chronological order (turns 1, 4, 6, 7, 8), have unambiguous single answers matching the provided answer keys and verbatim evidence quotes, and maintain consistent British English and speaker attribution.",
+              "Gap-completion items (cotton, diagram) are exact verbatim single-word extractions from the script that fit grammatically and reinforce authentic IELTS traps (distractor avoidance, double-consonant spelling, and word-limit discipline)."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Unnatural uncontracted spoken register for a Part 3 student conversation: using formal 'Let us agree on...' (t5) and 'Let us organise...' (t9), alongside zero contractions ('I have been', 'I will'), sounds stiff/textbook-like and archaic when read aloud by Kokoro TTS rather than authentic British peer speech.",
+            "Syntactic/tense mismatch in t6: 'In our undergraduate programme, we poured wet mud straight through paper filters, or we could dry the samples in an oven first' awkwardly joins a past-tense recollection with a present modal suggestion via 'or'.",
+            "Minor unidiomatic spoken phrasing in t1 ('thanks for meeting at the research centre' omits 'me'/'up') and t8 ('plain cotton coats' instead of 'plain cotton lab coats' in a laboratory context)."
+          ],
+          "fix": "Revise the Part 3 dialogue into natural spoken British English for two university peers (and update matching evidenceQuotes/prompts/tutorGuides): (1) Replace stiff uncontracted peer speech with natural contractions throughout: t1 'thanks for meeting me at the research centre... I've been reviewing'; t5 'Let's agree on five centimetres instead...' (also update q02.evidenceQuote and q02.tutorGuide.stepByStep); t9 'Let's organise our results into a single annotated estuary diagram instead.' (also update q05.evidenceQuote); t10 'I'll add the colour key...'. (2) Fix the tense/clause splice in t6 ('In our undergraduate programme, we poured..., or we could dry...') to parallel spoken syntax, e.g., 'On our undergraduate course, we used to pour wet mud straight through paper filters—we could try that, or we could dry the samples in an oven first.' (3) In t8, replace 'so we must wear plain cotton coats instead' with more idiomatic lab phrasing such as 'so we'll need to wear plain cotton lab coats instead' (and update q04.prompt to 'plain ______ lab coats', q04.evidenceQuote, and q04.explanationZh accordingly).",
+          "model": "inherit",
+          "tokens": 293,
+          "raw": {
+            "fix": "Revise the Part 3 dialogue into natural spoken British English for two university peers (and update matching evidenceQuotes/prompts/tutorGuides): (1) Replace stiff uncontracted peer speech with natural contractions throughout: t1 'thanks for meeting me at the research centre... I've been reviewing'; t5 'Let's agree on five centimetres instead...' (also update q02.evidenceQuote and q02.tutorGuide.stepByStep); t9 'Let's organise our results into a single annotated estuary diagram instead.' (also update q05.evidenceQuote); t10 'I'll add the colour key...'. (2) Fix the tense/clause splice in t6 ('In our undergraduate programme, we poured..., or we could dry...') to parallel spoken syntax, e.g., 'On our undergraduate course, we used to pour wet mud straight through paper filters—we could try that, or we could dry the samples in an oven first.' (3) In t8, replace 'so we must wear plain cotton coats instead' with more idiomatic lab phrasing such as 'so we'll need to wear plain cotton lab coats instead' (and update q04.prompt to 'plain ______ lab coats', q04.evidenceQuote, and q04.explanationZh accordingly).",
+            "id": "al_p3_01",
+            "reasons": [
+              "Unnatural uncontracted spoken register for a Part 3 student conversation: using formal 'Let us agree on...' (t5) and 'Let us organise...' (t9), alongside zero contractions ('I have been', 'I will'), sounds stiff/textbook-like and archaic when read aloud by Kokoro TTS rather than authentic British peer speech.",
+              "Syntactic/tense mismatch in t6: 'In our undergraduate programme, we poured wet mud straight through paper filters, or we could dry the samples in an oven first' awkwardly joins a past-tense recollection with a present modal suggestion via 'or'.",
+              "Minor unidiomatic spoken phrasing in t1 ('thanks for meeting at the research centre' omits 'me'/'up') and t8 ('plain cotton coats' instead of 'plain cotton lab coats' in a laboratory context)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "All five answer keys are unambiguous, verbatim/accurately paraphrased from the script, and matched to exact evidenceTurnIndex quotes.",
+            "distractorNoteZh, explanationZh, and tutorGuide clearly unpack every Part 3 negotiation and self-correction trap (tidal currents vs. floating seaweed, 20 cm/2 cm vs. 5 cm, paper filter/oven vs. salt water, fleece vs. cotton, table/bar chart vs. diagram) and highlight real-time signposts ('Actually', 'The real problem was', 'Let us agree on', 'avoid ... so we must wear ... instead').",
+            "B1->B2 learner support is practical and targeted, addressing key paraphrases ('clogging' -> 'blocked', 'buoyant'), double-consonant spelling ('cotton'), and ONE WORD ONLY discipline ('diagram' without repeating 'estuary'), backed by intuitive Chinese analogies."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 237,
+          "raw": {
+            "fix": "",
+            "id": "al_p3_01",
+            "reasons": [
+              "All five answer keys are unambiguous, verbatim/accurately paraphrased from the script, and matched to exact evidenceTurnIndex quotes.",
+              "distractorNoteZh, explanationZh, and tutorGuide clearly unpack every Part 3 negotiation and self-correction trap (tidal currents vs. floating seaweed, 20 cm/2 cm vs. 5 cm, paper filter/oven vs. salt water, fleece vs. cotton, table/bar chart vs. diagram) and highlight real-time signposts ('Actually', 'The real problem was', 'Let us agree on', 'avoid ... so we must wear ... instead').",
+              "B1->B2 learner support is practical and targeted, addressing key paraphrases ('clogging' -> 'blocked', 'buoyant'), double-consonant spelling ('cotton'), and ONE WORD ONLY discipline ('diagram' without repeating 'estuary'), backed by intuitive Chinese analogies."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Consistent en-GB spelling and academic spoken register throughout (centre, harbour, fibres, centimetres, programme, analyse, behaviour, organise, colour, metres) with natural phrasing and spelled-out numerals well suited to Kokoro TTS.",
+            "Zero Chinglish, grammar defects, or answer ambiguity across all five questions; distractors, evidence quotes, turn indices, and word-limit constraints align accurately with the transcript."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 129,
+          "raw": {
+            "fix": "",
+            "id": "al_p3_01",
+            "reasons": [
+              "Consistent en-GB spelling and academic spoken register throughout (centre, harbour, fibres, centimetres, programme, analyse, behaviour, organise, colour, metres) with natural phrasing and spelled-out numerals well suited to Kokoro TTS.",
+              "Zero Chinglish, grammar defects, or answer ambiguity across all five questions; distractors, evidence quotes, turn indices, and word-limit constraints align accurately with the transcript."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

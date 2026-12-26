@@ -186,7 +186,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
       .map((m) => m.word)
       .filter((w) => w !== mem.word)
       .slice(0, 4);
-    await addOrGetFsrsCard({
+    const res = await addOrGetFsrsCard({
       itemId: `root_mem:${mem.word.toLowerCase()}`,
       source: `词根工坊 · ${activeFamily.root}`,
       cardType: 'vocab',
@@ -201,10 +201,17 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
         rootFormula: `${activeFamily.root}（${activeFamily.coreMeaningZh}）· ${mem.formula}`,
         rootSiblings: siblings,
       },
+      encounter: mem.exampleEn
+        ? { sourceLabel: `词根工坊 · ${activeFamily.root}`, sentence: mem.exampleEn }
+        : undefined,
     });
     setEnrolledWords((prev) => ({ ...prev, [mem.word]: true }));
     playKeyClick();
-    onNotify(`已加入「${mem.word}」（含词根公式）到背词队列！`);
+    onNotify(
+      res.created
+        ? `已加入「${mem.word}」（含词根公式）到背词队列！`
+        : `「${mem.word}」已在复习库，已自动追加词根例句至单词护照！`
+    );
   };
 
   return (

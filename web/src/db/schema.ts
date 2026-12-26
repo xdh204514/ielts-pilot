@@ -23,8 +23,10 @@ import {
 } from '../types/pack';
 import type { ExternalResourceBookmark } from '../types/curriculum';
 import {
+  V8AcademicListeningPackSchema,
   V8CatPlacementPackSchema,
   V8ClinicOutputCardsPackSchema,
+  V8ClinicPhoneticsPackSchema,
   V8ClinicSpellingPackSchema,
   V8GradedReadingPackSchema,
   V8IeltsDrillsPackSchema,
@@ -35,8 +37,10 @@ import {
   V8Sentences100PackSchema,
   type AtomProgressRecord,
   type TimeMachineSnapshotRecord,
+  type V8AcademicListeningPack,
   type V8CatPlacementPack,
   type V8ClinicOutputCardsPack,
+  type V8ClinicPhoneticsPack,
   type V8ClinicSpellingPack,
   type V8GradedReadingPack,
   type V8IeltsDrillsPack,
@@ -214,8 +218,10 @@ let cachedParaphraseV8: V8ParaphraseBank | null = null;
 let cachedSentencesV8: V8Sentences100Pack | null = null;
 let cachedSpellingClinicV8: V8ClinicSpellingPack | null = null;
 let cachedOutputCardsV8: V8ClinicOutputCardsPack | null = null;
+let cachedPhoneticsClinicV8: V8ClinicPhoneticsPack | null = null;
 let cachedRootsDrillsV8: V8RootsDrillsPack | null = null;
 let cachedGradedReadingV8: V8GradedReadingPack | null = null;
+let cachedAcademicListeningV8: V8AcademicListeningPack | null = null;
 
 export function clearV8MemoryCaches(): void {
   cachedManifestV8 = null;
@@ -226,8 +232,10 @@ export function clearV8MemoryCaches(): void {
   cachedSentencesV8 = null;
   cachedSpellingClinicV8 = null;
   cachedOutputCardsV8 = null;
+  cachedPhoneticsClinicV8 = null;
   cachedRootsDrillsV8 = null;
   cachedGradedReadingV8 = null;
+  cachedAcademicListeningV8 = null;
 }
 
 async function fetchJsonPack(relPath: string): Promise<unknown> {
@@ -315,6 +323,28 @@ export async function loadV8GradedReading(): Promise<V8GradedReadingPack | null>
     const raw = await fetchJsonPack('v8/graded_reading.json');
     cachedGradedReadingV8 = V8GradedReadingPackSchema.parse(raw);
     return cachedGradedReadingV8;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadV8ClinicPhonetics(): Promise<V8ClinicPhoneticsPack | null> {
+  if (cachedPhoneticsClinicV8) return cachedPhoneticsClinicV8;
+  try {
+    const raw = await fetchJsonPack('v8/clinic_phonetics.json');
+    cachedPhoneticsClinicV8 = V8ClinicPhoneticsPackSchema.parse(raw);
+    return cachedPhoneticsClinicV8;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadV8AcademicListening(): Promise<V8AcademicListeningPack | null> {
+  if (cachedAcademicListeningV8) return cachedAcademicListeningV8;
+  try {
+    const raw = await fetchJsonPack('v8/academic_listening.json');
+    cachedAcademicListeningV8 = V8AcademicListeningPackSchema.parse(raw);
+    return cachedAcademicListeningV8;
   } catch {
     return null;
   }

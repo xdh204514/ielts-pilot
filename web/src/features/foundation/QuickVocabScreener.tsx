@@ -160,6 +160,9 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
           : undefined,
         rootSiblings: rootInfo?.siblings,
       },
+      encounter: item.exampleEn
+        ? { sourceLabel: '词汇阶梯 · 快筛', sentence: item.exampleEn }
+        : undefined,
     });
     return rootInfo ?? null;
   }, []);

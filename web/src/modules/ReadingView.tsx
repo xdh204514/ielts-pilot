@@ -243,6 +243,10 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         clozePattern: buildClozePattern(passagePhrase),
         detail: `${stem} ⇄ ${passagePhrase} · ${item.topic}`,
       },
+      encounter: {
+        sourceLabel: `阅读工坊 · ${item.topic}`,
+        sentence: `${stem} ⇄ ${passagePhrase} (${item.tokens.join(' ').slice(0, 120).trim()}...)`,
+      },
     });
     playSuccessDing();
     setAddedPairs((prev) => ({ ...prev, [pairKey]: true }));

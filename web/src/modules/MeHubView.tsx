@@ -1,4 +1,4 @@
-import React, { Suspense, useMemo } from 'react';
+import React, { Suspense, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazyWithRetry } from '../app/lazyWithRetry';
 import {
@@ -6,6 +6,7 @@ import {
   BarChart3,
   Brain,
   Flame,
+  Image as ImageIcon,
   NotebookPen,
   Play,
   RotateCcw,
@@ -20,6 +21,11 @@ const FsrsView = lazyWithRetry(() =>
 );
 const TimeMachinePanel = lazyWithRetry(() =>
   import('../features/me/TimeMachinePanel').then((m) => ({ default: m.TimeMachinePanel }))
+);
+const MonthlyReviewCardModal = lazyWithRetry(() =>
+  import('../features/me/MonthlyReviewCardModal').then((m) => ({
+    default: m.MonthlyReviewCardModal,
+  }))
 );
 
 interface MeHubViewProps {
@@ -76,6 +82,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
 }) => {
   const recent28Keys = useMemo(() => getRecentDayKeys(28), []);
   const todayKey = getStudyDayKey();
+  const [showMonthlyCard, setShowMonthlyCard] = useState(false);
 
   const activityRows = useLiveQuery(() => db.dailyActivity.toArray(), []) ?? [];
   const allCards = useLiveQuery(() => db.fsrsCards.toArray(), []) ?? [];
@@ -145,6 +152,21 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
 
       {section === 'overview' && (
         <div className="space-y-5">
+          {/* Top-right Monthly Review Card trigger (V8.2 §9 Phase 3, zero extra tabs) */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs text-slate-500">
+              确定性本地档案 · 实时统计连击、FSRS 掌握、诊所进度与时光机裸测
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowMonthlyCard(true)}
+              className="px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-2xs transition"
+            >
+              <ImageIcon className="w-3.5 h-3.5" />
+              <span>生成本月成长复盘卡（支持存图）</span>
+            </button>
+          </div>
+
           {/* Core Reservoir Stats (Separate screened_known vs FSRS mastered per ADR-05) */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
@@ -270,6 +292,17 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
             onGoAiKeySettings={onGoAiKeySettings}
             onNotify={onNotify}
           />
+
+          {showMonthlyCard && (
+            <Suspense fallback={null}>
+              <MonthlyReviewCardModal
+                profile={profile}
+                streakDays={streakDays}
+                onClose={() => setShowMonthlyCard(false)}
+                onNotify={onNotify}
+              />
+            </Suspense>
+          )}
         </div>
       )}
 

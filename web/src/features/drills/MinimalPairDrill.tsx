@@ -13,6 +13,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
   drill,
   drillIndex,
   lessonId,
+  spriteStageId,
   attemptNumber = 1,
   onResult,
 }) => {
@@ -30,7 +31,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
     setAttempts(0);
     setStatus('answering');
     setShowTip(false);
-    void loadLessonAudioSprite(lessonId).then((m) => {
+    void loadLessonAudioSprite(lessonId, spriteStageId).then((m) => {
       if (alive) setSpriteMeta(m);
     });
     return () => {
@@ -38,7 +39,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
       stopSpriteAudio();
       stopAllAudio();
     };
-  }, [lessonId, drillIndex, attemptNumber]);
+  }, [lessonId, spriteStageId, drillIndex, attemptNumber]);
 
   const isFinal = status === 'solved' || status === 'revealed';
   const allPicked = drill.items.every((_, idx) => picks[idx] !== undefined);

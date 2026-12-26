@@ -269,11 +269,16 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
         deviceType: useSoftKeyboard ? 'touch-pad' : 'desktop-kb',
       });
 
+      const cleanWord = stripLeadingOptionalBracket(currentItem.answers[0]);
+      const fullSentence =
+        currentItem.contextBefore || currentItem.contextAfter
+          ? `${currentItem.contextBefore} ${cleanWord} ${currentItem.contextAfter}`.replace(/\s+/g, ' ').trim()
+          : undefined;
       const res = await addOrGetFsrsCard({
         itemId: currentItem.itemId,
         source: `听力错词 · ${currentItem.chapterTitle.split(' ')[0]}`,
         snapshot: {
-          word: stripLeadingOptionalBracket(currentItem.answers[0]),
+          word: cleanWord,
           cardKind: 'listening_spell',
           prompt: `${currentItem.pos} ${currentItem.zh.split('（')[0]}`,
           answers: currentItem.answers,
@@ -286,6 +291,9 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
               : undefined,
           detail: currentItem.zh,
         },
+        encounter: fullSentence
+          ? { sourceLabel: `听力工坊 · ${currentItem.chapterTitle.split(' ')[0]}`, sentence: fullSentence }
+          : undefined,
       });
       if (res.created) {
         onNotify(`已将易错词「${currentItem.word}」自动加入复习计划`);

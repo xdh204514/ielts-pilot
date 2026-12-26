@@ -1,0 +1,90 @@
+{
+  "itemId": "al_p4_01",
+  "contentHash": "d269d2d36766fa9b35a1e09ca29caf0b066f7250f61c34958ec85af0117628fe",
+  "riskLevel": "high",
+  "category": "v82_academic_listening",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Authentic Part 4 British academic lecture with natural discourse signposts (Turning now to, Crucially, Once structural repairs conclude, Meanwhile, However, To counter this displacement) and well-constructed assumption-vs.-reality distractors.",
+            "Questions strictly follow chronological lecture progression (turns 0, 1, 3, 4, 5), with unambiguous single answers, accurate answer keys, and verbatim evidence quotes aligned with the tutor explanations.",
+            "All three gap-completion answers (corrosion, pollinators, foliage) appear verbatim in the script, fit the gap syntax cleanly under the one-word limit, and target high-value IELTS listening skills (double consonant spelling, plural -s, and avoiding modifier repetition)."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 220,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_01",
+            "reasons": [
+              "Authentic Part 4 British academic lecture with natural discourse signposts (Turning now to, Crucially, Once structural repairs conclude, Meanwhile, However, To counter this displacement) and well-constructed assumption-vs.-reality distractors.",
+              "Questions strictly follow chronological lecture progression (turns 0, 1, 3, 4, 5), with unambiguous single answers, accurate answer keys, and verbatim evidence quotes aligned with the tutor explanations.",
+              "All three gap-completion answers (corrosion, pollinators, foliage) appear verbatim in the script, fit the gap syntax cleanly under the one-word limit, and target high-value IELTS listening skills (double consonant spelling, plural -s, and avoiding modifier repetition)."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Natural, authoritative en-GB academic lecture register throughout with smooth phrasing suitable for Kokoro TTS, consistent British spelling (recognised, centre, metre, fertiliser, neighbourhood, upwards, organise, programmes, favour), zero Chinglish or grammar defects, and clear, unambiguous answer keys."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 293,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_01",
+            "reasons": [
+              "Natural, authoritative en-GB academic lecture register throughout with smooth phrasing suitable for Kokoro TTS, consistent British spelling (recognised, centre, metre, fertiliser, neighbourhood, upwards, organise, programmes, favour), zero Chinglish or grammar defects, and clear, unambiguous answer keys."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "All five answer keys are unambiguous, grammatically exact for the gap fills ('corrosion', 'pollinators', 'foliage'), and accurately supported by the script and evidenceTurnIndex quotes.",
+            "Spoken lecture flow is natural for IELTS Academic Part 4, and distractorNoteZh, explanationZh, and tutorGuide effectively decode every discourse signpost ('Although', 'Many observers assume ... In reality', 'In contrast', 'Meanwhile', 'Critics once feared ... Instead') so Chinese B1->B2 learners can separate rejected assumptions from the real answer in real time.",
+            "Pedagogical guidance directly targets high-frequency B1->B2 pitfalls, including synonym mapping ('pedestrian routes' -> 'footpaths', 'reliable' -> 'dependable'), active-to-passive conversion ('foliage'), double-letter and suffix spelling traps ('corrosion'), uncountable vs. plural grammar cues ('foliage' vs. 'pollinators'), and opposite-meaning distractors (social housing quotas)."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 237,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_01",
+            "reasons": [
+              "All five answer keys are unambiguous, grammatically exact for the gap fills ('corrosion', 'pollinators', 'foliage'), and accurately supported by the script and evidenceTurnIndex quotes.",
+              "Spoken lecture flow is natural for IELTS Academic Part 4, and distractorNoteZh, explanationZh, and tutorGuide effectively decode every discourse signpost ('Although', 'Many observers assume ... In reality', 'In contrast', 'Meanwhile', 'Critics once feared ... Instead') so Chinese B1->B2 learners can separate rejected assumptions from the real answer in real time.",
+              "Pedagogical guidance directly targets high-frequency B1->B2 pitfalls, including synonym mapping ('pedestrian routes' -> 'footpaths', 'reliable' -> 'dependable'), active-to-passive conversion ('foliage'), double-letter and suffix spelling traps ('corrosion'), uncountable vs. plural grammar cues ('foliage' vs. 'pollinators'), and opposite-meaning distractors (social housing quotas)."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

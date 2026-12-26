@@ -1,0 +1,84 @@
+{
+  "itemId": "al_p3_02",
+  "contentHash": "2a9e530c7e2b21a606ccef22d1e390c8070326d411191c7c5beb43da9a50da1b",
+  "riskLevel": "high",
+  "category": "v82_academic_listening",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Natural Part 3 academic tutorial between Dr Patel and Liam with realistic distractors, self-corrections, and attitude shifts ('though', 'Actually, no', 'Still', 'Rather than').",
+            "All 5 questions follow strict chronological order (turns 2, 3, 5, 6, 8), have unambiguous single answers, and both gap-completion items ('summaries', 'anonymous') are verbatim 1-word answers that fit grammatically.",
+            "All evidenceTurnIndex values, verbatim evidenceQuote strings, explanations, and tutor guides align accurately with the transcript."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 250,
+          "raw": {
+            "fix": "",
+            "id": "al_p3_02",
+            "reasons": [
+              "Natural Part 3 academic tutorial between Dr Patel and Liam with realistic distractors, self-corrections, and attitude shifts ('though', 'Actually, no', 'Still', 'Rather than').",
+              "All 5 questions follow strict chronological order (turns 2, 3, 5, 6, 8), have unambiguous single answers, and both gap-completion items ('summaries', 'anonymous') are verbatim 1-word answers that fit grammatically.",
+              "All evidenceTurnIndex values, verbatim evidenceQuote strings, explanations, and tutor guides align accurately with the transcript."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Authentic en-GB tutorial dialogue between tutor and student with consistent British spelling and lexis (programme, realised, practise, centre, organise, analyse, during term, exam marks).",
+            "Clean spoken rhythm suitable for Kokoro TTS with zero Chinglish, grammar defects, or spelling errors; all five answer keys and evidence quotes align unambiguously with the script."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 127,
+          "raw": {
+            "fix": "",
+            "id": "al_p3_02",
+            "reasons": [
+              "Authentic en-GB tutorial dialogue between tutor and student with consistent British spelling and lexis (programme, realised, practise, centre, organise, analyse, during term, exam marks).",
+              "Clean spoken rhythm suitable for Kokoro TTS with zero Chinglish, grammar defects, or spelling errors; all five answer keys and evidence quotes align unambiguously with the script."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 161,
+          "raw": {
+            "fix": "",
+            "id": "al_p3_02",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

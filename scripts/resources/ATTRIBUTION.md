@@ -20,17 +20,20 @@
 | `nawl_1.0` | 1012 |
 | `cefrj_1.5` | 137 |
 | `wiktionary` | 47 |
-| `kokoro_82m` | 10 |
+| `kokoro_82m` | 17 |
+| `Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum (Kokoro-82M Apache-2.0 synthetic audio)` | 6 |
 | `unknown` | 1 |
+| `Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum + Kokoro-82M Apache-2.0 audio sprites` | 1 |
+| `Self-authored V8.2 phonetics curriculum verified against CMUdict (BSD-2-Clause) & ipa-dict UK (MIT)` | 1 |
 
 ### By `source.license`
 
 | License | Entries |
 |---|---:|
-| `CC-BY-SA-4.0` | 4678 |
+| `CC-BY-SA-4.0` | 4686 |
 | `CEFR-J-Citation` | 137 |
 | `CC BY-SA 4.0` | 64 |
-| `Apache-2.0` | 10 |
+| `Apache-2.0` | 17 |
 | `unknown` | 1 |
 
 ### Phonetic (`ipaSource`) & CEFR (`cefrSource`) Breakdown

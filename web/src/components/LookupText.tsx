@@ -1,15 +1,21 @@
 import React from 'react';
-import { openGlobalWordLookup, sanitizeLookupToken } from '../engine/wordLookup';
+import {
+  extractSentenceContainingWord,
+  inferLookupSourceLabelFromContext,
+  openGlobalWordLookup,
+  sanitizeLookupToken,
+} from '../engine/wordLookup';
 
 interface LookupTextProps {
   text: string;
   className?: string;
+  sourceLabel?: string;
 }
 
 // Matches English words (including internal apostrophes/hyphens like don't, pho-tog-ra-phy, wind-borne)
 const WORD_SPLIT_RE = /([A-Za-z][A-Za-z'’·-]{0,28})/g;
 
-export const LookupText: React.FC<LookupTextProps> = ({ text, className }) => {
+export const LookupText: React.FC<LookupTextProps> = ({ text, className, sourceLabel }) => {
   if (!text) return null;
   const parts = text.split(WORD_SPLIT_RE);
 
@@ -27,7 +33,13 @@ export const LookupText: React.FC<LookupTextProps> = ({ text, className }) => {
                 data-lookup-word={clean}
                 onClick={(e) => {
                   e.stopPropagation();
-                  openGlobalWordLookup(clean, e.currentTarget.getBoundingClientRect());
+                  const contextSentence = extractSentenceContainingWord(text, clean);
+                  const resolvedSource =
+                    sourceLabel || inferLookupSourceLabelFromContext(e.currentTarget);
+                  openGlobalWordLookup(clean, e.currentTarget.getBoundingClientRect(), {
+                    contextSentence,
+                    sourceLabel: resolvedSource,
+                  });
                 }}
                 className="rounded-xs px-[1px] -mx-[1px] cursor-pointer decoration-slate-400/70 dark:decoration-slate-500/70 decoration-dotted underline-offset-4 hover:underline hover:bg-blue-500/12 hover:text-blue-700 dark:hover:text-blue-300 active:bg-blue-500/20 transition-colors"
               >

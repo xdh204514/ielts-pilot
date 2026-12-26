@@ -420,11 +420,26 @@ def classify_drill_skill(lesson_id: str, drill: dict) -> str | None:
 
 
 def verify_audio_sprite_alignment(drills_by_skill: Dict[str, List[dict]]) -> int:
-    """Assert every pre-generated audio sprite (lessonId, drillIndex) exists in v8/ielts_drills.json."""
+    """Assert every pre-generated audio sprite (lessonId, drillIndex) exists in V8 packs."""
     kept_pairs: set[Tuple[str, int]] = set()
     for skill_list in drills_by_skill.values():
         for entry in skill_list:
             kept_pairs.add((entry["sourceLessonId"], int(entry["sourceDrillIndex"])))
+
+    # Include V8.2 phonetics minimal-pair sprite cues (`clinic_phonetics.json`)
+    ph_path = V8_DIR / "clinic_phonetics.json"
+    if ph_path.exists():
+        ph_data = json.loads(ph_path.read_text(encoding="utf-8"))
+        ph_lid = ph_data.get("spriteLessonId", "clinic_minimal_pairs")
+        for g_idx in range(len(ph_data.get("groups", []))):
+            kept_pairs.add((ph_lid, g_idx))
+
+    # Include V8.2 academic listening Part 3/4 sprite cues (`academic_listening.json`)
+    al_path = V8_DIR / "academic_listening.json"
+    if al_path.exists():
+        al_data = json.loads(al_path.read_text(encoding="utf-8"))
+        for passage in al_data.get("passages", []):
+            kept_pairs.add((passage.get("spriteLessonId", passage["passageId"]), 0))
 
     sprite_files = sorted(AUDIO_DIR.rglob("*.json")) if AUDIO_DIR.exists() else []
     verified_cues = 0
@@ -750,11 +765,49 @@ def build_all_v8() -> None:
         }
     )
 
+    # Optional V8.2 phonetics staging rebuild (ensures clean CI checkout consistency)
+    phonetics_staging_path = ROOT / "scripts" / "resources" / "build" / "v82_phonetics_staging.json"
+    if phonetics_staging_path.exists():
+        ph_stage = json.loads(phonetics_staging_path.read_text(encoding="utf-8"))
+        ph_groups = ph_stage.get("groups", [])
+        ph_stress = ph_stage.get("stressCards", [])
+        write_pack(
+            V8_DIR / "clinic_phonetics.json",
+            {
+                "packId": "v8_clinic_phonetics",
+                "atomId": ph_stage.get("atomId", "atom:clinic:phonetics_minimal_pairs"),
+                "title": ph_stage.get("title", "最小对立音辨音与重音速查诊所"),
+                "subtitle": ph_stage.get("subtitle", ""),
+                "totalGroups": len(ph_groups),
+                "totalPairs": sum(len(g.get("items", [])) for g in ph_groups),
+                "totalStressCards": len(ph_stress),
+                "spriteLessonId": "clinic_minimal_pairs",
+                "spriteStageId": "v8",
+                "groups": ph_groups,
+                "stressCards": ph_stress,
+                "source": ph_stage.get("source") or dict(SELF_GEN_SOURCE),
+            },
+        )
+
+    # Optional V8.2 academic listening staging rebuild (ensures clean CI checkout consistency)
+    al_staging_path = ROOT / "scripts" / "resources" / "build" / "v82_academic_listening_staging.json"
+    if al_staging_path.exists():
+        import sys as _sys
+        _qdir = str(ROOT / "scripts" / "resources" / "quality")
+        if _qdir not in _sys.path:
+            _sys.path.insert(0, _qdir)
+        from v82_listening_workflow import PASSAGE_SPECS as _AL_SPECS, write_final_academic_listening_pack
+        al_stage = json.loads(al_staging_path.read_text(encoding="utf-8"))
+        if all(s["passageId"] in al_stage for s in _AL_SPECS):
+            write_final_academic_listening_pack(al_stage)
+
     for opt_key, opt_file in (
         ("root_lookup_index", "root_lookup_index.json"),
         ("roots_drills", "roots_drills.json"),
         ("clinic_output_cards", "clinic_output_cards.json"),
+        ("clinic_phonetics", "clinic_phonetics.json"),
         ("graded_reading", "graded_reading.json"),
+        ("academic_listening", "academic_listening.json"),
     ):
         opt_path = V8_DIR / opt_file
         if opt_path.exists():
@@ -773,6 +826,17 @@ def build_all_v8() -> None:
                             "catExemptMinCefr": card.get("catExemptMinCefr", 4),
                         }
                     )
+            elif opt_key == "clinic_phonetics":
+                clinic_atoms.append(
+                    {
+                        "atomId": opt_data.get("atomId", "atom:clinic:phonetics_minimal_pairs"),
+                        "domain": "clinic",
+                        "group": "phonetics_clinic",
+                        "title": opt_data.get("title", "最小对立音辨音与重音速查诊所"),
+                        "catExemptDim": "listening",
+                        "catExemptMinCefr": 3,
+                    }
+                )
             elif opt_key == "roots_drills":
                 for fam in opt_data.get("families", []):
                     clinic_atoms.append(

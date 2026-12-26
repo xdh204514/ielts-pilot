@@ -95,7 +95,14 @@ export type V8TopicTagEntry = z.infer<typeof V8TopicTagEntrySchema>;
 export const V8ClinicAtomRegistryEntrySchema = z.object({
   atomId: z.string().min(1),
   domain: AtomDomainSchema,
-  group: z.enum(['spelling_redline', 'syntax_tree', 'output_redline', 'root_family', 'paraphrase_bank']),
+  group: z.enum([
+    'spelling_redline',
+    'syntax_tree',
+    'output_redline',
+    'phonetics_clinic',
+    'root_family',
+    'paraphrase_bank',
+  ]),
   title: z.string().min(1),
   catExemptDim: z.enum(['vocab', 'grammar', 'listening', 'logic']).optional(),
   catExemptMinCefr: z.number().int().min(1).max(4).optional(),
@@ -458,3 +465,139 @@ export const V8GradedReadingPackSchema = z.object({
   source: SourceMetaSchema.optional(),
 });
 export type V8GradedReadingPack = z.infer<typeof V8GradedReadingPackSchema>;
+
+// ==================== V8.2 Phonetics Depth & Stress Quick-Reference Pack ====================
+export const V8MinimalPairItemSchema = z.object({
+  wordA: z.string().min(1),
+  ipaA: z.string().min(1),
+  zhA: z.string().default(''),
+  wordB: z.string().min(1),
+  ipaB: z.string().min(1),
+  zhB: z.string().default(''),
+  targetSide: z.union([z.literal(0), z.literal(1)]),
+});
+export type V8MinimalPairItem = z.infer<typeof V8MinimalPairItemSchema>;
+
+export const V8MinimalPairGroupSchema = z.object({
+  groupId: z.string().min(1),
+  title: z.string().min(1),
+  contrastLabel: z.string().min(1),
+  tip: z.string().default(''),
+  audioType: z.enum(['synthetic', 'human']).default('synthetic'),
+  items: z.array(V8MinimalPairItemSchema).min(3),
+});
+export type V8MinimalPairGroup = z.infer<typeof V8MinimalPairGroupSchema>;
+
+export const V8StressExampleSchema = z.object({
+  leftLabel: z.string().min(1),
+  leftWord: z.string().min(1),
+  leftIpa: z.string().min(1),
+  rightLabel: z.string().min(1),
+  rightWord: z.string().min(1),
+  rightIpa: z.string().min(1),
+  noteZh: z.string().min(1),
+});
+export type V8StressExample = z.infer<typeof V8StressExampleSchema>;
+
+export const V8StressRuleCardSchema = z.object({
+  cardId: z.string().min(1),
+  title: z.string().min(1),
+  ruleSummary: z.string().min(1),
+  examTip: z.string().min(1),
+  examples: z.array(V8StressExampleSchema).min(2),
+});
+export type V8StressRuleCard = z.infer<typeof V8StressRuleCardSchema>;
+
+export const V8ClinicPhoneticsPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  atomId: z.string().min(1),
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  totalGroups: z.number().int().positive(),
+  totalPairs: z.number().int().positive(),
+  totalStressCards: z.number().int().positive(),
+  spriteLessonId: z.string().default('clinic_minimal_pairs'),
+  spriteStageId: z.string().default('v8'),
+  groups: z.array(V8MinimalPairGroupSchema).min(12),
+  stressCards: z.array(V8StressRuleCardSchema).min(4),
+  source: SourceMetaSchema.optional(),
+});
+export type V8ClinicPhoneticsPack = z.infer<typeof V8ClinicPhoneticsPackSchema>;
+
+// ==================== V8.2 Academic Listening Part 3/4 Pack ====================
+export const V8AcademicListeningSpeakerSchema = z.object({
+  id: z.string().min(1),
+  role: z.string().min(1),
+  accent: z.string().default('UK'),
+  voice: z.string().optional(),
+});
+export type V8AcademicListeningSpeaker = z.infer<typeof V8AcademicListeningSpeakerSchema>;
+
+export const V8AcademicListeningTurnSchema = z.object({
+  turnId: z.string().min(1),
+  speaker: z.string().min(1),
+  text: z.string().min(1),
+});
+export type V8AcademicListeningTurn = z.infer<typeof V8AcademicListeningTurnSchema>;
+
+export const V8AcademicListeningQuestionSchema = z.object({
+  questionId: z.string().min(1),
+  qType: z.enum(['mcq', 'gap_completion']),
+  prompt: z.string().min(1),
+  wordLimit: z.number().int().positive().optional(),
+  options: z.array(z.string().min(1)).optional(),
+  answer: z.string().min(1),
+  evidenceTurnIndex: z.number().int().nonnegative(),
+  evidenceQuote: z.string().min(1),
+  distractorNoteZh: z.string().min(1),
+  errorTag: z.enum([
+    'listening_distractor',
+    'listening_wordlimit',
+    'plural_omission',
+    'double_consonant',
+    'silent_letter',
+    'synonym_paraphrase',
+  ]),
+  explanationZh: z.string().min(1),
+  tutorGuide: z.object({
+    plainAnalogy: z.string().optional(),
+    stepByStep: z.array(z.string()).default([]),
+    commonQuestions: z
+      .array(z.object({ q: z.string(), a: z.string() }))
+      .default([]),
+  }),
+});
+export type V8AcademicListeningQuestion = z.infer<typeof V8AcademicListeningQuestionSchema>;
+
+export const V8AcademicListeningPassageSchema = z.object({
+  passageId: z.string().min(1),
+  part: z.enum(['part3', 'part4']),
+  topicTag: z.string().min(1),
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  recommendedMinutes: z.number().int().positive(),
+  wordCount: z.number().int().positive(),
+  speakers: z.array(V8AcademicListeningSpeakerSchema).min(1),
+  spriteLessonId: z.string().min(1),
+  spriteStageId: z.string().default('v8'),
+  audioType: z.enum(['synthetic', 'human']).default('synthetic'),
+  synthesisLabel: z.string().default('合成语音（Kokoro）'),
+  script: z.array(V8AcademicListeningTurnSchema).min(4),
+  questions: z.array(V8AcademicListeningQuestionSchema).min(4),
+  source: SourceMetaSchema.optional(),
+});
+export type V8AcademicListeningPassage = z.infer<typeof V8AcademicListeningPassageSchema>;
+
+export const V8AcademicListeningPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalPassages: z.number().int().positive(),
+  part3Count: z.number().int().nonnegative(),
+  part4Count: z.number().int().nonnegative(),
+  totalQuestions: z.number().int().positive(),
+  synthesisLabel: z.string().default('合成语音（Kokoro）'),
+  passages: z.array(V8AcademicListeningPassageSchema).min(1),
+  source: SourceMetaSchema.optional(),
+});
+export type V8AcademicListeningPack = z.infer<typeof V8AcademicListeningPackSchema>;

@@ -1,0 +1,138 @@
+{
+  "itemId": "al_p3_03",
+  "contentHash": "05dce2459cdf6e2d1243e30db423f902832778d304a9aad20886faab483a91ea",
+  "riskLevel": "high",
+  "category": "v82_academic_listening",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "Pedagogical/review continuity defect: `distractorNoteZh`, `explanationZh`, and `tutorGuide` across q01, q02, q03, and q05 repeatedly refer to Speaker A as 'Chloe', yet the name 'Chloe' never appears anywhere in `script`, `subtitle`, or the question prompts, leaving learners unable to identify who 'Chloe' is when reviewing the transcript.",
+            "All other Band 9 exam criteria (chronological order across turns 1, 3, 5, 7, 8, realistic Part 3 distractors/attitude shifts, unambiguous MCQs, and verbatim 1-word gap answers 'autumn' and 'clamps') are solid."
+          ],
+          "fix": "Introduce Speaker A's name in the passage so explanations match the transcript: update `subtitle` to 'Chloe and Daniel compare wireless humidity sensors for preserving cathedral roof beams' and have Daniel address her once in `t2` (e.g., 'Actually, Chloe, I checked the test logs again.'); alternatively, replace every occurrence of 'Chloe' in `distractorNoteZh`, `explanationZh`, and `tutorGuide` across q01, q02, q03, and q05 with a neutral role label such as '女生' or '另一位学生'.",
+          "model": "inherit",
+          "tokens": 250,
+          "raw": {
+            "fix": "Introduce Speaker A's name in the passage so explanations match the transcript: update `subtitle` to 'Chloe and Daniel compare wireless humidity sensors for preserving cathedral roof beams' and have Daniel address her once in `t2` (e.g., 'Actually, Chloe, I checked the test logs again.'); alternatively, replace every occurrence of 'Chloe' in `distractorNoteZh`, `explanationZh`, and `tutorGuide` across q01, q02, q03, and q05 with a neutral role label such as '女生' or '另一位学生'.",
+            "id": "al_p3_03",
+            "reasons": [
+              "Pedagogical/review continuity defect: `distractorNoteZh`, `explanationZh`, and `tutorGuide` across q01, q02, q03, and q05 repeatedly refer to Speaker A as 'Chloe', yet the name 'Chloe' never appears anywhere in `script`, `subtitle`, or the question prompts, leaving learners unable to identify who 'Chloe' is when reviewing the transcript.",
+              "All other Band 9 exam criteria (chronological order across turns 1, 3, 5, 7, 8, realistic Part 3 distractors/attitude shifts, unambiguous MCQs, and verbatim 1-word gap answers 'autumn' and 'clamps') are solid."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Natural British student-seminar dialogue featuring idiomatic spoken markers (Fair point, not bothered about, doesn't it?, Hang on, Brilliant) and consistent en-GB spelling (organise, metres, fibres, centre, grey, programme, behaviour, autumn, analyse).",
+            "Smooth aloud phrasing for Kokoro TTS with zero Chinglish or linguistic defects; all five questions, distractors, and answer keys are unambiguous and accurately anchored to the script."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 127,
+          "raw": {
+            "fix": "",
+            "id": "al_p3_03",
+            "reasons": [
+              "Natural British student-seminar dialogue featuring idiomatic spoken markers (Fair point, not bothered about, doesn't it?, Hang on, Brilliant) and consistent en-GB spelling (organise, metres, fibres, centre, grey, programme, behaviour, autumn, analyse).",
+              "Smooth aloud phrasing for Kokoro TTS with zero Chinglish or linguistic defects; all five questions, distractors, and answer keys are unambiguous and accurately anchored to the script."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Pedagogical defect (unintroduced phantom speaker name): distractorNoteZh, explanationZh, and tutorGuide in q01, q02, q03, and q05 repeatedly refer to Speaker A as 'Chloe', even though 'Chloe' never appears anywhere in the script, speaker labels (A/B), subtitle, or question prompts. A Chinese B1->B2 learner listening to the audio or reviewing the transcript will be confused about who 'Chloe' is or think they missed a third speaker."
+          ],
+          "fix": "Either introduce the name 'Chloe' explicitly in the subtitle (e.g., 'Chloe and Daniel compare wireless humidity sensors for preserving cathedral roof beams') and naturally in script turn t2 (e.g., 'Actually, Chloe, I checked the test logs again.'), or replace all mentions of 'Chloe' in al_p3_03_q01, q02, q03, and q05 (distractorNoteZh, explanationZh, and tutorGuide) with '另一位同学' so explanations match the audio and transcript.",
+          "model": "inherit",
+          "tokens": 161,
+          "raw": {
+            "fix": "Either introduce the name 'Chloe' explicitly in the subtitle (e.g., 'Chloe and Daniel compare wireless humidity sensors for preserving cathedral roof beams') and naturally in script turn t2 (e.g., 'Actually, Chloe, I checked the test logs again.'), or replace all mentions of 'Chloe' in al_p3_03_q01, q02, q03, and q05 (distractorNoteZh, explanationZh, and tutorGuide) with '另一位同学' so explanations match the audio and transcript.",
+            "id": "al_p3_03",
+            "reasons": [
+              "Pedagogical defect (unintroduced phantom speaker name): distractorNoteZh, explanationZh, and tutorGuide in q01, q02, q03, and q05 repeatedly refer to Speaker A as 'Chloe', even though 'Chloe' never appears anywhere in the script, speaker labels (A/B), subtitle, or question prompts. A Chinese B1->B2 learner listening to the audio or reviewing the transcript will be confused about who 'Chloe' is or think they missed a third speaker."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Authentic IELTS Part 3 academic dialogue with natural turn-taking, realistic attitude shifts/self-corrections (brochure 5-year rating vs. unheated winter roof, radio interference vs. wood damage/damp peeling, tour aesthetics/funding vs. medieval paintings, 6-month vs. annual autumn calibration, scaffolding vs. padded clamps), and consistent British English.",
+            "All five questions follow strict chronological order (turns 1, 3, 5, 7, 8) with unambiguous single answers, accurate answer keys and evidence quotes, and verbatim 1-word gap answers (autumn, clamps) testing high-value silent-letter and plural accuracy."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 167,
+          "raw": {
+            "fix": "",
+            "id": "al_p3_03",
+            "reasons": [
+              "Authentic IELTS Part 3 academic dialogue with natural turn-taking, realistic attitude shifts/self-corrections (brochure 5-year rating vs. unheated winter roof, radio interference vs. wood damage/damp peeling, tour aesthetics/funding vs. medieval paintings, 6-month vs. annual autumn calibration, scaffolding vs. padded clamps), and consistent British English.",
+              "All five questions follow strict chronological order (turns 1, 3, 5, 7, 8) with unambiguous single answers, accurate answer keys and evidence quotes, and verbatim 1-word gap answers (autumn, clamps) testing high-value silent-letter and plural accuracy."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "All 5 answer keys, evidence quotes, and turn indices match the dialogue unambiguously, and the spoken Part 3 exchange between Chloe and Daniel sounds natural.",
+            "distractorNoteZh, explanationZh, and tutorGuide clearly expose each Part 3 proposed-then-rejected distractor (warm-lab five years, radio interference, roof-tour boxes/funding, six-month calibration, temporary scaffolding) and call out the exact real-time signposts (Actually, whereas, is not the real headache, not bothered, Her main worry, provided we schedule, yet).",
+            "High-value B1->B2 learner pitfalls are directly addressed in commonQuestions and stepByStep, including paraphrase mapping (lasts longer, harm aged wood, fixed/secure), silent-letter spelling in autumn, and plural -s accuracy in clamps."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 210,
+          "raw": {
+            "fix": "",
+            "id": "al_p3_03",
+            "reasons": [
+              "All 5 answer keys, evidence quotes, and turn indices match the dialogue unambiguously, and the spoken Part 3 exchange between Chloe and Daniel sounds natural.",
+              "distractorNoteZh, explanationZh, and tutorGuide clearly expose each Part 3 proposed-then-rejected distractor (warm-lab five years, radio interference, roof-tour boxes/funding, six-month calibration, temporary scaffolding) and call out the exact real-time signposts (Actually, whereas, is not the real headache, not bothered, Her main worry, provided we schedule, yet).",
+              "High-value B1->B2 learner pitfalls are directly addressed in commonQuestions and stepByStep, including paraphrase mapping (lasts longer, harm aged wood, fixed/secure), silent-letter spelling in autumn, and plural -s accuracy in clamps."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

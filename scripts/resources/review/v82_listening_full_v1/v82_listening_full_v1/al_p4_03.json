@@ -1,0 +1,142 @@
+{
+  "itemId": "al_p4_03",
+  "contentHash": "ea962d91b1f5599b4162f8c8cccb6837499a47dbaf4ad049a92f7c4cc03783a5",
+  "riskLevel": "high",
+  "category": "v82_academic_listening",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "Pedagogical/listening-order defect in `al_p4_03_q03`: the audio in `t4` says 'basic plumbing, bicycle repairs, and chair restoration', whereas the prompt reverses the list to 'bicycle repairs, chair restoration, and basic ______', placing both anchor items after the target answer in the recording.",
+            "Worse, `al_p4_03_q03.tutorGuide.stepByStep[0]` explicitly instructs learners to locate the sentence via 'bicycle repairs' and 'chair restoration' before step 2 captures 'basic plumbing', which is chronologically impossible during linear single-play IELTS listening.",
+            "All other items (q01, q02, q04, q05) have realistic Part 4 lecture signposting, chronological order (turns 1, 2, 3, 4, 5), unambiguous keys, and verbatim 1-word gap answers ('cables', 'timetable')."
+          ],
+          "fix": "In `al_p4_03` turn `t4` (`evidenceTurnIndex: 3`) and `al_p4_03_q03.evidenceQuote`, reorder the three-item list to match the prompt's chronological cue order: 'Rather than awarding formal certificates, experienced makers guide beginners through bicycle repairs, chair restoration, and basic plumbing.' Then update `al_p4_03_q03.tutorGuide.stepByStep[1]` from '捕捉并列结构中的第一项 basic plumbing' to '捕捉并列结构中的最后一项 basic plumbing'. (Alternatively, keep `t4` as is, change the prompt to 'Weekly workshops teach beginners basic ______, bicycle repairs, and chair restoration instead of awarding certificates.', and update `stepByStep[0]` to locate using 'weekly programme of skill-sharing workshops' and 'Rather than awarding formal certificates' before catching 'basic plumbing'.)",
+          "model": "inherit",
+          "tokens": 250,
+          "raw": {
+            "fix": "In `al_p4_03` turn `t4` (`evidenceTurnIndex: 3`) and `al_p4_03_q03.evidenceQuote`, reorder the three-item list to match the prompt's chronological cue order: 'Rather than awarding formal certificates, experienced makers guide beginners through bicycle repairs, chair restoration, and basic plumbing.' Then update `al_p4_03_q03.tutorGuide.stepByStep[1]` from '捕捉并列结构中的第一项 basic plumbing' to '捕捉并列结构中的最后一项 basic plumbing'. (Alternatively, keep `t4` as is, change the prompt to 'Weekly workshops teach beginners basic ______, bicycle repairs, and chair restoration instead of awarding certificates.', and update `stepByStep[0]` to locate using 'weekly programme of skill-sharing workshops' and 'Rather than awarding formal certificates' before catching 'basic plumbing'.)",
+            "id": "al_p4_03",
+            "reasons": [
+              "Pedagogical/listening-order defect in `al_p4_03_q03`: the audio in `t4` says 'basic plumbing, bicycle repairs, and chair restoration', whereas the prompt reverses the list to 'bicycle repairs, chair restoration, and basic ______', placing both anchor items after the target answer in the recording.",
+              "Worse, `al_p4_03_q03.tutorGuide.stepByStep[0]` explicitly instructs learners to locate the sentence via 'bicycle repairs' and 'chair restoration' before step 2 captures 'basic plumbing', which is chronologically impossible during linear single-play IELTS listening.",
+              "All other items (q01, q02, q04, q05) have realistic Part 4 lecture signposting, chronological order (turns 1, 2, 3, 4, 5), unambiguous keys, and verbatim 1-word gap answers ('cables', 'timetable')."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Highly authentic en-GB sociology lecture register with consistent British spelling and cultural lexis (neighbourhood, behaviour, flat, centres, hire fee, council grants, programme, travelling, county councils, village halls, fortnightly, timetable, catalogue, parishes, neighbours).",
+            "Natural spoken cadence for Kokoro TTS with zero Chinglish, grammar errors, or spelling defects; all five answer keys and paraphrases (including fortnightly -> two-week) are accurate and unambiguous."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 127,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_03",
+            "reasons": [
+              "Highly authentic en-GB sociology lecture register with consistent British spelling and cultural lexis (neighbourhood, behaviour, flat, centres, hire fee, council grants, programme, travelling, county councils, village halls, fortnightly, timetable, catalogue, parishes, neighbours).",
+              "Natural spoken cadence for Kokoro TTS with zero Chinglish, grammar errors, or spelling defects; all five answer keys and paraphrases (including fortnightly -> two-week) are accurate and unambiguous."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Pedagogical defect (leaked developer indices): al_p4_03_q01.explanationZh contains '对应选项 C（索引 2）' and al_p4_03_q04.explanationZh contains '对应选项 B（索引 1）'. Exposing 0-based array indices to adult learners is jarring and actively confusing ('选项 B（索引 1）' looks contradictory to non-programmers).",
+            "Pedagogical defect (backwards real-time listening guidance in al_p4_03_q03): in turn t4, 'basic plumbing' is spoken BEFORE 'bicycle repairs, and chair restoration', yet the prompt places 'basic ______' after them and tutorGuide.stepByStep[0] instructs learners to locate the answer using 'bicycle repairs' and 'chair restoration' first. Following that advice in real time causes learners to miss 'plumbing' completely, and neither distractorNoteZh nor tutorGuide warns about the reversed list order."
+          ],
+          "fix": "1) In al_p4_03_q01.explanationZh, remove '（索引 2）' (keep '对应选项 C。'); in al_p4_03_q04.explanationZh, remove '（索引 1）' (keep '对应选项 B。'). 2) In al_p4_03_q03, revise tutorGuide.stepByStep (and distractorNoteZh) so learners anchor in real time on the preceding signposts ('Rather than awarding formal certificates' and 'guide beginners through basic ...') and explicitly warn that 'basic plumbing' is spoken BEFORE 'bicycle repairs' and 'chair restoration' (or reorder the prompt to 'Weekly workshops teach beginners basic ______, bicycle repairs, and chair restoration instead of awarding certificates.').",
+          "model": "inherit",
+          "tokens": 161,
+          "raw": {
+            "fix": "1) In al_p4_03_q01.explanationZh, remove '（索引 2）' (keep '对应选项 C。'); in al_p4_03_q04.explanationZh, remove '（索引 1）' (keep '对应选项 B。'). 2) In al_p4_03_q03, revise tutorGuide.stepByStep (and distractorNoteZh) so learners anchor in real time on the preceding signposts ('Rather than awarding formal certificates' and 'guide beginners through basic ...') and explicitly warn that 'basic plumbing' is spoken BEFORE 'bicycle repairs' and 'chair restoration' (or reorder the prompt to 'Weekly workshops teach beginners basic ______, bicycle repairs, and chair restoration instead of awarding certificates.').",
+            "id": "al_p4_03",
+            "reasons": [
+              "Pedagogical defect (leaked developer indices): al_p4_03_q01.explanationZh contains '对应选项 C（索引 2）' and al_p4_03_q04.explanationZh contains '对应选项 B（索引 1）'. Exposing 0-based array indices to adult learners is jarring and actively confusing ('选项 B（索引 1）' looks contradictory to non-programmers).",
+              "Pedagogical defect (backwards real-time listening guidance in al_p4_03_q03): in turn t4, 'basic plumbing' is spoken BEFORE 'bicycle repairs, and chair restoration', yet the prompt places 'basic ______' after them and tutorGuide.stepByStep[0] instructs learners to locate the answer using 'bicycle repairs' and 'chair restoration' first. Following that advice in real time causes learners to miss 'plumbing' completely, and neither distractorNoteZh nor tutorGuide warns about the reversed list order."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Coherent IELTS Part 4 academic lecture with clear structural signposting ('Let us turn first to', 'In reality', 'Beyond simple lending', 'Despite strong uptake', 'The real obstacle is', 'To overcome this distance problem', 'To sum up') and natural British English register.",
+            "All five questions progress strictly chronologically (turns 1–5) with unambiguous MCQ keys and clean distractors, accurate verbatim 1-word gap answers (cables, plumbing, timetable) including a strong 'fortnightly' -> 'two-week' paraphrase, and well-aligned pedagogical explanations."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 167,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_03",
+            "reasons": [
+              "Coherent IELTS Part 4 academic lecture with clear structural signposting ('Let us turn first to', 'In reality', 'Beyond simple lending', 'Despite strong uptake', 'The real obstacle is', 'To overcome this distance problem', 'To sum up') and natural British English register.",
+              "All five questions progress strictly chronologically (turns 1–5) with unambiguous MCQ keys and clean distractors, accurate verbatim 1-word gap answers (cables, plumbing, timetable) including a strong 'fortnightly' -> 'two-week' paraphrase, and well-aligned pedagogical explanations."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "All 5 answer keys, evidence quotes, and turn indices align accurately with the Part 4 lecture, and the monologue uses natural academic signposting throughout.",
+            "distractorNoteZh, explanationZh, and tutorGuide effectively unpack misconception and contrast traps (newcomers expect/assume vs In reality, cheaper storage/eager volunteers vs The real obstacle is geography, Rather than awarding formal certificates) so learners know how to track the real answer in real time.",
+            "Gap-completion notes specifically target Chinese B1->B2 adult learner trouble spots: plural -s recognition in power cables, silent 'b' spelling with IPA in plumbing, and British vocabulary paraphrasing (fortnightly -> two-week) with the exact-word rule for timetable."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 210,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_03",
+            "reasons": [
+              "All 5 answer keys, evidence quotes, and turn indices align accurately with the Part 4 lecture, and the monologue uses natural academic signposting throughout.",
+              "distractorNoteZh, explanationZh, and tutorGuide effectively unpack misconception and contrast traps (newcomers expect/assume vs In reality, cheaper storage/eager volunteers vs The real obstacle is geography, Rather than awarding formal certificates) so learners know how to track the real answer in real time.",
+              "Gap-completion notes specifically target Chinese B1->B2 adult learner trouble spots: plural -s recognition in power cables, silent 'b' spelling with IPA in plumbing, and British vocabulary paraphrasing (fortnightly -> two-week) with the exact-word rule for timetable."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

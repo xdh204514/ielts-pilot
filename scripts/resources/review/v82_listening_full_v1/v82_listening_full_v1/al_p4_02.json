@@ -1,0 +1,84 @@
+{
+  "itemId": "al_p4_02",
+  "contentHash": "bac79dfbfb1fa4c7606743d42088b3ea8aa66c718af3eccba3ef153c7b2758df",
+  "riskLevel": "high",
+  "category": "v82_academic_listening",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Well-structured Part 4 academic lecture with authentic spoken English and clear signposting ('Let us start with', 'Turning now to', 'Next', 'A third design shift', 'Finally', 'To conclude').",
+            "Questions follow strict chronological order (turns 1, 2, 3, 4, 5) with effective Part 4 distractors, unambiguous single MCQ answers, and verbatim 1-word gap answers ('hormones', 'pagers', 'corridors') that fit grammatically without alternative-answer ambiguity.",
+            "All evidenceTurnIndex references, verbatim quotes, and listening-strategy tutor guides match the audio flow accurately."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 250,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_02",
+            "reasons": [
+              "Well-structured Part 4 academic lecture with authentic spoken English and clear signposting ('Let us start with', 'Turning now to', 'Next', 'A third design shift', 'Finally', 'To conclude').",
+              "Questions follow strict chronological order (turns 1, 2, 3, 4, 5) with effective Part 4 distractors, unambiguous single MCQ answers, and verbatim 1-word gap answers ('hormones', 'pagers', 'corridors') that fit grammatically without alternative-answer ambiguity.",
+              "All evidenceTurnIndex references, verbatim quotes, and listening-strategy tutor guides match the audio flow accurately."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Natural en-GB academic lecture register with clear oral signposting (Let us start with, Turning now to, Finally, To conclude) and consistent British spelling (analyse, programme, organise, centre, metres, Decentralised, behaviour, favour).",
+            "Clean sentence rhythm suited to Kokoro TTS with zero Chinglish or grammar/spelling defects; all gap-fill and MCQ answers are unambiguous and supported verbatim by the cited turns."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 127,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_02",
+            "reasons": [
+              "Natural en-GB academic lecture register with clear oral signposting (Let us start with, Turning now to, Finally, To conclude) and consistent British spelling (analyse, programme, organise, centre, metres, Decentralised, behaviour, favour).",
+              "Clean sentence rhythm suited to Kokoro TTS with zero Chinglish or grammar/spelling defects; all gap-fill and MCQ answers are unambiguous and supported verbatim by the cited turns."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 161,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_02",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

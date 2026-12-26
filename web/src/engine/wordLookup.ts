@@ -39,6 +39,10 @@ export interface GlobalWordLookupPayload {
     width: number;
     height: number;
   } | null;
+  /** Real context sentence where the user encountered this word (for Word Passport) */
+  contextSentence?: string;
+  /** Human-readable module/source tag (e.g. '阅读工坊', 'BYOC 个人语料') */
+  sourceLabel?: string;
 }
 
 type LookupOpenListener = (payload: GlobalWordLookupPayload) => void;
@@ -51,9 +55,66 @@ export function subscribeGlobalWordLookup(fn: LookupOpenListener): () => void {
   };
 }
 
+/**
+ * Extracts the single English sentence containing `word` from a surrounding text block
+ * so Word Passport records stay concise, authentic, and spoiler-free.
+ */
+export function extractSentenceContainingWord(
+  blockText: string,
+  word: string
+): string | undefined {
+  const normalized = (blockText || '').replace(/·/g, '').replace(/\s+/g, ' ').trim();
+  const cleanWord = sanitizeLookupToken(word);
+  if (!normalized || !cleanWord) return undefined;
+  const wordCount = normalized.split(/\s+/).length;
+  if (wordCount < 3) return undefined;
+
+  const escaped = cleanWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const wordRe = new RegExp(`\\b${escaped}\\b`, 'i');
+
+  const segments = normalized
+    .split(/(?<=[.!?。！？])\s+|\n+/)
+    .map((s) => s.trim())
+    .filter((s) => s.split(/\s+/).length >= 3);
+
+  const match =
+    segments.find((s) => wordRe.test(s)) ||
+    (wordRe.test(normalized) ? normalized : undefined);
+
+  if (!match) return undefined;
+  // Exclude masked cloze lines to avoid recording broken blank placeholders
+  if (match.includes('________')) return undefined;
+  const trimmed = match.length > 220 ? `${match.slice(0, 217).trim()}...` : match;
+  return trimmed;
+}
+
+export function inferLookupSourceLabelFromContext(
+  el?: HTMLElement | null,
+  hashOverride?: string
+): string {
+  let cur: HTMLElement | null = el ?? null;
+  while (cur) {
+    const explicit = cur.getAttribute('data-lookup-source');
+    if (explicit && explicit.trim()) return explicit.trim();
+    cur = cur.parentElement;
+  }
+  const hash =
+    hashOverride ?? (typeof window !== 'undefined' ? window.location.hash || '' : '');
+  if (hash.includes('/ielts/reading')) return '阅读工坊';
+  if (hash.includes('/ielts/listening')) return '听力工坊';
+  if (hash.includes('/ielts/writing')) return '写作工坊';
+  if (hash.includes('/ielts/speaking')) return '口语工坊';
+  if (hash.includes('/foundation/immersion')) return '真实语境输入';
+  if (hash.includes('/foundation/clinic') || hash.includes('/clinic/')) return '听辨与句法诊所';
+  if (hash.includes('/foundation/vocab')) return '词汇阶梯';
+  if (hash.includes('/me/')) return '复习牌组';
+  return '全站查词';
+}
+
 export function openGlobalWordLookup(
   rawWord: string,
-  rect?: DOMRect | GlobalWordLookupPayload['anchorRect'] | null
+  rect?: DOMRect | GlobalWordLookupPayload['anchorRect'] | null,
+  meta?: { contextSentence?: string; sourceLabel?: string }
 ): void {
   const cleaned = sanitizeLookupToken(rawWord);
   if (!cleaned) return;
@@ -68,7 +129,12 @@ export function openGlobalWordLookup(
       }
     : null;
   for (const fn of listeners) {
-    fn({ word: cleaned, anchorRect });
+    fn({
+      word: cleaned,
+      anchorRect,
+      contextSentence: meta?.contextSentence,
+      sourceLabel: meta?.sourceLabel,
+    });
   }
 }
 

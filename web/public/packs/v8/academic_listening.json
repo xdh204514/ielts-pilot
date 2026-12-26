@@ -1,0 +1,1430 @@
+{
+  "packId": "v8_academic_listening",
+  "totalPassages": 6,
+  "part3Count": 3,
+  "part4Count": 3,
+  "totalQuestions": 30,
+  "synthesisLabel": "合成语音（Kokoro）",
+  "passages": [
+    {
+      "part": "part3",
+      "passageId": "al_p3_01",
+      "questions": [
+        {
+          "answer": "0",
+          "distractorNoteZh": "Hannah 先猜测是强劲潮汐水流冲走了微塑料，但 Oliver 立刻用潮位计记录的平静水面予以否定，并指出真正原因是漂浮海藻堵住了网口。",
+          "errorTag": "listening_distractor",
+          "evidenceQuote": "The real problem was floating seaweed clogging the mesh openings and stopping tiny plastic fibres from entering our collection nets.",
+          "evidenceTurnIndex": 1,
+          "explanationZh": "Oliver 明确纠正了 Hannah 关于潮汐水流的猜测，说明当天上午水面十分平静，真正导致港口微塑料读数偏低的原因是漂浮的海藻堵塞了网孔，阻挡了细小塑料纤维进入采样网，对应选项 A。",
+          "options": [
+            "Floating seaweed blocked the collection nets",
+            "Strong tidal currents carried particles away",
+            "Rough morning weather disrupted the field survey"
+          ],
+          "prompt": "Why do the students conclude that fewer microplastics were recorded at the harbour mouth?",
+          "qType": "mcq",
+          "questionId": "al_p3_01_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "这是 Hannah 最初的猜测，但 Oliver 随后用潮位计显示水面平静直接否定了这一解释。",
+                "q": "为什么不能选 Strong tidal currents？"
+              },
+              {
+                "a": "clogging 表示堵塞、堵住，与选项中的 blocked 构成同义替换。",
+                "q": "clogging 在这里是什么意思？"
+              }
+            ],
+            "plainAnalogy": "就像筛面粉时筛网被结块堵住了，下面落下来的面粉少，并不代表面粉被风吹走了。",
+            "stepByStep": [
+              "先定位题干关键词 harbour mouth 与 fewer microplastics，预判对话会讨论原因修正。",
+              "听到 Hannah 提出 strong tidal currents 时先别急着选，继续听 Oliver 是否认同。",
+              "捕捉转折词 Actually 和 The real problem was，锁定 floating seaweed clogging，同义对应选项 A。"
+            ]
+          }
+        },
+        {
+          "answer": "1",
+          "distractorNoteZh": "对话先后出现三个深度：20 厘米因下方硬黏土弄弯采样管被否决，2 厘米因涉水鸟类频繁搅动表层淤泥太浅而被否决，最终双方达成一致的是 5 厘米。",
+          "errorTag": "listening_distractor",
+          "evidenceQuote": "Let's agree on five centimetres instead so we collect stable seasonal layers without hitting heavy clay.",
+          "evidenceTurnIndex": 4,
+          "explanationZh": "在排除了 20 厘米和 2 厘米两个方案后，Hannah 提议采用 5 厘米以获取稳定的季节性沉积层并避开坚硬黏土，Oliver 随即表示同意，因此选 B。",
+          "options": [
+            "Twenty centimetres to examine older historical layers",
+            "Five centimetres to collect stable seasonal layers",
+            "Two centimetres to gather loose surface sediment"
+          ],
+          "prompt": "What sampling depth do Hannah and Oliver finally agree to use for sediment cores?",
+          "qType": "mcq",
+          "questionId": "al_p3_01_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "雅思 Part 3 常考方案协商，必须听完对方的评价与最终表态，不能只凭最先或刚听到的数字作答。",
+                "q": "三个深度都在音频里提到了，怎么避免选错？"
+              },
+              {
+                "a": "Hannah 指出涉水鸟类会不断搅动表层泥沙，因此 2 厘米太浅，无法获得稳定沉积层。",
+                "q": "为什么 2 厘米不合适？"
+              }
+            ],
+            "plainAnalogy": "就像切千层蛋糕取样，切太深会碰到硬盘子，切太浅只刮到被碰乱的奶油，取中间恰当的深度才最完整。",
+            "stepByStep": [
+              "审题抓住 finally agree，意识到对话中会出现多次提议与否决。",
+              "按顺序划掉被否定的数值：twenty centimetres 太深，two centimetres 太浅。",
+              "捕捉共识信号 Let's agree on five centimetres 及下句的 Fine, five centimetres works well，锁定选项 B。"
+            ]
+          }
+        },
+        {
+          "answer": "2",
+          "distractorNoteZh": "Oliver 先回忆本科课程直接用滤纸过滤湿泥并询问是否沿用或先放烘箱烘干，但 Hannah 逐一指出两者分别会堵塞滤孔和使合成纤维变形，最后提出盐水浮选法。",
+          "errorTag": "synonym_paraphrase",
+          "evidenceQuote": "We should stir the sediment into salt water so buoyant plastics float before straining them.",
+          "evidenceTurnIndex": 6,
+          "explanationZh": "Hannah 否定烘箱加热和直接滤纸过滤后，建议将沉积物搅入盐水中，让有浮力的塑料颗粒浮到水面再过滤，Oliver 紧接着表示认可，对应选项 C。",
+          "options": [
+            "By pouring wet mud straight through paper filters",
+            "By drying the samples inside a laboratory oven first",
+            "By floating plastics in salt water before straining"
+          ],
+          "prompt": "How do the students decide to separate microplastics from the estuary sediment?",
+          "qType": "mcq",
+          "questionId": "al_p3_01_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "因为河口沉积物中含有细湿淤泥，直接倒入会立刻堵塞滤纸孔隙。",
+                "q": "为什么本科课程用过的滤纸法不行？"
+              },
+              {
+                "a": "buoyant 意为有浮力的、容易浮起的，用来解释为什么塑料能在盐水中浮到表层。",
+                "q": "buoyant 是什么意思？"
+              }
+            ],
+            "plainAnalogy": "就像淘米时轻飘飘的稻壳会浮在水面，盐水密度更高，能让轻质微塑料和沉重的泥沙轻松分层。",
+            "stepByStep": [
+              "定位关键词 sediment filtration，留意 Oliver 提出的两种旧方案是否被接受。",
+              "听到 deform synthetic fibres 和 blocks paper pores 时，立即排除烘箱烘干与直接滤纸过滤。",
+              "锁定 Hannah 的建议句 We should stir the sediment into salt water，对应选项 C。"
+            ]
+          }
+        },
+        {
+          "answer": "cotton",
+          "distractorNoteZh": "音频先提到摇粒绒夹克 fleece jackets，但它会脱落合成纤维，属于需要避免的干扰项；真正要求穿的是纯棉实验服 plain cotton lab coats。",
+          "errorTag": "double_consonant",
+          "evidenceQuote": "Remember to avoid fleece jackets because they shed synthetic threads, so we must wear plain cotton lab coats instead.",
+          "evidenceTurnIndex": 7,
+          "explanationZh": "Oliver 提醒在分析样本前要避免穿会脱落合成纤维的摇粒绒夹克，必须改穿纯棉实验服。空前 plain 与空后 lab coats 均在原文原词重现，故填 cotton。",
+          "prompt": "Write ONE WORD ONLY: To avoid sample contamination during analysis, the students must wear plain ______ lab coats.",
+          "qType": "gap_completion",
+          "questionId": "al_p3_01_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文说 avoid fleece jackets，因为它会掉落合成纤维污染样本，与题干要求穿的衣物相反。",
+                "q": "为什么不能填 fleece？"
+              },
+              {
+                "a": "常见错误是漏掉双写字母 t 写成 coton，填写后务必核对双辅音拼写。",
+                "q": "拼写 cotton 时容易出什么错？"
+              }
+            ],
+            "plainAnalogy": "就像无尘车间不能穿掉毛的毛衣一样，检测微塑料时必须穿不掉合成纤维的纯棉实验服。",
+            "stepByStep": [
+              "读题预判空格词性：位于 plain 和 lab coats 之间，需要填一个表示材质的词。",
+              "听到 fleece jackets 时留意前面的 avoid，确认它是反面干扰项而非答案。",
+              "抓住结果句 so we must wear plain cotton lab coats，准确拼写双写 t 的 cotton。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "diagram",
+          "distractorNoteZh": "对话先后提及数据表格 numerical table 和简单柱状图 bar chart，但两者分别因过于密集和掩盖河流空间变化而被否决，最终采纳的是带标注的河口示意图 diagram。",
+          "errorTag": "listening_wordlimit",
+          "evidenceQuote": "Let's organise our results into a single annotated estuary diagram instead.",
+          "evidenceTurnIndex": 8,
+          "explanationZh": "Hannah 指出密集表格难以在简短报告中阅读，柱状图也无法体现微塑料沿河的变化，因此提议将结果整理成一张带标注的河口示意图，Oliver 在最后一句表示赞同，故只填一词 diagram。",
+          "prompt": "Write ONE WORD ONLY: For their seminar slides, the students decide to organise their findings into an annotated estuary ______.",
+          "qType": "gap_completion",
+          "questionId": "al_p3_01_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不可以，题目限定 ONE WORD ONLY，且题干空格前已经给出了 estuary，重复填写会直接判错。",
+                "q": "可以写成 estuary diagram 吗？"
+              },
+              {
+                "a": "Hannah 明确否定了这两者：table 在短报告中难以阅读，bar chart 则隐藏了微塑料沿河分布的变化趋势。",
+                "q": "为什么不用 table 或 chart？"
+              }
+            ],
+            "plainAnalogy": "就像导航路线图比一长串路名表格直观得多，河口示意图能让听众一眼看清塑料分布变化。",
+            "stepByStep": [
+              "读题看清 ONE WORD ONLY 限制，且空前已有 annotated estuary，只需补出核心名词。",
+              "听音时排除被批评的 dense table 与 simple bar chart 两个展示方式干扰项。",
+              "听到 annotated estuary diagram 后只写名词 diagram，切勿重复抄写前面的修饰词。"
+            ]
+          },
+          "wordLimit": 1
+        }
+      ],
+      "recommendedMinutes": 6,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Oliver, thanks for meeting me at the research centre before Friday's seminar. I've been reviewing our estuary fieldwork notes, and I suspect strong tidal currents washed microplastics away from the harbour mouth.",
+          "turnId": "t1"
+        },
+        {
+          "speaker": "B",
+          "text": "Actually, our tide gauge recorded very calm water throughout that morning. The real problem was floating seaweed clogging the mesh openings and stopping tiny plastic fibres from entering our collection nets.",
+          "turnId": "t2"
+        },
+        {
+          "speaker": "A",
+          "text": "That explains the unusually low harbour count. Now for our return trip, I thought we should take sediment cores down to twenty centimetres to examine older historical layers.",
+          "turnId": "t3"
+        },
+        {
+          "speaker": "B",
+          "text": "Twenty centimetres caused trouble last week because stiff clay underneath bent our metal sampling tube. What if we simply skim the top two centimetres of loose surface mud instead?",
+          "turnId": "t4"
+        },
+        {
+          "speaker": "A",
+          "text": "Two centimetres is too shallow because wading birds constantly disturb the surface mud. Let's agree on five centimetres instead so we collect stable seasonal layers without hitting heavy clay.",
+          "turnId": "t5"
+        },
+        {
+          "speaker": "B",
+          "text": "Fine, five centimetres works well. Next is sediment filtration back in the laboratory. In our undergraduate programme, we poured wet mud straight through paper filters. Should we try that again, or dry the samples in an oven first?",
+          "turnId": "t6"
+        },
+        {
+          "speaker": "A",
+          "text": "Baking them in an oven would deform synthetic fibres, and wet silt blocks paper pores almost immediately. We should stir the sediment into salt water so buoyant plastics float before straining them.",
+          "turnId": "t7"
+        },
+        {
+          "speaker": "B",
+          "text": "Good point, salt water separation is much safer before we analyse the samples. Remember to avoid fleece jackets because they shed synthetic threads, so we must wear plain cotton lab coats instead. Also, I've drafted a full numerical table for our seminar presentation.",
+          "turnId": "t8"
+        },
+        {
+          "speaker": "A",
+          "text": "A dense table is hard to read during a brief talk, and a simple bar chart hides how particle behaviour changes along the river. Let's organise our results into a single annotated estuary diagram instead.",
+          "turnId": "t9"
+        },
+        {
+          "speaker": "B",
+          "text": "That diagram idea is brilliant. I'll add the colour key and mark each sampling station across the five hundred metres of shoreline before Friday morning.",
+          "turnId": "t10"
+        }
+      ],
+      "subtitle": "Part 3 学术讨论 · 河口微塑料田野采样复盘（双人态度转向 · 3 选择 + 2 填空）",
+      "title": "Estuary Microplastic Fieldwork Review",
+      "topicTag": "environment",
+      "speakers": [
+        {
+          "id": "A",
+          "role": "Hannah (Postgraduate Student)",
+          "accent": "UK",
+          "voice": "bf_isabella"
+        },
+        {
+          "id": "B",
+          "role": "Oliver (Lab Partner)",
+          "accent": "UK",
+          "voice": "bm_george"
+        }
+      ],
+      "spriteLessonId": "al_p3_01",
+      "spriteStageId": "v8",
+      "audioType": "synthetic",
+      "synthesisLabel": "合成语音（Kokoro）",
+      "wordCount": 322,
+      "source": {
+        "origin": "Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum (Kokoro-82M Apache-2.0 synthetic audio)",
+        "license": "CC-BY-SA-4.0",
+        "verifiedAt": "2026-12-27"
+      }
+    },
+    {
+      "part": "part3",
+      "passageId": "al_p3_02",
+      "questions": [
+        {
+          "answer": "1",
+          "distractorNoteZh": "干扰项包括 Liam 最初设想但已放弃的周末工作坊（选项 A），以及他改用但被导师认为过于被动的线上课程（选项 C）。",
+          "errorTag": "listening_distractor",
+          "evidenceQuote": "Mentors really need live role play so they can practise handling awkward conversations.",
+          "evidenceTurnIndex": 2,
+          "explanationZh": "Dr Patel 先认可放弃周末工作坊，但随即用 though 转折，指出单纯的线上模块过于被动，强调导师真正需要的是现场角色扮演来练习应对尴尬对话，对应选项 B 的“针对棘手情景的互动练习”。",
+          "options": [
+            "A weekend workshop delivered by senior staff",
+            "Interactive practice with tricky situations",
+            "An independent online course for volunteers"
+          ],
+          "prompt": "What does Dr Patel think the mentor training programme needs most?",
+          "qType": "mcq",
+          "questionId": "al_p3_02_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不是，线上模块是 Liam 自己提出的替代方案，Dr Patel 明确评价它 feels a bit passive（有点被动），并非她认为最需要的部分。",
+                "q": "为什么不能选线上课程？Liam 不是已经把培训改成线上模块了吗？"
+              },
+              {
+                "a": "live role play 对应 interactive practice，handling awkward conversations 对应 tricky situations，这是雅思 Part 3 典型的意群同义改写。",
+                "q": "选项 B 里没有出现 role play，怎么确认它就是正确答案？"
+              }
+            ],
+            "plainAnalogy": "就像学游泳光看网课不够，教练认为最关键的还是下水实战演练。",
+            "stepByStep": [
+              "审题锁定说话人是 Dr Patel，关注她对培训方案的态度而非 Liam 的初步想法。",
+              "听到 though 转折信号后，抓取核心需求 live role play 与 handling awkward conversations。",
+              "排除已否定的周末工作坊和被动网课，将实战演练匹配到同义改写选项 B。"
+            ]
+          }
+        },
+        {
+          "answer": "2",
+          "distractorNoteZh": "Liam 先提到按家乡地区配对，随后用 Actually, no 自我纠正并删除；又否定了以往考试成绩，认为这不公平，两者均为强干扰项。",
+          "errorTag": "synonym_paraphrase",
+          "evidenceQuote": "Previous exam grades seemed unfair too, so I am pairing people by degree subject instead.",
+          "evidenceTurnIndex": 3,
+          "explanationZh": "Liam 依次排除了同一家乡地区（限制多元交流）和以往考试成绩（不够公平），最后用 so...instead 引出最终采用的配对标准：按专业学科（degree subject）分组，同义替换为选项 C 的 academic course。",
+          "options": [
+            "Coming from the same home region",
+            "Having similar previous exam marks",
+            "Studying the same academic course"
+          ],
+          "prompt": "Which criterion has Liam finally chosen for pairing mentors with new students?",
+          "qType": "mcq",
+          "questionId": "al_p3_02_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文中 Liam 说完 same home region 后立刻说 Actually, no, I cut that，这是雅思 Part 3 高频的自我纠正陷阱，听到否定词要果断划掉。",
+                "q": "刚听到 same home region 就选了 A，为什么错了？"
+              },
+              {
+                "a": "在英国大学语境下，degree subject 和 academic course 常互换，都指学生所修读的学位专业。",
+                "q": "degree subject 和 academic course 意思完全一样吗？"
+              }
+            ],
+            "plainAnalogy": "就像点菜时先说了两道忌口菜都划掉，最后用“换成”定下来的那道才是真选择。",
+            "stepByStep": [
+              "注意题干关键词 finally chosen，警惕前半句出现的初步设想。",
+              "跟踪自我纠正信号 Actually, no 和否定词 unfair，依次排除地区与成绩。",
+              "抓取 so...instead 后的 degree subject，对应同义表达 academic course。"
+            ]
+          }
+        },
+        {
+          "answer": "0",
+          "distractorNoteZh": "学生支持中心免费提供该应用（排除费用高），且很容易组织安排（排除耗时久），这两个正面事实常被反向改写成干扰项。",
+          "errorTag": "listening_distractor",
+          "evidenceQuote": "Still, tracking people digitally feels intrusive and could damage trust between pairs.",
+          "evidenceTurnIndex": 5,
+          "explanationZh": "Liam 明确说明手机应用既免费又易于组织，随后用 Still 转折，指出数字化追踪显得冒犯隐私并可能破坏结对双方的信任，对应选项 A 的 undermine trust。",
+          "options": [
+            "It could undermine trust between pairs",
+            "It would cost the centre too much money",
+            "It would take too long to set up early"
+          ],
+          "prompt": "Why did Liam decide against using a phone app to track attendance?",
+          "qType": "mcq",
+          "questionId": "al_p3_02_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文说的是 offered it for free（免费提供）和 quick to organise（组织很快），选项 B 和 C 正好把原文意思说反了。",
+                "q": "原文提到了 centre 和 organise，为什么 B 和 C 都不对？"
+              },
+              {
+                "a": "undermine 意为“逐渐削弱、破坏”，是原文动词 damage 的常见雅思学术同义替换。",
+                "q": "undermine trust 和原文的 damage trust 怎么对应？"
+              }
+            ],
+            "plainAnalogy": "免费又好装的软件不用，不是因为贵或慢，而是怕像装监控一样伤了彼此信任。",
+            "stepByStep": [
+              "听清 Liam 先让步说明应用的优点：免费且易于组织，借此排除选项 B 和 C。",
+              "捕捉句首转折词 Still，锁定真正的否定原因 feels intrusive 与 damage trust。",
+              "把 damage trust 对应为同义改写 undermine trust，选出选项 A。"
+            ]
+          }
+        },
+        {
+          "answer": "summaries",
+          "distractorNoteZh": "前面出现的 signed paper sheets 带有否定对比结构 Rather than，属于已排除的旧做法，不可填入空格。",
+          "errorTag": "double_consonant",
+          "evidenceQuote": "Rather than collecting signed paper sheets after every meeting, ask mentors to submit brief monthly summaries showing how often they met.",
+          "evidenceTurnIndex": 6,
+          "explanationZh": "Dr Patel 用 Rather than 否定了每次见面签纸质表的做法，建议改为让导师提交简短的月度总结（brief monthly summaries）。题干 short 对应 brief，空格前已有 monthly，且需填一个词，故填复数形式 summaries。",
+          "prompt": "Instead of paper sheets, mentors should submit short monthly ______ to record their meetings.",
+          "qType": "gap_completion",
+          "questionId": "al_p3_02_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "空格前没有冠词 a 或 an，说明此处需要可数名词复数 summaries，与原文 brief monthly summaries 保持一致。",
+                "q": "填单数 summary 可以吗？"
+              },
+              {
+                "a": "注意双写字母 m，且词尾 y 变 i 加 es，拼写为 s-u-m-m-a-r-i-e-s，切勿漏写第二个 m。",
+                "q": "summaries 拼写最容易错在哪里？"
+              }
+            ],
+            "plainAnalogy": "不用每次见面都像上班打卡一样签纸，改成月底交一份简短小结即可。",
+            "stepByStep": [
+              "预判空格词性为名词，且前面无冠词，大概率需填复数形式。",
+              "定位 Instead of paper sheets 对应原文 Rather than collecting signed paper sheets。",
+              "紧跟定位词 brief monthly 听写 summaries，检查双写 m 和复数词尾。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "anonymous",
+          "distractorNoteZh": "Liam 之前打算在问卷里设姓名栏（a box for names），Dr Patel 明确指出要名字会劝退学生，因此不能误填与姓名相关的词。",
+          "errorTag": "synonym_paraphrase",
+          "evidenceQuote": "Trim it to five items and keep every questionnaire anonymous so students answer freely.",
+          "evidenceTurnIndex": 8,
+          "explanationZh": "Dr Patel 指出二十道题太长且要求留名会让学生却步，建议精简到五题并保持每份问卷匿名（anonymous），以便学生畅所欲言。题干 shortened 对应 Trim it to five items，honest feedback 对应 answer freely，故填 anonymous。",
+          "prompt": "To encourage honest feedback, Dr Patel advises keeping each shortened questionnaire ______.",
+          "qType": "gap_completion",
+          "questionId": "al_p3_02_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "keep + 宾语 + 形容词是固定结构，表示“使问卷保持某种状态”，原文为 keep every questionnaire anonymous，因此填形容词原词即可。",
+                "q": "这里为什么填形容词 anonymous 而不是名词？"
+              },
+              {
+                "a": "可以按音节拆成 a-non-y-mous 记忆，注意中间是 y 而不是 i，结尾是形容词后缀 ous。",
+                "q": "anonymous 比较长，听写时怎么避免拼错？"
+              }
+            ],
+            "plainAnalogy": "就像意见箱不要求写名字，大家才敢放心说出真实想法。",
+            "stepByStep": [
+              "根据结构 keeping each shortened questionnaire ______ 预判空格填表状态的形容词。",
+              "听到 Trim it to five items 对应 shortened，准备捕捉其后的并列建议。",
+              "听到 keep every questionnaire 后精准抓取 anonymous，核对拼写与单字数限制。"
+            ]
+          },
+          "wordLimit": 1
+        }
+      ],
+      "recommendedMinutes": 6,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Morning, Liam. Thanks for sending over your draft proposal for the first-year peer mentoring programme. Overall, the structure looks promising, so let's walk through the practical details, starting with mentor training.",
+          "turnId": "t1"
+        },
+        {
+          "speaker": "B",
+          "text": "Sure, Dr Patel. Initially, I thought we could run a full weekend workshop led by senior staff. Actually, I quickly realised third-year volunteers would never give up a Saturday, so I replaced it with a short online module.",
+          "turnId": "t2"
+        },
+        {
+          "speaker": "A",
+          "text": "Fair point about the weekend, though an online module alone feels a bit passive. Mentors really need live role play so they can practise handling awkward conversations. Now, how will you match mentors with new students?",
+          "turnId": "t3"
+        },
+        {
+          "speaker": "B",
+          "text": "Well, I originally planned to match students from the same home region. Actually, no, I cut that because it might stop newcomers mixing widely. Previous exam grades seemed unfair too, so I am pairing people by degree subject instead.",
+          "turnId": "t4"
+        },
+        {
+          "speaker": "A",
+          "text": "That makes sense, although I would still ask about personal hobbies on the registration form. Right, so what about checking whether pairs actually meet during term?",
+          "turnId": "t5"
+        },
+        {
+          "speaker": "B",
+          "text": "I considered a campus phone app at first. The student support centre offered it for free, and it is quick to organise. Still, tracking people digitally feels intrusive and could damage trust between pairs.",
+          "turnId": "t6"
+        },
+        {
+          "speaker": "A",
+          "text": "I completely agree about keeping things relaxed. Rather than collecting signed paper sheets after every meeting, ask mentors to submit brief monthly summaries showing how often they met.",
+          "turnId": "t7"
+        },
+        {
+          "speaker": "B",
+          "text": "That sounds much lighter. For evaluating the pilot, I drafted a survey with twenty questions and a box for names, so I can analyse student satisfaction during the final week.",
+          "turnId": "t8"
+        },
+        {
+          "speaker": "A",
+          "text": "To be honest, twenty questions during exam week will get very few replies, and asking for names puts people off. Trim it to five items and keep every questionnaire anonymous so students answer freely.",
+          "turnId": "t9"
+        },
+        {
+          "speaker": "B",
+          "text": "Good point. I had not thought about exam stress, so I will revise those sections and send you the updated draft on Friday.",
+          "turnId": "t10"
+        }
+      ],
+      "subtitle": "Part 3 学术讨论 · 大学新生同伴辅导方案设计（双人协商修正 · 3 选择 + 2 填空）",
+      "title": "Designing a Peer-Mentoring Pilot for First-Year Students",
+      "topicTag": "education",
+      "speakers": [
+        {
+          "id": "A",
+          "role": "Dr Patel (Academic Tutor)",
+          "accent": "UK",
+          "voice": "bf_isabella"
+        },
+        {
+          "id": "B",
+          "role": "Liam (Education Student)",
+          "accent": "UK",
+          "voice": "bm_george"
+        }
+      ],
+      "spriteLessonId": "al_p3_02",
+      "spriteStageId": "v8",
+      "audioType": "synthetic",
+      "synthesisLabel": "合成语音（Kokoro）",
+      "wordCount": 319,
+      "source": {
+        "origin": "Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum (Kokoro-82M Apache-2.0 synthetic audio)",
+        "license": "CC-BY-SA-4.0",
+        "verifiedAt": "2026-12-27"
+      }
+    },
+    {
+      "part": "part3",
+      "passageId": "al_p3_03",
+      "questions": [
+        {
+          "answer": "2",
+          "distractorNoteZh": "干扰项是 Chloe（A）提到的五年续航（仅适用于温暖实验室）以及两年耗尽的低温数据；Daniel（B）用 whereas 转折指出紧凑型传感器靠休眠模式在未供暖屋顶能稳定用三年，续航更长。",
+          "errorTag": "listening_distractor",
+          "evidenceQuote": "cold air drains that larger pack within two years, whereas the compact model uses sleep mode and reliably lasts three years.",
+          "evidenceTurnIndex": 1,
+          "explanationZh": "说话人 A（Chloe）原本以为大容量电池组能用五年，但说话人 B（Daniel）查阅测试记录后指出，五年只是温暖实验室的数据；在冬季未供暖的教堂屋顶，冷空气会让大电池两年内耗尽，而紧凑型传感器依靠休眠模式可稳定运行三年，因此更耐用。",
+          "options": [
+            "It delivers five years of power in cold air.",
+            "It holds a much larger battery pack inside.",
+            "It lasts longer in an unheated winter roof."
+          ],
+          "prompt": "Why does Daniel prefer the compact sensor's battery performance for the roof?",
+          "qType": "mcq",
+          "questionId": "al_p3_03_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "因为 Daniel 明确说明五年续航只在温暖实验室成立，并不适用于寒冷的教堂屋顶。",
+                "q": "为什么不选包含 five years 的选项？"
+              },
+              {
+                "a": "原文对比大电池两年耗尽与紧凑型稳定运行三年，lasts longer 是对三年长于两年的同义概括。",
+                "q": "原文没说 lasts longer，为什么选 C？"
+              }
+            ],
+            "plainAnalogy": "就像宣传页上的超长待机手机到了冰天雪地的户外掉电飞快，真正在寒冷阁楼里扛得住的反而更省心。",
+            "stepByStep": [
+              "先听 Chloe（A）提出的初始假设（大容量电池号称能用五年），警觉这通常是 Part 3 的铺垫干扰。",
+              "抓住 Daniel（B）的转折信号词 Actually 和 whereas，区分实验室条件与未供暖冬季屋顶的实际表现。",
+              "对比两年与三年的实测结果，对应选项中在未供暖冬季屋顶续航更长的同义改写。"
+            ]
+          }
+        },
+        {
+          "answer": "0",
+          "distractorNoteZh": "干扰项是 Chloe 担心的无线信号受阻（radio interference），但 Daniel 立刻用 is not the real headache 否定，随后点出强力胶损伤老旧木材、泡沫胶遇潮脱落才是真正原因。",
+          "errorTag": "synonym_paraphrase",
+          "evidenceQuote": "Strong glue pulls fragile fibres off aged wood, and foam tape simply peels away once damp air settles across the beams.",
+          "evidenceTurnIndex": 3,
+          "explanationZh": "Chloe 原本担心胶水或泡沫胶会阻挡无线信号，但 Daniel 指出信号干扰并非主要问题：强力胶会扯下老旧橡木脆弱的纤维，而泡沫胶在潮湿空气附着后就会脱落，因此粘合剂方案被排除。",
+          "options": [
+            "They harm aged wood or peel off when damp.",
+            "They weaken wireless signals across oak beams.",
+            "They exceed the student research project budget."
+          ],
+          "prompt": "Why do the students decide against using adhesives on the oak beams?",
+          "qType": "mcq",
+          "questionId": "al_p3_03_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "那是 Chloe 的猜测，Daniel 紧接着明确否定了信号干扰是主要麻烦，属于典型的提出后被否决干扰项。",
+                "q": "对话里确实提到了无线信号，为什么选项 B 不对？"
+              },
+              {
+                "a": "原文用更具体的动作 pulls fragile fibres off aged wood（扯下老化木材的脆弱纤维）来表达对木材造成损伤。",
+                "q": "选项里的 harm aged wood 在原文中是怎么说的？"
+              }
+            ],
+            "plainAnalogy": "就像在古画框上贴强力胶会撕坏木面，换普通泡沫胶又一遇潮湿就掉下来，两种粘合方式都行不通。",
+            "stepByStep": [
+              "听到 Chloe 提到 block the wireless signal 时，注意这只是她的猜测，不要急着锁定信号选项。",
+              "紧跟 Daniel 的否定句 Radio interference is not the real headache，把注意力移到后面的真正原因。",
+              "把 pulls fragile fibres off aged wood 和 peels away once damp air settles 对应到正确选项的同义改写。"
+            ]
+          }
+        },
+        {
+          "answer": "1",
+          "distractorNoteZh": "干扰项是游客觉得盒子碍眼（was not bothered）和项目经费问题（funding is already approved），两者都被提前排除，真正担忧在 Her main worry 后给出。",
+          "errorTag": "listening_distractor",
+          "evidenceQuote": "Her main worry is that technicians will carry heavy gear past fragile medieval paintings to reach the loft.",
+          "evidenceTurnIndex": 5,
+          "explanationZh": "Chloe 以为博物馆策展人会嫌塑料盒破坏屋顶导览观感，但 Daniel 表示策展人并不介意阴影里的小灰盒，项目资金也已获批；她真正担心的是技术人员搬运沉重设备经过脆弱的中世纪壁画时造成安全风险。",
+          "options": [
+            "Visitors will dislike seeing boxes during roof tours.",
+            "Moving heavy gear may put medieval paintings at risk.",
+            "The heritage centre cannot afford the monitoring trial."
+          ],
+          "prompt": "What is the museum curator's main concern about the monitoring project?",
+          "qType": "mcq",
+          "questionId": "al_p3_03_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文明确说 our programme funding is already approved，说明资金已经获批，与选项意思正好相反。",
+                "q": "为什么不能选经费不足的选项？"
+              },
+              {
+                "a": "因为 Daniel 用 she was not bothered about 直接排除了游客看到小灰盒会影响观感的顾虑。",
+                "q": "屋顶导览和塑料盒都提到了，为什么选项 A 不对？"
+              }
+            ],
+            "plainAnalogy": "策展人不怕屋顶暗处放几个不起眼的小盒子，真正怕的是有人扛着沉重设备路过珍贵古画时不小心磕碰。",
+            "stepByStep": [
+              "听到 Chloe 预测策展人会抱怨破坏导览观感时，先标记为待验证观点。",
+              "留意 Daniel 连续排除两个干扰点：not bothered（不介意观感）和 already approved（经费已批）。",
+              "锁定重点提示词 Her main worry，抓住搬运沉重设备经过脆弱中世纪画作这一核心风险。"
+            ]
+          }
+        },
+        {
+          "answer": "autumn",
+          "distractorNoteZh": "干扰项是供应商建议的每六个月（every six months）以及紧随答案之后的冬季（winter）；真正安排校准的时间是在潮湿冬季到来之前的 autumn。",
+          "errorTag": "silent_letter",
+          "evidenceQuote": "annual calibration works fine, provided we schedule the check in autumn before wet winter weather arrives.",
+          "evidenceTurnIndex": 7,
+          "explanationZh": "虽然供应商建议每六个月校准一次，但 Daniel 引用的木材保护研究表明，厚橡木内部湿度变化缓慢，一年校准一次即可，只需安排在潮湿冬季来临前的秋季（autumn），因此填 autumn。",
+          "prompt": "To reduce trips past the paintings, the students plan to calibrate the sensors annually in ______.",
+          "qType": "gap_completion",
+          "questionId": "al_p3_03_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文说的是 before wet winter weather arrives（在潮湿的冬季天气到来之前），说明冬季是截止背景而不是校准时间。",
+                "q": "为什么不能填 winter？"
+              },
+              {
+                "a": "词尾的 n 不发音，很多考生只按读音写成 autum，提交前一定要检查不发音字母。",
+                "q": "拼写 autumn 时最容易错在哪里？"
+              }
+            ],
+            "plainAnalogy": "就像在梅雨季到来前先检查好除湿机，选在秋天校准就是赶在冬天潮湿空气进屋前把仪器调准。",
+            "stepByStep": [
+              "读题定位 annually in ______，预判空格需要填入表示季节或月份的单个时间名词。",
+              "听到 every six months 时识别为被修正的旧方案，继续等 Daniel 提出 annual calibration。",
+              "抓住 in autumn before wet winter weather arrives，区分真正时间点 autumn 与干扰季节 winter，并注意词尾不发音的 n。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "clamps",
+          "distractorNoteZh": "干扰项是 Chloe 最初以为需要的临时脚手架（temporary scaffolding），随后用 yet 转折，引出技术人员确认的替代固定件 padded clamps，并注意复数词尾 s。",
+          "errorTag": "plural_omission",
+          "evidenceQuote": "the technician confirmed we can secure the sensors from the walkway using padded clamps.",
+          "evidenceTurnIndex": 8,
+          "explanationZh": "Chloe 原本以为安装网络需要搭设临时脚手架，但技术人员确认可以直接在走道上使用带衬垫的夹具（padded clamps）固定传感器；题干已给出 padded，且传感器为多个，空格应填复数 clamps。",
+          "prompt": "Instead of using adhesives or scaffolding, the sensors will be fixed from the walkway with padded ______.",
+          "qType": "gap_completion",
+          "questionId": "al_p3_03_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不算。前面没有不定冠词 a，而且要固定多个传感器，原文明确读出复数 clamps，漏掉 s 会直接扣分。",
+                "q": "填单数 clamp 算对吗？"
+              },
+              {
+                "a": "对应原文的 secure（固定），听力填空常通过同义动词替换来定位答案位置。",
+                "q": "题干里的 fixed 在原文中对应哪个词？"
+              }
+            ],
+            "plainAnalogy": "就像在木书架上装小灯，不用搭梯子也不用刷胶水，直接用带软垫的夹子夹稳既省事又不伤木头。",
+            "stepByStep": [
+              "读题定位 with padded ______，预判空格需要填入可固定传感器的复数工具名词。",
+              "听到 initially thought we would need temporary scaffolding 时识别为被否决的初步想法，盯紧转折词 yet。",
+              "在 using padded clamps 处精准捕捉名词 clamps，特别留意不要漏写复数词尾 s。"
+            ]
+          },
+          "wordLimit": 1
+        }
+      ],
+      "recommendedMinutes": 6,
+      "script": [
+        {
+          "speaker": "A",
+          "text": "Daniel, before we organise our slides for Friday's seminar, can we compare the two wireless humidity sensors for the cathedral timber roof? I assumed the larger battery pack was best, since it promises five years of power twelve metres up.",
+          "turnId": "t1"
+        },
+        {
+          "speaker": "B",
+          "text": "Actually, Chloe, I checked the test logs again. That five-year rating only applies in a warm laboratory. Inside an unheated roof during winter, cold air drains that larger pack within two years, whereas the compact model uses sleep mode and reliably lasts three years.",
+          "turnId": "t2"
+        },
+        {
+          "speaker": "A",
+          "text": "Right, so those brochure figures are pretty misleading. What about mounting them on the oak beams? I wondered whether strong glue or foam tape would block the wireless signal.",
+          "turnId": "t3"
+        },
+        {
+          "speaker": "B",
+          "text": "Fair point. Radio interference is not the real headache, though. Strong glue pulls fragile fibres off aged wood, and foam tape simply peels away once damp air settles across the beams.",
+          "turnId": "t4"
+        },
+        {
+          "speaker": "A",
+          "text": "I see what you mean. By the way, what did the museum curator from the heritage centre say? I expected her to complain that plastic boxes would spoil the guided roof tour.",
+          "turnId": "t5"
+        },
+        {
+          "speaker": "B",
+          "text": "To be honest, she was not bothered about visitors spotting small grey boxes in the shadows, and our programme funding is already approved. Her main worry is that technicians will carry heavy gear past fragile medieval paintings to reach the loft.",
+          "turnId": "t6"
+        },
+        {
+          "speaker": "A",
+          "text": "Well, that connects straight to calibration frequency, doesn't it? The supplier recommends calibrating them every six months, which would force two awkward trips past those paintings each year.",
+          "turnId": "t7"
+        },
+        {
+          "speaker": "B",
+          "text": "Hang on. I read a conservation study on timber behaviour last night. Because moisture shifts slowly inside thick oak, annual calibration works fine, provided we schedule the check in autumn before wet winter weather arrives.",
+          "turnId": "t8"
+        },
+        {
+          "speaker": "A",
+          "text": "Brilliant. That halves our roof visits. I initially thought we would need temporary scaffolding, yet the technician confirmed we can secure the sensors from the walkway using padded clamps. Then we can analyse our trial readings tomorrow.",
+          "turnId": "t9"
+        }
+      ],
+      "subtitle": "Part 3 学术讨论 · 古建筑木结构湿度传感器评估（观点分歧与共识 · 3 选择 + 2 填空）",
+      "title": "Evaluating Low-Power Sensors for Historic Timber Roofs",
+      "topicTag": "technology",
+      "speakers": [
+        {
+          "id": "A",
+          "role": "Chloe (Architecture Student)",
+          "accent": "UK",
+          "voice": "bf_isabella"
+        },
+        {
+          "id": "B",
+          "role": "Daniel (Engineering Student)",
+          "accent": "US",
+          "voice": "am_puck"
+        }
+      ],
+      "spriteLessonId": "al_p3_03",
+      "spriteStageId": "v8",
+      "audioType": "synthetic",
+      "synthesisLabel": "合成语音（Kokoro）",
+      "wordCount": 317,
+      "source": {
+        "origin": "Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum (Kokoro-82M Apache-2.0 synthetic audio)",
+        "license": "CC-BY-SA-4.0",
+        "verifiedAt": "2026-12-27"
+      }
+    },
+    {
+      "part": "part4",
+      "passageId": "al_p4_01",
+      "questions": [
+        {
+          "answer": "0",
+          "distractorNoteZh": "开头先提到地方政府最初提议拆除砖拱以拓宽通勤道路（选项B），但紧接着用 Although 转为规划师保留结构的真正原因。",
+          "errorTag": "listening_distractor",
+          "evidenceQuote": "planners recognised that keeping the existing structures prevents heavy carbon emissions and creates direct pedestrian routes into the city centre.",
+          "evidenceTurnIndex": 0,
+          "explanationZh": "讲者指出虽然地方当局起初考虑拆除高架桥以拓宽通勤道路，但规划师认识到保留原有结构能减少大量碳排放，并在市中心建立直达步行通道，因此选第一项。",
+          "options": [
+            "It lowers carbon emissions and adds footpaths.",
+            "It helps councils widen busy commuter roads.",
+            "It restores rail freight across the city centre.",
+            "It eliminates structural repairs on old arches."
+          ],
+          "prompt": "Why did urban planners favour keeping the disused railway viaducts rather than demolishing them?",
+          "qType": "mcq",
+          "questionId": "al_p4_01_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "拓宽通勤道路是地方当局最初提议拆除高架桥的目的，而不是规划师选择保留结构的原因。",
+                "q": "为什么不选拓宽通勤道路？"
+              },
+              {
+                "a": "原文用的是 direct pedestrian routes（直达步行通道），在学术听力中常与 footpaths 做同义替换。",
+                "q": "选项里的 footpaths 在原文怎么替换的？"
+              }
+            ],
+            "plainAnalogy": "就像老房翻新时先说原本打算推倒重建，但 Although 后面才交代真正留下老墙的理由。",
+            "stepByStep": [
+              "先读题干定位关键词 planners 和 keeping，预判要听保留而非拆除的理由。",
+              "听到 Although local authorities originally proposed demolishing 时，把后面的拓宽道路标为早期干扰方案。",
+              "抓住主句 planners recognised 后的两大益处：减少碳排放与建立步行通道，对应正确选项。"
+            ]
+          }
+        },
+        {
+          "answer": "corrosion",
+          "distractorNoteZh": "讲者先用 Many observers assume 抛出成熟树木重量这一常见误解，随后以 In reality 引出渗水导致内部腐蚀的真正隐患。",
+          "errorTag": "double_consonant",
+          "evidenceQuote": "In reality, rainwater seeping through cracked mortar triggers internal corrosion inside historic iron girders",
+          "evidenceTurnIndex": 1,
+          "explanationZh": "题干中的 damaged mortar 对应原文 cracked mortar，can lead to 对应 triggers，空格位于 internal 之后，需填名词 corrosion（腐蚀），注意双写字母 r。",
+          "prompt": "Water leaking through damaged mortar can lead to internal ______ in historic iron girders.",
+          "qType": "gap_completion",
+          "questionId": "al_p4_01_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "mortar 是渗水经过的砂浆，membrane 是工程师铺设的防水膜，都不是渗水在铁梁内部引发的破坏结果。",
+                "q": "能不能填 membrane 或 mortar？"
+              },
+              {
+                "a": "很多考生容易漏写双写 r 误拼为 corosion，或把结尾 -sion 错写成 -tion。",
+                "q": "corrosion 拼写最容易错在哪里？"
+              }
+            ],
+            "plainAnalogy": "好比检修老屋顶，旁人以为大梁怕压重，其实真正先坏的是雨水渗进去导致生锈腐蚀的铁架。",
+            "stepByStep": [
+              "根据空前形容词 internal 和空后 in historic iron girders，预判空格应填不可数名词。",
+              "听到 Many observers assume 时保持警惕，排除成熟树木重量这一干扰信息。",
+              "在 In reality 之后捕捉 triggers internal corrosion，核对双写字母 rr 拼写无误。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "pollinators",
+          "distractorNoteZh": "前一句提到需要大量灌溉和化肥的观赏花坛，随后以 In contrast 转向耐旱野草和本土灌木对授粉生物的价值。",
+          "errorTag": "plural_omission",
+          "evidenceQuote": "linking isolated parks and providing reliable nectar for urban pollinators throughout the warmer months.",
+          "evidenceTurnIndex": 3,
+          "explanationZh": "题干中的 dependable 对应原文 reliable，city 对应 urban，空前无冠词，需原词填入复数名词 pollinators（授粉生物），切勿漏写词尾 s。",
+          "prompt": "Wild grasses and native shrubs supply dependable nectar for city ______ during warmer months.",
+          "qType": "gap_completion",
+          "questionId": "al_p4_01_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不可以，空前没有冠词 a，且原文明确使用复数形式 urban pollinators 泛指城市授粉生物。",
+                "q": "这里写单数 pollinator 可以吗？"
+              },
+              {
+                "a": "原文说的是 linking isolated parks（连接孤立公园），而花蜜 nectar 是提供给 urban pollinators 的。",
+                "q": "为什么不填 parks？"
+              }
+            ],
+            "plainAnalogy": "就像在闹市空中搭起生态连廊，不摆娇贵观赏花，改种本地野草灌木给蜜蜂蝴蝶稳定供应花蜜。",
+            "stepByStep": [
+              "看清空前 for city 没有冠词，判断此处需要复数名词或不可数名词。",
+              "听到 In contrast 后集中定位 wild grasses and native shrubs 带来的生态作用。",
+              "紧跟 reliable nectar for urban 捕捉 pollinators，检查双写 l 与复数结尾 s。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "foliage",
+          "distractorNoteZh": "前一句提到实心砖墙用于偏转低沉的道路轰鸣，紧接着用 Meanwhile 区分负责吸收尖锐警笛和刹车声的常绿枝叶。",
+          "errorTag": "listening_wordlimit",
+          "evidenceQuote": "Meanwhile, dense evergreen foliage along the edges absorbs sharper sirens and braking noises, creating a calmer public environment",
+          "evidenceTurnIndex": 4,
+          "explanationZh": "原文用主动语态 dense evergreen foliage along the edges absorbs sharper sirens，题干改为被动语态并已给出形容词 evergreen，因此严格按一词限制填入不可数名词 foliage（枝叶）。",
+          "prompt": "Sharper street noises such as sirens are absorbed by evergreen ______ planted along the edges.",
+          "qType": "gap_completion",
+          "questionId": "al_p4_01_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "实心砖墙负责偏转低沉的车流轰鸣，且题干空格前已有形容词 evergreen（常绿的），只能修饰植物枝叶 foliage。",
+                "q": "为什么不能填 walls？"
+              },
+              {
+                "a": "不需要，foliage 是集合不可数名词，泛指植物的枝叶，在英文中通常不加复数 s。",
+                "q": "foliage 需要加 s 吗？"
+              }
+            ],
+            "plainAnalogy": "高架桥砖墙像硬挡板挡住卡车低沉轰鸣，边缘常绿枝叶则像海绵吸走尖锐的警笛和刹车声。",
+            "stepByStep": [
+              "留意题干已给出 evergreen 和一词限制，避免重复抄写前面的修饰词。",
+              "听到 solid brick walls 时分辨其作用对象是 heavy road rumble，而非 sharper sirens。",
+              "在 Meanwhile 之后锁定 dense evergreen foliage，只保留核心名词 foliage 填入空格。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "2",
+          "distractorNoteZh": "讲者先回顾批评者曾担心的破坏公物和房价下跌（选项A），再以 Instead 转折指出实际情况相反，是炒房推高租金导致原住民与作坊外迁。",
+          "errorTag": "synonym_paraphrase",
+          "evidenceQuote": "sparks rapid housing speculation, driving rents upwards and pushing established residents and small independent workshops out of the district.",
+          "evidenceTurnIndex": 5,
+          "explanationZh": "原文用 Instead 否定房价下跌的旧担忧，指出新绿地引发房产投机，driving rents upwards（租金上涨）并 pushing established residents and small independent workshops out（迫使老居民和小型作坊迁离），与第三项完全同义替换。",
+          "options": [
+            "Nearby property prices drop because of rising vandalism.",
+            "Councils cancel social housing quotas near the viaduct.",
+            "Rising rents force existing locals and workshops away.",
+            "Developers convert brick arches into private garages."
+          ],
+          "prompt": "What unexpected housing outcome has resulted from turning viaducts into greenways?",
+          "qType": "mcq",
+          "questionId": "al_p4_01_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "选项A是批评者曾经的担忧（Critics once feared），已被后文的转折词 Instead 明确否定。",
+                "q": "为什么不选选项A（房价下跌）？"
+              },
+              {
+                "a": "后一段提到的是进步市政会通过保障房配额和租金上限来防范外迁，并不是取消配额。",
+                "q": "为什么不选选项B（取消保障房配额）？"
+              }
+            ],
+            "plainAnalogy": "原本担心修空中公园会招来破坏让房子掉价，结果环境变好反把房租炒高，老住户和小作坊先租不起了。",
+            "stepByStep": [
+              "关注题干关键词 unexpected housing outcome，预判音频会出现预期与现实的对比。",
+              "听到 Critics once feared 后，把破坏公物和房价下跌标记为被推翻的旧猜测。",
+              "紧跟转折词 Instead 抓取租金上涨与原住民、作坊外迁，匹配第三项同义改写。"
+            ]
+          }
+        }
+      ],
+      "recommendedMinutes": 7,
+      "script": [
+        {
+          "speaker": "NARRATOR",
+          "text": "Good morning, everyone. Today we are examining how British cities are reclaiming disused nineteenth-century railway viaducts as elevated urban greenways. Although local authorities originally proposed demolishing these brick arches to widen commuter roads, planners recognised that keeping the existing structures prevents heavy carbon emissions and creates direct pedestrian routes into the city centre.",
+          "turnId": "t1"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Turning now to engineering, structural waterproofing represents the most expensive stage of conversion. Many observers assume that the weight of mature trees poses the greatest structural threat. In reality, rainwater seeping through cracked mortar triggers internal corrosion inside historic iron girders, so engineers first lay a thick waterproof membrane across the deck.",
+          "turnId": "t2"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Crucially, this sealing layer must work alongside a carefully graded drainage channel. Rather than importing deep garden soil, designers mix crushed railway gravel with lightweight compost, which keeps soil depth below one metre and stops water from pooling after heavy winter storms.",
+          "turnId": "t3"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Once structural repairs conclude, ecologists turn the narrow deck into a native biodiversity corridor. Ornamental flower beds often need frequent watering and chemical fertiliser. In contrast, hardy wild grasses and native shrubs thrive in shallow earth, linking isolated parks and providing reliable nectar for urban pollinators throughout the warmer months.",
+          "turnId": "t4"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Elevated parks also deliver measurable gains in acoustic shielding. Because viaducts stand roughly eight metres above street level, their solid brick walls deflect heavy road rumble away from walkers. Meanwhile, dense evergreen foliage along the edges absorbs sharper sirens and braking noises, creating a calmer public environment without blocking the views.",
+          "turnId": "t5"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "However, this environmental success introduces serious social risks around local housing affordability. Critics once feared that elevated walkways would attract vandalism and lower neighbourhood property values. Instead, new green space frequently sparks rapid housing speculation, driving rents upwards and pushing established residents and small independent workshops out of the district.",
+          "turnId": "t6"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "To counter this displacement, progressive councils now organise housing protections before construction starts. By pairing viaduct funding with affordable housing quotas and strict rent caps, urban renewal programmes can support existing communities while still providing cleaner air and shared green space for the wider city.",
+          "turnId": "t7"
+        }
+      ],
+      "subtitle": "Part 4 学术独白 · 废弃铁路高架桥改造为城市绿道（路标词精听 · 3 填空 + 2 选择）",
+      "title": "Reclaiming Abandoned Railway Viaducts as Urban Greenways",
+      "topicTag": "urban",
+      "speakers": [
+        {
+          "id": "NARRATOR",
+          "role": "Urban Planning Lecturer",
+          "accent": "UK",
+          "voice": "bm_george"
+        }
+      ],
+      "spriteLessonId": "al_p4_01",
+      "spriteStageId": "v8",
+      "audioType": "synthetic",
+      "synthesisLabel": "合成语音（Kokoro）",
+      "wordCount": 343,
+      "source": {
+        "origin": "Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum (Kokoro-82M Apache-2.0 synthetic audio)",
+        "license": "CC-BY-SA-4.0",
+        "verifiedAt": "2026-12-27"
+      }
+    },
+    {
+      "part": "part4",
+      "passageId": "al_p4_02",
+      "questions": [
+        {
+          "answer": "hormones",
+          "distractorNoteZh": "前文先提到 steady background hum 和 sudden peaks 作为铺垫，听题时易漏听 hormones 末尾的复数 s，或误填后面的 sleep 与 repair。",
+          "errorTag": "plural_omission",
+          "evidenceQuote": "Overnight, unpredictable clatter elevates stress hormones and repeatedly breaks deep sleep, which delays tissue repair during recovery.",
+          "evidenceTurnIndex": 1,
+          "explanationZh": "题干中的 raises 对应原文的 elevates，stress 后直接跟复数名词 hormones；原文指出夜间突发噪音不仅推高压力荷尔蒙，还会打断深度睡眠、延缓组织修复。",
+          "prompt": "Overnight ward clatter raises stress ______ and interrupts deep rest, delaying tissue repair.",
+          "qType": "gap_completion",
+          "questionId": "al_p4_02_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不能。原文明确读出复数形式 stress hormones，且空前没有冠词 a 或 an，雅思填空题漏写复数 s 会判错。",
+                "q": "这里填单数 hormone 可以吗？"
+              },
+              {
+                "a": "不能。levels 原文并未出现，填空题必须填写录音中实际听到的原词，直接抓 elevates stress 后的核心名词 hormones。",
+                "q": "为什么不能根据语感填 levels？"
+              }
+            ],
+            "plainAnalogy": "就像夜晚窗外突然响起刹车声，人虽然没完全醒，但体内的“警报化学物质”已经飙升，身体自然修不好伤口。",
+            "stepByStep": [
+              "先看空前限定词 stress 和动词 raises，预判空格应填与压力相关的名词。",
+              "听录音时用 Overnight 和 clatter 定位，捕捉 raises 的同义替换词 elevates。",
+              "听清复数尾音 /z/，完整拼出 hormones 并复查拼写与词数限制。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "1",
+          "distractorNoteZh": "音频先以软地毯 muffle footsteps 作为引入干扰，紧接着用 but 否定地毯积灰且难清洁的缺陷，再以 Instead 引出真正原因。",
+          "errorTag": "listening_distractor",
+          "evidenceQuote": "Instead, designers install porous mineral ceiling absorbers, which soak up echoing voices without compromising ward hygiene.",
+          "evidenceTurnIndex": 2,
+          "explanationZh": "原文明确指出地毯易积灰并妨碍严格清洁规范，而多孔矿棉天花板吸音板既能吸收回声（soak up echoing voices），又不会损害病房卫生（without compromising ward hygiene），与第二项完全一致。",
+          "options": [
+            "They block loud footsteps better than carpets.",
+            "They reduce echo without harming ward hygiene.",
+            "They cost much less to install across big wards.",
+            "They seal out street traffic along clinic walls."
+          ],
+          "prompt": "Why do modern clinics favour mineral ceiling absorbers over floor carpets?",
+          "qType": "mcq",
+          "questionId": "al_p4_02_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "因为 muffle footsteps 是讲者用来描述“软地毯看似显而易见的优点”，随后立刻用 but 否定了地毯，并不是吸音天花板被选中的核心比较优势。",
+                "q": "为什么第一项提到 footsteps 是干扰项？"
+              },
+              {
+                "a": "音频整段讨论的都是病房内部声音与卫生规范，完全没有提及建造成本（cost）或室外交通噪音（street traffic）。",
+                "q": "第三项和第四项为什么可以直接排除？"
+              }
+            ],
+            "plainAnalogy": "选病房装修材料就像挑厨房台面，不能只看隔音或手感，必须把“好擦洗、不藏灰”摆在前面。",
+            "stepByStep": [
+              "审题锁定对比双方：mineral ceiling absorbers 与 floor carpets，预判音频会出现优缺点对照。",
+              "听到 but clinics reject them 时保持警觉，记住地毯被淘汰的真正原因是积灰与清洁难题。",
+              "紧盯转折词 Instead 后的信息，将 soak up echoing voices without compromising ward hygiene 匹配至第二项。"
+            ]
+          }
+        },
+        {
+          "answer": "tablets",
+          "distractorNoteZh": "前句提到 machines 和 sensors 容易形成干扰；此外原文说 handheld tablets，而题干已用 portable 替换 handheld 且限填一词，切忌多写 handheld。",
+          "errorTag": "listening_wordlimit",
+          "evidenceQuote": "When staff hear constant beeping, their reaction times slow down, so hospitals now route routine alerts silently to handheld tablets.",
+          "evidenceTurnIndex": 3,
+          "explanationZh": "题干中的 redirect 对应原文的 route，quietly 对应 silently，portable 对应 handheld，因此空缺处只需填入复数名词 tablets 即可。",
+          "prompt": "To reduce alarm fatigue, hospitals now redirect routine alerts quietly to portable ______.",
+          "qType": "gap_completion",
+          "questionId": "al_p4_02_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不可以。本题明确限填一词，且题干中已经用 portable 对应了原文的 handheld，重复写形容词既超词数又造成语义重复。",
+                "q": "为什么不能填 handheld tablets？"
+              },
+              {
+                "a": "可以按“设备类型”预判：routine alerts 是被发送的对象，而 to portable ______ 需要一个接收警报的便携设备复数名词。",
+                "q": "听录音前怎样判断这里不是填 sensors？"
+              }
+            ],
+            "plainAnalogy": "这就像把手机群聊从大声外放改成静音震动，只提醒相关的人，避免大家听麻木了反而漏掉急事。",
+            "stepByStep": [
+              "划出题干关键词 alarm fatigue、redirect 和 portable，预判空格为接收警报的便携设备复数名词。",
+              "听到因果连词 so hospitals now 时集中注意力，匹配 route silently 对应的语义。",
+              "剥离已被 portable 替换的修饰语 handheld，只填写核心复数词 tablets。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "corridors",
+          "distractorNoteZh": "前句描述旧式病房时出现了近义词 hallways 作为干扰；此外目标词 corridors 含双写字母 r 且为复数，拼写时极易少写一个 r。",
+          "errorTag": "double_consonant",
+          "evidenceQuote": "Decentralised nursing stations place compact hubs beside patient rooms, reducing unnecessary movement along corridors and lowering staff fatigue.",
+          "evidenceTurnIndex": 4,
+          "explanationZh": "题干用 cut down 对应原文的 reducing，定位到分散式护理站的作用后，介词 along 后紧跟的复数名词即为 corridors。",
+          "prompt": "Decentralised nursing hubs near patient rooms cut down unnecessary movement along ______ and ease staff fatigue.",
+          "qType": "gap_completion",
+          "questionId": "al_p4_02_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不行。hallways 出现在前一句讲旧式病房中央护士台带来的回声问题，而题干问的是分散式护理站减少沿哪里的无效走动，原词是 corridors。",
+                "q": "前文听到了 hallways，填它行不行？"
+              },
+              {
+                "a": "把词拆成 cor-ri-dors 来记，联想“两排房间夹着一条走廊”，所以中间有两个 r，再检查句中泛指复数加 s。",
+                "q": "corridors 很容易拼错，有什么记忆法？"
+              }
+            ],
+            "plainAnalogy": "把一个大总台拆成挨着病房的小工位，就像把整层楼唯一的饮水机换成每个区域各放一台，走道上来回折腾自然少了。",
+            "stepByStep": [
+              "审题定位 decentralised nursing hubs，注意避开前句谈论 older wards 的干扰信息。",
+              "听到 beside patient rooms 后紧盯 reducing unnecessary movement along。",
+              "锁定名词 corridors，重点核对双写字母 rr 和复数词尾 s。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "3",
+          "distractorNoteZh": "音频先用 did not 否定缩短手术时间（第一项）和减少医护人数（第二项），再以 However 转折，并用 pain medication 和 return visits 替换选项中的 pain medicine 与 readmissions。",
+          "errorTag": "synonym_paraphrase",
+          "evidenceQuote": "However, patients needed significantly less pain medication, showed steadier heart rates, and recorded notably fewer return visits within three months.",
+          "evidenceTurnIndex": 5,
+          "explanationZh": "听懂 However 后的正面研究结果是关键：significantly less pain medication 对应 lower pain medicine use，notably fewer return visits 对应 fewer patient readmissions，故第四项正确。",
+          "options": [
+            "Shorter operating times during initial surgical procedures.",
+            "Reduced staffing levels required across busy night shifts.",
+            "Faster patient transfers between emergency and ward beds.",
+            "Lower pain medicine use and fewer patient readmissions."
+          ],
+          "prompt": "What measurable benefit did the cardiac unit study link to quieter rooms?",
+          "qType": "mcq",
+          "questionId": "al_p4_02_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "因为音频里明确使用了否定结构 did not shorten initial surgery times or reduce staffing numbers，这两项都是研究明确排除的效果。",
+                "q": "第一项和第二项都听到了原词，为什么全错？"
+              },
+              {
+                "a": "在医疗语境中，出院后三个月内的 return visits（复诊回院）正是 readmissions（再次入院率）的常见同义表达。",
+                "q": "原文没说 readmissions，怎么确定第四项是对的？"
+              }
+            ],
+            "plainAnalogy": "看测评报告时要先跳过“没有变化的项目”，直接盯住“但是（However）”后面真正变好的指标。",
+            "stepByStep": [
+              "听到 cardiac unit 时开始定位，同时留意否定词 did not，顺手排除前两个选项。",
+              "抓住转折信号词 However，记录三个正向指标：止痛药减少、心率更稳、三个月内复诊减少。",
+              "完成同义替换配对，将 pain medication 与 return visits 精准对应到第四项。"
+            ]
+          }
+        }
+      ],
+      "recommendedMinutes": 7,
+      "script": [
+        {
+          "speaker": "NARRATOR",
+          "text": "Good morning, everyone. In today's environmental health lecture, we are going to analyse how acoustic architecture shapes patient recovery in modern clinics. Historically, hospital planners focused heavily on ventilation, hygiene, and natural light, while treating sound control as a minor afterthought during the building programme.",
+          "turnId": "t1"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Let us start with the biological impact of ward noise. Many people assume that a steady background hum is the main threat to patients, yet research shows that sudden peaks cause the greatest harm. Overnight, unpredictable clatter elevates stress hormones and repeatedly breaks deep sleep, which delays tissue repair during recovery.",
+          "turnId": "t2"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Turning now to structural solutions, architects first look overhead. Soft floor carpets might seem like an obvious way to muffle footsteps, but clinics reject them because they trap dust and complicate strict cleaning rules. Instead, designers install porous mineral ceiling absorbers, which soak up echoing voices without compromising ward hygiene.",
+          "turnId": "t3"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Next, we must address a growing clinical hazard known as alarm fatigue. Modern monitoring machines emit hundreds of alerts per shift, yet many are false warnings caused by loose sensors. When staff hear constant beeping, their reaction times slow down, so hospitals now route routine alerts silently to handheld tablets.",
+          "turnId": "t4"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "A third design shift involves how clinics organise staff workspaces. Older wards relied on one desk in the centre, which forced nurses to walk hundreds of metres while conversations echoed down long hallways. Decentralised nursing stations place compact hubs beside patient rooms, reducing unnecessary movement along corridors and lowering staff fatigue.",
+          "turnId": "t5"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Finally, let us examine the measurable recovery outcomes from acoustic upgrades. In a recent study at a cardiac unit, quieter rooms did not shorten initial surgery times or reduce staffing numbers. However, patients needed significantly less pain medication, showed steadier heart rates, and recorded notably fewer return visits within three months.",
+          "turnId": "t6"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "To conclude, acoustic design is far more than a luxury feature. When clinics combine absorbent ceilings, quieter alerts, and mindful staff behaviour, they create calmer wards that protect clinician focus and support lasting patient recovery.",
+          "turnId": "t7"
+        }
+      ],
+      "subtitle": "Part 4 学术独白 · 声学建筑设计与诊所患者康复（因果转折精听 · 3 填空 + 2 选择）",
+      "title": "Acoustic Architecture and Patient Recovery in Modern Clinics",
+      "topicTag": "health",
+      "speakers": [
+        {
+          "id": "NARRATOR",
+          "role": "Environmental Health Lecturer",
+          "accent": "UK",
+          "voice": "bf_isabella"
+        }
+      ],
+      "spriteLessonId": "al_p4_02",
+      "spriteStageId": "v8",
+      "audioType": "synthetic",
+      "synthesisLabel": "合成语音（Kokoro）",
+      "wordCount": 333,
+      "source": {
+        "origin": "Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum (Kokoro-82M Apache-2.0 synthetic audio)",
+        "license": "CC-BY-SA-4.0",
+        "verifiedAt": "2026-12-27"
+      }
+    },
+    {
+      "part": "part4",
+      "passageId": "al_p4_03",
+      "questions": [
+        {
+          "answer": "2",
+          "distractorNoteZh": "讲者先提到新手常以为是按天收费（daily hire fee）或靠市政拨款（council grants），随后用 In reality 转折引出真正的年费订阅模式。",
+          "errorTag": "listening_distractor",
+          "evidenceQuote": "In reality, most established projects rely on a flexible annual subscription that lets residents on modest incomes choose a reduced rate.",
+          "evidenceTurnIndex": 1,
+          "explanationZh": "音频中先列举了常见误解——按日租借费和市政拨款，接着用转折信号词 In reality 指出成熟项目主要依靠灵活的年度订阅费，并允许中等或偏低收入居民选择优惠费率，因此正确答案为选项 C。",
+          "options": [
+            "Through standard daily rental charges for each borrowed item",
+            "Through municipal grants covering every local operating expense",
+            "Through a flexible yearly membership fee with lower rates",
+            "Through refundable cash deposits collected from local retailers"
+          ],
+          "prompt": "How do most established community tool libraries fund their daily operations?",
+          "qType": "mcq",
+          "questionId": "al_p4_03_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "讲者说的是 many newcomers expect 和 assume，表示这只是新手的误以为，而不是实际运行方式。",
+                "q": "为什么不能选按日收费或市政拨款？"
+              },
+              {
+                "a": "这里的 annual subscription 对应选项中的 yearly membership fee，choose a reduced rate 对应 with lower rates。",
+                "q": "选项中的 yearly membership fee 在原文里对应哪几个词？"
+              }
+            ],
+            "plainAnalogy": "就像社区健身房的阶梯年卡，不用每次进门单独买单次票，收入有限的居民还能享受折扣价。",
+            "stepByStep": [
+              "听到转折前先留意 newcomers expect 和 assume 这类表误解的表达。",
+              "抓紧转折信号词 In reality 之后的核心资金来源 flexible annual subscription。",
+              "将 annual subscription 与 reduced rate 同义替换匹配到选项 C。"
+            ]
+          }
+        },
+        {
+          "answer": "cables",
+          "distractorNoteZh": "同句并列出现了 blades 和 screws，且 power cables 为复数形式，快速连读时容易漏听词尾复数 s。",
+          "errorTag": "plural_omission",
+          "evidenceQuote": "After every loan, these helpers inspect power cables, sharpen blades, and replace missing screws before items return to the shelves.",
+          "evidenceTurnIndex": 2,
+          "explanationZh": "题干定位词为 After every loan、inspect power 和 before returning tools to the shelves。原文指出志愿者在每次归还后会检查电源线（inspect power cables），因此空格填复数名词 cables。",
+          "prompt": "After every loan, maintenance volunteers inspect power ______ before returning tools to the shelves.",
+          "qType": "gap_completion",
+          "questionId": "al_p4_03_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "前面没有冠词 a，而且检查的是多件借出工具的电源线，原文明确读出复数 cables，漏写 s 会丢分。",
+                "q": "填单数 cable 可以吗？"
+              },
+              {
+                "a": "虽然它们在同一个动作列表里，但空格前有限定词 power，只有 power cables 语义和搭配都成立。",
+                "q": "为什么不是 blades 或 screws？"
+              }
+            ],
+            "plainAnalogy": "就像给借出去的电吹风或电钻做归还体检，第一步先看电线有没有破皮漏电。",
+            "stepByStep": [
+              "用 After every loan 和 inspect power 锁定原文中的维护动作句。",
+              "注意 power 后紧跟的名词为复数 cables，不要受后文 blades 和 screws 干扰。",
+              "检查拼写和单复数，确认符合单字字数限制。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "plumbing",
+          "distractorNoteZh": "前文先用 Rather than 否定 formal certificates 作为干扰，随后按顺序给出 bicycle repairs 和 chair restoration，目标词 plumbing 含不发音字母 b，听写时极易拼错。",
+          "errorTag": "silent_letter",
+          "evidenceQuote": "Rather than awarding formal certificates, experienced makers guide beginners through bicycle repairs, chair restoration, and basic plumbing.",
+          "evidenceTurnIndex": 3,
+          "explanationZh": "题干中的 Weekly workshops、avoid awarding certificates 以及并列项 bicycle repairs、chair restoration 按录音顺序依次对应原文，在提示词 basic 之后紧跟的技能名词为 plumbing。",
+          "prompt": "Weekly workshops avoid awarding certificates and teach beginners bicycle repairs, chair restoration, and basic ______.",
+          "qType": "gap_completion",
+          "questionId": "al_p4_03_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "是的，plumbing 中的 b 不发音，读作 /ˈplʌmɪŋ/，属于雅思高频静默字母拼写考点。",
+                "q": "plumbing 中间的字母 b 真的不发音吗？"
+              },
+              {
+                "a": "原文用的是 Rather than awarding formal certificates，明确表示工作坊不发正式证书，属于否定干扰信息。",
+                "q": "为什么不能填 certificates？"
+              }
+            ],
+            "plainAnalogy": "就像邻里手工夜校，不考纸面证书，而是老手按步骤手把手教大家修单车、修木椅和基础管道维修。",
+            "stepByStep": [
+              "听到 weekly programme of skill-sharing workshops 和 Rather than awarding formal certificates 时锁定本题，排除证书干扰项。",
+              "顺着录音依次跟读并列定位词 bicycle repairs、chair restoration 和提示词 basic，捕捉其后的目标词 plumbing。",
+              "注意 plumbing 中间含不发音字母 b，仔细核对拼写并确认仅填一个单词。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "1",
+          "distractorNoteZh": "讲者先提到乡村仓储更便宜（cheaper）且志愿者很积极（eager to help），随后用 The real obstacle 转折指出真正障碍是地广人稀和公交稀少。",
+          "errorTag": "listening_distractor",
+          "evidenceQuote": "The real obstacle is geography, as sparse populations and infrequent buses stop residents from travelling far to borrow a ladder.",
+          "evidenceTurnIndex": 4,
+          "explanationZh": "音频明确否定了仓储成本高和志愿者不足两个干扰点，并强调真正阻碍乡村推广的是地理条件——人口稀疏与公交班次稀少导致居民不便长途往返，因此正确答案为选项 B。",
+          "options": [
+            "The high cost of renting storage buildings in rural villages",
+            "Long travel distances combined with infrequent local buses",
+            "A shortage of rural volunteers willing to maintain equipment",
+            "Limited demand for ladders and repair tools among villagers"
+          ],
+          "prompt": "What does the lecturer identify as the main barrier to expanding tool libraries in rural districts?",
+          "qType": "mcq",
+          "questionId": "al_p4_03_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "讲者说乡村的仓储建筑往往比城市更便宜（cheaper），且当地志愿者依然很热心（eager to help），与选项 A、C 的表述正好相反。",
+                "q": "音频提到了 storage buildings 和 volunteers，为什么 A 和 C 都不对？"
+              },
+              {
+                "a": "原文的 geography、travelling far 和 infrequent buses 分别对应选项 B 中的 Long travel distances 和 infrequent local buses。",
+                "q": "选项 B 是如何改写原文信息的？"
+              }
+            ],
+            "plainAnalogy": "好比镇上仓库租金便宜、热心人也不少，但村子离得太远、公交半天才来一趟，借一把梯子来回太折腾。",
+            "stepByStep": [
+              "听到农村推广障碍时，先分辨哪些因素被讲者排除了。",
+              "抓住核心信号短语 The real obstacle is geography 后的因果解释。",
+              "将 travelling far 与 infrequent buses 对应到选项 B。"
+            ]
+          }
+        },
+        {
+          "answer": "timetable",
+          "distractorNoteZh": "题干用 two-week 同义替换原文的 fortnightly，考生易被前词 rotating 干扰而超字数，或误写同义词 schedule。",
+          "errorTag": "synonym_paraphrase",
+          "evidenceQuote": "Members reserve equipment online, and the vehicle visits village halls on a rotating fortnightly timetable.",
+          "evidenceTurnIndex": 5,
+          "explanationZh": "题干中 mobile lending van visits village halls 与原文完全呼应，two-week 是英式高频词 fortnightly（每两周一次的）的同义替换，因此空格处应填入原文原词 timetable。",
+          "prompt": "In county council trials, a mobile lending van visits village halls on a two-week ______.",
+          "qType": "gap_completion",
+          "questionId": "al_p4_03_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "fortnightly 在英式英语中意为“每两周一次的”，正好对应题干里的 two-week，是雅思听力常见的时间同义替换。",
+                "q": "原文里没听到 two-week，是怎么定位到答案的？"
+              },
+              {
+                "a": "雅思听力填空题必须填录音中听到的原词，虽然 schedule 意思相近，但音频说的是 timetable，不能自行替换。",
+                "q": "写成 schedule 算对吗？"
+              }
+            ],
+            "plainAnalogy": "就像流动图书车按固定两周循环的班次表轮流开进各个村礼堂，村民提前网约就能就近取还。",
+            "stepByStep": [
+              "用 county councils、mobile lending van 和 village halls 定位到解决方案段落。",
+              "识别 two-week 与英式表达 fortnightly 的同义替换关系。",
+              "提取紧随其后的单个名词原词 timetable，避免多写 rotating。"
+            ]
+          },
+          "wordLimit": 1
+        }
+      ],
+      "recommendedMinutes": 7,
+      "script": [
+        {
+          "speaker": "NARRATOR",
+          "text": "Good morning, everyone. Today we will analyse community tool libraries and their role in the circular neighbourhood economy. Consumer behaviour studies show that an ordinary household drill is used for only thirteen minutes over its working life. Rather than expecting every flat to store ladders and repair kits, these centres lend practical equipment just as public libraries lend books.",
+          "turnId": "t1"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Let us turn first to how these centres organise their membership models. Many newcomers expect to pay a daily hire fee, or assume that council grants cover every operating cost. In reality, most established projects rely on a flexible annual subscription that lets residents on modest incomes choose a reduced rate.",
+          "turnId": "t2"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Of course, shared hardware quickly becomes unsafe without regular upkeep. Few centres can afford salaried technicians, so they depend on maintenance volunteers such as retired electricians and local mechanics. After every loan, these helpers inspect power cables, sharpen blades, and replace missing screws before items return to the shelves.",
+          "turnId": "t3"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Beyond simple lending, many centres run a weekly programme of skill-sharing workshops. Borrowing a heavy saw offers little benefit if residents lack the confidence to handle it safely. Rather than awarding formal certificates, experienced makers guide beginners through bicycle repairs, chair restoration, and basic plumbing.",
+          "turnId": "t4"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "Despite strong uptake in cities, expanding this model into rural districts presents distinct barriers. Storage buildings are often cheaper in villages than in urban centres, and local volunteers remain eager to help. The real obstacle is geography, as sparse populations and infrequent buses stop residents from travelling far to borrow a ladder.",
+          "turnId": "t5"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "To overcome this distance problem, several county councils have tested a mobile lending van instead of permanent shops. Members reserve equipment online, and the vehicle visits village halls on a rotating fortnightly timetable. Sharing a regional catalogue keeps borrowing steady across remote parishes.",
+          "turnId": "t6"
+        },
+        {
+          "speaker": "NARRATOR",
+          "text": "To sum up, community tool libraries do far more than reduce household spending. By extending the lifespan of durable tools and bringing neighbours together around shared skills, they create a practical foundation for a circular local economy.",
+          "turnId": "t7"
+        }
+      ],
+      "subtitle": "Part 4 学术独白 · 社区工具图书馆与循环邻里经济（实证案例精听 · 3 填空 + 2 选择）",
+      "title": "Community Tool Libraries and the Circular Neighbourhood Economy",
+      "topicTag": "society",
+      "speakers": [
+        {
+          "id": "NARRATOR",
+          "role": "Sociology Lecturer",
+          "accent": "UK",
+          "voice": "bm_george"
+        }
+      ],
+      "spriteLessonId": "al_p4_03",
+      "spriteStageId": "v8",
+      "audioType": "synthetic",
+      "synthesisLabel": "合成语音（Kokoro）",
+      "wordCount": 336,
+      "source": {
+        "origin": "Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum (Kokoro-82M Apache-2.0 synthetic audio)",
+        "license": "CC-BY-SA-4.0",
+        "verifiedAt": "2026-12-27"
+      }
+    }
+  ],
+  "source": {
+    "origin": "Self-authored V8.2 IELTS Academic Listening Part 3/4 curriculum + Kokoro-82M Apache-2.0 audio sprites",
+    "license": "CC-BY-SA-4.0",
+    "verifiedAt": "2026-12-27"
+  },
+  "version": "v8.2-61003c3b"
+}

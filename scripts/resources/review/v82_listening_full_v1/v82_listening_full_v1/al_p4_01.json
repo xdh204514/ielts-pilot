@@ -1,0 +1,16 @@
+{
+  "itemId": "al_p4_01",
+  "contentHash": "d269d2d36766fa9b35a1e09ca29caf0b066f7250f61c34958ec85af0117628fe",
+  "riskLevel": "high",
+  "category": "v82_academic_listening",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": true,
+  "reviewMode": "cache",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

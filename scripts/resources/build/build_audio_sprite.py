@@ -20,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -33,7 +34,11 @@ TOOLS = ROOT / "scripts" / "resources" / "fetch" / "tools"
 BUILD_DIR = ROOT / "scripts" / "resources" / "build"
 AUDIO_ROOT = ROOT / "web" / "public" / "audio"
 
-NODE_BIN = "/Users/xudehui/.local/node/bin/node"
+NODE_BIN = (
+    "/tmp/node22/bin/node"
+    if Path("/tmp/node22/bin/node").exists()
+    else (shutil.which("node") or "/Users/xudehui/.local/node/bin/node")
+)
 FFMPEG_BIN = str(TOOLS / "node_modules" / "ffmpeg-static" / "ffmpeg")
 AUDIO_PYTHON = str(TOOLS / "audio_venv" / "bin" / "python")
 
@@ -164,16 +169,23 @@ def extract_lesson_cues(lesson: Dict[str, Any], voices: Dict[str, str]) -> Tuple
             for w in d.get("expectedWords", []):
                 answer_words.append(w)
         elif k == "minimal_pair":
+            carriers = (
+                "The word is {w}.",
+                "Say the word {w}.",
+                "Target word: {w}.",
+                "Next word: {w}.",
+            )
             for p_idx, it in enumerate(d.get("items", [])):
                 target_w = it["wordA"] if int(it.get("targetSide", 0)) == 0 else it["wordB"]
+                carrier = carriers[(d_idx + p_idx) % len(carriers)]
                 cues.append({
                     "cueId": f"{lid}_d{d_idx}_p{p_idx}",
                     "drillIndex": d_idx,
                     "drillKind": k,
                     "turnIndex": p_idx,
                     "speaker": "A",
-                    "voice": voices["uk_female"] if p_idx % 2 == 0 else voices["uk_male"],
-                    "text": f"The word is {target_w}.",
+                    "voice": voices["uk_female"] if (d_idx + p_idx) % 2 == 0 else voices["uk_male"],
+                    "text": carrier.format(w=target_w),
                 })
                 answer_words.append(target_w)
         elif k == "guided_listening_cloze":
@@ -378,29 +390,136 @@ def build_lesson_sprite(
     return json_path
 
 
+def build_v8_phonetics_sprite(sel: Dict[str, Any], audio_root: Path = AUDIO_ROOT) -> Path:
+    pack_path = ROOT / "web" / "public" / "packs" / "v8" / "clinic_phonetics.json"
+    pack = json.loads(pack_path.read_text(encoding="utf-8"))
+    synthetic_lesson = {
+        "lessonId": pack.get("spriteLessonId", "clinic_minimal_pairs"),
+        "scaffoldedDrills": [
+            {
+                "kind": "minimal_pair",
+                "title": g["title"],
+                "contrastLabel": g["contrastLabel"],
+                "items": g["items"],
+            }
+            for g in pack.get("groups", [])
+        ],
+    }
+    return build_lesson_sprite(
+        pack.get("spriteStageId", "v8"),
+        synthetic_lesson,
+        sel,
+        verify=False,
+        audio_root=audio_root,
+    )
+
+
+def build_v8_academic_listening_sprites(
+    sel: Dict[str, Any],
+    passage_filter: str = "",
+    audio_root: Path = AUDIO_ROOT,
+) -> List[Path]:
+    pack_path = ROOT / "web" / "public" / "packs" / "v8" / "academic_listening.json"
+    pack = json.loads(pack_path.read_text(encoding="utf-8"))
+    selected = sel["selected"]
+    default_uk_f = selected["uk_female"]["id"]
+    default_uk_m = selected["uk_male"]["id"]
+    built: List[Path] = []
+
+    for p in pack.get("passages", []):
+        pid = p["passageId"]
+        if passage_filter and pid != passage_filter:
+            continue
+        spk_voice = {}
+        for sp in p.get("speakers", []):
+            spk_voice[sp["id"]] = sp.get("voice") or (default_uk_f if sp["id"] == "A" else default_uk_m)
+        cues: List[Dict[str, Any]] = []
+        for t_idx, turn in enumerate(p.get("script", [])):
+            spk = turn.get("speaker", "NARRATOR")
+            voice = spk_voice.get(spk, default_uk_m)
+            for s_idx, sent in enumerate(split_turn_sentences(turn.get("text", ""))):
+                cues.append({
+                    "cueId": f"{pid}_t{t_idx}_s{s_idx}",
+                    "drillIndex": 0,
+                    "drillKind": f"academic_{p.get('part', 'part4')}",
+                    "turnIndex": t_idx,
+                    "speaker": spk,
+                    "voice": voice,
+                    "text": sent,
+                })
+        answer_words = [
+            str(q["answer"]).strip()
+            for q in p.get("questions", [])
+            if q.get("qType") == "gap_completion" and str(q.get("answer", "")).strip()
+        ]
+        # Reuse the exact sprite pipeline by building directly from extracted cues
+        synthetic_lesson = {
+            "lessonId": pid,
+            "scaffoldedDrills": [
+                {
+                    "kind": "gap_completion",
+                    "source": "listening",
+                    "audioScript": p.get("script", []),
+                    "answers": [[w] for w in answer_words],
+                }
+            ],
+        }
+        # Override speaker voices cleanly if passage specifies explicit voices
+        sel_copy = json.loads(json.dumps(sel))
+        for sp in p.get("speakers", []):
+            if sp["id"] == "A" and sp.get("voice"):
+                sel_copy["selected"]["uk_female"]["id"] = sp["voice"]
+            elif sp["id"] == "B" and sp.get("voice"):
+                sel_copy["selected"]["uk_male"]["id"] = sp["voice"]
+            elif sp["id"] == "NARRATOR" and sp.get("voice"):
+                sel_copy["selected"]["uk_male"]["id"] = sp["voice"]
+        jp = build_lesson_sprite(
+            p.get("spriteStageId", "v8"),
+            synthetic_lesson,
+            sel_copy,
+            verify=False,
+            audio_root=audio_root,
+        )
+        built.append(jp)
+    return built
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True)
+    ap.add_argument("--stage", default="")
     ap.add_argument("--lesson", default="")
     ap.add_argument("--all", action="store_true")
+    ap.add_argument("--v8-phonetics", action="store_true")
+    ap.add_argument("--v8-academic-listening", action="store_true")
+    ap.add_argument("--passage", default="")
     ap.add_argument("--no-verify", action="store_true")
     ap.add_argument("--packs-dir", default=str(ROOT / "web" / "public" / "packs" / "v6"))
     ap.add_argument("--audio-root", default=str(AUDIO_ROOT))
     a = ap.parse_args()
 
     sel = json.loads((BUILD_DIR / "tts_voice_selection.json").read_text(encoding="utf-8"))
-    sp = json.loads((Path(a.packs_dir) / f"{a.stage}.json").read_text(encoding="utf-8"))
-    lessons = sp.get("lessons", [])
-    if a.lesson:
-        lessons = [l for l in lessons if l["lessonId"] == a.lesson]
-    elif not a.all:
-        raise SystemExit("Pass --lesson L4.1 or --all")
-
     built_jsons: List[Path] = []
     audio_root_abs = Path(a.audio_root).resolve()
-    for l in lessons:
-        jp = build_lesson_sprite(a.stage, l, sel, verify=False, audio_root=audio_root_abs)
-        built_jsons.append(jp)
+
+    if a.v8_phonetics:
+        built_jsons.append(build_v8_phonetics_sprite(sel, audio_root=audio_root_abs))
+    elif a.v8_academic_listening:
+        built_jsons.extend(
+            build_v8_academic_listening_sprites(sel, passage_filter=a.passage, audio_root=audio_root_abs)
+        )
+    else:
+        if not a.stage:
+            raise SystemExit("Pass --stage <id>, --v8-phonetics, or --v8-academic-listening")
+        sp = json.loads((Path(a.packs_dir) / f"{a.stage}.json").read_text(encoding="utf-8"))
+        lessons = sp.get("lessons", [])
+        if a.lesson:
+            lessons = [l for l in lessons if l["lessonId"] == a.lesson]
+        elif not a.all:
+            raise SystemExit("Pass --lesson L4.1 or --all")
+        for l in lessons:
+            jp = build_lesson_sprite(a.stage, l, sel, verify=False, audio_root=audio_root_abs)
+            built_jsons.append(jp)
+
     if not a.no_verify and built_jsons:
         subprocess.run(
             [

@@ -1,0 +1,96 @@
+{
+  "itemId": "al_p4_02",
+  "contentHash": "a37108e4fcda94870d82c2d7502cad62f0e25f74dbd87ca584e6f011db9c229e",
+  "riskLevel": "high",
+  "category": "v82_academic_listening",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Authentic IELTS Part 4 lecture structure with clear academic signposts (intro, biological impact, three design solutions, empirical outcomes, conclusion) and natural British English register.",
+            "Strictly chronological question progression across turns t2-t6 (indices 1-5) with exact verbatim evidence quotes.",
+            "All three gap-completion answers (hormones, tablets, corridors) are unambiguous, grammatically sound, verbatim 1-word matches adhering to wordLimit=1, with realistic distractors (e.g., hallways vs corridors, handheld paraphrased as portable).",
+            "Both MCQ items (q02 answer 1, q05 answer 3) have uniquely correct answers supported by clear contrast/negation signposts (but/Instead; did not/However) and well-constructed distractors."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 208,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_02",
+            "reasons": [
+              "Authentic IELTS Part 4 lecture structure with clear academic signposts (intro, biological impact, three design solutions, empirical outcomes, conclusion) and natural British English register.",
+              "Strictly chronological question progression across turns t2-t6 (indices 1-5) with exact verbatim evidence quotes.",
+              "All three gap-completion answers (hormones, tablets, corridors) are unambiguous, grammatically sound, verbatim 1-word matches adhering to wordLimit=1, with realistic distractors (e.g., hallways vs corridors, handheld paraphrased as portable).",
+              "Both MCQ items (q02 answer 1, q05 answer 3) have uniquely correct answers supported by clear contrast/negation signposts (but/Instead; did not/However) and well-constructed distractors."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Consistent en-GB orthography across transcript and prompts (analyse, programme, favour, organise, centre, metres, Decentralised, behaviour) with zero grammar or spelling defects.",
+            "Natural British spoken academic lecture register with clear discourse signposting, idiomatic collocations, and clean sentence rhythm suitable for Kokoro TTS, with no Chinglish.",
+            "All five questions, answer keys, word limits, evidence quotes, and evidenceTurnIndex mappings match the transcript accurately with unambiguous answers and sound IELTS distractors."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 157,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_02",
+            "reasons": [
+              "Consistent en-GB orthography across transcript and prompts (analyse, programme, favour, organise, centre, metres, Decentralised, behaviour) with zero grammar or spelling defects.",
+              "Natural British spoken academic lecture register with clear discourse signposting, idiomatic collocations, and clean sentence rhythm suitable for Kokoro TTS, with no Chinglish.",
+              "All five questions, answer keys, word limits, evidence quotes, and evidenceTurnIndex mappings match the transcript accurately with unambiguous answers and sound IELTS distractors."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "All five answer keys (hormones, option 1, tablets, corridors, option 3) are unambiguous, match verbatim evidenceQuotes and 0-based evidenceTurnIndex values, and respect the 1-word limit for gap completion.",
+            "The Part 4 lecture script reads as natural spoken academic English with clear real-time discourse signposts (yet, but/Instead, so, Older wards vs Decentralised, did not/However).",
+            "distractorNoteZh, explanationZh, and tutorGuide clearly unpack why distractors fail (e.g., negated surgery/staffing claims, carpet footsteps, hallways from older wards, handheld/portable modifier overlap) and give B1->B2 Chinese learners concrete real-time listening steps, paraphrase mappings, and spelling/plural checks."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 200,
+          "raw": {
+            "fix": "",
+            "id": "al_p4_02",
+            "reasons": [
+              "All five answer keys (hormones, option 1, tablets, corridors, option 3) are unambiguous, match verbatim evidenceQuotes and 0-based evidenceTurnIndex values, and respect the 1-word limit for gap completion.",
+              "The Part 4 lecture script reads as natural spoken academic English with clear real-time discourse signposts (yet, but/Instead, so, Older wards vs Decentralised, did not/However).",
+              "distractorNoteZh, explanationZh, and tutorGuide clearly unpack why distractors fail (e.g., negated surgery/staffing claims, carpet footsteps, hallways from older wards, handheld/portable modifier overlap) and give B1->B2 Chinese learners concrete real-time listening steps, paraphrase mappings, and spelling/plural checks."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

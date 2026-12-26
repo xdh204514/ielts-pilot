@@ -141,7 +141,9 @@ def load_v8_packs() -> Dict[str, Tuple[Path, Any]]:
         V8_DIR / "root_lookup_index.json",
         V8_DIR / "roots_drills.json",
         V8_DIR / "clinic_output_cards.json",
+        V8_DIR / "clinic_phonetics.json",
         V8_DIR / "graded_reading.json",
+        V8_DIR / "academic_listening.json",
     ]
     packs: Dict[str, Tuple[Path, Any]] = {}
     for p in required:
@@ -284,6 +286,27 @@ def collect_v8_mcqs(packs: Dict[str, Tuple[Path, Any]]) -> List[Dict[str, Any]]:
                     items.append({
                         "category": "graded_reading_mcq",
                         "file": gr_rel,
+                        "itemId": f"{p['passageId']}:{q['questionId']}",
+                        "prompt": q.get("prompt", ""),
+                        "rawOptions": q["options"],
+                        "rawCorrectIndex": cidx,
+                        "isCat": False,
+                    })
+
+    # 7. V8.2 Academic Listening Part 3/4 MCQs
+    if "academic_listening.json" in packs:
+        al_path, al_data = packs["academic_listening.json"]
+        al_rel = rel_path(al_path)
+        for p in al_data.get("passages", []):
+            for q in p.get("questions", []):
+                if q.get("qType") == "mcq" and isinstance(q.get("options"), list):
+                    try:
+                        cidx = int(q.get("answer", 0))
+                    except ValueError:
+                        cidx = 0
+                    items.append({
+                        "category": "academic_listening_mcq",
+                        "file": al_rel,
                         "itemId": f"{p['passageId']}:{q['questionId']}",
                         "prompt": q.get("prompt", ""),
                         "rawOptions": q["options"],

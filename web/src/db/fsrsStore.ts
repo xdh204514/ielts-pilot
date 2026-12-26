@@ -79,6 +79,49 @@ export function serializeEmptyFsrsCard(params: {
   };
 }
 
+export async function findVocabCardByHeadword(word: string): Promise<FsrsCardRecord | undefined> {
+  const norm = word.trim().toLowerCase();
+  if (!norm) return undefined;
+  const vocabCards = await db.fsrsCards.where('cardType').equals('vocab').toArray();
+  return vocabCards.find(
+    (c) =>
+      (c.snapshot.word || '').trim().toLowerCase() === norm ||
+      (c.snapshot.answers[0] || '').trim().toLowerCase() === norm
+  );
+}
+
+/**
+ * Finds an existing FSRS vocab/spell card matching `word` and appends a real-world
+ * context encounter to its Word Passport (deduplicated, capped at 5).
+ */
+export async function recordWordEncounterByWord(
+  word: string,
+  encounter: Omit<FsrsCardEncounter, 'addedAt'>
+): Promise<{ card: FsrsCardRecord | null; appended: boolean }> {
+  const cleanSent = encounter.sentence.trim();
+  const norm = word.trim().toLowerCase();
+  if (!norm || !cleanSent) return { card: null, appended: false };
+
+  let target = await findVocabCardByHeadword(norm);
+  if (!target) {
+    const spellCards = await db.fsrsCards.where('cardType').equals('spell').toArray();
+    target = spellCards.find(
+      (c) =>
+        (c.snapshot.word || '').trim().toLowerCase() === norm ||
+        (c.snapshot.answers[0] || '').trim().toLowerCase() === norm
+    );
+  }
+  if (!target) return { card: null, appended: false };
+  const prevLen = (target.snapshot.encounters || []).length;
+  const alreadyHas = (target.snapshot.encounters || []).some(
+    (e) => e.sentence.trim().toLowerCase() === cleanSent.toLowerCase()
+  );
+  const updated = await appendWordEncounter(target.cardId, encounter);
+  if (!updated) return { card: null, appended: false };
+  const appended = !alreadyHas && ((updated.snapshot.encounters || []).length > prevLen || prevLen >= MAX_WORD_ENCOUNTERS);
+  return { card: updated, appended };
+}
+
 export async function addOrGetFsrsCard(params: {
   cardId?: string;
   itemId: string;
@@ -87,6 +130,7 @@ export async function addOrGetFsrsCard(params: {
   snapshot: CardSnapshot;
   dueOffsetMs?: number;
   encounter?: Omit<FsrsCardEncounter, 'addedAt'>;
+  matchByWord?: boolean;
 }): Promise<{ card: FsrsCardRecord; created: boolean }> {
   const cardType: FsrsCardTypeV8 =
     params.cardType || inferCardTypeFromKind(params.snapshot.cardKind);
@@ -95,23 +139,36 @@ export async function addOrGetFsrsCard(params: {
     : makeFsrsCardId(cardType, params.itemId);
 
   const byPk = await db.fsrsCards.get(cardId);
-  const existing =
+  let existing =
     byPk ||
     (await db.fsrsCards
       .where('[cardType+itemId]')
       .equals([cardType, params.itemId])
       .first());
 
+  // Cross-module Word Passport unification: single-word `vocab` cards match by headword
+  // (strictly scoped to `cardType === 'vocab'` so `root:port` / `spell:port` stay isolated per ADR-08)
+  const rawWord = (params.snapshot.word || '').trim();
+  if (!existing && cardType === 'vocab' && params.matchByWord !== false && rawWord && !/\s/.test(rawWord)) {
+    existing = await findVocabCardByHeadword(rawWord);
+  }
+
+  const resolvedEncounter: Omit<FsrsCardEncounter, 'addedAt'> | undefined =
+    params.encounter ||
+    (params.snapshot.contextSentence && !params.snapshot.contextSentence.includes('________')
+      ? { sourceLabel: params.source, sentence: params.snapshot.contextSentence }
+      : undefined);
+
   if (existing) {
-    if (params.encounter) {
-      const updated = await appendWordEncounter(existing.cardId, params.encounter);
+    if (resolvedEncounter) {
+      const updated = await appendWordEncounter(existing.cardId, resolvedEncounter);
       if (updated) return { card: updated, created: false };
     }
     return { card: existing, created: false };
   }
 
-  const initialEncounters = params.encounter
-    ? [{ ...params.encounter, addedAt: Date.now() }]
+  const initialEncounters = resolvedEncounter
+    ? [{ ...resolvedEncounter, addedAt: Date.now() }]
     : params.snapshot.encounters;
 
   const fresh = serializeEmptyFsrsCard({

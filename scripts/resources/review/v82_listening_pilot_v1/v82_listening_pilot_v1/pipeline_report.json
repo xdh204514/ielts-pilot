@@ -1,0 +1,80 @@
+{
+  "batch_name": "v82_listening_pilot_v1",
+  "budget": {
+    "total_items": 2,
+    "cache_hits": 0,
+    "uncached_items": 2,
+    "by_risk": {
+      "high:long": {
+        "count": 2,
+        "batchSize": 5,
+        "batches": 1,
+        "perspectives": [
+          "examiner",
+          "native_editor",
+          "learner"
+        ],
+        "model": "inherit",
+        "reviewCalls": 3,
+        "simulationCalls": 0,
+        "rewriteCalls": 0,
+        "auditCalls": 0
+      }
+    },
+    "estimated_review_calls": 3,
+    "estimated_simulation_calls": 0,
+    "estimated_rewrite_calls": 0,
+    "estimated_audit_calls": 0,
+    "total_estimated_calls": 3
+  },
+  "total_items": 2,
+  "passed_count": 2,
+  "rejected_count": 0,
+  "error_count": 0,
+  "cache_hits": 0,
+  "objective_rejected_first_round": 0,
+  "actual_calls": {
+    "review": 3,
+    "rewrite_author": 1,
+    "rewrite_review": 1
+  },
+  "calls_by_model": {
+    "inherit": 5
+  },
+  "estimated_tokens": 3961,
+  "first_pass_rate_by_risk": {
+    "low": null,
+    "medium": null,
+    "high": 0.5
+  },
+  "overall_first_pass_rate": 0.5,
+  "spec_card_update_required": true,
+  "error_rate": 0.0,
+  "error_reasons": [],
+  "halted_high_error_rate": false,
+  "sampling_stats": {
+    "v82_academic_listening:high:long": {
+      "warmupEvaluated": 2,
+      "warmupPassRate": 0.5,
+      "switchedToSampling": false,
+      "fallbackTriggered": false,
+      "sampledReviewedCount": 0,
+      "unsampledCount": 0
+    }
+  },
+  "audit_verdict": null,
+  "top_rejection_reasons": [
+    {
+      "reason": "unnatural uncontracted spoken register for a part 3 student conversation: using ",
+      "count": 1
+    },
+    {
+      "reason": "syntactic/tense mismatch in t6: 'in our undergraduate programme, we poured wet m",
+      "count": 1
+    },
+    {
+      "reason": "minor unidiomatic spoken phrasing in t1 ('thanks for meeting at the research cen",
+      "count": 1
+    }
+  ]
+}
