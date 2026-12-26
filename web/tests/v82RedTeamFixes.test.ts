@@ -381,8 +381,27 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     });
     await flushUi();
 
-    // Guide card visible by default for first-time user
+    // Guide card visible by default for first-time user, and topic filter bar MUST NOT show on difficulty-tiered ladder
     expect(host!.querySelector('[data-foundation-guide-card="vocab"]')).toBeTruthy();
+    expect(host!.querySelector('[data-vocab-topic-filter="true"]')).toBeNull();
+
+    // Switching to "304 短语搭配" shows the real topic filter bar
+    const collocTabBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('304 短语搭配')
+    );
+    expect(collocTabBtn).toBeTruthy();
+    await act(async () => {
+      collocTabBtn!.click();
+    });
+    await flushUi();
+    expect(host!.querySelector('[data-vocab-topic-filter="true"]')).toBeTruthy();
+    const ladderTabBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('三阶词表')
+    );
+    await act(async () => {
+      ladderTabBtn!.click();
+    });
+    await flushUi();
 
     // Dismiss guide -> collapses & persists
     const dismissBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
