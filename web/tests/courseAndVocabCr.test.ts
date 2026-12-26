@@ -18,24 +18,33 @@ import {
 import { gradeFsrsCard } from '../src/engine/fsrsScheduler';
 import { PRACTICE_CATALOG, PRACTICE_GROUPS } from '../src/features/course/practiceCatalog';
 import {
+  buildValidParaphraseBatchIds,
   computePendingHomework,
   computePracticeLessonLinkage,
+  computeUnlockedListeningProgress,
+  countCompletedParaphraseBatches,
 } from '../src/features/course/usePendingHomework';
 import {
   classifyVocabRowStatus,
   computeVocabDeckOverview,
 } from '../src/features/vocab/vocabCatalogHelpers';
-import type { CurriculumManifestV6, StagePackV6 } from '../src/types/curriculum';
+import type {
+  CurriculumManifestV6,
+  ParaphraseBankV6,
+  StagePackV6,
+} from '../src/types/curriculum';
 import type { CorpusPack } from '../src/types/pack';
 
 const WEB_ROOT = path.resolve(__dirname, '..');
 const MANIFEST_PATH = path.join(WEB_ROOT, 'public/packs/v6/manifest.json');
 const STAGE1_PATH = path.join(WEB_ROOT, 'public/packs/v6/stage_1.json');
+const PARA_PATH = path.join(WEB_ROOT, 'public/packs/v6/paraphrase_bank.json');
 const STARTER_PATH = path.join(WEB_ROOT, 'public/packs/starter_public.json');
 
 describe('CR: Course & Practice Hub + Unified Vocab Hub', () => {
   const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf-8')) as CurriculumManifestV6;
   const stage1 = JSON.parse(fs.readFileSync(STAGE1_PATH, 'utf-8')) as StagePackV6;
+  const paraBank = JSON.parse(fs.readFileSync(PARA_PATH, 'utf-8')) as ParaphraseBankV6;
   const starter = JSON.parse(fs.readFileSync(STARTER_PATH, 'utf-8')) as CorpusPack;
 
   beforeEach(async () => {
@@ -296,5 +305,53 @@ describe('CR: Course & Practice Hub + Unified Vocab Hub', () => {
     };
     walk(srcRoot);
     expect(hits).toEqual([]);
+  });
+
+  it('counts only para_batch:* records for Paraphrase progress, scopes Listening denominator to unlocked scenes, and drops legacy explore origin', () => {
+    const validBatches = buildValidParaphraseBatchIds(paraBank);
+    const firstBatchId = [...validBatches][0];
+    const doneBatches = countCompletedParaphraseBatches(
+      [
+        { itemId: firstBatchId, module: 'paraphrase', attempts: 1 },
+        { itemId: 'para:p001', module: 'paraphrase', attempts: 3 },
+        { itemId: 'para:p002', module: 'paraphrase', attempts: 1 },
+        { itemId: 'para_batch:unknown_unit:99', module: 'paraphrase', attempts: 1 },
+      ],
+      validBatches
+    );
+    expect(doneBatches).toBe(1);
+
+    // Stage 1 zero-base learner sees only the 2 starter survival scenes instead of the entire listening corpus
+    const stage1Prog = computeUnlockedListeningProgress({
+      listeningItems: starter.listening,
+      progressRows: [
+        { itemId: starter.listening[0].itemId, module: 'listening', attempts: 1 },
+      ],
+      unlockedStages: new Set(['stage_1']),
+    });
+    expect(stage1Prog.unlockedSceneCount).toBe(2);
+    expect(stage1Prog.total).toBeLessThan(200);
+    expect(stage1Prog.done).toBe(1);
+
+    // Unlocking Stage 4 expands to all 10 scenes
+    const stage4Prog = computeUnlockedListeningProgress({
+      listeningItems: starter.listening,
+      progressRows: [],
+      unlockedStages: new Set(['stage_1', 'stage_2', 'stage_3', 'stage_4']),
+    });
+    expect(stage4Prog.unlockedSceneCount).toBe(10);
+    expect(stage4Prog.total).toBe(starter.listening.length);
+
+    // Legacy ?from=explore is no longer mapped to 'practice'
+    expect(parseHashRoute('#/practice/reading?from=explore').top === 'practice' && parseHashRoute('#/practice/reading?from=explore')).toMatchObject({
+      top: 'practice',
+      module: 'reading',
+      from: undefined,
+    });
+    expect(parseHashRoute('#/practice/reading?from=practice')).toMatchObject({
+      top: 'practice',
+      module: 'reading',
+      from: 'practice',
+    });
   });
 });

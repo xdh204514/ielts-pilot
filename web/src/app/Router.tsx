@@ -61,7 +61,7 @@ const VALID_PRACTICE_MODULES = new Set<PracticeModuleId>([
 ]);
 
 function parsePracticeOrigin(raw: string | null): PracticeOriginId | undefined {
-  if (raw === 'explore' || raw === 'banks' || raw === 'practice') return 'practice';
+  if (raw === 'banks' || raw === 'practice') return 'practice';
   if (raw === 'course' || raw === 'me' || raw === 'today') return raw;
   return undefined;
 }
@@ -223,10 +223,9 @@ export function buildPracticeHash(params: {
   lessonId?: string;
   filterTag?: string;
   subView?: 'review' | 'catalog' | 'collocations' | 'mistakes';
-  from?: PracticeOriginId | 'banks' | 'explore';
+  from?: PracticeOriginId;
 }): string {
-  const normFrom: PracticeOriginId | undefined =
-    params.from === 'banks' || params.from === 'explore' ? 'practice' : params.from;
+  const normFrom: PracticeOriginId | undefined = params.from;
 
   if (params.module === 'fsrs') {
     if (params.subView === 'mistakes') return '#/me/mistakes';

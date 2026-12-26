@@ -1,21 +1,31 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, Star } from 'lucide-react';
 import type { PracticeModuleId } from '../../app/Router';
 import { db, loadHundredSentencesV6, loadParaphraseBankV6 } from '../../db/db';
-import type { CurriculumManifestV6, InteractiveLesson } from '../../types/curriculum';
+import type {
+  CurriculumManifestV6,
+  InteractiveLesson,
+  StageId,
+} from '../../types/curriculum';
+import type { UserProfileRecord } from '../../types/pack';
+import { computeCourseUnlockState } from '../lesson/grading';
 import {
   PRACTICE_CATALOG,
   PRACTICE_GROUPS,
   type PracticeCardMeta,
 } from './practiceCatalog';
 import {
+  buildValidParaphraseBatchIds,
   computePracticeLessonLinkage,
+  computeUnlockedListeningProgress,
+  countCompletedParaphraseBatches,
   usePendingHomework,
 } from './usePendingHomework';
 
 interface PracticeHubViewProps {
   curriculum: CurriculumManifestV6;
+  profile?: UserProfileRecord;
   onStartHomework: (
     mod: NonNullable<InteractiveLesson['arenaJumpModule']>,
     lessonId: string
@@ -28,14 +38,31 @@ interface PracticeHubViewProps {
 
 export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
   curriculum,
+  profile,
   onStartHomework,
   onOpenFreePractice,
 }) => {
-  const { pendingByModule } = usePendingHomework(curriculum);
+  const { progressRows, pendingByModule } = usePendingHomework(curriculum);
+
+  const unlockedStages = useMemo(() => {
+    const starsByLesson = new Map<string, 0 | 1 | 2 | 3>();
+    for (const r of progressRows) {
+      if (r.status === 'completed' && (r.stars ?? 0) > 0) {
+        starsByLesson.set(r.lessonId, (r.stars ?? 0) as 0 | 1 | 2 | 3);
+      }
+    }
+    const confirmedExempt = new Set<StageId>(profile?.roadmap?.exemptStageIds || []);
+    return computeCourseUnlockState({
+      stages: curriculum.stages,
+      lessonIndex: curriculum.lessonIndex,
+      starsByLesson,
+      confirmedExemptStages: confirmedExempt,
+    }).unlockedStages;
+  }, [curriculum.lessonIndex, curriculum.stages, profile?.roadmap?.exemptStageIds, progressRows]);
 
   const [packTotals, setPackTotals] = useState<{
-    paraphraseBatches: number;
-    sentencesTotal: number;
+    paraphraseBatchIds: Set<string>;
+    sentenceIds: Set<string>;
   } | null>(null);
 
   useEffect(() => {
@@ -43,17 +70,18 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
     void Promise.all([loadParaphraseBankV6(), loadHundredSentencesV6()])
       .then(([paraBank, sentPack]) => {
         if (!mounted) return;
-        const paraphraseBatches = paraBank.units.reduce(
-          (sum, u) => sum + Math.ceil(u.pairs.length / 5),
-          0
-        );
         setPackTotals({
-          paraphraseBatches,
-          sentencesTotal: sentPack.sentences.length,
+          paraphraseBatchIds: buildValidParaphraseBatchIds(paraBank),
+          sentenceIds: new Set(sentPack.sentences.map((s) => s.sentenceId)),
         });
       })
       .catch(() => {
-        if (mounted) setPackTotals({ paraphraseBatches: 0, sentencesTotal: 0 });
+        if (mounted) {
+          setPackTotals({
+            paraphraseBatchIds: new Set(),
+            sentenceIds: new Set(),
+          });
+        }
       });
     return () => {
       mounted = false;
@@ -62,23 +90,25 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
 
   const dbStats = useLiveQuery(async () => {
     const [
-      listeningTotal,
-      readingTotal,
+      listeningItems,
+      readingItems,
       writingItems,
-      speakingTotal,
+      speakingItems,
       itemProgress,
       writingDrafts,
       speakingTakes,
     ] = await Promise.all([
-      db.listeningItems.count(),
-      db.readingItems.count(),
+      db.listeningItems.toArray(),
+      db.readingItems.toArray(),
       db.writingItems.toArray(),
-      db.speakingItems.count(),
+      db.speakingItems.toArray(),
       db.itemProgress.toArray(),
       db.writingDrafts.toArray(),
       db.speakingTakes.toArray(),
     ]);
 
+    const readingIds = new Set(readingItems.map((r) => r.itemId));
+    const speakingIds = new Set(speakingItems.map((s) => s.itemId));
     const task1Ids = new Set(
       writingItems.filter((w) => w.taskType === 'task1').map((w) => w.itemId)
     );
@@ -86,19 +116,15 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
       writingItems.filter((w) => w.taskType === 'task2').map((w) => w.itemId)
     );
 
-    const doneByModule = {
-      paraphrase: new Set<string>(),
-      sentences100: new Set<string>(),
-      listening: new Set<string>(),
-      reading: new Set<string>(),
-    };
-
+    const doneReading = new Set<string>();
+    const doneSentencesRaw = new Set<string>();
     for (const row of itemProgress) {
       if (row.attempts <= 0) continue;
-      if (row.module === 'paraphrase') doneByModule.paraphrase.add(row.itemId);
-      else if (row.module === 'sentences100') doneByModule.sentences100.add(row.itemId);
-      else if (row.module === 'listening') doneByModule.listening.add(row.itemId);
-      else if (row.module === 'reading') doneByModule.reading.add(row.itemId);
+      if (row.module === 'reading' && readingIds.has(row.itemId)) {
+        doneReading.add(row.itemId);
+      } else if (row.module === 'sentences100') {
+        doneSentencesRaw.add(row.itemId);
+      }
     }
 
     const doneTask1 = new Set<string>();
@@ -115,34 +141,54 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
 
     const doneSpeaking = new Set<string>();
     for (const take of speakingTakes) {
-      if (!take.topicId.includes('#d') && take.durationSec > 0) {
+      if (!take.topicId.includes('#d') && take.durationSec > 0 && speakingIds.has(take.topicId)) {
         doneSpeaking.add(take.topicId);
       }
     }
 
     return {
-      listening: { done: doneByModule.listening.size, total: listeningTotal },
-      reading: { done: doneByModule.reading.size, total: readingTotal },
+      listeningItems,
+      itemProgress,
+      reading: { done: doneReading.size, total: readingIds.size },
       writing_task1: { done: doneTask1.size, total: task1Ids.size },
       writing_task2: { done: doneTask2.size, total: task2Ids.size },
-      speaking: { done: doneSpeaking.size, total: speakingTotal },
-      paraphraseDone: doneByModule.paraphrase.size,
-      sentencesDone: doneByModule.sentences100.size,
+      speaking: { done: doneSpeaking.size, total: speakingIds.size },
+      doneSentencesRaw,
     };
   }, []);
 
   const getCardCountText = (card: PracticeCardMeta): string => {
-    if (card.key === 'paraphrase') {
-      if (!packTotals || !dbStats) return '加载中…';
-      return `已做 ${Math.min(dbStats.paraphraseDone, packTotals.paraphraseBatches)} / ${packTotals.paraphraseBatches} ${card.unitSuffix}`;
-    }
-    if (card.key === 'sentences100') {
-      if (!packTotals || !dbStats) return '加载中…';
-      return `已做 ${Math.min(dbStats.sentencesDone, packTotals.sentencesTotal)} / ${packTotals.sentencesTotal} ${card.unitSuffix}`;
-    }
     if (!dbStats) return '加载中…';
+
+    if (card.key === 'paraphrase') {
+      if (!packTotals) return '加载中…';
+      const doneBatches = countCompletedParaphraseBatches(
+        dbStats.itemProgress,
+        packTotals.paraphraseBatchIds
+      );
+      return `已做 ${doneBatches} / ${packTotals.paraphraseBatchIds.size} ${card.unitSuffix}`;
+    }
+
+    if (card.key === 'sentences100') {
+      if (!packTotals) return '加载中…';
+      let doneSentences = 0;
+      for (const sid of dbStats.doneSentencesRaw) {
+        if (packTotals.sentenceIds.has(sid)) doneSentences++;
+      }
+      return `已做 ${doneSentences} / ${packTotals.sentenceIds.size} ${card.unitSuffix}`;
+    }
+
+    if (card.key === 'listening') {
+      const lisProg = computeUnlockedListeningProgress({
+        listeningItems: dbStats.listeningItems,
+        progressRows: dbStats.itemProgress,
+        unlockedStages,
+      });
+      return `已解锁场景已做 ${lisProg.done} / ${lisProg.total} ${card.unitSuffix}`;
+    }
+
     const pair = dbStats[card.key];
-    return `已做 ${Math.min(pair.done, pair.total)} / ${pair.total} ${card.unitSuffix}`;
+    return `已做 ${pair.done} / ${pair.total} ${card.unitSuffix}`;
   };
 
   const renderCard = (card: PracticeCardMeta) => {

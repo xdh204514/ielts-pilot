@@ -176,6 +176,7 @@ export const CourseHubView: React.FC<CourseHubViewProps> = ({
       {subTab === 'practice' && (
         <PracticeHubView
           curriculum={curriculum}
+          profile={profile}
           onStartHomework={(mod, lid) => onJumpArenaModule(mod, lid)}
           onOpenFreePractice={onOpenFreePractice}
         />
