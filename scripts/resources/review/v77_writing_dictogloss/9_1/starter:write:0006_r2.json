@@ -1,0 +1,50 @@
+{
+  "itemId": "starter:write:0006",
+  "round": 2,
+  "examiner": {
+    "improvementNotes": [
+      "Trim overall verbosity (~401 words is quite long for a 5-stage Task 1 diagram) and remove overlap between the introduction (p1) and overview (p2), since p1 already previews physical filtration, UV sterilisation, and non-potable reuse before p2 restates them.",
+      "Replace 'By contrast' in p2 with a sequential transition (e.g., 'Subsequently' or 'Following this'), as stages 4-5 continue the same linear process rather than contrasting with stages 1-3.",
+      "Replace 'municipal recycling cycle' at the end of p4 with 'municipal recycling process' to stay consistent with the overview's description of a 'linear process' (the diagram shows no feedback loop from stage 5 back to stage 1).",
+      "Keep spelling consistent with the prompt ('greywater' instead of 'grey water' in p1) and tighten the 'secondary household' blank in p1 to a complete phrase (e.g., 'secondary household applications') or tag it as 'collocation' rather than 'data'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0006#p2: 'workflow' feels slightly business/IT-register for a physical water-treatment sequence ('process' or 'sequence' is more idiomatic), and 'the remaining two stages handle thorough purification' is mildly anthropomorphic ('involve' or 'accomplish' fits better).",
+      "starter:write:0006#p3: 'held in a calm state' and 'under natural gravity' are slightly wordy/tautological; 'held still' (or 'left undisturbed') and 'under gravity' read more crisply.",
+      "starter:write:0006#p4: 'leaves this fourth stage' mixes physical motion with an abstract stage (especially right after 'before leaving this treatment unit'); 'exits the treatment unit' or 'moves on from this fourth stage' is cleaner. Also, 'ultraviolet light exposure' can be tightened to 'exposure to ultraviolet light', and 'municipal recycling cycle' slightly clashes with 'linear process' in p2 ('recycling process' is more consistent)."
+    ],
+    "passed": false,
+    "scores": {
+      "dim1": 4,
+      "dim2": 3,
+      "dim3": 5
+    },
+    "vetoReasons": [
+      "starter:write:0006#p4: Unidiomatic/semantically contradictory collocation in 'microscopic particles and residual cloudiness are retained' — a sand filter retains physical particles, but cannot 'retain' an optical property like cloudiness ('cloudiness is retained' implies the water stays cloudy). Revise to separate the verbs or use a verb that fits both, e.g. 'microscopic particles are trapped, eliminating residual cloudiness' or 'microscopic particles and residual cloudiness are removed'."
+    ]
+  },
+  "learner": {
+    "improvementNotes": [
+      "In starter:write:0006#p1, the blank 'secondary household' glossed as '二次家庭' feels slightly fragmented and literal without the head noun 'applications'; consider glossing it as '次级家用' or expanding the blank to 'secondary household applications' ('家庭二次用途'). Also align 'grey water' with the prompt's 'greywater'.",
+      "In starter:write:0006#p2, zhSummary could briefly include '经砂滤与紫外线杀菌' alongside '彻底净化' to mirror the English clause even more closely.",
+      "In starter:write:0006#p4, zhSummary uses '上清液' for 'clarified water from the upper part of the settling tank', which is a bit technical for B1/B2 learners; '澄清后的上层水' would be more accessible and consistent with p3's '上层清水'.",
+      "Across paragraphs, 'redistributed' is blanked in both p1 ('redistributed') and p4 ('be redistributed'); swapping the p4 blank for another collocation (e.g., 'thoroughly disinfected' or 'clarified water') would increase lexical coverage."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  }
+}

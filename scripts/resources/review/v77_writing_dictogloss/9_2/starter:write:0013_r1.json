@@ -1,0 +1,166 @@
+{
+  "itemId": "starter:write:0013",
+  "round": 1,
+  "simulationPassed": false,
+  "issues": [
+    "starter:write:0013#p3: simulator returned no answers",
+    "starter:write:0013#p4: simulator returned no answers"
+  ],
+  "rawSimulation": {
+    "paragraphs": [
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "Although",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "high rates of recidivism",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "stems primarily from",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "social stigma",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "However",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "accredited vocational training",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "employment assistance",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "Consequently",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "facilitate smooth reintegration",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0013#p1"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "fall back into",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "First",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "digital economy",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "Consequently",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "earn a living",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "Furthermore",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "entrenched social stigma",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "repeated rejections",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "As a result",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "criminal networks",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0013#p2"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "address these root causes",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "To begin with",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "accredited vocational training",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": ",guess:",
+            "guess": ",hasCompetingAlternative:false}],paraId:",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": ""
+      }
+    ]
+  }
+}

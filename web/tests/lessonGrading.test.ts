@@ -242,6 +242,28 @@ const SAMPLE_DRILLS: Record<ScaffoldedDrill['kind'], ScaffoldedDrill> = {
       'Overall, it is clear that rail freight capacity expanded steadily, whereas coastal shipping accounted for the largest share throughout.',
     checklist: ['未罗列具体琐碎数字', '包含了宏观对比连词'],
   },
+  dictogloss: {
+    kind: 'dictogloss',
+    title: '小作文趋势段复原',
+    taskType: 'task1',
+    readSeconds: 75,
+    paragraph: {
+      paraId: 'sample#p1',
+      role: 'overview',
+      zhSummary: '总体来看，铁路货运稳步增长，而沿海航运始终占最大份额。',
+      text: 'Overall, rail freight witnessed a threefold surge across two decades, whereas coastal shipping maintained an overwhelming lead throughout the surveyed period.',
+      blanks: [
+        { start: 0, end: 7, answer: 'Overall', kind: 'cohesion', zh: '总体来看' },
+        { start: 22, end: 49, answer: 'witnessed a threefold surge', kind: 'collocation', zh: '经历了三倍激增' },
+        { start: 57, end: 68, answer: 'two decades', kind: 'data', zh: '二十年' },
+        { start: 70, end: 77, answer: 'whereas', kind: 'cohesion', zh: '然而/相比之下' },
+        { start: 78, end: 94, answer: 'coastal shipping', kind: 'collocation', zh: '沿海航运' },
+        { start: 95, end: 126, answer: 'maintained an overwhelming lead', kind: 'collocation', zh: '保持压倒性领先' },
+        { start: 127, end: 137, answer: 'throughout', kind: 'cohesion', zh: '贯穿整个' },
+        { start: 142, end: 157, answer: 'surveyed period', kind: 'data', zh: '调查周期' },
+      ],
+    },
+  },
 };
 
 describe('B3/B7 Drill Honesty, Sentence Normalization & Anti-Leak Grading', () => {

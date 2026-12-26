@@ -207,7 +207,7 @@ describe('B5 & D7 Honest Lesson Settlement and Per-Lesson 3-Star Attribution', (
     await recordItemOutcome({ itemId: 's5', module: 'sentences100', chapterId: 'c1', isCorrect: true, lessonId: 'LS100' });
     expect((await db.lessonProgress.get('LS100'))?.stars).toBe(3);
 
-    // Writing Task 1 (min 150 words + selfCheckPassed) & Task 2 (min 250 words + selfCheckPassed)
+    // Writing Task 1 (min 150 words + selfCheckPassed + revision === 2) & Task 2 (min 250 words + selfCheckPassed + revision === 2)
     await seedTwoStarLesson('LW1', 'writing_task1');
     await db.writingDrafts.put({
       draftId: 'd_short',
@@ -217,17 +217,32 @@ describe('B5 & D7 Honest Lesson Settlement and Per-Lesson 3-Star Attribution', (
       content: 'too short',
       wordCount: 120,
       selfCheckPassed: true,
+      revision: 2,
+      updatedAt: Date.now(),
+    });
+    expect(await evaluateStar3('LW1')).toBe(false);
+    // revision 1 alone must NOT award 3★ in V7.7 F-B
+    await db.writingDrafts.put({
+      draftId: 'd_v1_only',
+      taskType: 'task1',
+      lessonId: 'LW1',
+      promptTitle: 'Chart',
+      content: 'long enough v1',
+      wordCount: 165,
+      selfCheckPassed: true,
+      revision: 1,
       updatedAt: Date.now(),
     });
     expect(await evaluateStar3('LW1')).toBe(false);
     await db.writingDrafts.put({
-      draftId: 'd_ok1',
+      draftId: 'd_ok1:v2',
       taskType: 'task1',
       lessonId: 'LW1',
       promptTitle: 'Chart',
-      content: 'long enough',
+      content: 'long enough v2',
       wordCount: 165,
       selfCheckPassed: true,
+      revision: 2,
       updatedAt: Date.now(),
     });
     expect(await evaluateStar3('LW1')).toBe(true);
@@ -241,17 +256,31 @@ describe('B5 & D7 Honest Lesson Settlement and Per-Lesson 3-Star Attribution', (
       content: 'under 250',
       wordCount: 220,
       selfCheckPassed: true,
+      revision: 2,
       updatedAt: Date.now(),
     });
     expect(await evaluateStar3('LW2')).toBe(false);
     await db.writingDrafts.put({
-      draftId: 'd_w2_ok',
+      draftId: 'd_w2_v1_only',
       taskType: 'task2',
       lessonId: 'LW2',
       promptTitle: 'Essay',
-      content: 'full essay',
+      content: 'full essay v1 only',
       wordCount: 268,
       selfCheckPassed: true,
+      revision: 1,
+      updatedAt: Date.now(),
+    });
+    expect(await evaluateStar3('LW2')).toBe(false);
+    await db.writingDrafts.put({
+      draftId: 'd_w2_ok:v2',
+      taskType: 'task2',
+      lessonId: 'LW2',
+      promptTitle: 'Essay',
+      content: 'full essay v2 revised',
+      wordCount: 268,
+      selfCheckPassed: true,
+      revision: 2,
       updatedAt: Date.now(),
     });
     expect(await evaluateStar3('LW2')).toBe(true);

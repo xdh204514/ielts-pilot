@@ -1,0 +1,49 @@
+{
+  "itemId": "starter:write:0013",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "In Body 2 (p3), every sentence begins with a front-loaded cohesive marker ('To begin with', 'In addition', 'Equally', 'Meanwhile', 'Therefore'); varying cohesion via mid-sentence transitions or referencing would make the flow feel less mechanical and closer to Band 8.5+.",
+      "In Body 2 (p3), 'psychological counselling' targeting anger and substance abuse is a sensible rehabilitation measure, but briefly linking it back to workplace readiness or mentioning behavioural barriers in Body 1 (p2) would make the cause-to-solution pairing 100% airtight.",
+      "In Intro (p1), the 'However... Consequently...' sequence across the final two sentences is slightly heavy; replacing 'However' with a smoother bridge (e.g., 'Fortunately,' or 'To counter this trend,') and avoiding reusing 'Consequently' in both p1 and p2 would polish cohesion.",
+      "A few blanks repeat across paragraphs ('accredited vocational training' in p1/p3, 'Although' in p1/p4, 'Consequently' in p1/p2); swapping one duplicate for another high-value collocation in the text (e.g., 'custodial sentences', 'screen out applicants', or 'lowering hiring risks') could broaden dictogloss recall coverage."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "Reduce verbatim phrase repetition across paragraphs: 'entrenched social stigma' (p1, p2), 'behind bars' (p1, p2 — also slightly journalistic in register compared with 'in custody'), and 'deliver accredited vocational training' (p1, p3).",
+      "Ease off dense sentence-initial signposting in p1 ('In my view... However... Consequently...') and p3 ('To begin with... In addition... Equally... Meanwhile... Therefore...') so cohesion flows more organically.",
+      "Minor collocational/phrasing polish: 'effectively reduce reoffending' reads tighter than 'reduce further offending effectively' (p1); 'lawful employment' (p2), 'transitional measures' (p3), and 'rebuild self-discipline' (p3) are slightly more idiomatic in British academic prose."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In p3, 'psychological counselling' is glossed as '心理矫治' and 'tax incentives' as '税务减免'; while acceptable in context, more transparent cues like '心理辅导/心理咨询' and '税收优惠/税务激励' would help B1/B2 learners retrieve the exact English words more reliably.",
+      "In p2, 'repeated rejections' (noun phrase after 'exposing former inmates to') is glossed as the verbal idiom '屡屡碰壁'; '屡次被拒' or '反复遭到拒绝' would better signal the noun-phrase slot, and 'curb recidivism' in p4 could be glossed as '遏制再犯' rather than '遏制再犯率' to avoid prompting learners to add 'rates'.",
+      "In p3, 'accredited vocational training' repeats a phrase already blanked in p1; swapping one for another Band 7 collocation (e.g., 'recognised credentials' or 'meaningful rehabilitation') would broaden vocabulary coverage.",
+      "p4 has 9 blanks across 3 sentences (~68 words), which is slightly denser than p2 and p3; dropping one straightforward blank (e.g., 'labour market' or 'a lack of skills') would make reconstruction smoother for B1/B2 learners.",
+      "Minor summary condensations: p2's zhSummary omits 'social isolation' alongside 'mounting financial desperation', and p3's zhSummary omits 'lowers hiring risks for employers', though all core arguments and blanked transitions remain clear."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

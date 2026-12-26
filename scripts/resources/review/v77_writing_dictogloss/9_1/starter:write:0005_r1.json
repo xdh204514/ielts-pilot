@@ -1,0 +1,46 @@
+{
+  "itemId": "starter:write:0005",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "Avoid minor unstated assumptions in paraphrasing: the prompt refers neutrally to 'four age groups' and daily minutes spent on the three media, so 'people/individuals' and 'media consumption habits' are slightly safer than 'residents' and 'screen-based leisure habits' (since digital reading is not strictly limited to leisure).",
+      "The introduction (64 words, three sentences) is slightly repetitive for IELTS Academic Task 1 and contributes to a high overall word count (430 words); tightening the introduction to 1–2 concise sentences would better model realistic exam timing while retaining full lexical richness.",
+      "In Paragraph 2, consider replacing 'media preferences' with 'media consumption patterns' or 'time allocation' to stay strictly descriptive of measured minutes rather than inferred preferences."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0005#p1: 'breaks down screen-based leisure habits from residents aged 16 to 24 through to those aged 65 and over' is slightly compressed; 'breaks down the screen-based leisure habits of residents ranging from those aged 16 to 24 through to those aged 65 and over' reads more smoothly.",
+      "starter:write:0005#p1: Replace 'across each age bracket' with 'within each age bracket' (or 'across all four age brackets'), as 'across' pairs more naturally with plural/collective nouns than with singular 'each'.",
+      "starter:write:0005#p2: 'dominating mobile video' is slightly elliptical; 'dominating mobile video consumption' or 'accounting for the highest mobile video use' is more precise in academic prose.",
+      "starter:write:0005#p3: 'mobile video was exactly double television' is slightly elliptical; 'mobile video viewing was exactly double that of television' improves formal precision, and 'devoted ... to it' would be slightly more idiomatic for leisure habits than 'allocated ... to it'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In p1, 'cohorts' is glossed as '年龄群体' even though 'age' appears unblanked directly before it ('age cohorts'); consider glossing it as '群体' (or blanking 'age cohorts' together). Similarly, 'formats' in 'digital formats' could be glossed simply as '形式'.",
+      "In p3, zhSummary mentions the 25–44 half of the crossover ('25至44岁短视频恰好两倍于电视') but omits the parallel 45–64 contrast ('broadcast viewing stood at over twice the mobile figure') as well as key endpoint figures (18, 115, 22); adding a brief clause for the 45–64 contrast would make the crossover scaffold even clearer for B1/B2 learners."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  }
+}

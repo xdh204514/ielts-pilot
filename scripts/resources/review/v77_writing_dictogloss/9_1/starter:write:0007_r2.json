@@ -1,0 +1,49 @@
+{
+  "itemId": "starter:write:0007",
+  "round": 2,
+  "examiner": {
+    "improvementNotes": [
+      "Mention the specific site name 'Portside Harbour' in the introduction rather than only 'the harbour' for tighter alignment with the prompt.",
+      "Trim verbosity (~404 words total): the introduction lists all four compass quadrants unnecessarily, and the final summary sentences in body1 and body2 slightly repeat the overview.",
+      "Vary cohesion blanks and reduce repetition: 'whereas' is blanked three times (p2, p3, p4) and 'Meanwhile' twice (p2, p4); consider blanking high-value map transformation verbs from the trap guard such as 'demolished', 'newly constructed', or 'preserves and adapts'.",
+      "Lighten signpost density in p1 ('Specifically', 'namely', 'Furthermore' in two consecutive sentences feels slightly mechanical)."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "p1: 'the comparison divides the site into four compass quadrants, namely the north-west, north-east, south-west, and south-east sectors' is slightly wordy and abstract; consider 'the plans divide the site into four quadrants (north-west, north-east, south-west, and south-east)' and 'show' or 'depict' in place of 'set out'.",
+      "p3: 'Turning first to the northern half of the harbour, the north-west corner was occupied...' uses a discourse-marker participle that does not strictly match the subject ('the north-west corner'); acceptable in IELTS prose, though 'In the northern half of the harbour, the north-west corner...' is tighter. Consider hyphenating 'fish-processing factory'.",
+      "p4: Tighten two minor redundancies: 'previously covered the ground in the earlier plan' (drop 'previously' or 'in the earlier plan') and 'a pedestrian park and a dedicated cycle track for walkers and cyclists' (drop 'for walkers and cyclists'). Also consider 'completely cleared' instead of 'thoroughly cleared', and 'green spaces' rather than 'green space amenities'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "starter:write:0007#p3 blank \"moving away from\" is glossed as \"摆脱转向\", but \"转向\" corresponds to \"towards\" later in the clause; tighten the gloss to \"远离/摆脱\" or \"逐步摆脱\" so learners are not misled about the blank's boundary.",
+      "starter:write:0007#p4 blank \"opened up\" is glossed as \"开辟开放\" without a separator; simplify to \"开辟\" (or \"开辟/开放\") for cleaner readability.",
+      "starter:write:0007#p4 zhSummary uses the overly terse phrasing \"西南供居餐\"; expand to \"西南提供居住与餐饮设施\" for clearer B1/B2 learner scaffolding, and optionally cue the concluding break from industrial depots and heavy vehicles.",
+      "starter:write:0007#p3 zhSummary compresses the final sentence to \"该片区摆脱重工业，转向文化与休闲\"; briefly adding \"保留并改造海岸与铁路基础设施\" and \"公共交通\" would give stronger recall cues for reconstructing the closing sentence.",
+      "starter:write:0007#p1 zhSummary translates \"the plans\" as \"平面图\" in sentence 1 and \"方案\" in sentence 3; keeping \"规划图/平面图\" consistent avoids ambiguity."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  }
+}

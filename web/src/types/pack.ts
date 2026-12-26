@@ -115,6 +115,25 @@ export const CollocationPairSchema = z.object({
   zh: z.string().min(1),
 });
 
+export const WritingDictoglossBlankSchema = z.object({
+  start: z.number().int().nonnegative(),
+  end: z.number().int().positive(),
+  answer: z.string().min(1),
+  kind: z.enum(['cohesion', 'collocation', 'data']),
+  zh: z.string().optional(),
+});
+
+export const WritingModelParagraphSchema = z.object({
+  paraId: z.string().min(1),
+  role: z.enum(['intro', 'overview', 'body1', 'body2', 'body3', 'conclusion']),
+  zhSummary: z.string().default(''),
+  text: z.string().min(20),
+  blanks: z.array(WritingDictoglossBlankSchema).min(1),
+});
+
+export type WritingDictoglossBlank = z.infer<typeof WritingDictoglossBlankSchema>;
+export type WritingModelParagraph = z.infer<typeof WritingModelParagraphSchema>;
+
 export const WritingItemSchema = z.object({
   itemId: z.string().min(1),
   module: z.literal('writing').default('writing'),
@@ -127,6 +146,7 @@ export const WritingItemSchema = z.object({
   trTrapAlert: z.string().default(''),
   scaffold: z.array(z.string()).default([]),
   collocations: z.array(CollocationPairSchema).default([]),
+  modelParagraphs: z.array(WritingModelParagraphSchema).default([]),
   tags: z.array(z.string()).default(['writing']),
   source: SourceMetaSchema.optional(),
   contentHash: z.string().default(''),
@@ -353,8 +373,26 @@ export const AiSpeakingReviewSchema = z.object({
 
 export type AiSpeakingReview = z.infer<typeof AiSpeakingReviewSchema>;
 
+export type RevisionIssueTag =
+  | 'grammar'
+  | 'repetition'
+  | 'missing_cohesion'
+  | 'overlong_sentence';
+
+export interface WritingSentenceRevision {
+  sentenceIndex: number;
+  before: string;
+  after: string;
+  issueTags: RevisionIssueTag[];
+  issueMessages?: string[];
+  keptOriginal?: boolean;
+  keepReason?: string;
+  resolved: boolean;
+}
+
 export interface WritingDraftRecord {
   draftId: string;
+  promptId?: string;
   taskType: 'task1' | 'task2';
   paragraphSubtype?: string;
   lessonId?: string;
@@ -362,6 +400,9 @@ export interface WritingDraftRecord {
   content: string;
   wordCount: number;
   selfCheckPassed?: boolean;
+  revision?: 1 | 2;
+  parentDraftId?: string;
+  revisions?: WritingSentenceRevision[];
   updatedAt: number;
   lastReview?: AiEssayReview;
 }

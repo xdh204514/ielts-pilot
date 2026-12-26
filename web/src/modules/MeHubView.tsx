@@ -20,6 +20,11 @@ import type { UserProfileRecord } from '../types/pack';
 const FsrsView = lazy(() =>
   import('./FsrsView').then((m) => ({ default: m.FsrsView }))
 );
+const WritingRevisionDiffGroup = lazy(() =>
+  import('../features/writing/WritingRevisionDiffGroup').then((m) => ({
+    default: m.WritingRevisionDiffGroup,
+  }))
+);
 
 interface MeHubViewProps {
   section: MeSectionId;
@@ -380,6 +385,9 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               <span>录入模考错题</span>
             </button>
           </div>
+          <Suspense fallback={null}>
+            <WritingRevisionDiffGroup />
+          </Suspense>
           <Suspense
             fallback={<div className="p-8 text-center text-xs text-slate-400">正在加载错题本...</div>}
           >

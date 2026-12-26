@@ -1,0 +1,48 @@
+{
+  "itemId": "starter:write:0003",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "In p2, 'remained broadly similar' implies stability over time, whereas the table is a static 2023 snapshot; using 'was' or 'proved' (and avoiding blanking 'remained') would be more accurate for static data.",
+      "Consider keeping country spelling consistent with the prompt table ('Turkey' instead of 'Türkiye').",
+      "In p2, 'the lion's share' can imply a majority (>50%), whereas housing accounts for 34%–37% of total income; 'the largest single share' is slightly more precise.",
+      "In p1, the 70-word introduction is slightly long for Task 1, and the blank 'key' has lower lexical/collocational value than alternatives like 'household expenditure'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "p3 & p4: 'the British peak' and 'the Canadian peak' borrow time-series terminology for a static 2023 table; alternatives such as 'the UK figure' / 'the UK's leading share' and 'Canada's highest share' would be slightly more precise and avoid repeating the same closing phrasing.",
+      "p2: 'the lion's share' is idiomatic British English but leans slightly journalistic and can imply a majority (>50%); 'the largest share' or 'the greatest proportion' is tighter in formal academic prose.",
+      "p3: 'consistently devoting' usually suggests continuity over time; for a single-year cross-sectional snapshot, 'each devoting' or 'all devoting' is marginally more accurate.",
+      "p1: 'educational or leisure outlays' could be adjusted to 'education and leisure outlays' to match the combined category name ('leisure and education') used in p2 and p3."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In starter:write:0003#p1, align the category order in zhSummary ('住房与水电、日常食品、交通及教育休闲') with the English sequence ('housing and utilities, everyday food purchases, transport, and educational or leisure outlays') to make sentence-3 dictogloss reconstruction smoother for B1/B2 learners.",
+      "In starter:write:0003#p4, consider glossing 'by a wide margin' as '以较大差距' rather than '以较大优势', since higher food spending share is a neutral statistical gap rather than a competitive advantage.",
+      "In starter:write:0003#p1, 'key' ('核心') is a relatively low-value single-word blank in an already dense 3-sentence intro (9 blanks); replacing or dropping it would improve blank balance and keep focus on high-value Task 1 chunks."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

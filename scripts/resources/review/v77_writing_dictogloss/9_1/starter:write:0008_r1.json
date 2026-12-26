@@ -1,0 +1,46 @@
+{
+  "itemId": "starter:write:0008",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "Cohesion is accurate and clear, though the essay relies fairly heavily on sentence-initial signposting linkers across Body 2 and the Conclusion (e.g., 'On the other hand', 'In addition', 'Similarly', 'As a result'; 'In conclusion', 'Specifically', 'Ultimately'); integrating more mid-sentence or lexical referencing would make the flow feel even more Band 8.5–9.0 natural.",
+      "In Body 1, the blank 'far less land' is serviceable, but targeting a richer lexical collocation from the same sentence (such as 'traffic bottlenecks' or 'multi-lane motorway') would offer slightly higher dictogloss value."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0008#p1: 'metropolitan corridors should prioritise mass transit' uses slight metonymy (a corridor is a geographical area rather than an agent); 'authorities in heavily populated metropolitan corridors should prioritise' or 'investment in heavily populated metropolitan corridors should prioritise' would be even crisper.",
+      "starter:write:0008#p2: 'carbon footprints per passenger' would read slightly more idiomatically as 'the carbon footprint per passenger' or 'carbon emissions per passenger'; similarly, 'handle/carry millions of journeys annually' is slightly more natural than 'absorb millions of annual journeys'.",
+      "starter:write:0008#p3: 'emergency vehicles such as ambulances, fire engines, and police vehicles' would be slightly tighter than 'emergency services such as...', and 'slower door-to-door freight delivery' is marginally more precise than 'slower door-to-door freight'.",
+      "starter:write:0008#p4: 'preserve feeder roads and local logistics' is mildly zeugmatic; 'maintain feeder roads and support local logistics' would improve verb-object precision."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In starter:write:0008#p1, `channel fiscal resources` is glossed as `将财政资源投入`, which slightly anticipates the following preposition `into` outside the blank; glossing it as `调拨/投入财政资源` or including `into` in the blank span would sharpen the boundary for B1/B2 learners.",
+      "In starter:write:0008#p2, `zhSummary` condenses several supporting details (e.g., economic and environmental reasons in S1, renewable energy in S4, and high initial construction costs in S6); adding brief cues for `经济与环境原因` and `可再生能源` would further aid Dictogloss reconstruction.",
+      "In starter:write:0008#p3, the final sentence of `zhSummary` only mentions higher accident rates and omits road deterioration/freight delays and the impact on remote households and small businesses; a brief mention would help learners reconstruct the closing clause."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  }
+}

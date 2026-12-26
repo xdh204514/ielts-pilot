@@ -1,0 +1,48 @@
+{
+  "itemId": "starter:write:0002",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "In p3, avoid 'climbed steadily' (and blanking it): a two-time-point bar chart (2010 vs. 2024) does not reveal intermediate trajectories, so a neutral verb-adverb collocation such as 'rose substantially' or 'increased markedly' is more precise.",
+      "The introduction (p1) includes two meta-commentary sentences ('Specifically...', 'In doing so...') that pad the total length (~405 words); tightening p1 would better reflect concise Task 1 exam conventions.",
+      "Vary repeated blank targets across paragraphs to maximize Dictogloss learning value ('more than doubled/doubling' is blanked in p2, p3, and p4; 'whereas' is blanked in p2 and p3)."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "p1: 'In doing so, the chart allows...' has a slight subject shift from 'the figures' in the preceding sentence; moreover, the third sentence adds slight padding to an IELTS Task 1 introduction. Consider tightening or merging sentences 2 and 3.",
+      "p2: 'consistently lagged considerably behind' stacks two -ly adverbs around the verb; 'consistently lagged well behind' or 'remained far behind' reads more smoothly.",
+      "p3: 'Starting with the clear leader, Norway generated...' is a mild dangling participle (though common as a discourse marker in IELTS); 'elevated base' and 'slight margin' could be tightened to the more idiomatic 'high base' and 'narrow/slim margin'. Also note that 'climbed steadily' implies an intervening trajectory not visible from two discrete benchmark years.",
+      "p4: 'renewable proportion' is slightly less idiomatic than 'renewable share' or 'proportion of renewables', and 'Norway's advantage also stretching from 62 to 67 percentage points' would collocate more naturally with 'widening' or 'expanding'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In p2, p3, and p4, 'more than doubled' / 'more than doubling' is blanked three times across consecutive paragraphs (and 'whereas' twice in p2 and p3). Replacing repeated blanks in p3/p4 with other high-value Band 7+ expressions in those paragraphs (e.g., 'extended its slight margin', 'comfortably exceeding', 'in relative terms', or 'tripled') would broaden learner vocabulary practice.",
+      "In p3's zhSummary, adding a brief transition cue for 'Similarly' (e.g., '同样，西班牙...') would help B1/B2 learners reconstruct the cohesion between Germany and Spain more reliably.",
+      "In p4, blanking the full fixed expression 'At the other end of the scale' (rather than just 'At the other end') would reinforce the complete idiomatic chunk for learners.",
+      "In p3, the gloss for 'by far the highest' ('遥遥领先的最高') is accurate in meaning, though phrasing like '遥遥领先的最高（比例）' or '远远最高的' would read slightly more naturally in Chinese."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

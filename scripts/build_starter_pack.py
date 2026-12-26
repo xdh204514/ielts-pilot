@@ -221,10 +221,18 @@ def build_all() -> tuple[dict, dict, dict]:
         reading_items.append(entry)
 
     # ==================== 5. Writing Prompts & Speaking Frameworks ====================
+    model_para_path = BUILD_DIR / "writing_model_paragraphs.json"
+    model_para_map = (
+        json.loads(model_para_path.read_text(encoding="utf-8"))
+        if model_para_path.exists()
+        else {}
+    )
+
     writing_items = []
     for w_idx, raw in enumerate(WRITING_PROMPTS, start=1):
+        item_id = f"starter:write:{w_idx:04d}"
         entry = {
-            "itemId": f"starter:write:{w_idx:04d}",
+            "itemId": item_id,
             "module": "writing",
             "taskType": raw["task_type"],
             "title": raw["title"],
@@ -235,6 +243,7 @@ def build_all() -> tuple[dict, dict, dict]:
             "trTrapAlert": raw["tr_trap_alert"],
             "scaffold": raw["scaffold"],
             "collocations": raw["collocations"],
+            "modelParagraphs": model_para_map.get(item_id, []),
             "tags": ["writing", raw["task_type"], raw["topic_tag"]],
             "source": dict(SELF_GEN_SOURCE),
         }

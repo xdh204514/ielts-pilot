@@ -677,6 +677,96 @@
             "license": "CC-BY-SA-4.0",
             "attribution": "IELTS Pilot Project (self_generated)"
           }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 1 分组柱状图核心对比段复原",
+          "promptId": "starter:write:0002",
+          "taskType": "task1",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0002#p3",
+            "role": "body1",
+            "zhSummary": "首先来看领先者挪威，其占比从2010年遥遥领先的72%稳步攀升至91%，尽管基数已高。相比之下，德国由24%跃升至58%，西班牙由19%升至51%，翻倍有余并突破50%大关。因此挪威领先优势明显缩小，而德西差距微增。",
+            "text": "Starting with the clear leader, Norway generated 72% of its total electricity from renewable sources in 2010, by far the highest proportion recorded among the four European countries. Despite this already elevated base, Norway's share climbed steadily by 19 percentage points to reach 91% in 2024, accounting for over nine-tenths of national electricity generation. By contrast, Germany began from a much lower level of 24% in 2010 before jumping by 34 percentage points to 58% in 2024, comfortably exceeding half of total output. Similarly, Spain's renewable share rose by 32 percentage points from 19% to 51% over the fourteen years, more than doubling its 2010 figure to surpass the 50% threshold. Consequently, Norway's lead over Germany, its closest rival, narrowed noticeably from 48 to 33 percentage points, whereas Germany extended its slight margin over Spain from 5 to 7 points.",
+            "blanks": [
+              {
+                "start": 0,
+                "end": 13,
+                "answer": "Starting with",
+                "kind": "cohesion",
+                "zh": "首先来看"
+              },
+              {
+                "start": 110,
+                "end": 128,
+                "answer": "by far the highest",
+                "kind": "data",
+                "zh": "遥遥领先的最高"
+              },
+              {
+                "start": 184,
+                "end": 191,
+                "answer": "Despite",
+                "kind": "cohesion",
+                "zh": "尽管"
+              },
+              {
+                "start": 235,
+                "end": 251,
+                "answer": "climbed steadily",
+                "kind": "collocation",
+                "zh": "稳步攀升"
+              },
+              {
+                "start": 366,
+                "end": 377,
+                "answer": "By contrast",
+                "kind": "cohesion",
+                "zh": "相比之下"
+              },
+              {
+                "start": 439,
+                "end": 449,
+                "answer": "jumping by",
+                "kind": "collocation",
+                "zh": "跃升了"
+              },
+              {
+                "start": 636,
+                "end": 654,
+                "answer": "more than doubling",
+                "kind": "data",
+                "zh": "翻倍有余"
+              },
+              {
+                "start": 674,
+                "end": 681,
+                "answer": "surpass",
+                "kind": "collocation",
+                "zh": "突破"
+              },
+              {
+                "start": 762,
+                "end": 781,
+                "answer": "narrowed noticeably",
+                "kind": "collocation",
+                "zh": "明显缩小"
+              },
+              {
+                "start": 815,
+                "end": 822,
+                "answer": "whereas",
+                "kind": "cohesion",
+                "zh": "而"
+              }
+            ]
+          },
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
         }
       ],
       "optionalSearchKeywords": [
@@ -1371,6 +1461,96 @@
             "2012–2024 历史区间稳用一般过去时，2035 预测区间切换为客观预测结构（零 will 一撸到底）",
             "交替使用了『形容词+趋势名词』与『动词+程度/范围』句式，无单调重复"
           ],
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 1 动态双线交叉反超段复原",
+          "promptId": "starter:write:0001",
+          "taskType": "task1",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0001#p3",
+            "role": "body1",
+            "zhSummary": "2000年私家车以71%主导通勤，而铁路仅22%。然而铁路随后扩增逾三倍至68%。相反，私家车呈稳步下降轨迹，降至44%。由于走势相反，两线约2011年相交，火车超过汽车，原本偏向汽车的优势最终让位于铁路。",
+            "text": "At the start of the period in 2000, private cars clearly dominated commuting at 71%, whereas rail networks attracted just 22% of commuters across the three urban regions. Over the following 20 years, however, rail usage across the three regions expanded more than threefold, rising consistently from its 2000 base to stand at 68% in 2020. Conversely, private car travel followed a steady downward trajectory from its starting high of 71%, falling by 27 percentage points to finish at 44% by the final year. As a result of these contrasting movements, the two lines intersected around 2011, marking the point at which trains surpassed private cars as the primary transport choice. Consequently, the initial 49-point margin in favour of private cars in 2000 gave way to a substantial 24-point advantage for rail travel by the end of the period.",
+            "blanks": [
+              {
+                "start": 57,
+                "end": 76,
+                "answer": "dominated commuting",
+                "kind": "collocation",
+                "zh": "主导了通勤"
+              },
+              {
+                "start": 85,
+                "end": 92,
+                "answer": "whereas",
+                "kind": "cohesion",
+                "zh": "而"
+              },
+              {
+                "start": 200,
+                "end": 207,
+                "answer": "however",
+                "kind": "cohesion",
+                "zh": "然而"
+              },
+              {
+                "start": 254,
+                "end": 273,
+                "answer": "more than threefold",
+                "kind": "data",
+                "zh": "逾三倍"
+              },
+              {
+                "start": 339,
+                "end": 349,
+                "answer": "Conversely",
+                "kind": "cohesion",
+                "zh": "相反"
+              },
+              {
+                "start": 381,
+                "end": 407,
+                "answer": "steady downward trajectory",
+                "kind": "collocation",
+                "zh": "稳步下降轨迹"
+              },
+              {
+                "start": 507,
+                "end": 521,
+                "answer": "As a result of",
+                "kind": "cohesion",
+                "zh": "由于"
+              },
+              {
+                "start": 624,
+                "end": 633,
+                "answer": "surpassed",
+                "kind": "collocation",
+                "zh": "超过"
+              },
+              {
+                "start": 722,
+                "end": 734,
+                "answer": "in favour of",
+                "kind": "collocation",
+                "zh": "偏向"
+              },
+              {
+                "start": 756,
+                "end": 767,
+                "answer": "gave way to",
+                "kind": "collocation",
+                "zh": "让位于"
+              }
+            ]
+          },
           "source": {
             "origin": "self_generated",
             "license": "CC-BY-SA-4.0",
@@ -2079,6 +2259,96 @@
             "license": "CC-BY-SA-4.0",
             "attribution": "IELTS Pilot Project (self_generated)"
           }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 1 静态表格高占比组聚类段复原",
+          "promptId": "starter:write:0003",
+          "taskType": "task1",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0003#p3",
+            "role": "body1",
+            "zhSummary": "首先看住房与水电，英、加、日三国均分配约三分之一月收入，英国以37%居首，加日紧随；相比之下，土耳其和越南分别仅占24%和21%。同样地，前三者在休闲教育上投入近五分之一，英国以21%领跑，而越土仅占约一半。",
+            "text": "Turning first to housing and utilities, households in the UK, Canada, and Japan each allocated roughly a third of their monthly income to this single spending category. Within this group, the UK led the way at 37%, closely followed by Canada at 35% and Japan at 34%, leaving a spread of only three percentage points. By comparison, housing expenditure in Türkiye and Vietnam was substantially lower, at 24% and 21% respectively, which placed Vietnam 16 percentage points behind the British peak. Similarly, British, Japanese, and Canadian households prioritised leisure and education, consistently devoting close to a fifth of their monthly budgets to this combined category. The UK once again topped the table at 21%, ahead of Japan at 19% and Canada at 18%, whereas Vietnam and Türkiye spent approximately half as much, at just 11% and 9%.",
+            "blanks": [
+              {
+                "start": 0,
+                "end": 16,
+                "answer": "Turning first to",
+                "kind": "cohesion",
+                "zh": "首先看"
+              },
+              {
+                "start": 95,
+                "end": 110,
+                "answer": "roughly a third",
+                "kind": "data",
+                "zh": "大约三分之一"
+              },
+              {
+                "start": 195,
+                "end": 206,
+                "answer": "led the way",
+                "kind": "collocation",
+                "zh": "位居首位"
+              },
+              {
+                "start": 215,
+                "end": 234,
+                "answer": "closely followed by",
+                "kind": "collocation",
+                "zh": "紧随其后的是"
+              },
+              {
+                "start": 317,
+                "end": 330,
+                "answer": "By comparison",
+                "kind": "cohesion",
+                "zh": "相比之下"
+              },
+              {
+                "start": 415,
+                "end": 427,
+                "answer": "respectively",
+                "kind": "cohesion",
+                "zh": "分别"
+              },
+              {
+                "start": 496,
+                "end": 505,
+                "answer": "Similarly",
+                "kind": "cohesion",
+                "zh": "同样地"
+              },
+              {
+                "start": 598,
+                "end": 606,
+                "answer": "devoting",
+                "kind": "collocation",
+                "zh": "投入"
+              },
+              {
+                "start": 694,
+                "end": 710,
+                "answer": "topped the table",
+                "kind": "collocation",
+                "zh": "高居榜首"
+              },
+              {
+                "start": 794,
+                "end": 820,
+                "answer": "approximately half as much",
+                "kind": "data",
+                "zh": "大约一半"
+              }
+            ]
+          },
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
         }
       ],
       "optionalSearchKeywords": [
@@ -2754,6 +3024,82 @@
             "license": "CC-BY-SA-4.0",
             "attribution": "IELTS Pilot Project (self_generated)"
           }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 1 港口地图方位与改造被动段复原",
+          "promptId": "starter:write:0007",
+          "taskType": "task1",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0007#p3",
+            "role": "body1",
+            "zhSummary": "首先看北区：1995年西北角为鱼类加工厂与起重机，现已清除并改建为海事博物馆和广场；东北货运码头曾泊货轮，而今建成游艇港与渡轮码头。中轴货运铁路被改造复用为客运有轨电车线。因此，该片区摆脱重工业，转向文化与休闲。",
+            "text": "Turning first to the northern half of the harbour, the north-west corner was occupied in 1995 by a fish processing factory alongside associated cranes. Today, however, those cranes have been entirely cleared from the quayside, and the site has been converted into a maritime museum paired with an open public plaza. Similarly, the north-east quadrant previously featured a cargo pier serving freight ships, whereas this stretch of shoreline now accommodates a newly constructed yacht marina and a ferry terminal. Running through the middle of the harbour, the central access corridor originally carried a freight railway line, yet the existing track has been retained and repurposed as a passenger tramway. Consequently, this northern and central redevelopment preserves and adapts key coastal and rail infrastructure while moving away from heavy industrial operations towards cultural heritage, recreational boating, and local public transport.",
+            "blanks": [
+              {
+                "start": 99,
+                "end": 122,
+                "answer": "fish processing factory",
+                "kind": "data",
+                "zh": "鱼类加工厂"
+              },
+              {
+                "start": 249,
+                "end": 263,
+                "answer": "converted into",
+                "kind": "collocation",
+                "zh": "改建为"
+              },
+              {
+                "start": 266,
+                "end": 281,
+                "answer": "maritime museum",
+                "kind": "data",
+                "zh": "海事博物馆"
+              },
+              {
+                "start": 373,
+                "end": 383,
+                "answer": "cargo pier",
+                "kind": "data",
+                "zh": "货运码头"
+              },
+              {
+                "start": 407,
+                "end": 414,
+                "answer": "whereas",
+                "kind": "cohesion",
+                "zh": "而"
+              },
+              {
+                "start": 672,
+                "end": 685,
+                "answer": "repurposed as",
+                "kind": "collocation",
+                "zh": "改造复用为"
+              },
+              {
+                "start": 707,
+                "end": 719,
+                "answer": "Consequently",
+                "kind": "cohesion",
+                "zh": "因此"
+              },
+              {
+                "start": 824,
+                "end": 840,
+                "answer": "moving away from",
+                "kind": "collocation",
+                "zh": "摆脱转向"
+              }
+            ]
+          },
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
         }
       ],
       "optionalSearchKeywords": [
@@ -3410,6 +3756,96 @@
             "人为工业加工工序全程稳锁一般现在时被动语态（are gathered / is melted / is moulded）",
             "至少使用了一处 Once + 过去分词 或 prior to being + 过去分词 避免连写多个 Then"
           ],
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 1 市政雨水收集工序流程段复原",
+          "promptId": "starter:write:0006",
+          "taskType": "task1",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0006#p3",
+            "role": "body1",
+            "zhSummary": "起初，屋顶雨水经排水沟被引导汇集进入收集系统。接下来，径流穿过落叶滤网拦截粗大杂物与落叶。待杂质被过滤清除后，水流直接进入沉淀池；水体静置以便泥沙与沉淀物在重力下逐渐沉降。因此，悬浮颗粒得以去除，上层清水进入下一阶段。",
+            "text": "At the outset, rainwater falling onto building roofs is channelled downwards along roof gutters and directed into the first section of the municipal harvesting system. Next, the untreated runoff is guided through a fine leaf mesh, which is installed to trap coarse debris and fallen leaves carried down from the roof surface. Once these larger surface impurities are filtered out at this early stage, the screened water flows directly into a dedicated settling tank for further physical separation. Inside this chamber, the water is left undisturbed so that heavier silt, dirt, and sediment gradually sink to the base under gravity. Consequently, most of the dense suspended particles are removed from the liquid, leaving noticeably clearer water in the upper layer ready to be transferred to the fourth stage.",
+            "blanks": [
+              {
+                "start": 0,
+                "end": 13,
+                "answer": "At the outset",
+                "kind": "cohesion",
+                "zh": "在初始阶段"
+              },
+              {
+                "start": 53,
+                "end": 66,
+                "answer": "is channelled",
+                "kind": "collocation",
+                "zh": "被引导汇集"
+              },
+              {
+                "start": 168,
+                "end": 172,
+                "answer": "Next",
+                "kind": "cohesion",
+                "zh": "接下来"
+              },
+              {
+                "start": 253,
+                "end": 271,
+                "answer": "trap coarse debris",
+                "kind": "collocation",
+                "zh": "拦截粗大杂物"
+              },
+              {
+                "start": 363,
+                "end": 379,
+                "answer": "are filtered out",
+                "kind": "collocation",
+                "zh": "被过滤清除"
+              },
+              {
+                "start": 452,
+                "end": 465,
+                "answer": "settling tank",
+                "kind": "data",
+                "zh": "沉淀池"
+              },
+              {
+                "start": 550,
+                "end": 557,
+                "answer": "so that",
+                "kind": "cohesion",
+                "zh": "以便"
+              },
+              {
+                "start": 591,
+                "end": 605,
+                "answer": "gradually sink",
+                "kind": "collocation",
+                "zh": "逐渐沉降"
+              },
+              {
+                "start": 633,
+                "end": 645,
+                "answer": "Consequently",
+                "kind": "cohesion",
+                "zh": "因此"
+              },
+              {
+                "start": 665,
+                "end": 684,
+                "answer": "suspended particles",
+                "kind": "collocation",
+                "zh": "悬浮颗粒"
+              }
+            ]
+          },
           "source": {
             "origin": "self_generated",
             "license": "CC-BY-SA-4.0",
@@ -4100,6 +4536,96 @@
             "license": "CC-BY-SA-4.0",
             "attribution": "IELTS Pilot Project (self_generated)"
           }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 2 回应 rather than 预算取舍段复原",
+          "promptId": "starter:write:0008",
+          "taskType": "task2",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0008#p3",
+            "role": "body2",
+            "zhSummary": "另一方面，以牺牲公路网为代价将资金专投铁路忽视了轨道局限。列车仅连定点车站，而货车对最后一公里物流仍不可或缺。此外，应急服务依赖平坦道路救援。同样，稀疏乡村修铁路鲜少在财务上可行。结果，忽视养路会推高事故率。",
+            "text": "On the other hand, diverting public funds exclusively towards railways at the expense of road networks overlooks the structural limitations inherent in fixed rail tracks. Trains can only connect designated stations, whereas lorries and vans remain indispensable for last-mile logistics, especially when delivering perishable groceries directly to supermarkets, local restaurants, and private homes. In addition, vital emergency services such as ambulances, fire engines, and police vehicles depend entirely on smooth, well-maintained roads to reach residents rapidly during medical crises or natural disasters. Similarly, constructing railway lines across sparsely populated rural regions is seldom financially viable, leaving isolated villages heavily dependent on buses and private cars for daily mobility. As a result, neglecting ongoing road upkeep soon leads to crumbling surfaces, slower door-to-door freight, and higher accident rates, disproportionately harming remote households and small local businesses.",
+            "blanks": [
+              {
+                "start": 0,
+                "end": 17,
+                "answer": "On the other hand",
+                "kind": "cohesion",
+                "zh": "另一方面"
+              },
+              {
+                "start": 71,
+                "end": 88,
+                "answer": "at the expense of",
+                "kind": "collocation",
+                "zh": "以牺牲……为代价"
+              },
+              {
+                "start": 216,
+                "end": 223,
+                "answer": "whereas",
+                "kind": "cohesion",
+                "zh": "而"
+              },
+              {
+                "start": 266,
+                "end": 285,
+                "answer": "last-mile logistics",
+                "kind": "collocation",
+                "zh": "最后一公里物流"
+              },
+              {
+                "start": 399,
+                "end": 410,
+                "answer": "In addition",
+                "kind": "cohesion",
+                "zh": "此外"
+              },
+              {
+                "start": 418,
+                "end": 436,
+                "answer": "emergency services",
+                "kind": "collocation",
+                "zh": "应急服务"
+              },
+              {
+                "start": 611,
+                "end": 620,
+                "answer": "Similarly",
+                "kind": "cohesion",
+                "zh": "同样"
+              },
+              {
+                "start": 699,
+                "end": 717,
+                "answer": "financially viable",
+                "kind": "collocation",
+                "zh": "在财务上可行"
+              },
+              {
+                "start": 809,
+                "end": 820,
+                "answer": "As a result",
+                "kind": "cohesion",
+                "zh": "结果"
+              },
+              {
+                "start": 927,
+                "end": 941,
+                "answer": "accident rates",
+                "kind": "collocation",
+                "zh": "事故率"
+              }
+            ]
+          },
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
         }
       ],
       "optionalSearchKeywords": [
@@ -4765,6 +5291,96 @@
             "license": "CC-BY-SA-4.0",
             "attribution": "IELTS Pilot Project (self_generated)"
           }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 2 燃油税价格弹性因果推导段复原",
+          "promptId": "starter:write:0011",
+          "taskType": "task2",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0011#p2",
+            "role": "body1",
+            "zhSummary": "首先，在公共交通覆盖不足的郊区，驾车呈现低价格弹性，因此单靠加税难令远郊上班族弃车。此外，高燃油税给低收入家庭造成不成比例的负担，富人轻松应对，而困难家庭面临严重的经济困难。结果，拥堵与尾气排放难改观。",
+            "text": "To begin with, raising fuel taxes alone rarely reduces overall traffic volumes because private car travel remains an unavoidable daily necessity for millions of residents. In suburban and rural districts with sparse public transport coverage, commuting by car consistently exhibits low price elasticity. Consequently, employees living far from major employment centres cannot simply abandon their vehicles when petrol becomes more expensive, as reliable bus, tram, and rail links do not exist. Furthermore, steep fuel duties impose a disproportionate burden on low-income households, who must devote a far larger share of their wages to essential travel than affluent motorists. Wealthy drivers can easily absorb higher pump costs without changing their routines, whereas struggling families face severe financial hardship. As a result, punitive taxation penalises ordinary workers while leaving peak road congestion and harmful exhaust emissions largely unchanged.",
+            "blanks": [
+              {
+                "start": 0,
+                "end": 13,
+                "answer": "To begin with",
+                "kind": "cohesion",
+                "zh": "首先"
+              },
+              {
+                "start": 216,
+                "end": 241,
+                "answer": "public transport coverage",
+                "kind": "collocation",
+                "zh": "公共交通覆盖"
+              },
+              {
+                "start": 282,
+                "end": 302,
+                "answer": "low price elasticity",
+                "kind": "collocation",
+                "zh": "低价格弹性"
+              },
+              {
+                "start": 304,
+                "end": 316,
+                "answer": "Consequently",
+                "kind": "cohesion",
+                "zh": "因此"
+              },
+              {
+                "start": 494,
+                "end": 505,
+                "answer": "Furthermore",
+                "kind": "cohesion",
+                "zh": "此外"
+              },
+              {
+                "start": 525,
+                "end": 557,
+                "answer": "impose a disproportionate burden",
+                "kind": "collocation",
+                "zh": "造成不成比例的负担"
+              },
+              {
+                "start": 764,
+                "end": 771,
+                "answer": "whereas",
+                "kind": "cohesion",
+                "zh": "而"
+              },
+              {
+                "start": 797,
+                "end": 822,
+                "answer": "severe financial hardship",
+                "kind": "collocation",
+                "zh": "严重的经济困难"
+              },
+              {
+                "start": 824,
+                "end": 835,
+                "answer": "As a result",
+                "kind": "cohesion",
+                "zh": "结果"
+              },
+              {
+                "start": 929,
+                "end": 946,
+                "answer": "exhaust emissions",
+                "kind": "collocation",
+                "zh": "尾气排放"
+              }
+            ]
+          },
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
         }
       ],
       "optionalSearchKeywords": [
@@ -5389,6 +6005,96 @@
             "在同一段内用 However... overlooks 当场拆穿软件在深层跨文化沟通与建立信任上的盲区",
             "若使用分号连接两个独立主谓句，标点完全规范（零逗号粘连 Comma Splice）"
           ],
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 2 历史建筑不可再生价值论证段复原",
+          "promptId": "starter:write:0012",
+          "taskType": "task2",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0012#p2",
+            "role": "body1",
+            "zhSummary": "历史地标承载不可替代的建筑遗产并维系文化延续性。古建培育城市认同感，避免城市沦为千篇一律的水泥森林。此外，保护区带动文化旅游，例如爱丁堡古街带来市政收入。古建推平后无法复原，因此短期盈利绝不能造成永久损失。",
+            "text": "There are compelling grounds for strictly protecting prominent historic landmarks, as these structures embody irreplaceable architectural heritage that anchors cultural continuity across successive generations. Centuries-old guildhalls, cathedrals, and public squares foster a shared sense of civic identity among diverse residents, thereby preventing rapidly expanding cities from becoming homogeneous concrete jungles. Furthermore, well-maintained conservation areas serve as vital engines of cultural tourism, attracting domestic and overseas travellers who consistently sustain local museums, bookshops, and independent craftspeople. For instance, the Georgian terraces and medieval lanes of Edinburgh draw millions of international visitors every year, generating dependable municipal revenue that helps finance essential public services and transport infrastructure. Above all, once treasured monuments are razed to the ground, their historical authenticity cannot be recreated; consequently, short-term commercial profits can never justify the permanent loss of a city's living history.",
+            "blanks": [
+              {
+                "start": 103,
+                "end": 146,
+                "answer": "embody irreplaceable architectural heritage",
+                "kind": "collocation",
+                "zh": "承载不可替代的建筑遗产"
+              },
+              {
+                "start": 160,
+                "end": 179,
+                "answer": "cultural continuity",
+                "kind": "collocation",
+                "zh": "文化延续性"
+              },
+              {
+                "start": 293,
+                "end": 307,
+                "answer": "civic identity",
+                "kind": "collocation",
+                "zh": "城市认同感"
+              },
+              {
+                "start": 403,
+                "end": 419,
+                "answer": "concrete jungles",
+                "kind": "collocation",
+                "zh": "水泥森林"
+              },
+              {
+                "start": 421,
+                "end": 432,
+                "answer": "Furthermore",
+                "kind": "cohesion",
+                "zh": "此外"
+              },
+              {
+                "start": 495,
+                "end": 511,
+                "answer": "cultural tourism",
+                "kind": "collocation",
+                "zh": "文化旅游"
+              },
+              {
+                "start": 638,
+                "end": 650,
+                "answer": "For instance",
+                "kind": "cohesion",
+                "zh": "例如"
+              },
+              {
+                "start": 780,
+                "end": 797,
+                "answer": "municipal revenue",
+                "kind": "collocation",
+                "zh": "市政收入"
+              },
+              {
+                "start": 985,
+                "end": 997,
+                "answer": "consequently",
+                "kind": "cohesion",
+                "zh": "因此"
+              },
+              {
+                "start": 1051,
+                "end": 1065,
+                "answer": "permanent loss",
+                "kind": "collocation",
+                "zh": "永久损失"
+              }
+            ]
+          },
           "source": {
             "origin": "self_generated",
             "license": "CC-BY-SA-4.0",
@@ -6058,6 +6764,89 @@
             "license": "CC-BY-SA-4.0",
             "attribution": "IELTS Pilot Project (self_generated)"
           }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 2 双边讨论基础学科长远价值段复原",
+          "promptId": "starter:write:0010",
+          "taskType": "task2",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0010#p3",
+            "role": "body2",
+            "zhSummary": "另一方面，纯学术派主张独立于商业利益开展基础探索。历史、哲学与理论物理虽无即时回报，却是科学突破之源，诸多技术源自无即时实际应用的实验室发现。此外，过窄职训在快速自动化中易过时；相比之下，抽象思辨更助适应变迁。",
+            "text": "On the other hand, proponents of pure scholarship maintain that universities fulfil their highest civic duty when scholars pursue foundational inquiry independent of commercial gain. Disciplines such as history, philosophy, and theoretical physics rarely generate immediate financial returns, yet they consistently lay the conceptual groundwork for transformative scientific breakthroughs and informed democratic debate. Indeed, many landmark modern technologies, ranging from quantum computing to advanced medical imaging, emerged directly from curiosity-driven laboratory discoveries whose practical applications were entirely unforeseeable at the time. Moreover, supporters of traditional academia rightly warn that overly narrow vocational training carries a serious hidden risk, because highly specialised technical routines can swiftly become obsolete amid rapid automation. By contrast, rigorous grounding in abstract reasoning, historical awareness, and ethical reflection prepares students to adapt across shifting industries while preserving society's long-term intellectual and cultural heritage.",
+            "blanks": [
+              {
+                "start": 0,
+                "end": 17,
+                "answer": "On the other hand",
+                "kind": "cohesion",
+                "zh": "另一方面"
+              },
+              {
+                "start": 123,
+                "end": 150,
+                "answer": "pursue foundational inquiry",
+                "kind": "collocation",
+                "zh": "开展基础探索"
+              },
+              {
+                "start": 228,
+                "end": 247,
+                "answer": "theoretical physics",
+                "kind": "collocation",
+                "zh": "理论物理"
+              },
+              {
+                "start": 364,
+                "end": 388,
+                "answer": "scientific breakthroughs",
+                "kind": "collocation",
+                "zh": "科学突破"
+              },
+              {
+                "start": 563,
+                "end": 585,
+                "answer": "laboratory discoveries",
+                "kind": "collocation",
+                "zh": "实验室发现"
+              },
+              {
+                "start": 592,
+                "end": 614,
+                "answer": "practical applications",
+                "kind": "collocation",
+                "zh": "实际应用"
+              },
+              {
+                "start": 656,
+                "end": 664,
+                "answer": "Moreover",
+                "kind": "cohesion",
+                "zh": "此外"
+              },
+              {
+                "start": 858,
+                "end": 879,
+                "answer": "amid rapid automation",
+                "kind": "collocation",
+                "zh": "在快速自动化中"
+              },
+              {
+                "start": 881,
+                "end": 892,
+                "answer": "By contrast",
+                "kind": "cohesion",
+                "zh": "相比之下"
+              }
+            ]
+          },
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
         }
       ],
       "optionalSearchKeywords": [
@@ -6703,6 +7492,96 @@
             "license": "CC-BY-SA-4.0",
             "attribution": "IELTS Pilot Project (self_generated)"
           }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 2 远程办公核心优势压过弊端段复原",
+          "promptId": "starter:write:0009",
+          "taskType": "task2",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0009#p3",
+            "role": "body2",
+            "zhSummary": "尽管存在可控担忧，远程办公优势分量更重。它消除无产出的日常通勤，省下两小时释放深度专注；因此居家更高效，而嘈杂办公室易分心。企业既能发掘跨地域的多元人才池吸引不愿昂贵搬迁的专家，此外还能削减商业租金。",
+            "text": "Despite these manageable concerns, the transformative advantages of flexible remote work carry greater weight for both individual employees and modern enterprises. Most notably, working from home can eliminate unproductive daily commuting, frequently reclaiming up to two hours each day that workers can redirect towards sleep, exercise, and deep focus. As a result, many professionals complete complex analytical tasks more accurately in quiet domestic settings, whereas noisy shared offices often fragment concentration through constant interruptions. At the organisational level, removing location barriers enables companies to tap into a geographically diverse talent pool, attracting highly skilled specialists who might otherwise decline roles requiring costly relocation. In addition, moving away from expensive urban premises allows businesses to reduce commercial rent and overhead costs, freeing substantial capital for staff training, digital upgrades, and sustained innovation.",
+            "blanks": [
+              {
+                "start": 0,
+                "end": 7,
+                "answer": "Despite",
+                "kind": "cohesion",
+                "zh": "尽管"
+              },
+              {
+                "start": 89,
+                "end": 109,
+                "answer": "carry greater weight",
+                "kind": "collocation",
+                "zh": "分量更重"
+              },
+              {
+                "start": 210,
+                "end": 238,
+                "answer": "unproductive daily commuting",
+                "kind": "collocation",
+                "zh": "无产出的日常通勤"
+              },
+              {
+                "start": 342,
+                "end": 352,
+                "answer": "deep focus",
+                "kind": "collocation",
+                "zh": "深度专注"
+              },
+              {
+                "start": 354,
+                "end": 365,
+                "answer": "As a result",
+                "kind": "cohesion",
+                "zh": "因此"
+              },
+              {
+                "start": 464,
+                "end": 471,
+                "answer": "whereas",
+                "kind": "cohesion",
+                "zh": "而"
+              },
+              {
+                "start": 642,
+                "end": 676,
+                "answer": "geographically diverse talent pool",
+                "kind": "collocation",
+                "zh": "跨地域的多元人才池"
+              },
+              {
+                "start": 760,
+                "end": 777,
+                "answer": "costly relocation",
+                "kind": "collocation",
+                "zh": "昂贵搬迁"
+              },
+              {
+                "start": 779,
+                "end": 790,
+                "answer": "In addition",
+                "kind": "cohesion",
+                "zh": "此外"
+              },
+              {
+                "start": 855,
+                "end": 877,
+                "answer": "reduce commercial rent",
+                "kind": "collocation",
+                "zh": "削减商业租金"
+              }
+            ]
+          },
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
         }
       ],
       "optionalSearchKeywords": [
@@ -7338,6 +8217,96 @@
             "每项对策均绑定了具体施策主体（authorities / municipal councils and office landlords）",
             "准确运用了 legislate... deterrent 与 subsidise / implement 等报告题高分对策词伙"
           ],
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 2 降低再犯率靶向矫正措施段复原",
+          "promptId": "starter:write:0013",
+          "taskType": "task2",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0013#p3",
+            "role": "body2",
+            "zhSummary": "为解决根本原因，狱内改造与出狱帮扶须并行。首先，监狱应设电工、编程等认证职业培训；此外，应配套心理辅导。同样地，应向雇佣轻罪者的企业提供税收激励，并建社区中途宿舍。因此，此举可助其永久重新融入社会。",
+            "text": "To address the root causes effectively, justice systems should pair meaningful rehabilitation inside prisons with targeted transition measures once inmates are released. To begin with, prisons should deliver accredited vocational training in practical fields such as electrical work, computer programming, and logistics so that inmates acquire recognised credentials. In addition, combining these programmes with tailored psychological counselling helps prisoners manage anger, overcome substance abuse, and rebuild discipline before returning to everyday life. Equally, governments can counter employer prejudice by granting transitional tax incentives to private companies that recruit released prisoners convicted of minor offences. Meanwhile, investing in community halfway houses provides newly released individuals with stable accommodation, career mentoring, and close supervision during their first months outside. Therefore, linking prison education with workplace support lowers hiring risks for employers and enables former inmates to reintegrate into society permanently.",
+            "blanks": [
+              {
+                "start": 3,
+                "end": 26,
+                "answer": "address the root causes",
+                "kind": "collocation",
+                "zh": "解决根本原因"
+              },
+              {
+                "start": 170,
+                "end": 183,
+                "answer": "To begin with",
+                "kind": "cohesion",
+                "zh": "首先"
+              },
+              {
+                "start": 208,
+                "end": 238,
+                "answer": "accredited vocational training",
+                "kind": "collocation",
+                "zh": "认证职业培训"
+              },
+              {
+                "start": 368,
+                "end": 379,
+                "answer": "In addition",
+                "kind": "cohesion",
+                "zh": "此外"
+              },
+              {
+                "start": 422,
+                "end": 447,
+                "answer": "psychological counselling",
+                "kind": "collocation",
+                "zh": "心理辅导"
+              },
+              {
+                "start": 562,
+                "end": 569,
+                "answer": "Equally",
+                "kind": "cohesion",
+                "zh": "同样地"
+              },
+              {
+                "start": 639,
+                "end": 653,
+                "answer": "tax incentives",
+                "kind": "collocation",
+                "zh": "税收激励"
+              },
+              {
+                "start": 770,
+                "end": 784,
+                "answer": "halfway houses",
+                "kind": "collocation",
+                "zh": "中途宿舍"
+              },
+              {
+                "start": 923,
+                "end": 932,
+                "answer": "Therefore",
+                "kind": "cohesion",
+                "zh": "因此"
+              },
+              {
+                "start": 1046,
+                "end": 1070,
+                "answer": "reintegrate into society",
+                "kind": "collocation",
+                "zh": "重新融入社会"
+              }
+            ]
+          },
           "source": {
             "origin": "self_generated",
             "license": "CC-BY-SA-4.0",
@@ -7991,6 +8960,96 @@
             "license": "CC-BY-SA-4.0",
             "attribution": "IELTS Pilot Project (self_generated)"
           }
+        },
+        {
+          "kind": "dictogloss",
+          "title": "Task 2 算法回音室与标题党消极后果段复原",
+          "promptId": "starter:write:0014",
+          "taskType": "task2",
+          "readSeconds": 75,
+          "paragraph": {
+            "paraId": "starter:write:0014#p3",
+            "role": "body2",
+            "zhSummary": "然而，商业算法对公众信任的危害远超便利。为延长停留时长，平台优先推送耸人听闻的标题党而非编辑核实。因此，未经核实的谣言迅速扩散。此外，算法将用户困于观念回音室，加剧社会两极分化，非但没有培养选民，反损民主基础。",
+            "text": "However, these practical conveniences are heavily outweighed by the profound damage that commercial algorithms inflict on public trust and civic cohesion. Because digital corporations earn advertising revenue by maximising user screen time, their ranking systems routinely prioritise sensational clickbait over rigorous editorial verification. As a result, emotional outrage and unverified rumours travel far faster than balanced journalism, distorting how ordinary citizens interpret complex political, economic, and scientific issues. Moreover, by continuously feeding readers stories that confirm their existing beliefs, personalised platforms trap users inside ideological echo chambers where dissenting viewpoints rarely surface. In turn, such intellectual isolation hardens entrenched prejudice and amplifies societal polarisation, making respectful dialogue and compromise across rival communities increasingly difficult. Instead of cultivating an informed electorate, algorithmic curation steadily erodes the common ground required for stable, inclusive, and healthy democratic governance.",
+            "blanks": [
+              {
+                "start": 0,
+                "end": 7,
+                "answer": "However",
+                "kind": "cohesion",
+                "zh": "然而"
+              },
+              {
+                "start": 122,
+                "end": 134,
+                "answer": "public trust",
+                "kind": "collocation",
+                "zh": "公众信任"
+              },
+              {
+                "start": 273,
+                "end": 305,
+                "answer": "prioritise sensational clickbait",
+                "kind": "collocation",
+                "zh": "优先推送耸人听闻的标题党"
+              },
+              {
+                "start": 320,
+                "end": 342,
+                "answer": "editorial verification",
+                "kind": "collocation",
+                "zh": "编辑核实"
+              },
+              {
+                "start": 344,
+                "end": 355,
+                "answer": "As a result",
+                "kind": "cohesion",
+                "zh": "因此"
+              },
+              {
+                "start": 379,
+                "end": 397,
+                "answer": "unverified rumours",
+                "kind": "collocation",
+                "zh": "未经核实的谣言"
+              },
+              {
+                "start": 537,
+                "end": 545,
+                "answer": "Moreover",
+                "kind": "cohesion",
+                "zh": "此外"
+              },
+              {
+                "start": 665,
+                "end": 690,
+                "answer": "ideological echo chambers",
+                "kind": "collocation",
+                "zh": "观念回音室"
+              },
+              {
+                "start": 805,
+                "end": 836,
+                "answer": "amplifies societal polarisation",
+                "kind": "collocation",
+                "zh": "加剧社会两极分化"
+              },
+              {
+                "start": 929,
+                "end": 939,
+                "answer": "Instead of",
+                "kind": "cohesion",
+                "zh": "非但没有"
+              }
+            ]
+          },
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
         }
       ],
       "optionalSearchKeywords": [
@@ -8005,5 +9064,5 @@
       }
     }
   ],
-  "version": "7.0.0-fc70cd5840d574cc"
+  "version": "7.7.0-ac605b3fe0914456"
 }

@@ -1,0 +1,264 @@
+{
+  "itemId": "starter:write:0001",
+  "round": 2,
+  "simulationPassed": true,
+  "issues": [],
+  "rawSimulation": {
+    "paragraphs": [
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "the shares of",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "travelling by",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "metropolitan regions",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "In particular",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "daily commuting",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "time frame",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "Furthermore",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "direct comparison",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "two decades",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0001#p1"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "Overall",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "climbed dramatically",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "dominant mode",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "whereas",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "Notably",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "lowest position",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "at the outset",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "By contrast",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "gentle downward trend",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "least favoured",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0001#p2"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "dominated commuting",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "whereas",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "however",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "more than threefold",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "Conversely",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "steady downward trajectory",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "As a result of",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "surpassed",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "in favour of",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "gave way to",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0001#p3"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "Turning to",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "within a narrow range",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "accounted for",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "wide margin",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "Thereafter",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "percentage points",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "By comparison",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": ",guess:",
+            "guess": "far smaller than",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "Although",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "least favoured option",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0001#p4"
+      }
+    ]
+  }
+}

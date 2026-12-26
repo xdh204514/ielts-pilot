@@ -1,0 +1,48 @@
+{
+  "itemId": "starter:write:0010",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "In starter:write:0010#p3, 'On the other hand' is used without a paired 'On the one hand' in p2; replacing it with 'Conversely' or 'By contrast' (and varying the closing linker in p3) would make the inter-paragraph transition more idiomatic.",
+      "At 417 words total (with a 73-word intro and 72-word conclusion), the essay is slightly long for a 40-minute exam target; trimming the intro and conclusion to ~50-55 words would improve exam replicability without losing substance.",
+      "Reducing the frequency of sentence-initial conjunctive adverbs (Furthermore, For instance, Consequently, Indeed, Moreover, By contrast) in favour of embedded cohesive referencing would elevate Coherence & Cohesion even closer to Band 9 naturalness."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "p1: 'trade schools' leans slightly American; 'vocational colleges' or 'further education colleges' would sound more naturally British (and align with 'technical colleges' in p4). Also consider 'cultivate transferable analytical skills' (or 'uphold analytical rigour') rather than 'cultivate transferable analytical rigour', and replacing the journalistic idiom 'ivory-tower research' with 'pure' or 'theoretical research' ('bridge the gap between...').",
+      "p2: 'narrow acute skills shortages' slightly blends two collocations; prefer 'alleviate/ease/address acute skills shortages' or 'narrow acute skills gaps'. Likewise, 'boosts national productivity and strengthens long-term economic competitiveness' would be slightly sharper than sharing 'strengthens' across both nouns.",
+      "p3: In British English, 'grounding' normally takes an indefinite article ('By contrast, a rigorous grounding in abstract reasoning...'). 'Highly specialised technical tasks' (or 'technical skills') would also be slightly more idiomatic than 'technical routines'.",
+      "p4: 'short-term technical colleges' is a slightly compressed modifier; 'narrowly focused technical colleges' or 'technical colleges geared towards short-term training' would read more precisely."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In starter:write:0010#p3, zhSummary paraphrases \"whose practical applications were entirely unforeseeable at the time\" as \"无即时实际应用\"; refining it to \"当时无法预见实际应用\" would more faithfully guide reconstruction of the English clause.",
+      "In starter:write:0010#p3, the blanks \"laboratory discoveries\" and \"practical applications\" are separated by only one word (\"whose\"), while the long final sentence has no collocation blank after \"By contrast\"; moving one blank to the final sentence (e.g., \"abstract reasoning\" or \"cultural heritage\") would improve spacing.",
+      "In starter:write:0010#p2, \"rooted in\" and \"financial investment\" are close together (\"rooted in the substantial financial investment\"), though overall paragraph spacing remains good.",
+      "In starter:write:0010#p4, \"independent research\" splits the 3-word collocation \"independent research skills\"; blanking the full noun phrase could feel more natural for B1/B2 learners."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

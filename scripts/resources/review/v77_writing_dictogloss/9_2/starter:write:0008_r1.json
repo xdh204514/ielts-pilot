@@ -1,0 +1,264 @@
+{
+  "itemId": "starter:write:0008",
+  "round": 1,
+  "simulationPassed": true,
+  "issues": [],
+  "rawSimulation": {
+    "paragraphs": [
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "intense debate",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "channel fiscal resources",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "rather than",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "Although",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "mass transit",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "road infrastructure",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "Therefore",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "balanced approach",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "while",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "sufficient funding",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0008#p1"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "On the one hand",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "prioritise rail investment",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "far less land",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "Consequently",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "alleviate intercity gridlock",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "Furthermore",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "carbon footprints",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "For instance",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "urban air pollution",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "lasting benefits",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0008#p2"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "On the other hand",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "at the expense of",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "whereas",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "last-mile logistics",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "In addition",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "emergency services",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "Similarly",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "financially viable",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "As a result",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "accident rates",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0008#p3"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "In conclusion",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "but rather",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "national transport network",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "Specifically",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "intercity corridors",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "whereas",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "budgetary balance",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "while",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "sustainable economic growth",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0008#p4"
+      }
+    ]
+  }
+}

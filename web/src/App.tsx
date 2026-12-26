@@ -845,9 +845,16 @@ export const App: React.FC = () => {
                         route.subTab === 'practice' ? 'practice' : 'course'
                       )
                     }
-                    onOpenFreePractice={(mod, filterTag) => {
+                    onOpenFreePractice={(mod, filterTag, writingMode) => {
                       setActiveFlowStepId(null);
-                      navigateHash(buildPracticeHash({ module: mod, filterTag, from: 'practice' }));
+                      navigateHash(
+                        buildPracticeHash({
+                          module: mod,
+                          filterTag,
+                          writingMode,
+                          from: 'practice',
+                        })
+                      );
                     }}
                     onRoadmapUpdated={() => void refreshPlan(true)}
                     onLessonCompleted={() => {
@@ -981,6 +988,7 @@ export const App: React.FC = () => {
                 {route.top === 'practice' && route.module === 'writing' && (
                   <WritingView
                     initialTaskType={route.filterTag === 'task2' ? 'task2' : 'task1'}
+                    initialMode={route.writingMode}
                     activeLessonId={route.lessonId}
                     onNotify={notify}
                     onCompleteFlow={() => void handleCompleteActivePractice()}

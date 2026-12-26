@@ -1,0 +1,50 @@
+{
+  "itemId": "starter:write:0007",
+  "round": 3,
+  "examiner": {
+    "improvementNotes": [
+      "At 404 words, the essay is substantially longer than an ideal IELTS Task 1 model (typically 170–220 words); trimming the repetitive wrap-up sentences in p1, p3, and p4 would improve conciseness.",
+      "Include the proper name 'Portside Harbour' in the introduction and avoid meta-phrasing like 'divides the site into four compass quadrants' that sounds more like reading a table than describing a map.",
+      "In p3, 'preserves and adapts key coastal and rail infrastructure' slightly overstates preservation of the coastal cargo pier, which the text itself notes was replaced by a newly constructed yacht marina and ferry terminal.",
+      "Diversify blank targets across paragraphs: 'whereas' is blanked three times (p2–p4) and 'converted into' twice (p2–p3), whereas key trap-guard verbs already in the essay ('demolished', 'cleared', 'newly constructed', 'adapts') are not blanked."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "p1: 'four compass quadrants' is slightly pleonastic; 'four quadrants' or 'four compass sectors' reads more concisely.",
+      "p3: Consider hyphenating 'fish-processing factory' as a compound modifier, and 'the original track' would be slightly clearer than 'the existing track' when referring back to the 1995 railway line.",
+      "p4: 'thoroughly cleared' is slightly less idiomatic for site demolition than 'completely cleared' or 'entirely cleared'.",
+      "p4: Tighten two minor redundancies: 'previously covered the ground in the earlier plan' ('previously' overlaps with 'in the earlier plan') and 'a pedestrian park and a dedicated cycle track for walkers and cyclists' ('for walkers and cyclists' repeats 'pedestrian' and 'cycle')."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In p3, the blank gloss for 'moving away from' ('摆脱转向') over-extends into the unblanked 'towards' later in the clause; tighten it to '摆脱/远离' so B1/B2 learners are not misled.",
+      "In p4, 'opened up' is glossed as '开辟开放' without a separator; simplify to '开辟' (or '开辟/开放') for clarity.",
+      "In p2 and p4, refine two cohesion glosses for tighter lexical precision: 'In particular' -> '尤其是/特别是' (currently '具体而言') and 'In contrast to' -> '与……形成对比/不同于' (currently '与……相比').",
+      "In p3's zhSummary, briefly mention the retention/adaptation of coastal and rail infrastructure in the concluding clause to mirror the English wrap-up more fully; in p4's zhSummary, expand the telegraphic '西南供居餐' to '西南提供居住与餐饮'.",
+      "For better blank variety and B1/B2 learnability, avoid testing 'whereas' three times (p2/p3/p4) and 'converted into' twice (p2/p3), and consider shortening the 4-word blank 'undergone sweeping urban regeneration' (p2) to 'sweeping urban regeneration'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "itemId": "starter:write:0011",
+  "round": 1,
+  "simulationPassed": true,
+  "issues": [],
+  "rawSimulation": {
+    "paragraphs": [
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "urban congestion",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "deteriorating air quality",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "While",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "financial deterrent",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "wasteful driving",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "clean energy subsidies",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "punitive levies",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "Instead",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "price signals",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0011#p1"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "To begin with",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "public transport coverage",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": ",guess:",
+            "guess": "low price elasticity",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "Consequently",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "Furthermore",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "impose a disproportionate burden",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "whereas",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "severe financial hardship",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "As a result",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "exhaust emissions",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0011#p2"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "By contrast",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "targeted green investment",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": ",guess:",
+            "guess": "Specifically",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "earmark fuel tax revenues",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "viable low-carbon alternatives",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "In addition",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "rapid charging stations",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": ",guess:",
+            "guess": "For instance",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "integrated rail networks",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "Ultimately",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0011#p3"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "In conclusion",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "although",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "market signal",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "parallel investment",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": ",guess:",
+            "guess": "petrol duties",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "lasting emission cuts",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": ",guess:",
+            "guess": "Therefore",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": ",guess:",
+            "guess": "fiscal penalties",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "green infrastructure incentives",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0011#p4"
+      }
+    ]
+  }
+}

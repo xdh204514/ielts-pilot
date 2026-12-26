@@ -1350,6 +1350,10 @@ def evaluate_all_rules(
         for line_no, line in enumerate(text.splitlines(), start=1):
             for m_b in banned_re.finditer(line):
                 pos = m_b.start()
+                # Ignore pure JSON character-offset integers (`"start": 179` / `"end": 179` / `"start": 538`)
+                prefix_ctx = line[max(0, pos - 12) : pos]
+                if re.search(r'"(?:start|end)"\s*:\s*$', prefix_ctx):
+                    continue
                 start = max(0, pos - 24)
                 snippet = line[start : start + 72].strip()
                 r_banned.add_hit(f_rel, f"L{line_no}", f"命中违禁词 {m_b.group(0)!r}: {snippet}")

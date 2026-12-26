@@ -1,0 +1,50 @@
+{
+  "itemId": "starter:write:0006",
+  "round": 3,
+  "examiner": {
+    "improvementNotes": [
+      "In p1, tighten the introduction to 1–2 sentences so it paraphrases the prompt without pre-empting the overview's summary of filtration, UV sterilisation, and domestic reuse, and spell 'greywater' consistently with the prompt.",
+      "In p2, replace 'By contrast' with a sequential transition (e.g., 'Subsequently' or 'The final two stages, in turn,') since phases 1 and 2 are consecutive stages rather than contrasting trends.",
+      "Trim minor elaborations not explicitly depicted in the minimal diagram labels (e.g., 'municipal spaces', 'garden' before irrigation, 'residual cloudiness') to keep the Task 1 response tighter and closer to typical Band 8 conciseness (~200–250 words).",
+      "In p1 blanks, 'secondary household' is a partial noun phrase better tagged as collocation (or expanded to 'secondary household applications') rather than 'data'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "Reduce reliance on formulaic sentence-initial discourse markers across p3 and p4 (e.g. 'At the outset', 'Next', 'Consequently', 'In the next stage', 'In this way', 'Afterwards', 'Ultimately') for smoother, more varied academic flow.",
+      "In p1, 'reclaimed water' before treatment slightly anticipates the outcome; 'collected rainwater' or 'captured runoff' would be more technically precise prior to filtration and sterilisation.",
+      "In p2, 'By contrast' implies an opposition rather than sequential progression; 'Meanwhile' or 'The subsequent phase' (with a colon or 'with the first three steps covering...' in the prior sentence) would tighten cohesion.",
+      "In p3, avoid the close repetition of 'roof' in 'building roofs ... roof gutters' (e.g. 'downwards along gutters').",
+      "In p4, 'Subsequently' or 'Following this' fits academic register slightly better than 'Afterwards', 'biological contaminants' is marginally sharper than 'biological impurities', and repeating 'to' ('as well as to domestic bathrooms') improves parallel structure."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In p2 zhSummary, both 'five main stages' and 'two key phases' are rendered using '阶段' ('五个主要阶段' / '两个关键阶段'); distinguishing them (e.g., '五个主要步骤' vs '两个关键阶段' or '两大环节') would help B1/B2 learners map stages vs phases more easily.",
+      "In p1, 'secondary household' is blanked without its head noun 'applications', making the Chinese gloss '二次家庭' slightly truncated; blanking 'secondary household applications' as a complete phrase would be more natural to reconstruct. Also align 'grey water' in p1 with 'greywater' in the prompt.",
+      "In p4 zhSummary, '上清液' is slightly technical for B1 learners; phrasing it as '沉淀池上层的清水' would align more intuitively with 'clarified water from the upper part of the settling tank'.",
+      "In p3, zhSummary opens with '起初' while the blank gloss for 'At the outset' uses '在初始阶段'; both are accurate, and aligning them would slightly reduce cognitive friction during Dictogloss reconstruction."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

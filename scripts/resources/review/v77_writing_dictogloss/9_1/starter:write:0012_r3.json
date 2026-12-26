@@ -1,0 +1,48 @@
+{
+  "itemId": "starter:write:0012",
+  "round": 3,
+  "examiner": {
+    "improvementNotes": [
+      "Minor blank overlap: 'adaptive reuse' is blanked in both p1 and p3, and 'whereas' is blanked in both p3 and p4; substituting one instance with another high-value collocation (e.g., 'architectural heritage' or 'structurally obsolete') or linker ('thereby') would maximize Dictogloss coverage.",
+      "The phrase 'concrete jungles' in p2 is slightly idiomatic/clichéd for formal IELTS academic prose; replacing it with a more academic collocation (e.g., 'characterless urban sprawl' or 'uniform high-rise districts') would further elevate Lexical Resource.",
+      "At 415 words, the essay is slightly long for a 40-minute exam benchmark (typically 280–340 words), though its depth and precision remain appropriate for a Band 8+ study model."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0012#p2: 'homogeneous concrete jungles' is idiomatic but slightly journalistic/clichéd for formal academic prose; 'homogeneous urban landscapes' or 'featureless modern developments' would read slightly more formally.",
+      "starter:write:0012#p3: 'On the other hand' appears without a preceding 'On the one hand' in #p2; replacing it with 'Conversely' or 'By contrast' would tighten discourse cohesion.",
+      "starter:write:0012#p3: 'embrace adaptive reuse of heritage facades' slightly conflates adaptive reuse (repurposing an entire structure) with facade retention (as accurately termed in #p4); phrasing this as 'retain heritage facades while constructing...' or 'embrace the adaptive reuse of historic buildings' would improve architectural precision.",
+      "starter:write:0012#p3: 'dilapidated properties that have deteriorated beyond economic repair' is mildly pleonastic since 'dilapidated' already implies deterioration; 'properties that have deteriorated beyond economic repair' is crisper."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "p1/p3: `adaptive reuse` is glossed as `适应性改造` in p1 and `适应性复用` in p3; unifying the Chinese gloss across paragraphs (and optionally swapping the repeated p3 blank to another high-value collocation such as `substandard dwellings` or `high-density flats`) would improve B1/B2 vocabulary retention.",
+      "p1: Blank spacing is slightly tight in two spots (`intensified` / `tension` and `selective preservation` / `adaptive reuse`), which can make immediate Dictogloss recall harder for B1/B2 learners.",
+      "p2: `embody irreplaceable architectural heritage` is a 4-word blank; trimming the blank to `irreplaceable architectural heritage` (or `embody ... heritage`) would make recall more manageable while preserving the core collocation.",
+      "p3: In `zhSummary`, briefly mentioning the intermediate causal step (restricting housing supply / pushing younger families to distant suburbs) before `加剧日常交通拥堵` would help learners reconstruct Sentence 3 more seamlessly, and replacing `危房` with `破败失修的房屋` would match `dilapidated properties that have deteriorated beyond economic repair` even more precisely."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

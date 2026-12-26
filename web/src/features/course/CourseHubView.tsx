@@ -29,7 +29,8 @@ interface CourseHubViewProps {
   ) => void;
   onOpenFreePractice: (
     mod: Exclude<PracticeModuleId, 'fsrs'>,
-    filterTag?: string
+    filterTag?: string,
+    writingMode?: 'desk' | 'dictogloss'
   ) => void;
   onRoadmapUpdated?: (roadmap: PersonalizedStudyRoadmap) => void;
   onLessonCompleted?: () => void;

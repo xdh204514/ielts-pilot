@@ -1,0 +1,122 @@
+{
+  "sampledEssays": 3,
+  "sampledParagraphs": 12,
+  "vetoCount": 0,
+  "vetoRate": 0.0,
+  "results": [
+    {
+      "itemId": "starter:write:0002",
+      "paragraphCount": 4,
+      "passed": true,
+      "examinerPassed": true,
+      "editorPassed": true,
+      "simulatorPassed": true,
+      "simIssues": [],
+      "examiner": {
+        "improvementNotes": [
+          "In p3, avoid 'climbed steadily' (currently also a blank) because a two-time-point bar chart (2010 and 2024 only) does not show intermediate years; use a net-change phrasing such as 'rose by a further 19 percentage points' instead.",
+          "In p1, tighten the two meta-commentary sentences ('Specifically, the figures highlight...' and 'In doing so, the chart allows for...') so the introduction stays concise and closer to realistic IELTS Task 1 exam pacing (total essay is 405 words).",
+          "In p4, replace 'As a result' in the closing sentence with an additive or summarising marker (e.g., 'Overall' or 'Ultimately'), since Poland remaining under a quarter reflects its own 24% figure rather than being caused by peers widening their leads."
+        ],
+        "passed": true,
+        "scores": {
+          "dim1": 4,
+          "dim2": 4,
+          "dim3": 4
+        },
+        "vetoReasons": []
+      },
+      "editor": {
+        "improvementNotes": [
+          "p1: Sentences 2–3 feel slightly padded for an IELTS Task 1 introduction; 'In doing so' also shifts subject slightly from 'the figures' to 'the chart'. Consider trimming to a tighter 1–2 sentence paraphrase and replacing 'dependence on these sources' with 'reliance on renewables' or 'renewable electricity share'.",
+          "p2: 'consistently lagged considerably behind' stacks two -ly adverbs around 'lagged'; tightening to 'consistently lagged far behind' or 'lagged well behind' reads more smoothly.",
+          "p3: 'climbed steadily' implies a continuous intermediate trend that cannot be verified from only two snapshot years (2010 and 2024); 'rose solidly' or 'increased by 19 percentage points' is more accurate.",
+          "p3: 'Norway's share climbed... accounting for over nine-tenths of national electricity generation' has a slightly tautological participial referent (a share does not account for generation; renewables do), and 'Spain's renewable share... more than doubling its 2010 figure' would read more cleanly as 'more than doubling from its 2010 level'. Also prefer 'high base' over 'elevated base'.",
+          "p4: 'renewable proportion' is slightly stiff compared with 'renewable share' or 'proportion of renewable electricity'; 'Norway's advantage also stretching from 62 to 67 percentage points' would be more idiomatic with 'widening' or 'expanding'; and 'As a result' overstates strict causation for the concluding summary."
+        ],
+        "passed": true,
+        "scores": {
+          "dim1": 4,
+          "dim2": 4,
+          "dim3": 3
+        },
+        "vetoReasons": []
+      }
+    },
+    {
+      "itemId": "starter:write:0012",
+      "paragraphCount": 4,
+      "passed": true,
+      "examinerPassed": true,
+      "editorPassed": true,
+      "simulatorPassed": true,
+      "simIssues": [],
+      "examiner": {
+        "improvementNotes": [
+          "Slightly reduce formulaic sentence-initial cohesive markers (e.g., 'Furthermore', 'On the other hand', 'As a result', 'However', 'Specifically', 'Ultimately') in favour of more organic referencing for an even more natural Band 9 flow.",
+          "Avoid repeating identical blank targets across paragraphs ('adaptive reuse' appears in both p1 and p3; 'whereas' appears in both p3 and p4), and consider merging 'intensified' and 'tension' in p1 into a single collocation blank ('intensified the tension').",
+          "At 415 words, the model is thorough and well-developed, though trimming ~50 words would make it slightly closer to realistic 40-minute exam pacing for learners."
+        ],
+        "passed": true,
+        "scores": {
+          "dim1": 5,
+          "dim2": 4,
+          "dim3": 5
+        },
+        "vetoReasons": []
+      },
+      "editor": {
+        "improvementNotes": [
+          "In paragraph 3, 'On the other hand' opens the paragraph without a preceding 'On the one hand' in paragraph 2; while widely accepted, 'By contrast' or 'Conversely' would read even more crisply in formal British academic prose.",
+          "In paragraph 4, 'blunt blanket rules' slightly stacks two overlapping modifiers; 'blanket rules' or 'inflexible blanket policies' would sound cleaner.",
+          "A few phrases recur across paragraphs ('affordable homes', 'adaptive reuse', 'dilapidated', 'balanced compromise'/'balanced strategy'); light lexical variation would further elevate naturalness, though none constitute errors.",
+          "'Concrete jungles' in paragraph 2 is slightly journalistic alongside the otherwise formal academic register; something like 'monotonous urban sprawl' or 'uniform high-rise estates' would match the surrounding tone even more closely."
+        ],
+        "passed": true,
+        "scores": {
+          "dim1": 4,
+          "dim2": 5,
+          "dim3": 4
+        },
+        "vetoReasons": []
+      }
+    },
+    {
+      "itemId": "starter:write:0013",
+      "paragraphCount": 4,
+      "passed": true,
+      "examinerPassed": true,
+      "editorPassed": true,
+      "simulatorPassed": true,
+      "simIssues": [],
+      "examiner": {
+        "improvementNotes": [
+          "In body2 (p3), introducing psychological counselling for anger management and substance abuse slightly extends beyond the two causes established in body1 (outdated skills and employer stigma); tightening this sentence to focus on workplace readiness or mentioning behavioural/reintegration challenges in body1 would make the cause-solution pairing strictly 1-to-1.",
+          "Cohesion relies heavily on fronted sentence-initial linkers in almost every sentence (e.g., Consequently, Furthermore, As a result, To begin with, In addition, Equally, Meanwhile, Therefore), and 'Consequently' is repeated in both p1 and p2; varying cohesion with internal referencing or subordinating clauses would read more naturally at Band 8.5+.",
+          "The collocation blank 'accredited vocational training' is tested twice (in both p1 and p3); replacing one instance with another distinct phrase in the essay (such as 'custodial sentences' or 'career mentoring') would broaden lexical coverage."
+        ],
+        "passed": true,
+        "scores": {
+          "dim1": 4,
+          "dim2": 4,
+          "dim3": 5
+        },
+        "vetoReasons": []
+      },
+      "editor": {
+        "improvementNotes": [
+          "Reduce sentence-initial linker density in Body 2 ('To begin with', 'In addition', 'Equally', 'Meanwhile', 'Therefore' open five consecutive sentences) by integrating some transitions mid-clause for smoother, less formulaic academic flow.",
+          "Avoid repeating exact phrases across paragraphs: 'entrenched social stigma' (p1 & p2), 'accredited vocational training' (p1 & p3, also duplicated as a blank), and 'Consequently' (p1 & p2).",
+          "In British usage, 'recognised qualifications' (p3) is slightly more idiomatic than 'recognised credentials', and 'effectively reduce further offending' (p1) reads marginally more smoothly than 'reduce further offending effectively'."
+        ],
+        "passed": true,
+        "scores": {
+          "dim1": 4,
+          "dim2": 5,
+          "dim3": 4
+        },
+        "vetoReasons": []
+      }
+    }
+  ]
+}

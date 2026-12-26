@@ -1,0 +1,264 @@
+{
+  "itemId": "starter:write:0014",
+  "round": 1,
+  "simulationPassed": true,
+  "issues": [],
+  "rawSimulation": {
+    "paragraphs": [
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "Nowadays",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "current affairs",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "rather than",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "Although",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "unprecedented convenience",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "factual accuracy",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "public discourse",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "Consequently",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "algorithmic curation",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "largely negative",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0014#p1"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "Admittedly",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "traditional media",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "democratise instant access",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "breaking news",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "For instance",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "disaster warnings",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "Furthermore",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "industry developments",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "whereas",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "global reach",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0014#p2"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "However",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "public trust",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "prioritise sensational clickbait",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "editorial verification",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "As a result",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "unverified rumours",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "Moreover",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "ideological echo chambers",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "amplifies societal polarisation",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "Instead of",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0014#p3"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "In conclusion",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "although",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "public understanding",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": ",guess:",
+            "guess": "Unless",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "algorithmic transparency",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "foster critical media literacy",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "Only by",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": ",guess:",
+            "guess": "editorial accountability",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "democratic debate",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0014#p4"
+      }
+    ]
+  }
+}

@@ -76,8 +76,8 @@ export function humanizePlannerText(text: string): string {
 const ARENA_HOMEWORK_TITLES: Record<NonNullable<ArenaJumpModule>, string> = {
   listening: '听力专项盲打达标（≥15 词且正确率 ≥80%）',
   reading: '阅读真题证据句定位（≥2 篇定位与判断全对）',
-  writing_task1: '小作文图表写作达标（≥150 词并通过自检）',
-  writing_task2: '大作文论证写作达标（≥250 词并通过自检）',
+  writing_task1: '小作文图表写作达标（≥150 词并完成二稿改写闭环）',
+  writing_task2: '大作文论证写作达标（≥250 词并完成二稿改写闭环）',
   speaking: '口语三段连贯录音（每段达 ≥60% 建议时长）',
   paraphrase: '同义替换快反单元（单组正确率 ≥80%）',
   sentences100: '百句长难句拆解回译（累计 ≥5 句回译通关）',

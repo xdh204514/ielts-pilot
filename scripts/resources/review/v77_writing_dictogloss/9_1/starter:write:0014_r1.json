@@ -1,0 +1,47 @@
+{
+  "itemId": "starter:write:0014",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "Trim Body 1 (137 words) slightly relative to Body 2 (135 words) so the concession feels briefer and the negative critique carries clearer structural weight in line with the trap guard ('简要肯定、深入批判').",
+      "Avoid introducing new prescriptive solutions (government enforcement of algorithmic transparency and educator-led media literacy) in the conclusion; keep the final paragraph focused on synthesising the core evaluation already developed in the body paragraphs.",
+      "Vary cohesion slightly by replacing a few front-loaded sentence-initial linkers (e.g., 'Furthermore', 'Moreover', 'In turn') with embedded clause transitions for even more natural Band 8.5+ flow."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0014#p1: 'sudden emergencies' is slightly pleonastic; 'emergencies' or 'fast-moving crises' would be more concise.",
+      "starter:write:0014#p2: 'by removing the rigid broadcast schedules and daily printing deadlines of traditional media' would be slightly more precise as 'by bypassing...' or 'by removing the constraints of...', since social platforms circumvent rather than eliminate legacy schedules.",
+      "starter:write:0014#p3: 'sensationalist clickbait' is marginally more idiomatic than 'sensational clickbait' in British academic prose, and 'reinforces entrenched prejudice' avoids slight redundancy with 'hardens entrenched'.",
+      "starter:write:0014#p4: 'profit from commercial outrage' is slightly compressed; 'profit from monetised outrage' or 'commercially driven outrage' would express the intended meaning more clearly."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In starter:write:0014#p4, zhSummary merges both actions under '政府' ('除非政府强化算法透明度并培养公民的批判性媒介素养'), omitting the separate subject '教育者' (educators) from the English sentence; adding '且教育者积极培养……' would help B1/B2 learners reconstruct the parallel clause structure accurately.",
+      "In starter:write:0014#p3, zhSummary condenses 'cultivating an informed electorate' to '培养选民'; rendering it as '培养知情选民' (or '培养理性选民') would preserve the key contrast with unverified rumours.",
+      "In starter:write:0014#p2 ('democratise instant access' + 'to' + 'breaking news') and starter:write:0014#p4 ('In conclusion,' + 'although'), two blanks appear nearly back-to-back; spacing them slightly further apart would smooth cloze difficulty for B1/B2 learners."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

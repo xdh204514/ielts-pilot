@@ -1,0 +1,48 @@
+{
+  "itemId": "starter:write:0009",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "In starter:write:0009#p1, softening 'easily overcome' to 'effectively overcome' would better match the cautious academic hedging ('largely prevented') used in body paragraph 1.",
+      "In starter:write:0009#p4, replacing the newly introduced specific figure 'for two days each week' with 'on scheduled office days' would avoid adding new detail in the conclusion."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 5,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0009#p1: 'collaborative friction' is understandable, though 'friction in collaboration' or 'teamwork friction' sounds slightly more idiomatic.",
+      "starter:write:0009#p2: 'delays practical competence' is slightly compressed; 'delays the development of practical competence' or 'hinders practical competence' collocates more naturally.",
+      "starter:write:0009#p2: 'performing tasks inside domestic spaces' feels slightly stilted; 'working in domestic settings' or 'working from home' reads more naturally.",
+      "starter:write:0009#p3: In 'working from home can eliminate unproductive daily commuting, frequently reclaiming up to two hours each day that workers can redirect towards sleep, exercise, and deep focus', consider 'enabling workers to reclaim up to two hours a day to devote to sleep, exercise, and focused work' for tighter participial control and parallelism.",
+      "starter:write:0009#p3: 'freeing up substantial capital' and 'commercial rent and overheads' are slightly more idiomatic in British English than 'freeing substantial capital' and 'overhead costs'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "p1: The blank `permanent basis` appears after `on a` (`on a permanent basis`), so glossing it adverbially as `永久性地` creates a slight part-of-speech mismatch; consider blanking the full prepositional chunk `on a permanent basis` or glossing `permanent basis` as `永久制/永久基础`.",
+      "p2: `erode spontaneous mentorship` and `junior staff` are separated by only one word (`for`), creating a tight blank cluster while the opening sentence has no collocation blanks; also, `zhSummary` could briefly note `源于管理不善` to better scaffold the transition into the `However` sentence.",
+      "p3: In `zhSummary`, `省下两小时释放深度专注` reads slightly compressed and omits the final reinvestment point (training, digital upgrades, innovation); smoothing it to e.g. `省下多达两小时用于休息、锻炼与深度专注` would guide B1/B2 reconstruction more naturally.",
+      "p4: Blank spacing is slightly tight in places (`In conclusion, although` are immediately adjacent, and `structured hybrid working arrangements` is 4 words long and only one word before `bring teams together`); trimming the 4-word blanks in p3/p4 or spacing p4's blanks across more of the sentence would improve B1/B2 learnability."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

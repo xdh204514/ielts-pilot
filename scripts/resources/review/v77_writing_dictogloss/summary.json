@@ -1,0 +1,255 @@
+{
+  "label": "v77_writing_dictogloss",
+  "totalPrompts": 14,
+  "approvedPromptsCount": 14,
+  "skippedPrompts": [],
+  "totalApprovedParagraphs": 56,
+  "totalApprovedBlanks": 529,
+  "firstPassCount": 6,
+  "firstPassRate": 0.4286,
+  "harperTotalErrors": 0,
+  "auditSampledParagraphs": 12,
+  "auditVetoCount": 0,
+  "auditVetoRate": 0.0,
+  "perPrompt": [
+    {
+      "itemId": "starter:write:0001",
+      "passed": true,
+      "roundsUsed": 2,
+      "paragraphWordCounts": [
+        58,
+        73,
+        139,
+        138
+      ],
+      "paragraphBlankCounts": [
+        9,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "itemId": "starter:write:0002",
+      "passed": true,
+      "roundsUsed": 1,
+      "paragraphWordCounts": [
+        65,
+        65,
+        140,
+        135
+      ],
+      "paragraphBlankCounts": [
+        9,
+        9,
+        10,
+        10
+      ]
+    },
+    {
+      "itemId": "starter:write:0003",
+      "passed": true,
+      "roundsUsed": 2,
+      "paragraphWordCounts": [
+        70,
+        74,
+        139,
+        137
+      ],
+      "paragraphBlankCounts": [
+        9,
+        9,
+        10,
+        10
+      ]
+    },
+    {
+      "itemId": "starter:write:0004",
+      "passed": true,
+      "roundsUsed": 1,
+      "paragraphWordCounts": [
+        62,
+        66,
+        144,
+        142
+      ],
+      "paragraphBlankCounts": [
+        9,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "itemId": "starter:write:0005",
+      "passed": true,
+      "roundsUsed": 2,
+      "paragraphWordCounts": [
+        64,
+        67,
+        153,
+        146
+      ],
+      "paragraphBlankCounts": [
+        9,
+        9,
+        10,
+        10
+      ]
+    },
+    {
+      "itemId": "starter:write:0006",
+      "passed": true,
+      "roundsUsed": 3,
+      "paragraphWordCounts": [
+        66,
+        69,
+        128,
+        129
+      ],
+      "paragraphBlankCounts": [
+        9,
+        9,
+        10,
+        10
+      ]
+    },
+    {
+      "itemId": "starter:write:0007",
+      "passed": true,
+      "roundsUsed": 3,
+      "paragraphWordCounts": [
+        65,
+        64,
+        139,
+        136
+      ],
+      "paragraphBlankCounts": [
+        9,
+        8,
+        8,
+        8
+      ]
+    },
+    {
+      "itemId": "starter:write:0008",
+      "passed": true,
+      "roundsUsed": 1,
+      "paragraphWordCounts": [
+        70,
+        135,
+        135,
+        68
+      ],
+      "paragraphBlankCounts": [
+        10,
+        10,
+        10,
+        9
+      ]
+    },
+    {
+      "itemId": "starter:write:0009",
+      "passed": true,
+      "roundsUsed": 1,
+      "paragraphWordCounts": [
+        64,
+        137,
+        131,
+        65
+      ],
+      "paragraphBlankCounts": [
+        9,
+        9,
+        10,
+        9
+      ]
+    },
+    {
+      "itemId": "starter:write:0010",
+      "passed": true,
+      "roundsUsed": 2,
+      "paragraphWordCounts": [
+        73,
+        135,
+        137,
+        72
+      ],
+      "paragraphBlankCounts": [
+        9,
+        9,
+        9,
+        9
+      ]
+    },
+    {
+      "itemId": "starter:write:0011",
+      "passed": true,
+      "roundsUsed": 1,
+      "paragraphWordCounts": [
+        78,
+        136,
+        135,
+        71
+      ],
+      "paragraphBlankCounts": [
+        9,
+        10,
+        10,
+        9
+      ]
+    },
+    {
+      "itemId": "starter:write:0012",
+      "passed": true,
+      "roundsUsed": 3,
+      "paragraphWordCounts": [
+        70,
+        136,
+        139,
+        70
+      ],
+      "paragraphBlankCounts": [
+        10,
+        10,
+        10,
+        9
+      ]
+    },
+    {
+      "itemId": "starter:write:0013",
+      "passed": true,
+      "roundsUsed": 2,
+      "paragraphWordCounts": [
+        76,
+        138,
+        138,
+        67
+      ],
+      "paragraphBlankCounts": [
+        9,
+        10,
+        10,
+        9
+      ]
+    },
+    {
+      "itemId": "starter:write:0014",
+      "passed": true,
+      "roundsUsed": 1,
+      "paragraphWordCounts": [
+        64,
+        137,
+        135,
+        67
+      ],
+      "paragraphBlankCounts": [
+        10,
+        10,
+        10,
+        9
+      ]
+    }
+  ],
+  "auditSampledEssays": 3
+}

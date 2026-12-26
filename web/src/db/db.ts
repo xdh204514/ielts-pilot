@@ -253,18 +253,39 @@ export function serializeEmptyFsrsCard(params: {
 export async function addOrGetFsrsCard(params: {
   itemId: string;
   source: string;
+  cardType?: FsrsCardRecord['cardType'];
   lessonId?: string;
   snapshot: CardSnapshot;
 }): Promise<{ card: FsrsCardRecord; created: boolean }> {
   const existing = await db.fsrsCards.where('itemId').equals(params.itemId).first();
   if (existing) {
+    let changed = false;
+    let updated: FsrsCardRecord = { ...existing };
     if (params.lessonId && !cardBelongsToLesson(existing, params.lessonId)) {
       const nextIds = Array.from(new Set([...(existing.lessonIds || []), params.lessonId]));
-      const updated: FsrsCardRecord = {
-        ...existing,
+      updated = {
+        ...updated,
         lessonId: existing.lessonId || params.lessonId,
         lessonIds: nextIds,
       };
+      changed = true;
+    }
+    if (params.cardType && !updated.cardType) {
+      updated = { ...updated, cardType: params.cardType };
+      changed = true;
+    }
+    if (params.snapshot.contextSentence && !updated.snapshot.contextSentence) {
+      updated = {
+        ...updated,
+        snapshot: {
+          ...updated.snapshot,
+          contextSentence: params.snapshot.contextSentence,
+          exampleSentence: params.snapshot.exampleSentence ?? updated.snapshot.exampleSentence,
+        },
+      };
+      changed = true;
+    }
+    if (changed) {
       await db.fsrsCards.put(updated);
       return { card: updated, created: false };
     }
@@ -274,6 +295,7 @@ export async function addOrGetFsrsCard(params: {
     cardId: `card:${params.itemId}`,
     itemId: params.itemId,
     source: params.source,
+    cardType: params.cardType,
     lessonId: params.lessonId,
     snapshot: params.snapshot,
   });
@@ -1755,7 +1777,8 @@ export async function evaluateStar3(
       (d) =>
         d.taskType === expectedTaskType &&
         d.wordCount >= minWords &&
-        d.selfCheckPassed === true
+        d.selfCheckPassed === true &&
+        d.revision === 2
     );
   } else if (targetMod === 'speaking') {
     const takes = await db.speakingTakes.where('lessonId').equals(lessonId).toArray();

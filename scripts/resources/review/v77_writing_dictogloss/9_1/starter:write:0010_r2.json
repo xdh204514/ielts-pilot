@@ -1,0 +1,48 @@
+{
+  "itemId": "starter:write:0010",
+  "round": 2,
+  "examiner": {
+    "improvementNotes": [
+      "Coherence & Cohesion: Paragraph 3 opens with an unpaired 'On the other hand' (without 'On the one hand' in Paragraph 2); replacing it with 'Conversely' or pairing both would tighten formal register, and shifting one or two sentence-initial linkers (e.g., 'Furthermore', 'Moreover', 'Ultimately') into mid-sentence clauses would reduce front-loaded transition density.",
+      "Task Response: Both views are developed fairly in dedicated body paragraphs with a consistent integrated stance; removing the evaluative adverb 'rightly' in 'supporters of traditional academia rightly warn' (Paragraph 3) would keep View B's exposition fully objective before the conclusion delivers the final verdict. At 417 words, the essay is also slightly long for a 40-minute timed benchmark if used as a direct exam-pacing model.",
+      "Blank Value: All 36 blanks appear verbatim and predominantly target high-value Band 7–8+ collocations and cohesive devices; swapping topic-narrow noun phrases such as 'theoretical physics' or 'technical colleges' for broader transferable collocations already in the text (e.g., 'lay the conceptual groundwork', 'relentless technological disruption') would further maximise dictogloss value."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0010#p1: 'trade schools' leans slightly American; 'vocational colleges' or 'further education colleges' would sound more authentically British.",
+      "starter:write:0010#p1: 'transferable analytical rigour' is slightly dense ('transferable analytical skills' or 'analytical rigour' alone is more idiomatic), and 'bridge the gap between ivory-tower research and industry demands' reads more smoothly than 'bridge ... and ...'.",
+      "starter:write:0010#p2: 'narrow acute skills shortages' slightly blends 'narrow the skills gap' with 'alleviate/reduce acute skills shortages'; 'alleviate' or 'ease' is the more standard verb with 'shortages'.",
+      "starter:write:0010#p3: 'a rigorous grounding in abstract reasoning...' (with the indefinite article 'a') is more idiomatic in British English than zero-article 'rigorous grounding'. Also consider 'independent of commercial pressures' (rather than 'commercial gain') and 'technical skills/procedures' (rather than 'technical routines').",
+      "starter:write:0010#p4: 'short-term technical colleges' is slightly imprecise as a modifier; 'narrowly focused technical colleges' or 'short-termist vocational institutions' would be tighter."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In starter:write:0010#p3, zhSummary paraphrases \"whose practical applications were entirely unforeseeable at the time\" as \"无即时实际应用\"; changing it to \"当时无法预见实际应用\" would match the English nuance more precisely.",
+      "In starter:write:0010#p1 and #p3, zhSummary briefly omits secondary closing points (\"distinguishes higher education from trade schools\" and \"preserving society's long-term intellectual and cultural heritage\"); optionally hinting at them could help B1/B2 learners reconstruct the final clauses more completely.",
+      "In starter:write:0010#p3, the blanks \"laboratory discoveries\" and \"practical applications\" are separated by only one word (\"whose\"), which slightly clusters cognitive load in sentence 3, though overall paragraph balance remains strong."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  }
+}

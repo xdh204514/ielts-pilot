@@ -1,0 +1,50 @@
+{
+  "itemId": "starter:write:0001",
+  "round": 2,
+  "examiner": {
+    "improvementNotes": [
+      "Introduction (p1) is slightly padded with two general framing sentences ('In particular...' and 'Furthermore...'); tightening it to 1–2 concise sentences would better match authentic IELTS Task 1 brevity (total essay is ~408 words).",
+      "In p3, avoid repeating 'across the three [urban] regions' in consecutive sentences and stacking result linkers ('As a result of...' followed immediately by 'Consequently...').",
+      "A few target blanks are repeated across paragraphs ('whereas' in p2 and p3; 'least favoured' in p2 and 'least favoured option' in p4); varying these targets would maximize Dictogloss learning value.",
+      "Using 'percentage-point' instead of shorthand 'point' ('49-point margin', '24-point advantage', '43 points') would make the data reporting even more precise."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0001#p1: Sentences 2 and 3 are grammatically sound and natural, though slightly repetitive/padded for an IELTS Task 1 introduction and could be condensed.",
+      "starter:write:0001#p2: Consider tightening 'rose from the lowest position... to the highest' to 'rose from the lowest share... to the highest', and replacing 'hierarchy between trains and cars' (as 'hierarchy' usually implies three or more tiers) with 'relative ranking of trains and cars' or 'positions of trains and cars'. Also consider 'ended the period as' instead of 'ended as'.",
+      "starter:write:0001#p3: Avoid repeating 'across the three [urban] regions' in consecutive sentences, and consider 'to finish at 44% in the final year' (or 'to reach 44% by the final year') for tighter temporal phrasing.",
+      "starter:write:0001#p4: Minor collocational polish: 'reducing its starting share by a quarter' reads more smoothly than 'cutting its starting share by a quarter'; 'slight reduction' or 'minor decline' collocates more naturally than 'mild reduction'; and 'began ahead of rail' is slightly more academic than 'started above trains'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In p2, the blanks `lowest position` and `at the outset` are directly adjacent with no intervening words (and `dominant mode` / `whereas` are separated only by a comma); spreading blanks slightly apart would make reconstruction smoother for B1/B2 learners.",
+      "Cross-paragraph blank overlap occurs with `whereas` (blanked in both p2 and p3) and `least favoured` (p2) vs. `least favoured option` (p4); replacing one instance with another high-value phrase (e.g. `reversing the initial hierarchy` or `trailing private cars`) would increase lexical variety.",
+      "In p3, `in favour of` (\"49-point margin in favour of private cars\") is glossed as `偏向`, which is acceptable and matches `zhSummary`, though `有利于` would be slightly more idiomatic when paired with a margin/advantage.",
+      "In p3 and p4, `zhSummary` omits a few secondary comparative figures (e.g., the 27-point drop and 49-point vs. 24-point margins in p3, and the fractional comparisons in p4); adding concise cues for these would help B1/B2 learners reconstruct the closing sentences more accurately.",
+      "p1 is slightly padded for an IELTS Task 1 introduction (three sentences with `In particular` and `Furthermore` meta-commentary); tightening it to 1–2 sentences would model more authentic high-band Task 1 conciseness."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

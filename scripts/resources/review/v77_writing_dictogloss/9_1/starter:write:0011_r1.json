@@ -1,0 +1,48 @@
+{
+  "itemId": "starter:write:0011",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "Body 1 and Body 2 rely heavily on sentence-initial signposting (e.g., 'To begin with / Consequently / Furthermore / As a result' and 'By contrast / Specifically / In addition / For instance / Ultimately'); substituting one or two with referential or lexical cohesion would make the prose feel less mechanical and closer to Band 8.5–9.0.",
+      "In the conclusion, 'green infrastructure incentives' is a slightly awkward collocation since incentives typically target consumers/adoption rather than infrastructure directly; 'green infrastructure investment' or 'clean-energy incentives' would be more idiomatic.",
+      "At ~420 words, the model is slightly longer than ideal for 40-minute exam pacing (though effective for Dictogloss study); trimming minor overlap between Body 1 and the conclusion would tighten conciseness."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0011#p1: 'deterrent to' is slightly more standard in British academic prose than 'deterrent against', and 'clean-energy subsidies' could take a hyphen as a compound modifier.",
+      "starter:write:0011#p2: Technically it is 'demand for car commuting' (rather than 'commuting by car' itself) that exhibits low price elasticity; 'higher prices at the pump' or 'higher fuel costs' is also slightly more idiomatic BrE than 'higher pump costs'.",
+      "starter:write:0011#p3: 'reinvest transport levies in' is slightly more idiomatic British English than 'reinvest ... into'; 'modernise bus fleets with electric vehicles' (or 'expand electric bus fleets') avoids the slight redundancy of modernising already-electric fleets; and 'prove' or 'are' would be marginally more formal than 'feel' in the final sentence.",
+      "starter:write:0011#p4: Moving 'on its own' earlier ('on its own, it is far from the best remedy for...') avoids splitting 'remedy' from 'for', and 'bold incentives for green infrastructure' would slightly lighten the noun stack 'bold green infrastructure incentives'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "p1: `zhSummary` renders \"consider steep increases in fuel duty\" as \"提高燃油税\"; adding \"考虑\" (\"促使多国考虑提高燃油税\") would match the English hedging more precisely.",
+      "p2: `zhSummary` slightly compresses sentence 1 (\"private car travel remains an unavoidable daily necessity\" and \"rural districts\"); briefly noting \"私家车是日常必需品\" and \"农村地区\" would make reconstruction even easier for B1/B2 learners.",
+      "p3: `zhSummary` is slightly telegraphic in the latter half (e.g., omitting \"making electric vehicles genuinely accessible to average motorists\" and \"safe cycle lanes / cleaner urban air\"); a few extra words would better guide full reconstruction.",
+      "p4: `In conclusion` and `although` are immediately adjacent blanks, and p1/p4 have slightly higher blank density (~8 words/blank) than p2/p3 (~13 words/blank); spacing them slightly further apart could improve learner pacing."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

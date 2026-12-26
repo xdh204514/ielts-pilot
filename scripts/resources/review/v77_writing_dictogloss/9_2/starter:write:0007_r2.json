@@ -1,0 +1,128 @@
+{
+  "itemId": "starter:write:0007",
+  "round": 2,
+  "simulationPassed": false,
+  "issues": [
+    "starter:write:0007#p2 blank #8: target='converted into a tramway' (hint `c________ i___ a t______ (4)`), simulator guessed ',hasCompetingAlternative:false}],paraId:'. Clarify context/zhSummary or swap blank!",
+    "starter:write:0007#p2 blank #9 ('whereas'): missing simulator answer",
+    "starter:write:0007#p2 blank #10 ('lorry park'): missing simulator answer",
+    "starter:write:0007#p3: simulator returned no answers",
+    "starter:write:0007#p4: simulator returned no answers"
+  ],
+  "rawSimulation": {
+    "paragraphs": [
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "illustrate the transformation",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "industrial port",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "leisure waterfront",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "Specifically",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "compass quadrants",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "namely",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "Furthermore",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "set out",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "redeveloped for",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0007#p1"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "Overall",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "undergone sweeping urban regeneration",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "residential and leisure",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "In particular",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "heavy freight handling",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "public recreation",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "Meanwhile",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": ",guess:",
+            "guess": ",hasCompetingAlternative:false}],paraId:",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0007#p2"
+      }
+    ]
+  }
+}

@@ -36,6 +36,7 @@ export type AppRoute =
       itemIds?: string[];
       lessonId?: string;
       filterTag?: string;
+      writingMode?: 'desk' | 'dictogloss';
       from?: PracticeOriginId;
     };
 
@@ -172,6 +173,9 @@ export function parseHashRoute(rawHash: string): AppRoute {
           .filter(Boolean)
       : undefined;
     const filterTag = params.get('tag') || undefined;
+    const modeRaw = params.get('mode');
+    const writingMode: 'desk' | 'dictogloss' | undefined =
+      mod === 'writing' && (modeRaw === 'desk' || modeRaw === 'dictogloss') ? modeRaw : undefined;
 
     return {
       top: 'practice',
@@ -179,6 +183,7 @@ export function parseHashRoute(rawHash: string): AppRoute {
       itemIds,
       lessonId,
       filterTag,
+      writingMode,
       from,
     };
   }
@@ -222,6 +227,7 @@ export function buildPracticeHash(params: {
   itemIds?: string[];
   lessonId?: string;
   filterTag?: string;
+  writingMode?: 'desk' | 'dictogloss';
   subView?: 'review' | 'catalog' | 'collocations' | 'mistakes';
   from?: PracticeOriginId;
 }): string {
@@ -241,6 +247,7 @@ export function buildPracticeHash(params: {
   if (params.itemIds && params.itemIds.length > 0) qs.set('ids', params.itemIds.join(','));
   if (params.lessonId) qs.set('lessonId', params.lessonId);
   if (params.filterTag) qs.set('tag', params.filterTag);
+  if (params.module === 'writing' && params.writingMode) qs.set('mode', params.writingMode);
   if (normFrom) qs.set('from', normFrom);
   const qStr = qs.toString();
   return `#/practice/${params.module}${qStr ? `?${qStr}` : ''}`;

@@ -32,7 +32,8 @@ interface PracticeHubViewProps {
   ) => void;
   onOpenFreePractice: (
     mod: Exclude<PracticeModuleId, 'fsrs'>,
-    filterTag?: string
+    filterTag?: string,
+    writingMode?: 'desk' | 'dictogloss'
   ) => void;
 }
 
@@ -244,14 +245,38 @@ export const PracticeHubView: React.FC<PracticeHubViewProps> = ({
             <span className="text-[11px] text-slate-400">随时加练不改星级</span>
           )}
 
-          <button
-            type="button"
-            onClick={() => onOpenFreePractice(card.practiceModule, card.filterTag)}
-            className="px-3.5 py-1.5 rounded-xl bg-blue-600/10 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white text-xs font-bold inline-flex items-center gap-1 transition ml-auto"
-          >
-            <span>自由练习</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
+          {card.key === 'writing_task1' || card.key === 'writing_task2' ? (
+            <div className="flex items-center gap-1.5 ml-auto">
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenFreePractice(card.practiceModule, card.filterTag, 'dictogloss')
+                }
+                className="px-3 py-1.5 rounded-xl bg-violet-600/12 hover:bg-violet-600 text-violet-700 dark:text-violet-300 hover:text-white text-xs font-bold transition"
+              >
+                范文复原
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  onOpenFreePractice(card.practiceModule, card.filterTag, 'desk')
+                }
+                className="px-3 py-1.5 rounded-xl bg-blue-600/10 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white text-xs font-bold inline-flex items-center gap-1 transition"
+              >
+                <span>写作台</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onOpenFreePractice(card.practiceModule, card.filterTag)}
+              className="px-3.5 py-1.5 rounded-xl bg-blue-600/10 hover:bg-blue-600 text-blue-700 dark:text-blue-300 hover:text-white text-xs font-bold inline-flex items-center gap-1 transition ml-auto"
+            >
+              <span>自由练习</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
       </div>
     );

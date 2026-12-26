@@ -1,0 +1,50 @@
+{
+  "itemId": "starter:write:0003",
+  "round": 2,
+  "examiner": {
+    "improvementNotes": [
+      "Tighten overall length (currently 420 words, with a 70-word three-sentence introduction); trimming the intro to 1-2 concise sentences (~35-45 words) would better reflect Band 8+ Task 1 conciseness and suit Dictogloss recall.",
+      "Replace 'remained' in p2 ('transport expenditure remained broadly similar') with a static verb such as 'was', since the table shows a single-year (2023) snapshot rather than a trend over time; also avoid making 'remained' a collocation blank for static data.",
+      "Refine two slight lexical overstatements for data precision: 'the lion's share' (p2) for 34%-37% shares could be 'the largest share', and 'prioritised' (p3) for a second-ranked 18%-21% category could be 'allocated substantial shares to'.",
+      "Upgrade the low-value single-word blank 'key' in p1 to a stronger academic chunk, and consider matching the prompt's country spelling ('Turkey' rather than 'Türkiye') for strict exam consistency."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "Avoid time-series wording for a static 2023 table: replace 'remained broadly similar' (p2) with 'was broadly similar', and replace 'the British peak' (p3) and 'the Canadian peak' (p4) with 'the UK figure' / 'the British high' and 'the Canadian figure' / 'Canada's leading share'.",
+      "In p1, 'educational or leisure outlays' slightly blurs that leisure and education form a single combined category; 'leisure and education outlays' would be more precise and consistent with p2–p3.",
+      "In p2, 'the lion's share' is idiomatic British English but slightly journalistic for formal academic prose ('the largest share' is a more neutral academic alternative), and 'an inverse spending pattern' could be refined to 'a contrasting' or 'reversed spending pattern'.",
+      "For tighter parallel precision, consider adding 'respectively' after 'at just 11% and 9%' (p3) and '16%, 14%, and 13%' (p4) to match the other paired figures in p3 and p4."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "p1 zhSummary: lists categories in a different order ('食品、住房、交通及休闲教育') than the English ('housing and utilities, everyday food purchases, transport, and educational or leisure outlays') and omits '水电' (utilities) here; aligning the order and adding '住房与水电' would make reconstruction easier for B1/B2 learners.",
+      "p1 blanks: 'key' ('核心') is relatively basic compared with stronger Task 1 collocations in the same paragraph (e.g., 'share of monthly household income' or 'household expenditure').",
+      "p2 blanks: 'remained' and 'broadly similar' are directly adjacent consecutive blanks ('remained broadly similar'); spacing them apart or merging into one collocation blank would improve blank balance.",
+      "p4 zhSummary: '加最高，而日最低' uses terse single-character abbreviations; writing '加拿大最高，而日本最低' is clearer for B1/B2 readers.",
+      "p4 blanks: 'by a wide margin' is glossed as '以较大优势', which carries a slightly competitive nuance in a food-expenditure context; '以很大差距' or '大幅度地' would fit the context more naturally and match the zhSummary ('大幅超过')."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

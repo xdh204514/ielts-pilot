@@ -1,0 +1,52 @@
+{
+  "itemId": "starter:write:0006",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "Revise p2 (Overview) so Stage 5 is not misclassified as a purification stage—for example, describe the workflow as moving from initial collection and mechanical/gravity-based debris removal (Stages 1–3) to advanced filtration/UV sterilisation (Stage 4) and final non-potable supply for garden irrigation and toilet flushing (Stage 5).",
+      "Update the clause around the p2 data blank 'remaining two stages' (e.g., 'the remaining two stages handle thorough purification and final distribution...') so learners do not practice a factually inaccurate stage summary.",
+      "Tone down unshown mechanical/material embellishments in p3–p4 (such as 'is pumped', 'clay', 'viruses', 'separate supply pipes', and 'indoor cisterns') to stay closer to the visual diagram labels.",
+      "Ensure consistency with the prompt and diagram: use 'greywater' instead of 'grey water' in p1, and avoid closing p4 with 'recycling cycle' when p2 correctly identifies a 'linear process' with no feedback loop depicted.",
+      "Streamline p1 so it paraphrases the prompt without repeating overview details ('physical filtration and ultraviolet sterilisation'), and align 'data' blanks strictly with diagram facts rather than broad paraphrases like 'secondary household'."
+    ],
+    "passed": false,
+    "scores": {
+      "dim1": 2,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": [
+      "Factual error contradicting the diagram stages in p2 (Overview): the essay states that 'the remaining two stages use thorough purification to eliminate microorganisms before the treated water is supplied for garden irrigation and toilet flushing'. In the 5-stage diagram, only Stage 4 (Sand & UV Steriliser) performs purification, whereas Stage 5 (Irrigation & Toilet Flush) IS the supply/end-use stage rather than a purification stage occurring before supply. In the preceding sentence, p2 also inaccurately subsumes Stage 1 (Roof Gutter collection) under steps that 'rely on mechanical screening and gravity to remove solid debris'."
+    ]
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0006#p4: 'microscopic particles and residual cloudiness are retained' creates a mild zeugma—a sand bed retains particles, whereas cloudiness (turbidity) is removed or reduced (e.g., 'microscopic particles are trapped ... eliminating residual cloudiness').",
+      "starter:write:0006#p3: Slight lexical repetition of 'roof' across two sentences ('building roofs', 'roof gutters', 'roof surface') and minor wordiness in 'held in a calm state' and 'under natural gravity' (e.g., 'allowed to stand undisturbed' and 'under gravity'). Also, 'coarse debris' or 'larger solid impurities' would be more precise than 'larger surface impurities'.",
+      "starter:write:0006#p2: 'workflow' feels slightly corporate/software-oriented for an environmental process ('process' or 'sequence' fits better), and 'finer/intensive purification' would contrast more sharply with mechanical screening than 'thorough purification'.",
+      "starter:write:0006#p1: The three-sentence introduction with 'In particular' and 'Furthermore' is slightly padded for IELTS Task 1 and could be tightened into one or two sentences without losing scope."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "p1 zhSummary: '转化为二次家庭用途' slightly compresses 'converted into clean water intended for secondary household applications'; '转化为供二次家庭使用的净水' would make the target noun phrase clearer for reconstruction.",
+      "p3 zhSummary: '进入下一阶段' could be specified as '进入第四阶段' to match 'the fourth stage', and '起初' can be aligned with the blank gloss '在初始阶段' for smoother recall.",
+      "p4 blanks: 'garden irrigation' is glossed as '园林灌溉', which leans slightly toward public landscaping; '花园灌溉' or '庭院灌溉' fits the domestic 'outdoor outlets' context even better.",
+      "Cross-paragraph variety: 'redistributed' / 'be redistributed' is blanked in both p1 and p4; replacing the p4 blank with another high-value collocation (e.g., 'thoroughly disinfected' or 'separate supply pipes') would broaden vocabulary coverage."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

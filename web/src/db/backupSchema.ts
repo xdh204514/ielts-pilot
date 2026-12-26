@@ -137,8 +137,27 @@ const MistakeEventV7Schema = z.object({
   synced: z.union([z.literal(0), z.literal(1)]),
 });
 
+const RevisionIssueTagV7Schema = z.enum([
+  'grammar',
+  'repetition',
+  'missing_cohesion',
+  'overlong_sentence',
+]);
+
+const WritingSentenceRevisionV7Schema = z.object({
+  sentenceIndex: z.number().int().nonnegative(),
+  before: z.string(),
+  after: z.string(),
+  issueTags: z.array(RevisionIssueTagV7Schema),
+  issueMessages: z.array(z.string()).optional(),
+  keptOriginal: z.boolean().optional(),
+  keepReason: z.string().optional(),
+  resolved: z.boolean(),
+});
+
 const WritingDraftV7Schema = z.object({
   draftId: z.string().min(1),
+  promptId: z.string().optional(),
   taskType: z.enum(['task1', 'task2']),
   paragraphSubtype: z.string().optional(),
   lessonId: z.string().optional(),
@@ -146,6 +165,9 @@ const WritingDraftV7Schema = z.object({
   content: z.string(),
   wordCount: z.number().int().nonnegative(),
   selfCheckPassed: z.boolean().optional(),
+  revision: z.union([z.literal(1), z.literal(2)]).optional(),
+  parentDraftId: z.string().optional(),
+  revisions: z.array(WritingSentenceRevisionV7Schema).optional(),
   updatedAt: z.number(),
   lastReview: AiEssayReviewSchema.optional(),
 });

@@ -1,0 +1,50 @@
+{
+  "itemId": "starter:write:0001",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "Introduction (66 words) is noticeably padded: the second and third sentences ('In particular...' and 'Furthermore...') largely restate the first sentence without adding new analytical value; trimming it to 1–2 concise sentences would better match authentic IELTS Task 1 conciseness (total essay length is 417 words, well above the typical 170–220 word target).",
+      "Cohesive signposting is slightly dense/mechanical, with almost every sentence opening with an explicit linker (e.g., 'In particular' / 'Furthermore' in p1; 'Overall' / 'Notably' / 'By contrast' in p2; 'Conversely' / 'As a result of' / 'Consequently' in p3). Integrating more mid-clause cohesion and referencing would feel more natural at Band 8+.",
+      "Minor blank overlap across paragraphs: 'whereas' is tested in both p2 and p3, and 'least favoured' / 'least favoured option' appears in both p2 and p4; swapping one duplicate for another high-value data/collocation phrase (e.g., 'reversing the initial hierarchy' or 'cutting its starting share by a quarter') would broaden dictogloss coverage.",
+      "For maximum precision in Task 1 data reporting, '49-point margin', '24-point advantage', 'six points ahead', and '43 points' could occasionally specify 'percentage-point' (as done in '27 percentage points' and 'seven percentage points') to avoid any ambiguity between points and percent."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0001#p1: Sentences 2 and 3 largely restate sentence 1; tightening the introduction would make it more concise.",
+      "starter:write:0001#p2: 'over these years' or 'throughout the period' would read slightly more idiomatically than 'across these years'.",
+      "starter:write:0001#p3: In 'the three regions saw rail usage expand more than threefold, rising consistently from its 2000 base', the participial clause ('rising... from its 2000 base') sits slightly awkwardly against the plural main-clause subject ('the three regions'); recasting as 'rail usage across the three regions expanded more than threefold, rising consistently from its 2000 base' is cleaner. Consider also harmonising '20-year' (p1) and 'twenty years' (p3).",
+      "starter:write:0001#p4: Prefer 'modest reduction' or 'slight reduction' over 'mild reduction', and 'reducing its initial share by a quarter' (or 'a drop of a quarter from its starting share') over 'cutting its starting share by a quarter' for tighter academic collocation."
+    ],
+    "passed": false,
+    "scores": {
+      "dim1": 4,
+      "dim2": 3,
+      "dim3": 4
+    },
+    "vetoReasons": [
+      "starter:write:0001#p1: Unidiomatic/ungrammatical prepositional collocation in 'travelling by rail networks, private cars, and local buses' — in British English, 'by' + mode of transport takes bare singular nouns ('travelling by rail, private car, and local bus'), and commuters do not travel 'by' a 'rail network' (recast as 'travelling by rail, private car, and local bus' or 'using rail networks, private cars, and local buses')."
+    ]
+  },
+  "learner": {
+    "improvementNotes": [
+      "In p3 and p4, zhSummary omits a few secondary proportional details (e.g., the 49-point vs. 24-point margin reversal in p3, and cutting by a quarter / ending below half of cars and a third of rail in p4); briefly hinting at these would make full Dictogloss reconstruction easier for B1/B2 learners.",
+      "Across paragraphs, 'least favoured' (p2) and 'least favoured option' (p4) as well as 'whereas' (p2, p3) are tested twice; swapping one pair for another high-value collocation (e.g., 'trailing ... by' or 'initial hierarchy') would broaden lexical coverage.",
+      "In p4, glossing 'accounted for' as '占' or '占据' rather than '占……比例' avoids implying that the percentage slots inside the blank, since '28%' follows immediately after."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

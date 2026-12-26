@@ -1,0 +1,53 @@
+{
+  "itemId": "starter:write:0007",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "Mention the specific site name 'Portside Harbour' in the introduction (p1) rather than only 'the harbour', and avoid meta-table wording like 'four compass zones' so the essay reads naturally as a map report.",
+      "At 406 words, the essay is somewhat verbose for an IELTS Task 1 response; trimming repetitive wrap-up sentences in p3/p4 and tightening p1/p2 would make it closer to an exam-realistic Band 8 model while preserving all key comparisons.",
+      "Vary contrastive linkers across paragraphs (currently 'whereas' is used and blanked in p2, p3, and p4) and consider shifting lower-value blanks such as 'compass zones' or 'set out' to core map-change verbs already in the text (e.g., 'demolished', 'newly constructed', 'preserves and adapts')."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0007#p1 & #p2: 'compass zones' is slightly unnatural; consider 'compass quadrants' or simply 'four sectors/quadrants'.",
+      "starter:write:0007#p3: 'repurposed into a passenger tramway' blends 'converted into' and 'repurposed as'; in formal British academic English, 'repurposed as a passenger tramway' (or 'converted into') is more idiomatic.",
+      "starter:write:0007#p3: 'this existing track' refers back to 'a freight railway line' without 'track' having been introduced; 'the existing track' or 'this original track' reads more smoothly. Similarly, 'hosts a newly constructed yacht marina' is slightly informal/personified ('features' or 'accommodates' is more academic), and 'local transit' leans slightly American ('local public transport' is more idiomatic BrE).",
+      "starter:write:0007#p4: 'previously covered the ground in the earlier plan' is tautological ('previously' + 'in the earlier plan') and 'covered the ground' is an awkward collocation for a parking area; prefer 'formerly occupied the site' or 'stood on the site in 1995'.",
+      "starter:write:0007#p4: 'thoroughly cleared' is a slightly loose collocation for site clearance ('completely cleared' or 'entirely cleared' is more natural), and 'a pedestrian park and a dedicated cycle track for walkers and cyclists' is mildly redundant ('for walkers and cyclists' can be trimmed)."
+    ],
+    "passed": false,
+    "scores": {
+      "dim1": 4,
+      "dim2": 3,
+      "dim3": 5
+    },
+    "vetoReasons": [
+      "Unidiomatic British English collocation in starter:write:0007#p2 and #p4: 'lorry car park' ('an unpaved lorry car park'). In British English, a car park is for cars; a parking area for lorries is a 'lorry park' (or 'lorry parking area' / 'HGV park'). Combining 'lorry' with 'car park' is a contradictory calque of 'truck parking lot'."
+    ]
+  },
+  "learner": {
+    "improvementNotes": [
+      "p3 blank 'moving away from' is glossed as '摆脱转向', which spills over into the later preposition 'towards'; change to '摆脱' or '远离' so the gloss matches the exact blanked phrase.",
+      "p4 blank 'opened up' is glossed as '开辟开放' (two synonyms concatenated without punctuation); simplify to '开辟' or '开放'.",
+      "p4 blank 'In contrast to' is glossed as '与……相比'; '与……形成对比' better preserves the contrastive nuance for IELTS learners.",
+      "p3 zhSummary omits the concluding clause's emphasis on preserving/adapting coastal and rail infrastructure and local transit; p4 zhSummary's '西南供居餐' is overly telegraphic and would read more naturally as '西南提供居住与餐饮设施'.",
+      "p1 zhSummary refers to 'the plans' as '平面图' in sentence 1 and '方案' in sentence 3; keeping '平面图' consistent improves clarity.",
+      "'whereas' is blanked in three consecutive paragraphs (p2, p3, p4) and 'Meanwhile' in two (p2, p4); varying cohesive blanks (e.g., 'Similarly', 'yet', or 'Taken together') would broaden learner practice."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

@@ -2,6 +2,7 @@ import React from 'react';
 import type { DrillResult, ScaffoldedDrill } from '../../../types/curriculum';
 import { CausalChainDrill } from './CausalChainDrill';
 import { DictationDrill } from './DictationDrill';
+import { DictoglossDrill } from './DictoglossDrill';
 import { GapCompletionDrill } from './GapCompletionDrill';
 import { ListeningClozeDrill } from './ListeningClozeDrill';
 import { MapLabellingDrill } from './MapLabellingDrill';
@@ -36,6 +37,7 @@ export const DRILL_KIND_LABELS: Record<ScaffoldedDrill['kind'], string> = {
   gap_completion: '阅读原词填空',
   reading_endurance_sprint: '20分钟长篇冲刺',
   paragraph_writing: '段落写作自检',
+  dictogloss: '范文复原',
 };
 
 export interface RenderScaffoldedDrillProps {
@@ -86,5 +88,7 @@ export const ScaffoldedDrillRenderer: React.FC<RenderScaffoldedDrillProps> = (pr
       return <ReadingEnduranceDrill drill={drill} {...rest} />;
     case 'paragraph_writing':
       return <ParagraphWritingDrill drill={drill} {...rest} />;
+    case 'dictogloss':
+      return <DictoglossDrill drill={drill} {...rest} />;
   }
 };

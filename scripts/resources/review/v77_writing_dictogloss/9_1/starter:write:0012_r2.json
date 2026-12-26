@@ -1,0 +1,50 @@
+{
+  "itemId": "starter:write:0012",
+  "round": 2,
+  "examiner": {
+    "improvementNotes": [
+      "Slightly reduce sentence-initial cohesive linkers (e.g., 'On the other hand' opens Body 2 without a preceding 'On the one hand'; replacing it with 'Conversely' or integrating transitions mid-clause would make cohesion even less mechanical).",
+      "A couple of blank answers repeat across paragraphs ('adaptive reuse' in p1/p3 and 'whereas' in p3/p4); swapping repeated blanks for high-value phrases already in the text (e.g., 'razed to the ground', 'seismic resilience', or 'tiered assessment framework') would maximize lexical practice value.",
+      "At 411 words, the model is well-developed and Band 8+ in quality, though trimming ~50 words would make it more realistically reproducible under 40-minute exam timing for learners."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0012#p1: 'blindly freezing entire older neighbourhoods' would read slightly more idiomatically as 'freezing entire older neighbourhoods in time', and 'affordable housing' is slightly more natural in British urban-policy prose than 'afford shelter' (similarly in p3).",
+      "starter:write:0012#p2: 'international visitors' is marginally more idiomatic than 'international travellers' when referring to tourists visiting a specific city.",
+      "starter:write:0012#p3: Prefer British hyphenation 'post-war' over 'postwar' and 'public transport hubs' (or 'transport hubs') over the more North American 'transit hubs'.",
+      "starter:write:0012#p3: 'embrace adaptive reuse of heritage facades' is slightly imprecise architecturally ('adaptive reuse' applies to whole buildings, whereas preserving only the exterior wall is 'facade retention'); 'dilapidated properties that have deteriorated' is also mildly pleonastic."
+    ],
+    "passed": false,
+    "scores": {
+      "dim1": 4,
+      "dim2": 3,
+      "dim3": 3
+    },
+    "vetoReasons": [
+      "starter:write:0012#p3: Faulty coordinating conjunction 'yet' in 'possess minimal historical value, yet they lack adequate ventilation, thermal insulation, and seismic resilience' — 'yet' signals contrast/concession, whereas both clauses describe parallel deficiencies; use 'and' here (reserving 'yet' for the contrast with 'occupying scarce central land').",
+      "starter:write:0012#p3 & starter:write:0012#p4: Unidiomatic/semantically mismatched collocations with 'modernised' — 'constructing safe and modernised high-density flats' (newly constructed flats are 'modern', not 'modernised', which applies to upgrading existing structures) and 'undergo sensitive redevelopment or modernised facade retention' ('facade retention' is a method and does not naturally take 'modernised'; use e.g. 'facade retention paired with modern interiors' or simply 'facade retention')."
+    ]
+  },
+  "learner": {
+    "improvementNotes": [
+      "In starter:write:0012#p3, the zhSummary jumps directly from '却占稀缺市中心土地' to '因此加剧日常交通拥堵'; briefly mentioning the causal link (限制住宅供应、迫使年轻家庭迁往远郊) would help B1/B2 learners reconstruct sentence 3 more smoothly.",
+      "Unify the Chinese gloss for 'adaptive reuse' across paragraphs (glossed as '适应性改造' in p1 and '适应性复用' in p3), or replace the duplicate p3 blank with another useful collocation from p3 such as 'affordable shelter' or 'high-density flats'.",
+      "In p1, several blanks sit very close together ('Although' + 'blindly freezing', 'intensified' + [the] + 'tension', and 'selective preservation' + [and] + 'adaptive reuse'); spacing them out slightly and shortening the 4-word blank 'embody irreplaceable architectural heritage' in p2 would improve B1/B2 learnability."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

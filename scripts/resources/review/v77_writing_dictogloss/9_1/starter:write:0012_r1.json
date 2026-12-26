@@ -1,0 +1,49 @@
+{
+  "itemId": "starter:write:0012",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "In p3, 'On the other hand' opens the paragraph without a paired 'On the one hand' in p2; 'Conversely' or 'Nevertheless' would give slightly cleaner academic symmetry.",
+      "The blank 'embody irreplaceable architectural heritage' in p2 (4 words) is slightly long for a single dictogloss recall slot and could be trimmed to 'irreplaceable architectural heritage'.",
+      "'whereas' is selected as a cohesion blank in both p3 and p4; varying one blank (e.g., targeting 'thereby' in p2 or 'while' in p4) would broaden cohesion coverage.",
+      "At ~412 words, the essay is slightly longer than typical 40-minute IELTS Task 2 pacing (~280-330 words), though still effective as a rich Band 8+ study model."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 5,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0012#p3: Rework the conjunction 'yet' in 'possess minimal historical value, yet they lack adequate ventilation...' — minimal historical value and poor building standards are parallel deficiencies rather than a contrast; e.g. 'possess minimal historical value and lack adequate ventilation, thermal insulation, and seismic resilience, yet occupy scarce central land...'.",
+      "starter:write:0012#p3 & #p4: Replace 'constructing safe and modernised high-density flats' with 'constructing safe, modern high-density flats' (newly built flats are modern rather than modernised), and tighten 'modernised facade retention' to 'facade retention' or 'facade retention paired with modern interiors'.",
+      "starter:write:0012#p3: For tighter British academic register, prefer hyphenated 'post-war' over 'postwar' and 'public transport hubs' (or 'transport hubs') over the mild Americanism 'transit hubs'.",
+      "starter:write:0012#p1, #p2 & #p3: Optional stylistic polish — 'afford housing' / 'affordable housing' sounds more idiomatic in urban-planning prose than 'afford shelter' / 'affordable shelter', and 'concrete jungles' in #p2 is slightly informal/clichéd for academic register."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In starter:write:0012#p3, zhSummary jumps from occupying scarce central land directly to worsening daily traffic congestion, omitting the intermediate link (restricting residential supply and pushing younger families to distant commuter suburbs); adding a brief mention of housing supply/suburban commuting would help B1/B2 learners reconstruct sentence 3.",
+      "In starter:write:0012#p2, the final clause of zhSummary (\"短期盈利绝不能造成永久损失\") slightly softens \"can never justify\" (绝不能成为造成……的理由); making the justification nuance explicit would improve fidelity.",
+      "In starter:write:0012#p1, two blank pairs (\"intensified\" / \"tension\" and \"selective preservation\" / \"adaptive reuse\") are separated by only one word; slightly wider spacing would improve Dictogloss pacing.",
+      "Four-word blanks (\"embody irreplaceable architectural heritage\" in #p2 and \"acute urban housing shortages\" in #p3) have a higher recall load for B1/B2 learners and could be shortened to 2–3 word core collocations (e.g., \"irreplaceable architectural heritage\" or \"acute housing shortages\")."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

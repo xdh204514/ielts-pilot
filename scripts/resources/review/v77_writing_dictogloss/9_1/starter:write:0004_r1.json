@@ -1,0 +1,48 @@
+{
+  "itemId": "starter:write:0004",
+  "round": 1,
+  "examiner": {
+    "improvementNotes": [
+      "In P2 (overview), change 'before 2020' to 'by 2020' (or 'between 2017 and 2020'), since the table only provides snapshots for 2017 and 2020 and does not confirm whether the crossover happened prior to 2020 itself.",
+      "Refine two slightly truncated Dictogloss blanks to complete their natural collocation/phrase boundaries: 'offer a direct' -> 'offer a direct comparison' (P1) and 'remained the least' -> 'remained the least borrowed' (P2).",
+      "At 414 words total, the intro's third sentence ('Taken together...') is somewhat wordy for a timed 20-minute IELTS Task 1 response; trimming it slightly would tighten Task Achievement conciseness without losing any key information."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0004#p2: 'staging a modest rebound by 2024' pairs an event noun phrase ('staging a rebound') with 'by 2024'; consider 'staging a modest rebound between 2020 and 2024' or 'rebounding modestly by 2024' for tighter aspectual precision.",
+      "starter:write:0004#p4: 'still stayed ahead of e-books' is slightly redundant and informal for academic prose; 'remained ahead of e-books' is crisper.",
+      "starter:write:0004#p4: 'amounted to less than half of e-book loans' could be tightened to 'less than half the e-book total' for cleaner parallelism with 'more than double the audiobook total'.",
+      "starter:write:0004#p1: The final sentence ('Taken together, these statistics offer a direct comparison...') is idiomatic but slightly verbose for an IELTS Task 1 introduction and could be trimmed if conciseness is desired."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "p3 zhSummary: Move '换言之' so it links '2024年达26万' to '十年增至四倍' (matching 'climbed to a high of 260,000; in other words, circulation... quadrupled'), rather than placing it before '2024年达26万'.",
+      "p3 zhSummary & blank ('quadrupled over the decade'): Prefer '增至四倍' (or '变为原来的四倍') over '翻了四倍' to avoid ambiguity with Chinese '翻番' terminology.",
+      "p1 & p2 blank boundaries: Expand incomplete spans 'offer a direct' -> 'offer a direct comparison' (p1) and 'remained the least' -> 'remained the least borrowed' (p2) so learners practice complete collocations.",
+      "p1 blank ('given for'): '给出于' is slightly stiff Chinese; consider glossing as '按…给出' or blanking 'given for four key years' as a fuller phrase."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

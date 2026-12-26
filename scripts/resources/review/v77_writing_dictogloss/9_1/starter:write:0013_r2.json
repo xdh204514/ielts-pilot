@@ -1,0 +1,50 @@
+{
+  "itemId": "starter:write:0013",
+  "round": 2,
+  "examiner": {
+    "improvementNotes": [
+      "Body 2 introduces tailored psychological counselling for anger and substance abuse, which were not mentioned as causes in Body 1; either focus that sentence on workplace-readiness/digital-literacy support or briefly seed behavioural/reintegration barriers in Body 1 for tighter 1-to-1 cause-solution alignment.",
+      "Reduce reliance on sentence-initial cohesive markers in Body 2 ('To begin with', 'In addition', 'Equally', 'Meanwhile', 'Therefore') by integrating more mid-sentence cohesion, and consider replacing 'However' in the introduction with a smoother transition from causes to solutions (e.g., 'To tackle these barriers').",
+      "Diversify repeated Dictogloss blanks across paragraphs—such as 'accredited vocational training' (p1/p3), 'Consequently' (p1/p2), 'Although' (p1/p4), and 'social stigma' / 'entrenched social stigma' (p1/p2)—to maximise lexical coverage.",
+      "At 419 words total, the essay is slightly long for a 40-minute IELTS Task 2 exam model; trimming ~40–60 words would keep it closer to an ideal Band 8 exam-length exemplar (~320–360 words)."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "p1: 'However' creates a slight logical jolt after the causal sentence 'this problem stems primarily from...'; a framing transition such as 'Nevertheless' or 'Even so' (or opening directly with 'Governments can, however, effectively curb reoffending by...') would flow more naturally.",
+      "p1 & p2: Minor lexical repetition of 'entrenched social stigma' and 'behind bars' across adjacent paragraphs could be varied for stronger lexical range.",
+      "p1: 'essential to facilitate' is grammatically acceptable, though 'essential for facilitating' (or 'essential to achieving') reads slightly more idiomatically in formal British academic prose.",
+      "p3: Every sentence begins with an explicit discourse marker ('To begin with', 'In addition', 'Equally', 'Meanwhile', 'Therefore'), which makes the cohesion feel slightly mechanical; integrating one or two transitions mid-sentence would improve naturalness.",
+      "p3: 'rebuild discipline' is slightly less idiomatic than 'rebuild self-discipline' or 'restore personal discipline', and 'offering' or 'providing' collocates more prototypically with 'tax incentives' than 'granting'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "In starter:write:0013#p2, glossing 'repeated rejections' as '屡遭拒绝' or '反复被拒' (instead of the verb-like idiom '屡屡碰壁') would better signal its noun-phrase structure after 'exposing former inmates to' for B1/B2 learners.",
+      "In starter:write:0013#p4, glossing 'curb recidivism' as '遏制再犯' (instead of '遏制再犯率') avoids prompting learners to add an extra 'rates' that is not in the target answer.",
+      "In starter:write:0013#p2, briefly mentioning '社会孤立' alongside '经济绝望' in zhSummary would make the final sentence's reconstruction cue even more complete.",
+      "Across paragraphs, a few blanks repeat closely ('accredited vocational training' in p1 and p3; 'Although' in p1 and p4; 'social stigma' / 'entrenched social stigma' in p1 and p2), and p4 is slightly dense with 9 blanks across 3 short sentences (~71 words); varying or trimming 1-2 blanks in p4 would further improve pacing."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 5,
+      "dim2": 4,
+      "dim3": 4
+    },
+    "vetoReasons": []
+  }
+}

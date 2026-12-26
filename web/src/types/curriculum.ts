@@ -443,6 +443,39 @@ export const ScaffoldedDrillSchema = z.discriminatedUnion('kind', [
     modelParagraph: z.string().min(20),
     checklist: z.array(z.string()).min(2),
   }),
+  // F-B (B1): Writing Band 7+ Model Essay Dictogloss Reconstruction Drill
+  z.object({
+    kind: z.literal('dictogloss'),
+    title: z.string().default('范文复原训练'),
+    promptId: z.string().optional(),
+    taskType: z.enum(['task1', 'task2']).default('task1'),
+    readSeconds: z.number().int().min(60).max(90).default(75),
+    source: z
+      .object({
+        origin: z.string(),
+        license: z.string(),
+        attribution: z.string().optional(),
+      })
+      .optional(),
+    paragraph: z.object({
+      paraId: z.string().min(1),
+      role: z.enum(['intro', 'overview', 'body1', 'body2', 'body3', 'conclusion']),
+      zhSummary: z.string(),
+      text: z.string().min(20),
+      blanks: z
+        .array(
+          z.object({
+            start: z.number().int().nonnegative(),
+            end: z.number().int().positive(),
+            answer: z.string().min(1),
+            kind: z.enum(['cohesion', 'collocation', 'data']),
+            zh: z.string().optional(),
+          })
+        )
+        .min(8)
+        .max(12),
+    }),
+  }),
 ]);
 export type ScaffoldedDrill = z.infer<typeof ScaffoldedDrillSchema>;
 

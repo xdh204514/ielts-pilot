@@ -1,0 +1,256 @@
+{
+  "itemId": "starter:write:0012",
+  "round": 1,
+  "simulationPassed": false,
+  "issues": [
+    "starter:write:0012#p3 blank #8: target='heritage facades' (hint `h_______ f______ (2)`), simulator guessed 'historic facades'. Clarify context/zhSummary or swap blank!",
+    "starter:write:0012#p4 blank #3: target='tiered assessment framework' (hint `t_____ a_________ f________ (3)`), simulator guessed ',hasCompetingAlternative:false},{blankNum:4,competingAlternative:'. Clarify context/zhSummary or swap blank!",
+    "starter:write:0012#p4 blank #4 ('Specifically'): missing simulator answer",
+    "starter:write:0012#p4 blank #5: target='permanent legal protection' (hint `p________ l____ p_________ (3)`), simulator guessed 'whereas'. Clarify context/zhSummary or swap blank!",
+    "starter:write:0012#p4 blank #6 ('whereas'): missing simulator answer",
+    "starter:write:0012#p4 blank #7: target='facade retention' (hint `f_____ r________ (2)`), simulator guessed ',hasCompetingAlternative:false},{blankNum:8,competingAlternative:'. Clarify context/zhSummary or swap blank!",
+    "starter:write:0012#p4 blank #8 ('Ultimately'): missing simulator answer",
+    "starter:write:0012#p4 blank #9: target='balanced strategy' (hint `b_______ s_______ (2)`), simulator guessed 'future generations'. Clarify context/zhSummary or swap blank!",
+    "starter:write:0012#p4 blank #10 ('future generations'): missing simulator answer"
+  ],
+  "rawSimulation": {
+    "paragraphs": [
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "intensified",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "tension",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "severe housing shortages",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "Although",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "blindly freezing",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "deeply misguided",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "Instead",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "selective preservation",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "adaptive reuse",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "while",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0012#p1"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "embody irreplaceable architectural heritage",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "cultural continuity",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "civic identity",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "homogeneous concrete jungles",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "Furthermore",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "cultural tourism",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "For instance",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "municipal revenue",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "consequently",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "permanent loss",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0012#p2"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "On the other hand",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "acute urban housing shortages",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": "",
+            "guess": "minimal historical value",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 4,
+            "competingAlternative": "",
+            "guess": "scarce central land",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": "",
+            "guess": "As a result",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 6,
+            "competingAlternative": "",
+            "guess": "daily traffic congestion",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": "",
+            "guess": "However",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 8,
+            "competingAlternative": "",
+            "guess": "historic facades",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": "",
+            "guess": "balanced compromise",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 10,
+            "competingAlternative": "",
+            "guess": "whereas",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0012#p3"
+      },
+      {
+        "answers": [
+          {
+            "blankNum": 1,
+            "competingAlternative": "",
+            "guess": "In conclusion",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 2,
+            "competingAlternative": "",
+            "guess": "housing pressures",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 3,
+            "competingAlternative": ",guess:",
+            "guess": ",hasCompetingAlternative:false},{blankNum:4,competingAlternative:",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 5,
+            "competingAlternative": ",hasCompetingAlternative:false},{blankNum:6,competingAlternative:",
+            "guess": "whereas",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 7,
+            "competingAlternative": ",guess:",
+            "guess": ",hasCompetingAlternative:false},{blankNum:8,competingAlternative:",
+            "hasCompetingAlternative": false
+          },
+          {
+            "blankNum": 9,
+            "competingAlternative": ",hasCompetingAlternative:false},{blankNum:10,competingAlternative:",
+            "guess": "future generations",
+            "hasCompetingAlternative": false
+          }
+        ],
+        "paraId": "starter:write:0012#p4"
+      }
+    ]
+  }
+}

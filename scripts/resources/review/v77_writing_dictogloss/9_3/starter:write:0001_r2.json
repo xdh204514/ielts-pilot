@@ -1,0 +1,16 @@
+{
+  "itemId": "starter:write:0001",
+  "round": 2,
+  "lintRepairs": 0,
+  "objectivePassed": true,
+  "errors": [],
+  "harper": {
+    "engine": "harper.js@3.2.0",
+    "dialect": "British",
+    "checkedCount": 4,
+    "rawIssues": 0,
+    "exemptedCount": 0,
+    "totalIssues": 0,
+    "issues": []
+  }
+}

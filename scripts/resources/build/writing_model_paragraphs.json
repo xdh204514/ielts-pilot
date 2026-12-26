@@ -1,0 +1,4181 @@
+{
+  "starter:write:0001": [
+    {
+      "paraId": "starter:write:0001#p1",
+      "role": "intro",
+      "zhSummary": "该折线图对比了2000至2020年英国三大都市区通勤者乘坐铁路、私家车及本地公交的比例。具体而言，它追踪了这二十年时间跨度内日常通勤模式的长期变化。此外，数据便于在二十年间直接比较公共交通与私家车出行。",
+      "text": "The line graph compares the shares of commuters travelling by rail, private car, and local bus across three British metropolitan regions between 2000 and 2020. In particular, it tracks long-term shifts in daily commuting patterns over this 20-year time frame. Furthermore, the figures allow a direct comparison between public transport services and private motoring throughout the two decades.",
+      "blanks": [
+        {
+          "start": 24,
+          "end": 37,
+          "answer": "the shares of",
+          "kind": "collocation",
+          "zh": "……的比例"
+        },
+        {
+          "start": 48,
+          "end": 61,
+          "answer": "travelling by",
+          "kind": "collocation",
+          "zh": "乘坐……出行的"
+        },
+        {
+          "start": 116,
+          "end": 136,
+          "answer": "metropolitan regions",
+          "kind": "collocation",
+          "zh": "大都市区"
+        },
+        {
+          "start": 160,
+          "end": 173,
+          "answer": "In particular",
+          "kind": "cohesion",
+          "zh": "具体而言"
+        },
+        {
+          "start": 205,
+          "end": 220,
+          "answer": "daily commuting",
+          "kind": "collocation",
+          "zh": "日常通勤"
+        },
+        {
+          "start": 248,
+          "end": 258,
+          "answer": "time frame",
+          "kind": "collocation",
+          "zh": "时间跨度"
+        },
+        {
+          "start": 260,
+          "end": 271,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 293,
+          "end": 310,
+          "answer": "direct comparison",
+          "kind": "collocation",
+          "zh": "直接比较"
+        },
+        {
+          "start": 381,
+          "end": 392,
+          "answer": "two decades",
+          "kind": "data",
+          "zh": "二十年"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0001#p2",
+      "role": "overview",
+      "zhSummary": "总体而言，铁路出行大幅攀升，约2011年反超私家车成为主导方式，而汽车和公交使用均下滑。值得注意的是，铁路从初期最低位置升至2020年最高，逆转两者排序。相比之下，公交呈温和下降趋势，终成最不受青睐选项。",
+      "text": "Overall, rail travel climbed dramatically over the period and overtook private cars around 2011 as the dominant mode, whereas car and bus usage declined. Notably, the share of rail commuters rose from the lowest position at the outset to the highest by 2020, completely reversing the initial hierarchy between trains and cars. By contrast, local bus travel followed a gentle downward trend over these years and ended as the least favoured commuting option.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7,
+          "answer": "Overall",
+          "kind": "cohesion",
+          "zh": "总体而言"
+        },
+        {
+          "start": 21,
+          "end": 41,
+          "answer": "climbed dramatically",
+          "kind": "collocation",
+          "zh": "大幅攀升"
+        },
+        {
+          "start": 103,
+          "end": 116,
+          "answer": "dominant mode",
+          "kind": "collocation",
+          "zh": "主导方式"
+        },
+        {
+          "start": 118,
+          "end": 125,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 154,
+          "end": 161,
+          "answer": "Notably",
+          "kind": "cohesion",
+          "zh": "值得注意的是"
+        },
+        {
+          "start": 205,
+          "end": 220,
+          "answer": "lowest position",
+          "kind": "data",
+          "zh": "最低位置"
+        },
+        {
+          "start": 221,
+          "end": 234,
+          "answer": "at the outset",
+          "kind": "collocation",
+          "zh": "在初期"
+        },
+        {
+          "start": 327,
+          "end": 338,
+          "answer": "By contrast",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 368,
+          "end": 389,
+          "answer": "gentle downward trend",
+          "kind": "collocation",
+          "zh": "温和的下降趋势"
+        },
+        {
+          "start": 424,
+          "end": 438,
+          "answer": "least favoured",
+          "kind": "collocation",
+          "zh": "最不受青睐的"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0001#p3",
+      "role": "body1",
+      "zhSummary": "2000年私家车以71%主导通勤，而铁路仅22%。然而铁路随后扩增逾三倍至68%。相反，私家车呈稳步下降轨迹，降至44%。由于走势相反，两线约2011年相交，火车超过汽车，原本偏向汽车的优势最终让位于铁路。",
+      "text": "At the start of the period in 2000, private cars clearly dominated commuting at 71%, whereas rail networks attracted just 22% of commuters across the three urban regions. Over the following 20 years, however, rail usage across the three regions expanded more than threefold, rising consistently from its 2000 base to stand at 68% in 2020. Conversely, private car travel followed a steady downward trajectory from its starting high of 71%, falling by 27 percentage points to finish at 44% by the final year. As a result of these contrasting movements, the two lines intersected around 2011, marking the point at which trains surpassed private cars as the primary transport choice. Consequently, the initial 49-point margin in favour of private cars in 2000 gave way to a substantial 24-point advantage for rail travel by the end of the period.",
+      "blanks": [
+        {
+          "start": 57,
+          "end": 76,
+          "answer": "dominated commuting",
+          "kind": "collocation",
+          "zh": "主导了通勤"
+        },
+        {
+          "start": 85,
+          "end": 92,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 200,
+          "end": 207,
+          "answer": "however",
+          "kind": "cohesion",
+          "zh": "然而"
+        },
+        {
+          "start": 254,
+          "end": 273,
+          "answer": "more than threefold",
+          "kind": "data",
+          "zh": "逾三倍"
+        },
+        {
+          "start": 339,
+          "end": 349,
+          "answer": "Conversely",
+          "kind": "cohesion",
+          "zh": "相反"
+        },
+        {
+          "start": 381,
+          "end": 407,
+          "answer": "steady downward trajectory",
+          "kind": "collocation",
+          "zh": "稳步下降轨迹"
+        },
+        {
+          "start": 507,
+          "end": 521,
+          "answer": "As a result of",
+          "kind": "cohesion",
+          "zh": "由于"
+        },
+        {
+          "start": 624,
+          "end": 633,
+          "answer": "surpassed",
+          "kind": "collocation",
+          "zh": "超过"
+        },
+        {
+          "start": 722,
+          "end": 734,
+          "answer": "in favour of",
+          "kind": "collocation",
+          "zh": "偏向"
+        },
+        {
+          "start": 756,
+          "end": 767,
+          "answer": "gave way to",
+          "kind": "collocation",
+          "zh": "让位于"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0001#p4",
+      "role": "body2",
+      "zhSummary": "谈到本地公交，其比例更稳定，在狭窄范围内变动。2000年公交占28%，领先铁路却以很大差距落后汽车。此后缓降7个百分点至21%最低点。相比之下，该降幅远小于汽车和铁路变动。尽管起步高于火车，公交终成最不受青睐的选择。",
+      "text": "Turning to local buses, commuting by this mode remained far more stable than either rail or car travel, moving within a narrow range over the two decades. In 2000, buses accounted for 28% of commuters, standing six points ahead of rail yet trailing private cars by a wide margin of 43 points. Thereafter, bus usage slipped gradually to its lowest level of 21% in 2020, representing a modest fall of seven percentage points and cutting its starting share by a quarter. By comparison, this mild reduction was far smaller than the 27-point drop in car travel and less than a sixth of the overall rise in rail use. Although buses started above trains, rail soon overtook them, leaving buses as the least favoured option at under half the car share and below a third of the rail figure.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 10,
+          "answer": "Turning to",
+          "kind": "cohesion",
+          "zh": "谈到"
+        },
+        {
+          "start": 111,
+          "end": 132,
+          "answer": "within a narrow range",
+          "kind": "collocation",
+          "zh": "在狭窄范围内"
+        },
+        {
+          "start": 170,
+          "end": 183,
+          "answer": "accounted for",
+          "kind": "collocation",
+          "zh": "占"
+        },
+        {
+          "start": 267,
+          "end": 278,
+          "answer": "wide margin",
+          "kind": "collocation",
+          "zh": "很大差距"
+        },
+        {
+          "start": 293,
+          "end": 303,
+          "answer": "Thereafter",
+          "kind": "cohesion",
+          "zh": "此后"
+        },
+        {
+          "start": 405,
+          "end": 422,
+          "answer": "percentage points",
+          "kind": "data",
+          "zh": "个百分点"
+        },
+        {
+          "start": 468,
+          "end": 481,
+          "answer": "By comparison",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 507,
+          "end": 523,
+          "answer": "far smaller than",
+          "kind": "data",
+          "zh": "远小于"
+        },
+        {
+          "start": 611,
+          "end": 619,
+          "answer": "Although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 694,
+          "end": 715,
+          "answer": "least favoured option",
+          "kind": "collocation",
+          "zh": "最不受青睐的选择"
+        }
+      ]
+    }
+  ],
+  "starter:write:0002": [
+    {
+      "paraId": "starter:write:0002#p1",
+      "role": "intro",
+      "zhSummary": "该柱状图展示了2010年与2024年四个欧洲国家（即挪威、德国、西班牙和波兰）的可再生能源总发电量占比。具体而言，数据凸显了各国对这些能源的依赖程度及十四年跨度内的变化，借此便于清晰对比各国排名与个体进展。",
+      "text": "The bar chart illustrates the percentage of total electricity derived from renewable sources across four European nations, namely Norway, Germany, Spain, and Poland, in 2010 and 2024. Specifically, the figures highlight each country's dependence on these sources alongside the shifts over this fourteen-year span. In doing so, the chart allows for clear comparisons of both national rankings and individual progress between the two benchmark years.",
+      "blanks": [
+        {
+          "start": 14,
+          "end": 25,
+          "answer": "illustrates",
+          "kind": "collocation",
+          "zh": "展示了"
+        },
+        {
+          "start": 62,
+          "end": 74,
+          "answer": "derived from",
+          "kind": "collocation",
+          "zh": "来源于"
+        },
+        {
+          "start": 123,
+          "end": 129,
+          "answer": "namely",
+          "kind": "cohesion",
+          "zh": "即"
+        },
+        {
+          "start": 184,
+          "end": 196,
+          "answer": "Specifically",
+          "kind": "cohesion",
+          "zh": "具体而言"
+        },
+        {
+          "start": 210,
+          "end": 219,
+          "answer": "highlight",
+          "kind": "collocation",
+          "zh": "凸显了"
+        },
+        {
+          "start": 294,
+          "end": 312,
+          "answer": "fourteen-year span",
+          "kind": "data",
+          "zh": "十四年跨度"
+        },
+        {
+          "start": 314,
+          "end": 325,
+          "answer": "In doing so",
+          "kind": "cohesion",
+          "zh": "借此"
+        },
+        {
+          "start": 337,
+          "end": 347,
+          "answer": "allows for",
+          "kind": "collocation",
+          "zh": "便于进行"
+        },
+        {
+          "start": 374,
+          "end": 391,
+          "answer": "national rankings",
+          "kind": "collocation",
+          "zh": "各国排名"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0002#p2",
+      "role": "overview",
+      "zhSummary": "总体而言，2010至2024年间四国可再生能源发电占比均显著上升，尽管相对排名不变。挪威始终保持压倒性的领先地位，而波兰显著落后于其他欧洲对比国。与此同时，德国和西班牙均翻倍有余并过半，德国录得最大百分点增幅。",
+      "text": "Overall, the share of renewable electricity rose markedly across all four nations between 2010 and 2024, although their relative ranking remained unchanged. Norway maintained an overwhelming lead in both years, whereas Poland consistently lagged considerably behind its European counterparts. Germany and Spain, meanwhile, both more than doubled their respective shares to exceed half of total output, with Germany recording the largest increase in percentage points.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7,
+          "answer": "Overall",
+          "kind": "cohesion",
+          "zh": "总体而言"
+        },
+        {
+          "start": 44,
+          "end": 57,
+          "answer": "rose markedly",
+          "kind": "collocation",
+          "zh": "显著上升"
+        },
+        {
+          "start": 105,
+          "end": 113,
+          "answer": "although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 164,
+          "end": 195,
+          "answer": "maintained an overwhelming lead",
+          "kind": "collocation",
+          "zh": "保持压倒性的领先地位"
+        },
+        {
+          "start": 211,
+          "end": 218,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 239,
+          "end": 265,
+          "answer": "lagged considerably behind",
+          "kind": "collocation",
+          "zh": "显著落后于"
+        },
+        {
+          "start": 312,
+          "end": 321,
+          "answer": "meanwhile",
+          "kind": "cohesion",
+          "zh": "与此同时"
+        },
+        {
+          "start": 328,
+          "end": 345,
+          "answer": "more than doubled",
+          "kind": "data",
+          "zh": "翻倍有余"
+        },
+        {
+          "start": 429,
+          "end": 445,
+          "answer": "largest increase",
+          "kind": "data",
+          "zh": "最大增幅"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0002#p3",
+      "role": "body1",
+      "zhSummary": "首先来看领先者挪威，其占比从2010年遥遥领先的72%稳步攀升至91%，尽管基数已高。相比之下，德国由24%跃升至58%，西班牙由19%升至51%，翻倍有余并突破50%大关。因此挪威领先优势明显缩小，而德西差距微增。",
+      "text": "Starting with the clear leader, Norway generated 72% of its total electricity from renewable sources in 2010, by far the highest proportion recorded among the four European countries. Despite this already elevated base, Norway's share climbed steadily by 19 percentage points to reach 91% in 2024, accounting for over nine-tenths of national electricity generation. By contrast, Germany began from a much lower level of 24% in 2010 before jumping by 34 percentage points to 58% in 2024, comfortably exceeding half of total output. Similarly, Spain's renewable share rose by 32 percentage points from 19% to 51% over the fourteen years, more than doubling its 2010 figure to surpass the 50% threshold. Consequently, Norway's lead over Germany, its closest rival, narrowed noticeably from 48 to 33 percentage points, whereas Germany extended its slight margin over Spain from 5 to 7 points.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 13,
+          "answer": "Starting with",
+          "kind": "cohesion",
+          "zh": "首先来看"
+        },
+        {
+          "start": 110,
+          "end": 128,
+          "answer": "by far the highest",
+          "kind": "data",
+          "zh": "遥遥领先的最高"
+        },
+        {
+          "start": 184,
+          "end": 191,
+          "answer": "Despite",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 235,
+          "end": 251,
+          "answer": "climbed steadily",
+          "kind": "collocation",
+          "zh": "稳步攀升"
+        },
+        {
+          "start": 366,
+          "end": 377,
+          "answer": "By contrast",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 439,
+          "end": 449,
+          "answer": "jumping by",
+          "kind": "collocation",
+          "zh": "跃升了"
+        },
+        {
+          "start": 636,
+          "end": 654,
+          "answer": "more than doubling",
+          "kind": "data",
+          "zh": "翻倍有余"
+        },
+        {
+          "start": 674,
+          "end": 681,
+          "answer": "surpass",
+          "kind": "collocation",
+          "zh": "突破"
+        },
+        {
+          "start": 762,
+          "end": 781,
+          "answer": "narrowed noticeably",
+          "kind": "collocation",
+          "zh": "明显缩小"
+        },
+        {
+          "start": 815,
+          "end": 822,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0002#p4",
+      "role": "body2",
+      "zhSummary": "在另一端，波兰2010年仅占10%，约为西班牙一半且不足挪威七分之一。十四年间增长14个百分点至24%，翻倍有余；然而仅追平德国2010年起点。此外，其与各国差距显著拉大，因此2024年仍是唯一不足四分之一的国家。",
+      "text": "At the other end of the scale, Poland generated just 10% of its electricity from renewables in 2010, roughly half of Spain's share and less than a seventh of Norway's. Over the subsequent fourteen years, Poland's renewable proportion increased by 14 percentage points to reach 24%, meaning it more than doubled in relative terms. However, this 2024 figure of 24% merely matched Germany's 2010 starting point, highlighting how far Poland still lagged behind its three European counterparts. Furthermore, the gap separating Poland from its peers widened considerably, as Spain's lead tripled from 9 to 27 percentage points and Germany's grew from 14 to 34. As a result, with Norway's advantage also stretching from 62 to 67 percentage points, Poland remained the sole nation deriving under a quarter of its power from renewable sources in 2024.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 16,
+          "answer": "At the other end",
+          "kind": "cohesion",
+          "zh": "在另一端"
+        },
+        {
+          "start": 101,
+          "end": 113,
+          "answer": "roughly half",
+          "kind": "data",
+          "zh": "大约一半"
+        },
+        {
+          "start": 234,
+          "end": 246,
+          "answer": "increased by",
+          "kind": "collocation",
+          "zh": "增长了"
+        },
+        {
+          "start": 293,
+          "end": 310,
+          "answer": "more than doubled",
+          "kind": "data",
+          "zh": "翻倍有余"
+        },
+        {
+          "start": 330,
+          "end": 337,
+          "answer": "However",
+          "kind": "cohesion",
+          "zh": "然而"
+        },
+        {
+          "start": 363,
+          "end": 377,
+          "answer": "merely matched",
+          "kind": "collocation",
+          "zh": "仅仅追平了"
+        },
+        {
+          "start": 490,
+          "end": 501,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 544,
+          "end": 564,
+          "answer": "widened considerably",
+          "kind": "collocation",
+          "zh": "显著拉大"
+        },
+        {
+          "start": 655,
+          "end": 666,
+          "answer": "As a result",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 782,
+          "end": 797,
+          "answer": "under a quarter",
+          "kind": "data",
+          "zh": "不足四分之一"
+        }
+      ]
+    }
+  ],
+  "starter:write:0003": [
+    {
+      "paraId": "starter:write:0003#p1",
+      "role": "intro",
+      "zhSummary": "该表格细分呈现2023年五国家庭月收入投入四项核心消费的占比。具体而言，数据以百分比形式对比日本、英国、土耳其、越南和加拿大的家庭支出。此外，统计涵盖食品、住房、交通及休闲教育，呈现当年家庭预算概览。",
+      "text": "The table breaks down the share of monthly household income devoted to four key spending areas across five nations in 2023. Specifically, it compares household expenditure in Japan, the UK, Türkiye, Vietnam, and Canada, with all figures expressed in percentage terms. In addition, the statistics encompass housing and utilities, everyday food purchases, transport, and educational or leisure outlays, thereby providing a snapshot of typical family budgets in that year.",
+      "blanks": [
+        {
+          "start": 10,
+          "end": 21,
+          "answer": "breaks down",
+          "kind": "collocation",
+          "zh": "细分呈现"
+        },
+        {
+          "start": 60,
+          "end": 70,
+          "answer": "devoted to",
+          "kind": "collocation",
+          "zh": "投入于"
+        },
+        {
+          "start": 76,
+          "end": 79,
+          "answer": "key",
+          "kind": "collocation",
+          "zh": "核心"
+        },
+        {
+          "start": 124,
+          "end": 136,
+          "answer": "Specifically",
+          "kind": "cohesion",
+          "zh": "具体而言"
+        },
+        {
+          "start": 141,
+          "end": 149,
+          "answer": "compares",
+          "kind": "collocation",
+          "zh": "对比"
+        },
+        {
+          "start": 237,
+          "end": 266,
+          "answer": "expressed in percentage terms",
+          "kind": "data",
+          "zh": "以百分比形式呈现"
+        },
+        {
+          "start": 268,
+          "end": 279,
+          "answer": "In addition",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 296,
+          "end": 305,
+          "answer": "encompass",
+          "kind": "collocation",
+          "zh": "涵盖"
+        },
+        {
+          "start": 409,
+          "end": 429,
+          "answer": "providing a snapshot",
+          "kind": "collocation",
+          "zh": "呈现概览"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0003#p2",
+      "role": "overview",
+      "zhSummary": "总体而言，住房占据英国、加拿大和日本家庭预算的最大份额，而越南和土耳其家庭的食品支出最高。因此，两组国家呈现相反的支出模式，前三者在休闲教育上的分配也远高于后者。相比之下，五国交通支出大致相近，差异有限。",
+      "text": "Overall, outlays on housing and utilities accounted for the lion's share of household budgets in the UK, Canada, and Japan, whereas Vietnamese and Turkish households spent most on food and groceries. These two groups therefore exhibited an inverse spending pattern, with the first trio also allocating far larger shares to leisure and education. By contrast, transport expenditure remained broadly similar across all five nations, showing only modest variation between the highest and lowest figures.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7,
+          "answer": "Overall",
+          "kind": "cohesion",
+          "zh": "总体而言"
+        },
+        {
+          "start": 56,
+          "end": 72,
+          "answer": "the lion's share",
+          "kind": "collocation",
+          "zh": "最大份额"
+        },
+        {
+          "start": 124,
+          "end": 131,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 217,
+          "end": 226,
+          "answer": "therefore",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 237,
+          "end": 264,
+          "answer": "an inverse spending pattern",
+          "kind": "collocation",
+          "zh": "相反的支出模式"
+        },
+        {
+          "start": 291,
+          "end": 301,
+          "answer": "allocating",
+          "kind": "collocation",
+          "zh": "分配"
+        },
+        {
+          "start": 346,
+          "end": 357,
+          "answer": "By contrast",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 381,
+          "end": 389,
+          "answer": "remained",
+          "kind": "collocation",
+          "zh": "保持"
+        },
+        {
+          "start": 390,
+          "end": 405,
+          "answer": "broadly similar",
+          "kind": "data",
+          "zh": "大致相近"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0003#p3",
+      "role": "body1",
+      "zhSummary": "首先看住房与水电，英、加、日三国均分配约三分之一月收入，英国以37%居首，加日紧随；相比之下，土耳其和越南分别仅占24%和21%。同样地，前三者在休闲教育上投入近五分之一，英国以21%领跑，而越土仅占约一半。",
+      "text": "Turning first to housing and utilities, households in the UK, Canada, and Japan each allocated roughly a third of their monthly income to this single spending category. Within this group, the UK led the way at 37%, closely followed by Canada at 35% and Japan at 34%, leaving a spread of only three percentage points. By comparison, housing expenditure in Türkiye and Vietnam was substantially lower, at 24% and 21% respectively, which placed Vietnam 16 percentage points behind the British peak. Similarly, British, Japanese, and Canadian households prioritised leisure and education, consistently devoting close to a fifth of their monthly budgets to this combined category. The UK once again topped the table at 21%, ahead of Japan at 19% and Canada at 18%, whereas Vietnam and Türkiye spent approximately half as much, at just 11% and 9%.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 16,
+          "answer": "Turning first to",
+          "kind": "cohesion",
+          "zh": "首先看"
+        },
+        {
+          "start": 95,
+          "end": 110,
+          "answer": "roughly a third",
+          "kind": "data",
+          "zh": "大约三分之一"
+        },
+        {
+          "start": 195,
+          "end": 206,
+          "answer": "led the way",
+          "kind": "collocation",
+          "zh": "位居首位"
+        },
+        {
+          "start": 215,
+          "end": 234,
+          "answer": "closely followed by",
+          "kind": "collocation",
+          "zh": "紧随其后的是"
+        },
+        {
+          "start": 317,
+          "end": 330,
+          "answer": "By comparison",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 415,
+          "end": 427,
+          "answer": "respectively",
+          "kind": "cohesion",
+          "zh": "分别"
+        },
+        {
+          "start": 496,
+          "end": 505,
+          "answer": "Similarly",
+          "kind": "cohesion",
+          "zh": "同样地"
+        },
+        {
+          "start": 598,
+          "end": 606,
+          "answer": "devoting",
+          "kind": "collocation",
+          "zh": "投入"
+        },
+        {
+          "start": 694,
+          "end": 710,
+          "answer": "topped the table",
+          "kind": "collocation",
+          "zh": "高居榜首"
+        },
+        {
+          "start": 794,
+          "end": 820,
+          "answer": "approximately half as much",
+          "kind": "data",
+          "zh": "大约一半"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0003#p4",
+      "role": "body2",
+      "zhSummary": "相比之下，食品构成越南（36%）和土耳其（32%）的首要支出，大幅超过日英加。换言之，越南几近加拿大三倍，土耳其正好是日本两倍。最后来看交通，五国集中在11%至16%窄幅区间，加最高，而日最低。",
+      "text": "In contrast, everyday food and groceries constituted the primary outlay for Vietnamese and Turkish households, absorbing 36% and 32% of their monthly income respectively. These proportions surpassed those of Japan, the UK, and Canada by a wide margin, as households in those three nations spent only 16%, 14%, and 13% on food. Put differently, Vietnam's food share was nearly triple Canada's 13%, while Türkiye's 32% was exactly double Japan's figure and well over twice the British level. Turning finally to transport, expenditure across all five countries clustered within a narrow band between 11% and 16%, with no stark divide separating the two country groups. Canada registered the highest transport share at 16%, ahead of the UK (14%), Vietnam (13%), and Türkiye (12%), whereas Japan ranked lowest at 11%, five percentage points behind the Canadian peak.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 11,
+          "answer": "In contrast",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 41,
+          "end": 52,
+          "answer": "constituted",
+          "kind": "collocation",
+          "zh": "构成"
+        },
+        {
+          "start": 234,
+          "end": 250,
+          "answer": "by a wide margin",
+          "kind": "collocation",
+          "zh": "以较大优势"
+        },
+        {
+          "start": 327,
+          "end": 342,
+          "answer": "Put differently",
+          "kind": "cohesion",
+          "zh": "换言之"
+        },
+        {
+          "start": 369,
+          "end": 382,
+          "answer": "nearly triple",
+          "kind": "data",
+          "zh": "几乎是……的三倍"
+        },
+        {
+          "start": 421,
+          "end": 435,
+          "answer": "exactly double",
+          "kind": "data",
+          "zh": "正好是……的两倍"
+        },
+        {
+          "start": 490,
+          "end": 508,
+          "answer": "Turning finally to",
+          "kind": "cohesion",
+          "zh": "最后来看"
+        },
+        {
+          "start": 575,
+          "end": 588,
+          "answer": "a narrow band",
+          "kind": "data",
+          "zh": "窄幅区间"
+        },
+        {
+          "start": 673,
+          "end": 683,
+          "answer": "registered",
+          "kind": "collocation",
+          "zh": "录得"
+        },
+        {
+          "start": 777,
+          "end": 784,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        }
+      ]
+    }
+  ],
+  "starter:write:0004": [
+    {
+      "paraId": "starter:write:0004#p1",
+      "role": "intro",
+      "zhSummary": "图表展示了十年间某大型高校图书馆纸质书、电子书和有声书的年借阅量。数据以千为单位计量，给出四个关键年份，即2014、2017、2020和2024年。综合来看，数据为传统实体书与两种数字媒介提供了直接对比。",
+      "text": "The chart illustrates annual borrowing volumes for print books, e-books, and audiobooks at a large university library over a decade, from 2014 to 2024. All figures are measured in thousands and given for four key years, namely 2014, 2017, 2020, and 2024. Taken together, these statistics offer a direct comparison between traditional physical books and two digital formats within the academic collection.",
+      "blanks": [
+        {
+          "start": 10,
+          "end": 21,
+          "answer": "illustrates",
+          "kind": "collocation",
+          "zh": "展示"
+        },
+        {
+          "start": 29,
+          "end": 46,
+          "answer": "borrowing volumes",
+          "kind": "collocation",
+          "zh": "借阅量"
+        },
+        {
+          "start": 118,
+          "end": 131,
+          "answer": "over a decade",
+          "kind": "cohesion",
+          "zh": "在十年间"
+        },
+        {
+          "start": 168,
+          "end": 189,
+          "answer": "measured in thousands",
+          "kind": "data",
+          "zh": "以千为单位计量"
+        },
+        {
+          "start": 194,
+          "end": 203,
+          "answer": "given for",
+          "kind": "collocation",
+          "zh": "给出于"
+        },
+        {
+          "start": 220,
+          "end": 226,
+          "answer": "namely",
+          "kind": "cohesion",
+          "zh": "即"
+        },
+        {
+          "start": 255,
+          "end": 269,
+          "answer": "Taken together",
+          "kind": "cohesion",
+          "zh": "综合来看"
+        },
+        {
+          "start": 288,
+          "end": 302,
+          "answer": "offer a direct",
+          "kind": "collocation",
+          "zh": "提供了直接的"
+        },
+        {
+          "start": 357,
+          "end": 372,
+          "answer": "digital formats",
+          "kind": "collocation",
+          "zh": "数字媒介"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0004#p2",
+      "role": "overview",
+      "zhSummary": "总体而言，十年间电子书和有声书借阅量呈上升趋势，而纸质书几乎减半。最值得注意的是，电子书在2020年前取代纸质书成为主要形态，有声书始终最少。然而，纸质书在2020年跌至低谷后，于2024年前出现温和反弹。",
+      "text": "Overall, annual borrowing of both e-books and audiobooks followed an upward trend across the decade, whereas print book loans nearly halved. Most notably, e-books supplanted print volumes as the primary format before 2020, although audiobooks remained the least borrowed category throughout the period. However, the decline in print borrowing was not continuous, as loans hit a low in 2020 before staging a modest rebound by 2024.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7,
+          "answer": "Overall",
+          "kind": "cohesion",
+          "zh": "总体而言"
+        },
+        {
+          "start": 57,
+          "end": 81,
+          "answer": "followed an upward trend",
+          "kind": "collocation",
+          "zh": "呈上升趋势"
+        },
+        {
+          "start": 101,
+          "end": 108,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 126,
+          "end": 139,
+          "answer": "nearly halved",
+          "kind": "data",
+          "zh": "几乎减半"
+        },
+        {
+          "start": 141,
+          "end": 153,
+          "answer": "Most notably",
+          "kind": "cohesion",
+          "zh": "最值得注意的是"
+        },
+        {
+          "start": 191,
+          "end": 209,
+          "answer": "the primary format",
+          "kind": "collocation",
+          "zh": "主要借阅形态"
+        },
+        {
+          "start": 243,
+          "end": 261,
+          "answer": "remained the least",
+          "kind": "data",
+          "zh": "始终是最少"
+        },
+        {
+          "start": 303,
+          "end": 310,
+          "answer": "However",
+          "kind": "cohesion",
+          "zh": "然而"
+        },
+        {
+          "start": 372,
+          "end": 381,
+          "answer": "hit a low",
+          "kind": "collocation",
+          "zh": "跌至低谷"
+        },
+        {
+          "start": 405,
+          "end": 421,
+          "answer": "a modest rebound",
+          "kind": "collocation",
+          "zh": "温和反弹"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0004#p3",
+      "role": "body1",
+      "zhSummary": "首先来看数字媒介，电子书2014年处于6.5万，后加快步伐，2020年以较大优势超越纸质书；换言之，2024年达26万，十年翻了四倍。同样地，有声书从低得多的基数1.2万增至5.4万，尽管最小，却录得最快的相对增幅。",
+      "text": "Turning first to digital formats, annual e-book loans stood at 65,000 in 2014 and then almost doubled to 120,000 in 2017, representing a gain of 55,000. Expansion then picked up pace between 2017 and 2020, when annual e-book borrowing surged by 95,000 to 215,000, surpassing print books by a wide margin. In 2024, e-book usage climbed to a high of 260,000; in other words, circulation in this category quadrupled over the decade and ended at more than double the print figure. Similarly, audiobook loans rose from a much lower base of 12,000 in 2014 to 20,000 in 2017, before jumping to 38,000 three years later. By 2024, audiobook borrowing had reached 54,000; although this remained the smallest total, it marked the fastest relative growth, rising to four and a half times its 2014 level.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 16,
+          "answer": "Turning first to",
+          "kind": "cohesion",
+          "zh": "首先来看"
+        },
+        {
+          "start": 54,
+          "end": 62,
+          "answer": "stood at",
+          "kind": "data",
+          "zh": "处于"
+        },
+        {
+          "start": 168,
+          "end": 182,
+          "answer": "picked up pace",
+          "kind": "collocation",
+          "zh": "加快步伐"
+        },
+        {
+          "start": 287,
+          "end": 303,
+          "answer": "by a wide margin",
+          "kind": "collocation",
+          "zh": "以较大优势"
+        },
+        {
+          "start": 357,
+          "end": 371,
+          "answer": "in other words",
+          "kind": "cohesion",
+          "zh": "换言之"
+        },
+        {
+          "start": 402,
+          "end": 428,
+          "answer": "quadrupled over the decade",
+          "kind": "data",
+          "zh": "在十年间翻了四倍"
+        },
+        {
+          "start": 477,
+          "end": 486,
+          "answer": "Similarly",
+          "kind": "cohesion",
+          "zh": "同样地"
+        },
+        {
+          "start": 514,
+          "end": 531,
+          "answer": "a much lower base",
+          "kind": "collocation",
+          "zh": "低得多的基数"
+        },
+        {
+          "start": 662,
+          "end": 670,
+          "answer": "although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 715,
+          "end": 742,
+          "answer": "the fastest relative growth",
+          "kind": "data",
+          "zh": "最快的相对增幅"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0004#p4",
+      "role": "body2",
+      "zhSummary": "相比之下，纸质书2014年达24万，是占主导地位的媒介；至2017年优势开始缩小，但仍领先。此后暴跌至2020年11万低谷。然而2024年实现温和回升至12.5万。尽管后期有所回升，仍不到电子书的一半。",
+      "text": "By contrast, print books started the decade as the dominant format, with 240,000 annual loans in 2014, more than three times the e-book total and twenty times that of audiobooks. This lead began to erode over the next three years, as print borrowing dropped by 45,000 to 195,000 in 2017, yet physical volumes still stayed ahead of e-books. Thereafter, the decline intensified, and annual print loans plummeted to a trough of 110,000 in 2020, more than halving from their 2014 level. Nevertheless, this downward trend did not persist, as print circulation made a modest recovery between 2020 and 2024, adding 15,000 loans to reach 125,000. Despite this late rise, the 2024 figure stood 115,000 below its 2014 peak and amounted to less than half of e-book loans, while remaining more than double the audiobook total.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 11,
+          "answer": "By contrast",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 47,
+          "end": 66,
+          "answer": "the dominant format",
+          "kind": "collocation",
+          "zh": "占主导地位的媒介"
+        },
+        {
+          "start": 189,
+          "end": 203,
+          "answer": "began to erode",
+          "kind": "collocation",
+          "zh": "开始缩小"
+        },
+        {
+          "start": 288,
+          "end": 291,
+          "answer": "yet",
+          "kind": "cohesion",
+          "zh": "但"
+        },
+        {
+          "start": 340,
+          "end": 350,
+          "answer": "Thereafter",
+          "kind": "cohesion",
+          "zh": "此后"
+        },
+        {
+          "start": 400,
+          "end": 421,
+          "answer": "plummeted to a trough",
+          "kind": "collocation",
+          "zh": "暴跌至低谷"
+        },
+        {
+          "start": 483,
+          "end": 495,
+          "answer": "Nevertheless",
+          "kind": "cohesion",
+          "zh": "然而"
+        },
+        {
+          "start": 555,
+          "end": 577,
+          "answer": "made a modest recovery",
+          "kind": "collocation",
+          "zh": "实现温和回升"
+        },
+        {
+          "start": 639,
+          "end": 661,
+          "answer": "Despite this late rise",
+          "kind": "cohesion",
+          "zh": "尽管后期有所回升"
+        },
+        {
+          "start": 729,
+          "end": 743,
+          "answer": "less than half",
+          "kind": "data",
+          "zh": "不到一半"
+        }
+      ]
+    }
+  ],
+  "starter:write:0005": [
+    {
+      "paraId": "starter:write:0005#p1",
+      "role": "intro",
+      "zhSummary": "该表比较了2024年四个年龄群体在广播电视、手机短视频和数字阅读上日均投入的分钟数。具体而言，它细分了16至24岁直至65岁及以上居民的屏幕休闲习惯，此外还展示了媒体时间在传统广播与数字媒介形式间的分布。",
+      "text": "The table compares the average daily minutes devoted to broadcast television, short-form mobile video, and digital reading across four age cohorts in 2024. Specifically, it breaks down screen-based leisure habits from residents aged 16 to 24 through to those aged 65 and over. In addition, the statistics illustrate how media time was distributed between traditional broadcasting and newer digital formats across each age bracket.",
+      "blanks": [
+        {
+          "start": 10,
+          "end": 18,
+          "answer": "compares",
+          "kind": "collocation",
+          "zh": "比较"
+        },
+        {
+          "start": 37,
+          "end": 52,
+          "answer": "minutes devoted",
+          "kind": "collocation",
+          "zh": "投入的分钟数"
+        },
+        {
+          "start": 139,
+          "end": 146,
+          "answer": "cohorts",
+          "kind": "collocation",
+          "zh": "年龄群体"
+        },
+        {
+          "start": 156,
+          "end": 168,
+          "answer": "Specifically",
+          "kind": "cohesion",
+          "zh": "具体而言"
+        },
+        {
+          "start": 173,
+          "end": 184,
+          "answer": "breaks down",
+          "kind": "collocation",
+          "zh": "细分"
+        },
+        {
+          "start": 242,
+          "end": 252,
+          "answer": "through to",
+          "kind": "cohesion",
+          "zh": "直至"
+        },
+        {
+          "start": 277,
+          "end": 288,
+          "answer": "In addition",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 331,
+          "end": 346,
+          "answer": "was distributed",
+          "kind": "collocation",
+          "zh": "分布"
+        },
+        {
+          "start": 398,
+          "end": 405,
+          "answer": "formats",
+          "kind": "collocation",
+          "zh": "媒介形式"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0005#p2",
+      "role": "overview",
+      "zhSummary": "总体而言，2024年媒介偏好呈现出鲜明的代际分化，年长者偏向电视，青年主导短视频。广播电视时长随年龄递进上升，而短视频耗时呈负相关。相比之下，数字阅读在各群体间保持相对均匀，高低日均差距最窄。",
+      "text": "Overall, media preferences in 2024 exhibited a stark generational divide, with older residents favouring traditional television and younger groups dominating mobile video. Broadcast television viewing increased progressively with age, whereas time spent on short-form mobile video showed an inverse correlation, falling steadily across successive brackets. By contrast, digital reading remained relatively uniform across all four cohorts, with the narrowest gap between its highest and lowest daily averages.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7,
+          "answer": "Overall",
+          "kind": "cohesion",
+          "zh": "总体而言"
+        },
+        {
+          "start": 35,
+          "end": 44,
+          "answer": "exhibited",
+          "kind": "collocation",
+          "zh": "呈现出"
+        },
+        {
+          "start": 53,
+          "end": 72,
+          "answer": "generational divide",
+          "kind": "collocation",
+          "zh": "代际分化"
+        },
+        {
+          "start": 201,
+          "end": 224,
+          "answer": "increased progressively",
+          "kind": "collocation",
+          "zh": "递进上升"
+        },
+        {
+          "start": 235,
+          "end": 242,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 288,
+          "end": 310,
+          "answer": "an inverse correlation",
+          "kind": "collocation",
+          "zh": "负相关"
+        },
+        {
+          "start": 357,
+          "end": 368,
+          "answer": "By contrast",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 406,
+          "end": 413,
+          "answer": "uniform",
+          "kind": "collocation",
+          "zh": "均匀"
+        },
+        {
+          "start": 444,
+          "end": 457,
+          "answer": "the narrowest",
+          "kind": "data",
+          "zh": "最窄的"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0005#p3",
+      "role": "body1",
+      "zhSummary": "首先看广播电视，时长急剧升至最高168分钟，超最年轻组九倍，中间两组分别为42和96分钟。相反，短视频呈相反走势，青年组耗时超年长组五倍，中间两组分配84和45分钟。中间组发生交叉，25至44岁短视频恰好两倍于电视。",
+      "text": "Turning first to broadcast television, daily viewing rose dramatically from just 18 minutes in the 16–24 cohort to a peak of 168 minutes among residents aged 65 and over. This highest figure was over nine times that of the youngest group, with the 25–44 and 45–64 brackets averaging 42 and 96 minutes respectively. Conversely, short-form mobile video followed the opposite trajectory, dropping from a high of 115 minutes per day in the 16–24 group to only 22 minutes among the oldest cohort. Notably, the youngest bracket spent more than five times as long on mobile video as the oldest residents, while the 25–44 and 45–64 groups allocated 84 and 45 minutes to it. A clear crossover occurred between the middle cohorts: mobile video was exactly double television in the 25–44 group, whereas broadcast viewing stood at over twice the mobile figure in the 45–64 bracket.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 16,
+          "answer": "Turning first to",
+          "kind": "cohesion",
+          "zh": "首先来看"
+        },
+        {
+          "start": 58,
+          "end": 70,
+          "answer": "dramatically",
+          "kind": "collocation",
+          "zh": "急剧地"
+        },
+        {
+          "start": 195,
+          "end": 210,
+          "answer": "over nine times",
+          "kind": "data",
+          "zh": "超过九倍"
+        },
+        {
+          "start": 301,
+          "end": 313,
+          "answer": "respectively",
+          "kind": "cohesion",
+          "zh": "分别"
+        },
+        {
+          "start": 315,
+          "end": 325,
+          "answer": "Conversely",
+          "kind": "cohesion",
+          "zh": "相反"
+        },
+        {
+          "start": 360,
+          "end": 383,
+          "answer": "the opposite trajectory",
+          "kind": "collocation",
+          "zh": "相反的走势"
+        },
+        {
+          "start": 528,
+          "end": 548,
+          "answer": "more than five times",
+          "kind": "data",
+          "zh": "超过五倍"
+        },
+        {
+          "start": 631,
+          "end": 640,
+          "answer": "allocated",
+          "kind": "collocation",
+          "zh": "分配"
+        },
+        {
+          "start": 674,
+          "end": 692,
+          "answer": "crossover occurred",
+          "kind": "collocation",
+          "zh": "发生交叉"
+        },
+        {
+          "start": 738,
+          "end": 752,
+          "answer": "exactly double",
+          "kind": "data",
+          "zh": "恰好两倍于"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0005#p4",
+      "role": "body2",
+      "zhSummary": "相比之下，数字阅读各组均稳定在半小时左右，在25至44岁达到峰值36分钟，高于青年组最低值；然而在年长两组温和回落。尽管平稳，它在中间两组排名最低，但在首尾两组以完全相同的6分钟优势超过电视或短视频。",
+      "text": "In contrast to these divergent trends, digital reading hovered around half an hour each day across all four cohorts, remaining within a narrow 12-minute range. Time devoted to this activity peaked at 36 minutes in the 25–44 bracket, a level that was 50% higher than the minimum of 24 minutes in the 16–24 group. In the two older brackets, however, reading time dipped gently, falling to 31 minutes in the 45–64 cohort and 28 minutes among residents aged 65 and over. Despite this stability, digital reading ranked lowest among the three media in both middle cohorts, trailing broadcast television and short-form mobile video in the 25–44 and 45–64 groups. Nevertheless, at both ends of the age spectrum, digital reading surpassed the least-used format by an identical six-minute margin, ahead of television in the youngest group and mobile video in the oldest.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 11,
+          "answer": "In contrast",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 70,
+          "end": 82,
+          "answer": "half an hour",
+          "kind": "data",
+          "zh": "半小时"
+        },
+        {
+          "start": 190,
+          "end": 199,
+          "answer": "peaked at",
+          "kind": "collocation",
+          "zh": "达到峰值"
+        },
+        {
+          "start": 270,
+          "end": 277,
+          "answer": "minimum",
+          "kind": "collocation",
+          "zh": "最低值"
+        },
+        {
+          "start": 339,
+          "end": 346,
+          "answer": "however",
+          "kind": "cohesion",
+          "zh": "然而"
+        },
+        {
+          "start": 361,
+          "end": 374,
+          "answer": "dipped gently",
+          "kind": "collocation",
+          "zh": "温和回落"
+        },
+        {
+          "start": 467,
+          "end": 474,
+          "answer": "Despite",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 507,
+          "end": 520,
+          "answer": "ranked lowest",
+          "kind": "collocation",
+          "zh": "排名最低"
+        },
+        {
+          "start": 720,
+          "end": 729,
+          "answer": "surpassed",
+          "kind": "collocation",
+          "zh": "超过"
+        },
+        {
+          "start": 755,
+          "end": 767,
+          "answer": "an identical",
+          "kind": "data",
+          "zh": "完全相同的"
+        }
+      ]
+    }
+  ],
+  "starter:write:0006": [
+    {
+      "paraId": "starter:write:0006#p1",
+      "role": "intro",
+      "zhSummary": "该流程图概述了市政系统如何收集、净化并重新分配城市雨水。具体而言，示意图展示了屋顶径流如何转化为二次家庭用途而非直接饮用。此外，图示还呈现了物理过滤与紫外线杀菌在回用前对再生水的处理。",
+      "text": "The flow diagram outlines how urban rainwater is collected, purified, and redistributed through a municipal harvesting and grey water recycling system. In particular, the schematic traces how rooftop runoff is converted into clean water intended for secondary household applications rather than direct human consumption. Furthermore, the illustration shows how both physical filtration and ultraviolet sterilisation treat this reclaimed water before it is supplied for domestic reuse.",
+      "blanks": [
+        {
+          "start": 17,
+          "end": 25,
+          "answer": "outlines",
+          "kind": "collocation",
+          "zh": "概述"
+        },
+        {
+          "start": 60,
+          "end": 68,
+          "answer": "purified",
+          "kind": "collocation",
+          "zh": "净化"
+        },
+        {
+          "start": 74,
+          "end": 87,
+          "answer": "redistributed",
+          "kind": "collocation",
+          "zh": "重新分配"
+        },
+        {
+          "start": 152,
+          "end": 165,
+          "answer": "In particular",
+          "kind": "cohesion",
+          "zh": "具体而言"
+        },
+        {
+          "start": 250,
+          "end": 269,
+          "answer": "secondary household",
+          "kind": "data",
+          "zh": "二次家庭"
+        },
+        {
+          "start": 283,
+          "end": 294,
+          "answer": "rather than",
+          "kind": "cohesion",
+          "zh": "而非"
+        },
+        {
+          "start": 321,
+          "end": 332,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 366,
+          "end": 385,
+          "answer": "physical filtration",
+          "kind": "collocation",
+          "zh": "物理过滤"
+        },
+        {
+          "start": 390,
+          "end": 415,
+          "answer": "ultraviolet sterilisation",
+          "kind": "data",
+          "zh": "紫外线杀菌"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0006#p2",
+      "role": "overview",
+      "zhSummary": "总体而言，该线性流程包含五个主要阶段，始于屋顶收集，最终实现非饮用供水。本质上，它分为两个关键阶段：前三步涵盖初始收集、机械筛滤与重力沉淀；相比之下，剩余两个阶段分别负责彻底净化以及供灌溉与冲厕的最终分配。",
+      "text": "Overall, the linear process comprises five main stages, beginning with rooftop runoff capture and culminating in non-potable domestic supply. In essence, the sequence divides into two key phases, as the first three steps cover initial roof collection along with mechanical screening and gravity sedimentation. By contrast, the remaining two stages involve thorough purification through sand filtration and ultraviolet sterilisation, followed by final distribution for garden irrigation and toilet flushing.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7,
+          "answer": "Overall",
+          "kind": "cohesion",
+          "zh": "总体而言"
+        },
+        {
+          "start": 28,
+          "end": 54,
+          "answer": "comprises five main stages",
+          "kind": "data",
+          "zh": "包含五个主要阶段"
+        },
+        {
+          "start": 98,
+          "end": 112,
+          "answer": "culminating in",
+          "kind": "collocation",
+          "zh": "最终实现"
+        },
+        {
+          "start": 142,
+          "end": 152,
+          "answer": "In essence",
+          "kind": "cohesion",
+          "zh": "本质上"
+        },
+        {
+          "start": 180,
+          "end": 194,
+          "answer": "two key phases",
+          "kind": "data",
+          "zh": "两个关键阶段"
+        },
+        {
+          "start": 262,
+          "end": 282,
+          "answer": "mechanical screening",
+          "kind": "collocation",
+          "zh": "机械筛滤"
+        },
+        {
+          "start": 310,
+          "end": 321,
+          "answer": "By contrast",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 327,
+          "end": 347,
+          "answer": "remaining two stages",
+          "kind": "data",
+          "zh": "剩余两个阶段"
+        },
+        {
+          "start": 356,
+          "end": 377,
+          "answer": "thorough purification",
+          "kind": "collocation",
+          "zh": "彻底净化"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0006#p3",
+      "role": "body1",
+      "zhSummary": "起初，屋顶雨水经排水沟被引导汇集进入收集系统。接下来，径流穿过落叶滤网拦截粗大杂物与落叶。待杂质被过滤清除后，水流直接进入沉淀池；水体静置以便泥沙与沉淀物在重力下逐渐沉降。因此，悬浮颗粒得以去除，上层清水进入下一阶段。",
+      "text": "At the outset, rainwater falling onto building roofs is channelled downwards along roof gutters and directed into the first section of the municipal harvesting system. Next, the untreated runoff is guided through a fine leaf mesh, which is installed to trap coarse debris and fallen leaves carried down from the roof surface. Once these larger surface impurities are filtered out at this early stage, the screened water flows directly into a dedicated settling tank for further physical separation. Inside this chamber, the water is left undisturbed so that heavier silt, dirt, and sediment gradually sink to the base under gravity. Consequently, most of the dense suspended particles are removed from the liquid, leaving noticeably clearer water in the upper layer ready to be transferred to the fourth stage.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 13,
+          "answer": "At the outset",
+          "kind": "cohesion",
+          "zh": "在初始阶段"
+        },
+        {
+          "start": 53,
+          "end": 66,
+          "answer": "is channelled",
+          "kind": "collocation",
+          "zh": "被引导汇集"
+        },
+        {
+          "start": 168,
+          "end": 172,
+          "answer": "Next",
+          "kind": "cohesion",
+          "zh": "接下来"
+        },
+        {
+          "start": 253,
+          "end": 271,
+          "answer": "trap coarse debris",
+          "kind": "collocation",
+          "zh": "拦截粗大杂物"
+        },
+        {
+          "start": 363,
+          "end": 379,
+          "answer": "are filtered out",
+          "kind": "collocation",
+          "zh": "被过滤清除"
+        },
+        {
+          "start": 452,
+          "end": 465,
+          "answer": "settling tank",
+          "kind": "data",
+          "zh": "沉淀池"
+        },
+        {
+          "start": 550,
+          "end": 557,
+          "answer": "so that",
+          "kind": "cohesion",
+          "zh": "以便"
+        },
+        {
+          "start": 591,
+          "end": 605,
+          "answer": "gradually sink",
+          "kind": "collocation",
+          "zh": "逐渐沉降"
+        },
+        {
+          "start": 633,
+          "end": 645,
+          "answer": "Consequently",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 665,
+          "end": 684,
+          "answer": "suspended particles",
+          "kind": "collocation",
+          "zh": "悬浮颗粒"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0006#p4",
+      "role": "body2",
+      "zhSummary": "在下一阶段，上清液进入组合装置，经过砂滤处理与紫外线杀菌。砂层截留微小颗粒，而杀菌器针对生物杂质。通过这种方式，有害微生物被杀灭中和。随后，净化水被重新分配用于非饮用用途，最终供给园林灌溉与冲厕，完成整个流程。",
+      "text": "In the next stage, clarified water from the upper part of the settling tank is transferred into a combined treatment unit to undergo sand filtration and ultraviolet sterilisation. Within the sand layer, microscopic particles are trapped, eliminating residual cloudiness as the liquid passes downwards, whereas the adjoining ultraviolet steriliser targets invisible biological impurities. In this way, harmful bacteria and other microbes are neutralised by exposure to ultraviolet light, ensuring that the recycled water is thoroughly disinfected. Afterwards, the fully purified water exits the treatment unit so that it can be redistributed to households and municipal spaces exclusively for non-potable everyday applications. Ultimately, this reclaimed water is directed to outdoor areas for garden irrigation as well as domestic bathrooms for toilet flushing, bringing the municipal recycling process to a close.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 17,
+          "answer": "In the next stage",
+          "kind": "cohesion",
+          "zh": "在下一阶段"
+        },
+        {
+          "start": 125,
+          "end": 148,
+          "answer": "undergo sand filtration",
+          "kind": "collocation",
+          "zh": "经过砂滤处理"
+        },
+        {
+          "start": 203,
+          "end": 224,
+          "answer": "microscopic particles",
+          "kind": "collocation",
+          "zh": "微小颗粒"
+        },
+        {
+          "start": 302,
+          "end": 309,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 388,
+          "end": 399,
+          "answer": "In this way",
+          "kind": "cohesion",
+          "zh": "通过这种方式"
+        },
+        {
+          "start": 437,
+          "end": 452,
+          "answer": "are neutralised",
+          "kind": "collocation",
+          "zh": "被杀灭中和"
+        },
+        {
+          "start": 547,
+          "end": 557,
+          "answer": "Afterwards",
+          "kind": "cohesion",
+          "zh": "随后"
+        },
+        {
+          "start": 624,
+          "end": 640,
+          "answer": "be redistributed",
+          "kind": "collocation",
+          "zh": "被重新分配"
+        },
+        {
+          "start": 793,
+          "end": 810,
+          "answer": "garden irrigation",
+          "kind": "data",
+          "zh": "园林灌溉"
+        },
+        {
+          "start": 845,
+          "end": 860,
+          "answer": "toilet flushing",
+          "kind": "data",
+          "zh": "冲厕"
+        }
+      ]
+    }
+  ],
+  "starter:write:0007": [
+    {
+      "paraId": "starter:write:0007#p1",
+      "role": "intro",
+      "zhSummary": "平面图展示该港区1995年至今的改造变迁，对比工业港口与休闲滨水区。具体而言，它涵盖四个方位象限（即西北、东北、西南和东南）及中央通道。此外，方案阐明原有设施如何被重新开发用于文化、居住与公共用途。",
+      "text": "The plans illustrate the transformation of the harbour between 1995 and today, contrasting an industrial port with a modern leisure waterfront. Specifically, the comparison divides the site into four compass quadrants, namely the north-west, north-east, south-west, and south-east sectors, alongside the central access route. Furthermore, the plans set out how former fishing, freight, and storage facilities have been redeveloped for cultural, residential, and public use.",
+      "blanks": [
+        {
+          "start": 10,
+          "end": 39,
+          "answer": "illustrate the transformation",
+          "kind": "collocation",
+          "zh": "展示改造变迁"
+        },
+        {
+          "start": 94,
+          "end": 109,
+          "answer": "industrial port",
+          "kind": "data",
+          "zh": "工业港口"
+        },
+        {
+          "start": 124,
+          "end": 142,
+          "answer": "leisure waterfront",
+          "kind": "data",
+          "zh": "休闲滨水区"
+        },
+        {
+          "start": 144,
+          "end": 156,
+          "answer": "Specifically",
+          "kind": "cohesion",
+          "zh": "具体而言"
+        },
+        {
+          "start": 200,
+          "end": 217,
+          "answer": "compass quadrants",
+          "kind": "data",
+          "zh": "方位象限"
+        },
+        {
+          "start": 219,
+          "end": 225,
+          "answer": "namely",
+          "kind": "cohesion",
+          "zh": "即"
+        },
+        {
+          "start": 326,
+          "end": 337,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 349,
+          "end": 356,
+          "answer": "set out",
+          "kind": "collocation",
+          "zh": "阐明"
+        },
+        {
+          "start": 419,
+          "end": 434,
+          "answer": "redeveloped for",
+          "kind": "collocation",
+          "zh": "重新开发用于"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0007#p2",
+      "role": "overview",
+      "zhSummary": "总体而言，该港区经历了彻底的城市更新改造，由工业枢纽转为居住与休闲滨水区。具体而言，外围区由重型货运作业和渔业转向公共休闲、住房与文化场所。与此同时，中央铁路改造为有轨电车线，而工厂、仓库及货车停车场均被清除。",
+      "text": "Overall, the harbour has undergone sweeping urban regeneration, transforming completely from an industrial hub into a residential and leisure waterfront. In particular, every outer quadrant has shifted from heavy freight handling and fishing to public recreation, housing, cafes, and cultural venues. Meanwhile, the central railway corridor has been converted into a tramway, whereas the original factory, warehouses, and lorry park have all been cleared.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7,
+          "answer": "Overall",
+          "kind": "cohesion",
+          "zh": "总体而言"
+        },
+        {
+          "start": 25,
+          "end": 62,
+          "answer": "undergone sweeping urban regeneration",
+          "kind": "collocation",
+          "zh": "经历了彻底的城市更新改造"
+        },
+        {
+          "start": 154,
+          "end": 167,
+          "answer": "In particular",
+          "kind": "cohesion",
+          "zh": "具体而言"
+        },
+        {
+          "start": 207,
+          "end": 229,
+          "answer": "heavy freight handling",
+          "kind": "collocation",
+          "zh": "重型货运作业"
+        },
+        {
+          "start": 245,
+          "end": 262,
+          "answer": "public recreation",
+          "kind": "collocation",
+          "zh": "公共休闲"
+        },
+        {
+          "start": 350,
+          "end": 364,
+          "answer": "converted into",
+          "kind": "collocation",
+          "zh": "改造为"
+        },
+        {
+          "start": 376,
+          "end": 383,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 422,
+          "end": 432,
+          "answer": "lorry park",
+          "kind": "data",
+          "zh": "货车停车场"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0007#p3",
+      "role": "body1",
+      "zhSummary": "首先看北区：1995年西北角为鱼类加工厂与起重机，现已清除并改建为海事博物馆和广场；东北货运码头曾泊货轮，而今建成游艇港与渡轮码头。中轴货运铁路被改造复用为客运有轨电车线。因此，该片区摆脱重工业，转向文化与休闲。",
+      "text": "Turning first to the northern half of the harbour, the north-west corner was occupied in 1995 by a fish processing factory alongside associated cranes. Today, however, those cranes have been entirely cleared from the quayside, and the site has been converted into a maritime museum paired with an open public plaza. Similarly, the north-east quadrant previously featured a cargo pier serving freight ships, whereas this stretch of shoreline now accommodates a newly constructed yacht marina and a ferry terminal. Running through the middle of the harbour, the central access corridor originally carried a freight railway line, yet the existing track has been retained and repurposed as a passenger tramway. Consequently, this northern and central redevelopment preserves and adapts key coastal and rail infrastructure while moving away from heavy industrial operations towards cultural heritage, recreational boating, and local public transport.",
+      "blanks": [
+        {
+          "start": 99,
+          "end": 122,
+          "answer": "fish processing factory",
+          "kind": "data",
+          "zh": "鱼类加工厂"
+        },
+        {
+          "start": 249,
+          "end": 263,
+          "answer": "converted into",
+          "kind": "collocation",
+          "zh": "改建为"
+        },
+        {
+          "start": 266,
+          "end": 281,
+          "answer": "maritime museum",
+          "kind": "data",
+          "zh": "海事博物馆"
+        },
+        {
+          "start": 373,
+          "end": 383,
+          "answer": "cargo pier",
+          "kind": "data",
+          "zh": "货运码头"
+        },
+        {
+          "start": 407,
+          "end": 414,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 672,
+          "end": 685,
+          "answer": "repurposed as",
+          "kind": "collocation",
+          "zh": "改造复用为"
+        },
+        {
+          "start": 707,
+          "end": 719,
+          "answer": "Consequently",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 824,
+          "end": 840,
+          "answer": "moving away from",
+          "kind": "collocation",
+          "zh": "摆脱转向"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0007#p4",
+      "role": "body2",
+      "zhSummary": "与北区相比，南区改造聚焦居住、餐饮与绿地空间。西南角木材仓储仓库被拆除，为新建滨水公寓与咖啡馆腾出空间。与此同时，东南未铺装货车停车场被清除，由步行公园和自行车道取代。综上，西南供居餐，而东南开辟为无车休闲区。",
+      "text": "In contrast to the maritime and transport focus in the north, redevelopment across the southern half of the harbour has centred on residential, hospitality, and green space amenities. In the south-west quadrant, all the timber storage warehouses that occupied the shoreline in 1995 have been demolished to make way for newly constructed waterfront apartments and cafes. Meanwhile, an equally marked transformation has taken place in the south-east sector, where an unpaved lorry park previously covered the ground in the earlier plan. That entire site has since been thoroughly cleared and replaced by a pedestrian park and a dedicated cycle track for walkers and cyclists. Taken together, the south-west now offers living and dining facilities, whereas the south-east has been opened up for traffic-free leisure, marking the southern district's decisive break from industrial depots and heavy vehicles.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 14,
+          "answer": "In contrast to",
+          "kind": "cohesion",
+          "zh": "与……相比"
+        },
+        {
+          "start": 220,
+          "end": 245,
+          "answer": "timber storage warehouses",
+          "kind": "data",
+          "zh": "木材仓储仓库"
+        },
+        {
+          "start": 306,
+          "end": 318,
+          "answer": "make way for",
+          "kind": "collocation",
+          "zh": "为……腾出空间"
+        },
+        {
+          "start": 465,
+          "end": 483,
+          "answer": "unpaved lorry park",
+          "kind": "data",
+          "zh": "未铺装货车停车场"
+        },
+        {
+          "start": 590,
+          "end": 601,
+          "answer": "replaced by",
+          "kind": "collocation",
+          "zh": "被……取代"
+        },
+        {
+          "start": 604,
+          "end": 619,
+          "answer": "pedestrian park",
+          "kind": "data",
+          "zh": "步行公园"
+        },
+        {
+          "start": 746,
+          "end": 753,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 778,
+          "end": 787,
+          "answer": "opened up",
+          "kind": "collocation",
+          "zh": "开辟开放"
+        }
+      ]
+    }
+  ],
+  "starter:write:0008": [
+    {
+      "paraId": "starter:write:0008#p1",
+      "role": "intro",
+      "zhSummary": "公共交通支出常引发激烈争论：政府是否应将财政资源投入铁路而非公路。尽管大都市走廊理应优先发展大容量公共交通，但完全忽视公路基础设施并不现实。因此，决策者须采取平衡方案，拓展城际列车的同时保留充足资金支持地方路线。",
+      "text": "Public transport spending frequently sparks intense debate over whether governments should channel fiscal resources into railways rather than roads. Although I strongly agree that heavily populated metropolitan corridors should prioritise mass transit, completely neglecting road infrastructure would be neither practical nor economically viable. Therefore, this essay will argue that policymakers must adopt a balanced approach, expanding train services between major cities while preserving sufficient funding for local and rural routes.",
+      "blanks": [
+        {
+          "start": 44,
+          "end": 58,
+          "answer": "intense debate",
+          "kind": "collocation",
+          "zh": "激烈争论"
+        },
+        {
+          "start": 91,
+          "end": 115,
+          "answer": "channel fiscal resources",
+          "kind": "collocation",
+          "zh": "将财政资源投入"
+        },
+        {
+          "start": 130,
+          "end": 141,
+          "answer": "rather than",
+          "kind": "cohesion",
+          "zh": "而不是"
+        },
+        {
+          "start": 149,
+          "end": 157,
+          "answer": "Although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 239,
+          "end": 251,
+          "answer": "mass transit",
+          "kind": "collocation",
+          "zh": "大容量公共交通"
+        },
+        {
+          "start": 275,
+          "end": 294,
+          "answer": "road infrastructure",
+          "kind": "collocation",
+          "zh": "公路基础设施"
+        },
+        {
+          "start": 347,
+          "end": 356,
+          "answer": "Therefore",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 411,
+          "end": 428,
+          "answer": "balanced approach",
+          "kind": "collocation",
+          "zh": "平衡方案"
+        },
+        {
+          "start": 476,
+          "end": 481,
+          "answer": "while",
+          "kind": "cohesion",
+          "zh": "同时"
+        },
+        {
+          "start": 493,
+          "end": 511,
+          "answer": "sufficient funding",
+          "kind": "collocation",
+          "zh": "充足资金"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0008#p2",
+      "role": "body1",
+      "zhSummary": "一方面，主要通勤干线理应优先投资铁路。单条电气化铁路运力堪比高速却占用少得多的土地；因此将客流转向高铁能缓解城际拥堵。此外，电动列车降低人均碳足迹。例如欧洲快线减轻城市空气污染，密集需求下投资铁路带来持久效益。",
+      "text": "On the one hand, there are compelling economic and environmental reasons to prioritise rail investment along major commuting routes. A single electrified railway line can move as many passengers as a multi-lane motorway while requiring far less land and generating fewer traffic bottlenecks. Consequently, shifting daily commuters from private cars onto high-speed trains helps alleviate intercity gridlock, enabling workers to travel reliably and boosting regional productivity. Furthermore, modern electric trains can draw upon renewable energy far more readily than petrol vehicles, substantially reducing carbon footprints per passenger across populated regions. For instance, heavily used express lines between European capitals absorb millions of annual journeys that would otherwise require costly motorway widening and intensify urban air pollution. Directing state capital towards modern railways delivers lasting benefits wherever dense commuter demand justifies the heavy initial construction costs.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 15,
+          "answer": "On the one hand",
+          "kind": "cohesion",
+          "zh": "一方面"
+        },
+        {
+          "start": 76,
+          "end": 102,
+          "answer": "prioritise rail investment",
+          "kind": "collocation",
+          "zh": "优先投资铁路"
+        },
+        {
+          "start": 236,
+          "end": 249,
+          "answer": "far less land",
+          "kind": "collocation",
+          "zh": "少得多的土地"
+        },
+        {
+          "start": 292,
+          "end": 304,
+          "answer": "Consequently",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 378,
+          "end": 406,
+          "answer": "alleviate intercity gridlock",
+          "kind": "collocation",
+          "zh": "缓解城际拥堵"
+        },
+        {
+          "start": 480,
+          "end": 491,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 609,
+          "end": 626,
+          "answer": "carbon footprints",
+          "kind": "collocation",
+          "zh": "碳足迹"
+        },
+        {
+          "start": 667,
+          "end": 679,
+          "answer": "For instance",
+          "kind": "cohesion",
+          "zh": "例如"
+        },
+        {
+          "start": 837,
+          "end": 856,
+          "answer": "urban air pollution",
+          "kind": "collocation",
+          "zh": "城市空气污染"
+        },
+        {
+          "start": 915,
+          "end": 931,
+          "answer": "lasting benefits",
+          "kind": "collocation",
+          "zh": "持久效益"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0008#p3",
+      "role": "body2",
+      "zhSummary": "另一方面，以牺牲公路网为代价将资金专投铁路忽视了轨道局限。列车仅连定点车站，而货车对最后一公里物流仍不可或缺。此外，应急服务依赖平坦道路救援。同样，稀疏乡村修铁路鲜少在财务上可行。结果，忽视养路会推高事故率。",
+      "text": "On the other hand, diverting public funds exclusively towards railways at the expense of road networks overlooks the structural limitations inherent in fixed rail tracks. Trains can only connect designated stations, whereas lorries and vans remain indispensable for last-mile logistics, especially when delivering perishable groceries directly to supermarkets, local restaurants, and private homes. In addition, vital emergency services such as ambulances, fire engines, and police vehicles depend entirely on smooth, well-maintained roads to reach residents rapidly during medical crises or natural disasters. Similarly, constructing railway lines across sparsely populated rural regions is seldom financially viable, leaving isolated villages heavily dependent on buses and private cars for daily mobility. As a result, neglecting ongoing road upkeep soon leads to crumbling surfaces, slower door-to-door freight, and higher accident rates, disproportionately harming remote households and small local businesses.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 17,
+          "answer": "On the other hand",
+          "kind": "cohesion",
+          "zh": "另一方面"
+        },
+        {
+          "start": 71,
+          "end": 88,
+          "answer": "at the expense of",
+          "kind": "collocation",
+          "zh": "以牺牲……为代价"
+        },
+        {
+          "start": 216,
+          "end": 223,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 266,
+          "end": 285,
+          "answer": "last-mile logistics",
+          "kind": "collocation",
+          "zh": "最后一公里物流"
+        },
+        {
+          "start": 399,
+          "end": 410,
+          "answer": "In addition",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 418,
+          "end": 436,
+          "answer": "emergency services",
+          "kind": "collocation",
+          "zh": "应急服务"
+        },
+        {
+          "start": 611,
+          "end": 620,
+          "answer": "Similarly",
+          "kind": "cohesion",
+          "zh": "同样"
+        },
+        {
+          "start": 699,
+          "end": 717,
+          "answer": "financially viable",
+          "kind": "collocation",
+          "zh": "在财务上可行"
+        },
+        {
+          "start": 809,
+          "end": 820,
+          "answer": "As a result",
+          "kind": "cohesion",
+          "zh": "结果"
+        },
+        {
+          "start": 927,
+          "end": 941,
+          "answer": "accident rates",
+          "kind": "collocation",
+          "zh": "事故率"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0008#p4",
+      "role": "conclusion",
+      "zhSummary": "总之，政府不应视铁路与公路为互斥选项，而是将其看作国家交通网络的互补支柱。具体而言，财政应倾斜繁忙城际走廊铁路，而养护预算须保障支线公路与地方物流。最终，达成务实预算平衡可在提升流动性的同时促进可持续经济增长。",
+      "text": "In conclusion, governments should not treat railways and roads as mutually exclusive choices, but rather as complementary pillars of an integrated national transport network. Specifically, public spending should favour high-capacity rail along busy intercity corridors, whereas steady maintenance budgets must preserve feeder roads and local logistics. Ultimately, policymakers who strike a pragmatic budgetary balance between trunk lines and regional routes can improve mobility while fostering sustainable economic growth.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 13,
+          "answer": "In conclusion",
+          "kind": "cohesion",
+          "zh": "总之"
+        },
+        {
+          "start": 94,
+          "end": 104,
+          "answer": "but rather",
+          "kind": "cohesion",
+          "zh": "而是"
+        },
+        {
+          "start": 147,
+          "end": 173,
+          "answer": "national transport network",
+          "kind": "collocation",
+          "zh": "国家交通网络"
+        },
+        {
+          "start": 175,
+          "end": 187,
+          "answer": "Specifically",
+          "kind": "cohesion",
+          "zh": "具体而言"
+        },
+        {
+          "start": 249,
+          "end": 268,
+          "answer": "intercity corridors",
+          "kind": "collocation",
+          "zh": "城际走廊"
+        },
+        {
+          "start": 270,
+          "end": 277,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 401,
+          "end": 418,
+          "answer": "budgetary balance",
+          "kind": "collocation",
+          "zh": "预算平衡"
+        },
+        {
+          "start": 480,
+          "end": 485,
+          "answer": "while",
+          "kind": "cohesion",
+          "zh": "同时"
+        },
+        {
+          "start": 496,
+          "end": 523,
+          "answer": "sustainable economic growth",
+          "kind": "collocation",
+          "zh": "可持续经济增长"
+        }
+      ]
+    }
+  ],
+  "starter:write:0009": [
+    {
+      "paraId": "starter:write:0009#p1",
+      "role": "intro",
+      "zhSummary": "许多现代行业越来越多地允许员工每周部分时间甚至长期远程办公。尽管这会引发协作摩擦并削弱团队凝聚力，此类局限可通过合理管理克服。因此，员工福祉、专注产出与企业效率的净收益远远超过居家办公的弊端。",
+      "text": "Across many modern industries, employers increasingly allow staff to work remotely for part of the week or even on a permanent basis. Although this shift can cause collaborative friction and undermine team cohesion, such limitations can be easily overcome through sensible management. Therefore, I firmly believe that the net benefits for employee welfare, focused productivity, and corporate efficiency far outweigh the drawbacks of homeworking.",
+      "blanks": [
+        {
+          "start": 41,
+          "end": 59,
+          "answer": "increasingly allow",
+          "kind": "collocation",
+          "zh": "越来越多地允许"
+        },
+        {
+          "start": 69,
+          "end": 82,
+          "answer": "work remotely",
+          "kind": "collocation",
+          "zh": "远程办公"
+        },
+        {
+          "start": 117,
+          "end": 132,
+          "answer": "permanent basis",
+          "kind": "collocation",
+          "zh": "永久性地"
+        },
+        {
+          "start": 134,
+          "end": 142,
+          "answer": "Although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 191,
+          "end": 214,
+          "answer": "undermine team cohesion",
+          "kind": "collocation",
+          "zh": "削弱团队凝聚力"
+        },
+        {
+          "start": 216,
+          "end": 232,
+          "answer": "such limitations",
+          "kind": "cohesion",
+          "zh": "此类局限"
+        },
+        {
+          "start": 285,
+          "end": 294,
+          "answer": "Therefore",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 322,
+          "end": 334,
+          "answer": "net benefits",
+          "kind": "collocation",
+          "zh": "净收益"
+        },
+        {
+          "start": 404,
+          "end": 416,
+          "answer": "far outweigh",
+          "kind": "collocation",
+          "zh": "远远超过"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0009#p2",
+      "role": "body1",
+      "zhSummary": "诚然，长期居家办公会削弱对初级员工的自发指导，使新人缺乏互动而难以寻求及时指导。此外，居家易模糊工作与生活边界，催生随时在线预期并引发倦怠。然而，雇主引入固定坐班与离线时段的混合办公模式即可防范。",
+      "text": "Admittedly, prolonged homeworking introduces genuine organisational challenges for modern firms, particularly with regard to early career progression and sustainable personal routines. Chief among these concerns is that physical separation can erode spontaneous mentorship for junior staff, who typically acquire tacit professional skills by observing experienced colleagues in shared offices. Without casual workplace interactions, new recruits frequently hesitate to seek timely guidance over formal video calls, which slows their integration into company culture and delays practical competence. Furthermore, performing tasks inside domestic spaces tends to blur the boundary between professional duties and private life, fostering an expectation of constant availability that eventually triggers emotional exhaustion and burnout. However, these weaknesses arise primarily from poorly managed remote arrangements and can be largely prevented when employers introduce hybrid working models featuring regular office days, structured feedback, and strict offline hours.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 10,
+          "answer": "Admittedly",
+          "kind": "cohesion",
+          "zh": "诚然"
+        },
+        {
+          "start": 244,
+          "end": 272,
+          "answer": "erode spontaneous mentorship",
+          "kind": "collocation",
+          "zh": "削弱自发指导"
+        },
+        {
+          "start": 277,
+          "end": 289,
+          "answer": "junior staff",
+          "kind": "collocation",
+          "zh": "初级员工"
+        },
+        {
+          "start": 469,
+          "end": 489,
+          "answer": "seek timely guidance",
+          "kind": "collocation",
+          "zh": "寻求及时指导"
+        },
+        {
+          "start": 599,
+          "end": 610,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 661,
+          "end": 678,
+          "answer": "blur the boundary",
+          "kind": "collocation",
+          "zh": "模糊边界"
+        },
+        {
+          "start": 753,
+          "end": 774,
+          "answer": "constant availability",
+          "kind": "collocation",
+          "zh": "随时在线"
+        },
+        {
+          "start": 834,
+          "end": 841,
+          "answer": "However",
+          "kind": "cohesion",
+          "zh": "然而"
+        },
+        {
+          "start": 970,
+          "end": 991,
+          "answer": "hybrid working models",
+          "kind": "collocation",
+          "zh": "混合办公模式"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0009#p3",
+      "role": "body2",
+      "zhSummary": "尽管存在可控担忧，远程办公优势分量更重。它消除无产出的日常通勤，省下两小时释放深度专注；因此居家更高效，而嘈杂办公室易分心。企业既能发掘跨地域的多元人才池吸引不愿昂贵搬迁的专家，此外还能削减商业租金。",
+      "text": "Despite these manageable concerns, the transformative advantages of flexible remote work carry greater weight for both individual employees and modern enterprises. Most notably, working from home can eliminate unproductive daily commuting, frequently reclaiming up to two hours each day that workers can redirect towards sleep, exercise, and deep focus. As a result, many professionals complete complex analytical tasks more accurately in quiet domestic settings, whereas noisy shared offices often fragment concentration through constant interruptions. At the organisational level, removing location barriers enables companies to tap into a geographically diverse talent pool, attracting highly skilled specialists who might otherwise decline roles requiring costly relocation. In addition, moving away from expensive urban premises allows businesses to reduce commercial rent and overhead costs, freeing substantial capital for staff training, digital upgrades, and sustained innovation.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7,
+          "answer": "Despite",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 89,
+          "end": 109,
+          "answer": "carry greater weight",
+          "kind": "collocation",
+          "zh": "分量更重"
+        },
+        {
+          "start": 210,
+          "end": 238,
+          "answer": "unproductive daily commuting",
+          "kind": "collocation",
+          "zh": "无产出的日常通勤"
+        },
+        {
+          "start": 342,
+          "end": 352,
+          "answer": "deep focus",
+          "kind": "collocation",
+          "zh": "深度专注"
+        },
+        {
+          "start": 354,
+          "end": 365,
+          "answer": "As a result",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 464,
+          "end": 471,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 642,
+          "end": 676,
+          "answer": "geographically diverse talent pool",
+          "kind": "collocation",
+          "zh": "跨地域的多元人才池"
+        },
+        {
+          "start": 760,
+          "end": 777,
+          "answer": "costly relocation",
+          "kind": "collocation",
+          "zh": "昂贵搬迁"
+        },
+        {
+          "start": 779,
+          "end": 790,
+          "answer": "In addition",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 855,
+          "end": 877,
+          "answer": "reduce commercial rent",
+          "kind": "collocation",
+          "zh": "削减商业租金"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0009#p4",
+      "role": "conclusion",
+      "zhSummary": "总之，尽管居家办公会削弱非正式指导并挤压个人边界，其优势仍大大超过弊端。在实践中，雇主采用每周两天让团队相聚的结构化混合办公制度即可弥补协作缺口。因此，保留灵活的远程选项并兼顾办公交流能带来持久收益。",
+      "text": "In conclusion, although homeworking can weaken informal mentoring and strain personal boundaries, its overall advantages greatly outweigh these drawbacks. In practice, most collaboration gaps can be readily bridged when employers adopt structured hybrid working arrangements that bring teams together for two days each week. Consequently, retaining flexible remote options while preserving purposeful office contact delivers lasting benefits for employee satisfaction, talent recruitment, and organisational resilience.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 13,
+          "answer": "In conclusion",
+          "kind": "cohesion",
+          "zh": "总之"
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "answer": "although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 121,
+          "end": 137,
+          "answer": "greatly outweigh",
+          "kind": "collocation",
+          "zh": "大大超过"
+        },
+        {
+          "start": 155,
+          "end": 166,
+          "answer": "In practice",
+          "kind": "cohesion",
+          "zh": "在实践中"
+        },
+        {
+          "start": 236,
+          "end": 274,
+          "answer": "structured hybrid working arrangements",
+          "kind": "collocation",
+          "zh": "结构化的混合办公制度"
+        },
+        {
+          "start": 280,
+          "end": 300,
+          "answer": "bring teams together",
+          "kind": "collocation",
+          "zh": "让团队相聚"
+        },
+        {
+          "start": 325,
+          "end": 337,
+          "answer": "Consequently",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 349,
+          "end": 372,
+          "answer": "flexible remote options",
+          "kind": "collocation",
+          "zh": "灵活的远程选项"
+        },
+        {
+          "start": 425,
+          "end": 441,
+          "answer": "lasting benefits",
+          "kind": "collocation",
+          "zh": "持久收益"
+        }
+      ]
+    }
+  ],
+  "starter:write:0010": [
+    {
+      "paraId": "starter:write:0010#p1",
+      "role": "intro",
+      "zhSummary": "大学首要目的备受争议：一派主张学位课程侧重职场准备，而另一派捍卫纯学术研究。尽管职业训练回应紧迫的经济现实，放弃求知欲会削弱批判性思维根基。在我看来，高校应夯实分析严谨性，并衔接象牙塔研究与产业需求。",
+      "text": "The primary purpose of universities remains deeply contested: some argue that degree programmes should prioritise workplace readiness, whereas others defend pure academic scholarship. Although vocational training responds to pressing economic realities, sacrificing intellectual curiosity would erode the foundation of critical thinking that distinguishes higher education from trade schools. In my view, tertiary institutions should cultivate transferable analytical rigour at their core while purposefully embedding career pathways that bridge ivory-tower research and industry demands.",
+      "blanks": [
+        {
+          "start": 4,
+          "end": 19,
+          "answer": "primary purpose",
+          "kind": "collocation",
+          "zh": "首要目的"
+        },
+        {
+          "start": 78,
+          "end": 95,
+          "answer": "degree programmes",
+          "kind": "collocation",
+          "zh": "学位课程"
+        },
+        {
+          "start": 135,
+          "end": 142,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 184,
+          "end": 192,
+          "answer": "Although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 225,
+          "end": 252,
+          "answer": "pressing economic realities",
+          "kind": "collocation",
+          "zh": "紧迫的经济现实"
+        },
+        {
+          "start": 319,
+          "end": 336,
+          "answer": "critical thinking",
+          "kind": "collocation",
+          "zh": "批判性思维"
+        },
+        {
+          "start": 393,
+          "end": 403,
+          "answer": "In my view",
+          "kind": "cohesion",
+          "zh": "在我看来"
+        },
+        {
+          "start": 457,
+          "end": 474,
+          "answer": "analytical rigour",
+          "kind": "collocation",
+          "zh": "分析严谨性"
+        },
+        {
+          "start": 571,
+          "end": 587,
+          "answer": "industry demands",
+          "kind": "collocation",
+          "zh": "产业需求"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0010#p2",
+      "role": "body1",
+      "zhSummary": "职业派论点植根于高昂财务投入：学费攀升使家庭期待高校为毕业生配备实用能力以还学贷。此外，技术革新重塑劳动力市场，雇主看重可迁移技能；例如，工科与医学实习能缓解严峻的技能短缺。因此，对接职场既保生计又提生产力。",
+      "text": "Advocates of a career-oriented curriculum present a compelling case rooted in the substantial financial investment required to obtain a university degree today. With tuition fees and living expenses climbing steadily across many countries, families understandably expect institutions to equip graduates with marketable competencies that enable them to repay student loans without prolonged hardship. Furthermore, rapid technological innovation constantly reshapes the labour market, meaning that employers increasingly favour applicants who already possess transferable skills such as data literacy, project management, and collaborative problem-solving. For instance, when engineering and medical faculties embed structured work placements into their courses, newly qualified professionals enter the workforce smoothly and help narrow acute skills shortages across vital sectors. Consequently, aligning higher education more closely with workplace expectations not only safeguards individual livelihoods but also strengthens national productivity and long-term economic competitiveness.",
+      "blanks": [
+        {
+          "start": 68,
+          "end": 77,
+          "answer": "rooted in",
+          "kind": "collocation",
+          "zh": "植根于"
+        },
+        {
+          "start": 94,
+          "end": 114,
+          "answer": "financial investment",
+          "kind": "collocation",
+          "zh": "财务投入"
+        },
+        {
+          "start": 166,
+          "end": 178,
+          "answer": "tuition fees",
+          "kind": "collocation",
+          "zh": "学费"
+        },
+        {
+          "start": 287,
+          "end": 307,
+          "answer": "equip graduates with",
+          "kind": "collocation",
+          "zh": "为毕业生配备"
+        },
+        {
+          "start": 400,
+          "end": 411,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 468,
+          "end": 481,
+          "answer": "labour market",
+          "kind": "collocation",
+          "zh": "劳动力市场"
+        },
+        {
+          "start": 655,
+          "end": 667,
+          "answer": "For instance",
+          "kind": "cohesion",
+          "zh": "例如"
+        },
+        {
+          "start": 836,
+          "end": 858,
+          "answer": "acute skills shortages",
+          "kind": "collocation",
+          "zh": "严峻的技能短缺"
+        },
+        {
+          "start": 881,
+          "end": 893,
+          "answer": "Consequently",
+          "kind": "cohesion",
+          "zh": "因此"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0010#p3",
+      "role": "body2",
+      "zhSummary": "另一方面，纯学术派主张独立于商业利益开展基础探索。历史、哲学与理论物理虽无即时回报，却是科学突破之源，诸多技术源自无即时实际应用的实验室发现。此外，过窄职训在快速自动化中易过时；相比之下，抽象思辨更助适应变迁。",
+      "text": "On the other hand, proponents of pure scholarship maintain that universities fulfil their highest civic duty when scholars pursue foundational inquiry independent of commercial gain. Disciplines such as history, philosophy, and theoretical physics rarely generate immediate financial returns, yet they consistently lay the conceptual groundwork for transformative scientific breakthroughs and informed democratic debate. Indeed, many landmark modern technologies, ranging from quantum computing to advanced medical imaging, emerged directly from curiosity-driven laboratory discoveries whose practical applications were entirely unforeseeable at the time. Moreover, supporters of traditional academia rightly warn that overly narrow vocational training carries a serious hidden risk, because highly specialised technical routines can swiftly become obsolete amid rapid automation. By contrast, rigorous grounding in abstract reasoning, historical awareness, and ethical reflection prepares students to adapt across shifting industries while preserving society's long-term intellectual and cultural heritage.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 17,
+          "answer": "On the other hand",
+          "kind": "cohesion",
+          "zh": "另一方面"
+        },
+        {
+          "start": 123,
+          "end": 150,
+          "answer": "pursue foundational inquiry",
+          "kind": "collocation",
+          "zh": "开展基础探索"
+        },
+        {
+          "start": 228,
+          "end": 247,
+          "answer": "theoretical physics",
+          "kind": "collocation",
+          "zh": "理论物理"
+        },
+        {
+          "start": 364,
+          "end": 388,
+          "answer": "scientific breakthroughs",
+          "kind": "collocation",
+          "zh": "科学突破"
+        },
+        {
+          "start": 563,
+          "end": 585,
+          "answer": "laboratory discoveries",
+          "kind": "collocation",
+          "zh": "实验室发现"
+        },
+        {
+          "start": 592,
+          "end": 614,
+          "answer": "practical applications",
+          "kind": "collocation",
+          "zh": "实际应用"
+        },
+        {
+          "start": 656,
+          "end": 664,
+          "answer": "Moreover",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 858,
+          "end": 879,
+          "answer": "amid rapid automation",
+          "kind": "collocation",
+          "zh": "在快速自动化中"
+        },
+        {
+          "start": 881,
+          "end": 892,
+          "answer": "By contrast",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0010#p4",
+      "role": "conclusion",
+      "zhSummary": "总而言之，高等教育虽不能忽视就业前景，但将大学变成短期技术学院实属误区。相反，培养独立研究与思辨能力才是在技术剧变中最持久的职业优势。归根结底，高校应守护严谨的学术探索，并在核心学习之外提供实践工作经验。",
+      "text": "In conclusion, although higher education cannot overlook graduates' employment prospects, turning universities into short-term technical colleges would prove deeply misguided. Instead, cultivating independent research skills and critical reasoning provides the most durable career advantage in a modern economy reshaped by relentless technological disruption. Ultimately, leading institutions serve both students and society best when they protect rigorous academic inquiry at the heart of every degree while offering practical work experience alongside core study.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 13,
+          "answer": "In conclusion",
+          "kind": "cohesion",
+          "zh": "总而言之"
+        },
+        {
+          "start": 68,
+          "end": 88,
+          "answer": "employment prospects",
+          "kind": "collocation",
+          "zh": "就业前景"
+        },
+        {
+          "start": 127,
+          "end": 145,
+          "answer": "technical colleges",
+          "kind": "collocation",
+          "zh": "技术学院"
+        },
+        {
+          "start": 176,
+          "end": 183,
+          "answer": "Instead",
+          "kind": "cohesion",
+          "zh": "相反"
+        },
+        {
+          "start": 197,
+          "end": 217,
+          "answer": "independent research",
+          "kind": "collocation",
+          "zh": "独立研究"
+        },
+        {
+          "start": 266,
+          "end": 290,
+          "answer": "durable career advantage",
+          "kind": "collocation",
+          "zh": "持久的职业优势"
+        },
+        {
+          "start": 360,
+          "end": 370,
+          "answer": "Ultimately",
+          "kind": "cohesion",
+          "zh": "归根结底"
+        },
+        {
+          "start": 448,
+          "end": 473,
+          "answer": "rigorous academic inquiry",
+          "kind": "collocation",
+          "zh": "严谨的学术探索"
+        },
+        {
+          "start": 518,
+          "end": 543,
+          "answer": "practical work experience",
+          "kind": "collocation",
+          "zh": "实践工作经验"
+        }
+      ]
+    }
+  ],
+  "starter:write:0011": [
+    {
+      "paraId": "starter:write:0011#p1",
+      "role": "intro",
+      "zhSummary": "城市拥堵与恶化的空气质量促使多国提高燃油税。尽管高油价可对浪费性驾车产生经济威慑，但单靠征税绝非最佳方案。若无平价公交与清洁能源补贴，惩罚性税收既低效又不公。相反，政策应结合价格信号与绿色基建投资。",
+      "text": "Worsening urban congestion and deteriorating air quality have prompted many governments to consider steep increases in fuel duty. While higher petrol prices can act as a financial deterrent against wasteful driving, I strongly disagree that taxation alone represents the best solution. Without affordable public transport and targeted clean energy subsidies, relying solely on punitive levies proves both ineffective and socially unfair. Instead, policymakers should pair price signals with sustained investment in green infrastructure to achieve lasting environmental gains.",
+      "blanks": [
+        {
+          "start": 10,
+          "end": 26,
+          "answer": "urban congestion",
+          "kind": "collocation",
+          "zh": "城市拥堵"
+        },
+        {
+          "start": 31,
+          "end": 56,
+          "answer": "deteriorating air quality",
+          "kind": "collocation",
+          "zh": "恶化的空气质量"
+        },
+        {
+          "start": 130,
+          "end": 135,
+          "answer": "While",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 170,
+          "end": 189,
+          "answer": "financial deterrent",
+          "kind": "collocation",
+          "zh": "经济威慑"
+        },
+        {
+          "start": 198,
+          "end": 214,
+          "answer": "wasteful driving",
+          "kind": "collocation",
+          "zh": "浪费性驾车"
+        },
+        {
+          "start": 335,
+          "end": 357,
+          "answer": "clean energy subsidies",
+          "kind": "collocation",
+          "zh": "清洁能源补贴"
+        },
+        {
+          "start": 377,
+          "end": 392,
+          "answer": "punitive levies",
+          "kind": "collocation",
+          "zh": "惩罚性税收"
+        },
+        {
+          "start": 438,
+          "end": 445,
+          "answer": "Instead",
+          "kind": "cohesion",
+          "zh": "相反"
+        },
+        {
+          "start": 472,
+          "end": 485,
+          "answer": "price signals",
+          "kind": "collocation",
+          "zh": "价格信号"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0011#p2",
+      "role": "body1",
+      "zhSummary": "首先，在公共交通覆盖不足的郊区，驾车呈现低价格弹性，因此单靠加税难令远郊上班族弃车。此外，高燃油税给低收入家庭造成不成比例的负担，富人轻松应对，而困难家庭面临严重的经济困难。结果，拥堵与尾气排放难改观。",
+      "text": "To begin with, raising fuel taxes alone rarely reduces overall traffic volumes because private car travel remains an unavoidable daily necessity for millions of residents. In suburban and rural districts with sparse public transport coverage, commuting by car consistently exhibits low price elasticity. Consequently, employees living far from major employment centres cannot simply abandon their vehicles when petrol becomes more expensive, as reliable bus, tram, and rail links do not exist. Furthermore, steep fuel duties impose a disproportionate burden on low-income households, who must devote a far larger share of their wages to essential travel than affluent motorists. Wealthy drivers can easily absorb higher pump costs without changing their routines, whereas struggling families face severe financial hardship. As a result, punitive taxation penalises ordinary workers while leaving peak road congestion and harmful exhaust emissions largely unchanged.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 13,
+          "answer": "To begin with",
+          "kind": "cohesion",
+          "zh": "首先"
+        },
+        {
+          "start": 216,
+          "end": 241,
+          "answer": "public transport coverage",
+          "kind": "collocation",
+          "zh": "公共交通覆盖"
+        },
+        {
+          "start": 282,
+          "end": 302,
+          "answer": "low price elasticity",
+          "kind": "collocation",
+          "zh": "低价格弹性"
+        },
+        {
+          "start": 304,
+          "end": 316,
+          "answer": "Consequently",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 494,
+          "end": 505,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 525,
+          "end": 557,
+          "answer": "impose a disproportionate burden",
+          "kind": "collocation",
+          "zh": "造成不成比例的负担"
+        },
+        {
+          "start": 764,
+          "end": 771,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 797,
+          "end": 822,
+          "answer": "severe financial hardship",
+          "kind": "collocation",
+          "zh": "严重的经济困难"
+        },
+        {
+          "start": 824,
+          "end": 835,
+          "answer": "As a result",
+          "kind": "cohesion",
+          "zh": "结果"
+        },
+        {
+          "start": 929,
+          "end": 946,
+          "answer": "exhaust emissions",
+          "kind": "collocation",
+          "zh": "尾气排放"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0011#p3",
+      "role": "body2",
+      "zhSummary": "相比之下，加税须配定向绿色投资。具体而言，应将燃油税收入专款专用，扩建地铁公交，提供切实可行的低碳替代方案。此外，须建快速充电站并研发电池。例如，一体化铁路网可降低汽车依赖。归根结底，绿色出行更便捷才有效。",
+      "text": "By contrast, a comprehensive strategy that combines fuel taxation with targeted green investment tackles both congestion and pollution at their root. Specifically, governments should earmark fuel tax revenues to expand metro lines, modernise electric bus fleets, and subsidise off-peak commuter fares. Once frequent, punctual, and affordable services reach outer neighbourhoods, everyday commuters finally gain viable low-carbon alternatives to private car ownership. In addition, public funding must accelerate the deployment of rapid charging stations and support research into clean battery technology, making electric vehicles genuinely accessible to average motorists. For instance, cities that reinvest transport levies into integrated rail networks and safe cycle lanes consistently record steep drops in car dependency alongside cleaner urban air. Ultimately, citizens only abandon petrol cars at scale when sustainable travel options feel faster, cheaper, and more convenient than driving alone.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 11,
+          "answer": "By contrast",
+          "kind": "cohesion",
+          "zh": "相比之下"
+        },
+        {
+          "start": 71,
+          "end": 96,
+          "answer": "targeted green investment",
+          "kind": "collocation",
+          "zh": "定向绿色投资"
+        },
+        {
+          "start": 150,
+          "end": 162,
+          "answer": "Specifically",
+          "kind": "cohesion",
+          "zh": "具体而言"
+        },
+        {
+          "start": 183,
+          "end": 208,
+          "answer": "earmark fuel tax revenues",
+          "kind": "collocation",
+          "zh": "将燃油税收入专款专用"
+        },
+        {
+          "start": 411,
+          "end": 441,
+          "answer": "viable low-carbon alternatives",
+          "kind": "collocation",
+          "zh": "切实可行的低碳替代方案"
+        },
+        {
+          "start": 468,
+          "end": 479,
+          "answer": "In addition",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 530,
+          "end": 553,
+          "answer": "rapid charging stations",
+          "kind": "collocation",
+          "zh": "快速充电站"
+        },
+        {
+          "start": 674,
+          "end": 686,
+          "answer": "For instance",
+          "kind": "cohesion",
+          "zh": "例如"
+        },
+        {
+          "start": 731,
+          "end": 755,
+          "answer": "integrated rail networks",
+          "kind": "collocation",
+          "zh": "一体化铁路网"
+        },
+        {
+          "start": 856,
+          "end": 866,
+          "answer": "Ultimately",
+          "kind": "cohesion",
+          "zh": "归根结底"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0011#p4",
+      "role": "conclusion",
+      "zhSummary": "总之，尽管燃料税能传递市场信号，但它绝非治理拥堵与污染的单一良方。若缺乏公交与清洁技术的同步投资，高额汽油税只会惩罚普通通勤者，难以实现持久的减排。因此，必须结合财政惩罚与绿色基建激励，根治拥堵与城市雾霾。",
+      "text": "In conclusion, although raising fossil fuel taxes sends a useful market signal, it is far from the best remedy on its own for growing congestion and air pollution. Without parallel investment in reliable public transport and clean technology, higher petrol duties merely penalise ordinary commuters while failing to deliver lasting emission cuts. Therefore, policymakers must combine fiscal penalties with bold green infrastructure incentives to resolve chronic gridlock and urban smog permanently.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 13,
+          "answer": "In conclusion",
+          "kind": "cohesion",
+          "zh": "总之"
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "answer": "although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 65,
+          "end": 78,
+          "answer": "market signal",
+          "kind": "collocation",
+          "zh": "市场信号"
+        },
+        {
+          "start": 172,
+          "end": 191,
+          "answer": "parallel investment",
+          "kind": "collocation",
+          "zh": "同步投资"
+        },
+        {
+          "start": 250,
+          "end": 263,
+          "answer": "petrol duties",
+          "kind": "collocation",
+          "zh": "汽油税"
+        },
+        {
+          "start": 324,
+          "end": 345,
+          "answer": "lasting emission cuts",
+          "kind": "collocation",
+          "zh": "持久的减排"
+        },
+        {
+          "start": 347,
+          "end": 356,
+          "answer": "Therefore",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 384,
+          "end": 400,
+          "answer": "fiscal penalties",
+          "kind": "collocation",
+          "zh": "财政惩罚"
+        },
+        {
+          "start": 411,
+          "end": 442,
+          "answer": "green infrastructure incentives",
+          "kind": "collocation",
+          "zh": "绿色基建激励"
+        }
+      ]
+    }
+  ],
+  "starter:write:0012": [
+    {
+      "paraId": "starter:write:0012#p1",
+      "role": "intro",
+      "zhSummary": "快速城市化加剧了保护历史建筑与解决严峻住房短缺的紧张矛盾。尽管将整个老旧街区冻结在过去看似可敬，但在居民难以找到负担得起的住房时极不明智。相反，规划者应采取选择性保护与适应性改造，守护地标，同时审慎重建破败住宅。",
+      "text": "Rapid urbanisation across expanding metropolises has intensified the tension between conserving historic architecture and resolving severe housing shortages in central districts. Although freezing entire older neighbourhoods in time may seem admirable, such rigidity proves deeply misguided when millions of residents struggle to find affordable homes. Instead, municipal planners should adopt selective preservation and adaptive reuse, strictly safeguarding architectural landmarks while permitting the careful redevelopment of dilapidated and structurally obsolete dwellings.",
+      "blanks": [
+        {
+          "start": 53,
+          "end": 64,
+          "answer": "intensified",
+          "kind": "collocation",
+          "zh": "加剧"
+        },
+        {
+          "start": 69,
+          "end": 76,
+          "answer": "tension",
+          "kind": "collocation",
+          "zh": "紧张矛盾"
+        },
+        {
+          "start": 132,
+          "end": 156,
+          "answer": "severe housing shortages",
+          "kind": "collocation",
+          "zh": "严峻的住房短缺"
+        },
+        {
+          "start": 179,
+          "end": 187,
+          "answer": "Although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 274,
+          "end": 290,
+          "answer": "deeply misguided",
+          "kind": "collocation",
+          "zh": "极不明智"
+        },
+        {
+          "start": 335,
+          "end": 351,
+          "answer": "affordable homes",
+          "kind": "collocation",
+          "zh": "负担得起的住房"
+        },
+        {
+          "start": 353,
+          "end": 360,
+          "answer": "Instead",
+          "kind": "cohesion",
+          "zh": "相反"
+        },
+        {
+          "start": 394,
+          "end": 416,
+          "answer": "selective preservation",
+          "kind": "collocation",
+          "zh": "选择性保护"
+        },
+        {
+          "start": 421,
+          "end": 435,
+          "answer": "adaptive reuse",
+          "kind": "collocation",
+          "zh": "适应性改造"
+        },
+        {
+          "start": 483,
+          "end": 488,
+          "answer": "while",
+          "kind": "cohesion",
+          "zh": "同时"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0012#p2",
+      "role": "body1",
+      "zhSummary": "历史地标承载不可替代的建筑遗产并维系文化延续性。古建培育城市认同感，避免城市沦为千篇一律的水泥森林。此外，保护区带动文化旅游，例如爱丁堡古街带来市政收入。古建推平后无法复原，因此短期盈利绝不能造成永久损失。",
+      "text": "There are compelling grounds for strictly protecting prominent historic landmarks, as these structures embody irreplaceable architectural heritage that anchors cultural continuity across successive generations. Centuries-old guildhalls, cathedrals, and public squares foster a shared sense of civic identity among diverse residents, thereby preventing rapidly expanding cities from becoming homogeneous concrete jungles. Furthermore, well-maintained conservation areas serve as vital engines of cultural tourism, attracting domestic and overseas travellers who consistently sustain local museums, bookshops, and independent craftspeople. For instance, the Georgian terraces and medieval lanes of Edinburgh draw millions of international visitors every year, generating dependable municipal revenue that helps finance essential public services and transport infrastructure. Above all, once treasured monuments are razed to the ground, their historical authenticity cannot be recreated; consequently, short-term commercial profits can never justify the permanent loss of a city's living history.",
+      "blanks": [
+        {
+          "start": 103,
+          "end": 146,
+          "answer": "embody irreplaceable architectural heritage",
+          "kind": "collocation",
+          "zh": "承载不可替代的建筑遗产"
+        },
+        {
+          "start": 160,
+          "end": 179,
+          "answer": "cultural continuity",
+          "kind": "collocation",
+          "zh": "文化延续性"
+        },
+        {
+          "start": 293,
+          "end": 307,
+          "answer": "civic identity",
+          "kind": "collocation",
+          "zh": "城市认同感"
+        },
+        {
+          "start": 403,
+          "end": 419,
+          "answer": "concrete jungles",
+          "kind": "collocation",
+          "zh": "水泥森林"
+        },
+        {
+          "start": 421,
+          "end": 432,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 495,
+          "end": 511,
+          "answer": "cultural tourism",
+          "kind": "collocation",
+          "zh": "文化旅游"
+        },
+        {
+          "start": 638,
+          "end": 650,
+          "answer": "For instance",
+          "kind": "cohesion",
+          "zh": "例如"
+        },
+        {
+          "start": 780,
+          "end": 797,
+          "answer": "municipal revenue",
+          "kind": "collocation",
+          "zh": "市政收入"
+        },
+        {
+          "start": 985,
+          "end": 997,
+          "answer": "consequently",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 1051,
+          "end": 1065,
+          "answer": "permanent loss",
+          "kind": "collocation",
+          "zh": "永久损失"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0012#p3",
+      "role": "body2",
+      "zhSummary": "另一方面，盲目保留旧楼难以缓解严峻的城市住房短缺。普通旧房历史价值极低，却占稀缺市中心土地，因此加剧日常交通拥堵。然而，可对遗产立面实施适应性复用并建高密度公寓。这一平衡折中方案兼顾容量与风貌，而拆除仅限危房。",
+      "text": "On the other hand, preserving every ageing building indiscriminately undermines ordinary citizens' fundamental right to affordable homes and fails to alleviate acute urban housing shortages in booming cities. Many crumbling concrete tenements and decaying terraces possess minimal historical value and lack adequate ventilation, thermal insulation, and seismic resilience, yet they occupy scarce central land near public transport hubs. As a result, leaving such substandard dwellings untouched severely restricts residential supply, drives younger families into distant commuter suburbs, and worsens daily traffic congestion across metropolitan corridors. However, contemporary redevelopment need not erase neighbourhood character, as skilled architects can embrace adaptive reuse of heritage facades while constructing safe and modern high-density flats directly behind them. This balanced compromise expands city-centre accommodation without sacrificing local architectural charm, whereas outright demolition remains appropriate only for dilapidated properties that have deteriorated beyond economic repair.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 17,
+          "answer": "On the other hand",
+          "kind": "cohesion",
+          "zh": "另一方面"
+        },
+        {
+          "start": 160,
+          "end": 189,
+          "answer": "acute urban housing shortages",
+          "kind": "collocation",
+          "zh": "严峻的城市住房短缺"
+        },
+        {
+          "start": 273,
+          "end": 297,
+          "answer": "minimal historical value",
+          "kind": "collocation",
+          "zh": "极低的历史价值"
+        },
+        {
+          "start": 389,
+          "end": 408,
+          "answer": "scarce central land",
+          "kind": "collocation",
+          "zh": "稀缺的市中心土地"
+        },
+        {
+          "start": 437,
+          "end": 448,
+          "answer": "As a result",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 601,
+          "end": 625,
+          "answer": "daily traffic congestion",
+          "kind": "collocation",
+          "zh": "日常交通拥堵"
+        },
+        {
+          "start": 657,
+          "end": 664,
+          "answer": "However",
+          "kind": "cohesion",
+          "zh": "然而"
+        },
+        {
+          "start": 767,
+          "end": 781,
+          "answer": "adaptive reuse",
+          "kind": "collocation",
+          "zh": "适应性复用"
+        },
+        {
+          "start": 883,
+          "end": 902,
+          "answer": "balanced compromise",
+          "kind": "collocation",
+          "zh": "平衡折中方案"
+        },
+        {
+          "start": 984,
+          "end": 991,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0012#p4",
+      "role": "conclusion",
+      "zhSummary": "综上所述，面临严峻住房压力的城市应以分级评估框架取代一刀切规定。具体而言，不可替代的地标应获永久保护，而破败过时建筑应审慎重建或立面保留。归根结底，唯有这一平衡策略才能兼顾城市记忆，为子孙后代留下宜居社区。",
+      "text": "In conclusion, rapidly growing cities facing severe housing pressures must replace blunt blanket rules with a tiered assessment framework grounded in historical and structural merit. Specifically, irreplaceable landmarks deserve permanent protection, whereas decayed and obsolete buildings should undergo sensitive redevelopment or facade retention paired with modern interiors. Ultimately, only such a balanced strategy can honour each city's collective memory while delivering liveable and affordable neighbourhoods for future generations to inherit.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 13,
+          "answer": "In conclusion",
+          "kind": "cohesion",
+          "zh": "综上所述"
+        },
+        {
+          "start": 52,
+          "end": 69,
+          "answer": "housing pressures",
+          "kind": "collocation",
+          "zh": "住房压力"
+        },
+        {
+          "start": 117,
+          "end": 137,
+          "answer": "assessment framework",
+          "kind": "collocation",
+          "zh": "评估框架"
+        },
+        {
+          "start": 229,
+          "end": 249,
+          "answer": "permanent protection",
+          "kind": "collocation",
+          "zh": "永久保护"
+        },
+        {
+          "start": 251,
+          "end": 258,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 332,
+          "end": 348,
+          "answer": "facade retention",
+          "kind": "collocation",
+          "zh": "立面保留"
+        },
+        {
+          "start": 379,
+          "end": 389,
+          "answer": "Ultimately",
+          "kind": "cohesion",
+          "zh": "归根结底"
+        },
+        {
+          "start": 403,
+          "end": 420,
+          "answer": "balanced strategy",
+          "kind": "collocation",
+          "zh": "平衡策略"
+        },
+        {
+          "start": 522,
+          "end": 540,
+          "answer": "future generations",
+          "kind": "collocation",
+          "zh": "子孙后代"
+        }
+      ]
+    }
+  ],
+  "starter:write:0013": [
+    {
+      "paraId": "starter:write:0013#p1",
+      "role": "intro",
+      "zhSummary": "尽管监禁意在震慑犯罪，司法体系仍面临高再犯率难题。这主要源于技能脱节与劳动力市场中的社会污名。然而，狱内认证职业培训与就业帮扶可减少再犯。因此，破解这些障碍对促进平稳重新融入社会至关重要。",
+      "text": "Although imprisonment is meant to deter crime, many justice systems continue to grapple with high rates of recidivism among released prisoners. In my view, this problem stems primarily from outdated workplace skills and entrenched social stigma in the labour market. However, governments can reduce further offending effectively by delivering accredited vocational training behind bars alongside targeted employment assistance after release. Consequently, addressing both skill gaps and employer prejudice is essential to facilitate smooth reintegration into society.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 8,
+          "answer": "Although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 93,
+          "end": 117,
+          "answer": "high rates of recidivism",
+          "kind": "collocation",
+          "zh": "高再犯率"
+        },
+        {
+          "start": 169,
+          "end": 189,
+          "answer": "stems primarily from",
+          "kind": "collocation",
+          "zh": "主要源于"
+        },
+        {
+          "start": 231,
+          "end": 244,
+          "answer": "social stigma",
+          "kind": "collocation",
+          "zh": "社会污名"
+        },
+        {
+          "start": 267,
+          "end": 274,
+          "answer": "However",
+          "kind": "cohesion",
+          "zh": "然而"
+        },
+        {
+          "start": 343,
+          "end": 373,
+          "answer": "accredited vocational training",
+          "kind": "collocation",
+          "zh": "认证职业培训"
+        },
+        {
+          "start": 405,
+          "end": 426,
+          "answer": "employment assistance",
+          "kind": "collocation",
+          "zh": "就业帮扶"
+        },
+        {
+          "start": 442,
+          "end": 454,
+          "answer": "Consequently",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 522,
+          "end": 553,
+          "answer": "facilitate smooth reintegration",
+          "kind": "collocation",
+          "zh": "促进平稳重新融入"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0013#p2",
+      "role": "body1",
+      "zhSummary": "出狱人员重蹈覆辙有两大成因。首先，长期监禁使其与数字经济脱节并缺乏实用技能，因此难以合法谋生。此外，犯罪记录带来根深蒂固的社会污名，令求职屡屡碰壁。结果，经济绝望迫使其重回犯罪圈子。",
+      "text": "Two closely linked factors explain why so many former prisoners fall back into offending soon after completing their custodial sentences. First, prolonged incarceration cuts inmates off from a rapidly evolving digital economy, leaving them without the practical skills increasingly demanded by modern employers. Consequently, many people emerge from years behind bars unable to operate everyday workplace software, meet industry standards, or earn a living through lawful work. Furthermore, even reformed prisoners who actively search for legitimate employment routinely face entrenched social stigma in the job market because of their criminal records. Many hiring managers automatically screen out applicants who disclose past convictions, exposing former inmates to repeated rejections regardless of their genuine willingness to change. As a result, mounting financial desperation and social isolation frequently push marginalised individuals back towards former criminal networks simply to meet basic needs.",
+      "blanks": [
+        {
+          "start": 64,
+          "end": 78,
+          "answer": "fall back into",
+          "kind": "collocation",
+          "zh": "重蹈……覆辙"
+        },
+        {
+          "start": 138,
+          "end": 143,
+          "answer": "First",
+          "kind": "cohesion",
+          "zh": "首先"
+        },
+        {
+          "start": 210,
+          "end": 225,
+          "answer": "digital economy",
+          "kind": "collocation",
+          "zh": "数字经济"
+        },
+        {
+          "start": 312,
+          "end": 324,
+          "answer": "Consequently",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 443,
+          "end": 456,
+          "answer": "earn a living",
+          "kind": "collocation",
+          "zh": "谋生"
+        },
+        {
+          "start": 478,
+          "end": 489,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 576,
+          "end": 600,
+          "answer": "entrenched social stigma",
+          "kind": "collocation",
+          "zh": "根深蒂固的社会污名"
+        },
+        {
+          "start": 769,
+          "end": 788,
+          "answer": "repeated rejections",
+          "kind": "collocation",
+          "zh": "屡屡碰壁"
+        },
+        {
+          "start": 840,
+          "end": 851,
+          "answer": "As a result",
+          "kind": "cohesion",
+          "zh": "结果"
+        },
+        {
+          "start": 966,
+          "end": 983,
+          "answer": "criminal networks",
+          "kind": "collocation",
+          "zh": "犯罪圈子"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0013#p3",
+      "role": "body2",
+      "zhSummary": "为解决根本原因，狱内改造与出狱帮扶须并行。首先，监狱应设电工、编程等认证职业培训；此外，应配套心理辅导。同样地，应向雇佣轻罪者的企业提供税收激励，并建社区中途宿舍。因此，此举可助其永久重新融入社会。",
+      "text": "To address the root causes effectively, justice systems should pair meaningful rehabilitation inside prisons with targeted transition measures once inmates are released. To begin with, prisons should deliver accredited vocational training in practical fields such as electrical work, computer programming, and logistics so that inmates acquire recognised credentials. In addition, combining these programmes with tailored psychological counselling helps prisoners manage anger, overcome substance abuse, and rebuild discipline before returning to everyday life. Equally, governments can counter employer prejudice by granting transitional tax incentives to private companies that recruit released prisoners convicted of minor offences. Meanwhile, investing in community halfway houses provides newly released individuals with stable accommodation, career mentoring, and close supervision during their first months outside. Therefore, linking prison education with workplace support lowers hiring risks for employers and enables former inmates to reintegrate into society permanently.",
+      "blanks": [
+        {
+          "start": 3,
+          "end": 26,
+          "answer": "address the root causes",
+          "kind": "collocation",
+          "zh": "解决根本原因"
+        },
+        {
+          "start": 170,
+          "end": 183,
+          "answer": "To begin with",
+          "kind": "cohesion",
+          "zh": "首先"
+        },
+        {
+          "start": 208,
+          "end": 238,
+          "answer": "accredited vocational training",
+          "kind": "collocation",
+          "zh": "认证职业培训"
+        },
+        {
+          "start": 368,
+          "end": 379,
+          "answer": "In addition",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 422,
+          "end": 447,
+          "answer": "psychological counselling",
+          "kind": "collocation",
+          "zh": "心理辅导"
+        },
+        {
+          "start": 562,
+          "end": 569,
+          "answer": "Equally",
+          "kind": "cohesion",
+          "zh": "同样地"
+        },
+        {
+          "start": 639,
+          "end": 653,
+          "answer": "tax incentives",
+          "kind": "collocation",
+          "zh": "税收激励"
+        },
+        {
+          "start": 770,
+          "end": 784,
+          "answer": "halfway houses",
+          "kind": "collocation",
+          "zh": "中途宿舍"
+        },
+        {
+          "start": 923,
+          "end": 932,
+          "answer": "Therefore",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 1046,
+          "end": 1070,
+          "answer": "reintegrate into society",
+          "kind": "collocation",
+          "zh": "重新融入社会"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0013#p4",
+      "role": "conclusion",
+      "zhSummary": "综上所述，持续再犯主要源于缺乏技能与劳动力市场偏见。尽管惩罚对维护正义至关重要，但缺乏培训与就业激励时，严刑难以遏制再犯率。归根结底，唯有将追责与全面再融入并重，才能打破边缘化恶性循环并保护公共安全。",
+      "text": "In conclusion, persistent offending among released prisoners is driven primarily by a lack of skills and enduring prejudice within the labour market. Although custodial punishment remains essential to uphold justice, harsher sentences alone will fail to curb recidivism without structured training and workplace incentives. Ultimately, only by giving equal weight to accountability and full reintegration can communities break the vicious circle of marginalisation and protect public safety.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 13,
+          "answer": "In conclusion",
+          "kind": "cohesion",
+          "zh": "综上所述"
+        },
+        {
+          "start": 84,
+          "end": 100,
+          "answer": "a lack of skills",
+          "kind": "collocation",
+          "zh": "缺乏技能"
+        },
+        {
+          "start": 135,
+          "end": 148,
+          "answer": "labour market",
+          "kind": "collocation",
+          "zh": "劳动力市场"
+        },
+        {
+          "start": 150,
+          "end": 158,
+          "answer": "Although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 201,
+          "end": 215,
+          "answer": "uphold justice",
+          "kind": "collocation",
+          "zh": "维护正义"
+        },
+        {
+          "start": 254,
+          "end": 269,
+          "answer": "curb recidivism",
+          "kind": "collocation",
+          "zh": "遏制再犯率"
+        },
+        {
+          "start": 324,
+          "end": 334,
+          "answer": "Ultimately",
+          "kind": "cohesion",
+          "zh": "归根结底"
+        },
+        {
+          "start": 421,
+          "end": 445,
+          "answer": "break the vicious circle",
+          "kind": "collocation",
+          "zh": "打破恶性循环"
+        },
+        {
+          "start": 477,
+          "end": 490,
+          "answer": "public safety",
+          "kind": "collocation",
+          "zh": "公共安全"
+        }
+      ]
+    }
+  ],
+  "starter:write:0014": [
+    {
+      "paraId": "starter:write:0014#p1",
+      "role": "intro",
+      "zhSummary": "如今，多数人通过社交信息流而非报纸或电视关注时事新闻。尽管这带来了前所未有的便利，但其对事实准确性与理性公共讨论的侵蚀令人忧虑。因此，尽管算法筛选在突发事件中有用，它对现代社会总体上是消极的发展。",
+      "text": "Nowadays, most people follow current affairs through automated social media newsfeeds rather than printed newspapers or television broadcasts. Although this shift offers unprecedented convenience in accessing information, its gradual erosion of factual accuracy and rational public discourse is deeply troubling. Consequently, despite its practical usefulness during sudden emergencies, I believe that algorithmic curation represents a largely negative development for contemporary society and democratic life.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 8,
+          "answer": "Nowadays",
+          "kind": "cohesion",
+          "zh": "如今"
+        },
+        {
+          "start": 29,
+          "end": 44,
+          "answer": "current affairs",
+          "kind": "collocation",
+          "zh": "时事新闻"
+        },
+        {
+          "start": 86,
+          "end": 97,
+          "answer": "rather than",
+          "kind": "cohesion",
+          "zh": "而非"
+        },
+        {
+          "start": 143,
+          "end": 151,
+          "answer": "Although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 170,
+          "end": 195,
+          "answer": "unprecedented convenience",
+          "kind": "collocation",
+          "zh": "前所未有的便利"
+        },
+        {
+          "start": 245,
+          "end": 261,
+          "answer": "factual accuracy",
+          "kind": "collocation",
+          "zh": "事实准确性"
+        },
+        {
+          "start": 275,
+          "end": 291,
+          "answer": "public discourse",
+          "kind": "collocation",
+          "zh": "公共讨论"
+        },
+        {
+          "start": 313,
+          "end": 325,
+          "answer": "Consequently",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 402,
+          "end": 422,
+          "answer": "algorithmic curation",
+          "kind": "collocation",
+          "zh": "算法筛选"
+        },
+        {
+          "start": 436,
+          "end": 452,
+          "answer": "largely negative",
+          "kind": "collocation",
+          "zh": "总体消极的"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0014#p2",
+      "role": "body1",
+      "zhSummary": "诚然，社交平台打破了传统媒体的时段限制，使突发新闻的即时获取大众化。例如，灾害来临时可秒推灾害预警。此外，算法可按专业兴趣追踪行业动态，而纸媒读者需次日获知；其在速度、相关性与全球覆盖面上占优。",
+      "text": "Admittedly, automated social platforms offer genuine practical merits by removing the rigid broadcast schedules and daily printing deadlines of traditional media. By delivering live reports directly to mobile devices, these systems democratise instant access to breaking news across geographical, linguistic, and economic boundaries. For instance, during earthquakes, severe floods, or public health emergencies, digital platforms can transmit disaster warnings within seconds, enabling local residents to seek shelter long before television bulletins air. Furthermore, personalised filtering enables busy specialists to follow industry developments closely aligned with their professional interests, rather than sifting through pages of irrelevant general coverage. An engineer or medical researcher can receive targeted policy updates during a morning commute, whereas print subscribers must wait until the following day. In this respect, automated newsfeeds clearly surpass legacy formats in sheer speed, individual relevance, and global reach.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 10,
+          "answer": "Admittedly",
+          "kind": "cohesion",
+          "zh": "诚然"
+        },
+        {
+          "start": 144,
+          "end": 161,
+          "answer": "traditional media",
+          "kind": "collocation",
+          "zh": "传统媒体"
+        },
+        {
+          "start": 232,
+          "end": 258,
+          "answer": "democratise instant access",
+          "kind": "collocation",
+          "zh": "使即时获取大众化"
+        },
+        {
+          "start": 262,
+          "end": 275,
+          "answer": "breaking news",
+          "kind": "collocation",
+          "zh": "突发新闻"
+        },
+        {
+          "start": 334,
+          "end": 346,
+          "answer": "For instance",
+          "kind": "cohesion",
+          "zh": "例如"
+        },
+        {
+          "start": 444,
+          "end": 461,
+          "answer": "disaster warnings",
+          "kind": "collocation",
+          "zh": "灾害预警"
+        },
+        {
+          "start": 557,
+          "end": 568,
+          "answer": "Furthermore",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 628,
+          "end": 649,
+          "answer": "industry developments",
+          "kind": "collocation",
+          "zh": "行业动态"
+        },
+        {
+          "start": 863,
+          "end": 870,
+          "answer": "whereas",
+          "kind": "cohesion",
+          "zh": "而"
+        },
+        {
+          "start": 1034,
+          "end": 1046,
+          "answer": "global reach",
+          "kind": "collocation",
+          "zh": "全球覆盖面"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0014#p3",
+      "role": "body2",
+      "zhSummary": "然而，商业算法对公众信任的危害远超便利。为延长停留时长，平台优先推送耸人听闻的标题党而非编辑核实。因此，未经核实的谣言迅速扩散。此外，算法将用户困于观念回音室，加剧社会两极分化，非但没有培养选民，反损民主基础。",
+      "text": "However, these practical conveniences are heavily outweighed by the profound damage that commercial algorithms inflict on public trust and civic cohesion. Because digital corporations earn advertising revenue by maximising user screen time, their ranking systems routinely prioritise sensational clickbait over rigorous editorial verification. As a result, emotional outrage and unverified rumours travel far faster than balanced journalism, distorting how ordinary citizens interpret complex political, economic, and scientific issues. Moreover, by continuously feeding readers stories that confirm their existing beliefs, personalised platforms trap users inside ideological echo chambers where dissenting viewpoints rarely surface. In turn, such intellectual isolation hardens entrenched prejudice and amplifies societal polarisation, making respectful dialogue and compromise across rival communities increasingly difficult. Instead of cultivating an informed electorate, algorithmic curation steadily erodes the common ground required for stable, inclusive, and healthy democratic governance.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 7,
+          "answer": "However",
+          "kind": "cohesion",
+          "zh": "然而"
+        },
+        {
+          "start": 122,
+          "end": 134,
+          "answer": "public trust",
+          "kind": "collocation",
+          "zh": "公众信任"
+        },
+        {
+          "start": 273,
+          "end": 305,
+          "answer": "prioritise sensational clickbait",
+          "kind": "collocation",
+          "zh": "优先推送耸人听闻的标题党"
+        },
+        {
+          "start": 320,
+          "end": 342,
+          "answer": "editorial verification",
+          "kind": "collocation",
+          "zh": "编辑核实"
+        },
+        {
+          "start": 344,
+          "end": 355,
+          "answer": "As a result",
+          "kind": "cohesion",
+          "zh": "因此"
+        },
+        {
+          "start": 379,
+          "end": 397,
+          "answer": "unverified rumours",
+          "kind": "collocation",
+          "zh": "未经核实的谣言"
+        },
+        {
+          "start": 537,
+          "end": 545,
+          "answer": "Moreover",
+          "kind": "cohesion",
+          "zh": "此外"
+        },
+        {
+          "start": 665,
+          "end": 690,
+          "answer": "ideological echo chambers",
+          "kind": "collocation",
+          "zh": "观念回音室"
+        },
+        {
+          "start": 805,
+          "end": 836,
+          "answer": "amplifies societal polarisation",
+          "kind": "collocation",
+          "zh": "加剧社会两极分化"
+        },
+        {
+          "start": 929,
+          "end": 939,
+          "answer": "Instead of",
+          "kind": "cohesion",
+          "zh": "非但没有"
+        }
+      ]
+    },
+    {
+      "paraId": "starter:write:0014#p4",
+      "role": "conclusion",
+      "zhSummary": "综上所述，尽管推荐算法带来速度与便利，但其对公众认知的整体影响仍偏消极。除非政府强化算法透明度并培养公民的批判性媒介素养，否则个性化推送将持续窄化视野。只有通过将编辑问责制与独立新闻结合，平台才能促进民主辩论。",
+      "text": "In conclusion, although recommendation algorithms deliver undeniable speed and tailored convenience, their overall impact on public understanding remains predominantly negative. Unless governments enforce strict algorithmic transparency and educators actively foster critical media literacy among citizens, personalised newsfeeds will continue to narrow collective intellectual horizons. Only by combining editorial accountability with genuinely independent journalism can modern digital platforms strengthen healthy democratic debate rather than profit from commercial outrage.",
+      "blanks": [
+        {
+          "start": 0,
+          "end": 13,
+          "answer": "In conclusion",
+          "kind": "cohesion",
+          "zh": "综上所述"
+        },
+        {
+          "start": 15,
+          "end": 23,
+          "answer": "although",
+          "kind": "cohesion",
+          "zh": "尽管"
+        },
+        {
+          "start": 125,
+          "end": 145,
+          "answer": "public understanding",
+          "kind": "collocation",
+          "zh": "公众认知"
+        },
+        {
+          "start": 178,
+          "end": 184,
+          "answer": "Unless",
+          "kind": "cohesion",
+          "zh": "除非"
+        },
+        {
+          "start": 212,
+          "end": 236,
+          "answer": "algorithmic transparency",
+          "kind": "collocation",
+          "zh": "算法透明度"
+        },
+        {
+          "start": 260,
+          "end": 290,
+          "answer": "foster critical media literacy",
+          "kind": "collocation",
+          "zh": "培养批判性媒介素养"
+        },
+        {
+          "start": 388,
+          "end": 395,
+          "answer": "Only by",
+          "kind": "cohesion",
+          "zh": "只有通过"
+        },
+        {
+          "start": 406,
+          "end": 430,
+          "answer": "editorial accountability",
+          "kind": "collocation",
+          "zh": "编辑问责制"
+        },
+        {
+          "start": 517,
+          "end": 534,
+          "answer": "democratic debate",
+          "kind": "collocation",
+          "zh": "民主辩论"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "itemId": "starter:write:0005",
+  "round": 2,
+  "examiner": {
+    "improvementNotes": [
+      "In p1, avoid minor unstated assumptions such as 'residents' and 'screen-based leisure habits' (the table only specifies 'four age groups' and daily minutes per activity, without indicating residency or whether digital reading is strictly leisure).",
+      "P1 (64 words, 3 sentences) is slightly padded for an IELTS Task 1 introduction, and total essay length (~430 words) is longer than typical 20-minute exam responses; tightening p1 to 1–2 concise paraphrasing sentences would make it more exam-authentic.",
+      "In p4, the blank 'an identical' could be even more pedagogically valuable if expanded to 'an identical six-minute margin' or 'by an identical margin' so learners practice the complete data-comparison collocation."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 5,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "native_editor": {
+    "improvementNotes": [
+      "starter:write:0005#p1: 'breaks down screen-based leisure habits from residents aged 16 to 24 through to those aged 65 and over' is slightly compressed; phrasing such as 'among residents ranging from those aged 16 to 24 through to those aged 65 and over' reads more smoothly. Likewise, 'across each age bracket' would be more idiomatic as 'within each age bracket' or 'across all four age brackets'.",
+      "starter:write:0005#p2: 'dominating mobile video' and 'showed an inverse correlation' are intelligible in context, but 'dominating mobile video consumption' and 'showed an inverse correlation with age' (or 'followed an inverse pattern') would be slightly more precise.",
+      "starter:write:0005#p3: 'This highest figure' is slightly awkward ('This peak figure' or 'The highest figure' is more natural); adding 'respectively' to 'allocated 84 and 45 minutes to it' and expanding 'mobile video was exactly double television' to 'mobile video viewing was exactly double that of television' would tighten formal precision.",
+      "starter:write:0005#p4: Because reading time falls monotonically across the two older cohorts without rebounding, 'declined gently' or 'tapered off' is marginally more precise than 'dipped gently'."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  },
+  "learner": {
+    "improvementNotes": [
+      "p3 zhSummary: Mention the 45–64 half of the crossover (broadcast TV over twice mobile video) and key boundary figures (TV starting at 18 min; mobile dropping from 115 to 22 min) so learners can reconstruct the full symmetrical contrast.",
+      "p1 blank 'cohorts' ('年龄群体'): Because 'age' sits outside the blank ('four age cohorts'), either gloss 'cohorts' as '群体/人群' or blank 'age cohorts' together to avoid overlap.",
+      "p4 blank 'In contrast' ('相比之下'): Since the sentence uses 'In contrast to these divergent trends', blanking 'In contrast to' as '与……形成对比/与……相比' would match the prepositional syntax more cleanly."
+    ],
+    "passed": true,
+    "scores": {
+      "dim1": 4,
+      "dim2": 4,
+      "dim3": 5
+    },
+    "vetoReasons": []
+  }
+}

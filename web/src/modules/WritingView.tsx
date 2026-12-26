@@ -12,6 +12,8 @@ import { LookupText } from '../components/LookupText';
 import { Tooltip } from '../components/Tooltip';
 import { playSuccessDing } from '../engine/soundEffects';
 import { runLocalWritingCheck } from '../engine/writingCheck';
+import { DictoglossPlayer } from '../features/writing/DictoglossPlayer';
+import { WritingRevisionLoopPanel } from '../features/writing/WritingRevisionLoopPanel';
 import {
   buildEssayReviewPromptForClipboard,
   isByokConfigured,
@@ -39,6 +41,7 @@ const WRITING_ARCHETYPE_LABELS: Record<string, string> = {
 
 interface WritingViewProps {
   initialTaskType?: 'task1' | 'task2';
+  initialMode?: 'desk' | 'dictogloss';
   activeLessonId?: string;
   onNotify: (msg: string) => void;
   onCompleteFlow?: () => void;
@@ -91,6 +94,7 @@ function renderMarkdownTable(md: string): React.ReactNode {
 
 export const WritingView: React.FC<WritingViewProps> = ({
   initialTaskType,
+  initialMode,
   activeLessonId,
   onNotify,
   onCompleteFlow,
@@ -98,9 +102,12 @@ export const WritingView: React.FC<WritingViewProps> = ({
   const allPrompts = useLiveQuery(() => db.writingItems.toArray(), []);
   const allDrafts = useLiveQuery(() => db.writingDrafts.orderBy('updatedAt').reverse().toArray(), []);
 
-  const [subMode, setSubMode] = useState<'desk' | 'archive'>('desk');
+  const [subMode, setSubMode] = useState<'desk' | 'dictogloss' | 'archive'>(
+    initialMode === 'dictogloss' ? 'dictogloss' : 'desk'
+  );
   const [taskType, setTaskType] = useState<'task1' | 'task2'>(initialTaskType || 'task1');
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [selectedParaIdx, setSelectedParaIdx] = useState(0);
   const [showScaffold, setShowScaffold] = useState(true);
 
   const [essayText, setEssayText] = useState('');
@@ -125,8 +132,19 @@ export const WritingView: React.FC<WritingViewProps> = ({
     if (initialTaskType) {
       setTaskType(initialTaskType);
       setSelectedIdx(0);
+      setSelectedParaIdx(0);
     }
   }, [initialTaskType]);
+
+  useEffect(() => {
+    if (initialMode === 'dictogloss' || initialMode === 'desk') {
+      setSubMode(initialMode);
+    }
+  }, [initialMode]);
+
+  useEffect(() => {
+    setSelectedParaIdx(0);
+  }, [taskType, currentPrompt?.itemId]);
 
   useEffect(() => {
     setTimerRunning(false);
@@ -144,7 +162,10 @@ export const WritingView: React.FC<WritingViewProps> = ({
   useEffect(() => {
     if (!currentPrompt) return;
     let active = true;
-    void db.writingDrafts.get(currentPrompt.itemId).then((draft) => {
+    const draftKey = activeLessonId
+      ? `${currentPrompt.itemId}:${activeLessonId}`
+      : currentPrompt.itemId;
+    void db.writingDrafts.get(draftKey).then((draft) => {
       if (!active) return;
       setEssayText(draft?.content || '');
       setReview(draft?.lastReview || null);
@@ -153,7 +174,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
     return () => {
       active = false;
     };
-  }, [currentPrompt?.itemId]);
+  }, [activeLessonId, currentPrompt?.itemId]);
 
   const handleEssayChange = (nextVal: string) => {
     setEssayText(nextVal);
@@ -167,6 +188,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
       void db.writingDrafts
         .put({
           draftId: activeLessonId ? `${promptSnapshot.itemId}:${activeLessonId}` : promptSnapshot.itemId,
+          promptId: promptSnapshot.itemId,
           taskType: promptSnapshot.taskType,
           lessonId: activeLessonId,
           promptTitle: promptSnapshot.title,
@@ -178,9 +200,6 @@ export const WritingView: React.FC<WritingViewProps> = ({
         })
         .then(() => {
           setSaveStatus('草稿已自动保存');
-          if (activeLessonId && wc >= minReq) {
-            void evaluateStar3(activeLessonId);
-          }
           if (wc >= 80) {
             void recordPracticeActivity({ field: 'outputCount', delta: 0, completedStepId: 'step_output' });
           }
@@ -195,6 +214,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
     const minReq = currentPrompt.taskType === 'task1' ? 150 : 250;
     await db.writingDrafts.put({
       draftId: activeLessonId ? `${currentPrompt.itemId}:${activeLessonId}` : currentPrompt.itemId,
+      promptId: currentPrompt.itemId,
       taskType: currentPrompt.taskType,
       lessonId: activeLessonId,
       promptTitle: currentPrompt.title,
@@ -285,11 +305,23 @@ export const WritingView: React.FC<WritingViewProps> = ({
 
   const openDraftFromArchive = (draftId: string, dType: 'task1' | 'task2') => {
     setTaskType(dType);
+    const basePromptId = draftId.split(':').slice(0, 3).join(':');
     const list = (allPrompts || []).filter((p) => p.taskType === dType);
-    const foundIdx = list.findIndex((p) => p.itemId === draftId);
+    const foundIdx = list.findIndex((p) => p.itemId === basePromptId || p.itemId === draftId);
     if (foundIdx !== -1) setSelectedIdx(foundIdx);
     setSubMode('desk');
   };
+
+  const primaryArchiveDrafts = useMemo(
+    () =>
+      (allDrafts || []).filter(
+        (d) =>
+          d.wordCount > 0 &&
+          !d.draftId.endsWith(':v1') &&
+          !d.draftId.endsWith(':v2')
+      ),
+    [allDrafts]
+  );
 
   if (!currentPrompt) {
     return <div className="p-10 text-center text-xs text-slate-500">正在加载写作题库...</div>;
@@ -304,7 +336,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
     <div className="space-y-3 lg:space-y-0 lg:h-full lg:flex lg:flex-col lg:gap-3 animate-fade-up">
       {/* Sub-navigation: Exam Desk vs My Essay Portfolio Archive */}
       <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2 text-xs sm:text-sm shrink-0">
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           <button
             type="button"
             onClick={() => setSubMode('desk')}
@@ -312,7 +344,18 @@ export const WritingView: React.FC<WritingViewProps> = ({
               subMode === 'desk' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            🖥️ 1:1 仿机考写作台
+            🖥️ 写作台
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubMode('dictogloss')}
+            className={`px-3.5 py-2 rounded-xl font-bold transition ${
+              subMode === 'dictogloss'
+                ? 'bg-violet-600 text-white'
+                : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            🧩 范文复原
           </button>
           <button
             type="button"
@@ -321,11 +364,11 @@ export const WritingView: React.FC<WritingViewProps> = ({
               subMode === 'archive' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            🗂️ 我的历史作文集 ({(allDrafts || []).filter((d) => d.wordCount > 0).length})
+            🗂️ 我的历史作文集 ({primaryArchiveDrafts.length})
           </button>
         </div>
 
-        {subMode === 'desk' && (
+        {(subMode === 'desk' || subMode === 'dictogloss') && (
           <div className="flex flex-wrap items-center gap-1.5 px-1">
             <button
               type="button"
@@ -359,37 +402,115 @@ export const WritingView: React.FC<WritingViewProps> = ({
       {subMode === 'archive' ? (
         <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
           <div className="text-base sm:text-lg font-extrabold">我的历史写作与批改档案</div>
-          {!allDrafts || allDrafts.filter((d) => d.wordCount > 0).length === 0 ? (
+          {primaryArchiveDrafts.length === 0 ? (
             <div className="py-12 text-center text-sm text-slate-500">
               还没有保存的作文草稿，切回机考写作台开始你的第一篇练习吧！
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
-              {allDrafts
-                .filter((d) => d.wordCount > 0)
-                .map((d) => (
-                  <button
-                    key={d.draftId}
-                    type="button"
-                    onClick={() => openDraftFromArchive(d.draftId, d.taskType)}
-                    className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-left space-y-2 transition"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold uppercase">
+              {primaryArchiveDrafts.map((d) => (
+                <button
+                  key={d.draftId}
+                  type="button"
+                  onClick={() => openDraftFromArchive(d.draftId, d.taskType)}
+                  className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-blue-500 text-left space-y-2 transition"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
+                      <span className="px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold uppercase text-xs">
                         {d.taskType}
                       </span>
-                      {d.lastReview ? (
-                        <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold">
-                          Band {d.lastReview.overallBand}
+                      {d.revision === 2 && (
+                        <span className="px-2 py-0.5 rounded-md bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-bold text-xs">
+                          已完成二稿改写
                         </span>
-                      ) : (
-                        <span className="text-slate-400">草稿 · {d.wordCount} 词</span>
                       )}
                     </div>
-                    <div className="text-sm font-bold">{d.promptTitle}</div>
-                    <p className="text-slate-500 line-clamp-2 font-mono">{d.content}</p>
+                    {d.lastReview ? (
+                      <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold text-xs">
+                        Band {d.lastReview.overallBand}
+                      </span>
+                    ) : (
+                      <span className="text-slate-400 text-xs">草稿 · {d.wordCount} 词</span>
+                    )}
+                  </div>
+                  <div className="text-sm font-bold">{d.promptTitle}</div>
+                  <p className="text-slate-500 line-clamp-2 font-mono text-xs">{d.content}</p>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      ) : subMode === 'dictogloss' ? (
+        <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {promptsByType.map((p, i) => (
+              <button
+                key={p.itemId}
+                type="button"
+                onClick={() => setSelectedIdx(i)}
+                className={`px-3 py-1.5 rounded-xl font-bold text-xs transition ${
+                  i === selectedIdx
+                    ? 'bg-violet-600 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.topicTag] || p.topicTag}
+              </button>
+            ))}
+          </div>
+
+          <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3 text-sm">
+            <div className="font-bold text-slate-900 dark:text-white">{currentPrompt.title}</div>
+            <div className="font-academic-serif text-slate-700 dark:text-slate-300 leading-relaxed">
+              <LookupText text={currentPrompt.prompt} />
+            </div>
+            {currentPrompt.visualKind === 'svg' && currentPrompt.visualData && (
+              <div
+                className="bg-white dark:bg-slate-900 rounded-xl max-w-xl"
+                dangerouslySetInnerHTML={{ __html: currentPrompt.visualData }}
+              />
+            )}
+            {currentPrompt.visualKind === 'markdownTable' &&
+              currentPrompt.visualData &&
+              renderMarkdownTable(currentPrompt.visualData)}
+          </div>
+
+          {!currentPrompt.modelParagraphs || currentPrompt.modelParagraphs.length === 0 ? (
+            <div className="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500">
+              本题暂无范文复原单元，请切换上方其他题目练习。
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center gap-1.5 text-xs">
+                <span className="font-bold text-slate-500 mr-1">选择复原段落：</span>
+                {currentPrompt.modelParagraphs.map((mp, pIdx) => (
+                  <button
+                    key={mp.paraId}
+                    type="button"
+                    onClick={() => setSelectedParaIdx(pIdx)}
+                    className={`px-3 py-1.5 rounded-xl font-bold transition ${
+                      selectedParaIdx === pIdx
+                        ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900'
+                        : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    第 {pIdx + 1} 段 ({mp.role})
                   </button>
                 ))}
+              </div>
+
+              <DictoglossPlayer
+                paragraph={
+                  currentPrompt.modelParagraphs[
+                    selectedParaIdx % currentPrompt.modelParagraphs.length
+                  ]
+                }
+                sourceTitle={currentPrompt.title}
+                promptCollocations={currentPrompt.collocations}
+                lessonId={activeLessonId}
+                onNotify={onNotify}
+              />
             </div>
           )}
         </div>
@@ -638,6 +759,22 @@ export const WritingView: React.FC<WritingViewProps> = ({
               })()}
 
               {wordCount >= 12 && <LocalGrammarHintsPanel text={essayText} />}
+
+              {wordCount >= 40 && (
+                <WritingRevisionLoopPanel
+                  promptId={currentPrompt.itemId}
+                  taskType={currentPrompt.taskType}
+                  promptTitle={currentPrompt.title}
+                  essayText={essayText}
+                  lessonId={activeLessonId}
+                  aiReview={review}
+                  onSettled={(v2Content) => {
+                    setEssayText(v2Content);
+                    setSaveStatus('一稿 (v1) 与二稿 (v2) 已存档');
+                  }}
+                  onNotify={onNotify}
+                />
+              )}
 
               {review && (
                 <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3 text-xs sm:text-sm">
