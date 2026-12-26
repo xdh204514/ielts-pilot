@@ -8,6 +8,7 @@ import {
   Clock,
   Compass,
   Flame,
+  Layers,
   ListChecks,
   Play,
   RefreshCw,
@@ -26,7 +27,8 @@ interface FlowRunnerViewProps {
   liveDueCount?: number;
   onStartStep: (step: PlaylistStep, stepIndex: number) => void;
   onGoCourse: () => void;
-  onGoMe: (section?: 'overview' | 'coach') => void;
+  onGoExplore?: () => void;
+  onGoMe: (section?: 'overview' | 'mistakes' | 'deck') => void;
   onRefreshL0Plan: () => void;
   onOpenStageZero?: (mode: 'guide' | 'cat_quiz') => void;
   onDismissOnboarding?: () => void;
@@ -39,6 +41,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   liveDueCount = 0,
   onStartStep,
   onGoCourse,
+  onGoExplore,
   onGoMe,
   onRefreshL0Plan,
   onOpenStageZero,
@@ -212,11 +215,11 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => onGoMe('coach')}
+              onClick={() => onGoMe('overview')}
               className="hover:text-blue-600 dark:hover:text-blue-400 inline-flex items-center gap-1 transition"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>AI 诊断与定制</span>
+              <span>AI 复盘定制</span>
             </button>
           </div>
         </div>
@@ -312,23 +315,36 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
       </div>
 
       {/* Subtle Secondary Footer Navigation */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-sm text-slate-500 dark:text-slate-400">
-        <button
-          type="button"
-          onClick={onGoCourse}
-          className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
-        >
-          <BookOpen className="w-4 h-4" />
-          <span>浏览六阶完整课程表与专项训练</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center gap-4">
+          <button
+            type="button"
+            onClick={onGoCourse}
+            className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
+          >
+            <BookOpen className="w-4 h-4" />
+            <span>六阶主线课程</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+          {onGoExplore && (
+            <button
+              type="button"
+              onClick={onGoExplore}
+              className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
+            >
+              <Layers className="w-4 h-4" />
+              <span>拓展与题库（词库 / 自由练 / 走遍美国）</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          )}
+        </div>
         <button
           type="button"
           onClick={() => onGoMe('overview')}
           className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
         >
           <User className="w-4 h-4" />
-          <span>查看学习热力图、四千词库与错题本</span>
+          <span>学习档案与错题本</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>

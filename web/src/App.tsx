@@ -6,9 +6,11 @@ import {
   Check,
   Compass,
   Flame,
+  Layers,
   ListChecks,
   Monitor,
   Moon,
+  Settings,
   Star,
   Sun,
   User,
@@ -17,8 +19,10 @@ import {
   buildPracticeHash,
   navigateHash,
   useHashRoute,
+  type ExploreTabId,
   type MeSectionId,
   type PracticeModuleId,
+  type SettingsTabId,
 } from './app/Router';
 import { GlobalWordLookupLayer } from './components/GlobalWordLookupLayer';
 import { IpadInstallBanner } from './components/IpadInstallBanner';
@@ -57,8 +61,16 @@ const FlowRunnerView = lazy(() =>
 const CurriculumMapView = lazy(() =>
   import('./modules/CurriculumMapView').then((m) => ({ default: m.CurriculumMapView }))
 );
+const ExploreHubView = lazy(() =>
+  import('./features/explore/ExploreHubView').then((m) => ({ default: m.ExploreHubView }))
+);
 const MeHubView = lazy(() =>
   import('./modules/MeHubView').then((m) => ({ default: m.MeHubView }))
+);
+const SystemSettingsView = lazy(() =>
+  import('./features/settings/SystemSettingsView').then((m) => ({
+    default: m.SystemSettingsView,
+  }))
 );
 const FsrsView = lazy(() =>
   import('./modules/FsrsView').then((m) => ({ default: m.FsrsView }))
@@ -111,21 +123,32 @@ const TOP_DESTINATIONS = [
     hash: '#/today',
     Icon: ListChecks,
     label: '今天',
+    mobileLabel: '今天',
     hint: '每日自适应任务清单与待复习执行',
   },
   {
     id: 'course' as const,
     hash: '#/course',
     Icon: BookOpen,
-    label: '课程',
-    hint: '六阶 60 课互动教案与专项训练入口',
+    label: '主线课',
+    mobileLabel: '主线课',
+    hint: '自研六阶 60 课雅思系统闯关教程',
+  },
+  {
+    id: 'explore' as const,
+    hash: '#/explore',
+    Icon: Layers,
+    label: '拓展与题库',
+    mobileLabel: '题库拓展',
+    hint: '分级核心词库、四科自由练、走遍美国与资料夹',
   },
   {
     id: 'me' as const,
     hash: '#/me',
     Icon: User,
-    label: '我的',
-    hint: '四千词库、错题本、热力图与设置备份',
+    label: '我的档案',
+    mobileLabel: '我的档案',
+    hint: '备考目标、热力图、错题本、背词库与 AI 复盘',
   },
 ];
 
@@ -414,6 +437,13 @@ export const App: React.FC = () => {
   const isSplitExamWorkspace =
     route.top === 'practice' && (route.module === 'reading' || route.module === 'writing');
 
+  const backupOverdue = Boolean(
+    profile &&
+      !profile.backupReminderDisabled &&
+      completedLessonSet.size >= 1 &&
+      Date.now() - (profile.lastBackupExportedAt || 0) > 7 * 24 * 3600 * 1000
+  );
+
   const handleSelectThemeMode = (next: ThemeMode) => {
     setThemeMode(next);
     const meta = THEME_OPTIONS.find((o) => o.id === next) || THEME_OPTIONS[2];
@@ -471,33 +501,6 @@ export const App: React.FC = () => {
         onNotify={notify}
         onCardEnrolled={() => void refreshPlan(true)}
       />
-
-      {profile &&
-        !profile.backupReminderDisabled &&
-        completedLessonSet.size >= 1 &&
-        Date.now() - (profile.lastBackupExportedAt || 0) > 7 * 24 * 3600 * 1000 && (
-          <div className="bg-emerald-600/10 border-b border-emerald-500/25 px-4 py-1.5 text-xs flex flex-wrap items-center justify-between gap-2">
-            <span>
-              💾 <strong>定期备份提醒：</strong> 距离上次导出完整备份已超 7 天，建议导出备份文件保护进度与录音。
-            </span>
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => navigateHash('#/me/coach')}
-                className="px-2.5 py-0.5 rounded-lg bg-emerald-600 text-white font-bold"
-              >
-                去导出备份
-              </button>
-              <button
-                type="button"
-                onClick={() => void db.profile.update('singleton', { backupReminderDisabled: true })}
-                className="text-slate-500 hover:underline"
-              >
-                不再提醒
-              </button>
-            </div>
-          </div>
-        )}
 
       {toastMsg && (
         <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-2.5 text-xs shadow-xl flex items-center justify-between gap-3 animate-fade-up">
@@ -620,6 +623,33 @@ export const App: React.FC = () => {
 
               <Tooltip
                 side="right"
+                content={
+                  backupOverdue
+                    ? '系统设置 · 训练偏好、数据备份与迁移（距上次导出备份已超 7 天）、AI 密钥与关于'
+                    : '系统设置 · 训练偏好、数据备份与迁移、AI 密钥与关于'
+                }
+              >
+                <button
+                  type="button"
+                  onClick={() => navigateHash('#/settings')}
+                  className={`relative w-full py-2 px-1 xl:px-3 rounded-2xl xl:rounded-xl border flex flex-col xl:flex-row items-center justify-center xl:justify-between gap-1 font-bold transition ${
+                    activeTopTab === 'settings'
+                      ? 'border-blue-600 bg-blue-600 text-white shadow-2xs'
+                      : 'border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 text-slate-700 dark:text-slate-200'
+                  }`}
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Settings className="w-4 h-4" strokeWidth={1.9} />
+                    <span className="hidden xl:inline">系统设置</span>
+                  </span>
+                  {backupOverdue && activeTopTab !== 'settings' && (
+                    <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                  )}
+                </button>
+              </Tooltip>
+
+              <Tooltip
+                side="right"
                 content={`当前运行版本：${APP_BUILD_SUMMARY}（点击检查是否有新版本）`}
               >
                 <button
@@ -669,10 +699,24 @@ export const App: React.FC = () => {
                   type="button"
                   onClick={handleCycleTheme}
                   title={`当前主题：${currentThemeOpt.label}（点击切换）`}
-                  className="px-2.5 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold flex items-center gap-1 text-slate-700 dark:text-slate-200"
+                  className="px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold flex items-center gap-1 text-slate-700 dark:text-slate-200"
                 >
                   <ThemeIcon className="w-3.5 h-3.5" />
-                  <span>{currentThemeOpt.shortLabel}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigateHash('#/settings')}
+                  title="系统设置（偏好、备份与密钥）"
+                  className={`relative p-1.5 rounded-xl border transition ${
+                    activeTopTab === 'settings'
+                      ? 'border-blue-600 bg-blue-600 text-white'
+                      : 'border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-200'
+                  }`}
+                >
+                  <Settings className="w-4 h-4" />
+                  {backupOverdue && activeTopTab !== 'settings' && (
+                    <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500" />
+                  )}
                 </button>
               </div>
             </header>
@@ -683,12 +727,28 @@ export const App: React.FC = () => {
               <button
                 type="button"
                 onClick={() =>
-                  navigateHash(route.from === 'course' ? `#/course/${selectedStageId}` : '#/today')
+                  navigateHash(
+                    route.from === 'course'
+                      ? `#/course/${selectedStageId}`
+                      : route.from === 'explore'
+                        ? '#/explore'
+                        : route.from === 'me'
+                          ? '#/me'
+                          : '#/today'
+                  )
                 }
                 className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>{route.from === 'course' ? '返回课程' : '返回今日清单'}</span>
+                <span>
+                  {route.from === 'course'
+                    ? '返回主线课'
+                    : route.from === 'explore'
+                      ? '返回拓展与题库'
+                      : route.from === 'me'
+                        ? '返回我的档案'
+                        : '返回今日清单'}
+                </span>
               </button>
 
               <div className="flex items-center gap-2 truncate">
@@ -757,13 +817,14 @@ export const App: React.FC = () => {
                     liveDueCount={dueCount}
                     onStartStep={(step) => handleStartTodayStep(step)}
                     onGoCourse={() => navigateHash('#/course')}
+                    onGoExplore={() => navigateHash('#/explore')}
                     onGoMe={(sec) => navigateHash(sec ? `#/me/${sec}` : '#/me')}
                     onRefreshL0Plan={() => void refreshPlan(true)}
                     onOpenStageZero={(mode) => setStageZeroModal({ open: true, mode })}
                     onDismissOnboarding={() => {
                       if (profile) {
                         void db.profile.update('singleton', { onboardingDone: true });
-                        notify('已开启零基础第 1 阶主线！随时可在「课程」或「我的」重开雅思导览与定级');
+                        notify('已开启零基础第 1 阶主线！随时可在「主线课」或「我的档案」重开导览与定级');
                       }
                     }}
                   />
@@ -778,16 +839,12 @@ export const App: React.FC = () => {
                       setSelectedStageId(sid);
                       navigateHash(`#/course/${sid}`);
                     }}
-                    activeLessonId={route.extraTab ? null : route.lessonId || null}
+                    activeLessonId={route.lessonId || null}
                     onSetActiveLessonId={(lid) => {
                       const sid = route.stageId || selectedStageId;
                       navigateHash(lid ? `#/course/${sid}/${encodeURIComponent(lid)}` : `#/course/${sid}`);
                     }}
-                    extraTab={route.extraTab}
-                    fausaActId={route.actId}
-                    onOpenFausaTab={(aid) =>
-                      navigateHash(aid ? `#/course/fausa/${encodeURIComponent(aid)}` : '#/course/fausa')
-                    }
+                    onGoExplore={() => navigateHash('#/explore')}
                     externalKeyboardDetected={externalKeyboardDetected}
                     themeMode={themeMode}
                     onCycleTheme={handleCycleTheme}
@@ -805,23 +862,34 @@ export const App: React.FC = () => {
                   />
                 )}
 
+                {route.top === 'explore' && (
+                  <ExploreHubView
+                    tab={route.tab}
+                    fausaActId={route.actId}
+                    curriculum={curriculum}
+                    profile={profile}
+                    useSoftKeyboard={useSoftKeyboard}
+                    onSelectTab={(tab: ExploreTabId, actId?: string) => {
+                      if (tab === 'fausa' && actId) {
+                        navigateHash(`#/explore/fausa/${encodeURIComponent(actId)}`);
+                      } else {
+                        navigateHash(`#/explore/${tab}`);
+                      }
+                    }}
+                    onOpenPractice={(mod: PracticeModuleId, filterTag?: string) => {
+                      navigateHash(buildPracticeHash({ module: mod, filterTag, from: 'explore' }));
+                    }}
+                    onNotify={notify}
+                  />
+                )}
+
                 {route.top === 'me' && (
                   <MeHubView
                     section={route.section}
                     onSelectSection={(sec: MeSectionId) => navigateHash(`#/me/${sec}`)}
                     profile={profile}
-                    curriculum={curriculum}
                     streakDays={liveStreakDays}
-                    themeMode={themeMode}
-                    onThemeModeChange={handleSelectThemeMode}
-                    soundOn={soundOn}
                     useSoftKeyboard={useSoftKeyboard}
-                    onToggleSound={async () => {
-                      const next = !soundOn;
-                      setSoundEnabled(next);
-                      if (profile) await db.profile.update('singleton', { soundEnabled: next });
-                    }}
-                    onToggleSoftKeyboard={() => setUseSoftKeyboard((v) => !v)}
                     onTargetPresetChange={async (preset: UserProfileRecord['targetPreset']) => {
                       const speed: 1.0 | 1.2 = preset === '6.0' ? 1.0 : 1.2;
                       if (profile) {
@@ -838,6 +906,28 @@ export const App: React.FC = () => {
                     }}
                     onOpenStageZero={(mode) => setStageZeroModal({ open: true, mode })}
                     onOpenCambridgeModal={() => setCambridgeOpen(true)}
+                    onGoAiKeySettings={() => navigateHash('#/settings/ai_keys')}
+                    onPlanUpdated={() => void refreshPlan(true)}
+                    onNotify={notify}
+                  />
+                )}
+
+                {route.top === 'settings' && (
+                  <SystemSettingsView
+                    tab={route.tab}
+                    onSelectTab={(tab: SettingsTabId) => navigateHash(`#/settings/${tab}`)}
+                    profile={profile}
+                    themeMode={themeMode}
+                    onThemeModeChange={handleSelectThemeMode}
+                    soundOn={soundOn}
+                    useSoftKeyboard={useSoftKeyboard}
+                    backupOverdue={backupOverdue}
+                    onToggleSound={async () => {
+                      const next = !soundOn;
+                      setSoundEnabled(next);
+                      if (profile) await db.profile.update('singleton', { soundEnabled: next });
+                    }}
+                    onToggleSoftKeyboard={() => setUseSoftKeyboard((v) => !v)}
                     onPlanUpdated={() => void refreshPlan(true)}
                     onNotify={notify}
                   />
@@ -908,7 +998,7 @@ export const App: React.FC = () => {
       </div>
 
       {!isImmersiveShell && (
-        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-t border-slate-200 dark:border-slate-800 grid grid-cols-3 px-2 pb-[env(safe-area-inset-bottom)]">
+        <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 h-16 bg-white/95 dark:bg-slate-900/95 backdrop-blur-xs border-t border-slate-200 dark:border-slate-800 grid grid-cols-4 px-1 pb-[env(safe-area-inset-bottom)]">
           {TOP_DESTINATIONS.map((dest) => {
             const active = activeTopTab === dest.id;
             const NavIcon = dest.Icon;
@@ -917,14 +1007,14 @@ export const App: React.FC = () => {
                 key={dest.id}
                 type="button"
                 onClick={() => navigateHash(dest.hash)}
-                className={`relative flex flex-col items-center justify-center gap-1 text-xs font-bold transition ${
+                className={`relative flex flex-col items-center justify-center gap-1 text-[11px] font-bold transition ${
                   active ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400'
                 }`}
               >
                 <NavIcon className="w-5 h-5" strokeWidth={active ? 2.2 : 1.8} />
-                <span>{dest.label}</span>
+                <span>{dest.mobileLabel}</span>
                 {dest.id === 'today' && dueCount > 0 && !active && (
-                  <span className="absolute top-2 right-1/3 w-2 h-2 rounded-full bg-blue-600" />
+                  <span className="absolute top-2 right-1/4 w-2 h-2 rounded-full bg-blue-600" />
                 )}
               </button>
             );

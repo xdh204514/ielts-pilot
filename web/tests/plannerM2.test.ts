@@ -303,14 +303,19 @@ describe('M2 (C1~C7) Learning Closed-Loop, Item Rotation, Mistake Decay, Output 
     expect(seenOutputModes.has('speaking')).toBe(true);
   });
 
-  it('C7: parses 3-destination hash routes and preserves lessonId in 3-star practice URLs', () => {
+  it('C7: parses 4+1 domain hash routes, legacy redirects, and preserves lessonId in 3-star practice URLs', () => {
     expect(parseHashRoute('')).toEqual({ top: 'today' });
     expect(parseHashRoute('#/course/stage_3/L3.2')).toEqual({
       top: 'course',
       stageId: 'stage_3',
       lessonId: 'L3.2',
     });
-    expect(parseHashRoute('#/me/backup')).toEqual({ top: 'me', section: 'coach' });
+    expect(parseHashRoute('#/explore/catalog')).toEqual({ top: 'explore', tab: 'catalog' });
+    expect(parseHashRoute('#/settings/backup')).toEqual({ top: 'settings', tab: 'backup' });
+    // Legacy route compatibility redirects
+    expect(parseHashRoute('#/me/backup')).toEqual({ top: 'settings', tab: 'backup' });
+    expect(parseHashRoute('#/me/catalog')).toEqual({ top: 'explore', tab: 'catalog' });
+    expect(parseHashRoute('#/me/vault')).toEqual({ top: 'explore', tab: 'vault' });
 
     const hash = buildPracticeHash({
       module: 'reading',

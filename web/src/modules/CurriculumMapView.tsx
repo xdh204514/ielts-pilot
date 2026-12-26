@@ -1,34 +1,23 @@
-import React, { Suspense, lazy, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowRight,
-  BookOpen,
   Check,
   ExternalLink,
   Eye,
-  Headphones,
+  HelpCircle,
   Layers,
   Lock,
-  Mic,
-  NotebookPen,
   Paperclip,
-  PenTool,
   Play,
   RotateCcw,
-  Sparkles,
   Star,
   X,
-  Zap,
 } from 'lucide-react';
 import { BookmarkDrawerModal } from '../components/BookmarkDrawerModal';
 import { ExemptionQuizModal } from '../components/ExemptionQuizModal';
 import { LessonPlayerView } from '../components/LessonPlayerView';
 import { Tooltip } from '../components/Tooltip';
-import { readFausaProgress } from '../features/fausa/fausaStore';
-
-const FamilyAlbumView = lazy(() =>
-  import('../features/fausa/FamilyAlbumView').then((m) => ({ default: m.FamilyAlbumView }))
-);
 import {
   completeInteractiveLesson,
   db,
@@ -36,12 +25,8 @@ import {
   selfReportCambridgeStar3,
 } from '../db/db';
 import type { ThemeMode } from '../engine/theme';
-import {
-  computeCourseUnlockState,
-  computeUnlockedArenaModules,
-} from '../features/lesson/grading';
+import { computeCourseUnlockState } from '../features/lesson/grading';
 import type {
-  ArenaJumpModule,
   BookmarkScopeStageId,
   CurriculumManifestV6,
   InteractiveLesson,
@@ -59,9 +44,7 @@ interface CurriculumMapViewProps {
   onSelectStageId: (stageId: StageId) => void;
   activeLessonId: string | null;
   onSetActiveLessonId: (lessonId: string | null) => void;
-  extraTab?: 'fausa';
-  fausaActId?: string;
-  onOpenFausaTab?: (actId?: string) => void;
+  onGoExplore?: () => void;
   externalKeyboardDetected?: boolean;
   themeMode?: ThemeMode;
   onCycleTheme?: () => void;
@@ -84,21 +67,6 @@ const SKILL_LABELS: Record<string, string> = {
   overview: '模考冲刺',
 };
 
-const ARENA_MODULE_LABELS: Record<
-  NonNullable<ArenaJumpModule>,
-  { Icon: React.ComponentType<{ className?: string }>; label: string }
-> = {
-  listening: { Icon: Headphones, label: '听力专项精听' },
-  reading: { Icon: BookOpen, label: '阅读真题定位' },
-  writing_task1: { Icon: PenTool, label: '小作文图表写作' },
-  writing_task2: { Icon: PenTool, label: '大作文论证写作' },
-  speaking: { Icon: Mic, label: '口语限时录音' },
-  paraphrase: { Icon: Zap, label: '同义替换快反' },
-  sentences100: { Icon: Layers, label: '百句长难句拆解' },
-  fsrs_review: { Icon: Sparkles, label: 'FSRS 记忆复习' },
-  cambridge: { Icon: NotebookPen, label: '限时模考错题回流' },
-};
-
 export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
   curriculum,
   profile,
@@ -106,9 +74,7 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
   onSelectStageId,
   activeLessonId,
   onSetActiveLessonId,
-  extraTab,
-  fausaActId,
-  onOpenFausaTab,
+  onGoExplore,
   externalKeyboardDetected = false,
   themeMode,
   onCycleTheme,
@@ -124,9 +90,6 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
   const [loadedStagePack, setLoadedStagePack] = useState<StagePackV6 | null>(null);
   const [loadingStage, setLoadingStage] = useState(false);
   const [exemptQuizStageId, setExemptQuizStageId] = useState<StageId | null>(null);
-  const [fausaDoneActs, setFausaDoneActs] = useState<number>(
-    () => readFausaProgress().completedActIds.length
-  );
 
   const [drawerContext, setDrawerContext] = useState<{
     open: boolean;
@@ -179,17 +142,6 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
     [curriculum.stages, curriculum.lessonIndex, starsMap, exemptStages]
   );
 
-  const unlockedModules = useMemo(
-    () =>
-      computeUnlockedArenaModules({
-        lessonIndex: curriculum.lessonIndex,
-        starsByLesson: starsMap,
-        confirmedExemptStages: exemptStages,
-        showAll: profile?.showAllArenaEntrances,
-      }),
-    [curriculum.lessonIndex, starsMap, exemptStages, profile?.showAllArenaEntrances]
-  );
-
   const activeStage = useMemo(
     () => curriculum.stages.find((s) => s.stageId === selectedStageId) || curriculum.stages[0],
     [curriculum.stages, selectedStageId]
@@ -199,16 +151,6 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
     () => curriculum.lessonIndex.filter((l) => l.stageId === activeStage.stageId),
     [curriculum.lessonIndex, activeStage.stageId]
   );
-
-  const stageArenaModules = useMemo(() => {
-    const mods = new Set<NonNullable<ArenaJumpModule>>();
-    for (const l of stageLessonIndex) {
-      if (l.arenaJumpModule && unlockedModules.has(l.arenaJumpModule)) {
-        mods.add(l.arenaJumpModule);
-      }
-    }
-    return Array.from(mods);
-  }, [stageLessonIndex, unlockedModules]);
 
   useEffect(() => {
     let mounted = true;
@@ -502,14 +444,6 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
 
         <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3 text-xs">
-            <button
-              type="button"
-              onClick={() => onOpenStageZeroGuide('guide')}
-              className="text-slate-500 hover:text-blue-600 font-semibold"
-            >
-              雅思算分与学时说明
-            </button>
-
             {lesson.arenaJumpModule && previewStars >= 2 && previewStars < 3 && (
               <>
                 <button
@@ -578,7 +512,7 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
           {curriculum.stages.map((st) => {
-            const active = extraTab !== 'fausa' && st.stageId === activeStage.stageId;
+            const active = st.stageId === activeStage.stageId;
             const stLessons = curriculum.lessonIndex.filter((l) => l.stageId === st.stageId);
             const stUnlocked = unlockState.unlockedStages.has(st.stageId);
             const stDone = exemptStages.has(st.stageId)
@@ -624,44 +558,9 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
               </Tooltip>
             );
           })}
-
-          {onOpenFausaTab && (
-            <>
-              <span className="h-5 w-px bg-slate-200 dark:bg-slate-800 mx-0.5 shrink-0" />
-              <Tooltip
-                side="bottom"
-                maxWidthClass="max-w-sm"
-                content={
-                  <div className="space-y-1">
-                    <div className="font-bold">拓展剧场 ·《走遍美国》情景听说</div>
-                    <div className="text-slate-300">
-                      全 26 集 78 幕原声家庭情景对白，支持单句循环、四档盲听字幕与即点即查词典
-                    </div>
-                    <div className="text-[11px] text-indigo-300 font-medium">
-                      当前精听进度：{fausaDoneActs} / 78 幕
-                    </div>
-                  </div>
-                }
-              >
-                <button
-                  type="button"
-                  onClick={() => onOpenFausaTab()}
-                  className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap flex items-center gap-1.5 transition ${
-                    extraTab === 'fausa'
-                      ? 'bg-indigo-600 text-white shadow-2xs'
-                      : 'bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-indigo-400'
-                  }`}
-                >
-                  <Headphones className="w-3.5 h-3.5" />
-                  <span>走遍美国</span>
-                  <span className="font-mono text-xs opacity-75">{fausaDoneActs}/78</span>
-                </button>
-              </Tooltip>
-            </>
-          )}
         </div>
 
-        <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
+        <div className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2.5">
           <span className="inline-flex items-center gap-1">
             <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
             <span>
@@ -673,26 +572,17 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
             总学时 {curriculum.studyHoursLedger.totalTargetHours}h（正课 {coreHours}h + 练习复习{' '}
             {practiceAndReviewHours}h）
           </span>
+          <button
+            type="button"
+            onClick={() => onOpenStageZeroGuide('guide')}
+            className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 inline-flex items-center gap-1 font-bold transition"
+          >
+            <HelpCircle className="w-3.5 h-3.5" />
+            <span>雅思入门与算分</span>
+          </button>
         </div>
       </div>
 
-      {extraTab === 'fausa' ? (
-        <Suspense
-          fallback={
-            <div className="p-12 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-400">
-              正在打开《走遍美国》点读剧场...
-            </div>
-          }
-        >
-          <FamilyAlbumView
-            routeActId={fausaActId}
-            onSelectActRoute={(aid) => onOpenFausaTab?.(aid)}
-            onCompletedCountChange={(done) => setFausaDoneActs(done)}
-            onNotify={onNotify}
-          />
-        </Suspense>
-      ) : (
-        <>
       {/* Pending Exemption Verification Banner (B1) */}
       {isStagePendingExempt && profile?.roadmap && (
         <div className="p-4 rounded-2xl border border-amber-500/40 bg-amber-500/8 flex flex-wrap items-center justify-between gap-3 text-sm">
@@ -941,32 +831,18 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
         </div>
       )}
 
-      {/* Stage-Level Unlocked Deliberate Practice Section */}
-      {stageArenaModules.length > 0 && (
-        <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 shadow-2xs">
-          <div className="text-sm font-bold text-slate-800 dark:text-slate-200">
-            本阶已解锁专项练习（自由刷题巩固，三星任务请从对应课内入口进入）
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {stageArenaModules.map((mod) => {
-              const meta = ARENA_MODULE_LABELS[mod];
-              const ModIcon = meta.Icon;
-              return (
-                <button
-                  key={mod}
-                  type="button"
-                  onClick={() => onJumpArenaModule(mod)}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 text-xs sm:text-sm font-semibold flex items-center gap-2 transition"
-                >
-                  <ModIcon className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  <span>{meta.label}</span>
-                </button>
-              );
-            })}
-          </div>
+      {onGoExplore && (
+        <div className="flex items-center justify-end px-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+          <button
+            type="button"
+            onClick={onGoExplore}
+            className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
+          >
+            <Layers className="w-4 h-4" />
+            <span>想查核心词库、自由刷听说读写题库或精听《走遍美国》？前往「拓展与题库」</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
-      )}
-        </>
       )}
 
       <BookmarkDrawerModal

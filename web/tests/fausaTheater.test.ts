@@ -45,15 +45,21 @@ const SAMPLE_MANIFEST: FausaManifest = {
 };
 
 describe('Family Album USA Course Tab & Store', () => {
-  it('parses #/course/fausa and #/course/fausa/e02_a3 hash routes cleanly', () => {
-    expect(parseHashRoute('#/course/fausa')).toEqual({
-      top: 'course',
-      extraTab: 'fausa',
+  it('parses #/explore/fausa and legacy #/course/fausa hash routes cleanly', () => {
+    expect(parseHashRoute('#/explore/fausa')).toEqual({
+      top: 'explore',
+      tab: 'fausa',
       actId: undefined,
     });
+    expect(parseHashRoute('#/explore/fausa/e02_a3')).toEqual({
+      top: 'explore',
+      tab: 'fausa',
+      actId: 'e02_a3',
+    });
+    // Legacy URL compatibility
     expect(parseHashRoute('#/course/fausa/e02_a3')).toEqual({
-      top: 'course',
-      extraTab: 'fausa',
+      top: 'explore',
+      tab: 'fausa',
       actId: 'e02_a3',
     });
   });

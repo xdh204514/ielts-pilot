@@ -1,14 +1,10 @@
 import { useEffect, useState } from 'react';
 import type { StageId } from '../types/curriculum';
 
-export type MeSectionId =
-  | 'overview'
-  | 'catalog'
-  | 'mistakes'
-  | 'vault'
-  | 'coach'
-  | 'settings'
-  | 'about';
+export type ExploreTabId = 'overview' | 'catalog' | 'fausa' | 'vault';
+export type MeSectionId = 'overview' | 'mistakes' | 'deck';
+export type SettingsTabId = 'preferences' | 'backup' | 'ai_keys' | 'about';
+
 export type PracticeModuleId =
   | 'fsrs'
   | 'listening'
@@ -18,16 +14,14 @@ export type PracticeModuleId =
   | 'paraphrase'
   | 'sentences100';
 
+export type PracticeOriginId = 'today' | 'course' | 'explore' | 'me';
+
 export type AppRoute =
   | { top: 'today' }
-  | {
-      top: 'course';
-      stageId?: StageId;
-      lessonId?: string;
-      extraTab?: 'fausa';
-      actId?: string;
-    }
+  | { top: 'course'; stageId?: StageId; lessonId?: string }
+  | { top: 'explore'; tab: ExploreTabId; actId?: string }
   | { top: 'me'; section: MeSectionId }
+  | { top: 'settings'; tab: SettingsTabId }
   | {
       top: 'practice';
       module: PracticeModuleId;
@@ -35,7 +29,7 @@ export type AppRoute =
       lessonId?: string;
       filterTag?: string;
       subView?: 'review' | 'catalog' | 'collocations' | 'mistakes';
-      from?: 'today' | 'course' | 'me';
+      from?: PracticeOriginId;
     };
 
 const VALID_STAGES = new Set<string>([
@@ -46,15 +40,9 @@ const VALID_STAGES = new Set<string>([
   'stage_5',
   'stage_6',
 ]);
-const VALID_ME_SECTIONS = new Set<MeSectionId>([
-  'overview',
-  'catalog',
-  'mistakes',
-  'vault',
-  'coach',
-  'settings',
-  'about',
-]);
+const VALID_EXPLORE_TABS = new Set<ExploreTabId>(['overview', 'catalog', 'fausa', 'vault']);
+const VALID_ME_SECTIONS = new Set<MeSectionId>(['overview', 'mistakes', 'deck']);
+const VALID_SETTINGS_TABS = new Set<SettingsTabId>(['preferences', 'backup', 'ai_keys', 'about']);
 const VALID_PRACTICE_MODULES = new Set<PracticeModuleId>([
   'fsrs',
   'listening',
@@ -74,24 +62,45 @@ export function parseHashRoute(rawHash: string): AppRoute {
   const head = segs[0];
 
   if (head === 'course') {
+    // Legacy compatibility: #/course/fausa/... moved to Explore Hub
     if (segs[1] === 'fausa') {
       const actId = segs[2] ? decodeURIComponent(segs[2]) : undefined;
-      return { top: 'course', extraTab: 'fausa', actId };
+      return { top: 'explore', tab: 'fausa', actId };
     }
     const stageId = segs[1] && VALID_STAGES.has(segs[1]) ? (segs[1] as StageId) : undefined;
     const lessonId = segs[2] ? decodeURIComponent(segs[2]) : undefined;
     return { top: 'course', stageId, lessonId };
   }
 
+  if (head === 'explore') {
+    const tab: ExploreTabId =
+      segs[1] && VALID_EXPLORE_TABS.has(segs[1] as ExploreTabId)
+        ? (segs[1] as ExploreTabId)
+        : 'overview';
+    const actId = tab === 'fausa' && segs[2] ? decodeURIComponent(segs[2]) : undefined;
+    return { top: 'explore', tab, actId };
+  }
+
+  if (head === 'settings') {
+    const tab: SettingsTabId =
+      segs[1] && VALID_SETTINGS_TABS.has(segs[1] as SettingsTabId)
+        ? (segs[1] as SettingsTabId)
+        : 'preferences';
+    return { top: 'settings', tab };
+  }
+
   if (head === 'me') {
+    const sub = segs[1];
+    // Legacy compatibility redirects into their clean new homes
+    if (sub === 'catalog') return { top: 'explore', tab: 'catalog' };
+    if (sub === 'vault') return { top: 'explore', tab: 'vault' };
+    if (sub === 'settings') return { top: 'settings', tab: 'preferences' };
+    if (sub === 'backup') return { top: 'settings', tab: 'backup' };
+    if (sub === 'about') return { top: 'settings', tab: 'about' };
+    if (sub === 'coach') return { top: 'me', section: 'overview' };
+
     const sec: MeSectionId =
-      segs[1] && VALID_ME_SECTIONS.has(segs[1] as MeSectionId)
-        ? (segs[1] as MeSectionId)
-        : segs[1] === 'deck'
-          ? 'catalog'
-          : segs[1] === 'backup'
-            ? 'coach'
-            : 'overview';
+      sub && VALID_ME_SECTIONS.has(sub as MeSectionId) ? (sub as MeSectionId) : 'overview';
     return { top: 'me', section: sec };
   }
 
@@ -108,11 +117,17 @@ export function parseHashRoute(rawHash: string): AppRoute {
     const filterTag = params.get('tag') || undefined;
     const subRaw = params.get('sub');
     const subView =
-      subRaw === 'catalog' || subRaw === 'collocations' || subRaw === 'mistakes' || subRaw === 'review'
+      subRaw === 'catalog' ||
+      subRaw === 'collocations' ||
+      subRaw === 'mistakes' ||
+      subRaw === 'review'
         ? subRaw
         : undefined;
     const fromRaw = params.get('from');
-    const from = fromRaw === 'course' || fromRaw === 'me' || fromRaw === 'today' ? fromRaw : undefined;
+    const from: PracticeOriginId | undefined =
+      fromRaw === 'course' || fromRaw === 'explore' || fromRaw === 'me' || fromRaw === 'today'
+        ? fromRaw
+        : undefined;
 
     return {
       top: 'practice',
@@ -134,7 +149,7 @@ export function buildPracticeHash(params: {
   lessonId?: string;
   filterTag?: string;
   subView?: 'review' | 'catalog' | 'collocations' | 'mistakes';
-  from?: 'today' | 'course' | 'me';
+  from?: PracticeOriginId;
 }): string {
   const qs = new URLSearchParams();
   if (params.itemIds && params.itemIds.length > 0) qs.set('ids', params.itemIds.join(','));
