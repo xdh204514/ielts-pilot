@@ -86,7 +86,7 @@ python3 scripts/build_v6_curriculum.py
 python3 scripts/lint_content.py
 python3 -m unittest scripts/resources/quality/test_quality_system.py
 
-# 3. 安装前端依赖、执行类型检查、运行 Vitest 单测套件（21 文件 / 89 单测）并构建静态离线 PWA
+# 3. 安装前端依赖、执行类型检查、运行 Vitest 单测套件并构建静态离线 PWA
 cd web
 npm ci
 npm run typecheck
@@ -99,6 +99,7 @@ python3 scripts/check_bundle_budget.py
 ```
 
 工程与质检文档索引：
+- **新功能开发与交互避坑指南（开工必读）**：[`docs/DEVELOPMENT_GUARDRAILS.md`](./docs/DEVELOPMENT_GUARDRAILS.md)（含 [`AGENTS.md`](./AGENTS.md)）
 - 开源资源与许可证致谢清单（自动生成）：[`ATTRIBUTION.md`](./ATTRIBUTION.md)
 - 词库来源清查与重建报告：[`docs/v7/provenance_report.md`](./docs/v7/provenance_report.md)
 - TTS 音色零人工自动选型报告：[`docs/v7/tts_selection_report.md`](./docs/v7/tts_selection_report.md)
