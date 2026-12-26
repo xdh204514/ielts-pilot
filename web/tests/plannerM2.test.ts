@@ -303,7 +303,7 @@ describe('M2 (C1~C7) Learning Closed-Loop, Item Rotation, Mistake Decay, Output 
     expect(seenOutputModes.has('speaking')).toBe(true);
   });
 
-  it('C7: parses 4+1 domain hash routes, separates self-authored banks from external explore, and preserves lessonId', () => {
+  it('C7: parses 4+1 domain hash routes, redirects legacy vocab/practice routes, and preserves lessonId', () => {
     expect(parseHashRoute('')).toEqual({ top: 'today' });
     expect(parseHashRoute('#/course')).toEqual({
       top: 'course',
@@ -317,13 +317,25 @@ describe('M2 (C1~C7) Learning Closed-Loop, Item Rotation, Mistake Decay, Output 
       stageId: 'stage_3',
       lessonId: 'L3.2',
     });
+    expect(parseHashRoute('#/course/practice')).toEqual({
+      top: 'course',
+      subTab: 'practice',
+    });
     expect(parseHashRoute('#/course/banks')).toEqual({
       top: 'course',
-      subTab: 'banks',
+      subTab: 'practice',
     });
     expect(parseHashRoute('#/course/catalog')).toEqual({
-      top: 'course',
-      subTab: 'catalog',
+      top: 'me',
+      section: 'deck',
+      deckView: 'catalog',
+    });
+    expect(parseHashRoute('#/practice/fsrs?lessonId=L1.2&from=course')).toEqual({
+      top: 'me',
+      section: 'deck',
+      deckView: 'review',
+      lessonId: 'L1.2',
+      from: 'course',
     });
     expect(parseHashRoute('#/explore')).toEqual({ top: 'explore', tab: 'fausa', actId: undefined });
     expect(parseHashRoute('#/explore/vault')).toEqual({
@@ -334,16 +346,24 @@ describe('M2 (C1~C7) Learning Closed-Loop, Item Rotation, Mistake Decay, Output 
     expect(parseHashRoute('#/settings/backup')).toEqual({ top: 'settings', tab: 'backup' });
     // Legacy route compatibility redirects
     expect(parseHashRoute('#/me/backup')).toEqual({ top: 'settings', tab: 'backup' });
-    expect(parseHashRoute('#/me/catalog')).toEqual({ top: 'course', subTab: 'catalog' });
-    expect(parseHashRoute('#/explore/catalog')).toEqual({ top: 'course', subTab: 'catalog' });
-    expect(parseHashRoute('#/explore/overview')).toEqual({ top: 'course', subTab: 'banks' });
+    expect(parseHashRoute('#/me/catalog')).toEqual({
+      top: 'me',
+      section: 'deck',
+      deckView: 'catalog',
+    });
+    expect(parseHashRoute('#/explore/catalog')).toEqual({
+      top: 'me',
+      section: 'deck',
+      deckView: 'catalog',
+    });
+    expect(parseHashRoute('#/explore/overview')).toEqual({ top: 'course', subTab: 'practice' });
     expect(parseHashRoute('#/me/vault')).toEqual({ top: 'explore', tab: 'vault' });
 
     const hash = buildPracticeHash({
       module: 'reading',
       itemIds: ['r_01', 'r_02'],
       lessonId: 'L3.4',
-      from: 'banks',
+      from: 'practice',
     });
     expect(hash).toContain('lessonId=L3.4');
     const parsed = parseHashRoute(hash);
@@ -353,8 +373,7 @@ describe('M2 (C1~C7) Learning Closed-Loop, Item Rotation, Mistake Decay, Output 
       itemIds: ['r_01', 'r_02'],
       lessonId: 'L3.4',
       filterTag: undefined,
-      subView: undefined,
-      from: 'banks',
+      from: 'practice',
     });
   });
 });

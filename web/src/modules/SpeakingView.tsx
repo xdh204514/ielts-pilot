@@ -360,7 +360,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
     });
     playSuccessDing();
     setAddedCollocs((prev) => ({ ...prev, [phrase]: true }));
-    onNotify(`已将「${phrase}」加入复习词库`);
+    onNotify(`已将「${phrase}」加入词库`);
   };
 
   if (!currentTopic) {

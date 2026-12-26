@@ -31,6 +31,8 @@ const FsrsCardV7Schema = z.object({
   cardId: z.string().min(1),
   itemId: z.string().min(1),
   source: z.string(),
+  lessonId: z.string().optional(),
+  lessonIds: z.array(z.string()).optional(),
   snapshot: CardSnapshotV7Schema,
   errataUpdated: z.boolean().optional(),
   spellingTier: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),

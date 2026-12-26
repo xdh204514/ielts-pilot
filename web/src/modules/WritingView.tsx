@@ -280,7 +280,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
     });
     playSuccessDing();
     setAddedCollocs((prev) => ({ ...prev, [phrase]: true }));
-    onNotify(`已将「${phrase}」加入复习词库`);
+    onNotify(`已将「${phrase}」加入词库`);
   };
 
   const openDraftFromArchive = (draftId: string, dType: 'task1' | 'task2') => {

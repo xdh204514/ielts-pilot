@@ -325,7 +325,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
           >
             <BookOpen className="w-4 h-4" />
-            <span>六阶主线正课</span>
+            <span>课程地图</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
           {onGoBanks && (
@@ -335,7 +335,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
               className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
             >
               <Layers className="w-4 h-4" />
-              <span>配套专项题库（3★ 实操 / 词库 / 自由练）</span>
+              <span>专项练习</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           )}
@@ -357,7 +357,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
           className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
         >
           <User className="w-4 h-4" />
-          <span>学习档案与错题本</span>
+          <span>学习档案与词库</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>

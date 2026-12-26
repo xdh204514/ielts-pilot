@@ -182,19 +182,47 @@ export async function requestStoragePersistence(): Promise<boolean> {
   return false;
 }
 
+export const FSRS_MASTERED_STABILITY_DAYS = 21;
+
+export function isListeningLexicalWordItem(item: Pick<ListeningItem, 'word' | 'tags'>): boolean {
+  const w = item.word.trim();
+  if (!/^[A-Za-z][A-Za-z'-]*$/.test(w)) return false;
+  const tags = item.tags || [];
+  if (tags.includes('letter_spelling') && !tags.includes('days_months')) {
+    return false;
+  }
+  return true;
+}
+
+export function cardBelongsToLesson(card: FsrsCardRecord, lessonId: string): boolean {
+  if (!lessonId) return false;
+  if (card.lessonId === lessonId) return true;
+  if (card.lessonIds?.includes(lessonId)) return true;
+  return card.source.includes(`主线课 ${lessonId}`);
+}
+
 export function serializeEmptyFsrsCard(params: {
   cardId: string;
   itemId: string;
   source: string;
+  lessonId?: string;
+  lessonIds?: string[];
   snapshot: CardSnapshot;
   now?: Date;
 }): FsrsCardRecord {
   const now = params.now ?? new Date();
   const base = createEmptyCard(now);
+  const mergedLessonIds = params.lessonIds
+    ? Array.from(new Set(params.lessonIds))
+    : params.lessonId
+      ? [params.lessonId]
+      : undefined;
   return {
     cardId: params.cardId,
     itemId: params.itemId,
     source: params.source,
+    lessonId: params.lessonId,
+    lessonIds: mergedLessonIds,
     snapshot: params.snapshot,
     spellingTier: 1,
     spellingStreak: 0,
@@ -214,16 +242,28 @@ export function serializeEmptyFsrsCard(params: {
 export async function addOrGetFsrsCard(params: {
   itemId: string;
   source: string;
+  lessonId?: string;
   snapshot: CardSnapshot;
 }): Promise<{ card: FsrsCardRecord; created: boolean }> {
   const existing = await db.fsrsCards.where('itemId').equals(params.itemId).first();
   if (existing) {
+    if (params.lessonId && !cardBelongsToLesson(existing, params.lessonId)) {
+      const nextIds = Array.from(new Set([...(existing.lessonIds || []), params.lessonId]));
+      const updated: FsrsCardRecord = {
+        ...existing,
+        lessonId: existing.lessonId || params.lessonId,
+        lessonIds: nextIds,
+      };
+      await db.fsrsCards.put(updated);
+      return { card: updated, created: false };
+    }
     return { card: existing, created: false };
   }
   const card = serializeEmptyFsrsCard({
     cardId: `card:${params.itemId}`,
     itemId: params.itemId,
     source: params.source,
+    lessonId: params.lessonId,
     snapshot: params.snapshot,
   });
   await db.fsrsCards.put(card);
@@ -285,6 +325,7 @@ export async function enrollUnitToFsrs(
   } else {
     const items = await db.listeningItems.where('chapterId').equals(chapterId).toArray();
     for (const item of items) {
+      if (!isListeningLexicalWordItem(item)) continue;
       if (existingIds.has(item.itemId)) continue;
       newCards.push(
         serializeEmptyFsrsCard({
@@ -672,7 +713,7 @@ export async function upsertReadingVocabPack(
       );
       filtered.push({
         packId: 'reading_vocab_core',
-        packName: '阅读核心认知词库',
+        packName: '阅读学术词表',
         version: parsed.version,
         importedAt: Date.now(),
       });
@@ -1368,6 +1409,67 @@ export async function loadHundredSentencesV6(): Promise<HundredSentencesPackV6> 
   return cachedHundredSentencesV6;
 }
 
+export async function enrollLessonVocabDrills(lesson: InteractiveLesson): Promise<number> {
+  const existingCards = await db.fsrsCards.toArray();
+  const byItemId = new Map(existingCards.map((c) => [c.itemId, c]));
+  const byWordLower = new Map(existingCards.map((c) => [c.snapshot.word.toLowerCase(), c]));
+  const toPut: FsrsCardRecord[] = [];
+  let newlyCreatedCount = 0;
+
+  const isListeningOrBasic =
+    lesson.stageId === 'stage_1' ||
+    lesson.stageId === 'stage_2' ||
+    lesson.skillTag === 'listening';
+
+  for (const v of lesson.vocabDrills) {
+    const wl = v.word.toLowerCase();
+    const matched = byItemId.get(v.itemId) || byWordLower.get(wl);
+    if (matched) {
+      if (!cardBelongsToLesson(matched, lesson.lessonId)) {
+        const nextIds = Array.from(new Set([...(matched.lessonIds || []), lesson.lessonId]));
+        const updated: FsrsCardRecord = {
+          ...matched,
+          lessonId: matched.lessonId || lesson.lessonId,
+          lessonIds: nextIds,
+        };
+        toPut.push(updated);
+        byItemId.set(updated.itemId, updated);
+        byWordLower.set(wl, updated);
+      }
+      continue;
+    }
+
+    const created = serializeEmptyFsrsCard({
+      cardId: `card:${v.itemId}`,
+      itemId: v.itemId,
+      source: `主线课 ${lesson.lessonId} · ${lesson.title}`,
+      lessonId: lesson.lessonId,
+      lessonIds: [lesson.lessonId],
+      snapshot: {
+        word: v.word,
+        cardKind: isListeningOrBasic ? 'listening_spell' : 'reading_synonym',
+        prompt: isListeningOrBasic ? `${v.pos} ${v.zh}` : v.word,
+        answers: isListeningOrBasic ? [v.word] : [v.zh],
+        phonetic: v.phonetic,
+        pos: v.pos,
+        zhHint: v.zh,
+        detail: v.morphemeTip ? `${v.pos} ${v.zh} ｜ 💡 ${v.morphemeTip}` : `${v.pos} ${v.zh}`,
+        syllables: v.syllables,
+        morphemeTip: v.morphemeTip,
+      },
+    });
+    toPut.push(created);
+    byItemId.set(created.itemId, created);
+    byWordLower.set(wl, created);
+    newlyCreatedCount++;
+  }
+
+  if (toPut.length > 0) {
+    await db.fsrsCards.bulkPut(toPut);
+  }
+  return newlyCreatedCount;
+}
+
 export async function completeInteractiveLesson(
   lesson: InteractiveLesson,
   summary: LessonAttemptSummary
@@ -1407,42 +1509,11 @@ export async function completeInteractiveLesson(
     return { newlyEnrolledCards: 0, stars: keptStars };
   }
 
+  const newlyEnrolledVocab = await enrollLessonVocabDrills(lesson);
   const existingCards = await db.fsrsCards.toArray();
   const seenItemIds = new Set(existingCards.map((c) => c.itemId));
   const seenWords = new Set(existingCards.map((c) => c.snapshot.word.toLowerCase()));
   const newCards: FsrsCardRecord[] = [];
-
-  const isListeningOrBasic =
-    lesson.stageId === 'stage_1' ||
-    lesson.stageId === 'stage_2' ||
-    lesson.skillTag === 'listening';
-
-  for (const v of lesson.vocabDrills) {
-    const wl = v.word.toLowerCase();
-    if (seenItemIds.has(v.itemId) || seenWords.has(wl)) continue;
-    seenItemIds.add(v.itemId);
-    seenWords.add(wl);
-
-    newCards.push(
-      serializeEmptyFsrsCard({
-        cardId: `card:${v.itemId}`,
-        itemId: v.itemId,
-        source: `主线课 ${lesson.lessonId} · ${lesson.title}`,
-        snapshot: {
-          word: v.word,
-          cardKind: isListeningOrBasic ? 'listening_spell' : 'reading_synonym',
-          prompt: isListeningOrBasic ? `${v.pos} ${v.zh}` : v.word,
-          answers: isListeningOrBasic ? [v.word] : [v.zh],
-          phonetic: v.phonetic,
-          pos: v.pos,
-          zhHint: v.zh,
-          detail: v.morphemeTip ? `${v.pos} ${v.zh} ｜ 💡 ${v.morphemeTip}` : `${v.pos} ${v.zh}`,
-          syllables: v.syllables,
-          morphemeTip: v.morphemeTip,
-        },
-      })
-    );
-  }
 
   // D7: Enroll solved dual_mode_sentence_builder sentences as `sentence_build` FSRS cards!
   for (const dIdx of summary.solvedSentenceIndices) {
@@ -1459,6 +1530,8 @@ export async function completeInteractiveLesson(
         cardId: `card:${sentItemId}`,
         itemId: sentItemId,
         source: `主线课 ${lesson.lessonId} · 整句造句`,
+        lessonId: lesson.lessonId,
+        lessonIds: [lesson.lessonId],
         snapshot: {
           word: drill.fullSentence,
           cardKind: 'sentence_build',
@@ -1471,6 +1544,7 @@ export async function completeInteractiveLesson(
     );
   }
 
+  const totalNewlyEnrolled = newlyEnrolledVocab + newCards.length;
   let finalStars: 1 | 2 | 3 = summary.earnedStars;
   await db.transaction('rw', [db.lessonProgress, db.lessonAttempts, db.fsrsCards], async () => {
     await db.lessonAttempts.put(attemptRecord);
@@ -1490,7 +1564,7 @@ export async function completeInteractiveLesson(
       star3EvidenceAt: prev?.star3EvidenceAt,
       star3SelfReported: prev?.star3SelfReported,
       completedSteps: 4,
-      enrolledVocabCount: (prev?.enrolledVocabCount || 0) + newCards.length,
+      enrolledVocabCount: (prev?.enrolledVocabCount || 0) + totalNewlyEnrolled,
       completedAt: prev?.completedAt || now,
       updatedAt: now,
     });
@@ -1507,7 +1581,7 @@ export async function completeInteractiveLesson(
     completedStepId: `lesson_${lesson.lessonId}`,
   });
 
-  return { newlyEnrolledCards: newCards.length, stars: finalStars };
+  return { newlyEnrolledCards: totalNewlyEnrolled, stars: finalStars };
 }
 
 export async function evaluateStar3(
@@ -1592,7 +1666,7 @@ export async function evaluateStar3(
     achieved = rows.filter(isItemRightForLesson).length >= 5;
   } else if (targetMod === 'fsrs_review') {
     const allCards = await db.fsrsCards.toArray();
-    const lessonCards = allCards.filter((c) => c.source.includes(`主线课 ${lessonId}`));
+    const lessonCards = allCards.filter((c) => cardBelongsToLesson(c, lessonId));
     const logs = await db.reviewLogs.where('lessonId').equals(lessonId).toArray();
     const goodCardIds = new Set(
       logs.filter((l) => !l.practiceOnly && l.rating >= 3).map((l) => l.cardId)

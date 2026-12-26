@@ -266,7 +266,7 @@ def build_all() -> tuple[dict, dict, dict]:
 
     starter_pack = {
         "packId": "starter_public_v4_0",
-        "packName": "IELTS Pilot 开源融合分仓词库与四科实战全库 v7.1",
+        "packName": "IELTS Pilot 开源融合词库与四科实战全库 v7.1",
         "stats": {
             "totalLexicalCount": len(listening_items) + len(reading_vocab_items) + len(collocation_items),
             "listeningTotal": len(listening_items),

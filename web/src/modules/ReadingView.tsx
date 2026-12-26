@@ -218,7 +218,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     });
     playSuccessDing();
     setAddedPairs((prev) => ({ ...prev, [pairKey]: true }));
-    onNotify(`已将「${passagePhrase}」收入复习词库`);
+    onNotify(`已将「${passagePhrase}」收入词库`);
   };
 
   // ==================== VIEW 1: CLEAN UNIFIED PASSAGE DIRECTORY LIST ====================

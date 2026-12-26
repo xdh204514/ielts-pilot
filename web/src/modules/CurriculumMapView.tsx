@@ -6,7 +6,6 @@ import {
   ExternalLink,
   Eye,
   HelpCircle,
-  Layers,
   Lock,
   Paperclip,
   Play,
@@ -24,6 +23,7 @@ import {
   loadStagePackV6,
   selfReportCambridgeStar3,
 } from '../db/db';
+import { usePendingHomework } from '../features/course/usePendingHomework';
 import { computeCourseUnlockState } from '../features/lesson/grading';
 import type {
   BookmarkScopeStageId,
@@ -43,8 +43,6 @@ interface CurriculumMapViewProps {
   onSelectStageId: (stageId: StageId) => void;
   activeLessonId: string | null;
   onSetActiveLessonId: (lessonId: string | null) => void;
-  onGoExplore?: () => void;
-  onOpenCompanionBanks?: () => void;
   hideTopHoursHeader?: boolean;
   externalKeyboardDetected?: boolean;
   onOpenStageZeroGuide: (mode: 'guide' | 'cat_quiz') => void;
@@ -66,21 +64,6 @@ const SKILL_LABELS: Record<string, string> = {
   overview: '模考冲刺',
 };
 
-const STAGE_ARENA_META: Record<
-  NonNullable<InteractiveLesson['arenaJumpModule']>,
-  { label: string; hint: string }
-> = {
-  listening: { label: '听力语境精听舱', hint: '双口音微语境盲打与场景听写' },
-  reading: { label: '阅读定位与判断靶场', hint: '双栏划选证据句 + TFNG 零脑补' },
-  writing_task1: { label: '小作文图表写作台', hint: 'Task 1 趋势极值对比机考仿真' },
-  writing_task2: { label: '大作文论证写作台', hint: 'Task 2 逻辑链与词伙自检写作' },
-  speaking: { label: '口语串题与追问室', hint: 'Part 2 藏稿独白 + Part 3 连考录音' },
-  paraphrase: { label: '同义替换快反库', hint: '题干与原文英英同义改写快反' },
-  sentences100: { label: '百句长难句拆解库', hint: '复合句主谓宾剥离与双模回译' },
-  fsrs_review: { label: '核心词库与记忆复习', hint: '多音节核心词排期与拼写巩固' },
-  cambridge: { label: '套题模考错题回流台', hint: '线下限时套题错因与生词登记' },
-};
-
 export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
   curriculum,
   profile,
@@ -88,8 +71,6 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
   onSelectStageId,
   activeLessonId,
   onSetActiveLessonId,
-  onGoExplore,
-  onOpenCompanionBanks,
   hideTopHoursHeader = false,
   externalKeyboardDetected = false,
   onOpenStageZeroGuide,
@@ -111,7 +92,7 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
     lessonId?: string;
   }>({ open: false, stageId: selectedStageId });
 
-  const lessonProgressRows = useLiveQuery(() => db.lessonProgress.toArray(), []) ?? [];
+  const { progressRows: lessonProgressRows, pendingHomework } = usePendingHomework(curriculum);
   const allBookmarks = useLiveQuery(() => db.resourceBookmarks.toArray(), []) ?? [];
 
   const progressByLesson = useMemo(() => {
@@ -376,21 +357,28 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
 
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/70 dark:border-slate-800 space-y-3 text-sm">
           <div className="font-bold text-slate-800 dark:text-slate-200">
-            本单元掌握度标准（正课 {lesson.estimatedMinutes} 分钟 + 实操 {lesson.practiceMinutes} 分钟）
+            本课三段进度（正课 {lesson.estimatedMinutes} 分钟 + 作业 {lesson.practiceMinutes} 分钟）
           </div>
-          <ul className="space-y-3 text-slate-600 dark:text-slate-300 leading-relaxed">
-            <li className="flex items-start gap-2.5">
-              <span className="px-2 py-0.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold shrink-0 mt-0.5">
-                1★ 懂方法
+          <ol className="space-y-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+            <li className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 flex items-start gap-2.5">
+              <span
+                className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 mt-0.5 inline-flex items-center gap-1 ${
+                  previewStars >= 1
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                    : 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
+                }`}
+              >
+                {previewStars >= 1 && <Check className="w-3 h-3" />}
+                <span>① 正课（1★）</span>
               </span>
               <div className="space-y-2 min-w-0">
-                <div>完成前三步并独立答对 ≥ 50% 随堂题（{lesson.slideHeadlines.join(' · ')}）</div>
+                <div>完成教案、音节破词与微读，且随堂题独立答对 ≥ 50%（{lesson.slideHeadlines.join(' · ')}）</div>
                 {cappedVocab.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {cappedVocab.map((vp) => (
                       <span
                         key={vp}
-                        className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300"
+                        className="px-2 py-0.5 rounded-md bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-xs text-slate-700 dark:text-slate-300"
                       >
                         {vp}
                       </span>
@@ -404,22 +392,86 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
                 )}
               </div>
             </li>
-            <li className="flex items-start gap-2.5">
-              <span className="px-2 py-0.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold shrink-0 mt-0.5">
-                2★ 熟句型
+
+            <li className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800 flex items-start gap-2.5">
+              <span
+                className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 mt-0.5 inline-flex items-center gap-1 ${
+                  previewStars >= 2
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                    : 'bg-blue-600/10 text-blue-700 dark:text-blue-300'
+                }`}
+              >
+                {previewStars >= 2 && <Check className="w-3 h-3" />}
+                <span>② 课内练习（2★）</span>
               </span>
               <span>
-                主干微读《{lesson.microReadingTitle}》 +{' '}
-                <strong>{lesson.drillCount} 题</strong>随堂微练首轮答对 ≥ 80% 且清空错题重练
+                微读《{lesson.microReadingTitle}》 + <strong>{lesson.drillCount} 题</strong>课内微练首轮答对 ≥ 80% 且清空错题重练
               </span>
             </li>
-            <li className="flex items-start gap-2.5">
-              <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold shrink-0 mt-0.5">
-                3★ 能运用
-              </span>
-              <span>获得 2 星后完成本课归属专项任务自动点亮：{lesson.star3Homework}</span>
+
+            <li className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-500/30 flex flex-col gap-2.5">
+              <div className="flex items-start gap-2.5">
+                <span
+                  className={`px-2 py-0.5 rounded text-xs font-bold shrink-0 mt-0.5 inline-flex items-center gap-1 ${
+                    previewStars >= 3
+                      ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                      : 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                  }`}
+                >
+                  {previewStars >= 3 && <Check className="w-3 h-3" />}
+                  <span>③ 本课作业（3★）</span>
+                </span>
+                <span>
+                  <strong className="text-slate-800 dark:text-slate-200">完成标准：</strong>
+                  {lesson.star3Homework}
+                </span>
+              </div>
+
+              {lesson.arenaJumpModule && (
+                <div className="pl-0 sm:pl-2 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80 text-xs">
+                  <span className="text-slate-500 dark:text-slate-400">
+                    {previewStars >= 3
+                      ? '本课作业已达标点亮 3★'
+                      : previewStars === 2
+                        ? '已达 2★，完成本课作业即可点亮 3★'
+                        : '课内练习达 2★ 后，完成本课作业自动点亮 3★'}
+                  </span>
+                  <div className="flex flex-wrap items-center gap-2 ml-auto">
+                    {lesson.arenaJumpModule === 'cambridge' && previewStars === 2 && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const ok = await selfReportCambridgeStar3(lesson.lessonId);
+                          if (ok) {
+                            onNotify(`已登记 ${lesson.lessonId} 线下限时模考完成（显示自报标记）`);
+                          }
+                        }}
+                        className="text-slate-500 hover:text-amber-600 underline font-semibold"
+                      >
+                        已在线下完成模考（自报 3★）
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => onJumpArenaModule(lesson.arenaJumpModule!, lesson.lessonId)}
+                      className={`px-3 py-1.5 rounded-xl font-bold inline-flex items-center gap-1 transition ${
+                        previewStars === 2
+                          ? 'bg-amber-500 hover:bg-amber-600 text-slate-950 shadow-2xs'
+                          : 'border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 text-slate-700 dark:text-slate-200'
+                      }`}
+                    >
+                      <span>
+                        {previewStars >= 3
+                          ? `再做 ${lesson.lessonId} 作业`
+                          : `去做 ${lesson.lessonId} 作业`}
+                      </span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )}
             </li>
-          </ul>
+          </ol>
         </div>
 
         {previewBookmarks.length > 0 && (
@@ -454,36 +506,7 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
           </div>
         )}
 
-        <div className="pt-1 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-3 text-xs">
-            {lesson.arenaJumpModule && previewStars >= 2 && previewStars < 3 && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => onJumpArenaModule(lesson.arenaJumpModule!, lesson.lessonId)}
-                  className="text-amber-600 dark:text-amber-400 font-bold hover:underline inline-flex items-center gap-1"
-                >
-                  <Star className="w-3.5 h-3.5 fill-current" />
-                  <span>去完成本课三星任务 →</span>
-                </button>
-                {lesson.arenaJumpModule === 'cambridge' && (
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      const ok = await selfReportCambridgeStar3(lesson.lessonId);
-                      if (ok) {
-                        onNotify(`已登记 ${lesson.lessonId} 线下限时模考完成（显示自报标记）`);
-                      }
-                    }}
-                    className="text-slate-500 hover:text-amber-600 underline font-semibold"
-                  >
-                    已在线下完成限时模考（自报 3★）
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-
+        <div className="pt-1 flex flex-wrap items-center justify-end gap-3">
           {isPreviewLessonUnlocked ? (
             <button
               type="button"
@@ -520,6 +543,48 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
 
   return (
     <div className="space-y-4">
+      {/* Pending 3★ Homework Strip (Moved from Practice Hub to Course Map) */}
+      {pendingHomework.length > 0 && (
+        <div className="p-4 rounded-2xl border border-amber-500/35 bg-amber-500/8 space-y-2.5">
+          <div className="text-xs sm:text-sm font-extrabold text-amber-900 dark:text-amber-200 flex items-center gap-1.5">
+            <Star className="w-4 h-4 fill-amber-500 text-amber-500" />
+            <span>待完成作业（{pendingHomework.length} 节 2★ 课待点亮 3★）</span>
+          </div>
+          <div className="space-y-2">
+            {pendingHomework.map(({ lesson: hwLesson, module: hwMod }) => (
+              <div
+                key={hwLesson.lessonId}
+                className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-amber-500/25 flex flex-wrap items-center justify-between gap-2 text-xs"
+              >
+                <div className="space-y-0.5 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (hwLesson.stageId !== activeStage.stageId) {
+                        onSelectStageId(hwLesson.stageId);
+                      }
+                      setPreviewLessonId(hwLesson.lessonId);
+                    }}
+                    className="font-extrabold text-slate-900 dark:text-white hover:text-blue-600 text-left"
+                  >
+                    {hwLesson.lessonId} {hwLesson.title}
+                  </button>
+                  <div className="text-slate-500 dark:text-slate-400">{hwLesson.star3Homework}</div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onJumpArenaModule(hwMod, hwLesson.lessonId)}
+                  className="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold inline-flex items-center gap-1 shrink-0 transition"
+                >
+                  <span>去做 {hwLesson.lessonId} 作业</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Compact Horizontal 6-Stage Tabs + Dynamic Manifest Hours Badge */}
       <div className="flex flex-wrap items-center justify-between gap-2.5">
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
@@ -844,98 +909,6 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
           </div>
         </div>
       )}
-
-      {/* Stage-to-Companion-Bank Explicit Mapping Card */}
-      {(() => {
-        const grouped = new Map<
-          NonNullable<InteractiveLesson['arenaJumpModule']>,
-          LessonIndexEntry[]
-        >();
-        for (const les of stageLessonIndex) {
-          if (!les.arenaJumpModule) continue;
-          const arr = grouped.get(les.arenaJumpModule) ?? [];
-          arr.push(les);
-          grouped.set(les.arenaJumpModule, arr);
-        }
-        const entries = Array.from(grouped.entries());
-        if (entries.length === 0) return null;
-
-        return (
-          <div className="p-5 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5 shadow-2xs">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="space-y-0.5">
-                <div className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <Layers className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                  <span>第 {activeStage.order} 阶配套专项题库（正课拿 2★ 后，在此实操点亮第 3★）</span>
-                </div>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  以下题库与本阶正课一一配套；点击可直接自由加练，若有已满 2★ 的课可一键冲刺第 3★
-                </p>
-              </div>
-              {(onOpenCompanionBanks || onGoExplore) && (
-                <button
-                  type="button"
-                  onClick={onOpenCompanionBanks || onGoExplore}
-                  className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-1"
-                >
-                  <span>查看全部配套专项题库</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              )}
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-              {entries.map(([mod, linkedLessons]) => {
-                const meta = STAGE_ARENA_META[mod];
-                const waitingTwoStar = linkedLessons.find(
-                  (l) => (starsMap.get(l.lessonId) || 0) === 2
-                );
-                const lessonTags = linkedLessons.map((l) => l.lessonId).join(' · ');
-
-                return (
-                  <div
-                    key={mod}
-                    className="p-3.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 flex flex-col justify-between gap-2.5 text-xs"
-                  >
-                    <div className="space-y-1">
-                      <div className="font-extrabold text-slate-900 dark:text-white">
-                        {meta.label}
-                      </div>
-                      <div className="text-slate-500 dark:text-slate-400">{meta.hint}</div>
-                      <div className="font-mono text-[11px] text-blue-600 dark:text-blue-400 font-semibold">
-                        配套：{lessonTags}
-                      </div>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-2 pt-1">
-                      {waitingTwoStar ? (
-                        <button
-                          type="button"
-                          onClick={() => onJumpArenaModule(mod, waitingTwoStar.lessonId)}
-                          className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold inline-flex items-center gap-1 transition"
-                        >
-                          <Star className="w-3 h-3 fill-current" />
-                          <span>冲 {waitingTwoStar.lessonId} 3★</span>
-                        </button>
-                      ) : (
-                        <span className="text-[11px] text-slate-400">可随时自由练</span>
-                      )}
-                      <button
-                        type="button"
-                        onClick={() => onJumpArenaModule(mod)}
-                        className="font-bold text-blue-600 dark:text-blue-400 hover:underline inline-flex items-center gap-0.5 ml-auto"
-                      >
-                        <span>进入</span>
-                        <ArrowRight className="w-3 h-3" />
-                      </button>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        );
-      })()}
 
       <BookmarkDrawerModal
         open={drawerContext.open}

@@ -13,10 +13,12 @@ import {
   User,
 } from 'lucide-react';
 import {
+  buildDeckHash,
   buildPracticeHash,
   navigateHash,
   useHashRoute,
   type CourseSubTabId,
+  type DeckViewId,
   type ExploreTabId,
   type MeSectionId,
   type PracticeModuleId,
@@ -69,9 +71,6 @@ const SystemSettingsView = lazy(() =>
   import('./features/settings/SystemSettingsView').then((m) => ({
     default: m.SystemSettingsView,
   }))
-);
-const FsrsView = lazy(() =>
-  import('./modules/FsrsView').then((m) => ({ default: m.FsrsView }))
 );
 const ListeningView = lazy(() =>
   import('./modules/ListeningView').then((m) => ({ default: m.ListeningView }))
@@ -128,9 +127,9 @@ const TOP_DESTINATIONS = [
     id: 'course' as const,
     hash: '#/course',
     Icon: BookOpen,
-    label: '主线与题库',
-    mobileLabel: '主线题库',
-    hint: '自研六阶 60 课正课、配套 3★ 专项题库与分级核心词库',
+    label: '课程与练习',
+    mobileLabel: '课程练习',
+    hint: '六阶 60 课课程地图与七项专项练习',
   },
   {
     id: 'explore' as const,
@@ -146,7 +145,7 @@ const TOP_DESTINATIONS = [
     Icon: User,
     label: '我的档案',
     mobileLabel: '我的档案',
-    hint: '备考目标、热力图、错题本、背词库与 AI 复盘',
+    hint: '备考目标、热力图、错题本、词库与 AI 复盘',
   },
 ];
 
@@ -363,13 +362,15 @@ export const App: React.FC = () => {
     }
     playMilestoneChord();
     const backTarget =
-      route.top === 'practice' && route.from === 'banks'
-        ? '#/course/banks'
+      route.top === 'practice' && route.from === 'practice'
+        ? '#/course/practice'
         : route.top === 'practice' && route.from === 'course'
           ? `#/course/${selectedStageId}`
           : route.top === 'practice' && route.from === 'me'
             ? '#/me'
-            : '#/today';
+            : route.top === 'me' && route.from === 'course'
+              ? `#/course/${selectedStageId}`
+              : '#/today';
     navigateHash(backTarget);
     notify('✅ 本项训练已完成！');
   };
@@ -377,21 +378,23 @@ export const App: React.FC = () => {
   const handleJumpFromCourseToPractice = (
     mod: NonNullable<InteractiveLesson['arenaJumpModule']> | 'fsrs_review',
     lessonId?: string,
-    origin: 'course' | 'banks' = 'course'
+    origin: 'course' | 'practice' = 'course'
   ) => {
     setActiveFlowStepId(null);
     if (mod === 'cambridge') {
       setCambridgeOpen(true);
       return;
     }
-    const mapped: { module: PracticeModuleId; filterTag?: string; subView?: 'review' } =
-      mod === 'fsrs_review'
-        ? { module: 'fsrs', subView: 'review' }
-        : mod === 'writing_task1'
-          ? { module: 'writing', filterTag: 'task1' }
-          : mod === 'writing_task2'
-            ? { module: 'writing', filterTag: 'task2' }
-            : { module: mod };
+    if (mod === 'fsrs_review') {
+      navigateHash(buildDeckHash({ view: 'review', lessonId, from: origin }));
+      return;
+    }
+    const mapped: { module: Exclude<PracticeModuleId, 'fsrs'>; filterTag?: string } =
+      mod === 'writing_task1'
+        ? { module: 'writing', filterTag: 'task1' }
+        : mod === 'writing_task2'
+          ? { module: 'writing', filterTag: 'task2' }
+          : { module: mod };
 
     navigateHash(
       buildPracticeHash({
@@ -436,7 +439,7 @@ export const App: React.FC = () => {
 
   const activeTopTab =
     route.top === 'practice'
-      ? route.from === 'course' || route.from === 'banks'
+      ? route.from === 'course' || route.from === 'practice'
         ? 'course'
         : route.from || 'today'
       : route.top;
@@ -703,8 +706,8 @@ export const App: React.FC = () => {
                 type="button"
                 onClick={() =>
                   navigateHash(
-                    route.from === 'banks'
-                      ? '#/course/banks'
+                    route.from === 'practice'
+                      ? '#/course/practice'
                       : route.from === 'course'
                         ? `#/course/${selectedStageId}`
                         : route.from === 'me'
@@ -716,10 +719,10 @@ export const App: React.FC = () => {
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>
-                  {route.from === 'banks'
-                    ? '返回配套题库'
+                  {route.from === 'practice'
+                    ? '返回专项练习'
                     : route.from === 'course'
-                      ? '返回主线正课'
+                      ? '返回课程地图'
                       : route.from === 'me'
                         ? '返回我的档案'
                         : '返回今日清单'}
@@ -730,7 +733,7 @@ export const App: React.FC = () => {
                 {route.lessonId ? (
                   <span className="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 font-bold inline-flex items-center gap-1 text-xs">
                     <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-                    <span>{route.lessonId} 课后三星实操（达标自动点亮第 3★）</span>
+                    <span>{route.lessonId} 本课作业（达标自动点亮第 3★）</span>
                   </span>
                 ) : route.from === 'today' ? (
                   <span className="px-2.5 py-1 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold text-xs">
@@ -738,7 +741,7 @@ export const App: React.FC = () => {
                   </span>
                 ) : (
                   <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold text-xs">
-                    配套题库自由加练（计入打卡与错题本 · 不改单课星级）
+                    自由加练（不影响课程星级）
                   </span>
                 )}
               </div>
@@ -789,7 +792,7 @@ export const App: React.FC = () => {
                     liveDueCount={dueCount}
                     onStartStep={(step) => handleStartTodayStep(step)}
                     onGoCourse={() => navigateHash('#/course')}
-                    onGoBanks={() => navigateHash('#/course/banks')}
+                    onGoBanks={() => navigateHash('#/course/practice')}
                     onGoExplore={() => navigateHash('#/explore')}
                     onGoMe={(sec) => navigateHash(sec ? `#/me/${sec}` : '#/me')}
                     onRefreshL0Plan={() => void refreshPlan(true)}
@@ -797,7 +800,7 @@ export const App: React.FC = () => {
                     onDismissOnboarding={() => {
                       if (profile) {
                         void db.profile.update('singleton', { onboardingDone: true });
-                        notify('已开启零基础第 1 阶主线！随时可在「主线课」或「我的档案」重开导览与定级');
+                        notify('已开启零基础第 1 阶主线！随时可在「课程与练习」或「我的档案」重开导览与定级');
                       }
                     }}
                   />
@@ -810,13 +813,12 @@ export const App: React.FC = () => {
                     profile={profile}
                     selectedStageId={route.stageId || selectedStageId}
                     activeLessonId={route.lessonId || null}
-                    useSoftKeyboard={useSoftKeyboard}
                     externalKeyboardDetected={externalKeyboardDetected}
                     onSelectSubTab={(tab: CourseSubTabId) => {
                       if (tab === 'lessons') {
                         navigateHash(`#/course/${route.stageId || selectedStageId}`);
                       } else {
-                        navigateHash(`#/course/${tab}`);
+                        navigateHash('#/course/practice');
                       }
                     }}
                     onSelectStageId={(sid) => {
@@ -832,14 +834,13 @@ export const App: React.FC = () => {
                       handleJumpFromCourseToPractice(
                         mod,
                         lid,
-                        route.subTab === 'banks' ? 'banks' : 'course'
+                        route.subTab === 'practice' ? 'practice' : 'course'
                       )
                     }
-                    onOpenFreePractice={(mod: PracticeModuleId, filterTag?: string) => {
+                    onOpenFreePractice={(mod, filterTag) => {
                       setActiveFlowStepId(null);
-                      navigateHash(buildPracticeHash({ module: mod, filterTag, from: 'banks' }));
+                      navigateHash(buildPracticeHash({ module: mod, filterTag, from: 'practice' }));
                     }}
-                    onOpenCambridgeReflow={() => setCambridgeOpen(true)}
                     onRoadmapUpdated={() => void refreshPlan(true)}
                     onLessonCompleted={() => {
                       if (activeFlowStepId) {
@@ -871,7 +872,35 @@ export const App: React.FC = () => {
                 {route.top === 'me' && (
                   <MeHubView
                     section={route.section}
-                    onSelectSection={(sec: MeSectionId) => navigateHash(`#/me/${sec}`)}
+                    deckView={route.deckView}
+                    activeLessonId={route.lessonId}
+                    onSelectSection={(sec: MeSectionId) => {
+                      setActiveFlowStepId(null);
+                      navigateHash(sec === 'deck' ? buildDeckHash({ view: 'review' }) : `#/me/${sec}`);
+                    }}
+                    onChangeDeckView={(view: DeckViewId) =>
+                      navigateHash(
+                        buildDeckHash({
+                          view,
+                          lessonId: view === 'review' ? route.lessonId : undefined,
+                          from: route.from,
+                        })
+                      )
+                    }
+                    onClearLessonFilter={() => navigateHash(buildDeckHash({ view: 'review' }))}
+                    onBackToCourse={
+                      route.lessonId || route.from === 'course' || route.from === 'practice'
+                        ? () =>
+                            navigateHash(
+                              route.from === 'practice'
+                                ? '#/course/practice'
+                                : `#/course/${selectedStageId}`
+                            )
+                        : undefined
+                    }
+                    onAdvanceFlow={
+                      activeFlowStepId ? () => void handleCompleteActivePractice() : undefined
+                    }
                     profile={profile}
                     streakDays={liveStreakDays}
                     useSoftKeyboard={useSoftKeyboard}
@@ -915,17 +944,6 @@ export const App: React.FC = () => {
                     onToggleSoftKeyboard={() => setUseSoftKeyboard((v) => !v)}
                     onPlanUpdated={() => void refreshPlan(true)}
                     onNotify={notify}
-                  />
-                )}
-
-                {route.top === 'practice' && route.module === 'fsrs' && (
-                  <FsrsView
-                    profile={profile}
-                    initialSubView={route.subView || 'review'}
-                    activeLessonId={route.lessonId}
-                    useSoftKeyboard={useSoftKeyboard}
-                    onNotify={notify}
-                    onAdvanceFlow={() => void handleCompleteActivePractice()}
                   />
                 )}
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowLeft, Check, Lock, Paperclip, Star } from 'lucide-react';
 import { Tooltip } from '../../components/Tooltip';
+import { enrollLessonVocabDrills } from '../../db/db';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { playErrorThud, playMilestoneChord } from '../../engine/soundEffects';
 import type { InteractiveLesson, LessonIndexEntry } from '../../types/curriculum';
@@ -254,6 +255,13 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
             onBackStep1={() => setStep(1)}
             onStepComplete={() => {
               void persistStepBit(2);
+              if (!previewOnly) {
+                void enrollLessonVocabDrills(lesson).then((added) => {
+                  if (added > 0) {
+                    onNotify(`已将本课 ${added} 个新词自动记入词库（归属 ${lesson.lessonId}）`);
+                  }
+                });
+              }
               setStep(3);
             }}
             onNotify={onNotify}

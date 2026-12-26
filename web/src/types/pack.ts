@@ -199,6 +199,8 @@ export interface FsrsCardRecord {
   cardId: string;
   itemId: string;
   source: string;
+  lessonId?: string;
+  lessonIds?: string[];
   snapshot: CardSnapshot;
   errataUpdated?: boolean;
   spellingTier?: 1 | 2 | 3;

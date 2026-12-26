@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { Suspense, lazy, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   AlertCircle,
@@ -11,16 +11,25 @@ import {
   RotateCcw,
   Target,
 } from 'lucide-react';
-import type { MeSectionId } from '../app/Router';
+import type { DeckViewId, MeSectionId } from '../app/Router';
 import { Tooltip } from '../components/Tooltip';
 import { db, getRecentDayKeys, getStudyDayKey } from '../db/db';
 import { CoachReviewPanel } from '../features/coach/CoachReviewPanel';
 import type { UserProfileRecord } from '../types/pack';
-import { FsrsView } from './FsrsView';
+
+const FsrsView = lazy(() =>
+  import('./FsrsView').then((m) => ({ default: m.FsrsView }))
+);
 
 interface MeHubViewProps {
   section: MeSectionId;
+  deckView?: DeckViewId;
+  activeLessonId?: string;
   onSelectSection: (section: MeSectionId) => void;
+  onChangeDeckView?: (view: DeckViewId) => void;
+  onClearLessonFilter?: () => void;
+  onBackToCourse?: () => void;
+  onAdvanceFlow?: () => void;
   profile?: UserProfileRecord;
   streakDays: number;
   useSoftKeyboard: boolean;
@@ -40,7 +49,7 @@ const PROFILE_TABS: Array<{
 }> = [
   { id: 'overview', Icon: BarChart3, label: '学习概览与目标' },
   { id: 'mistakes', Icon: AlertCircle, label: '错题本' },
-  { id: 'deck', Icon: Brain, label: '我的背词库' },
+  { id: 'deck', Icon: Brain, label: '词库' },
 ];
 
 const DIM_LABELS: Record<string, string> = {
@@ -54,7 +63,13 @@ const LEVEL_NAMES = ['未达 A2', 'CEFR A2', 'CEFR B1', 'CEFR B2', 'CEFR C1'];
 
 export const MeHubView: React.FC<MeHubViewProps> = ({
   section,
+  deckView = 'review',
+  activeLessonId,
   onSelectSection,
+  onChangeDeckView,
+  onClearLessonFilter,
+  onBackToCourse,
+  onAdvanceFlow,
   profile,
   streakDays,
   useSoftKeyboard,
@@ -147,7 +162,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                   </span>
                 </div>
                 <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
-                  个人背词库共 {fsrsCount} 张卡片 · 累计记录 {mistakeCount} 条错题样本
+                  词库卡组共 {fsrsCount} 张卡片 · 累计记录 {mistakeCount} 条错题样本
                 </p>
               </div>
 
@@ -222,7 +237,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                   className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 font-bold inline-flex items-center gap-1.5 transition"
                 >
                   <Brain className="w-4 h-4 text-slate-500" />
-                  <span>开始背词复习 ({fsrsCount})</span>
+                  <span>打开词库 ({fsrsCount})</span>
                 </button>
               </div>
             </div>
@@ -365,25 +380,38 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               <span>录入模考错题</span>
             </button>
           </div>
-          <FsrsView
-            embeddedMode
-            profile={profile}
-            initialSubView="mistakes"
-            useSoftKeyboard={useSoftKeyboard}
-            onNotify={onNotify}
-          />
+          <Suspense
+            fallback={<div className="p-8 text-center text-xs text-slate-400">正在加载错题本...</div>}
+          >
+            <FsrsView
+              embeddedMode
+              profile={profile}
+              initialSubView="mistakes"
+              useSoftKeyboard={useSoftKeyboard}
+              onNotify={onNotify}
+            />
+          </Suspense>
         </div>
       )}
 
-      {/* 3. PERSONAL FSRS MEMORY DECK (Enrolled Lesson Words + Lookup Saved Words) */}
+      {/* 3. UNIFIED VOCABULARY HUB (复习 / 全部词) */}
       {section === 'deck' && (
-        <FsrsView
-          embeddedMode
-          profile={profile}
-          initialSubView="review"
-          useSoftKeyboard={useSoftKeyboard}
-          onNotify={onNotify}
-        />
+        <Suspense
+          fallback={<div className="p-8 text-center text-xs text-slate-400">正在加载词库...</div>}
+        >
+          <FsrsView
+            embeddedMode
+            profile={profile}
+            initialSubView={deckView}
+            activeLessonId={activeLessonId}
+            useSoftKeyboard={useSoftKeyboard}
+            onDeckViewChange={onChangeDeckView}
+            onClearLessonFilter={onClearLessonFilter}
+            onBackToCourse={onBackToCourse}
+            onAdvanceFlow={onAdvanceFlow}
+            onNotify={onNotify}
+          />
+        </Suspense>
       )}
     </div>
   );

@@ -427,7 +427,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
               <div className="space-y-4">
                 <div className="p-3.5 rounded-2xl border border-blue-500/25 bg-blue-600/5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
                   📊 <strong>真实 180 小时科学学时账本（告别速成幻觉）：</strong>
-                  共 <strong>60 节全题型互动正课（~31h）</strong> + <strong>三星绑定专项刻意训练（~100h：分仓词库 · 同义快反 · 百句长难句 · 四科靶场）</strong> + <strong>遗忘曲线滚动复习与模考错题回流（~49h）</strong>。
+                  共 <strong>60 节全题型互动正课（~31h）</strong> + <strong>三星绑定专项刻意训练（~100h：词库 · 同义快反 · 百句长难句 · 四科靶场）</strong> + <strong>遗忘曲线滚动复习与模考错题回流（~49h）</strong>。
                 </div>
 
                 <div className="grid sm:grid-cols-3 gap-2">
