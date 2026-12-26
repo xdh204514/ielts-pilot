@@ -16,7 +16,7 @@
 | Origin | Entries |
 |---|---:|
 | `ngsl_1.01` | 2160 |
-| `self_generated` | 1512 |
+| `self_generated` | 1523 |
 | `nawl_1.0` | 1012 |
 | `cefrj_1.5` | 137 |
 | `wiktionary` | 47 |
@@ -29,7 +29,7 @@
 |---|---:|
 | `CC-BY-SA-4.0` | 4678 |
 | `CEFR-J-Citation` | 137 |
-| `CC BY-SA 4.0` | 53 |
+| `CC BY-SA 4.0` | 64 |
 | `Apache-2.0` | 10 |
 | `unknown` | 1 |
 

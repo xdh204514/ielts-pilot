@@ -1,0 +1,2954 @@
+{
+  "packId": "v8_graded_reading",
+  "totalPassages": 10,
+  "mediumCount": 6,
+  "fullCount": 4,
+  "totalQuestions": 86,
+  "passages": [
+    {
+      "passageId": "gr_med_01",
+      "tier": "medium_450",
+      "topicTag": "environment",
+      "title": "Urban Sponge Parks and Stormwater Resilience",
+      "subtitle": "中篇双题型 · 城市海绵公园与暴雨韧性（450 词 · TFNG + 单词填空）",
+      "recommendedMinutes": 10,
+      "wordCount": 443,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Rapid urban growth has left many historic British cities highly vulnerable to intense rainfall. Vast expanses of concrete and asphalt seal the ground, preventing rain from soaking naturally into the soil. During sudden downpours, this excess water rushes across streets and overwhelms Victorian drainage pipes that were designed for far smaller populations and gentler weather patterns. In response, municipal authorities across Britain, drawing on pioneering projects in Europe and Asia, have introduced a public works programme centred on urban sponge parks. Instead of forcing storm water away as rapidly as possible through underground channels, these adaptable landscapes mimic natural flood plains by absorbing, storing, and gradually releasing heavy rainfall close to where it falls."
+        },
+        {
+          "label": "B",
+          "text": "Rather than relying on a single barrier, a typical sponge park combines engineered surfaces with living ecosystems in layered zones. Footpaths and public squares use permeable paving, which allows rain to pass through narrow joints into crushed gravel beds buried two metres beneath the surface. At the lowest elevation, sunken wetlands act as temporary basins that double as recreational lawns in fine weather, yet fill rapidly during flash floods and drain slowly over several days. Native sedges planted along these basins serve a crucial ecological purpose: their dense roots stabilise the muddy banks, trap fine pollutants, and support helpful microbes that break down oil washed from surrounding roads."
+        },
+        {
+          "label": "C",
+          "text": "Beyond managing floods, sponge parks also deliver substantial cooling benefits during summer heat waves, as researchers who analyse urban thermal behaviour have documented. Because dark stone and masonry absorb solar radiation throughout the day and release it slowly after sunset, dense city centres frequently remain noticeably warmer than neighbouring rural districts, a pattern known as the urban heat island effect. Replacing sealed pavements with moist soil, shallow pools, and leafy trees lowers local air temperatures through steady evaporation and natural shade. At the same time, retaining storm water on site relieves ageing Victorian drains, reducing how often combined sewers overflow into urban rivers after major storms."
+        },
+        {
+          "label": "D",
+          "text": "Despite these proven advantages, transforming ordinary city parks into absorbent landscapes brings demanding operational challenges. While building a sponge park often costs less than excavating vast underground concrete tunnels, ongoing maintenance expenses frequently strain municipal budgets over the decades that follow. Fine silt, decaying leaves, and roadside grit steadily settle inside permeable paving joints and wetland inlets, gradually blocking water flow unless specialist crews clear the sediment on a strict seasonal schedule. Without regular clearing and careful weeding by trained gardeners, invasive plants can crowd out native sedges, and porous layers lose their storage capacity. Consequently, urban planners stress that lasting flood resilience depends as much on reliable annual funding as on clever initial engineering."
+        }
+      ],
+      "questions": [
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "Victorian drainage pipes that were designed for far smaller populations and gentler weather patterns.",
+          "explanationZh": "题干中的“historic drainage networks”同义替换原文 A 段的“Victorian drainage pipes”，“originally intended to cope with”对应“were designed for”，“less severe rainfall than they face today”对应“gentler weather patterns”以及前文提到的“intense rainfall”和“sudden downpours”，语义完全一致，因此选 TRUE。",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "prompt": "The historic drainage networks of many British cities were originally intended to cope with less severe rainfall than they face today.",
+          "qType": "tfng",
+          "questionId": "gr_med_01_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不需要完全一样的词。原文用“gentler weather patterns”（更温和的天气模式）与前句“intense rainfall / sudden downpours”形成对比，正是“less severe rainfall”的同义改写。",
+                "q": "原文没有出现 less severe rainfall，为什么还能选 TRUE？"
+              },
+              {
+                "a": "Victorian 指十九世纪英国维多利亚时期修建的设施，结合首句的“historic British cities”，可直接对应题干中的“historic drainage networks of many British cities”。",
+                "q": "怎么知道 Victorian drainage pipes 对应 historic drainage networks？"
+              }
+            ],
+            "stepByStep": [
+              "提取题干定位词 historic drainage networks 与 less severe rainfall，回到 A 段定位 Victorian drainage pipes。",
+              "核对谓语与目的关系：were designed for 对应 originally intended to cope with。",
+              "比对气候程度：原文 gentler weather patterns 与当下 intense rainfall 构成对比，确认陈述成立，选 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "their dense roots stabilise the muddy banks, trap fine pollutants, and support helpful microbes that break down oil",
+          "explanationZh": "B 段仅说明本土莎草（native sedges）的根系能够“support helpful microbes that break down oil”（为分解油污的有益微生物提供生存支持），但通篇并未提及这些微生物是在公园建设时人工投放（added artificially）的，还是自然定植形成的。既无证实也无反驳，因此选 NOT GIVEN。",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "prompt": "The helpful microbes found near sedge roots have to be added artificially during park construction.",
+          "qType": "tfng",
+          "questionId": "gr_med_01_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "选 FALSE 必须有原文明确反驳，例如原文明确说“微生物完全依靠自然繁殖，无需人工添加”。而原文只字未提微生物的来源方式，因此不能判错，只能选 NOT GIVEN。",
+                "q": "原文没说人工添加，为什么不选 FALSE？"
+              },
+              {
+                "a": "“support helpful microbes”只表示根系为微生物提供了栖息或生存环境，不能由此推断出“必须人工添加”或“绝非人工添加”。",
+                "q": "support helpful microbes 难道不是说微生物是自然存在的吗？"
+              }
+            ],
+            "stepByStep": [
+              "用 sedge roots 和 helpful microbes 定位到 B 段末句。",
+              "寻找题干核心判断点：have to be added artificially during park construction（建园时必须人工添加）。",
+              "确认原文仅说明根系“支持”微生物分解油污，完全未提及微生物来源，避免过度推断，选 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "retaining storm water on site relieves ageing Victorian drains, reducing how often combined sewers overflow into urban rivers",
+          "explanationZh": "C 段末句指出，就地蓄留雨水（retaining storm water on site）可缓解老旧维多利亚排水管压力，并减少合流制下水道溢流进城市河流的频率（reducing how often combined sewers overflow into urban rivers）。题干中“Holding rainwater within sponge parks”“reduce the frequency of”“sewage spills into city waterways”均为精准同义替换，因此选 TRUE。",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "prompt": "Holding rainwater within sponge parks helps reduce the frequency of sewage spills into city waterways.",
+          "qType": "tfng",
+          "questionId": "gr_med_01_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "在城市生态语境中，combined sewers（合流制下水道）发生 overflow（溢流）即指污水溢出，urban rivers（城市河流）则是 city waterways（城市水道）的具体对应。",
+                "q": "sewage spills 和 city waterways 在原文里具体对应哪几个词？"
+              },
+              {
+                "a": "on site 结合全段主语 sponge parks，指的就是“在海绵公园场地内部”，与 within sponge parks 语义完全一致。",
+                "q": "原文写的是 on site，能等同于 within sponge parks 吗？"
+              }
+            ],
+            "stepByStep": [
+              "通过 sewage spills 和 city waterways 定位到 C 段末句的 combined sewers 与 urban rivers。",
+              "核对因果动作：Holding rainwater within sponge parks 对应 retaining storm water on site。",
+              "核对变化方向：reduce the frequency of 对应 reducing how often，判断陈述与原文一致，选 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "absolute_modifier",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "urban planners stress that lasting flood resilience depends as much on reliable annual funding as on clever initial engineering.",
+          "explanationZh": "D 段末句明确强调，持久的防洪韧性既取决于精巧的初期工程（clever initial engineering），也同样取决于可靠的年度资金支持（reliable annual funding）；前文也指出持续维护费用会长期考验市政预算。题干中的绝对否定表达“without any continuing financial support”（无需任何持续资金支持）与原文直接矛盾，因此选 FALSE。",
+          "options": [
+            "TRUE",
+            "FALSE",
+            "NOT GIVEN"
+          ],
+          "prompt": "Once a sponge park is well built, it can provide flood protection in the long term without any continuing financial support.",
+          "qType": "tfng",
+          "questionId": "gr_med_01_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文并非“没提钱”，而是明确指出长期防洪能力同样依赖“reliable annual funding”（可靠的年度资金），这与“无需任何持续资金支持”正面冲突，因此是 FALSE。",
+                "q": "这道题为什么选 FALSE 而不是 NOT GIVEN？"
+              },
+              {
+                "a": "题干中的 without any 属于典型绝对化限定词；当原文用 as much on A as on B 强调两项缺一不可时，否定其中任何一项都会构成矛盾。",
+                "q": "做题时怎么快速识破这类陷阱？"
+              }
+            ],
+            "stepByStep": [
+              "标出题干中的绝对化限定词 without any continuing financial support，保持警惕。",
+              "定位到 D 段末句，将 well built 对应 clever initial engineering，将 flood protection in the long term 对应 lasting flood resilience。",
+              "对比原文 depends as much on reliable annual funding，发现原文强调持续年度资金不可或缺，与题干直接矛盾，选 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "gravel",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "permeable paving, which allows rain to pass through narrow joints into crushed gravel beds buried two metres beneath the surface.",
+          "explanationZh": "题干中“permeable walkways”对应 B 段的“Footpaths ... permeable paving”，“filtering through gaps”对应“pass through narrow joints”，“underground layers”对应“beds buried two metres beneath the surface”。空格前已有修饰词“crushed”，结合单字词数限制（NO MORE THAN ONE WORD），直接提取原词“gravel”。",
+          "prompt": "Rainwater filtering through gaps in permeable walkways is collected in underground layers of crushed ______.",
+          "qType": "gap_completion",
+          "questionId": "gr_med_01_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "题干里已经用 underground layers 替换了原文的 beds，如果再填 beds 既不符合 crushed ______ 的搭配，也不符合语义；且本题限填 1 个词，必须填核心材料名词 gravel。",
+                "q": "为什么不能填 beds 或 gravel beds？"
+              },
+              {
+                "a": "抓住形容词 crushed 和方位词 underground layers（对应 buried two metres beneath the surface）作为双锚点，就能一眼锁定 crushed gravel beds。",
+                "q": "如何快速定位空格对应的具体名词？"
+              }
+            ],
+            "stepByStep": [
+              "先看空格前后的语法结构：of crushed ______，预判此处需填一种不可数或复数材料名词。",
+              "用 permeable walkways 和 crushed 定位到 B 段第二句的 permeable paving 与 crushed gravel beds。",
+              "确认词数限制为 1 词且无需重复 beds（已被 layers 改写），填入原文原词 gravel。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "evaporation",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "moist soil, shallow pools, and leafy trees lowers local air temperatures through steady evaporation and natural shade.",
+          "explanationZh": "题干中“wet ground and pools”对应 C 段的“moist soil, shallow pools”，“helps cool the air”对应“lowers local air temperatures”，“Alongside natural shade”对应“and natural shade”，“continuous”同义替换“steady”。由此锁定并列降温机制中的另一项名词原词“evaporation”。",
+          "prompt": "Alongside natural shade from trees, continuous ______ from wet ground and pools helps cool the air around sponge parks.",
+          "qType": "gap_completion",
+          "questionId": "gr_med_01_q06",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "题干开头的 Alongside natural shade 已经把 shade 给出了，句子要找的是与 natural shade 并列的另一项降温过程，即 steady evaporation 中的 evaporation。",
+                "q": "为什么不能填 shade？"
+              },
+              {
+                "a": "先确认空格在形容词 continuous 之后，需要填一个表示自然过程的名词，再对照原文 steady（持续稳定的）后面的名词即可锁定 evaporation。",
+                "q": "steady 和 continuous 长得完全不一样，怎么才能对应上？"
+              }
+            ],
+            "stepByStep": [
+              "分析句子结构：continuous ______ 作主语，与 natural shade 并列起到降温作用，预判空格为名词。",
+              "通过 natural shade 和 wet ground and pools 定位到 C 段第三句的 moist soil, shallow pools 和 natural shade。",
+              "将 continuous 对应原文 steady，提取其后紧跟的单一名词原词 evaporation。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "sediment",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "wetland inlets, gradually blocking water flow unless specialist crews clear the sediment on a strict seasonal schedule.",
+          "explanationZh": "题干中“paving joints and wetland inlets”对应 D 段第三句的“permeable paving joints and wetland inlets”，“follow a strict seasonal timetable”对应“on a strict seasonal schedule”，“remove”同义替换“clear”。原文明确写出专业团队按季节计划清理的对象是“the sediment”，因此填入原词“sediment”。",
+          "prompt": "Unless specialist teams follow a strict seasonal timetable to remove accumulated ______, street debris can gradually block paving joints and wetland inlets.",
+          "qType": "gap_completion",
+          "questionId": "gr_med_01_q07",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "句首列举了 silt、leaves 和 grit 三种具体杂物，题干已经用 street debris 概括了它们；而在 unless 引导的条件从句中，专业团队需要清理（clear）的统一宾语名词是 sediment（沉积物），且只能填 1 个词，因此必须填 sediment。",
+                "q": "前文提到了 silt 和 grit，为什么这里只能填 sediment？"
+              },
+              {
+                "a": "直接用句中不易替换的短语 wetland inlets 和 seasonal 定位到 D 段第三句后半句，聚焦动词 clear 的直接宾语即可。",
+                "q": "D 段较长，如何避免看错句子跑到下一句去找答案？"
+              }
+            ],
+            "stepByStep": [
+              "根据动词 remove accumulated ______ 判断空格需填被清理的物质名词，限填 1 词。",
+              "用 wetland inlets、specialist teams 和 strict seasonal timetable 精确定位到 D 段第三句的 unless 从句。",
+              "将 remove 对应原文动词 clear，提取其宾语原词 sediment 并检查拼写。"
+            ]
+          },
+          "wordLimit": 1
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "notes": "V8.1 graded academic reading (medium_450, high-risk 3-reviewer + Harper en-GB QC)"
+      }
+    },
+    {
+      "passageId": "gr_med_02",
+      "tier": "medium_450",
+      "topicTag": "technology",
+      "title": "Passive Cooling Architecture and Modern Windcatchers",
+      "subtitle": "中篇双题型 · 被动降温建筑与现代捕风塔（450 词 · TFNG + 四选一）",
+      "recommendedMinutes": 10,
+      "wordCount": 447,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "For centuries, builders across arid parts of Iran and the Persian Gulf cooled homes without electricity by constructing tall rooftop wind catchers. These vertical towers rise several metres above neighbouring roofs to capture faster, cleaner breezes well away from dusty streets. Internal dividing walls direct incoming air downwards into living rooms, where it absorbs heat from occupants and shaded stonework before leaving through openings on the sheltered side. When outdoor breezes subside completely, the flow reverses: warm indoor air rises through the shaft and exits at the top, drawing cooler air from shaded courtyards or underground water channels. The entire cycle operates through natural pressure differences and thermal buoyancy rather than mechanical equipment."
+        },
+        {
+          "label": "B",
+          "text": "Contemporary engineers have adapted these historical principles for modern schools and offices in both arid and temperate climates. Instead of relying on wind towers alone, designers combine rooftop ventilation shafts with external window shading and exposed concrete ceilings. Dense materials offer high thermal mass, allowing floors and walls to absorb surplus warmth steadily throughout the working day and delay indoor warming. Automated dampers then open overnight so that cool evening air flushes stored heat from the structure before staff or pupils arrive the following morning. Because the building fabric itself moderates daytime temperatures, offices and classrooms require far less active cooling during unexpectedly warm spring and autumn afternoons."
+        },
+        {
+          "label": "C",
+          "text": "Purely passive shafts lose effectiveness, however, when night temperatures remain high or when urban streets fall still during summer heat waves. To overcome this limitation, engineers designing commercial centres install hybrid units that house small electric fans and motorised dampers inside the roof shaft. Whenever natural pressure differences prove too weak, the fans run briefly to sustain steady ventilation without switching to full refrigeration. Monitoring programmes in British schools found that hybrid systems reduced cooling electricity demand by more than half compared with conventional air conditioning, while avoiding the cold draughts and constant noise typical of standard cooling units. Even so, hybrid units cannot remove moisture from humid coastal air as effectively as conventional air conditioners."
+        },
+        {
+          "label": "D",
+          "text": "Despite these clear operational savings, wider adoption still depends heavily on practical building constraints and occupant behaviour. Adding tall vertical shafts to existing offices is often impractical because structural beams and low ceilings restrict where air channels can pass. Furthermore, researchers who analyse building performance note that occupants frequently override automated settings or open windows at midday, disrupting carefully planned air paths. Studies show that clear user guidance and simple manual controls generally produce greater comfort than hidden automation alone. As national electricity grids face sharper summer demand peaks, passive architecture supported by modest fan assistance offers a realistic middle path between traditional natural design and full mechanical climate control."
+        }
+      ],
+      "questions": [
+        {
+          "answer": "FALSE",
+          "errorTag": "absolute_modifier",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "When outdoor breezes subside completely, the flow reverses: warm indoor air rises through the shaft and exits at the top",
+          "explanationZh": "题干称室外无风时（outdoor winds die away），传统中东捕风塔会彻底停止室内通风（stop ventilating indoor rooms altogether）。A段明确指出，当室外微风完全平息（subside completely）时，气流方向发生逆转（the flow reverses）：室内热空气沿竖井上升并从顶部排出，同时从阴凉庭院或地下水渠吸入较冷空气。可见通风并未停止，题干的绝对表述与原文直接矛盾，故为 FALSE。",
+          "prompt": "Traditional Middle Eastern wind catchers stop ventilating indoor rooms altogether whenever outdoor winds die away.",
+          "qType": "tfng",
+          "questionId": "gr_med_02_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不是。原文没有说无风时完全失效，而是明确交代了热压浮力驱动下的反向通风机制，因此属于与原文事实矛盾（FALSE），而非未提及。",
+                "q": "室外没有风了，为什么不是 NOT GIVEN？"
+              },
+              {
+                "a": "题干中的 stop ... altogether 是典型的绝对化陷阱，阅读时看到绝对词要立刻回原文核查是否存在替代机制或例外情况。",
+                "q": "这道题的常见失分点在哪里？"
+              }
+            ],
+            "stepByStep": [
+              "用定位词 outdoor winds die away 定位到 A 段第四句中的 outdoor breezes subside completely。",
+              "精读冒号后的运行机制：室内热空气上升排出并引入冷空气，说明空气仍在循环。",
+              "将原文的反向通风与题干的 stop ventilating ... altogether 对比，确认直接矛盾，选 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "Automated dampers then open overnight so that cool evening air flushes stored heat from the structure before staff or pupils arrive",
+          "explanationZh": "题干中的 modern passive office and school designs 对应 B 段的 modern schools and offices；release accumulated daytime heat 对应 flushes stored heat from the structure（与前句白天蓄热相衔接）；during the night before occupants return 对应 overnight ... before staff or pupils arrive the following morning。语义完全一致，属于典型同义改写，故为 TRUE。",
+          "prompt": "Modern passive office and school designs release accumulated daytime heat during the night before occupants return.",
+          "qType": "tfng",
+          "questionId": "gr_med_02_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "这里的 occupants 泛指建筑物使用者，正好概括了原文中学校和办公楼里的 staff or pupils，属于合理的上下义同义替换。",
+                "q": "原文写的是 staff or pupils，题干写成 occupants 算过度概括吗？"
+              },
+              {
+                "a": "B 段第三句说明白天吸收多余热量（absorb surplus warmth），第四句紧接着用 stored heat 指代这些白天积聚的热量，并在夜间由冷空气排出。",
+                "q": "题干里的 accumulated daytime heat 在原文哪里体现？"
+              }
+            ],
+            "stepByStep": [
+              "根据定位词 office and school 与 night 锁定 B 段第三、四句。",
+              "对应核心改写：stored heat = accumulated daytime heat，overnight = during the night，staff or pupils arrive = occupants return。",
+              "确认因果与时间顺序均无偏差，判断为 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "hybrid systems reduced cooling electricity demand by more than half compared with conventional air conditioning",
+          "explanationZh": "C段提到英国学校的监测项目显示，混合系统相比传统空调可使制冷用电需求（cooling electricity demand）减少一半以上，但全文既未提及混合通风装置的采购价格（purchase），也未比较其安装成本（fit）与传统空调孰高孰低。不能由运行省电反推购置和安装更便宜，故为 NOT GIVEN。",
+          "prompt": "Hybrid ventilation units installed in British schools cost less to purchase and fit than conventional air conditioning equipment.",
+          "qType": "tfng",
+          "questionId": "gr_med_02_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "省电（electricity demand）和运行节省（operational savings）只涉及使用阶段电费，并不等同于设备采购和安装费用（purchase and fit）更低。",
+                "q": "原文不是说了用电量少一半以上且有 operational savings 吗，为什么不是 TRUE？"
+              },
+              {
+                "a": "原文也没有说混合系统买起来更贵，完全没有对比前期采购和安装造价，所以不能判 FALSE，只能判 NOT GIVEN。",
+                "q": "为什么不能判为 FALSE？"
+              }
+            ],
+            "stepByStep": [
+              "通过专有名词 British schools 迅速定位到 C 段第四句。",
+              "核对原文比较维度：仅比较了制冷用电需求、冷风感和噪音，未涉及采购与安装成本。",
+              "警惕用运行省钱脑补前期省钱的过度推断，确认选 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "subject_reversal",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "clear user guidance and simple manual controls generally produce greater comfort than hidden automation alone",
+          "explanationZh": "题干声称取消手动控制、完全改用隐藏式自动化（Removing manual controls in favour of completely hidden automation）通常会提升居住者舒适度。而 D 段第四句恰恰相反：研究表明，清晰的用户指引配合简单的手动控制，通常比单纯依赖隐藏式自动化带来更高的舒适度（greater comfort）。比较对象方向被彻底颠倒，故为 FALSE。",
+          "prompt": "Removing manual controls in favour of completely hidden automation typically improves comfort for building occupants.",
+          "qType": "tfng",
+          "questionId": "gr_med_02_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文明确把“清晰指引+简单手动控制”与“单纯隐藏式自动化”做了优劣对比，结论是前者更舒适，因此题干说改用后者会提升舒适度属于主客体/比较方向颠倒，是明确矛盾（FALSE）。",
+                "q": "题干只是说 typically improves comfort，这算直接矛盾吗？"
+              },
+              {
+                "a": "遇到比较级（greater ... than）时，务必标出 A > B 的方向，再对照题干看是不是偷偷改成了 B > A。",
+                "q": "如何快速识破比较关系反转题？"
+              }
+            ],
+            "stepByStep": [
+              "用定位词 manual controls 和 hidden automation 定位到 D 段第四句。",
+              "理清原文比较方向：手动控制 + 指引 > 单独的隐藏式自动化。",
+              "发现题干把更优对象反转为隐藏式自动化，直接矛盾，选 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "0",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "Dense materials offer high thermal mass, allowing floors and walls to absorb surplus warmth steadily throughout the working day",
+          "explanationZh": "题干询问 B 段中裸露混凝土天花板和致密墙体的作用。原文指出致密材料具有高热容量（high thermal mass），能让楼板和墙体在整个工作日稳定吸收多余热量（absorb surplus warmth steadily）并延缓室内升温（delay indoor warming），与选项 A（soak up excess daytime heat gradually to slow indoor warming）完全对应。B 项对应风塔通道，C 项混淆了外窗遮阳的功能，D 项曲解了自动风阀的作用。",
+          "options": [
+            "They soak up excess daytime heat gradually to slow indoor warming.",
+            "They channel cool outdoor breezes directly into lower office floors.",
+            "They block direct sunlight from reaching interior glass partitions.",
+            "They supply mechanical airflow whenever automated dampers stay shut."
+          ],
+          "prompt": "According to Paragraph B, what role do exposed concrete ceilings and dense walls play in modern passive cooling designs?",
+          "qType": "mcq",
+          "questionId": "gr_med_02_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文用 absorb surplus warmth steadily 表达“持续吸收多余热量”，选项用 soak up excess daytime heat gradually 进行了精准同义替换，含义一致。",
+                "q": "选项里的 soak up 在原文找不到对应词怎么办？"
+              },
+              {
+                "a": "B 段第二句虽然提到了 external window shading（外窗遮阳），但题干问的是 exposed concrete ceilings and dense walls 的作用，属于定位对象张冠李戴。",
+                "q": "为什么不选遮挡阳光的选项？"
+              }
+            ],
+            "stepByStep": [
+              "在 B 段定位 exposed concrete ceilings 与紧接其后的 Dense materials。",
+              "提炼致密材料的两大效果：白天稳定吸热、延缓室内变暖。",
+              "核对四个选项，排除混淆风塔与遮阳功能的干扰项，选第一项。"
+            ]
+          }
+        },
+        {
+          "answer": "2",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "Even so, hybrid units cannot remove moisture from humid coastal air as effectively as conventional air conditioners",
+          "explanationZh": "题干明确限定在 C 段末尾（at the end of Paragraph C）找混合通风装置的局限性。尾句以转折词 Even so 引出：混合装置在去除潮湿沿海空气中的水分方面，不如传统空调有效（cannot remove moisture from humid coastal air as effectively）。选项 C 中 drying damp air in humid coastal areas 正是该句的同义改写。其余三项均与 C 段前文描述的节能、降噪及风扇辅助供风优势相悖。",
+          "options": [
+            "They fail to operate quietly enough for busy primary classrooms.",
+            "They consume more electricity than older compressor cooling systems.",
+            "They are less capable of drying damp air in humid coastal areas.",
+            "They stop supplying fresh air whenever natural outdoor winds drop."
+          ],
+          "prompt": "What limitation of hybrid ventilation units is highlighted at the end of Paragraph C?",
+          "qType": "mcq",
+          "questionId": "gr_med_02_q06",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "remove moisture（去除水分）与 drying damp air（给潮湿空气除湿）是同义表达，less capable 对应 cannot ... as effectively as。",
+                "q": "原文没出现 drying 或 damp，怎么确定选第三项？"
+              },
+              {
+                "a": "C 段中段重点写混合系统如何省电、安静、无冷风感，容易吸引注意力；但题干明确指向 at the end of Paragraph C，需紧盯转折词 Even so 后的尾句。",
+                "q": "为什么容易误选其他选项？"
+              }
+            ],
+            "stepByStep": [
+              "按题干锚点 at the end of Paragraph C 直接定位到 C 段最后一句 Even so。",
+              "抓取核心不足：无法像传统空调一样有效去除潮湿沿海空气中的湿气。",
+              "将 remove moisture 对应到 drying damp air，排除与原文优势相反的干扰项，选第三项。"
+            ]
+          }
+        },
+        {
+          "answer": "3",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "because structural beams and low ceilings restrict where air channels can pass",
+          "explanationZh": "题干询问 D 段中为何很难在既有办公楼内加装高大通风竖井。D 段第二句直接用 because 给出原因：结构梁（structural beams）和较低的天花板（low ceilings）限制了空气通道的穿行位置（restrict where air channels can pass）。选项 D 将其改写为 Structural supports and limited overhead space restrict airflow routes，精准对应。A 项曲解末句电网峰值，B 项错把后句住户行为当成加装障碍，C 项为无中生有。",
+          "options": [
+            "Local electricity grids cannot handle extra demand from small roof fans.",
+            "Office staff refuse to follow written guidance about midday ventilation.",
+            "Automated control panels require costly maintenance inside older blocks.",
+            "Structural supports and limited overhead space restrict airflow routes."
+          ],
+          "prompt": "According to Paragraph D, why is it often difficult to fit tall ventilation shafts into existing offices?",
+          "qType": "mcq",
+          "questionId": "gr_med_02_q07",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "虽然 D 段也提到了员工在中午开窗或覆盖自动设置，但那是运行阶段影响气流平衡的问题，并不是“难以在既有办公楼加装竖井”的建筑结构原因。",
+                "q": "D 段明明提到了员工开窗，为什么不选第二项？"
+              },
+              {
+                "a": "Structural supports 对应 structural beams，limited overhead space 对应 low ceilings，airflow routes 对应 where air channels can pass，三组一一对应。",
+                "q": "第四项和原文的对应关系是什么？"
+              }
+            ],
+            "stepByStep": [
+              "在 D 段定位 tall vertical shafts 与 existing offices，锁定第二句的 because 从句。",
+              "提取两个物理限制因素：结构梁和低矮天花板限制风道路径。",
+              "逐一排除涉及电网、员工行为和维修费用的干扰项，选第四项。"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "notes": "V8.1 graded academic reading (medium_450, high-risk 3-reviewer + Harper en-GB QC)"
+      }
+    },
+    {
+      "passageId": "gr_med_03",
+      "tier": "medium_450",
+      "topicTag": "health",
+      "title": "Circadian Lighting in Night-Shift Hospital Wards",
+      "subtitle": "中篇双题型 · 夜班医院病房的昼夜节律照明（450 词 · TFNG + 单词填空）",
+      "recommendedMinutes": 10,
+      "wordCount": 444,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Traditional hospital wards rely on static overhead fluorescent lamps that maintain constant brightness and a harsh, cool colour throughout the day and night. Although continuous illumination assists clinicians during urgent medical procedures, it disrupts the internal circadian rhythm that regulates human sleep and wakefulness. Exposure to bright light rich in blue wavelengths after dusk suppresses melatonin, a hormone that signals the body to prepare for rest. In response, several European medical centres have begun evaluating adjustable LED lighting programmes designed to imitate natural daylight cycles. By aligning indoor illumination with biological timing, researchers aim to create calmer ward environments for recovery without compromising clinical safety."
+        },
+        {
+          "label": "B",
+          "text": "Under a standard circadian schedule, ceiling fixtures deliver bright light enriched with blue wavelengths from early morning until midday and then gradually shift towards warm amber tones after sunset. At a teaching centre in northern England, researchers installed this system across two general medical wards and compared patient behaviour with that in two control wards using conventional lamps over nine months. Wrist sensors and nursing records showed that patients in the upgraded wards gained an average of forty additional minutes of uninterrupted sleep each night and reported fewer awakenings caused by corridor glare. These improvements were strongest among older adults admitted for stays exceeding five nights, whose physical recovery had previously been slowed by fragmented rest."
+        },
+        {
+          "label": "C",
+          "text": "Beyond measuring sleep quality, the hospital team sought to analyse acute delirium, a sudden state of severe confusion that frequently affects elderly patients during prolonged admissions. During the nine months of the trial, recorded cases of delirium fell by nearly a third in the circadian wards compared with the control group, although the new lighting did not eliminate the condition entirely. Ward pharmacists also observed a modest decline in prescriptions for nocturnal sedatives, indicating that thoughtful environmental adjustments can lower reliance on medication. When analysts later reviewed hospital discharge records, however, the average length of stay fell by less than half a day, a difference too small to be statistically significant."
+        },
+        {
+          "label": "D",
+          "text": "A major concern before the trial was whether dimmer amber light overnight would impair nurse alertness during critical duties such as checking drug labels or updating medical charts. To prevent visual errors, lighting engineers mounted focused white task lamps directly above nursing stations and medicine trolleys positioned several metres away from patient beds. Questionnaires completed after night shifts revealed that nurses experienced less eye strain and steadier concentration than colleagues working under standard fluorescent tubes, though fatigue still increased during the final two hours before dawn. Hospital planners therefore conclude that circadian systems deliver clear benefits for both patients and clinical staff when paired with targeted task illumination for essential overnight work."
+        }
+      ],
+      "questions": [
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "several European medical centres have begun evaluating adjustable LED lighting programmes designed to imitate natural daylight cycles.",
+          "explanationZh": "题干比较了可调LED照明项目与传统荧光灯在医院病房中的安装成本，声称前者更昂贵（more expensive to install）。A段确实先后提到传统病房的荧光灯（static overhead fluorescent lamps）以及欧洲医疗中心正在评估的可调LED照明项目（adjustable LED lighting programmes），但对比的维度仅限于光照特性与对昼夜节律及恢复环境的影响，全文从未提及两者的安装费用或成本差异，因此选NOT GIVEN。",
+          "prompt": "Adjustable LED lighting programmes are more expensive to install in hospital wards than traditional fluorescent lamps.",
+          "qType": "tfng",
+          "questionId": "gr_med_03_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "选FALSE需要原文明确给出相反的成本信息（例如说明LED系统安装更便宜或两者费用相同）。这里原文只是在光照和生理节律层面对比两者，对安装成本只字未提，属于典型“未提及比较维度”的NOT GIVEN。",
+                "q": "原文确实同时提到了荧光灯和可调LED系统，为什么不选FALSE？"
+              },
+              {
+                "a": "不能。雅思阅读严格以文本信息为唯一依据，即使某个说法符合现实常识，只要原文没有给出直接证据支持，就必须判为NOT GIVEN，切忌代入背景知识推断。",
+                "q": "现实中新型可调LED设备通常比老式荧光灯更贵，能凭常识选TRUE吗？"
+              }
+            ],
+            "stepByStep": [
+              "用关键词adjustable LED lighting programmes和traditional fluorescent lamps定位到A段。",
+              "提取题干核心比较维度：安装成本更高（more expensive to install）。",
+              "通读A段及全文，确认文中只对比了两种照明的生理与临床影响，未提及任何费用或预算信息，判为NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "These improvements were strongest among older adults admitted for stays exceeding five nights",
+          "explanationZh": "题干中的Elderly patients对应B段的older adults，remained on the ward for more than five nights对应admitted for stays exceeding five nights，greatest gains in sleep quality对应前句所述的持续睡眠增加与醒来减少这些These improvements were strongest。语义完全同义转述，因此选TRUE。",
+          "prompt": "Elderly patients who remained on the ward for more than five nights experienced the greatest gains in sleep quality.",
+          "qType": "tfng",
+          "questionId": "gr_med_03_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "回看B段前一句可知，These improvements指代的是每晚增加40分钟不间断睡眠以及因走廊眩光醒来次数减少，两者均属于睡眠质量提升（gains in sleep quality）。",
+                "q": "原文只写了These improvements，怎么确定指的就是睡眠质量提升？"
+              },
+              {
+                "a": "完全对应。exceeding five nights意为“超过五晚”，与题干的more than five nights在数量边界上完全一致，不包含五晚本身。",
+                "q": "exceeding five nights和more than five nights意思完全一致吗？"
+              }
+            ],
+            "stepByStep": [
+              "用数字锚点five nights快速定位到B段末句。",
+              "向前追踪指代词These improvements，确认其指代睡眠时长增加与夜间惊醒减少。",
+              "逐组核对同义替换：older adults对应Elderly patients，strongest对应greatest gains，确认为TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "absolute_modifier",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "in the circadian wards compared with the control group, although the new lighting did not eliminate the condition entirely.",
+          "explanationZh": "题干使用绝对词completely prevented（完全阻止了急性谵妄病例），而C段明确指出谵妄病例下降了近三分之一，且新照明did not eliminate the condition entirely（并未完全消除该病症）。题干与原文直接矛盾，因此选FALSE。",
+          "prompt": "The adjustable lighting system completely prevented cases of acute delirium in the upgraded wards during the trial.",
+          "qType": "tfng",
+          "questionId": "gr_med_03_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "一旦题干出现completely、entirely、never等绝对限定词，要立刻去原文核对程度。这里原文明确用了although ... did not eliminate ... entirely，直接否定了“完全阻止”。",
+                "q": "为什么一看到completely就要特别警惕？"
+              },
+              {
+                "a": "减少近三分之一说明有效缓解，但仍然存在病例；“有效降低”不等于“完全杜绝”，因此与completely prevented构成事实冲突。",
+                "q": "原文说谵妄下降了近三分之一，这不算效果很好吗？"
+              }
+            ],
+            "stepByStep": [
+              "定位关键词acute delirium与trial，锁定C段第二句。",
+              "抓出题干核心陷阱词completely prevented。",
+              "对照原文did not eliminate the condition entirely，确认存在直接否定，判为FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "nurses experienced less eye strain and steadier concentration than colleagues working under standard fluorescent tubes",
+          "explanationZh": "题干声称节律照明病房的护士比对照组护士犯下的用药错误显著更少（committed significantly fewer medication errors）。D段仅提到工程师安装任务灯是为了预防视觉失误，以及护士在问卷中反馈眼疲劳更少、注意力更稳定，但并未统计或对比两组实际发生的用药错误次数，因此属于过度推断，选NOT GIVEN。",
+          "prompt": "Nurses working in the circadian wards committed significantly fewer medication errors than colleagues in the control wards.",
+          "qType": "tfng",
+          "questionId": "gr_med_03_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文说安装白光任务灯是为了prevent visual errors，且提到checking drug labels，这只是设计目的与工作场景，并没有给出实际用药错误率的对比数据。",
+                "q": "D段提到了预防视觉失误和核对药瓶标签，为什么不能推出用药错误减少了？"
+              },
+              {
+                "a": "注意力更稳定是护士主观问卷的感受，不能直接等同于客观统计上“用药错误显著减少”。雅思TFNG严禁跨步因果推理。",
+                "q": "注意力更稳定（steadier concentration）难道不就意味着犯错更少吗？"
+              }
+            ],
+            "stepByStep": [
+              "定位关键词nurses与colleagues，找到D段关于夜班问卷与任务灯的描述。",
+              "区分“工程设计意图/主观感受”与“客观错误率比较”。",
+              "确认全文未比较两组护士的实际medication errors数量，判为NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "melatonin",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "light rich in blue wavelengths after dusk suppresses melatonin, a hormone that signals the body to prepare for rest.",
+          "explanationZh": "题干中Bright evening light containing blue wavelengths对应A段的bright light rich in blue wavelengths after dusk，reduces the production of对应suppresses，空后同位语the hormone responsible for prompting the body to rest对应a hormone that signals the body to prepare for rest，因此应填原文原词melatonin。",
+          "prompt": "Bright evening light containing blue wavelengths reduces the production of ______, the hormone responsible for prompting the body to rest.",
+          "qType": "gap_completion",
+          "questionId": "gr_med_03_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "空后明确给出同位语the hormone...，说明空格需要填入具体激素的名称，而非泛指词hormone本身。",
+                "q": "为什么不能填hormone？"
+              },
+              {
+                "a": "不需要。melatonin在句中为普通物质名词，原文为小写，按原文拼写填入即可，且满足限填一词要求。",
+                "q": "这个专业名词需要大写首字母吗？"
+              }
+            ],
+            "stepByStep": [
+              "预判词性：介词of后且由the hormone同位语解释，需填表示激素名称的名词。",
+              "用blue wavelengths与hormone定位到A段第三句。",
+              "比对suppresses对应reduces the production of，提取紧随其后的原词melatonin。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "sedatives",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "Ward pharmacists also observed a modest decline in prescriptions for nocturnal sedatives",
+          "explanationZh": "题干中ward pharmacists与prescriptions直接定位到C段第三句；slight drop同义替换modest decline，overnight同义替换nocturnal，紧跟其后的复数名词为sedatives，符合一词限制且语法匹配。",
+          "prompt": "According to ward pharmacists, circadian lighting was accompanied by a slight drop in prescriptions for overnight ______.",
+          "qType": "gap_completion",
+          "questionId": "gr_med_03_q06",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "必须保留复数形式sedatives。空前没有冠词a/an，且原文为prescriptions for nocturnal sedatives，直接照抄原词复数才符合语法与雅思填空规范。",
+                "q": "这里可以填单数sedative吗？"
+              },
+              {
+                "a": "medication出现在句尾reliance on medication，并未直接受nocturnal修饰；题干中prescriptions for overnight ______与原文prescriptions for nocturnal sedatives一一对应，因此必须填sedatives。",
+                "q": "句尾的medication为什么不合适？"
+              }
+            ],
+            "stepByStep": [
+              "用ward pharmacists和prescriptions精确定位到C段第三句。",
+              "识别同义替换：slight drop对应modest decline，overnight对应nocturnal。",
+              "提取nocturnal后的原词sedatives并核对单复数与字数限制。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "trolleys",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "focused white task lamps directly above nursing stations and medicine trolleys positioned several metres away from patient beds.",
+          "explanationZh": "题干中的white task lamps、nursing stations和medicine定位到D段第二句。installed对应mounted，over对应directly above，located well away from patient beds对应positioned several metres away from patient beds，紧接medicine之后的复数名词为trolleys。",
+          "prompt": "Engineers installed white task lamps over nursing stations and medicine ______ located well away from patient beds.",
+          "qType": "gap_completion",
+          "questionId": "gr_med_03_q07",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "注意与and前的nursing stations保持复数并列，且原文为medicine trolleys，不带冠词时使用复数原词trolleys完全正确。",
+                "q": "怎么判断这里该用复数trolleys？"
+              },
+              {
+                "a": "不要被前面出现的labels或charts干扰，先用nursing stations和patient beds锁定D段第二句，即可准确找到并列短语medicine trolleys。",
+                "q": "D段前面也提到了drug labels，容易填错怎么办？"
+              }
+            ],
+            "stepByStep": [
+              "用white task lamps与nursing stations定位到D段第二句。",
+              "找到并列结构nursing stations and medicine ______对应的原文短语。",
+              "确认medicine后的原词为trolleys，检查拼写与一词字数限制。"
+            ]
+          },
+          "wordLimit": 1
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "notes": "V8.1 graded academic reading (medium_450, high-risk 3-reviewer + Harper en-GB QC)"
+      }
+    },
+    {
+      "passageId": "gr_med_04",
+      "tier": "medium_450",
+      "topicTag": "education",
+      "title": "Retrieval Practice and Spaced Recall in Adult Learning",
+      "subtitle": "中篇双题型 · 成年人学习中的提取练习与间隔回忆（450 词 · TFNG + 四选一）",
+      "recommendedMinutes": 10,
+      "wordCount": 448,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Across professional training programmes and university evening courses, adult learners frequently rely on highlighting textbooks and reading notes repeatedly before an assessment. Although these familiar habits feel productive, cognitive psychologists have shown that passive review creates a misleading sense of fluency. When trainees encounter the same wording several times in quick succession, the material becomes easy to recognise, and learners mistake that immediate familiarity for durable memory. Consequently, many adults overestimate how well they will perform weeks later, only to discover during practical examinations or workplace tasks that crucial procedures cannot be recalled without visual prompts. Even experienced specialists who review technical manuals attentively can fall into this trap if they never test their understanding from memory."
+        },
+        {
+          "label": "B",
+          "text": "In contrast, retrieval practice requires learners to close their books and reconstruct information from memory through brief quizzes, spoken summaries, or written explanations. Research conducted across adult education centres demonstrates that the mental effort of pulling facts out of memory does far more than merely measure existing knowledge; it actively strengthens the underlying memory pathways. Because successful recall feels noticeably harder than passive review, learners often judge retrieval exercises to be less effective while they are doing them. Yet delayed tests consistently reveal the opposite pattern: trainees who spend study time answering practice questions retain complex concepts far longer than peers who devote the same hours to reading highlighted chapters again."
+        },
+        {
+          "label": "C",
+          "text": "The benefits of active recall expand considerably when testing is distributed across widening intervals rather than compressed into a single intensive session. Psychologists refer to this scheduling principle as spaced retrieval. When a modest amount of forgetting occurs between sessions, the brain must work harder to recover the target information, and that extra effort strengthens long-term storage. Crucially, spaced testing does not require learners to answer every item accurately on the first attempt. Provided that timely corrective feedback follows an incorrect response, even unsuccessful recall attempts improve subsequent retention more effectively than reading the correct answer without first trying to remember it."
+        },
+        {
+          "label": "D",
+          "text": "Despite these substantial gains, many employers still organise mandatory staff training as concentrated workshops with no structured subsequent practice. Course designers often worry that repeated quizzes will trigger examination anxiety or seem patronising to experienced professionals. However, researchers who analyse training outcomes in medical and engineering organisations report that adult trainees welcome brief, informal recall checks with no formal marks once instructors explain why temporary difficulty aids retention. When training departments replace lengthy lectures with short scenario questions spaced over several weeks, employees apply new safety standards and technical procedures in daily operations far more reliably. Overcoming the fluency illusion therefore depends not only on changing individual study behaviour but also on how workplace training programmes are scheduled."
+        }
+      ],
+      "questions": [
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "experienced specialists who review technical manuals attentively can fall into this trap if they never test their understanding",
+          "explanationZh": "题干中的“Seasoned specialists”对应原文 A 段末句的“experienced specialists”，“study technical documents without self-testing”对应“review technical manuals attentively ... if they never test their understanding from memory”，“susceptible to overestimating their recall”对应前文指代的“fall into this trap”（即高估数周后的回忆表现）。语义完全一致，因此选 TRUE。",
+          "prompt": "Seasoned specialists are still susceptible to overestimating their recall when they study technical documents without self-testing.",
+          "qType": "tfng",
+          "questionId": "gr_med_04_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "前一句明确指出成年人因流畅错觉而高估数周后的表现、实际无法脱离视觉提示回忆关键步骤，因此“this trap”精准回指高估自身回忆能力的陷阱。",
+                "q": "原文只写了 fall into this trap，怎么确定它指代的就是高估回忆能力？"
+              },
+              {
+                "a": "不是，原文用“attentively”（专注地）强调即使认真研读技术手册，只要不脱离材料自测，依然可能掉入流畅错觉，与题干完全吻合。",
+                "q": "题干没有提到“专注地阅读”，会影响判断吗？"
+              }
+            ],
+            "stepByStep": [
+              "用题干定位词 specialists、technical documents 扫读 A 段末尾。",
+              "识别指代词 this trap，向上文回溯确认其含义为“高估日后回忆与考试表现”。",
+              "核对同义替换（seasoned = experienced，without self-testing = never test their understanding from memory），判定为 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "learners to close their books and reconstruct information from memory through brief quizzes, spoken summaries, or written explanations.",
+          "explanationZh": "B 段首句确实并列列举了“brief quizzes, spoken summaries, or written explanations”作为提取练习的常见形式，但全文从未比较口头总结（spoken summaries）与书面解释（written explanations）哪一种效果更好。题干强行加入比较关系，属于原文未提及，故为 NOT GIVEN。",
+          "prompt": "Spoken summaries are more effective than written explanations for helping adult learners reconstruct complex ideas.",
+          "qType": "tfng",
+          "questionId": "gr_med_04_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文只是将简短测验、口头总结和书面解释并列作为示例，既没有说前者更好，也没有说两者效果相同，因此不能判 FALSE，必须选 NOT GIVEN。",
+                "q": "既然原文把两种方法并列，是不是说明它们效果一样，应该选 FALSE？"
+              },
+              {
+                "a": "出现 more effective than、better than、most 等比较级或最高级时，务必回到原文核对是否存在明确对比，若只是并列提及则常为 NOT GIVEN。",
+                "q": "雅思 TFNG 题中遇到比较结构该怎么避坑？"
+              }
+            ],
+            "stepByStep": [
+              "通过关键词 spoken summaries 和 written explanations 定位至 B 段首句。",
+              "检查原文两项之间的逻辑关系，发现仅由连词 or 构成并列举例。",
+              "确认后文未对这两种具体形式的效果做高低对比，判定为 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "absolute_modifier",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "Crucially, spaced testing does not require learners to answer every item accurately on the first attempt.",
+          "explanationZh": "题干使用绝对限定词“only”，声称间隔提取只有在学习者首次答对时才提升后续记忆；而 C 段明确指出间隔测试“并不要求学习者在第一次尝试时就准确回答每一项”（does not require learners to answer every item accurately on the first attempt），且紧接着说明只要及时给予纠错反馈，哪怕失败的回忆尝试也能更有效地提升记忆。题干与原文直接矛盾，选 FALSE。",
+          "prompt": "Spaced retrieval only improves future memory when learners answer questions correctly on their initial attempt.",
+          "qType": "tfng",
+          "questionId": "gr_med_04_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "因为原文不仅否定“必须首次答对”，还正面说明只要有及时纠错反馈，不成功的回忆尝试同样能提升后续记忆，与题干的 only 形成直接冲突。",
+                "q": "为什么不是 NOT GIVEN，而是 FALSE？"
+              },
+              {
+                "a": "像 only、always、never、exclusively 这类绝对词往往是考点，需要重点核对原文是否存在“允许例外”或“无需如此”的转折句。",
+                "q": "看到题干中的 only 时应该注意什么？"
+              }
+            ],
+            "stepByStep": [
+              "利用 spaced retrieval 和 initial attempt 定位到 C 段后半部分。",
+              "抓取题干核心限定词 only，对照原文“does not require ... accurately on the first attempt”以及“even unsuccessful recall attempts improve subsequent retention”。",
+              "确认题干与原文立场完全相反，判定为 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "adult trainees welcome brief, informal recall checks with no formal marks once instructors explain why temporary difficulty aids retention.",
+          "explanationZh": "题干中的“respond positively to”对应原文 D 段的“welcome”，“ungraded recall checks”对应“informal recall checks with no formal marks”，“when instructors clarify how short-term difficulty supports retention”对应“once instructors explain why temporary difficulty aids retention”。核心条件与结果完全匹配，选 TRUE。",
+          "prompt": "Adult trainees generally respond positively to ungraded recall checks when instructors clarify how short-term difficulty supports retention.",
+          "qType": "tfng",
+          "questionId": "gr_med_04_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文写的是“with no formal marks”（不计入正式成绩），与题干中的“ungraded”（不打分的）完全同义替换。",
+                "q": "原文没有出现 ungraded 这个词，如何确认对应关系？"
+              },
+              {
+                "a": "没有矛盾，原文用 However 引出研究发现，正是用来反驳前一句课程设计者的担忧，说明现实中受训者是欢迎这类不计分自测的。",
+                "q": "前一句说课程设计者担心测验让人焦虑，这和本题矛盾吗？"
+              }
+            ],
+            "stepByStep": [
+              "定位 D 段中表示转折的 However 引导的研究结论句。",
+              "逐一核对三组同义改写：welcome = respond positively to，with no formal marks = ungraded，explain why temporary difficulty aids retention = clarify how short-term difficulty supports retention。",
+              "确认条件与态度均与原文一致，判定为 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "1",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "the material becomes easy to recognise, and learners mistake that immediate familiarity for durable memory.",
+          "explanationZh": "题目询问 A 段中成年学习者高估未来考试表现的原因。A 段指出，当受训者在短时间内反复看到相同措辞时，材料变得容易识别，学习者便把这种即时熟悉感误认为持久记忆（mistake that immediate familiarity for durable memory），进而高估数周后的表现。正确选项“They confuse rapid recognition of repeated wording with lasting retention.”精准同义转述了这一因果链；其余三项均属无中生有或偷换原文细节。",
+          "options": [
+            "They assume workplace tasks are far less demanding than written textbooks.",
+            "They confuse rapid recognition of repeated wording with lasting retention.",
+            "They expect instructors to supply visual prompts during final assessments.",
+            "They rely on experienced specialists instead of reading their own manuals."
+          ],
+          "prompt": "According to Paragraph A, why do adult learners often overestimate their future exam performance?",
+          "qType": "mcq",
+          "questionId": "gr_med_04_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文提到的是“在实操考试或工作任务中才发现没有视觉提示就想不起来”，并没有说他们指望老师在期末考提供提示，属于过度推断干扰项。",
+                "q": "为什么不选提到 visual prompts 的那一项？"
+              },
+              {
+                "a": "看到 Consequently 引导结果（overestimate how well they will perform）时，直接原因通常就在其紧邻的上一句中。",
+                "q": "在段落中找原因类单选题有什么快捷锚点？"
+              }
+            ],
+            "stepByStep": [
+              "定位 A 段中 overestimate 所在句，注意句首因果连接词 Consequently。",
+              "回读前一句，锁定核心机制：mistake that immediate familiarity for durable memory。",
+              "对照四个选项，选出将 mistake...for... 替换为 confuse...with...、将即时熟悉感与持久记忆混淆的正确选项。"
+            ]
+          }
+        },
+        {
+          "answer": "3",
+          "errorTag": "subject_reversal",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "Because successful recall feels noticeably harder than passive review, learners often judge retrieval exercises to be less effective",
+          "explanationZh": "题目询问 B 段关于学习者在学习过程中对提取练习主观感受的描述。B 段指出，由于成功回忆在体感上明显比被动复习更吃力（feels noticeably harder than passive review），学习者在做题当下往往会认为提取练习效果更差（judge retrieval exercises to be less effective）。正确选项“Learners often view recall tasks as less helpful because they feel harder.”准确对应这一内容；而声称“测验比复习更容易”或“被动复习比自测更费力”的干扰项则颠倒了“主动提取”与“被动复习”的难易主体，属于典型的对象倒置陷阱。",
+          "options": [
+            "Learners prefer practice quizzes because they seem easier than reviewing.",
+            "Learners find active recall engaging only when studying alongside peers.",
+            "Learners believe passive review requires greater effort than self-testing.",
+            "Learners often view recall tasks as less helpful because they feel harder."
+          ],
+          "prompt": "What does Paragraph B reveal about learners' impressions of retrieval practice during study sessions?",
+          "qType": "mcq",
+          "questionId": "gr_med_04_q06",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文说的是“主动回忆比被动复习更难”，该干扰项把两个比较对象颠倒成了“被动复习比自测更费力”，属于常见的主客体反转干扰。",
+                "q": "提到 passive review requires greater effort 的干扰项也在讨论“费力”，为什么不对？"
+              },
+              {
+                "a": "原文中的 peers 仅用于说明延时测试中的对照组（把同样时间花在重读高亮章节的同伴），并非指结伴学习。",
+                "q": "B 段提到了 peers，为什么说“与同伴一起学习（alongside peers）”的干扰项不对？"
+              }
+            ],
+            "stepByStep": [
+              "在 B 段寻找表示学习者主观判断的动词 judge 及时间状语 while they are doing them。",
+              "厘清比较关系：主语是 successful recall，感受是 noticeably harder，导致评价为 less effective。",
+              "排除颠倒比较主体和曲解 peers 含义的干扰项，锁定表达“因觉得更难而认为效果较差”的正确选项。"
+            ]
+          }
+        },
+        {
+          "answer": "0",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "Course designers often worry that repeated quizzes will trigger examination anxiety or seem patronising to experienced professionals.",
+          "explanationZh": "题目询问 D 段中部分课程设计者犹豫是否在员工培训中加入定期测验的原因。D 段第二句明确说明，课程设计者常担心反复测验会引发考试焦虑，或让经验丰富的职场人士觉得受轻视（trigger examination anxiety or seem patronising to experienced professionals）。正确选项“They fear repeated tests may cause stress or feel condescending to staff.”中，“fear”对应“worry”，“cause stress”对应“trigger examination anxiety”，“feel condescending”对应“seem patronising”，为准确同义替换；其余三项均偏离“课程设计者的顾虑”这一锚点。",
+          "options": [
+            "They fear repeated tests may cause stress or feel condescending to staff.",
+            "They believe medical and engineering firms prefer lengthy lecture formats.",
+            "They doubt short scenario questions can cover mandatory safety standards.",
+            "They think informal recall checks take too much time from daily duties."
+          ],
+          "prompt": "According to Paragraph D, why do some course designers hesitate to include regular quizzes in staff training?",
+          "qType": "mcq",
+          "questionId": "gr_med_04_q07",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "两词均表示“居高临下、让人觉得被轻视/说教”，是雅思阅读中典型的学术形容词同义替换。",
+                "q": "原文的 patronising 和选项里的 condescending 是什么关系？"
+              },
+              {
+                "a": "原文提到的是“用分散在数周内的简短情景问题替代冗长讲座后，员工能更可靠地应用安全标准”，与该干扰项所说的“怀疑无法覆盖”正好相反。",
+                "q": "提到 safety standards 和 scenario questions 的干扰项为什么错？"
+              }
+            ],
+            "stepByStep": [
+              "用题干主语 course designers 快速定位到 D 段第二句。",
+              "提取两项具体顾虑：trigger examination anxiety 与 seem patronising to experienced professionals。",
+              "匹配同义改写（worry = fear，anxiety = stress，patronising = condescending），选定准确对应这两项顾虑的正确选项。"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "notes": "V8.1 graded academic reading (medium_450, high-risk 3-reviewer + Harper en-GB QC)"
+      }
+    },
+    {
+      "passageId": "gr_med_05",
+      "tier": "medium_450",
+      "topicTag": "work_economy",
+      "title": "Community Repair Cafes and Product Longevity",
+      "subtitle": "中篇双题型 · 社区维修咖啡馆与产品耐用经济（450 词 · TFNG + 单词填空）",
+      "recommendedMinutes": 10,
+      "wordCount": 449,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Community repair cafes, which began in Amsterdam in 2009, have since expanded into hundreds of European towns, often operating inside public libraries, youth centres, or municipal halls. At regular weekend sessions, volunteer technicians and retired engineers work alongside residents to mend kettles, bicycles, garments, and small household appliances without charging a fee, although voluntary donations frequently help cover basic tools and refreshments. Rather than simply leaving faulty items at a counter, visitors are encouraged to observe each diagnosis and learn practical maintenance skills. Local councils increasingly support these civic gatherings because they divert substantial volumes of avoidable domestic waste from landfill while strengthening everyday social ties between older volunteers and younger neighbours."
+        },
+        {
+          "label": "B",
+          "text": "Despite strong public enthusiasm, volunteers frequently encounter modern domestic appliances that actively resist routine maintenance. Many inexpensive blenders, laptops, and vacuum cleaners rely on industrial adhesives, sealed plastic casings, and proprietary screws that force technicians to crack intact outer panels merely to reach a worn battery or switch. To counter these persistent design obstacles, European regulators have introduced modular standards requiring manufacturers to build selected household machines so that technicians can open them using common tools without causing permanent damage. When a failing motor or heating element can be detached and replaced within minutes, an everyday appliance that households might once have discarded after three years can remain serviceable for a full decade."
+        },
+        {
+          "label": "C",
+          "text": "Physical accessibility, however, solves only half the challenge when essential replacement components vanish from the market shortly after a model is discontinued. Several national industry bodies and municipal programmes now maintain public digital registries of spare parts, cataloguing exact specifications, compatible alternatives, and authorised suppliers for equipment sold over the preceding ten years. Alongside these searchable catalogues, updated European rules require producers to release technical diagrams and diagnostic guides to independent repair workshops, although general public access to certain electrical instructions remains restricted on safety grounds. Because these registries standardise component codes and track available stock across national borders, both neighbourhood volunteers and professional technicians can source reliable replacements at predictable prices."
+        },
+        {
+          "label": "D",
+          "text": "While extended product lifespans benefit households and municipal waste budgets, the broader shift towards greater durability creates difficult economic trade-offs for small electronics manufacturers. Unlike multinational corporations that spread regulatory compliance expenses across vast production runs, smaller firms must finance redesigns, hold warehouse inventories of spare components for years, and update quality audits on modest annual revenues. Moreover, as durable devices reduce the frequency of repeat consumer purchases, unit sales can decline in the short term, which tightens cash flow for independent brands. Nevertheless, several regional producers have adapted by introducing paid refurbishment schemes, extended warranties, and modular upgrade kits, turning product longevity from a financial burden into a lasting commercial advantage."
+        }
+      ],
+      "questions": [
+        {
+          "answer": "FALSE",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "Rather than simply leaving faulty items at a counter, visitors are encouraged to observe each diagnosis",
+          "explanationZh": "题干称访客需要把损坏电器放下并交由志愿者独立修理（drop off broken appliances and leave volunteers to fix them independently），与 A 段原文直接矛盾。原文用否定对比结构 Rather than simply leaving faulty items at a counter 明确排除“寄存代修”模式，指出访客会被鼓励全程旁观故障诊断并学习实用维修技能，且前句也说明志愿者与居民并肩合作（work alongside residents）。因此判定为 FALSE。",
+          "prompt": "Visitors to European repair cafes are expected to drop off broken appliances and leave volunteers to fix them independently.",
+          "qType": "tfng",
+          "questionId": "gr_med_05_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不会。原文不仅写明志愿者与居民“并肩工作”（work alongside residents），还用 Rather than simply leaving... 明确否定了“放下物品后由他人独立维修”的做法，属于直接相反，因此选 FALSE 而非 NOT GIVEN。",
+                "q": "原文只说“鼓励”访客旁观，会不会只是 NOT GIVEN？"
+              },
+              {
+                "a": "遇到 Rather than、Instead of、Unlike 等对比连接词时，其后紧跟的内容是被作者明确否定的做法，往往是 FALSE 题的核心设错点。",
+                "q": "做题时怎样避免被日常维修店的常识误导？"
+              }
+            ],
+            "stepByStep": [
+              "用题干中的 Visitors 和 repair cafes 定位到 A 段中后部。",
+              "抓住转折对比锚点 Rather than simply leaving faulty items at a counter，确认原文否定了“寄存离开”。",
+              "对照原文 visitors are encouraged to observe each diagnosis 与题干 leave volunteers to fix them independently，判定直接矛盾为 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "European regulators have introduced modular standards requiring manufacturers to build selected household machines so that technicians can open them",
+          "explanationZh": "题干比较了欧洲模块化标准在“厨房电器”与“个人计算设备”之间的覆盖比例（a greater proportion of kitchen appliances than personal computing devices）。B 段虽在第二句同时举了搅拌机（blenders）和笔记本电脑（laptops）作为难以维修的例子，并在第三句提到监管机构针对“特定家用机器”（selected household machines）出台了模块化标准，但全文并未给出两类产品适用比例的任何比较信息。因此判定为 NOT GIVEN。",
+          "prompt": "European modular standards currently apply to a greater proportion of kitchen appliances than personal computing devices.",
+          "qType": "tfng",
+          "questionId": "gr_med_05_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文只用了 selected household machines（特定家用机器），并没有说明哪些品类占比较高，更没有将厨房电器与个人电脑的覆盖比例做横向对比，不能凭直觉脑补。",
+                "q": "原文说的是 selected household machines，难道不是说明厨房电器比电脑占比更高吗？"
+              },
+              {
+                "a": "当题干出现比较级（greater proportion than、more likely than 等）时，必须回原文找显性的比较关系；若原文只罗列了两个对象却未比较二者数量或比例，通常应判为 NOT GIVEN。",
+                "q": "遇到包含比较级的判断题应如何快速核验？"
+              }
+            ],
+            "stepByStep": [
+              "定位 B 段中的 modular standards 与 selected household machines。",
+              "核对题干核心比较关系：kitchen appliances 与 personal computing devices 的适用比例高低。",
+              "确认 B 段仅泛指特定家用机器，未比较两类设备的占比，判定为 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "absolute_modifier",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "although general public access to certain electrical instructions remains restricted on safety grounds.",
+          "explanationZh": "题干使用绝对限定词 all，声称在更新后的欧洲规则下“所有电气维修说明都必须向普通消费者免费开放”（all electrical repair instructions must be made freely accessible to ordinary consumers）。而 C 段明确指出，生产者需向独立维修作坊提供技术图表与诊断指南，但出于安全原因，普通公众对部分电气说明的获取依然受到限制（general public access to certain electrical instructions remains restricted on safety grounds）。题干与原文直接冲突，故为 FALSE。",
+          "prompt": "Under updated European rules, all electrical repair instructions must be made freely accessible to ordinary consumers.",
+          "qType": "tfng",
+          "questionId": "gr_med_05_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "C 段前半句确实要求生产者公开技术图表和诊断指南，但对象是 independent repair workshops（独立维修作坊），而非所有普通消费者，且 although 从句直接否定了“全部向公众开放”。",
+                "q": "为什么容易误判为 TRUE？"
+              },
+              {
+                "a": "把题干中的 all、every、always 等绝对词圈出来，回原文检查是否存在 although、except、certain... remains restricted 等限定或例外条款。",
+                "q": "如何识别这类绝对限定词陷阱？"
+              }
+            ],
+            "stepByStep": [
+              "用 updated European rules 和 electrical instructions 定位到 C 段第三句。",
+              "重点核查题干中的绝对词 all 以及对象 ordinary consumers。",
+              "对照原文 although general public access to certain electrical instructions remains restricted，确认存在明确限制，判定为 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "Unlike multinational corporations that spread regulatory compliance expenses across vast production runs, smaller firms must finance redesigns",
+          "explanationZh": "题干将“大型跨国制造商”（large global manufacturers）与“小型电子企业”（smaller electronics companies）对比，指出后者消化耐用性法规合规成本的能力较弱（less capacity to absorb the expenses of meeting durability regulations）。D 段第二句精准对应：跨国公司（multinational corporations）能将合规支出（regulatory compliance expenses）分摊到庞大产量中（spread ... across vast production runs），而小企业（smaller firms）只能依靠有限的年收入（on modest annual revenues）承担重新设计、长期备件库存与质量审核成本。语义完全一致，故为 TRUE。",
+          "prompt": "Compared with large global manufacturers, smaller electronics companies have less capacity to absorb the expenses of meeting durability regulations.",
+          "qType": "tfng",
+          "questionId": "gr_med_05_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文没有直接出现 less capacity to absorb，而是通过具体财务事实改写表达：大公司靠 vast production runs 分摊成本，小公司则必须 on modest annual revenues 支付多项支出，两者构成同义概括。",
+                "q": "原文没出现 absorb 或 capacity，为什么依然是 TRUE？"
+              },
+              {
+                "a": "先配对主语对比（large global manufacturers = multinational corporations；smaller electronics companies = smaller firms），再确认方向一致（大厂易分摊、小厂压力大）。",
+                "q": "怎么验证这种高度改写句没有偷换主语？"
+              }
+            ],
+            "stepByStep": [
+              "根据 smaller electronics companies 和 durability regulations 定位到 D 段第一、二句。",
+              "建立同义替换链：large global manufacturers 对应 multinational corporations，expenses of meeting durability regulations 对应 regulatory compliance expenses。",
+              "核对对比逻辑：大企业可跨大批量分摊，小企业需靠有限年收入硬扛，与题干“消化成本能力更弱”完全一致，判定为 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "adhesives",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "rely on industrial adhesives, sealed plastic casings, and proprietary screws that force technicians to crack intact outer panels",
+          "explanationZh": "题干要求填写不超过一个词，空格位于并列名词短语 custom screws, sealed plastic shells, and industrial ______ 的末尾，需要填一个与 industrial 搭配的名词。回看 B 段第二句，题干中的 low-cost appliances 对应 inexpensive blenders, laptops, and vacuum cleaners，custom screws 对应 proprietary screws，sealed plastic shells 对应 sealed plastic casings，damage the exterior 对应 crack intact outer panels，因此 industrial 后紧跟的原词 adhesives 即为唯一答案。",
+          "prompt": "Technicians frequently damage the exterior of low-cost appliances because manufacturers assemble them using custom screws, sealed plastic shells, and industrial ______.",
+          "qType": "gap_completion",
+          "questionId": "gr_med_05_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不可以。原文使用的是复数形式 adhesives，且前面并列的 screws、shells 均为复数，填空题要求照抄原文精确词形，写单数会丢分。",
+                "q": "填单数 adhesive 可以吗？"
+              },
+              {
+                "a": "先通过并列结构把已知两项消掉：custom screws = proprietary screws，sealed plastic shells = sealed plastic casings，剩下的第三项 industrial adhesives 自然一目了然。",
+                "q": "句中并列项顺序和原文不一样，怎么快速锁定空缺词？"
+              }
+            ],
+            "stepByStep": [
+              "预判词性：空格在形容词 industrial 之后，且与 screws、shells 并列，应填复数名词。",
+              "用 low-cost appliances 和 damage the exterior 定位到 B 段第二句。",
+              "逐一排除已同义改写的 proprietary screws 与 sealed plastic casings，提取原词 adhesives。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "suppliers",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "cataloguing exact specifications, compatible alternatives, and authorised suppliers for equipment sold over the preceding ten years.",
+          "explanationZh": "空格前为形容词 approved，且位于三项并列列表 technical specifications, suitable substitutes, and approved ______ 中，语义指向“过去十年所售设备的经授权供应方”。定位到 C 段第二句，exact specifications 对应 technical specifications，compatible alternatives 对应 suitable substitutes，over the preceding ten years 对应 during the previous decade，而 authorised 与 approved 为典型同义替换，其后的原词 suppliers 即为正确答案。",
+          "prompt": "Public digital registries list technical specifications, suitable substitutes, and approved ______ for appliances sold during the previous decade.",
+          "qType": "gap_completion",
+          "questionId": "gr_med_05_q06",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不能。第一，字数上限为 ONE WORD ONLY；第二，题干中的 approved 已经同义替换了原文的 authorised，再填 authorised 会导致语义重复。",
+                "q": "为什么不能填 authorised suppliers？"
+              },
+              {
+                "a": "记住常见时间同义替换：the preceding ten years / the past ten years 常改写为 the previous decade，能帮你迅速确认句子的精准对应位置。",
+                "q": "题干里的 previous decade 在原文里怎么找？"
+              }
+            ],
+            "stepByStep": [
+              "预判词性：approved 后缺名词，且与 specifications、substitutes 并列，推测为复数名词。",
+              "用 public digital registries 和 previous decade 定位到 C 段第二句。",
+              "匹配 approved 对应原文 authorised，提取其后的唯一原词 suppliers。"
+            ]
+          },
+          "wordLimit": 1
+        },
+        {
+          "answer": "refurbishment",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "several regional producers have adapted by introducing paid refurbishment schemes, extended warranties, and modular upgrade kits",
+          "explanationZh": "空格位于 paid ______ schemes 中间，需要一个修饰 schemes 的名词（作定语）。定位到 D 段第三、四句：第三句提到耐用设备减少重复购买导致短期销量下滑（对应 slower repeat sales），第四句以转折锚点 Nevertheless 引出部分地区厂商的应对方式——推出模块化升级套件（modular upgrade kits）、延长质保（extended warranties，对应题干 extended guarantees）以及付费翻新计划（paid refurbishment schemes）。因此填入原词 refurbishment。",
+          "prompt": "Some regional producers have responded to slower repeat sales by offering modular upgrade kits, extended guarantees, and paid ______ schemes.",
+          "qType": "gap_completion",
+          "questionId": "gr_med_05_q07",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "看清楚空格左右两边的原文锚词 paid 和 schemes，原文精确搭配是 paid refurbishment schemes，因此只能填中间的名词定语 refurbishment。",
+                "q": "会不会误填 warranties 或 kits？"
+              },
+              {
+                "a": "D 段前半部分讲小厂面临的成本和销量压力，容易让人停在第三句；抓住第四句开头的转折词 Nevertheless 就能立刻找到厂商的应对策略。",
+                "q": "在 D 段里如何快速定位厂商的应对措施？"
+              }
+            ],
+            "stepByStep": [
+              "观察空格结构 paid ______ schemes，预判需填一个修饰 schemes 的名词或形容词。",
+              "用 regional producers 与转折词 Nevertheless 定位到 D 段第四句。",
+              "对照原文 paid refurbishment schemes，确认字数限制为一词，直接填入 refurbishment。"
+            ]
+          },
+          "wordLimit": 1
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "notes": "V8.1 graded academic reading (medium_450, high-risk 3-reviewer + Harper en-GB QC)"
+      }
+    },
+    {
+      "passageId": "gr_med_06",
+      "tier": "medium_450",
+      "topicTag": "transport_travel",
+      "title": "The Revival of Overnight Sleeper Trains in Europe",
+      "subtitle": "中篇双题型 · 欧洲夜间卧铺列车的复兴与瓶颈（450 词 · TFNG + 四选一）",
+      "recommendedMinutes": 10,
+      "wordCount": 447,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "During the early twenty-first century, European overnight sleeper trains appeared to be in terminal decline. The rapid expansion of budget airlines and daytime high-speed rail corridors eroded passenger numbers, leading several state operators to withdraw night services and retire older carriages. Yet over the past decade, a notable reversal has taken place. Direct sleeper links between major city centres, including routes connecting Vienna with Paris and Zurich with Amsterdam, have been restored or expanded across distances exceeding one thousand kilometres. Led initially by the Austrian national railway, which acquired surplus coaches from neighbouring networks, this revival has attracted renewed interest from leisure passengers, business travellers, and transport ministries across the continent."
+        },
+        {
+          "label": "B",
+          "text": "Environmental concerns have been a central catalyst for this resurgence. Because most European main lines run on electricity, an overnight train journey typically generates only a small fraction of the greenhouse gas emissions produced by a comparable short-haul flight. Public campaigns encouraging greener travel behaviour, combined with binding national climate targets, have prompted several governments to restrict short domestic flights where direct rail alternatives exist. Beyond environmental benefits, sleeper services also appeal on grounds of practical convenience. Passengers board in one city centre during the evening and arrive in another the following morning, avoiding lengthy airport security queues, distant suburban terminals, and the expense of an extra hotel night."
+        },
+        {
+          "label": "C",
+          "text": "Despite strong passenger demand, expanding international night services remains technically complex. Because European rail infrastructure developed largely along national lines, operators still confront a patchwork of incompatible signalling systems, electrical voltages, and safety protocols. A single sleeper train crossing several borders often requires specialised locomotives able to handle multiple power standards, together with drivers certified in different languages and local operating rules. A persistent shortage of modern rolling stock further compounds these operational barriers. Sleeper carriages fitted with private cabins cost substantially more to manufacture than standard daytime coaches, and because each train completes only one commercial journey per night, rail companies recover their capital expenditure far more slowly."
+        },
+        {
+          "label": "D",
+          "text": "Financial and administrative obstacles are equally formidable. National infrastructure managers levy track access fees that frequently make long-distance rail far more expensive to run than air travel, particularly because aviation fuel used on international flights remains largely exempt from taxation. Furthermore, fragmented booking systems across separate national operators often prevent travellers from purchasing a single combined ticket for international routes, leaving passengers uncertain about their rights if a connection is missed. When researchers analyse the prospects of the sector, they generally conclude that lasting expansion requires coordinated European policy rather than isolated national programmes. Reducing track charges, simplifying cross-border ticketing, and financing new sleeper fleets could determine whether overnight rail matures into a durable pillar of sustainable transport."
+        }
+      ],
+      "questions": [
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "Led initially by the Austrian national railway, which acquired surplus coaches from neighbouring networks",
+          "explanationZh": "题干称“奥地利国家铁路运营商以低于市场的价格购入了邻国的富余车厢”，其中 Austrian state rail operator 对应原文 the Austrian national railway，purchasing spare carriages from adjacent countries 对应 acquired surplus coaches from neighbouring networks。但原文只交代了其收购邻国富余车厢这一事实，完全没有提及交易价格是否低于市场价，属于典型的无中生有过度推断，因此选 NOT GIVEN。",
+          "prompt": "The Austrian state rail operator paid below-market prices when purchasing spare carriages from adjacent countries.",
+          "qType": "tfng",
+          "questionId": "gr_med_06_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不能。虽然“surplus coaches（富余车厢）”在生活中常令人联想到低价甩卖，但学术阅读必须严格以文本事实为依据，原文未提供任何价格信息，不能自行脑补。",
+                "q": "原文说的是 surplus coaches（富余车厢），难道不能推导出价格一定很便宜吗？"
+              },
+              {
+                "a": "选 FALSE 需要原文明确给出相反信息（例如“以高于市场价购入”或“按全价购买”）。原文对价格只字未提，既未证实也未否定，故应选 NOT GIVEN。",
+                "q": "为什么这道题不是 FALSE 而是 NOT GIVEN？"
+              }
+            ],
+            "stepByStep": [
+              "用专有名词 Austrian 和 spare carriages 定位到 A 段末句。",
+              "核对题干主干：奥地利国铁确实从邻国网络购入了富余车厢（acquired surplus coaches from neighbouring networks）。",
+              "检查限定考点“paid below-market prices”：原文未提及任何成交价格或折扣，直接判定 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "absolute_modifier",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "have prompted several governments to restrict short domestic flights where direct rail alternatives exist.",
+          "explanationZh": "题干断言“所有欧洲政府现已禁止存在直达列车服务的国内航班”，用绝对词 All European governments 和绝对动作 prohibited 替换了原文的 several governments（若干政府）和 restrict short domestic flights（限制短途国内航班）。范围与程度均与原文直接冲突，因此选 FALSE。",
+          "prompt": "All European governments have now prohibited domestic flights on routes where direct train services operate.",
+          "qType": "tfng",
+          "questionId": "gr_med_06_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "All 属于典型绝对限定词，原文明确写的是 several governments（几个/若干政府），二者在数量范围上直接矛盾；同时 restrict（限制）也不等同于全面 prohibited（禁止）。",
+                "q": "看到题干中的 All 应该如何快速判断？"
+              },
+              {
+                "a": "不是。原文清楚交代了实际范围是 several governments 且措施为 restrict short domestic flights，题干将其夸大为所有欧洲政府全面禁飞，属于与原文事实相悖，应选 FALSE。",
+                "q": "如果原文没提其余欧洲国家的态度，这题会不会是 NOT GIVEN？"
+              }
+            ],
+            "stepByStep": [
+              "用 domestic flights 和 direct train services 定位到 B 段第三句。",
+              "比对主语范围：原文为 several governments，题干偷换为 All European governments。",
+              "比对动作程度：原文为 restrict short domestic flights，题干绝对化为 prohibited domestic flights，双重矛盾确认 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "because each train completes only one commercial journey per night, rail companies recover their capital expenditure far more slowly.",
+          "explanationZh": "题干通过多层同义改写忠实还原了 C 段末句的因果逻辑：make only a single revenue-generating journey each night 对应 completes only one commercial journey per night；rail operators 对应 rail companies；recoup their upfront investment 对应 recover their capital expenditure；at a much slower pace 对应 far more slowly。因果关系与语义完全一致，因此选 TRUE。",
+          "prompt": "Because overnight trains make only a single revenue-generating journey each night, rail operators recoup their upfront investment at a much slower pace.",
+          "qType": "tfng",
+          "questionId": "gr_med_06_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "完全对应。commercial journey 指产生票务收入的商业运营班次，与 revenue-generating journey（创收行程）同义；capital expenditure（资本支出）在此语境下即购置昂贵卧铺车厢的前期投入（upfront investment）。",
+                "q": "题干里的 revenue-generating journey 和 upfront investment 在原文中找不到原词，能算同义替换吗？"
+              },
+              {
+                "a": "可以。C 段前半句已交代对比对象是标准日间车厢（standard daytime coaches），本句本身只聚焦“每晚仅跑一趟导致回本慢得多的因果关系”，与原文逐词对应，没有额外添油加醋。",
+                "q": "题干没有提到日间列车，这会影响判断为 TRUE 吗？"
+              }
+            ],
+            "stepByStep": [
+              "通过 overnight trains 和 investment 定位到 C 段末句关于卧铺车厢成本回收的论述。",
+              "逐一核对同义替换：a single revenue-generating journey = one commercial journey；recoup upfront investment = recover capital expenditure；slower pace = more slowly。",
+              "确认前后 Because 因果关系完全一致，判定为 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "National infrastructure managers levy track access fees that frequently make long-distance rail far more expensive to run than air travel",
+          "explanationZh": "题干声称“路轨使用费构成了卧铺铁路公司年度运营预算中占比最大的一笔开支”。D 段第二句确实提到 track access fees（路轨使用费）常使长途铁路运营成本远高于航空，但全文从未比较路轨使用费与人力、能源、车辆折旧等其他内部运营支出的占比高低，无法验证其是否为“最大单项开支”，因此选 NOT GIVEN。",
+          "prompt": "Track access fees represent the largest single expense in the annual operating budget of overnight rail companies.",
+          "qType": "tfng",
+          "questionId": "gr_med_06_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文说的是“路轨使用费让铁路比航空更贵”，这是铁路与航空之间的跨行业比较；而题干说的是路轨使用费在“铁路公司自身预算中的占比排第一”，属于内部成本结构排序，原文并未给出该数据。",
+                "q": "原文说 track access fees 让铁路运营贵得多，为什么不能说明它是最大开支？"
+              },
+              {
+                "a": "凡是题干出现 the largest、the most 等最高级比较，必须回原文寻找明确对比项或排序依据；若原文只强调某因素“很重要”而无比较，通常为 NOT GIVEN。",
+                "q": "遇到 the largest single expense 这类最高级陷阱怎么应对？"
+              }
+            ],
+            "stepByStep": [
+              "用 Track access fees 定位到 D 段第二句。",
+              "区分原文对比维度：原文将“长途铁路”与“航空（air travel）”做成本对比，并未拆分铁路公司内部预算比例。",
+              "原文未提及该项费用是否为年度预算中的最大单项支出，判定 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "2",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "avoiding lengthy airport security queues, distant suburban terminals, and the expense of an extra hotel night.",
+          "explanationZh": "题干询问 B 段中除减排外卧铺列车给乘客带来的实际便利（practical advantage）。B 段第四、五句明确指出乘客傍晚在市中心上车、次日清晨抵达另一市中心，从而避开漫长的机场安检队列、偏远的郊区航站楼以及额外一晚酒店费用。正确选项“They help travellers bypass airport queues, remote terminals, and extra hotel bills.”精准同义改写了该句；其余干扰项提及的“比短途航班更快”“政府高额票价补贴”“更大的行李额”在 B 段均未提及。",
+          "options": [
+            "They deliver faster point-to-point travel times than competing short-haul flights.",
+            "They receive generous ticket subsidies from most European national governments.",
+            "They help travellers bypass airport queues, remote terminals, and extra hotel bills.",
+            "They provide larger luggage allowances than standard daytime high-speed rail links."
+          ],
+          "prompt": "According to Paragraph B, what practical advantage do overnight sleeper trains offer passengers besides lower emissions?",
+          "qType": "mcq",
+          "questionId": "gr_med_06_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "这类干扰项利用常识制造迷惑。虽然现实中火车的行李限制确实常比廉航宽松，但 B 段只讨论了市中心直达、免去安检与郊区机场以及省下酒店费，做题必须严格紧扣段落原文。",
+                "q": "提到“火车行李额更大（larger luggage allowances）”的选项现实里好像也是对的，为什么不能选？"
+              },
+              {
+                "a": "先找段落里的过渡信号词 Beyond environmental benefits，其后的 practical convenience 正好对应题干的 practical advantage，紧接着的下一句就是答案出处。",
+                "q": "如何快速定位 B 段中“除环保外的优势”？"
+              }
+            ],
+            "stepByStep": [
+              "抓住题干锚点 Paragraph B 与 practical advantage besides lower emissions，定位至 B 段第四句 Beyond environmental benefits。",
+              "精读末句，提炼三大便利：避开机场安检长队、偏远郊区航站楼、额外酒店开销。",
+              "比对四个选项，锁定包含 bypass airport queues, remote terminals, and extra hotel bills 的正确表述，排除三个无依据干扰项。"
+            ]
+          }
+        },
+        {
+          "answer": "0",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "operators still confront a patchwork of incompatible signalling systems, electrical voltages, and safety protocols.",
+          "explanationZh": "题干询问 C 段为何将拓展国际夜间列车描述为“技术复杂（technically complex）”。C 段第二句紧接着给出原因：欧洲铁路基础设施主要按国家边界发展，导致运营商面对互不兼容的信号系统（signalling systems）、电压标准（electrical voltages）和安全规程（safety protocols）。正确选项“Cross-border routes must cope with varying national power, signalling, and safety rules.”准确概括了这一技术壁垒；其余干扰项提及的“现有铁轨过窄”“夜间货运挤占运力”和“私营制造商停产长途机车”均未在文中出现。",
+          "options": [
+            "Cross-border routes must cope with varying national power, signalling, and safety rules.",
+            "Existing European rail tracks are too narrow to support modern sleeper carriages safely.",
+            "Heavy overnight freight schedules leave insufficient track capacity for passenger trains.",
+            "Private rail manufacturers have stopped designing locomotives for long-distance journeys."
+          ],
+          "prompt": "Why does Paragraph C describe the expansion of international night trains as technically complex?",
+          "qType": "mcq",
+          "questionId": "gr_med_06_q06",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "虽然现实中欧洲夜间货运确实会竞争线路时刻，但 C 段全文并未讨论 freight（货运），而是聚焦各国信号、电压、安全规程不统一以及现代车厢短缺，不能用背景知识替代文本。",
+                "q": "提到“夜间货运占用轨道容量（overnight freight schedules）”的选项听起来很专业，为什么是干扰项？"
+              },
+              {
+                "a": "原文用 electrical voltages 和 multiple power standards 表达电力制式差异，用 safety protocols 和 local operating rules 表达安全与运行规则，正确选项将其高度凝练为 power, signalling, and safety rules。",
+                "q": "正确选项里的 power 和 rules 分别对应原文哪些词？"
+              }
+            ],
+            "stepByStep": [
+              "定位 C 段首句的 technically complex，随即读取第二句 Because 引导的原因解释。",
+              "提取核心障碍：各国不兼容的信号系统、电压与安全规程，以及需要多制式机车和跨语种认证司机。",
+              "匹配对应 varying national power, signalling, and safety rules 的正确选项，迅速排除涉及轨距、货运和制造商停产的三个无关干扰项。"
+            ]
+          }
+        },
+        {
+          "answer": "1",
+          "errorTag": "subject_reversal",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "they generally conclude that lasting expansion requires coordinated European policy rather than isolated national programmes.",
+          "explanationZh": "题干询问 D 段研究人员对夜间铁路持续增长（sustained growth）必要条件的结论。D 段第四句明确指出，持久扩张需要“协调一致的欧洲政策，而非孤立的国家项目（coordinated European policy rather than isolated national programmes）”。正确选项“Joint European policy action instead of disconnected initiatives led by individual nations.”精准同义替换了该句；提到“允许各国独立设计补贴、无需区域统筹（separate rail subsidies without regional oversight）”的干扰项将原文对比关系完全颠倒，属于典型主客/对比反转陷阱；其余涉及“全面私有化”与“局限国内短途”的选项均无文本依据。",
+          "options": [
+            "Allowing individual nations to design separate rail subsidies without regional oversight.",
+            "Joint European policy action instead of disconnected initiatives led by individual nations.",
+            "Replacing all state-owned railway operators with competing private sleeper train companies.",
+            "Restricting night trains to shorter domestic corridors until high-speed lines are complete."
+          ],
+          "prompt": "What do researchers in Paragraph D conclude is essential for the sustained growth of overnight rail?",
+          "qType": "mcq",
+          "questionId": "gr_med_06_q07",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "该干扰项故意借用了“各国单独方案（separate）”的字眼，却把原文的 rather than（而非）翻转成了支持各国各自为政，属于典型的逻辑反转陷阱。",
+                "q": "提到“各国单独设计铁路补贴（separate rail subsidies）”的选项也涉及各国政策，为什么最容易误选？"
+              },
+              {
+                "a": "原文 lasting expansion 对应题干 sustained growth；coordinated European policy 对应 Joint European policy action；rather than isolated national programmes 对应 instead of disconnected initiatives led by individual nations。",
+                "q": "正确选项是怎样同义改写原文关键句的？"
+              }
+            ],
+            "stepByStep": [
+              "用 researchers 和 conclude 定位到 D 段第四句。",
+              "看清句中 rather than 的取舍逻辑：支持“协调的欧洲政策”，否定“孤立的国家项目”。",
+              "排除逻辑反转的“各国独立补贴”以及文中未提的私有化、短途限制等干扰项，锁定精准同义改写的 Joint European policy action 选项。"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "notes": "V8.1 graded academic reading (medium_450, high-risk 3-reviewer + Harper en-GB QC)"
+      }
+    },
+    {
+      "passageId": "gr_full_01",
+      "tier": "full_800",
+      "topicTag": "environment",
+      "title": "Kelp Forests, Sea Otters, and Coastal Carbon Storage",
+      "subtitle": "真题级全篇限时 · 海藻林、海獭与近海固碳生态（800 词 · TFNG + 段落主旨 + 填空）",
+      "recommendedMinutes": 19,
+      "wordCount": 803,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Giant kelp forests flourish along cold, nutrient-rich coastlines in temperate waters, most notably off the western coast of North America, southern Chile, South Africa, and southern Australia. Although they resemble terrestrial woodlands in height and structural complexity, kelp species are large brown algae rather than flowering plants. They anchor themselves to rocky seabeds with tangled, root-like structures while absorbing dissolved minerals directly from passing currents. Small air bladders along the stems lift leafy fronds towards the sunlit surface, forming dense underwater canopies that shelter hundreds of species of fish, crustaceans, and marine mammals. Under favourable light and nutrient conditions, giant kelp can grow by as much as half a metre in a single day, eventually exceeding forty metres in length. Such rapid growth makes kelp beds among the most productive coastal habitats on Earth."
+        },
+        {
+          "label": "B",
+          "text": "The persistence of these underwater forests depends heavily on predator control within the local food web. Along the eastern Pacific coast, purple sea urchins graze voraciously on kelp bases, severing the stems near the seabed so that entire fronds drift away. When sea otters are abundant, they feed extensively on urchins and keep grazing pressure in check, allowing dense kelp canopies to regenerate. During the eighteenth and nineteenth centuries, however, intensive hunting for the fur trade eliminated sea otters from much of their historic range. Released from predation, urchin populations multiplied dramatically and transformed vibrant kelp forests into desolate stretches of bare rock known as urchin barrens. Where otters have subsequently returned under legal protection, kelp cover has often recovered within a few years, illustrating how a single predator can stabilise an entire coastal ecosystem."
+        },
+        {
+          "label": "C",
+          "text": "Because giant kelp absorbs substantial quantities of carbon dioxide as it grows, environmental planners have increasingly promoted kelp conservation as a natural climate solution. Yet marine scientists remain sharply divided over how much of this carbon is actually locked away for centuries. Unlike coastal salt marshes and mangrove swamps, kelp forests grow on solid rock rather than deep mud, meaning they cannot bury organic carbon directly beneath them. Long-term storage therefore depends on exported kelp biomass drifting offshore and sinking into deep-sea sediments before microbes break it down. Some global models suggest that substantial amounts of kelp debris reach the ocean floor each year, whereas sceptical researchers argue that most drifting blades decompose in shallow waters and release their carbon back into the atmosphere. Until field measurements track this offshore transport more accurately, the true climate value of kelp remains uncertain."
+        },
+        {
+          "label": "D",
+          "text": "Meanwhile, warming oceans are reshaping the geographical boundaries of kelp forests at an alarming pace. Giant kelp thrives in cool waters, and prolonged marine heat waves can both weaken mature kelp and prevent microscopic spores from developing. Between 2014 and 2016, an unusually persistent body of warm water off western North America coincided with a deadly disease outbreak among predatory sea stars, triggering a severe collapse of kelp canopies across northern California. Comparable losses have been documented off eastern Tasmania, where strengthening warm currents have replaced formerly extensive kelp beds with short turf algae suited to warmer conditions. As coastal seas warm, the warmer margins of kelp distributions are retreating towards the poles, yet expansion into higher latitudes is often limited by scarce rocky seabeds and insufficient winter light."
+        },
+        {
+          "label": "E",
+          "text": "In response to widespread habitat loss, marine ecologists and community groups have developed active restoration programmes. Where dense mats of purple sea urchins prevent natural recovery, volunteer divers and local fishing crews have organised systematic urchin culling to clear patches of reef. Because starved urchins on barren reefs contain little edible roe, they offer minimal commercial value, meaning culling efforts usually rely on public grants or conservation funding. To reintroduce kelp where local spore sources have vanished, researchers have also pioneered a technique known as green gravel. Small stones are seeded with young kelp in onshore laboratories and later scattered from boats across degraded reefs, avoiding the high labour costs of underwater planting. Although early trials have produced encouraging local recovery, scaling these interventions across hundreds of kilometres of coastline remains costly and logistically demanding."
+        },
+        {
+          "label": "F",
+          "text": "Alongside conservation projects, commercial kelp farming has attracted growing investment as a sustainable source of food, animal feed, fertiliser, and biodegradable packaging. Cultivated kelp requires neither fresh water nor synthetic chemicals, and farms can provide seasonal income for coastal communities whose traditional fisheries have declined. Even so, industry analysts caution against viewing aquaculture as a simple substitute for wild kelp ecosystems or a rapid route to climate mitigation. Securing marine licences is frequently slow and contested, since farms must share crowded coastal waters with shipping lanes, fishing fleets, and tourism operators. Moreover, international rules governing offshore cultivation and carbon credit verification remain fragmented, leaving investors unsure how environmental benefits will be measured or rewarded. Balancing commercial ambition with ecological protection will therefore demand clearer coastal governance and realistic expectations."
+        }
+      ],
+      "questions": [
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "They anchor themselves to rocky seabeds with tangled, root-like structures while absorbing dissolved minerals directly from passing currents.",
+          "explanationZh": "题干中的 relies on its root-like base for attachment 对应 A 段的 anchor themselves to rocky seabeds with tangled, root-like structures；taking in dissolved nutrients directly from moving water 对应 absorbing dissolved minerals directly from passing currents，语义完全一致，因此选 TRUE。",
+          "prompt": "Giant kelp relies on its root-like base for attachment while taking in dissolved nutrients directly from moving water.",
+          "qType": "tfng",
+          "questionId": "gr_full_01_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文写的是 dissolved minerals，在生物与环境语境下矿物养分属于广义的 dissolved nutrients，且前句已说明巨藻不是开花植物，因此属于合理同义改写而非偷换概念。",
+                "q": "题干用的是 dissolved nutrients，但原文写的是 dissolved minerals，这样也能算 TRUE 吗？"
+              },
+              {
+                "a": "anchor themselves 的意思就是把自己固定在岩石海床上，与题干的 for attachment 意思完全对应，所以不能选 NOT GIVEN。",
+                "q": "原文没有出现 attachment 这个词，为什么不是 NOT GIVEN？"
+              }
+            ],
+            "stepByStep": [
+              "用 root-like base 与 moving water 定位到 A 段第三句。",
+              "逐一核对两个动作：固着结构对应 anchor themselves，吸收养分对应 absorbing dissolved minerals from passing currents。",
+              "两者均为精准同义替换且无信息矛盾，判定为 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "subject_reversal",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "kelp forests grow on solid rock rather than deep mud, meaning they cannot bury organic carbon directly beneath them.",
+          "explanationZh": "题干用 Like mangrove swamps and salt marshes 表示巨藻林与红树林、盐沼一样能直接把碳埋在脚下沉积物中；但 C 段明确使用 Unlike 形成对比，指出巨藻生长在坚硬岩石而非深厚泥层上，因此 cannot bury organic carbon directly beneath them，与题干直接矛盾，故选 FALSE。",
+          "prompt": "Like mangrove swamps and salt marshes, kelp forests store substantial amounts of carbon directly in the sediment beneath them.",
+          "qType": "tfng",
+          "questionId": "gr_full_01_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "C 段确实提到巨藻被视作潜在碳汇，但这只能靠漂流到外海深海沉积物实现；题干限定了 directly in the sediment beneath them，原文明确否定了原地埋碳的能力。",
+                "q": "原文明明说巨藻能吸收大量二氧化碳，为什么这题选 FALSE？"
+              },
+              {
+                "a": "原文不仅没回避该信息，而是明确用 Unlike 和 cannot 给出相反结论，只要原文与题干正面冲突就是 FALSE，而不是 NOT GIVEN。",
+                "q": "怎么区分这里该选 FALSE 还是 NOT GIVEN？"
+              }
+            ],
+            "stepByStep": [
+              "通过 mangrove swamps 和 salt marshes 快速定位到 C 段第三句。",
+              "重点检查比较关系词：题干是 Like，而原文是 Unlike。",
+              "确认原文明确写出 cannot bury organic carbon directly beneath them，与题干矛盾，判定为 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "body of warm water off western North America coincided with a deadly disease outbreak among predatory sea stars",
+          "explanationZh": "D 段仅提到 2014 至 2016 年北美西岸持续存在的暖水团与捕食性海星的致命疫情“同时发生”（coincided with），并未说明暖水就是引发该疫情的直接原因（direct cause）。因果关系在原文中未提及，因此选 NOT GIVEN。",
+          "prompt": "The unusually warm ocean temperatures off western North America between 2014 and 2016 were the direct cause of the disease that killed predatory sea stars.",
+          "qType": "tfng",
+          "questionId": "gr_full_01_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "coincided with 只表示时间上的巧合或同时发生，不等于直接因果；把共现关系脑补成 direct cause 是典型的过度推断陷阱。",
+                "q": "两件事在 2014 到 2016 年同时发生，为什么不能推断暖水导致了海星生病而选 TRUE？"
+              },
+              {
+                "a": "原文并没有否认暖水与海星疫情之间可能存在联系，只是没有讨论疫情的病因，所以不能判定为 FALSE。",
+                "q": "既然原文没说是直接原因，为什么不选 FALSE？"
+              }
+            ],
+            "stepByStep": [
+              "用 2014 and 2016 与 predatory sea stars 定位到 D 段第三句。",
+              "核对核心动词关系：题干强调 were the direct cause of，原文只说 coincided with。",
+              "确认原文既未证实也未否定二者间的因果关系，判定为 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "F",
+          "evidenceQuote": "Securing marine licences is frequently slow and contested, since farms must share crowded coastal waters with shipping lanes",
+          "explanationZh": "题干中的 Obtaining official permission 对应 F 段的 Securing marine licences；often delayed 对应 frequently slow and contested；several existing maritime industries compete for the same coastal space 概括了 share crowded coastal waters with shipping lanes, fishing fleets, and tourism operators，句意完全吻合，故选 TRUE。",
+          "prompt": "Obtaining official permission to establish commercial kelp farms is often delayed because several existing maritime industries compete for the same coastal space.",
+          "qType": "tfng",
+          "questionId": "gr_full_01_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文列举了航运航道、捕鱼船队和旅游经营者，并指出水域拥挤且许可申请充满争议，这正说明多个现有海上行业在争夺同一片近海空间。",
+                "q": "原文写的是 share crowded coastal waters，为什么可以对应题干的 compete for？"
+              },
+              {
+                "a": "在海上养殖语境下，向监管机构获取 marine licences 本质上就是取得官方许可，属于高频同义替换。",
+                "q": "official permission 和 marine licences 是等价表达吗？"
+              }
+            ],
+            "stepByStep": [
+              "用 commercial kelp farms 与 permission 定位到 F 段第四句。",
+              "对照因果结构：题干的 often delayed 对应 frequently slow and contested，原因部分对应拥挤近海的多行业共用冲突。",
+              "全句语义与逻辑关系完全一致，判定为 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "iv",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "The persistence of these underwater forests depends heavily on predator control within the local food web.",
+          "explanationZh": "B 段首句即点明主旨：巨藻林的存续高度依赖食物网中的捕食者调控；下文以海獭捕食紫色海胆、海獭被猎杀导致海胆荒漠以及海獭回归后巨藻林恢复为例，完整支撑了“关键捕食者如何维持巨藻栖息地平衡”，因此匹配标题 iv。",
+          "paragraphRef": "B",
+          "prompt": "Choose the most suitable heading for Paragraph B.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_01_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "标题 v 讨论的是从受损礁石捕捞海胆获利，而 B 段只讲海獭捕食海胆的生态链作用，既没提人工捕捞海胆也没提商业利润。",
+                "q": "B 段提到了海胆和毛皮贸易，为什么不能选标题 v？"
+              },
+              {
+                "a": "段首提出 predator control，段尾用 a single predator can stabilise an entire coastal ecosystem 收束，前后呼应，直指标题 iv 的 key predator 与 balance。",
+                "q": "判断段落标题时应该重点看 B 段的哪几句？"
+              }
+            ],
+            "stepByStep": [
+              "先读 B 段首句和尾句，提炼核心词 predator control 与 stabilise an entire coastal ecosystem。",
+              "扫读中间细节，确认全文均围绕海獭—海胆—巨藻的捕食平衡展开。",
+              "对照标题库，排除商业捕捞干扰项，选出准确概括全段的标题 iv。"
+            ]
+          }
+        },
+        {
+          "answer": "i",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "Yet marine scientists remain sharply divided over how much of this carbon is actually locked away for centuries.",
+          "explanationZh": "C 段先引出政策规划者对巨藻固碳的期待，随即用 Yet 转折指出海洋科学家在“究竟有多少碳能长期封存”这一问题上存在严重分歧，并对比乐观模型与怀疑派研究者的观点，结尾总结其气候价值仍不确定，完全对应标题 i。",
+          "paragraphRef": "C",
+          "prompt": "Choose the most suitable heading for Paragraph C.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_01_q06",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "阅读段落主旨时要高度警惕转折词 Yet；首句只是引出背景，Yet 之后的 sharply divided 及后文双方模型与质疑者的交锋才是全段重心。",
+                "q": "C 段第一句在夸巨藻能吸收二氧化碳，为什么标题却强调 disagreement？"
+              },
+              {
+                "a": "没有。标题 ii 讲的是商业养殖巨藻的工业用途，而 C 段讨论的是野生巨藻林的长期碳封存科学争议，二者主题完全不同。",
+                "q": "标题 ii 和 C 段有关吗？"
+              }
+            ],
+            "stepByStep": [
+              "读完 C 段前两句，注意 Yet 引出的核心转折：marine scientists remain sharply divided。",
+              "确认后文都在解释分歧成因及不同阵营的观点，并以 remains uncertain 结尾。",
+              "将科学分歧与长期气候效益对应到标题 i。"
+            ]
+          }
+        },
+        {
+          "answer": "vi",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "Meanwhile, warming oceans are reshaping the geographical boundaries of kelp forests at an alarming pace.",
+          "explanationZh": "D 段首句点出海洋变暖正快速重塑巨藻林的地理边界（geographical boundaries），随后列举海洋热浪、加州北部和塔斯马尼亚东部巨藻崩塌，以及巨藻分布向两极退缩的趋势，对应标题 vi 中的 rising ocean temperatures 与 kelp distribution。",
+          "paragraphRef": "D",
+          "prompt": "Choose the most suitable heading for Paragraph D.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_01_q07",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "因为 D 段不仅讲巨藻减少，还明确强调了 geographical boundaries 和 retreating towards the poles 等分布范围变化，distribution 能涵盖减损与迁移两层含义。",
+                "q": "标题 vi 里的 kelp distribution 对应原文哪些词？"
+              },
+              {
+                "a": "标题 iv 强调捕食者维持生态平衡；D 段提到海星疫情只是配合暖水团导致加州巨藻崩塌的一个具体案例，并非全段核心主题。",
+                "q": "D 段也提到了捕食性海星，会不会误选标题 iv？"
+              }
+            ],
+            "stepByStep": [
+              "抓取 D 段主题句核心概念：warming oceans 与 reshaping the geographical boundaries。",
+              "核对后文案例（热浪、加州、塔斯马尼亚、向两极退缩），确认均围绕变暖对分布的影响展开。",
+              "匹配同义改写最完整的标题 vi。"
+            ]
+          }
+        },
+        {
+          "answer": "iii",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "E",
+          "evidenceQuote": "In response to widespread habitat loss, marine ecologists and community groups have developed active restoration programmes.",
+          "explanationZh": "E 段围绕受损巨藻礁的主动修复项目展开，具体介绍了清除海胆和“绿砾石”播撒两种实践方法，并指出资金依赖、高成本与大规模推广的后勤难题，与标题 iii 的 Practical methods and challenges in restoring damaged kelp reefs 完全吻合。",
+          "paragraphRef": "E",
+          "prompt": "Choose the most suitable heading for Paragraph E.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_01_q08",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "恰恰相反，E 段明确指出荒礁上饥饿的海胆可食用的海胆籽很少，几乎没有商业价值，因此标题 v 与原文事实直接冲突，是典型干扰项。",
+                "q": "E 段讲了清除海胆，为什么不能选标题 v？"
+              },
+              {
+                "a": "原文提到清除海胆通常依赖公共补助，且在数百公里海岸线上推广这些干预措施既昂贵又在后勤上极具挑战，这就是标题里的 challenges。",
+                "q": "标题 iii 里的 challenges 在段落哪里体现？"
+              }
+            ],
+            "stepByStep": [
+              "读 E 段首句确定主旨为 active restoration programmes。",
+              "梳理段落结构：先讲两种修复方法（urchin culling 与 green gravel），再指出资金与规模化难题。",
+              "排除与事实相反的干扰项 v，确定答案为标题 iii。"
+            ]
+          }
+        },
+        {
+          "answer": "fur trade",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "intensive hunting for the fur trade eliminated sea otters from much of their historic range.",
+          "explanationZh": "题干中的 disappeared from large parts of their original habitat 对应 B 段的 eliminated sea otters from much of their historic range；heavy hunting driven by the ______ 对应 intensive hunting for the fur trade，故填入原词 fur trade（2词，符合字数上限）。",
+          "prompt": "Sea otters disappeared from large parts of their original habitat during the eighteenth and nineteenth centuries because of heavy hunting driven by the ______.",
+          "qType": "gap_completion",
+          "questionId": "gr_full_01_q09",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不能。题干横线前面已经有 the，如果再抄写 the fur trade 不仅会造成冠词重复，还超出不超过两个词的字数限制。",
+                "q": "能不能填 the fur trade？"
+              },
+              {
+                "a": "句中 driven by 后面接的是驱动捕猎的行业或贸易，虽然 fur 语义沾边，但原文固定搭配为 fur trade，填两个词表意最完整准确。",
+                "q": "只填 fur 可以吗？"
+              }
+            ],
+            "stepByStep": [
+              "用 eighteenth and nineteenth centuries 与 sea otters 定位到 B 段第四句。",
+              "识别同义改写：heavy hunting 对应 intensive hunting，driven by 对应 for。",
+              "从原文直接摘取名词短语 fur trade，核对拼写与不超过两词的要求。"
+            ]
+          },
+          "wordLimit": 2
+        },
+        {
+          "answer": "labour costs",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "E",
+          "evidenceQuote": "later scattered from boats across degraded reefs, avoiding the high labour costs of underwater planting.",
+          "explanationZh": "题干中的 Scattering seeded stones from boats onto damaged reefs 对应 E 段的 Small stones are seeded with young kelp ... later scattered from boats across degraded reefs；avoid the high ______ associated with planting underwater 对应 avoiding the high labour costs of underwater planting，故填入原词 labour costs。",
+          "prompt": "Scattering seeded stones from boats onto damaged reefs enables restoration teams to avoid the high ______ associated with planting underwater.",
+          "qType": "gap_completion",
+          "questionId": "gr_full_01_q10",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "填空题必须忠实抄录原文原词；本文采用英式拼写 labour costs，直接按原文拼写最稳妥，且注意保留复数形式 costs。",
+                "q": "可以写成美式拼写 labor costs 或者单数 labour cost 吗？"
+              },
+              {
+                "a": "横线前已经给出了 the high，所以不能重复填入 high，只需填后面的名词短语 labour costs。",
+                "q": "需要把 high 也填进去吗？"
+              }
+            ],
+            "stepByStep": [
+              "通过 seeded stones、boats 和 underwater 定位到 E 段第五句。",
+              "对齐动词结构：avoid the high ______ 直接对应 avoiding the high labour costs。",
+              "原样抄写英式拼写与复数形式 labour costs，检查不超过两词。"
+            ]
+          },
+          "wordLimit": 2
+        },
+        {
+          "answer": "seasonal income",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "F",
+          "evidenceQuote": "farms can provide seasonal income for coastal communities whose traditional fisheries have declined.",
+          "explanationZh": "题干中的 coastal towns affected by shrinking traditional fisheries 对应 F 段的 coastal communities whose traditional fisheries have declined；supply residents with ______ 对应 provide seasonal income for coastal communities，故填入原词 seasonal income。",
+          "prompt": "In coastal towns affected by shrinking traditional fisheries, commercial kelp farming can supply residents with ______.",
+          "qType": "gap_completion",
+          "questionId": "gr_full_01_q11",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文用的是精确搭配 seasonal income（季节性收入），去掉 seasonal 会丢失“季节性”这一关键限定信息，因此在两词限额内应完整填入 seasonal income。",
+                "q": "只填 income 够不够准确？"
+              },
+              {
+                "a": "fresh water 和 synthetic chemicals 是原文用 neither ... nor 否定的养殖投入条件，并不是海带养殖提供给居民的收益，不能张冠李戴。",
+                "q": "同一句还出现了 fresh water 和 synthetic chemicals，为什么不能填？"
+              }
+            ],
+            "stepByStep": [
+              "用 traditional fisheries 和 commercial kelp farming 定位到 F 段第二句。",
+              "识别句式转换：provide X for coastal communities 被改写为 supply residents with X。",
+              "提取对应的宾语原词 seasonal income，确认符合语法且不超过两词。"
+            ]
+          },
+          "wordLimit": 2
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "notes": "V8.1 graded academic reading (full_800, high-risk 3-reviewer + Harper en-GB QC)"
+      },
+      "headingsBank": [
+        {
+          "headingId": "i",
+          "text": "Scientific disagreement over the long-term climate benefits of kelp"
+        },
+        {
+          "headingId": "ii",
+          "text": "Expanding commercial uses of farmed kelp in modern industries"
+        },
+        {
+          "headingId": "iii",
+          "text": "Practical methods and challenges in restoring damaged kelp reefs"
+        },
+        {
+          "headingId": "iv",
+          "text": "How a key predator maintains the balance of kelp habitats"
+        },
+        {
+          "headingId": "v",
+          "text": "Growing commercial profits from harvesting urchins on damaged reefs"
+        },
+        {
+          "headingId": "vi",
+          "text": "The impact of rising ocean temperatures on kelp distribution"
+        }
+      ]
+    },
+    {
+      "passageId": "gr_full_02",
+      "tier": "full_800",
+      "topicTag": "city_housing",
+      "title": "Cross-Laminated Timber Towers in Urban Housing",
+      "subtitle": "真题级全篇限时 · 交叉层压木结构高层住宅（800 词 · TFNG + 段落主旨 + 四选一）",
+      "recommendedMinutes": 19,
+      "wordCount": 803,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Urban planners and architects across Europe and North America face mounting pressure to expand city housing while curbing greenhouse gas emissions. Concrete and steel remain the standard structural materials for tall residential blocks, yet manufacturing cement and smelting iron demand intense heat and release vast quantities of carbon dioxide before a single resident moves in. Engineers describe these initial emissions from extraction, processing and transport as embodied carbon, which can represent nearly half of a modern insulated building's total climate impact over its lifespan. By contrast, trees absorb atmospheric carbon dioxide as they grow, and engineered wood panels retain that stored carbon for decades, provided that harvested forests are replanted responsibly. Consequently, engineered wood, particularly cross-laminated timber, has emerged as a promising alternative with a substantially smaller carbon footprint for urban apartment developments."
+        },
+        {
+          "label": "B",
+          "text": "Conventional sawn timber swells, shrinks and warps far more easily across its grain than along its length, restricting its use in tall structures. Manufacturers overcome this weakness in cross-laminated timber by bonding three to nine layers of dried softwood boards together with structural adhesives, placing each layer perpendicular to the one beneath it. This alternating arrangement distributes loads evenly in two directions, giving large panels impressive rigidity and dimensional stability at roughly a fifth of the weight of reinforced concrete. Because factories cut every floor slab, wall section and window opening in controlled conditions to millimetre precision, site crews can lift numbered panels directly from lorries with cranes and secure them using steel brackets. This prefabricated assembly frequently shortens building schedules by several months, lowers neighbourhood noise and reduces heavy delivery traffic."
+        },
+        {
+          "label": "C",
+          "text": "Public scepticism towards tall wooden housing centres most heavily on fire safety, yet thick engineered timber behaves very differently from lightweight framing. When exposed to intense flames, the outer surface of a dense panel burns slowly and forms a predictable insulating layer of black char. Furnace tests demonstrate that this char layer shields the unburnt core from oxygen and heat, allowing thick columns and floors to retain their load-bearing capacity for two hours or more. Unlike unprotected steel beams, which can soften and buckle abruptly at extreme temperatures, solid mass timber degrades at a steady, measurable rate. Encouraged by these extensive trials, regulators in Canada, Austria, Norway and several states in the United States have updated building codes over the past decade, raising permitted heights from six storeys to eighteen when automatic sprinklers and protective plasterboard linings are installed."
+        },
+        {
+          "label": "D",
+          "text": "Fire resistance is not the only technical hurdle facing residential timber towers, as engineers must also protect panels from water damage and unwanted noise. Pooled rainwater during construction or hidden plumbing leaks inside finished flats can cause wood fibres to swell while weakening adhesive joints and encouraging mould growth. Project teams therefore apply breathable vapour membranes to exposed panel edges, erect temporary weather canopies during assembly and embed electronic moisture sensors beneath bathrooms and kitchens so maintenance staff detect leaks early. Acoustic performance presents an equally demanding challenge because lightweight timber floors transmit low-frequency footsteps and vibrations more readily than thick concrete slabs. To meet urban sound insulation standards, designers place elastic rubber strips between adjoining walls and floors and add weighted acoustic layers, such as gravel or thin mortar, above structural panels."
+        },
+        {
+          "label": "E",
+          "text": "Even when engineering obstacles are resolved, the environmental credentials and economic viability of mass timber depend heavily on forestry supply chains. Ecologists warn that a rapid surge in urban timber construction could accelerate deforestation or replace diverse native woodlands with single-species plantations unless strict harvesting rules are enforced. Consequently, municipal housing programmes increasingly require timber certified by independent bodies, such as the Forest Stewardship Council, to verify that replanting rates match or exceed felling volumes. At the same time, developers face unpredictable material costs. Because only a limited number of European and North American mills currently produce large structural panels, sudden spikes in global softwood prices, shipping bottlenecks or regional storms can inflate project budgets sharply. Unlike concrete, which contractors can mix locally from abundant raw materials, certified cross-laminated timber often travels hundreds of kilometres before reaching a building site."
+        },
+        {
+          "label": "F",
+          "text": "Rather than viewing engineered wood as a total replacement for conventional materials, many structural engineers now advocate hybrid construction for dense city plots. In a typical hybrid residential tower, reinforced concrete forms the underground foundations, ground-floor commercial spaces and central lift shafts, where high resistance to wind sway and damp soil is essential. Prefabricated timber slabs and columns then rise above this rigid base, substantially reducing the overall weight and embodied carbon of the upper storeys. Because lighter upper frames place less strain on existing foundations, architects have even begun adding two or three timber apartment storeys directly onto older concrete and brick buildings without demolishing them. Deploying each material where it performs best may therefore offer cities the most practical route towards low-carbon urban housing."
+        }
+      ],
+      "questions": [
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "Urban planners and architects across Europe and North America face mounting pressure to expand city housing",
+          "explanationZh": "题干称欧洲建筑师采用正交胶合木（CLT）住宅的速度快于北美（faster than），属于两地推进速度的比较。A 段仅提到欧洲和北美的规划师与建筑师共同面临扩建城市住房与减排的压力，并指出 CLT 作为低碳替代方案受到关注，全文从未比较欧洲与北美的推广速度，因此判为 NOT GIVEN。",
+          "prompt": "Architects in Europe have adopted cross-laminated timber housing faster than those in North America.",
+          "qType": "tfng",
+          "questionId": "gr_full_02_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不能。文中只是把 Europe 和 North America 并列提及，既未给出各自的新建项目数量，也未对比谁起步或推进更快，靠常识脑补属于典型过度推断。",
+                "q": "欧洲木结构建筑一直很常见，能不能据此判断为 TRUE？"
+              },
+              {
+                "a": "E 段只是说欧洲和北美能够生产大型结构木板的工厂数量有限，同样没有比较两地建筑师的采用速度，因此不影响判断。",
+                "q": "E 段也提到了 Europe and North America，那里有对比吗？"
+              }
+            ],
+            "stepByStep": [
+              "用 Europe、North America 和 architects 快速定位到 A 段首句。",
+              "提取题干核心判断词 faster than（比较级关系），检查原文是否出现速度或普及率对比。",
+              "确认全文仅并列提及两地，未比较采用快慢，果断选 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "subject_reversal",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "Conventional sawn timber swells, shrinks and warps far more easily across its grain than along its length",
+          "explanationZh": "题干称普通锯材沿长度方向（along its length）比垂直纹理方向（across its grain）更容易胀缩（swells and shrinks more readily）。B 段首句明确指出，传统锯材是垂直纹理方向比沿长度方向更容易胀缩和翘曲（far more easily across its grain than along its length）。题干把比较双方完全颠倒，与原文直接矛盾，故为 FALSE。",
+          "prompt": "Ordinary sawn wood swells and shrinks more readily along its length than across its grain.",
+          "qType": "tfng",
+          "questionId": "gr_full_02_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不是，Ordinary sawn wood 与 Conventional sawn timber 是正常的同义替换，真正的错误点在于比较对象 across its grain 与 along its length 的顺序被调换了。",
+                "q": "这道题是因为 Ordinary 和 Conventional 不一致才错的吗？"
+              },
+              {
+                "a": "见到 more ... than 这类比较结构时，务必把原文中 A 与 B 的先后位置画出来，再与题干逐一核对，防止方向反写。",
+                "q": "如何快速识别这类方向颠倒题？"
+              }
+            ],
+            "stepByStep": [
+              "定位 B 段首句中的 Conventional sawn timber 与 swells, shrinks and warps。",
+              "画出原文比较关系：across its grain > along its length（更易胀缩翘曲）。",
+              "对比题干关系：along its length > across its grain，二者相反，判为 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "which can soften and buckle abruptly at extreme temperatures, solid mass timber degrades at a steady, measurable rate.",
+          "explanationZh": "题干中的 Under intense heat 对应原文 at extreme temperatures，thick engineered timber 对应首句及第四句的 thick engineered timber / solid mass timber，exposed steel beams 对应 unprotected steel beams，而 loses strength more gradually 准确概括了钢梁“突然软化屈曲（soften and buckle abruptly）”与重型木结构“以稳定、可测量的速率退化（degrades at a steady, measurable rate）”的对比，故判为 TRUE。",
+          "prompt": "Under intense heat, thick engineered timber loses strength more gradually than exposed steel beams.",
+          "qType": "tfng",
+          "questionId": "gr_full_02_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "是的。unprotected 在防火语境中指未加防火包覆的裸露钢梁，与 exposed（暴露在外的）构成标准同义改写。",
+                "q": "exposed steel beams 和原文的 unprotected steel beams 是同一个意思吗？"
+              },
+              {
+                "a": "原文明确用 Unlike 将两者的失效方式对比：钢材可能 abruptly（突然）软化屈曲，而实心重型木材以 steady（稳定平缓）的速率退化，这正是 more gradually 的同义转述。",
+                "q": "原文没有出现 gradually 这个词，为什么可以选 TRUE？"
+              }
+            ],
+            "stepByStep": [
+              "凭 fire / heat 与 steel beams 定位到 C 段第四句的 Unlike 对比句。",
+              "逐组核对同义替换：intense heat ↔ extreme temperatures，exposed ↔ unprotected，more gradually ↔ steady rate（对比 abruptly）。",
+              "语义与对比方向完全吻合，确认答案为 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "absolute_modifier",
+          "evidenceParagraph": "F",
+          "evidenceQuote": "In a typical hybrid residential tower, reinforced concrete forms the underground foundations, ground-floor commercial spaces and central lift shafts",
+          "explanationZh": "题干用绝对词 exclusively（完全依赖）称混合住宅塔楼从地下基础到高层全部使用工程木材。F 段明确说明，在典型的混合住宅塔楼中，钢筋混凝土负责构成地下基础、底层商业空间和核心电梯井（reinforced concrete forms the underground foundations... and central lift shafts），工程木板仅用于上部楼层。题干与原文事实直接冲突，判为 FALSE。",
+          "prompt": "Hybrid residential towers rely exclusively on engineered wood from the underground foundations to the upper storeys.",
+          "qType": "tfng",
+          "questionId": "gr_full_02_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "exclusively 表示“唯一、排他地”，把混合结构说成纯木结构，与原文混凝土建基础、木材建上层的混合做法直接矛盾。",
+                "q": "题干里的 exclusively 为什么是关键陷阱词？"
+              },
+              {
+                "a": "有直接矛盾就选 FALSE。原文清清楚楚写出了地下基础和电梯井采用 reinforced concrete，直接否定了“完全依赖工程木”的说法。",
+                "q": "这种绝对词题是选 FALSE 还是 NOT GIVEN？"
+              }
+            ],
+            "stepByStep": [
+              "根据 hybrid residential towers 和 underground foundations 定位到 F 段第二句。",
+              "圈出题干绝对限定词 exclusively，并核对原文各部位所用材料。",
+              "原文指明基础与电梯井采用钢筋混凝土，直接推翻 exclusively，故为 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "iv",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "This alternating arrangement distributes loads evenly in two directions, giving large panels impressive rigidity and dimensional stability",
+          "explanationZh": "B 段前半部分解释正交胶合木如何通过多层垂直胶合（perpendicular / alternating arrangement）获得双向承重刚度与稳定性（对应 Layered structural strength），后半部分说明工厂毫米级预制切割及吊装如何大幅缩短工期（对应 rapid prefabricated assembly）。标题 iv 完整涵盖该段两大核心内容，为最佳匹配。",
+          "paragraphRef": "B",
+          "prompt": "Choose the most suitable heading for Paragraph B.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_02_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "B 段虽然先指出传统锯材容易开裂，但这只是引出 CLT 正交胶合结构强度的铺垫，后半段又重点讲预制装配提速，必须选同时概括结构强度与预制装配的标题 iv。",
+                "q": "做段落标题匹配时，只看首句会不会选偏？"
+              },
+              {
+                "a": "因为 B 段前半段讲结构力学（rigidity and dimensional stability），后半段讲工厂切割与现场快速装配（prefabricated assembly frequently shortens building schedules），两部分在标题 iv 中都有精确对应。",
+                "q": "如何确认标题 iv 比其他选项更全面？"
+              }
+            ],
+            "stepByStep": [
+              "通读 B 段，划分两层意思：多层正交胶合增强刚度 + 工厂预制加快施工。",
+              "在标题库中查找同时包含“结构强度”与“预制装配速度”的选项。",
+              "锁定标题 iv（Layered structural strength and rapid prefabricated assembly）。"
+            ]
+          }
+        },
+        {
+          "answer": "i",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "Encouraged by these extensive trials, regulators in Canada, Austria, Norway and several states in the United States have updated building codes",
+          "explanationZh": "C 段先用炭化层耐火炉测试（Furnace tests / char layer）回应公众对木结构防火的疑虑（对应 Evidence on fire safety），随后说明多国及美国多州监管机构据此修订建筑规范、将限高提升至 18 层（对应 revised building codes）。标题 i 精准概括整段主旨。",
+          "paragraphRef": "C",
+          "prompt": "Choose the most suitable heading for Paragraph C.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_02_q06",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "revised（修订的）与原文 updated（更新的）是标准同义替换，building codes 原词重现，且前半段的 Furnace tests 对应 Evidence on fire safety。",
+                "q": "标题 i 中的 revised building codes 对应原文哪里？"
+              },
+              {
+                "a": "C 段全段聚焦防火测试证据与建筑规范限高更新，完全没有讨论居住者的室内舒适度偏好或建筑拆除回收，因此 ii 和 v 可迅速排除。",
+                "q": "干扰项 ii 和 v 为什么可以快速排除？"
+              }
+            ],
+            "stepByStep": [
+              "抓取 C 段前半段高频词 fire safety、char layer、Furnace tests。",
+              "抓取后半段转折结果：regulators ... have updated building codes。",
+              "将“防火证据 + 规范修订”对应到标题 i。"
+            ]
+          }
+        },
+        {
+          "answer": "vi",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "as engineers must also protect panels from water damage and unwanted noise.",
+          "explanationZh": "D 段首句总领全段，指出除防火外还必须应对水损（water damage）和噪声（unwanted noise）两大技术难题；随后分别详述防潮措施（透气防潮膜、临时雨棚、湿度传感器）和隔音工程（弹性橡胶垫条、配重隔音层）。标题 vi 中的 moisture damage 与 sound transmission 准确同义概括这两个并列板块。",
+          "paragraphRef": "D",
+          "prompt": "Choose the most suitable heading for Paragraph D.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_02_q07",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不能。首句用 Fire resistance is not the only... 引出下文新主题 water damage and unwanted noise，属于承上启下句，真正的主旨是后半句引出的防潮与隔音。",
+                "q": "D 段首句提到了 Fire resistance，为什么不选标题 i？"
+              },
+              {
+                "a": "moisture damage 对应 water damage / mould growth / moisture sensors，sound transmission 对应 unwanted noise / transmit low-frequency footsteps and vibrations。",
+                "q": "标题 vi 中的两个名词短语分别对应哪些原文细节？"
+              }
+            ],
+            "stepByStep": [
+              "识别 D 段首句的承上启下结构：not the only hurdle ... must also protect from water damage and unwanted noise。",
+              "扫读段中两类工程措施：防水防潮（vapour membranes、moisture sensors）与声学隔音（rubber strips、weighted acoustic layers）。",
+              "匹配涵盖防潮与隔声工程对策的标题 vi。"
+            ]
+          }
+        },
+        {
+          "answer": "iii",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "E",
+          "evidenceQuote": "the environmental credentials and economic viability of mass timber depend heavily on forestry supply chains.",
+          "explanationZh": "E 段首句点出环保资质与经济可行性都依赖林业供应链；前半段聚焦独立机构林业认证（如 Forest Stewardship Council）以防毁林（对应 Forestry certification standards），后半段聚焦工厂有限、软木涨价与运输瓶颈带来的成本波动（对应 volatile supply costs）。标题 iii 完整覆盖双主线。",
+          "paragraphRef": "E",
+          "prompt": "Choose the most suitable heading for Paragraph E.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_02_q08",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文中的 unpredictable material costs、sudden spikes in global softwood prices、inflate project budgets sharply 都指向价格剧烈波动，正是 volatile（波动不稳的）的同义概括。",
+                "q": "标题 iii 里的 volatile 在原文中没有出现，怎么对应？"
+              },
+              {
+                "a": "E 段中段有明显并列过渡词 At the same time，前后分别讲林业认证与价格波动，抓准这种段内并列标志就能选出双要素标题 iii。",
+                "q": "为什么不能漏看段中 At the same time 之后的内容？"
+              }
+            ],
+            "stepByStep": [
+              "读懂 E 段主题句的两个关键词：environmental credentials 与 economic viability。",
+              "确认段内两块支撑信息：独立林业认证（certified by independent bodies）与材料成本剧烈波动（unpredictable material costs / sudden spikes）。",
+              "选择同时覆盖林业认证与供应成本波动的标题 iii。"
+            ]
+          }
+        },
+        {
+          "answer": "3",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "embed electronic moisture sensors beneath bathrooms and kitchens so maintenance staff detect leaks early.",
+          "explanationZh": "题干询问在厨房和浴室下方嵌入电子湿度传感器的目的。D 段第三句明确给出原因：so maintenance staff detect leaks early（以便维护人员尽早发现渗漏），与前句 hidden plumbing leaks 呼应。“To enable maintenance staff to spot hidden plumbing leaks promptly”精准改写了这一因果目的；关于夏季自动控湿的说法原文未提及，而橡胶条与隔音砂浆属于隔音措施，被张冠李戴到了传感器上。",
+          "options": [
+            "To regulate indoor humidity levels automatically during hot summer months",
+            "To measure how effectively rubber strips block low-frequency footsteps",
+            "To calculate the weight of acoustic mortar layers on structural panels",
+            "To enable maintenance staff to spot hidden plumbing leaks promptly"
+          ],
+          "prompt": "Why do project teams install electronic moisture sensors under kitchens and bathrooms in timber flats?",
+          "qType": "mcq",
+          "questionId": "gr_full_02_q09",
+          "tutorGuide": {
+            "stepByStep": [
+              "用 electronic moisture sensors 和 bathrooms and kitchens 精准定位 D 段第三句。",
+              "找出表示目的的连词 so 及其后从句：maintenance staff detect leaks early。",
+              "排除张冠李戴隔音细节或无中生有控湿功能的干扰项，锁定表达“帮助维护人员尽早发现暗管渗漏”的正确项。"
+            ],
+            "commonQuestions": [
+              {
+                "q": "橡胶条（rubber strips）和隔音砂浆（acoustic mortar）都在 D 段出现过，为什么不能选？",
+                "a": "这是典型的“细节拼凑干扰项”。rubber strips 和 acoustic mortar 确实出现在 D 段后半段，但它们属于隔音措施，与湿度传感器的用途毫无关系。"
+              },
+              {
+                "q": "正确项中的 spot 和 promptly 分别对应原文什么词？",
+                "a": "spot 对应 detect（发现），promptly 对应 early（尽早），hidden plumbing leaks 则来自前一句说明的水损诱因。"
+              }
+            ]
+          }
+        },
+        {
+          "answer": "1",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "E",
+          "evidenceQuote": "sudden spikes in global softwood prices, shipping bottlenecks or regional storms can inflate project budgets sharply.",
+          "explanationZh": "题干询问 E 段中 CLT 项目预算意外上涨的关键原因。E 段第五句以 Because 引导因果解释：目前欧洲和北美仅有少数工厂生产大型结构木板（only a limited number of ... mills），导致全球软木价格骤涨、航运瓶颈或区域风暴会大幅推高项目预算。“Restricted panel production leaves costs vulnerable to market disruptions”精准浓缩了这一因果链；其余关于禁止海外进口、拒绝混运或对完工公寓收年费的干扰项均属无中生有。",
+          "options": [
+            "Municipal housing programmes prohibit importing timber from overseas suppliers",
+            "Restricted panel production leaves costs vulnerable to market disruptions",
+            "Local contractors refuse to transport heavy concrete and timber together",
+            "Independent certification bodies charge annual fees on completed flats"
+          ],
+          "prompt": "According to Paragraph E, what is a key reason why cross-laminated timber project budgets can rise unexpectedly?",
+          "qType": "mcq",
+          "questionId": "gr_full_02_q10",
+          "tutorGuide": {
+            "stepByStep": [
+              "根据 Paragraph E 和 project budgets / rise unexpectedly 定位到第五句的 Because 因果句。",
+              "拆分原文原因与结果：少数工厂生产大型木板 + 价格/航运/风暴冲击 → 预算急剧膨胀。",
+              "核对四个选项，只有“Restricted panel production leaves costs vulnerable to market disruptions”准确覆盖“产能受限导致成本易受市场波动冲击”。"
+            ],
+            "commonQuestions": [
+              {
+                "q": "E 段提到了市政住房项目和独立认证机构，相关干扰项有依据吗？",
+                "a": "不是。E 段只说市政住房项目要求采用独立机构认证的木材，从未说禁止从海外进口，也没有提到认证机构对完工公寓收年费，均属无中生有。"
+              },
+              {
+                "q": "正确项是如何把原文长句高度概括的？",
+                "a": "Restricted panel production 对应 only a limited number of ... mills currently produce large structural panels；market disruptions 概括了价格骤涨、航运瓶颈和区域风暴三类冲击。"
+              }
+            ]
+          }
+        },
+        {
+          "answer": "2",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "F",
+          "evidenceQuote": "place less strain on existing foundations, architects have even begun adding two or three timber apartment storeys",
+          "explanationZh": "题干询问 F 段强调的轻质木结构上部框架的优势。F 段第四句指出，由于更轻的上部框架对原有地基施加的荷载更小（place less strain on existing foundations），建筑师已开始在老旧混凝土和砖砌建筑上方直接加建两三层木结构公寓而无需拆除原楼。“They allow extra residential storeys to be built atop existing structures”准确对应这一优势；其余关于取消混凝土电梯井、免维护抗风或降低拆除成本的干扰项均与原文相矛盾。",
+          "options": [
+            "They eliminate the need for reinforced concrete in underground lift shafts",
+            "They allow older brick buildings to resist strong winds without maintenance",
+            "They allow extra residential storeys to be built atop existing structures",
+            "They reduce the cost of demolishing outdated concrete apartment complexes"
+          ],
+          "prompt": "What advantage of lighter timber upper frames is highlighted in Paragraph F?",
+          "qType": "mcq",
+          "questionId": "gr_full_02_q11",
+          "tutorGuide": {
+            "stepByStep": [
+              "用 lighter upper frames 定位到 F 段第四句。",
+              "提取该句结果：在老旧建筑上直接加建两三层木结构公寓，无需拆除。",
+              "排除与原文矛盾的干扰项，锁定表达“允许在既有建筑上方加建住宅楼层”的正确项。"
+            ],
+            "commonQuestions": [
+              {
+                "q": "含 demolishing 和 older concrete 的干扰项出现了原文词，为什么不对？",
+                "a": "原文明确写的是 without demolishing them（无需拆除老建筑），该干扰项却说降低拆除成本，属于典型的反向曲解。"
+              },
+              {
+                "q": "正确项是怎样同义替换原文表述的？",
+                "a": "extra residential storeys 对应 two or three timber apartment storeys，built atop existing structures 对应 adding ... directly onto older concrete and brick buildings。"
+              }
+            ]
+          }
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "notes": "V8.1 graded academic reading (full_800, high-risk 3-reviewer + Harper en-GB QC)"
+      },
+      "headingsBank": [
+        {
+          "headingId": "i",
+          "text": "Evidence on fire safety and revised building codes"
+        },
+        {
+          "headingId": "ii",
+          "text": "Why residents prefer wooden interiors for personal comfort"
+        },
+        {
+          "headingId": "iii",
+          "text": "Forestry certification standards and volatile supply costs"
+        },
+        {
+          "headingId": "iv",
+          "text": "Layered structural strength and rapid prefabricated assembly"
+        },
+        {
+          "headingId": "v",
+          "text": "Recycling demolished timber towers into new city housing"
+        },
+        {
+          "headingId": "vi",
+          "text": "Engineering safeguards against moisture damage and sound transmission"
+        }
+      ]
+    },
+    {
+      "passageId": "gr_full_03",
+      "tier": "full_800",
+      "topicTag": "society_culture",
+      "title": "Acoustic Archaeology and Ancient Performance Spaces",
+      "subtitle": "真题级全篇限时 · 声学考古与古代演艺空间复原（800 词 · TFNG + 段落主旨 + 填空）",
+      "recommendedMinutes": 19,
+      "wordCount": 792,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "Archaeologists traditionally reconstruct past societies from durable physical remains, such as pottery fragments, stonework, and metal artefacts buried within successive excavation layers. Spoken words, music, and everyday ambient noise leave no direct material residue in the soil once a performance concludes, and historical acoustic environments are therefore unusually difficult to study. Yet acoustic archaeology addresses this gap through indirect physical evidence. Because sound waves interact predictably with solid surfaces, the geometry and building materials of surviving monuments preserve valuable clues about how voices and instruments once behaved inside them. Even when timber roofs, fabric curtains, and wooden seating have long vanished, standing walls and stone foundations still allow researchers to investigate the architectural conditions that shaped ancient listening experiences."
+        },
+        {
+          "label": "B",
+          "text": "To analyse how classical stone amphitheatres performed, field researchers record an impulse response, which is a precise measurement of how a brief burst of acoustic energy decays across a venue. Rather than transporting heavy loudspeakers and generators across fragile archaeological sites, specialists often rely on a remarkably simple sound source: a standard rubber balloon inflated to a consistent diameter and punctured with a pin. The sharp pop radiates a clean, uniform wave in every direction, and calibrated microphones arranged across the seating tiers capture the signal milliseconds later. By comparing the direct arrival of that wave with subsequent reflections from the stage wall and surrounding steps, researchers can measure speech clarity and reverberation across dozens of listening positions without disturbing ancient masonry. Field teams repeat this procedure from several stage positions to obtain reliable data across the entire auditorium."
+        },
+        {
+          "label": "C",
+          "text": "Measurements gathered in surviving classical theatres have helped explain why performers speaking without amplification near the centre can be heard clearly from the uppermost rows more than fifty metres away. Acoustic analyses reveal that the regularly spaced, stepped rows of limestone seating function as a natural acoustic filter. When sound waves travel across these corrugated stone tiers, the repeating geometry suppresses lower frequencies below roughly five hundred hertz, which is the very range dominated by light wind and quiet crowd murmur. At the same time, the tiered limestone reflects higher frequencies carrying spoken consonant detail towards the audience, while human hearing automatically reconstructs any weakened base pitch from those intact upper tones. Speech therefore remains remarkably intelligible even in distant rows, although loud audience chatter can still overwhelm a quiet voice."
+        },
+        {
+          "label": "D",
+          "text": "Whereas intact stone theatres permit direct physical testing, many medieval civic and royal halls survive only as open ruins or scattered foundations. To explore how spoken announcements or small musical ensembles might have sounded inside them, researchers combine laser scanning of remaining walls with historical inventories that record vanished timber ceilings, floor coverings, and woven tapestries. Specialist software then generates a digital geometric model in which every virtual surface receives a sound absorption value measured from comparable historical materials. Using computational modelling to trace thousands of simulated reflections per second, acoustic engineers calculate synthetic impulse responses and apply them to studio recordings of voices or period instruments. This virtual reconstruction allows scholars to test how removing wall hangings or replacing earthen floors with stone paving would have changed reverberation times inside a ruined hall."
+        },
+        {
+          "label": "E",
+          "text": "Despite the growing precision of both field measurements and digital modelling, historians and acoustic researchers warn against assuming that striking acoustic effects in ancient monuments were always deliberate. Demonstrating that a vaulted stone chamber amplifies a particular vocal pitch or carries whispers across a courtyard does not prove that its builders engineered the space with that result in mind. Practical architectural necessities, such as steep seating slopes built to give spectators unobstructed views or thick masonry vaults required to support heavy stone roofs, frequently produce remarkable acoustic behaviour as incidental outcomes. Distinguishing intentional acoustic design from accidental consequence demands independent supporting evidence, including contemporary architectural treatises, recurring proportions across unrelated sites, or physical signs of later structural adjustment. Without such corroborating records, attributing modern acoustic theory to ancient masons risks projecting contemporary engineering assumptions onto the past."
+        },
+        {
+          "label": "F",
+          "text": "Beyond academic debate, acoustic reconstruction is steadily changing how museums and heritage centres present historic buildings to the public. Curators increasingly pair physical artefacts and architectural drawings with headphone stations or directional speaker arrays that allow visitors to hear simulated historical spaces directly. Inside an exhibition gallery, listeners can move between marked floor positions to experience how a royal speech carried differently near a banquet table compared with a rear doorway, or how a dense crowd softened echo inside a stone theatre. Exhibition designers emphasise that these audio installations represent informed interpretations rather than exact recordings of lost moments, and many galleries display notes explaining the uncertainties behind each model. Through such public programmes, heritage institutions help visitors recognise ancient monuments not merely as silent stone shells, but as vibrant social venues."
+        }
+      ],
+      "questions": [
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "Rather than transporting heavy loudspeakers and generators across fragile archaeological sites, specialists often rely on a remarkably simple sound source",
+          "explanationZh": "题干中的 delicate ancient venues 对应原文 fragile archaeological sites，heavy audio equipment 对应 heavy loudspeakers and generators，favour punctured balloons over 对应 Rather than transporting..., specialists often rely on... a standard rubber balloon... punctured with a pin，语义完全一致，因此为 TRUE。",
+          "prompt": "Specialists testing delicate ancient venues often favour punctured balloons over heavy audio equipment.",
+          "qType": "tfng",
+          "questionId": "gr_full_03_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文后半句紧接着冒号说明了 simple sound source 就是 a standard rubber balloon... punctured with a pin，需要把冒号前后的完整句义连起来读。",
+                "q": "为什么引用句里没出现 balloon 这个词，也能判断正确？"
+              },
+              {
+                "a": "原文写的是 often rely on，题干写的是 often favour，两者频率限定词一致，都没有夸大为 always 或 only。",
+                "q": "题干中的 often 是否存在范围扩大陷阱？"
+              }
+            ],
+            "stepByStep": [
+              "用定位词 balloons 和 heavy audio equipment 锁定 B 段第 2 句。",
+              "核对比较结构：Rather than A, specialists often rely on B 与 favour B over A 方向完全一致。",
+              "确认冒号后的具体发声源确实是刺破的橡胶气球，判定为 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "Acoustic analyses reveal that the regularly spaced, stepped rows of limestone seating function as a natural acoustic filter.",
+          "explanationZh": "C 段只解释了石灰岩阶梯座椅（limestone seating）如何作为天然声学滤波器抑制低频背景噪声，全文从未提及花岗岩（granite），更没有将花岗岩与石灰岩的降噪效果作对比，因此为 NOT GIVEN。",
+          "prompt": "Ancient stone amphitheatres built from granite suppress background crowd noise more effectively than those constructed from limestone.",
+          "qType": "tfng",
+          "questionId": "gr_full_03_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "只有原文明确说明石灰岩优于花岗岩或两者效果相同时才选 FALSE；全文根本没提到 granite，无法证实也无法证伪，必须选 NOT GIVEN。",
+                "q": "C 段一直在夸石灰岩阶梯过滤噪音很有效，为什么不能选 FALSE？"
+              },
+              {
+                "a": "遇到 A more effectively than B 这类比较结构时，第一步先分别在文中寻找 A 和 B，若其中一方完全缺失，直接锁定 NOT GIVEN。",
+                "q": "如何快速识别这类比较级陷阱？"
+              }
+            ],
+            "stepByStep": [
+              "提取题干核心比较对象：granite 与 limestone。",
+              "扫读 C 段，只找到 limestone seating 抑制风声和人群低语的内容，未出现 granite。",
+              "比较双方缺席一方，原文无依据判断优劣，判定为 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "absolute_modifier",
+          "evidenceParagraph": "E",
+          "evidenceQuote": "historians and acoustic researchers warn against assuming that striking acoustic effects in ancient monuments were always deliberate.",
+          "explanationZh": "题干用 Whenever 和 safely conclude 表达绝对推断，认为只要出现奇特声学效果就能断定是刻意设计；而 E 段明确警告不要假设这些效果总是刻意为之（warn against assuming... were always deliberate），并指出这并不能证明建造者有意为之，二者直接矛盾，因此为 FALSE。",
+          "prompt": "Whenever an ancient stone monument produces unusual sound effects, historians can safely conclude that its architects planned those effects intentionally.",
+          "qType": "tfng",
+          "questionId": "gr_full_03_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "E 段第 1—2 句明确用 warn against assuming 和 does not prove 否定这种推论，属于清晰的观点反驳而非未提及。",
+                "q": "为什么这题是 FALSE 而不是 NOT GIVEN？"
+              },
+              {
+                "a": "Whenever、always、safely conclude 等绝对词通常是高危信号，读原文时要重点寻找转折词或否定词，如 warn against、does not prove。",
+                "q": "遇到绝对限定词时应怎么核对？"
+              }
+            ],
+            "stepByStep": [
+              "圈出题干中的绝对词 Whenever 与核心动词 safely conclude... planned intentionally。",
+              "定位 E 段关于刻意声学意图（deliberate）与偶然结果的讨论。",
+              "比对原文 warn against assuming... were always deliberate，语义直接相反，判定为 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "F",
+          "evidenceQuote": "with headphone stations or directional speaker arrays that allow visitors to hear simulated historical spaces directly.",
+          "explanationZh": "F 段说明策展人会使用耳机站或定向扬声器阵列（headphone stations or directional speaker arrays）让观众聆听历史空间模拟声效，但并未比较观众更偏好哪一种设备，因此为 NOT GIVEN。",
+          "prompt": "Museum visitors generally prefer directional speaker arrays over personal headphones when listening to reconstructed historical spaces.",
+          "qType": "tfng",
+          "questionId": "gr_full_03_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文只是用 or 并列介绍博物馆采用的两种技术手段，没有给出任何观众满意度或偏好调查结果。",
+                "q": "原文两个设备名词都出现了，为什么还是 NOT GIVEN？"
+              },
+              {
+                "a": "题干中出现 prefer... over... 属于典型态度比较，必须核对原文是否存在明确的喜好倾向词，不能仅靠名词共现就做判断。",
+                "q": "怎么防止看到原词重现就误选 TRUE？"
+              }
+            ],
+            "stepByStep": [
+              "用 directional speaker arrays 和 headphones 定位到 F 段第 2 句。",
+              "通读 F 段确认是否提及观众对两种聆听方式的偏好比较。",
+              "发现原文仅作并列陈述、无偏好信息，判定为 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "v",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "To analyse how classical stone amphitheatres performed, field researchers record an impulse response, which is a precise measurement",
+          "explanationZh": "B 段围绕古典石造剧场的实地声学测量方法展开：先定义脉冲响应测量，再介绍用刺破气球替代笨重音响并配合校准麦克风采集多点数据，与标题 v（A practical field technique for measuring sound in classical amphitheatres）高度概括一致。",
+          "paragraphRef": "B",
+          "prompt": "Choose the most suitable heading for Paragraph B.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_03_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "标题 vi 讲的是训练现代演员不用麦克风说话，而 B 段中的麦克风是研究人员用来采集声波信号的测量工具，主语和行为完全不同。",
+                "q": "为什么不能选干扰项 vi？"
+              },
+              {
+                "a": "先读首句明确目的（analyse how classical stone amphitheatres performed），再看后文重复出现的实操步骤（balloon、microphones、repeat this procedure），即可确认段落核心是实地测量技术。",
+                "q": "段落小标题题如何避免被局部细节带偏？"
+              }
+            ],
+            "stepByStep": [
+              "精读 B 段首句，抓住古典石造剧场声学测量这一主题。",
+              "速览后句，确认全文都在说明气球发声与麦克风测量的实用现场操作。",
+              "比对标题库，匹配最贴合整段主旨的 v，排除仅沾边词汇的 vi。"
+            ]
+          }
+        },
+        {
+          "answer": "iv",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "lower frequencies below roughly five hundred hertz, which is the very range dominated by light wind and quiet crowd murmur.",
+          "explanationZh": "C 段核心解释阶梯状石灰岩座椅如何像天然声学滤波器一样抑制 500 赫兹以下的风声与人群低语，同时反射携带辅音细节的高频声音以保持清晰度，对应标题 iv（How stepped stone seating suppresses background noise while preserving speech）。",
+          "paragraphRef": "C",
+          "prompt": "Choose the most suitable heading for Paragraph C.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_03_q06",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "首句提出无需扩音也能听清的现象只是引子，随后全段都在解释阶梯座椅抑制背景噪声并保留人声清晰度的物理机制，故标题 iv 才覆盖核心机制。",
+                "q": "C 段首句提到了 performers speaking without amplification，为什么不选 vi？"
+              },
+              {
+                "a": "suppresses background noise 对应 suppresses lower frequencies... dominated by light wind and quiet crowd murmur，preserving speech 对应 Speech therefore remains remarkably intelligible。",
+                "q": "标题 iv 中的关键词与原文是怎么同义替换的？"
+              }
+            ],
+            "stepByStep": [
+              "识别 C 段结构：首句抛出现象，第 2—5 句揭示声学过滤原理。",
+              "提炼两个并行作用：抑制低频背景噪声、反射高频保留语音清晰度。",
+              "与标题库逐一核对，精准对应标题 iv。"
+            ]
+          }
+        },
+        {
+          "answer": "iii",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "Specialist software then generates a digital geometric model in which every virtual surface receives a sound absorption value",
+          "explanationZh": "D 段说明针对已坍塌的中世纪大厅，研究者结合激光扫描、历史清单与专业软件构建数字模型，并通过计算机模拟声波反射来重建室内声学效果，完整对应标题 iii（Using computer simulations to recreate the sound of ruined interiors）。",
+          "paragraphRef": "D",
+          "prompt": "Choose the most suitable heading for Paragraph D.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_03_q07",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "D 段提到 historical inventories 只是为了补全消失的室内材料参数，整段重心在于利用软件和计算建模重建废墟大厅的声音，并非讨论档案为何难以保存。",
+                "q": "D 段也提到了历史文献清单，为什么不选标题 ii？"
+              },
+              {
+                "a": "computer simulations 对应 Specialist software、digital geometric model 与 computational modelling；ruined interiors 对应 open ruins、medieval civic and royal halls 和 ruined hall。",
+                "q": "如何快速把标题 iii 与 D 段挂钩？"
+              }
+            ],
+            "stepByStep": [
+              "注意 D 段首句转折：从完整剧场转向成为废墟的中世纪大厅。",
+              "串联段落关键词：software、digital geometric model、computational modelling、virtual reconstruction。",
+              "归纳主旨为计算机模拟复原废墟室内声学，锁定标题 iii。"
+            ]
+          }
+        },
+        {
+          "answer": "i",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "E",
+          "evidenceQuote": "thick masonry vaults required to support heavy stone roofs, frequently produce remarkable acoustic behaviour as incidental outcomes.",
+          "explanationZh": "E 段核心论点是警示学者切勿把出于结构需要（如陡峭视线坡度、承重石拱顶）偶然产生的声学效果误判为古代工匠刻意进行的声学工程设计，精准对应标题 i（Mistaking structural necessity for deliberate acoustic engineering）。",
+          "paragraphRef": "E",
+          "prompt": "Choose the most suitable heading for Paragraph E.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_03_q08",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "E 段提到 architectural treatises 只是作为区分刻意设计与偶然结果所需的佐证例子之一，整段主题在于反思归因误区。",
+                "q": "E 段出现了 architectural treatises，和标题 ii 有什么区别？"
+              },
+              {
+                "a": "首句 warn against assuming... were always deliberate 已经定下批判性基调，随后用 Practical architectural necessities 与 incidental outcomes 点破误判根源。",
+                "q": "抓 E 段主旨最关键的信号词是什么？"
+              }
+            ],
+            "stepByStep": [
+              "读 E 段首句的否定警示结构 warn against assuming... were always deliberate。",
+              "抓住中段对比：practical architectural necessities 与 incidental outcomes。",
+              "核对标题库，标题 i 完整涵盖“把结构必然误当刻意声学设计”，确定选 i。"
+            ]
+          }
+        },
+        {
+          "answer": "solid surfaces",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "Because sound waves interact predictably with solid surfaces, the geometry and building materials of surviving monuments preserve valuable clues",
+          "explanationZh": "题干中 acoustic waves behave in predictable ways against 对应原文 sound waves interact predictably with，shape and materials 对应 geometry and building materials，空缺处应填入原文原词 solid surfaces（2 词，符合字数上限）。",
+          "prompt": "Because acoustic waves behave in predictable ways against ______, the shape and materials of ancient buildings still reveal clues about past sound.",
+          "qType": "gap_completion",
+          "questionId": "gr_full_03_q09",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文强调的是声波与坚硬固体表面（solid surfaces）的相互作用，单独填 surfaces 会丢失关键物理限定，且 2 词完全符合字数限制，应完整保留 solid surfaces。",
+                "q": "只填 surfaces 可以吗？"
+              },
+              {
+                "a": "题干中的 against 提示空格处需要名词短语作宾语，对应原文介词 with 后的 solid surfaces。",
+                "q": "如何从语法结构确认词性和边界？"
+              }
+            ],
+            "stepByStep": [
+              "用 predictable ways 和 shape and materials 定位到 A 段第 4 句。",
+              "对照句法：behave in predictable ways against ______ 对应 interact predictably with solid surfaces。",
+              "核对字数限制（不超过 2 词）与拼写，填入 solid surfaces。"
+            ]
+          },
+          "wordLimit": 2
+        },
+        {
+          "answer": "laser scanning",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "researchers combine laser scanning of remaining walls with historical inventories that record vanished timber ceilings, floor coverings, and woven tapestries.",
+          "explanationZh": "题干中 ruined medieval halls、standing masonry 和 archival lists 分别同义替换 D 段中的 medieval civic and royal halls、remaining walls 和 historical inventories；combine ______ of 对应 combine laser scanning of，故填入原文原词 laser scanning。",
+          "prompt": "When modelling ruined medieval halls, scholars combine ______ of standing masonry with archival lists describing lost furnishings.",
+          "qType": "gap_completion",
+          "questionId": "gr_full_03_q10",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "题干中的 with archival lists 已经对应原文的 with historical inventories，空格前是 combine ... of standing masonry，定位的应该是与档案清单并列的另一种采集手段，即 laser scanning。",
+                "q": "为什么不能填 historical inventories？"
+              },
+              {
+                "a": "题干要求直接摘抄原文，名词短语 laser scanning 恰好 2 词，直接保留动名词短语形式即可，无需改写为 laser scans。",
+                "q": "填空题需要把 scanning 改成名词 scans 吗？"
+              }
+            ],
+            "stepByStep": [
+              "用 medieval halls 和 archival lists 定位到 D 段第 2 句。",
+              "比对并列结构：combine ______ of standing masonry with archival lists 对应 combine laser scanning of remaining walls with historical inventories。",
+              "确认字数不超过 2 词且为原文连续词组，填入 laser scanning。"
+            ]
+          },
+          "wordLimit": 2
+        },
+        {
+          "answer": "informed interpretations",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "F",
+          "evidenceQuote": "Exhibition designers emphasise that these audio installations represent informed interpretations rather than exact recordings of lost moments",
+          "explanationZh": "题干中 Designers stress 对应 Exhibition designers emphasise，gallery audio reconstructions 对应 these audio installations，instead of literal recordings 对应 rather than exact recordings；understood as ______ 对应 represent informed interpretations，故填入原文原词 informed interpretations。",
+          "prompt": "Designers stress that gallery audio reconstructions should be understood as ______ instead of literal recordings of historical events.",
+          "qType": "gap_completion",
+          "questionId": "gr_full_03_q11",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "exact recordings 对应题干后面的 literal recordings，空格位于 instead of 之前，需要填入与之对比的前半部分内容 informed interpretations。",
+                "q": "为什么不能填 exact recordings？"
+              },
+              {
+                "a": "原文是复数名词短语 informed interpretations，与题干主语复数 reconstructions 在数的一致性上完全契合，应保留复数词尾 s。",
+                "q": "填写时需要注意单复数吗？"
+              }
+            ],
+            "stepByStep": [
+              "用 Designers 和 literal recordings 定位到 F 段第 4 句。",
+              "找出对比结构：understood as ______ instead of literal recordings 对应 represent informed interpretations rather than exact recordings。",
+              "核对字数上限（2 词）与原文拼写，填入 informed interpretations。"
+            ]
+          },
+          "wordLimit": 2
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "notes": "V8.1 graded academic reading (full_800, high-risk 3-reviewer + Harper en-GB QC)"
+      },
+      "headingsBank": [
+        {
+          "headingId": "i",
+          "text": "Mistaking structural necessity for deliberate acoustic engineering"
+        },
+        {
+          "headingId": "ii",
+          "text": "Why ancient architectural records rarely survive in museums"
+        },
+        {
+          "headingId": "iii",
+          "text": "Using computer simulations to recreate the sound of ruined interiors"
+        },
+        {
+          "headingId": "iv",
+          "text": "How stepped stone seating suppresses background noise while preserving speech"
+        },
+        {
+          "headingId": "v",
+          "text": "A practical field technique for measuring sound in classical amphitheatres"
+        },
+        {
+          "headingId": "vi",
+          "text": "Training modern performers to speak without electronic microphones"
+        }
+      ]
+    },
+    {
+      "passageId": "gr_full_04",
+      "tier": "full_800",
+      "topicTag": "technology",
+      "title": "Biomimetic Surfaces Inspired by Desert Beetles and Moths",
+      "subtitle": "真题级全篇限时 · 源自沙漠甲虫与飞蛾的仿生微表面（800 词 · TFNG + 段落主旨 + 四选一）",
+      "recommendedMinutes": 19,
+      "wordCount": 805,
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "For decades, industrial designers relied primarily on chemical coatings to prevent water from pooling on glass, limit grime on exterior panels, or cut unwanted reflection on display screens. Although synthetic sprays and layered chemical treatments perform reliably when freshly applied, they gradually wear away, peel under repeated temperature swings, and sometimes release persistent pollutants during manufacture or disposal. In response, materials researchers have increasingly turned to biomimetic surface engineering, a field that modifies material behaviour by altering microscopic surface geometry rather than adding foreign chemical layers. By etching or moulding tiny physical patterns directly into glass, metal, or polymer sheets, engineers can control how liquids and light interact with a single base material. This structural approach draws directly on organisms that have evolved specialised outer textures to thrive in demanding habitats."
+        },
+        {
+          "label": "B",
+          "text": "One widely studied biological model comes from beetles living in the coastal Namib Desert of southern Africa, where rainfall is rare yet dense morning fog drifts inland from the Atlantic Ocean. To obtain water, these insects climb dune crests and tilt their hardened wing covers into the humid breeze. Microscopic analysis shows that each wing cover combines smooth, water-attracting bumps with surrounding troughs coated in water-repelling wax. Airborne fog droplets strike the raised bumps and slowly merge until they grow heavy enough to break free. Once detached, each enlarged drop rolls swiftly down the waxy channels towards the beetle's mouth rather than evaporating in the dry air. Guided by this contrasting layout, engineers have built patterned meshes and condenser plates that collect far more fog water than flat metal sheets under identical coastal winds."
+        },
+        {
+          "label": "C",
+          "text": "Whereas desert beetles illustrate how surface geometry can direct liquid droplets, nocturnal moths show how microscopic architecture can manage light. To avoid alerting predators at night, certain moth species possess eye surfaces covered in tightly packed, tapered pillars smaller than the wavelength of visible light. Because these tiny projections widen smoothly from tip to base, incoming light passes through a gradual shift in optical density between air and the eye rather than hitting an abrupt boundary. Consequently, far less light is reflected as glare, allowing greater illumination to enter the eye. Researchers have copied these moth-eye patterns onto glass and plastic films for solar panels and optical lenses. By reducing reflection across wide viewing angles, textured films help solar panels capture additional energy during early morning and late afternoon hours, while improving lens and screen clarity in bright sunshine."
+        },
+        {
+          "label": "D",
+          "text": "Turning these laboratory prototypes into affordable factory products has proved far harder than reproducing natural textures at a small scale. Early research groups made test patches only a few centimetres wide using slow electron-beam equipment built for computer chips, an approach far too costly for architectural glass or commercial solar farms. To overcome this bottleneck, manufacturing specialists have adopted continuous roll-to-roll imprinting. In this process, a metal cylinder engraved with microscopic patterns presses steadily onto a moving strip of softened polymer or liquid resin hardened by light. Even with high-speed rollers, however, keeping pattern depth uniform across films several metres wide remains technically demanding. A single speck of airborne dust or minor thermal expansion in the roller can spoil thousands of metres of film, forcing factories to balance strict cleanliness against the rapid output required for competitive unit prices."
+        },
+        {
+          "label": "E",
+          "text": "Beyond production hurdles, biomimetic films must endure harsh outdoor conditions for years rather than hours inside a controlled laboratory. Recent environmental testing programmes at coastal and arid research centres have exposed textured films to blowing sand, salty spray, and prolonged ultraviolet radiation. Because moth-eye pillars and water-collecting ridges are tiny and delicate, mechanical abrasion from airborne grit or routine wiping can flatten their tips and sharply reduce optical clarity. Fine mineral dust also settles inside narrow troughs, turning water-repelling channels into fouled grooves that lose their drainage benefit unless washed gently. Meanwhile, polymer films exposed to intense sunlight often grow brittle or discoloured over time. Engineers are therefore testing tougher ceramic blends and raised protective borders to shield fragile textures from wear, yet most designs still require several years of outdoor data before utilities will adopt them widely."
+        },
+        {
+          "label": "F",
+          "text": "Given these scaling and durability limits, most engineers now view biomimetic films as useful additions to existing systems rather than full replacements for conventional infrastructure. Fog-harvesting panels modelled on desert beetles, for instance, can supply vital drinking or irrigation water to isolated coastal villages where pipelines are too costly to build, yet they cannot rival the volume of urban reservoirs or coastal desalination plants. Likewise, moth-eye films can lift the annual electricity output of solar arrays by a modest margin, helping operators generate extra power from existing sites without redesigning the underlying cells. Rather than promising effortless breakthroughs, researchers now treat biomimetic engineering as a practical discipline focused on matching biological patterns to settings where modest gains justify the added production and maintenance costs."
+        }
+      ],
+      "questions": [
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "A",
+          "evidenceQuote": "modifies material behaviour by altering microscopic surface geometry rather than adding foreign chemical layers",
+          "explanationZh": "题干中“changes how a single material performs”对应A段中的“modifies material behaviour”及后句的“a single base material”；“without adding separate chemical coatings”同义改写自“rather than adding foreign chemical layers”，句意完全一致，故为TRUE。",
+          "prompt": "Biomimetic surface engineering changes how a single material performs without adding separate chemical coatings.",
+          "qType": "tfng",
+          "questionId": "gr_full_04_q01",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "A段后句明确说明工程师直接把微小物理图案刻蚀或模压在玻璃、金属或聚合物上，只使用“a single base material”，所以“a single material”完全符合原文。",
+                "q": "题干里提到“a single material”，原文对应在哪里？"
+              },
+              {
+                "a": "“separate chemical coatings”正是对“foreign chemical layers”的同义替换，两者都指额外添加的外来化学涂层。",
+                "q": "原文说的是“foreign chemical layers”，为什么能和“separate chemical coatings”对应？"
+              }
+            ],
+            "stepByStep": [
+              "先用题干关键词 biomimetic surface engineering 定位到A段中后部。",
+              "将题干拆分为两个核心点：改变单一材料表现、不额外添加化学涂层。",
+              "核对A段中的“modifies material behaviour”、“rather than adding foreign chemical layers”与“a single base material”，确认全部吻合后选 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "FALSE",
+          "errorTag": "subject_reversal",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "Airborne fog droplets strike the raised bumps and slowly merge until they grow heavy enough to break free.",
+          "explanationZh": "题干声称空气中的雾滴先在蜡质凹槽（waxy troughs）聚集再滚过凸起（raised bumps），但B段明确指出雾滴先撞击亲水凸起（raised bumps）并融合变重，脱离后才沿着蜡质通道（waxy channels）滚落，题干将两者先后顺序与功能完全颠倒，故为FALSE。",
+          "prompt": "On the Namib Desert beetle's wing covers, airborne fog droplets first collect on the waxy troughs before rolling across the raised bumps.",
+          "qType": "tfng",
+          "questionId": "gr_full_04_q02",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "因为原文清楚写明了相反的物理过程：雾滴先落在凸起上融合，随后沿蜡质通道滑落，这属于与原文直接矛盾，因此选 FALSE 而非 NOT GIVEN。",
+                "q": "为什么这道题选 FALSE 而不是 NOT GIVEN？"
+              },
+              {
+                "a": "前一句先交代“surrounding troughs coated in water-repelling wax”，后一句的“waxy channels”就是指这些蜡质凹槽通道。",
+                "q": "原文后一句用的是“waxy channels”，它和题干的“waxy troughs”是一回事吗？"
+              }
+            ],
+            "stepByStep": [
+              "用 Namib Desert beetle 和 wing covers 定位到B段中部。",
+              "划出两个结构的先后关系：先在 raised bumps 上融合，再沿 waxy channels 滚向口器。",
+              "对比题干发现其将 bumps 与 waxy troughs 的顺序完全对调，直接判定为 FALSE。"
+            ]
+          }
+        },
+        {
+          "answer": "NOT GIVEN",
+          "errorTag": "tfng_overinference",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "Researchers have copied these moth-eye patterns onto glass and plastic films for solar panels and optical lenses.",
+          "explanationZh": "C段说明研究人员已将蛾眼结构复制到用于太阳能板和光学镜片的玻璃及塑料薄膜上，并分别提到它们对太阳能板以及镜片和屏幕清晰度的益处，但全文既未提及相机镜头，也未提及太阳能板与镜片哪一个更早测试或存在先后改造关系，因此属于未提及信息，选NOT GIVEN。",
+          "prompt": "Moth-eye films were originally tested on camera lenses before being adapted for use on solar panels.",
+          "qType": "tfng",
+          "questionId": "gr_full_04_q03",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "不能。原文只是并列列举太阳能板与光学镜片两个应用，既没有限定相机镜头，也没有任何时间先后词说明谁先测试、谁后改造，不能自行脑补先后顺序。",
+                "q": "原文同时提到了 optical lenses 和 solar panels，为什么不能判为 FALSE？"
+              },
+              {
+                "a": "遇到 originally / first / before being adapted 这类时间先后比较词时，务必回原文确认是否存在明确的先后顺序陈述。",
+                "q": "做这类题时如何快速识别 NOT GIVEN 陷阱？"
+              }
+            ],
+            "stepByStep": [
+              "用 moth-eye films、lenses 和 solar panels 定位到C段后半部分。",
+              "提取题干的核心考点：是否“先在相机镜头上测试，之后才改造用于太阳能板”。",
+              "核对C段发现只并列介绍太阳能板与光学镜片用途，完全没有提及研发与测试的先后顺序，因此选 NOT GIVEN。"
+            ]
+          }
+        },
+        {
+          "answer": "TRUE",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "A single speck of airborne dust or minor thermal expansion in the roller can spoil thousands of metres of film",
+          "explanationZh": "题干中的“minor factory contamination”同义改写自D段的“A single speck of airborne dust”；“ruin large quantities of film”对应“can spoil thousands of metres of film”；“roll-to-roll production”对应前文描述的滚筒压印工艺，语义完全一致，故为TRUE。",
+          "prompt": "Even minor factory contamination can ruin large quantities of film during roll-to-roll production.",
+          "qType": "tfng",
+          "questionId": "gr_full_04_q04",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "“contamination”意为污染或杂质，D段说“一粒空气中的灰尘”即可毁掉数千米薄膜，且后半句提到工厂必须保持“strict cleanliness”，因此完全对应“轻微的工厂污染”。",
+                "q": "原文没有出现 contamination 这个词，怎么确定它和 dust 对应？"
+              },
+              {
+                "a": "原文用“or”连接灰尘与热膨胀，说明两者任一条件出现就足以毁掉薄膜，因此单独肯定灰尘污染的影响是成立的。",
+                "q": "原文还提到了 minor thermal expansion，题干只提污染会影响判断吗？"
+              }
+            ],
+            "stepByStep": [
+              "用 roll-to-roll 定位到D段中后部关于高速滚筒压印难点的句子。",
+              "核对同义替换：minor factory contamination 对应 a single speck of airborne dust，ruin large quantities 对应 spoil thousands of metres。",
+              "确认逻辑关系为“任一微小缺陷即可导致大批量报废”，与题干完全吻合，选 TRUE。"
+            ]
+          }
+        },
+        {
+          "answer": "iv",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "B",
+          "evidenceQuote": "each wing cover combines smooth, water-attracting bumps with surrounding troughs coated in water-repelling wax.",
+          "explanationZh": "B段围绕纳米布沙漠甲虫鞘翅上“亲水凸起+疏水蜡质凹槽”的对比结构展开，说明它如何收集并输送雾水，并在段尾指出工程师受此启发设计集雾网与冷凝板。这与标题 iv“启发集雾设计的对比性昆虫表面”完全契合。",
+          "paragraphRef": "B",
+          "prompt": "Choose the most suitable heading for Paragraph B.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_04_q05",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "标题 ii 说的是“化学涂层为何在干旱沿海城镇被禁用”，而B段完全没有讨论化学涂层禁令，只是借干旱沿海沙漠引出甲虫集雾机制，属于典型词面干扰项。",
+                "q": "为什么不选标题 ii，它也提到了干旱沿海地区？"
+              },
+              {
+                "a": "原文句首说“combines smooth, water-attracting bumps with surrounding troughs coated in water-repelling wax”，尾句更直接用“this contrasting layout”概括。",
+                "q": "标题 iv 中的“contrasting”在B段里对应什么意思？"
+              }
+            ],
+            "stepByStep": [
+              "通读B段首尾句与核心机制句，抓住两个主题词：沙漠甲虫鞘翅的对比结构、集雾板设计。",
+              "排除只沾边局部地貌词汇却歪曲主旨的干扰项 ii 与 v。",
+              "确认标题 iv 中的 contrasting insect surface 与 fog-harvesting designs 精准概括全段，选 iv。"
+            ]
+          }
+        },
+        {
+          "answer": "i",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "C",
+          "evidenceQuote": "certain moth species possess eye surfaces covered in tightly packed, tapered pillars smaller than the wavelength of visible light.",
+          "explanationZh": "C段主旨是夜行飞蛾眼表的微观锥形柱结构如何平缓过渡光学密度、大幅减少眩光反射，并被复制到太阳能板与光学镜片薄膜上。标题 i“微观眼部结构如何将多余反射降至最低”准确对应全段核心。",
+          "paragraphRef": "C",
+          "prompt": "Choose the most suitable heading for Paragraph C.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_04_q06",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文用“far less light is reflected as glare”和“reducing reflection”表达减少反光，标题 i 用英式拼写“minimise unwanted reflection”对其做了高度概括。",
+                "q": "标题 i 里的 minimise unwanted reflection 在C段如何体现？"
+              },
+              {
+                "a": "虽然C段首句顺带回顾了沙漠甲虫，但那只是承上启下的对比句，全段超过九成篇幅都在讲飞蛾眼部微观结构与控光原理。",
+                "q": "C段第一句提到了 desert beetles，会不会和标题 iv 混淆？"
+              }
+            ],
+            "stepByStep": [
+              "略读C段首句的转折结构 Whereas...，锁定真正的主角 nocturnal moths 与光反射管理。",
+              "归纳中间原理句与末尾应用句：微观眼表结构减少眩光反射，提升光利用率与清晰度。",
+              "匹配标题库，确认标题 i 精准概括微观眼结构与减少反射的核心，选 i。"
+            ]
+          }
+        },
+        {
+          "answer": "vi",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "Turning these laboratory prototypes into affordable factory products has proved far harder than reproducing natural textures at a small scale.",
+          "explanationZh": "D段首句直接点明将实验室原型转化为平价工厂产品的难度，接着对比昂贵缓慢的电子束工艺与卷对卷压印技术，并指出宽幅生产中保持深度均匀与防尘控温的瓶颈。这与标题 vi“扩大纹理薄膜生产规模的技术障碍”完全吻合。",
+          "paragraphRef": "D",
+          "prompt": "Choose the most suitable heading for Paragraph D.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_04_q07",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文提到“laboratory prototypes into affordable factory products”和“films several metres wide”，即从实验室小样扩大到工厂宽幅量产，这正是“scaling up”的含义。",
+                "q": "标题 vi 中的“scaling up”对应D段的哪些表述？"
+              },
+              {
+                "a": "D段虽然提到了灰尘和热量，但它们发生在工厂滚筒压印车间内部，属于生产工艺瓶颈；户外耐候磨损试验集中在E段。",
+                "q": "D段提到了灰尘和热膨胀，为什么不选标题 iii？"
+              }
+            ],
+            "stepByStep": [
+              "精读D段首句主题句，抓住关键词 laboratory prototypes、factory products 与 far harder。",
+              "快速核对段中细节（电子束成本高、滚筒压印对深度均匀和洁净度要求高），确认全段都在讲量产障碍。",
+              "对照标题库，确定标题 vi 准确概括“扩大生产规模的技术壁垒”，选 vi。"
+            ]
+          }
+        },
+        {
+          "answer": "iii",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "E",
+          "evidenceQuote": "Beyond production hurdles, biomimetic films must endure harsh outdoor conditions for years rather than hours inside a controlled laboratory.",
+          "explanationZh": "E段承接D段的生产难题，转向户外实地测试中暴露的环境损耗与耐久度局限：风沙擦拭磨损、矿尘堵塞凹槽、紫外线老化变脆，以及仍需多年户外数据验证。标题 iii“户外试验中的环境磨损与耐久局限”精准概括全段。",
+          "paragraphRef": "E",
+          "prompt": "Choose the most suitable heading for Paragraph E.",
+          "qType": "matching_heading",
+          "questionId": "gr_full_04_q08",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "E段第一句用“Beyond production hurdles”把生产难题留在上一段，主句核心是“endure harsh outdoor conditions for years”，因此全段重心已经切换为户外耐久性。",
+                "q": "E段开头提到了 production hurdles，怎么避免误选标题 vi？"
+              },
+              {
+                "a": "“Environmental wear”总括风沙机械磨损、灰尘污堵与强光脆化；“outdoor trials”对应文中的 environmental testing programmes 与 outdoor data。",
+                "q": "标题 iii 里的“Environmental wear”和“outdoor trials”分别对应什么？"
+              }
+            ],
+            "stepByStep": [
+              "注意E段首句的过渡结构 Beyond...，判断本段主旨已从工厂制造转为户外耐候考验。",
+              "串联段内三个具体问题：机械磨损、灰尘污堵、紫外线老化，以及多年测试要求。",
+              "锁定标题 iii 中的环境磨损、耐久局限与户外试验，选 iii。"
+            ]
+          }
+        },
+        {
+          "answer": "0",
+          "errorTag": "synonym_paraphrase",
+          "evidenceParagraph": "D",
+          "evidenceQuote": "using slow electron-beam equipment built for computer chips, an approach far too costly for architectural glass or commercial solar farms.",
+          "explanationZh": "D段指出早期团队使用的电子束设备不仅速度慢（slow），而且对建筑玻璃或大型商用太阳能农场而言成本过高（far too costly），这与“It was too slow and expensive for large surfaces.”完全对应。其余干扰项均把其他段落的细节（如化学喷雾剥落、平金属板、海盐）错误拼凑，与电子束工艺无关。",
+          "options": [
+            "It was too slow and expensive for large surfaces.",
+            "It relied on chemical sprays that peeled in warm climates.",
+            "It could only engrave flat metal sheets instead of glass.",
+            "It produced uneven ridges that trapped airborne sea salt."
+          ],
+          "prompt": "Why was early electron-beam fabrication unsuitable for architectural glass and solar farms?",
+          "qType": "mcq",
+          "questionId": "gr_full_04_q09",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "“chemical sprays”与“peeled”来自A段对传统化学涂层的描述，和D段讨论的电子束微加工毫无关系，属于典型的跨段拼凑干扰。",
+                "q": "提到“chemical sprays that peeled”的干扰项为什么是错的？"
+              },
+              {
+                "a": "原文先说明早期只能制作“a few centimetres wide”的测试小片，随后对比建筑玻璃（architectural glass）与商用太阳能农场（commercial solar farms），后者正是大面积表面。",
+                "q": "正确项里的“large surfaces”在原文里是怎么体现的？"
+              }
+            ],
+            "stepByStep": [
+              "用题干专有词 electron-beam 定位到D段第二句。",
+              "提取两个核心局限词：slow（速度慢）与 far too costly（成本太高）。",
+              "逐项核对各选项内容，排除将其他段落细节（化学喷雾、平金属板、海盐）跨段拼凑的干扰项，选出指出“太慢且大面积应用太贵”的正确项。"
+            ]
+          }
+        },
+        {
+          "answer": "2",
+          "errorTag": "reading_anchor_miss",
+          "evidenceParagraph": "E",
+          "evidenceQuote": "turning water-repelling channels into fouled grooves that lose their drainage benefit unless washed gently.",
+          "explanationZh": "E段明确说明细微矿物灰尘落入狭窄凹槽后，会把疏水通道变成污堵的沟槽，若不轻柔清洗就会失去排水优势，与“The channels become fouled and lose their drainage effect.”完全一致。其余干扰项分别存在歪曲强光对聚合物的影响（误写为融化）、将“磨平尖端”错写成“磨尖”、以及把工程师测试的陶瓷保护边框混作灰尘造成的后果等错误。",
+          "options": [
+            "The fine dust melts the polymer films under intense sunlight.",
+            "The fine dust sharpens the raised tips during routine wiping.",
+            "The channels become fouled and lose their drainage effect.",
+            "The narrow troughs form solid ceramic borders against wear."
+          ],
+          "prompt": "According to Paragraph E, what happens when fine mineral dust settles inside narrow water-repelling channels?",
+          "qType": "mcq",
+          "questionId": "gr_full_04_q10",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文说的是机械磨损会“flatten their tips”（磨平尖端），而该干扰项改成了“sharpens”（磨尖），属于直接反义词陷阱。",
+                "q": "提到“raised tips”和“routine wiping”的干扰项为什么不对？"
+              },
+              {
+                "a": "一致。原文中的“drainage benefit”指疏水通道带来的排水优势，正确项改写为“drainage effect”，准确保留了污堵后失去排水功能的核心因果。",
+                "q": "正确项里的“drainage effect”和原文的“drainage benefit”意思一致吗？"
+              }
+            ],
+            "stepByStep": [
+              "按题干提示锁定E段，找到 fine mineral dust 与 narrow troughs 所在句。",
+              "精读该句后半段结果：turning water-repelling channels into fouled grooves that lose their drainage benefit。",
+              "对比各选项，排除偷换概念（融化薄膜、形成陶瓷边框）与反义改写（磨尖）的干扰项，选出表述“通道污堵并失去排水效果”的正确项。"
+            ]
+          }
+        },
+        {
+          "answer": "1",
+          "errorTag": "absolute_modifier",
+          "evidenceParagraph": "F",
+          "evidenceQuote": "most engineers now view biomimetic films as useful additions to existing systems rather than full replacements for conventional infrastructure.",
+          "explanationZh": "F段首句点明主旨结论：受限于量产和耐久性，工程师普遍将仿生薄膜视为现有传统设施的有益补充（useful additions to existing systems），而非全面替代品，与“They are best used to supplement existing conventional systems.”精准一致。其余干扰项分别与原文的“cannot rival”（无法取代城市水库与淡化厂）、“without redesigning”（无需重新设计太阳能电池）以及“Rather than promising effortless breakthroughs”（并非毫不费力的突破）直接矛盾。",
+          "options": [
+            "They will soon replace urban reservoirs and desalination plants.",
+            "They are best used to supplement existing conventional systems.",
+            "They require complete redesigns of commercial solar cell units.",
+            "They offer effortless gains with minimal maintenance expenses."
+          ],
+          "prompt": "What is the writer's main conclusion about the future role of biomimetic films in Paragraph F?",
+          "qType": "mcq",
+          "questionId": "gr_full_04_q11",
+          "tutorGuide": {
+            "commonQuestions": [
+              {
+                "a": "原文说“useful additions to existing systems rather than full replacements”，正确项中的“supplement existing conventional systems”正是“补充现有传统系统”的精准同义替换。",
+                "q": "为什么正确项中的“supplement”能对应原文的“additions”？"
+              },
+              {
+                "a": "原文明确用“rather than full replacements”和“cannot rival”否定了取代城市水库与淡化厂的说法，并用“Rather than promising effortless breakthroughs”否定了毫不费力即可获益的夸大表述。",
+                "q": "声称“取代水库”和“提供轻松收益”的干扰项错在哪里？"
+              }
+            ],
+            "stepByStep": [
+              "精读F段首句与尾句，把握作者对仿生薄膜定位的克制基调。",
+              "抓住核心对比：useful additions（有益补充）而非 full replacements（全面替代），且无需 redesigning 底层电池。",
+              "排除与原文否定表述直接冲突的干扰项（如声称取代水库、需要重设计电池或轻松获益），选出强调“作为现有传统系统补充”的正确项。"
+            ]
+          }
+        }
+      ],
+      "source": {
+        "origin": "self_generated",
+        "license": "CC BY-SA 4.0",
+        "notes": "V8.1 graded academic reading (full_800, high-risk 3-reviewer + Harper en-GB QC)"
+      },
+      "headingsBank": [
+        {
+          "headingId": "i",
+          "text": "How microscopic eye structures minimise unwanted reflection"
+        },
+        {
+          "headingId": "ii",
+          "text": "Why chemical coatings are banned in arid coastal towns"
+        },
+        {
+          "headingId": "iii",
+          "text": "Environmental wear and durability limits in outdoor trials"
+        },
+        {
+          "headingId": "iv",
+          "text": "A contrasting insect surface that inspires fog-harvesting designs"
+        },
+        {
+          "headingId": "v",
+          "text": "Evidence that biomimetic films have replaced urban water networks"
+        },
+        {
+          "headingId": "vi",
+          "text": "Technical barriers to scaling up textured film production"
+        }
+      ]
+    }
+  ],
+  "source": {
+    "origin": "self_generated",
+    "license": "CC BY-SA 4.0",
+    "notes": "V8.1 10-passage graded academic reading library (6x450w + 4x800w)"
+  },
+  "version": "8.1.0-a17d0fbf8cdff2d1"
+}

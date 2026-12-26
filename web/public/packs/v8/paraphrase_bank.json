@@ -385,7 +385,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "data_process"
     },
     {
       "unitId": "para_r02",
@@ -770,7 +771,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "technology"
     },
     {
       "unitId": "para_r03",
@@ -1155,7 +1157,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "society_culture"
     },
     {
       "unitId": "para_r04",
@@ -1540,7 +1543,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "environment"
     },
     {
       "unitId": "para_r05",
@@ -1925,7 +1929,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "education"
     },
     {
       "unitId": "para_r06",
@@ -2310,7 +2315,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "society_culture"
     },
     {
       "unitId": "para_r07",
@@ -2695,7 +2701,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "data_process"
     },
     {
       "unitId": "para_r08",
@@ -3080,7 +3087,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "education"
     },
     {
       "unitId": "para_l01",
@@ -3426,7 +3434,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "work_economy"
     },
     {
       "unitId": "para_l02",
@@ -3772,7 +3781,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "transport_travel"
     },
     {
       "unitId": "para_l03",
@@ -4118,7 +4128,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "city_housing"
     },
     {
       "unitId": "para_l04",
@@ -4464,7 +4475,8 @@
             "attribution": "IELTS Pilot Project (self_generated)"
           }
         }
-      ]
+      ],
+      "topicTag": "education"
     }
   ],
   "source": {
@@ -4472,5 +4484,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-ef06cf5c6f847778"
+  "version": "8.0.0-8a55f7c260b4cbd5"
 }

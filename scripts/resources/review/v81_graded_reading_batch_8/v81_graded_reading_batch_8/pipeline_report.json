@@ -1,0 +1,99 @@
+{
+  "batch_name": "v81_graded_reading_batch_8",
+  "budget": {
+    "total_items": 8,
+    "cache_hits": 0,
+    "uncached_items": 8,
+    "by_risk": {
+      "high:long": {
+        "count": 8,
+        "batchSize": 5,
+        "batches": 2,
+        "perspectives": [
+          "examiner",
+          "native_editor",
+          "learner"
+        ],
+        "model": "inherit",
+        "reviewCalls": 6,
+        "simulationCalls": 0,
+        "rewriteCalls": 0,
+        "auditCalls": 3
+      }
+    },
+    "estimated_review_calls": 6,
+    "estimated_simulation_calls": 0,
+    "estimated_rewrite_calls": 0,
+    "estimated_audit_calls": 3,
+    "total_estimated_calls": 9
+  },
+  "total_items": 8,
+  "passed_count": 7,
+  "rejected_count": 1,
+  "error_count": 0,
+  "cache_hits": 0,
+  "objective_rejected_first_round": 3,
+  "actual_calls": {
+    "review": 3,
+    "rewrite_author": 9,
+    "rewrite_review": 10,
+    "audit": 3
+  },
+  "calls_by_model": {
+    "inherit": 25
+  },
+  "estimated_tokens": 46207,
+  "first_pass_rate_by_risk": {
+    "low": null,
+    "medium": null,
+    "high": 0.25
+  },
+  "overall_first_pass_rate": 0.25,
+  "spec_card_update_required": true,
+  "error_rate": 0.0,
+  "error_reasons": [],
+  "halted_high_error_rate": false,
+  "sampling_stats": {
+    "v81_graded_reading:high:long": {
+      "warmupEvaluated": 5,
+      "warmupPassRate": 0.4,
+      "switchedToSampling": false,
+      "fallbackTriggered": false,
+      "sampledReviewedCount": 0,
+      "unsampledCount": 0
+    }
+  },
+  "audit_verdict": {
+    "sampled_count": 3,
+    "non_error_count": 3,
+    "veto_count": 0,
+    "error_count": 0,
+    "veto_rate": 0.0,
+    "is_systemic": false,
+    "passed": true,
+    "action": "pass",
+    "reasons": []
+  },
+  "top_rejection_reasons": [
+    {
+      "reason": "gr_med_03_q01 has genuine false vs not given logical ambiguity: the prompt claim",
+      "count": 1
+    },
+    {
+      "reason": "all other items (q02–q04 tfng and q05–q07 one-word gap completion: melatonin, se",
+      "count": 1
+    },
+    {
+      "reason": "prose in paragraphs a–d is natural en-gb, but gr_med_03_q01 (\"european hospitals",
+      "count": 1
+    },
+    {
+      "reason": "passage (~444 words, glossed b1->b2 terms like circadian rhythm, melatonin, acut",
+      "count": 1
+    },
+    {
+      "reason": "genuine logical ambiguity in gr_med_03_q01 (keyed not given): the prompt claims ",
+      "count": 1
+    }
+  ]
+}

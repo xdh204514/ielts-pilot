@@ -27,6 +27,7 @@ interface FlowRunnerViewProps {
   liveDueConceptCount?: number;
   tomorrowDueCount?: number;
   onStartStep: (step: PlaylistStep, stepIndex: number) => void;
+  onDismissRemediation?: (step: PlaylistStep) => void;
   onGoFoundation: (tab?: 'vocab' | 'clinic' | 'immersion') => void;
   onGoIelts: () => void;
   onGoMe: (section?: 'overview' | 'deck' | 'mistakes') => void;
@@ -42,6 +43,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   liveDueConceptCount = 0,
   tomorrowDueCount,
   onStartStep,
+  onDismissRemediation,
   onGoFoundation,
   onGoIelts,
   onGoMe,
@@ -221,22 +223,36 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
         })}
       </div>
 
-      {/* Optional Non-Intrusive Remediation Slot (Max 1 / <= 5m) */}
+      {/* Optional Non-Intrusive Remediation Slot (Max 1 / <= 5m, ADR-07 with 7-day mute) */}
       {remediationStep && (
-        <div className="p-4 rounded-2xl border border-amber-500/35 bg-amber-50/50 dark:bg-amber-950/15 flex flex-wrap items-center justify-between gap-3 text-xs">
-          <div className="space-y-0.5">
+        <div
+          data-remediation-banner="true"
+          className="p-4 rounded-2xl border border-amber-500/35 bg-amber-50/50 dark:bg-amber-950/15 flex flex-wrap items-center justify-between gap-3 text-xs"
+        >
+          <div className="space-y-0.5 flex-1 min-w-[220px]">
             <div className="font-extrabold text-amber-900 dark:text-amber-200">
               🩺 {remediationStep.title}（{remediationStep.estimatedMinutes} 分钟 · 可选补漏位）
             </div>
             <div className="text-slate-600 dark:text-slate-300">{remediationStep.description}</div>
           </div>
-          <button
-            type="button"
-            onClick={() => onStartStep(remediationStep, mainSteps.length)}
-            className="px-3.5 py-2 rounded-xl bg-amber-600 text-white font-bold shrink-0"
-          >
-            顺手扫雷 →
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {onDismissRemediation && (
+              <button
+                type="button"
+                onClick={() => onDismissRemediation(remediationStep)}
+                className="px-3 py-2 rounded-xl border border-amber-500/40 text-amber-900 dark:text-amber-200 hover:bg-amber-500/10 font-bold"
+              >
+                暂不需要（7天冷却）
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => onStartStep(remediationStep, mainSteps.length)}
+              className="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
+            >
+              {remediationStep.module === 'paraphrase' ? '去同义替换网 →' : '顺手扫雷 →'}
+            </button>
+          </div>
         </div>
       )}
 

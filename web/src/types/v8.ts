@@ -95,7 +95,7 @@ export type V8TopicTagEntry = z.infer<typeof V8TopicTagEntrySchema>;
 export const V8ClinicAtomRegistryEntrySchema = z.object({
   atomId: z.string().min(1),
   domain: AtomDomainSchema,
-  group: z.enum(['spelling_redline', 'syntax_tree', 'output_redline', 'root_family']),
+  group: z.enum(['spelling_redline', 'syntax_tree', 'output_redline', 'root_family', 'paraphrase_bank']),
   title: z.string().min(1),
   catExemptDim: z.enum(['vocab', 'grammar', 'listening', 'logic']).optional(),
   catExemptMinCefr: z.number().int().min(1).max(4).optional(),
@@ -358,3 +358,103 @@ export const V8RootsDrillsPackSchema = z.object({
   source: SourceMetaSchema.optional(),
 });
 export type V8RootsDrillsPack = z.infer<typeof V8RootsDrillsPackSchema>;
+
+// ==================== V8.1 English Time Machine Snapshots ====================
+export const TimeMachineMetricsSchema = z.object({
+  wordCount: z.number().int().nonnegative(),
+  uniqueWords: z.number().int().nonnegative(),
+  ttr: z.number().min(0).max(1),
+  rootTtr: z.number().nonnegative(),
+  sentenceCount: z.number().int().nonnegative(),
+  avgSentenceLength: z.number().nonnegative(),
+  b2c1WordCount: z.number().int().nonnegative(),
+  b2c1Ratio: z.number().min(0).max(1),
+  targetCollocHits: z.number().int().nonnegative(),
+  matchedCollocs: z.array(z.string()).default([]),
+  wpm: z.number().nullable().default(null),
+  fillerTotal: z.number().int().nonnegative().default(0),
+  fillerRatePer100Words: z.number().nonnegative().default(0),
+});
+export type TimeMachineMetrics = z.infer<typeof TimeMachineMetricsSchema>;
+
+export const TimeMachineSnapshotRecordSchema = z.object({
+  snapshotId: z.string().min(1),
+  mode: z.enum(['writing', 'speaking']),
+  promptId: z.string().min(1),
+  promptTitle: z.string().min(1),
+  topicTag: z.string().optional(),
+  createdAt: z.number(),
+  durationSec: z.number().int().nonnegative(),
+  rawText: z.string(),
+  audioTakeId: z.string().optional(),
+  metrics: TimeMachineMetricsSchema,
+});
+export type TimeMachineSnapshotRecord = z.infer<typeof TimeMachineSnapshotRecordSchema>;
+
+// ==================== V8.1 Graded Academic Reading Pack ====================
+export const V8GradedReadingParagraphSchema = z.object({
+  label: z.string().min(1),
+  text: z.string().min(1),
+});
+export type V8GradedReadingParagraph = z.infer<typeof V8GradedReadingParagraphSchema>;
+
+export const V8GradedReadingHeadingSchema = z.object({
+  headingId: z.string().min(1),
+  text: z.string().min(1),
+});
+export type V8GradedReadingHeading = z.infer<typeof V8GradedReadingHeadingSchema>;
+
+export const V8GradedReadingQuestionSchema = z.object({
+  questionId: z.string().min(1),
+  qType: z.enum(['tfng', 'gap_completion', 'mcq', 'matching_heading']),
+  prompt: z.string().min(1),
+  paragraphRef: z.string().optional(),
+  wordLimit: z.number().int().positive().optional(),
+  options: z.array(z.string().min(1)).optional(),
+  answer: z.string().min(1),
+  evidenceParagraph: z.string().min(1),
+  evidenceQuote: z.string().min(1),
+  errorTag: z.enum([
+    'tfng_overinference',
+    'absolute_modifier',
+    'subject_reversal',
+    'synonym_paraphrase',
+    'reading_anchor_miss',
+  ]),
+  explanationZh: z.string().min(1),
+  tutorGuide: z.object({
+    plainAnalogy: z.string().optional(),
+    stepByStep: z.array(z.string()).default([]),
+    commonQuestions: z
+      .array(z.object({ q: z.string(), a: z.string() }))
+      .default([]),
+  }),
+});
+export type V8GradedReadingQuestion = z.infer<typeof V8GradedReadingQuestionSchema>;
+
+export const V8GradedReadingPassageSchema = z.object({
+  passageId: z.string().min(1),
+  tier: z.enum(['medium_450', 'full_800']),
+  topicTag: z.string().min(1),
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  recommendedMinutes: z.number().int().positive(),
+  wordCount: z.number().int().positive(),
+  paragraphs: z.array(V8GradedReadingParagraphSchema).min(3),
+  headingsBank: z.array(V8GradedReadingHeadingSchema).optional(),
+  questions: z.array(V8GradedReadingQuestionSchema).min(5),
+  source: SourceMetaSchema.optional(),
+});
+export type V8GradedReadingPassage = z.infer<typeof V8GradedReadingPassageSchema>;
+
+export const V8GradedReadingPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalPassages: z.number().int().positive(),
+  mediumCount: z.number().int().nonnegative(),
+  fullCount: z.number().int().nonnegative(),
+  totalQuestions: z.number().int().positive(),
+  passages: z.array(V8GradedReadingPassageSchema).min(1),
+  source: SourceMetaSchema.optional(),
+});
+export type V8GradedReadingPack = z.infer<typeof V8GradedReadingPackSchema>;

@@ -26,6 +26,7 @@ import {
   V8CatPlacementPackSchema,
   V8ClinicOutputCardsPackSchema,
   V8ClinicSpellingPackSchema,
+  V8GradedReadingPackSchema,
   V8IeltsDrillsPackSchema,
   V8IeltsGuidesPackSchema,
   V8ManifestSchema,
@@ -33,9 +34,11 @@ import {
   V8RootsDrillsPackSchema,
   V8Sentences100PackSchema,
   type AtomProgressRecord,
+  type TimeMachineSnapshotRecord,
   type V8CatPlacementPack,
   type V8ClinicOutputCardsPack,
   type V8ClinicSpellingPack,
+  type V8GradedReadingPack,
   type V8IeltsDrillsPack,
   type V8IeltsGuidesPack,
   type V8Manifest,
@@ -122,6 +125,7 @@ export class IeltsPilotDatabaseV8 extends Dexie {
   speakingTakes!: Table<SpeakingTakeRecord, string>;
   studyPlans!: Table<StudyPlanRecord, string>;
   resourceBookmarks!: Table<ExternalResourceBookmark, string>;
+  timeMachineSnapshots!: Table<TimeMachineSnapshotRecord, string>;
 
   constructor() {
     super('IeltsPilotDB_V8');
@@ -146,6 +150,10 @@ export class IeltsPilotDatabaseV8 extends Dexie {
       speakingTakes: 'takeId, topicId, slotKey, recordedAt',
       studyPlans: 'dayKey, source',
       resourceBookmarks: 'bookmarkId, skillTag, consumed, cleanUrl',
+    });
+    // V8.1 lossless additive schema upgrade: adds English Time Machine snapshots table
+    this.version(2).stores({
+      timeMachineSnapshots: 'snapshotId, mode, promptId, createdAt',
     });
   }
 }
@@ -207,6 +215,7 @@ let cachedSentencesV8: V8Sentences100Pack | null = null;
 let cachedSpellingClinicV8: V8ClinicSpellingPack | null = null;
 let cachedOutputCardsV8: V8ClinicOutputCardsPack | null = null;
 let cachedRootsDrillsV8: V8RootsDrillsPack | null = null;
+let cachedGradedReadingV8: V8GradedReadingPack | null = null;
 
 export function clearV8MemoryCaches(): void {
   cachedManifestV8 = null;
@@ -218,6 +227,7 @@ export function clearV8MemoryCaches(): void {
   cachedSpellingClinicV8 = null;
   cachedOutputCardsV8 = null;
   cachedRootsDrillsV8 = null;
+  cachedGradedReadingV8 = null;
 }
 
 async function fetchJsonPack(relPath: string): Promise<unknown> {
@@ -294,6 +304,17 @@ export async function loadV8RootsDrills(): Promise<V8RootsDrillsPack | null> {
     const raw = await fetchJsonPack('v8/roots_drills.json');
     cachedRootsDrillsV8 = V8RootsDrillsPackSchema.parse(raw);
     return cachedRootsDrillsV8;
+  } catch {
+    return null;
+  }
+}
+
+export async function loadV8GradedReading(): Promise<V8GradedReadingPack | null> {
+  if (cachedGradedReadingV8) return cachedGradedReadingV8;
+  try {
+    const raw = await fetchJsonPack('v8/graded_reading.json');
+    cachedGradedReadingV8 = V8GradedReadingPackSchema.parse(raw);
+    return cachedGradedReadingV8;
   } catch {
     return null;
   }

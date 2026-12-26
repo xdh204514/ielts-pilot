@@ -1,5 +1,7 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { lazyWithRetry } from '../app/lazyWithRetry';
+import { TopicPersonalLexiconPanel } from '../components/TopicPersonalLexiconPanel';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
@@ -15,6 +17,17 @@ import {
   saveSpeakingTakeWithRetention,
   startRecordingCountdown,
 } from '../features/speaking/speakingTimer';
+
+const Part2TopicTreePanel = lazyWithRetry(() =>
+  import('../features/speaking/Part2TopicTreePanel').then((m) => ({
+    default: m.Part2TopicTreePanel,
+  }))
+);
+const Fluency432Modal = lazyWithRetry(() =>
+  import('../features/speaking/Fluency432Modal').then((m) => ({
+    default: m.Fluency432Modal,
+  }))
+);
 
 interface SpeakingViewProps {
   activeLessonId?: string;
@@ -40,7 +53,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
   const allTopics = useLiveQuery(() => db.speakingItems.toArray(), []);
   const allTakes = useLiveQuery(() => db.speakingTakes.orderBy('recordedAt').reverse().toArray(), []);
 
-  const [subMode, setSubMode] = useState<'studio' | 'archive'>('studio');
+  const [subMode, setSubMode] = useState<'studio' | 'mother_tree' | 'fluency_432' | 'archive'>('studio');
   const [partFilter, setPartFilter] = useState<'all' | 'part1' | 'part2_3'>('all');
   const [selectedTopicId, setSelectedTopicId] = useState<string>('');
   const [stage, setStage] = useState<'prep' | 'record'>('prep');
@@ -48,6 +61,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
   const [prepRunning, setPrepRunning] = useState(false);
 
   const [keywords, setKeywords] = useState('');
+  const [showSampleKeywords, setShowSampleKeywords] = useState(false);
   const [showHiddenNotes, setShowHiddenNotes] = useState(false);
   const [activeSlot, setActiveSlot] = useState<string | null>(null);
   const [recSeconds, setRecSeconds] = useState(0);
@@ -104,6 +118,8 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
   useEffect(() => {
     if (!currentTopic) return;
     let active = true;
+    // Anti-spoiler reset on topic change (Guardrails §1.1): NEVER pre-fill sampleKeywords!
+    setShowSampleKeywords(false);
     setShowHiddenNotes(false);
     setPrepSeconds(60);
     setPrepRunning(false);
@@ -111,7 +127,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
 
     void db.speakingSessions.get(currentTopic.itemId).then((sess) => {
       if (!active) return;
-      setKeywords(sess?.keywords ?? currentTopic.sampleKeywords);
+      setKeywords(sess?.keywords ?? '');
     });
     return () => {
       active = false;
@@ -157,10 +173,10 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
       const qs = currentTopic.bullets.length >= 2 ? currentTopic.bullets : currentTopic.part3Questions.map((q) => q.question);
       return qs.slice(0, 3).map((qText, i) => ({
         key: `part1_q${i + 1}`,
-        label: `Part 1 日常快答 Q${i + 1}（限时 30 秒自然作答）`,
+        label: `Part 1 20秒快答 Q${i + 1} / ${Math.min(3, qs.length)}（限时 20 秒自动停录）`,
         promptText: qText,
-        hint: currentTopic.part3Questions[i]?.angle_hint || '直接表态 + 1 个具体生活细节，切忌背诵书面长句',
-        maxSec: 30,
+        hint: currentTopic.part3Questions[i]?.angle_hint || '直接表态 + 1 个具体生活细节，20 秒内自然收尾',
+        maxSec: 20,
       }));
     }
     const q1 = currentTopic.part3Questions[0];
@@ -351,6 +367,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
         prompt: zh,
         answers: [phrase],
         clozePattern: buildClozePattern(phrase),
+        topicTag: currentTopic?.topicTag,
         detail: `口语话题《${currentTopic?.title || ''}》表达：${phrase}`,
       },
     });
@@ -397,7 +414,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
       )}
 
       <div className="flex flex-wrap items-center justify-between gap-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-2">
-        <div className="flex gap-1">
+        <div className="flex flex-wrap gap-1">
           <button
             type="button"
             onClick={() => setSubMode('studio')}
@@ -405,7 +422,34 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
               subMode === 'studio' ? 'bg-blue-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
             }`}
           >
-            🎙️ 口语全题卡与连考录音室
+            🎙️ 口语连考录音室
+          </button>
+          <button
+            type="button"
+            onClick={() => setSubMode('mother_tree')}
+            className={`px-3.5 py-2 rounded-xl font-bold ${
+              subMode === 'mother_tree' ? 'bg-emerald-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            🌳 Part 2 四大母题串题树
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (currentTopic.part === 'part1') {
+                const firstP2 = (allTopics || []).find((t) => t.part !== 'part1');
+                if (firstP2) {
+                  setPartFilter('part2_3');
+                  setSelectedTopicId(firstP2.itemId);
+                }
+              }
+              setSubMode('fluency_432');
+            }}
+            className={`px-3.5 py-2 rounded-xl font-bold ${
+              subMode === 'fluency_432' ? 'bg-amber-600 text-white' : 'hover:bg-slate-100 dark:hover:bg-slate-800'
+            }`}
+          >
+            ⚡ 4-3-2 提速复述法
           </button>
           <button
             type="button"
@@ -424,7 +468,36 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
         )}
       </div>
 
-      {subMode === 'archive' ? (
+      {subMode === 'mother_tree' ? (
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载四大母题串题树...</div>}>
+          <Part2TopicTreePanel
+            topics={allTopics || []}
+            takes={allTakes || []}
+            onSelectTopicForStudio={(tid) => {
+              setPartFilter('part2_3');
+              setSelectedTopicId(tid);
+              setSubMode('studio');
+            }}
+            onLaunchFluency432={(tid) => {
+              setPartFilter('part2_3');
+              setSelectedTopicId(tid);
+              setSubMode('fluency_432');
+            }}
+          />
+        </Suspense>
+      ) : subMode === 'fluency_432' ? (
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 4-3-2 提速复述法...</div>}>
+          <Fluency432Modal
+            topic={
+              currentTopic.part === 'part1'
+                ? (allTopics || []).find((t) => t.part !== 'part1') || currentTopic
+                : currentTopic
+            }
+            existingTakes={currentTopicTakes}
+            onNotify={onNotify}
+          />
+        </Suspense>
+      ) : subMode === 'archive' ? (
         <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-4">
           <div className="text-base font-extrabold">我的口语历史录音成长档案</div>
           {archivedTopicsSummary.length === 0 ? (
@@ -476,6 +549,29 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                   </button>
                 ))}
               </div>
+
+              {currentTopic.part === 'part1' && (
+                <div className="p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/25 border border-blue-500/25 space-y-1.5">
+                  <div className="flex items-center justify-between font-bold text-blue-800 dark:text-blue-200">
+                    <span>⚡ Part 1 20 秒限时快答进度</span>
+                    <span className="font-mono">
+                      已完成 {slotDefinitions.filter((s) => recordedSlotSet.has(s.key)).length} / {slotDefinitions.length} 题
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-blue-200/70 dark:bg-blue-900/60 overflow-hidden">
+                    <div
+                      className="h-full bg-blue-600 transition-all"
+                      style={{
+                        width: `${Math.round(
+                          (slotDefinitions.filter((s) => recordedSlotSet.has(s.key)).length /
+                            Math.max(1, slotDefinitions.length)) *
+                            100
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
 
               {currentTopic.part !== 'part1' && (
                 <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5">
@@ -532,6 +628,47 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
             </ul>
           </div>
 
+          {/* V8.1 Anti-Spoiler Cross-Module Topic Personal Lexicon Panel (collapsed by default) */}
+          <TopicPersonalLexiconPanel
+            topicTag={currentTopic.topicTag}
+            resetKey={currentTopic.itemId}
+            onNotify={onNotify}
+          />
+
+          {/* Opt-in Sample Keywords Toggle (Anti-Spoiler: hidden by default for both Part 1 20s & Part 2) */}
+          <div className="p-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="font-bold text-slate-700 dark:text-slate-200">
+                🔑 {currentTopic.part === 'part1' ? 'Part 1 20 秒快答关键词提示' : 'Part 2 考官参考关键词'}
+              </span>
+              <button
+                type="button"
+                data-toggle-sample-keywords="true"
+                onClick={() => setShowSampleKeywords((v) => !v)}
+                className="px-2.5 py-1 rounded-lg border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:text-amber-300 font-bold"
+              >
+                {showSampleKeywords ? '隐藏参考关键词 ▲' : '按需展开参考关键词（默认折叠防透题）'}
+              </button>
+            </div>
+            {showSampleKeywords && (
+              <div
+                data-sample-keywords-content="true"
+                className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-500/25 font-mono text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2"
+              >
+                <span>{currentTopic.sampleKeywords}</span>
+                {currentTopic.part !== 'part1' && stage === 'prep' && (
+                  <button
+                    type="button"
+                    onClick={() => void handleKeywordsChange(currentTopic.sampleKeywords)}
+                    className="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-sans font-bold text-[11px]"
+                  >
+                    填入白板修改
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+
           {stage === 'prep' && currentTopic.part !== 'part1' ? (
             <div className="p-5 rounded-2xl border-2 border-dashed border-amber-500/50 bg-amber-500/5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -574,6 +711,29 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
             </div>
           ) : (
             <div className="space-y-3.5">
+              {currentTopic.part === 'part1' && (
+                <div className="p-3 rounded-2xl bg-blue-50/70 dark:bg-blue-950/25 border border-blue-500/25 space-y-1.5">
+                  <div className="flex items-center justify-between font-bold text-blue-800 dark:text-blue-200">
+                    <span>⚡ Part 1 20 秒限时快答进度</span>
+                    <span className="font-mono">
+                      已完成 {slotDefinitions.filter((s) => recordedSlotSet.has(s.key)).length} / {slotDefinitions.length} 题
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-blue-200/70 dark:bg-blue-900/60 overflow-hidden">
+                    <div
+                      className="h-full bg-blue-600 transition-all"
+                      style={{
+                        width: `${Math.round(
+                          (slotDefinitions.filter((s) => recordedSlotSet.has(s.key)).length /
+                            Math.max(1, slotDefinitions.length)) *
+                            100
+                        )}%`,
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+
               {currentTopic.part !== 'part1' && (
                 <div className="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80">
                   📝 你的提示词白板：<strong className="font-mono">{keywords || '(无提示词裸考)'}</strong>

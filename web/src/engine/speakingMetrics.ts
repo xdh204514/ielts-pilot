@@ -15,8 +15,30 @@ export interface SpeakingTranscriptMetrics {
   wpm: number | null;
   paceLabel: string;
   fillerTotal: number;
+  /** Objective filler/hesitation density per 100 spoken words (proxy for pause/filler rate). */
+  fillerRatePer100Words: number;
   fillersFound: Array<{ phrase: string; count: number }>;
   repeatedContentWords: Array<{ word: string; count: number }>;
+}
+
+export interface Fluency432RoundInput {
+  roundIndex: 1 | 2 | 3;
+  roundLabel: string;
+  targetSec: number;
+  durationSec: number;
+  transcript: string;
+}
+
+export interface Fluency432RoundReport extends Fluency432RoundInput {
+  metrics: SpeakingTranscriptMetrics;
+}
+
+export interface Fluency432Comparison {
+  rounds: Fluency432RoundReport[];
+  wpmDeltaFirstToLast: number | null;
+  fillerRateDeltaFirstToLast: number | null;
+  repeatedWordsDeltaFirstToLast: number | null;
+  summaryText: string;
 }
 
 const FILLER_PHRASES = [
@@ -90,12 +112,76 @@ export function analyzeSpeakingTranscript(
     .slice(0, 8)
     .map(([word, count]) => ({ word, count }));
 
+  const fillerRatePer100Words =
+    wordCount > 0 ? Math.round((fillerTotal / wordCount) * 1000) / 10 : 0;
+
   return {
     wordCount,
     wpm,
     paceLabel,
     fillerTotal,
+    fillerRatePer100Words,
     fillersFound,
     repeatedContentWords,
+  };
+}
+
+/**
+ * Pure-local comparison for Nation's 4-3-2 Fluency Retelling (3 decreasing-time rounds).
+ * Strictly reports deterministic WPM, filler/hesitation rate, and content-word repetition deltas.
+ */
+export function compareFluency432Rounds(
+  inputs: readonly Fluency432RoundInput[]
+): Fluency432Comparison {
+  const rounds: Fluency432RoundReport[] = inputs.map((r) => ({
+    ...r,
+    metrics: analyzeSpeakingTranscript(r.transcript, r.durationSec),
+  }));
+
+  if (rounds.length < 2) {
+    return {
+      rounds,
+      wpmDeltaFirstToLast: null,
+      fillerRateDeltaFirstToLast: null,
+      repeatedWordsDeltaFirstToLast: null,
+      summaryText: '完成至少 2 轮递减复述并补充转写文本后，将自动对比语速与停顿/填充词率变化。',
+    };
+  }
+
+  const first = rounds[0];
+  const last = rounds[rounds.length - 1];
+  const wpmDelta =
+    first.metrics.wpm !== null && last.metrics.wpm !== null
+      ? last.metrics.wpm - first.metrics.wpm
+      : null;
+  const fillerRateDelta =
+    first.metrics.wordCount > 0 && last.metrics.wordCount > 0
+      ? Math.round((last.metrics.fillerRatePer100Words - first.metrics.fillerRatePer100Words) * 10) / 10
+      : null;
+  const repeatedDelta =
+    last.metrics.repeatedContentWords.length - first.metrics.repeatedContentWords.length;
+
+  const parts: string[] = [];
+  if (wpmDelta !== null) {
+    parts.push(wpmDelta >= 0 ? `语速提升 +${wpmDelta} WPM` : `语速变化 ${wpmDelta} WPM`);
+  }
+  if (fillerRateDelta !== null) {
+    parts.push(
+      fillerRateDelta <= 0
+        ? `填充/停顿词率下降 ${Math.abs(fillerRateDelta)} /百词`
+        : `填充/停顿词率上升 +${fillerRateDelta} /百词`
+    );
+  }
+  const summaryText =
+    parts.length > 0
+      ? `第 ${first.roundIndex} 轮 → 第 ${last.roundIndex} 轮客观对比：${parts.join('，')}。`
+      : '已录制多轮音频；补充各轮转写文本后即可量化语速与停顿率变化。';
+
+  return {
+    rounds,
+    wpmDeltaFirstToLast: wpmDelta,
+    fillerRateDeltaFirstToLast: fillerRateDelta,
+    repeatedWordsDeltaFirstToLast: repeatedDelta,
+    summaryText,
   };
 }

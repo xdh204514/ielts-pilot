@@ -1,0 +1,94 @@
+{
+  "itemId": "gr_full_02",
+  "contentHash": "4ac1a3cb1f032e3b4c41d4b347a74e6a8b6a77d512c989c4c1340c97b085cbfe",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All four TFNG items (q01 NOT GIVEN, q02 FALSE, q03 TRUE, q04 FALSE) are logically airtight with exact verbatim evidence in the passage and clear paraphrase/contradiction/absence logic.",
+            "All four Matching Headings items (q05->iv, q06->i, q07->vi, q08->iii) uniquely and comprehensively match Paragraphs B–E, while distractors ii and v are plausible yet clearly unsupported by any paragraph.",
+            "All three MCQ items (q09->3, q10->1, q11->2) have one unambiguous answer grounded in explicit textual evidence, with balanced, parallel distractors and natural Band 9 IELTS Academic English throughout."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 172,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_02",
+            "reasons": [
+              "All four TFNG items (q01 NOT GIVEN, q02 FALSE, q03 TRUE, q04 FALSE) are logically airtight with exact verbatim evidence in the passage and clear paraphrase/contradiction/absence logic.",
+              "All four Matching Headings items (q05->iv, q06->i, q07->vi, q08->iii) uniquely and comprehensively match Paragraphs B–E, while distractors ii and v are plausible yet clearly unsupported by any paragraph.",
+              "All three MCQ items (q09->3, q10->1, q11->2) have one unambiguous answer grounded in explicit textual evidence, with balanced, parallel distractors and natural Band 9 IELTS Academic English throughout."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Natural, idiomatic en-GB academic prose throughout with consistent British spelling and terminology (millimetre, lorries, neighbourhood, scepticism, centres, unburnt, storeys, plasterboard, flats, fibres, mould, vapour, programmes, kilometres, lift shafts, towards) and consistent punctuation.",
+            "Strong cohesion and clear logical progression across paragraphs A–F, with zero Chinglish or grammatical defects.",
+            "All 11 questions (TFNG, matching headings, and MCQ) are well-crafted, unambiguous, and supported by accurate answer keys and textual evidence."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 161,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_02",
+            "reasons": [
+              "Natural, idiomatic en-GB academic prose throughout with consistent British spelling and terminology (millimetre, lorries, neighbourhood, scepticism, centres, unburnt, storeys, plasterboard, flats, fibres, mould, vapour, programmes, kilometres, lift shafts, towards) and consistent punctuation.",
+              "Strong cohesion and clear logical progression across paragraphs A–F, with zero Chinglish or grammatical defects.",
+              "All 11 questions (TFNG, matching headings, and MCQ) are well-crafted, unambiguous, and supported by accurate answer keys and textual evidence."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Passage length (~800 words), academic register, and technical vocabulary (e.g., embodied carbon, dimensional stability, acoustic performance, hybrid construction) fit the authentic exam-tier (full) gradient well while remaining contextually intelligible for B1->B2 adult learners.",
+            "All 11 answer keys across TFNG, Matching Headings, and MCQ are unambiguous and strictly supported by the text, with natural British English throughout.",
+            "Chinese explanations and tutorGuides consistently unpack key IELTS paraphrases in plain language without jargon (e.g., exposed/unprotected, volatile/sudden spikes, spot promptly/detect early, built atop/adding directly onto) and address realistic learner traps (comparative reversals, absolute modifiers, and cross-sentence distractor splicing)."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 219,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_02",
+            "reasons": [
+              "Passage length (~800 words), academic register, and technical vocabulary (e.g., embodied carbon, dimensional stability, acoustic performance, hybrid construction) fit the authentic exam-tier (full) gradient well while remaining contextually intelligible for B1->B2 adult learners.",
+              "All 11 answer keys across TFNG, Matching Headings, and MCQ are unambiguous and strictly supported by the text, with natural British English throughout.",
+              "Chinese explanations and tutorGuides consistently unpack key IELTS paraphrases in plain language without jargon (e.g., exposed/unprotected, volatile/sudden spikes, spot promptly/detect early, built atop/adding directly onto) and address realistic learner traps (comparative reversals, absolute modifiers, and cross-sentence distractor splicing)."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

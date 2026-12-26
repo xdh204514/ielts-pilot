@@ -1,0 +1,65 @@
+{
+  "batch_name": "v81_graded_reading_fix_full02",
+  "budget": {
+    "total_items": 1,
+    "cache_hits": 0,
+    "uncached_items": 1,
+    "by_risk": {
+      "high:long": {
+        "count": 1,
+        "batchSize": 5,
+        "batches": 1,
+        "perspectives": [
+          "examiner",
+          "native_editor",
+          "learner"
+        ],
+        "model": "inherit",
+        "reviewCalls": 3,
+        "simulationCalls": 0,
+        "rewriteCalls": 0,
+        "auditCalls": 0
+      }
+    },
+    "estimated_review_calls": 3,
+    "estimated_simulation_calls": 0,
+    "estimated_rewrite_calls": 0,
+    "estimated_audit_calls": 0,
+    "total_estimated_calls": 3
+  },
+  "total_items": 1,
+  "passed_count": 1,
+  "rejected_count": 0,
+  "error_count": 0,
+  "cache_hits": 0,
+  "objective_rejected_first_round": 0,
+  "actual_calls": {
+    "review": 3
+  },
+  "calls_by_model": {
+    "inherit": 3
+  },
+  "estimated_tokens": 552,
+  "first_pass_rate_by_risk": {
+    "low": null,
+    "medium": null,
+    "high": 1.0
+  },
+  "overall_first_pass_rate": 1.0,
+  "spec_card_update_required": false,
+  "error_rate": 0.0,
+  "error_reasons": [],
+  "halted_high_error_rate": false,
+  "sampling_stats": {
+    "v81_graded_reading:high:long": {
+      "warmupEvaluated": 1,
+      "warmupPassRate": 1.0,
+      "switchedToSampling": false,
+      "fallbackTriggered": false,
+      "sampledReviewedCount": 0,
+      "unsampledCount": 0
+    }
+  },
+  "audit_verdict": null,
+  "top_rejection_reasons": []
+}

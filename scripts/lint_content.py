@@ -141,6 +141,7 @@ def load_v8_packs() -> Dict[str, Tuple[Path, Any]]:
         V8_DIR / "root_lookup_index.json",
         V8_DIR / "roots_drills.json",
         V8_DIR / "clinic_output_cards.json",
+        V8_DIR / "graded_reading.json",
     ]
     packs: Dict[str, Tuple[Path, Any]] = {}
     for p in required:
@@ -268,6 +269,27 @@ def collect_v8_mcqs(packs: Dict[str, Tuple[Path, Any]]) -> List[Dict[str, Any]]:
                     "rawCorrectIndex": q["correctIndex"],
                     "isCat": False,
                 })
+
+    # 6. V8.1 Graded Academic Reading MCQs
+    if "graded_reading.json" in packs:
+        gr_path, gr_data = packs["graded_reading.json"]
+        gr_rel = rel_path(gr_path)
+        for p in gr_data.get("passages", []):
+            for q in p.get("questions", []):
+                if q.get("qType") == "mcq" and isinstance(q.get("options"), list):
+                    try:
+                        cidx = int(q.get("answer", 0))
+                    except ValueError:
+                        cidx = 0
+                    items.append({
+                        "category": "graded_reading_mcq",
+                        "file": gr_rel,
+                        "itemId": f"{p['passageId']}:{q['questionId']}",
+                        "prompt": q.get("prompt", ""),
+                        "rawOptions": q["options"],
+                        "rawCorrectIndex": cidx,
+                        "isCat": False,
+                    })
 
     return items
 
@@ -521,6 +543,14 @@ def run_all_rules() -> List[RuleReport]:
             for q in drill.get("questions", []):
                 if q.get("subKind") == "tfng":
                     tfng_counts[q["answer"]] += 1
+    if "graded_reading.json" in packs:
+        _, gr_data = packs["graded_reading.json"]
+        for p in gr_data.get("passages", []):
+            for q in p.get("questions", []):
+                if q.get("qType") == "tfng":
+                    ans = str(q.get("answer", "")).strip().upper()
+                    if ans in {"TRUE", "FALSE", "NOT GIVEN"}:
+                        tfng_counts[ans] += 1
     tfng_tot = sum(tfng_counts.values())
     for label in ("TRUE", "FALSE", "NOT GIVEN"):
         pct = tfng_counts[label] / max(1, tfng_tot)
@@ -575,6 +605,20 @@ def run_all_rules() -> List[RuleReport]:
                         r_ans.add_hit(d_rel, f"{did}:{q['qId']}", f"长篇填空超出字数上限: {alts}")
                     if passage_low and not any(a.strip().lower() in passage_low for a in alts):
                         r_ans.add_hit(d_rel, f"{did}:{q['qId']}", f"长篇填空答案未原样出现在原文: {alts}")
+    if "graded_reading.json" in packs:
+        gr_path, gr_data = packs["graded_reading.json"]
+        gr_rel = rel_path(gr_path)
+        for p in gr_data.get("passages", []):
+            passage_low = " ".join(pa.get("text", "") for pa in p.get("paragraphs", [])).lower()
+            for q in p.get("questions", []):
+                if q.get("qType") == "gap_completion":
+                    ans_slots += 1
+                    max_w = int(q.get("wordLimit") or 2)
+                    ans_txt = str(q.get("answer") or "").strip()
+                    if count_en_words(ans_txt) > max_w:
+                        r_ans.add_hit(gr_rel, f"{p['passageId']}:{q['questionId']}", f"分级阅读填空超出字数上限 {max_w}: {ans_txt!r}")
+                    if passage_low and ans_txt.lower() not in passage_low:
+                        r_ans.add_hit(gr_rel, f"{p['passageId']}:{q['questionId']}", f"分级阅读填空答案未原样出现在原文: {ans_txt!r}")
     r_ans.total_count = ans_slots
     r_ans.hit_count = len(r_ans.hits)
     r_ans.passed = r_ans.hit_count == 0
@@ -648,6 +692,10 @@ def run_all_rules() -> List[RuleReport]:
     if "root_lookup_index.json" in packs:
         ri_path, ri_data = packs["root_lookup_index.json"]
         check_source_obj(rel_path(ri_path), "root_lookup_index", ri_data)
+    if "graded_reading.json" in packs:
+        gr_path, gr_data = packs["graded_reading.json"]
+        for p in gr_data.get("passages", []):
+            check_source_obj(rel_path(gr_path), p["passageId"], p)
 
     r_src.total_count = src_checked
     r_src.hit_count = len(r_src.hits)

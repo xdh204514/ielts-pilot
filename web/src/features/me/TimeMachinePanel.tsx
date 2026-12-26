@@ -1,0 +1,618 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { Clock, History, Mic, PenTool, Square, Trash2 } from 'lucide-react';
+import { db, generateUuidV7, recordPracticeActivity } from '../../db/db';
+import { playMilestoneChord } from '../../engine/soundEffects';
+import {
+  computeTimeMachineDelta,
+  computeTimeMachineMetrics,
+  formatTimeMachineDayLabel,
+  TIME_MACHINE_PROMPTS,
+  type TimeMachinePromptSpec,
+} from '../../engine/timeMachineMetrics';
+import { loadLookupDictionary, type LookupDictPack } from '../../engine/wordLookup';
+import { saveSpeakingTakeWithRetention, startRecordingCountdown } from '../speaking/speakingTimer';
+import type { SpeakingTakeRecord } from '../../types/pack';
+import type { TimeMachineSnapshotRecord } from '../../types/v8';
+
+interface TimeMachinePanelProps {
+  onNotify: (msg: string) => void;
+}
+
+type SpeechRecInstance = {
+  lang: string;
+  continuous: boolean;
+  interimResults: boolean;
+  onresult: ((ev: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+
+const AudioClipPlayer: React.FC<{ take?: SpeakingTakeRecord }> = ({ take }) => {
+  const [url, setUrl] = useState<string | null>(null);
+  useEffect(() => {
+    if (!take?.blob) {
+      setUrl(null);
+      return;
+    }
+    const u = URL.createObjectURL(take.blob);
+    setUrl(u);
+    return () => {
+      window.setTimeout(() => URL.revokeObjectURL(u), 1000);
+    };
+  }, [take?.takeId, take?.blob]);
+
+  if (!url) return null;
+  return (
+    <audio controls src={url} className="w-full h-8">
+      您的浏览器不支持音频播放
+    </audio>
+  );
+};
+
+/**
+ * V8.1 "English Time Machine" — Monthly 10-Minute Bare-Test Snapshots.
+ * Lives strictly inside `我的档案 → 能力总览` (zero new navigation tabs).
+ * Purely deterministic local metrics (TTR, avg sentence length, B2/C1 ratio, collocation hits, WPM/filler rate).
+ */
+export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) => {
+  const snapshots =
+    useLiveQuery(() => db.timeMachineSnapshots.orderBy('createdAt').toArray(), []) ?? [];
+  const allTakes = useLiveQuery(() => db.speakingTakes.toArray(), []) ?? [];
+  const enrolledCollocs =
+    useLiveQuery(() => db.fsrsCards.where('cardType').equals('colloc').toArray(), []) ?? [];
+
+  const [dict, setDict] = useState<LookupDictPack | null>(null);
+  const [activePrompt, setActivePrompt] = useState<TimeMachinePromptSpec | null>(null);
+  const [draftText, setDraftText] = useState('');
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [timerRunning, setTimerRunning] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [pendingAudioTakeId, setPendingAudioTakeId] = useState<string | undefined>(undefined);
+  const [compareMode, setCompareMode] = useState<'writing' | 'speaking'>('writing');
+  const [selectedIds, setSelectedIds] = useState<string[]>([]);
+
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const chunksRef = useRef<Blob[]>([]);
+  const recStartMsRef = useRef<number>(0);
+  const stopCountdownRef = useRef<(() => void) | null>(null);
+  const speechRecRef = useRef<SpeechRecInstance | null>(null);
+
+  useEffect(() => {
+    let alive = true;
+    void loadLookupDictionary()
+      .then((d) => {
+        if (alive) setDict(d);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+      stopCountdownRef.current?.();
+      try {
+        speechRecRef.current?.stop();
+      } catch {}
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!timerRunning || !activePrompt || activePrompt.mode !== 'writing') return;
+    const id = window.setInterval(() => {
+      setElapsedSec((s) => {
+        if (s + 1 >= activePrompt.durationSec) {
+          setTimerRunning(false);
+          return activePrompt.durationSec;
+        }
+        return s + 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [timerRunning, activePrompt]);
+
+  const takesById = useMemo(
+    () => new Map(allTakes.map((t) => [t.takeId, t])),
+    [allTakes]
+  );
+
+  const modeSnapshots = useMemo(
+    () => snapshots.filter((s) => s.mode === compareMode),
+    [snapshots, compareMode]
+  );
+
+  // Auto-select earliest, middle, and latest snapshots (Day 1 / Day 30 / Day 60) when user hasn't picked custom ones
+  const comparedSnapshots = useMemo(() => {
+    if (modeSnapshots.length === 0) return [];
+    const validCustom = selectedIds
+      .map((id) => modeSnapshots.find((s) => s.snapshotId === id))
+      .filter((x): x is TimeMachineSnapshotRecord => Boolean(x));
+    if (validCustom.length >= 1) return validCustom.slice(0, 3);
+    if (modeSnapshots.length <= 3) return modeSnapshots;
+    return [
+      modeSnapshots[0],
+      modeSnapshots[Math.floor(modeSnapshots.length / 2)],
+      modeSnapshots[modeSnapshots.length - 1],
+    ];
+  }, [modeSnapshots, selectedIds]);
+
+  const baselineTs = modeSnapshots[0]?.createdAt ?? Date.now();
+  const overallDelta =
+    comparedSnapshots.length >= 2
+      ? computeTimeMachineDelta(
+          comparedSnapshots[0],
+          comparedSnapshots[comparedSnapshots.length - 1]
+        )
+      : null;
+
+  const stopSpeakingRecording = () => {
+    stopCountdownRef.current?.();
+    stopCountdownRef.current = null;
+    try {
+      speechRecRef.current?.stop();
+    } catch {}
+    speechRecRef.current = null;
+    if (recorderRef.current && recorderRef.current.state !== 'inactive') {
+      recorderRef.current.stop();
+    }
+  };
+
+  const startSpeakingBareRecording = async (prompt: TimeMachinePromptSpec) => {
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      onNotify('当前浏览器未开放麦克风录音权限；你仍可手动输入/听写英文转写保存裸说快照。');
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const preferredMime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus')
+        ? 'audio/webm;codecs=opus'
+        : MediaRecorder.isTypeSupported('audio/mp4')
+          ? 'audio/mp4'
+          : '';
+      const recorder = new MediaRecorder(
+        stream,
+        preferredMime ? { mimeType: preferredMime, audioBitsPerSecond: 56000 } : { audioBitsPerSecond: 56000 }
+      );
+      chunksRef.current = [];
+      recStartMsRef.current = Date.now();
+      setElapsedSec(0);
+      setIsRecording(true);
+
+      try {
+        const SpeechCtor =
+          (window as unknown as { SpeechRecognition?: new () => SpeechRecInstance }).SpeechRecognition ||
+          (window as unknown as { webkitSpeechRecognition?: new () => SpeechRecInstance })
+            .webkitSpeechRecognition;
+        if (SpeechCtor) {
+          const sr = new SpeechCtor();
+          sr.lang = 'en-US';
+          sr.continuous = true;
+          sr.interimResults = true;
+          sr.onresult = (ev) => {
+            const parts: string[] = [];
+            for (let i = 0; i < ev.results.length; i++) {
+              const t = ev.results[i]?.[0]?.transcript;
+              if (t) parts.push(t);
+            }
+            setDraftText(parts.join(' ').trim());
+          };
+          sr.onerror = () => {};
+          sr.start();
+          speechRecRef.current = sr;
+        }
+      } catch {}
+
+      recorder.ondataavailable = (e) => {
+        if (e.data && e.data.size > 0) chunksRef.current.push(e.data);
+      };
+      recorder.onstop = async () => {
+        stream.getTracks().forEach((t) => t.stop());
+        const actualMime = recorder.mimeType || preferredMime || 'audio/mp4';
+        const blob = new Blob(chunksRef.current, { type: actualMime });
+        const durSec = Math.max(1, Math.round((Date.now() - recStartMsRef.current) / 1000));
+        const saved = await saveSpeakingTakeWithRetention({
+          topicId: `time_machine:${prompt.promptId}`,
+          slotKey: `tm_${Date.now()}`,
+          blob,
+          mimeType: actualMime,
+          durationSec: durSec,
+          transcript: draftText || undefined,
+        });
+        await db.speakingTakes.update(saved.takeId, { pinned: true });
+        setPendingAudioTakeId(saved.takeId);
+        setElapsedSec(durSec);
+        setIsRecording(false);
+        onNotify(`原声录音已采集（${durSec}s），请核对转写文本后点击「封存快照」。`);
+      };
+
+      recorderRef.current = recorder;
+      recorder.start();
+      stopCountdownRef.current = startRecordingCountdown({
+        maxSec: prompt.durationSec,
+        onTick: ({ elapsedSec: sec }) => setElapsedSec(sec),
+        onAutoStop: () => stopSpeakingRecording(),
+      });
+    } catch (err) {
+      setIsRecording(false);
+      onNotify('未能启动麦克风：' + (err instanceof Error ? err.message : String(err)));
+    }
+  };
+
+  const handleSaveSnapshot = async () => {
+    if (!activePrompt) return;
+    if (draftText.trim().length < 20) {
+      onNotify('请先完成至少几句英文裸写或裸说转写（≥ 20 字符），再封存时光机快照。');
+      return;
+    }
+
+    const loadedDict = dict || (await loadLookupDictionary().catch(() => null));
+    const userCollocPhrases = enrolledCollocs
+      .filter((c) => !activePrompt.topicTag || c.snapshot.topicTag === activePrompt.topicTag)
+      .map((c) => c.snapshot.word);
+    const metrics = computeTimeMachineMetrics({
+      mode: activePrompt.mode,
+      text: draftText,
+      durationSec: Math.max(1, elapsedSec || (activePrompt.mode === 'speaking' ? 60 : 300)),
+      dict: loadedDict,
+      targetCollocations: [...activePrompt.benchmarkCollocations, ...userCollocPhrases],
+    });
+
+    const record: TimeMachineSnapshotRecord = {
+      snapshotId: `tm_${generateUuidV7()}`,
+      mode: activePrompt.mode,
+      promptId: activePrompt.promptId,
+      promptTitle: activePrompt.title,
+      topicTag: activePrompt.topicTag,
+      createdAt: Date.now(),
+      durationSec: Math.max(1, elapsedSec || (activePrompt.mode === 'speaking' ? 60 : 300)),
+      rawText: draftText.trim(),
+      audioTakeId: pendingAudioTakeId,
+      metrics,
+    };
+
+    await db.timeMachineSnapshots.put(record);
+    await recordPracticeActivity({ field: 'outputCount', delta: 1 });
+    playMilestoneChord();
+    setCompareMode(activePrompt.mode);
+    setActivePrompt(null);
+    setDraftText('');
+    setElapsedSec(0);
+    setTimerRunning(false);
+    setPendingAudioTakeId(undefined);
+    onNotify('⏳ 时光机裸测快照已封存！可在下方并排对比历史成长轨迹。');
+  };
+
+  const handleDeleteSnapshot = async (id: string) => {
+    await db.timeMachineSnapshots.delete(id);
+    setSelectedIds((prev) => prev.filter((x) => x !== id));
+    onNotify('已删除该条快照');
+  };
+
+  const toggleSelectForCompare = (id: string) => {
+    setSelectedIds((prev) => {
+      if (prev.includes(id)) return prev.filter((x) => x !== id);
+      if (prev.length >= 3) return [...prev.slice(1), id];
+      return [...prev, id];
+    });
+  };
+
+  const remSec = activePrompt ? Math.max(0, activePrompt.durationSec - elapsedSec) : 0;
+  const mm = String(Math.floor(remSec / 60)).padStart(2, '0');
+  const ss = String(remSec % 60).padStart(2, '0');
+
+  return (
+    <div
+      data-time-machine="true"
+      className="p-5 rounded-2xl border border-indigo-500/30 bg-white dark:bg-slate-900 space-y-4 text-xs"
+    >
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <History className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+              ⏳ 英语时光机 · 月度 10 分钟裸测快照
+            </h3>
+            <span className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-mono text-[10px] font-bold">
+              纯本地确定性指标（非 AI 主观打分）
+            </span>
+          </div>
+          <p className="text-slate-500">
+            用固定母题不查词典、不看提示裸写/裸说，记录 TTR 词汇多样性、平均句长、B2–C1 词占比、词伙命中与语速停顿率，并排见证 Day 1 → Day 30 → Day 60 真实跃迁。
+          </p>
+        </div>
+
+        {!activePrompt && (
+          <div className="flex flex-wrap gap-1.5">
+            {TIME_MACHINE_PROMPTS.map((p) => (
+              <button
+                key={p.promptId}
+                type="button"
+                onClick={() => {
+                  setActivePrompt(p);
+                  setDraftText('');
+                  setElapsedSec(0);
+                  setTimerRunning(p.mode === 'writing');
+                  setPendingAudioTakeId(undefined);
+                }}
+                className="px-3 py-1.5 rounded-xl border border-indigo-500/35 bg-indigo-500/8 hover:bg-indigo-600 hover:text-white text-indigo-700 dark:text-indigo-300 font-bold inline-flex items-center gap-1 transition"
+              >
+                {p.mode === 'writing' ? <PenTool className="w-3.5 h-3.5" /> : <Mic className="w-3.5 h-3.5" />}
+                <span>{p.mode === 'writing' ? '裸写' : '裸说'} · {p.title.split('·')[1]?.trim().split('（')[0]}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Active Bare-Test Session (Strictly zero hints, zero LookupText, zero spellcheck!) */}
+      {activePrompt && (
+        <div
+          data-time-machine-bare-session="true"
+          className="p-4 rounded-2xl border-2 border-indigo-500/40 bg-indigo-50/30 dark:bg-indigo-950/20 space-y-3"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="font-extrabold text-sm text-indigo-900 dark:text-indigo-200">
+              🔒 裸测进行中：{activePrompt.title}
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-500/30 font-mono font-extrabold inline-flex items-center gap-1">
+                <Clock className="w-3.5 h-3.5" />
+                <span>剩余 {mm}:{ss}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  stopSpeakingRecording();
+                  setActivePrompt(null);
+                  setTimerRunning(false);
+                }}
+                className="px-2.5 py-1 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-bold"
+              >
+                取消
+              </button>
+            </div>
+          </div>
+
+          <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
+            <div className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
+              ⚠️ 裸测规则：已关闭词典查词、词伙提示与拼写自动纠错，请直接呈现你当下最真实的英语输出。
+            </div>
+            <p className="font-serif text-sm text-slate-900 dark:text-white leading-relaxed select-none">
+              {activePrompt.promptEn}
+            </p>
+            <p className="text-slate-500">{activePrompt.instructionsZh}</p>
+          </div>
+
+          {activePrompt.mode === 'speaking' && (
+            <div className="flex flex-wrap items-center gap-2">
+              {isRecording ? (
+                <button
+                  type="button"
+                  onClick={stopSpeakingRecording}
+                  className="px-4 py-2 rounded-xl bg-rose-600 text-white font-extrabold inline-flex items-center gap-1.5 animate-pulse"
+                >
+                  <Square className="w-3.5 h-3.5 fill-current" />
+                  <span>停止裸说录音 ({elapsedSec}s)</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => void startSpeakingBareRecording(activePrompt)}
+                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold inline-flex items-center gap-1.5"
+                >
+                  <Mic className="w-3.5 h-3.5" />
+                  <span>{pendingAudioTakeId ? '重新采集原声录音' : '开始 2 分钟原声裸说'}</span>
+                </button>
+              )}
+              {pendingAudioTakeId && (
+                <span className="text-emerald-700 dark:text-emerald-300 font-bold">
+                  ✓ 原声已保存并自动钉住，支持未来与 Day 30 / Day 60 并排回听
+                </span>
+              )}
+            </div>
+          )}
+
+          <textarea
+            rows={activePrompt.mode === 'writing' ? 7 : 4}
+            value={draftText}
+            onChange={(e) => setDraftText(e.target.value)}
+            spellCheck={false}
+            autoCorrect="off"
+            autoCapitalize="off"
+            placeholder={
+              activePrompt.mode === 'writing'
+                ? '在此直接裸写英文正文（不查词、不看范文）...'
+                : '录音期间自动转写，或录后在此手动补全/听写你的口语原话以计算语速与停顿率...'
+            }
+            className="w-full p-3.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 font-mono text-xs sm:text-sm leading-6 focus:outline-none focus:border-indigo-500"
+          />
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-slate-500">
+              当前词数：{(draftText.trim().match(/[A-Za-z]+/g) || []).length} 词 · 已用 {elapsedSec}s
+            </span>
+            <button
+              type="button"
+              onClick={() => void handleSaveSnapshot()}
+              className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold"
+            >
+              ⏳ 封存本次时光机快照
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Historical Comparison Bar */}
+      <div className="space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-0.5 font-bold">
+            <button
+              type="button"
+              onClick={() => {
+                setCompareMode('writing');
+                setSelectedIds([]);
+              }}
+              className={`px-3 py-1.5 rounded-lg ${
+                compareMode === 'writing'
+                  ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-2xs'
+                  : 'text-slate-500'
+              }`}
+            >
+              裸写快照 ({snapshots.filter((s) => s.mode === 'writing').length})
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setCompareMode('speaking');
+                setSelectedIds([]);
+              }}
+              className={`px-3 py-1.5 rounded-lg ${
+                compareMode === 'speaking'
+                  ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-2xs'
+                  : 'text-slate-500'
+              }`}
+            >
+              裸说快照 ({snapshots.filter((s) => s.mode === 'speaking').length})
+            </button>
+          </div>
+
+          {overallDelta && (
+            <div className="flex flex-wrap items-center gap-2 font-mono text-[11px] font-bold">
+              <span className="px-2 py-0.5 rounded bg-emerald-500/12 text-emerald-700 dark:text-emerald-300">
+                TTR {overallDelta.ttrDelta >= 0 ? `+${overallDelta.ttrDelta}` : overallDelta.ttrDelta}
+              </span>
+              <span className="px-2 py-0.5 rounded bg-blue-500/12 text-blue-700 dark:text-blue-300">
+                均句长 {overallDelta.avgSentenceLengthDelta >= 0 ? `+${overallDelta.avgSentenceLengthDelta}` : overallDelta.avgSentenceLengthDelta} 词
+              </span>
+              <span className="px-2 py-0.5 rounded bg-violet-500/12 text-violet-700 dark:text-violet-300">
+                B2–C1 {overallDelta.b2c1RatioDeltaPct >= 0 ? `+${overallDelta.b2c1RatioDeltaPct}%` : `${overallDelta.b2c1RatioDeltaPct}%`}
+              </span>
+              {overallDelta.wpmDelta !== null && (
+                <span className="px-2 py-0.5 rounded bg-amber-500/12 text-amber-800 dark:text-amber-300">
+                  语速 {overallDelta.wpmDelta >= 0 ? `+${overallDelta.wpmDelta}` : overallDelta.wpmDelta} WPM
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+
+        {modeSnapshots.length === 0 ? (
+          <div className="p-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-slate-500">
+            还没有{compareMode === 'writing' ? '裸写' : '裸说'}基线快照。点击上方母题完成你的 <strong>Day 1</strong> 裸测，30 天与 60 天后回来并排看真实进化！
+          </div>
+        ) : (
+          <>
+            {modeSnapshots.length > 3 && (
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span className="text-slate-500 font-bold">选择最多 3 条并排对比：</span>
+                {modeSnapshots.map((s) => {
+                  const picked = comparedSnapshots.some((c) => c.snapshotId === s.snapshotId);
+                  return (
+                    <button
+                      key={s.snapshotId}
+                      type="button"
+                      onClick={() => toggleSelectForCompare(s.snapshotId)}
+                      className={`px-2 py-0.5 rounded-lg border font-mono ${
+                        picked
+                          ? 'bg-indigo-600 text-white border-indigo-600'
+                          : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                      }`}
+                    >
+                      {formatTimeMachineDayLabel(s.createdAt, baselineTs)} ({new Date(s.createdAt).toLocaleDateString()})
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {comparedSnapshots.map((snap) => {
+                const dayLabel = formatTimeMachineDayLabel(snap.createdAt, baselineTs);
+                const take = snap.audioTakeId ? takesById.get(snap.audioTakeId) : undefined;
+                return (
+                  <div
+                    key={snap.snapshotId}
+                    className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 flex flex-col justify-between gap-3"
+                  >
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-1.5">
+                          <span className="px-2 py-0.5 rounded-full bg-indigo-600 text-white font-mono font-extrabold text-[11px]">
+                            {dayLabel}
+                          </span>
+                          <span className="text-[11px] text-slate-400 font-mono">
+                            {new Date(snap.createdAt).toLocaleDateString()}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => void handleDeleteSnapshot(snap.snapshotId)}
+                          title="删除该条快照"
+                          className="p-1 text-slate-400 hover:text-rose-600"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+
+                      <div className="font-bold text-slate-800 dark:text-slate-100 line-clamp-1" title={snap.promptTitle}>
+                        {snap.promptTitle}
+                      </div>
+
+                      {/* Deterministic Local Metrics Grid */}
+                      <div className="grid grid-cols-2 gap-1.5 font-mono text-[11px]">
+                        <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                          <div className="text-slate-400 font-sans text-[10px]">词汇多样性 (TTR)</div>
+                          <div className="font-extrabold text-slate-900 dark:text-white">
+                            {snap.metrics.ttr.toFixed(2)} <span className="text-[10px] font-normal text-slate-400">({snap.metrics.wordCount}词)</span>
+                          </div>
+                        </div>
+                        <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                          <div className="text-slate-400 font-sans text-[10px]">平均句长</div>
+                          <div className="font-extrabold text-slate-900 dark:text-white">
+                            {snap.metrics.avgSentenceLength} 词/句
+                          </div>
+                        </div>
+                        <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                          <div className="text-slate-400 font-sans text-[10px]">B2–C1 词占比</div>
+                          <div className="font-extrabold text-violet-700 dark:text-violet-300">
+                            {(snap.metrics.b2c1Ratio * 100).toFixed(1)}%
+                          </div>
+                        </div>
+                        <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                          <div className="text-slate-400 font-sans text-[10px]">目标词伙命中</div>
+                          <div className="font-extrabold text-emerald-700 dark:text-emerald-300">
+                            {snap.metrics.targetCollocHits} 组
+                          </div>
+                        </div>
+                        {snap.mode === 'speaking' && (
+                          <>
+                            <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                              <div className="text-slate-400 font-sans text-[10px]">语速 (WPM)</div>
+                              <div className="font-extrabold text-blue-600 dark:text-blue-400">
+                                {snap.metrics.wpm ?? '—'}
+                              </div>
+                            </div>
+                            <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+                              <div className="text-slate-400 font-sans text-[10px]">停顿/填充词率</div>
+                              <div className="font-extrabold text-amber-700 dark:text-amber-300">
+                                {snap.metrics.fillerRatePer100Words} /百词
+                              </div>
+                            </div>
+                          </>
+                        )}
+                      </div>
+
+                      {take && <AudioClipPlayer take={take} />}
+
+                      <div className="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 font-serif text-[11px] text-slate-700 dark:text-slate-300 max-h-36 overflow-y-auto whitespace-pre-wrap leading-relaxed">
+                        {snap.rawText}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+};

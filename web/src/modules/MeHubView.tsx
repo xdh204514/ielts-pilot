@@ -18,11 +18,16 @@ import type { UserProfileRecord } from '../types/pack';
 const FsrsView = lazyWithRetry(() =>
   import('./FsrsView').then((m) => ({ default: m.FsrsView }))
 );
+const TimeMachinePanel = lazyWithRetry(() =>
+  import('../features/me/TimeMachinePanel').then((m) => ({ default: m.TimeMachinePanel }))
+);
 
 interface MeHubViewProps {
   section: MeSectionId;
   onSelectSection: (section: MeSectionId) => void;
   onGoVocabLadder: () => void;
+  onOpenClinicAtom?: (atomId: string) => void;
+  onOpenParaphraseBank?: () => void;
   onAdvanceFlow?: () => void;
   profile?: UserProfileRecord;
   streakDays: number;
@@ -57,6 +62,8 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
   section,
   onSelectSection,
   onGoVocabLadder,
+  onOpenClinicAtom,
+  onOpenParaphraseBank,
   onAdvanceFlow,
   profile,
   streakDays,
@@ -253,6 +260,11 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
             </div>
           </div>
 
+          {/* V8.1 English Time Machine (Strictly housed inside 能力总览, zero extra tabs) */}
+          <Suspense fallback={<div className="p-6 text-center text-xs text-slate-500">加载英语时光机...</div>}>
+            <TimeMachinePanel onNotify={onNotify} />
+          </Suspense>
+
           <CoachReviewPanel
             onPlanUpdated={onPlanUpdated}
             onGoAiKeySettings={onGoAiKeySettings}
@@ -281,6 +293,9 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
             initialSubView="mistakes"
             useSoftKeyboard={useSoftKeyboard}
             onNotify={onNotify}
+            onOpenClinicAtom={onOpenClinicAtom}
+            onOpenParaphraseBank={onOpenParaphraseBank}
+            onPlanUpdated={onPlanUpdated}
           />
         </Suspense>
       )}

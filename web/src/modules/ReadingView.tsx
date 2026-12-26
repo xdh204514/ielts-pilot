@@ -1,17 +1,27 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { lazyWithRetry } from '../app/lazyWithRetry';
 import { LookupText } from '../components/LookupText';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
   db,
+  loadV8GradedReading,
   recordItemOutcome,
   recordMistakeEvent,
   recordPracticeActivity,
 } from '../db/db';
+import { formatUnifiedTopicLabel } from '../engine/semanticTokens';
 import { playErrorThud, playSuccessDing } from '../engine/soundEffects';
 import { openGlobalWordLookup } from '../engine/wordLookup';
 import type { ErrorTag } from '../types/pack';
+import type { V8GradedReadingPack, V8GradedReadingPassage } from '../types/v8';
+
+const GradedReadingPlayer = lazyWithRetry(() =>
+  import('../features/reading/GradedReadingPlayer').then((m) => ({
+    default: m.GradedReadingPlayer,
+  }))
+);
 
 interface ReadingViewProps {
   initialTrapFilter?: string;
@@ -53,8 +63,21 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
       ? 'exam'
       : 'catalog'
   );
+  const [tierTab, setTierTab] = useState<'warmup_short' | 'medium_450' | 'full_800'>('warmup_short');
+  const [gradedPack, setGradedPack] = useState<V8GradedReadingPack | null>(null);
+  const [activeGradedPassage, setActiveGradedPassage] = useState<V8GradedReadingPassage | null>(null);
   const [filterTrap, setFilterTrap] = useState<string>(initialTrapFilter || 'all');
   const [idx, setIdx] = useState(0);
+
+  useEffect(() => {
+    let alive = true;
+    void loadV8GradedReading().then((p) => {
+      if (alive) setGradedPack(p);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
 
   const [anchorIdx, setAnchorIdx] = useState<number | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -169,7 +192,12 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     });
 
     const tagsToRecord: ErrorTag[] = [];
-    if (!logicOk) tagsToRecord.push('tfng_overinference');
+    if (!logicOk) {
+      if (item.trapType === 'absolute_modifier') tagsToRecord.push('absolute_modifier');
+      else if (item.trapType === 'subject_reversal') tagsToRecord.push('subject_reversal');
+      else if (item.trapType === 'synonym_paraphrase') tagsToRecord.push('synonym_paraphrase');
+      else tagsToRecord.push('tfng_overinference');
+    }
     if (!locateOk) tagsToRecord.push('reading_anchor_miss');
 
     if (tagsToRecord.length > 0) {
@@ -221,19 +249,38 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
     onNotify(`已将「${passagePhrase}」收入词库`);
   };
 
+  // ==================== VIEW 0: GRADED READING PLAYER (450w / 800w) ====================
+  if (activeGradedPassage) {
+    return (
+      <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载分级限时阅读器...</div>}>
+        <GradedReadingPlayer
+          passage={activeGradedPassage}
+          useSoftKeyboard={useSoftKeyboard}
+          onBack={() => setActiveGradedPassage(null)}
+          onNotify={onNotify}
+        />
+      </Suspense>
+    );
+  }
+
   // ==================== VIEW 1: CLEAN UNIFIED PASSAGE DIRECTORY LIST ====================
   if (viewMode === 'catalog') {
     const masteredCnt = Array.from(progressMap.values()).filter((v) => v === 'mastered').length;
     const mistakeCnt = Array.from(progressMap.values()).filter((v) => v === 'mistake').length;
+    const mediumPassages = (gradedPack?.passages || []).filter((p) => p.tier === 'medium_450');
+    const fullPassages = (gradedPack?.passages || []).filter((p) => p.tier === 'full_800');
+    const visibleGraded = tierTab === 'medium_450' ? mediumPassages : fullPassages;
 
     return (
       <div className="lg:h-full lg:flex lg:flex-col rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-hidden animate-fade-up">
         <div className="p-5 border-b border-slate-200/80 dark:border-slate-800 space-y-3 shrink-0">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-base sm:text-lg font-extrabold">学术阅读定位与逻辑题库（共 {allPassages?.length || 32} 篇）</h2>
-              <p className="text-sm text-slate-500 mt-0.5">
-                点选任一篇目进入 1:1 仿官方左右双栏独立滚动机考阅读器
+              <h2 className="text-base sm:text-lg font-extrabold">
+                分级学术阅读工坊（95% 词汇覆盖率三阶坡度）
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                短文定位热身（{allPassages?.length || 32} 篇）→ 中篇双题型 450 词（{mediumPassages.length} 篇）→ 真题级全篇限时 800 词（{fullPassages.length} 篇）
               </p>
             </div>
             <div className="flex gap-2 text-xs">
@@ -248,24 +295,112 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-1.5 text-xs">
-            {Object.entries(TRAP_LABELS).map(([k, lbl]) => (
-              <button
-                key={k}
-                type="button"
-                onClick={() => setFilterTrap(k)}
-                className={`px-3 py-1.5 rounded-lg font-semibold transition ${
-                  filterTrap === k
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
-                }`}
-              >
-                {lbl}
-              </button>
-            ))}
+          {/* 3-Tier Reading Gradient Switcher (V8.1) */}
+          <div data-reading-tier-tabs="true" className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs font-bold">
+            <button
+              type="button"
+              onClick={() => setTierTab('warmup_short')}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                tierTab === 'warmup_short' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+              }`}
+            >
+              1 阶 · 短文定位热身 ({allPassages?.length || 32})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTierTab('medium_450')}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                tierTab === 'medium_450' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
+              }`}
+            >
+              2 阶 · 450 词中篇双题型 ({mediumPassages.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setTierTab('full_800')}
+              className={`px-3 py-1.5 rounded-lg transition ${
+                tierTab === 'full_800' ? 'bg-white dark:bg-slate-900 text-indigo-600 shadow-2xs' : 'text-slate-500'
+              }`}
+            >
+              3 阶 · 800 词真题级全篇限时 ({fullPassages.length})
+            </button>
           </div>
+
+          {tierTab === 'warmup_short' && (
+            <div className="flex flex-wrap gap-1.5 text-xs">
+              {Object.entries(TRAP_LABELS).map(([k, lbl]) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => setFilterTrap(k)}
+                  className={`px-3 py-1.5 rounded-lg font-semibold transition ${
+                    filterTrap === k
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  {lbl}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
+        {tierTab !== 'warmup_short' ? (
+          <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
+            {visibleGraded.length === 0 ? (
+              <div className="p-8 text-center text-xs text-slate-500">正在加载分级中长篇阅读包...</div>
+            ) : (
+              visibleGraded.map((gp, gIdx) => {
+                const st = progressMap.get(gp.passageId);
+                return (
+                  <button
+                    key={gp.passageId}
+                    type="button"
+                    onClick={() => setActiveGradedPassage(gp)}
+                    className="w-full px-5 py-4 text-left flex flex-wrap items-center justify-between gap-4 hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition group"
+                  >
+                    <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                      <span className="font-mono text-xs text-slate-400 shrink-0 mt-0.5">
+                        #{String(gIdx + 1).padStart(2, '0')}
+                      </span>
+                      <div className="min-w-0 space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-extrabold font-academic-serif group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                            {gp.title}
+                          </span>
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
+                            {formatUnifiedTopicLabel(gp.topicTag)}
+                          </span>
+                        </div>
+                        <div className="text-xs text-slate-500">{gp.subtitle}</div>
+                        <div className="text-[11px] font-mono text-slate-400">
+                          {gp.wordCount} 词 · {gp.questions.length} 题 · 建议限时 {gp.recommendedMinutes} 分钟
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="shrink-0 text-xs">
+                      {st === 'mastered' ? (
+                        <span className="px-2.5 py-1 rounded-lg bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
+                          ✓ 已达标
+                        </span>
+                      ) : st === 'mistake' ? (
+                        <span className="px-2.5 py-1 rounded-lg bg-amber-500/12 text-amber-800 dark:text-amber-300 font-bold">
+                          待重练
+                        </span>
+                      ) : (
+                        <span className="px-3 py-1 rounded-lg bg-blue-600 text-white font-bold">
+                          开始限时实战 →
+                        </span>
+                      )}
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </div>
+        ) : (
         <div className="lg:flex-1 lg:min-h-0 lg:overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800/80">
           {filtered.map((p, pIdx) => {
             const st = progressMap.get(p.itemId);
@@ -311,6 +446,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
             );
           })}
         </div>
+        )}
       </div>
     );
   }

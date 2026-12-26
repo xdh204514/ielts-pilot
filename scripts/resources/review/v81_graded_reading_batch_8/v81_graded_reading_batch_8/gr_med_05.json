@@ -1,0 +1,90 @@
+{
+  "itemId": "gr_med_05",
+  "contentHash": "183b509b5a2d09b42ba46c960d31efe81704e2c9c5b2c964685b0d4e6bc37f8a",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All 4 TFNG items (FALSE, NOT GIVEN, FALSE, TRUE) are logically airtight with clear contrasts and no over-inference.",
+            "All 3 one-word Gap Completion items (adhesives, suppliers, refurbishment) use exact passage words, fit grammatically and semantically, and obey wordLimit: 1.",
+            "Academic prose and bilingual rationales are accurate and pedagogically solid."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 150,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_05",
+            "reasons": [
+              "All 4 TFNG items (FALSE, NOT GIVEN, FALSE, TRUE) are logically airtight with clear contrasts and no over-inference.",
+              "All 3 one-word Gap Completion items (adhesives, suppliers, refurbishment) use exact passage words, fit grammatically and semantically, and obey wordLimit: 1.",
+              "Academic prose and bilingual rationales are accurate and pedagogically solid."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Idiomatic en-GB prose in The Economist / New Scientist register (centres, mend, local councils, neighbours, programmes, cataloguing, authorised, catalogues, standardise, neighbourhood, towards), clear progression of ideas, and unambiguous TFNG and gap-completion items."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 162,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_05",
+            "reasons": [
+              "Idiomatic en-GB prose in The Economist / New Scientist register (centres, mend, local councils, neighbours, programmes, cataloguing, authorised, catalogues, standardise, neighbourhood, towards), clear progression of ideas, and unambiguous TFNG and gap-completion items."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "~454 words with natural English and a well-calibrated B1->B2 bridge vocabulary gradient (e.g., proprietary screws, modular standards, refurbishment schemes).",
+            "All 7 questions (4 TFNG, 3 gap_completion) have unambiguous answer keys and accurate evidence quotes.",
+            "Chinese explanations and tutorGuides clearly unpack paraphrases (such as previous decade = preceding ten years, approved = authorised) and word-form/plurality rules without confusing jargon."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 212,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_05",
+            "reasons": [
+              "~454 words with natural English and a well-calibrated B1->B2 bridge vocabulary gradient (e.g., proprietary screws, modular standards, refurbishment schemes).",
+              "All 7 questions (4 TFNG, 3 gap_completion) have unambiguous answer keys and accurate evidence quotes.",
+              "Chinese explanations and tutorGuides clearly unpack paraphrases (such as previous decade = preceding ten years, approved = authorised) and word-form/plurality rules without confusing jargon."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

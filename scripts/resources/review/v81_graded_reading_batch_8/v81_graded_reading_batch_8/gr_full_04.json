@@ -1,0 +1,122 @@
+{
+  "itemId": "gr_full_04",
+  "contentHash": "cd3decb7cd201e7f297af5620b27eaf652d814cb95d855b0c0159d3bae4923c1",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": false,
+      "objective_errors": [
+        "L-LEN: 2/3 MCQs have correct option uniquely longest (max 1)"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All four TFNG items (q01 TRUE, q02 FALSE, q03 NOT GIVEN, q04 TRUE) are logically unambiguous and accurately mapped to Paragraphs A-D.",
+            "Matching Headings (q05-q08: B->iv, C->i, D->vi, E->iii) match paragraph main ideas cleanly while distractors (ii, v) are clearly ruled out.",
+            "All three MCQs (q09->0, q10->2, q11->1) have a single defensible answer with well-constructed distractors, consistent academic English, and accurate tutor explanations."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 141,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_04",
+            "reasons": [
+              "All four TFNG items (q01 TRUE, q02 FALSE, q03 NOT GIVEN, q04 TRUE) are logically unambiguous and accurately mapped to Paragraphs A-D.",
+              "Matching Headings (q05-q08: B->iv, C->i, D->vi, E->iii) match paragraph main ideas cleanly while distractors (ii, v) are clearly ruled out.",
+              "All three MCQs (q09->0, q10->2, q11->1) have a single defensible answer with well-constructed distractors, consistent academic English, and accurate tutor explanations."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 107,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_04",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Pedagogical defect / programmer-jargon leakage in MCQ explanations: gr_full_04_q09, gr_full_04_q10, and gr_full_04_q11 expose raw 0-based JSON indices (`选项0`, `选项1`, `选项2`, `选项3`, `跨段拼凑项1/2/3`) throughout `explanationZh`, `tutorGuide.commonQuestions`, and `tutorGuide.stepByStep`. For a Chinese adult learner viewing A–D (or shuffled) MCQ options, `选项0` is confusing technical leakage and `选项1`/`选项2` risk off-by-one misreading against the displayed choices."
+          ],
+          "fix": "In gr_full_04_q09, gr_full_04_q10, and gr_full_04_q11, keep the JSON `answer` field as-is (\"0\", \"2\", \"1\"), but remove all 0-based option index labels (`选项0`, `选项1`, `选项2`, `选项3`, `跨段拼凑项1/2/3`) from `explanationZh` and `tutorGuide` (`commonQuestions` and `stepByStep`). Refer to the correct option and distractors by their content or key English/Chinese phrase (e.g., “`It was too slow and expensive for large surfaces.` 这一正确项”, “提到喷雾剥落的干扰项”) so Chinese B1->B2 learners experience zero 0-based index confusion and explanations stay valid under A–D display or option shuffling.",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "In gr_full_04_q09, gr_full_04_q10, and gr_full_04_q11, keep the JSON `answer` field as-is (\"0\", \"2\", \"1\"), but remove all 0-based option index labels (`选项0`, `选项1`, `选项2`, `选项3`, `跨段拼凑项1/2/3`) from `explanationZh` and `tutorGuide` (`commonQuestions` and `stepByStep`). Refer to the correct option and distractors by their content or key English/Chinese phrase (e.g., “`It was too slow and expensive for large surfaces.` 这一正确项”, “提到喷雾剥落的干扰项”) so Chinese B1->B2 learners experience zero 0-based index confusion and explanations stay valid under A–D display or option shuffling.",
+            "id": "gr_full_04",
+            "reasons": [
+              "Pedagogical defect / programmer-jargon leakage in MCQ explanations: gr_full_04_q09, gr_full_04_q10, and gr_full_04_q11 expose raw 0-based JSON indices (`选项0`, `选项1`, `选项2`, `选项3`, `跨段拼凑项1/2/3`) throughout `explanationZh`, `tutorGuide.commonQuestions`, and `tutorGuide.stepByStep`. For a Chinese adult learner viewing A–D (or shuffled) MCQ options, `选项0` is confusing technical leakage and `选项1`/`选项2` risk off-by-one misreading against the displayed choices."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Appropriate ~825-word full-tier authentic IELTS Academic Reading passage with consistent British spelling and a well-calibrated B1->B2 vocabulary gradient (natural academic lexis such as biomimetic, abrasion, and desalination paired with accessible gloss-like phrasing such as water-attracting/water-repelling).",
+            "All 11 answer keys (TFNG, Matching Headings, and MCQ) are unambiguous and directly grounded in the cited paragraph evidence with clean, realistic distractors.",
+            "Chinese explanationZh and tutorGuide clearly unpack English-to-English paraphrases (e.g. contamination/dust, scaling up, supplement/additions), explain logical traps (sequence reversal, NOT GIVEN chronology, transition markers like Whereas/Beyond, and shuffle-safe MCQ option guidance) without opaque jargon."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 219,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_04",
+            "reasons": [
+              "Appropriate ~825-word full-tier authentic IELTS Academic Reading passage with consistent British spelling and a well-calibrated B1->B2 vocabulary gradient (natural academic lexis such as biomimetic, abrasion, and desalination paired with accessible gloss-like phrasing such as water-attracting/water-repelling).",
+              "All 11 answer keys (TFNG, Matching Headings, and MCQ) are unambiguous and directly grounded in the cited paragraph evidence with clean, realistic distractors.",
+              "Chinese explanationZh and tutorGuide clearly unpack English-to-English paraphrases (e.g. contamination/dust, scaling up, supplement/additions), explain logical traps (sequence reversal, NOT GIVEN chronology, transition markers like Whereas/Beyond, and shuffle-safe MCQ option guidance) without opaque jargon."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

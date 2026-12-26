@@ -1,0 +1,119 @@
+{
+  "itemId": "gr_med_04",
+  "contentHash": "ce0406c118b2c57289538700808b207f96c8ad92bff9559f73fbda54994f7b4b",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All 4 TFNG items (TRUE, NOT GIVEN, FALSE, TRUE) are logically airtight, including clean handling of an uncompared list in q02 and the absolute modifier 'only' in q03.",
+            "All 3 MCQs (indices 1, 3, 0) have one unambiguous answer well supported by the text, with effective distractors.",
+            "English style and Chinese explanations are natural and accurate."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 150,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_04",
+            "reasons": [
+              "All 4 TFNG items (TRUE, NOT GIVEN, FALSE, TRUE) are logically airtight, including clean handling of an uncompared list in q02 and the absolute modifier 'only' in q03.",
+              "All 3 MCQs (indices 1, 3, 0) have one unambiguous answer well supported by the text, with effective distractors.",
+              "English style and Chinese explanations are natural and accurate."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Crisp, natural en-GB academic prose (programmes, recognise, centres, organise, patronising, analyse, organisations, behaviour), strong cohesion across paragraphs, and accurate, well-anchored TFNG and MCQ items."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 162,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_04",
+            "reasons": [
+              "Crisp, natural en-GB academic prose (programmes, recognise, centres, organise, patronising, analyse, organisations, behaviour), strong cohesion across paragraphs, and accurate, well-anchored TFNG and MCQ items."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Passage (~454 words), English naturalness, B1->B2 vocabulary gradient, and all 7 answer keys are solid.",
+            "Pedagogical/jargon defect in MCQs gr_med_04_q05, q06, and q07: learner-facing explanationZh and tutorGuide.stepByStep leak raw 0-based programmer array indices ('选项 2（索引 1）', '第 2 项（索引 1）', '选项 4（索引 3）', '第 4 项（索引 3）', '选项 1（索引 0）', '第 1 项（索引 0）'), which is confusing technical jargon for adult B1->B2 English learners."
+          ],
+          "fix": "In gr_med_04_q05, gr_med_04_q06, and gr_med_04_q07, remove all raw 0-based developer index annotations ('（索引 0）', '（索引 1）', '（索引 3）') from explanationZh and tutorGuide.stepByStep, and use standard learner-facing labels ('选项 A' / '选项 B' / '选项 C' / '选项 D', matching indices 0/1/2/3) consistently across explanationZh, commonQuestions, and stepByStep.",
+          "model": "inherit",
+          "tokens": 212,
+          "raw": {
+            "fix": "In gr_med_04_q05, gr_med_04_q06, and gr_med_04_q07, remove all raw 0-based developer index annotations ('（索引 0）', '（索引 1）', '（索引 3）') from explanationZh and tutorGuide.stepByStep, and use standard learner-facing labels ('选项 A' / '选项 B' / '选项 C' / '选项 D', matching indices 0/1/2/3) consistently across explanationZh, commonQuestions, and stepByStep.",
+            "id": "gr_med_04",
+            "reasons": [
+              "Passage (~454 words), English naturalness, B1->B2 vocabulary gradient, and all 7 answer keys are solid.",
+              "Pedagogical/jargon defect in MCQs gr_med_04_q05, q06, and q07: learner-facing explanationZh and tutorGuide.stepByStep leak raw 0-based programmer array indices ('选项 2（索引 1）', '第 2 项（索引 1）', '选项 4（索引 3）', '第 4 项（索引 3）', '选项 1（索引 0）', '第 1 项（索引 0）'), which is confusing technical jargon for adult B1->B2 English learners."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Length (~438 words) and natural British academic English fit the ~450-word B1->B2 accessible bridge tier well, with a clear, practical topic tailored to adult learners.",
+            "All 7 answer keys (TFNG and 0-indexed MCQ) and exact evidence quotes are logically unambiguous and accurately anchored in the passage.",
+            "Chinese explanations and tutorGuide entries avoid jargon, clearly unpack key paraphrases (including higher-tier vocabulary such as seasoned, ungraded, and patronising/condescending), and quote option wording rather than letter labels."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 158,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_04",
+            "reasons": [
+              "Length (~438 words) and natural British academic English fit the ~450-word B1->B2 accessible bridge tier well, with a clear, practical topic tailored to adult learners.",
+              "All 7 answer keys (TFNG and 0-indexed MCQ) and exact evidence quotes are logically unambiguous and accurately anchored in the passage.",
+              "Chinese explanations and tutorGuide entries avoid jargon, clearly unpack key paraphrases (including higher-tier vocabulary such as seasoned, ungraded, and patronising/condescending), and quote option wording rather than letter labels."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

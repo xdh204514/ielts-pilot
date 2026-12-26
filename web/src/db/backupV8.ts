@@ -8,6 +8,7 @@ import {
   FsrsCardEncounterSchema,
   FsrsCardTypeV8Schema,
   TargetLevelV8Schema,
+  TimeMachineSnapshotRecordSchema,
   VocabScreeningRecordSchema,
 } from '../types/v8';
 import { db } from './schema';
@@ -273,6 +274,7 @@ export const ProgressSnapshotV8Schema = z.object({
   speakingSessions: z.array(SpeakingSessionV8Schema).default([]),
   speakingTakes: z.array(SerializedSpeakingTakeV8Schema).default([]),
   resourceBookmarks: z.array(ExternalResourceBookmarkSchema).default([]),
+  timeMachineSnapshots: z.array(TimeMachineSnapshotRecordSchema).optional().default([]),
 });
 
 export type ProgressSnapshotV8 = z.infer<typeof ProgressSnapshotV8Schema>;
@@ -449,6 +451,7 @@ export async function exportProgressSnapshotV8(options?: {
     speakingSessions,
     speakingTakesRaw,
     resourceBookmarks,
+    timeMachineSnapshots,
   ] = await Promise.all([
     db.profile.get('singleton'),
     db.fsrsCards.toArray(),
@@ -462,6 +465,7 @@ export async function exportProgressSnapshotV8(options?: {
     db.speakingSessions.toArray(),
     db.speakingTakes.toArray(),
     db.resourceBookmarks.toArray(),
+    db.timeMachineSnapshots.toArray(),
   ]);
 
   const speakingTakes: SerializedSpeakingTakeV8[] = [];
@@ -505,6 +509,7 @@ export async function exportProgressSnapshotV8(options?: {
     speakingSessions,
     speakingTakes,
     resourceBookmarks,
+    timeMachineSnapshots,
   };
 }
 
@@ -562,6 +567,7 @@ export async function applyValidatedBackupV8(preview: BackupPreviewInfo): Promis
       db.speakingSessions,
       db.speakingTakes,
       db.resourceBookmarks,
+      db.timeMachineSnapshots,
     ],
     async () => {
       if (snap.profile) {
@@ -595,6 +601,9 @@ export async function applyValidatedBackupV8(preview: BackupPreviewInfo): Promis
       if (snap.writingDrafts.length > 0) await db.writingDrafts.bulkPut(snap.writingDrafts);
       if (snap.speakingSessions.length > 0) await db.speakingSessions.bulkPut(snap.speakingSessions);
       if (snap.resourceBookmarks.length > 0) await db.resourceBookmarks.bulkPut(snap.resourceBookmarks);
+      if (snap.timeMachineSnapshots && snap.timeMachineSnapshots.length > 0) {
+        await db.timeMachineSnapshots.bulkPut(snap.timeMachineSnapshots);
+      }
 
       for (const t of snap.speakingTakes) {
         let blob: Blob | undefined;

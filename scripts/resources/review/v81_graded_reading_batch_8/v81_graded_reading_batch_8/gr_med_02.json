@@ -1,0 +1,90 @@
+{
+  "itemId": "gr_med_02",
+  "contentHash": "c4564ffb2f59c723906d1e77ebc38ccbbd99dcd2ddc81847b00e938c79218dec",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All 4 TFNG items (FALSE, TRUE, NOT GIVEN, FALSE) are logically airtight with clear textual anchors and zero FALSE/NOT GIVEN ambiguity.",
+            "All 3 MCQs (indices 0, 2, 3) have one unambiguous answer with plausible, cleanly eliminated distractors.",
+            "Academic prose is natural and explanations match the answer keys accurately."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 150,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_02",
+            "reasons": [
+              "All 4 TFNG items (FALSE, TRUE, NOT GIVEN, FALSE) are logically airtight with clear textual anchors and zero FALSE/NOT GIVEN ambiguity.",
+              "All 3 MCQs (indices 0, 2, 3) have one unambiguous answer with plausible, cleanly eliminated distractors.",
+              "Academic prose is natural and explanations match the answer keys accurately."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Natural en-GB academic prose (consistent British spelling such as metres, neighbouring, downwards, centres, motorised, programmes, draughts, behaviour, analyse, favour), smooth paragraph cohesion, and unambiguous question keys and explanations."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 162,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_02",
+            "reasons": [
+              "Natural en-GB academic prose (consistent British spelling such as metres, neighbouring, downwards, centres, motorised, programmes, draughts, behaviour, analyse, favour), smooth paragraph cohesion, and unambiguous question keys and explanations."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "~440 words with natural English and an appropriate B1->B2 bridge vocabulary gradient (technical concepts like thermal mass and thermal buoyancy are clearly explained in context).",
+            "All 7 answer keys are unambiguous and accurately supported by the cited evidence quotes.",
+            "Chinese explanations and tutorGuides unpack paraphrases clearly without developer or obscure linguistic jargon, using consistent learner-facing option labels (选项 A/B/C/D and 第一项/第三项/第四项)."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 212,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_02",
+            "reasons": [
+              "~440 words with natural English and an appropriate B1->B2 bridge vocabulary gradient (technical concepts like thermal mass and thermal buoyancy are clearly explained in context).",
+              "All 7 answer keys are unambiguous and accurately supported by the cited evidence quotes.",
+              "Chinese explanations and tutorGuides unpack paraphrases clearly without developer or obscure linguistic jargon, using consistent learner-facing option labels (选项 A/B/C/D and 第一项/第三项/第四项)."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

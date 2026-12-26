@@ -7,12 +7,13 @@
     "cat_placement": "8.0.0-fdba1cc2021b95be",
     "ielts_guides": "8.0.0-4c84786b5342a497",
     "ielts_drills": "8.0.0-af1fced5086659b4",
-    "paraphrase_bank": "8.0.0-ef06cf5c6f847778",
+    "paraphrase_bank": "8.0.0-8a55f7c260b4cbd5",
     "sentences_100": "8.0.0-502e831345641725",
     "clinic_spelling_units": "8.0.0-9dc8b4c2d8cd2b84",
     "root_lookup_index": "8.0.0-aaa47f2ddf3d24d9",
     "roots_drills": "8.0.0-e474c28454117642",
-    "clinic_output_cards": "8.0.0-448a3fffac022530"
+    "clinic_output_cards": "8.0.0-448a3fffac022530",
+    "graded_reading": "8.1.0-a17d0fbf8cdff2d1"
   },
   "topicTags": [
     {
@@ -157,6 +158,12 @@
       "title": "第 6 级 · 倒装强调与多重嵌套",
       "catExemptDim": "grammar",
       "catExemptMinCefr": 4
+    },
+    {
+      "atomId": "atom:vocab:paraphrase_bank",
+      "domain": "vocab",
+      "group": "paraphrase_bank",
+      "title": "336 组英英同义替换网（阅读/听力改写）"
     },
     {
       "atomId": "atom:root:spect",
@@ -584,5 +591,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-effa2049e92c3cd7"
+  "version": "8.0.0-aa06e37972d63da2"
 }

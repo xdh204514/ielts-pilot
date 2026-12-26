@@ -9,6 +9,7 @@ import {
 import { LocalGrammarHintsPanel } from '../components/LocalGrammarHintsPanel';
 import { LookupText } from '../components/LookupText';
 import { Tooltip } from '../components/Tooltip';
+import { TopicPersonalLexiconPanel } from '../components/TopicPersonalLexiconPanel';
 import { playSuccessDing } from '../engine/soundEffects';
 import { runLocalWritingCheck } from '../engine/writingCheck';
 import { DictoglossPlayer } from '../features/writing/DictoglossPlayer';
@@ -292,6 +293,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
         prompt: zh,
         answers: [phrase],
         clozePattern: buildClozePattern(phrase),
+        topicTag: currentPrompt?.topicTag,
         detail: `来自写作《${currentPrompt?.title || ''}》：${phrase}`,
       },
     });
@@ -653,6 +655,13 @@ export const WritingView: React.FC<WritingViewProps> = ({
                   </ul>
                 </div>
               )}
+
+              {/* V8.1 Anti-Spoiler Cross-Module Topic Personal Lexicon Panel (collapsed by default, resets on prompt change) */}
+              <TopicPersonalLexiconPanel
+                topicTag={currentPrompt.topicTag}
+                resetKey={currentPrompt.itemId}
+                onNotify={onNotify}
+              />
 
               <div className="space-y-1.5">
                 <div className="font-bold text-slate-700 dark:text-slate-300">💎 本题高分搭配（点击可收藏复习）：</div>

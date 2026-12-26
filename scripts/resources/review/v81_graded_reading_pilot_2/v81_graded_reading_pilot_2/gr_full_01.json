@@ -1,0 +1,94 @@
+{
+  "itemId": "gr_full_01",
+  "contentHash": "b19bcee1fd2bedd5eb1a22fcc95357e4f5ad4e896c9416e4d4a9200067fc0bee",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All four TFNG items (Q1 TRUE, Q2 FALSE, Q3 NOT GIVEN, Q4 TRUE) are logically airtight and ordered across paragraphs A, C, D, F, including a clean correlation-vs-causation NOT GIVEN distinction in Q3 ('coincided with' vs 'direct cause').",
+            "All four Matching Heading items (B->iv, C->i, D->vi, E->iii) uniquely capture each paragraph's central theme while distractors ii and v are clearly disqualified (ii belongs to F's opening topic; v contradicts E).",
+            "All three 2-word Gap Completion items (Q9 'fur trade', Q10 'labour costs', Q11 'seasonal income') are exact verbatim phrases that fit grammatically and semantically within the word limit and appear in passage order (B, E, F).",
+            "Passage prose is natural, consistent British academic English and all evidence quotes and Chinese pedagogical explanations align cleanly with the answer keys."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 205,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_01",
+            "reasons": [
+              "All four TFNG items (Q1 TRUE, Q2 FALSE, Q3 NOT GIVEN, Q4 TRUE) are logically airtight and ordered across paragraphs A, C, D, F, including a clean correlation-vs-causation NOT GIVEN distinction in Q3 ('coincided with' vs 'direct cause').",
+              "All four Matching Heading items (B->iv, C->i, D->vi, E->iii) uniquely capture each paragraph's central theme while distractors ii and v are clearly disqualified (ii belongs to F's opening topic; v contradicts E).",
+              "All three 2-word Gap Completion items (Q9 'fur trade', Q10 'labour costs', Q11 'seasonal income') are exact verbatim phrases that fit grammatically and semantically within the word limit and appear in passage order (B, E, F).",
+              "Passage prose is natural, consistent British academic English and all evidence quotes and Chinese pedagogical explanations align cleanly with the answer keys."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Natural, cohesive en-GB academic prose throughout (consistent British spelling: favourable, metres, stabilise, sceptical, towards, programmes, organised, labour, kilometres, fertiliser, licences; clean syntax and New Scientist / Nature / The Economist register).",
+            "All 11 questions (TFNG, matching headings, and gap completion) have unambiguous, text-supported answer keys, accurate evidence quotes, and natural English phrasing."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 259,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_01",
+            "reasons": [
+              "Natural, cohesive en-GB academic prose throughout (consistent British spelling: favourable, metres, stabilise, sceptical, towards, programmes, organised, labour, kilometres, fertiliser, licences; clean syntax and New Scientist / Nature / The Economist register).",
+              "All 11 questions (TFNG, matching headings, and gap completion) have unambiguous, text-supported answer keys, accurate evidence quotes, and natural English phrasing."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Authentic ~780-word IELTS Academic Reading tier with appropriate B2-C1 vocabulary gradient, natural British English, and nuanced exam-style question variety (TFNG, matching headings, 2-word gap-fills).",
+            "All 11 answer keys are unambiguous and well-anchored, including strong correlation-vs-causation (coincided with vs direct cause) and contrastive heading distractors.",
+            "Chinese explanationZh and tutorGuide effectively unpack paraphrases, heading-matching strategies, British spelling/plural accuracy, and common distractor traps in clear, approachable Chinese for B1->B2 adult learners."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 149,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_01",
+            "reasons": [
+              "Authentic ~780-word IELTS Academic Reading tier with appropriate B2-C1 vocabulary gradient, natural British English, and nuanced exam-style question variety (TFNG, matching headings, 2-word gap-fills).",
+              "All 11 answer keys are unambiguous and well-anchored, including strong correlation-vs-causation (coincided with vs direct cause) and contrastive heading distractors.",
+              "Chinese explanationZh and tutorGuide effectively unpack paraphrases, heading-matching strategies, British spelling/plural accuracy, and common distractor traps in clear, approachable Chinese for B1->B2 adult learners."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

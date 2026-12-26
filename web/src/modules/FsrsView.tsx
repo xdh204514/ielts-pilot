@@ -3,9 +3,14 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { Check, Volume2 } from 'lucide-react';
 import { AntiCheatKeyboard } from '../components/AntiCheatKeyboard';
 import {
+  computeRealtimeAtomWeakWeights,
   db,
+  loadV8Manifest,
+  PARAPHRASE_BANK_REFLOW_ATOM_ID,
   recordMistakeEvent,
   recordPracticeActivity,
+  setAtomCooldown,
+  type AtomWeakSignal,
 } from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
 import {
@@ -19,7 +24,11 @@ import {
   undoFsrsGrade,
   type FsrsUndoToken,
 } from '../engine/fsrsScheduler';
-import { formatUnifiedTopicLabel, SEMANTIC_TOKENS } from '../engine/semanticTokens';
+import {
+  formatUnifiedTopicLabel,
+  SEMANTIC_TOKENS,
+  UNIFIED_TOPIC_LIST,
+} from '../engine/semanticTokens';
 import { lookupRootInfo } from '../engine/wordLookup';
 import type { RootLookupEntry } from '../types/v8';
 import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
@@ -45,6 +54,9 @@ interface FsrsViewProps {
   useSoftKeyboard: boolean;
   onNotify: (msg: string) => void;
   onGoVocabLadder?: () => void;
+  onOpenClinicAtom?: (atomId: string) => void;
+  onOpenParaphraseBank?: () => void;
+  onPlanUpdated?: () => void;
   onAdvanceFlow?: () => void;
 }
 
@@ -89,13 +101,19 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   useSoftKeyboard,
   onNotify,
   onGoVocabLadder,
+  onOpenClinicAtom,
+  onOpenParaphraseBank,
+  onPlanUpdated,
   onAdvanceFlow,
 }) => {
   const isMistakesOnly = initialSubView === 'mistakes';
 
   const [mode, setMode] = useState<'review' | 'deck_list'>('review');
   const [typeFilter, setTypeFilter] = useState<DeckCardTypeFilter>('all');
+  const [topicFilter, setTopicFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [atomTitles, setAtomTitles] = useState<Record<string, string>>({});
+  const [reflowRefreshTick, setReflowRefreshTick] = useState(0);
 
   const allCards = useLiveQuery(() => db.fsrsCards.orderBy('due').toArray(), []);
   const screenedKnownCount =
@@ -104,6 +122,29 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     () => (isMistakesOnly ? db.mistakeLedger.orderBy('ts').reverse().limit(100).toArray() : []),
     [isMistakesOnly]
   );
+  const weakSignals = useLiveQuery<AtomWeakSignal[]>(
+    () => (isMistakesOnly ? computeRealtimeAtomWeakWeights() : []),
+    [isMistakesOnly, mistakes?.length, reflowRefreshTick]
+  );
+
+  useEffect(() => {
+    if (!isMistakesOnly) return;
+    let alive = true;
+    void loadV8Manifest()
+      .then((m) => {
+        if (!alive) return;
+        const map: Record<string, string> = {};
+        for (const entry of m.clinicAtomRegistry || []) {
+          map[entry.atomId] = entry.title;
+        }
+        map[PARAPHRASE_BANK_REFLOW_ATOM_ID] = '336 组英英同义替换网（阅读/听力改写）';
+        setAtomTitles(map);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [isMistakesOnly]);
 
   // Review session state
   const [nowCutoff, setNowCutoff] = useState(() => Date.now());
@@ -413,13 +454,122 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
   // Mistakes Ledger Mode
   if (isMistakesOnly) {
+    const activeSignals = weakSignals || [];
+    const handleMuteSignal = async (sig: AtomWeakSignal) => {
+      await setAtomCooldown(sig.atomId, sig.targetRoute === 'paraphrase' ? 'vocab' : 'clinic', 7);
+      setReflowRefreshTick((t) => t + 1);
+      onPlanUpdated?.();
+      onNotify('已静音该项错因回流 7 天');
+    };
+    const handleJumpSignal = (sig: AtomWeakSignal) => {
+      if (sig.targetRoute === 'paraphrase') {
+        onOpenParaphraseBank?.();
+      } else {
+        onOpenClinicAtom?.(sig.atomId);
+      }
+    };
+
     return (
-      <div className="space-y-4">
+      <div className="space-y-5">
+        {/* ADR-07 Real-Time High-SNR Mistake Reflow Diagnostics */}
+        <div
+          data-reflow-diagnostics="true"
+          className="p-4 sm:p-5 rounded-2xl border border-amber-500/30 bg-amber-50/40 dark:bg-amber-950/15 space-y-3 text-xs"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                🩺 高信噪比错因回流诊断（近 14 天实时衰减）
+              </h2>
+              <p className="text-slate-600 dark:text-slate-300 mt-0.5">
+                触发条件：7 天衰减权 ≥ 1.8 且跨 ≥ 2 天或 ≥ 2 题 · 每日最多推送 1 条 · 完成后或静音进入 7 天冷却 ·{' '}
+                <strong>Harper 写作语法提示绝不自动插队</strong>
+              </p>
+            </div>
+            <span className="px-2.5 py-1 rounded-full bg-white dark:bg-slate-900 border border-amber-500/30 font-mono font-bold text-amber-800 dark:text-amber-300">
+              待补漏 {activeSignals.filter((s) => s.eligibleForReflow).length} 项
+            </span>
+          </div>
+
+          {activeSignals.length === 0 ? (
+            <div className="p-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-slate-500">
+              近 14 天暂无触发高信噪比回流的错因信号（单次偶发手滑不会触发打断）。
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {activeSignals.map((sig) => {
+                const remainDays =
+                  sig.inCooldown && sig.cooldownUntil
+                    ? Math.max(1, Math.ceil((sig.cooldownUntil - Date.now()) / (24 * 3600 * 1000)))
+                    : 0;
+                const title =
+                  atomTitles[sig.atomId] ||
+                  (sig.targetRoute === 'paraphrase'
+                    ? '336 组英英同义替换网（专治 synonym_paraphrase）'
+                    : sig.atomId);
+                return (
+                  <div
+                    key={sig.atomId}
+                    className={`p-3.5 rounded-xl border bg-white dark:bg-slate-900 flex flex-col justify-between gap-2.5 ${
+                      sig.eligibleForReflow
+                        ? 'border-amber-500/50'
+                        : 'border-slate-200 dark:border-slate-800'
+                    }`}
+                  >
+                    <div className="space-y-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-extrabold text-slate-900 dark:text-white">{title}</span>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${
+                            sig.eligibleForReflow
+                              ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                              : sig.inCooldown
+                                ? 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                                : 'bg-blue-500/10 text-blue-700 dark:text-blue-300'
+                          }`}
+                        >
+                          {sig.eligibleForReflow
+                            ? '已达回流阈值'
+                            : sig.inCooldown
+                              ? `冷却中 · 剩 ${remainDays} 天`
+                              : '观察中（未达阈值）'}
+                        </span>
+                      </div>
+                      <div className="text-[11px] text-slate-500 font-mono">
+                        衰减权 {sig.decayedWeight.toFixed(2)} / 1.80 · 跨 {sig.distinctDays} 天 · 涉 {sig.distinctItems} 题 ·{' '}
+                        {sig.targetRoute === 'paraphrase' ? '路由：同义替换网' : '路由：专项微诊所'}
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => handleJumpSignal(sig)}
+                        className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold"
+                      >
+                        {sig.targetRoute === 'paraphrase' ? '前往同义替换网 →' : '打开对应微诊所 →'}
+                      </button>
+                      {!sig.inCooldown && (
+                        <button
+                          type="button"
+                          onClick={() => void handleMuteSignal(sig)}
+                          className="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-amber-500 font-semibold"
+                        >
+                          暂不需要（7天冷却）
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="text-base sm:text-lg font-extrabold">错题诊断记录（近 100 条）</h2>
             <p className="text-xs text-slate-500">
-              高置信客观错因经 7 天指数衰减驱动诊所精准补漏；Harper 写作提示不自动插队
+              高置信客观错因经 7 天指数衰减驱动诊所精准补漏；synonym_paraphrase 专回同义替换网
             </p>
           </div>
           <span className="text-xs font-mono text-slate-500">共 {(mistakes || []).length} 条</span>
@@ -467,6 +617,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     const q = searchQuery.trim().toLowerCase();
     return (allCards || [])
       .filter((c) => typeFilter === 'all' || c.cardType === typeFilter)
+      .filter((c) => topicFilter === 'all' || c.snapshot.topicTag === topicFilter)
       .filter((c) => {
         if (!q) return true;
         return (
@@ -476,7 +627,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
         );
       })
       .slice(0, 120);
-  }, [allCards, searchQuery, typeFilter]);
+  }, [allCards, searchQuery, topicFilter, typeFilter]);
 
   const gradePreviews = currentCard && flipped ? previewCardGrades(currentCard) : null;
   const spellTier = currentCard
@@ -910,6 +1061,36 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
               placeholder="搜索已入库卡片、中文或主题..."
               className="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs w-full sm:w-64"
             />
+          </div>
+
+          {/* Unified 9-Value topicTag Filter Strip for Enrolled Reservoir */}
+          <div data-deck-topic-filter="true" className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="text-slate-500 font-bold mr-0.5">主题：</span>
+            <button
+              type="button"
+              onClick={() => setTopicFilter('all')}
+              className={`px-2.5 py-1 rounded-full font-bold transition ${
+                topicFilter === 'all'
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+              }`}
+            >
+              全部主题
+            </button>
+            {UNIFIED_TOPIC_LIST.map((tag) => (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setTopicFilter(tag)}
+                className={`px-2.5 py-1 rounded-full font-bold transition ${
+                  topicFilter === tag
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
+                }`}
+              >
+                {formatUnifiedTopicLabel(tag)}
+              </button>
+            ))}
           </div>
 
           {filteredDeckCards.length === 0 ? (

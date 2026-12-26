@@ -1,0 +1,155 @@
+{
+  "itemId": "gr_full_02",
+  "contentHash": "2e2f8d8caccfc01462d42546216fbb8c802a9f31177d7ec9664151870ef4fe49",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "reject",
+  "passed": false,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": false,
+      "objective_errors": [
+        "Expected exactly 11 questions, got 12",
+        "Q12 missing or duplicate questionId: ''",
+        ": evidenceParagraph '' not in passage paragraphs",
+        ": missing explanationZh",
+        ": tutorGuide must include non-empty stepByStep and commonQuestions",
+        ": TFNG answer must be TRUE/FALSE/NOT GIVEN, got ''",
+        "Expected 4 tfng questions, got 5"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All four TFNG items (q01 NOT GIVEN, q02 FALSE, q03 TRUE, q04 FALSE) are logically airtight with clear passage evidence and follow paragraph order (A, B, C, F).",
+            "Matching Headings (q05-q08: B->iv, C->i, D->vi, E->iii) uniquely summarize their respective paragraphs with two plausible, clearly separable distractors (ii, v).",
+            "All three MCQs (q09->3, q10->1, q11->2) have one unambiguous answer grounded in precise paraphrase, natural British academic prose, and accurate Chinese explanations."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 141,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_02",
+            "reasons": [
+              "All four TFNG items (q01 NOT GIVEN, q02 FALSE, q03 TRUE, q04 FALSE) are logically airtight with clear passage evidence and follow paragraph order (A, B, C, F).",
+              "Matching Headings (q05-q08: B->iv, C->i, D->vi, E->iii) uniquely summarize their respective paragraphs with two plausible, clearly separable distractors (ii, v).",
+              "All three MCQs (q09->3, q10->1, q11->2) have one unambiguous answer grounded in precise paraphrase, natural British academic prose, and accurate Chinese explanations."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Factual and pedagogical defect in Paragraph B and gr_full_02_q02: the passage states that sawn timber \"splits far more easily across its grain than along its length\", which is physically backwards (timber swells and shrinks across the grain, but splits along its grain/length). Because gr_full_02_q02 tests this exact phrase and keys the physically true statement (\"splits more readily along its length than across its grain\") as FALSE, it introduces a serious domain-accuracy and pedagogical flaw.",
+            "Unnatural English collocation in Paragraph D: \"Standing rain during construction\" is unidiomatic (rain falls; water stands or pools)."
+          ],
+          "fix": "1) In Paragraph B, replace \"Conventional sawn timber swells, shrinks and splits far more easily across its grain than along its length\" with \"Conventional sawn timber swells, shrinks and warps far more easily across its grain than along its length\" (wood swells and shrinks across the grain, but splits along its length/grain). Update gr_full_02_q02 prompt to \"Ordinary sawn wood swells and shrinks more readily along its length than across its grain.\" (answer remains FALSE), and update its evidenceQuote, explanationZh, and tutorGuide to match. 2) In Paragraph D, replace the unnatural collocation \"Standing rain during construction\" with \"Pooled rainwater during construction\" (or \"Standing water from rain during construction\").",
+          "model": "inherit",
+          "tokens": 107,
+          "raw": {
+            "fix": "1) In Paragraph B, replace \"Conventional sawn timber swells, shrinks and splits far more easily across its grain than along its length\" with \"Conventional sawn timber swells, shrinks and warps far more easily across its grain than along its length\" (wood swells and shrinks across the grain, but splits along its length/grain). Update gr_full_02_q02 prompt to \"Ordinary sawn wood swells and shrinks more readily along its length than across its grain.\" (answer remains FALSE), and update its evidenceQuote, explanationZh, and tutorGuide to match. 2) In Paragraph D, replace the unnatural collocation \"Standing rain during construction\" with \"Pooled rainwater during construction\" (or \"Standing water from rain during construction\").",
+            "id": "gr_full_02",
+            "reasons": [
+              "Factual and pedagogical defect in Paragraph B and gr_full_02_q02: the passage states that sawn timber \"splits far more easily across its grain than along its length\", which is physically backwards (timber swells and shrinks across the grain, but splits along its grain/length). Because gr_full_02_q02 tests this exact phrase and keys the physically true statement (\"splits more readily along its length than across its grain\") as FALSE, it introduces a serious domain-accuracy and pedagogical flaw.",
+              "Unnatural English collocation in Paragraph D: \"Standing rain during construction\" is unidiomatic (rain falls; water stands or pools)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Pedagogical defect / programmer-jargon leakage in MCQ explanations: gr_full_02_q09, gr_full_02_q10, and gr_full_02_q11 repeatedly refer to choices by raw 0-based JSON array indices (`选项 0`, `选项 1`, `选项 2`, `选项 3`, `同义改写项 3`) across `explanationZh`, `tutorGuide.commonQuestions`, and `tutorGuide.stepByStep`. Adult learners see A–D (or shuffled choices) rather than 0-based numbers, so labels like `选项 0` look like raw technical jargon and `选项 1`/`选项 2` cause direct off-by-one confusion (e.g., reading `选项 1` as the first choice rather than the second)."
+          ],
+          "fix": "In gr_full_02_q09, gr_full_02_q10, and gr_full_02_q11, keep the JSON `answer` field as-is (\"3\", \"1\", \"2\"), but remove all 0-based option index labels (`选项 0`, `选项 1`, `选项 2`, `选项 3`, `项 3`) from `explanationZh` and `tutorGuide` (`commonQuestions` and `stepByStep`). Instead, identify the correct choice and distractors by quoting their key English phrase or concise Chinese meaning (e.g., “关于夏季自动控湿的干扰项”, “`To enable maintenance staff to spot hidden plumbing leaks promptly` 这一正确项”) so explanations are intuitive for learners and remain accurate even if MCQ options are labeled A–D or shuffled.",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "In gr_full_02_q09, gr_full_02_q10, and gr_full_02_q11, keep the JSON `answer` field as-is (\"3\", \"1\", \"2\"), but remove all 0-based option index labels (`选项 0`, `选项 1`, `选项 2`, `选项 3`, `项 3`) from `explanationZh` and `tutorGuide` (`commonQuestions` and `stepByStep`). Instead, identify the correct choice and distractors by quoting their key English phrase or concise Chinese meaning (e.g., “关于夏季自动控湿的干扰项”, “`To enable maintenance staff to spot hidden plumbing leaks promptly` 这一正确项”) so explanations are intuitive for learners and remain accurate even if MCQ options are labeled A–D or shuffled.",
+            "id": "gr_full_02",
+            "reasons": [
+              "Pedagogical defect / programmer-jargon leakage in MCQ explanations: gr_full_02_q09, gr_full_02_q10, and gr_full_02_q11 repeatedly refer to choices by raw 0-based JSON array indices (`选项 0`, `选项 1`, `选项 2`, `选项 3`, `同义改写项 3`) across `explanationZh`, `tutorGuide.commonQuestions`, and `tutorGuide.stepByStep`. Adult learners see A–D (or shuffled choices) rather than 0-based numbers, so labels like `选项 0` look like raw technical jargon and `选项 1`/`选项 2` cause direct off-by-one confusion (e.g., reading `选项 1` as the first choice rather than the second)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Unnatural English (tautology) in gr_full_02_q10 option 4: \"finished apartment flats\" combines two synonyms (\"apartment\" and \"flat\"), which reads as non-native phrasing in en-GB academic test material.",
+            "Minor phrasing compression in gr_full_02_q10 prompt: \"cross-laminated timber budgets\" is slightly awkward compared with \"cross-laminated timber project budgets\" (as used in Paragraph E)."
+          ],
+          "fix": "In gr_full_02_q10, revise option 4 (\"Independent certification bodies charge annual fees on finished apartment flats\") to remove the tautology \"apartment flats\" (e.g. \"Independent certification bodies charge annual fees on finished flats\" or \"completed flats\"). Optionally refine the gr_full_02_q10 prompt from \"cross-laminated timber budgets\" to \"cross-laminated timber project budgets\" for tighter idiomatic alignment with Paragraph E. Keep the passage prose, headings, answer keys and all other questions unchanged.",
+          "model": "inherit",
+          "tokens": 256,
+          "raw": {
+            "fix": "In gr_full_02_q10, revise option 4 (\"Independent certification bodies charge annual fees on finished apartment flats\") to remove the tautology \"apartment flats\" (e.g. \"Independent certification bodies charge annual fees on finished flats\" or \"completed flats\"). Optionally refine the gr_full_02_q10 prompt from \"cross-laminated timber budgets\" to \"cross-laminated timber project budgets\" for tighter idiomatic alignment with Paragraph E. Keep the passage prose, headings, answer keys and all other questions unchanged.",
+            "id": "gr_full_02",
+            "reasons": [
+              "Unnatural English (tautology) in gr_full_02_q10 option 4: \"finished apartment flats\" combines two synonyms (\"apartment\" and \"flat\"), which reads as non-native phrasing in en-GB academic test material.",
+              "Minor phrasing compression in gr_full_02_q10 prompt: \"cross-laminated timber budgets\" is slightly awkward compared with \"cross-laminated timber project budgets\" (as used in Paragraph E)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Vocabulary gradient and length (~780 words across 6 paragraphs) match the authentic IELTS exam full tier with natural, consistent British academic English.",
+            "All 11 answer keys (TFNG, matching headings, and MCQs) are unambiguously supported by the text with exact evidence quotes and well-calibrated distractors.",
+            "Chinese explanations and tutorGuide entries are clear, jargon-free, and effectively unpack key B1->B2 paraphrases (e.g., swells and shrinks/expands and contracts, unprotected/exposed, volatile/unpredictable spikes, spot promptly/detect early, built atop/adding directly onto) and common traps."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 175,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_02",
+            "reasons": [
+              "Vocabulary gradient and length (~780 words across 6 paragraphs) match the authentic IELTS exam full tier with natural, consistent British academic English.",
+              "All 11 answer keys (TFNG, matching headings, and MCQs) are unambiguously supported by the text with exact evidence quotes and well-calibrated distractors.",
+              "Chinese explanations and tutorGuide entries are clear, jargon-free, and effectively unpack key B1->B2 paraphrases (e.g., swells and shrinks/expands and contracts, unprotected/exposed, volatile/unpredictable spikes, spot promptly/detect early, built atop/adding directly onto) and common traps."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

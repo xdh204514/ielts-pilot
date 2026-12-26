@@ -1062,7 +1062,139 @@
       "perspectives": {},
       "metadata": {},
       "cachedAt": "2026-12-26T17:14:15.500527+00:00"
+    },
+    "62d9a567bc20ae789e7078aa3f0c0d48beec1a47e5ecca7ee1ff1e52022c12de": {
+      "contentHash": "62d9a567bc20ae789e7078aa3f0c0d48beec1a47e5ecca7ee1ff1e52022c12de",
+      "itemId": "gr_med_01",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 1,
+      "sourceBatch": "v81_graded_reading_pilot_2",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T17:51:21.104044+00:00"
+    },
+    "b19bcee1fd2bedd5eb1a22fcc95357e4f5ad4e896c9416e4d4a9200067fc0bee": {
+      "contentHash": "b19bcee1fd2bedd5eb1a22fcc95357e4f5ad4e896c9416e4d4a9200067fc0bee",
+      "itemId": "gr_full_01",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 0,
+      "sourceBatch": "v81_graded_reading_pilot_2",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T17:51:21.105390+00:00"
+    },
+    "c4564ffb2f59c723906d1e77ebc38ccbbd99dcd2ddc81847b00e938c79218dec": {
+      "contentHash": "c4564ffb2f59c723906d1e77ebc38ccbbd99dcd2ddc81847b00e938c79218dec",
+      "itemId": "gr_med_02",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 0,
+      "sourceBatch": "v81_graded_reading_batch_8",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T18:06:35.045368+00:00"
+    },
+    "49e96fcb3137ddf7896766fc5b2e403dd57481147f2e1498f97c1fe9994ee02c": {
+      "contentHash": "49e96fcb3137ddf7896766fc5b2e403dd57481147f2e1498f97c1fe9994ee02c",
+      "itemId": "gr_med_03",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 1,
+      "sourceBatch": "v81_graded_reading_batch_8",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T18:06:35.046191+00:00"
+    },
+    "ce0406c118b2c57289538700808b207f96c8ad92bff9559f73fbda54994f7b4b": {
+      "contentHash": "ce0406c118b2c57289538700808b207f96c8ad92bff9559f73fbda54994f7b4b",
+      "itemId": "gr_med_04",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 1,
+      "sourceBatch": "v81_graded_reading_batch_8",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T18:06:35.046196+00:00"
+    },
+    "183b509b5a2d09b42ba46c960d31efe81704e2c9c5b2c964685b0d4e6bc37f8a": {
+      "contentHash": "183b509b5a2d09b42ba46c960d31efe81704e2c9c5b2c964685b0d4e6bc37f8a",
+      "itemId": "gr_med_05",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 0,
+      "sourceBatch": "v81_graded_reading_batch_8",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T18:06:35.046198+00:00"
+    },
+    "e73aad806889bdc733ef8298aabebf4d3ddb3c7a1e8d6f075b9fbacb8f85ab39": {
+      "contentHash": "e73aad806889bdc733ef8298aabebf4d3ddb3c7a1e8d6f075b9fbacb8f85ab39",
+      "itemId": "gr_med_06",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 2,
+      "sourceBatch": "v81_graded_reading_batch_8",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T18:06:35.046200+00:00"
+    },
+    "2e2f8d8caccfc01462d42546216fbb8c802a9f31177d7ec9664151870ef4fe49": {
+      "contentHash": "2e2f8d8caccfc01462d42546216fbb8c802a9f31177d7ec9664151870ef4fe49",
+      "itemId": "gr_full_02",
+      "riskLevel": "high",
+      "verdict": "reject",
+      "passed": false,
+      "roundsUsed": 2,
+      "sourceBatch": "v81_graded_reading_batch_8",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T18:06:35.046202+00:00"
+    },
+    "ac7b83296e1d6e2fba879c7469ef8f13e04360be29f5e5e1853c1c0fd6e39ab3": {
+      "contentHash": "ac7b83296e1d6e2fba879c7469ef8f13e04360be29f5e5e1853c1c0fd6e39ab3",
+      "itemId": "gr_full_03",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 1,
+      "sourceBatch": "v81_graded_reading_batch_8",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T18:06:35.046203+00:00"
+    },
+    "cd3decb7cd201e7f297af5620b27eaf652d814cb95d855b0c0159d3bae4923c1": {
+      "contentHash": "cd3decb7cd201e7f297af5620b27eaf652d814cb95d855b0c0159d3bae4923c1",
+      "itemId": "gr_full_04",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 2,
+      "sourceBatch": "v81_graded_reading_batch_8",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T18:06:35.046205+00:00"
+    },
+    "4ac1a3cb1f032e3b4c41d4b347a74e6a8b6a77d512c989c4c1340c97b085cbfe": {
+      "contentHash": "4ac1a3cb1f032e3b4c41d4b347a74e6a8b6a77d512c989c4c1340c97b085cbfe",
+      "itemId": "gr_full_02",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 0,
+      "sourceBatch": "v81_graded_reading_fix_full02",
+      "perspectives": {},
+      "metadata": {},
+      "cachedAt": "2026-12-26T18:08:11.523254+00:00"
     }
   },
-  "updatedAt": "2026-12-26T17:20:59.858858+00:00"
+  "updatedAt": "2026-12-26T18:09:27.201563+00:00"
 }

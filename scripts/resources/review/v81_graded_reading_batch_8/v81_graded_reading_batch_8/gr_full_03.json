@@ -1,0 +1,101 @@
+{
+  "itemId": "gr_full_03",
+  "contentHash": "ac7b83296e1d6e2fba879c7469ef8f13e04360be29f5e5e1853c1c0fd6e39ab3",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": false,
+      "objective_errors": [
+        "Expected exactly 11 questions, got 12",
+        "gr_full_03_q05: matching_heading paragraphRef '' invalid",
+        "gr_full_03_q06: matching_heading paragraphRef '' invalid",
+        "gr_full_03_q07: matching_heading paragraphRef '' invalid",
+        "gr_full_03_q08: matching_heading paragraphRef '' invalid",
+        "Q12 missing or duplicate questionId: ''",
+        ": evidenceParagraph '' not in passage paragraphs",
+        ": missing explanationZh",
+        ": tutorGuide must include non-empty stepByStep and commonQuestions",
+        ": TFNG answer must be TRUE/FALSE/NOT GIVEN, got ''",
+        "Expected 4 tfng questions, got 5"
+      ],
+      "perspectives": {},
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All four TFNG items (q01 TRUE, q02 NOT GIVEN, q03 FALSE, q04 NOT GIVEN) cleanly distinguish stated fact, direct contradiction, and unstated comparisons in passage order (B, C, E, F).",
+            "Matching Headings (q05-q08: B->v, C->iv, D->iii, E->i) fit each paragraph's core focus uniquely better than distractors (ii, vi).",
+            "All three Gap Completion items (q09 'solid surfaces', q10 'laser scanning', q11 'informed interpretations') are exact verbatim substrings within the 2-word limit and fit both grammatically and semantically."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 141,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_03",
+            "reasons": [
+              "All four TFNG items (q01 TRUE, q02 NOT GIVEN, q03 FALSE, q04 NOT GIVEN) cleanly distinguish stated fact, direct contradiction, and unstated comparisons in passage order (B, C, E, F).",
+              "Matching Headings (q05-q08: B->v, C->iv, D->iii, E->i) fit each paragraph's core focus uniquely better than distractors (ii, vi).",
+              "All three Gap Completion items (q09 'solid surfaces', q10 'laser scanning', q11 'informed interpretations') are exact verbatim substrings within the 2-word limit and fit both grammatically and semantically."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 107,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_03",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Passage length (~800 words) and academic register match the full authentic exam tier with natural British English and helpful inline definitions (e.g., impulse response, natural acoustic filter). All 11 answer keys (TFNG, matching headings, and 2-word gap completion) are accurate and unambiguous, and Chinese explanations and tutorGuides clearly unpack paraphrases and common learner traps without jargon."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "",
+            "id": "gr_full_03",
+            "reasons": [
+              "Passage length (~800 words) and academic register match the full authentic exam tier with natural British English and helpful inline definitions (e.g., impulse response, natural acoustic filter). All 11 answer keys (TFNG, matching headings, and 2-word gap completion) are accurate and unambiguous, and Chinese explanations and tutorGuides clearly unpack paraphrases and common learner traps without jargon."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

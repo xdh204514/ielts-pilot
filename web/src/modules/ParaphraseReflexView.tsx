@@ -4,6 +4,8 @@ import {
   addOrGetFsrsCard,
   buildClozePattern,
   loadV8ParaphraseBank,
+  PARAPHRASE_BANK_REFLOW_ATOM_ID,
+  recordAtomProgress,
   recordItemOutcome,
   recordPracticeActivity,
 } from '../db/db';
@@ -14,12 +16,14 @@ import type { ParaphraseBankV6, ParaphrasePairEntry } from '../types/curriculum'
 
 interface ParaphraseReflexViewProps {
   activeLessonId?: string;
+  topicFilter?: string;
   onNotify: (msg: string) => void;
 }
 
 
 export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
   activeLessonId,
+  topicFilter,
   onNotify,
 }) => {
   const [bank, setBank] = useState<ParaphraseBankV6 | null>(null);
@@ -53,10 +57,13 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
     };
   }, []);
 
-  const filteredUnits = useMemo(
-    () => (bank ? bank.units.filter((u) => u.category === categoryTab) : []),
-    [bank, categoryTab]
-  );
+  const filteredUnits = useMemo(() => {
+    if (!bank) return [];
+    const byCat = bank.units.filter((u) => u.category === categoryTab);
+    if (!topicFilter) return byCat;
+    const byTopic = byCat.filter((u) => u.topicTag === topicFilter);
+    return byTopic.length > 0 ? byTopic : byCat;
+  }, [bank, categoryTab, topicFilter]);
 
   useEffect(() => {
     if (filteredUnits.length > 0 && !filteredUnits.some((u) => u.unitId === selectedUnitId)) {
@@ -119,6 +126,19 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
           field: categoryTab === 'reading_core' ? 'readingCount' : 'listeningCount',
           delta: 1,
         });
+        if (unitAccuracyOk) {
+          try {
+            await recordAtomProgress({
+              atomId: PARAPHRASE_BANK_REFLOW_ATOM_ID,
+              domain: 'vocab',
+              score: Math.round((currentBatchPairs.length / Math.max(1, totalTries)) * 100),
+              markMastered: false,
+              applyCooldownDays: 7,
+            });
+          } catch {
+            // Non-blocking cooldown update (Guardrails §2.4)
+          }
+        }
       }
     } else {
       playErrorThud();
@@ -138,6 +158,7 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
         prompt: `${p.stem} ⇄ ? (${p.zh})`,
         answers: [p.paraphrase],
         clozePattern: buildClozePattern(p.paraphrase),
+        topicTag: activeUnit?.topicTag,
         detail: `${p.stem} ⇄ ${p.paraphrase} [${p.ruleType}] · ${p.contextExample}`,
       },
     });

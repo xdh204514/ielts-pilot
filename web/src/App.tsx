@@ -33,6 +33,8 @@ import {
   getDueFsrsStats,
   loadV8Manifest,
   markFlowStepDone,
+  PARAPHRASE_BANK_REFLOW_ATOM_ID,
+  setAtomCooldown,
 } from './db/db';
 import { stopAllAudio } from './engine/audioEngine';
 import {
@@ -319,6 +321,10 @@ export const App: React.FC = () => {
       );
       return;
     }
+    if (step.module === 'paraphrase' && step.isRemediation) {
+      navigateHash('#/foundation/vocab?sub=paraphrase');
+      return;
+    }
     if (step.module === 'fausa') {
       navigateHash('#/foundation/immersion');
       return;
@@ -331,6 +337,19 @@ export const App: React.FC = () => {
         from: 'today',
       })
     );
+  };
+
+  const handleDismissRemediation = async (step: PlaylistStep) => {
+    const targetAtomId =
+      step.atomId || (step.module === 'paraphrase' ? PARAPHRASE_BANK_REFLOW_ATOM_ID : '');
+    if (!targetAtomId) return;
+    await setAtomCooldown(
+      targetAtomId,
+      targetAtomId === PARAPHRASE_BANK_REFLOW_ATOM_ID ? 'vocab' : 'clinic',
+      7
+    );
+    await refreshPlan(true);
+    notify('已将该补漏项静音 7 天，不会打扰近期主线学习');
   };
 
   const handleCompleteActivePractice = async () => {
@@ -600,6 +619,7 @@ export const App: React.FC = () => {
                 liveDueConceptCount={dueConceptCount}
                 tomorrowDueCount={tomorrowDueCount}
                 onStartStep={(step) => handleStartTodayStep(step)}
+                onDismissRemediation={(step) => void handleDismissRemediation(step)}
                 onGoFoundation={(tab = 'vocab') => navigateHash(`#/foundation/${tab}`)}
                 onGoIelts={() => navigateHash('#/ielts/overview')}
                 onGoMe={(sec = 'overview') => navigateHash(`#/me/${sec}`)}
@@ -645,6 +665,8 @@ export const App: React.FC = () => {
                 section={route.section}
                 onSelectSection={(sec: MeSectionId) => navigateHash(`#/me/${sec}`)}
                 onGoVocabLadder={() => navigateHash('#/foundation/vocab')}
+                onOpenClinicAtom={(atomId) => navigateHash(buildClinicHash(atomId, 'me'))}
+                onOpenParaphraseBank={() => navigateHash('#/foundation/vocab?sub=paraphrase')}
                 onAdvanceFlow={() => void handleCompleteActivePractice()}
                 profile={profile}
                 streakDays={liveStreakDays}
@@ -681,15 +703,18 @@ export const App: React.FC = () => {
                 atomId={route.atomId}
                 useSoftKeyboard={useSoftKeyboard}
                 accent={profile?.accent || 'en-GB'}
-                onExit={() =>
+                onExit={() => {
+                  void refreshPlan(true);
                   navigateHash(
                     route.from === 'today'
                       ? '#/today'
                       : route.from === 'ielts'
                         ? '#/ielts/writing'
-                        : '#/foundation/clinic'
-                  )
-                }
+                        : route.from === 'me'
+                          ? '#/me/mistakes'
+                          : '#/foundation/clinic'
+                  );
+                }}
                 onNotify={notify}
               />
             )}

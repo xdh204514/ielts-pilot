@@ -1,0 +1,173 @@
+{
+  "itemId": "gr_med_06",
+  "contentHash": "e73aad806889bdc733ef8298aabebf4d3ddb3c7a1e8d6f075b9fbacb8f85ab39",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All 4 TFNG items (NOT GIVEN, FALSE, TRUE, NOT GIVEN) are logically airtight, cleanly distinguishing unmentioned price/budget rankings from direct scope contradictions.",
+            "All 3 MCQs (indices 2, 0, 1) have one unambiguous answer matching the text with plausible distractors.",
+            "Prose quality and explanations are consistent and accurate."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 150,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_06",
+            "reasons": [
+              "All 4 TFNG items (NOT GIVEN, FALSE, TRUE, NOT GIVEN) are logically airtight, cleanly distinguishing unmentioned price/budget rankings from direct scope contradictions.",
+              "All 3 MCQs (indices 2, 0, 1) have one unambiguous answer matching the text with plausible distractors.",
+              "Prose quality and explanations are consistent and accurate."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Unnatural en-GB collocation in Paragraph A: \"business commuters\" is semantically imprecise for passengers using international overnight sleeper trains across distances exceeding 1,000 km (in British English, \"commuters\" denotes regular, typically daily, home-to-work travel).",
+            "Paraphrase ambiguity in gr_med_06_q01: rendering Paragraph A's \"surplus coaches\" (after mentioning retired \"older carriages\") as \"unused coaches\" is misleading in en-GB because \"unused\" primarily suggests \"never used / brand-new\", creating avoidable friction with the intended NOT GIVEN focus on \"paid below-market prices\"."
+          ],
+          "fix": "1) In Paragraph A, replace \"business commuters\" with \"corporate travellers\" or \"business passengers\". 2) In gr_med_06_q01, replace \"unused coaches\" with \"spare coaches\" (or \"surplus coaches\") and align explanationZh so the NOT GIVEN verdict turns cleanly on \"paid below-market prices\".",
+          "model": "inherit",
+          "tokens": 162,
+          "raw": {
+            "fix": "1) In Paragraph A, replace \"business commuters\" with \"corporate travellers\" or \"business passengers\". 2) In gr_med_06_q01, replace \"unused coaches\" with \"spare coaches\" (or \"surplus coaches\") and align explanationZh so the NOT GIVEN verdict turns cleanly on \"paid below-market prices\".",
+            "id": "gr_med_06",
+            "reasons": [
+              "Unnatural en-GB collocation in Paragraph A: \"business commuters\" is semantically imprecise for passengers using international overnight sleeper trains across distances exceeding 1,000 km (in British English, \"commuters\" denotes regular, typically daily, home-to-work travel).",
+              "Paraphrase ambiguity in gr_med_06_q01: rendering Paragraph A's \"surplus coaches\" (after mentioning retired \"older carriages\") as \"unused coaches\" is misleading in en-GB because \"unused\" primarily suggests \"never used / brand-new\", creating avoidable friction with the intended NOT GIVEN focus on \"paid below-market prices\"."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Passage (~448 words), English naturalness, B1->B2 vocabulary gradient, and all 7 answer keys are accurate.",
+            "Pedagogical defect in MCQs gr_med_06_q05, q06, and q07: explanationZh and tutorGuide (both commonQuestions and stepByStep) refer to answer choices using raw 0-based JSON indices ('选项 0', '选项 1', '选项 2', '选项 3'). Not only is '选项 0' developer jargon that does not exist in learner UI, but '选项 1' / '选项 2' / '选项 3' are off-by-one for human readers (e.g., q07 calls the 2nd option '选项 1' and the 1st distractor '选项 0'), actively misleading learners."
+          ],
+          "fix": "In gr_med_06_q05, gr_med_06_q06, and gr_med_06_q07, replace every 0-based option reference ('选项 0', '选项 1', '选项 2', '选项 3') across explanationZh, tutorGuide.commonQuestions, and tutorGuide.stepByStep with standard learner-facing labels '选项 A', '选项 B', '选项 C', '选项 D' (mapping 0->A, 1->B, 2->C, 3->D).",
+          "model": "inherit",
+          "tokens": 212,
+          "raw": {
+            "fix": "In gr_med_06_q05, gr_med_06_q06, and gr_med_06_q07, replace every 0-based option reference ('选项 0', '选项 1', '选项 2', '选项 3') across explanationZh, tutorGuide.commonQuestions, and tutorGuide.stepByStep with standard learner-facing labels '选项 A', '选项 B', '选项 C', '选项 D' (mapping 0->A, 1->B, 2->C, 3->D).",
+            "id": "gr_med_06",
+            "reasons": [
+              "Passage (~448 words), English naturalness, B1->B2 vocabulary gradient, and all 7 answer keys are accurate.",
+              "Pedagogical defect in MCQs gr_med_06_q05, q06, and q07: explanationZh and tutorGuide (both commonQuestions and stepByStep) refer to answer choices using raw 0-based JSON indices ('选项 0', '选项 1', '选项 2', '选项 3'). Not only is '选项 0' developer jargon that does not exist in learner UI, but '选项 1' / '选项 2' / '选项 3' are off-by-one for human readers (e.g., q07 calls the 2nd option '选项 1' and the 1st distractor '选项 0'), actively misleading learners."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Unnatural English / collocation defect in gr_med_06_q03 prompt: \"overnight trains operate only a single paid trip each night\" misuses \"operate\" with \"trains\" as subject and \"trip\" as object (operators operate trains/services; trains run/make/complete journeys), repeats \"operate/operators\" clumsily, and uses \"paid trip\" (which in idiomatic English normally implies a trip funded for the traveller) instead of \"fare-paying journey\" or \"revenue-generating journey\" to paraphrase \"commercial journey\".",
+            "Unnatural collocation / subtle Chinglish in gr_med_06_q05 option 3: \"wider baggage allowances\" is non-idiomatic en-GB (calqued from \"更宽裕的行李额\"); baggage/luggage allowances are \"more generous\" or \"larger\", not \"wider\"."
+          ],
+          "fix": "Keep the four-paragraph passage unchanged (its en-GB prose and cohesion are strong). Make two targeted edits to the question text and sync their Chinese explanations/tutorGuides: (1) In gr_med_06_q03, revise the prompt from \"Because overnight trains operate only a single paid trip each night, operators recoup their upfront investment at a much slower pace.\" to \"Because each overnight train runs only a single fare-paying journey per night, operators recoup their upfront investment at a much slower pace.\" (or \"makes only a single revenue-generating journey each night\"), and update the quoted English phrase in explanationZh and tutorGuide accordingly. (2) In gr_med_06_q05 option 3 (index 3), replace \"wider baggage allowances\" with \"more generous luggage allowances\" (or \"more generous baggage allowances\"), and update the corresponding quoted phrase in tutorGuide.commonQuestions[0].q.",
+          "model": "inherit",
+          "tokens": 436,
+          "raw": {
+            "fix": "Keep the four-paragraph passage unchanged (its en-GB prose and cohesion are strong). Make two targeted edits to the question text and sync their Chinese explanations/tutorGuides: (1) In gr_med_06_q03, revise the prompt from \"Because overnight trains operate only a single paid trip each night, operators recoup their upfront investment at a much slower pace.\" to \"Because each overnight train runs only a single fare-paying journey per night, operators recoup their upfront investment at a much slower pace.\" (or \"makes only a single revenue-generating journey each night\"), and update the quoted English phrase in explanationZh and tutorGuide accordingly. (2) In gr_med_06_q05 option 3 (index 3), replace \"wider baggage allowances\" with \"more generous luggage allowances\" (or \"more generous baggage allowances\"), and update the corresponding quoted phrase in tutorGuide.commonQuestions[0].q.",
+            "id": "gr_med_06",
+            "reasons": [
+              "Unnatural English / collocation defect in gr_med_06_q03 prompt: \"overnight trains operate only a single paid trip each night\" misuses \"operate\" with \"trains\" as subject and \"trip\" as object (operators operate trains/services; trains run/make/complete journeys), repeats \"operate/operators\" clumsily, and uses \"paid trip\" (which in idiomatic English normally implies a trip funded for the traveller) instead of \"fare-paying journey\" or \"revenue-generating journey\" to paraphrase \"commercial journey\".",
+              "Unnatural collocation / subtle Chinglish in gr_med_06_q05 option 3: \"wider baggage allowances\" is non-idiomatic en-GB (calqued from \"更宽裕的行李额\"); baggage/luggage allowances are \"more generous\" or \"larger\", not \"wider\"."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Passage length (~450 words) and B1->B2 academic bridge vocabulary gradient match the medium tier well, with natural, consistent British English prose and clear paragraph structure.",
+            "All seven answer keys (NG, F, T, NG, 2, 0, 1) are unambiguous and directly grounded in the cited evidence quotes.",
+            "Chinese explanations and tutorGuide entries unpack key paraphrases (e.g., commercial journey -> paid trip, capital expenditure -> upfront investment, coordinated European policy -> joint European policy action) in plain, jargon-free language and anticipate realistic Chinese learner pitfalls (e.g., real-world background knowledge vs. text evidence, absolute modifiers, and reversal traps)."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 195,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_06",
+            "reasons": [
+              "Passage length (~450 words) and B1->B2 academic bridge vocabulary gradient match the medium tier well, with natural, consistent British English prose and clear paragraph structure.",
+              "All seven answer keys (NG, F, T, NG, 2, 0, 1) are unambiguous and directly grounded in the cited evidence quotes.",
+              "Chinese explanations and tutorGuide entries unpack key paraphrases (e.g., commercial journey -> paid trip, capital expenditure -> upfront investment, coordinated European policy -> joint European policy action) in plain, jargon-free language and anticipate realistic Chinese learner pitfalls (e.g., real-world background knowledge vs. text evidence, absolute modifiers, and reversal traps)."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Natural, crisp en-GB academic prose throughout (centres, kilometres, neighbouring, travellers, behaviour, queues, signalling, specialised, analyse, programmes) matching Economist/New Scientist register with zero Chinglish or grammatical defects.",
+            "Smooth logical progression and cohesion across Paragraphs A–D (revival -> environmental/practical drivers -> technical/rolling-stock constraints -> financial/administrative barriers and coordinated European policy).",
+            "All seven question prompts, options, and answer keys are idiomatic, unambiguous, consistent in en-GB spelling (travellers, queues, signalling, luggage), and accurately grounded in the passage text."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 189,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_06",
+            "reasons": [
+              "Natural, crisp en-GB academic prose throughout (centres, kilometres, neighbouring, travellers, behaviour, queues, signalling, specialised, analyse, programmes) matching Economist/New Scientist register with zero Chinglish or grammatical defects.",
+              "Smooth logical progression and cohesion across Paragraphs A–D (revival -> environmental/practical drivers -> technical/rolling-stock constraints -> financial/administrative barriers and coordinated European policy).",
+              "All seven question prompts, options, and answer keys are idiomatic, unambiguous, consistent in en-GB spelling (travellers, queues, signalling, luggage), and accurately grounded in the passage text."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import {
   db,
   getStudyDayKey,
   loadV8Manifest,
+  PARAPHRASE_BANK_REFLOW_ATOM_ID,
 } from '../db/db';
 import type {
   AiCoachPlanResponse,
@@ -185,7 +186,7 @@ function pickNextUnmasteredClinicAtom(
   manifest: V8Manifest | null,
   statusMap: Map<string, string>
 ): { atomId: string; title: string } {
-  const atoms = manifest?.clinicAtomRegistry || [];
+  const atoms = (manifest?.clinicAtomRegistry || []).filter((a) => a.domain === 'clinic');
   const next = atoms.find((a) => {
     const st = statusMap.get(a.atomId);
     return st !== 'mastered' && st !== 'exempt_by_cat';
@@ -430,18 +431,32 @@ export async function buildOrUpdateDailyPlan(
   }
 
   // Optional non-intrusive <=5m remediation chip (max 1/day, never crowds out the 20m main block on 30m track)
-  if (topRemediation && topRemMeta) {
-    playlist.push({
-      stepId: `step_remediation_${dayKey}`,
-      module: 'clinic',
-      badge: '精准补漏 · 5 分钟',
-      title: `高频错因补漏：${topRemMeta.title}`,
-      description: `近 14 天在 ${topRemediation.distinctItems} 处命中（衰减权 ${topRemediation.decayedWeight}），花 5 分钟顺手扫雷（完成后 7 天冷却）。`,
-      targetCount: 6,
-      atomId: topRemediation.atomId,
-      estimatedMinutes: 5,
-      isRemediation: true,
-    });
+  if (topRemediation) {
+    if (topRemediation.atomId === PARAPHRASE_BANK_REFLOW_ATOM_ID) {
+      playlist.push({
+        stepId: `step_remediation_${dayKey}`,
+        module: 'paraphrase',
+        badge: '精准补漏 · 5 分钟',
+        title: '高频同义改写补漏：336 组英英同义替换网',
+        description: `近 14 天在 ${topRemediation.distinctItems} 处命中同义替换失分（衰减权 ${topRemediation.decayedWeight}），直奔同义替换网快反补漏（完成后 7 天冷却）。`,
+        targetCount: 5,
+        atomId: PARAPHRASE_BANK_REFLOW_ATOM_ID,
+        estimatedMinutes: 5,
+        isRemediation: true,
+      });
+    } else if (topRemMeta) {
+      playlist.push({
+        stepId: `step_remediation_${dayKey}`,
+        module: 'clinic',
+        badge: '精准补漏 · 5 分钟',
+        title: `高频错因补漏：${topRemMeta.title}`,
+        description: `近 14 天在 ${topRemediation.distinctItems} 处命中（衰减权 ${topRemediation.decayedWeight}），花 5 分钟顺手扫雷（完成后 7 天冷却）。`,
+        targetCount: 6,
+        atomId: topRemediation.atomId,
+        estimatedMinutes: 5,
+        isRemediation: true,
+      });
+    }
   }
 
   const targetTitleMap: Record<TargetLevelV8, string> = {

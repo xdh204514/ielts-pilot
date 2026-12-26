@@ -72,7 +72,12 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
   const [latestUrl, setLatestUrl] = useState<string | null>(null);
   const [transcriptDraft, setTranscriptDraft] = useState('');
   const [showAiPanel, setShowAiPanel] = useState(false);
+  const [showAngleHint, setShowAngleHint] = useState(false);
   const [dirtyAiInput, setDirtyAiInput] = useState('');
+
+  useEffect(() => {
+    setShowAngleHint(false);
+  }, [slot.key, slot.promptText]);
   const [aiReview, setAiReview] = useState<AiSpeakingReview | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
 
@@ -182,7 +187,22 @@ export const SpeakingSlotCard: React.FC<SpeakingSlotCardProps> = ({
           <div className="font-semibold text-slate-800 dark:text-slate-200">
             <LookupText text={slot.promptText} />
           </div>
-          <div className="text-slate-500">{slot.hint}</div>
+          {slot.hint && (
+            <div className="pt-0.5">
+              <button
+                type="button"
+                onClick={() => setShowAngleHint((v) => !v)}
+                className="text-[11px] font-bold text-amber-700 dark:text-amber-300 hover:underline"
+              >
+                {showAngleHint ? '隐藏思路角度提示 ▲' : '💡 需要思路角度提示？点此展开（默认隐藏防透题）'}
+              </button>
+              {showAngleHint && (
+                <div className="mt-1 p-2 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-500/25 text-slate-600 dark:text-slate-300">
+                  {slot.hint}
+                </div>
+              )}
+            </div>
+          )}
         </div>
 
         <div className="shrink-0 flex items-center gap-2">

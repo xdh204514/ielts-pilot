@@ -16,7 +16,10 @@ import { db, generateUuidV7 } from './schema';
 const SEVEN_DAYS_MS = 7 * 24 * 3600 * 1000;
 const FOURTEEN_DAYS_MS = 14 * 24 * 3600 * 1000;
 
-/** High-confidence ErrorTag -> Clinic AtomId allowlist (ADR-07: excludes Harper & routes synonym_paraphrase only to paraphrase_bank) */
+/** Dedicated non-root reflow target for `synonym_paraphrase` (ADR-07: NEVER routes to root families) */
+export const PARAPHRASE_BANK_REFLOW_ATOM_ID = 'atom:vocab:paraphrase_bank';
+
+/** High-confidence ErrorTag -> Reflow Target AtomId allowlist (ADR-07: excludes Harper & routes synonym_paraphrase ONLY to paraphrase_bank) */
 export const ERROR_TAG_TO_ATOM_IDS: Partial<Record<ErrorTag, string[]>> = {
   plural_omission: ['atom:clinic:spell_plurals'],
   double_consonant: ['atom:clinic:spell_double_consonant'],
@@ -26,7 +29,7 @@ export const ERROR_TAG_TO_ATOM_IDS: Partial<Record<ErrorTag, string[]>> = {
   absolute_modifier: ['atom:clinic:out_discourse_logic'],
   subject_reversal: ['atom:syntax:s100_l1'],
   reading_anchor_miss: ['atom:syntax:s100_l2'],
-  // Note: synonym_paraphrase intentionally NOT mapped to any root atom (ADR-07: routes to paraphrase_bank only)
+  synonym_paraphrase: [PARAPHRASE_BANK_REFLOW_ATOM_ID],
 };
 
 // ==================== Atom Progress & CAT Exemptions ====================
@@ -145,11 +148,14 @@ export async function undoVocabScreeningKnown(
 // ==================== Real-time Mistake Decay Aggregation (ADR-07) ====================
 export interface AtomWeakSignal {
   atomId: string;
+  targetRoute: 'clinic' | 'paraphrase';
   decayedWeight: number;
   distinctDays: number;
   distinctItems: number;
   eligibleForReflow: boolean;
   inCooldown: boolean;
+  cooldownUntil?: number;
+  matchedErrorTags: ErrorTag[];
 }
 
 /**
@@ -159,6 +165,8 @@ export interface AtomWeakSignal {
  *   (a) >= 2 distinct dayKeys OR >= 2 distinct itemIds
  *   (b) Σ exp(-ageDays / 7) >= 1.8
  *   (c) not inside 7-day cooldown
+ *   (d) `synonym_paraphrase` routes strictly to `paraphrase_bank` (never root families);
+ *       Harper writing grammar hints are strictly excluded from automatic reflow.
  */
 export async function computeRealtimeAtomWeakWeights(
   nowMs: number = Date.now()
@@ -178,19 +186,26 @@ export async function computeRealtimeAtomWeakWeights(
 
   const acc = new Map<
     string,
-    { weight: number; days: Set<string>; items: Set<string>; dedup: Set<string> }
+    { weight: number; days: Set<string>; items: Set<string>; dedup: Set<string>; tags: Set<ErrorTag> }
   >();
 
   for (const ev of recentEvents) {
-    if (!ev.atomIds || ev.atomIds.length === 0) continue;
+    // ADR-07 hard guard: writing/Harper hints never auto-inject into remediation queue
+    if (ev.module === 'writing') continue;
+    const candidateAtoms = new Set<string>(ev.atomIds || []);
+    if (candidateAtoms.size === 0 && ev.errorTags?.includes('synonym_paraphrase')) {
+      candidateAtoms.add(PARAPHRASE_BANK_REFLOW_ATOM_ID);
+    }
+    if (candidateAtoms.size === 0) continue;
+
     const ageDays = Math.max(0, (nowMs - ev.ts) / (24 * 3600 * 1000));
     const w = Math.exp(-ageDays / 7);
     const dk = ev.dayKey || getStudyDayKey(new Date(ev.ts));
 
-    for (const atomId of ev.atomIds) {
+    for (const atomId of candidateAtoms) {
       let bucket = acc.get(atomId);
       if (!bucket) {
-        bucket = { weight: 0, days: new Set(), items: new Set(), dedup: new Set() };
+        bucket = { weight: 0, days: new Set(), items: new Set(), dedup: new Set(), tags: new Set() };
         acc.set(atomId, bucket);
       }
       const dedupKey = `${dk}:${ev.itemId}`;
@@ -199,21 +214,26 @@ export async function computeRealtimeAtomWeakWeights(
       bucket.weight += w;
       bucket.days.add(dk);
       bucket.items.add(ev.itemId);
+      for (const t of ev.errorTags || []) bucket.tags.add(t);
     }
   }
 
   const signals: AtomWeakSignal[] = [];
   for (const [atomId, b] of acc.entries()) {
-    const inCooldown = cooldownMap.has(atomId);
+    const cooldownUntil = cooldownMap.get(atomId);
+    const inCooldown = cooldownUntil !== undefined;
     const meetsBreadth = b.days.size >= 2 || b.items.size >= 2;
     const meetsWeight = b.weight >= 1.8;
     signals.push({
       atomId,
+      targetRoute: atomId === PARAPHRASE_BANK_REFLOW_ATOM_ID ? 'paraphrase' : 'clinic',
       decayedWeight: Math.round(b.weight * 100) / 100,
       distinctDays: b.days.size,
       distinctItems: b.items.size,
       inCooldown,
+      cooldownUntil,
       eligibleForReflow: !inCooldown && meetsBreadth && meetsWeight,
+      matchedErrorTags: Array.from(b.tags),
     });
   }
 

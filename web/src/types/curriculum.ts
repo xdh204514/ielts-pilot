@@ -651,6 +651,7 @@ export const ParaphraseUnitSchema = z.object({
   category: z.enum(['reading_core', 'listening_core']),
   title: z.string(),
   subtitle: z.string(),
+  topicTag: z.string().optional(),
   pairs: z.array(ParaphrasePairEntrySchema).min(5),
 });
 export type ParaphraseUnit = z.infer<typeof ParaphraseUnitSchema>;

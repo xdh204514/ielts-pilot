@@ -9,7 +9,12 @@ import {
   loadV8ClinicOutputCards,
   loadV8ClinicSpellingUnits,
 } from '../../db/db';
-import { SEMANTIC_TOKENS } from '../../engine/semanticTokens';
+import {
+  formatUnifiedTopicLabel,
+  SEMANTIC_TOKENS,
+  UNIFIED_TOPIC_LIST,
+  type UnifiedTopicTag,
+} from '../../engine/semanticTokens';
 import type { ClinicOutputCard, ClinicSpellingUnit } from '../../types/v8';
 
 const ParaphraseReflexView = lazyWithRetry(() =>
@@ -79,6 +84,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
   );
   const [screenerChapterId, setScreenerChapterId] = useState<string | undefined>(undefined);
   const [ladderTier, setLadderTier] = useState<'rehab' | 'core' | 'mastery'>('rehab');
+  const [topicFilter, setTopicFilter] = useState<'all' | UnifiedTopicTag>('all');
 
   useEffect(() => {
     if (sub === 'screener' || sub === 'roots' || sub === 'paraphrase' || sub === 'collocations' || sub === 'ladder') {
@@ -93,6 +99,14 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
 
   const chapters = useLiveQuery(() => db.chapterMeta.where('tier').equals('reading_vocab').toArray(), []) ?? [];
   const collocChapters = useLiveQuery(() => db.chapterMeta.where('tier').equals('collocation').toArray(), []) ?? [];
+  const topicCollocItems = useLiveQuery(
+    () => (topicFilter === 'all' ? [] : db.collocationItems.toArray()),
+    [topicFilter]
+  ) ?? [];
+  const topicListeningItems = useLiveQuery(
+    () => (topicFilter === 'all' ? [] : db.listeningItems.toArray()),
+    [topicFilter]
+  ) ?? [];
   const atomRows = useLiveQuery(() => db.atomProgress.toArray(), []) ?? [];
   const screenedKnownCount =
     useLiveQuery(() => db.vocabScreening.where('decision').equals('known').count(), []) ?? 0;
@@ -123,6 +137,21 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
     const filtered = chapters.filter((c) => (c.ladderTier || 'rehab') === ladderTier);
     return filtered.sort((a, b) => a.title.localeCompare(b.title, 'en', { numeric: true }));
   }, [chapters, ladderTier]);
+
+  const filteredCollocChapters = useMemo(() => {
+    if (topicFilter === 'all') return collocChapters;
+    return collocChapters.filter((c) => c.topicTag === topicFilter);
+  }, [collocChapters, topicFilter]);
+
+  const topicMatchedCollocs = useMemo(() => {
+    if (topicFilter === 'all') return [];
+    return topicCollocItems.filter((i) => i.topicTag === topicFilter).slice(0, 18);
+  }, [topicCollocItems, topicFilter]);
+
+  const topicMatchedListen = useMemo(() => {
+    if (topicFilter === 'all') return [];
+    return topicListeningItems.filter((i) => i.topicTag === topicFilter).slice(0, 18);
+  }, [topicListeningItems, topicFilter]);
 
   return (
     <div className="space-y-6">
@@ -192,8 +221,91 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
             </div>
           </div>
 
+          {/* Unified 9-Value topicTag Cross-Link Filter Bar (V8.1) */}
+          {(vocabPane === 'ladder' || vocabPane === 'collocations' || vocabPane === 'paraphrase') && (
+            <div
+              data-vocab-topic-filter="true"
+              className="flex flex-wrap items-center gap-1.5 text-xs"
+            >
+              <span className="text-slate-500 font-bold mr-1">主题筛选：</span>
+              <button
+                type="button"
+                onClick={() => setTopicFilter('all')}
+                className={`px-2.5 py-1 rounded-full font-bold transition ${
+                  topicFilter === 'all'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                }`}
+              >
+                全部主题
+              </button>
+              {UNIFIED_TOPIC_LIST.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  onClick={() => setTopicFilter(tag)}
+                  className={`px-2.5 py-1 rounded-full font-bold transition ${
+                    topicFilter === tag
+                      ? 'bg-emerald-600 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  {formatUnifiedTopicLabel(tag)}
+                </button>
+              ))}
+            </div>
+          )}
+
           {vocabPane === 'ladder' && (
             <div className="space-y-4">
+              {topicFilter !== 'all' && (
+                <div className="p-4 rounded-2xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/15 space-y-3 text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="font-extrabold text-emerald-900 dark:text-emerald-200">
+                      🏷️「{formatUnifiedTopicLabel(topicFilter)}」横向主题语料（词伙 {topicMatchedCollocs.length} · 听力场景词 {topicMatchedListen.length}）
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setTopicFilter('all')}
+                      className="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 underline font-bold"
+                    >
+                      返回全部三阶词表
+                    </button>
+                  </div>
+                  {topicMatchedCollocs.length > 0 && (
+                    <div className="space-y-1">
+                      <div className="font-bold text-slate-600 dark:text-slate-300">主题核心词伙：</div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {topicMatchedCollocs.map((it) => (
+                          <span
+                            key={it.itemId}
+                            title={it.zh}
+                            className={`px-2.5 py-1 rounded-lg border font-mono ${SEMANTIC_TOKENS.collocation.badgeCls}`}
+                          >
+                            {it.phrase}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                  {topicMatchedListen.length > 0 && (
+                    <div className="space-y-1">
+                      <div className="font-bold text-slate-600 dark:text-slate-300">主题高频听力必拼词：</div>
+                      <div className="flex flex-wrap gap-1.5">
+                        {topicMatchedListen.map((it) => (
+                          <span
+                            key={it.itemId}
+                            title={it.zh}
+                            className={`px-2.5 py-1 rounded-lg border font-mono ${SEMANTIC_TOKENS.core_word.badgeCls}`}
+                          >
+                            {it.word}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                 {(
                   [
@@ -307,13 +419,21 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
 
           {vocabPane === 'paraphrase' && (
             <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载同义替换网...</div>}>
-              <ParaphraseReflexView onNotify={onNotify} />
+              <ParaphraseReflexView
+                topicFilter={topicFilter === 'all' ? undefined : topicFilter}
+                onNotify={onNotify}
+              />
             </Suspense>
           )}
 
           {vocabPane === 'collocations' && (
+            filteredCollocChapters.length === 0 ? (
+              <div className="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
+                当前主题「{formatUnifiedTopicLabel(topicFilter)}」暂无独立词伙章（可切回全部主题查看全部 304 组词伙）。
+              </div>
+            ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {collocChapters.map((c) => (
+              {filteredCollocChapters.map((c) => (
                 <div
                   key={c.chapterId}
                   className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center justify-between gap-3 text-xs"
@@ -341,6 +461,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 </div>
               ))}
             </div>
+            )
           )}
         </div>
       )}

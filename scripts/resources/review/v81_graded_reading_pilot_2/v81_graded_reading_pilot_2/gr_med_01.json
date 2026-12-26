@@ -1,0 +1,123 @@
+{
+  "itemId": "gr_med_01",
+  "contentHash": "62d9a567bc20ae789e7078aa3f0c0d48beec1a47e5ecca7ee1ff1e52022c12de",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All four TFNG items (Q1 TRUE, Q2 NOT GIVEN, Q3 TRUE, Q4 FALSE) are logically airtight, ordered sequentially across paragraphs A–D, and accurately distinguish paraphrase confirmation, unstated origin/overinference, and direct contradiction via absolute modifier.",
+            "All three 1-word Gap Completion items (Q5 'gravel', Q6 'evaporation', Q7 'sediment') match exact verbatim passage words, fit grammatically and semantically with zero competing distractors, and follow passage order (B–D).",
+            "Academic prose uses natural, consistent British English and explanations/tutor guides accurately map paraphrases to verified evidence quotes."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 205,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_01",
+            "reasons": [
+              "All four TFNG items (Q1 TRUE, Q2 NOT GIVEN, Q3 TRUE, Q4 FALSE) are logically airtight, ordered sequentially across paragraphs A–D, and accurately distinguish paraphrase confirmation, unstated origin/overinference, and direct contradiction via absolute modifier.",
+              "All three 1-word Gap Completion items (Q5 'gravel', Q6 'evaporation', Q7 'sediment') match exact verbatim passage words, fit grammatically and semantically with zero competing distractors, and follow passage order (B–D).",
+              "Academic prose uses natural, consistent British English and explanations/tutor guides accurately map paraphrases to verified evidence quotes."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Grammatical defect (dangling modifier) in Paragraph C, sentence 1: \"Beyond managing floods, researchers who analyse the thermal behaviour of sponge parks have documented substantial cooling benefits...\" attaches \"Beyond managing floods\" to \"researchers\" rather than \"sponge parks\".",
+            "Lexical/cohesion mismatch in British English usage: Paragraph A applies \"Victorian drainage pipes\" (a specifically British 1837–1901 historical term, repeated in Paragraph C as \"ageing Victorian drains\") broadly to \"many historic cities\" before pivoting directly to \"several European and Asian cities\", most of which do not have Victorian infrastructure."
+          ],
+          "fix": "1) In Paragraph C, sentence 1, fix the dangling modifier (\"Beyond managing floods, researchers...\") so the subject matches the opening phrase, e.g.: \"Beyond managing floods, sponge parks also deliver substantial cooling benefits during summer heat waves, according to researchers who analyse their thermal behaviour.\" (No question quotes are affected.) 2) Resolve the historical/geographical mismatch of applying the specifically British term \"Victorian\" to cities across Europe and Asia: replace \"Victorian drainage pipes\" (Paragraph A) with \"nineteenth-century drainage pipes\" and \"ageing Victorian drains\" (Paragraph C) with \"ageing nineteenth-century drains\", and update the corresponding `evidenceQuote`, `explanationZh`, and `tutorGuide` references in `gr_med_01_q01` and `gr_med_01_q03` accordingly.",
+          "model": "inherit",
+          "tokens": 259,
+          "raw": {
+            "fix": "1) In Paragraph C, sentence 1, fix the dangling modifier (\"Beyond managing floods, researchers...\") so the subject matches the opening phrase, e.g.: \"Beyond managing floods, sponge parks also deliver substantial cooling benefits during summer heat waves, according to researchers who analyse their thermal behaviour.\" (No question quotes are affected.) 2) Resolve the historical/geographical mismatch of applying the specifically British term \"Victorian\" to cities across Europe and Asia: replace \"Victorian drainage pipes\" (Paragraph A) with \"nineteenth-century drainage pipes\" and \"ageing Victorian drains\" (Paragraph C) with \"ageing nineteenth-century drains\", and update the corresponding `evidenceQuote`, `explanationZh`, and `tutorGuide` references in `gr_med_01_q01` and `gr_med_01_q03` accordingly.",
+            "id": "gr_med_01",
+            "reasons": [
+              "Grammatical defect (dangling modifier) in Paragraph C, sentence 1: \"Beyond managing floods, researchers who analyse the thermal behaviour of sponge parks have documented substantial cooling benefits...\" attaches \"Beyond managing floods\" to \"researchers\" rather than \"sponge parks\".",
+              "Lexical/cohesion mismatch in British English usage: Paragraph A applies \"Victorian drainage pipes\" (a specifically British 1837–1901 historical term, repeated in Paragraph C as \"ageing Victorian drains\") broadly to \"many historic cities\" before pivoting directly to \"several European and Asian cities\", most of which do not have Victorian infrastructure."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Well-calibrated B1->B2 bridge tier (~430 words across 4 clear paragraphs) with accessible academic vocabulary and natural British English.",
+            "All 7 answer keys (4 TFNG, 3 one-word gap-fills) are unambiguous and strictly supported by the evidence quotes.",
+            "Chinese explanationZh and tutorGuide clearly unpack paraphrases, absolute-modifier traps, and NOT GIVEN vs FALSE distinctions in plain, learner-friendly language without jargon."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 149,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_01",
+            "reasons": [
+              "Well-calibrated B1->B2 bridge tier (~430 words across 4 clear paragraphs) with accessible academic vocabulary and natural British English.",
+              "All 7 answer keys (4 TFNG, 3 one-word gap-fills) are unambiguous and strictly supported by the evidence quotes.",
+              "Chinese explanationZh and tutorGuide clearly unpack paraphrases, absolute-modifier traps, and NOT GIVEN vs FALSE distinctions in plain, learner-friendly language without jargon."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Natural, idiomatic en-GB academic prose throughout with consistent British spelling (programme, centred, metres, stabilise, analyse, behaviour, centres, neighbouring, ageing) and Oxford-style punctuation.",
+            "Clear, logical progression across paragraphs A–D with smooth inter-paragraph transitions and zero Chinglish or grammatical defects.",
+            "All seven questions (TFNG and 1-word gap completion) have unambiguous, well-paraphrased prompts, verified answer keys, exact evidence quotes, and pedagogically sound explanations."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 153,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_01",
+            "reasons": [
+              "Natural, idiomatic en-GB academic prose throughout with consistent British spelling (programme, centred, metres, stabilise, analyse, behaviour, centres, neighbouring, ageing) and Oxford-style punctuation.",
+              "Clear, logical progression across paragraphs A–D with smooth inter-paragraph transitions and zero Chinglish or grammatical defects.",
+              "All seven questions (TFNG and 1-word gap completion) have unambiguous, well-paraphrased prompts, verified answer keys, exact evidence quotes, and pedagogically sound explanations."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

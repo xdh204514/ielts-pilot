@@ -602,13 +602,33 @@ def build_all_v8() -> None:
         },
     )
 
-    # 4. paraphrase_bank.json (336 pairs across 12 units)
+    # 4. paraphrase_bank.json (336 pairs across 12 units with unified 9-value topicTag)
+    para_unit_topic_map = {
+        "para_r01": "data_process",
+        "para_r02": "technology",
+        "para_r03": "society_culture",
+        "para_r04": "environment",
+        "para_r05": "education",
+        "para_r06": "society_culture",
+        "para_r07": "data_process",
+        "para_r08": "education",
+        "para_l01": "work_economy",
+        "para_l02": "transport_travel",
+        "para_l03": "city_housing",
+        "para_l04": "education",
+    }
     para_units = []
     total_pairs = 0
     for u in PARAPHRASE_BANK_V6["units"]:
         pairs = [ensure_source(dict(p)) for p in u["pairs"]]
         total_pairs += len(pairs)
-        para_units.append({**u, "pairs": pairs})
+        para_units.append(
+            {
+                **u,
+                "topicTag": u.get("topicTag") or para_unit_topic_map.get(u["unitId"], "society_culture"),
+                "pairs": pairs,
+            }
+        )
     versions["paraphrase_bank"] = write_pack(
         V8_DIR / "paraphrase_bank.json",
         {
@@ -715,10 +735,21 @@ def build_all_v8() -> None:
             }
         )
 
+    # Dedicated ADR-07 non-root reflow target for `synonym_paraphrase`
+    clinic_atoms.append(
+        {
+            "atomId": "atom:vocab:paraphrase_bank",
+            "domain": "vocab",
+            "group": "paraphrase_bank",
+            "title": "336 组英英同义替换网（阅读/听力改写）",
+        }
+    )
+
     for opt_key, opt_file in (
         ("root_lookup_index", "root_lookup_index.json"),
         ("roots_drills", "roots_drills.json"),
         ("clinic_output_cards", "clinic_output_cards.json"),
+        ("graded_reading", "graded_reading.json"),
     ):
         opt_path = V8_DIR / opt_file
         if opt_path.exists():

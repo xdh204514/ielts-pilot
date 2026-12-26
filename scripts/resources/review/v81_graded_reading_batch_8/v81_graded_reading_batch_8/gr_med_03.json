@@ -1,0 +1,151 @@
+{
+  "itemId": "gr_med_03",
+  "contentHash": "49e96fcb3137ddf7896766fc5b2e403dd57481147f2e1498f97c1fe9994ee02c",
+  "riskLevel": "high",
+  "category": "v81_graded_reading",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "gr_med_03_q01 has genuine FALSE vs NOT GIVEN logical ambiguity: the prompt claims European hospitals first introduced adjustable LED lighting 'primarily to lower their overnight electricity bills', whereas Paragraph A explicitly states that European medical centres began evaluating these programmes 'In response' to circadian disruption/melatonin suppression, 'designed to imitate natural daylight cycles' so researchers can 'create calmer ward environments for recovery'. Asserting an unrelated financial motive as the primary purpose directly conflicts with the stated design rationale, giving Band 9 examinees a strong case to answer FALSE instead of the keyed NOT GIVEN.",
+            "All other items (q02–q04 TFNG and q05–q07 one-word Gap Completion: melatonin, sedatives, trolleys) are logically and grammatically sound."
+          ],
+          "fix": "Rewrite gr_med_03_q01 so it tests an unmentioned outcome or cost effect rather than claiming an alternative 'primary' purpose that conflicts with Paragraph A's stated rationale—for example: 'The adjustable LED lighting programmes evaluated in European medical centres have significantly lowered overnight electricity bills.' Update explanationZh and tutorGuide accordingly so NOT GIVEN is 100% airtight.",
+          "model": "inherit",
+          "tokens": 150,
+          "raw": {
+            "fix": "Rewrite gr_med_03_q01 so it tests an unmentioned outcome or cost effect rather than claiming an alternative 'primary' purpose that conflicts with Paragraph A's stated rationale—for example: 'The adjustable LED lighting programmes evaluated in European medical centres have significantly lowered overnight electricity bills.' Update explanationZh and tutorGuide accordingly so NOT GIVEN is 100% airtight.",
+            "id": "gr_med_03",
+            "reasons": [
+              "gr_med_03_q01 has genuine FALSE vs NOT GIVEN logical ambiguity: the prompt claims European hospitals first introduced adjustable LED lighting 'primarily to lower their overnight electricity bills', whereas Paragraph A explicitly states that European medical centres began evaluating these programmes 'In response' to circadian disruption/melatonin suppression, 'designed to imitate natural daylight cycles' so researchers can 'create calmer ward environments for recovery'. Asserting an unrelated financial motive as the primary purpose directly conflicts with the stated design rationale, giving Band 9 examinees a strong case to answer FALSE instead of the keyed NOT GIVEN.",
+              "All other items (q02–q04 TFNG and q05–q07 one-word Gap Completion: melatonin, sedatives, trolleys) are logically and grammatically sound."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "Prose in Paragraphs A–D is natural en-GB, but gr_med_03_q01 (\"European hospitals first introduced adjustable LED lighting primarily to lower their overnight electricity bills\") creates genuine logical ambiguity between FALSE and NOT GIVEN. Paragraph A explicitly gives a different rationale (\"In response [to melatonin suppression], several European medical centres have begun evaluating adjustable LED lighting programmes designed to imitate natural daylight cycles... researchers aim to create calmer ward environments\"), so claiming they were introduced \"primarily\" to cut electricity bills can reasonably be read as contradicting the stated primary motivation (FALSE). The tutorGuide also reinforces this flaw by overlooking the force of \"primarily\"."
+          ],
+          "fix": "Rewrite gr_med_03_q01 to test an unmentioned energy/cost outcome rather than conflicting with Paragraph A's stated rationale—for example: \"Adjustable LED lighting programmes in European hospitals have significantly lowered overnight electricity bills compared with traditional fluorescent lamps.\" Update explanationZh and tutorGuide to reflect that electricity consumption and bills are never mentioned, making NOT GIVEN unambiguous.",
+          "model": "inherit",
+          "tokens": 162,
+          "raw": {
+            "fix": "Rewrite gr_med_03_q01 to test an unmentioned energy/cost outcome rather than conflicting with Paragraph A's stated rationale—for example: \"Adjustable LED lighting programmes in European hospitals have significantly lowered overnight electricity bills compared with traditional fluorescent lamps.\" Update explanationZh and tutorGuide to reflect that electricity consumption and bills are never mentioned, making NOT GIVEN unambiguous.",
+            "id": "gr_med_03",
+            "reasons": [
+              "Prose in Paragraphs A–D is natural en-GB, but gr_med_03_q01 (\"European hospitals first introduced adjustable LED lighting primarily to lower their overnight electricity bills\") creates genuine logical ambiguity between FALSE and NOT GIVEN. Paragraph A explicitly gives a different rationale (\"In response [to melatonin suppression], several European medical centres have begun evaluating adjustable LED lighting programmes designed to imitate natural daylight cycles... researchers aim to create calmer ward environments\"), so claiming they were introduced \"primarily\" to cut electricity bills can reasonably be read as contradicting the stated primary motivation (FALSE). The tutorGuide also reinforces this flaw by overlooking the force of \"primarily\"."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Passage (~444 words, glossed B1->B2 terms like circadian rhythm, melatonin, acute delirium) and questions q02–q07 are clear and pedagogically strong.",
+            "Genuine logical ambiguity in gr_med_03_q01 (keyed NOT GIVEN): the prompt claims European hospitals 'first introduced adjustable LED lighting primarily to lower their overnight electricity bills', whereas Paragraph A explicitly states they began evaluating these programmes 'In response' to circadian/melatonin disruption and 'aim to create calmer ward environments'. Asserting a conflicting 'primary' motive creates a legitimate FALSE vs. NOT GIVEN clash, and tutorGuide.commonQuestions[0] gives learners a misleading rule by claiming FALSE requires an explicit denial of electricity bills even when 'primarily' conflicts with the stated aim."
+          ],
+          "fix": "In gr_med_03_q01, rewrite the prompt so it tests an unmentioned energy/cost result without contradicting the stated primary motive in Paragraph A—for example: 'The adjustable LED lighting programmes evaluated in European hospitals significantly reduced overnight electricity bills.' Update explanationZh and tutorGuide.commonQuestions/stepByStep to explain simply that Paragraph A discusses sleep/daylight goals and never mentions electricity bills or running costs, making NOT GIVEN unambiguous.",
+          "model": "inherit",
+          "tokens": 212,
+          "raw": {
+            "fix": "In gr_med_03_q01, rewrite the prompt so it tests an unmentioned energy/cost result without contradicting the stated primary motive in Paragraph A—for example: 'The adjustable LED lighting programmes evaluated in European hospitals significantly reduced overnight electricity bills.' Update explanationZh and tutorGuide.commonQuestions/stepByStep to explain simply that Paragraph A discusses sleep/daylight goals and never mentions electricity bills or running costs, making NOT GIVEN unambiguous.",
+            "id": "gr_med_03",
+            "reasons": [
+              "Passage (~444 words, glossed B1->B2 terms like circadian rhythm, melatonin, acute delirium) and questions q02–q07 are clear and pedagogically strong.",
+              "Genuine logical ambiguity in gr_med_03_q01 (keyed NOT GIVEN): the prompt claims European hospitals 'first introduced adjustable LED lighting primarily to lower their overnight electricity bills', whereas Paragraph A explicitly states they began evaluating these programmes 'In response' to circadian/melatonin disruption and 'aim to create calmer ward environments'. Asserting a conflicting 'primary' motive creates a legitimate FALSE vs. NOT GIVEN clash, and tutorGuide.commonQuestions[0] gives learners a misleading rule by claiming FALSE requires an explicit denial of electricity bills even when 'primarily' conflicts with the stated aim."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "All four TFNG items (q01 NOT GIVEN, q02 TRUE, q03 FALSE, q04 NOT GIVEN) are strictly faithful to the text across Paragraphs A-D without over-inference or ambiguity.",
+            "All three Gap Completion items (q05 'melatonin', q06 'sedatives', q07 'trolleys') are exact single-word verbatim answers within wordLimit 1 that fit grammatically and semantically.",
+            "Natural British academic prose, accurate verbatim evidence quotes, and clear pedagogical explanations throughout."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 141,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_03",
+            "reasons": [
+              "All four TFNG items (q01 NOT GIVEN, q02 TRUE, q03 FALSE, q04 NOT GIVEN) are strictly faithful to the text across Paragraphs A-D without over-inference or ambiguity.",
+              "All three Gap Completion items (q05 'melatonin', q06 'sedatives', q07 'trolleys') are exact single-word verbatim answers within wordLimit 1 that fit grammatically and semantically.",
+              "Natural British academic prose, accurate verbatim evidence quotes, and clear pedagogical explanations throughout."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 107,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_03",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Passage length (~455 words) and vocabulary gradient fit the accessible B1->B2 bridge tier well, with domain terms (`circadian rhythm`, `melatonin`, `acute delirium`) clearly glossed in context and natural British English throughout. All 7 answer keys (TFNG and 1-word gap completion) are logically solid, and Chinese explanations and tutorGuides unpack paraphrases, pronoun references, and real-world-knowledge traps cleanly without jargon."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "",
+            "id": "gr_med_03",
+            "reasons": [
+              "Passage length (~455 words) and vocabulary gradient fit the accessible B1->B2 bridge tier well, with domain terms (`circadian rhythm`, `melatonin`, `acute delirium`) clearly glossed in context and natural British English throughout. All 7 answer keys (TFNG and 1-word gap completion) are logically solid, and Chinese explanations and tutorGuides unpack paraphrases, pronoun references, and real-world-knowledge traps cleanly without jargon."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

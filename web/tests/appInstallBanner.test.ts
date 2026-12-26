@@ -191,7 +191,12 @@ describe('<App /> iPad Install Banner Suppression & V8 Backup Overdue Guard', ()
     await act(async () => {
       root!.render(React.createElement(App));
     });
-    await flushUi(10);
+    for (let i = 0; i < 40; i++) {
+      if (container.textContent?.includes('今天')) break;
+      await act(async () => {
+        await new Promise((r) => setTimeout(r, 30));
+      });
+    }
 
     expect(container.textContent).toContain('今天');
     expect(container.textContent).toContain('英语基础');
