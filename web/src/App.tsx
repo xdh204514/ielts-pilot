@@ -8,11 +8,8 @@ import {
   Flame,
   Layers,
   ListChecks,
-  Monitor,
-  Moon,
   Settings,
   Star,
-  Sun,
   User,
 } from 'lucide-react';
 import {
@@ -39,7 +36,7 @@ import { buildOrUpdateDailyPlan } from './engine/localPlannerL0';
 import { stopAllAudio } from './engine/audioEngine';
 import { playMilestoneChord, setSoundEnabled } from './engine/soundEffects';
 import { computeStreakDays } from './engine/streak';
-import { cycleThemeMode, THEME_OPTIONS, useThemeMode, type ThemeMode } from './engine/theme';
+import { THEME_OPTIONS, useThemeMode, type ThemeMode } from './engine/theme';
 import {
   APP_BUILD_SUMMARY,
   APP_GIT_HASH,
@@ -430,8 +427,6 @@ export const App: React.FC = () => {
   }
 
   const activeTopTab = route.top === 'practice' ? route.from || 'today' : route.top;
-  const currentThemeOpt = THEME_OPTIONS.find((o) => o.id === themeMode) || THEME_OPTIONS[2];
-  const ThemeIcon = themeMode === 'light' ? Sun : themeMode === 'dark' ? Moon : Monitor;
   const isImmersiveLesson = route.top === 'course' && Boolean(route.lessonId);
   const isImmersiveShell = route.top === 'practice' || isImmersiveLesson;
   const isSplitExamWorkspace =
@@ -448,10 +443,6 @@ export const App: React.FC = () => {
     setThemeMode(next);
     const meta = THEME_OPTIONS.find((o) => o.id === next) || THEME_OPTIONS[2];
     notify(`已切换外观主题：${meta.label}`);
-  };
-
-  const handleCycleTheme = () => {
-    handleSelectThemeMode(cycleThemeMode(themeMode));
   };
 
   return (
@@ -602,31 +593,10 @@ export const App: React.FC = () => {
 
               <Tooltip
                 side="right"
-                content={`当前外观：${currentThemeOpt.label}（点击循环切换 白天 / 黑夜 / 跟随系统）`}
-              >
-                <button
-                  type="button"
-                  onClick={handleCycleTheme}
-                  className="w-full py-2 px-1 xl:px-3 rounded-2xl xl:rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 hover:border-blue-500 flex flex-col xl:flex-row items-center justify-center xl:justify-between gap-1 font-bold transition"
-                >
-                  <span className="inline-flex items-center gap-2">
-                    <ThemeIcon className="w-4 h-4" strokeWidth={1.9} />
-                    <span className="hidden xl:inline text-slate-700 dark:text-slate-200">
-                      外观主题
-                    </span>
-                  </span>
-                  <span className="text-[11px] xl:text-xs text-slate-500 dark:text-slate-400">
-                    {currentThemeOpt.shortLabel}
-                  </span>
-                </button>
-              </Tooltip>
-
-              <Tooltip
-                side="right"
                 content={
                   backupOverdue
-                    ? '系统设置 · 训练偏好、数据备份与迁移（距上次导出备份已超 7 天）、AI 密钥与关于'
-                    : '系统设置 · 训练偏好、数据备份与迁移、AI 密钥与关于'
+                    ? '系统设置 · 外观主题、训练偏好、数据备份与迁移（距上次备份已超 7 天）、AI 密钥与关于'
+                    : '系统设置 · 外观主题、训练偏好、数据备份与迁移、AI 密钥与关于'
                 }
               >
                 <button
@@ -697,16 +667,8 @@ export const App: React.FC = () => {
                 </span>
                 <button
                   type="button"
-                  onClick={handleCycleTheme}
-                  title={`当前主题：${currentThemeOpt.label}（点击切换）`}
-                  className="px-2 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-bold flex items-center gap-1 text-slate-700 dark:text-slate-200"
-                >
-                  <ThemeIcon className="w-3.5 h-3.5" />
-                </button>
-                <button
-                  type="button"
                   onClick={() => navigateHash('#/settings')}
-                  title="系统设置（偏好、备份与密钥）"
+                  title="系统设置（外观主题、偏好、备份与密钥）"
                   className={`relative p-1.5 rounded-xl border transition ${
                     activeTopTab === 'settings'
                       ? 'border-blue-600 bg-blue-600 text-white'
@@ -763,15 +725,6 @@ export const App: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  onClick={handleCycleTheme}
-                  title={`当前主题：${currentThemeOpt.label}（点击切换）`}
-                  className="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 font-bold hover:bg-slate-50 dark:hover:bg-slate-800 inline-flex items-center gap-1.5 text-xs"
-                >
-                  <ThemeIcon className="w-3.5 h-3.5" />
-                  <span className="hidden sm:inline">{currentThemeOpt.shortLabel}</span>
-                </button>
                 <button
                   type="button"
                   onClick={() => void handleCompleteActivePractice()}
@@ -846,8 +799,6 @@ export const App: React.FC = () => {
                     }}
                     onGoExplore={() => navigateHash('#/explore')}
                     externalKeyboardDetected={externalKeyboardDetected}
-                    themeMode={themeMode}
-                    onCycleTheme={handleCycleTheme}
                     onOpenStageZeroGuide={(mode) => setStageZeroModal({ open: true, mode })}
                     onJumpArenaModule={handleJumpFromCourseToPractice}
                     onRoadmapUpdated={() => void refreshPlan(true)}

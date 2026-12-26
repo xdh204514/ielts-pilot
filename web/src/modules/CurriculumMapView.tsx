@@ -24,7 +24,6 @@ import {
   loadStagePackV6,
   selfReportCambridgeStar3,
 } from '../db/db';
-import type { ThemeMode } from '../engine/theme';
 import { computeCourseUnlockState } from '../features/lesson/grading';
 import type {
   BookmarkScopeStageId,
@@ -46,8 +45,6 @@ interface CurriculumMapViewProps {
   onSetActiveLessonId: (lessonId: string | null) => void;
   onGoExplore?: () => void;
   externalKeyboardDetected?: boolean;
-  themeMode?: ThemeMode;
-  onCycleTheme?: () => void;
   onOpenStageZeroGuide: (mode: 'guide' | 'cat_quiz') => void;
   onJumpArenaModule: (
     mod: NonNullable<InteractiveLesson['arenaJumpModule']> | 'fsrs_review',
@@ -76,8 +73,6 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
   onSetActiveLessonId,
   onGoExplore,
   externalKeyboardDetected = false,
-  themeMode,
-  onCycleTheme,
   onOpenStageZeroGuide,
   onJumpArenaModule,
   onRoadmapUpdated,
@@ -231,8 +226,6 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
           currentStars={starsMap.get(activeFullLesson.lessonId) || 0}
           previewOnly={previewModeOnly || !isLessonUnlocked}
           externalKeyboardDetected={externalKeyboardDetected}
-          themeMode={themeMode}
-          onCycleTheme={onCycleTheme}
           onBackToMap={() => {
             setPreviewModeOnly(false);
             onSetActiveLessonId(null);

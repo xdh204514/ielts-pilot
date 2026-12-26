@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Check, Lock, Monitor, Moon, Paperclip, Star, Sun } from 'lucide-react';
+import { ArrowLeft, Check, Lock, Paperclip, Star } from 'lucide-react';
 import { Tooltip } from '../../components/Tooltip';
 import { stopAllAudio } from '../../engine/audioEngine';
 import { playErrorThud, playMilestoneChord } from '../../engine/soundEffects';
-import type { ThemeMode } from '../../engine/theme';
 import type { InteractiveLesson, LessonIndexEntry } from '../../types/curriculum';
 import { isLessonStepUnlocked, STEP_BIT } from './grading';
 import { Step1Slides } from './steps/Step1Slides';
@@ -19,8 +18,6 @@ export interface LessonPlayerProps {
   currentStars: 0 | 1 | 2 | 3;
   previewOnly?: boolean;
   externalKeyboardDetected?: boolean;
-  themeMode?: ThemeMode;
-  onCycleTheme?: () => void;
   onBackToMap: () => void;
   onOpenLessonBookmarks: () => void;
   onCompleteLesson: (
@@ -49,8 +46,6 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
   currentStars,
   previewOnly = false,
   externalKeyboardDetected = false,
-  themeMode = 'system',
-  onCycleTheme,
   onBackToMap,
   onOpenLessonBookmarks,
   onCompleteLesson,
@@ -228,23 +223,6 @@ export const LessonPlayer: React.FC<LessonPlayerProps> = ({
                 <span>资料 ({bookmarkCount})</span>
               </button>
             </Tooltip>
-            {onCycleTheme && (
-              <Tooltip side="bottom" content="切换外观主题（白天 / 黑夜 / 跟随系统）">
-                <button
-                  type="button"
-                  onClick={onCycleTheme}
-                  className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
-                >
-                  {themeMode === 'light' ? (
-                    <Sun className="w-3.5 h-3.5" />
-                  ) : themeMode === 'dark' ? (
-                    <Moon className="w-3.5 h-3.5" />
-                  ) : (
-                    <Monitor className="w-3.5 h-3.5" />
-                  )}
-                </button>
-              </Tooltip>
-            )}
           </div>
         </div>
       </header>
