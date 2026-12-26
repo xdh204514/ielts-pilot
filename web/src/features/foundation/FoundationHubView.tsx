@@ -847,7 +847,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   clinicView === 'phonetics' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
                 }`}
               >
-                🎧 辨音与重音速查（14 组 + 4 律）
+                🎧 辨音、音节与拼读原理（14 组 + 8 律）
               </button>
               <button
                 type="button"
@@ -872,7 +872,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="font-extrabold text-sm text-violet-900 dark:text-violet-200">
-                        最小对立音辨音与重音速查（14 组辨音 + 4 条重音律）
+                        最小对立音辨听、音节拼读原理与重音速查（14 组辨音 + 8 条规律）
                       </span>
                       {atomStatusMap.get('atom:clinic:phonetics_minimal_pairs')?.status === 'mastered' && (
                         <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">
@@ -881,7 +881,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                       )}
                     </div>
                     <p className="text-slate-600 dark:text-slate-300">
-                      精准攻克 /iː/ vs /ɪ/、/æ/ vs /e/、/θ/ vs /s/、/v/ vs /w/、-teen vs -ty 等 14 组高频辨音痛点，附 4 条音节重音速查卡。
+                      精准攻克 /iː/ vs /ɪ/、/æ/ vs /e/、/θ/ vs /s/、/v/ vs /w/、-teen vs -ty 等 14 组高频辨音痛点，附 4 条听音拼词底层音节原理 + 4 条重音定位律。
                     </p>
                   </div>
                   <button

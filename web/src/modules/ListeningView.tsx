@@ -10,6 +10,7 @@ import {
 } from '../db/db';
 import { isListeningZhSpoilerItem } from '../db/schema';
 import { playPronunciation } from '../engine/audioEngine';
+import { lookupWordSyllables } from '../engine/wordLookup';
 import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
 import {
   computePureCharDiff,
@@ -66,6 +67,25 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   const [needsRetype, setNeedsRetype] = useState(false);
   const [shakeError, setShakeError] = useState(false);
   const [diffFeedback, setDiffFeedback] = useState<PureSpellDiffResult | null>(null);
+  const [retypeSyllables, setRetypeSyllables] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!needsRetype || !diffFeedback) {
+      setRetypeSyllables(null);
+      return;
+    }
+    let alive = true;
+    const rawTarget = diffFeedback.segments
+      .filter((s) => s.type !== 'extra')
+      .map((s) => s.ch)
+      .join('');
+    void lookupWordSyllables(rawTarget).then((syl) => {
+      if (alive) setRetypeSyllables(syl);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [needsRetype, diffFeedback]);
 
   // Reflex latency & batch settlement metrics
   const promptShownAtRef = useRef<number>(Date.now());
@@ -788,6 +808,11 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                 );
               })}
             </div>
+            {retypeSyllables && (
+              <div className="font-mono text-xs text-violet-700 dark:text-violet-300 font-bold">
+                ✂️ 音节切拍参考：{retypeSyllables}
+              </div>
+            )}
             <div className="font-semibold text-slate-800 dark:text-slate-200">
               🔊 已重播正确读音（{diffFeedback.reasons.join(' · ')}），请对照上方字母完整敲对一遍继续
             </div>

@@ -444,3 +444,22 @@ export async function lookupEnglishWord(rawToken: string): Promise<WordLookupRes
     resolveRootInfoSync(res.headword, rootIndex) || resolveRootInfoSync(clean, rootIndex);
   return rootInfo ? { ...res, rootInfo } : res;
 }
+
+/**
+ * Looks up stressed syllable breakdown (e.g. `a·BAN·don`, `ac·CU·rate·ly`) from the cached
+ * offline dictionary (`lookup_dict.json`). Returns `null` for monosyllables or unknown tokens.
+ */
+export async function lookupWordSyllables(rawToken: string): Promise<string | null> {
+  const clean = sanitizeLookupToken(rawToken);
+  if (!clean || /\s/.test(clean)) return null;
+  try {
+    const dict = await loadLookupDictionary();
+    const res = resolveWordSync(clean, dict);
+    if (res?.syllables && res.syllables.includes('·')) {
+      return res.syllables;
+    }
+  } catch {
+    // Non-critical scaffold fallback
+  }
+  return null;
+}

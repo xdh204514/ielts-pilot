@@ -10,7 +10,7 @@ import {
 } from '../../db/db';
 import { playPronunciation } from '../../engine/audioEngine';
 import { playKeyClick, playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
-import { lookupRootInfo } from '../../engine/wordLookup';
+import { lookupRootInfo, lookupWordSyllables } from '../../engine/wordLookup';
 import type { ReadingVocabItem } from '../../types/pack';
 import type { RootLookupEntry } from '../../types/v8';
 
@@ -95,6 +95,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
   const [idx, setIdx] = useState(0);
   const [revealedForgot, setRevealedForgot] = useState(false);
   const [revealedRoot, setRevealedRoot] = useState<RootLookupEntry | null>(null);
+  const [revealedSyllables, setRevealedSyllables] = useState<string | null>(null);
   const [sessionKnown, setSessionKnown] = useState(0);
   const [sessionForgot, setSessionForgot] = useState(0);
   const [flashPrev, setFlashPrev] = useState<{ item: ReadingVocabItem; undone: boolean } | null>(null);
@@ -110,6 +111,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
       setIdx(0);
       setRevealedForgot(false);
       setRevealedRoot(null);
+      setRevealedSyllables(null);
       setSessionKnown(0);
       setSessionForgot(0);
       setFlashPrev(null);
@@ -192,8 +194,12 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
     if (!currentItem || revealedForgot) return;
     playKeyClick();
     await recordVocabScreening(currentItem.itemId, tier, 'forgot');
-    const rootInfo = await enrollWordToFsrs(currentItem, `快筛入库 · ${currentItem.chapterTitle}`);
+    const [rootInfo, syl] = await Promise.all([
+      enrollWordToFsrs(currentItem, `快筛入库 · ${currentItem.chapterTitle}`),
+      lookupWordSyllables(currentItem.word),
+    ]);
     setRevealedRoot(rootInfo);
+    setRevealedSyllables(syl);
     setRevealedForgot(true);
     setSessionForgot((v) => v + 1);
   }, [currentItem, enrollWordToFsrs, revealedForgot, tier]);
@@ -201,6 +207,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
   const handleNextAfterForgot = useCallback(async () => {
     setRevealedForgot(false);
     setRevealedRoot(null);
+    setRevealedSyllables(null);
     const nextIdx = idx + 1;
     setIdx(nextIdx);
     if (nextIdx >= sessionQueue.length) {
@@ -452,11 +459,21 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
                 data-screener-forgot-reveal="true"
                 className="space-y-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 animate-fade-up"
               >
-                <div className="text-base font-extrabold text-slate-900 dark:text-white">
-                  <span className="font-mono text-blue-600 dark:text-blue-400 mr-2">
-                    {currentItem.pos}
+                <div className="flex flex-wrap items-center gap-2 text-base font-extrabold text-slate-900 dark:text-white">
+                  <span>
+                    <span className="font-mono text-blue-600 dark:text-blue-400 mr-2">
+                      {currentItem.pos}
+                    </span>
+                    {currentItem.zh}
                   </span>
-                  {currentItem.zh}
+                  {revealedSyllables && (
+                    <span
+                      data-screener-syllables="true"
+                      className="text-xs px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/25 text-violet-700 dark:text-violet-300 font-mono font-bold"
+                    >
+                      ✂️ {revealedSyllables}
+                    </span>
+                  )}
                 </div>
                 {currentItem.exampleEn && (
                   <div className="text-xs text-slate-600 dark:text-slate-300 space-y-0.5">

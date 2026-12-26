@@ -129,7 +129,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
               subTab === 'stress' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
             }`}
           >
-            4 条音节重音速查卡
+            {pack.stressCards.length} 条音节拼读与重音原理
           </button>
         </div>
       </div>
@@ -209,69 +209,100 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
         </div>
       )}
 
-      {subTab === 'stress' && (
-        <div data-stress-quick-cards="true" className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          {pack.stressCards.map((card) => (
-            <div
-              key={card.cardId}
-              className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3"
-            >
-              <div className="space-y-1">
-                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                  {card.title}
-                </h3>
-                <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {card.ruleSummary}
-                </p>
-              </div>
-
-              <div className="space-y-2">
-                {card.examples.map((ex, idx) => (
-                  <div
-                    key={idx}
-                    className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5"
-                  >
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={() =>
-                          playPronunciation({ text: ex.leftWord, rate: 0.9, accent: 'en-GB' })
-                        }
-                        className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-left transition"
-                      >
-                        <div className="flex items-center justify-between gap-1 font-extrabold text-slate-900 dark:text-white">
-                          <span>{ex.leftLabel}</span>
-                          <Volume2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                        </div>
-                        <div className="font-mono text-[11px] text-slate-500">{ex.leftIpa}</div>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          playPronunciation({ text: ex.rightWord, rate: 0.9, accent: 'en-GB' })
-                        }
-                        className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-left transition"
-                      >
-                        <div className="flex items-center justify-between gap-1 font-extrabold text-slate-900 dark:text-white">
-                          <span>{ex.rightLabel}</span>
-                          <Volume2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-                        </div>
-                        <div className="font-mono text-[11px] text-slate-500">{ex.rightIpa}</div>
-                      </button>
-                    </div>
-                    <div className="text-[11px] text-slate-500">{ex.noteZh}</div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="p-2.5 rounded-xl bg-amber-500/8 border border-amber-500/25 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed">
-                🎯 <strong>实战提醒：</strong>
-                {card.examTip}
-              </div>
+      {subTab === 'stress' && (() => {
+        const syllablePrincipleCards = pack.stressCards.filter((c) => c.cardId.startsWith('syl_'));
+        const stressPositionCards = pack.stressCards.filter((c) => !c.cardId.startsWith('syl_'));
+        const renderRuleCard = (card: V8ClinicPhoneticsPack['stressCards'][number]) => (
+          <div
+            key={card.cardId}
+            className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3"
+          >
+            <div className="space-y-1">
+              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                {card.title}
+              </h3>
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
+                {card.ruleSummary}
+              </p>
             </div>
-          ))}
-        </div>
-      )}
+
+            <div className="space-y-2">
+              {card.examples.map((ex, idx) => (
+                <div
+                  key={idx}
+                  className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5"
+                >
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        playPronunciation({ text: ex.leftWord, rate: 0.9, accent: 'en-GB' })
+                      }
+                      className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-left transition"
+                    >
+                      <div className="flex items-center justify-between gap-1 font-extrabold text-slate-900 dark:text-white">
+                        <span>{ex.leftLabel}</span>
+                        <Volume2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      </div>
+                      <div className="font-mono text-[11px] text-slate-500">{ex.leftIpa}</div>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        playPronunciation({ text: ex.rightWord, rate: 0.9, accent: 'en-GB' })
+                      }
+                      className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-left transition"
+                    >
+                      <div className="flex items-center justify-between gap-1 font-extrabold text-slate-900 dark:text-white">
+                        <span>{ex.rightLabel}</span>
+                        <Volume2 className="w-3.5 h-3.5 text-blue-600 shrink-0" />
+                      </div>
+                      <div className="font-mono text-[11px] text-slate-500">{ex.rightIpa}</div>
+                    </button>
+                  </div>
+                  <div className="text-[11px] text-slate-500">{ex.noteZh}</div>
+                </div>
+              ))}
+            </div>
+
+            <div className="p-2.5 rounded-xl bg-amber-500/8 border border-amber-500/25 text-[11px] text-amber-900 dark:text-amber-200 leading-relaxed">
+              🎯 <strong>实战提醒：</strong>
+              {card.examTip}
+            </div>
+          </div>
+        );
+
+        return (
+          <div data-stress-quick-cards="true" className="space-y-6 text-xs">
+            {syllablePrincipleCards.length > 0 && (
+              <div className="space-y-3">
+                <div className="p-3.5 rounded-2xl border border-indigo-500/25 bg-indigo-50/60 dark:bg-indigo-950/20 space-y-1">
+                  <div className="text-sm font-extrabold text-indigo-900 dark:text-indigo-200">
+                    ✂️ 第一部分：听音拼词 4 条音节底层原理
+                  </div>
+                  <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                    先花 3 分钟理解「为什么这样切音节与推出拼写」；之后在 FSRS 复习翻面、快筛或听写核对后看到 <strong>✂️ 音节切分</strong> 标签，每次都会自动强化这套肌肉记忆。
+                  </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {syllablePrincipleCards.map(renderRuleCard)}
+                </div>
+              </div>
+            )}
+
+            {stressPositionCards.length > 0 && (
+              <div className="space-y-3">
+                <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100 px-0.5">
+                  🎵 第二部分：4 条多音节重音定位律
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {stressPositionCards.map(renderRuleCard)}
+                </div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 };

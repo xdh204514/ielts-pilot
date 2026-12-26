@@ -1,11 +1,11 @@
 {
   "packId": "v8_clinic_phonetics",
   "atomId": "atom:clinic:phonetics_minimal_pairs",
-  "title": "最小对立音辨音与重音速查诊所",
-  "subtitle": "14 组高频易混音素对立辨听 + 4 条音节重音速查律（复用 MinimalPairDrill，合成语音标注 Kokoro）",
+  "title": "最小对立音辨听、音节拼读原理与重音速查",
+  "subtitle": "14 组高频辨音对立练 + 4 条听音拼词底层音节原理 + 4 条多音节重音定位律",
   "totalGroups": 14,
   "totalPairs": 56,
-  "totalStressCards": 4,
+  "totalStressCards": 8,
   "spriteLessonId": "clinic_minimal_pairs",
   "spriteStageId": "v8",
   "groups": [
@@ -642,6 +642,146 @@
   ],
   "stressCards": [
     {
+      "cardId": "syl_01",
+      "title": "原理 1 · 元音定拍：听出几个元音核，就有几段拼写",
+      "ruleSummary": "英文每个音节必须包含至少一个元音核（a / e / i / o / u 或元音组合），词尾不发音的静音 e 不占拍。拼长词先用耳朵数清拍子，按拍逐段写，绝不漏掉中间弱读元音。",
+      "examTip": "雅思高频丢分词 environment（4 拍 en·vi·ron·ment）和 government（3 拍 gov·ern·ment）漏写 n，本质就是没按拍子拆写。",
+      "examples": [
+        {
+          "leftLabel": "en·VI·ron·ment (4 拍)",
+          "leftWord": "environment",
+          "leftIpa": "/ɪnˈvaɪrənmənt/",
+          "rightLabel": "gov·ERN·ment (3 拍)",
+          "rightWord": "government",
+          "rightIpa": "/ˈɡʌvənmənt/",
+          "noteZh": "按拍写清第 3 拍 ron / 第 2 拍 ern，再也不漏 n"
+        },
+        {
+          "leftLabel": "ac·CU·rate·ly (4 拍)",
+          "leftWord": "accurately",
+          "leftIpa": "/ˈækjərətli/",
+          "rightLabel": "in·TER·na·tion·al (5 拍)",
+          "rightWord": "international",
+          "rightIpa": "/ˌɪntəˈnæʃənəl/",
+          "noteZh": "超长词拆成 4~5 块短拼音，记忆难度立刻降维"
+        },
+        {
+          "leftLabel": "tem·PE·ra·ture (4 拍)",
+          "leftWord": "temperature",
+          "leftIpa": "/ˈtemprətʃə/",
+          "rightLabel": "veg·E·ta·ble (4 拍)",
+          "rightWord": "vegetable",
+          "rightIpa": "/ˈvedʒtəbəl/",
+          "noteZh": "口语常吞音的中间弱读拍，按原音节结构写绝不漏字母"
+        }
+      ]
+    },
+    {
+      "cardId": "syl_02",
+      "title": "原理 2 · 开音节读本音、闭音节读短音（一次打通双写规律）",
+      "ruleSummary": "元音被辅音“关在里面”（闭音节）读短音；元音敞开或词尾加静音 e（开音节）读字母本音。这就是为什么 hop 变 hopped 要双写 p（关住 o 保短音），而 hope 变 hoped 单写 p（保长音）。",
+      "examTip": "懂了开闭音节，既能听音反推结尾有没有 e（plan vs plane），也能彻底理解 1-1-1 词尾双写辅音的底层逻辑。",
+      "examples": [
+        {
+          "leftLabel": "闭音节 plan (/æ/)",
+          "leftWord": "plan",
+          "leftIpa": "/plæn/",
+          "rightLabel": "开音节 plane (/eɪ/)",
+          "rightWord": "plane",
+          "rightIpa": "/pleɪn/",
+          "noteZh": "词尾静音 e 拉长元音，使其读字母 A 的本音 /eɪ/"
+        },
+        {
+          "leftLabel": "闭音节 bit (/ɪ/)",
+          "leftWord": "bit",
+          "leftIpa": "/bɪt/",
+          "rightLabel": "开音节 bite (/aɪ/)",
+          "rightWord": "bite",
+          "rightIpa": "/baɪt/",
+          "noteZh": "加静音 e 后，短音 /ɪ/ 变为字母 I 本音 /aɪ/"
+        },
+        {
+          "leftLabel": "hop → hopped (双写)",
+          "leftWord": "hopped",
+          "leftIpa": "/hɒpt/",
+          "rightLabel": "hope → hoped (单写)",
+          "rightWord": "hoped",
+          "rightIpa": "/həʊpt/",
+          "noteZh": "双写辅音是为了把前一个元音锁回闭音节、保住短音"
+        }
+      ]
+    },
+    {
+      "cardId": "syl_03",
+      "title": "原理 3 · 两辅音切中间（VCCV），单辅音归后面（VCV）",
+      "ruleSummary": "两个元音之间夹 2 个辅音（VCCV）时，通常从中间切开，前拍变闭音节读短音；只夹 1 个辅音（VCV）时，辅音多归后一拍，前拍变开音节读长音。",
+      "examTip": "听写陌生双音节词时，听出第一拍是短元音（如 hap·pen / rab·bit），往往暗示后面有双辅音或两个辅音字母。",
+      "examples": [
+        {
+          "leftLabel": "VCCV: hap·pen (短 /æ/)",
+          "leftWord": "happen",
+          "leftIpa": "/ˈhæpən/",
+          "rightLabel": "VCV: pa·per (长 /eɪ/)",
+          "rightWord": "paper",
+          "rightIpa": "/ˈpeɪpə/",
+          "noteZh": "双 p 切中间让 hap 闭口读短音；单 p 归后让 pa 开口读长音"
+        },
+        {
+          "leftLabel": "VCCV: rab·bit (短 /æ/)",
+          "leftWord": "rabbit",
+          "leftIpa": "/ˈræbɪt/",
+          "rightLabel": "VCV: ti·ger (长 /aɪ/)",
+          "rightWord": "tiger",
+          "rightIpa": "/ˈtaɪɡə/",
+          "noteZh": "同样适用于双写名词与常见双音节实词拼写反推"
+        },
+        {
+          "leftLabel": "VCCV: sys·tem (短 /ɪ/)",
+          "leftWord": "system",
+          "leftIpa": "/ˈsɪstəm/",
+          "rightLabel": "VCV: stu·dent (长 /uː/)",
+          "rightWord": "student",
+          "rightIpa": "/ˈstjuːdənt/",
+          "noteZh": "两个不同辅音 s-t 一样切中间；单辅音 d 归后拍"
+        }
+      ]
+    },
+    {
+      "cardId": "syl_04",
+      "title": "原理 4 · 高频前缀与后缀当“整块积木”写，不逐字母猜",
+      "ruleSummary": "学术长词 70% 由固定前缀（re- / con- / pre- / un- / ex-）与固定后缀积木拼装而成。听见特定尾音直接整块落笔，无需逐个字母拼凑。",
+      "examTip": "听到 /ʃən/ 优先落笔 -tion（或 -sion），听到 /mənt/ 写 -ment，听到 /əbəl/ 写 -able/-ible，配合词卡背面音节切分几次就成肌肉记忆。",
+      "examples": [
+        {
+          "leftLabel": "in·for·MA·tion (-tion)",
+          "leftWord": "information",
+          "leftIpa": "/ˌɪnfəˈmeɪʃən/",
+          "rightLabel": "de·CI·sion (-sion)",
+          "rightWord": "decision",
+          "rightIpa": "/dɪˈsɪʒən/",
+          "noteZh": "尾音 /ʃən/ /ʒən/ 固定对应 -tion / -sion 积木块"
+        },
+        {
+          "leftLabel": "de·VEL·op·ment (-ment)",
+          "leftWord": "development",
+          "leftIpa": "/dɪˈveləpmənt/",
+          "rightLabel": "re·QUIRE·ment (-ment)",
+          "rightWord": "requirement",
+          "rightIpa": "/rɪˈkwaɪəmənt/",
+          "noteZh": "动词词干 + -ment 整块拼接，词尾静音 e 直接保留"
+        },
+        {
+          "leftLabel": "re·LI·a·ble (-able)",
+          "leftWord": "reliable",
+          "leftIpa": "/rɪˈlaɪəbəl/",
+          "rightLabel": "ac·CES·si·ble (-ible)",
+          "rightWord": "accessible",
+          "rightIpa": "/əkˈsesəbəl/",
+          "noteZh": "形容词常见积木尾 -able / -ible 整体记忆最省力"
+        }
+      ]
+    },
+    {
       "cardId": "stress_01",
       "title": "律 1 · 双音节同形异音：名重前、动重后",
       "ruleSummary": "许多学术高频双音节词做名词/形容词时重音在第 1 音节，做动词时重音后移至第 2 音节，听力中靠重音即可秒辨词性。",
@@ -823,5 +963,5 @@
     "license": "CC-BY-SA-4.0",
     "verifiedAt": "2026-12-27"
   },
-  "version": "8.0.0-eaad8bb20f39a0da"
+  "version": "8.0.0-89885c6a463f091b"
 }

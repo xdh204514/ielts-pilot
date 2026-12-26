@@ -454,15 +454,15 @@ describe('V8.2 A3: Monthly Growth Review Card & Safari Delayed Revoke', () => {
 });
 
 describe('V8.2 A4: Phonetics Clinic Pack Schema & Integrity', () => {
-  it('validates generated web/public/packs/v8/clinic_phonetics.json (14 groups + 4 stress cards)', () => {
+  it('validates generated web/public/packs/v8/clinic_phonetics.json (14 groups + 8 syllable/stress cards)', () => {
     const packPath = path.resolve(process.cwd(), 'public/packs/v8/clinic_phonetics.json');
     expect(fs.existsSync(packPath)).toBe(true);
     const raw = JSON.parse(fs.readFileSync(packPath, 'utf-8'));
     const parsed = V8ClinicPhoneticsPackSchema.parse(raw);
     expect(parsed.totalGroups).toBe(14);
     expect(parsed.groups.length).toBe(14);
-    expect(parsed.totalStressCards).toBe(4);
-    expect(parsed.stressCards.length).toBe(4);
+    expect(parsed.totalStressCards).toBe(8);
+    expect(parsed.stressCards.length).toBe(8);
     expect(parsed.atomId).toBe('atom:clinic:phonetics_minimal_pairs');
   });
 });

@@ -31,7 +31,7 @@ import {
   SEMANTIC_TOKENS,
   UNIFIED_TOPIC_LIST,
 } from '../engine/semanticTokens';
-import { lookupRootInfo } from '../engine/wordLookup';
+import { lookupRootInfo, lookupWordSyllables } from '../engine/wordLookup';
 import type { RootLookupEntry } from '../types/v8';
 import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
 import { computePureCharDiff, isAnswerAccepted, type PureSpellDiffResult } from '../engine/spellDiff';
@@ -189,6 +189,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const [showSpellHint, setShowSpellHint] = useState(false);
   const [showClozeHint, setShowClozeHint] = useState(false);
   const [liveRootInfo, setLiveRootInfo] = useState<RootLookupEntry | null>(null);
+  const [liveSyllables, setLiveSyllables] = useState<string | null>(null);
   const [showMySentenceEditor, setShowMySentenceEditor] = useState(false);
   const [mySentenceDraft, setMySentenceDraft] = useState('');
   const [savingMySentence, setSavingMySentence] = useState(false);
@@ -301,15 +302,17 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     setShowSpellHint(false);
     setShowClozeHint(false);
     setLiveRootInfo(null);
+    setLiveSyllables(null);
     setShowMySentenceEditor(false);
     setMySentenceDraft(currentCard?.snapshot.mySentence || '');
     setSavingMySentence(false);
   }, [currentCard?.cardId]);
 
-  // Hydrate root lookup index STRICTLY AFTER flip (`flipped === true` per ADR-06 / Guardrails §1.1)
+  // Hydrate root & syllable scaffolds STRICTLY AFTER flip (`flipped === true` per ADR-06 / Guardrails §1.1)
   useEffect(() => {
     if (!flipped || !currentCard || isConceptCard) {
       setLiveRootInfo(null);
+      setLiveSyllables(null);
       return;
     }
     let alive = true;
@@ -317,6 +320,17 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     void lookupRootInfo(targetWord).then((info) => {
       if (alive) setLiveRootInfo(info ?? null);
     });
+    const presetSyl =
+      currentCard.snapshot.syllables && currentCard.snapshot.syllables.length > 1
+        ? currentCard.snapshot.syllables.join('·')
+        : null;
+    if (presetSyl) {
+      setLiveSyllables(presetSyl);
+    } else {
+      void lookupWordSyllables(targetWord).then((syl) => {
+        if (alive) setLiveSyllables(syl);
+      });
+    }
     return () => {
       alive = false;
     };
@@ -1045,6 +1059,15 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     {currentCard.snapshot.phonetic && (
                       <span className="text-sm font-mono text-slate-500">
                         {currentCard.snapshot.phonetic}
+                      </span>
+                    )}
+                    {liveSyllables && (
+                      <span
+                        data-fsrs-syllables-back="true"
+                        title="按音节切拍拼写脚手架（大写表示主重读音节）"
+                        className="text-xs px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/25 text-violet-700 dark:text-violet-300 font-mono font-bold"
+                      >
+                        ✂️ {liveSyllables}
                       </span>
                     )}
                     {currentCard.snapshot.pos && (

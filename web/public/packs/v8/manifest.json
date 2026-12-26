@@ -13,7 +13,7 @@
     "root_lookup_index": "8.0.0-aaa47f2ddf3d24d9",
     "roots_drills": "8.0.0-e474c28454117642",
     "clinic_output_cards": "8.0.0-448a3fffac022530",
-    "clinic_phonetics": "8.0.0-eaad8bb20f39a0da",
+    "clinic_phonetics": "8.0.0-89885c6a463f091b",
     "graded_reading": "8.1.0-a17d0fbf8cdff2d1",
     "academic_listening": "v8.2-53fcebac"
   },
@@ -571,7 +571,7 @@
       "atomId": "atom:clinic:phonetics_minimal_pairs",
       "domain": "clinic",
       "group": "phonetics_clinic",
-      "title": "最小对立音辨音与重音速查诊所",
+      "title": "最小对立音辨听、音节拼读原理与重音速查",
       "catExemptDim": "listening",
       "catExemptMinCefr": 3
     }
@@ -601,5 +601,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-6b9b0950c17ab6f7"
+  "version": "8.0.0-1f22fd1bdc0e533a"
 }

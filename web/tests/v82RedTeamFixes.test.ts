@@ -16,6 +16,7 @@ import {
 import { isListeningZhSpoilerItem } from '../src/db/schema';
 import { buildOrUpdateDailyPlan } from '../src/engine/localPlannerL0';
 import { UNIFIED_TOPIC_LIST } from '../src/engine/semanticTokens';
+import { injectLookupDictForTests } from '../src/engine/wordLookup';
 import { FsrsView } from '../src/modules/FsrsView';
 import { SpeakingView } from '../src/modules/SpeakingView';
 import {
@@ -665,5 +666,73 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
       { mode: 'deck_list', cardType: 'rule' },
       { mode: 'deck_list', cardType: 'spell' },
     ]);
+  });
+
+  it('V8.2.7 Syllable Principles & Post-Reveal Scaffold: clinic_phonetics has 4 syl + 4 stress cards and FsrsView reveals syllable breakdown strictly AFTER flip', async () => {
+    const phoneticsPath = path.resolve(process.cwd(), 'public/packs/v8/clinic_phonetics.json');
+    const phonetics = JSON.parse(fs.readFileSync(phoneticsPath, 'utf-8')) as {
+      totalStressCards: number;
+      stressCards: Array<{ cardId: string; title: string }>;
+    };
+    expect(phonetics.totalStressCards).toBe(8);
+    expect(phonetics.stressCards.filter((c) => c.cardId.startsWith('syl_')).length).toBe(4);
+    expect(phonetics.stressCards.filter((c) => c.cardId.startsWith('stress_')).length).toBe(4);
+
+    injectLookupDictForTests({
+      version: 'test-v827',
+      entries: {
+        environment: {
+          p: '/ɪnˈvaɪrənmənt/',
+          s: 'en·VI·ron·ment',
+          pos: 'n.',
+          zh: '环境',
+          cefr: 'B1',
+        },
+      },
+      inflections: {},
+    });
+
+    await addOrGetFsrsCard({
+      itemId: 'lex:read:environment',
+      source: 'Unit 01',
+      cardType: 'vocab',
+      dueOffsetMs: -1000,
+      snapshot: {
+        word: 'environment',
+        cardKind: 'reading_synonym',
+        prompt: 'environment',
+        answers: ['环境'],
+        zhHint: '环境',
+      },
+    });
+
+    await act(async () => {
+      root!.render(
+        React.createElement(FsrsView, {
+          useSoftKeyboard: false,
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi();
+
+    // Strictly hidden before flip!
+    expect(host!.querySelector('[data-fsrs-syllables-back="true"]')).toBeNull();
+    expect(host!.textContent).not.toContain('en·VI·ron·ment');
+
+    // Revealed strictly after flip!
+    const flipBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('点此翻面核对答案')
+    );
+    expect(flipBtn).toBeTruthy();
+    await act(async () => {
+      flipBtn!.click();
+    });
+    await flushUi();
+    expect(host!.querySelector('[data-fsrs-syllables-back="true"]')?.textContent).toContain(
+      'en·VI·ron·ment'
+    );
+
+    injectLookupDictForTests(null);
   });
 });

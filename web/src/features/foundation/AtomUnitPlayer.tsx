@@ -33,6 +33,7 @@ import { shuffleOptions } from '../../engine/shuffle';
 import { playErrorThud, playMilestoneChord, playSuccessDing } from '../../engine/soundEffects';
 import { isAnswerAccepted } from '../../engine/spellDiff';
 import { formatMaskedWordHint } from '../../engine/spellingRamp';
+import { lookupWordSyllables } from '../../engine/wordLookup';
 import type { ListeningItem } from '../../types/pack';
 import type { ClinicOutputCard, ClinicSpellingUnit } from '../../types/v8';
 
@@ -131,6 +132,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
   const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
   const [typedSpell, setTypedSpell] = useState('');
   const [submittedSpell, setSubmittedSpell] = useState<{ ok: boolean; userVal: string } | null>(null);
+  const [revealedSpellSyllables, setRevealedSpellSyllables] = useState<string | null>(null);
   const [results, setResults] = useState<Array<{ id: string; ok: boolean; missedItem?: ListeningItem }>>([]);
 
   // Step 3 settlement summary
@@ -195,6 +197,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
     setSelectedOpt(null);
     setTypedSpell('');
     setSubmittedSpell(null);
+    setRevealedSpellSyllables(null);
   }, [itemIdx, step, atomId]);
 
   const activeDiagram = loaded
@@ -353,6 +356,9 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
   const handleSubmitSpelling = async () => {
     if (!currentSpellItem || submittedSpell !== null) return;
     const ok = isAnswerAccepted(currentSpellItem.answers, typedSpell);
+    void lookupWordSyllables(currentSpellItem.word).then((syl) => {
+      setRevealedSpellSyllables(syl);
+    });
     setSubmittedSpell({ ok, userVal: typedSpell });
     await recordItemOutcome({
       itemId: currentSpellItem.itemId,
@@ -868,10 +874,20 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                     <div className="font-extrabold">
                       {submittedSpell.ok ? '✅ 拼写完全正确！' : '❌ 拼写有误，已记入错词待沉淀：'}
                     </div>
-                    <div className="font-mono text-sm">
-                      标准拼写：<strong>{currentSpellItem.word}</strong>{' '}
+                    <div className="flex flex-wrap items-center gap-2 font-mono text-sm">
+                      <span>
+                        标准拼写：<strong>{currentSpellItem.word}</strong>
+                      </span>
                       {currentSpellItem.phonetic && (
                         <span className="text-slate-500">{currentSpellItem.phonetic}</span>
+                      )}
+                      {revealedSpellSyllables && (
+                        <span
+                          data-clinic-spell-syllables="true"
+                          className="text-xs px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/25 text-violet-700 dark:text-violet-300 font-bold"
+                        >
+                          ✂️ {revealedSpellSyllables}
+                        </span>
                       )}
                     </div>
                   </div>
