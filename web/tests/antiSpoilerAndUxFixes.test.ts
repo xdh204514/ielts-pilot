@@ -17,10 +17,9 @@ import {
   getCatSessionProgress,
   pickCurrentCatQuestion,
 } from '../src/engine/catPlacementEngine';
-import { DictationDrill } from '../src/features/lesson/drills/DictationDrill';
-import { Step2Syllables } from '../src/features/lesson/steps/Step2Syllables';
+import { DictationDrill } from '../src/features/drills/DictationDrill';
 import { FirstDayPlacementCard } from '../src/features/onboarding/FirstDayPlacementCard';
-import type { CurriculumManifestV6, InteractiveLesson } from '../src/types/curriculum';
+import type { V8CatPlacementPack, V8Manifest } from '../src/types/v8';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -30,7 +29,7 @@ function readJson<T>(relPath: string): T {
   return JSON.parse(fs.readFileSync(path.join(PACKS_DIR, relPath), 'utf-8')) as T;
 }
 
-describe('Anti-spoiler defaults, placement context/progress, Step2 preview, and chunk recovery', () => {
+describe('Anti-spoiler defaults, placement context/progress, DictationDrill & chunk recovery (V8)', () => {
   let container: HTMLDivElement;
   let root: Root | null = null;
 
@@ -109,14 +108,15 @@ describe('Anti-spoiler defaults, placement context/progress, Step2 preview, and 
     expect(input!.placeholder).toBe('N__');
   });
 
-  it('FirstDayPlacementCard renders subText sentence and x/y progress (1 / 12~16)', async () => {
-    const manifest = readJson<CurriculumManifestV6>('v6/manifest.json');
+  it('FirstDayPlacementCard renders subText sentence and x/y progress (1 / 12~16) from v8/cat_placement.json', async () => {
+    const manifest = readJson<V8Manifest>('v8/manifest.json');
+    const catPack = readJson<V8CatPlacementPack>('v8/cat_placement.json');
     await act(async () => {
       root = createRoot(container);
       root.render(
         React.createElement(FirstDayPlacementCard, {
-          curriculum: manifest,
-          dailyMinutes: 30,
+          manifest,
+          initialBank: catPack.questions,
           onSkipPlacement: async () => {},
           onCompletePlacement: async () => {},
         })
@@ -124,7 +124,7 @@ describe('Anti-spoiler defaults, placement context/progress, Step2 preview, and 
     });
 
     const startQuizBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('做几道快速摸底题')
+      b.textContent?.includes('开始 4D 自适应摸底')
     );
     expect(startQuizBtn).toBeTruthy();
 
@@ -132,16 +132,14 @@ describe('Anti-spoiler defaults, placement context/progress, Step2 preview, and 
       startQuizBtn!.click();
     });
 
-    // Must show x / y progress and the English subText sentence of the picked B1 vocab question
     expect(container.textContent).toContain('第 1 / 12~16 题');
     expect(container.textContent).toContain('维度 1/4');
-    // Every placement question in manifest has an English subText rendered inside font-serif card
     const subTextBox = container.querySelector('.font-serif');
     expect(subTextBox?.textContent?.trim().length).toBeGreaterThan(15);
   });
 
   it('getCatSessionProgress tightens denominator accurately as dimensions complete', () => {
-    const manifest = readJson<CurriculumManifestV6>('v6/manifest.json');
+    const catPack = readJson<V8CatPlacementPack>('v8/cat_placement.json');
     let state = createInitialCatSession(42);
     const p0 = getCatSessionProgress(state);
     expect(p0.current).toBe(1);
@@ -149,9 +147,8 @@ describe('Anti-spoiler defaults, placement context/progress, Step2 preview, and 
     expect(p0.maxTotal).toBe(16);
     expect(p0.totalLabel).toBe('12~16');
 
-    // Answer 3 questions incorrectly at A2/B1 -> finishes dim 0 early (3 Qs)
     for (let i = 0; i < 3; i++) {
-      const q = pickCurrentCatQuestion(manifest.placementBank, state)!;
+      const q = pickCurrentCatQuestion(catPack.questions, state)!;
       state = advanceCatSession(state, q, false, false);
     }
     const pAfterDim1 = getCatSessionProgress(state);
@@ -159,40 +156,6 @@ describe('Anti-spoiler defaults, placement context/progress, Step2 preview, and 
     expect(pAfterDim1.dimNumber).toBe(2);
     expect(pAfterDim1.minTotal).toBe(12);
     expect(pAfterDim1.maxTotal).toBe(15);
-  });
-
-  it('Step2Syllables does NOT pre-solve words on mount even when isStepAlreadyDone=true and hides morphemeTip by default', async () => {
-    const stage1 = readJson<{ lessons: InteractiveLesson[] }>('v6/stage_1.json');
-    const l12 = stage1.lessons.find((l) => l.lessonId === 'L1.2')!;
-    const firstVocab = l12.vocabDrills[0];
-
-    await act(async () => {
-      root = createRoot(container);
-      root.render(
-        React.createElement(Step2Syllables, {
-          lesson: l12,
-          attemptSeed: 'seed_preview',
-          isStepAlreadyDone: true,
-          onBackStep1: () => {},
-          onStepComplete: () => {},
-          onNotify: () => {},
-        })
-      );
-    });
-
-    // Must NOT show already-solved banner on entry
-    expect(container.textContent).not.toContain('音节拼装成功');
-    // Morpheme tip must be hidden until toggled
-    expect(container.textContent).not.toContain(firstVocab.morphemeTip);
-
-    const tipBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('查看词根助记')
-    );
-    expect(tipBtn).toBeTruthy();
-    await act(async () => {
-      tipBtn!.click();
-    });
-    expect(container.textContent).toContain(firstVocab.morphemeTip);
   });
 
   it('DictationDrill hides phoneticTip by default until toggled', async () => {

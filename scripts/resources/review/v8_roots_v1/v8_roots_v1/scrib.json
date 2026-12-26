@@ -1,0 +1,44 @@
+{
+  "itemId": "scrib",
+  "contentHash": "e9e7335615ed3ff20dacec21f3c92f7bdcec71c8ad70d5d3f934b138f5ca3ed3",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词源切分正确（含 man + script 构词），例句自然，干扰项与提示设计得当。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "scrib",
+            "reasons": [
+              "词源切分正确（含 man + script 构词），例句自然，干扰项与提示设计得当。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

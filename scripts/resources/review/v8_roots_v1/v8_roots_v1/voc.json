@@ -1,0 +1,44 @@
+{
+  "itemId": "voc",
+  "contentHash": "c7990b408f4e48fe65e5975efda37865027b2c431c6f307048485b14b7a880eb",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "Etymology formulas (`e- + vok`, `pro- + vok`, `re- + vok`, `ad- + voc + -ate`), natural British English (`driving licence`, `offences`), unambiguous answers, plausible distractors, plain-Chinese explanations, and non-spoiler hints all meet the spec."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 98,
+          "raw": {
+            "fix": "",
+            "id": "voc",
+            "reasons": [
+              "Etymology formulas (`e- + vok`, `pro- + vok`, `re- + vok`, `ad- + voc + -ate`), natural British English (`driving licence`, `offences`), unambiguous answers, plausible distractors, plain-Chinese explanations, and non-spoiler hints all meet the spec."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

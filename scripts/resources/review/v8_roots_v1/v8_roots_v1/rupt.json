@@ -1,0 +1,44 @@
+{
+  "itemId": "rupt",
+  "contentHash": "cbb5981b5fbf23de7b63be20789da149ba138fb6dac35914e0317b63a49d33d2",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词源与前缀含义准确，英式例句自然（football season、rail services），干扰项设置合理。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "rupt",
+            "reasons": [
+              "词源与前缀含义准确，英式例句自然（football season、rail services），干扰项设置合理。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

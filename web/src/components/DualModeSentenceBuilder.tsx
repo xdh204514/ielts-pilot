@@ -6,7 +6,7 @@ import { LocalGrammarHintsPanel } from './LocalGrammarHintsPanel';
 import {
   formatDisplaySentence,
   normalizeSentenceForComparison,
-} from '../features/lesson/grading';
+} from '../features/drills/grading';
 import type { DrillResult } from '../types/curriculum';
 import type { SourceMeta } from '../types/pack';
 

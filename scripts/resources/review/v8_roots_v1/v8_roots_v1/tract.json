@@ -1,0 +1,44 @@
+{
+  "itemId": "tract",
+  "contentHash": "0772576c0975a35495449ebfaa2589064dbea5423aba0e918ad1488ad9b6dd51",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "前缀与词根组合逻辑准确，例句自然，答案唯一明确且解析通俗易懂。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "tract",
+            "reasons": [
+              "前缀与词根组合逻辑准确，例句自然，答案唯一明确且解析通俗易懂。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

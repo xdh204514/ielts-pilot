@@ -1,0 +1,16 @@
+{
+  "itemId": "pos",
+  "contentHash": "9ff7f2f389ba0e77f2bfa825f9e2fe5a17cc00f7e70ca4b87222b0a2d55ec26f",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

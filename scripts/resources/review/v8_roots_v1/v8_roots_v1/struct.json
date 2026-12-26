@@ -1,0 +1,44 @@
+{
+  "itemId": "struct",
+  "contentHash": "f7e0a3cac28d18dbd0a294421914c84617a2dc0b2cf482dffa6ba99794f74c32",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词源拆解准确，英式语境自然（railways），选项与提示设计合理。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "struct",
+            "reasons": [
+              "词源拆解准确，英式语境自然（railways），选项与提示设计合理。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

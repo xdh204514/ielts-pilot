@@ -1,0 +1,101 @@
+{
+  "batch_name": "v8_clinic_output_cards_v1",
+  "budget": {
+    "total_items": 5,
+    "cache_hits": 0,
+    "uncached_items": 5,
+    "by_risk": {
+      "high:long": {
+        "count": 5,
+        "batchSize": 5,
+        "batches": 1,
+        "perspectives": [
+          "examiner",
+          "native_editor",
+          "learner"
+        ],
+        "model": "inherit",
+        "reviewCalls": 3,
+        "simulationCalls": 0,
+        "rewriteCalls": 0,
+        "auditCalls": 3
+      }
+    },
+    "estimated_review_calls": 3,
+    "estimated_simulation_calls": 0,
+    "estimated_rewrite_calls": 0,
+    "estimated_audit_calls": 3,
+    "total_estimated_calls": 6
+  },
+  "total_items": 5,
+  "passed_count": 5,
+  "rejected_count": 0,
+  "error_count": 0,
+  "cache_hits": 0,
+  "objective_rejected_first_round": 0,
+  "actual_calls": {
+    "review": 3,
+    "rewrite_author": 8,
+    "rewrite_review": 9,
+    "audit": 3
+  },
+  "calls_by_model": {
+    "inherit": 23
+  },
+  "estimated_tokens": 29734,
+  "first_pass_rate_by_risk": {
+    "low": null,
+    "medium": null,
+    "high": 0.2
+  },
+  "overall_first_pass_rate": 0.2,
+  "spec_card_update_required": true,
+  "error_rate": 0.0,
+  "error_reasons": [],
+  "halted_high_error_rate": false,
+  "sampling_stats": {
+    "v8_clinic_output_card:high:long": {
+      "warmupEvaluated": 5,
+      "warmupPassRate": 0.2,
+      "switchedToSampling": false,
+      "fallbackTriggered": false,
+      "sampledReviewedCount": 0,
+      "unsampledCount": 0
+    }
+  },
+  "audit_verdict": {
+    "sampled_count": 3,
+    "non_error_count": 3,
+    "veto_count": 2,
+    "error_count": 0,
+    "veto_rate": 0.6667,
+    "is_systemic": false,
+    "passed": false,
+    "action": "full_rereview",
+    "reasons": [
+      "small_sample_vetoes_exceeded:2>1 (n=3<50)"
+    ]
+  },
+  "top_rejection_reasons": [
+    {
+      "reason": "upfront spoiler: consolidationrules[0].headline (\"表存在用 there be，一句只留一个当家动词\") and consolidationrul",
+      "count": 1
+    },
+    {
+      "reason": "distractor/hint mismatch & spoiler: in out_double_verb_q1, the hint tells learners to check singular/plural agreemen",
+      "count": 1
+    },
+    {
+      "reason": "upfront fsrs spoilers in both consolidationrules headlines: ruleidx 1 (\"表存在用 the",
+      "count": 1
+    },
+    {
+      "reason": "answer-leaking hints in 5 of 7 questions explicitly cross out both distractors i",
+      "count": 1
+    },
+    {
+      "reason": "verbatim step 1 -> step 2 answer leaks on 3 of 7 questions: `diagram.rightexampl",
+      "count": 1
+    }
+  ]
+}

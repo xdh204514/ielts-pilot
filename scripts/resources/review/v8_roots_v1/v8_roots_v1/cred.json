@@ -1,0 +1,44 @@
+{
+  "itemId": "cred",
+  "contentHash": "f2a2663f6c7b527771433cd706e84228d7b316fe5e8ef1e400b922e597a1dcb1",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词根与前缀同化（ac- 源于 ad-）解释准确，英式拼写规范（programme），选项与解析无缺陷。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "cred",
+            "reasons": [
+              "词根与前缀同化（ac- 源于 ad-）解释准确，英式拼写规范（programme），选项与解析无缺陷。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

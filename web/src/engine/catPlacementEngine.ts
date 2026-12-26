@@ -13,6 +13,7 @@ import type {
   StagePackV6,
   StudyHoursLedger,
 } from '../types/curriculum';
+import type { CatProfileV8, V8ClinicAtomRegistryEntry } from '../types/v8';
 import { createSeededRng, shuffleOptions } from './shuffle';
 import { isAnswerAccepted } from './spellDiff';
 
@@ -334,6 +335,59 @@ export function estimateDimensionLevel(dimAnswers: CatAnswerRecord[]): CefrLevel
     }
   }
   return level;
+}
+
+export function computeCatProfileV8(params: {
+  answers: CatAnswerRecord[];
+  clinicAtomRegistry?: readonly V8ClinicAtomRegistryEntry[];
+}): CatProfileV8 {
+  const dimLevels = {} as Record<AssessmentDimension, CefrLevelNum>;
+  const dimScores = {} as Record<AssessmentDimension, number>;
+
+  for (const dim of DIMENSIONS) {
+    const dimAns = params.answers.filter((a) => a.dimension === dim);
+    const lvl = estimateDimensionLevel(dimAns);
+    dimLevels[dim] = lvl;
+    const baseScore = lvl * 22 + 12;
+    const okRate = dimAns.length > 0 ? dimAns.filter((x) => x.isCorrect).length / dimAns.length : 0;
+    dimScores[dim] = Math.min(100, Math.max(15, Math.round(baseScore + okRate * 12)));
+  }
+
+  const weakestDimension = pickWeakestDimension(dimLevels, params.answers);
+  const avgLevel =
+    (dimLevels.vocab + dimLevels.grammar + dimLevels.listening + dimLevels.logic) / 4;
+  const roundedLevel = Math.min(4, Math.max(0, Math.round(avgLevel))) as CefrLevelNum;
+  const estimatedBand = LEVEL_TO_BAND[roundedLevel];
+
+  const exemptedAtomIds: string[] = [];
+  for (const entry of params.clinicAtomRegistry || []) {
+    if (!entry.catExemptDim || !entry.catExemptMinCefr) continue;
+    if ((dimLevels[entry.catExemptDim] ?? 0) >= entry.catExemptMinCefr) {
+      exemptedAtomIds.push(entry.atomId);
+    }
+  }
+
+  return {
+    assessedAt: Date.now(),
+    mode: 'cat_assessed',
+    dimLevels,
+    dimScores,
+    estimatedBand,
+    weakestDimension,
+    exemptedAtomIds,
+  };
+}
+
+export function buildDirectStartCatProfileV8(): CatProfileV8 {
+  return {
+    assessedAt: Date.now(),
+    mode: 'direct_start',
+    dimLevels: { vocab: 1, grammar: 1, listening: 1, logic: 1 },
+    dimScores: { vocab: 35, grammar: 35, listening: 35, logic: 35 },
+    estimatedBand: '4.0',
+    weakestDimension: 'vocab',
+    exemptedAtomIds: [],
+  };
 }
 
 export function pickWeakestDimension(

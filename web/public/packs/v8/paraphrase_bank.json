@@ -1,0 +1,4476 @@
+{
+  "packId": "v8_paraphrase_bank",
+  "totalPairs": 336,
+  "units": [
+    {
+      "unitId": "para_r01",
+      "category": "reading_core",
+      "title": "阅读同义 01 · 趋势增减、恶化与激增",
+      "subtitle": "考场最高频的动词/名词词性转换、倍数占比与趋势句式映射",
+      "pairs": [
+        {
+          "pairId": "para_r01_01",
+          "stem": "deteriorate",
+          "paraphrase": "take a turn for the worse",
+          "ruleType": "释义解释",
+          "zh": "恶化，变糟",
+          "contextExample": "Water clarity across the shallow lagoon took a sharp turn for the worse after 1995. ⇄ Wetland water quality deteriorated markedly during the late nineties.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_02",
+          "stem": "soar",
+          "paraphrase": "experience a dramatic surge",
+          "ruleType": "词性转换",
+          "zh": "猛增，飙升",
+          "contextExample": "Inner-city land values experienced a dramatic surge once the commuter railway opened. ⇄ Urban property prices soared following rail expansion.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_03",
+          "stem": "plummet",
+          "paraphrase": "suffer a steep drop",
+          "ruleType": "词性转换",
+          "zh": "暴跌，骤降",
+          "contextExample": "Regional wool export revenues suffered a steep drop within two harsh winters. ⇄ Income from overseas wool sales plummeted over a two-year period.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_04",
+          "stem": "fluctuate",
+          "paraphrase": "vary considerably from year to year",
+          "ruleType": "释义解释",
+          "zh": "波动，起伏不定",
+          "contextExample": "Monsoon rainfall totals varied considerably from year to year across the plateau. ⇄ Annual precipitation in the highland basin fluctuated significantly.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_05",
+          "stem": "escalate",
+          "paraphrase": "be driven rapidly upwards",
+          "ruleType": "语态句式",
+          "zh": "逐步升级，迅速攀升",
+          "contextExample": "Tunnel repair budgets were driven rapidly upwards by groundwater seepage. ⇄ Maintenance expenses escalated as subterranean water infiltrated the shafts.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_06",
+          "stem": "diminish",
+          "paraphrase": "undergo a steady reduction",
+          "ruleType": "词性转换",
+          "zh": "减少，削弱",
+          "contextExample": "Summer meltwater runoff underwent a steady reduction over three decades. ⇄ Glacial stream flow diminished progressively each decade.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_07",
+          "stem": "proliferate",
+          "paraphrase": "multiply at an alarming rate",
+          "ruleType": "数量表达",
+          "zh": "激增，迅速繁殖",
+          "contextExample": "Toxic blue-green algae multiplied at an alarming rate in stagnant reservoirs. ⇄ Harmful algal blooms proliferated across slow-moving water bodies.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_08",
+          "stem": "dwindle",
+          "paraphrase": "shrink to a tiny fraction",
+          "ruleType": "数量表达",
+          "zh": "逐渐减少，萎缩",
+          "contextExample": "Wild bumblebee colonies shrank to a tiny fraction of their former size near motorways. ⇄ Native pollinator populations dwindled beside major traffic corridors.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_09",
+          "stem": "stagnate",
+          "paraphrase": "show little or no growth",
+          "ruleType": "反义否定",
+          "zh": "停滞不前",
+          "contextExample": "Manufacturing output per worker showed little or no growth throughout the decade. ⇄ Industrial productivity in the province stagnated for ten years.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_10",
+          "stem": "ameliorate",
+          "paraphrase": "bring about a marked improvement in",
+          "ruleType": "词性转换",
+          "zh": "改善，改良",
+          "contextExample": "Legume crop rotation brought about a marked improvement in exhausted topsoil. ⇄ Planting nitrogen-fixing beans ameliorated degraded farmland fertility.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_11",
+          "stem": "exacerbate",
+          "paraphrase": "compound the severity of",
+          "ruleType": "词性转换",
+          "zh": "加剧，使恶化",
+          "contextExample": "Hillside timber clearance compounded the severity of downstream flash floods. ⇄ Upland deforestation exacerbated seasonal flooding in valley towns.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_12",
+          "stem": "stabilise",
+          "paraphrase": "remain steady without further swings",
+          "ruleType": "反义否定",
+          "zh": "趋于平稳",
+          "contextExample": "National birth rates remained steady without further swings after a decade of decline. ⇄ Demographic fertility figures stabilised once urban housing improved.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_13",
+          "stem": "surge",
+          "paraphrase": "rise sharply over a brief period",
+          "ruleType": "词性转换",
+          "zh": "激增，突增",
+          "contextExample": "Household electricity consumption rose sharply over a brief period during July heatwaves. ⇄ Summer air-conditioning triggered a sudden surge in grid demand.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_14",
+          "stem": "curtail",
+          "paraphrase": "impose deep cuts on",
+          "ruleType": "词性转换",
+          "zh": "削减，缩减",
+          "contextExample": "City authorities imposed deep cuts on non-essential lawn irrigation during the drought. ⇄ Municipal councils curtailed outdoor water consumption.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_15",
+          "stem": "expand",
+          "paraphrase": "undergo substantial enlargement",
+          "ruleType": "词性转换",
+          "zh": "扩张，扩大",
+          "contextExample": "Container dock facilities underwent substantial enlargement during the 1980s. ⇄ Commercial harbour capacity expanded significantly in the late twentieth century.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_16",
+          "stem": "wane",
+          "paraphrase": "no longer command strong support",
+          "ruleType": "反义否定",
+          "zh": "衰落，减弱",
+          "contextExample": "Canal freight schemes no longer commanded strong investor support once steam trains arrived. ⇄ Financial enthusiasm for inland waterways waned in the railway age.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_17",
+          "stem": "rebound",
+          "paraphrase": "stage a strong recovery",
+          "ruleType": "词性转换",
+          "zh": "回升，反弹",
+          "contextExample": "North Sea herring stocks staged a strong recovery five years after trawling bans. ⇄ Coastal fish populations rebounded once strict catch quotas took effect.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_18",
+          "stem": "outstrip",
+          "paraphrase": "grow faster than and overtake",
+          "ruleType": "语态句式",
+          "zh": "超过，赶超",
+          "contextExample": "New solar generation capacity grew faster than and overtook coal additions last year. ⇄ Renewable power installations outstripped fossil-fuel expansion.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_19",
+          "stem": "halve",
+          "paraphrase": "drop by fifty per cent",
+          "ruleType": "数量表达",
+          "zh": "减半",
+          "contextExample": "Post-operative infection rates dropped by fifty per cent under the antiseptic protocol. ⇄ Surgical complications halved after wards adopted sterilisation rules.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_20",
+          "stem": "quadruple",
+          "paraphrase": "increase fourfold",
+          "ruleType": "数量表达",
+          "zh": "翻两番，增长至四倍",
+          "contextExample": "Annual rail freight tonnage across the harbour increased fourfold within twenty years. ⇄ Cargo volume handled by the port quadrupled over two decades.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_21",
+          "stem": "peak",
+          "paraphrase": "reach an all-time high",
+          "ruleType": "词性转换",
+          "zh": "达到峰值",
+          "contextExample": "Whale-oil imports reached an all-time high in 1846 before kerosene lamps spread. ⇄ Commercial demand for whale oil peaked in the mid-nineteenth century.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_22",
+          "stem": "alleviate",
+          "paraphrase": "ease the burden on",
+          "ruleType": "词性转换",
+          "zh": "缓解，减轻",
+          "contextExample": "Suburban park-and-ride hubs eased the daily pressure on historic town bridges. ⇄ Perimeter rail car parks alleviated inner-city traffic strain.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_23",
+          "stem": "intensify",
+          "paraphrase": "experience heightened competition",
+          "ruleType": "词性转换",
+          "zh": "加剧，增强",
+          "contextExample": "Arid river basins experienced heightened competition for scarce aquifer reserves. ⇄ Rivalry over underground water supplies intensified during dry spells.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_24",
+          "stem": "coastal erosion",
+          "paraphrase": "shoreline cliffs being worn away",
+          "ruleType": "语态句式",
+          "zh": "海岸侵蚀",
+          "contextExample": "Soft chalk cliffs along the bay are being worn away by winter storm swells. ⇄ Accelerated coastal erosion threatens clifftop villages.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_25",
+          "stem": "economic boom",
+          "paraphrase": "rapid surge in commercial output",
+          "ruleType": "词性转换",
+          "zh": "经济繁荣期",
+          "contextExample": "Shipbuilding towns enjoyed a rapid surge in commercial output after trade tariffs fell. ⇄ Maritime districts experienced an unprecedented economic boom.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_26",
+          "stem": "manufacturing slump",
+          "paraphrase": "prolonged contraction in factory orders",
+          "ruleType": "词性转换",
+          "zh": "制造业萧条",
+          "contextExample": "Northern textile mills endured a prolonged contraction in factory orders after 1929. ⇄ A severe manufacturing slump forced dozens of looms to close.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_27",
+          "stem": "accelerate",
+          "paraphrase": "pick up pace markedly",
+          "ruleType": "释义解释",
+          "zh": "加速，加快",
+          "contextExample": "Glacial retreat across the southern Andes picked up pace markedly after 2000. ⇄ Ice-field melting in Patagonia accelerated at the turn of the century.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_28",
+          "stem": "decelerate",
+          "paraphrase": "grow at a much slower rate",
+          "ruleType": "数量表达",
+          "zh": "减速，放缓",
+          "contextExample": "Suburban population expansion grew at a much slower rate during the nineties. ⇄ Metropolitan sprawl decelerated toward the end of the century.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r01_29",
+          "stem": "revive",
+          "paraphrase": "enjoy a renewed resurgence",
+          "ruleType": "词性转换",
+          "zh": "复苏，复兴",
+          "contextExample": "Lime-mortar stone masonry enjoyed a renewed resurgence in cathedral conservation. ⇄ Traditional building crafts revived thanks to heritage restoration grants.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_r02",
+      "category": "reading_core",
+      "title": "阅读同义 02 · 因果导致、触发与抑制促进",
+      "subtitle": "锁定 TRUE/FALSE 因果链条、主动被动倒置与催化遏制表达",
+      "pairs": [
+        {
+          "pairId": "para_r02_01",
+          "stem": "trigger",
+          "paraphrase": "be set in motion by",
+          "ruleType": "语态句式",
+          "zh": "触发，引发",
+          "contextExample": "A multi-year drop in summer temperatures was set in motion by stratospheric ash clouds. ⇄ The volcanic eruption triggered widespread hemispheric cooling.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_02",
+          "stem": "stem from",
+          "paraphrase": "have its origins in",
+          "ruleType": "词性转换",
+          "zh": "源于，起因于",
+          "contextExample": "The treaty dispute had its origins in upstream irrigation dam construction. ⇄ Cross-border tensions stemmed from competing river water claims.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_03",
+          "stem": "give rise to",
+          "paraphrase": "pave the way for",
+          "ruleType": "释义解释",
+          "zh": "引起，促成",
+          "contextExample": "Inexpensive rotary printing presses paved the way for mass daily newspapers. ⇄ Cheaper paper and mechanical typesetting gave rise to popular journalism.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_04",
+          "stem": "inhibit",
+          "paraphrase": "prevent seedlings from thriving",
+          "ruleType": "反义否定",
+          "zh": "抑制，阻止",
+          "contextExample": "Elevated soil salinity prevents young marsh seedlings from developing deep roots. ⇄ Salt accumulation in irrigated fields inhibits crop root growth.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_05",
+          "stem": "foster",
+          "paraphrase": "create fertile ground for",
+          "ruleType": "释义解释",
+          "zh": "促进，培育",
+          "contextExample": "Shared laboratory workshops created fertile ground for cross-disciplinary patents. ⇄ Informal campus common rooms fostered scientific collaboration.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_06",
+          "stem": "attribute to",
+          "paraphrase": "be identified as the root cause of",
+          "ruleType": "语态句式",
+          "zh": "把……归因于",
+          "contextExample": "Rising sea-surface heat was identified as the root cause of mass reef bleaching. ⇄ Marine biologists attributed coral mortality to prolonged thermal anomalies.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_07",
+          "stem": "culminate in",
+          "paraphrase": "ultimately result in",
+          "ruleType": "释义解释",
+          "zh": "最终导致，以……告终",
+          "contextExample": "Two decades of public-health campaigning ultimately resulted in clean-air statutes. ⇄ Persistent civic lobbying culminated in strict smoke-abatement laws.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_08",
+          "stem": "act as a catalyst",
+          "paraphrase": "accelerate the transition toward",
+          "ruleType": "词性转换",
+          "zh": "充当催化剂，加速促成",
+          "contextExample": "Wartime metal shortages accelerated the industrial transition toward synthetic polymers. ⇄ Raw-material scarcity acted as a catalyst for plastics engineering.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_09",
+          "stem": "hamper",
+          "paraphrase": "slow down rescue operations",
+          "ruleType": "释义解释",
+          "zh": "妨碍，束缚",
+          "contextExample": "Freezing sea fog and drifting pack ice slowed down coastal salvage vessels. ⇄ Severe polar weather hampered maritime search efforts.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_10",
+          "stem": "spur",
+          "paraphrase": "provide a powerful incentive for",
+          "ruleType": "词性转换",
+          "zh": "激励，鞭策",
+          "contextExample": "Steep carbon levies provided a powerful incentive for cleaner kiln designs. ⇄ Higher emission taxes spurred energy-saving innovation in cement plants.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_11",
+          "stem": "stifle",
+          "paraphrase": "leave little room for creative experiment",
+          "ruleType": "反义否定",
+          "zh": "扼杀，压制",
+          "contextExample": "Rigid guild apprenticeships left little room for independent technical experiment. ⇄ Overly strict workshop regulations stifled artisanal innovation.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_12",
+          "stem": "engender",
+          "paraphrase": "build lasting public confidence",
+          "ruleType": "释义解释",
+          "zh": "产生，促成（信任等）",
+          "contextExample": "Publishing independent water-testing data built lasting confidence among residents. ⇄ Transparent municipal audits engendered strong civic trust.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_13",
+          "stem": "ensue",
+          "paraphrase": "break out shortly afterwards",
+          "ruleType": "语态句式",
+          "zh": "随之发生，接踵而至",
+          "contextExample": "Severe grain shortages broke out shortly afterwards when autumn rains failed. ⇄ Prolonged drought struck the province and widespread famine ensued.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_14",
+          "stem": "precipitate",
+          "paraphrase": "bring on a sudden collapse",
+          "ruleType": "释义解释",
+          "zh": "骤然引发，加速促成",
+          "contextExample": "Speculative railway bond defaults brought on a sudden collapse in regional credit. ⇄ Overextended bank lending precipitated the financial panic of 1873.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_15",
+          "stem": "counteract",
+          "paraphrase": "offset the damaging impact of",
+          "ruleType": "释义解释",
+          "zh": "抵消，对抗",
+          "contextExample": "Crushed limestone applications offset the damaging impact of acid rain on lakes. ⇄ Alkaline mineral treatment counteracted watershed acidification.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_16",
+          "stem": "facilitate",
+          "paraphrase": "enable smoother cargo transfer",
+          "ruleType": "词性转换",
+          "zh": "促进，使便利",
+          "contextExample": "Uniform steel freight boxes enabled smoother cargo transfer between ships and trains. ⇄ Standardised containers facilitated global intermodal trade.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_17",
+          "stem": "detrimental to",
+          "paraphrase": "inflict lasting harm upon",
+          "ruleType": "词性转换",
+          "zh": "对……有害",
+          "contextExample": "Bright highway floodlights inflict lasting harm upon nocturnal moth navigation. ⇄ Artificial night lighting proves detrimental to insect pollinators.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_18",
+          "stem": "conducive to",
+          "paraphrase": "offer ideal conditions for",
+          "ruleType": "词性转换",
+          "zh": "有助于，有利于",
+          "contextExample": "Cool limestone cellars offer ideal conditions for ageing artisan cheeses. ⇄ Stable subterranean humidity is highly conducive to slow fermentation.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_19",
+          "stem": "repercussion",
+          "paraphrase": "unintended downstream consequence",
+          "ruleType": "释义解释",
+          "zh": "连锁后果，不良影响",
+          "contextExample": "Trapping river silt behind high dams produced unintended downstream consequences for deltas. ⇄ Engineers underestimated the ecological repercussions of river damming.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_20",
+          "stem": "by-product",
+          "paraphrase": "be generated alongside primary manufacturing",
+          "ruleType": "语态句式",
+          "zh": "副产品，附带产物",
+          "contextExample": "Coal tar was generated alongside municipal gas manufacturing and later yielded synthetic dyes. ⇄ An industrial by-product of town-gas plants launched organic chemistry.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_21",
+          "stem": "hinge on",
+          "paraphrase": "be heavily dependent upon",
+          "ruleType": "词性转换",
+          "zh": "取决于，依……而定",
+          "contextExample": "Successful desert seed germination is heavily dependent upon brief winter downpours. ⇄ Survival of annual arid flora hinges on seasonal rainfall timing.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_22",
+          "stem": "undermine",
+          "paraphrase": "erode the effectiveness of",
+          "ruleType": "释义解释",
+          "zh": "暗中削弱，动摇",
+          "contextExample": "Cross-border contraband trade eroded the effectiveness of high import duties. ⇄ Widespread coastal smuggling undermined royal customs revenues.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_23",
+          "stem": "bolster",
+          "paraphrase": "lend substantial support to",
+          "ruleType": "词性转换",
+          "zh": "巩固，增强",
+          "contextExample": "Newly discovered tax rolls lent substantial support to the demographic thesis. ⇄ Archival parish records bolstered the historian's population estimate.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_24",
+          "stem": "deter",
+          "paraphrase": "discourage motorists from entering",
+          "ruleType": "反义否定",
+          "zh": "威慑，劝阻",
+          "contextExample": "Weekday congestion tolls discouraged solo motorists from entering the historic core. ⇄ Peak-hour road pricing deterred private car commuting.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_25",
+          "stem": "prompt",
+          "paraphrase": "lead safety inspectors to overhaul",
+          "ruleType": "语态句式",
+          "zh": "促使，激起",
+          "contextExample": "Hairline girder cracks led bridge inspectors to overhaul structural safety codes. ⇄ Minor fatigue fractures prompted an immediate engineering review.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_26",
+          "stem": "suppress",
+          "paraphrase": "keep undergrowth blazes in check",
+          "ruleType": "释义解释",
+          "zh": "压制，抑制",
+          "contextExample": "Decades of total fire exclusion kept minor undergrowth blazes in check artificially. ⇄ Forestry crews suppressed natural low-intensity woodland fires.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_27",
+          "stem": "account for",
+          "paraphrase": "explain why coastal winters remain mild",
+          "ruleType": "语态句式",
+          "zh": "解释，说明原因",
+          "contextExample": "Warm North Atlantic currents explain why Norwegian ports remain ice-free in January. ⇄ Ocean heat transport accounts for mild high-latitude winters.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_28",
+          "stem": "ramification",
+          "paraphrase": "far-reaching legal implication",
+          "ruleType": "释义解释",
+          "zh": "深远后果，衍生影响",
+          "contextExample": "Patenting human gene sequences carried far-reaching legal implications for hospitals. ⇄ Courts debated the ethical ramifications of biotechnology patents.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r02_29",
+          "stem": "stimulate",
+          "paraphrase": "give a decisive boost to",
+          "ruleType": "词性转换",
+          "zh": "刺激，激发",
+          "contextExample": "Guaranteed feed-in tariffs gave a decisive boost to domestic solar panel factories. ⇄ Public clean-energy subsidies stimulated local green manufacturing.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_r03",
+      "category": "reading_core",
+      "title": "阅读同义 03 · 核心重要、必然性与普遍存在",
+      "subtitle": "识别剑桥学术文中表示至关重要、不可或缺与普遍流行的表达",
+      "pairs": [
+        {
+          "pairId": "para_r03_01",
+          "stem": "indispensable",
+          "paraphrase": "impossible to survive without",
+          "ruleType": "反义否定",
+          "zh": "不可或缺的",
+          "contextExample": "Forest pine seedlings find it impossible to survive without symbiotic root fungi. ⇄ Mycorrhizal networks prove indispensable to conifer establishment.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_02",
+          "stem": "ubiquitous",
+          "paraphrase": "found in virtually every habitat",
+          "ruleType": "数量表达",
+          "zh": "无处不在的",
+          "contextExample": "Synthetic microfibres are now found in virtually every marine habitat sampled. ⇄ Microscopic plastic debris has become ubiquitous across ocean basins.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_03",
+          "stem": "paramount",
+          "paraphrase": "take precedence over all other goals",
+          "ruleType": "词性转换",
+          "zh": "至高无上的，首要的",
+          "contextExample": "Crew survivability took precedence over all other design goals in capsule tests. ⇄ Astronaut safety remained paramount throughout spacecraft engineering.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_04",
+          "stem": "inevitable",
+          "paraphrase": "cannot be avoided in the long run",
+          "ruleType": "反义否定",
+          "zh": "不可避免的，必然的",
+          "contextExample": "Gradual mechanical wear on turbine blades cannot be avoided in the long run. ⇄ Component fatigue is an inevitable outcome of continuous wind loading.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_05",
+          "stem": "pivotal",
+          "paraphrase": "play a decisive central role in",
+          "ruleType": "词性转换",
+          "zh": "关键的，枢轴的",
+          "contextExample": "Sixteenth-century Antwerp played a decisive central role in European cloth finance. ⇄ The port city occupied a pivotal position in woollen trade networks.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_06",
+          "stem": "prevalent",
+          "paraphrase": "affect a high proportion of residents",
+          "ruleType": "数量表达",
+          "zh": "普遍的，盛行的",
+          "contextExample": "Iron deficiency affected a high proportion of mill workers on monotonous grain diets. ⇄ Nutritional anaemia remained prevalent across early industrial towns.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_07",
+          "stem": "prerequisite",
+          "paraphrase": "must be satisfied before work begins",
+          "ruleType": "语态句式",
+          "zh": "先决条件，前提",
+          "contextExample": "Reliable enforceable contracts must be satisfied before long-distance credit expands. ⇄ Legal trust forms an essential prerequisite for maritime commerce.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_08",
+          "stem": "cornerstone",
+          "paraphrase": "form the bedrock of",
+          "ruleType": "释义解释",
+          "zh": "基石，核心基础",
+          "contextExample": "Independent replication experiments form the bedrock of modern clinical medicine. ⇄ Blinded peer verification remains the cornerstone of scientific inquiry.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_09",
+          "stem": "pervasive",
+          "paraphrase": "permeate every layer of daily life",
+          "ruleType": "词性转换",
+          "zh": "弥漫的，遍布各处的",
+          "contextExample": "Automated recommendation engines now permeate every layer of online consumption. ⇄ Algorithmic filtering has become a pervasive feature of digital retail.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_10",
+          "stem": "imperative",
+          "paraphrase": "require urgent action from planners",
+          "ruleType": "词性转换",
+          "zh": "迫切必要的",
+          "contextExample": "Subsiding delta megacities require urgent action from groundwater regulators. ⇄ Restricting deep well extraction has become imperative for coastal cities.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_11",
+          "stem": "commonplace",
+          "paraphrase": "no longer regarded as unusual",
+          "ruleType": "反义否定",
+          "zh": "司空见惯的",
+          "contextExample": "Clear glass windowpanes were no longer regarded as unusual in eighteenth-century cottages. ⇄ Domestic glazed windows became commonplace as kiln taxes fell.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_12",
+          "stem": "intrinsic",
+          "paraphrase": "inseparable from human nature",
+          "ruleType": "反义否定",
+          "zh": "固有的，内在的",
+          "contextExample": "Exploratory pretend play appears inseparable from early childhood cognitive growth. ⇄ Spontaneous curiosity is an intrinsic aspect of infant development.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_13",
+          "stem": "salient",
+          "paraphrase": "stand out most clearly in the survey",
+          "ruleType": "词性转换",
+          "zh": "显著的，突出的",
+          "contextExample": "Rural-to-urban youth migration stood out most clearly in the ten-year census report. ⇄ Demographers highlighted the most salient population shifts.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_14",
+          "stem": "integral",
+          "paraphrase": "form an inseparable part of",
+          "ruleType": "反义否定",
+          "zh": "构成整体所必需的",
+          "contextExample": "Tidal mangrove forests form an inseparable part of tropical shoreline defence. ⇄ Coastal wetlands are integral to typhoon surge protection.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_15",
+          "stem": "omnipresent",
+          "paraphrase": "heard across every district of the city",
+          "ruleType": "语态句式",
+          "zh": "无所不在的",
+          "contextExample": "Low-frequency tyre noise is heard across every district of sprawling motor cities. ⇄ Background traffic hum feels omnipresent in modern suburbs.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_16",
+          "stem": "overriding",
+          "paraphrase": "outweigh every secondary consideration",
+          "ruleType": "释义解释",
+          "zh": "压倒一切的，首要的",
+          "contextExample": "Structural weight limits outweighed every secondary consideration in airship frames. ⇄ Mass reduction remained the overriding priority for early aviation.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_17",
+          "stem": "invariable",
+          "paraphrase": "occur without a single exception",
+          "ruleType": "反义否定",
+          "zh": "一成不变的，毫无例外的",
+          "contextExample": "Arctic terns followed the coastal ridge without a single exception across eight years. ⇄ Satellite tags revealed an almost invariable autumn migration corridor.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_18",
+          "stem": "mainstay",
+          "paraphrase": "provide the primary livelihood for",
+          "ruleType": "词性转换",
+          "zh": "支柱，主要依靠",
+          "contextExample": "Inshore lobster trapping provided the primary livelihood for dozens of island villages. ⇄ Small-boat shellfish harvesting remained the economic mainstay.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_19",
+          "stem": "endemic to",
+          "paraphrase": "restricted exclusively to one region",
+          "ruleType": "语态句式",
+          "zh": "某地特有的，地方性的",
+          "contextExample": "Flightless kiwi species are restricted exclusively to New Zealand forest habitats. ⇄ Several nocturnal ground birds are endemic to isolated island chains.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_20",
+          "stem": "compelling",
+          "paraphrase": "persuasive enough to convince experts",
+          "ruleType": "释义解释",
+          "zh": "令人信服的，极具说服力的",
+          "contextExample": "Deep ice-core records proved persuasive enough to convince sceptical experts. ⇄ Glacial data provided compelling proof for the climate shift hypothesis.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_21",
+          "stem": "fundamental",
+          "paraphrase": "reshape the very foundation of",
+          "ruleType": "词性转换",
+          "zh": "根本的，基础的",
+          "contextExample": "Grid-scale lithium batteries are reshaping the very foundation of power dispatch. ⇄ Cheap storage represents a fundamental shift in electricity networks.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_22",
+          "stem": "unavoidable",
+          "paraphrase": "impossible to prevent altogether",
+          "ruleType": "反义否定",
+          "zh": "无法回避的",
+          "contextExample": "Minor frictional heat losses prove impossible to prevent altogether in mechanical gears. ⇄ Some energy dissipation is unavoidable during power transmission.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_23",
+          "stem": "customary",
+          "paraphrase": "long established as standard practice",
+          "ruleType": "语态句式",
+          "zh": "惯常的，习俗规定的",
+          "contextExample": "Seven-year workshop contracts were long established as standard practice among silversmiths. ⇄ Formal guild apprenticeships were customary in medieval crafts.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_24",
+          "stem": "landmark study",
+          "paraphrase": "research that transformed medical thinking",
+          "ruleType": "语态句式",
+          "zh": "里程碑式的研究",
+          "contextExample": "Doll and Hill published clinical research that transformed medical thinking on tobacco. ⇄ A landmark epidemiological study linked smoking to lung disease.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_25",
+          "stem": "universal",
+          "paraphrase": "observed across every known culture",
+          "ruleType": "语态句式",
+          "zh": "普遍适用的，全人类的",
+          "contextExample": "Gentle rhythmic lullabies are observed across every known human society studied. ⇄ Soothing infant songs appear to be a nearly universal cultural trait.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_26",
+          "stem": "crucial",
+          "paraphrase": "of decisive importance to recovery",
+          "ruleType": "词性转换",
+          "zh": "至关重要的",
+          "contextExample": "Prompt rehydration therapy proved of decisive importance to patient survival. ⇄ Early clinical intervention was crucial during waterborne epidemics.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_27",
+          "stem": "predominant",
+          "paraphrase": "account for the vast majority of",
+          "ruleType": "数量表达",
+          "zh": "占主导地位的",
+          "contextExample": "Maritime container vessels still account for the vast majority of intercontinental freight. ⇄ Ocean shipping remains the predominant mode of global trade.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_28",
+          "stem": "irreplaceable",
+          "paraphrase": "lack any viable artificial substitute",
+          "ruleType": "反义否定",
+          "zh": "不可替代的",
+          "contextExample": "Ancient boreal peatlands lack any viable artificial substitute for dense carbon storage. ⇄ Intact bog ecosystems remain irreplaceable climate buffers.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r03_29",
+          "stem": "routine inspection",
+          "paraphrase": "safety checks carried out regularly",
+          "ruleType": "词性转换",
+          "zh": "常规例行检查",
+          "contextExample": "Ultrasonic hull checks are carried out regularly whenever tankers enter dry dock. ⇄ Routine vessel inspections prevent catastrophic offshore oil leaks.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_r04",
+      "category": "reading_core",
+      "title": "阅读同义 04 · 限制阻碍、脆弱易损与濒危消亡",
+      "subtitle": "生态、历史与工程类篇章高频的瓶颈、易受伤害与灭绝替换",
+      "pairs": [
+        {
+          "pairId": "para_r04_01",
+          "stem": "vulnerable to",
+          "paraphrase": "easily damaged by rising heat",
+          "ruleType": "语态句式",
+          "zh": "易受……伤害的，脆弱的",
+          "contextExample": "Shallow branching corals are easily damaged by even brief summer temperature spikes. ⇄ Reef-building organisms remain highly vulnerable to marine heatwaves.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_02",
+          "stem": "jeopardise",
+          "paraphrase": "place coastal livelihoods at grave risk",
+          "ruleType": "词性转换",
+          "zh": "危及，损害",
+          "contextExample": "Unregulated bottom trawling placed artisanal fishing livelihoods at grave risk. ⇄ Destructive seabed nets jeopardised inshore fish nurseries.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_03",
+          "stem": "bottleneck",
+          "paraphrase": "hold up capacity across the entire line",
+          "ruleType": "释义解释",
+          "zh": "瓶颈，制约因素",
+          "contextExample": "A single-track Victorian tunnel held up freight capacity across the entire rail corridor. ⇄ Outdated junction infrastructure created a severe transport bottleneck.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_04",
+          "stem": "susceptible to",
+          "paraphrase": "prone to contracting fungal blight",
+          "ruleType": "释义解释",
+          "zh": "易受……影响的，易患……的",
+          "contextExample": "Genetically uniform potato fields proved prone to contracting devastating fungal blight. ⇄ Monoculture crops are far more susceptible to epidemic pathogens.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_05",
+          "stem": "on the brink of extinction",
+          "paraphrase": "hover near total disappearance",
+          "ruleType": "词性转换",
+          "zh": "濒临灭绝",
+          "contextExample": "Yangtze freshwater porpoises hovered near total disappearance before sand dredging halted. ⇄ Several river cetaceans stood on the brink of extinction.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_06",
+          "stem": "impede",
+          "paraphrase": "obstruct the free flow of barges",
+          "ruleType": "释义解释",
+          "zh": "阻碍，妨碍",
+          "contextExample": "Shifting estuarine sandbars obstructed the free flow of heavily laden grain barges. ⇄ Silt accumulation impeded inland river navigation.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_07",
+          "stem": "fragile",
+          "paraphrase": "recover poorly once trampled",
+          "ruleType": "反义否定",
+          "zh": "脆弱的，难恢复的",
+          "contextExample": "High-alpine moss crusts recover poorly once trampled by off-trail hikers. ⇄ Mountain tundra constitutes an exceptionally fragile plant community.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_08",
+          "stem": "deplete",
+          "paraphrase": "drain underground reserves almost dry",
+          "ruleType": "数量表达",
+          "zh": "耗尽，使枯竭",
+          "contextExample": "Decades of centre-pivot irrigation drained fossil aquifers almost dry across the plains. ⇄ Intensive desert farming depleted non-renewable groundwater.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_09",
+          "stem": "constraint",
+          "paraphrase": "restrict how far early aircraft could fly",
+          "ruleType": "词性转换",
+          "zh": "限制，约束条件",
+          "contextExample": "Heavy lead-acid batteries restricted how far early electric prototypes could fly. ⇄ Energy density acted as the primary technical constraint on aviation.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_10",
+          "stem": "perish",
+          "paraphrase": "fail to survive sub-zero frosts",
+          "ruleType": "反义否定",
+          "zh": "死亡，消亡",
+          "contextExample": "Uninsulated citrus saplings failed to survive prolonged sub-zero January frosts. ⇄ Young orchard trees perished during the severe winter freeze.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_11",
+          "stem": "vanish",
+          "paraphrase": "leave behind no surviving trace",
+          "ruleType": "反义否定",
+          "zh": "消失，绝迹",
+          "contextExample": "Several timber mining camps left behind no surviving trace once silver veins ran out. ⇄ Remote frontier settlements vanished within a single decade.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_12",
+          "stem": "precarious",
+          "paraphrase": "lack any guaranteed weekly income",
+          "ruleType": "反义否定",
+          "zh": "不稳定的，岌岌可危的",
+          "contextExample": "Casual dockworkers lacked any guaranteed weekly income when winter gales closed ports. ⇄ Maritime day labourers endured a precarious financial existence.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_13",
+          "stem": "obstruct",
+          "paraphrase": "be blocked by fallen masonry",
+          "ruleType": "语态句式",
+          "zh": "堵塞，遮挡",
+          "contextExample": "The Roman stone aqueduct was blocked by fallen arch masonry after the tremor. ⇄ Earthquake debris obstructed municipal water channels.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_14",
+          "stem": "eradicate",
+          "paraphrase": "wipe out the disease completely",
+          "ruleType": "释义解释",
+          "zh": "根除，彻底消灭",
+          "contextExample": "Coordinated global ring-vaccination campaigns wiped out smallpox completely by 1980. ⇄ Public-health teams successfully eradicated the viral pathogen.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_15",
+          "stem": "handicap",
+          "paraphrase": "put inland regions at a disadvantage",
+          "ruleType": "词性转换",
+          "zh": "妨碍，使处于不利地位",
+          "contextExample": "Steep mountain passes put landlocked provinces at a severe trading disadvantage. ⇄ Difficult terrain handicapped bulk agricultural exports.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_16",
+          "stem": "finite resource",
+          "paraphrase": "deposits that cannot be replenished",
+          "ruleType": "反义否定",
+          "zh": "有限的不可再生资源",
+          "contextExample": "High-grade phosphate rock consists of geological deposits that cannot be replenished. ⇄ Mineral fertilisers rely upon a strictly finite natural resource.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_17",
+          "stem": "defenceless",
+          "paraphrase": "possess no natural defence against",
+          "ruleType": "反义否定",
+          "zh": "毫无防备的",
+          "contextExample": "Island ground-nesting parrots possessed no natural defence against shipborne rats. ⇄ Flightless endemic birds proved defenceless against invasive predators.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_18",
+          "stem": "thwart",
+          "paraphrase": "prevent salvage crews from reaching",
+          "ruleType": "反义否定",
+          "zh": "挫败，阻挠",
+          "contextExample": "Relentless autumn gales prevented diving crews from reaching the sunken galleon. ⇄ Violent sea conditions thwarted treasure recovery attempts.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_19",
+          "stem": "soil degradation",
+          "paraphrase": "fertile farmland losing organic matter",
+          "ruleType": "语态句式",
+          "zh": "土壤退化",
+          "contextExample": "Overgrazed dryland pastures are rapidly losing topsoil and organic carbon matter. ⇄ Widespread soil degradation threatens semi-arid ranching.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_20",
+          "stem": "freshwater scarcity",
+          "paraphrase": "chronic shortfall in drinking supplies",
+          "ruleType": "数量表达",
+          "zh": "淡水匮乏",
+          "contextExample": "Rapidly growing oasis towns face a chronic shortfall in safe drinking supplies. ⇄ Arid basins confront worsening freshwater scarcity.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_21",
+          "stem": "encroach on",
+          "paraphrase": "push steadily into wildlife wetlands",
+          "ruleType": "释义解释",
+          "zh": "蚕食，侵占",
+          "contextExample": "Low-density suburban housing estates pushed steadily into coastal migratory marshes. ⇄ Urban sprawl encroached on protected wading-bird habitats.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_22",
+          "stem": "curb",
+          "paraphrase": "place strict ceilings on",
+          "ruleType": "词性转换",
+          "zh": "遏制，限制",
+          "contextExample": "Port authorities placed strict sulphur ceilings on marine bunker fuels. ⇄ Harbour regulations curbed toxic ship exhaust emissions.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_23",
+          "stem": "exposed to",
+          "paraphrase": "left unprotected against damp air",
+          "ruleType": "反义否定",
+          "zh": "暴露于，遭受",
+          "contextExample": "Excavated limestone reliefs were left unprotected against corrosive urban moisture. ⇄ Ancient carvings exposed to acid humidity weathered rapidly.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_24",
+          "stem": "act as a deterrent",
+          "paraphrase": "discourage poachers from offending",
+          "ruleType": "词性转换",
+          "zh": "起到威慑遏制作用",
+          "contextExample": "GPS collar tracking and heavy fines discouraged ivory poachers from entering reserves. ⇄ Ranger patrols acted as an effective deterrent against wildlife crime.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_25",
+          "stem": "decimate",
+          "paraphrase": "wipe out over two-thirds of",
+          "ruleType": "数量表达",
+          "zh": "毁掉大部分，重创",
+          "contextExample": "Imported chestnut blight wiped out over two-thirds of mature canopy trees within years. ⇄ The fungal epidemic decimated eastern hardwood forests.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_26",
+          "stem": "restrictive",
+          "paraphrase": "allow builders very little flexibility",
+          "ruleType": "反义否定",
+          "zh": "限制性的，严苛的",
+          "contextExample": "Heritage conservation bylaws allow homeowners very little exterior design flexibility. ⇄ Historic districts enforce highly restrictive renovation codes.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_27",
+          "stem": "at stake",
+          "paraphrase": "risk being lost forever",
+          "ruleType": "语态句式",
+          "zh": "岌岌可危，面临得失风险",
+          "contextExample": "Centuries of oral botanical knowledge risk being lost forever as elders pass away. ⇄ Indigenous medicinal traditions are at stake across rainforest regions.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_28",
+          "stem": "exhaust",
+          "paraphrase": "use up every accessible coal seam",
+          "ruleType": "数量表达",
+          "zh": "耗尽，用光",
+          "contextExample": "Eighteenth-century miners used up every easily accessible surface coal seam first. ⇄ Early collieries exhausted shallow fuel deposits within decades.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r04_29",
+          "stem": "timber, slate and lime mortar",
+          "paraphrase": "traditional building materials",
+          "ruleType": "上下义",
+          "zh": "传统建筑材料",
+          "contextExample": "Cottages built from local timber, split slate and breathable lime mortar resisted damp. ⇄ Historic rural homes relied on traditional building materials.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_r05",
+      "category": "reading_core",
+      "title": "阅读同义 05 · 学者认知、观点主张与质疑反驳",
+      "subtitle": "Matching 学者观点配对题必考的赞同、怀疑、归因与反驳动词",
+      "pairs": [
+        {
+          "pairId": "para_r05_01",
+          "stem": "contend",
+          "paraphrase": "put forward a forceful argument that",
+          "ruleType": "词性转换",
+          "zh": "主张，坚称",
+          "contextExample": "Several cognitive linguists put forward a forceful argument that grammar rules are innate. ⇄ Chomsky's followers contend that syntactic wiring is inborn.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_02",
+          "stem": "skeptical",
+          "paraphrase": "remain unconvinced by early claims",
+          "ruleType": "反义否定",
+          "zh": "怀疑的，持保留态度的",
+          "contextExample": "Most geophysicists remained unconvinced by Wegener's early continental-drift lectures. ⇄ Mainstream researchers were initially skeptical of plate motion.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_03",
+          "stem": "refute",
+          "paraphrase": "disprove the long-standing hypothesis",
+          "ruleType": "反义否定",
+          "zh": "驳倒，证伪",
+          "contextExample": "Accelerator radiocarbon dates disproved the long-standing late-settlement hypothesis. ⇄ New archaeological chronology refuted earlier migration models.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_04",
+          "stem": "advocate",
+          "paraphrase": "campaign publicly in favour of",
+          "ruleType": "词性转换",
+          "zh": "提倡，拥护",
+          "contextExample": "Public-health doctors campaigned publicly in favour of pedestrianised school streets. ⇄ Medical associations advocated car-free zones outside classrooms.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_05",
+          "stem": "scientific consensus",
+          "paraphrase": "broad agreement among researchers",
+          "ruleType": "释义解释",
+          "zh": "科学界共识",
+          "contextExample": "Broad agreement among atmospheric researchers emerged after satellite ozone measurements. ⇄ Firm scientific consensus backed the Montreal CFC treaty.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_06",
+          "stem": "popular misconception",
+          "paraphrase": "widely believed myth that proves false",
+          "ruleType": "反义否定",
+          "zh": "普遍的误解",
+          "contextExample": "The widely believed myth that desert bats cannot see in daylight proved completely false. ⇄ Field biologists corrected a popular misconception regarding bat vision.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_07",
+          "stem": "postulate",
+          "paraphrase": "propose the existence of an unseen body",
+          "ruleType": "词性转换",
+          "zh": "假定，提出假说",
+          "contextExample": "Nineteenth-century mathematicians proposed the existence of an outer planet from orbit wobbles. ⇄ Astronomers postulated Neptune before telescopes spotted it.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_08",
+          "stem": "dismiss",
+          "paraphrase": "write off as impractical fantasy",
+          "ruleType": "释义解释",
+          "zh": "对……不予理会，摒弃",
+          "contextExample": "Railway investors initially wrote off transoceanic voice cables as impractical fantasy. ⇄ Prominent engineers dismissed early submarine telephony.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_09",
+          "stem": "corroborate",
+          "paraphrase": "be backed up by independent ice cores",
+          "ruleType": "语态句式",
+          "zh": "证实，佐证",
+          "contextExample": "Medieval monastery weather chronicles were backed up by Greenland sulphate ice cores. ⇄ Geological evidence corroborated historical volcanic records.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_10",
+          "stem": "dispute",
+          "paraphrase": "call the accuracy of figures into question",
+          "ruleType": "词性转换",
+          "zh": "对……提出异议，争论",
+          "contextExample": "Economic historians called the accuracy of medieval port customs rolls into question. ⇄ Several scholars disputed the official tax census totals.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_11",
+          "stem": "concede",
+          "paraphrase": "admit reluctantly that limits exist",
+          "ruleType": "释义解释",
+          "zh": "承认，退一步说",
+          "contextExample": "Even ardent wind-power supporters admit reluctantly that calm winter weeks require backup. ⇄ Clean-energy proponents concede the need for grid storage.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_12",
+          "stem": "scrutinise",
+          "paraphrase": "subject trial logs to close inspection",
+          "ruleType": "词性转换",
+          "zh": "仔细审查，详查",
+          "contextExample": "Independent statisticians subjected every clinical trial log to close line-by-line inspection. ⇄ Regulatory panels scrutinised raw hospital patient data.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_13",
+          "stem": "endorse",
+          "paraphrase": "give formal backing to",
+          "ruleType": "词性转换",
+          "zh": "赞同，背书支持",
+          "contextExample": "Paediatric associations gave formal institutional backing to fortified infant cereals. ⇄ National nutrition boards endorsed micronutrient supplementation.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_14",
+          "stem": "controversial",
+          "paraphrase": "spark fierce debate among residents",
+          "ruleType": "词性转换",
+          "zh": "有争议的",
+          "contextExample": "Reintroducing grey wolves into alpine valleys sparked fierce debate among sheep farmers. ⇄ Predator rewilding remained highly controversial in rural districts.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_15",
+          "stem": "speculate",
+          "paraphrase": "advance tentative guesses without proof",
+          "ruleType": "反义否定",
+          "zh": "推测，臆测",
+          "contextExample": "Without intact DNA samples, palaeontologists could only advance tentative guesses about plumage. ⇄ Early fossil hunters speculated about dinosaur colouration.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_16",
+          "stem": "prevailing orthodoxy",
+          "paraphrase": "dominant view accepted at the time",
+          "ruleType": "语态句式",
+          "zh": "当时占统治地位的主流学说",
+          "contextExample": "Galileo challenged the dominant astronomical view accepted across seventeenth-century universities. ⇄ Telescopic moons overturned the prevailing orthodoxy.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_17",
+          "stem": "cast doubt on",
+          "paraphrase": "undermine confidence in earlier models",
+          "ruleType": "释义解释",
+          "zh": "对……产生怀疑",
+          "contextExample": "Deep-sea stone tools undermined scholarly confidence in coastal-route migration dates. ⇄ Underwater excavations cast doubt on conventional settlement timelines.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_18",
+          "stem": "substantiate",
+          "paraphrase": "support claims with empirical measurements",
+          "ruleType": "词性转换",
+          "zh": "用事实证实",
+          "contextExample": "Three-year acoustic buoy logs supported her whale-detour claims with empirical measurements. ⇄ Field telemetry substantiated the marine noise hypothesis.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_19",
+          "stem": "ambiguous",
+          "paraphrase": "open to conflicting interpretations",
+          "ruleType": "释义解释",
+          "zh": "模棱两可的，含糊的",
+          "contextExample": "Fragmentary Bronze Age clay tablets remain open to conflicting scholarly interpretations. ⇄ Undeciphered linear symbols yielded ambiguous translation results.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_20",
+          "stem": "reconcile",
+          "paraphrase": "bridge the gap between rival theories",
+          "ruleType": "释义解释",
+          "zh": "调和，使一致",
+          "contextExample": "Quantum electrodynamics bridged the apparent gap between wave and particle light theories. ⇄ Twentieth-century physicists reconciled two competing optical models.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_21",
+          "stem": "overlook",
+          "paraphrase": "fail to take soil microbes into account",
+          "ruleType": "反义否定",
+          "zh": "忽视，未注意到",
+          "contextExample": "Early carbon-cycle simulations failed to take subterranean fungal respiration into account. ⇄ First-generation climate models overlooked microbial soil activity.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_22",
+          "stem": "central tenet",
+          "paraphrase": "foundational assumption underlying",
+          "ruleType": "释义解释",
+          "zh": "核心信条，基本前提",
+          "contextExample": "Rational self-interest formed the foundational assumption underlying classical market models. ⇄ Behavioural experiments challenged a central tenet of economics.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_23",
+          "stem": "debunk",
+          "paraphrase": "expose skull-reading claims as fraudulent",
+          "ruleType": "释义解释",
+          "zh": "揭穿，破除迷信",
+          "contextExample": "Controlled anatomical measurements exposed nineteenth-century phrenology claims as unfounded. ⇄ Neurologists thoroughly debunked skull-bump personality theories.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_24",
+          "stem": "proponent",
+          "paraphrase": "those campaigning in support of",
+          "ruleType": "词性转换",
+          "zh": "支持者，倡导者",
+          "contextExample": "Engineers campaigning in support of tidal lagoons cited predictable lunar generation cycles. ⇄ Proponents of estuarine barrages emphasised reliable output.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_25",
+          "stem": "critics of the scheme",
+          "paraphrase": "opponents who voiced strong objections",
+          "ruleType": "词性转换",
+          "zh": "该方案的批评反对者",
+          "contextExample": "Local anglers voiced strong objections to damming the salmon spawning estuary. ⇄ Critics of the hydroelectric scheme warned of fish migration losses.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_26",
+          "stem": "shift in public perception",
+          "paraphrase": "marshes came to be seen differently",
+          "ruleType": "语态句式",
+          "zh": "公众认知观念的转变",
+          "contextExample": "Coastal marshes came to be seen as valuable flood buffers rather than mosquito swamps. ⇄ Environmental education drove a major shift in public perception.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_27",
+          "stem": "unfounded",
+          "paraphrase": "lack any solid empirical basis",
+          "ruleType": "反义否定",
+          "zh": "毫无根据的",
+          "contextExample": "Early panics that passenger trains would suffocate riders lacked any solid physical basis. ⇄ Nineteenth-century fears of high-speed rail travel proved unfounded.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_28",
+          "stem": "verify",
+          "paraphrase": "confirm the accuracy of readings",
+          "ruleType": "词性转换",
+          "zh": "核实，查证",
+          "contextExample": "Laser satellite altimetry confirmed the accuracy of coastal tide-gauge sea-level logs. ⇄ Spaceborne instruments verified century-long ocean measurements.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r05_29",
+          "stem": "journals, monographs and census rolls",
+          "paraphrase": "printed archival sources",
+          "ruleType": "上下义",
+          "zh": "书面档案文献资料",
+          "contextExample": "Historians cross-checked parish journals, guild monographs and royal tax census rolls. ⇄ Demographic reconstructions relied on diverse printed archival sources.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_r06",
+      "category": "reading_core",
+      "title": "阅读同义 06 · 时间先后、起源演变与古老现代",
+      "subtitle": "历史发展线与考古科技篇章中的年代、最初、随后与当代替换",
+      "pairs": [
+        {
+          "pairId": "para_r06_01",
+          "stem": "precursor to",
+          "paraphrase": "pave the way for later calculators",
+          "ruleType": "释义解释",
+          "zh": "……的先驱/前身",
+          "contextExample": "Punched-card jacquard silk looms paved the way for mechanical tabulating machines. ⇄ Automated weaving frames served as a direct precursor to early computers.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_02",
+          "stem": "subsequent",
+          "paraphrase": "carried out in later decades",
+          "ruleType": "语态句式",
+          "zh": "随后的，后来的",
+          "contextExample": "Deeper radar surveys carried out in later decades revealed a buried outer moat. ⇄ Subsequent excavations expanded the mapped boundary of the citadel.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_03",
+          "stem": "contemporary",
+          "paraphrase": "constructed in the present era",
+          "ruleType": "语态句式",
+          "zh": "当代的",
+          "contextExample": "Cross-laminated timber towers constructed in the present era rival concrete high-rises. ⇄ Contemporary wooden architecture meets strict fire-resistance codes.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_04",
+          "stem": "obsolete",
+          "paraphrase": "fall out of practical use",
+          "ruleType": "反义否定",
+          "zh": "淘汰的，过时的",
+          "contextExample": "Morse-code coastal signal stations fell out of practical use once satellite beacons spread. ⇄ Manual telegraph relays became obsolete in maritime rescue.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_05",
+          "stem": "simultaneous",
+          "paraphrase": "occur at the exact same moment",
+          "ruleType": "释义解释",
+          "zh": "同时发生的",
+          "contextExample": "Seismographs recorded tremors occurring at the exact same moment on opposite ocean rims. ⇄ Simultaneous fault ruptures triggered trans-Pacific tsunami warnings.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_06",
+          "stem": "date back to",
+          "paraphrase": "have been practised since 3000 BCE",
+          "ruleType": "语态句式",
+          "zh": "追溯到，起源于",
+          "contextExample": "Stone-walled terraced irrigation has been practised in Andean valleys since 3000 BCE. ⇄ Highland water-harvesting engineering dates back five millennia.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_07",
+          "stem": "rudimentary",
+          "paraphrase": "consist of little more than simple lenses",
+          "ruleType": "反义否定",
+          "zh": "初步的，简陋原始的",
+          "contextExample": "Seventeenth-century microscopes consisted of little more than hand-ground glass droplets. ⇄ Leeuwenhoek observed bacteria using rudimentary optical instruments.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_08",
+          "stem": "in chronological order",
+          "paraphrase": "arranged from earliest to most recent",
+          "ruleType": "上下义",
+          "zh": "按时间先后顺序",
+          "contextExample": "Portrait galleries are arranged from the earliest Tudor sketches to twentieth-century oils. ⇄ Museum curators hang royal paintings in strict chronological order.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_09",
+          "stem": "unprecedented",
+          "paraphrase": "never previously recorded in history",
+          "ruleType": "反义否定",
+          "zh": "史无前例的",
+          "contextExample": "Post-war metropolitan Tokyo grew at a speed never previously recorded in urban history. ⇄ Rapid industrialisation drove unprecedented city expansion.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_10",
+          "stem": "archaic",
+          "paraphrase": "survive from remote antiquity",
+          "ruleType": "语态句式",
+          "zh": "古老的，古体的",
+          "contextExample": "Several maritime salvage statutes survive almost unchanged from Mediterranean antiquity. ⇄ Admiralty courts occasionally interpret archaic legal phrasing.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_11",
+          "stem": "transient",
+          "paraphrase": "last for no more than a few days",
+          "ruleType": "数量表达",
+          "zh": "短暂的，转瞬即逝的",
+          "contextExample": "Atacama desert wildflower carpets last for no more than a few days after rare winter rain. ⇄ Arid botanical blooms remain brief, transient phenomena.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_12",
+          "stem": "perpetual",
+          "paraphrase": "continue non-stop without interruption",
+          "ruleType": "反义否定",
+          "zh": "永久的，持续不断的",
+          "contextExample": "Abyssal ocean trenches remain in darkness non-stop without seasonal interruption. ⇄ Deep-sea hydrothermal fauna evolve in perpetual obscurity.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_13",
+          "stem": "with the advent of",
+          "paraphrase": "once chilled cargo holds were introduced",
+          "ruleType": "语态句式",
+          "zh": "随着……的问世/出现",
+          "contextExample": "Transatlantic beef trade boomed once mechanically chilled cargo holds were introduced. ⇄ Livestock farming shifted dramatically with the advent of refrigeration.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_14",
+          "stem": "evolve",
+          "paraphrase": "develop incrementally across generations",
+          "ruleType": "释义解释",
+          "zh": "演变，进化",
+          "contextExample": "Ultrasonic bat echolocation developed incrementally across millions of nocturnal generations. ⇄ Complex biosonar hunting strategies evolved gradually.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_15",
+          "stem": "prior to",
+          "paraphrase": "before steam reapers were invented",
+          "ruleType": "语态句式",
+          "zh": "在……之前",
+          "contextExample": "Harvesting wheat required dozens of scythe labourers before steam reapers were invented. ⇄ Seasonal farm employment peaked prior to agricultural mechanisation.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_16",
+          "stem": "in the aftermath of",
+          "paraphrase": "immediately following the catastrophic blaze",
+          "ruleType": "释义解释",
+          "zh": "在……发生后的余波期",
+          "contextExample": "Strict brick-building ordinances passed immediately following London's catastrophic 1666 blaze. ⇄ Timber overhanging eaves were banned in the aftermath of the fire.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_17",
+          "stem": "longevity",
+          "paraphrase": "endure intact for two millennia",
+          "ruleType": "数量表达",
+          "zh": "长寿，持久耐用性",
+          "contextExample": "Volcanic-ash harbour piers have endured intact beneath seawater for two millennia. ⇄ Scientists marvel at the remarkable structural longevity of Roman concrete.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_18",
+          "stem": "bygone era",
+          "paraphrase": "historical period long since past",
+          "ruleType": "释义解释",
+          "zh": "逝去的旧时代",
+          "contextExample": "Clipper tea-racing ships evoke a maritime commercial period long since past. ⇄ Copper-hulled sailing vessels belonged to a bygone trading era.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_19",
+          "stem": "pioneer",
+          "paraphrase": "be the first to introduce",
+          "ruleType": "词性转换",
+          "zh": "开创，当先驱",
+          "contextExample": "Florence Nightingale was among the first to introduce polar-area mortality diagrams. ⇄ Nineteenth-century reformers pioneered visual medical statistics.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_20",
+          "stem": "antiquated",
+          "paraphrase": "no longer adequate for modern traffic",
+          "ruleType": "反义否定",
+          "zh": "陈旧过时的",
+          "contextExample": "Narrow wrought-iron canal bridges proved no longer adequate for heavy articulated lorries. ⇄ Municipalities reinforced antiquated nineteenth-century crossings.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_21",
+          "stem": "imminent",
+          "paraphrase": "expected to erupt within hours",
+          "ruleType": "数量表达",
+          "zh": "迫在眉睫的，即将来临的",
+          "contextExample": "Shallow harmonic tremors warned geologists that magma release was expected within hours. ⇄ Seismic swarms signalled an imminent volcanic eruption.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_22",
+          "stem": "intermittent",
+          "paraphrase": "stop and start at irregular intervals",
+          "ruleType": "反义否定",
+          "zh": "间歇性的，断断续续的",
+          "contextExample": "Offshore wind turbines stop and start generating power at irregular weather intervals. ⇄ Grid operators balance intermittent renewable electricity.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_23",
+          "stem": "enduring legacy",
+          "paraphrase": "influence that persists centuries later",
+          "ruleType": "语态句式",
+          "zh": "经久不衰的深远影响",
+          "contextExample": "Moorish courtyard irrigation channels exert an influence that persists centuries later in Spain. ⇄ Medieval hydraulic engineers left an enduring architectural legacy.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_24",
+          "stem": "since its inception",
+          "paraphrase": "from the year it was founded",
+          "ruleType": "语态句式",
+          "zh": "自创立之初起",
+          "contextExample": "The royal botanical herbarium has catalogued dried flora from the year it was founded in 1759. ⇄ Specimen exchange has continued since the institute's inception.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_25",
+          "stem": "supersede",
+          "paraphrase": "take the place of older copper cables",
+          "ruleType": "词性转换",
+          "zh": "取代，替代",
+          "contextExample": "High-capacity glass fibre optics took the place of older copper telephone trunk lines. ⇄ Laser data transmission rapidly superseded electrical telegraphy.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_26",
+          "stem": "premature",
+          "paraphrase": "announced before trials were complete",
+          "ruleType": "语态句式",
+          "zh": "过早的，草率的",
+          "contextExample": "Early press claims of cold-fusion breakthroughs were announced before replication trials finished. ⇄ Optimistic newspaper headlines proved wholly premature.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_27",
+          "stem": "span six decades",
+          "paraphrase": "stretch across sixty years",
+          "ruleType": "数量表达",
+          "zh": "横跨六十年",
+          "contextExample": "Jane Goodall's Gombe chimpanzee behavioural logs stretch across more than sixty years. ⇄ Continuous primate field observations span six full decades.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_28",
+          "stem": "novel approach",
+          "paraphrase": "method never tried before",
+          "ruleType": "反义否定",
+          "zh": "新颖独特的方法",
+          "contextExample": "Engineers tested a graphene desalination filter never tried before in municipal plants. ⇄ Researchers unveiled a novel membrane purification approach.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r06_29",
+          "stem": "stone axes, bone needles and pottery",
+          "paraphrase": "prehistoric domestic tools",
+          "ruleType": "上下义",
+          "zh": "史前日常器物工具",
+          "contextExample": "Hearths yielded polished stone axes, eyed bone needles and cord-marked cooking pottery. ⇄ Excavators catalogued a rich assemblage of prehistoric domestic tools.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_r07",
+      "category": "reading_core",
+      "title": "阅读同义 07 · 数量规模、占比充足与微不足道",
+      "subtitle": "精准区分大量、占主导、稀缺不足与可忽略不计的数量表达",
+      "pairs": [
+        {
+          "pairId": "para_r07_01",
+          "stem": "negligible",
+          "paraphrase": "so tiny as to be practically zero",
+          "ruleType": "数量表达",
+          "zh": "微不足道的，可忽略的",
+          "contextExample": "Conductive heat leakage through vacuum-insulated panels proved practically zero in winter tests. ⇄ Triple-glazed facades reduced thermal loss to a negligible level.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_02",
+          "stem": "abundant",
+          "paraphrase": "exist in plentiful supply",
+          "ruleType": "词性转换",
+          "zh": "丰富的，充裕的",
+          "contextExample": "Giant kelp forests exist in plentiful supply wherever cold nutrient-rich currents rise. ⇄ Marine macroalgae remain abundant along upwelling coastlines.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_03",
+          "stem": "marginal gain",
+          "paraphrase": "slight improvement of barely two per cent",
+          "ruleType": "数量表达",
+          "zh": "微小的边际收益",
+          "contextExample": "Deep sub-soiling produced a slight yield improvement of barely two per cent on dry plots. ⇄ Farmers achieved only marginal productivity gains from extra tillage.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_04",
+          "stem": "constitute",
+          "paraphrase": "account for roughly one-tenth of",
+          "ruleType": "数量表达",
+          "zh": "构成，占（比例）",
+          "contextExample": "Blanket peat bogs account for roughly one-tenth of the island's total land surface. ⇄ Waterlogged moorlands constitute ten per cent of regional territory.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_05",
+          "stem": "a plethora of",
+          "paraphrase": "dozens of competing varieties",
+          "ruleType": "数量表达",
+          "zh": "过多，大量",
+          "contextExample": "Consumers faced dozens of competing incompatible charger plugs before standardisation. ⇄ Electronics shops stocked a confusing plethora of power adapters.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_06",
+          "stem": "a dearth of",
+          "paraphrase": "severe shortage of surviving records",
+          "ruleType": "反义否定",
+          "zh": "匮乏，严重不足",
+          "contextExample": "Historians confront a severe shortage of surviving timber tax records before 1300. ⇄ Research is hindered by a dearth of early medieval manuscripts.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_07",
+          "stem": "substantial",
+          "paraphrase": "run into hundreds of millions",
+          "ruleType": "数量表达",
+          "zh": "大量的，可观的",
+          "contextExample": "Upgrading coastal sea dykes ran into hundreds of millions of euros over five years. ⇄ Flood-defence modernisation required substantial capital investment.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_08",
+          "stem": "a tiny fraction",
+          "paraphrase": "less than five per cent of",
+          "ruleType": "数量表达",
+          "zh": "极小一部分",
+          "contextExample": "LED streetlamps consume less than five per cent of the power drawn by older bulbs. ⇄ Solid-state lighting operates at a tiny fraction of former energy costs.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_09",
+          "stem": "myriad",
+          "paraphrase": "hundreds of distinct species",
+          "ruleType": "数量表达",
+          "zh": "无数种，大量的",
+          "contextExample": "A single tropical canopy oak harbours hundreds of distinct bark-dwelling beetle species. ⇄ Myriad insect populations coexist within old-growth tree crowns.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_10",
+          "stem": "disproportionate",
+          "paraphrase": "far exceed its share of population",
+          "ruleType": "数量表达",
+          "zh": "不成比例的",
+          "contextExample": "Metropolitan hubs consume energy volumes that far exceed their share of national land. ⇄ Megacities account for a disproportionate slice of electricity demand.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_11",
+          "stem": "modest increase",
+          "paraphrase": "rise only slightly rather than surge",
+          "ruleType": "反义否定",
+          "zh": "小幅适度增长",
+          "contextExample": "Regional museum attendance rose only slightly rather than surging after ticket reforms. ⇄ Extended evening hours produced a modest increase in visitor numbers.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_12",
+          "stem": "ample",
+          "paraphrase": "more than sufficient to meet peak demand",
+          "ruleType": "数量表达",
+          "zh": "充足的，绰绰有余的",
+          "contextExample": "Highland snowmelt reservoirs hold volumes more than sufficient to meet August demand. ⇄ Mountain dams provide ample summer drinking-water storage.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_13",
+          "stem": "meagre",
+          "paraphrase": "fall far short of daily calorie needs",
+          "ruleType": "反义否定",
+          "zh": "贫乏的，少得可怜的",
+          "contextExample": "Overwintering polar crews subsisted on biscuit rations falling far short of calorie needs. ⇄ Nineteenth-century Arctic explorers survived on meagre food supplies.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_14",
+          "stem": "the lion's share",
+          "paraphrase": "well over two-thirds of the budget",
+          "ruleType": "数量表达",
+          "zh": "最大份额，绝大多数",
+          "contextExample": "Suburban commuter rail extensions absorbed well over two-thirds of municipal transport funds. ⇄ Underground metro works claimed the lion's share of infrastructure spending.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_15",
+          "stem": "infinitesimal",
+          "paraphrase": "detectable only under electron microscopes",
+          "ruleType": "数量表达",
+          "zh": "极微小的",
+          "contextExample": "Iridium dust grains detectable only under precision spectrometers marked the boundary clay. ⇄ Geologists measured infinitesimal traces of extraterrestrial metal.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_16",
+          "stem": "immense",
+          "paraphrase": "stretch across millions of square kilometres",
+          "ruleType": "数量表达",
+          "zh": "巨大的，浩瀚的",
+          "contextExample": "Subterranean artesian water basins stretch across millions of square kilometres beneath Australia. ⇄ Pastoral stations tap an immense underground aquifer system.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_17",
+          "stem": "scarce",
+          "paraphrase": "in increasingly short supply",
+          "ruleType": "词性转换",
+          "zh": "稀缺的，罕见的",
+          "contextExample": "Straight-grained mature oak beams fell into increasingly short supply for naval dockyards. ⇄ Seasoned shipbuilding timber grew scarce by the late 1700s.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_18",
+          "stem": "the bulk of",
+          "paraphrase": "nearly eighty per cent by volume",
+          "ruleType": "数量表达",
+          "zh": "主体，绝大部分",
+          "contextExample": "Nearly eighty per cent of Earth's unfrozen freshwater by volume lies in deep lakes and aquifers. ⇄ Underground basins store the bulk of accessible liquid water.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_19",
+          "stem": "trivial",
+          "paraphrase": "carry almost no practical significance",
+          "ruleType": "反义否定",
+          "zh": "琐碎的，微不足道的",
+          "contextExample": "Colour variations in ceramic glaze carried almost no practical significance for storage jars. ⇄ Early excavators dismissed rim markings as a trivial decorative detail.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_20",
+          "stem": "copious",
+          "paraphrase": "fill dozens of thick notebooks",
+          "ruleType": "数量表达",
+          "zh": "大量的，丰富的",
+          "contextExample": "Darwin filled dozens of thick leather notebooks with finch and barnacle sketches at sea. ⇄ The naturalist compiled copious field observations aboard the Beagle.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_21",
+          "stem": "only a handful",
+          "paraphrase": "fewer than half a dozen examples",
+          "ruleType": "数量表达",
+          "zh": "少数几个，寥寥无几",
+          "contextExample": "Fewer than half a dozen intact wooden waterwheels survive from the fourteenth century. ⇄ Only a handful of medieval mill structures escaped decay.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_22",
+          "stem": "grain surplus",
+          "paraphrase": "harvests exceeding local food needs",
+          "ruleType": "数量表达",
+          "zh": "粮食盈余/过剩",
+          "contextExample": "Irrigated river valleys produced bumper barley harvests exceeding local village food needs. ⇄ Reliable agricultural surpluses supported specialist craft guilds.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_23",
+          "stem": "budget deficit",
+          "paraphrase": "spending outstripping annual tax revenue",
+          "ruleType": "数量表达",
+          "zh": "财政赤字/缺口",
+          "contextExample": "Municipal expenditure outstripped annual property-tax revenue for three consecutive years. ⇄ The city council confronted a widening budget deficit.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_24",
+          "stem": "minutiae",
+          "paraphrase": "every minor clause and sub-rule",
+          "ruleType": "释义解释",
+          "zh": "细枝末节，琐碎细节",
+          "contextExample": "Apprentices memorised every minor workshop clause and weight-inspection sub-rule. ⇄ Guild ledgers recorded the finest minutiae of medieval cloth trading.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_25",
+          "stem": "prolific",
+          "paraphrase": "turn out hundreds of patented designs",
+          "ruleType": "数量表达",
+          "zh": "多产的，高产的",
+          "contextExample": "Edison's Menlo Park workshop turned out hundreds of patented electrical designs in a decade. ⇄ The laboratory proved extraordinarily prolific during the 1880s.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_26",
+          "stem": "sparse",
+          "paraphrase": "scattered thinly across arid plains",
+          "ruleType": "释义解释",
+          "zh": "稀疏的，稀少的",
+          "contextExample": "Drought-hardy tussock grasses grow scattered thinly across interior plateau plains. ⇄ Semi-arid steppes support only sparse perennial vegetation.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_27",
+          "stem": "exhaustive survey",
+          "paraphrase": "leave no regional parish unrecorded",
+          "ruleType": "反义否定",
+          "zh": "详尽无遗的普查",
+          "contextExample": "Royal cartographers left no coastal parish or tidal creek unrecorded across twelve volumes. ⇄ Eighteenth-century surveyors completed an exhaustive land inventory.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_28",
+          "stem": "nominal fee",
+          "paraphrase": "charge a token sum of one shilling",
+          "ruleType": "数量表达",
+          "zh": "象征性的微薄费用",
+          "contextExample": "Mechanics' institutes charged working readers a token annual sum of just one shilling. ⇄ Evening lending libraries asked only a nominal membership fee.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r07_29",
+          "stem": "wheat, oats, rye and millet",
+          "paraphrase": "hardy temperate cereal crops",
+          "ruleType": "上下义",
+          "zh": "耐寒温带谷物作物",
+          "contextExample": "Northern smallholders rotated winter wheat, oats, hardy rye and fast-ripening millet. ⇄ Upland farms diversified across several temperate cereal crops.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_r08",
+      "category": "reading_core",
+      "title": "阅读同义 08 · 上下义学科概括与反义双重否定",
+      "subtitle": "剑桥高阶难题必考的具体到抽象上下义归纳及双重否定等值改写",
+      "pairs": [
+        {
+          "pairId": "para_r08_01",
+          "stem": "flora and fauna",
+          "paraphrase": "native plant and animal species",
+          "ruleType": "上下义",
+          "zh": "动植物群",
+          "contextExample": "Volcanic archipelagos shelter native plant and animal species isolated for millions of years. ⇄ Remote oceanic islands boast unique endemic flora and fauna.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_02",
+          "stem": "citrus, berries and stone fruits",
+          "paraphrase": "commercial orchard crops",
+          "ruleType": "上下义",
+          "zh": "商业果园水果作物",
+          "contextExample": "Growers of citrus, soft berries and summer stone fruits rely heavily on wild mason bees. ⇄ Pollination shortfalls threaten high-value commercial orchard crops.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_03",
+          "stem": "droughts, blizzards and heatwaves",
+          "paraphrase": "extreme weather events",
+          "ruleType": "上下义",
+          "zh": "极端天气事件",
+          "contextExample": "Prolonged droughts, severe spring blizzards and record July heatwaves strained power grids. ⇄ Insurance losses rose alongside more frequent extreme weather events.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_04",
+          "stem": "cholera, typhoid and dysentery",
+          "paraphrase": "waterborne infectious diseases",
+          "ruleType": "上下义",
+          "zh": "水源性传染病",
+          "contextExample": "Sand-filtered municipal reservoirs eliminated outbreaks of cholera, typhoid and dysentery. ⇄ Clean piped water curbed deadly waterborne infectious diseases.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_05",
+          "stem": "pottery shards, bronze axes and coins",
+          "paraphrase": "excavated archaeological artefacts",
+          "ruleType": "上下义",
+          "zh": "考古出土文物",
+          "contextExample": "Sieving trench soil yielded painted pottery shards, socketed bronze axes and silver coins. ⇄ Conservators catalogued thousands of excavated archaeological artefacts.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_06",
+          "stem": "newspapers, radio and broadcast TV",
+          "paraphrase": "traditional mass media",
+          "ruleType": "上下义",
+          "zh": "传统大众媒体",
+          "contextExample": "Printed newspapers, FM radio stations and evening broadcast TV lost classified ad income. ⇄ Digital platforms disrupted revenue across traditional mass media.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_07",
+          "stem": "coal, crude oil and natural gas",
+          "paraphrase": "carbon-intensive fossil fuels",
+          "ruleType": "上下义",
+          "zh": "化石燃料",
+          "contextExample": "Industrial boilers burning coal, heavy crude oil and piped natural gas drove emissions up. ⇄ Heavy manufacturing remained reliant on carbon-intensive fossil fuels.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_08",
+          "stem": "commuters, delivery vans and hauliers",
+          "paraphrase": "motorway road users",
+          "ruleType": "上下义",
+          "zh": "公路交通使用者",
+          "contextExample": "Suburban commuters, parcel delivery vans and long-distance freight hauliers share ring roads. ⇄ Electronic tolling charges diverse motorway road users by axle weight.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_09",
+          "stem": "barley, rice and maize",
+          "paraphrase": "staple cereal grains",
+          "ruleType": "上下义",
+          "zh": "主食谷物",
+          "contextExample": "Selective domestication of wild barley, wetland rice and highland maize anchored early states. ⇄ Agrarian civilisations depended upon high-yield staple cereal grains.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_10",
+          "stem": "cod, haddock and herring",
+          "paraphrase": "commercial marine fish stocks",
+          "ruleType": "上下义",
+          "zh": "商业海洋鱼类种群",
+          "contextExample": "Acoustic sonar surveys tracked spawning cod, offshore haddock and migratory herring shoals. ⇄ Strict seasonal quotas helped rebuild commercial marine fish stocks.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_11",
+          "stem": "copper, tin and iron ore",
+          "paraphrase": "raw metallic minerals",
+          "ruleType": "上下义",
+          "zh": "原生金属矿产",
+          "contextExample": "Packhorse trains carried smelted copper ingots, Cornish tin and bog iron ore to coast ports. ⇄ Bronze and iron workshops traded heavily in raw metallic minerals.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_12",
+          "stem": "infants, toddlers and teenagers",
+          "paraphrase": "younger age groups",
+          "ruleType": "上下义",
+          "zh": "青少年及低龄儿童群体",
+          "contextExample": "Screen-time sleep studies compared six-month infants, nursery toddlers and school teenagers. ⇄ Evening blue-light sensitivity varied across younger age groups.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_13",
+          "stem": "glaciers, ice caps and permafrost",
+          "paraphrase": "frozen cryospheric water reserves",
+          "ruleType": "上下义",
+          "zh": "冰川与冻土固态储水",
+          "contextExample": "Satellite gravimetry measured mass loss across mountain glaciers, polar ice caps and permafrost. ⇄ Warming high latitudes are shrinking frozen cryospheric water reserves.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_14",
+          "stem": "surgeons, pharmacists and ward nurses",
+          "paraphrase": "frontline healthcare professionals",
+          "ruleType": "上下义",
+          "zh": "一线医疗卫生人员",
+          "contextExample": "Simulation wards train trauma surgeons, clinical pharmacists and acute ward nurses together. ⇄ Checklist protocols reduced errors among frontline healthcare professionals.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_15",
+          "stem": "not uncommon",
+          "paraphrase": "occur fairly frequently",
+          "ruleType": "反义否定",
+          "zh": "并不罕见（相当常见）",
+          "contextExample": "Late-spring frost damage occurred fairly frequently across high-elevation vineyards. ⇄ Sudden May temperature drops were not uncommon in upland valleys.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_16",
+          "stem": "hardly negligible",
+          "paraphrase": "prove statistically substantial",
+          "ruleType": "反义否定",
+          "zh": "绝非微不足道（相当显著）",
+          "contextExample": "Methane bubbling from thawing tundra lakes proved statistically substantial in autumn surveys. ⇄ Arctic wetland gas seepage was hardly negligible.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_17",
+          "stem": "far from unanimous",
+          "paraphrase": "remain sharply divided",
+          "ruleType": "反义否定",
+          "zh": "远未达成一致（意见分歧）",
+          "contextExample": "Advisory panellists remained sharply divided over deep-sea polymetallic nodule mining. ⇄ International legal delegates were far from unanimous on seabed licences.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_18",
+          "stem": "cannot be ruled out",
+          "paraphrase": "remain a plausible explanation",
+          "ruleType": "反义否定",
+          "zh": "不能排除（仍有可能）",
+          "contextExample": "Submarine landslide triggering remains a plausible explanation for the 1908 cable break. ⇄ Seismic seabed slumping cannot be ruled out by oceanographers.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_19",
+          "stem": "not without drawbacks",
+          "paraphrase": "carry notable practical limitations",
+          "ruleType": "反义否定",
+          "zh": "并非没有缺点（伴随局限性）",
+          "contextExample": "Reverse-osmosis desalination plants carry notable brine-disposal and energy limitations. ⇄ Seawater purification technology is not without environmental drawbacks.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_20",
+          "stem": "seldom disputed",
+          "paraphrase": "almost universally accepted",
+          "ruleType": "反义否定",
+          "zh": "鲜有争议（广泛公认）",
+          "contextExample": "Bacterial causation of peptic ulcers is now almost universally accepted in gastroenterology. ⇄ Marshall's clinical findings are seldom disputed today.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_21",
+          "stem": "no longer exclusive to elites",
+          "paraphrase": "become affordable for working families",
+          "ruleType": "反义否定",
+          "zh": "不再由权贵独享（平民可及）",
+          "contextExample": "Excursion railway tickets became affordable for factory families by the late 1860s. ⇄ Seaside holiday travel was no longer exclusive to wealthy elites.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_22",
+          "stem": "barely distinguishable from",
+          "paraphrase": "look virtually identical to",
+          "ruleType": "反义否定",
+          "zh": "几乎无法区分（极度相似）",
+          "contextExample": "Lab-grown sapphire crystals look virtually identical to mined stones to the naked eye. ⇄ Synthetic corundum gems are barely distinguishable from natural specimens.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_23",
+          "stem": "fail to comply with",
+          "paraphrase": "violate mandatory safety standards",
+          "ruleType": "反义否定",
+          "zh": "未能遵守（违反规定）",
+          "contextExample": "Three riverside tanneries violated mandatory effluent filtration standards last quarter. ⇄ Workshops that failed to comply with pollution bylaws lost permits.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_24",
+          "stem": "devoid of vegetation",
+          "paraphrase": "left completely barren",
+          "ruleType": "反义否定",
+          "zh": "毫无植被（寸草不生）",
+          "contextExample": "Fresh basalt lava fields remained completely barren for decades after cooling. ⇄ Newly formed volcanic slopes stood devoid of vascular vegetation.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_25",
+          "stem": "by no means irreversible",
+          "paraphrase": "can still be successfully restored",
+          "ruleType": "反义否定",
+          "zh": "绝非不可逆转（仍可修复）",
+          "contextExample": "Acidified upland streams can still be successfully restored once smokestack scrubbers operate. ⇄ Industrial watershed damage proved by no means irreversible.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_26",
+          "stem": "little short of revolutionary",
+          "paraphrase": "transform surgical practice overnight",
+          "ruleType": "反义否定",
+          "zh": "不亚于一场革命（极具变革性）",
+          "contextExample": "Carbolic antiseptic sprays transformed nineteenth-century ward mortality rates almost overnight. ⇄ Lister's sterile surgical technique proved little short of revolutionary.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_27",
+          "stem": "never immune to outside pressure",
+          "paraphrase": "repeatedly shaped by political lobbying",
+          "ruleType": "反义否定",
+          "zh": "并非不受外部压力影响",
+          "contextExample": "Tariff commissions were repeatedly shaped by intense regional manufacturing lobbying. ⇄ Trade regulatory boards proved never wholly immune to outside pressure.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_28",
+          "stem": "unlikely to endure",
+          "paraphrase": "prove short-lived in practice",
+          "ruleType": "反义否定",
+          "zh": "难以持久（昙花一现）",
+          "contextExample": "Speculative tulip bulb price spikes proved short-lived once winter auctions stalled. ⇄ Unregulated asset manias are unlikely to endure for long.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_r08_29",
+          "stem": "untouched by human activity",
+          "paraphrase": "free from industrial disturbance",
+          "ruleType": "反义否定",
+          "zh": "免受人类干预（原生态）",
+          "contextExample": "Sub-glacial Antarctic lakes have remained free from surface industrial disturbance for eons. ⇄ Deep ice-sealed waters survive untouched by human activity.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_l01",
+      "category": "listening_core",
+      "title": "听力同义 01 · 费用免费、折扣预算与预订押金",
+      "subtitle": "Part 1/2 租房旅游购票必考的价格、免单、退改与提前预订替换",
+      "pairs": [
+        {
+          "pairId": "para_l01_01",
+          "stem": "free of charge",
+          "paraphrase": "provided at no extra cost",
+          "ruleType": "反义否定",
+          "zh": "免费，不另收费",
+          "contextExample": "Multilingual audio headsets are provided at no extra cost at the museum desk. ⇄ Visitors can borrow gallery tour guides free of charge.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_02",
+          "stem": "book in advance",
+          "paraphrase": "make a prior reservation online",
+          "ruleType": "词性转换",
+          "zh": "提前预订",
+          "contextExample": "Weekend kayak groups must make a prior reservation online at least two days ahead. ⇄ All watercraft hire needs to be booked in advance.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_03",
+          "stem": "non-refundable deposit",
+          "paraphrase": "upfront sum that will not be returned",
+          "ruleType": "反义否定",
+          "zh": "不可退还的定金",
+          "contextExample": "Applicants pay a twenty-pound upfront sum that will not be returned upon cancellation. ⇄ Securing a stall requires a non-refundable deposit.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_04",
+          "stem": "concession rate",
+          "paraphrase": "reduced ticket price for seniors and students",
+          "ruleType": "数量表达",
+          "zh": "优惠票价（老人/学生）",
+          "contextExample": "Reduced ticket prices are available for full-time students and retired pensioners. ⇄ Eligible visitors qualify for the weekday concession rate.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_05",
+          "stem": "within budget",
+          "paraphrase": "avoid spending more than planned",
+          "ruleType": "反义否定",
+          "zh": "在预算范围内",
+          "contextExample": "Choosing the community hall helped the club avoid spending more than planned. ⇄ Venue hire for the awards dinner stayed comfortably within budget.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_06",
+          "stem": "included in the fee",
+          "paraphrase": "covered by the standard registration charge",
+          "ruleType": "语态句式",
+          "zh": "包含在报名费内",
+          "contextExample": "Wetsuits, paddles and lockers are all covered by the standard registration charge. ⇄ Safety equipment hire is included in the course fee.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_07",
+          "stem": "incur a surcharge",
+          "paraphrase": "pay an extra ten pounds on top",
+          "ruleType": "数量表达",
+          "zh": "产生额外附加费",
+          "contextExample": "Passengers checking oversized surfboards pay an extra ten pounds on top of base fares. ⇄ Bulky sports luggage will incur an additional surcharge.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_08",
+          "stem": "half price",
+          "paraphrase": "fifty per cent off the standard fare",
+          "ruleType": "数量表达",
+          "zh": "半价，五折",
+          "contextExample": "Accompanied children under twelve receive fifty per cent off the standard ferry fare. ⇄ Junior passengers travel half price on coastal crossings.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_09",
+          "stem": "waive the joining fee",
+          "paraphrase": "drop the initial sign-up charge",
+          "ruleType": "释义解释",
+          "zh": "免除入会注册费",
+          "contextExample": "The fitness centre has dropped its thirty-pound sign-up charge for October entrants. ⇄ New members joining this week have the joining fee waived.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_10",
+          "stem": "reimburse out-of-pocket expenses",
+          "paraphrase": "pay back money spent from personal funds",
+          "ruleType": "语态句式",
+          "zh": "报销个人垫付费用",
+          "contextExample": "The charity treasurer pays back train fares spent from volunteers' personal funds. ⇄ Keep receipts so the office can reimburse out-of-pocket expenses.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_11",
+          "stem": "entitled to a full refund",
+          "paraphrase": "get all your ticket money back",
+          "ruleType": "语态句式",
+          "zh": "有权获得全额退款",
+          "contextExample": "If storms cancel the harbour cruise, passengers get all their ticket money back. ⇄ Customers are entitled to a full refund when sailings are called off.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_12",
+          "stem": "peak-season tariff",
+          "paraphrase": "higher room rates during July and August",
+          "ruleType": "数量表达",
+          "zh": "旺季高价收费标准",
+          "contextExample": "Coastal cottages charge higher nightly room rates during busy July and August weeks. ⇄ Holiday bookings in mid-summer pay the peak-season tariff.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_13",
+          "stem": "group discount",
+          "paraphrase": "ten per cent off for parties of twelve or more",
+          "ruleType": "数量表达",
+          "zh": "团体购票折扣",
+          "contextExample": "Parties of twelve or more visitors get ten per cent off gallery admission. ⇄ Larger school bookings qualify for a generous group discount.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_14",
+          "stem": "utility bills",
+          "paraphrase": "monthly gas, water and electricity charges",
+          "ruleType": "上下义",
+          "zh": "水电煤气生活杂费",
+          "contextExample": "Tenants split the monthly gas, water and electricity charges equally between flatmates. ⇄ Weekly rent for the flat excludes household utility bills.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_15",
+          "stem": "exorbitant",
+          "paraphrase": "far too expensive for ordinary students",
+          "ruleType": "数量表达",
+          "zh": "要价过高的，天价的",
+          "contextExample": "City-centre parking garages proved far too expensive for daily student commuters. ⇄ Drivers complained about exorbitant hourly garage charges.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_16",
+          "stem": "pay in instalments",
+          "paraphrase": "spread the fee across three monthly payments",
+          "ruleType": "数量表达",
+          "zh": "分期付款",
+          "contextExample": "Evening diploma learners may spread tuition across three equal monthly payments. ⇄ Course fees can be settled in interest-free instalments.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_17",
+          "stem": "cash only",
+          "paraphrase": "credit cards and mobile pay are not accepted",
+          "ruleType": "反义否定",
+          "zh": "仅收现金",
+          "contextExample": "Credit cards and contactless phone payments are not accepted at the orchard gate. ⇄ Please bring notes and coins because the farm stall is cash only.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_18",
+          "stem": "redeem a voucher",
+          "paraphrase": "exchange a gift coupon at the till",
+          "ruleType": "词性转换",
+          "zh": "兑换代金券",
+          "contextExample": "Survey participants can exchange a ten-pound bookshop coupon at the main till. ⇄ Winners may redeem their gift voucher at any campus branch.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_19",
+          "stem": "subsidised meals",
+          "paraphrase": "canteen lunches partly funded by the college",
+          "ruleType": "语态句式",
+          "zh": "享受补贴的餐食",
+          "contextExample": "Hot cafeteria lunches are partly funded by the college union to keep prices low. ⇄ Apprentices enjoy affordable subsidised meals on weekdays.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_20",
+          "stem": "refundable breakage deposit",
+          "paraphrase": "fifty pounds returned if nothing is damaged",
+          "ruleType": "语态句式",
+          "zh": "可退还的物品损坏押金",
+          "contextExample": "Fifty pounds is returned at check-out provided no crockery or furniture is damaged. ⇄ Cabin guests leave a refundable breakage deposit on arrival.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_21",
+          "stem": "annual subscription",
+          "paraphrase": "membership fee paid once a year",
+          "ruleType": "数量表达",
+          "zh": "年度会员订阅费",
+          "contextExample": "Cycling club members settle a forty-pound membership fee paid once a year in May. ⇄ Your annual subscription covers guided Sunday rides.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_22",
+          "stem": "good value for money",
+          "paraphrase": "well worth the modest ticket price",
+          "ruleType": "释义解释",
+          "zh": "性价比高，物有所值",
+          "contextExample": "Three hours of coaching and boat hire proved well worth the modest fifteen-pound price. ⇄ Reviewers praised the sailing taster as great value for money.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_23",
+          "stem": "written quote",
+          "paraphrase": "itemised cost estimate before repairs start",
+          "ruleType": "词性转换",
+          "zh": "书面报价估价单",
+          "contextExample": "Always ask the roofer for an itemised cost estimate before any scaffolding goes up. ⇄ Compare at least two written quotes prior to hiring builders.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_24",
+          "stem": "tuition, rent and textbooks",
+          "paraphrase": "overall living and study expenses",
+          "ruleType": "上下义",
+          "zh": "学费房租书本等综合开销",
+          "contextExample": "Scholarship grants help cover seminar tuition, hall rent and required lab textbooks. ⇄ Bursaries ease students' overall living and study expenses.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_25",
+          "stem": "entry by donation",
+          "paraphrase": "contribute whatever amount you wish",
+          "ruleType": "反义否定",
+          "zh": "随喜捐赠入场（免固定门票）",
+          "contextExample": "Concertgoers pay no fixed ticket price and simply contribute whatever amount they wish. ⇄ Admission to the cathedral organ recital is by voluntary donation.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l01_26",
+          "stem": "early-bird discount",
+          "paraphrase": "lower fee for registering before May",
+          "ruleType": "数量表达",
+          "zh": "早鸟提前报名优惠",
+          "contextExample": "Delegates pay a much lower conference fee by registering online before May first. ⇄ Sign up early to secure the early-bird discount.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_l02",
+      "category": "listening_core",
+      "title": "听力同义 02 · 时间推迟、取消改期与频率周期",
+      "subtitle": "识破音频中先说原定时间再用 put back / fortnightly 改口的时间陷阱",
+      "pairs": [
+        {
+          "pairId": "para_l02_01",
+          "stem": "fortnightly",
+          "paraphrase": "once every two weeks",
+          "ruleType": "数量表达",
+          "zh": "每两周一次",
+          "contextExample": "Green garden-waste wheelie bins are emptied by council lorries once every two weeks. ⇄ Kerbside compost collections run on a fortnightly schedule.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_02",
+          "stem": "postpone",
+          "paraphrase": "be put back until the following Thursday",
+          "ruleType": "语态句式",
+          "zh": "推迟，延后",
+          "contextExample": "The orchestra rehearsal has been put back from Tuesday until the following Thursday. ⇄ Organisers had to postpone the evening practice session.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_03",
+          "stem": "call off",
+          "paraphrase": "be cancelled altogether due to gales",
+          "ruleType": "语态句式",
+          "zh": "彻底取消",
+          "contextExample": "Sunday's coastal rowing regatta was cancelled altogether due to severe gale warnings. ⇄ Harbour marshals decided to call off the boat race.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_04",
+          "stem": "bring forward",
+          "paraphrase": "move to an earlier morning slot",
+          "ruleType": "语态句式",
+          "zh": "把（时间）提前",
+          "contextExample": "Dr Patel moved Friday's tutorial to an earlier Wednesday morning slot instead. ⇄ The dissertation supervision meeting was brought forward two days.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_05",
+          "stem": "quarterly",
+          "paraphrase": "issued every three months",
+          "ruleType": "数量表达",
+          "zh": "每季度一次",
+          "contextExample": "Itemised water-meter statements are issued to households every three months. ⇄ Residents receive utility billing on a regular quarterly cycle.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_06",
+          "stem": "biannual",
+          "paraphrase": "take place twice a year",
+          "ruleType": "数量表达",
+          "zh": "一年两次的",
+          "contextExample": "Free dental hygiene check-ups take place twice a year in April and October. ⇄ Members are invited to attend a biannual clinic inspection.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_07",
+          "stem": "biennial",
+          "paraphrase": "staged once every second year",
+          "ruleType": "数量表达",
+          "zh": "每两年一次的",
+          "contextExample": "The international glass-sculpture festival is staged once every second year in Venice. ⇄ Curators spend eighteen months preparing the biennial exhibition.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_08",
+          "stem": "depart punctually",
+          "paraphrase": "leave dead on eight o'clock",
+          "ruleType": "释义解释",
+          "zh": "准点发车",
+          "contextExample": "Excursion coaches leave the museum forecourt dead on eight o'clock without waiting. ⇄ Field-trip buses depart punctually each Saturday morning.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_09",
+          "stem": "fall behind schedule",
+          "paraphrase": "run three weeks later than planned",
+          "ruleType": "数量表达",
+          "zh": "进度滞后，晚点",
+          "contextExample": "Bridge Masonry repairs are running three weeks later than planned after heavy rain. ⇄ Exterior restoration work has fallen behind schedule.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_10",
+          "stem": "round the clock",
+          "paraphrase": "stay open twenty-four hours a day",
+          "ruleType": "数量表达",
+          "zh": "全天候二十四小时不间断",
+          "contextExample": "The engineering computer commons stays open twenty-four hours a day during May exams. ⇄ Final-year students enjoy round-the-clock library access.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_11",
+          "stem": "provisional date",
+          "paraphrase": "pencilled in subject to confirmation",
+          "ruleType": "语态句式",
+          "zh": "暂定待确认日期",
+          "contextExample": "June twelfth has been pencilled in for the awards picnic subject to hall confirmation. ⇄ The committee announced a provisional date for the summer social.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_12",
+          "stem": "overdue",
+          "paraphrase": "kept past the two-week loan deadline",
+          "ruleType": "语态句式",
+          "zh": "逾期未还的",
+          "contextExample": "Small daily fines accrue once short-loan journals are kept past the return deadline. ⇄ Borrowers cannot renew books while any item remains overdue.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_13",
+          "stem": "at short notice",
+          "paraphrase": "with less than a day's warning",
+          "ruleType": "反义否定",
+          "zh": "临时通知，仓促之间",
+          "contextExample": "Supply teachers are occasionally called in with less than a day's advance warning. ⇄ Staff sickness required finding a replacement tutor at short notice.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_14",
+          "stem": "weekday mornings",
+          "paraphrase": "Monday to Friday before twelve noon",
+          "ruleType": "上下义",
+          "zh": "工作日上午",
+          "contextExample": "Adult lane-swimming sessions operate Monday to Friday before twelve noon only. ⇄ Retirees prefer quiet pool hours on weekday mornings.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_15",
+          "stem": "public bank holiday",
+          "paraphrase": "closed on national days off",
+          "ruleType": "反义否定",
+          "zh": "法定公共休假日",
+          "contextExample": "Suburban branch post offices remain closed on all statutory national days off. ⇄ Counter services do not operate on a public bank holiday.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_16",
+          "stem": "valid for twelve months",
+          "paraphrase": "expire exactly one year after purchase",
+          "ruleType": "数量表达",
+          "zh": "有效期十二个月/一年",
+          "contextExample": "Annual railcards expire exactly one full year after the date of purchase. ⇄ Your commuter parking permit remains valid for twelve months.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_17",
+          "stem": "drop-in session",
+          "paraphrase": "attend without booking an appointment",
+          "ruleType": "释义解释",
+          "zh": "免预约随到随询时段",
+          "contextExample": "Undergraduates can walk in on Wednesdays and attend without booking an appointment. ⇄ The campus careers hub runs a weekly drop-in session for students.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_18",
+          "stem": "morning rush hour",
+          "paraphrase": "peak commuting period between seven and nine",
+          "ruleType": "数量表达",
+          "zh": "早高峰通勤时段",
+          "contextExample": "Dedicated bus lanes operate during the peak commuting period between seven and nine. ⇄ Cyclists avoid the ring road throughout morning rush hour.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_19",
+          "stem": "twenty-minute interval",
+          "paraphrase": "short break halfway through the play",
+          "ruleType": "数量表达",
+          "zh": "演出中场幕间休息",
+          "contextExample": "Ice cream and coffee are served during a short break halfway through the drama. ⇄ Audience members stretch their legs in the twenty-minute interval.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_20",
+          "stem": "adjourn the meeting",
+          "paraphrase": "pause discussions and resume after lunch",
+          "ruleType": "语态句式",
+          "zh": "休会，暂停后继续",
+          "contextExample": "The committee chair paused budget discussions at noon to resume after lunch. ⇄ Councillors voted to adjourn the planning hearing briefly.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_21",
+          "stem": "on a daily basis",
+          "paraphrase": "every single day",
+          "ruleType": "语态句式",
+          "zh": "每天，日常地",
+          "contextExample": "Engineers inspect the filtration pumps every single day before the pool opens. ⇄ Water-treatment equipment at the leisure centre is checked on a daily basis.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_22",
+          "stem": "seasonal opening",
+          "paraphrase": "shut to visitors throughout winter",
+          "ruleType": "反义否定",
+          "zh": "季节性开放（冬季闭馆）",
+          "contextExample": "The clifftop lighthouse shuts to visitors from November right through until Easter. ⇄ Coastal heritage towers operate on restricted seasonal opening.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_23",
+          "stem": "two-hour duration",
+          "paraphrase": "last for a full hundred and twenty minutes",
+          "ruleType": "数量表达",
+          "zh": "持续两小时时长",
+          "contextExample": "Each guided pottery-throwing workshop lasts for a full hundred and twenty minutes. ⇄ Beginners book a practical session of two-hour duration.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_24",
+          "stem": "deadline extension",
+          "paraphrase": "grant five extra days to hand in work",
+          "ruleType": "数量表达",
+          "zh": "截止日期顺延宽限",
+          "contextExample": "Tutors granted hospitalized students five extra days to hand in lab reports. ⇄ Medical certificates are required for a coursework deadline extension.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_25",
+          "stem": "prior commitment",
+          "paraphrase": "already promised to attend another event",
+          "ruleType": "语态句式",
+          "zh": "事先已约好的安排",
+          "contextExample": "Professor Grant had already promised to chair a conference in Leeds that Friday. ⇄ The keynote speaker apologised due to a prior commitment.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l02_26",
+          "stem": "phased in gradually",
+          "paraphrase": "rolled out in three stages over six months",
+          "ruleType": "语态句式",
+          "zh": "分阶段逐步推行",
+          "contextExample": "Contactless smart gates will be rolled out in three stages across six months. ⇄ Paperless tram ticketing is being phased in gradually.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_l03",
+      "category": "listening_core",
+      "title": "听力同义 03 · 方位邻近、扩建改造与设施容量",
+      "subtitle": "地图题与场馆导览高频的位置毗邻、翻新改建与满员限流表达",
+      "pairs": [
+        {
+          "pairId": "para_l03_01",
+          "stem": "adjacent to",
+          "paraphrase": "stand right next door to",
+          "ruleType": "释义解释",
+          "zh": "紧挨着，毗邻",
+          "contextExample": "The covered bicycle shelter stands right next door to the glass reception lobby. ⇄ Commuter bike racks are located immediately adjacent to the entrance.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_02",
+          "stem": "at full capacity",
+          "paraphrase": "every single seat has been booked",
+          "ruleType": "数量表达",
+          "zh": "满员，座无虚席",
+          "contextExample": "Every single bench seat in Saturday's woodworking class has already been booked. ⇄ The weekend craft workshop is operating at full capacity.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_03",
+          "stem": "renovate",
+          "paraphrase": "undergo complete interior refurbishment",
+          "ruleType": "词性转换",
+          "zh": "翻新，装修改造",
+          "contextExample": "The Victorian grain warehouse underwent complete interior refurbishment last autumn. ⇄ Council architects renovated the harbourside brick building.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_04",
+          "stem": "within walking distance",
+          "paraphrase": "less than ten minutes away on foot",
+          "ruleType": "数量表达",
+          "zh": "步行可达，很近",
+          "contextExample": "Two supermarkets and a chemist lie less than ten minutes away on foot. ⇄ Essential shops sit within easy walking distance of the hostel.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_05",
+          "stem": "directly opposite",
+          "paraphrase": "face each other across High Street",
+          "ruleType": "语态句式",
+          "zh": "在……正对面",
+          "contextExample": "The new community pharmacy faces the town library directly across High Street. ⇄ Wait at the bus stop directly opposite the lending library.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_06",
+          "stem": "on the outskirts",
+          "paraphrase": "built along the outer rim of town",
+          "ruleType": "语态句式",
+          "zh": "在市郊，城边",
+          "contextExample": "A new park-and-ride terminal was built along the northern outer rim of town. ⇄ Long-stay coach parking sits on the outskirts of the city.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_07",
+          "stem": "convert into",
+          "paraphrase": "be adapted to serve as art studios",
+          "ruleType": "语态句式",
+          "zh": "改建为，改造用途",
+          "contextExample": "Disused brick tram sheds were adapted to serve as bright sunlit pottery studios. ⇄ Developers converted the historic depot into community workshops.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_08",
+          "stem": "demolish",
+          "paraphrase": "be knocked down to clear space",
+          "ruleType": "语态句式",
+          "zh": "拆除，推倒",
+          "contextExample": "The rotting timber boathouse was knocked down last winter to clear shoreline space. ⇄ Safety inspectors ordered crews to demolish the unstable structure.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_09",
+          "stem": "wheelchair accessible",
+          "paraphrase": "fitted with step-free ramps and wide lifts",
+          "ruleType": "语态句式",
+          "zh": "无障碍轮椅可通行的",
+          "contextExample": "Every exhibition gallery is fitted with step-free ramps and wide passenger lifts. ⇄ The entire science museum is fully wheelchair accessible.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_10",
+          "stem": "overlooking the harbour",
+          "paraphrase": "command an open view across the boats",
+          "ruleType": "词性转换",
+          "zh": "俯瞰海港",
+          "contextExample": "Upstairs reading desks command an uninterrupted view across the moored fishing boats. ⇄ Visitors relax on a sunlit terrace overlooking the harbour.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_11",
+          "stem": "tucked away",
+          "paraphrase": "hidden quietly behind the conservatory",
+          "ruleType": "语态句式",
+          "zh": "隐藏在僻静角落",
+          "contextExample": "A fragrant medicinal herb garden lies hidden quietly behind the glass conservatory. ⇄ The quiet seating courtyard is tucked away off the main path.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_12",
+          "stem": "spacious",
+          "paraphrase": "offer plenty of room to stretch out",
+          "ruleType": "词性转换",
+          "zh": "宽敞的",
+          "contextExample": "The top-floor yoga studio offers twenty mats plenty of room to stretch out. ⇄ Members praised the bright, spacious exercise hall.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_13",
+          "stem": "cramped",
+          "paraphrase": "far too narrow and short of legroom",
+          "ruleType": "反义否定",
+          "zh": "狭窄拥挤的",
+          "contextExample": "Basement changing cubicles felt far too narrow and short of bench space at noon. ⇄ Swimmers complained about cramped locker facilities.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_14",
+          "stem": "pedestrian-only zone",
+          "paraphrase": "closed to all motor vehicles",
+          "ruleType": "反义否定",
+          "zh": "步行街区（禁行机动车）",
+          "contextExample": "Cobblestone Market Square was permanently closed to cars and delivery lorries in May. ⇄ The historic shopping arcade is now a pedestrian-only zone.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_15",
+          "stem": "at the road junction",
+          "paraphrase": "where Mill Lane crosses Station Road",
+          "ruleType": "语态句式",
+          "zh": "在道路交叉口",
+          "contextExample": "Turn sharp left at the traffic lights where Mill Lane crosses Station Road. ⇄ The red postbox stands right at the main road junction.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_16",
+          "stem": "library annexe",
+          "paraphrase": "modern wing built onto the side",
+          "ruleType": "语态句式",
+          "zh": "图书馆附属配楼",
+          "contextExample": "Quiet group-study pods occupy the modern glass wing built onto the east wall. ⇄ Evening seminars meet inside the newly opened library annexe.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_17",
+          "stem": "out of bounds",
+          "paraphrase": "no unauthorised visitors permitted inside",
+          "ruleType": "反义否定",
+          "zh": "禁止入内，非请莫入",
+          "contextExample": "No visitors without lab badges are permitted inside the radiation storage corridor. ⇄ The basement archive remains strictly out of bounds to tours.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_18",
+          "stem": "fully soundproofed",
+          "paraphrase": "lined with thick acoustic wall panels",
+          "ruleType": "语态句式",
+          "zh": "完全隔音的",
+          "contextExample": "Drum rehearsal booths are lined with thick acoustic foam panels to block noise. ⇄ Basement music rooms were fully soundproofed over summer.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_19",
+          "stem": "relocate",
+          "paraphrase": "transfer operations to a larger site",
+          "ruleType": "词性转换",
+          "zh": "搬迁，迁址",
+          "contextExample": "The physiotherapy clinic transferred all patient appointments to a larger riverside site. ⇄ Expanding demand persuaded the practice to relocate.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_20",
+          "stem": "on the ground floor",
+          "paraphrase": "at street level straight inside the doors",
+          "ruleType": "释义解释",
+          "zh": "在一楼大厅层",
+          "contextExample": "Left-luggage lockers sit at street level straight inside the revolving glass doors. ⇄ Heavy backpacks can be stored on the ground floor.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_21",
+          "stem": "quiet cul-de-sac",
+          "paraphrase": "no-through lane without passing traffic",
+          "ruleType": "反义否定",
+          "zh": "无过境车流的尽头小巷",
+          "contextExample": "The cottage sits at the end of a leafy no-through lane without passing cars. ⇄ Families preferred houses along a quiet residential cul-de-sac.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_22",
+          "stem": "on-site amenities",
+          "paraphrase": "hot showers, laundry rooms and a cafe",
+          "ruleType": "上下义",
+          "zh": "场地配套便利设施",
+          "contextExample": "Holidaymakers praised the spotless hot showers, coin laundry rooms and camp cafe. ⇄ Ticket prices include full access to all on-site amenities.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_23",
+          "stem": "well ventilated",
+          "paraphrase": "extractor fans keep fresh air circulating",
+          "ruleType": "语态句式",
+          "zh": "通风良好的",
+          "contextExample": "Ceiling extractor fans keep fresh outdoor air circulating through the welding bay. ⇄ Oil-painting studios must remain well ventilated at all times.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_24",
+          "stem": "en-suite bedroom",
+          "paraphrase": "study room with its own private shower",
+          "ruleType": "词性转换",
+          "zh": "带独立卫浴的卧室",
+          "contextExample": "Postgraduate halls feature single study rooms each fitted with a private shower pod. ⇄ International students often request an en-suite bedroom.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_25",
+          "stem": "maximum occupancy",
+          "paraphrase": "fire rules cap attendance at eighty",
+          "ruleType": "数量表达",
+          "zh": "最大容纳人数上限",
+          "contextExample": "Municipal fire regulations cap recital-hall attendance strictly at eighty seated guests. ⇄ Ushers count heads so the room never exceeds maximum occupancy.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l03_26",
+          "stem": "northern bypass",
+          "paraphrase": "ring road diverting lorries around town",
+          "ruleType": "语态句式",
+          "zh": "北侧绕城公路",
+          "contextExample": "A new dual-carriageway ring road diverts heavy quarry lorries around the old centre. ⇄ Long-distance freight traffic now uses the northern bypass.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    },
+    {
+      "unitId": "para_l04",
+      "category": "listening_core",
+      "title": "听力同义 04 · Part 3/4 学术态度、必修规定与优缺点",
+      "subtitle": "攻克双人学术讨论与教授讲座中的赞成保留、强制要求与利弊评估",
+      "pairs": [
+        {
+          "pairId": "para_l04_01",
+          "stem": "major drawback",
+          "paraphrase": "chief downside lies in low response rates",
+          "ruleType": "释义解释",
+          "zh": "主要缺点与弊端",
+          "contextExample": "The chief downside of postal questionnaires lies in their disappointingly low return rates. ⇄ Low participation proved a major drawback of mail surveys.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_02",
+          "stem": "mandatory",
+          "paraphrase": "attendance is required of every entrant",
+          "ruleType": "语态句式",
+          "zh": "必修的，强制性的",
+          "contextExample": "Attendance at Wednesday's chemical-safety briefing is required of every lab entrant. ⇄ The induction workshop is mandatory for first-year students.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_03",
+          "stem": "optional module",
+          "paraphrase": "elective unit chosen at students' discretion",
+          "ruleType": "词性转换",
+          "zh": "选修模块课程",
+          "contextExample": "Marine photography is an elective unit chosen entirely at final-year students' discretion. ⇄ Field illustration runs as an optional summer module.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_04",
+          "stem": "be in two minds",
+          "paraphrase": "hesitate between two research topics",
+          "ruleType": "释义解释",
+          "zh": "犹豫不决，拿不定主意",
+          "contextExample": "Liam is still hesitating between coastal erosion and urban heat-island case studies. ⇄ Both partners remain in two minds over their dissertation focus.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_05",
+          "stem": "see eye to eye",
+          "paraphrase": "be in complete agreement over",
+          "ruleType": "词性转换",
+          "zh": "看法完全一致",
+          "contextExample": "Both seminar speakers were in complete agreement over trimming the intro slides. ⇄ The project pair saw eye to eye on presentation structure.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_06",
+          "stem": "out of the question",
+          "paraphrase": "impossible within our tight three-week deadline",
+          "ruleType": "反义否定",
+          "zh": "绝无可能，不予考虑",
+          "contextExample": "Interviewing fifty hospital wards proved impossible within our tight three-week deadline. ⇄ Expanding the clinical survey was completely out of the question.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_07",
+          "stem": "methodological shortcoming",
+          "paraphrase": "flaw in how participants were selected",
+          "ruleType": "释义解释",
+          "zh": "研究方法上的缺陷",
+          "contextExample": "The external examiner spotted a serious flaw in how control-group households were picked. ⇄ Biased recruitment remained a key methodological shortcoming.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_08",
+          "stem": "reach a unanimous decision",
+          "paraphrase": "every panel member voted in favour",
+          "ruleType": "数量表达",
+          "zh": "达成全体一致决定",
+          "contextExample": "Every single grant-committee member voted in favour of funding the wetland archive. ⇄ Assessors reached a unanimous decision on the research award.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_09",
+          "stem": "tedious",
+          "paraphrase": "repetitive and mind-numbingly dull",
+          "ruleType": "释义解释",
+          "zh": "乏味冗长的，枯燥的",
+          "contextExample": "Manually coding four hundred hours of interview audio felt repetitive and dull. ⇄ Students found raw tape transcription unexpectedly tedious.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_10",
+          "stem": "narrow down the scope",
+          "paraphrase": "focus on a single decade instead",
+          "ruleType": "数量表达",
+          "zh": "缩小选题范围",
+          "contextExample": "Dr Morales advised focusing on a single post-war decade instead of a whole century. ⇄ The tutor urged us to narrow down our essay scope.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_11",
+          "stem": "behind the times",
+          "paraphrase": "rely on outdated nineties case studies",
+          "ruleType": "反义否定",
+          "zh": "落伍的，材料过时的",
+          "contextExample": "Chapter four relied heavily on outdated nineties retail case studies before smartphones. ⇄ Reviewers felt the recommended textbook was behind the times.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_12",
+          "stem": "first-hand data",
+          "paraphrase": "measurements gathered directly in the field",
+          "ruleType": "语态句式",
+          "zh": "一手实地调研数据",
+          "contextExample": "Water-clarity measurements were gathered directly in the estuary by student kayakers. ⇄ Marks rewarded projects collecting original first-hand data.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_13",
+          "stem": "insufficient sample size",
+          "paraphrase": "far too few households were interviewed",
+          "ruleType": "数量表达",
+          "zh": "样本量过小/不足",
+          "contextExample": "Only fourteen commuters were interviewed, far too few to represent the whole suburb. ⇄ The pilot report suffered from an insufficient sample size.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_14",
+          "stem": "heavily biased",
+          "paraphrase": "skewed toward affluent city commuters",
+          "ruleType": "语态句式",
+          "zh": "存在严重样本偏差的",
+          "contextExample": "Lunchtime café interviews were skewed heavily toward salaried city-centre office staff. ⇄ Tutor feedback warned that our street poll looked biased.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_15",
+          "stem": "feasible",
+          "paraphrase": "realistic to complete within one semester",
+          "ruleType": "释义解释",
+          "zh": "切实可行的",
+          "contextExample": "Testing thirty soil plots proved realistic to complete within a twelve-week semester. ⇄ Our supervisor confirmed the revised lab plan was feasible.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_16",
+          "stem": "overambitious",
+          "paraphrase": "attempt to cover far too many variables",
+          "ruleType": "数量表达",
+          "zh": "过于贪大求全的",
+          "contextExample": "Our first draft attempted to track twelve economic variables across eight countries at once. ⇄ The adviser warned that our research outline was overambitious.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_17",
+          "stem": "leave out",
+          "paraphrase": "be omitted from the final slides",
+          "ruleType": "语态句式",
+          "zh": "删去，省掉",
+          "contextExample": "Dense regression appendices should be omitted from the ten-minute oral slide deck. ⇄ Let us leave out raw statistical tables during the talk.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_18",
+          "stem": "keep headings concise",
+          "paraphrase": "use no more than five words per bullet",
+          "ruleType": "数量表达",
+          "zh": "保持标题简明扼要",
+          "contextExample": "Poster guidelines advise using no more than five crisp words per bullet point. ⇄ Visual slides work best when speakers keep headings concise.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_19",
+          "stem": "empirical evidence",
+          "paraphrase": "findings grounded in controlled experiments",
+          "ruleType": "语态句式",
+          "zh": "实证实验证据",
+          "contextExample": "Claims must be supported by findings grounded in repeatable controlled lab experiments. ⇄ Examiners expect empirical evidence rather than anecdote.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_20",
+          "stem": "have reservations about",
+          "paraphrase": "express serious doubts regarding",
+          "ruleType": "词性转换",
+          "zh": "对……持保留怀疑态度",
+          "contextExample": "Professor Lin expressed serious doubts regarding self-reported teenager sleep diaries. ⇄ Our supervisor had reservations about unverified questionnaire logs.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_21",
+          "stem": "peer-reviewed articles",
+          "paraphrase": "papers vetted by independent specialists",
+          "ruleType": "语态句式",
+          "zh": "经同行专家评审的论文",
+          "contextExample": "Literature reviews should cite only papers vetted in advance by independent specialists. ⇄ Stick to peer-reviewed journal articles for your bibliography.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_22",
+          "stem": "penalties for plagiarism",
+          "paraphrase": "fail to credit quoted authors properly",
+          "ruleType": "反义否定",
+          "zh": "学术剽窃/漏标引用的处罚",
+          "contextExample": "Marks are deducted whenever essays fail to credit quoted researchers properly. ⇄ Faculty handbooks outline strict penalties for plagiarism.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_23",
+          "stem": "hands-on placement",
+          "paraphrase": "gain practical lab experience rather than lectures",
+          "ruleType": "反义否定",
+          "zh": "亲手实操实习",
+          "contextExample": "Third-year interns gain practical pathology experience rather than sitting in lecture halls. ⇄ Employers value graduates who complete a hands-on placement.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_24",
+          "stem": "steep learning curve",
+          "paraphrase": "tricky to get the hang of at first",
+          "ruleType": "释义解释",
+          "zh": "初期上手难度较大",
+          "contextExample": "GIS mapping tools feel tricky to get the hang of during the first fortnight. ⇄ New software packages often involve a steep learning curve.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_25",
+          "stem": "unexpected silver lining",
+          "paraphrase": "bring a welcome bonus despite the setback",
+          "ruleType": "释义解释",
+          "zh": "挫折中的意外转机/收获",
+          "contextExample": "Storm delays brought a welcome bonus by letting crews record rare flood-peak runoff. ⇄ Cancelled boat surveys offered an unexpected silver lining.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        },
+        {
+          "pairId": "para_l04_26",
+          "stem": "trams, ferries and commuter rail",
+          "paraphrase": "municipal public transport networks",
+          "ruleType": "上下义",
+          "zh": "城市公共交通网络",
+          "contextExample": "Integrated smartcards work seamlessly across city trams, harbour ferries and commuter rail. ⇄ Subsidised student passes cover municipal public transport networks.",
+          "source": {
+            "origin": "self_generated",
+            "license": "CC-BY-SA-4.0",
+            "attribution": "IELTS Pilot Project (self_generated)"
+          }
+        }
+      ]
+    }
+  ],
+  "source": {
+    "origin": "self_generated",
+    "license": "CC-BY-SA-4.0",
+    "attribution": "IELTS Pilot Project (self_generated)"
+  },
+  "version": "8.0.0-ef06cf5c6f847778"
+}

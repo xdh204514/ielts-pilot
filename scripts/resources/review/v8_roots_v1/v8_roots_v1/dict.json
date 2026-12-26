@@ -1,0 +1,44 @@
+{
+  "itemId": "dict",
+  "contentHash": "b1e452177afe87632ba74c2d284724b93be008b89727b164d38b23772e63f73d",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "构词解析准确（明确指出 dic 与 dict 同源，ver + dict 亦合乎词源），例句自然，答案唯一。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "dict",
+            "reasons": [
+              "构词解析准确（明确指出 dic 与 dict 同源，ver + dict 亦合乎词源），例句自然，答案唯一。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

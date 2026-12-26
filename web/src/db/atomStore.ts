@@ -1,0 +1,410 @@
+import type { CefrLevelNum, AssessmentDimension, ExternalResourceBookmark, ExternalResourcePack } from '../types/curriculum';
+import { ExternalResourcePackSchema } from '../types/curriculum';
+import type { ErrorTag, ItemProgressRecord, MistakeEventRecord } from '../types/pack';
+import type {
+  AtomDomain,
+  AtomProgressRecord,
+  AtomStatus,
+  V8ClinicAtomRegistryEntry,
+  VocabScreeningRecord,
+} from '../types/v8';
+import { extractAndRepairJson } from '../engine/parseDirtyAiJson';
+import { advanceSpellingRamp } from '../engine/spellingRamp';
+import { computeStreakDays, getStudyDayKey } from '../engine/streak';
+import { db, generateUuidV7 } from './schema';
+
+const SEVEN_DAYS_MS = 7 * 24 * 3600 * 1000;
+const FOURTEEN_DAYS_MS = 14 * 24 * 3600 * 1000;
+
+/** High-confidence ErrorTag -> Clinic AtomId allowlist (ADR-07: excludes Harper & routes synonym_paraphrase only to paraphrase_bank) */
+export const ERROR_TAG_TO_ATOM_IDS: Partial<Record<ErrorTag, string[]>> = {
+  plural_omission: ['atom:clinic:spell_plurals'],
+  double_consonant: ['atom:clinic:spell_double_consonant'],
+  silent_letter: ['atom:clinic:spell_silent_suffixes'],
+  listening_wordlimit: ['atom:clinic:spell_numbers_currency'],
+  tfng_overinference: ['atom:clinic:out_discourse_logic'],
+  absolute_modifier: ['atom:clinic:out_discourse_logic'],
+  subject_reversal: ['atom:syntax:s100_l1'],
+  reading_anchor_miss: ['atom:syntax:s100_l2'],
+  // Note: synonym_paraphrase intentionally NOT mapped to any root atom (ADR-07: routes to paraphrase_bank only)
+};
+
+// ==================== Atom Progress & CAT Exemptions ====================
+export async function recordAtomProgress(params: {
+  atomId: string;
+  domain: AtomDomain;
+  score: number; // 0..100
+  markMastered?: boolean;
+  applyCooldownDays?: number;
+}): Promise<AtomProgressRecord> {
+  const now = Date.now();
+  const prev = await db.atomProgress.get(params.atomId);
+  const clampedScore = Math.max(0, Math.min(100, Math.round(params.score)));
+  const isMastered = params.markMastered ?? clampedScore >= 80;
+  const nextStatus: AtomStatus = isMastered
+    ? 'mastered'
+    : prev?.status === 'mastered'
+      ? 'mastered'
+      : 'in_progress';
+
+  const next: AtomProgressRecord = {
+    atomId: params.atomId,
+    domain: params.domain,
+    status: nextStatus,
+    masteryScore: Math.max(prev?.masteryScore || 0, clampedScore),
+    attempts: (prev?.attempts || 0) + 1,
+    lastPracticedAt: now,
+    cooldownUntil:
+      params.applyCooldownDays && params.applyCooldownDays > 0
+        ? now + params.applyCooldownDays * 24 * 3600 * 1000
+        : isMastered
+          ? now + SEVEN_DAYS_MS
+          : prev?.cooldownUntil,
+  };
+  await db.atomProgress.put(next);
+  return next;
+}
+
+export async function setAtomCooldown(atomId: string, domain: AtomDomain = 'clinic', days = 7): Promise<void> {
+  const now = Date.now();
+  const prev = await db.atomProgress.get(atomId);
+  const next: AtomProgressRecord = {
+    atomId,
+    domain: prev?.domain || domain,
+    status: prev?.status || 'not_started',
+    masteryScore: prev?.masteryScore || 0,
+    attempts: prev?.attempts || 0,
+    lastPracticedAt: prev?.lastPracticedAt || now,
+    cooldownUntil: now + days * 24 * 3600 * 1000,
+  };
+  await db.atomProgress.put(next);
+}
+
+/**
+ * 4D CAT Direct Exemption (ADR-10 / §3.3):
+ * Marks clinic atoms whose target CEFR threshold is cleared by CAT as `exempt_by_cat`
+ * without downgrading already `mastered` atoms.
+ */
+export async function applyCatExemptionsToAtoms(
+  dimLevels: Record<AssessmentDimension, CefrLevelNum>,
+  registry: readonly V8ClinicAtomRegistryEntry[]
+): Promise<string[]> {
+  const now = Date.now();
+  const exemptedIds: string[] = [];
+
+  await db.transaction('rw', [db.atomProgress], async () => {
+    for (const entry of registry) {
+      if (!entry.catExemptDim || !entry.catExemptMinCefr) continue;
+      const achieved = dimLevels[entry.catExemptDim] ?? 0;
+      if (achieved < entry.catExemptMinCefr) continue;
+
+      const prev = await db.atomProgress.get(entry.atomId);
+      if (prev && prev.status === 'mastered') {
+        exemptedIds.push(entry.atomId);
+        continue;
+      }
+      await db.atomProgress.put({
+        atomId: entry.atomId,
+        domain: entry.domain,
+        status: 'exempt_by_cat',
+        masteryScore: Math.max(prev?.masteryScore || 0, 85),
+        attempts: prev?.attempts || 0,
+        lastPracticedAt: prev?.lastPracticedAt || now,
+        cooldownUntil: prev?.cooldownUntil,
+      });
+      exemptedIds.push(entry.atomId);
+    }
+  });
+
+  return exemptedIds;
+}
+
+// ==================== 30s Quick Vocab Screening (ADR-05) ====================
+export async function recordVocabScreening(
+  itemId: string,
+  tier: 'rehab' | 'core' | 'mastery',
+  decision: 'known' | 'forgot'
+): Promise<VocabScreeningRecord> {
+  const rec: VocabScreeningRecord = {
+    itemId,
+    tier,
+    decision,
+    updatedAt: Date.now(),
+  };
+  await db.vocabScreening.put(rec);
+  return rec;
+}
+
+export async function undoVocabScreeningKnown(
+  itemId: string,
+  tier: 'rehab' | 'core' | 'mastery' = 'rehab'
+): Promise<VocabScreeningRecord> {
+  return await recordVocabScreening(itemId, tier, 'forgot');
+}
+
+// ==================== Real-time Mistake Decay Aggregation (ADR-07) ====================
+export interface AtomWeakSignal {
+  atomId: string;
+  decayedWeight: number;
+  distinctDays: number;
+  distinctItems: number;
+  eligibleForReflow: boolean;
+  inCooldown: boolean;
+}
+
+/**
+ * Computes 7-day exponential decay weights over the last 14 days directly from
+ * `mistakeLedger(*atomIds)` — zero redundant `diagnosticWeakWeight` persisted column.
+ * Reflow gate (ADR-07):
+ *   (a) >= 2 distinct dayKeys OR >= 2 distinct itemIds
+ *   (b) Σ exp(-ageDays / 7) >= 1.8
+ *   (c) not inside 7-day cooldown
+ */
+export async function computeRealtimeAtomWeakWeights(
+  nowMs: number = Date.now()
+): Promise<AtomWeakSignal[]> {
+  const cutoff = nowMs - FOURTEEN_DAYS_MS;
+  const [recentEvents, progressRows] = await Promise.all([
+    db.mistakeLedger.where('ts').aboveOrEqual(cutoff).toArray(),
+    db.atomProgress.toArray(),
+  ]);
+
+  const cooldownMap = new Map<string, number>();
+  for (const p of progressRows) {
+    if (p.cooldownUntil && p.cooldownUntil > nowMs) {
+      cooldownMap.set(p.atomId, p.cooldownUntil);
+    }
+  }
+
+  const acc = new Map<
+    string,
+    { weight: number; days: Set<string>; items: Set<string>; dedup: Set<string> }
+  >();
+
+  for (const ev of recentEvents) {
+    if (!ev.atomIds || ev.atomIds.length === 0) continue;
+    const ageDays = Math.max(0, (nowMs - ev.ts) / (24 * 3600 * 1000));
+    const w = Math.exp(-ageDays / 7);
+    const dk = ev.dayKey || getStudyDayKey(new Date(ev.ts));
+
+    for (const atomId of ev.atomIds) {
+      let bucket = acc.get(atomId);
+      if (!bucket) {
+        bucket = { weight: 0, days: new Set(), items: new Set(), dedup: new Set() };
+        acc.set(atomId, bucket);
+      }
+      const dedupKey = `${dk}:${ev.itemId}`;
+      if (bucket.dedup.has(dedupKey)) continue;
+      bucket.dedup.add(dedupKey);
+      bucket.weight += w;
+      bucket.days.add(dk);
+      bucket.items.add(ev.itemId);
+    }
+  }
+
+  const signals: AtomWeakSignal[] = [];
+  for (const [atomId, b] of acc.entries()) {
+    const inCooldown = cooldownMap.has(atomId);
+    const meetsBreadth = b.days.size >= 2 || b.items.size >= 2;
+    const meetsWeight = b.weight >= 1.8;
+    signals.push({
+      atomId,
+      decayedWeight: Math.round(b.weight * 100) / 100,
+      distinctDays: b.days.size,
+      distinctItems: b.items.size,
+      inCooldown,
+      eligibleForReflow: !inCooldown && meetsBreadth && meetsWeight,
+    });
+  }
+
+  return signals.sort((a, b) => b.decayedWeight - a.decayedWeight);
+}
+
+// ==================== Daily Activity, Item Outcomes & Mistakes ====================
+export async function refreshCachedProfileStreak(now: Date = new Date()): Promise<number> {
+  const rows = await db.dailyActivity.toArray();
+  const streak = computeStreakDays(rows, now);
+  const prof = await db.profile.get('singleton');
+  if (prof) {
+    await db.profile.update('singleton', {
+      streakDays: streak,
+      lastActiveDayKey: getStudyDayKey(now),
+    });
+  }
+  return streak;
+}
+
+export async function recordPracticeActivity(params: {
+  field: 'reviewsCount' | 'listeningCount' | 'readingCount' | 'outputCount';
+  delta?: number;
+  completedStepId?: string;
+}): Promise<void> {
+  const dayKey = getStudyDayKey();
+  const delta = params.delta ?? 1;
+  await db.transaction('rw', [db.dailyActivity], async () => {
+    const existing = (await db.dailyActivity.get(dayKey)) || {
+      dayKey,
+      reviewsCount: 0,
+      listeningCount: 0,
+      readingCount: 0,
+      outputCount: 0,
+      completedSteps: [],
+    };
+    existing[params.field] = (existing[params.field] || 0) + delta;
+    if (params.completedStepId && !existing.completedSteps.includes(params.completedStepId)) {
+      existing.completedSteps = [...existing.completedSteps, params.completedStepId];
+    }
+    await db.dailyActivity.put(existing);
+  });
+  await refreshCachedProfileStreak();
+}
+
+export async function markFlowStepDone(stepId: string): Promise<void> {
+  const dayKey = getStudyDayKey();
+  await db.transaction('rw', [db.dailyActivity], async () => {
+    const existing = (await db.dailyActivity.get(dayKey)) || {
+      dayKey,
+      reviewsCount: 0,
+      listeningCount: 0,
+      readingCount: 0,
+      outputCount: 0,
+      completedSteps: [],
+    };
+    if (!existing.completedSteps.includes(stepId)) {
+      existing.completedSteps = [...existing.completedSteps, stepId];
+      await db.dailyActivity.put(existing);
+    }
+  });
+  await refreshCachedProfileStreak();
+}
+
+export async function recordItemOutcome(params: {
+  itemId: string;
+  module: ItemProgressRecord['module'];
+  chapterId: string;
+  isCorrect: boolean;
+  latencyMs?: number;
+  lessonId?: string; // accepted & ignored cleanly for drill callbacks
+}): Promise<ItemProgressRecord> {
+  const prev = await db.itemProgress.get(params.itemId);
+  const ramp =
+    params.module === 'listening'
+      ? advanceSpellingRamp(
+          { tier: prev?.spellingTier || 1, consecutiveCorrect: prev?.spellingStreak || 0 },
+          params.isCorrect
+        )
+      : undefined;
+
+  const next: ItemProgressRecord = {
+    itemId: params.itemId,
+    module: params.module,
+    chapterId: params.chapterId,
+    status: params.isCorrect ? 'mastered' : 'mistake',
+    attempts: (prev?.attempts || 0) + 1,
+    correctCount: (prev?.correctCount || 0) + (params.isCorrect ? 1 : 0),
+    bestLatencyMs:
+      params.isCorrect && params.latencyMs !== undefined
+        ? prev?.bestLatencyMs !== undefined
+          ? Math.min(prev.bestLatencyMs, params.latencyMs)
+          : params.latencyMs
+        : prev?.bestLatencyMs,
+    spellingTier: ramp?.tier ?? prev?.spellingTier,
+    spellingStreak: ramp?.consecutiveCorrect ?? prev?.spellingStreak,
+    updatedAt: Date.now(),
+  };
+  await db.itemProgress.put(next);
+  return next;
+}
+
+export async function recordMistakeEvent(params: {
+  module: MistakeEventRecord['module'];
+  itemId: string;
+  target: string;
+  userInput: string;
+  errorTags: ErrorTag[];
+  atomIds?: string[];
+  deviceType: 'desktop-kb' | 'touch-pad';
+}): Promise<string> {
+  const mappedAtoms = new Set<string>(params.atomIds || []);
+  for (const tag of params.errorTags) {
+    const targets = ERROR_TAG_TO_ATOM_IDS[tag];
+    if (targets) {
+      for (const a of targets) mappedAtoms.add(a);
+    }
+  }
+
+  const rec: MistakeEventRecord = {
+    eventId: generateUuidV7(),
+    dayKey: getStudyDayKey(),
+    ts: Date.now(),
+    module: params.module,
+    itemId: params.itemId,
+    target: params.target,
+    userInput: params.userInput,
+    errorTags: params.errorTags,
+    atomIds: Array.from(mappedAtoms),
+    deviceType: params.deviceType,
+    synced: 0,
+  };
+  await db.mistakeLedger.add(rec);
+  return rec.eventId;
+}
+
+// ==================== Personal Bookmark Vault ====================
+export async function addOrUpdateResourceBookmark(
+  bookmark: Omit<ExternalResourceBookmark, 'bookmarkId' | 'createdAt'> & {
+    bookmarkId?: string;
+    createdAt?: string;
+  }
+): Promise<ExternalResourceBookmark> {
+  const full: ExternalResourceBookmark = {
+    ...bookmark,
+    bookmarkId: bookmark.bookmarkId || `bm_${generateUuidV7()}`,
+    createdAt: bookmark.createdAt || new Date().toISOString(),
+  };
+  await db.resourceBookmarks.put(full);
+  return full;
+}
+
+export async function exportExternalResourcePack(
+  packTitle = '我的 IELTS Pilot 精选资料单'
+): Promise<ExternalResourcePack> {
+  const rows = await db.resourceBookmarks.toArray();
+  return {
+    packType: 'ielts_pilot_resource_bookmarks_v1',
+    packTitle,
+    exportedAt: new Date().toISOString(),
+    bookmarks: rows,
+  };
+}
+
+export async function importExternalResourcePackFromRawText(
+  rawText: string
+): Promise<{ addedCount: number; updatedCount: number }> {
+  const parsed = ExternalResourcePackSchema.parse(extractAndRepairJson(rawText));
+  let addedCount = 0;
+  let updatedCount = 0;
+
+  await db.transaction('rw', [db.resourceBookmarks], async () => {
+    const existing = await db.resourceBookmarks.toArray();
+    const byUrl = new Map(existing.map((b) => [b.cleanUrl, b]));
+
+    for (const incoming of parsed.bookmarks) {
+      const hit = byUrl.get(incoming.cleanUrl);
+      if (hit) {
+        updatedCount++;
+        await db.resourceBookmarks.put({
+          ...hit,
+          title: incoming.title || hit.title,
+          takeawayNote: incoming.takeawayNote || hit.takeawayNote,
+          consumed: hit.consumed || incoming.consumed,
+        });
+      } else {
+        addedCount++;
+        await db.resourceBookmarks.put(incoming);
+      }
+    }
+  });
+
+  return { addedCount, updatedCount };
+}

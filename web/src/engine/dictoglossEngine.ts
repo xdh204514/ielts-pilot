@@ -474,8 +474,7 @@ export async function enrollMissedDictoglossCollocations(params: {
     const { card } = await addOrGetFsrsCard({
       itemId,
       source: `范文复原 · ${params.sourceTitle}`,
-      cardType: 'collocation',
-      lessonId: params.lessonId,
+      cardType: 'colloc',
       snapshot: {
         word: item.answer,
         cardKind: 'writing_collocation',

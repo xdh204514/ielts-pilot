@@ -1,0 +1,106 @@
+{
+  "itemId": "man",
+  "contentHash": "3330bcd027a3940d9129c856a53526d93a453c55ba1bdf04936c5d15ef29d38f",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "reject",
+          "reasons": [
+            "consolidationRule option[1] (\"mandatory：man + -ory，指强制执行的\") gives an inaccurate morpheme decomposition: mandatory is formed from mandate (manus \"hand\" + dare \"give\") + -ory, omitting the -dat- element (which the why field itself alludes to).",
+            "drills[0] prompt and explanation state manipulate is formed as \"man（手）+ -ate（动词后缀）\", omitting the -ipul- element from Latin manipulus (\"handful\", manus + plere)."
+          ],
+          "fix": "1. In consolidationRule, correct option[1] (\"mandatory：man + -ory，指强制执行的\") so the formula does not omit \"-dat-\" (mandate < Latin manus + dare + -ory): either write \"mandatory：mandat- (man + dare) + -ory，指强制执行的\" or use a direct man + suffix word like \"manual：man + -ual，指手工的、手动的\" as the correct answer (and adjust distractors/why accordingly). 2. In drills[0], revise prompt and explanation so they do not present manipulate as simply \"man + -ate\"; note that it comes from manipul- (Latin manipulus \"handful\", containing man- \"hand\") + -ate.",
+          "model": "flash",
+          "tokens": 262,
+          "raw": {
+            "fix": "1. In consolidationRule, correct option[1] (\"mandatory：man + -ory，指强制执行的\") so the formula does not omit \"-dat-\" (mandate < Latin manus + dare + -ory): either write \"mandatory：mandat- (man + dare) + -ory，指强制执行的\" or use a direct man + suffix word like \"manual：man + -ual，指手工的、手动的\" as the correct answer (and adjust distractors/why accordingly). 2. In drills[0], revise prompt and explanation so they do not present manipulate as simply \"man + -ate\"; note that it comes from manipul- (Latin manipulus \"handful\", containing man- \"hand\") + -ate.",
+            "id": "man",
+            "reasons": [
+              "consolidationRule option[1] (\"mandatory：man + -ory，指强制执行的\") gives an inaccurate morpheme decomposition: mandatory is formed from mandate (manus \"hand\" + dare \"give\") + -ory, omitting the -dat- element (which the why field itself alludes to).",
+              "drills[0] prompt and explanation state manipulate is formed as \"man（手）+ -ate（动词后缀）\", omitting the -ipul- element from Latin manipulus (\"handful\", manus + plere)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "reject",
+          "reasons": [
+            "Spoiler hint in root_man_d2 ('排除表示日常经营和表示外在显现的两个词，留下的词强调正式交托与指令。') directly maps out the meanings of both distractors for elimination and echoes the prompt's wording, giving away 'mandate'."
+          ],
+          "fix": "Rewrite root_man_d2.hint so it does not eliminate the two distractors by giving their Chinese meanings or repeat '交托' from the prompt; instead give a morphological clue such as pointing to the '-dat-' ('give/hand over') element combined with 'man' ('hand').",
+          "model": "flash",
+          "tokens": 106,
+          "raw": {
+            "fix": "Rewrite root_man_d2.hint so it does not eliminate the two distractors by giving their Chinese meanings or repeat '交托' from the prompt; instead give a morphological clue such as pointing to the '-dat-' ('give/hand over') element combined with 'man' ('hand').",
+            "id": "man",
+            "reasons": [
+              "Spoiler hint in root_man_d2 ('排除表示日常经营和表示外在显现的两个词，留下的词强调正式交托与指令。') directly maps out the meanings of both distractors for elimination and echoes the prompt's wording, giving away 'mandate'."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "Etymology and morpheme formulas for mandatory (man + dat + -ory), manual (man + -ual), manifest (man + -i- + fest), manipulate (man + -ipul- + -ate), mandate, and manage accurately reflect Latin manus derivatives without folk etymology.",
+            "The British English sentence in root_man_d1 is natural, idiomatic, and suitable for IELTS learners.",
+            "All three questions (consolidationRule, root_man_d1, root_man_d2) have a single unambiguous correct answer with plausible distractors and no parenthetical leaks.",
+            "Explanations and hints are written in clear, learner-friendly Chinese without giving away verbatim answers in prompts or options."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 178,
+          "raw": {
+            "fix": "",
+            "id": "man",
+            "reasons": [
+              "Etymology and morpheme formulas for mandatory (man + dat + -ory), manual (man + -ual), manifest (man + -i- + fest), manipulate (man + -ipul- + -ate), mandate, and manage accurately reflect Latin manus derivatives without folk etymology.",
+              "The British English sentence in root_man_d1 is natural, idiomatic, and suitable for IELTS learners.",
+              "All three questions (consolidationRule, root_man_d1, root_man_d2) have a single unambiguous correct answer with plausible distractors and no parenthetical leaks.",
+              "Explanations and hints are written in clear, learner-friendly Chinese without giving away verbatim answers in prompts or options."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

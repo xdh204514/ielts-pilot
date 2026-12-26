@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
-import type { StageId } from '../types/curriculum';
 
-export type CourseSubTabId = 'lessons' | 'practice';
-export type ExploreTabId = 'fausa' | 'vault';
-export type MeSectionId = 'overview' | 'mistakes' | 'deck';
-export type DeckViewId = 'review' | 'catalog';
+export type FoundationTabId = 'vocab' | 'clinic' | 'immersion';
+export type IeltsSkillTabId = 'overview' | 'listening' | 'reading' | 'writing' | 'speaking';
+export type MeSectionId = 'overview' | 'deck' | 'mistakes';
 export type SettingsTabId = 'preferences' | 'backup' | 'ai_keys' | 'about';
 
 export type PracticeModuleId =
@@ -16,40 +14,44 @@ export type PracticeModuleId =
   | 'paraphrase'
   | 'sentences100';
 
-export type PracticeOriginId = 'today' | 'course' | 'practice' | 'me';
+export type PracticeOriginId = 'today' | 'foundation' | 'ielts' | 'me';
 
+/**
+ * V8.0 Clean Break Routes (ADR-01 / ADR-03 / §3.1):
+ *   - `#/today`
+ *   - `#/foundation/:tab`    (vocab | clinic | immersion)
+ *   - `#/ielts/:skill`       (overview | listening | reading | writing | speaking)
+ *   - `#/me/:section`        (overview | deck | mistakes)
+ *   - `#/settings/:tab`      (preferences | backup | ai_keys | about)
+ *   - `#/practice/:module`   (full-screen practice runner)
+ *   - `#/clinic/:atomId`     (full-screen AtomUnitPlayer)
+ * Zero V6/V7 legacy hash compatibility baggage.
+ */
 export type AppRoute =
   | { top: 'today' }
-  | { top: 'course'; subTab: CourseSubTabId; stageId?: StageId; lessonId?: string }
-  | { top: 'explore'; tab: ExploreTabId; actId?: string }
-  | {
-      top: 'me';
-      section: MeSectionId;
-      deckView?: DeckViewId;
-      lessonId?: string;
-      from?: PracticeOriginId;
-    }
+  | { top: 'foundation'; tab: FoundationTabId; sub?: string; actId?: string }
+  | { top: 'ielts'; skill: IeltsSkillTabId; drillId?: string }
+  | { top: 'me'; section: MeSectionId; from?: PracticeOriginId }
   | { top: 'settings'; tab: SettingsTabId }
+  | { top: 'clinic'; atomId: string; from?: PracticeOriginId }
   | {
       top: 'practice';
       module: Exclude<PracticeModuleId, 'fsrs'>;
       itemIds?: string[];
-      lessonId?: string;
       filterTag?: string;
       writingMode?: 'desk' | 'dictogloss';
       from?: PracticeOriginId;
     };
 
-const VALID_STAGES = new Set<string>([
-  'stage_1',
-  'stage_2',
-  'stage_3',
-  'stage_4',
-  'stage_5',
-  'stage_6',
+const VALID_FOUNDATION_TABS = new Set<FoundationTabId>(['vocab', 'clinic', 'immersion']);
+const VALID_IELTS_SKILLS = new Set<IeltsSkillTabId>([
+  'overview',
+  'listening',
+  'reading',
+  'writing',
+  'speaking',
 ]);
-const VALID_EXPLORE_TABS = new Set<ExploreTabId>(['fausa', 'vault']);
-const VALID_ME_SECTIONS = new Set<MeSectionId>(['overview', 'mistakes', 'deck']);
+const VALID_ME_SECTIONS = new Set<MeSectionId>(['overview', 'deck', 'mistakes']);
 const VALID_SETTINGS_TABS = new Set<SettingsTabId>(['preferences', 'backup', 'ai_keys', 'about']);
 const VALID_PRACTICE_MODULES = new Set<PracticeModuleId>([
   'fsrs',
@@ -61,23 +63,42 @@ const VALID_PRACTICE_MODULES = new Set<PracticeModuleId>([
   'sentences100',
 ]);
 
-function parsePracticeOrigin(raw: string | null): PracticeOriginId | undefined {
-  if (raw === 'banks' || raw === 'practice') return 'practice';
-  if (raw === 'course' || raw === 'me' || raw === 'today') return raw;
+function parseOrigin(raw: string | null): PracticeOriginId | undefined {
+  if (raw === 'today' || raw === 'foundation' || raw === 'ielts' || raw === 'me') return raw;
   return undefined;
 }
 
-export function buildDeckHash(params?: {
-  view?: DeckViewId;
-  lessonId?: string;
-  from?: PracticeOriginId;
-}): string {
+export function buildDeckHash(params?: { from?: PracticeOriginId }): string {
   const qs = new URLSearchParams();
-  if (params?.view) qs.set('view', params.view);
-  if (params?.lessonId) qs.set('lessonId', params.lessonId);
   if (params?.from) qs.set('from', params.from);
   const qStr = qs.toString();
   return `#/me/deck${qStr ? `?${qStr}` : ''}`;
+}
+
+export function buildClinicHash(atomId: string, from?: PracticeOriginId): string {
+  const qs = new URLSearchParams();
+  if (from) qs.set('from', from);
+  const qStr = qs.toString();
+  return `#/clinic/${encodeURIComponent(atomId)}${qStr ? `?${qStr}` : ''}`;
+}
+
+export function buildPracticeHash(params: {
+  module: PracticeModuleId;
+  itemIds?: string[];
+  filterTag?: string;
+  writingMode?: 'desk' | 'dictogloss';
+  from?: PracticeOriginId;
+}): string {
+  if (params.module === 'fsrs') {
+    return buildDeckHash({ from: params.from });
+  }
+  const qs = new URLSearchParams();
+  if (params.itemIds && params.itemIds.length > 0) qs.set('ids', params.itemIds.join(','));
+  if (params.filterTag) qs.set('tag', params.filterTag);
+  if (params.module === 'writing' && params.writingMode) qs.set('mode', params.writingMode);
+  if (params.from) qs.set('from', params.from);
+  const qStr = qs.toString();
+  return `#/practice/${params.module}${qStr ? `?${qStr}` : ''}`;
 }
 
 export function parseHashRoute(rawHash: string): AppRoute {
@@ -89,35 +110,35 @@ export function parseHashRoute(rawHash: string): AppRoute {
   const head = segs[0];
   const params = new URLSearchParams(queryPart);
 
-  if (head === 'course') {
-    if (segs[1] === 'fausa') {
-      const actId = segs[2] ? decodeURIComponent(segs[2]) : undefined;
-      return { top: 'explore', tab: 'fausa', actId };
-    }
-    if (segs[1] === 'practice' || segs[1] === 'banks') {
-      return { top: 'course', subTab: 'practice' };
-    }
-    if (segs[1] === 'catalog') {
-      return { top: 'me', section: 'deck', deckView: 'catalog' };
-    }
-    const stageId = segs[1] && VALID_STAGES.has(segs[1]) ? (segs[1] as StageId) : undefined;
-    const lessonId = segs[2] ? decodeURIComponent(segs[2]) : undefined;
-    return { top: 'course', subTab: 'lessons', stageId, lessonId };
+  if (head === 'today') {
+    return { top: 'today' };
   }
 
-  if (head === 'explore') {
-    if (segs[1] === 'overview') {
-      return { top: 'course', subTab: 'practice' };
-    }
-    if (segs[1] === 'catalog') {
-      return { top: 'me', section: 'deck', deckView: 'catalog' };
-    }
-    const tab: ExploreTabId =
-      segs[1] && VALID_EXPLORE_TABS.has(segs[1] as ExploreTabId)
-        ? (segs[1] as ExploreTabId)
-        : 'fausa';
-    const actId = tab === 'fausa' && segs[2] ? decodeURIComponent(segs[2]) : undefined;
-    return { top: 'explore', tab, actId };
+  if (head === 'foundation') {
+    const tab: FoundationTabId =
+      segs[1] && VALID_FOUNDATION_TABS.has(segs[1] as FoundationTabId)
+        ? (segs[1] as FoundationTabId)
+        : 'vocab';
+    const sub = params.get('sub') || undefined;
+    const actId = tab === 'immersion' && segs[2] ? decodeURIComponent(segs[2]) : undefined;
+    return { top: 'foundation', tab, sub, actId };
+  }
+
+  if (head === 'ielts') {
+    const skill: IeltsSkillTabId =
+      segs[1] && VALID_IELTS_SKILLS.has(segs[1] as IeltsSkillTabId)
+        ? (segs[1] as IeltsSkillTabId)
+        : 'overview';
+    const drillId = params.get('drillId') || undefined;
+    return { top: 'ielts', skill, drillId };
+  }
+
+  if (head === 'me') {
+    const section: MeSectionId =
+      segs[1] && VALID_ME_SECTIONS.has(segs[1] as MeSectionId)
+        ? (segs[1] as MeSectionId)
+        : 'overview';
+    return { top: 'me', section, from: parseOrigin(params.get('from')) };
   }
 
   if (head === 'settings') {
@@ -128,43 +149,20 @@ export function parseHashRoute(rawHash: string): AppRoute {
     return { top: 'settings', tab };
   }
 
-  if (head === 'me') {
-    const sub = segs[1];
-    if (sub === 'catalog') return { top: 'me', section: 'deck', deckView: 'catalog' };
-    if (sub === 'vault') return { top: 'explore', tab: 'vault' };
-    if (sub === 'settings') return { top: 'settings', tab: 'preferences' };
-    if (sub === 'backup') return { top: 'settings', tab: 'backup' };
-    if (sub === 'about') return { top: 'settings', tab: 'about' };
-    if (sub === 'coach') return { top: 'me', section: 'overview' };
-
-    const sec: MeSectionId =
-      sub && VALID_ME_SECTIONS.has(sub as MeSectionId) ? (sub as MeSectionId) : 'overview';
-    if (sec === 'deck') {
-      const viewRaw = params.get('view');
-      const deckView: DeckViewId = viewRaw === 'catalog' ? 'catalog' : 'review';
-      const lessonId = params.get('lessonId') || undefined;
-      const from = parsePracticeOrigin(params.get('from'));
-      return { top: 'me', section: 'deck', deckView, lessonId, from };
-    }
-    return { top: 'me', section: sec };
+  if (head === 'clinic' && segs[1]) {
+    return {
+      top: 'clinic',
+      atomId: decodeURIComponent(segs[1]),
+      from: parseOrigin(params.get('from')),
+    };
   }
 
   if (head === 'practice' && segs[1] && VALID_PRACTICE_MODULES.has(segs[1] as PracticeModuleId)) {
     const mod = segs[1] as PracticeModuleId;
-    const lessonId = params.get('lessonId') || undefined;
-    const from = parsePracticeOrigin(params.get('from'));
-
-    // Redirect #/practice/fsrs to unified Me -> Vocab Hub (#/me/deck?view=review|catalog), preserving lessonId & from
+    const from = parseOrigin(params.get('from'));
     if (mod === 'fsrs') {
-      const subRaw = params.get('sub') || params.get('subView') || params.get('view');
-      if (subRaw === 'mistakes') {
-        return { top: 'me', section: 'mistakes' };
-      }
-      const deckView: DeckViewId =
-        subRaw === 'catalog' || subRaw === 'collocations' ? 'catalog' : 'review';
-      return { top: 'me', section: 'deck', deckView, lessonId, from };
+      return { top: 'me', section: 'deck', from };
     }
-
     const idsRaw = params.get('ids');
     const itemIds = idsRaw
       ? idsRaw
@@ -176,89 +174,17 @@ export function parseHashRoute(rawHash: string): AppRoute {
     const modeRaw = params.get('mode');
     const writingMode: 'desk' | 'dictogloss' | undefined =
       mod === 'writing' && (modeRaw === 'desk' || modeRaw === 'dictogloss') ? modeRaw : undefined;
-
-    return {
-      top: 'practice',
-      module: mod,
-      itemIds,
-      lessonId,
-      filterTag,
-      writingMode,
-      from,
-    };
+    return { top: 'practice', module: mod, itemIds, filterTag, writingMode, from };
   }
 
   return { top: 'today' };
 }
 
-export function canonicalHashForLegacyRoute(rawHash: string): string | null {
-  const cleaned = (rawHash || '').replace(/^#\/?/, '').trim();
-  if (!cleaned) return null;
-  const [pathPart] = cleaned.split('?');
-  const segs = pathPart.split('/').filter(Boolean);
-  const head = segs[0];
-  const sub = segs[1];
-
-  if (head === 'course' && sub === 'banks') return '#/course/practice';
-  if (head === 'explore' && sub === 'overview') return '#/course/practice';
-  if (
-    (head === 'course' && sub === 'catalog') ||
-    (head === 'explore' && sub === 'catalog') ||
-    (head === 'me' && sub === 'catalog')
-  ) {
-    return buildDeckHash({ view: 'catalog' });
-  }
-  if (head === 'practice' && sub === 'fsrs') {
-    const parsed = parseHashRoute(rawHash);
-    if (parsed.top === 'me' && parsed.section === 'mistakes') return '#/me/mistakes';
-    if (parsed.top === 'me' && parsed.section === 'deck') {
-      return buildDeckHash({
-        view: parsed.deckView || 'review',
-        lessonId: parsed.lessonId,
-        from: parsed.from,
-      });
-    }
-  }
-  return null;
-}
-
-export function buildPracticeHash(params: {
-  module: PracticeModuleId;
-  itemIds?: string[];
-  lessonId?: string;
-  filterTag?: string;
-  writingMode?: 'desk' | 'dictogloss';
-  subView?: 'review' | 'catalog' | 'collocations' | 'mistakes';
-  from?: PracticeOriginId;
-}): string {
-  const normFrom: PracticeOriginId | undefined = params.from;
-
-  if (params.module === 'fsrs') {
-    if (params.subView === 'mistakes') return '#/me/mistakes';
-    return buildDeckHash({
-      view:
-        params.subView === 'catalog' || params.subView === 'collocations' ? 'catalog' : 'review',
-      lessonId: params.lessonId,
-      from: normFrom,
-    });
-  }
-
-  const qs = new URLSearchParams();
-  if (params.itemIds && params.itemIds.length > 0) qs.set('ids', params.itemIds.join(','));
-  if (params.lessonId) qs.set('lessonId', params.lessonId);
-  if (params.filterTag) qs.set('tag', params.filterTag);
-  if (params.module === 'writing' && params.writingMode) qs.set('mode', params.writingMode);
-  if (normFrom) qs.set('from', normFrom);
-  const qStr = qs.toString();
-  return `#/practice/${params.module}${qStr ? `?${qStr}` : ''}`;
-}
-
 export function navigateHash(nextHash: string): void {
   if (typeof window === 'undefined') return;
   const normalized = nextHash.startsWith('#') ? nextHash : `#/${nextHash.replace(/^\/+/, '')}`;
-  const canonical = canonicalHashForLegacyRoute(normalized) || normalized;
-  if (window.location.hash !== canonical) {
-    window.location.hash = canonical;
+  if (window.location.hash !== normalized) {
+    window.location.hash = normalized;
   }
 }
 
@@ -271,17 +197,8 @@ export function useHashRoute(): AppRoute {
     if (typeof window === 'undefined') return;
     if (!window.location.hash) {
       window.history.replaceState(null, '', '#/today');
-    } else {
-      const canonical = canonicalHashForLegacyRoute(window.location.hash);
-      if (canonical && canonical !== window.location.hash) {
-        window.history.replaceState(null, '', canonical);
-      }
     }
     const onHashChange = () => {
-      const canonical = canonicalHashForLegacyRoute(window.location.hash);
-      if (canonical && canonical !== window.location.hash) {
-        window.history.replaceState(null, '', canonical);
-      }
       setRoute(parseHashRoute(window.location.hash));
     };
     window.addEventListener('hashchange', onHashChange);

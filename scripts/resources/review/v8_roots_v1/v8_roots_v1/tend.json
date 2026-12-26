@@ -1,0 +1,44 @@
+{
+  "itemId": "tend",
+  "contentHash": "5b43c602d75820c489724d7881ad83ddf5dc5a9ae2b73955321b749c05fa90c1",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "Etymology formulas (`in- + tend`, `ad- + tend`, `ex- + tend`, `ex- + tens + -ive`), natural British English (`urban transport`), unambiguous answers, plausible distractors, plain-Chinese explanations, and non-spoiler hints all meet the spec."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 98,
+          "raw": {
+            "fix": "",
+            "id": "tend",
+            "reasons": [
+              "Etymology formulas (`in- + tend`, `ad- + tend`, `ex- + tend`, `ex- + tens + -ive`), natural British English (`urban transport`), unambiguous answers, plausible distractors, plain-Chinese explanations, and non-spoiler hints all meet the spec."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

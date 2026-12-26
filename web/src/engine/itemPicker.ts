@@ -12,6 +12,10 @@ export const ERROR_TAG_TO_LISTENING_TAGS: Record<ErrorTag, string[]> = {
   listening_wordlimit: ['context_cloze', 'plural'],
   tfng_overinference: ['scene_campus_research', 'scene_science_technology'],
   reading_anchor_miss: ['scene_environment_wildlife', 'scene_business_economics'],
+  synonym_paraphrase: ['context_cloze', 'scene_campus_research'],
+  silent_letter: ['silent_letter', 'double_consonant'],
+  absolute_modifier: ['context_cloze', 'plural'],
+  subject_reversal: ['context_cloze', 'currency_time'],
 };
 
 export const ERROR_TAG_TO_READING_TRAPS: Record<ErrorTag, string[]> = {
@@ -23,6 +27,10 @@ export const ERROR_TAG_TO_READING_TRAPS: Record<ErrorTag, string[]> = {
   slow_reflex: ['comparative_unmentioned'],
   listening_distractor: ['polarity_contradiction'],
   listening_wordlimit: ['absolute_modifier'],
+  synonym_paraphrase: ['synonym_paraphrase'],
+  silent_letter: ['synonym_paraphrase'],
+  absolute_modifier: ['absolute_modifier', 'polarity_contradiction'],
+  subject_reversal: ['polarity_contradiction', 'comparative_unmentioned'],
 };
 
 /**

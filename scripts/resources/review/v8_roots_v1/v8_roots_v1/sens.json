@@ -1,0 +1,16 @@
+{
+  "itemId": "sens",
+  "contentHash": "a7df1ea47a86fd15896049dce5835b60b1478b982efcf0c77eed3957d9b85133",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

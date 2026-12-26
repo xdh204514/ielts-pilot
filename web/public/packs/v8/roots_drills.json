@@ -1,0 +1,5321 @@
+{
+  "packId": "v8_roots_drills",
+  "totalFamilies": 45,
+  "totalMembers": 419,
+  "families": [
+    {
+      "atomId": "atom:root:spect",
+      "rootId": "spect",
+      "root": "spect",
+      "originLang": "Latin",
+      "coreMeaningZh": "看、观察",
+      "title": "spect（看、观察）",
+      "overviewZh": "来自拉丁语 specere（看）。配合不同方向前缀，可透明推导出 inspect（向里看=检查）、retrospect（向后看=回顾）、perspective（穿透看=视角）等高频学术词。",
+      "members": [
+        {
+          "word": "inspect",
+          "formula": "in- + spect",
+          "pos": "v.",
+          "zh": "检查，视察，审视，检阅"
+        },
+        {
+          "word": "inspection",
+          "formula": "in- + spect + -ion",
+          "pos": "n.",
+          "zh": "检查，视察，检验"
+        },
+        {
+          "word": "respect",
+          "formula": "re- + spect",
+          "pos": "n.",
+          "zh": "尊重，敬意，方面",
+          "exampleEn": "Students showed deep respect for the retiring professor."
+        },
+        {
+          "word": "perspective",
+          "formula": "per- + spect + -ive",
+          "pos": "n.",
+          "zh": "视角，观点，透视法",
+          "exampleEn": "Studying ancient history offers a fresh perspective on modern politics."
+        },
+        {
+          "word": "prospect",
+          "formula": "pro- + spect",
+          "pos": "n.",
+          "zh": "前景，可能性，展望",
+          "exampleEn": "The prospect of permanent remote work appealed to many younger employees."
+        },
+        {
+          "word": "aspect",
+          "formula": "a- + spect",
+          "pos": "n.",
+          "zh": "方面，层面，朝向",
+          "exampleEn": "Cost remains the most challenging aspect of urban rail expansion."
+        },
+        {
+          "word": "suspect",
+          "formula": "sub- + spect",
+          "pos": "v.",
+          "zh": "怀疑，猜想，疑有",
+          "exampleEn": "Marine biologists suspect warmer currents are altering local fish migration."
+        },
+        {
+          "word": "expect",
+          "formula": "ex- + spect",
+          "pos": "v.",
+          "zh": "期望，预期，预料",
+          "exampleEn": "Economists expect consumer spending to recover gradually this quarter."
+        },
+        {
+          "word": "spectacle",
+          "formula": "spect + -al",
+          "pos": "n.",
+          "zh": "壮观场面，奇观"
+        },
+        {
+          "word": "retrospect",
+          "formula": "retro- + spect",
+          "pos": "n.",
+          "zh": "回顾，追忆"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "per- 表示“穿透”，spect 表示“看”，perspective 原指看穿全局的观察角度，在学术语境中常指“观察视角”或“观点”。",
+          "hint": "把“穿透”与“看”合起来，体会透过表象审视事物的立场。",
+          "options": [
+            "观察视角",
+            "长远前景",
+            "实地检阅"
+          ],
+          "prompt": "词根 spect 表示“看”，前缀 per- 表示“穿透”。句子 'Living abroad gave her a fresh perspective on urban life.' 中 perspective 最贴切的意思是？",
+          "questionId": "root_spect_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "pro- 表示“向前”，spect 表示“看”，prospect 即向前望去看到的“发展前景”；inspection（in- 向里看）指检查，retrospect（retro- 向后看）指回顾。",
+          "hint": "找带有“向前”含义前缀的词，与“看”组合成面向未来的名词。",
+          "options": [
+            "inspection",
+            "prospect",
+            "retrospect"
+          ],
+          "prompt": "句子 'Engineers examined the bridge from every aspect.' 中的 aspect 指观察事物的“方面”。若要表达向前看所见到的“发展前景”，应选哪个同根名词？",
+          "questionId": "root_spect_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "spect = 看、观察",
+        "options": [
+          "pro- + spect：向后看 → 事后回顾",
+          "per- + spect：向下看 → 暗中怀疑",
+          "in- + spect：向内看 → 仔细检查"
+        ],
+        "question": "根据词根 spect（看）与常见前缀的组合规律，下列哪组构词推理完全正确？",
+        "ruleIdx": 1,
+        "why": "in- 表示“向内”，inspect 字面即“往里面看”，引申为“仔细检查”；pro- 表示“向前”（prospect 前景），per- 表示“穿透”（perspective 视角），而表示“向后”的是 retro-，“在下方暗中看”的是 sub-（suspect 怀疑）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin specere / spectāre (to look, watch) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:duct",
+      "rootId": "duct",
+      "root": "duct/duc",
+      "originLang": "Latin",
+      "coreMeaningZh": "引导、带领",
+      "title": "duct/duc（引导、带领）",
+      "overviewZh": "来自拉丁语 dūcere（引导）。常见于 conduct（共同引导=执行/指挥）、produce（向前引出=生产）、reduce（往回引=减少）、deduct（往下引=扣除）等雅思核心动词。",
+      "members": [
+        {
+          "word": "conduct",
+          "formula": "con- + duct",
+          "pos": "v.",
+          "zh": "进行，开展",
+          "exampleEn": "Researchers will conduct interviews with sixty local residents."
+        },
+        {
+          "word": "produce",
+          "formula": "pro- + duc",
+          "pos": "v.",
+          "zh": "生产，制造，产生",
+          "exampleEn": "Tidal barriers can produce clean electricity without burning coal."
+        },
+        {
+          "word": "product",
+          "formula": "pro- + duct",
+          "pos": "n.",
+          "zh": "产品，制品，产物",
+          "exampleEn": "Every dairy product carries a clear sell-by date label."
+        },
+        {
+          "word": "production",
+          "formula": "pro- + duct + -ion",
+          "pos": "n.",
+          "zh": "生产，产量，制作",
+          "exampleEn": "Steel production rose sharply following upgrades to the mill."
+        },
+        {
+          "word": "productive",
+          "formula": "pro- + duct + -ive",
+          "pos": "adj.",
+          "zh": "多产的，富有成效的",
+          "exampleEn": "Morning meetings tend to be more productive than late ones."
+        },
+        {
+          "word": "reduce",
+          "formula": "re- + duc",
+          "pos": "v.",
+          "zh": "减少，降低，缩减",
+          "exampleEn": "Better insulation can sharply reduce winter heating bills."
+        },
+        {
+          "word": "reduction",
+          "formula": "re- + duct + -ion",
+          "pos": "n.",
+          "zh": "减少，降低，缩减",
+          "exampleEn": "The city achieved a sharp reduction in emissions."
+        },
+        {
+          "word": "introduce",
+          "formula": "intro- + duc",
+          "pos": "v.",
+          "zh": "介绍，引见"
+        },
+        {
+          "word": "introduction",
+          "formula": "intro- + duct + -ion",
+          "pos": "n.",
+          "zh": "引入，推行",
+          "exampleEn": "The introduction of congestion charges reduced central London traffic."
+        },
+        {
+          "word": "deduct",
+          "formula": "de- + duct",
+          "pos": "v.",
+          "zh": "扣除"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "de- 表示“向下、移走”，duct 表示“引导”，deduct 字面即把一部分往下引走，因此在财务语境中指“从中扣除”。",
+          "hint": "把“向下拿走”和“引导”结合起来，理解金额从总额里被移走的动作。",
+          "options": [
+            "向前产出",
+            "从中扣除",
+            "公开推行"
+          ],
+          "prompt": "词根 duct 表示“引导”，前缀 de- 表示“向下、拿走”。句子 'The bank will deduct a small fee from each transfer.' 中 deduct 最贴切的意思是？",
+          "questionId": "root_duct_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "re- 表示“往回”，duc 表示“引导”，reduce 即往回引，引申为“减少、削减”；conduct（con- 共同引导）指开展，introduce（intro- 引入内部）指引入或介绍。",
+          "hint": "寻找带有“往回”方向前缀的动词，用来表示数量或规模下降。",
+          "options": [
+            "conduct",
+            "introduce",
+            "reduce"
+          ],
+          "prompt": "句子 'Factories produce fewer goods during winter.' 中的 produce 表示“向前引出、生产”。若要表达“把碳排放往回拉低、削减”，应选哪个同根动词？",
+          "questionId": "root_duct_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "duct/duc = 引导、带领",
+        "options": [
+          "pro- + duc：向前引出 → 生产制造",
+          "de- + duct：共同引导 → 开展执行",
+          "intro- + duc：往回引导 → 降低缩减"
+        ],
+        "question": "根据词根 duct/duc（引导）与前缀的搭配规则，下列哪组拆解与词义完全一致？",
+        "ruleIdx": 1,
+        "why": "pro- 表示“向前”，produce 就是向前引出成果，即“生产制造”；共同引导执行是 con- + duct（conduct），往回引导缩减是 re- + duc（reduce），而 de- + duct（deduct）表示往下扣除，intro- + duc（introduce）表示引入。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin dūcere / ductus (to lead, draw) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:port",
+      "rootId": "port",
+      "root": "port",
+      "originLang": "Latin",
+      "coreMeaningZh": "搬运、携带",
+      "title": "port（搬运、携带）",
+      "overviewZh": "来自拉丁语 portāre（携带/搬运）。搭配 trans-（跨越）、im-（向内）、ex-（向外）、sub-（在下方托举），轻松串起 transport、import、export、support、portable 等核心词。",
+      "members": [
+        {
+          "word": "transport",
+          "formula": "trans- + port",
+          "pos": "n.",
+          "zh": "交通，运输工具，运送",
+          "exampleEn": "Public transport investment helps lower urban carbon emissions significantly."
+        },
+        {
+          "word": "transportation",
+          "formula": "trans- + port + -ation",
+          "pos": "n.",
+          "zh": "交通运输",
+          "exampleEn": "Public transportation reduces daily carbon emissions in busy cities."
+        },
+        {
+          "word": "import",
+          "formula": "im- + port",
+          "pos": "n.",
+          "zh": "进口，输入，进口商品",
+          "exampleEn": "Strict customs checks regulate the import of untreated timber across borders."
+        },
+        {
+          "word": "export",
+          "formula": "ex- + port",
+          "pos": "n.",
+          "zh": "出口，输出，出口商品",
+          "exampleEn": "The export of agricultural goods remains vital for many rural economies."
+        },
+        {
+          "word": "portable",
+          "formula": "port + -able",
+          "pos": "adj.",
+          "zh": "便携式的，可移动的"
+        },
+        {
+          "word": "support",
+          "formula": "sub- + port",
+          "pos": "v.",
+          "zh": "支持，支撑，资助",
+          "exampleEn": "New fossil findings support the theory of early migration."
+        },
+        {
+          "word": "supportive",
+          "formula": "sub- + port + -ive",
+          "pos": "adj.",
+          "zh": "支持的，给予帮助和鼓励的"
+        },
+        {
+          "word": "report",
+          "formula": "re- + port",
+          "pos": "v.",
+          "zh": "报告，汇报，报道",
+          "exampleEn": "Field researchers must report any unusual wildlife sightings immediately."
+        },
+        {
+          "word": "portfolio",
+          "formula": "port + folio",
+          "pos": "n.",
+          "zh": "作品集，投资组合",
+          "exampleEn": "Applicants must submit an architectural design portfolio before interview."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "port 表示“携带”，-able 表示“可以……的”，portable 即可以随身搬运移动的，也就是“轻便易携的”。",
+          "hint": "结合“携带”与“能够被……”的含义，判断这类避难所最突出的使用特点。",
+          "options": [
+            "远洋出口的",
+            "长期资助的",
+            "轻便易携的"
+          ],
+          "prompt": "词根 port 表示“搬运、携带”，后缀 -able 表示“能够被……的”。句子 'The organisation provided portable shelters after the storm.' 中 portable 最贴切的意思是？",
+          "questionId": "root_port_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "ex- 表示“向外”，port 表示“搬运”，export 就是把货物运到国外，即“出口”；import（im- 向内运）指进口，report（re- 带回消息）指汇报或报道。",
+          "hint": "注意表示“向外”的前缀与“搬运”结合后形成的商业词汇。",
+          "options": [
+            "export",
+            "import",
+            "report"
+          ],
+          "prompt": "句子 'Public transport connects rural villages with urban centres.' 中的 transport 指跨越地域的运输。若要表达把本国商品“向外运出销售”的贸易行为，应选哪个同根词？",
+          "questionId": "root_port_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "port = 搬运、携带",
+        "options": [
+          "trans- + port：向内运入 → 商品进口",
+          "sub- + port：下方托举 → 支撑资助",
+          "re- + port：向外运出 → 货物出口"
+        ],
+        "question": "根据词根 port（搬运）与不同前缀的方向含义，下列哪组推理完全匹配？",
+        "ruleIdx": 1,
+        "why": "sub- 表示“在下方”，support 原指从下面托举搬运，引申为“支撑资助”；trans- 表示“跨越”（transport 运输），im- 表示“向内”（import 进口），ex- 表示“向外”（export 出口），re- 表示“带回”（report 汇报）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin portāre (to carry) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:struct",
+      "rootId": "struct",
+      "root": "struct",
+      "originLang": "Latin",
+      "coreMeaningZh": "建造、搭建",
+      "title": "struct（建造、搭建）",
+      "overviewZh": "来自拉丁语 struere（建造/堆叠）。理解 struct 的“搭建”意象，就能直接拆出 construct（共建）、infrastructure（底层设施）、obstruct（迎面堵住=阻碍）、destruct（拆毁）。",
+      "members": [
+        {
+          "word": "structure",
+          "formula": "struct + -ure",
+          "pos": "n.",
+          "zh": "结构，建筑物，体系",
+          "exampleEn": "Engineers inspected the wooden structure before opening the bridge."
+        },
+        {
+          "word": "structural",
+          "formula": "struct + -al",
+          "pos": "adj.",
+          "zh": "结构的，构造上的",
+          "exampleEn": "Inspectors identified minor structural damage inside the historic stone bridge."
+        },
+        {
+          "word": "construct",
+          "formula": "con- + struct",
+          "pos": "v.",
+          "zh": "建造，构建，创立",
+          "exampleEn": "Engineers plan to construct a new tidal barrier."
+        },
+        {
+          "word": "construction",
+          "formula": "con- + struct + -ion",
+          "pos": "n.",
+          "zh": "建造，施工，建筑物",
+          "exampleEn": "Bridge construction was delayed by persistent flooding along the river."
+        },
+        {
+          "word": "reconstruct",
+          "formula": "re- + con- + struct",
+          "pos": "v.",
+          "zh": "重建，复原，重现",
+          "exampleEn": "Archaeologists hope to reconstruct the collapsed temple from original stone fragments."
+        },
+        {
+          "word": "destruction",
+          "formula": "de- + struct + -ion",
+          "pos": "n.",
+          "zh": "破坏，毁灭",
+          "exampleEn": "Deforestation accelerates the destruction of wildlife habitats."
+        },
+        {
+          "word": "destructive",
+          "formula": "de- + struct + -ive",
+          "pos": "adj.",
+          "zh": "破坏性的，毁灭性的"
+        },
+        {
+          "word": "instruction",
+          "formula": "in- + struct + -ion",
+          "pos": "n.",
+          "zh": "指导，教学，说明",
+          "exampleEn": "Clear instruction helps beginners avoid common laboratory errors."
+        },
+        {
+          "word": "instructor",
+          "formula": "in- + struct + -or",
+          "pos": "n.",
+          "zh": "教练，导师"
+        },
+        {
+          "word": "infrastructure",
+          "formula": "infra- + struct + -ure",
+          "pos": "n.",
+          "zh": "基础设施，基础建设（如交通、水电、通信网络）"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "infra- 表示“在下方、底层”，struct 表示“建造”，infrastructure 就是铺在社会最底层的建筑与网络，即“基础设施”。",
+          "hint": "把“底层”与“建造”合在一起，想想支撑整座城市运转的根基工程。",
+          "options": [
+            "基础设施",
+            "操作指南",
+            "灾后重建"
+          ],
+          "prompt": "词根 struct 表示“建造”，前缀 infra- 表示“在下方、底层”。句子 'Modern infrastructure supports roads, bridges, and railways.' 中 infrastructure 最贴切的意思是？",
+          "questionId": "root_struct_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "de- 表示“向下、拆去”，struct 表示“建造”，destruction 就是把建好的东西拆毁，即“破坏、毁灭”；construction（con- 共同搭建）指建造，instruction（in- 在脑中搭建知识）指指导说明。",
+          "hint": "留意表示“向下、去除”的前缀，它能让“建造”变成相反的动作。",
+          "options": [
+            "construction",
+            "destruction",
+            "instruction"
+          ],
+          "prompt": "句子 'Engineers studied the ancient structure carefully.' 中的 structure 指建筑结构。若要表达把原有建构“向下拆毁、造成破坏”，应选哪个同根名词？",
+          "questionId": "root_struct_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "struct = 建造、搭建",
+        "options": [
+          "de- + struct：共同搭建 → 施工建设",
+          "con- + struct：向下拆毁 → 彻底破坏",
+          "in- + struct：向内搭建 → 教学指导"
+        ],
+        "question": "根据词根 struct（建造）与常见前缀的组合，下列哪组构词推理完全正确？",
+        "ruleIdx": 1,
+        "why": "in- 表示“向内”，instruct 原意是在学习者心中搭起知识框架，因此 instruction 指“教学指导”；共同搭建是 con- + struct（construct 建造），向下拆毁是 de- + struct（destruction 破坏）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin struere / structus (to build, arrange) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:tract",
+      "rootId": "tract",
+      "root": "tract",
+      "originLang": "Latin",
+      "coreMeaningZh": "拉、拖、吸引",
+      "title": "tract（拉、拖、吸引）",
+      "overviewZh": "来自拉丁语 trahere（拉/拽）。往前拉过来是 attract（吸引），往外拔出来是 extract（提取），往别处拉走注意力是 distract（分心），拉到一起签字是 contract（合同/收缩）。",
+      "members": [
+        {
+          "word": "attract",
+          "formula": "ad- + tract",
+          "pos": "v.",
+          "zh": "吸引，引起注意",
+          "exampleEn": "Brightly coloured flowers attract honeybees and hoverflies throughout late spring."
+        },
+        {
+          "word": "attraction",
+          "formula": "ad- + tract + -ion",
+          "pos": "n.",
+          "zh": "吸引力",
+          "exampleEn": "The Roman baths remain a major tourist attraction in Bath."
+        },
+        {
+          "word": "attractive",
+          "formula": "ad- + tract + -ive",
+          "pos": "adj.",
+          "zh": "有吸引力的，迷人的",
+          "exampleEn": "Lower fares make rail travel an attractive option."
+        },
+        {
+          "word": "contract",
+          "formula": "con- + tract",
+          "pos": "n.",
+          "zh": "合同，契约，合约",
+          "exampleEn": "Both companies signed a five-year supply contract yesterday."
+        },
+        {
+          "word": "contraction",
+          "formula": "con- + tract + -ion",
+          "pos": "n.",
+          "zh": "收缩，缩小"
+        },
+        {
+          "word": "extract",
+          "formula": "ex- + tract",
+          "pos": "v.",
+          "zh": "提取，提炼",
+          "exampleEn": "Specialists extract DNA samples from ancient bone fragments."
+        },
+        {
+          "word": "extraction",
+          "formula": "ex- + tract + -ion",
+          "pos": "n.",
+          "zh": "提取，提炼，开采"
+        },
+        {
+          "word": "distract",
+          "formula": "dis- + tract",
+          "pos": "v.",
+          "zh": "分散（注意力），使分心，干扰"
+        },
+        {
+          "word": "distraction",
+          "formula": "dis- + tract + -ion",
+          "pos": "n.",
+          "zh": "分心的事物，干扰"
+        },
+        {
+          "word": "abstract",
+          "formula": "ab- + tract",
+          "pos": "adj.",
+          "zh": "抽象的",
+          "exampleEn": "Young children often struggle with purely abstract mathematical concepts."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "ex- 表示“向外”，tract 表示“拉”，extract 字面即向外拉出或抽离，常用于表示“从中提取”或“开采”。",
+          "hint": "想象把有用成分从植物里“往外拉出来”的过程。",
+          "options": [
+            "签订合约",
+            "从中提取",
+            "分散注意"
+          ],
+          "prompt": "词根 tract 表示“拉、拖”，前缀 ex- 表示“向外”。句子 'Researchers extract natural oils from local plants.' 中 extract 最贴切的意思是？",
+          "questionId": "root_tract_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "dis- 表示“分开、向四周”，tract 表示“拉”，distraction 指把注意力拉向别处的“分心事物或干扰”；attraction（ad- 拉向近处）指吸引力，contraction（con- 拉紧到一起）指收缩。",
+          "hint": "注意表示“分散、分开”的前缀，它和“拉”组合表示让人走神的事物。",
+          "options": [
+            "contraction",
+            "attraction",
+            "distraction"
+          ],
+          "prompt": "句子 'The theory remained too abstract for young learners.' 中的 abstract 表示把本质抽离出来的“抽象的”。若要指把人的专注力“向四周拉散的干扰物”，应选哪个同根名词？",
+          "questionId": "root_tract_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "tract = 拉、拖、吸引",
+        "options": [
+          "ad- + tract：拉向近处 → 吸引注意",
+          "con- + tract：向外抽出 → 提炼开采",
+          "dis- + tract：拉紧收拢 → 签订合约"
+        ],
+        "question": "根据词根 tract（拉、拖）与前缀的方向关系，下列哪组构词推理完全正确？",
+        "ruleIdx": 1,
+        "why": "ad- 表示“朝向”，attract 字面即“拉向近处”，也就是“吸引注意”；向外抽出提炼是 ex- + tract（extract），拉紧收拢订立合约或收缩是 con- + tract（contract/contraction），向四周拉散则是 dis- + tract（distract 分心）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin trahere / tractus (to pull, draw) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:rupt",
+      "rootId": "rupt",
+      "root": "rupt",
+      "originLang": "Latin",
+      "coreMeaningZh": "打破、破裂",
+      "title": "rupt（打破、破裂）",
+      "overviewZh": "来自拉丁语 rumpere（冲破/打断）。中间打断是 interrupt，四分五裂地扰乱是 disrupt，向外喷发是 erupt，突然断裂是 abrupt，彻底败坏是 corrupt。",
+      "members": [
+        {
+          "word": "interrupt",
+          "formula": "inter- + rupt",
+          "pos": "v.",
+          "zh": "打断，中断",
+          "exampleEn": "Heavy snowstorms frequently interrupt rail services across northern regions."
+        },
+        {
+          "word": "interruption",
+          "formula": "inter- + rupt + -ion",
+          "pos": "n.",
+          "zh": "打断，中断，干扰"
+        },
+        {
+          "word": "disrupt",
+          "formula": "dis- + rupt",
+          "pos": "v.",
+          "zh": "扰乱，打乱，中断"
+        },
+        {
+          "word": "disruption",
+          "formula": "dis- + rupt + -ion",
+          "pos": "n.",
+          "zh": "中断，扰乱"
+        },
+        {
+          "word": "corrupt",
+          "formula": "cor- + rupt",
+          "pos": "adj./v.",
+          "zh": "腐败的"
+        },
+        {
+          "word": "corruption",
+          "formula": "cor- + rupt + -ion",
+          "pos": "n.",
+          "zh": "腐败，贪污，败坏",
+          "exampleEn": "Independent auditors play a vital role in uncovering financial corruption."
+        },
+        {
+          "word": "erupt",
+          "formula": "e- + rupt",
+          "pos": "v.",
+          "zh": "（火山）喷发"
+        },
+        {
+          "word": "eruption",
+          "formula": "e- + rupt + -ion",
+          "pos": "n.",
+          "zh": "（火山）喷发"
+        },
+        {
+          "word": "abrupt",
+          "formula": "ab- + rupt",
+          "pos": "adj.",
+          "zh": "突然的，意外的"
+        },
+        {
+          "word": "bankrupt",
+          "formula": "bank + rupt",
+          "pos": "adj./v.",
+          "zh": "破产的"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "ab- 表示“脱离”，rupt 表示“断裂”，abrupt 描绘像陡崖一样骤然断开的状态，因此指“突然意外的”。",
+          "hint": "想象原本连续的过程被猛地折断脱离，体会其节奏上的反差。",
+          "options": [
+            "渐进缓和的",
+            "腐败失信的",
+            "突然意外的"
+          ],
+          "prompt": "词根 rupt 表示“打破、断裂”，前缀 ab- 表示“脱离、离开”。句子 'Heavy snow brought an abrupt end to the football season.' 中 abrupt 最贴切的意思是？",
+          "questionId": "root_rupt_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "e- 表示“向外”，rupt 表示“破裂”，eruption 即向外冲破喷涌，指“（火山）喷发”；corruption（cor- 彻底败坏）指腐败，interruption（inter- 从中间打断）指中断或打岔。",
+          "hint": "找出带有“向外”含义前缀的名词，与“冲破”组合表示内部压力涌出。",
+          "options": [
+            "eruption",
+            "corruption",
+            "interruption"
+          ],
+          "prompt": "句子 'Severe storms caused major disruption to local rail services.' 中的 disruption 指打乱正常秩序。若要表达火山岩浆“冲破地壳向外爆发”，应选哪个同根名词？",
+          "questionId": "root_rupt_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "rupt = 打破、破裂",
+        "options": [
+          "inter- + rupt：彻底败坏 → 贪污腐败",
+          "dis- + rupt：四处打散 → 扰乱秩序",
+          "cor- + rupt：从中间断 → 插话打岔"
+        ],
+        "question": "根据词根 rupt（打破、破裂）与前缀的搭配规律，下列哪组构词推理完全匹配？",
+        "ruleIdx": 1,
+        "why": "dis- 表示“分开、四散”，disrupt 字面即把原有节奏打散，意为“扰乱秩序”；从中间打断是 inter- + rupt（interrupt），彻底败坏则是 cor- + rupt（corrupt 腐败）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin rumpere / ruptus (to break, burst) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:ject",
+      "rootId": "ject",
+      "root": "ject",
+      "originLang": "Latin",
+      "coreMeaningZh": "投掷、抛出",
+      "title": "ject（投掷、抛出）",
+      "overviewZh": "来自拉丁语 iacere（投掷）。扔回去是 reject（拒绝），向前投射是 project（投射/项目），往里打入是 inject（注射/注入），扔在下面受控的是 subject（主题/受制于）。",
+      "members": [
+        {
+          "word": "reject",
+          "formula": "re- + ject",
+          "pos": "v.",
+          "zh": "拒绝，驳回，排斥",
+          "exampleEn": "Reviewers may reject papers lacking sufficient experimental evidence."
+        },
+        {
+          "word": "rejection",
+          "formula": "re- + ject + -ion",
+          "pos": "n.",
+          "zh": "拒绝，排斥",
+          "exampleEn": "Receiving a journal rejection prompted the team to revise carefully."
+        },
+        {
+          "word": "project",
+          "formula": "pro- + ject",
+          "pos": "n.",
+          "zh": "项目，工程，课题",
+          "exampleEn": "The engineering project will connect three remote highland villages."
+        },
+        {
+          "word": "projection",
+          "formula": "pro- + ject + -ion",
+          "pos": "n.",
+          "zh": "预测，投影，规划",
+          "exampleEn": "Population growth exceeded every official projection made twenty years ago."
+        },
+        {
+          "word": "inject",
+          "formula": "in- + ject",
+          "pos": "v.",
+          "zh": "注射，注入，投入",
+          "exampleEn": "Nurses carefully inject the vaccine into the patient's upper arm."
+        },
+        {
+          "word": "injection",
+          "formula": "in- + ject + -ion",
+          "pos": "n.",
+          "zh": "注射，注入，投入",
+          "exampleEn": "A timely injection of public funding saved the historic theatre from closure."
+        },
+        {
+          "word": "object",
+          "formula": "ob- + ject",
+          "pos": "n.",
+          "zh": "物体，目标，宾语",
+          "exampleEn": "Archaeologists uncovered a small bronze object inside the tomb."
+        },
+        {
+          "word": "objection",
+          "formula": "ob- + ject + -ion",
+          "pos": "n.",
+          "zh": "反对，异议",
+          "exampleEn": "Nobody raised an objection when the chair proposed an adjournment."
+        },
+        {
+          "word": "objective",
+          "formula": "ob- + ject + -ive",
+          "pos": "n.",
+          "zh": "目标，宗旨，既定目的",
+          "exampleEn": "Our primary objective is reducing carbon emissions across public transport."
+        },
+        {
+          "word": "subject",
+          "formula": "sub- + ject",
+          "pos": "prep. / v. / adj.",
+          "zh": "主题，话题"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "pro- 表示“向前”，ject 表示“投射”，projection 就是把当前趋势向前推演到未来，常在报告中指“趋势预测”或“规划”。",
+          "hint": "把“向前”与“投射”结合，思考将现有数据延伸到未来所做的判断。",
+          "options": [
+            "趋势预测",
+            "强烈反对",
+            "资金注入"
+          ],
+          "prompt": "词根 ject 表示“投掷、投射”，前缀 pro- 表示“向前”。句子 'The latest population projection shows steady growth in coastal towns.' 中 projection 最贴切的意思是？",
+          "questionId": "root_ject_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "in- 表示“向里、内部”，ject 表示“投掷”，injection 字面即打入内部，既指“注射”，也常指资金“注入”；objection（ob- 迎面挡住）指反对异议，rejection（re- 扔回）指拒绝驳回。",
+          "hint": "寻找带有“向内部”前缀的名词，用来描述把资源打入某个体系。",
+          "options": [
+            "objection",
+            "injection",
+            "rejection"
+          ],
+          "prompt": "句子 'The main objective of the scheme is cleaner air.' 中的 objective 指摆在眼前的既定目标。若要表达向公共医疗系统“注入资金”，应选哪个同根名词？",
+          "questionId": "root_ject_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "ject = 投掷、抛出",
+        "options": [
+          "pro- + ject：扔回退回 → 拒绝驳回",
+          "ob- + ject：向里打入 → 注射投入",
+          "re- + ject：往回抛去 → 拒绝排斥"
+        ],
+        "question": "根据词根 ject（投掷）与不同方向前缀的组合，下列哪组拆解与词义完全正确？",
+        "ruleIdx": 1,
+        "why": "re- 表示“往回”，reject 就是把对方递来的提议扔回去，即“拒绝排斥”；pro- 表示“向前”（project 项目 / projection 预测），ob- 表示“迎面相对”（objection 反对异议），in- 才表示“向里打入”（inject 注射/注入）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin iacere / iactus (to throw, cast) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:vers",
+      "rootId": "vers",
+      "root": "vers/vert",
+      "originLang": "Latin",
+      "coreMeaningZh": "转向、改变",
+      "title": "vers/vert（转向、改变）",
+      "overviewZh": "来自拉丁语 vertere（旋转/转向）。转向另一种形态是 convert（转换），倒转回去是 reverse（逆转），朝不同方向转开是 diverse（多样的），针锋相对转向是 controversy（争议）。",
+      "members": [
+        {
+          "word": "convert",
+          "formula": "con- + vert",
+          "pos": "v.",
+          "zh": "转变，转换",
+          "exampleEn": "Solar panels convert sunlight directly into usable electrical energy."
+        },
+        {
+          "word": "reverse",
+          "formula": "re- + vers",
+          "pos": "v.",
+          "zh": "扭转，使逆转",
+          "exampleEn": "Strict conservation laws helped reverse the decline in local wildlife."
+        },
+        {
+          "word": "diverse",
+          "formula": "di- + vers",
+          "pos": "adj.",
+          "zh": "多样的，多种多样的",
+          "exampleEn": "Wetlands support diverse wildlife populations ranging from amphibians to migratory birds."
+        },
+        {
+          "word": "diversity",
+          "formula": "di- + vers + -ity",
+          "pos": "n.",
+          "zh": "多样性，多元化",
+          "exampleEn": "Healthy coral reefs support an extraordinary diversity of marine species."
+        },
+        {
+          "word": "divert",
+          "formula": "di- + vert",
+          "pos": "v.",
+          "zh": "使转向，使改道"
+        },
+        {
+          "word": "invert",
+          "formula": "in- + vert",
+          "pos": "v.",
+          "zh": "使倒置，使颠倒",
+          "exampleEn": "Camera lenses naturally invert the projected image upside down."
+        },
+        {
+          "word": "version",
+          "formula": "vers + -ion",
+          "pos": "n.",
+          "zh": "版本，译本，说法",
+          "exampleEn": "The museum displayed an early printed version of the map."
+        },
+        {
+          "word": "vertical",
+          "formula": "vert + -ical",
+          "pos": "adj.",
+          "zh": "垂直的，竖直的，纵向的",
+          "exampleEn": "Vertical farming allows cities to grow fresh vegetables inside tall buildings."
+        },
+        {
+          "word": "versatile",
+          "formula": "vers + -ile",
+          "pos": "adj.",
+          "zh": "多才多艺的"
+        },
+        {
+          "word": "controversy",
+          "formula": "contra- + vers + -y",
+          "pos": "n.",
+          "zh": "争议，争论",
+          "exampleEn": "The proposed motorway sparked fierce controversy among local residents."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "di- 表示“分开、偏离”，vert 表示“转向”，divert 字面即让行进方向偏转离开原路线，在交通语境中指“引导改道”。",
+          "hint": "结合“偏离原路”与“转向”，体会交警指挥车流改变路线的方式。",
+          "options": [
+            "彻底倒置",
+            "引导改道",
+            "引发争论"
+          ],
+          "prompt": "词根 vert 表示“转向”，前缀 di- 表示“分开、偏离”。句子 'Police will divert traffic from the city centre during the parade.' 中 divert 最贴切的意思是？",
+          "questionId": "root_vers_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "re- 表示“向回、反向”，vers 表示“转向”，reverse 即掉头回转，常搭配趋势表示“扭转、逆转”；convert（con- 彻底转变）指改造或转换，invert（in- 翻转到里面）指上下倒置。",
+          "hint": "找带有“向回、朝反方向”前缀的动词，常与趋势或决定搭配。",
+          "options": [
+            "convert",
+            "invert",
+            "reverse"
+          ],
+          "prompt": "句子 'The new parking policy caused widespread controversy among residents.' 中的 controversy 指各方观点针锋相对的争议。若要表达“扭转人口下降的趋势，使其朝反方向回转”，应选哪个同根动词？",
+          "questionId": "root_vers_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "vers/vert = 转向、改变",
+        "options": [
+          "di- + vers：转向各处 → 多种多样",
+          "re- + vers：彻底转变 → 形态改造",
+          "contra- + vers：垂直向上 → 纵向延伸"
+        ],
+        "question": "根据词根 vers/vert（转向）与常见前缀的搭配，下列哪组推理完全匹配？",
+        "ruleIdx": 1,
+        "why": "di- 表示“分开、向不同方向”，diverse 字面即朝向各不相同，因此表示“多种多样”；re- + vers（reverse）表示掉头逆转，形态改造是 con- + vert（convert），而 contra- + vers（controversy）表示立场相对而产生的争议。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin vertere / versus (to turn) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:scrib",
+      "rootId": "scrib",
+      "root": "scrib/script",
+      "originLang": "Latin",
+      "coreMeaningZh": "书写、记录",
+      "title": "scrib/script（书写、记录）",
+      "overviewZh": "来自拉丁语 scrībere（写）。动词常作 scrib，名词/形容词常作 script：describe（描绘）、prescribe（提前开处方/规定）、subscribe（在下方签名=订阅）、manuscript（手稿）。",
+      "members": [
+        {
+          "word": "describe",
+          "formula": "de- + scrib",
+          "pos": "v.",
+          "zh": "描述，形容，描绘"
+        },
+        {
+          "word": "description",
+          "formula": "de- + script + -ion",
+          "pos": "n.",
+          "zh": "描述，说明，描写",
+          "exampleEn": "The catalogue provides a detailed description of every medieval manuscript."
+        },
+        {
+          "word": "descriptive",
+          "formula": "de- + script + -ive",
+          "pos": "adj.",
+          "zh": "描述性的，描写性的"
+        },
+        {
+          "word": "prescribe",
+          "formula": "pre- + scrib",
+          "pos": "v.",
+          "zh": "开处方"
+        },
+        {
+          "word": "prescription",
+          "formula": "pre- + script + -ion",
+          "pos": "n.",
+          "zh": "处方，药方"
+        },
+        {
+          "word": "subscribe",
+          "formula": "sub- + scrib",
+          "pos": "v.",
+          "zh": "订阅"
+        },
+        {
+          "word": "subscription",
+          "formula": "sub- + script + -ion",
+          "pos": "n.",
+          "zh": "订阅，订购"
+        },
+        {
+          "word": "transcribe",
+          "formula": "trans- + scrib",
+          "pos": "v.",
+          "zh": "转录，抄写，记录",
+          "exampleEn": "Linguists carefully transcribe spoken interviews for detailed analysis."
+        },
+        {
+          "word": "transcript",
+          "formula": "trans- + script",
+          "pos": "n.",
+          "zh": "文字记录，抄本"
+        },
+        {
+          "word": "manuscript",
+          "formula": "man + script",
+          "pos": "n.",
+          "zh": "手稿，原稿",
+          "exampleEn": "Scholars discovered an unpublished manuscript inside the cathedral library."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "trans- 表示“跨越、转移”，scrib 表示“书写”，transcribe 就是把语音或原文移写到另一载体上，即“逐字转录”或“抄写记录”。",
+          "hint": "想象把口头声音跨越媒介写进纸面的动作。",
+          "options": [
+            "开具药方",
+            "按期订阅",
+            "逐字转录"
+          ],
+          "prompt": "词根 scrib 表示“书写”，前缀 trans- 表示“跨越、转换”。句子 'Assistants will transcribe the recorded interviews into written notes.' 中 transcribe 最贴切的意思是？",
+          "questionId": "root_scrib_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "man 表示“手”，script 表示“书写”，manuscript 字面即“手写件”，指“手稿、原稿”；prescription（pre- 提前写下）指处方，subscription（sub- 在下方签名）指订阅。",
+          "hint": "注意词首带有表示“手”的词根，与“书写”拼合成纸质原件的名称。",
+          "options": [
+            "manuscript",
+            "prescription",
+            "subscription"
+          ],
+          "prompt": "句子 'The museum published a detailed description of the painting.' 中的 description 指文字描绘。若要指代印刷前由作者“亲手写就的原稿”，应选哪个同根名词？",
+          "questionId": "root_scrib_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "scrib/script = 书写、记录",
+        "options": [
+          "pre- + scrib：下方签名 → 付费订阅",
+          "sub- + scrib：下方署名 → 订阅加入",
+          "trans- + scrib：提前写明 → 开具处方"
+        ],
+        "question": "根据词根 scrib/script（书写）与前缀的组合规律，下列哪组构词推理完全正确？",
+        "ruleIdx": 1,
+        "why": "sub- 表示“在下方”，subscribe 原本指在文件末尾签名认购，因此演变为“订阅加入”；提前写明用药指示是 pre- + scrib（prescribe 开处方），跨载体转写则是 trans- + scrib（transcribe 转录）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin scrībere / scrīptus (to write) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:vis",
+      "rootId": "vis",
+      "root": "vis/vid",
+      "originLang": "Latin",
+      "coreMeaningZh": "看见、视觉",
+      "title": "vis/vid（看见、视觉）",
+      "overviewZh": "来自拉丁语 vidēre（看见）。vis 和 vid 是同源变体：visible（看得见的）、revise（再看一遍=修订）、supervise（从上方俯视=监督）、provide（提前看到需求=提供）、evident（明显可见的）。",
+      "members": [
+        {
+          "word": "visible",
+          "formula": "vis + -ible",
+          "pos": "adj.",
+          "zh": "看得见的，明显的",
+          "exampleEn": "Distant snow-capped peaks are clearly visible on crisp autumn mornings."
+        },
+        {
+          "word": "invisible",
+          "formula": "in- + vis + -ible",
+          "pos": "adj.",
+          "zh": "看不见的，隐形的，无形的"
+        },
+        {
+          "word": "vision",
+          "formula": "vis + -ion",
+          "pos": "n.",
+          "zh": "视力，愿景，远见",
+          "exampleEn": "The mayor outlined a clear vision for urban transport."
+        },
+        {
+          "word": "visual",
+          "formula": "vis + -ual",
+          "pos": "adj.",
+          "zh": "视觉的，直观的",
+          "exampleEn": "Diagrams provide clear visual support during complex scientific lectures."
+        },
+        {
+          "word": "revise",
+          "formula": "re- + vis",
+          "pos": "v.",
+          "zh": "复习",
+          "exampleEn": "Authors should revise their drafts before submitting to journals."
+        },
+        {
+          "word": "revision",
+          "formula": "re- + vis + -ion",
+          "pos": "n.",
+          "zh": "复习，温习"
+        },
+        {
+          "word": "supervise",
+          "formula": "super- + vis",
+          "pos": "v.",
+          "zh": "监督，管理，指导"
+        },
+        {
+          "word": "supervisor",
+          "formula": "super- + vis + -or",
+          "pos": "n.",
+          "zh": "主管"
+        },
+        {
+          "word": "evident",
+          "formula": "e- + vid + -ent",
+          "pos": "adj.",
+          "zh": "明显的，显而易见的",
+          "exampleEn": "Public relief was evident when the floodwaters finally began receding."
+        },
+        {
+          "word": "evidence",
+          "formula": "e- + vid + -ence",
+          "pos": "n.",
+          "zh": "证据，证明，迹象",
+          "exampleEn": "Archaeologists uncovered clear evidence of early grain storage."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "super-（在上方）+ vis（看）= 站在高处俯看全局，引申为“监督、指导”。",
+          "hint": "把“从上方俯看”的动作引申到团队管理与工作把关。",
+          "options": [
+            "监督指导",
+            "重新修订",
+            "秘密隐藏"
+          ],
+          "prompt": "词根 vis 表示“看见”，前缀 super- 表示“在上方”。句子 'Senior researchers will supervise the laboratory programme throughout the autumn term.' 中 supervise 最贴切的意思是？",
+          "questionId": "root_vis_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "evidence 由 e-（向外）+ vid（看见）+ -ence 构成，原意是“向外显现得一清二楚的东西”，即“证据”；revision 是复习，supervisor 是主管。",
+          "hint": "想想哪一个词表示让事实从内部向外显现，从而成为论证依据。",
+          "options": [
+            "revision",
+            "evidence",
+            "supervisor"
+          ],
+          "prompt": "词根 vis 与 vid 同源，都表示“看见”。在学术论证中，用来支撑观点、让结论“显现出来”的客观依据，应选用下列哪个同根名词？",
+          "questionId": "root_vis_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "vis/vid = 看见、视觉",
+        "options": [
+          "re- 表向下 + vis → 彻底隐蔽",
+          "in- 表向上 + vis → 清晰可见",
+          "e- 表向外 + vid → 显而易见"
+        ],
+        "question": "根据词根 vis/vid（看见）与常见前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "e- 表示“向外”，evident 字面即“向外显现出来让人看见”→ 显而易见；re- 表示“再次”（revise 复习），invisible 中的 in- 表示否定“不”（看不见的）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin vidēre / vīsus (to see) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:fer",
+      "rootId": "fer",
+      "root": "fer",
+      "originLang": "Latin",
+      "coreMeaningZh": "带来、携带、承载",
+      "title": "fer（带来、携带、承载）",
+      "overviewZh": "来自拉丁语 ferre（携带/带来）。跨过去带是 transfer（转移），带回查证是 refer（参考），优先挑出来是 prefer（偏爱），往里推导出结论是 infer（推断），带来共同讨论是 confer（商议/授予）。",
+      "members": [
+        {
+          "word": "transfer",
+          "formula": "trans- + fer",
+          "pos": "v.",
+          "zh": "转移，调动",
+          "exampleEn": "Students can transfer credits between partner universities across Europe."
+        },
+        {
+          "word": "refer",
+          "formula": "re- + fer",
+          "pos": "v.",
+          "zh": "参考，提及，涉及",
+          "exampleEn": "Students may refer to the glossary during the seminar."
+        },
+        {
+          "word": "reference",
+          "formula": "re- + fer + -ence",
+          "pos": "n.",
+          "zh": "参考，提及，推荐信",
+          "exampleEn": "Please keep this manual as a quick reference at work."
+        },
+        {
+          "word": "prefer",
+          "formula": "pre- + fer",
+          "pos": "v.",
+          "zh": "更喜欢，宁愿，偏好",
+          "exampleEn": "Many commuters prefer cycling along quiet canal towpaths."
+        },
+        {
+          "word": "preference",
+          "formula": "pre- + fer + -ence",
+          "pos": "n.",
+          "zh": "偏好，优先选择",
+          "exampleEn": "Consumers showed a strong preference for locally grown organic produce."
+        },
+        {
+          "word": "differ",
+          "formula": "dis- + fer",
+          "pos": "v.",
+          "zh": "不同于，有分歧",
+          "exampleEn": "Regional dialects differ noticeably across northern and southern England."
+        },
+        {
+          "word": "different",
+          "formula": "dis- + fer + -ent",
+          "pos": "adj.",
+          "zh": "不同的，有差异的"
+        },
+        {
+          "word": "difference",
+          "formula": "dis- + fer + -ence",
+          "pos": "n.",
+          "zh": "差异，不同"
+        },
+        {
+          "word": "infer",
+          "formula": "in- + fer",
+          "pos": "v.",
+          "zh": "推断，推论"
+        },
+        {
+          "word": "inference",
+          "formula": "in- + fer + -ence",
+          "pos": "n.",
+          "zh": "推论，推理，推断",
+          "exampleEn": "Readers must draw a logical inference from clues hidden inside the passage."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "trans-（跨越）+ fer（携带）= 跨距离带到另一处，即“转移、迁移、调动”。",
+          "hint": "把“跨过一段距离带过去”的画面对应到办公地点变更上。",
+          "options": [
+            "参考查证",
+            "迁移调动",
+            "分歧争论"
+          ],
+          "prompt": "词根 fer 表示“携带、带来”，前缀 trans- 表示“跨越、横穿”。句子 'The company will transfer its regional headquarters to a modern business centre.' 中 transfer 最贴切的意思是？",
+          "questionId": "root_fer_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "inference 由 in-（向内）+ fer（带来）+ -ence 构成，字面是“把线索带进头脑里”，即“推论、推断”；preference 是偏好，difference 是差异。",
+          "hint": "排除表示“更看重”和“彼此不同”的名词，找表示“向内带入线索”的词。",
+          "options": [
+            "preference",
+            "difference",
+            "inference"
+          ],
+          "prompt": "词根 fer 表示“带来”。在雅思阅读中，不直接照抄原文，而是把零散线索“带入思维”得出合理结论，对应的同根名词是？",
+          "questionId": "root_fer_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "fer = 带来、携带",
+        "options": [
+          "pre- 表在前 + fer → 优先偏爱",
+          "re- 表在下方 + fer → 彻底拒绝",
+          "dis- 表带回 + fer → 查阅参考"
+        ],
+        "question": "根据词根 fer（带来、携带）与常见前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "pre- 表示“在前”，prefer 字面即“把某物带到更前面”→ 更喜欢、优先偏爱；re- 表示“带回查证”（refer 参考），dis- 表示“分开”（differ 不同、有分歧）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin ferre (to bear, carry, bring) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:mit",
+      "rootId": "mit",
+      "root": "mit/miss",
+      "originLang": "Latin",
+      "coreMeaningZh": "送出、派遣、放行",
+      "title": "mit/miss（送出、派遣、放行）",
+      "overviewZh": "来自拉丁语 mittere（送/发）。动词多为 mit，名词多为 miss：transmit（跨距传送=传输）、emit（向外放出=排放，雅思环保超高频）、submit（往下递交=提交）、permit（全程放行=允许）。",
+      "members": [
+        {
+          "word": "submit",
+          "formula": "sub- + mit",
+          "pos": "v.",
+          "zh": "提交，呈递",
+          "exampleEn": "All candidates must submit their research proposals before Friday afternoon."
+        },
+        {
+          "word": "submission",
+          "formula": "sub- + miss + -ion",
+          "pos": "n.",
+          "zh": "提交，呈递"
+        },
+        {
+          "word": "transmit",
+          "formula": "trans- + mit",
+          "pos": "v.",
+          "zh": "传播，传送",
+          "exampleEn": "Mosquitoes can transmit several serious illnesses across tropical regions."
+        },
+        {
+          "word": "transmission",
+          "formula": "trans- + miss + -ion",
+          "pos": "n.",
+          "zh": "传播，传输",
+          "exampleEn": "Improved hygiene dramatically slowed disease transmission in busy port cities."
+        },
+        {
+          "word": "permit",
+          "formula": "per- + mit",
+          "pos": "v.",
+          "zh": "允许，准许，许可",
+          "exampleEn": "Strict heritage rules do not permit structural changes to historic facades."
+        },
+        {
+          "word": "permission",
+          "formula": "per- + miss + -ion",
+          "pos": "n.",
+          "zh": "允许，许可",
+          "exampleEn": "Photographers must obtain written permission before filming inside historic palaces."
+        },
+        {
+          "word": "admit",
+          "formula": "ad- + mit",
+          "pos": "v.",
+          "zh": "承认，准许进入",
+          "exampleEn": "Few companies admit mistakes until independent evidence emerges."
+        },
+        {
+          "word": "admission",
+          "formula": "ad- + miss + -ion",
+          "pos": "n.",
+          "zh": "准入，承认，门票",
+          "exampleEn": "University admission depends heavily on strong grades and written references."
+        },
+        {
+          "word": "emit",
+          "formula": "e- + mit",
+          "pos": "v.",
+          "zh": "排放，发出（光、热等）",
+          "exampleEn": "Electric buses emit zero exhaust fumes on city streets."
+        },
+        {
+          "word": "emission",
+          "formula": "e- + miss + -ion",
+          "pos": "n.",
+          "zh": "排放，散发，排放物",
+          "exampleEn": "Strict industrial regulations aim to curb the emission of toxic gases."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "e-（向外）+ mit（送出）= 向外界送出气体、光或热，即“排放、散发”，是雅思环保类高频词。",
+          "hint": "结合句中老旧卡车与二氧化碳的语境，想象气体被送到外部空气中。",
+          "options": [
+            "允许通行",
+            "递交审核",
+            "散发排放"
+          ],
+          "prompt": "词根 mit 表示“送出、派遣”，前缀 e- 表示“向外”。句子 'Older diesel lorries emit far more carbon dioxide than modern electric vehicles.' 中 emit 最贴切的意思是？",
+          "questionId": "root_mit_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "submission 由 sub-（在下方）+ miss（送出）+ -ion 构成，字面是“从下往上送给对方”，即“提交、呈递”；permission 是允许，transmission 是传输。",
+          "hint": "找带有“在下方”含义前缀的词，排除表示“放行许可”与“跨距传送”的选项。",
+          "options": [
+            "submission",
+            "permission",
+            "transmission"
+          ],
+          "prompt": "词根 mit/miss 表示“送出”。在大学课程要求中，把论文“从下方递送到评审方手里”这一行为，对应的同根名词是？",
+          "questionId": "root_mit_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "mit/miss = 送出、放行",
+        "options": [
+          "trans- 表向下 + mit → 递交报告",
+          "per- 表贯穿 + mit → 放行允许",
+          "ad- 表向外 + mit → 排放废气"
+        ],
+        "question": "根据词根 mit/miss（送出、放行）与常见前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "per- 表示“贯穿、全程”，permit 字面即“一路放行”→ 允许；trans- 表示“跨距传送”（transmit 传输），ad- 表示“朝向、准入”（admit 承认、准许进入）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin mittere / missus (to send, let go) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:ven",
+      "rootId": "ven",
+      "root": "ven/vent",
+      "originLang": "Latin",
+      "coreMeaningZh": "来到、到来",
+      "title": "ven/vent（来到、到来）",
+      "overviewZh": "来自拉丁语 venīre（来）。抢先来到面前挡住是 prevent（预防/阻止），走到里面发现新物是 invent（发明），走到中间介入是 intervene（干预），走在一起开会是 convention（大会/惯例）。",
+      "members": [
+        {
+          "word": "prevent",
+          "formula": "pre- + vent",
+          "pos": "v.",
+          "zh": "预防，阻止",
+          "exampleEn": "Regular exercise can prevent many chronic health problems."
+        },
+        {
+          "word": "prevention",
+          "formula": "pre- + vent + -ion",
+          "pos": "n.",
+          "zh": "预防，防止，防范"
+        },
+        {
+          "word": "invent",
+          "formula": "in- + vent",
+          "pos": "v.",
+          "zh": "发明，创造",
+          "exampleEn": "Engineers worked tirelessly to invent a quieter wind turbine."
+        },
+        {
+          "word": "event",
+          "formula": "e- + vent",
+          "pos": "n.",
+          "zh": "事件，大事"
+        },
+        {
+          "word": "eventually",
+          "formula": "e- + vent + -ual + -ly",
+          "pos": "adv.",
+          "zh": "最终，终于",
+          "exampleEn": "Careful restoration eventually returned the river to good health."
+        },
+        {
+          "word": "intervene",
+          "formula": "inter- + ven",
+          "pos": "v.",
+          "zh": "干预，介入，调停",
+          "exampleEn": "Central banks sometimes intervene to prevent sharp drops in currency value."
+        },
+        {
+          "word": "intervention",
+          "formula": "inter- + vent + -ion",
+          "pos": "n.",
+          "zh": "干预，介入",
+          "exampleEn": "Early medical intervention greatly reduces recovery time after sports injuries."
+        },
+        {
+          "word": "convene",
+          "formula": "con- + ven",
+          "pos": "v.",
+          "zh": "召集，召开（正式会议）"
+        },
+        {
+          "word": "convention",
+          "formula": "con- + vent + -ion",
+          "pos": "n.",
+          "zh": "习俗，大会，公约",
+          "exampleEn": "Delegates signed an international convention protecting endangered marine species."
+        },
+        {
+          "word": "conventional",
+          "formula": "con- + vent + -ion + -al",
+          "pos": "adj.",
+          "zh": "传统的，常规的",
+          "exampleEn": "Organic farms avoid conventional chemical fertilisers to protect soil life."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "inter-（在中间）+ ven（来到）= 走到事情或双方中间，引申为“介入、干预、调停”。",
+          "hint": "想象“走进双方中间”去调节局势，思考央行在危机时的做法。",
+          "options": [
+            "介入干预",
+            "提前防备",
+            "召集开会"
+          ],
+          "prompt": "词根 ven 表示“来到”，前缀 inter- 表示“在……之间”。句子 'The central bank may intervene to stabilise the currency during a financial crisis.' 中 intervene 最贴切的意思是？",
+          "questionId": "root_ven_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "convention 由 con-（共同）+ vent（来到）+ -ion 构成，字面是“走到一起”，既可指正式大会或公约，也指大家共同遵循的习俗；prevention 是预防，intervention 是干预。",
+          "hint": "选出前缀表示“共同、聚在一起”的名词，排除“提前阻挡”和“居中介入”。",
+          "options": [
+            "prevention",
+            "convention",
+            "intervention"
+          ],
+          "prompt": "词根 ven/vent 表示“来到”。当各国代表“走到一起”商议签署国际公约，或社会上大家共同遵循的传统习俗，应选用哪个同根名词？",
+          "questionId": "root_ven_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "ven/vent = 来到、到来",
+        "options": [
+          "inter- 表向外 + ven → 意外发生",
+          "con- 表提前 + vent → 提前阻拦",
+          "pre- 表提前 + vent → 预防阻止"
+        ],
+        "question": "根据词根 ven/vent（来到）与常见前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "pre- 表示“提前”，prevent 字面即“抢先一步来到前面挡住”→ 预防、阻止；inter- 表示“在中间”（intervene 干预），con- 表示“共同来到”（convention 大会、习俗）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin venīre / ventus (to come) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:press",
+      "rootId": "press",
+      "root": "press",
+      "originLang": "Latin",
+      "coreMeaningZh": "压、按、挤",
+      "title": "press（压、按、挤）",
+      "overviewZh": "来自拉丁语 premere（压）。把内心想法挤出来是 express（表达），印压在脑海里是 impress（留下印象），情绪往下压是 depress（使沮丧/萧条），一起压紧是 compress（压缩），往下强压是 suppress（压制）。",
+      "members": [
+        {
+          "word": "pressure",
+          "formula": "press + -ure",
+          "pos": "n.",
+          "zh": "压力，压强，催促",
+          "exampleEn": "Water pressure drops when too many taps run together."
+        },
+        {
+          "word": "express",
+          "formula": "ex- + press",
+          "pos": "v.",
+          "zh": "表达，表示，流露",
+          "exampleEn": "Survey participants could express their views anonymously online."
+        },
+        {
+          "word": "expression",
+          "formula": "ex- + press + -ion",
+          "pos": "n.",
+          "zh": "表达，神情",
+          "exampleEn": "Freedom of expression remains a central theme in constitutional history."
+        },
+        {
+          "word": "impress",
+          "formula": "im- + press",
+          "pos": "v.",
+          "zh": "给……留下深刻印象",
+          "exampleEn": "Clear graphs and concise evidence always impress academic journal editors."
+        },
+        {
+          "word": "impression",
+          "formula": "im- + press + -ion",
+          "pos": "n.",
+          "zh": "印象，感想，印记",
+          "exampleEn": "Clean streets create a positive impression on tourists."
+        },
+        {
+          "word": "impressive",
+          "formula": "im- + press + -ive",
+          "pos": "adj.",
+          "zh": "令人印象深刻的",
+          "exampleEn": "The cathedral features an impressive stone dome built centuries ago."
+        },
+        {
+          "word": "depress",
+          "formula": "de- + press",
+          "pos": "v.",
+          "zh": "使低迷，使沮丧",
+          "exampleEn": "Prolonged cold weather can depress consumer spending in tourist resorts."
+        },
+        {
+          "word": "depression",
+          "formula": "de- + press + -ion",
+          "pos": "n.",
+          "zh": "抑郁症",
+          "exampleEn": "Regular outdoor exercise can reduce mild symptoms of seasonal depression."
+        },
+        {
+          "word": "compress",
+          "formula": "com- + press",
+          "pos": "n. / v.",
+          "zh": "压缩，压紧"
+        },
+        {
+          "word": "suppress",
+          "formula": "sub- + press",
+          "pos": "v.",
+          "zh": "压制，镇压"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "de-（向下）+ press（压）= 往下按压，用在经济语境中指让消费或市场走低，即“使低迷”；用在情绪上则指“使沮丧”。",
+          "hint": "把“往下按压”的动作套用到零售业绩的走势上。",
+          "options": [
+            "清晰表达",
+            "致使低迷",
+            "紧密压缩"
+          ],
+          "prompt": "词根 press 表示“压、按”，前缀 de- 表示“向下”。句子 'Rising borrowing costs could depress retail sales across the United Kingdom.' 中 depress 最贴切的意思是？",
+          "questionId": "root_press_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "suppress 由 sub-（在下方，拼写微调为 sup-）+ press（压）构成，字面是“按压在底下不让冒头”，即“压制”；express 是向外挤出（表达），compress 是一起压紧（压缩）。",
+          "hint": "思考哪个词带有“按在下面”的前缀含义，而非“挤出来”或“一起压紧”。",
+          "options": [
+            "express",
+            "compress",
+            "suppress"
+          ],
+          "prompt": "词根 press 表示“压”。在新闻或医学语境中，若要表达“强力压住某种反应、情绪或反对声音，不让它冒头”，最贴切的同根动词是？",
+          "questionId": "root_press_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "press = 压、按、挤",
+        "options": [
+          "ex- 表向外 + press → 吐露表达",
+          "com- 表向内 + press → 留下印象",
+          "im- 表一起 + press → 压缩体积"
+        ],
+        "question": "根据词根 press（压、挤）与常见前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "ex- 表示“向外”，express 字面即“把想法向外挤出来”→ 表达；com- 表示“一起”（compress 压紧、压缩），im- 表示“向内压印”（impress 留下深刻印象）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin premere / pressus (to press) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:form",
+      "rootId": "form",
+      "root": "form",
+      "originLang": "Latin",
+      "coreMeaningZh": "形状、构成",
+      "title": "form（形状、构成）",
+      "overviewZh": "来自拉丁语 fōrma（形状）。跨形态改变是 transform（彻底转变），重新塑形是 reform（改革），把形状传进大脑是 inform（通知/告知），单一统一形态是 uniform（制服/一致的）。",
+      "members": [
+        {
+          "word": "transform",
+          "formula": "trans- + form",
+          "pos": "v.",
+          "zh": "彻底改变，使改观，转化",
+          "exampleEn": "High-speed internet can transform how rural clinics share medical records."
+        },
+        {
+          "word": "transformation",
+          "formula": "trans- + form + -ation",
+          "pos": "n.",
+          "zh": "转变，变革，改造",
+          "exampleEn": "Digital banking has driven a rapid transformation across retail services."
+        },
+        {
+          "word": "inform",
+          "formula": "in- + form",
+          "pos": "v.",
+          "zh": "通知，告知",
+          "exampleEn": "Please inform the college office of any address change."
+        },
+        {
+          "word": "information",
+          "formula": "in- + form + -ation",
+          "pos": "n.",
+          "zh": "信息，资料，消息"
+        },
+        {
+          "word": "reform",
+          "formula": "re- + form",
+          "pos": "n.",
+          "zh": "改革，改良，变革",
+          "exampleEn": "Educational reform aims to give rural pupils equal digital access."
+        },
+        {
+          "word": "uniform",
+          "formula": "uni- + form",
+          "pos": "n.",
+          "zh": "制服，校服",
+          "exampleEn": "Every hospital nurse wears a clean blue uniform daily."
+        },
+        {
+          "word": "perform",
+          "formula": "per- + form",
+          "pos": "v.",
+          "zh": "履行，表现，表演",
+          "exampleEn": "Modern sensors perform reliably even in freezing polar conditions."
+        },
+        {
+          "word": "performance",
+          "formula": "per- + form + -ance",
+          "pos": "n.",
+          "zh": "表现，性能，演出",
+          "exampleEn": "Regular maintenance keeps wind turbine performance at peak levels."
+        },
+        {
+          "word": "formal",
+          "formula": "form + -al",
+          "pos": "adj.",
+          "zh": "正式的，正规的，礼仪的",
+          "exampleEn": "Applicants must submit a formal letter of reference."
+        },
+        {
+          "word": "informal",
+          "formula": "in- + form + -al",
+          "pos": "adj.",
+          "zh": "非正式的，随和的，日常的",
+          "exampleEn": "Staff discussed the proposal during an informal lunchtime meeting."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "re-（重新）+ form（形状）= 重新塑形、打破旧样式，即“改革、改良、变革”。",
+          "hint": "把“重新塑形”的含义代入公共教育体制的升级语境。",
+          "options": [
+            "日常通告",
+            "统一制服",
+            "改良变革"
+          ],
+          "prompt": "词根 form 表示“形状、形态”，前缀 re- 表示“重新”。句子 'The committee recommended an urgent reform of the national education programme.' 中 reform 最贴切的意思是？",
+          "questionId": "root_form_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "inform 由 in-（向内、进入）+ form（形状、成形）构成，本义是把信息传入他人脑中使其成形、了解情况，即“通知、告知”；reform 是重新塑形（改革），transform 是跨形态彻底改变。",
+          "hint": "思考哪个前缀表示“向内传入”，使对方脑中对事情形成轮廓，排除“重新改良”和“彻底改观”。",
+          "options": [
+            "inform",
+            "reform",
+            "transform"
+          ],
+          "prompt": "词根 form 表示“形状、成形”。在学术或职场语境中，表示“将研究进展或政策变动正式通知、告知相关人员”，应选用下列哪个同根动词？",
+          "questionId": "root_form_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "form = 形状、构成",
+        "options": [
+          "trans- 表重新 + form → 修订外形",
+          "uni- 表单一 + form → 统一制服",
+          "re- 表向内 + form → 传递消息"
+        ],
+        "question": "根据词根 form（形状）与常见前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "uni- 表示“单一、统一”，uniform 字面即“单一不变的样式”→ 制服、一致的；trans- 表示“跨越转变”（transform 彻底改变），re- 表示“重新塑形”（reform 改革）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin fōrma / fōrmāre (shape, form) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:dict",
+      "rootId": "dict",
+      "root": "dict",
+      "originLang": "Latin",
+      "coreMeaningZh": "说、宣称、指明",
+      "title": "dict（说、宣称、指明）",
+      "overviewZh": "来自拉丁语 dīcere（说）。提前说出来是 predict（预测），反着说是 contradict（反驳/矛盾），说出真相是 verdict（裁决），向内指明是 indicate（表明）。",
+      "members": [
+        {
+          "word": "predict",
+          "formula": "pre- + dict",
+          "pos": "v.",
+          "zh": "预测，预言，预报",
+          "exampleEn": "Meteorologists use satellite imagery to predict severe storms several days ahead."
+        },
+        {
+          "word": "prediction",
+          "formula": "pre- + dict + -ion",
+          "pos": "n.",
+          "zh": "预测，预言",
+          "exampleEn": "Weather satellites made this accurate storm prediction possible last week."
+        },
+        {
+          "word": "predictable",
+          "formula": "pre- + dict + -able",
+          "pos": "adj.",
+          "zh": "可预测的，意料之中的"
+        },
+        {
+          "word": "contradict",
+          "formula": "contra- + dict",
+          "pos": "v.",
+          "zh": "反驳，与……矛盾，抵触",
+          "exampleEn": "Recent fossil measurements directly contradict earlier theories about dinosaur metabolism."
+        },
+        {
+          "word": "contradiction",
+          "formula": "contra- + dict + -ion",
+          "pos": "n.",
+          "zh": "矛盾，反驳，抵触",
+          "exampleEn": "Reviewers noticed a sharp contradiction between the two official reports."
+        },
+        {
+          "word": "dictate",
+          "formula": "dict + -ate",
+          "pos": "v.",
+          "zh": "支配，口述",
+          "exampleEn": "Weather conditions often dictate when farmers plant their crops."
+        },
+        {
+          "word": "dictionary",
+          "formula": "dict + -ary",
+          "pos": "n.",
+          "zh": "词典，字典",
+          "exampleEn": "Keep a reliable dictionary nearby when reading dense academic texts."
+        },
+        {
+          "word": "verdict",
+          "formula": "ver + dict",
+          "pos": "n.",
+          "zh": "（陪审团的）裁决，裁定"
+        },
+        {
+          "word": "indicate",
+          "formula": "in- + dict + -ate",
+          "pos": "v.",
+          "zh": "表明，指示，暗示",
+          "exampleEn": "Tree rings clearly indicate past periods of severe drought."
+        },
+        {
+          "word": "indication",
+          "formula": "in- + dict + -ation",
+          "pos": "n.",
+          "zh": "迹象，指示，表明",
+          "exampleEn": "Early flower growth provides a clear indication of warmer springs."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "contra-（对立、相反）+ dict（说）= 站在对立面反着说，即“反驳、与……相抵触、矛盾”。",
+          "hint": "把“逆着原话开口”的画面放进新旧研究结论的对比中。",
+          "options": [
+            "反驳抵触",
+            "提前预告",
+            "口头宣判"
+          ],
+          "prompt": "词根 dict 表示“说、宣称”，前缀 contra- 表示“对立、逆向”。句子 'The latest clinical findings appear to contradict earlier assumptions about sleep.' 中 contradict 最贴切的意思是？",
+          "questionId": "root_dict_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "indicate 由前缀 in-（向内、指向）、与 dict 同源的词根 dic（宣称、指明）和动词后缀 -ate 构成，合起来表示点明方向，即“表明、指示”；predict（pre- + dict）是提前预测，contradict（contra- + dict）是反驳抵触。",
+          "hint": "区分“提前预言未来”“反驳旧观点”与“向内点明当下迹象”三个方向。",
+          "options": [
+            "predict",
+            "indicate",
+            "contradict"
+          ],
+          "prompt": "在 dict（说、指明）词根家族中，若要在雅思图表作文里表达“数据明确指出或表明某种变化趋势”，最贴切的动词是？",
+          "questionId": "root_dict_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "dict = 说、宣称、指明",
+        "options": [
+          "contra- 表真实 + dict → 作出裁决",
+          "ver 表对立 + dict → 反驳观点",
+          "pre- 表提前 + dict → 预先推测"
+        ],
+        "question": "根据词根 dict（说、指明）与常见词素含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "pre- 表示“提前”，predict 字面即“提前说出来”→ 预测；contra- 表示“相反、对立”（contradict 反驳），ver 表示“真实”（verdict 说出真相→裁决）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin dīcere / dictus (to say, speak) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:aud",
+      "rootId": "aud",
+      "root": "aud",
+      "originLang": "Latin",
+      "coreMeaningZh": "听、声音",
+      "title": "aud（听、声音）",
+      "overviewZh": "来自拉丁语 audīre（听）。串起 audio（音频）、audience（听众/观众）、audible（听得见的）、inaudible（听不见的）、audit（最初指口头听账→审计）、auditorium（礼堂）。",
+      "members": [
+        {
+          "word": "audio",
+          "formula": "aud + -io",
+          "pos": "adj.",
+          "zh": "音频的，声音的，有声的",
+          "exampleEn": "The museum provides a free audio guide for international visitors."
+        },
+        {
+          "word": "audience",
+          "formula": "aud + -ence",
+          "pos": "n.",
+          "zh": "观众，听众，受众",
+          "exampleEn": "The speaker held the audience in complete silence."
+        },
+        {
+          "word": "audible",
+          "formula": "aud + -ible",
+          "pos": "adj.",
+          "zh": "听得见的，清晰的（反义词 inaudible）"
+        },
+        {
+          "word": "inaudible",
+          "formula": "in- + aud + -ible",
+          "pos": "adj.",
+          "zh": "听不见的"
+        },
+        {
+          "word": "audit",
+          "formula": "aud + -ite",
+          "pos": "n.",
+          "zh": "审计，查账，审查",
+          "exampleEn": "An independent audit revealed several accounting errors in the charity."
+        },
+        {
+          "word": "auditor",
+          "formula": "aud + -or",
+          "pos": "n.",
+          "zh": "审计员"
+        },
+        {
+          "word": "audition",
+          "formula": "aud + -ition",
+          "pos": "n./v.",
+          "zh": "试音"
+        },
+        {
+          "word": "auditorium",
+          "formula": "aud + -ory",
+          "pos": "n.",
+          "zh": "礼堂"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "in-（否定、不）+ aud（听）+ -ible（能被……的）= 不能被听见的，即“听不见的、无法听见”。",
+          "hint": "把否定前缀与“可接收声波”合起来，再结合窗外施工噪音的语境判断。",
+          "options": [
+            "格外响亮",
+            "无法听见",
+            "当场审查"
+          ],
+          "prompt": "词根 aud 表示“听、声音”，前缀 in- 在此处表示否定，后缀 -ible 表示“能够被……的”。句子 'Because of the noisy construction outside, the speech was almost inaudible from the back row.' 中 inaudible 最贴切的意思是？",
+          "questionId": "root_aud_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "auditor 由 aud（听、听账）+ -or（表示人）构成，指核查财务账目的“审计员”；auditorium 是礼堂，audience 是听众或观众。",
+          "hint": "留意表示“从事某项职业的人”的常见名词后缀，排除场所和群体听众。",
+          "options": [
+            "auditorium",
+            "audience",
+            "auditor"
+          ],
+          "prompt": "词根 aud 表示“听”。历史上核查账目需由专人“听取”财务汇报，如今雅思商科中指专门核查企业账目的专业人员，对应的同根名词是？",
+          "questionId": "root_aud_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "aud = 听、声音",
+        "options": [
+          "aud + -ible 表能够 → 听得见的",
+          "aud + -ence 表场所 → 大型礼堂",
+          "aud + -ition 表否定 → 毫无声响"
+        ],
+        "question": "根据词根 aud（听、声音）与常见词缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "-ible 表示“能够被……的”，audible 即“听得见的”；audience（听众、观众）中的 -ence 表示听声音的人群，audition（试音）中的 -ition 表示试听动作，礼堂则是 auditorium。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin audīre (to hear) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:bio",
+      "rootId": "bio",
+      "root": "bio",
+      "originLang": "Greek",
+      "coreMeaningZh": "生命、生物",
+      "title": "bio（生命、生物）",
+      "overviewZh": "来自希腊语 bíos（生命）。雅思阅读环保与医学类高频词根：biology（生物学）、biodiversity（生物多样性）、biodegradable（可生物降解的）、antibiotic（抗生素）、biography（传记）。",
+      "members": [
+        {
+          "word": "biology",
+          "formula": "bio- + -logy",
+          "pos": "n.",
+          "zh": "生物学，生态特性",
+          "exampleEn": "Marine biology reveals how coral reefs sustain thousands of coastal fish species."
+        },
+        {
+          "word": "biological",
+          "formula": "bio- + -logy + -ical",
+          "pos": "adj.",
+          "zh": "生物的，生物学的",
+          "exampleEn": "Ocean warming disrupts the biological clock of migrating fish."
+        },
+        {
+          "word": "biologist",
+          "formula": "bio- + -logy + -ist",
+          "pos": "n.",
+          "zh": "生物学家，生命学者",
+          "exampleEn": "A marine biologist spent six months studying grey seals along the coast."
+        },
+        {
+          "word": "biography",
+          "formula": "bio- + -graphy",
+          "pos": "n.",
+          "zh": "传记"
+        },
+        {
+          "word": "antibiotic",
+          "formula": "anti- + bio + -ic",
+          "pos": "n.",
+          "zh": "抗生素，抗菌素",
+          "exampleEn": "Overusing a common antibiotic can accelerate bacterial resistance in hospitals."
+        },
+        {
+          "word": "biodiversity",
+          "formula": "bio- + di- + vers + -ity",
+          "pos": "n.",
+          "zh": "生物多样性",
+          "exampleEn": "Protecting ancient hedgerows helps preserve biodiversity across British farmland."
+        },
+        {
+          "word": "biodegradable",
+          "formula": "bio- + de- + grad + -able",
+          "pos": "adj.",
+          "zh": "可生物降解的"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "bio-（生命、生物）+ de-（向下）+ grad（层级）+ -able（能够被……的）= 能被微生物逐级分解的，即“可生物降解的”。",
+          "hint": "想象废弃包装在土壤中借助细菌或真菌逐步化为无害物质的过程。",
+          "options": [
+            "可循环利用",
+            "含抗菌成分",
+            "可生物降解"
+          ],
+          "prompt": "词根 bio 表示“生命”，de- 表示“向下”，grad 表示“层级”，-able 表示“能够被……的”。句子 'Many supermarkets have started using biodegradable packaging to reduce plastic waste.' 中 biodegradable 最贴切的意思是？",
+          "questionId": "root_bio_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "antibiotic 由 anti-（对抗）+ bio（生命、微生物）+ -ic 构成，指专门对抗致病菌的“抗生素”；biography 是人物传记，biodiversity 是生物多样性。",
+          "hint": "找前缀表示“反对、对抗”的词，排除记录人物生平与生态多样性的选项。",
+          "options": [
+            "antibiotic",
+            "biography",
+            "biodiversity"
+          ],
+          "prompt": "词根 bio 表示“生命、生物”。在医疗健康话题中，能够抑制有害细菌生长、用于对抗感染的药物，对应的同根名词是？",
+          "questionId": "root_bio_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "bio = 生命、生物",
+        "options": [
+          "bio- + -graphy 表学科 → 生态研究",
+          "bio- + -logy 表学科 → 生命科学",
+          "anti- + bio 表记录 → 生平故事"
+        ],
+        "question": "根据词根 bio（生命、生物）与常见词素含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "-logy 表示“学科、研究”，biology 即研究生命的“生物学”；-graphy 表示“书写记录”（biography 传记），anti- 表示“对抗”（antibiotic 抗生素）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Greek bíos (life) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:geo",
+      "rootId": "geo",
+      "root": "geo",
+      "originLang": "Greek",
+      "coreMeaningZh": "地球、土地",
+      "title": "geo（地球、土地）",
+      "overviewZh": "来自希腊语 gê（大地/地球）。与 -graphy（画/写）、-logy（学科）、-metry（测量）、therm（热）组合，直接透明构成 geography、geology、geometry、geothermal。",
+      "members": [
+        {
+          "word": "geography",
+          "formula": "geo- + -graphy",
+          "pos": "n.",
+          "zh": "地理学"
+        },
+        {
+          "word": "geographic",
+          "formula": "geo- + -graph + -ic",
+          "pos": "adj.",
+          "zh": "地理的"
+        },
+        {
+          "word": "geographical",
+          "formula": "geo- + -graph + -ical",
+          "pos": "adj.",
+          "zh": "地理的，地理学上的"
+        },
+        {
+          "word": "geology",
+          "formula": "geo- + -logy",
+          "pos": "n.",
+          "zh": "地质学"
+        },
+        {
+          "word": "geological",
+          "formula": "geo- + -logy + -ical",
+          "pos": "adj.",
+          "zh": "地质学的，地质上的"
+        },
+        {
+          "word": "geologist",
+          "formula": "geo- + -logy + -ist",
+          "pos": "n.",
+          "zh": "地质学家"
+        },
+        {
+          "word": "geometry",
+          "formula": "geo- + -metry",
+          "pos": "n.",
+          "zh": "几何学"
+        },
+        {
+          "word": "geothermal",
+          "formula": "geo- + therm + -al",
+          "pos": "adj.",
+          "zh": "地热的，地热能的"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "geo-（地球、大地）+ therm（热）+ -al（形容词后缀）= 与地球内部热量相关的，即“来自地下热能的”。",
+          "hint": "把“大地”与“温度”两个意象合在一起，结合供暖语境思考能量来源。",
+          "options": [
+            "来自地下热能的",
+            "依赖地表风力的",
+            "用于绘制地图的"
+          ],
+          "prompt": "词根 geo 表示“地球、大地”，词素 therm 与温度相关。句子 'Iceland relies heavily on geothermal power to warm homes, schools, and public centres.' 中 geothermal 最贴切的意思是？",
+          "questionId": "root_geo_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "geo-（地球）+ -logy（学科）+ -ist（从事该领域的人）= 地质学家（geologist）；geography 指地理学，geometry 指几何学。",
+          "hint": "注意区分表示“绘写”“测量”与“专业人士”的不同后缀。",
+          "options": [
+            "geography",
+            "geologist",
+            "geometry"
+          ],
+          "prompt": "词根 geo 表示“地球、土地”。若要在英文文章中表达“研究地壳岩层与矿物的科学家”，下列哪个同根词最准确？",
+          "questionId": "root_geo_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "geo = 地球、土地",
+        "options": [
+          "geo- + -graphy → 采集地下热能",
+          "geo- + -metry → 考察岩层矿物",
+          "geo- + -logy → 探索地质构造"
+        ],
+        "question": "结合词根 geo 与常见后缀的构词规律，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "geo- 表示“地球、大地”，-logy 表示“学科”，合起来构成 geology（地质学），专门探索地球岩石与地质构造；-graphy 意为“绘写”（geography 地理学），-metry 意为“测量”（geometry 几何学），与热能相关的是 geothermal。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Greek gê / gaîa (earth, land) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:chron",
+      "rootId": "chron",
+      "root": "chron",
+      "originLang": "Greek",
+      "coreMeaningZh": "时间、长期",
+      "title": "chron（时间、长期）",
+      "overviewZh": "来自希腊语 khrónos（时间）。医学与历史阅读高频词根：chronic（长期慢性的）、chronological（按时间顺序的）、synchronize（同步）、chronicle（编年史）。",
+      "members": [
+        {
+          "word": "chronic",
+          "formula": "chron + -ic",
+          "pos": "adj.",
+          "zh": "慢性的，长期的",
+          "exampleEn": "Long-term air pollution worsens chronic breathing problems among elderly residents."
+        },
+        {
+          "word": "chronicle",
+          "formula": "chron + -al",
+          "pos": "n./v.",
+          "zh": "编年史"
+        },
+        {
+          "word": "chronology",
+          "formula": "chron + -logy",
+          "pos": "n.",
+          "zh": "年代顺序，大事年表"
+        },
+        {
+          "word": "chronological",
+          "formula": "chron + -logy + -ical",
+          "pos": "adj.",
+          "zh": "按时间先后顺序排列的"
+        },
+        {
+          "word": "synchronize",
+          "formula": "syn- + chron + -ize",
+          "pos": "v.",
+          "zh": "使同步，同时发生"
+        },
+        {
+          "word": "synchronous",
+          "formula": "syn- + chron + -ous",
+          "pos": "adj.",
+          "zh": "同步的"
+        },
+        {
+          "word": "anachronism",
+          "formula": "an- + chron + -ism",
+          "pos": "n.",
+          "zh": "时代错置"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "chron（时间）+ -ic（形容词后缀）指持续很长时间、难以迅速消除的状态，因此 chronic shortage 指“长期持续性的”短缺，在医学中也常指慢性病。",
+          "hint": "结合词根所指的维度，想象一个问题反复拖延、久未解决的状态。",
+          "options": [
+            "短暂突发性的",
+            "长期持续性的",
+            "偶发季节性的"
+          ],
+          "prompt": "词根 chron 表示“时间”。句子 'Urban planners are trying to solve the chronic shortage of affordable housing.' 中 chronic 最贴切的意思是？",
+          "questionId": "root_chron_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "ana-（逆向、背离）+ chron（时间）+ -ism（名词后缀）= 与所处年代相背离的东西，即“时代错置的事物”。",
+          "hint": "想想把现代物品放进中世纪影片里，在年代匹配上出了什么问题。",
+          "options": [
+            "虚构杜撰的情节",
+            "严谨考证的史料",
+            "时代错置的事物"
+          ],
+          "prompt": "词根 chron 表示“时间”，前缀 ana- 表示“逆向、背离”。句子 'Using a plastic bottle in a medieval film would be viewed as an obvious anachronism.' 中 anachronism 最贴切的意思是？",
+          "questionId": "root_chron_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "chron = 时间、长期",
+        "options": [
+          "syn- + chron + -ous → 同时同步发生",
+          "ana- + chron + -ism → 按时间先后排列",
+          "chron + -logy + -ical → 长期慢性持续"
+        ],
+        "question": "根据词根 chron 的核心意象与常见词缀，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "syn- 表示“共同、一起”，加上 chron（时间）即处于同一时间步调，构成 synchronous（同步的、同时发生的）；ana- 表示“逆向、背离”，anachronism 指时代错置；chronological 则指按时间先后顺序排列的。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Greek khrónos (time) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:log",
+      "rootId": "log",
+      "root": "log",
+      "originLang": "Greek",
+      "coreMeaningZh": "言辞、逻辑、学科",
+      "title": "log（言辞、逻辑、学科）",
+      "overviewZh": "来自希腊语 lógos（言语/理性/学说）。作词根构成 logic（逻辑）、dialogue（对话）、analogy（类比）；作后缀 -logy 则构成 ecology、psychology、technology 等整套学科词。",
+      "members": [
+        {
+          "word": "logic",
+          "formula": "log + -ic",
+          "pos": "n.",
+          "zh": "逻辑，推理",
+          "exampleEn": "Formal logic plays a central role in computer science."
+        },
+        {
+          "word": "logical",
+          "formula": "log + -ical",
+          "pos": "adj.",
+          "zh": "合乎逻辑的，合理的",
+          "exampleEn": "A strong academic essay presents a clear, logical progression of ideas."
+        },
+        {
+          "word": "dialogue",
+          "formula": "dia- + log",
+          "pos": "n.",
+          "zh": "对话，对白"
+        },
+        {
+          "word": "monologue",
+          "formula": "mono- + log",
+          "pos": "n.",
+          "zh": "独白，长篇大论的独讲"
+        },
+        {
+          "word": "catalogue",
+          "formula": "cata + log",
+          "pos": "n.",
+          "zh": "图书目录"
+        },
+        {
+          "word": "analogy",
+          "formula": "ana + log + -y",
+          "pos": "n.",
+          "zh": "类比，比喻",
+          "exampleEn": "The lecturer drew an analogy between brain networks and city roads."
+        },
+        {
+          "word": "ecology",
+          "formula": "eco- + log + -y",
+          "pos": "n.",
+          "zh": "生态学，生态系统",
+          "exampleEn": "Marine ecology explores how ocean organisms interact with their environment."
+        },
+        {
+          "word": "ecological",
+          "formula": "eco- + log + -ical",
+          "pos": "adj.",
+          "zh": "生态的，生态学的",
+          "exampleEn": "Coastal restoration helps repair serious ecological damage from oil spills."
+        },
+        {
+          "word": "psychology",
+          "formula": "psych + log + -y",
+          "pos": "n.",
+          "zh": "心理学，心理状态",
+          "exampleEn": "Cognitive psychology investigates how people perceive, remember, and solve problems."
+        },
+        {
+          "word": "sociology",
+          "formula": "soci + log + -y",
+          "pos": "n.",
+          "zh": "社会学"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "mono-（一、单个）+ log（言语）= 只有单人持续讲述的话，即戏剧或演讲中的“个人独白”；相对地，dia-（穿过、跨过）+ log 表示话语往来贯通，构成 dialogue（对话）。",
+          "hint": "想想舞台上只有一位讲述者开口倾诉、没有他人回应的场景。",
+          "options": [
+            "互动对话",
+            "群体争论",
+            "个人独白"
+          ],
+          "prompt": "词根 log 表示“言语、谈话”，前缀 mono- 表示“一、单个”。句子 'The play opens with a ten-minute monologue in which the narrator reflects on her childhood.' 中 monologue 最贴切的意思是？",
+          "questionId": "root_log_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "ana-（相仿、对照）+ log（关系、道理）+ -y = 拿两种结构相似的事物作对照来解释道理，即“类比说明”。",
+          "hint": "注意句中把铁路网与血液循环摆在一起对照，体会讲师解释概念的手法。",
+          "options": [
+            "类比说明",
+            "严密反驳",
+            "分类目录"
+          ],
+          "prompt": "词根 log 表示“言辞、关系”，前缀 ana- 表示“相仿、对照”。句子 'The lecturer drew a clear analogy between a busy railway network and the human bloodstream.' 中 analogy 最贴切的意思是？",
+          "questionId": "root_log_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "log = 言辞、逻辑、学科",
+        "options": [
+          "mono- + log → 多方来回交谈",
+          "dia- + log → 往来互动对话",
+          "eco- + -logy → 人类心理研究"
+        ],
+        "question": "根据词根 log 与前缀的组合规律，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "dia- 意为“穿过、跨过”（区别于表示“二”的 di-），dia- + log 指话语在交流者间往来贯通，构成 dialogue（对话）；mono- 表示“单一”，monologue 是独白；eco- 表示“生态”，ecology 指生态学，研究心理的学科是 psychology。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Greek lógos (word, reason, study) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:graph",
+      "rootId": "graph",
+      "root": "graph/gram",
+      "originLang": "Greek",
+      "coreMeaningZh": "写、画、图表",
+      "title": "graph/gram（写、画、图表）",
+      "overviewZh": "来自希腊语 gráphein（写/画）。photo（光）+ graph = photograph（照片），para（旁）+ graph = paragraph（段落），dia（穿透）+ gram = diagram（图解），demo（人口）+ graph = demographic（人口统计的）。",
+      "members": [
+        {
+          "word": "paragraph",
+          "formula": "para- + graph",
+          "pos": "n.",
+          "zh": "（文章的）段落"
+        },
+        {
+          "word": "photograph",
+          "formula": "photo + graph",
+          "pos": "n.",
+          "zh": "照片，相片",
+          "exampleEn": "This archival photograph shows the harbour before modern redevelopment."
+        },
+        {
+          "word": "photography",
+          "formula": "photo + -graphy",
+          "pos": "n.",
+          "zh": "摄影，摄影术"
+        },
+        {
+          "word": "diagram",
+          "formula": "dia- + gram",
+          "pos": "n.",
+          "zh": "图表，示意图，图解",
+          "exampleEn": "The textbook includes a clear diagram illustrating how solar panels generate electricity."
+        },
+        {
+          "word": "grammar",
+          "formula": "gram + -ar",
+          "pos": "n.",
+          "zh": "语法，文法"
+        },
+        {
+          "word": "demographic",
+          "formula": "dem + graph + -ic",
+          "pos": "adj.",
+          "zh": "人口统计学的，人口结构的"
+        },
+        {
+          "word": "telegraph",
+          "formula": "tele- + graph",
+          "pos": "v. / n.",
+          "zh": "电报，电报机"
+        },
+        {
+          "word": "monograph",
+          "formula": "mono- + graph",
+          "pos": "n.",
+          "zh": "学术专著，专题著作"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "dem（人群、民众）+ graph（记录、描绘）+ -ic（形容词后缀）= 记录和反映人群分布与年龄变化的，即“人口结构的”或“人口统计学的”。",
+          "hint": "把“民众”与“统计记录”结合起来，再看后半句增建照护中心的现实原因。",
+          "options": [
+            "人口结构的",
+            "地理气候的",
+            "经济贸易的"
+          ],
+          "prompt": "词根 graph 表示“写、记录”，词素 dem 表示“人群、民众”。句子 'Rapid demographic shifts have forced local councils to build more care centres.' 中 demographic 最贴切的意思是？",
+          "questionId": "root_graph_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "mono-（单一）+ graph（写）= 集中深入写某一个专门主题的书，即“学术专题著作”。",
+          "hint": "想象一位学者围绕唯一核心议题耗时多年写出的深度出版物。",
+          "options": [
+            "综合百科全书",
+            "学术专题著作",
+            "日常新闻通讯"
+          ],
+          "prompt": "词根 graph 表示“写、画”，前缀 mono- 表示“单一”。句子 'After five years of archival research, the historian published a detailed monograph on coastal trade.' 中 monograph 最贴切的意思是？",
+          "questionId": "root_graph_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "graph/gram = 写、画、图表",
+        "options": [
+          "tele- + graph → 拍摄光影相片",
+          "photo + graph → 远距传递电报",
+          "dia- + gram → 清晰图解示意"
+        ],
+        "question": "结合词根 graph/gram 与不同词素的搭配，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "dia- 表示“穿透、清晰呈现”，gram 表示“画、图”，合起来构成 diagram（示意图、图解）；tele- 表示“远距离”（telegraph 电报），photo 表示“光”（photograph 照片），前两项把含义互换了。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Greek gráphein / grámma (to write, draw) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:gen",
+      "rootId": "gen",
+      "root": "gen",
+      "originLang": "Latin",
+      "coreMeaningZh": "产生、出生、族类",
+      "title": "gen（产生、出生、族类）",
+      "overviewZh": "来自拉丁语 genus 与希腊语 génos（出生/产生/类别）。generate（产生/发电）、generation（一代人）、genetic（基因的）、indigenous（本土生出的=原住民的）、regenerate（再生）。",
+      "members": [
+        {
+          "word": "generate",
+          "formula": "gen + -ate",
+          "pos": "v.",
+          "zh": "产生，发电，引发",
+          "exampleEn": "Offshore wind turbines generate clean electricity for thousands of homes."
+        },
+        {
+          "word": "generation",
+          "formula": "gen + -ation",
+          "pos": "n.",
+          "zh": "一代人，代，产生",
+          "exampleEn": "Each generation faces fresh challenges in protecting natural habitats."
+        },
+        {
+          "word": "generator",
+          "formula": "gen + -or",
+          "pos": "n.",
+          "zh": "发电机"
+        },
+        {
+          "word": "gene",
+          "formula": "gen + -e",
+          "pos": "n.",
+          "zh": "基因，遗传因子",
+          "exampleEn": "Scientists identified a specific gene linked to early baldness."
+        },
+        {
+          "word": "genetic",
+          "formula": "gen + -ic",
+          "pos": "adj.",
+          "zh": "基因的，遗传的",
+          "exampleEn": "Recent genetic research has revealed new links between diet and immunity."
+        },
+        {
+          "word": "general",
+          "formula": "gen + -al",
+          "pos": "adj.",
+          "zh": "一般的，普遍的，总体",
+          "exampleEn": "The report outlines a general decline in insect populations."
+        },
+        {
+          "word": "generous",
+          "formula": "gen + -ous",
+          "pos": "adj.",
+          "zh": "慷慨的，大方的"
+        },
+        {
+          "word": "genuine",
+          "formula": "gen + -ine",
+          "pos": "adj.",
+          "zh": "真正的，真品的",
+          "exampleEn": "Experts verified that the medieval signature was completely genuine."
+        },
+        {
+          "word": "gender",
+          "formula": "gen + -er",
+          "pos": "n.",
+          "zh": "性别，社会性别",
+          "exampleEn": "The survey examined gender differences in university subject choices."
+        },
+        {
+          "word": "indigenous",
+          "formula": "in- + gen + -ous",
+          "pos": "adj.",
+          "zh": "本土的，土著的，固有的",
+          "exampleEn": "Indigenous communities preserve valuable knowledge about medicinal forest plants."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "in-（在内部）+ gen（出生、产生）+ -ous（形容词后缀）= 在当地土生土长的，即“本地原生的”或“土著的”。",
+          "hint": "结合“在里面诞生”的构词画面，并与句末的入侵物种形成对照。",
+          "options": [
+            "外来引进的",
+            "本地原生的",
+            "人工培育的"
+          ],
+          "prompt": "词根 gen 表示“诞生、繁衍”，前缀 in- 表示“在里面”。句子 'Conservation programmes aim to protect indigenous plants from invasive weeds.' 中 indigenous 最贴切的意思是？",
+          "questionId": "root_gen_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "gen（出生、繁衍）+ -ic（形容词后缀）构成 genetic（遗传的、基因的）；general 侧重“同属一类、普遍的”，genuine 侧重“本源真实、非仿造的”。",
+          "hint": "三个词分别侧重“类别普遍”“本源真实”与“血脉繁衍”，注意后缀 -ic 常用于科学属性形容词。",
+          "options": [
+            "general",
+            "genuine",
+            "genetic"
+          ],
+          "prompt": "词根 gen 表示“出生、产生、族类”。若要在科技文章中形容“由亲代传递给子代的遗传特征”，应选用哪个同根词？",
+          "questionId": "root_gen_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "gen = 产生、出生、族类",
+        "options": [
+          "gen + -ate → 产生或引发结果",
+          "gen + -or → 跨越世代的人群",
+          "gen + -ine → 普遍通用的规律"
+        ],
+        "question": "根据词根 gen 的核心含义与词缀变化，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "gen 表示“产生”，加上动词后缀 -ate 构成 generate（产生、发电、引发）；generator（gen + -or）指发电机而非“一代人”（generation）；genuine（gen + -ine）表示“真正的、非仿造的”，普遍的则是 general。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin genus / generāre & Greek génos (birth, kind, produce) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:grad",
+      "rootId": "grad",
+      "root": "grad/gress",
+      "originLang": "Latin",
+      "coreMeaningZh": "迈步、走向、等级",
+      "title": "grad/gress（迈步、走向、等级）",
+      "overviewZh": "来自拉丁语 gradus（台阶/步）。向前迈步是 progress（进步），降级退化是 degrade（退化/降解），升级是 upgrade，一步步来是 gradual（逐渐的），走完学业台阶是 graduate（毕业）。",
+      "members": [
+        {
+          "word": "grade",
+          "formula": "grad + -e",
+          "pos": "v. / n.",
+          "zh": "等级，品级"
+        },
+        {
+          "word": "gradual",
+          "formula": "grad + -ual",
+          "pos": "adj.",
+          "zh": "逐渐的，渐进的"
+        },
+        {
+          "word": "graduate",
+          "formula": "grad + -ate",
+          "pos": "n.",
+          "zh": "大学毕业生，研究生",
+          "exampleEn": "Every engineering graduate in our cohort joined a renewable energy firm."
+        },
+        {
+          "word": "degrade",
+          "formula": "de- + grad",
+          "pos": "v.",
+          "zh": "降解，恶化，贬低",
+          "exampleEn": "Plastic bags take centuries to degrade in marine environments."
+        },
+        {
+          "word": "degradation",
+          "formula": "de- + grad + -ation",
+          "pos": "n.",
+          "zh": "退化，恶化"
+        },
+        {
+          "word": "upgrade",
+          "formula": "up + grad",
+          "pos": "n. / v.",
+          "zh": "升级，提升，改善"
+        },
+        {
+          "word": "progress",
+          "formula": "pro- + gress",
+          "pos": "n.",
+          "zh": "进步，进展",
+          "exampleEn": "Medical researchers have made steady progress against rare diseases."
+        },
+        {
+          "word": "progressive",
+          "formula": "pro- + gress + -ive",
+          "pos": "adj.",
+          "zh": "渐进的，进步的，先进的",
+          "exampleEn": "The town adopted a progressive policy on renewable heating systems."
+        },
+        {
+          "word": "aggressive",
+          "formula": "ad- + gress + -ive",
+          "pos": "adj.",
+          "zh": "挑衅的，好斗的，激进的",
+          "exampleEn": "Urban foxes rarely show aggressive behaviour towards people during the day."
+        },
+        {
+          "word": "congress",
+          "formula": "con- + gress",
+          "pos": "n.",
+          "zh": "代表大会"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "de-（向下）+ grad（等级、台阶）+ -ation（名词后缀）= 顺着台阶往下掉、级别降低，因此 soil degradation 指土壤“质量退化”或恶化。",
+          "hint": "把“台阶”和“向下走”合起来，体会土地状况朝不利方向滑落的过程。",
+          "options": [
+            "肥力提升",
+            "面积扩张",
+            "质量退化"
+          ],
+          "prompt": "词根 grad 表示“等级、台阶”，前缀 de- 表示“向下”。句子 'Intensive farming can lead to severe soil degradation across dry regions.' 中 degradation 最贴切的意思是？",
+          "questionId": "root_grad_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "ad-（朝向、逼近）+ gress（迈步）+ -ive（形容词后缀）= 主动朝对方迈步逼近，引申为“充满攻击性的”或“好斗的”。",
+          "hint": "想象鸟类迎面冲向闯入者的姿态，判断这种行为传递的信号。",
+          "options": [
+            "充满攻击性的",
+            "循序渐进式的",
+            "温和退让型的"
+          ],
+          "prompt": "词根 gress 表示“迈步、走向”，前缀 ad-（此处拼作 ag-）表示“朝向、逼近”。句子 'Some wild birds display aggressive behaviour when protecting their nests from intruders.' 中 aggressive 最贴切的意思是？",
+          "questionId": "root_grad_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "grad/gress = 迈步、走向、等级",
+        "options": [
+          "de- + grad → 顺着台阶往上升高",
+          "pro- + gress → 向前迈步进展",
+          "con- + gress → 各自分散离开"
+        ],
+        "question": "根据词根 grad/gress 与方向前缀的搭配，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "pro- 表示“向前”，加上 gress（迈步）即向前迈进，构成 progress（进步、进展）；de- 表示“向下”，degrade 是降级退化；con- 表示“共同、一起”，congress 指人们走到一起开会，即代表大会。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin gradī / gressus / gradus (to step, walk, degree) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:cred",
+      "rootId": "cred",
+      "root": "cred",
+      "originLang": "Latin",
+      "coreMeaningZh": "相信、信任、信用",
+      "title": "cred（相信、信任、信用）",
+      "overviewZh": "来自拉丁语 crēdere（相信）。credible（可信的）、incredible（难以置信的）、credit（信用/学分）、discredit（使丧失信誉）、credentials（资历凭证）。",
+      "members": [
+        {
+          "word": "credit",
+          "formula": "cred + -ite",
+          "pos": "n.",
+          "zh": "信用，学分，赞扬",
+          "exampleEn": "The volunteers deserve full credit for restoring the garden."
+        },
+        {
+          "word": "credible",
+          "formula": "cred + -ible",
+          "pos": "adj.",
+          "zh": "可信的，可靠的"
+        },
+        {
+          "word": "credibility",
+          "formula": "cred + -ity",
+          "pos": "n.",
+          "zh": "可信度，公信力，可靠性",
+          "exampleEn": "Rigorous peer review protects the scientific credibility of academic journals."
+        },
+        {
+          "word": "incredible",
+          "formula": "in- + cred + -ible",
+          "pos": "adj.",
+          "zh": "难以置信的，极好的",
+          "exampleEn": "The documentary captured incredible footage of whales beneath Arctic ice."
+        },
+        {
+          "word": "discredit",
+          "formula": "dis- + cred + -ite",
+          "pos": "v./n.",
+          "zh": "使丧失信誉"
+        },
+        {
+          "word": "credential",
+          "formula": "cred + -ent + -ial",
+          "pos": "n.",
+          "zh": "资历，凭证"
+        },
+        {
+          "word": "accredit",
+          "formula": "ad- + cred + -ite",
+          "pos": "v.",
+          "zh": "官方认可，认证，鉴定合格"
+        },
+        {
+          "word": "creed",
+          "formula": "cred + -ed",
+          "pos": "n.",
+          "zh": "信条，纲领"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "dis-（去除、否定）+ cred（相信、信任）= 拿掉原本获得的信任，即“损害其公信力”或“使丧失信誉”。",
+          "hint": "结合“消除他人信赖”的构词方向，再看前文提到实验本身存在缺陷。",
+          "options": [
+            "损害其公信力",
+            "提升其影响力",
+            "延续其生命力"
+          ],
+          "prompt": "词根 cred 表示“相信、信任”，前缀 dis- 表示“去除、否定”。句子 'Several flawed experiments threatened to discredit the earlier theory.' 中 discredit 最贴切的意思是？",
+          "questionId": "root_cred_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "ad-（赋予、朝向）+ cred（信任）= 正式给予信任与背书，在教育与行业语境中即“授予官方认证”或鉴定合格。",
+          "hint": "想想审核委员会考察合格之后，会给课程颁发怎样的权威背书。",
+          "options": [
+            "暂停招生资格",
+            "授予官方认证",
+            "削减办学经费"
+          ],
+          "prompt": "词根 cred 表示“相信、信用”，前缀 ad-（此处拼作 ac-）表示“赋予、朝向”。句子 'An independent board will inspect the university before deciding whether to accredit the medical programme.' 中 accredit 最贴切的意思是？",
+          "questionId": "root_cred_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "cred = 相信、信任、信用",
+        "options": [
+          "in- + cred + -ible → 值得完全信赖",
+          "dis- + cred + -ite → 给予官方认证",
+          "cred + -ent + -ial → 个人资历凭证"
+        ],
+        "question": "根据词根 cred 与常见词缀的组合规律，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "cred 表示“信任”，credential（cred + -ent + -ial）指让人相信你具备能力的“个人资历凭证”；in- 表示否定，incredible 指难以置信的；dis- 表示去除，discredit 指使丧失信誉。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin crēdere (to believe, trust) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:flu",
+      "rootId": "flu",
+      "root": "flu",
+      "originLang": "Latin",
+      "coreMeaningZh": "流动、流向",
+      "title": "flu（流动、流向）",
+      "overviewZh": "来自拉丁语 fluere（流动）。像水流一样顺畅是 fluent（流利的），流入产生作用是 influence（影响），水波上下起伏是 fluctuate（波动，雅思小作文折线图必考词），财富源源不断流来是 affluent（富裕的）。",
+      "members": [
+        {
+          "word": "fluent",
+          "formula": "flu + -ent",
+          "pos": "adj.",
+          "zh": "流利的，流畅的"
+        },
+        {
+          "word": "fluency",
+          "formula": "flu + -ency",
+          "pos": "n.",
+          "zh": "（语言或动作的）流利，流畅度"
+        },
+        {
+          "word": "fluid",
+          "formula": "flu + -id",
+          "pos": "n.",
+          "zh": "流体，液体",
+          "exampleEn": "Lubricating fluid reduces friction inside high-speed industrial engines."
+        },
+        {
+          "word": "influence",
+          "formula": "in- + flu + -ence",
+          "pos": "n.",
+          "zh": "影响，影响力，作用",
+          "exampleEn": "Early childhood reading has a lasting influence on literacy."
+        },
+        {
+          "word": "influential",
+          "formula": "in- + flu + -ial",
+          "pos": "adj.",
+          "zh": "有影响力的，有势力的",
+          "exampleEn": "Her study became one of the most influential papers in ecology."
+        },
+        {
+          "word": "fluctuate",
+          "formula": "flu + -ate",
+          "pos": "v.",
+          "zh": "波动，起伏不定"
+        },
+        {
+          "word": "fluctuation",
+          "formula": "flu + -ation",
+          "pos": "n.",
+          "zh": "波动，起伏，涨落"
+        },
+        {
+          "word": "affluent",
+          "formula": "ad- + flu + -ent",
+          "pos": "adj.",
+          "zh": "富裕的，富足的"
+        },
+        {
+          "word": "influx",
+          "formula": "in- + flu",
+          "pos": "n.",
+          "zh": "（人、资金、事物的）大量涌入，汇集"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "ad-（朝向）+ flu（流动）+ -ent（形容词后缀）= 财富源源不断地流向此处，因此 affluent 意为“经济富裕的”或“富足的”。",
+          "hint": "把“财富像水流一样不断汇聚而来”的意象代入社区居民的消费能力。",
+          "options": [
+            "偏远冷清的",
+            "经济富裕的",
+            "人口拥挤的"
+          ],
+          "prompt": "词根 flu 表示“流动”，前缀 ad-（此处拼作 af-）表示“源源不断朝向某处”。句子 'In many affluent neighbourhoods, residents spend a higher proportion of their income on leisure.' 中 affluent 最贴切的意思是？",
+          "questionId": "root_flu_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "in-（向内）+ flu（流动）= 如水流般集中往里流，因此 influx 指人、资金或事物的“大量涌入”。",
+          "hint": "想象人潮像水流一样从四面八方汇聚进一座海滨小镇的画面。",
+          "options": [
+            "持续减少",
+            "短暂滞留",
+            "大量涌入"
+          ],
+          "prompt": "词根 flu 表示“流动”，前缀 in- 表示“向内”。句子 'The coastal town experienced a sudden influx of tourists during the summer festival.' 中 influx 最贴切的意思是？",
+          "questionId": "root_flu_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "flu = 流动、流向",
+        "options": [
+          "flu + -ent → 语言或动作顺畅流利",
+          "in- + flu + -ence → 资金向外流失",
+          "ad- + flu + -ent → 经济陷入困顿"
+        ],
+        "question": "结合词根 flu（流动）与不同词缀的组合规律，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "flu 表示“流动”，fluent（flu + -ent）借水流顺畅的意象表示语言或动作“流利、流畅”；in- 表示“向内”，influence（in- + flu + -ence）指流入并产生“影响、作用”，而非资金向外流失；ad-（拼作 af-）表示“朝向”，affluent（ad- + flu + -ent）形容财富源源流来，意为“富裕的”而非经济困顿。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin fluere (to flow) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:plic",
+      "rootId": "plic",
+      "root": "plic/plex",
+      "originLang": "Latin",
+      "coreMeaningZh": "折叠、交织、倍增",
+      "title": "plic/plex（折叠、交织、倍增）",
+      "overviewZh": "来自拉丁语 plicāre（折叠）。叠在一起纠缠是 complicate / complex（复杂），完全展开不藏褶子是 explicit（明确的），折在里面没明说是 implicit（含蓄的），折成两份是 duplicate（复制）。",
+      "members": [
+        {
+          "word": "complicate",
+          "formula": "com- + plic + -ate",
+          "pos": "v.",
+          "zh": "使复杂化，使费解",
+          "exampleEn": "Unclear regulations often complicate the approval process for wind farms."
+        },
+        {
+          "word": "complex",
+          "formula": "com- + plex",
+          "pos": "adj.",
+          "zh": "复杂的，难懂的",
+          "exampleEn": "Climate models rely on complex mathematical calculations."
+        },
+        {
+          "word": "complexity",
+          "formula": "com- + plex + -ity",
+          "pos": "n.",
+          "zh": "复杂性，错综复杂",
+          "exampleEn": "Urban planners often underestimate the complexity of traffic networks."
+        },
+        {
+          "word": "duplicate",
+          "formula": "du + plic + -ate",
+          "pos": "n. / adj. / v.",
+          "zh": "复制，复印"
+        },
+        {
+          "word": "explicit",
+          "formula": "ex- + plic + -ite",
+          "pos": "adj.",
+          "zh": "明确的，详尽的",
+          "exampleEn": "The museum issued explicit guidelines on handling fragile ceramic artefacts."
+        },
+        {
+          "word": "implicit",
+          "formula": "im- + plic + -ite",
+          "pos": "adj.",
+          "zh": "含蓄的，隐含的，内隐的",
+          "exampleEn": "There was an implicit agreement among team members to share data openly."
+        },
+        {
+          "word": "implication",
+          "formula": "im- + plic + -ation",
+          "pos": "n.",
+          "zh": "含义，暗示，可能的影响",
+          "exampleEn": "The policy's long-term financial implication remains a subject of debate."
+        },
+        {
+          "word": "replicate",
+          "formula": "re- + plic + -ate",
+          "pos": "v.",
+          "zh": "复制，重复，再现",
+          "exampleEn": "Independent laboratories struggled to replicate the original experimental findings."
+        },
+        {
+          "word": "application",
+          "formula": "ad- + plic + -ation",
+          "pos": "n.",
+          "zh": "申请，应用，应用程序",
+          "exampleEn": "Submit your university application before the January deadline."
+        },
+        {
+          "word": "multiply",
+          "formula": "multi- + plic",
+          "pos": "v.",
+          "zh": "乘，成倍增加，繁殖",
+          "exampleEn": "Harmful bacteria can multiply rapidly inside warm and damp kitchens."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "ex-（向外）+ plic（折叠）= 把褶子全部向外展开、毫无隐藏，因此 explicit 表示“清晰明确的”或“详尽直白的”；反义词 implicit（im- 向内折叠）则是“含蓄的、隐含的”。",
+          "hint": "想象把原本折起来的纸完全摊开、不留任何暗褶的状态。",
+          "options": [
+            "含糊隐晦的",
+            "繁琐冗余的",
+            "清晰明确的"
+          ],
+          "prompt": "词根 plic 表示“折叠”，前缀 ex- 表示“向外”。句子 'The safety manual gives explicit instructions on how to handle hazardous materials.' 中 explicit 最贴切的意思是？",
+          "questionId": "root_plic_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "re-（再次）+ plic（折叠）+ -ate（动词后缀）= 照原样再折出一份，在科研语境中指“重复再现”实验结果。",
+          "hint": "结合科研验证的场景，思考其他实验室在相同条件下想对原结果做什么。",
+          "options": [
+            "重复再现",
+            "彻底推翻",
+            "刻意简化"
+          ],
+          "prompt": "词根 plic 表示“折叠”，前缀 re- 表示“再次、回返”。句子 'Other laboratories tried to replicate the original findings under identical conditions.' 中 replicate 最贴切的意思是？",
+          "questionId": "root_plic_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "plic/plex = 折叠、交织、倍增",
+        "options": [
+          "ex- + plic + -it → 含蓄隐而不露",
+          "im- + plic + -it → 隐含而未明言",
+          "com- + plic + -ate → 拆解化繁为简"
+        ],
+        "question": "结合词根 plic/plex（折叠）与不同前缀，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "im- 表示“向内”，加上 plic（折叠）即折在里面没有挑明，构成 implicit（含蓄的、隐含而未明言的）；ex- 表示“向外展开”，explicit 指清晰明确；com- 表示“共同纠缠在一起”，complicate 指使事情复杂化。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin plicāre / plexus (to fold, weave) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:pend",
+      "rootId": "pend",
+      "root": "pend/pens",
+      "originLang": "Latin",
+      "coreMeaningZh": "悬挂、称重、支付",
+      "title": "pend/pens（悬挂、称重、支付）",
+      "overviewZh": "来自拉丁语 pendere（悬挂/称重→古代称金银支付）。挂在某物上依靠是 depend（依赖），高高挂起暂停是 suspend（暂停/悬浮），称出钱付出去是 expense（开支）与 compensate（补偿）。",
+      "members": [
+        {
+          "word": "depend",
+          "formula": "de- + pend",
+          "pos": "v.",
+          "zh": "取决于，依赖，依靠",
+          "exampleEn": "Crop yields depend heavily on timely spring rain."
+        },
+        {
+          "word": "dependent",
+          "formula": "de- + pend + -ent",
+          "pos": "adj.",
+          "zh": "依赖的，取决于的",
+          "exampleEn": "Coastal communities remain heavily dependent on sustainable local fisheries."
+        },
+        {
+          "word": "independent",
+          "formula": "in- + de- + pend + -ent",
+          "pos": "adj.",
+          "zh": "独立的，自主的，无关的",
+          "exampleEn": "An independent panel reviewed the hospital's safety procedures."
+        },
+        {
+          "word": "independence",
+          "formula": "in- + de- + pend + -ence",
+          "pos": "n.",
+          "zh": "独立，自主",
+          "exampleEn": "Part-time work gives university students greater financial independence from parents."
+        },
+        {
+          "word": "suspend",
+          "formula": "sub- + pend",
+          "pos": "v.",
+          "zh": "暂停，推迟，悬挂",
+          "exampleEn": "Organisers decided to suspend the outdoor match due to lightning."
+        },
+        {
+          "word": "suspension",
+          "formula": "sub- + pens + -ion",
+          "pos": "n.",
+          "zh": "暂停，中止"
+        },
+        {
+          "word": "expense",
+          "formula": "ex- + pens",
+          "pos": "n.",
+          "zh": "费用，开支，代价",
+          "exampleEn": "Installing solar panels involves a significant initial expense for most households."
+        },
+        {
+          "word": "expensive",
+          "formula": "ex- + pens + -ive",
+          "pos": "adj.",
+          "zh": "昂贵的，花钱多的"
+        },
+        {
+          "word": "compensate",
+          "formula": "com- + pens + -ate",
+          "pos": "v.",
+          "zh": "补偿，赔偿，弥补",
+          "exampleEn": "Airlines must compensate passengers fairly when mechanical faults delay flights."
+        },
+        {
+          "word": "compensation",
+          "formula": "com- + pens + -ation",
+          "pos": "n.",
+          "zh": "赔偿金，补偿，报酬",
+          "exampleEn": "Affected residents received financial compensation after the railway noise assessment."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "sub-（从下挂起）+ pend（悬挂）= 悬在半空先搁置，引申为“暂时中止、暂停”。风暴期间轮渡只是临时停航，并非永久拆除或扩建。",
+          "hint": "把“高高挂起、先搁置在半空”的画面带入公共交通调度语境。",
+          "options": [
+            "暂时中止",
+            "永久拆除",
+            "加紧扩建"
+          ],
+          "prompt": "词根 pend 表示“悬挂”，前缀 sub- 在此表示“从下托起”。句子 'The council decided to suspend the coastal ferry service during the severe gale.' 中 suspend 最贴切的意思是？",
+          "questionId": "root_pend_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "com-（共同、拉平）+ pens（称重、付钱）+ -ate（动词后缀）= 称出等值款项补平差额，即“赔偿、补偿”。",
+          "hint": "想象在天平两端共同称出等值金额，把损失的缺口找平。",
+          "options": [
+            "严厉处罚",
+            "予以赔偿",
+            "提前通知"
+          ],
+          "prompt": "词根 pens 表示“称重、支付”，前缀 com- 表示“共同、使平衡”。句子 'The airline promised to compensate passengers for the cancelled flight.' 中 compensate 最贴切的意思是？",
+          "questionId": "root_pend_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "pend/pens = 悬挂、称重、支付",
+        "options": [
+          "de- + pend → 向上推高，表示昂贵支出",
+          "sub- + pend → 向外称出，表示财务赔偿",
+          "ex- + pens → 向外付钱，表示日常开支"
+        ],
+        "question": "根据词根 pend/pens（悬挂、称重）与前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "ex- 表示“向外”，expense 字面是“把钱称出来花出去”，即“开支、费用”；de- + pend 构成 depend（向下挂靠→依赖），sub- + pend 构成 suspend（挂起→暂停）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin pendere / pēnsāre (to hang, weigh, pay) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:tend",
+      "rootId": "tend",
+      "root": "tend/tens",
+      "originLang": "Latin",
+      "coreMeaningZh": "伸展、拉紧、趋向",
+      "title": "tend/tens（伸展、拉紧、趋向）",
+      "overviewZh": "来自拉丁语 tendere（拉长/伸向）。向外拉长是 extend（延伸/扩大），把心思伸向某事是 intend（打算）与 attend（出席/关注），拉得极紧是 tension（紧张）与 intense（强烈的）。",
+      "members": [
+        {
+          "word": "extend",
+          "formula": "ex- + tend",
+          "pos": "v.",
+          "zh": "延伸，扩大，延长",
+          "exampleEn": "The university plans to extend its main library next autumn."
+        },
+        {
+          "word": "extension",
+          "formula": "ex- + tens + -ion",
+          "pos": "n.",
+          "zh": "延伸，扩大",
+          "exampleEn": "Students may request a brief extension for medical emergencies."
+        },
+        {
+          "word": "extensive",
+          "formula": "ex- + tens + -ive",
+          "pos": "adj.",
+          "zh": "广泛的，大量的",
+          "exampleEn": "The report is based on extensive fieldwork across three regions."
+        },
+        {
+          "word": "intend",
+          "formula": "in- + tend",
+          "pos": "v.",
+          "zh": "打算，意欲",
+          "exampleEn": "Planners intend to build a new footbridge by autumn."
+        },
+        {
+          "word": "intention",
+          "formula": "in- + tens + -ion",
+          "pos": "n.",
+          "zh": "意图，打算，目的",
+          "exampleEn": "The firm stated its intention to cut packaging."
+        },
+        {
+          "word": "attend",
+          "formula": "ad- + tend",
+          "pos": "v.",
+          "zh": "出席，参加，照料",
+          "exampleEn": "Over three hundred delegates will attend the Bristol summit."
+        },
+        {
+          "word": "attention",
+          "formula": "ad- + tens + -ion",
+          "pos": "n.",
+          "zh": "注意，关注，照料",
+          "exampleEn": "Rare desert insects rarely attract enough public attention."
+        },
+        {
+          "word": "pretend",
+          "formula": "pre- + tend",
+          "pos": "v.",
+          "zh": "假装，伪装，自称",
+          "exampleEn": "Children often pretend to run shops while learning basic arithmetic."
+        },
+        {
+          "word": "contend",
+          "formula": "con- + tend",
+          "pos": "v.",
+          "zh": "声称，主张，认为"
+        },
+        {
+          "word": "tension",
+          "formula": "tens + -ion",
+          "pos": "n.",
+          "zh": "紧张局势",
+          "exampleEn": "Diplomatic talks helped reduce tension along the shared border."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "ex-（向外）+ tens（伸展）+ -ive（形容词后缀）= 向外铺展开来，引申为“广泛的、涉及面广的”。",
+          "hint": "把“向外不断拉开铺展”的动作想象成研究的覆盖面积。",
+          "options": [
+            "仓促简略的",
+            "范围广泛的",
+            "高度保密的"
+          ],
+          "prompt": "词根 tens 表示“伸展”，前缀 ex- 表示“向外”。句子 'The university conducted extensive research into renewable energy, urban transport, and housing.' 中 extensive 最贴切的意思是？",
+          "questionId": "root_tend_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "ex-（向外）+ tend（伸展）= extend（延伸、延长）；attend（ad- 朝向 + tend）指“出席、关注”，intend（in- 向内 + tend）指“心里打算”。",
+          "hint": "对比三个前缀的空间指向：朝某处去、在心里指向、还是朝外部拉长。",
+          "options": [
+            "attend",
+            "intend",
+            "extend"
+          ],
+          "prompt": "词根 tend 表示“伸展、趋向”。若要在报告中表达“将地铁线路向外延伸五公里”，以下哪个同根词最准确？",
+          "questionId": "root_tend_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "tend/tens = 伸展、拉紧、趋向",
+        "options": [
+          "in- + tend → 心思内伸，表示打算意图",
+          "ad- + tend → 向外扯断，表示强行取消",
+          "ex- + tend → 朝前遮挡，表示刻意假装"
+        ],
+        "question": "根据词根 tend/tens（伸展、趋向）与前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "in- 表示“向内”，intend 指把心思伸向某件事，即“打算”；ad- + tend 构成 attend（把注意力伸向某处→出席、关注），ex- + tend 构成 extend（向外拉长→延伸），“假装”对应的则是 pre- + tend（pretend）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin tendere / tēnsus (to stretch, aim) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:voc",
+      "rootId": "voc",
+      "root": "voc/vok",
+      "originLang": "Latin",
+      "coreMeaningZh": "声音、呼唤",
+      "title": "voc/vok（声音、呼唤）",
+      "overviewZh": "来自拉丁语 vocāre（呼唤/发声）。大声向某方呼吁支持是 advocate（倡导/拥护），往前激起回应是 provoke（激起/挑衅），唤出记忆情感是 evoke（唤起），喊回来撤回是 revoke（吊销）。",
+      "members": [
+        {
+          "word": "vocal",
+          "formula": "voc + -al",
+          "pos": "adj.",
+          "zh": "嗓音的，发声的"
+        },
+        {
+          "word": "vocabulary",
+          "formula": "voc + -ary",
+          "pos": "n.",
+          "zh": "词汇，词汇量",
+          "exampleEn": "Reading academic journals regularly helps learners expand their technical vocabulary."
+        },
+        {
+          "word": "advocate",
+          "formula": "ad- + voc + -ate",
+          "pos": "v.",
+          "zh": "提倡，主张",
+          "exampleEn": "Urban planners increasingly advocate wider pavements and dedicated cycle lanes."
+        },
+        {
+          "word": "provoke",
+          "formula": "pro- + vok",
+          "pos": "v.",
+          "zh": "激起"
+        },
+        {
+          "word": "provocative",
+          "formula": "pro- + voc + -ative",
+          "pos": "adj.",
+          "zh": "挑衅的"
+        },
+        {
+          "word": "evoke",
+          "formula": "e- + vok",
+          "pos": "v.",
+          "zh": "唤起，引起"
+        },
+        {
+          "word": "invoke",
+          "formula": "in- + vok",
+          "pos": "v.",
+          "zh": "援引"
+        },
+        {
+          "word": "revoke",
+          "formula": "re- + vok",
+          "pos": "v.",
+          "zh": "撤销，吊销"
+        },
+        {
+          "word": "vocation",
+          "formula": "voc + -ation",
+          "pos": "n.",
+          "zh": "职业，天职"
+        },
+        {
+          "word": "vocational",
+          "formula": "voc + -ation + -al",
+          "pos": "adj.",
+          "zh": "职业的，职业技术教育的"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "re-（向回）+ vok（呼唤）= 把已发出的指令或资格喊回来收回，即“撤销、吊销”。",
+          "hint": "把“喊回来、收回原先授予的许可”与违规后的监管措施联系起来。",
+          "options": [
+            "重新颁发",
+            "公开表扬",
+            "正式吊销"
+          ],
+          "prompt": "词根 vok 表示“呼唤、发声”，前缀 re- 表示“向回”。句子 'The regulator decided to revoke the driving licence after repeated safety offences.' 中 revoke 最贴切的意思是？",
+          "questionId": "root_voc_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "ad-（朝向）+ voc（呼唤）+ -ate（动词后缀）= 朝某一方发声呼吁支持，即“提倡、主张”。",
+          "hint": "想象朝某个方向大声发声、为一项政策站台呼吁的姿态。",
+          "options": [
+            "公开提倡",
+            "坚决反对",
+            "彻底废除"
+          ],
+          "prompt": "词根 voc 表示“声音、呼唤”，前缀 ad- 表示“朝向”。句子 'Many economists advocate stricter rules on carbon emissions and industrial waste.' 中 advocate 最贴切的意思是？",
+          "questionId": "root_voc_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "voc/vok = 声音、呼唤",
+        "options": [
+          "re- + vok → 向前挑衅，表示激起争端",
+          "e- + vok → 向外唤出，表示引起共鸣",
+          "pro- + vok → 向回喊停，表示撤销资格"
+        ],
+        "question": "根据词根 voc/vok（声音、呼唤）与前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "e- 表示“向外”，evoke 字面是“把记忆或情绪唤出来”，即“唤起、引起”；pro- + vok 构成 provoke（向前激起、挑衅），re- + vok 才是 revoke（喊回来→撤销、吊销）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin vocāre / vōx (voice, to call) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:solv",
+      "rootId": "solv",
+      "root": "solv/sol",
+      "originLang": "Latin",
+      "coreMeaningZh": "解开、溶解、松开",
+      "title": "solv/sol（解开、溶解、松开）",
+      "overviewZh": "来自拉丁语 solvere（松开/解开）。把难题绳结解开是 solve（解决）与 resolve（解决/下定决心），散开融化在液体里是 dissolve（溶解），完全不受束缚是 absolute（绝对的）。",
+      "members": [
+        {
+          "word": "solve",
+          "formula": "solv + -e",
+          "pos": "v.",
+          "zh": "解决，处理"
+        },
+        {
+          "word": "solution",
+          "formula": "sol + -tion",
+          "pos": "n.",
+          "zh": "解决办法，方案，溶液",
+          "exampleEn": "Desalination offers a practical solution for arid coastal towns."
+        },
+        {
+          "word": "resolve",
+          "formula": "re- + solv",
+          "pos": "v.",
+          "zh": "解决，决心，消除",
+          "exampleEn": "Mediators helped both sides resolve the boundary dispute."
+        },
+        {
+          "word": "resolution",
+          "formula": "re- + sol + -tion",
+          "pos": "n.",
+          "zh": "决心，决议，解决",
+          "exampleEn": "Both parties signed a formal resolution to protect regional wetlands."
+        },
+        {
+          "word": "dissolve",
+          "formula": "dis- + solv",
+          "pos": "v.",
+          "zh": "溶解，解散",
+          "exampleEn": "Stir the warm water until the salt crystals dissolve."
+        },
+        {
+          "word": "solvent",
+          "formula": "solv + -ent",
+          "pos": "n.",
+          "zh": "溶剂，溶媒",
+          "exampleEn": "Water acts as an essential solvent in most biochemical reactions."
+        },
+        {
+          "word": "absolute",
+          "formula": "ab- + sol + -ute",
+          "pos": "adj.",
+          "zh": "绝对的，完全的",
+          "exampleEn": "Laboratory measurements rarely achieve absolute precision without careful calibration."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "dis-（向四周散开）+ solv（松开、解开）= 颗粒彼此松开散入液体，即“溶解”；在机构语境下也可引申为“解散”。",
+          "hint": "想象固体颗粒在温水中四面散落、逐渐化入水里的变化。",
+          "options": [
+            "完全溶解",
+            "迅速凝固",
+            "重新结晶"
+          ],
+          "prompt": "词根 solv 表示“解开、松开”，前缀 dis- 表示“向四周散开”。句子 'Warm water helps the mineral powder dissolve quickly before the laboratory test.' 中 dissolve 最贴切的意思是？",
+          "questionId": "root_solv_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "ab-（脱离）+ sol（松开）+ -ute（形容词后缀）= 彻底摆脱外部束缚，引申为“绝对的、完全的”。",
+          "hint": "想象挣脱一切条件与约束后，没有任何保留或打折的程度。",
+          "options": [
+            "微不足道的",
+            "完全绝对的",
+            "临时过渡的"
+          ],
+          "prompt": "词根 sol 表示“解开、松开”，前缀 ab- 表示“脱离、离开”。句子 'The committee stressed that no single newspaper holds absolute authority over public opinion.' 中 absolute 最贴切的意思是？",
+          "questionId": "root_solv_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "solv/sol = 解开、溶解、松开",
+        "options": [
+          "dis- + solv → 紧绑合拢，表示凝聚成形",
+          "ab- + sol → 向内收缩，表示局部受限",
+          "re- + solv → 彻底解开，表示解决难题"
+        ],
+        "question": "根据词根 solv/sol（解开、松开）与前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "re- 在此表示加强语气的“彻底、反复”，resolve 即把纠结或难题彻底解开（解决、下定决心）；dis- + solv 构成 dissolve（四散松开→溶解、解散），ab- + sol 构成 absolute（脱离束缚→绝对的）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin solvere / solūtus (to loosen, untie) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:cap",
+      "rootId": "cap",
+      "root": "cap/cept",
+      "originLang": "Latin",
+      "coreMeaningZh": "抓取、容纳、接受",
+      "title": "cap/cept（抓取、容纳、接受）",
+      "overviewZh": "来自拉丁语 capere（拿/抓住）。在前缀后常音变为 cept：accept（朝向拿进=接受）、concept（共同抓住的要点=概念）、except（拿出去=除…之外）、capacity（能容纳的量=容量）。",
+      "members": [
+        {
+          "word": "capture",
+          "formula": "cap + -ure",
+          "pos": "v.",
+          "zh": "捕获，记录，吸引",
+          "exampleEn": "High-speed cameras capture every subtle wing movement."
+        },
+        {
+          "word": "capable",
+          "formula": "cap + -able",
+          "pos": "adj.",
+          "zh": "有能力的，能胜任的",
+          "exampleEn": "Modern solar panels are capable of generating power on cloudy days."
+        },
+        {
+          "word": "capability",
+          "formula": "cap + -ity",
+          "pos": "n.",
+          "zh": "能力，性能",
+          "exampleEn": "Automated drones expand the coastguard's capability to monitor remote coastlines."
+        },
+        {
+          "word": "capacity",
+          "formula": "cap + -ity",
+          "pos": "n.",
+          "zh": "容量，能力，生产能力",
+          "exampleEn": "Expanding rail platforms will double passenger capacity during peak hours."
+        },
+        {
+          "word": "accept",
+          "formula": "ad- + cept",
+          "pos": "v.",
+          "zh": "接受，认可，同意",
+          "exampleEn": "Most universities now accept digital portfolios from design applicants."
+        },
+        {
+          "word": "acceptable",
+          "formula": "ad- + cept + -able",
+          "pos": "adj.",
+          "zh": "可接受的，合意的",
+          "exampleEn": "Safety inspectors set an acceptable limit for noise near schools."
+        },
+        {
+          "word": "concept",
+          "formula": "con- + cept",
+          "pos": "n.",
+          "zh": "概念，观念，构想",
+          "exampleEn": "Urban planners embraced the concept of walkable green neighbourhoods."
+        },
+        {
+          "word": "conception",
+          "formula": "con- + cept + -ion",
+          "pos": "n.",
+          "zh": "概念，观念，构想",
+          "exampleEn": "Modern physics challenged our classical conception of space and time."
+        },
+        {
+          "word": "except",
+          "formula": "ex- + cept",
+          "pos": "prep.",
+          "zh": "除……之外",
+          "exampleEn": "Every museum in the city opens daily except Monday."
+        },
+        {
+          "word": "exception",
+          "formula": "ex- + cept + -ion",
+          "pos": "n.",
+          "zh": "例外，除外，异议",
+          "exampleEn": "With the exception of Sundays, the archives remain open daily."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "cap（容纳、抓住）+ -ity（名词后缀）= 能容纳或承载的上限，在能源与工业语境中常指“产能、生产能力”。",
+          "hint": "把词根“可装下多少”的核心画面，转化为电站可输出的总量上限。",
+          "options": [
+            "运营成本",
+            "生产能力",
+            "安全隐患"
+          ],
+          "prompt": "词根 cap 表示“抓取、容纳”，后缀 -ity 用于构成名词。句子 'The new solar farm will double the regional power capacity within three years.' 中 capacity 最贴切的意思是？",
+          "questionId": "root_cap_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "con-（共同）+ cept（抓住）= 把同类事物的共同要点抓在一起形成“概念、观念”（concept）；capacity 指“容量、能力”，exception（ex- 拿出去 + cept）指“例外”。",
+          "hint": "思考哪个前缀带有“把分散要素共同拢在一起”的含义。",
+          "options": [
+            "capacity",
+            "exception",
+            "concept"
+          ],
+          "prompt": "词根 cap/cept 表示“抓取、容纳”。若要在论文中表达“一个难以界定的抽象观念”，以下哪个同根名词最准确？",
+          "questionId": "root_cap_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "cap/cept = 抓取、容纳、接受",
+        "options": [
+          "ex- + cept → 单独拿出，表示例外情况",
+          "ad- + cept → 强行推开，表示拒绝合作",
+          "con- + cept → 逐一丢弃，表示排除在外"
+        ],
+        "question": "根据词根 cap/cept（抓取、容纳）与前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "ex- 表示“向外”，except 与 exception 字面就是“单独拿出去不算在内的”，即“除……之外、例外”；ad- + cept 构成 accept（朝自己拿进来→接受），con- + cept 构成 concept（共同抓住的要点→概念）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin capere / captus (to take, seize, hold) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:ced",
+      "rootId": "ced",
+      "root": "ced/cess",
+      "originLang": "Latin",
+      "coreMeaningZh": "行走、推进、让步",
+      "title": "ced/cess（行走、推进、让步）",
+      "overviewZh": "来自拉丁语 cēdere（走/让步）。往前走是 proceed（继续推进），走在前面是 precede（先于），走过界是 exceed（超过），走近入口是 access（进入/获取），往回退是 recession（经济衰退）。",
+      "members": [
+        {
+          "word": "proceed",
+          "formula": "pro- + ceed",
+          "pos": "v.",
+          "zh": "继续进行，着手开展",
+          "exampleEn": "Once safety checks finish, builders will proceed with tunnel excavation."
+        },
+        {
+          "word": "procedure",
+          "formula": "pro- + ced + -ure",
+          "pos": "n.",
+          "zh": "程序，步骤，手续",
+          "exampleEn": "Staff followed the emergency procedure during the fire drill."
+        },
+        {
+          "word": "precede",
+          "formula": "pre- + ced",
+          "pos": "v.",
+          "zh": "在……之前发生，先于",
+          "exampleEn": "Dark storm clouds usually precede heavy rainfall across the valley."
+        },
+        {
+          "word": "exceed",
+          "formula": "ex- + ceed",
+          "pos": "v.",
+          "zh": "超过，超越，超出限度",
+          "exampleEn": "Summer temperatures in southern Europe now frequently exceed forty degrees."
+        },
+        {
+          "word": "excess",
+          "formula": "ex- + cess",
+          "pos": "adj.",
+          "zh": "过量的，多余的",
+          "exampleEn": "Excess packaging material creates unnecessary waste in supermarkets."
+        },
+        {
+          "word": "excessive",
+          "formula": "ex- + cess + -ive",
+          "pos": "adj.",
+          "zh": "过度的，过多的，过分的"
+        },
+        {
+          "word": "succeed",
+          "formula": "sub- + ceed",
+          "pos": "v.",
+          "zh": "成功，继承，接替",
+          "exampleEn": "Careful planning helps young entrepreneurs succeed in highly competitive markets."
+        },
+        {
+          "word": "success",
+          "formula": "sub- + cess",
+          "pos": "n.",
+          "zh": "成功，成就，胜利",
+          "exampleEn": "Careful planning ensured the success of the restoration project."
+        },
+        {
+          "word": "successful",
+          "formula": "sub- + cess + -ful",
+          "pos": "adj.",
+          "zh": "成功的，有成效的"
+        },
+        {
+          "word": "recede",
+          "formula": "re- + ced",
+          "pos": "v.",
+          "zh": "退去，远去"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "re-（向后）+ ced（行走）= 往回走，在潮水、洪水或记忆语境中表示“退去、远去”。",
+          "hint": "把“往回走”的动作放进涨潮与抢修桥梁的时间先后里去体会。",
+          "options": [
+            "猛烈上涨",
+            "突然结冰",
+            "逐渐退去"
+          ],
+          "prompt": "词根 ced 表示“行走”，前缀 re- 表示“向后”。句子 'Emergency teams began repairing the bridge once the high tide started to recede.' 中 recede 最贴切的意思是？",
+          "questionId": "root_ced_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "pre-（在前）+ ced（行走）= precede（走在前面、先于……发生）；proceed（pro- 向前 + ceed）指“继续推进”，succeed（sub- 紧随其后 + ceed）指“接替、成功”。",
+          "hint": "区分三个前缀的时间与顺序含义：走在更早位置、继续向前、还是紧跟在后。",
+          "options": [
+            "precede",
+            "proceed",
+            "succeed"
+          ],
+          "prompt": "词根 ced/ceed 表示“行走、推进”。若要表达“一场简短的开幕致辞排在主旨演讲之前发生”，以下哪个同根动词最准确？",
+          "questionId": "root_ced_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "ced/cess = 行走、推进、让步",
+        "options": [
+          "pro- + ceed → 向后撤退，表示中止进程",
+          "ex- + ceed → 走出边界，表示超过限度",
+          "pre- + ced → 走过红线，表示过量消耗"
+        ],
+        "question": "根据词根 ced/cess（行走、推进）与前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "ex- 表示“向外、超出”，exceed 即“走出既定边界”，意为“超过、超越”；pro- + ceed 构成 proceed（向前推进），pre- + ced 构成 precede（走在前面→先于）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin cēdere / cessus (to go, yield) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:clud",
+      "rootId": "clud",
+      "root": "clud/clus",
+      "originLang": "Latin",
+      "coreMeaningZh": "关闭、圈入、排除",
+      "title": "clud/clus（关闭、圈入、排除）",
+      "overviewZh": "来自拉丁语 claudere（关上）。关在里面算一份是 include（包含），关在门外不让进是 exclude（排除），彻底收口定案是 conclude（得出结论），提前关死可能性是 preclude（阻止/排除）。",
+      "members": [
+        {
+          "word": "include",
+          "formula": "in- + clud",
+          "pos": "v.",
+          "zh": "包括，包含，列入",
+          "exampleEn": "University tuition fees rarely include accommodation or textbooks."
+        },
+        {
+          "word": "inclusion",
+          "formula": "in- + clus + -ion",
+          "pos": "n.",
+          "zh": "包含，纳入，包容性",
+          "exampleEn": "Social inclusion policies ensure disabled students can attend mainstream university classes."
+        },
+        {
+          "word": "inclusive",
+          "formula": "in- + clus + -ive",
+          "pos": "adv. / adj.",
+          "zh": "包容广阔的"
+        },
+        {
+          "word": "exclude",
+          "formula": "ex- + clud",
+          "pos": "v.",
+          "zh": "排除，排斥",
+          "exampleEn": "The survey had to exclude incomplete forms submitted after midnight."
+        },
+        {
+          "word": "exclusion",
+          "formula": "ex- + clus + -ion",
+          "pos": "n.",
+          "zh": "排除在外，排斥"
+        },
+        {
+          "word": "exclusive",
+          "formula": "ex- + clus + -ive",
+          "pos": "adj.",
+          "zh": "独有的，专用的"
+        },
+        {
+          "word": "conclude",
+          "formula": "con- + clud",
+          "pos": "v.",
+          "zh": "得出结论，结束，推断",
+          "exampleEn": "Researchers conclude that early reading habits improve later academic performance."
+        },
+        {
+          "word": "conclusion",
+          "formula": "con- + clus + -ion",
+          "pos": "n.",
+          "zh": "结论，推论，结束",
+          "exampleEn": "Further trials are needed before reaching any firm conclusion."
+        },
+        {
+          "word": "preclude",
+          "formula": "pre- + clud",
+          "pos": "v.",
+          "zh": "排除，阻止"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "pre-（提前）+ clud（关闭）= 提前把门路关死，引申为“阻止、排除某种可能性”。",
+          "hint": "想象在行动开始之前就把通往目的地的门先关死，从而让事情无法实现。",
+          "options": [
+            "阻止妨碍",
+            "引导协助",
+            "加速推动"
+          ],
+          "prompt": "词根 clud 表示“关闭”，前缀 pre- 表示“提前、在前面”。句子 'Heavy fog did not preclude the rescue helicopter from reaching the remote island.' 中 preclude 最贴切的意思是？",
+          "questionId": "root_clud_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "ex-（向外）+ clus（关闭）+ -ive（形容词后缀）= 把外人关在门外，只留给特定一方，即“独有的、专用的”。",
+          "hint": "把“将其他人都关在门外”的画面转化成使用权限的特征。",
+          "options": [
+            "免费公开的",
+            "独享专用的",
+            "临时随机的"
+          ],
+          "prompt": "词根 clus 表示“关闭”，前缀 ex- 表示“向外”。句子 'The museum granted the research team exclusive access to the rare medieval manuscripts.' 中 exclusive 最贴切的意思是？",
+          "questionId": "root_clud_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "clud/clus = 关闭、圈入、排除",
+        "options": [
+          "in- + clud → 关在门外，表示彻底拒绝接纳",
+          "ex- + clud → 圈进屋里，表示全部纳入其中",
+          "con- + clud → 合拢收口，表示得出结论"
+        ],
+        "question": "根据词根 clud/clus（关闭、圈入）与前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "con- 表示“共同、彻底”，conclude 字面即把讨论合拢收口，引申为“得出结论、结束”；in- + clud 构成 include（关在里面→包含），ex- + clud 构成 exclude（关在外面→排除）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin claudere / clausus (to shut, close) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:cur",
+      "rootId": "cur",
+      "root": "cur/curr",
+      "originLang": "Latin",
+      "coreMeaningZh": "奔跑、流通、发生",
+      "title": "cur/curr（奔跑、流通、发生）",
+      "overviewZh": "来自拉丁语 currere（奔跑/流动）。正在流动的是 current（当前的/水流）与 currency（流通货币），跑出来撞见的是 occur（发生），反复跑回来的是 recur（再发生），跑完一圈学程的是 curriculum（课程）。",
+      "members": [
+        {
+          "word": "current",
+          "formula": "curr + -ent",
+          "pos": "adj.",
+          "zh": "当前的，现行的，流通的",
+          "exampleEn": "Our current understanding of deep oceans remains incomplete."
+        },
+        {
+          "word": "currency",
+          "formula": "curr + -ency",
+          "pos": "n.",
+          "zh": "货币，通货",
+          "exampleEn": "A stable national currency helps attract steady foreign investment."
+        },
+        {
+          "word": "occur",
+          "formula": "ob- + cur",
+          "pos": "v.",
+          "zh": "发生，出现，存在",
+          "exampleEn": "Minor earthquakes frequently occur along this tectonic boundary."
+        },
+        {
+          "word": "occurrence",
+          "formula": "ob- + curr + -ence",
+          "pos": "n.",
+          "zh": "发生，事件，出现",
+          "exampleEn": "Earthquakes are a relatively rare occurrence in the United Kingdom."
+        },
+        {
+          "word": "recur",
+          "formula": "re- + cur",
+          "pos": "v.",
+          "zh": "再次发生，重现"
+        },
+        {
+          "word": "incur",
+          "formula": "in- + cur",
+          "pos": "v.",
+          "zh": "招致，遭受"
+        },
+        {
+          "word": "curriculum",
+          "formula": "curr + -al",
+          "pos": "n.",
+          "zh": "课程，全部课程",
+          "exampleEn": "Several schools added computer coding to the primary science curriculum."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "in-（进入）+ cur（奔跑）= 跑进不利处境里，引申为“招致、遭受（费用、罚款或损失）”。",
+          "hint": "想象自己一头跑进麻烦或罚单里，主动或被动惹上不利后果。",
+          "options": [
+            "成功免除",
+            "招致遭受",
+            "延迟缴纳"
+          ],
+          "prompt": "词根 cur 表示“奔跑”，前缀 in- 表示“向内、进入”。句子 'Small companies may incur heavy fines if they fail to report safety incidents promptly.' 中 incur 最贴切的意思是？",
+          "questionId": "root_cur_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "re-（再次、返回）+ cur（奔跑）= recur（再次发生、重现）；occur（ob- 迎面 + cur）指一般性的“发生、出现”，incur（in- 跑入 + cur）指“招致、遭受”。",
+          "hint": "判断哪个前缀带有“回头再跑一趟、周期性重来”的时间意味。",
+          "options": [
+            "occur",
+            "incur",
+            "recur"
+          ],
+          "prompt": "词根 cur 表示“奔跑、发生”。若要在医学报告中表达“这种季节性过敏症状每年春天都会再次出现”，以下哪个同根动词最准确？",
+          "questionId": "root_cur_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "cur/curr = 奔跑、流通、发生",
+        "options": [
+          "re- + cur → 再次跑回，表示反复重现",
+          "in- + cur → 绕道避开，表示免受损失",
+          "ob- + cur → 停滞不前，表示取消计划"
+        ],
+        "question": "根据词根 cur/curr（奔跑、流通）与前缀含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "re- 表示“再次、返回”，recur 字面即“又跑回来”，意为“再次发生、重现”；in- + cur 构成 incur（跑进麻烦里→招致），ob- + cur 构成 occur（迎面跑来撞见→发生、出现）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin currere / cursus (to run, flow) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:fac",
+      "rootId": "fac",
+      "root": "fac/fact",
+      "originLang": "Latin",
+      "coreMeaningZh": "制作、做、促成",
+      "title": "fac/fact（制作、做、促成）",
+      "overviewZh": "来自拉丁语 facere（做/造）。手（man）+ 做 = manufacture（制造），容易做起来 = facilitate（促进/提供便利），做出来的要素 = factor（因素），做出来的结果 = effect（效果）。",
+      "members": [
+        {
+          "word": "factory",
+          "formula": "fact + -ory",
+          "pos": "n.",
+          "zh": "工厂，制造厂"
+        },
+        {
+          "word": "factor",
+          "formula": "fact + -or",
+          "pos": "n.",
+          "zh": "因素，要素，因子",
+          "exampleEn": "Soil moisture is a decisive factor in seedling survival."
+        },
+        {
+          "word": "manufacture",
+          "formula": "man + fact + -ure",
+          "pos": "v.",
+          "zh": "制造，大量生产，加工",
+          "exampleEn": "Automated plants manufacture precision medical instruments at remarkably low cost."
+        },
+        {
+          "word": "artifact",
+          "formula": "art + fact",
+          "pos": "n.",
+          "zh": "手工艺品，历史文物",
+          "exampleEn": "Each bronze artifact in the gallery reveals early trading links."
+        },
+        {
+          "word": "facility",
+          "formula": "fac + -ity",
+          "pos": "n.",
+          "zh": "设施，场所，天赋",
+          "exampleEn": "The new sports facility includes an indoor swimming pool."
+        },
+        {
+          "word": "facilitate",
+          "formula": "fac + -ate",
+          "pos": "v.",
+          "zh": "促进，使便利",
+          "exampleEn": "High-speed rail links facilitate closer trade between northern and southern regions."
+        },
+        {
+          "word": "effect",
+          "formula": "ex- + fact",
+          "pos": "n.",
+          "zh": "效果，影响，作用",
+          "exampleEn": "Sleep deprivation has a noticeable effect on memory retention."
+        },
+        {
+          "word": "effective",
+          "formula": "ex- + fact + -ive",
+          "pos": "adj.",
+          "zh": "有效的，有成效的",
+          "exampleEn": "Public transport offers an effective way to cut emissions."
+        },
+        {
+          "word": "affect",
+          "formula": "ad- + fact",
+          "pos": "v.",
+          "zh": "影响，使感动，波及",
+          "exampleEn": "Ocean currents strongly affect winter weather across Western Europe."
+        },
+        {
+          "word": "defect",
+          "formula": "de- + fact",
+          "pos": "n.",
+          "zh": "缺陷，缺点，瑕疵",
+          "exampleEn": "Quality inspectors rejected the batch after discovering a minor structural defect."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "fac（做、促成）+ -ate（动词后缀）= 使某事更容易做成，即“促进、使便利”。升级后的列车时刻表让跨城出行更顺畅。",
+          "hint": "结合词根“把事情变得更好做”的意象，判断新时刻表对出行的作用。",
+          "options": [
+            "延误打断",
+            "严格限制",
+            "促进便利"
+          ],
+          "prompt": "词根 fac 表示“做、促成”，后缀 -ate 常用于构成动词。句子 'The upgraded rail timetable will facilitate smoother travel between northern towns and London.' 中 facilitate 最贴切的意思是？",
+          "questionId": "root_fac_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "de-（向下、缺失）+ fact（制作）= 做得有所欠缺、达不到完整标准，即“缺陷、瑕疵”。",
+          "hint": "想象产品在加工环节少做了一块或未能达标，从而引发召回的问题。",
+          "options": [
+            "工艺缺陷",
+            "技术优势",
+            "节能认证"
+          ],
+          "prompt": "词根 fact 表示“制作”，前缀 de- 表示“向下、脱离”。句子 'Engineers recalled the electric heaters after discovering a minor wiring defect during routine testing.' 中 defect 最贴切的意思是？",
+          "questionId": "root_fac_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "fac/fact = 制作、做、促成",
+        "options": [
+          "de- + fact → 精心改良，表示品质升级",
+          "ex- + fact → 做出结果，表示实际效果",
+          "man + fact → 远离手工，表示纯属天然"
+        ],
+        "question": "根据词根 fac/fact（制作、做）与构词成分含义，下列哪组拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "ex- 表示“向外、做出”，effect 字面是“做出来的结果”，即“效果、作用”；de- + fact 构成 defect（做得欠缺→缺陷），man（手）+ fact 构成 manufacture（制造、生产）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin facere / factus (to make, do) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:fin",
+      "rootId": "fin",
+      "root": "fin",
+      "originLang": "Latin",
+      "coreMeaningZh": "边界、终点、限定",
+      "title": "fin（边界、终点、限定）",
+      "overviewZh": "来自拉丁语 fīnis（边界/终点）。划定边界下定义是 define（定义），没有边界是 infinite（无限的），圈在边界内是 confine（限制），精修到极致是 refine（提炼/改进）。",
+      "members": [
+        {
+          "word": "final",
+          "formula": "fin + -al",
+          "pos": "adj.",
+          "zh": "最终的，最后的",
+          "exampleEn": "The committee announced its final decision after months of debate."
+        },
+        {
+          "word": "finish",
+          "formula": "fin + -ish",
+          "pos": "n. / v.",
+          "zh": "完成，结束"
+        },
+        {
+          "word": "finite",
+          "formula": "fin + -ite",
+          "pos": "adj.",
+          "zh": "有限的，有穷的",
+          "exampleEn": "Fossil fuels represent a finite resource that will eventually run out."
+        },
+        {
+          "word": "infinite",
+          "formula": "in- + fin + -ite",
+          "pos": "adj.",
+          "zh": "无限的，无穷尽的",
+          "exampleEn": "Human language can generate an infinite variety of meaningful sentences."
+        },
+        {
+          "word": "define",
+          "formula": "de- + fin",
+          "pos": "v.",
+          "zh": "下定义，界定，阐明",
+          "exampleEn": "Economists define inflation as a sustained rise in prices."
+        },
+        {
+          "word": "definition",
+          "formula": "de- + fin + -ition",
+          "pos": "n.",
+          "zh": "定义，释义，清晰度",
+          "exampleEn": "Providing a clear definition of key terms strengthens any academic argument."
+        },
+        {
+          "word": "definite",
+          "formula": "de- + fin + -ite",
+          "pos": "adj.",
+          "zh": "明确的，确定的",
+          "exampleEn": "The committee has not yet set a definite opening date."
+        },
+        {
+          "word": "refine",
+          "formula": "re- + fin",
+          "pos": "v.",
+          "zh": "提炼，精炼"
+        },
+        {
+          "word": "confine",
+          "formula": "con- + fin",
+          "pos": "v.",
+          "zh": "限制，局限于，监禁",
+          "exampleEn": "Please confine your written remarks to the space provided below."
+        },
+        {
+          "word": "finance",
+          "formula": "fin + -ance",
+          "pos": "n.",
+          "zh": "金融，财政，资金管理",
+          "exampleEn": "She studied international finance before joining a London banking firm."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "con-（共同、全部）+ fin（边界）= 全部圈在边界以内，在句中表示把重型车流“限制在特定范围”内行驶。",
+          "hint": "把“全部收拢”与“划定界线”合起来，体会这个动词对活动空间的约束感。",
+          "options": [
+            "限制在特定范围",
+            "彻底取消其通行",
+            "引导其加速通过"
+          ],
+          "prompt": "词根 fin 表示“边界、终点”，前缀 con- 表示“共同、全部”。句子 'New safety rules confine heavy traffic to the outer ring road.' 中 confine 最贴切的意思是？",
+          "questionId": "root_fin_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "re-（再次）+ fin（终点、极致）= 反复打磨至纯净精良，即 refine（提炼、改进）；define 指划清边界下定义，confine 指圈在边界内加以限制。",
+          "hint": "思考哪一个前缀表示“再次、反复”，常用来体现反复加工至更纯净的状态。",
+          "options": [
+            "define",
+            "refine",
+            "confine"
+          ],
+          "prompt": "词根 fin 表示“边界、终点”，可引申为做到极致。若要表达“在实验后进一步提炼并改进原有方案”，下列哪个同根词最准确？",
+          "questionId": "root_fin_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "fin = 边界、终点、限定",
+        "options": [
+          "refine：re- + fin，指取消原有边界",
+          "confine：con- + fin，指扩大外部空间",
+          "define：de- + fin，指划清边界阐明"
+        ],
+        "question": "根据词根 fin（边界、终点）与前缀含义，下列哪项构词拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "de- 表示彻底，define 字面即把边界划清楚，意为下定义与阐明；refine 中的 re- 表示再次精修（提炼），confine 中的 con- 表示全部收拢在边界内（限制）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin fīnis (end, boundary, limit) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:flect",
+      "rootId": "flect",
+      "root": "flect/flex",
+      "originLang": "Latin",
+      "coreMeaningZh": "弯曲、折返",
+      "title": "flect/flex（弯曲、折返）",
+      "overviewZh": "来自拉丁语 flectere（弯曲）。光线/思绪折返回来是 reflect（反射/反思），偏折开是 deflect（使偏转），能够弯曲适应是 flexible（灵活的），身体自动弹回反应是 reflex（本能反射）。",
+      "members": [
+        {
+          "word": "reflect",
+          "formula": "re- + flect",
+          "pos": "v.",
+          "zh": "反映，倒映，反思",
+          "exampleEn": "Calm lakes clearly reflect the surrounding snow-covered peaks."
+        },
+        {
+          "word": "reflection",
+          "formula": "re- + flect + -ion",
+          "pos": "n.",
+          "zh": "倒影，反射",
+          "exampleEn": "The calm lake showed a crisp reflection of the mountains."
+        },
+        {
+          "word": "reflective",
+          "formula": "re- + flect + -ive",
+          "pos": "adj.",
+          "zh": "反光的，反射的"
+        },
+        {
+          "word": "deflect",
+          "formula": "de- + flect",
+          "pos": "v.",
+          "zh": "使偏斜，使转向"
+        },
+        {
+          "word": "flexible",
+          "formula": "flex + -ible",
+          "pos": "adj.",
+          "zh": "灵活的",
+          "exampleEn": "Flexible working hours improve staff morale and productivity."
+        },
+        {
+          "word": "flexibility",
+          "formula": "flex + -ity",
+          "pos": "n.",
+          "zh": "灵活性，柔韧性，弹性",
+          "exampleEn": "Remote working gives parents greater flexibility when arranging daily childcare."
+        },
+        {
+          "word": "inflexible",
+          "formula": "in- + flex + -ible",
+          "pos": "adj.",
+          "zh": "缺乏弹性的，僵化的，不知变通的"
+        },
+        {
+          "word": "reflex",
+          "formula": "re- + flex",
+          "pos": "adj. / n.",
+          "zh": "反射动作，本能反应"
+        },
+        {
+          "word": "inflection",
+          "formula": "in- + flect + -ion",
+          "pos": "n.",
+          "zh": "（嗓音的）语调升降变化"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "de-（偏离）+ flect（弯曲）= 使方向偏折开来，在句中指把外界批评“转移避开”，不让矛头直接落在自己身上。",
+          "hint": "想象把迎面而来的箭矢拨歪方向，让它不再直指自己。",
+          "options": [
+            "坦然接受",
+            "转移避开",
+            "严厉反驳"
+          ],
+          "prompt": "词根 flect 表示“弯曲、折返”，前缀 de- 表示“偏离、向下”。句子 'The spokesperson tried to deflect criticism by citing recent survey figures.' 中 deflect 最贴切的意思是？",
+          "questionId": "root_flect_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "in-（不）+ flex（弯曲）+ -ible（能够……的）= 无法弯曲调整的，即 inflexible（僵化的、不知变通的）；flexible 意为灵活的，reflective 意为反光的或善于反思的。",
+          "hint": "先理解“容易弯曲”的形容词，再在前面加上表示否定的前缀。",
+          "options": [
+            "flexible",
+            "reflective",
+            "inflexible"
+          ],
+          "prompt": "词根 flex 表示“弯曲”，后缀 -ible 表示“能够……的”。若要形容“规章制度过于死板、无法随现实情况变通”，下列哪个同根词最准确？",
+          "questionId": "root_flect_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "flect/flex = 弯曲、折返",
+        "options": [
+          "reflect：re- + flect，指反射与反思",
+          "deflect：de- + flect，指沿原路直行",
+          "flexible：flex + -ible，指僵硬死板"
+        ],
+        "question": "根据词根 flect/flex（弯曲、折返）与词缀搭配，下列哪项构词拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "re- 表示折回，reflect 字面即弯折回来，指光线反射或思绪反思；deflect 中的 de- 表示偏离（使偏斜转向），flexible 指容易弯曲适应的（灵活的），而非僵硬死板。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin flectere / flexus (to bend) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:man",
+      "rootId": "man",
+      "root": "man",
+      "originLang": "Latin",
+      "coreMeaningZh": "手、手工、操控",
+      "title": "man（手、手工、操控）",
+      "overviewZh": "来自拉丁语 manus（手）。手工操作或手边指南是 manual，手写书稿是 manuscript，用手暗中摆布是 manipulate（操纵），交到手里授权是 mandate（授权/指令），拿在手里清晰可见是 manifest（显现）。",
+      "members": [
+        {
+          "word": "manual",
+          "formula": "man + -ual",
+          "pos": "n.",
+          "zh": "手册，指南",
+          "exampleEn": "Check the user manual before assembling the new office desk."
+        },
+        {
+          "word": "manipulate",
+          "formula": "man + -ate",
+          "pos": "v.",
+          "zh": "操纵，熟练操作",
+          "exampleEn": "Skilled technicians can manipulate tiny instruments beneath a microscope."
+        },
+        {
+          "word": "manipulation",
+          "formula": "man + -ation",
+          "pos": "n.",
+          "zh": "操纵，篡改",
+          "exampleEn": "Careful data analysis helps detect any manipulation of test results."
+        },
+        {
+          "word": "manage",
+          "formula": "man + -age",
+          "pos": "v.",
+          "zh": "管理，经营，设法做到",
+          "exampleEn": "Rangers carefully manage grazing land to protect native wildflowers."
+        },
+        {
+          "word": "management",
+          "formula": "man + -ment",
+          "pos": "n.",
+          "zh": "管理，经营，管理层",
+          "exampleEn": "Effective water management prevents shortages during dry summers."
+        },
+        {
+          "word": "manager",
+          "formula": "man + -er",
+          "pos": "n.",
+          "zh": "经理，管理人员",
+          "exampleEn": "The hotel manager apologised promptly for the booking error."
+        },
+        {
+          "word": "mandate",
+          "formula": "man + -ate",
+          "pos": "v. / n.",
+          "zh": "授权，委任"
+        },
+        {
+          "word": "mandatory",
+          "formula": "man + -ory",
+          "pos": "adj.",
+          "zh": "强制性的"
+        },
+        {
+          "word": "manifest",
+          "formula": "man + fest",
+          "pos": "v./adj.",
+          "zh": "显现"
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "manipulate 由词根 man（手）、表示“装满、抓满”的 -ipul-（合指“满手抓握”）与动词后缀 -ate 构成，本义是用手熟练摆弄，在审计语境中引申为为了私利“暗中操纵”或篡改数据。",
+          "hint": "想象有人在背后用双手悄悄拨弄数字，让结果迎合自己的意图。",
+          "options": [
+            "如实核查",
+            "公开披露",
+            "暗中操纵"
+          ],
+          "prompt": "词根 man 表示“手”，manipulate 中的 -ipul- 源自“装满、抓满”之意，与 man 合指“满手抓握”，后缀 -ate 构成动词。句子 'Auditors discovered that the firm had tried to manipulate its annual sales figures.' 中 manipulate 最贴切的意思是？",
+          "questionId": "root_man_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "mandate 本义为交到手里，引申为正式授权或下达指令；manage 指经营管理，manifest 指清晰显现。",
+          "hint": "试着从“亲手递到他人掌中”的原始画面切入，再结合你在英文阅读里见过的高频搭配来区分这三个同根词。",
+          "options": [
+            "mandate",
+            "manage",
+            "manifest"
+          ],
+          "prompt": "词根 man 表示“手”。若要表达“正式把权力交托给某机构并赋予其法定职责”，下列哪个同根词最准确？",
+          "questionId": "root_man_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "man = 手、手工、操控",
+        "options": [
+          "manual：man + -ual，指完全不需要人手操作或干预的",
+          "mandatory：man + dat + -ory，指强制执行的",
+          "manifest：man + -i- + fest，指严密隐藏起来的"
+        ],
+        "question": "根据词根 man（手）的意象延伸，下列哪项构词拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "mandatory 由 man（手）与 dat（交予，来自 mandate 授权）加形容词后缀 -ory 构成，指交到手里明文规定、强制执行的；manual 指手工操作或随手翻阅的手册，manifest 指伸手可触般清晰显现，并非隐藏。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin manus (hand) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:mot",
+      "rootId": "mot",
+      "root": "mob/mot/mov",
+      "originLang": "Latin",
+      "coreMeaningZh": "移动、推动、触动",
+      "title": "mob/mot/mov（移动、推动、触动）",
+      "overviewZh": "来自拉丁语 movēre（移动）。向前推动是 promote（促进/晋升），移得远远的是 remote（遥远的/远程的），内心被触动是 emotion（情绪），推动行动的原因是 motive / motivate（动机/激励）。",
+      "members": [
+        {
+          "word": "mobile",
+          "formula": "mob + -ile",
+          "pos": "adj. / n.",
+          "zh": "可移动的，流动的"
+        },
+        {
+          "word": "mobility",
+          "formula": "mob + -ity",
+          "pos": "n.",
+          "zh": "流动性，移动能力",
+          "exampleEn": "Affordable public transport greatly improves social mobility in cities."
+        },
+        {
+          "word": "automobile",
+          "formula": "auto- + mob + -ile",
+          "pos": "n.",
+          "zh": "（美，正式）汽车"
+        },
+        {
+          "word": "motion",
+          "formula": "mot + -ion",
+          "pos": "n.",
+          "zh": "运动，移动，提议",
+          "exampleEn": "Sensors detect the slight motion of bridges under heavy traffic."
+        },
+        {
+          "word": "motor",
+          "formula": "mot + -or",
+          "pos": "n.",
+          "zh": "发动机，马达",
+          "exampleEn": "An electric motor drives the ferry smoothly across the harbour."
+        },
+        {
+          "word": "motive",
+          "formula": "mot + -ive",
+          "pos": "n.",
+          "zh": "动机，目的，缘由",
+          "exampleEn": "Detectives could not establish any clear motive for the museum theft."
+        },
+        {
+          "word": "motivate",
+          "formula": "mot + -ate",
+          "pos": "v.",
+          "zh": "激励，激发",
+          "exampleEn": "Clear feedback helps teachers motivate teenagers during difficult exam preparation."
+        },
+        {
+          "word": "motivation",
+          "formula": "mot + -ation",
+          "pos": "n.",
+          "zh": "动力，动机",
+          "exampleEn": "Clear feedback boosts student motivation in language classes."
+        },
+        {
+          "word": "promote",
+          "formula": "pro- + mot",
+          "pos": "v.",
+          "zh": "促进，推广，晋升",
+          "exampleEn": "Municipal campaigns promote cycling to reduce morning congestion near school gates."
+        },
+        {
+          "word": "promotion",
+          "formula": "pro- + mot + -ion",
+          "pos": "n.",
+          "zh": "推广，晋升",
+          "exampleEn": "Online promotion helped the local festival attract visitors from abroad."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "pro-（向前）+ mot（推动）= 往前推一把，在句中表示大力“推广并鼓励”市民骑行。",
+          "hint": "把“向前”与“推动”合起来，体会市政项目希望让绿色出行扩大影响力的意图。",
+          "options": [
+            "推广并鼓励",
+            "限制并缩减",
+            "评估并记录"
+          ],
+          "prompt": "词根 mot 表示“移动、推动”，前缀 pro- 表示“向前”。句子 'The council launched a new programme to promote cycling across the city centre.' 中 promote 最贴切的意思是？",
+          "questionId": "root_mot_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "mob（移动）+ -ity（表性质、能力）= 移动能力与流动性，即 mobility；motivation 指动力或动机，promotion 指推广或晋升。",
+          "hint": "留意表示“性质或能力”的名词后缀，它直接把“可移动的”转化为抽象能力概念。",
+          "options": [
+            "motivation",
+            "mobility",
+            "promotion"
+          ],
+          "prompt": "词根 mob/mot 表示“移动、推动”。若要在社会学或交通语境中表达“人群或个体自由移动与流动的能力”，下列哪个同根词最准确？",
+          "questionId": "root_mot_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "mob/mot/mov = 移动、推动、触动",
+        "options": [
+          "promote：pro- + mot，指被迫向后撤退",
+          "mobility：mob + -ity，指完全静止的状态",
+          "motivate：mot + -ate，指激发行动动力"
+        ],
+        "question": "根据词根 mob/mot（移动、推动）与词缀含义，下列哪项构词拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "mot 表示推动，加上动词后缀 -ate 构成 motivate，意为推动内心产生干劲，即激励；promote 中的 pro- 表示向前（促进、晋升），mobility 指可移动的能力而非静止状态。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin movēre / mōtus (to move) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:pel",
+      "rootId": "pel",
+      "root": "pel/puls",
+      "originLang": "Latin",
+      "coreMeaningZh": "推动、驱赶",
+      "title": "pel/puls（推动、驱赶）",
+      "overviewZh": "来自拉丁语 pellere（推/赶）。强力推着去做是 compel（迫使）与 compulsory（强制的/必修的，雅思教育高频词），推出去是 expel（开除/排出），向前推进是 propel，往回推开是 repel（击退/排斥）。",
+      "members": [
+        {
+          "word": "compel",
+          "formula": "com- + pel",
+          "pos": "v.",
+          "zh": "强迫，迫使"
+        },
+        {
+          "word": "compulsory",
+          "formula": "com- + puls + -ory",
+          "pos": "adj.",
+          "zh": "必修的"
+        },
+        {
+          "word": "expel",
+          "formula": "ex- + pel",
+          "pos": "v.",
+          "zh": "开除，驱逐"
+        },
+        {
+          "word": "expulsion",
+          "formula": "ex- + puls + -ion",
+          "pos": "n.",
+          "zh": "驱逐，开除"
+        },
+        {
+          "word": "propel",
+          "formula": "pro- + pel",
+          "pos": "v.",
+          "zh": "推动，驱使"
+        },
+        {
+          "word": "repel",
+          "formula": "re- + pel",
+          "pos": "v.",
+          "zh": "击退，驱除"
+        },
+        {
+          "word": "impulse",
+          "formula": "im- + puls",
+          "pos": "n.",
+          "zh": "冲动，脉冲",
+          "exampleEn": "Resist the sudden impulse to buy items you rarely use."
+        },
+        {
+          "word": "pulse",
+          "formula": "puls + -e",
+          "pos": "n.",
+          "zh": "脉搏，脉冲",
+          "exampleEn": "The nurse measured the athlete's resting pulse after the race."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "com-（加强语气）+ puls（推动）+ -ory（形容词后缀）= 强力推着必须执行的，在教育语境中指“强制必修的”。",
+          "hint": "体会“被规则推着不得不完成”的意味，判断学生是否可以自行跳过。",
+          "options": [
+            "自由选修的",
+            "强制必修的",
+            "临时增设的"
+          ],
+          "prompt": "词根 pel/puls 表示“推动、驱赶”，前缀 com- 表示“共同、强力”。句子 'In this region, secondary education is compulsory for every child until the age of sixteen.' 中 compulsory 最贴切的意思是？",
+          "questionId": "root_pel_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "ex-（向外）+ pel（驱赶）= 往外赶出去，即 expel（开除、驱逐）；propel 指（向前）推动，compel 指（强力）迫使。",
+          "hint": "找一个表示“向外、出去”的前缀，与“驱赶”组合起来即可。",
+          "options": [
+            "propel",
+            "compel",
+            "expel"
+          ],
+          "prompt": "词根 pel 表示“推动、驱赶”。若要表达“因严重违纪而把某人从学校或组织中赶出去”，下列哪个同根词最准确？",
+          "questionId": "root_pel_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "pel/puls = 推动、驱赶",
+        "options": [
+          "repel：re- + pel，指往回击退驱除",
+          "propel：pro- + pel，指强行驱逐出境",
+          "expel：ex- + pel，指暗中向前推进"
+        ],
+        "question": "根据词根 pel/puls（推动、驱赶）与前缀方向，下列哪项构词拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "re- 表示向回、反方向，repel 字面即往回推开，意为击退或驱除；propel 中的 pro- 表示向前（推动前进），expel 中的 ex- 表示向外（驱逐、开除）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin pellere / pulsus (to drive, push) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:pos",
+      "rootId": "pos",
+      "root": "pon/pos",
+      "originLang": "Latin",
+      "coreMeaningZh": "放置、摆放",
+      "title": "pon/pos（放置、摆放）",
+      "overviewZh": "来自拉丁语 pōnere（放）。放到后面是 postpone（推迟），放在一起组成是 compose / component（组成/部件），放在对面反对是 oppose / opponent，暴露在外是 expose，往下存放是 deposit（押金/沉积物）。",
+      "members": [
+        {
+          "word": "postpone",
+          "formula": "post- + pon",
+          "pos": "v.",
+          "zh": "推迟，延期，延缓"
+        },
+        {
+          "word": "component",
+          "formula": "com- + pon + -ent",
+          "pos": "n.",
+          "zh": "组成部分，零部件，要素",
+          "exampleEn": "Physical exercise is an essential component of any balanced lifestyle."
+        },
+        {
+          "word": "opponent",
+          "formula": "ob- + pon + -ent",
+          "pos": "n.",
+          "zh": "对手，反对者",
+          "exampleEn": "Every opponent of the motorway cited serious threats to wildlife."
+        },
+        {
+          "word": "compose",
+          "formula": "com- + pos",
+          "pos": "v.",
+          "zh": "创作，组成，撰写",
+          "exampleEn": "Students must compose a brief summary after reading the passage."
+        },
+        {
+          "word": "composition",
+          "formula": "com- + pos + -ition",
+          "pos": "n.",
+          "zh": "构成，成分",
+          "exampleEn": "Scientists analysed the chemical composition of the soil sample."
+        },
+        {
+          "word": "propose",
+          "formula": "pro- + pos",
+          "pos": "v.",
+          "zh": "提议，建议，求婚",
+          "exampleEn": "Local engineers propose building a wider footbridge over the river."
+        },
+        {
+          "word": "proposal",
+          "formula": "pro- + pos + -al",
+          "pos": "n.",
+          "zh": "提议，方案，建议书",
+          "exampleEn": "Town councillors reviewed a proposal for pedestrianising the square."
+        },
+        {
+          "word": "oppose",
+          "formula": "ob- + pos",
+          "pos": "v.",
+          "zh": "反对，抵制，抗争",
+          "exampleEn": "Several conservation groups strongly oppose building warehouses on farmland."
+        },
+        {
+          "word": "opposite",
+          "formula": "ob- + pos + -ite",
+          "pos": "adj.",
+          "zh": "相反的，对面的，截然不同的",
+          "exampleEn": "Two witnesses gave completely opposite accounts of the street incident."
+        },
+        {
+          "word": "expose",
+          "formula": "ex- + pos",
+          "pos": "v.",
+          "zh": "暴露，揭露，使接触",
+          "exampleEn": "Coastal erosion can expose buried fossils along cliffs."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "com-（一起）+ pon（放置）+ -ent（表事物）= 放在一起构成整体的东西，即“组成部分”。",
+          "hint": "把“放到一起”拼成整体的画面，与表示事物的名词后缀结合起来思考。",
+          "options": [
+            "评价标准",
+            "主要障碍",
+            "组成部分"
+          ],
+          "prompt": "词根 pon/pos 表示“放置”，前缀 com- 表示“共同、一起”。句子 'Regular practice is a vital component of any successful language programme.' 中 component 最贴切的意思是？",
+          "questionId": "root_pos_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "ex-（向外）+ pos（放置）= 放到外头让人看见，即 expose（暴露、揭露）；oppose 指站在对面反对，compose 指放到一起组成或创作。",
+          "hint": "想一想哪个前缀表示“向外、出来”，把隐藏物放到外面即真相大白。",
+          "options": [
+            "expose",
+            "oppose",
+            "compose"
+          ],
+          "prompt": "词根 pos 表示“放置”。若要表达“把原本隐藏的问题摆到外面让公众看见”，下列哪个同根词最准确？",
+          "questionId": "root_pos_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "pon/pos = 放置、摆放",
+        "options": [
+          "propose：pro- + pos，指放到身后推迟",
+          "postpone：post- + pon，指移到后面延期",
+          "opponent：ob- + pon + -ent，指并肩伙伴"
+        ],
+        "question": "根据词根 pon/pos（放置）与前缀方向，下列哪项构词拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "post- 表示在后，postpone 字面即往后放置，引申为推迟延期；propose 中的 pro- 表示向前（提出方案建议），opponent 中的 ob- 表示相对、对着（对手、反对者）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin pōnere / positus (to put, place) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:sect",
+      "rootId": "sect",
+      "root": "sect",
+      "originLang": "Latin",
+      "coreMeaningZh": "切割、划分",
+      "title": "sect（切割、划分）",
+      "overviewZh": "来自拉丁语 secāre（切/割）。切分出来的部分是 section（章节/部分）与 sector（行业部门），相互切穿交汇是 intersect / intersection（十字路口/交叉点），切开细看是 dissect（解剖），身体分节的是 insect（昆虫）。",
+      "members": [
+        {
+          "word": "section",
+          "formula": "sect + -ion",
+          "pos": "v. / n.",
+          "zh": "部分，章节"
+        },
+        {
+          "word": "sector",
+          "formula": "sect + -or",
+          "pos": "n.",
+          "zh": "部门，行业，领域",
+          "exampleEn": "The renewable energy sector created thousands of skilled jobs."
+        },
+        {
+          "word": "intersect",
+          "formula": "inter- + sect",
+          "pos": "v.",
+          "zh": "相交，交叉"
+        },
+        {
+          "word": "intersection",
+          "formula": "inter- + sect + -ion",
+          "pos": "n.",
+          "zh": "十字路口，交叉口"
+        },
+        {
+          "word": "dissect",
+          "formula": "dis- + sect",
+          "pos": "v.",
+          "zh": "解剖"
+        },
+        {
+          "word": "bisect",
+          "formula": "bi- + sect",
+          "pos": "v.",
+          "zh": "平分，二等分"
+        },
+        {
+          "word": "insect",
+          "formula": "in- + sect",
+          "pos": "n.",
+          "zh": "昆虫，虫子",
+          "exampleEn": "The honeybee is a vital pollinating insect for European fruit orchards."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 0,
+          "explanation": "dis-（分开）+ sect（切割）= 切开分离以观察内部，在生物实验中即“解剖细查”；在学术阅读中也常引申为深入剖析论点。",
+          "hint": "把“分开”与“切割”合起来，联想生物实验课上打开标本观察内部结构的操作。",
+          "options": [
+            "解剖细查",
+            "冷冻封存",
+            "绘制图谱"
+          ],
+          "prompt": "词根 sect 表示“切割、划分”，前缀 dis- 表示“分开、散开”。句子 'Biology students had to dissect a preserved specimen during the laboratory session.' 中 dissect 最贴切的意思是？",
+          "questionId": "root_sect_d1"
+        },
+        {
+          "correctIndex": 1,
+          "explanation": "bi-（二、两）+ sect（切割）= 切成相等或相对的两半，即 bisect（平分、二等分）；intersect 指两条路线相互交叉，dissect 指切开解剖。",
+          "hint": "想一想英语中表示“两、双”的常见前缀，与“切割”组合起来即可。",
+          "options": [
+            "intersect",
+            "bisect",
+            "dissect"
+          ],
+          "prompt": "词根 sect 表示“切割、划分”。若要表达“一条新修的铁路把原本连片的农田一分为二”，下列哪个同根词最准确？",
+          "questionId": "root_sect_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 2,
+        "headline": "sect = 切割、划分",
+        "options": [
+          "dissect：dis- + sect，指路线相互交叉",
+          "bisect：bi- + sect，指切成细碎的小块",
+          "sector：sect + -or，指划分出的行业领域"
+        ],
+        "question": "根据词根 sect（切割、划分）与词缀含义，下列哪项构词拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "sect 表示划分，sector 指整个经济或社会被切分出来的“行业部门或领域”；dissect 指切开解剖而非交叉，bisect 中的 bi- 表示二，指一分为二而非切成碎块。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin secāre / sectus (to cut) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:sens",
+      "rootId": "sens",
+      "root": "sens/sent",
+      "originLang": "Latin",
+      "coreMeaningZh": "感觉、感知、意见",
+      "title": "sens/sent（感觉、感知、意见）",
+      "overviewZh": "来自拉丁语 sentīre（感觉/看法）。大家感觉一致就是 consensus（共识）与 consent（同意），有不同看法是 dissent（异议），感知外界信号的是 sensor（传感器）与 sensitive（敏感的），合情理的是 sensible（明智的）。",
+      "members": [
+        {
+          "word": "sense",
+          "formula": "sens + -e",
+          "pos": "n.",
+          "zh": "感觉，意识",
+          "exampleEn": "Shared green spaces foster a stronger sense of community."
+        },
+        {
+          "word": "sensitive",
+          "formula": "sens + -itive",
+          "pos": "adj.",
+          "zh": "敏感的，体贴的",
+          "exampleEn": "Coral reefs are highly sensitive to small increases in ocean temperature."
+        },
+        {
+          "word": "sensitivity",
+          "formula": "sens + -ity",
+          "pos": "n.",
+          "zh": "敏感度，灵敏度",
+          "exampleEn": "This sensor displays remarkable sensitivity to slight temperature shifts."
+        },
+        {
+          "word": "sensor",
+          "formula": "sens + -or",
+          "pos": "n.",
+          "zh": "传感器，探测元件"
+        },
+        {
+          "word": "sensory",
+          "formula": "sens + -ory",
+          "pos": "adj.",
+          "zh": "感官的，感觉的",
+          "exampleEn": "Owls rely on acute sensory perception when hunting in darkness."
+        },
+        {
+          "word": "sensible",
+          "formula": "sens + -ible",
+          "pos": "adj.",
+          "zh": "明智的，合理的，实用的",
+          "exampleEn": "Wearing sturdy waterproof boots is a sensible precaution on muddy trails."
+        },
+        {
+          "word": "sensation",
+          "formula": "sens + -ation",
+          "pos": "n.",
+          "zh": "感觉，轰动",
+          "exampleEn": "Touching the ice caused a sudden tingling sensation."
+        },
+        {
+          "word": "consensus",
+          "formula": "con- + sens",
+          "pos": "n.",
+          "zh": "共识，一致意见",
+          "exampleEn": "Scientists reached a broad consensus regarding global sea level rise."
+        },
+        {
+          "word": "consent",
+          "formula": "con- + sent",
+          "pos": "n.",
+          "zh": "同意，准许，赞成",
+          "exampleEn": "Researchers must secure written consent from every survey participant."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 1,
+          "explanation": "con-（共同）+ sens（感觉、意见）= 大家的想法走到一起，在句中表示经过讨论达成“一致共识”。",
+          "hint": "把“共同”和“看法”合并理解，想象各方在讨论后朝同一个方向点头。",
+          "options": [
+            "激烈分歧",
+            "一致共识",
+            "临时僵局"
+          ],
+          "prompt": "词根 sens/sent 表示“感觉、意见”，前缀 con- 表示“共同”。句子 'After hours of debate, the panel reached a clear consensus on the new funding rules.' 中 consensus 最贴切的意思是？",
+          "questionId": "root_sens_d1"
+        },
+        {
+          "correctIndex": 2,
+          "explanation": "sensible 指具备良好判断力的、明智合理的；sensitive 指敏感易受影响的，sensory 指与视觉听觉等感官直接相关的。",
+          "hint": "注意不要和表示“容易受外界刺激影响”的词混淆，目标词强调有常识且讲求实用。",
+          "options": [
+            "sensitive",
+            "sensory",
+            "sensible"
+          ],
+          "prompt": "词根 sens 表示“感觉、意识”。若要形容“基于良好判断力做出的明智、合情理的决定”，下列哪个同根形容词最准确？",
+          "questionId": "root_sens_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 0,
+        "headline": "sens/sent = 感觉、感知、意见",
+        "options": [
+          "consent：con- + sent，指共同认可同意",
+          "sensor：sens + -or，指明智合理的决定",
+          "sensitive：sens + -itive，指毫无察觉的"
+        ],
+        "question": "根据词根 sens/sent（感觉、意见）与词缀含义，下列哪项构词拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "con- 表示共同，sent 表示意见，consent 字面即意见一致，意为同意或准许；sensor 中的 -or 表示器具（传感器），sensitive 指容易感知变化的（敏感的）。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin sentīre / sēnsus (to feel, perceive) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    },
+    {
+      "atomId": "atom:root:stat",
+      "rootId": "stat",
+      "root": "stat/sist",
+      "originLang": "Latin",
+      "coreMeaningZh": "站立、稳固、坚持",
+      "title": "stat/sist（站立、稳固、坚持）",
+      "overviewZh": "来自拉丁语 stāre（站立）与 sistere（站稳）。站在旁边帮忙是 assist（协助），一直站着不退是 persist（坚持），顶住对抗是 resist（抵制），站稳不动是 static（静止的）与 stable（稳定的）。",
+      "members": [
+        {
+          "word": "state",
+          "formula": "stat + -e",
+          "pos": "n.",
+          "zh": "国家，州",
+          "exampleEn": "The historic building remains in a remarkably good state."
+        },
+        {
+          "word": "status",
+          "formula": "stat + -us",
+          "pos": "n.",
+          "zh": "地位，状态",
+          "exampleEn": "Conservation laws protect the status of endangered sea turtles."
+        },
+        {
+          "word": "static",
+          "formula": "stat + -ic",
+          "pos": "adj.",
+          "zh": "静止的，静态的，不变的",
+          "exampleEn": "Rural population figures remained largely static throughout the decade."
+        },
+        {
+          "word": "station",
+          "formula": "stat + -ion",
+          "pos": "v. / n.",
+          "zh": "车站，火车站"
+        },
+        {
+          "word": "statistic",
+          "formula": "stat + -ic",
+          "pos": "n.",
+          "zh": "统计数据，统计资料",
+          "exampleEn": "One striking statistic reveals how quickly city cycling has grown."
+        },
+        {
+          "word": "assist",
+          "formula": "ad- + sist",
+          "pos": "v.",
+          "zh": "协助，帮助，援助",
+          "exampleEn": "Trained volunteers assist elderly visitors throughout the museum exhibition."
+        },
+        {
+          "word": "assistance",
+          "formula": "ad- + sist + -ance",
+          "pos": "n.",
+          "zh": "协助，援助",
+          "exampleEn": "Elderly passengers may request special assistance at the station."
+        },
+        {
+          "word": "consist",
+          "formula": "con- + sist",
+          "pos": "v.",
+          "zh": "由……组成，在于",
+          "exampleEn": "Modern batteries typically consist of several thin layers sealed inside metal."
+        },
+        {
+          "word": "consistent",
+          "formula": "con- + sist + -ent",
+          "pos": "adj.",
+          "zh": "一致的，持续的",
+          "exampleEn": "The laboratory achieved consistent results across three separate trials."
+        },
+        {
+          "word": "insist",
+          "formula": "in- + sist",
+          "pos": "v.",
+          "zh": "坚持，坚决要求",
+          "exampleEn": "Safety inspectors insist on checking every fire exit before public events begin."
+        }
+      ],
+      "drills": [
+        {
+          "correctIndex": 2,
+          "explanation": "con-（共同）+ sist（站立）+ -ent（形容词后缀）= 稳稳站在一起毫不矛盾，在句中表示实验标准“始终一致的”。",
+          "hint": "想象所有标准都稳稳站在同一条基准线上，前后不摇摆、不冲突。",
+          "options": [
+            "频繁变动的",
+            "过于严苛的",
+            "始终一致的"
+          ],
+          "prompt": "词根 stat/sist 表示“站立、稳固”，前缀 con- 表示“共同、一起”。句子 'The laboratory maintained consistent standards throughout the entire study.' 中 consistent 最贴切的意思是？",
+          "questionId": "root_stat_d1"
+        },
+        {
+          "correctIndex": 0,
+          "explanation": "ad-（朝向、靠近，在 s 前变为 as-）+ sist（站立）= 站到身旁支持对方，即 assist（协助、帮助）；consist 指由各部分组成，insist 指牢牢站在某立场上坚持要求。",
+          "hint": "区分三个前缀方向：一个表示靠近旁边，一个表示合在一起构成，一个表示原地牢牢站定。",
+          "options": [
+            "assist",
+            "consist",
+            "insist"
+          ],
+          "prompt": "词根 sist 表示“站立”。若要表达“主动站到他人身旁伸出援手、提供帮助”，下列哪个同根词最准确？",
+          "questionId": "root_stat_d2"
+        }
+      ],
+      "consolidationRule": {
+        "correctIndex": 1,
+        "headline": "stat/sist = 站立、稳固、坚持",
+        "options": [
+          "insist：in- + sist，指站到一旁协助",
+          "static：stat + -ic，指静止不变的",
+          "consist：con- + sist，指独自反对"
+        ],
+        "question": "根据词根 stat/sist（站立、稳固）与词缀含义，下列哪项构词拆解与词义完全匹配？",
+        "ruleIdx": 1,
+        "why": "stat 表示站立不动，static 即停在原地不发生变化的（静止的、静态的）；insist 指站定立场坚持要求而非协助，consist 指各部分合在一起组成而非反对。"
+      },
+      "source": {
+        "origin": "wiktionary",
+        "license": "CC BY-SA 4.0",
+        "url": "https://en.wiktionary.org/",
+        "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+        "notes": "Latin stāre / status / sistere (to stand, set firm) (Kaikki.org Wiktionary CC BY-SA 4.0 + self-generated drills)"
+      }
+    }
+  ],
+  "source": {
+    "origin": "wiktionary",
+    "license": "CC BY-SA 4.0",
+    "url": "https://en.wiktionary.org/",
+    "attribution": "Wiktionary contributors (via Kaikki.org), CC BY-SA 4.0",
+    "notes": "Verified against English Wiktionary / Kaikki.org (CC BY-SA 4.0) + affix_whitelist.json"
+  },
+  "version": "8.0.0-e474c28454117642"
+}

@@ -67,9 +67,9 @@ export default defineConfig({
     chunkSizeWarningLimit: 250,
     rollupOptions: {
       output: {
-        entryFileNames: 'assets/app-v7-[hash].js',
-        chunkFileNames: 'assets/chunk-v7-[hash].js',
-        assetFileNames: 'assets/asset-v7-[hash].[ext]',
+        entryFileNames: 'assets/app-v8-[hash].js',
+        chunkFileNames: 'assets/chunk-v8-[hash].js',
+        assetFileNames: 'assets/asset-v8-[hash].[ext]',
         manualChunks(id) {
           if (id.includes('node_modules')) {
             if (id.includes('react-dom-client') || id.includes('react-dom/client')) {
@@ -103,7 +103,7 @@ export default defineConfig({
       manifest: {
         name: 'IELTS Pilot — 雅思领航舱',
         short_name: 'IELTS Pilot',
-        description: '离线优先六阶互动带教与四科全真雅思实战系统',
+        description: '离线优先英语复健底座与四科雅思实战工作台',
         start_url: './',
         scope: './',
         display: 'standalone',
@@ -138,9 +138,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // Keep atomic precache ultra-lean (~210KB gzipped app shell + curriculum manifest);
-        // large lesson/dictionary/vocabulary packs use StaleWhileRevalidate runtimeCaching below!
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}', 'packs/v6/manifest.json'],
+        // Keep atomic precache ultra-lean (app shell + V8 manifest);
+        // large data/dictionary/vocabulary packs use StaleWhileRevalidate runtimeCaching below!
+        globPatterns: ['**/*.{js,css,html,svg,png,ico,webmanifest}', 'packs/v8/manifest.json'],
         globIgnores: ['**/404.html', '**/wasm/**', '**/audio/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
@@ -163,9 +163,9 @@ export default defineConfig({
             urlPattern: /\/packs\/.*\.json$/i,
             handler: 'StaleWhileRevalidate',
             options: {
-              cacheName: 'ielts-data-packs-v7',
+              cacheName: 'ielts-data-packs-v8',
               expiration: {
-                maxEntries: 32,
+                maxEntries: 64,
                 maxAgeSeconds: 60 * 60 * 24 * 90,
                 purgeOnQuotaError: true,
               },

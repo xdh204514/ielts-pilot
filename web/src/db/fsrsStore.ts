@@ -1,0 +1,354 @@
+import { createEmptyCard } from 'ts-fsrs';
+import type {
+  CardKind,
+  CardSnapshot,
+  FsrsCardRecord,
+  ListeningItem,
+  ReadingVocabItem,
+  ThemeCollocationItem,
+} from '../types/pack';
+import type { ClinicConsolidationRule, FsrsCardEncounter, FsrsCardTypeV8 } from '../types/v8';
+import { buildClozePattern, db, isListeningLexicalWordItem } from './schema';
+
+export const FSRS_MASTERED_STABILITY_DAYS = 21;
+const MAX_WORD_ENCOUNTERS = 5;
+
+/**
+ * ADR-08: Strict FSRS cardType prefix isolation (`vocab:|spell:|colloc:|root:|rule:|sentence:`).
+ * Prevents homograph collisions between independent English words (`vocab:port`) and roots (`root:port`).
+ */
+export function makeFsrsCardId(cardType: FsrsCardTypeV8, rawKey: string): string {
+  const prefix = `${cardType}:`;
+  const cleanKey = rawKey.trim();
+  if (cleanKey.startsWith(prefix)) return cleanKey;
+  return `${prefix}${cleanKey}`;
+}
+
+export function inferCardTypeFromKind(cardKind: CardKind): FsrsCardTypeV8 {
+  switch (cardKind) {
+    case 'listening_spell':
+      return 'spell';
+    case 'writing_collocation':
+      return 'colloc';
+    case 'sentence_build':
+      return 'sentence';
+    case 'root':
+      return 'root';
+    case 'rule':
+    case 'concept':
+      return 'rule';
+    case 'reading_synonym':
+    default:
+      return 'vocab';
+  }
+}
+
+export function serializeEmptyFsrsCard(params: {
+  cardId?: string;
+  itemId: string;
+  source: string;
+  cardType?: FsrsCardTypeV8;
+  snapshot: CardSnapshot;
+  dueOffsetMs?: number;
+  now?: Date;
+}): FsrsCardRecord {
+  const cardType: FsrsCardTypeV8 =
+    params.cardType || inferCardTypeFromKind(params.snapshot.cardKind);
+  const cardId = params.cardId
+    ? makeFsrsCardId(cardType, params.cardId)
+    : makeFsrsCardId(cardType, params.itemId);
+  const empty = createEmptyCard(
+    params.now ?? new Date(Date.now() + (params.dueOffsetMs || 0))
+  );
+
+  return {
+    cardId,
+    itemId: params.itemId,
+    source: params.source,
+    cardType,
+    snapshot: params.snapshot,
+    due: empty.due.getTime(),
+    stability: empty.stability,
+    difficulty: empty.difficulty,
+    elapsed_days: 0,
+    scheduled_days: empty.scheduled_days,
+    learning_steps: empty.learning_steps,
+    reps: empty.reps,
+    lapses: empty.lapses,
+    state: empty.state,
+  };
+}
+
+export async function addOrGetFsrsCard(params: {
+  cardId?: string;
+  itemId: string;
+  source: string;
+  cardType?: FsrsCardTypeV8;
+  snapshot: CardSnapshot;
+  dueOffsetMs?: number;
+  encounter?: Omit<FsrsCardEncounter, 'addedAt'>;
+}): Promise<{ card: FsrsCardRecord; created: boolean }> {
+  const cardType: FsrsCardTypeV8 =
+    params.cardType || inferCardTypeFromKind(params.snapshot.cardKind);
+  const cardId = params.cardId
+    ? makeFsrsCardId(cardType, params.cardId)
+    : makeFsrsCardId(cardType, params.itemId);
+
+  const byPk = await db.fsrsCards.get(cardId);
+  const existing =
+    byPk ||
+    (await db.fsrsCards
+      .where('[cardType+itemId]')
+      .equals([cardType, params.itemId])
+      .first());
+
+  if (existing) {
+    if (params.encounter) {
+      const updated = await appendWordEncounter(existing.cardId, params.encounter);
+      if (updated) return { card: updated, created: false };
+    }
+    return { card: existing, created: false };
+  }
+
+  const initialEncounters = params.encounter
+    ? [{ ...params.encounter, addedAt: Date.now() }]
+    : params.snapshot.encounters;
+
+  const fresh = serializeEmptyFsrsCard({
+    ...params,
+    cardId,
+    cardType,
+    snapshot: {
+      ...params.snapshot,
+      ...(initialEncounters ? { encounters: initialEncounters.slice(-MAX_WORD_ENCOUNTERS) } : {}),
+    },
+  });
+  await db.fsrsCards.put(fresh);
+  return { card: fresh, created: true };
+}
+
+/**
+ * Multi-context "Word Passport": appends up to the 5 most recent real encounters
+ * (NGSL / Reading / FAUSA / BYOC), deduplicated by sentence.
+ */
+export async function appendWordEncounter(
+  cardId: string,
+  encounter: Omit<FsrsCardEncounter, 'addedAt'>
+): Promise<FsrsCardRecord | null> {
+  const card = await db.fsrsCards.get(cardId);
+  if (!card) return null;
+  const cleanSent = encounter.sentence.trim();
+  if (!cleanSent) return card;
+
+  const prev = card.snapshot.encounters || [];
+  if (prev.some((e) => e.sentence.trim().toLowerCase() === cleanSent.toLowerCase())) {
+    return card;
+  }
+  const nextEncounters: FsrsCardEncounter[] = [
+    ...prev,
+    { sourceLabel: encounter.sourceLabel, sentence: cleanSent, addedAt: Date.now() },
+  ].slice(-MAX_WORD_ENCOUNTERS);
+
+  const updated: FsrsCardRecord = {
+    ...card,
+    snapshot: {
+      ...card.snapshot,
+      encounters: nextEncounters,
+    },
+  };
+  await db.fsrsCards.put(updated);
+  return updated;
+}
+
+export async function updateCardMySentence(
+  cardId: string,
+  mySentence: string
+): Promise<FsrsCardRecord | null> {
+  const card = await db.fsrsCards.get(cardId);
+  if (!card) return null;
+  const updated: FsrsCardRecord = {
+    ...card,
+    snapshot: {
+      ...card.snapshot,
+      mySentence: mySentence.trim() || undefined,
+    },
+  };
+  await db.fsrsCards.put(updated);
+  return updated;
+}
+
+export async function enrollUnitToFsrs(
+  tier: 'reading_vocab' | 'listening_spell' | 'collocation',
+  chapterId: string,
+  limit = 25
+): Promise<number> {
+  let added = 0;
+
+  if (tier === 'reading_vocab') {
+    const rows: ReadingVocabItem[] = await db.readingVocabItems
+      .where('chapterId')
+      .equals(chapterId)
+      .toArray();
+    const existingIds = new Set(
+      (await db.fsrsCards.where('cardType').equals('vocab').toArray()).map((c) => c.itemId)
+    );
+    const toAdd: FsrsCardRecord[] = [];
+    for (const row of rows) {
+      if (existingIds.has(row.itemId)) continue;
+      toAdd.push(
+        serializeEmptyFsrsCard({
+          itemId: row.itemId,
+          source: row.chapterTitle || '词汇阶梯',
+          cardType: 'vocab',
+          snapshot: {
+            word: row.word,
+            cardKind: 'reading_synonym',
+            prompt: row.zh,
+            answers: [row.word],
+            phonetic: row.phonetic,
+            pos: row.pos,
+            contextSentence: row.exampleEn || undefined,
+            detail: row.exampleZh || `${row.cefr || ''} 核心词`.trim(),
+          },
+        })
+      );
+      if (toAdd.length >= limit) break;
+    }
+    if (toAdd.length > 0) await db.fsrsCards.bulkPut(toAdd);
+    added = toAdd.length;
+  } else if (tier === 'listening_spell') {
+    const rows: ListeningItem[] = (
+      await db.listeningItems.where('chapterId').equals(chapterId).toArray()
+    ).filter(isListeningLexicalWordItem);
+    const existingIds = new Set(
+      (await db.fsrsCards.where('cardType').equals('spell').toArray()).map((c) => c.itemId)
+    );
+    const toAdd: FsrsCardRecord[] = [];
+    for (const row of rows) {
+      if (existingIds.has(row.itemId)) continue;
+      toAdd.push(
+        serializeEmptyFsrsCard({
+          itemId: row.itemId,
+          source: row.chapterTitle || '听力拼写场景',
+          cardType: 'spell',
+          snapshot: {
+            word: row.word,
+            cardKind: 'listening_spell',
+            prompt: row.zh,
+            answers: row.answers,
+            phonetic: row.phonetic,
+            pos: row.pos,
+            topicTag: row.topicTag,
+            contextSentence:
+              row.contextBefore || row.contextAfter
+                ? `${row.contextBefore} ________ ${row.contextAfter}`.trim()
+                : undefined,
+            detail: row.chapterTitle,
+          },
+        })
+      );
+      if (toAdd.length >= limit) break;
+    }
+    if (toAdd.length > 0) await db.fsrsCards.bulkPut(toAdd);
+    added = toAdd.length;
+  } else if (tier === 'collocation') {
+    const rows: ThemeCollocationItem[] = await db.collocationItems
+      .where('chapterId')
+      .equals(chapterId)
+      .toArray();
+    const existingIds = new Set(
+      (await db.fsrsCards.where('cardType').equals('colloc').toArray()).map((c) => c.itemId)
+    );
+    const toAdd: FsrsCardRecord[] = [];
+    for (const row of rows) {
+      if (existingIds.has(row.itemId)) continue;
+      toAdd.push(
+        serializeEmptyFsrsCard({
+          itemId: row.itemId,
+          source: row.chapterTitle || '高频词伙',
+          cardType: 'colloc',
+          snapshot: {
+            word: row.phrase,
+            cardKind: 'writing_collocation',
+            prompt: row.zh,
+            answers: [row.phrase],
+            clozePattern: buildClozePattern(row.phrase),
+            topicTag: row.topicTag,
+            detail: row.chapterTitle,
+          },
+        })
+      );
+      if (toAdd.length >= limit) break;
+    }
+    if (toAdd.length > 0) await db.fsrsCards.bulkPut(toAdd);
+    added = toAdd.length;
+  }
+
+  return added;
+}
+
+/**
+ * AtomUnitPlayer Step 3 mandatory consolidation:
+ * Enrolls 1~2 explicit rule/root concept cards into FSRS (`rule:<atomId>:<ruleIdx>` or `root:<rootId>`)
+ * so they reuse `ConceptCardReviewStage` directly (ADR-08).
+ */
+export async function enrollClinicRuleCards(params: {
+  atomId: string;
+  badgeTitle: string;
+  cardType?: 'rule' | 'root';
+  rules: readonly ClinicConsolidationRule[];
+}): Promise<number> {
+  const type: 'rule' | 'root' = params.cardType || 'rule';
+  let createdCount = 0;
+
+  for (const r of params.rules.slice(0, 2)) {
+    const key = type === 'root' ? params.atomId.replace(/^atom:root:/, '') : `${params.atomId}:${r.ruleIdx}`;
+    const res = await addOrGetFsrsCard({
+      cardId: makeFsrsCardId(type, key),
+      itemId: key,
+      source: params.badgeTitle,
+      cardType: type,
+      snapshot: {
+        word: r.headline,
+        cardKind: type,
+        prompt: r.question,
+        answers: [r.options[r.correctIndex] || r.options[0]],
+        atomId: params.atomId,
+        conceptBadge: params.badgeTitle,
+        headline: r.headline,
+        question: r.question,
+        options: r.options,
+        correctIndex: r.correctIndex,
+        why: r.why,
+      },
+    });
+    if (res.created) createdCount++;
+  }
+  return createdCount;
+}
+
+/** Indexed due query (strictly avoids full-table scan per Guardrails §2.3) */
+export async function getDueFsrsStats(nowMs: number = Date.now()): Promise<{
+  total: number;
+  concept: number;
+  byType: Record<FsrsCardTypeV8, number>;
+}> {
+  const list = await db.fsrsCards.where('due').belowOrEqual(nowMs).toArray();
+  const byType: Record<FsrsCardTypeV8, number> = {
+    vocab: 0,
+    spell: 0,
+    colloc: 0,
+    root: 0,
+    rule: 0,
+    sentence: 0,
+  };
+  let concept = 0;
+  for (const c of list) {
+    const t = c.cardType || inferCardTypeFromKind(c.snapshot.cardKind);
+    byType[t] = (byType[t] || 0) + 1;
+    if (t === 'root' || t === 'rule' || c.snapshot.cardKind === 'concept') {
+      concept++;
+    }
+  }
+  return { total: list.length, concept, byType };
+}

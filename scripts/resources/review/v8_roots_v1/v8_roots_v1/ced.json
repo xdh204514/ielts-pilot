@@ -1,0 +1,16 @@
+{
+  "itemId": "ced",
+  "contentHash": "a6b06c92179121ba8a4a5768de216f187112a7a32503d7b5efd02befbe3851f1",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

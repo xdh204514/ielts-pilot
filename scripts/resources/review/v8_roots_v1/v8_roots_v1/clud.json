@@ -1,0 +1,16 @@
+{
+  "itemId": "clud",
+  "contentHash": "78833f27d565fe9b2f53e99f5920f6dd9a479632c914e65708eef12d345cfa09",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

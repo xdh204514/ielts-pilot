@@ -14,23 +14,24 @@ import {
 const VAULT_STORAGE_KEY_V7 = 'ielts_pilot_vault_v7';
 const LEGACY_VAULT_KEY_V3 = 'ielts_pilot_vault_v3';
 
-// E7: Empirically verified CORS-passing presets ordered:
-//  1) Free domestic CORS-verified (SiliconFlow, Moonshot/Kimi; Zhipu excluded due to missing CORS allow-origin header)
-//  2) DeepSeek ("付费，便宜")
-//  3) Custom / Local Ollama
-//  4) Gemini & OpenRouter ("需要境外网络")
+// V8.0 Domestic-first CORS-passing BYOK presets:
+//  1) Primary domestic recommendations: Alibaba DashScope (qwen-plus), DeepSeek, SiliconFlow (free tier), Moonshot
+//  2) Custom / Local Ollama
+//  3) Foreign network presets: Gemini Flash & OpenRouter
 export type ByokVendorId =
+  | 'dashscope'
+  | 'deepseek'
   | 'siliconflow'
   | 'moonshot'
-  | 'deepseek'
   | 'custom'
   | 'gemini'
   | 'openrouter';
 
 export const BYOK_VENDOR_ORDER: readonly ByokVendorId[] = [
+  'dashscope',
+  'deepseek',
   'siliconflow',
   'moonshot',
-  'deepseek',
   'custom',
   'gemini',
   'openrouter',
@@ -55,6 +56,16 @@ export const VENDOR_PRESETS: Record<
   ByokVendorId,
   { label: string; baseUrl: string; defaultModel: string; requiresForeignNetwork?: boolean }
 > = {
+  dashscope: {
+    label: '阿里云百炼 DashScope（国内直连 · 推荐主力）',
+    baseUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+    defaultModel: 'qwen-plus',
+  },
+  deepseek: {
+    label: 'DeepSeek 官方 API（国内直连 · 推荐主力）',
+    baseUrl: 'https://api.deepseek.com/v1',
+    defaultModel: 'deepseek-chat',
+  },
   siliconflow: {
     label: '硅基流动 SiliconFlow（国内直连 · 含免费模型）',
     baseUrl: 'https://api.siliconflow.cn/v1',
@@ -64,11 +75,6 @@ export const VENDOR_PRESETS: Record<
     label: 'Kimi / Moonshot（国内直连 · 新号赠免费额度）',
     baseUrl: 'https://api.moonshot.cn/v1',
     defaultModel: 'moonshot-v1-8k',
-  },
-  deepseek: {
-    label: 'DeepSeek 官方 API（国内直连 · 付费，便宜）',
-    baseUrl: 'https://api.deepseek.com/v1',
-    defaultModel: 'deepseek-chat',
   },
   custom: {
     label: '自定义兼容端点（如本机免费 Ollama）',
@@ -319,7 +325,7 @@ export async function buildDailyCoachPromptForClipboard(): Promise<string> {
 
   return [
     '你是一位严谨温和的雅思私教。请根据以下学员本地学习统计，输出明日靶向排课 JSON（只输出纯 JSON 对象，不要多余解释）：',
-    `- 目标分数: ${profile?.targetPreset || '6.5'}`,
+    `- 目标档位: ${profile?.targetLevel || 'ielts_65_70'}${profile?.pureEnglishMode ? ' (纯英语模式)' : ''}`,
     `- 今日到期锁定 FSRS 卡数 (不可削减): ${dueCount}`,
     `- 近 30 天衰减加权错因统计: ${JSON.stringify(ledger.counts)}`,
     `- 题库可用听力标签及题量: ${JSON.stringify(inventory.listenTagCounts)}`,
@@ -512,25 +518,53 @@ export async function runDirectApiSpeakingReview(params: {
   return parseDirtySpeakingReviewText(rawReply);
 }
 
-// ==================== Grounded Zero-Base Slide Tutor Follow-Up ====================
-export interface SlideTutorAskParams {
-  lessonTitle: string;
-  headline: string;
-  explanation: string;
+// ==================== Grounded Contextual Micro-Tutor (V8 ADR-11) ====================
+export type ContextualTutorScene =
+  | 'clinic_diagram'
+  | 'clinic_wrong'
+  | 'sentences_revealed'
+  | 'ielts_review'
+  | 'guide_card'
+  | 'byoc_syntax';
+
+export interface ContextualTutorAskParams {
+  scene: ContextualTutorScene;
+  title: string;
+  content: string;
   exampleSentence?: string;
+  userAnswer?: string;
+  officialExplanation?: string;
   plainAnalogy?: string;
   stepByStep?: string[];
+  priorTurn?: { q: string; a: string };
   question: string;
 }
 
-export function buildSlideTutorSlideContext(params: Omit<SlideTutorAskParams, 'question'>): string {
+const SCENE_LABELS: Record<ContextualTutorScene, string> = {
+  clinic_diagram: '英语基础诊所 · 图解理解',
+  clinic_wrong: '英语基础诊所 · 错题复盘',
+  sentences_revealed: '百句长难句 · 拆解复盘',
+  ielts_review: '雅思实战 · 交卷错题解析',
+  guide_card: '雅思极简考法卡',
+  byoc_syntax: '个人语料 · 长难句拆解',
+};
+
+export function buildContextualTutorContext(
+  params: Omit<ContextualTutorAskParams, 'question'>
+): string {
   const lines = [
-    `所属课程：${params.lessonTitle}`,
-    `当前知识点：${params.headline}`,
-    `教材核心讲解：${params.explanation}`,
+    `当前场景：${SCENE_LABELS[params.scene] || params.scene}`,
+    `当前要点：${params.title}`,
+    `核心内容：${params.content}`,
   ];
   if (params.exampleSentence) {
-    lines.push(`结构例句：${params.exampleSentence}`);
+    lines.push(`示例原句：${params.exampleSentence}`);
+  }
+  if (params.userAnswer) {
+    lines.push(`学员作答：${params.userAnswer}`);
+  }
+  if (params.officialExplanation) {
+    lines.push(`标准解析：${params.officialExplanation}`);
   }
   if (params.plainAnalogy) {
     lines.push(`白话比喻锚点：${params.plainAnalogy}`);
@@ -538,44 +572,47 @@ export function buildSlideTutorSlideContext(params: Omit<SlideTutorAskParams, 'q
   if (params.stepByStep && params.stepByStep.length > 0) {
     lines.push(`拆解步骤：\n- ${params.stepByStep.join('\n- ')}`);
   }
+  if (params.priorTurn) {
+    lines.push(`上一轮追问：${params.priorTurn.q}\n上一轮解答：${params.priorTurn.a}`);
+  }
   return lines.join('\n');
 }
 
-export function buildSlideTutorClipboardPrompt(params: SlideTutorAskParams): string {
+export function buildContextualTutorClipboardPrompt(params: ContextualTutorAskParams): string {
   return [
-    '你是一位极度耐心、擅长给英语零基础小白讲课的雅思辅导助教。',
-    '请严格基于下方【当前教案卡片】，禁用生硬语言学术语，用大白话生活比喻和初一难度小例子（每个英文词旁附中文意思），帮我解答最下方的问题：',
+    '你是一位极度耐心、擅长给英语在职复健与雅思备考学员讲课的辅导助教。',
+    '请严格基于下方【当前学习上下文】，禁用生硬语言学术语，用大白话生活比喻和简单小例子（每个英文词旁附中文意思），控制在 180 字以内帮我解答最下方的问题：',
     '',
-    '【当前教案卡片】',
-    buildSlideTutorSlideContext(params),
+    '【当前学习上下文】',
+    buildContextualTutorContext(params),
     '',
     `【我的疑问】：${params.question}`,
   ].join('\n');
 }
 
-export async function askSlideTutor(
-  params: SlideTutorAskParams
+export async function askContextualTutor(
+  params: ContextualTutorAskParams
 ): Promise<{ answer: string; sourceLabel: string }> {
-  const slideContext = buildSlideTutorSlideContext(params);
+  const slideContext = buildContextualTutorContext(params);
 
-  // 1. Prefer user's own configured & unlocked BYOK key if available
+  // 1. Layer 1: User's own configured & unlocked BYOK key (DashScope / DeepSeek / SiliconFlow / etc.)
   if (isByokConfigured() && isVaultSessionUnlocked()) {
     const systemPrompt = [
-      '你是一位极度耐心、擅长给英语零基础小白讲课的雅思辅导助教。',
-      '请严格只依据下方提供的【本卡标准讲义】回答学员的追问，绝对禁止编造讲义之外的语音或语法规则！',
+      '你是一位极度耐心、擅长给成年复健与雅思备考学员讲课的辅导助教。',
+      '请严格只依据下方提供的【当前学习上下文】回答学员的追问，绝对禁止编造上下文之外的语音、词源或语法规则！',
       '回答铁律：',
       '1. 禁用生硬语言学术语，必须用大白话和生活比喻解释；',
-      '2. 举英文小例子只能用初一难度基础词，且每个英文词旁边必须括注中文意思；',
-      '3. 控制在 180 字以内，分 2~3 行清爽作答，直接切入问题，不要客套寒暄。',
+      '2. 举英文小例子只能用基础高频词，且每个英文词旁边必须括注中文意思；',
+      '3. 严格控制在 180 字以内，分 2~3 行清爽作答，直接切入问题，不要客套寒暄。',
       '',
-      '【本卡标准讲义】',
+      '【当前学习上下文】',
       slideContext,
     ].join('\n');
     const answer = await callOpenAiCompatible(systemPrompt, params.question);
     return { answer: answer.trim(), sourceLabel: '个人直连模型' };
   }
 
-  // 2. Try zero-config Cloudflare Pages Edge Function (/api/tutor; cross-origin fallback on github.io mirror)
+  // 2. Layer 2: Zero-cost Cloudflare Pages Edge Function (/api/tutor; cross-origin fallback on github.io mirror)
   const edgeOrigin =
     typeof window !== 'undefined' && window.location?.hostname?.toLowerCase().endsWith('github.io')
       ? 'https://ielts.204514.xyz'
@@ -600,10 +637,57 @@ export async function askSlideTutor(
       }
     }
   } catch {
-    // Fall through to copy/BYOK guidance
+    // Fall through to Layer 3 clipboard guidance
   } finally {
     if (timer !== null) clearTimeout(timer);
   }
 
   throw new Error('TUTOR_FALLBACK_COPY');
+}
+
+export interface SlideTutorAskParams {
+  lessonTitle: string;
+  headline: string;
+  explanation: string;
+  exampleSentence?: string;
+  plainAnalogy?: string;
+  stepByStep?: string[];
+  question: string;
+}
+
+export function buildSlideTutorSlideContext(params: Omit<SlideTutorAskParams, 'question'>): string {
+  return buildContextualTutorContext({
+    scene: 'guide_card',
+    title: `${params.lessonTitle} · ${params.headline}`,
+    content: params.explanation,
+    exampleSentence: params.exampleSentence,
+    plainAnalogy: params.plainAnalogy,
+    stepByStep: params.stepByStep,
+  });
+}
+
+export function buildSlideTutorClipboardPrompt(params: SlideTutorAskParams): string {
+  return buildContextualTutorClipboardPrompt({
+    scene: 'guide_card',
+    title: `${params.lessonTitle} · ${params.headline}`,
+    content: params.explanation,
+    exampleSentence: params.exampleSentence,
+    plainAnalogy: params.plainAnalogy,
+    stepByStep: params.stepByStep,
+    question: params.question,
+  });
+}
+
+export async function askSlideTutor(
+  params: SlideTutorAskParams
+): Promise<{ answer: string; sourceLabel: string }> {
+  return await askContextualTutor({
+    scene: 'guide_card',
+    title: `${params.lessonTitle} · ${params.headline}`,
+    content: params.explanation,
+    exampleSentence: params.exampleSentence,
+    plainAnalogy: params.plainAnalogy,
+    stepByStep: params.stepByStep,
+    question: params.question,
+  });
 }

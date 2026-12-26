@@ -1,0 +1,44 @@
+{
+  "itemId": "spect",
+  "contentHash": "6515b92ac06e61d0d694c06084ca3a23148538c12ccf62cb44e3f4fb794e6f01",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词根切分与前缀释义准确，例句自然地道，选项单一明确且无剧透提示。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "spect",
+            "reasons": [
+              "词根切分与前缀释义准确，例句自然地道，选项单一明确且无剧透提示。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

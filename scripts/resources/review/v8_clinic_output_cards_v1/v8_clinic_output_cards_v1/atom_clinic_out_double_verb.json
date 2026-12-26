@@ -1,0 +1,169 @@
+{
+  "itemId": "atom:clinic:out_double_verb",
+  "contentHash": "61ba9d0d67489623bcff9e306e92cd591d2aaf4655cbb3260857ffc005134c74",
+  "riskLevel": "high",
+  "category": "v8_clinic_output_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "[Upfront spoiler] consolidationRules[0].headline (\"表存在用 there be，一句只留一个当家动词\") and consolidationRules[1].headline (\"形容词前必加 be，情态动词后只接原形\") state the exact tested answers upfront before the learner chooses an option, violating zero-upfront-spoiler rules and defeating FSRS active recall (Rule 2 directly reveals both tested fixes: be before an adjective and base verb after a modal).",
+            "[Distractor/hint mismatch & spoiler] In out_double_verb_q1, the hint tells learners to check singular/plural agreement (\"还要核对后面名词的单复数\"), yet there is no \"There is\" distractor among [\"There have\", \"There are\", \"There has\"]. In out_double_verb_q6, the hint (\"前面别多加辅助动词造成打架，也别拿只修饰形容词的‘非常’去配它\") explicitly rules out both distractors (\"am\" and \"very\") rather than offering a heuristic prompt."
+          ],
+          "fix": "1. Replace both consolidationRules headlines with spoiler-free topic labels (e.g., Rule 1: \"铁律 1 · 存在句与单一谓语判断\"; Rule 2: \"铁律 2 · 形容词句与情态动词搭配\"). 2. In out_double_verb_q1, replace distractor \"There has\" with \"There is\" (and update the explanation to note singular/plural disagreement with \"several public parks\") so the three options test both Chinese transfer (\"There have\") and number agreement (\"There is\" vs \"There are\"), matching the hint. 3. Rewrite out_double_verb_q6 hint as a heuristic cue without directly ruling out both distractors, e.g., \"先判断‘同意’在英文里能不能独立充当当家动词，再想想修饰动词程度应该搭配哪类副词。\"",
+          "model": "inherit",
+          "tokens": 419,
+          "raw": {
+            "fix": "1. Replace both consolidationRules headlines with spoiler-free topic labels (e.g., Rule 1: \"铁律 1 · 存在句与单一谓语判断\"; Rule 2: \"铁律 2 · 形容词句与情态动词搭配\"). 2. In out_double_verb_q1, replace distractor \"There has\" with \"There is\" (and update the explanation to note singular/plural disagreement with \"several public parks\") so the three options test both Chinese transfer (\"There have\") and number agreement (\"There is\" vs \"There are\"), matching the hint. 3. Rewrite out_double_verb_q6 hint as a heuristic cue without directly ruling out both distractors, e.g., \"先判断‘同意’在英文里能不能独立充当当家动词，再想想修饰动词程度应该搭配哪类副词。\"",
+            "id": "atom:clinic:out_double_verb",
+            "reasons": [
+              "[Upfront spoiler] consolidationRules[0].headline (\"表存在用 there be，一句只留一个当家动词\") and consolidationRules[1].headline (\"形容词前必加 be，情态动词后只接原形\") state the exact tested answers upfront before the learner chooses an option, violating zero-upfront-spoiler rules and defeating FSRS active recall (Rule 2 directly reveals both tested fixes: be before an adjective and base verb after a modal).",
+              "[Distractor/hint mismatch & spoiler] In out_double_verb_q1, the hint tells learners to check singular/plural agreement (\"还要核对后面名词的单复数\"), yet there is no \"There is\" distractor among [\"There have\", \"There are\", \"There has\"]. In out_double_verb_q6, the hint (\"前面别多加辅助动词造成打架，也别拿只修饰形容词的‘非常’去配它\") explicitly rules out both distractors (\"am\" and \"very\") rather than offering a heuristic prompt."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "All correct examples, filled sentences, and consolidation rules are grammatically sound and read as natural British academic English ('city centre', 'public transport', 'local bus services', 'renewable energy programmes', 'local councils') with clean punctuation and no hint spoilers or distractor ambiguity."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_double_verb",
+            "reasons": [
+              "All correct examples, filled sentences, and consolidation rules are grammatically sound and read as natural British academic English ('city centre', 'public transport', 'local bus services', 'renewable energy programmes', 'local councils') with clean punctuation and no hint spoilers or distractor ambiguity."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Upfront FSRS spoilers in both consolidationRules headlines: ruleIdx 1 (\"表存在用 there be，一句只留一个当家动词\") directly eliminates \"There have\" and \"There are ... work\", and ruleIdx 2 (\"形容词前必加 be，情态动词后只接原形\") literally states both answers upfront (and overgeneralizes \"形容词前必加 be\" without noting predicate position). Rule 1 question also reverts to grammar jargon \"一句一谓语\" instead of the card's own \"当家动词\".",
+            "Answer-leaking hints in 5 of 7 questions explicitly cross out both distractors instead of prompting recall: out_double_verb_q1 (\"不能按中文直译借用表示“拥有”的动词\" eliminates both \"There have\" and \"There has\", while \"核对单复数\" is untested because there is no \"There is\" distractor), q3 (\"不能直接裸拼\" + \"不能在连接小词后面再画蛇添足地变形\" kills both distractors), q4 (\"必须保持最原始的形态，既不加单三尾缀，也不变成进行形态\" gives the full answer key and uses jargon \"单三尾缀\"), q6 (\"前面别多加辅助动词\" + \"别拿只修饰形容词的‘非常’\" kills both distractors), and q7 (\"选用表方式的介词，并把后面的动词降级变形\" dictates \"by reducing\")."
+          ],
+          "fix": "1. Rewrite both consolidationRules headlines so they name the checkpoint without leaking the rule/answer upfront (e.g. ruleIdx 1: \"铁律 1 · 存在句与单句动词数自检\"; ruleIdx 2: \"铁律 2 · 形容词句与情态动词搭配自检\"), and change \"一句一谓语\" in ruleIdx 1 question to \"一句一个当家动词\" to match the card's plain terminology.\n2. Replace answer-leaking hints with Socratic questions that do not cross out both distractors:\n   - out_double_verb_q1: Also replace distractor \"There has\" with \"There is\" so singular/plural is genuinely tested, and rewrite hint to \"先回忆英文表达“某处存在某物”的固定开头，再看后面的名词是单数还是复数。\"\n   - out_double_verb_q3: Rewrite hint to \"句中已有主动作 want，后面再接目标动作时，想想两动词中间该怎么过渡、后面的动词还要不要变形。\"\n   - out_double_verb_q4: Rewrite hint to \"主语虽是单数，但前面已经有了情态动词 should；想想情态动词后面紧跟的动作该保持什么形态。\" (also removes \"单三尾缀\" jargon).\n   - out_double_verb_q6: Rewrite hint to \"先确认“同意”在英文里本身是动词还是形容词，再想想修饰它的程度词和前面的动词该怎么配。\"\n   - out_double_verb_q7: Rewrite hint to \"句中已有主动作 can improve，想引出“通过某种方式”的第二个动作时，先选准表示方式的引导词，再检查它后面动词的形态。\"",
+          "model": "inherit",
+          "tokens": 481,
+          "raw": {
+            "fix": "1. Rewrite both consolidationRules headlines so they name the checkpoint without leaking the rule/answer upfront (e.g. ruleIdx 1: \"铁律 1 · 存在句与单句动词数自检\"; ruleIdx 2: \"铁律 2 · 形容词句与情态动词搭配自检\"), and change \"一句一谓语\" in ruleIdx 1 question to \"一句一个当家动词\" to match the card's plain terminology.\n2. Replace answer-leaking hints with Socratic questions that do not cross out both distractors:\n   - out_double_verb_q1: Also replace distractor \"There has\" with \"There is\" so singular/plural is genuinely tested, and rewrite hint to \"先回忆英文表达“某处存在某物”的固定开头，再看后面的名词是单数还是复数。\"\n   - out_double_verb_q3: Rewrite hint to \"句中已有主动作 want，后面再接目标动作时，想想两动词中间该怎么过渡、后面的动词还要不要变形。\"\n   - out_double_verb_q4: Rewrite hint to \"主语虽是单数，但前面已经有了情态动词 should；想想情态动词后面紧跟的动作该保持什么形态。\" (also removes \"单三尾缀\" jargon).\n   - out_double_verb_q6: Rewrite hint to \"先确认“同意”在英文里本身是动词还是形容词，再想想修饰它的程度词和前面的动词该怎么配。\"\n   - out_double_verb_q7: Rewrite hint to \"句中已有主动作 can improve，想引出“通过某种方式”的第二个动作时，先选准表示方式的引导词，再检查它后面动词的形态。\"",
+            "id": "atom:clinic:out_double_verb",
+            "reasons": [
+              "Upfront FSRS spoilers in both consolidationRules headlines: ruleIdx 1 (\"表存在用 there be，一句只留一个当家动词\") directly eliminates \"There have\" and \"There are ... work\", and ruleIdx 2 (\"形容词前必加 be，情态动词后只接原形\") literally states both answers upfront (and overgeneralizes \"形容词前必加 be\" without noting predicate position). Rule 1 question also reverts to grammar jargon \"一句一谓语\" instead of the card's own \"当家动词\".",
+              "Answer-leaking hints in 5 of 7 questions explicitly cross out both distractors instead of prompting recall: out_double_verb_q1 (\"不能按中文直译借用表示“拥有”的动词\" eliminates both \"There have\" and \"There has\", while \"核对单复数\" is untested because there is no \"There is\" distractor), q3 (\"不能直接裸拼\" + \"不能在连接小词后面再画蛇添足地变形\" kills both distractors), q4 (\"必须保持最原始的形态，既不加单三尾缀，也不变成进行形态\" gives the full answer key and uses jargon \"单三尾缀\"), q6 (\"前面别多加辅助动词\" + \"别拿只修饰形容词的‘非常’\" kills both distractors), and q7 (\"选用表方式的介词，并把后面的动词降级变形\" dictates \"by reducing\")."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Grammar rules are accurate and clearly scoped for Chinese IELTS learners: existential 'there be' vs 'there have', mandatory copula 'be' before predicative adjectives, demoting/linking a second verb via 'to do'/'-ing'/relative clause/coordinator, bare infinitives after central modals (can/should/may/must/will), and 'strongly agree' vs 'very agree'/'am agree'.",
+            "All 7 questions and 2 consolidation rules have a single unambiguous Band 9 British English answer, with correctIndex aligned accurately to options and explanations; all sentences are directly relevant to IELTS Task 2 / workplace topics (en-GB spelling such as 'city centre' and 'programmes').",
+            "Distractors are well-balanced in length and target genuine Chinese-learner errors without ambiguity; hints are strictly heuristic and leak zero answer words or option keywords; diagram explanation is concise and within the 120-character limit."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 262,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_double_verb",
+            "reasons": [
+              "Grammar rules are accurate and clearly scoped for Chinese IELTS learners: existential 'there be' vs 'there have', mandatory copula 'be' before predicative adjectives, demoting/linking a second verb via 'to do'/'-ing'/relative clause/coordinator, bare infinitives after central modals (can/should/may/must/will), and 'strongly agree' vs 'very agree'/'am agree'.",
+              "All 7 questions and 2 consolidation rules have a single unambiguous Band 9 British English answer, with correctIndex aligned accurately to options and explanations; all sentences are directly relevant to IELTS Task 2 / workplace topics (en-GB spelling such as 'city centre' and 'programmes').",
+              "Distractors are well-balanced in length and target genuine Chinese-learner errors without ambiguity; hints are strictly heuristic and leak zero answer words or option keywords; diagram explanation is concise and within the 120-character limit."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Verbatim Step 1 -> Step 2 answer leaks on 3 of 7 questions: `diagram.rightExample` gives `is very convenient` (repeated verbatim in Q2 with the same public-transport topic and `very convenient` trap), `staticGuide.commonQuestions[2]` gives `The government should invest` with `s`/`ing` warnings (repeated word-for-word in Q4 including the exact subject `The government`), and `staticGuide.commonQuestions[0]` gives `I strongly agree` vs `I very agree` / `I am agree` (repeated word-for-word in Q6). Learners can match memorized strings from 30 seconds earlier instead of transferring the rule to new contexts.",
+            "Upfront diagnostic spoilers in always-visible `prompt`s: Q2's prompt (\"避免出现“缺少当家动词”的错误\") immediately eliminates `very convenient` before the learner reads the sentence or opens the hint; Q1's prompt (\"选出符合英文“存在”表达的一项\") hands away the existence-vs-possession distinction upfront (also making the first half of `q1.hint` redundant); Q7's prompt (\"正确引入表示“方式”的第二个动作\") announces the manner logic upfront, prematurely ruling out `and reducing`."
+          ],
+          "fix": "1. Decouple Step 1 examples from Step 2 quiz targets so Q2, Q4, and Q6 test genuine transfer instead of verbatim recall:\n   - Q2: Keep `is very convenient` in the diagram and replace Q2 with a fresh topic/adjective (e.g., sentence: \"For older residents, the new community clinic ____ and reduces travel time to hospital.\", options: [\"very accessible\", \"be very accessible\", \"is very accessible\"]).\n   - Q4: Keep `The government should invest` in `commonQuestions[2]` and switch Q4 to a fresh singular subject, modal, and verb (e.g., sentence: \"Every local authority ____ more affordable housing for young key workers.\", options: [\"must builds\", \"must build\", \"must building\"]).\n   - Q6: Keep the authentic `I very agree / I am agree` FAQ in `commonQuestions[0]` and test transfer on a different IELTS stance verb in Q6 (e.g., sentence: \"I ____ the council's plan to pedestrianise the historic high street.\", options: [\"strongly support\", \"very support\", \"am strongly support\"]), updating `hint` and `explanation` accordingly.\n2. Remove upfront diagnostic spoilers from the always-visible `prompt`s of Q1, Q2, and Q7 so learners diagnose the error themselves (leaving diagnostic nudges inside the hidden `hint`):\n   - Q1 `prompt`: \"补全下面描述城市设施的句子，选出语法正确的一项。\"\n   - Q2 `prompt`: \"补全下面评价社区服务的句子，选出语法正确的一项。\"\n   - Q7 `prompt`: \"补全下面关于城市空气治理的句子，使前后动作衔接自然且语法正确。\"",
+          "model": "inherit",
+          "tokens": 702,
+          "raw": {
+            "fix": "1. Decouple Step 1 examples from Step 2 quiz targets so Q2, Q4, and Q6 test genuine transfer instead of verbatim recall:\n   - Q2: Keep `is very convenient` in the diagram and replace Q2 with a fresh topic/adjective (e.g., sentence: \"For older residents, the new community clinic ____ and reduces travel time to hospital.\", options: [\"very accessible\", \"be very accessible\", \"is very accessible\"]).\n   - Q4: Keep `The government should invest` in `commonQuestions[2]` and switch Q4 to a fresh singular subject, modal, and verb (e.g., sentence: \"Every local authority ____ more affordable housing for young key workers.\", options: [\"must builds\", \"must build\", \"must building\"]).\n   - Q6: Keep the authentic `I very agree / I am agree` FAQ in `commonQuestions[0]` and test transfer on a different IELTS stance verb in Q6 (e.g., sentence: \"I ____ the council's plan to pedestrianise the historic high street.\", options: [\"strongly support\", \"very support\", \"am strongly support\"]), updating `hint` and `explanation` accordingly.\n2. Remove upfront diagnostic spoilers from the always-visible `prompt`s of Q1, Q2, and Q7 so learners diagnose the error themselves (leaving diagnostic nudges inside the hidden `hint`):\n   - Q1 `prompt`: \"补全下面描述城市设施的句子，选出语法正确的一项。\"\n   - Q2 `prompt`: \"补全下面评价社区服务的句子，选出语法正确的一项。\"\n   - Q7 `prompt`: \"补全下面关于城市空气治理的句子，使前后动作衔接自然且语法正确。\"",
+            "id": "atom:clinic:out_double_verb",
+            "reasons": [
+              "Verbatim Step 1 -> Step 2 answer leaks on 3 of 7 questions: `diagram.rightExample` gives `is very convenient` (repeated verbatim in Q2 with the same public-transport topic and `very convenient` trap), `staticGuide.commonQuestions[2]` gives `The government should invest` with `s`/`ing` warnings (repeated word-for-word in Q4 including the exact subject `The government`), and `staticGuide.commonQuestions[0]` gives `I strongly agree` vs `I very agree` / `I am agree` (repeated word-for-word in Q6). Learners can match memorized strings from 30 seconds earlier instead of transferring the rule to new contexts.",
+              "Upfront diagnostic spoilers in always-visible `prompt`s: Q2's prompt (\"避免出现“缺少当家动词”的错误\") immediately eliminates `very convenient` before the learner reads the sentence or opens the hint; Q1's prompt (\"选出符合英文“存在”表达的一项\") hands away the existence-vs-possession distinction upfront (also making the first half of `q1.hint` redundant); Q7's prompt (\"正确引入表示“方式”的第二个动作\") announces the manner logic upfront, prematurely ruling out `and reducing`."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Diagram headline, red/green contrast, and <=120-char explanation immediately explain Chinese L1 interference ('有人住'/'很方便') using intuitive, jargon-free framing ('当家动词') instead of heavy grammar terminology.",
+            "Static guide's car-and-driver analogy ('正驾驶'/'乘客'/'后座'/'助力器'), 3-step checklist, and Q&As directly resolve classic B1->B2 Chinese learner errors ('I very agree / I am agree', 'There are ... live', modal + singular subject).",
+            "All 7 questions and 2 consolidation rules use natural British/IELTS contexts with realistic distractors, zero answer spoilers in hints, and clear explanations covering both the correct choice and every distractor."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_double_verb",
+            "reasons": [
+              "Diagram headline, red/green contrast, and <=120-char explanation immediately explain Chinese L1 interference ('有人住'/'很方便') using intuitive, jargon-free framing ('当家动词') instead of heavy grammar terminology.",
+              "Static guide's car-and-driver analogy ('正驾驶'/'乘客'/'后座'/'助力器'), 3-step checklist, and Q&As directly resolve classic B1->B2 Chinese learner errors ('I very agree / I am agree', 'There are ... live', modal + singular subject).",
+              "All 7 questions and 2 consolidation rules use natural British/IELTS contexts with realistic distractors, zero answer spoilers in hints, and clear explanations covering both the correct choice and every distractor."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

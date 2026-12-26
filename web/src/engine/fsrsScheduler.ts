@@ -7,7 +7,13 @@ import type { CardKind, FsrsCardRecord, ReviewLogRecord } from '../types/pack';
 export const MAX_CONCEPT_CARDS_PER_BATCH = 4;
 
 export function isConceptFsrsCard(rec: Pick<FsrsCardRecord, 'cardType' | 'snapshot'>): boolean {
-  return rec.cardType === 'concept' || rec.snapshot.cardKind === 'concept';
+  return (
+    rec.cardType === 'root' ||
+    rec.cardType === 'rule' ||
+    rec.snapshot.cardKind === 'concept' ||
+    rec.snapshot.cardKind === 'root' ||
+    rec.snapshot.cardKind === 'rule'
+  );
 }
 
 export function computeConceptAutoRating(isCorrect: boolean, elapsedMs: number): 1 | 3 | 4 {
@@ -205,7 +211,6 @@ export interface GradeFsrsOptions {
   spellOk?: boolean;
   firstKeyLatencyMs?: number | null;
   isPracticeAhead?: boolean;
-  lessonId?: string;
   lastOptionOrder?: string[];
   now?: Date;
 }
@@ -237,7 +242,6 @@ export async function gradeFsrsCard(
       eventId: reviewEventId,
       cardId: rec.cardId,
       rating: ratingNum,
-      lessonId: options?.lessonId,
       practiceOnly: true,
       clientTs: nowMs,
       synced: 0,
@@ -289,7 +293,6 @@ export async function gradeFsrsCard(
       eventId: reviewEventId,
       cardId: rec.cardId,
       rating: ratingNum,
-      lessonId: options?.lessonId,
       clientTs: nowMs,
       synced: 0,
     });

@@ -1,3 +1,5 @@
+import type { RootLookupEntry, V8RootLookupIndex } from '../types/v8';
+
 export interface LookupDictEntry {
   p?: string; // IPA phonetic, e.g. "/fəˈtɒɡrəfi/"
   s?: string; // Stressed syllable breakdown, e.g. "pho·TOG·ra·phy"
@@ -24,6 +26,7 @@ export interface WordLookupResult {
   cefr: string;
   note: string;
   compoundParts?: Array<{ word: string; pos: string; zh: string }>;
+  rootInfo?: RootLookupEntry;
 }
 
 export interface GlobalWordLookupPayload {
@@ -81,10 +84,69 @@ export function sanitizeLookupToken(raw: string): string {
 
 let cachedDict: LookupDictPack | null = null;
 let inflightLoad: Promise<LookupDictPack> | null = null;
+let cachedRootIndex: V8RootLookupIndex | null = null;
+let inflightRootLoad: Promise<V8RootLookupIndex | null> | null = null;
+let rootIndexInjected = false;
 
 export function injectLookupDictForTests(pack: LookupDictPack | null): void {
   cachedDict = pack;
   inflightLoad = null;
+}
+
+export function injectRootLookupIndexForTests(index: V8RootLookupIndex | null): void {
+  cachedRootIndex = index;
+  inflightRootLoad = null;
+  rootIndexInjected = index !== null;
+}
+
+export async function loadRootLookupIndex(): Promise<V8RootLookupIndex | null> {
+  if (cachedRootIndex) return cachedRootIndex;
+  if (rootIndexInjected) return null;
+  if (inflightRootLoad) return inflightRootLoad;
+  const baseUrl =
+    (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
+  const packUrl = `${baseUrl.endsWith('/') ? baseUrl : baseUrl + '/'}packs/v8/root_lookup_index.json`;
+  inflightRootLoad = fetch(packUrl)
+    .then(async (res) => {
+      if (!res.ok) return null;
+      const data = (await res.json()) as V8RootLookupIndex;
+      if (data && data.families && data.entries) {
+        cachedRootIndex = data;
+        return data;
+      }
+      return null;
+    })
+    .catch(() => null)
+    .finally(() => {
+      inflightRootLoad = null;
+    });
+  return inflightRootLoad;
+}
+
+export function resolveRootInfoSync(
+  word: string,
+  index: V8RootLookupIndex | null
+): RootLookupEntry | undefined {
+  if (!index || !word) return undefined;
+  const clean = word.trim().toLowerCase();
+  const tuple = index.entries[clean];
+  if (!tuple) return undefined;
+  const [rootId, formula] = tuple;
+  const fam = index.families[rootId];
+  if (!fam) return undefined;
+  const siblings = fam.siblings.filter((s) => s.toLowerCase() !== clean).slice(0, 4);
+  return {
+    rootId,
+    root: fam.root,
+    meaningZh: fam.meaningZh,
+    formula,
+    siblings,
+  };
+}
+
+export async function lookupRootInfo(word: string): Promise<RootLookupEntry | undefined> {
+  const index = await loadRootLookupIndex();
+  return resolveRootInfoSync(word, index);
 }
 
 export async function loadLookupDictionary(): Promise<LookupDictPack> {
@@ -309,6 +371,10 @@ export function resolveWordSync(
 export async function lookupEnglishWord(rawToken: string): Promise<WordLookupResult | null> {
   const clean = sanitizeLookupToken(rawToken);
   if (!clean) return null;
-  const dict = await loadLookupDictionary();
-  return resolveWordSync(clean, dict);
+  const [dict, rootIndex] = await Promise.all([loadLookupDictionary(), loadRootLookupIndex()]);
+  const res = resolveWordSync(clean, dict);
+  if (!res) return null;
+  const rootInfo =
+    resolveRootInfoSync(res.headword, rootIndex) || resolveRootInfoSync(clean, rootIndex);
+  return rootInfo ? { ...res, rootInfo } : res;
 }

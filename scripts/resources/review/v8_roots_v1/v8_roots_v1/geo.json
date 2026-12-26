@@ -1,0 +1,44 @@
+{
+  "itemId": "geo",
+  "contentHash": "53ec68df643adb22fec32e467faef31b2e9dac472343fd802b7b536b07a1f777",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词根及后缀学科/人物区分准确，英式拼写自然（centres），题目无剧透或歧义。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "geo",
+            "reasons": [
+              "词根及后缀学科/人物区分准确，英式拼写自然（centres），题目无剧透或歧义。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

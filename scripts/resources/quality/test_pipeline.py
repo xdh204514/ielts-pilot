@@ -181,9 +181,20 @@ class TestPipelinePureHelpers(unittest.TestCase):
         self.assertEqual(sv_50_fail.action, "full_rereview")
 
     def test_stage_audit_sampler_rules(self):
-        # High risk < 20 -> 100% sampled
+        # V8 §8.1 guardrail #3: High risk < 20 that already completed 100% 3-perspective review
+        # (in_batch_sampling_used=False) -> sample 20% (min 3), NOT 100% duplicate audit
         high_14 = [f"w{i}" for i in range(14)]
-        self.assertEqual(len(pl.select_stage_audit_sample(high_14, "high")), 14)
+        self.assertEqual(len(pl.select_stage_audit_sample(high_14, "high")), 3)
+        high_18 = [f"w{i}" for i in range(18)]
+        self.assertEqual(len(pl.select_stage_audit_sample(high_18, "high")), 4)
+        high_2 = [f"w{i}" for i in range(2)]
+        self.assertEqual(len(pl.select_stage_audit_sample(high_2, "high")), 2)
+
+        # Only if in-batch sampling had been used does high risk < 20 fall back to 100% audit
+        self.assertEqual(
+            len(pl.select_stage_audit_sample(high_14, "high", in_batch_sampling_used=True)),
+            14,
+        )
 
         # High risk >= 20 -> 10% clamped to [5, 50]
         high_30 = [f"w{i}" for i in range(30)]

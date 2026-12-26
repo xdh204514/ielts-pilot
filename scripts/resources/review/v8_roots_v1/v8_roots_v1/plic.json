@@ -1,0 +1,44 @@
+{
+  "itemId": "plic",
+  "contentHash": "b5bb9bb63d6b928e8265b6d98cf71a54c468321910dcf43621e376425fe170b2",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "Etymology formulas (`im- + plic + -it`, `ex- + plic + -it`, `com- + plic + -ate`, `re- + plic + -ate`), natural British-friendly IELTS sentences, unambiguous single answers, plausible distractors, plain-Chinese explanations, and non-spoiler hints all meet the spec."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 98,
+          "raw": {
+            "fix": "",
+            "id": "plic",
+            "reasons": [
+              "Etymology formulas (`im- + plic + -it`, `ex- + plic + -it`, `com- + plic + -ate`, `re- + plic + -ate`), natural British-friendly IELTS sentences, unambiguous single answers, plausible distractors, plain-Chinese explanations, and non-spoiler hints all meet the spec."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

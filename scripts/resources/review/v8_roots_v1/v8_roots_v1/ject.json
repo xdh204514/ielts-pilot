@@ -1,0 +1,44 @@
+{
+  "itemId": "ject",
+  "contentHash": "0f019f31d5e0cf68d3dc03c236639dc0e1d1cb72f380245a9a01e830be57f03b",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "构词分析准确，语境贴合雅思学术/公共议题，无剧透或歧义。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "ject",
+            "reasons": [
+              "构词分析准确，语境贴合雅思学术/公共议题，无剧透或歧义。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

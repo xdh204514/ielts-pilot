@@ -1,0 +1,44 @@
+{
+  "itemId": "bio",
+  "contentHash": "a7a5a18c53ead61b22dc78688396768d6090320773592d0f36ce0528f32fb6e0",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "构词拆解与跨词根组合（bio-de-grad-able）准确，例句地道，解析清晰易懂。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "bio",
+            "reasons": [
+              "构词拆解与跨词根组合（bio-de-grad-able）准确，例句地道，解析清晰易懂。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

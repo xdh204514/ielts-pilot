@@ -5,7 +5,7 @@
 ## 1. Project Licensing
 
 - **Application Source Code** (`web/src/**`, `scripts/**`): **MIT License** (see `LICENSE`).
-- **Educational Content & Lexical Packs** (`web/public/packs/**`, `web/public/audio/**`, `scripts/resources/build/**`): **CC BY-SA 4.0** (see `LICENSE-CONTENT`), ensuring full license compatibility with CC BY-SA 4.0 upstream resources (NGSL, NAWL, Octanove C1/C2, Simple English Wikipedia).
+- **Educational Content & Lexical Packs** (`web/public/packs/**`, `web/public/audio/**`, `scripts/resources/build/**`): **CC BY-SA 4.0** (see `LICENSE-CONTENT`), ensuring full license compatibility with CC BY-SA 4.0 upstream resources (NGSL, NAWL, Octanove C1/C2, Simple English Wikipedia, English Wiktionary / Kaikki.org).
 - **AI / Self-Generated Content Disclosure**: Original texts, practice questions, and Chinese definitions authored for this project are explicitly tagged `"origin": "self_generated"` or `"zhSource": "self_generated"` and do **not** claim to be official past papers.
 - **Synthetic Speech Disclosure**: Any pre-generated listening audio produced with Kokoro-82M is tagged `"audioType": "synthetic"` and explicitly labelled **“合成语音（Kokoro）”** in the UI.
 
@@ -16,18 +16,22 @@
 | Origin | Entries |
 |---|---:|
 | `ngsl_1.01` | 2160 |
-| `self_generated` | 1648 |
+| `self_generated` | 1512 |
 | `nawl_1.0` | 1012 |
 | `cefrj_1.5` | 137 |
+| `wiktionary` | 47 |
 | `kokoro_82m` | 10 |
+| `unknown` | 1 |
 
 ### By `source.license`
 
 | License | Entries |
 |---|---:|
-| `CC-BY-SA-4.0` | 4820 |
+| `CC-BY-SA-4.0` | 4678 |
 | `CEFR-J-Citation` | 137 |
+| `CC BY-SA 4.0` | 53 |
 | `Apache-2.0` | 10 |
+| `unknown` | 1 |
 
 ### Phonetic (`ipaSource`) & CEFR (`cefrSource`) Breakdown
 
@@ -50,6 +54,7 @@
 | **VOA Learning English (excluding AP/Reuters wire content)** | Voice of America (U.S. Government Works) | `Public Domain` | [Homepage](https://learningenglish.voanews.com/) · [License](https://www.voanews.com/p/5338.html) | Source material adapted locally into IELTS academic reading passages |
 | **Simple English Wikipedia** | Wikipedia contributors (per-article URL credited in item `source`) | `CC BY-SA 4.0` | [Homepage](https://simple.wikipedia.org/) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | Source material adapted locally into IELTS academic reading passages |
 | **Kokoro-82M TTS** | hexgrad / Kokoro contributors | `Apache-2.0` | [Homepage](https://huggingface.co/hexgrad/Kokoro-82M) · [License](https://www.apache.org/licenses/LICENSE-2.0) | Build-time pre-generated synthetic listening audio sprites (labelled as synthetic speech in UI) |
+| **English Wiktionary (via Kaikki.org Wiktionary Extract)** | Wiktionary contributors & Tatu Ylonen (Kaikki.org) | `CC BY-SA 4.0` | [Homepage](https://en.wiktionary.org/) · [License](https://creativecommons.org/licenses/by-sa/4.0/) | V8.0 45 high-transparency Latin/Greek root family etymology verification (`v8/root_lookup_index.json`, `v8/roots_drills.json`; strictly zero Etymonline) |
 | **Automattic Harper** | Automattic / Harper contributors | `Apache-2.0` | [Homepage](https://github.com/Automattic/harper) · [License](https://github.com/Automattic/harper/blob/master/LICENSE) | Build-time English grammar QC (§9.3) & local writing grammar hints (hints only, no scoring) |
 
 ## 4. Non-Copied Inspiration Disclosures (Zero Code or Data Copied)

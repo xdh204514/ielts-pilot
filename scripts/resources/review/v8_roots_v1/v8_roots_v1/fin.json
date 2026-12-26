@@ -1,0 +1,16 @@
+{
+  "itemId": "fin",
+  "contentHash": "d1df123d45685713beeb7add603d04cefbe1cd91de38cef2cf0d795c1441d6e8",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

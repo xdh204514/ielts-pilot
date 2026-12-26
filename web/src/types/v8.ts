@@ -1,0 +1,360 @@
+import { z } from 'zod';
+import {
+  LessonSlideSchema,
+  PlacementQuestionSchema,
+  ScaffoldedDrillSchema,
+  SlideTutorGuideSchema,
+  StageZeroGuideSchema,
+  ParaphraseUnitSchema,
+  LongSentenceEntrySchema,
+  type AssessmentDimension,
+  type CefrLevelNum,
+  type EstimatedBandV7,
+} from './curriculum';
+import { SourceMetaSchema } from './pack';
+
+// ==================== V8 Global Target & Learner Core ====================
+export const TargetLevelV8Schema = z.enum(['rehab_55', 'ielts_65_70', 'mastery_75_plus']);
+export type TargetLevelV8 = z.infer<typeof TargetLevelV8Schema>;
+
+export const DailyMinutesV8Schema = z.union([
+  z.literal(15),
+  z.literal(30),
+  z.literal(60),
+  z.literal(90),
+]);
+export type DailyMinutesV8 = z.infer<typeof DailyMinutesV8Schema>;
+
+export const AtomDomainSchema = z.enum(['vocab', 'clinic', 'immersion']);
+export type AtomDomain = z.infer<typeof AtomDomainSchema>;
+
+export const AtomStatusSchema = z.enum(['not_started', 'in_progress', 'mastered', 'exempt_by_cat']);
+export type AtomStatus = z.infer<typeof AtomStatusSchema>;
+
+/**
+ * ADR-07: Zero redundant `diagnosticWeakWeight` persisted column;
+ * weak weights are computed in real time from `mistakeLedger(*atomIds)` with 7-day decay.
+ */
+export const AtomProgressRecordSchema = z.object({
+  atomId: z.string().min(1),
+  domain: AtomDomainSchema,
+  status: AtomStatusSchema,
+  masteryScore: z.number().min(0).max(100),
+  attempts: z.number().int().nonnegative(),
+  lastPracticedAt: z.number(),
+  cooldownUntil: z.number().optional(),
+});
+export type AtomProgressRecord = z.infer<typeof AtomProgressRecordSchema>;
+
+export const VocabScreeningRecordSchema = z.object({
+  itemId: z.string().min(1),
+  tier: z.enum(['rehab', 'core', 'mastery']),
+  decision: z.enum(['known', 'forgot']),
+  updatedAt: z.number(),
+});
+export type VocabScreeningRecord = z.infer<typeof VocabScreeningRecordSchema>;
+
+/**
+ * ADR-08: Strict FSRS cardType prefix isolation (`vocab:|spell:|colloc:|root:|rule:|sentence:`).
+ */
+export const FsrsCardTypeV8Schema = z.enum([
+  'vocab',
+  'spell',
+  'colloc',
+  'root',
+  'rule',
+  'sentence',
+]);
+export type FsrsCardTypeV8 = z.infer<typeof FsrsCardTypeV8Schema>;
+
+export const FsrsCardEncounterSchema = z.object({
+  sourceLabel: z.string().min(1),
+  sentence: z.string().min(1),
+  addedAt: z.number(),
+});
+export type FsrsCardEncounter = z.infer<typeof FsrsCardEncounterSchema>;
+
+export interface CatProfileV8 {
+  assessedAt: number;
+  mode: 'cat_assessed' | 'direct_start';
+  dimLevels: Record<AssessmentDimension, CefrLevelNum>;
+  dimScores: Record<AssessmentDimension, number>;
+  estimatedBand: EstimatedBandV7;
+  weakestDimension: AssessmentDimension;
+  exemptedAtomIds: string[];
+}
+
+// ==================== V8 Static Pack Schemas ====================
+export const V8TopicTagEntrySchema = z.object({
+  id: z.string().min(1),
+  label: z.string().min(1),
+  en: z.string().default(''),
+});
+export type V8TopicTagEntry = z.infer<typeof V8TopicTagEntrySchema>;
+
+export const V8ClinicAtomRegistryEntrySchema = z.object({
+  atomId: z.string().min(1),
+  domain: AtomDomainSchema,
+  group: z.enum(['spelling_redline', 'syntax_tree', 'output_redline', 'root_family']),
+  title: z.string().min(1),
+  catExemptDim: z.enum(['vocab', 'grammar', 'listening', 'logic']).optional(),
+  catExemptMinCefr: z.number().int().min(1).max(4).optional(),
+});
+export type V8ClinicAtomRegistryEntry = z.infer<typeof V8ClinicAtomRegistryEntrySchema>;
+
+export const V8ManifestSchema = z.object({
+  packId: z.string().min(1),
+  schemaVersion: z.literal(8),
+  version: z.string().min(1),
+  contentVersions: z.record(z.string(), z.string()),
+  topicTags: z.array(V8TopicTagEntrySchema).default([]),
+  clinicAtomRegistry: z.array(V8ClinicAtomRegistryEntrySchema).default([]),
+  stats: z.record(z.string(), z.unknown()).optional(),
+  source: SourceMetaSchema.optional(),
+});
+export type V8Manifest = z.infer<typeof V8ManifestSchema>;
+
+export const V8CatPlacementPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalQuestions: z.number().int().positive(),
+  questions: z.array(PlacementQuestionSchema).min(12),
+  source: SourceMetaSchema.optional(),
+});
+export type V8CatPlacementPack = z.infer<typeof V8CatPlacementPackSchema>;
+
+export const V8GuideCardSchema = z.object({
+  guideId: z.string().min(1),
+  sourceLessonId: z.string().min(1),
+  sourceLessonTitle: z.string().min(1),
+  order: z.number().int().nonnegative(),
+  badge: z.string(),
+  headline: z.string(),
+  explanation: z.string(),
+  visualExample: LessonSlideSchema.shape.visualExample,
+  quickCheck: LessonSlideSchema.shape.quickCheck,
+  tutorGuide: SlideTutorGuideSchema.optional(),
+  source: SourceMetaSchema.optional(),
+});
+export type V8GuideCard = z.infer<typeof V8GuideCardSchema>;
+
+export const V8IeltsGuidesPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  stageZeroGuide: StageZeroGuideSchema,
+  skillGuides: z.object({
+    listening: z.array(V8GuideCardSchema),
+    reading: z.array(V8GuideCardSchema),
+    writing: z.array(V8GuideCardSchema),
+    speaking: z.array(V8GuideCardSchema),
+  }),
+  foundationGrammarGuides: z.array(V8GuideCardSchema).default([]),
+  source: SourceMetaSchema.optional(),
+});
+export type V8IeltsGuidesPack = z.infer<typeof V8IeltsGuidesPackSchema>;
+
+export const V8IeltsDrillEntrySchema = z.object({
+  drillId: z.string().min(1),
+  skill: z.enum(['listening', 'reading', 'writing', 'speaking']),
+  sourceLessonId: z.string().min(1),
+  sourceStageId: z.string().min(1),
+  sourceDrillIndex: z.number().int().nonnegative(),
+  lessonTitle: z.string().min(1),
+  kind: z.string().min(1),
+  drill: ScaffoldedDrillSchema,
+});
+export type V8IeltsDrillEntry = z.infer<typeof V8IeltsDrillEntrySchema>;
+
+export const V8IeltsDrillsPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  stats: z.record(z.string(), z.number()).optional(),
+  drills: z.object({
+    listening: z.array(V8IeltsDrillEntrySchema),
+    reading: z.array(V8IeltsDrillEntrySchema),
+    writing: z.array(V8IeltsDrillEntrySchema),
+    speaking: z.array(V8IeltsDrillEntrySchema),
+  }),
+  source: SourceMetaSchema.optional(),
+});
+export type V8IeltsDrillsPack = z.infer<typeof V8IeltsDrillsPackSchema>;
+
+export const V8ParaphraseBankSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalPairs: z.number().int().nonnegative(),
+  units: z.array(ParaphraseUnitSchema),
+  source: SourceMetaSchema.optional(),
+});
+export type V8ParaphraseBank = z.infer<typeof V8ParaphraseBankSchema>;
+
+export const V8SentenceLevelMetaSchema = z.object({
+  level: z.number().int().min(1).max(6),
+  atomId: z.string().min(1),
+  category: z.string().min(1),
+  title: z.string().min(1),
+  sentenceCount: z.number().int().nonnegative(),
+});
+export type V8SentenceLevelMeta = z.infer<typeof V8SentenceLevelMetaSchema>;
+
+export const V8Sentences100PackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  levels: z.array(V8SentenceLevelMetaSchema).default([]),
+  sentences: z.array(
+    LongSentenceEntrySchema.extend({
+      syntaxLevel: z.number().int().min(1).max(6).optional(),
+      atomId: z.string().optional(),
+      syntaxLevelLabel: z.string().optional(),
+    })
+  ),
+  source: SourceMetaSchema.optional(),
+});
+export type V8Sentences100Pack = z.infer<typeof V8Sentences100PackSchema>;
+
+export const ClinicConsolidationRuleSchema = z.object({
+  ruleIdx: z.number().int().positive(),
+  headline: z.string().min(1),
+  question: z.string().min(1),
+  options: z.array(z.string().min(1)).min(2),
+  correctIndex: z.number().int().nonnegative(),
+  why: z.string().min(1),
+});
+export type ClinicConsolidationRule = z.infer<typeof ClinicConsolidationRuleSchema>;
+
+export const ClinicDiagramSchema = z.object({
+  headline: z.string().min(1),
+  wrongExample: z.string().min(1),
+  rightExample: z.string().min(1),
+  explanation: z.string().min(1),
+  staticGuide: z
+    .object({
+      plainAnalogy: z.string().optional(),
+      stepByStep: z.array(z.string()).optional(),
+      commonQuestions: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+    })
+    .optional(),
+});
+export type ClinicDiagram = z.infer<typeof ClinicDiagramSchema>;
+
+export const ClinicSpellingUnitSchema = z.object({
+  atomId: z.string().min(1),
+  domain: z.literal('clinic'),
+  group: z.literal('spelling_redline'),
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  rules: z.array(z.string().min(1)).min(1),
+  catExemptDim: z.enum(['vocab', 'grammar', 'listening', 'logic']).optional(),
+  catExemptMinCefr: z.number().int().min(1).max(4).optional(),
+  diagram: ClinicDiagramSchema,
+  consolidationRules: z.array(ClinicConsolidationRuleSchema).min(1),
+  itemIds: z.array(z.string().min(1)).min(1),
+  itemCount: z.number().int().positive(),
+  source: SourceMetaSchema.optional(),
+});
+export type ClinicSpellingUnit = z.infer<typeof ClinicSpellingUnitSchema>;
+
+export const V8ClinicSpellingPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalUnits: z.number().int().positive(),
+  units: z.array(ClinicSpellingUnitSchema).min(1),
+  source: SourceMetaSchema.optional(),
+});
+export type V8ClinicSpellingPack = z.infer<typeof V8ClinicSpellingPackSchema>;
+
+export const ClinicChoiceQuestionSchema = z.object({
+  questionId: z.string().min(1),
+  prompt: z.string().min(1),
+  sentence: z.string().optional(),
+  hint: z.string().optional(),
+  options: z.array(z.string().min(1)).min(2),
+  correctIndex: z.number().int().nonnegative(),
+  explanation: z.string().min(1),
+});
+export type ClinicChoiceQuestion = z.infer<typeof ClinicChoiceQuestionSchema>;
+
+export const ClinicOutputCardSchema = z.object({
+  atomId: z.string().min(1),
+  domain: z.literal('clinic'),
+  group: z.literal('output_redline'),
+  title: z.string().min(1),
+  subtitle: z.string().min(1),
+  catExemptDim: z.enum(['vocab', 'grammar', 'listening', 'logic']).optional(),
+  catExemptMinCefr: z.number().int().min(1).max(4).optional(),
+  diagram: ClinicDiagramSchema,
+  irregularVerbTable: z
+    .array(z.object({ base: z.string(), past: z.string(), pp: z.string(), zh: z.string() }))
+    .optional(),
+  questions: z.array(ClinicChoiceQuestionSchema).min(4),
+  consolidationRules: z.array(ClinicConsolidationRuleSchema).min(1),
+  source: SourceMetaSchema.optional(),
+});
+export type ClinicOutputCard = z.infer<typeof ClinicOutputCardSchema>;
+
+export const V8ClinicOutputCardsPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalCards: z.number().int().positive(),
+  cards: z.array(ClinicOutputCardSchema).min(1),
+  source: SourceMetaSchema.optional(),
+});
+export type V8ClinicOutputCardsPack = z.infer<typeof V8ClinicOutputCardsPackSchema>;
+
+export const RootLookupFamilyMetaSchema = z.object({
+  root: z.string().min(1),
+  meaningZh: z.string().min(1),
+  siblings: z.array(z.string().min(1)).max(6),
+});
+export type RootLookupFamilyMeta = z.infer<typeof RootLookupFamilyMetaSchema>;
+
+export const RootLookupEntrySchema = z.object({
+  rootId: z.string().min(1),
+  root: z.string().min(1),
+  meaningZh: z.string().min(1),
+  formula: z.string().min(1),
+  siblings: z.array(z.string().min(1)).max(5),
+});
+export type RootLookupEntry = z.infer<typeof RootLookupEntrySchema>;
+
+export const V8RootLookupIndexSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  families: z.record(z.string(), RootLookupFamilyMetaSchema),
+  entries: z.record(z.string(), z.tuple([z.string().min(1), z.string().min(1)])),
+  source: SourceMetaSchema.optional(),
+});
+export type V8RootLookupIndex = z.infer<typeof V8RootLookupIndexSchema>;
+
+export const RootFamilyDrillSchema = z.object({
+  atomId: z.string().min(1),
+  rootId: z.string().min(1),
+  root: z.string().min(1),
+  originLang: z.enum(['Latin', 'Greek']),
+  coreMeaningZh: z.string().min(1),
+  title: z.string().min(1),
+  overviewZh: z.string().min(1),
+  members: z.array(
+    z.object({
+      word: z.string().min(1),
+      formula: z.string().min(1),
+      pos: z.string().min(1),
+      zh: z.string().min(1),
+      exampleEn: z.string().optional(),
+    })
+  ),
+  drills: z.array(ClinicChoiceQuestionSchema).min(1),
+  consolidationRule: ClinicConsolidationRuleSchema,
+  source: SourceMetaSchema.optional(),
+});
+export type RootFamilyDrill = z.infer<typeof RootFamilyDrillSchema>;
+
+export const V8RootsDrillsPackSchema = z.object({
+  packId: z.string().min(1),
+  version: z.string().min(1),
+  totalFamilies: z.number().int().positive(),
+  totalMembers: z.number().int().positive(),
+  families: z.array(RootFamilyDrillSchema).min(1),
+  source: SourceMetaSchema.optional(),
+});
+export type V8RootsDrillsPack = z.infer<typeof V8RootsDrillsPackSchema>;

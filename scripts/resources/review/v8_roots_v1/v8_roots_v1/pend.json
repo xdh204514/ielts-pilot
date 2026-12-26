@@ -1,0 +1,44 @@
+{
+  "itemId": "pend",
+  "contentHash": "902a8d8b809fd3ae38c51a01f2d9eee77478ec2b62118194d835277f094ed8ca",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "Etymology formulas (`ex- + pens`, `de- + pend`, `sub- + pend`, `com- + pens + -ate`), natural British English sentences (`council`, `gale`, `cancelled`), unambiguous answers, plausible distractors, plain-Chinese explanations, and non-spoiler hints all meet the spec."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 98,
+          "raw": {
+            "fix": "",
+            "id": "pend",
+            "reasons": [
+              "Etymology formulas (`ex- + pens`, `de- + pend`, `sub- + pend`, `com- + pens + -ate`), natural British English sentences (`council`, `gale`, `cancelled`), unambiguous answers, plausible distractors, plain-Chinese explanations, and non-spoiler hints all meet the spec."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

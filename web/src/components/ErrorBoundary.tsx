@@ -47,7 +47,7 @@ export class ErrorBoundary extends React.Component<
       a.href = url;
       a.download = res.filename;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       this.setState({ exportStatus: `✅ 已导出备份文件 ${res.filename}` });
     } catch (err) {
       this.setState({

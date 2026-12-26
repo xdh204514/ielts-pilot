@@ -1,0 +1,16 @@
+{
+  "itemId": "fac",
+  "contentHash": "a08029ae589e0026cbee43d99c6061cd1c993e238bcaecb35c61877a594fba3e",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

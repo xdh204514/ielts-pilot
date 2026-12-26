@@ -1,0 +1,16 @@
+{
+  "itemId": "stat",
+  "contentHash": "38e92aa40386d07da9b9560335284b06fb919b4eca9657ce18a221cb78826f9e",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

@@ -1,0 +1,44 @@
+{
+  "itemId": "press",
+  "contentHash": "eddb4f6cfb5d38ee5fc6807a7f14ab496f61578e446b1cab4e3487dd926cfc80",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词根及前缀同化（sup- 源于 sub-）说明准确，例句自然，无歧义或剧透。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "press",
+            "reasons": [
+              "词根及前缀同化（sup- 源于 sub-）说明准确，例句自然，无歧义或剧透。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

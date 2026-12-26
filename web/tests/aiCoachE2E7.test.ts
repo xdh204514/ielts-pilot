@@ -75,11 +75,13 @@ describe('E2, E3 & E7 AI Relay Prompts, Rubric Schemas & WebCrypto Key Protectio
     expect(parsed.pronunciationNote).toContain('Pronunciation');
   });
 
-  it('E7: defaults to Web Relay (unconfigured), orders CORS-verified domestic presets first, and encrypts API key via PBKDF2+AES-GCM', async () => {
+  it('E7: defaults to Web Relay (unconfigured), orders CORS-verified domestic presets first (incl. DashScope qwen-plus & DeepSeek), and encrypts API key via PBKDF2+AES-GCM', async () => {
     expect(isByokConfigured()).toBe(false);
-    expect(BYOK_VENDOR_ORDER[0]).toBe('siliconflow');
-    expect(BYOK_VENDOR_ORDER[1]).toBe('moonshot');
-    expect(BYOK_VENDOR_ORDER[2]).toBe('deepseek');
+    expect(BYOK_VENDOR_ORDER[0]).toBe('dashscope');
+    expect(BYOK_VENDOR_ORDER[1]).toBe('deepseek');
+    expect(BYOK_VENDOR_ORDER[2]).toBe('siliconflow');
+    expect(VENDOR_PRESETS.dashscope.defaultModel).toBe('qwen-plus');
+    expect(VENDOR_PRESETS.dashscope.baseUrl).toContain('dashscope.aliyuncs.com');
     expect(VENDOR_PRESETS.gemini.label).toContain('需要境外网络');
     expect(VENDOR_PRESETS.openrouter.label).toContain('需要境外网络');
 

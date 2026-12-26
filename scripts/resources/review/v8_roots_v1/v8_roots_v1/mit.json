@@ -1,0 +1,44 @@
+{
+  "itemId": "mit",
+  "contentHash": "85e69e7a173e0abeb5d239bf8447a273546108ae62843c83c58828b3645c26ee",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词源分析准确，英式词汇自然（lorries），语境贴合雅思话题，无剧透提示。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "mit",
+            "reasons": [
+              "词源分析准确，英式词汇自然（lorries），语境贴合雅思话题，无剧透提示。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

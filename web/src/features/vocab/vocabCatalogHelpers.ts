@@ -1,12 +1,12 @@
 import { FSRS_MASTERED_STABILITY_DAYS } from '../../db/db';
 import { isConceptFsrsCard } from '../../engine/fsrsScheduler';
-import type { StageId } from '../../types/curriculum';
 import type { FsrsCardRecord } from '../../types/pack';
+import type { FsrsCardTypeV8 } from '../../types/v8';
 
-export type VocabCategoryTier = 'reading_vocab' | 'listening_spell' | 'collocation' | 'concept';
+export type VocabCategoryTier = 'reading_vocab' | 'listening_spell' | 'collocation' | 'root';
 export type VocabStatusKind = 'unenrolled' | 'learning' | 'mastered';
 export type VocabStatusFilter = 'all' | VocabStatusKind;
-export type VocabStageFilter = 'all' | StageId;
+export type DeckCardTypeFilter = 'all' | FsrsCardTypeV8;
 
 export interface VocabDeckOverview {
   total: number;
@@ -67,52 +67,34 @@ export function classifyVocabRowStatus(card: FsrsCardRecord | undefined): VocabS
 }
 
 export function formatNextDueLabel(nextDueMs: number | null, nowMs: number = Date.now()): string {
-  if (nextDueMs === null) {
-    return '暂无待排期卡片';
-  }
+  if (nextDueMs === null) return '暂无待排期卡片';
   const diffMs = nextDueMs - nowMs;
-  if (diffMs <= 60 * 1000) {
-    return '即将到期（1 分钟内）';
-  }
-  if (diffMs < 60 * 60 * 1000) {
-    return `${Math.ceil(diffMs / (60 * 1000))} 分钟后`;
-  }
+  if (diffMs <= 60 * 1000) return '即将到期（1 分钟内）';
+  if (diffMs < 60 * 60 * 1000) return `${Math.ceil(diffMs / (60 * 1000))} 分钟后`;
 
   const dueDate = new Date(nextDueMs);
   const nowDate = new Date(nowMs);
   const hh = String(dueDate.getHours()).padStart(2, '0');
   const mm = String(dueDate.getMinutes()).padStart(2, '0');
 
-  const isSameDay =
+  if (
     dueDate.getFullYear() === nowDate.getFullYear() &&
     dueDate.getMonth() === nowDate.getMonth() &&
-    dueDate.getDate() === nowDate.getDate();
-  if (isSameDay) {
+    dueDate.getDate() === nowDate.getDate()
+  ) {
     return `今天 ${hh}:${mm}`;
   }
 
   const tomorrow = new Date(nowDate);
   tomorrow.setDate(nowDate.getDate() + 1);
-  const isTomorrow =
+  if (
     dueDate.getFullYear() === tomorrow.getFullYear() &&
     dueDate.getMonth() === tomorrow.getMonth() &&
-    dueDate.getDate() === tomorrow.getDate();
-  if (isTomorrow) {
+    dueDate.getDate() === tomorrow.getDate()
+  ) {
     return `明天 ${hh}:${mm}`;
   }
 
-  const month = String(dueDate.getMonth() + 1).padStart(2, '0');
-  const day = String(dueDate.getDate()).padStart(2, '0');
-  return `${month}-${day} ${hh}:${mm}`;
-}
-
-export function collocationChapterMatchesStage(
-  chapterId: string,
-  stageFilter: VocabStageFilter
-): boolean {
-  if (stageFilter === 'all') return true;
-  if (chapterId === 'wcolloc_d01') {
-    return stageFilter === 'stage_5';
-  }
-  return stageFilter === 'stage_5' || stageFilter === 'stage_6';
+  const days = Math.max(2, Math.round(diffMs / (24 * 3600 * 1000)));
+  return `${days} 天后`;
 }

@@ -1,4 +1,4 @@
-import { db, evaluateStar3, recordPracticeActivity } from '../db/db';
+import { db, recordPracticeActivity } from '../db/db';
 import type { HarperGrammarHint } from './harperBrowser';
 import {
   ACADEMIC_CONNECTORS,
@@ -599,10 +599,7 @@ export async function settleWritingRevisionLoop(params: {
     completedStepId: 'step_output',
   });
 
-  let star3Lit = false;
-  if (params.lessonId && v2Words >= minWords) {
-    star3Lit = await evaluateStar3(params.lessonId);
-  }
+  const star3Lit = false;
 
   return { draftV1, draftV2, star3Lit };
 }

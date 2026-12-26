@@ -1,0 +1,44 @@
+{
+  "itemId": "aud",
+  "contentHash": "70342df562c80e7a959f55098c8dbaec651db6106b7d3c878aa8393c8f029559",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词源解释准确（auditor 听账审计员的词源演变清楚），例句自然，选项区分明确。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "aud",
+            "reasons": [
+              "词源解释准确（auditor 听账审计员的词源演变清楚），例句自然，选项区分明确。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

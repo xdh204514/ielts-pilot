@@ -211,6 +211,8 @@ def _default_cfg(cfg: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
                 "stage_audit_min_samples": 5,
                 "stage_audit_max_samples": 50,
                 "stage_audit_high_risk_full_cutoff": 20,
+                "stage_audit_small_high_risk_rate": 0.20,
+                "stage_audit_small_high_risk_min_samples": 3,
                 "stage_audit_max_veto_rate": 0.05,
                 "spec_update_first_pass_rate_min": 0.70,
             },
@@ -567,10 +569,15 @@ def select_stage_audit_sample(
     risk_level: RiskLevel,
     cfg: Optional[Dict[str, Any]] = None,
     seed: int = 20261226,
+    *,
+    in_batch_sampling_used: bool = False,
 ) -> List[T]:
     """
-    §9.8 Stage-end self-audit sampler:
-      - High-risk content with <20 approved items: re-audit 100% (all items).
+    §9.8 / V8 §8.1 Stage-end self-audit sampler:
+      - High-risk content with <20 approved items that ALREADY completed 100% 3-perspective
+        initial review (`in_batch_sampling_used=False`): sample 20% (min 3 items, <= len)
+        to avoid doubling top-model quota on small batches.
+      - High-risk <20 only re-audits 100% if in-batch 30% sampling had been enabled.
       - Otherwise: random 10%, clamped to [5, 50] (and <= len(approved_items)).
     """
     n = len(approved_items)
@@ -579,7 +586,13 @@ def select_stage_audit_sample(
     th = _default_cfg(cfg).get("thresholds", {})
     high_cutoff = int(th.get("stage_audit_high_risk_full_cutoff", 20))
     if risk_level == "high" and n < high_cutoff:
-        return list(approved_items)
+        if in_batch_sampling_used:
+            return list(approved_items)
+        small_rate = float(th.get("stage_audit_small_high_risk_rate", 0.20))
+        small_min = int(th.get("stage_audit_small_high_risk_min_samples", 3))
+        sample_n = min(n, max(small_min, math.ceil(n * small_rate)))
+        rng = random.Random(seed)
+        return rng.sample(list(approved_items), sample_n)
     rate = float(th.get("stage_audit_sample_rate", 0.10))
     min_s = int(th.get("stage_audit_min_samples", 5))
     max_s = int(th.get("stage_audit_max_samples", 50))
@@ -709,7 +722,7 @@ def estimate_call_budget(
 
         aud_calls = 0
         if include_audit and n > 0:
-            sample_n = len(select_stage_audit_sample(grp, risk, c))
+            sample_n = len(select_stage_audit_sample(grp, risk, c, in_batch_sampling_used=False))
             aud_batches = math.ceil(sample_n / bs)
             aud_calls = aud_batches * (len(perspectives) + (1 if include_simulation_in_audit and risk == "high" else 0))
 
@@ -1672,7 +1685,19 @@ class QualityPipeline:
                     by_tier[(it.risk_level, it.is_long_text)].append(it)
                 audit_outcomes_all: List[Dict[str, Any]] = []
                 for (risk, is_long), tier_items in by_tier.items():
-                    sampled = select_stage_audit_sample(tier_items, risk, self.cfg, seed=self.seed)
+                    tier_suffix = f":{risk}:{'long' if is_long else 'short'}"
+                    tier_sampled = any(
+                        bool(st.get("switchedToSampling"))
+                        for k, st in sampling_stats.items()
+                        if k.endswith(tier_suffix)
+                    )
+                    sampled = select_stage_audit_sample(
+                        tier_items,
+                        risk,
+                        self.cfg,
+                        seed=self.seed,
+                        in_batch_sampling_used=tier_sampled,
+                    )
                     bs = get_batch_size(is_long, self.cfg)
                     persp = get_perspectives_for_risk(risk, self.cfg)
                     model = get_model_for_risk(risk, self.cfg)

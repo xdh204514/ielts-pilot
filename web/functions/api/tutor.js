@@ -18,7 +18,12 @@ const SELF_HOSTNAMES = new Set([
   '127.0.0.1',
 ]);
 
-// Strictly free (0 RMB / M tokens) models on SiliconFlow — zero billing risk!
+// Strictly free (0 RMB / M tokens) models ONLY — zero billing risk!
+const ZHIPU_FREE_MODELS = [
+  'glm-4.7-flash',
+  'glm-4-flash',
+];
+
 const SILICONFLOW_FREE_MODELS = [
   'Qwen/Qwen2.5-7B-Instruct',
   'THUDM/glm-4-9b-chat',
@@ -158,9 +163,45 @@ export async function onRequestPost(context) {
   ].join('\n');
 
   const env = context.env || {};
+  const zhipuKey = typeof env.ZHIPU_API_KEY === 'string' ? env.ZHIPU_API_KEY.trim() : '';
   const sfKey = typeof env.SILICONFLOW_API_KEY === 'string' ? env.SILICONFLOW_API_KEY.trim() : '';
 
-  // 1. Free SiliconFlow models (with automatic failover between free models)
+  // 1. Free Zhipu GLM-4.7-Flash / GLM-4-Flash tier (forwarded server-side to avoid browser CORS; strictly 0-cost allowlist)
+  if (zhipuKey) {
+    for (const model of ZHIPU_FREE_MODELS) {
+      try {
+        const resp = await fetch('https://open.bigmodel.cn/api/paas/v4/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${zhipuKey}`,
+          },
+          body: JSON.stringify({
+            model,
+            temperature: 0.25,
+            max_tokens: 420,
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: question },
+            ],
+          }),
+        });
+        if (!resp.ok) continue;
+        const json = await resp.json();
+        const answer = (json?.choices?.[0]?.message?.content || '').trim();
+        if (answer) {
+          return new Response(JSON.stringify({ answer, model }), {
+            status: 200,
+            headers: corsHeaders,
+          });
+        }
+      } catch {
+        // Failover to next free model
+      }
+    }
+  }
+
+  // 2. Free SiliconFlow models (with automatic failover between free models)
   if (sfKey) {
     for (const model of SILICONFLOW_FREE_MODELS) {
       try {

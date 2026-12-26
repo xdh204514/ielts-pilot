@@ -1,0 +1,16 @@
+{
+  "itemId": "pel",
+  "contentHash": "0e32169ca81c324a32ed6ca12d1cc36acea7f653fcd4e4aa6491c75b9c1c50bc",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

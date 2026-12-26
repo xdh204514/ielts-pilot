@@ -1,5 +1,5 @@
 export const APP_VERSION: string =
-  typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '7.2.2';
+  typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '8.0.0';
 
 export const APP_GIT_HASH: string =
   typeof __APP_GIT_HASH__ !== 'undefined' ? __APP_GIT_HASH__ : 'dev';

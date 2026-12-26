@@ -11,13 +11,11 @@ import { PLATFORM_BADGES } from '../engine/bookmarkParser';
 import { playSuccessDing } from '../engine/soundEffects';
 import type {
   BookmarkScopeStageId,
-  CurriculumManifestV6,
   ExternalResourceBookmark,
   ResourceSkillTag,
 } from '../types/curriculum';
 
 interface BookmarkVaultViewProps {
-  curriculum: CurriculumManifestV6;
   onNotify: (msg: string) => void;
 }
 
@@ -31,8 +29,8 @@ const SKILL_FILTERS: Array<{ id: 'all' | ResourceSkillTag; label: string }> = [
   { id: 'speaking', label: '🎙️ 口语' },
 ];
 
-export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum, onNotify }) => {
-  const [viewMode, setViewMode] = useState<'tree' | 'skill'>('tree');
+export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ onNotify }) => {
+  const [viewMode, setViewMode] = useState<'tree' | 'skill'>('skill');
   const [skillFilter, setSkillFilter] = useState<'all' | ResourceSkillTag>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'todo' | 'done'>('all');
   const [query, setQuery] = useState('');
@@ -40,27 +38,16 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
   const [drawerStage, setDrawerStage] = useState<BookmarkScopeStageId>('inbox');
 
   const bookmarks = useLiveQuery(() => db.resourceBookmarks.toArray(), []) ?? [];
-  const totalLessonCount = curriculum.lessonIndex.length;
 
   const stageBuckets = useMemo<Array<{ id: BookmarkScopeStageId; title: string }>>(
     () => [
-      { id: 'stage_0', title: '📘 入门导览与全局备考攻略' },
-      ...curriculum.stages.map((s) => ({
-        id: s.stageId as BookmarkScopeStageId,
-        title: `${s.icon} 第 ${s.order} 阶 · ${s.title}`,
-      })),
-      { id: 'inbox', title: '📥 待整理收件箱（随手暂存，稍后归入对应课节）' },
+      { id: 'stage_0', title: '📘 英语基础与全局攻略' },
+      { id: 'inbox', title: '📥 个人英文书签库' },
     ],
-    [curriculum.stages]
+    []
   );
 
-  const lessonTitleMap = useMemo(() => {
-    const m = new Map<string, string>();
-    for (const l of curriculum.lessonIndex) {
-      m.set(l.lessonId, `${l.lessonId} ${l.title}`);
-    }
-    return m;
-  }, [curriculum.lessonIndex]);
+  const lessonTitleMap = useMemo(() => new Map<string, string>(), []);
 
   const filteredBookmarks = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -88,7 +75,7 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
     a.href = url;
     a.download = `ielts-pilot-bookmarks-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     onNotify(`已导出 ${bookmarks.length} 条精选资料单（.json），可直接微信发给朋友导入共享！`);
   };
 
@@ -185,7 +172,7 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <h2 className="text-base sm:text-lg font-extrabold">
-              🗂️ 随身外挂资料夹（阶段挂合集 · {totalLessonCount} 课挂单点干货）
+              🗂️ 随身外挂资料夹（个人拓展英文视频与文章库）
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               把平时在 B站 / 抖音 / 小红书刷到的好课挂到对应关卡上，上哪一课就浮现哪一课的辅助弹药；还可一键导出 `.json` 资料单私发给朋友共享！
@@ -307,7 +294,7 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
           <div className="text-3xl">🗂️</div>
           <div className="text-sm font-extrabold">随身资料夹暂无匹配的外部链接</div>
           <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
-            即使一条外部视频都不存，领航舱内置的 {totalLessonCount} 节六阶互动课也足以带你完整学完雅思。当你平时在 B站 或 抖音 刷到讲得极好的干货时，点下方按钮直接粘贴分享口令，系统会自动帮你挂到对应课节！
+            随手收纳你在外部看到的优质英文视频、播客与干货文章链接，按听说读写与词汇分类管理，支持一键导出分享资料单。
           </p>
           <button
             type="button"
@@ -356,8 +343,8 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ curriculum
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         defaultStageId={drawerStage}
-        stages={curriculum.stages}
-        lessons={curriculum.lessonIndex}
+        stages={[]}
+        lessons={[]}
         onNotify={onNotify}
       />
     </div>

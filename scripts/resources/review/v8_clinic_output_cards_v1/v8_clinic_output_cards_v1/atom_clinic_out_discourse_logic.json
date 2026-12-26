@@ -1,0 +1,186 @@
+{
+  "itemId": "atom:clinic:out_discourse_logic",
+  "contentHash": "95b7e2c547ef48f617e8864449b24cef1906c898eebfb7991756bd0ef6425860",
+  "riskLevel": "high",
+  "category": "v8_clinic_output_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "[Semantic ambiguity] In discourse_logic_q7 (\"The university invested heavily in its sports centre; [however], student attendance at weekly classes fell sharply this term.\"), \"weekly classes\" in a university context naturally reads as academic classes rather than sports-centre classes, muddying the intended contrast and even making \"consequently\" loosely imaginable.",
+            "[Spoiler & distractor design] In consolidationRules[0], the headline (\"同向绝不用转折词\") and question (\"两句话都在列举同一个政策的优点，彼此没有因果关系\") combine to eliminate both distractors (\"However\" and \"Consequently\") upfront without genuine discourse analysis; option 0 also adds an asymmetric cue word (\"they also reduce noise\") absent from options 1 and 2, and safer cycle lanes indirectly reducing urban traffic noise is plausible enough to weaken the non-causal assumption.",
+            "[Grammar terminology slip] staticGuide.commonQuestions[1] cites \"Despite rising prices\" to illustrate \"名词或动名词短语\", whereas \"rising\" in \"rising prices\" is a participial adjective inside a noun phrase rather than a gerund phrase."
+          ],
+          "fix": "1. In discourse_logic_q7 (sentence and all three options), change \"weekly classes\" to \"weekly fitness classes\" (or \"its weekly exercise classes\") so the contrast with investing in the sports centre is completely unambiguous. 2. In consolidationRules[0]: (a) replace the headline with a spoiler-free topic title such as \"路标铁律 1 · 判断前后逻辑方向再选衔接词\"; (b) replace the two clauses with genuinely non-causal parallel benefits so the question does not need to spoon-feed \"彼此没有因果关系\" (e.g., \"Public parks provide safe areas for children to play. [However / Consequently / Furthermore], they enhance the visual appeal of residential neighbourhoods.\" with question \"下面三组句子都在介绍同一项城市设施的作用，请根据前后两句的真实逻辑关系选出衔接最准确的一项：\"); (c) keep the second clause identical across all three options (no extra \"also\" in option 0). 3. In staticGuide.commonQuestions[1], provide both a noun-phrase and a true gerund-phrase example after \"despite\" (e.g., \"如 Despite rising prices / Despite facing higher costs\").",
+          "model": "inherit",
+          "tokens": 419,
+          "raw": {
+            "fix": "1. In discourse_logic_q7 (sentence and all three options), change \"weekly classes\" to \"weekly fitness classes\" (or \"its weekly exercise classes\") so the contrast with investing in the sports centre is completely unambiguous. 2. In consolidationRules[0]: (a) replace the headline with a spoiler-free topic title such as \"路标铁律 1 · 判断前后逻辑方向再选衔接词\"; (b) replace the two clauses with genuinely non-causal parallel benefits so the question does not need to spoon-feed \"彼此没有因果关系\" (e.g., \"Public parks provide safe areas for children to play. [However / Consequently / Furthermore], they enhance the visual appeal of residential neighbourhoods.\" with question \"下面三组句子都在介绍同一项城市设施的作用，请根据前后两句的真实逻辑关系选出衔接最准确的一项：\"); (c) keep the second clause identical across all three options (no extra \"also\" in option 0). 3. In staticGuide.commonQuestions[1], provide both a noun-phrase and a true gerund-phrase example after \"despite\" (e.g., \"如 Despite rising prices / Despite facing higher costs\").",
+            "id": "atom:clinic:out_discourse_logic",
+            "reasons": [
+              "[Semantic ambiguity] In discourse_logic_q7 (\"The university invested heavily in its sports centre; [however], student attendance at weekly classes fell sharply this term.\"), \"weekly classes\" in a university context naturally reads as academic classes rather than sports-centre classes, muddying the intended contrast and even making \"consequently\" loosely imaginable.",
+              "[Spoiler & distractor design] In consolidationRules[0], the headline (\"同向绝不用转折词\") and question (\"两句话都在列举同一个政策的优点，彼此没有因果关系\") combine to eliminate both distractors (\"However\" and \"Consequently\") upfront without genuine discourse analysis; option 0 also adds an asymmetric cue word (\"they also reduce noise\") absent from options 1 and 2, and safer cycle lanes indirectly reducing urban traffic noise is plausible enough to weaken the non-causal assumption.",
+              "[Grammar terminology slip] staticGuide.commonQuestions[1] cites \"Despite rising prices\" to illustrate \"名词或动名词短语\", whereas \"rising\" in \"rising prices\" is a participial adjective inside a noun phrase rather than a gerund phrase."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "In discourse_logic_q4, 'expanded the evening bus programme' is unidiomatic British English (overusing 'programme' where UK English uses 'the evening bus service' or 'evening bus services'), and 'commuters now reach the city centre far more easily' reads slightly stiffly without 'can' ('commuters can now reach').",
+            "In diagram.rightExample (and diagram.wrongExample), 'The new rail programme saves commuters time. Furthermore, it reduces air pollution across the city centre.' is unidiomatic because a 'rail service' or 'rail link' saves commuters time and reduces pollution, whereas a 'programme' is an administrative initiative rather than the transport service itself.",
+            "In consolidationRules[0], 'young riders' is less idiomatic than 'young cyclists' in a British cycling context, and option 0 includes an extra 'also' ('However, they also reduce...') absent from options 1 and 2."
+          ],
+          "fix": "1. In diagram.wrongExample and diagram.rightExample, replace 'The new rail programme' with 'The new rail service' (or 'The new rail link'), so rightExample reads: 'The new rail service saves commuters time. Furthermore, it reduces air pollution across the city centre.' 2. In discourse_logic_q4.sentence, replace 'the evening bus programme' with 'the evening bus service' and 'commuters now reach' with 'commuters can now reach': 'The local council expanded the evening bus service across nearby suburbs. ____, commuters can now reach the city centre far more easily.' 3. In consolidationRules[0].options, replace 'young riders' with 'young cyclists' in all three options and remove the extra 'also' from option 0 so all three options stay strictly parallel.",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "1. In diagram.wrongExample and diagram.rightExample, replace 'The new rail programme' with 'The new rail service' (or 'The new rail link'), so rightExample reads: 'The new rail service saves commuters time. Furthermore, it reduces air pollution across the city centre.' 2. In discourse_logic_q4.sentence, replace 'the evening bus programme' with 'the evening bus service' and 'commuters now reach' with 'commuters can now reach': 'The local council expanded the evening bus service across nearby suburbs. ____, commuters can now reach the city centre far more easily.' 3. In consolidationRules[0].options, replace 'young riders' with 'young cyclists' in all three options and remove the extra 'also' from option 0 so all three options stay strictly parallel.",
+            "id": "atom:clinic:out_discourse_logic",
+            "reasons": [
+              "In discourse_logic_q4, 'expanded the evening bus programme' is unidiomatic British English (overusing 'programme' where UK English uses 'the evening bus service' or 'evening bus services'), and 'commuters now reach the city centre far more easily' reads slightly stiffly without 'can' ('commuters can now reach').",
+              "In diagram.rightExample (and diagram.wrongExample), 'The new rail programme saves commuters time. Furthermore, it reduces air pollution across the city centre.' is unidiomatic because a 'rail service' or 'rail link' saves commuters time and reduces pollution, whereas a 'programme' is an administrative initiative rather than the transport service itself.",
+              "In consolidationRules[0], 'young riders' is less idiomatic than 'young cyclists' in a British cycling context, and option 0 includes an extra 'also' ('However, they also reduce...') absent from options 1 and 2."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Double upfront FSRS spoiler in consolidationRules ruleIdx 1: headline (\"同向绝不用转折词\") immediately eliminates \"However\", and the question itself (\"两句话都在列举同一个政策的优点，彼此没有因果关系\") explicitly eliminates \"Consequently\", pre-solving the entire card before the learner reads the sentences.",
+            "Hint spoilers in discourse_logic_q2 and q3: q2's \"警惕别给它多加多余介词\" both eliminates \"Despite of\" and gives away that the answer belongs to the \"Despite\" family rather than \"Although\"; q3's \"据此选出能带完整句子的那一个\" directly tells the learner the front part is a full clause instead of letting them check.",
+            "Pedagogical/grammatical inaccuracy in staticGuide.commonQuestions[1].a: labels \"Despite rising prices\" as a \"动名词短语\" (uses grammar jargon and misclassifies a noun phrase modified by participle \"rising\" as a gerund phrase). Also diagram.wrongExample uses \"【However】\" instead of \"[However]\" used in Cards 1–2."
+          ],
+          "fix": "1. Remove the double upfront spoiler in consolidationRules ruleIdx 1: rewrite headline to a non-spoiling checkpoint (e.g. \"路标铁律 1：先判句间逻辑方向，再选衔接路标\") and rewrite question so the learner must diagnose the relationship themselves (e.g. \"阅读下面两句关于骑行道的描述，先判断两句间的逻辑关系，再选出衔接最准确的一项：\").\n2. Rewrite leaky hints in discourse_logic_q2 and q3:\n   - discourse_logic_q2: Rewrite hint to \"先看逗号前面有没有“主语 + 当家动词”，判断该用接短语还是接整句的让步路标，同时核对短语本身的拼写搭配。\" (removes \"警惕别给它多加多余介词\", which both kills \"Despite of\" and points to \"Despite\" over \"Although\").\n   - discourse_logic_q3: Rewrite hint to \"三个选项都表让步，先检查逗号前面有没有完整的“主语 + 动作”，再选出语法结构匹配的那一个。\" (replaces \"据此选出能带完整句子的那一个\", which pre-answers the clause check).\n3. Fix the inaccurate/jargony example in staticGuide.commonQuestions[1].a: replace \"名词或动名词短语（如 Despite rising prices）\" with \"名词短语或 -ing 动作短语（如 Despite rising prices 或 Despite facing high costs）\". Also align diagram.wrongExample error highlight from Chinese \"【However】\" to ASCII \"[However]\" for visual consistency across the 5 cards.",
+          "model": "inherit",
+          "tokens": 481,
+          "raw": {
+            "fix": "1. Remove the double upfront spoiler in consolidationRules ruleIdx 1: rewrite headline to a non-spoiling checkpoint (e.g. \"路标铁律 1：先判句间逻辑方向，再选衔接路标\") and rewrite question so the learner must diagnose the relationship themselves (e.g. \"阅读下面两句关于骑行道的描述，先判断两句间的逻辑关系，再选出衔接最准确的一项：\").\n2. Rewrite leaky hints in discourse_logic_q2 and q3:\n   - discourse_logic_q2: Rewrite hint to \"先看逗号前面有没有“主语 + 当家动词”，判断该用接短语还是接整句的让步路标，同时核对短语本身的拼写搭配。\" (removes \"警惕别给它多加多余介词\", which both kills \"Despite of\" and points to \"Despite\" over \"Although\").\n   - discourse_logic_q3: Rewrite hint to \"三个选项都表让步，先检查逗号前面有没有完整的“主语 + 动作”，再选出语法结构匹配的那一个。\" (replaces \"据此选出能带完整句子的那一个\", which pre-answers the clause check).\n3. Fix the inaccurate/jargony example in staticGuide.commonQuestions[1].a: replace \"名词或动名词短语（如 Despite rising prices）\" with \"名词短语或 -ing 动作短语（如 Despite rising prices 或 Despite facing high costs）\". Also align diagram.wrongExample error highlight from Chinese \"【However】\" to ASCII \"[However]\" for visual consistency across the 5 cards.",
+            "id": "atom:clinic:out_discourse_logic",
+            "reasons": [
+              "Double upfront FSRS spoiler in consolidationRules ruleIdx 1: headline (\"同向绝不用转折词\") immediately eliminates \"However\", and the question itself (\"两句话都在列举同一个政策的优点，彼此没有因果关系\") explicitly eliminates \"Consequently\", pre-solving the entire card before the learner reads the sentences.",
+              "Hint spoilers in discourse_logic_q2 and q3: q2's \"警惕别给它多加多余介词\" both eliminates \"Despite of\" and gives away that the answer belongs to the \"Despite\" family rather than \"Although\"; q3's \"据此选出能带完整句子的那一个\" directly tells the learner the front part is a full clause instead of letting them check.",
+              "Pedagogical/grammatical inaccuracy in staticGuide.commonQuestions[1].a: labels \"Despite rising prices\" as a \"动名词短语\" (uses grammar jargon and misclassifies a noun phrase modified by participle \"rising\" as a gerund phrase). Also diagram.wrongExample uses \"【However】\" instead of \"[However]\" used in Cards 1–2."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 301,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_discourse_logic",
+            "reasons": [],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Every correct diagram example, staticGuide illustration, consolidation rule, and filled question sentence (`discourse_logic_q1`–`q7`) reads as completely natural, idiomatic British academic English with consistent British spelling and lexis (`centre`, `organisations`, `public transport`, `local council`, `cycle network`, `nursery fees`, `this term`), spotless punctuation, zero Chinglish, unambiguous distractors, and non-spoiler hints."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 296,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_discourse_logic",
+            "reasons": [
+              "Every correct diagram example, staticGuide illustration, consolidation rule, and filled question sentence (`discourse_logic_q1`–`q7`) reads as completely natural, idiomatic British academic English with consistent British spelling and lexis (`centre`, `organisations`, `public transport`, `local council`, `cycle network`, `nursery fees`, `this term`), spotless punctuation, zero Chinglish, unambiguous distractors, and non-spoiler hints."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Answer-leaking hint in `discourse_logic_q5`: the hint (`判断第二项服务是不是由第一项直接引发的，或者是不是第一项的具体例子；如果两者只是并列加一项，就选递进路标。`) both pre-frames the second sentence as a distinct parallel service (`第二项服务` vs `第一项`) and breaks the neutral 3-way structure by attaching the directive `就选递进路标` exclusively to the correct option's category (`In addition`), strongly telegraphing the answer to Chinese adult learners."
+          ],
+          "fix": "Rewrite `discourse_logic_q5.hint` into a symmetrical, neutral 3-way prompt (matching `q4`, `q6`, and `q7`) that neither pre-labels the second sentence as a second service nor singles out the target category with `就选递进路标`, for example: `先遮住空位读两句话，判断第二句的内容是由第一句直接引发的结果、第一句的具体例子，还是与第一句并列补充的另一项功能。`",
+          "model": "inherit",
+          "tokens": 424,
+          "raw": {
+            "fix": "Rewrite `discourse_logic_q5.hint` into a symmetrical, neutral 3-way prompt (matching `q4`, `q6`, and `q7`) that neither pre-labels the second sentence as a second service nor singles out the target category with `就选递进路标`, for example: `先遮住空位读两句话，判断第二句的内容是由第一句直接引发的结果、第一句的具体例子，还是与第一句并列补充的另一项功能。`",
+            "id": "atom:clinic:out_discourse_logic",
+            "reasons": [
+              "Answer-leaking hint in `discourse_logic_q5`: the hint (`判断第二项服务是不是由第一项直接引发的，或者是不是第一项的具体例子；如果两者只是并列加一项，就选递进路标。`) both pre-frames the second sentence as a distinct parallel service (`第二项服务` vs `第一项`) and breaks the neutral 3-way structure by attaching the directive `就选递进路标` exclusively to the correct option's category (`In addition`), strongly telegraphing the answer to Chinese adult learners."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Diagram headline ('逻辑路标不是高级贴纸') and road-sign analogy directly cure the Chinese IELTS habit of pasting connectors mechanically or reversing logical direction, while maintaining consistent jargon-free terminology ('当家动词') across cards.",
+            "Static guide's 3-step checklist (label logical direction -> check clause vs phrase -> check punctuation) and Q&As ('while' vs 'whereas', 'despite' vs 'although' and banning 'despite of', avoiding mechanical connector stuffing) are immediately actionable for B1->B2 learners.",
+            "All 7 questions and 2 consolidation rules use natural British/IELTS contexts with unambiguous single-best answers, heuristic hints that prompt logical/structural diagnosis without leaking English answer words, and complete per-distractor explanations."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_discourse_logic",
+            "reasons": [
+              "Diagram headline ('逻辑路标不是高级贴纸') and road-sign analogy directly cure the Chinese IELTS habit of pasting connectors mechanically or reversing logical direction, while maintaining consistent jargon-free terminology ('当家动词') across cards.",
+              "Static guide's 3-step checklist (label logical direction -> check clause vs phrase -> check punctuation) and Q&As ('while' vs 'whereas', 'despite' vs 'although' and banning 'despite of', avoiding mechanical connector stuffing) are immediately actionable for B1->B2 learners.",
+              "All 7 questions and 2 consolidation rules use natural British/IELTS contexts with unambiguous single-best answers, heuristic hints that prompt logical/structural diagnosis without leaking English answer words, and complete per-distractor explanations."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

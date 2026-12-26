@@ -1,0 +1,44 @@
+{
+  "itemId": "form",
+  "contentHash": "b344d41ffceed2e1ad6a867d85481fb4916ba71b4e2307f3d2ccb1aad0d55c18",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词源拆解与释义合理，英式拼写规范（programme），选项与提示无剧透。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "form",
+            "reasons": [
+              "词源拆解与释义合理，英式拼写规范（programme），选项与提示无剧透。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

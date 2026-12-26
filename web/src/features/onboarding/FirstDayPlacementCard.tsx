@@ -1,8 +1,8 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { playPronunciation } from '../../engine/audioEngine';
 import {
   advanceCatSession,
-  computeRoadmapFromCatAnswers,
+  computeCatProfileV8,
   createInitialCatSession,
   DIMENSION_LABELS,
   evaluateCatQuestionInput,
@@ -11,32 +11,50 @@ import {
   prepareCatChoiceOptions,
   type CatSessionState,
 } from '../../engine/catPlacementEngine';
-import type {
-  CurriculumManifestV6,
-  PersonalizedStudyRoadmap,
-} from '../../types/curriculum';
+import { loadV8CatPlacement } from '../../db/db';
+import type { PlacementQuestion } from '../../types/curriculum';
+import type { CatProfileV8, V8Manifest } from '../../types/v8';
 
 interface FirstDayPlacementCardProps {
-  curriculum: CurriculumManifestV6;
-  dailyMinutes: 15 | 30 | 60;
+  manifest: V8Manifest;
+  initialBank?: PlacementQuestion[];
   onSkipPlacement: () => Promise<void>;
-  onCompletePlacement: (roadmap: PersonalizedStudyRoadmap) => Promise<void>;
+  onCompletePlacement: (catProfile: CatProfileV8) => Promise<void>;
 }
 
+/**
+ * V8.0 First-Day 4D CAT Placement Card:
+ * - Loads `v8/cat_placement.json` (48 questions) directly.
+ * - Renders EVERY non-empty data field (`subText`, `speakText`, `prompt`, `options`).
+ * - Shares exact `catState.sessionSeed` across shuffle & grading (Guardrails §1.4).
+ * - Displays live `x / y` progress bar (`getCatSessionProgress`).
+ */
 export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
-  curriculum,
-  dailyMinutes,
+  manifest,
+  initialBank,
   onSkipPlacement,
   onCompletePlacement,
 }) => {
+  const [bank, setBank] = useState<PlacementQuestion[]>(() => initialBank || []);
   const [quizActive, setQuizActive] = useState(false);
   const [catState, setCatState] = useState<CatSessionState>(() => createInitialCatSession());
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
   const [typedSpell, setTypedSpell] = useState('');
 
+  useEffect(() => {
+    if (initialBank && initialBank.length > 0) return;
+    let alive = true;
+    void loadV8CatPlacement().then((pack) => {
+      if (alive) setBank(pack.questions);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [initialBank]);
+
   const currentCatQ = useMemo(
-    () => (quizActive ? pickCurrentCatQuestion(curriculum.placementBank, catState) : null),
-    [catState, curriculum.placementBank, quizActive]
+    () => (quizActive && bank.length > 0 ? pickCurrentCatQuestion(bank, catState) : null),
+    [bank, catState, quizActive]
   );
 
   const preparedCatChoices = useMemo(
@@ -62,16 +80,12 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
     setSelectedChoice(null);
     setTypedSpell('');
     if (nextState.finished) {
-      const roadmap = computeRoadmapFromCatAnswers({
+      const catProfile = computeCatProfileV8({
         answers: nextState.answers,
-        targetBand: '6.5',
-        dailyMinutes: dailyMinutes === 15 ? 30 : dailyMinutes,
-        stages: curriculum.stages,
-        lessonIndex: curriculum.lessonIndex,
-        ledger: curriculum.studyHoursLedger,
+        clinicAtomRegistry: manifest.clinicAtomRegistry,
       });
       setQuizActive(false);
-      await onCompletePlacement(roadmap);
+      await onCompletePlacement(catProfile);
     } else {
       setCatState(nextState);
     }
@@ -82,13 +96,13 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
       <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs animate-fade-up">
         <div className="space-y-2">
           <span className="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
-            第 2 步 · 寻找最舒适的起点
+            第 2 步 · 3 分钟 4D CEFR 摸底定级（可选）
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold">
-            想花 3 分钟测一下当前基础吗？
+            测一下当前四维水平，已达标的基础诊所直接免修
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            如果你刚起步或不想做题，直接跳过从第 1 阶第 1 课开始就好；有英语基础的话，测几道题可以帮你跳过已经会的内容。
+            底子较薄或想直接体验可点左侧跳过；若已有一定英语基础，花 3 分钟做 12~16 道自适应题即可把已过关诊所标为 <code className="font-mono">exempt_by_cat</code> 直通进阶。
           </p>
         </div>
 
@@ -96,29 +110,30 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
           <button
             type="button"
             onClick={() => void onSkipPlacement()}
-            className="p-5 rounded-2xl border-2 border-blue-600 bg-blue-50/60 dark:bg-blue-950/30 text-left space-y-1.5 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition"
+            className="p-5 rounded-2xl border-2 border-blue-600 bg-blue-50/60 dark:bg-blue-950/30 text-left space-y-1.5 hover:bg-blue-50 transition"
           >
             <div className="text-base font-extrabold text-blue-700 dark:text-blue-300">
               跳过定级，直接起步 →
             </div>
             <div className="text-xs text-slate-600 dark:text-slate-400">
-              从第 1 阶第 1 课（L1.1）开始，零基础最省心
+              立刻体验 10 词快筛唤醒器 + 3 分钟微诊所
             </div>
           </button>
 
           <button
             type="button"
+            disabled={bank.length === 0}
             onClick={() => {
               setCatState(createInitialCatSession());
               setQuizActive(true);
             }}
-            className="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-left space-y-1.5 transition"
+            className="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-left space-y-1.5 transition disabled:opacity-40"
           >
             <div className="text-base font-extrabold text-slate-900 dark:text-white">
-              做几道快速摸底题（约 3 分钟）
+              开始 4D 自适应摸底（约 3 分钟）
             </div>
             <div className="text-xs text-slate-600 dark:text-slate-400">
-              有四六级或英语基础，想跳过太简单的入门课
+              精准评估词汇 / 句法 / 听辨 / 逻辑，达标项自动免修
             </div>
           </button>
         </div>
@@ -130,86 +145,72 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
   const progress = getCatSessionProgress(catState);
 
   return (
-    <div
-      data-no-lookup="true"
-      className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5 shadow-xs"
-    >
-      <div className="space-y-2.5">
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-extrabold text-slate-700 dark:text-slate-200">
-              快速起步小测 · 第 {progress.current} / {progress.totalLabel} 题
-            </span>
-            <span className="px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold">
-              维度 {progress.dimNumber}/{progress.dimTotal} · {DIMENSION_LABELS[currentCatQ.dimension]}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => void onSkipPlacement()}
-            className="text-blue-600 dark:text-blue-400 font-bold hover:underline"
-          >
-            跳过测评，直接从第 1 阶开始
-          </button>
+    <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5 shadow-xs animate-fade-up">
+      <div className="space-y-1.5">
+        <div className="flex items-center justify-between text-xs text-slate-500">
+          <span className="font-bold text-indigo-600 dark:text-indigo-400">
+            维度 {progress.dimNumber}/{progress.dimTotal} · {DIMENSION_LABELS[currentCatQ.dimension]}
+          </span>
+          <span className="font-mono font-bold">
+            第 {progress.current} / {progress.totalLabel} 题
+          </span>
         </div>
-        <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-          <div
-            className="h-full rounded-full bg-blue-600 transition-all duration-300"
-            style={{ width: `${progress.percent}%` }}
-          />
+        <div className="h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          <div className="h-full bg-blue-600 transition-all" style={{ width: `${progress.percent}%` }} />
         </div>
       </div>
 
-      <div className="space-y-3">
-        <div className="text-base font-bold leading-relaxed">{currentCatQ.prompt}</div>
-
+      <div className="space-y-2.5">
+        <h3 className="text-base sm:text-lg font-extrabold leading-snug">{currentCatQ.prompt}</h3>
         {currentCatQ.subText && (
-          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-sm font-serif whitespace-pre-line leading-relaxed text-slate-800 dark:text-slate-100">
+          <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-serif text-sm sm:text-base">
             {currentCatQ.subText}
           </div>
         )}
-
         {currentCatQ.speakText && (
           <button
             type="button"
-            onClick={() =>
-              playPronunciation({
-                text: currentCatQ.speakText || currentCatQ.prompt,
-                rate: 1.0,
-                accent: 'en-GB',
-              })
-            }
-            className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-xs"
+            onClick={() => playPronunciation({ text: currentCatQ.speakText!, rate: 0.95, accent: 'en-GB' })}
+            className="px-3.5 py-2 rounded-xl bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-bold"
           >
-            🔊 点击播放原音（可重听）
+            🔊 播放原音朗读
           </button>
         )}
       </div>
 
       {currentCatQ.kind === 'choice' && preparedCatChoices ? (
         <div className="space-y-2">
-          {preparedCatChoices.displayOptions.map((opt, idx) => {
-            const isUnsureOpt = idx === preparedCatChoices.unsureDisplayIndex;
-            return (
-              <button
-                key={`${currentCatQ.questionId}_opt_${idx}`}
-                type="button"
-                onClick={() => setSelectedChoice(idx)}
-                className={`w-full p-3.5 rounded-xl border text-left text-sm transition ${
-                  selectedChoice === idx
-                    ? 'border-2 border-blue-600 bg-blue-50/60 dark:bg-blue-950/40 font-bold text-blue-700 dark:text-blue-300'
-                    : isUnsureOpt
-                      ? 'border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500'
-                      : 'border-slate-200 dark:border-slate-800 hover:border-blue-400'
-                }`}
-              >
-                <span className="font-mono mr-2 opacity-60">
-                  {isUnsureOpt ? '?' : `${String.fromCharCode(65 + idx)}.`}
-                </span>
-                {opt}
-              </button>
-            );
-          })}
+          {preparedCatChoices.displayOptions.map((opt, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setSelectedChoice(idx)}
+              className={`w-full p-3.5 rounded-xl border text-left text-xs sm:text-sm transition ${
+                selectedChoice === idx
+                  ? 'border-blue-600 bg-blue-600/10 font-bold'
+                  : 'border-slate-200 dark:border-slate-800 hover:border-blue-400'
+              }`}
+            >
+              {opt}
+            </button>
+          ))}
+          <div className="flex items-center justify-between pt-2">
+            <button
+              type="button"
+              onClick={() => void onSkipPlacement()}
+              className="text-xs text-slate-400 hover:text-slate-600 underline"
+            >
+              跳过剩余题目
+            </button>
+            <button
+              type="button"
+              disabled={selectedChoice === null}
+              onClick={() => void handleSubmitAnswer(false)}
+              className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-extrabold disabled:opacity-40"
+            >
+              下一题 →
+            </button>
+          </div>
         </div>
       ) : (
         <div className="space-y-3">
@@ -218,39 +219,30 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
             value={typedSpell}
             onChange={(e) => setTypedSpell(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && typedSpell.trim()) {
-                void handleSubmitAnswer(false);
-              }
+              if (e.key === 'Enter' && typedSpell.trim()) void handleSubmitAnswer(false);
             }}
-            autoComplete="off"
-            autoCorrect="off"
-            autoCapitalize="off"
-            spellCheck={false}
-            placeholder="听音输入听到的英文单词（回车提交）..."
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-sm focus:outline-none focus:border-blue-600"
+            placeholder="听音输入英文拼写（回车提交）..."
+            className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-sm"
           />
+          <div className="flex items-center justify-between gap-2">
+            <button
+              type="button"
+              onClick={() => void handleSubmitAnswer(true)}
+              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold"
+            >
+              不确定 / 没听清
+            </button>
+            <button
+              type="button"
+              disabled={!typedSpell.trim()}
+              onClick={() => void handleSubmitAnswer(false)}
+              className="px-5 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold disabled:opacity-40"
+            >
+              提交拼写 →
+            </button>
+          </div>
         </div>
       )}
-
-      <div className="flex items-center justify-between gap-2 pt-2">
-        <button
-          type="button"
-          onClick={() => void handleSubmitAnswer(true)}
-          className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-500"
-        >
-          这题不确定
-        </button>
-        <button
-          type="button"
-          disabled={
-            currentCatQ.kind === 'choice' ? selectedChoice === null : !typedSpell.trim()
-          }
-          onClick={() => void handleSubmitAnswer(false)}
-          className="px-5 py-2.5 rounded-xl bg-blue-600 text-white text-xs sm:text-sm font-bold disabled:opacity-40"
-        >
-          下一题 →
-        </button>
-      </div>
     </div>
   );
 };

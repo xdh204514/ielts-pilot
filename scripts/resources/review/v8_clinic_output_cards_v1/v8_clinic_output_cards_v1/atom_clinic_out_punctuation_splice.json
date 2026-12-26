@@ -1,0 +1,244 @@
+{
+  "itemId": "atom:clinic:out_punctuation_splice",
+  "contentHash": "4315c4e1503a7f8713c1797d4b8086d728b610c5319238d4f4bff38cf70e1b5b",
+  "riskLevel": "high",
+  "category": "v8_clinic_output_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "[Upfront spoilers] Both consolidationRules headlines reveal the exact answers upfront: Rule 1 (\"口诀一：逗号扛不住两整句，however 前用分号或句号\") directly tells learners to pick \"; however,\", and Rule 2 (\"口诀二：因果让步单飞不成对，带开路词绝不单留半句\") directly reveals both rules tested in the options.",
+            "[Grammar overgeneralization] staticGuide.stepByStep[2] (\"however/therefore 前面如果是完整话，一律把逗号升格成分号或句号\") is inaccurate for sentence-final \"however\" (e.g., \"Public demand remained strong, however.\"), where a complete clause precedes a comma before \"however\" legitimately; the semicolon/full-stop requirement applies only when \"however/therefore\" connects two complete independent clauses.",
+            "[Hint spoiler & imprecise explanation] In punct_splice_q1, the prompt already tells learners both sides are complete sentences, so the hint (\"如果都是完整话，单靠逗号或干脆不加标点都撑不住\") eliminates both distractors (\"centre, many\" and \"centre many\") directly. In punct_splice_q5, explaining \"rapidly, so therefore,\" as \"破坏了句子边界\" is grammatically imprecise because \", so\" is a valid coordinating conjunction; the real errors are pleonastic causal stacking (\"so\" + \"therefore\") and malformed comma punctuation around \"therefore\"."
+          ],
+          "fix": "1. Replace both consolidationRules headlines with spoiler-free topic titles: Rule 1 -> \"铁律 1 · 两整句衔接与 however 标点边界\"; Rule 2 -> \"铁律 2 · 因果让步连词与完整主句边界\". 2. Qualify staticGuide.stepByStep[2] to state that the semicolon/full-stop rule applies when however/therefore joins two complete clauses (e.g., \"however/therefore 夹在两句完整话中间时，前面的逗号一律升格成分号或句号；若放在整句末尾作补充，则前面用逗号、后面用句号，如 Demand stayed high, however.\"). 3. Rewrite punct_splice_q1 hint so it does not directly rule out both distractors, e.g., \"当逗号后面没有配 and/but/so 时，想想哪种标点本身就能合法接住两句完整话。\" 4. Revise punct_splice_q5 explanation for option 1 (\"rapidly, so therefore,\") to state accurately that combining \"so\" and \"therefore\" creates causal redundancy and misplaces the comma around \"therefore\", rather than claiming it breaks the clause boundary.",
+          "model": "inherit",
+          "tokens": 419,
+          "raw": {
+            "fix": "1. Replace both consolidationRules headlines with spoiler-free topic titles: Rule 1 -> \"铁律 1 · 两整句衔接与 however 标点边界\"; Rule 2 -> \"铁律 2 · 因果让步连词与完整主句边界\". 2. Qualify staticGuide.stepByStep[2] to state that the semicolon/full-stop rule applies when however/therefore joins two complete clauses (e.g., \"however/therefore 夹在两句完整话中间时，前面的逗号一律升格成分号或句号；若放在整句末尾作补充，则前面用逗号、后面用句号，如 Demand stayed high, however.\"). 3. Rewrite punct_splice_q1 hint so it does not directly rule out both distractors, e.g., \"当逗号后面没有配 and/but/so 时，想想哪种标点本身就能合法接住两句完整话。\" 4. Revise punct_splice_q5 explanation for option 1 (\"rapidly, so therefore,\") to state accurately that combining \"so\" and \"therefore\" creates causal redundancy and misplaces the comma around \"therefore\", rather than claiming it breaks the clause boundary.",
+            "id": "atom:clinic:out_punctuation_splice",
+            "reasons": [
+              "[Upfront spoilers] Both consolidationRules headlines reveal the exact answers upfront: Rule 1 (\"口诀一：逗号扛不住两整句，however 前用分号或句号\") directly tells learners to pick \"; however,\", and Rule 2 (\"口诀二：因果让步单飞不成对，带开路词绝不单留半句\") directly reveals both rules tested in the options.",
+              "[Grammar overgeneralization] staticGuide.stepByStep[2] (\"however/therefore 前面如果是完整话，一律把逗号升格成分号或句号\") is inaccurate for sentence-final \"however\" (e.g., \"Public demand remained strong, however.\"), where a complete clause precedes a comma before \"however\" legitimately; the semicolon/full-stop requirement applies only when \"however/therefore\" connects two complete independent clauses.",
+              "[Hint spoiler & imprecise explanation] In punct_splice_q1, the prompt already tells learners both sides are complete sentences, so the hint (\"如果都是完整话，单靠逗号或干脆不加标点都撑不住\") eliminates both distractors (\"centre, many\" and \"centre many\") directly. In punct_splice_q5, explaining \"rapidly, so therefore,\" as \"破坏了句子边界\" is grammatically imprecise because \", so\" is a valid coordinating conjunction; the real errors are pleonastic causal stacking (\"so\" + \"therefore\") and malformed comma punctuation around \"therefore\"."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "In punct_splice_q6, the correct answer ('Public transport faces heavy pressure because major cities expand rapidly across the region.') has two naturalness/Chinglish defects: (1) using present simple 'expand rapidly' for an ongoing trend in a specific region ('the region') sounds non-native where idiomatic British academic English requires present continuous ('are expanding rapidly'); (2) 'faces heavy pressure' is a stiff collocation blend (mirroring Chinese '面临沉重压力') where native British English uses 'is under heavy pressure' or 'faces growing/considerable pressure'."
+          ],
+          "fix": "In punct_splice_q6, revise sentence and all three options to use natural BrE collocation and present continuous for the ongoing regional trend: set sentence to 'Public transport is under heavy pressure. Because major cities are expanding rapidly across the region.' and update options accordingly so the correct option (index 1) reads 'Public transport is under heavy pressure because major cities are expanding rapidly across the region.' (with the same clause text in options 0 and 2).",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "In punct_splice_q6, revise sentence and all three options to use natural BrE collocation and present continuous for the ongoing regional trend: set sentence to 'Public transport is under heavy pressure. Because major cities are expanding rapidly across the region.' and update options accordingly so the correct option (index 1) reads 'Public transport is under heavy pressure because major cities are expanding rapidly across the region.' (with the same clause text in options 0 and 2).",
+            "id": "atom:clinic:out_punctuation_splice",
+            "reasons": [
+              "In punct_splice_q6, the correct answer ('Public transport faces heavy pressure because major cities expand rapidly across the region.') has two naturalness/Chinglish defects: (1) using present simple 'expand rapidly' for an ongoing trend in a specific region ('the region') sounds non-native where idiomatic British academic English requires present continuous ('are expanding rapidly'); (2) 'faces heavy pressure' is a stiff collocation blend (mirroring Chinese '面临沉重压力') where native British English uses 'is under heavy pressure' or 'faces growing/considerable pressure'."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Blatant upfront FSRS spoilers in both consolidationRules headlines: ruleIdx 1 (\"however 前用分号或句号\") directly dictates option 1 (\"Costs rose; however, ...\"), and ruleIdx 2 (\"因果让步单飞不成对，带开路词绝不单留半句\") directly solves ruleIdx 2 upfront. Rule 1 options also leak via asymmetric phrasing (\"直接写\" / \"要写\" / \"可以写\"), and distractor 2 omits contrast despite the prompt asking for \"转折语气\".",
+            "Systematic hint spoilers across 6 of 7 questions (punct_splice_q1, q3, q4, q5, q6, q7 — plus q2 partially): each hint explicitly crosses out both distractors (e.g. q1 tells you both comma and no-punctuation fail; q5 tells you comma fails, extra causal conjunction is unnecessary, and to use a full stop; q3/q4/q6/q7 similarly eliminate both wrong options one by one).",
+            "diagram.wrongExample omits [...] error highlights, diagram.explanation wording \"although/because 只留一个\" is mildly ambiguous (could be misread as choosing between although and because), and punct_splice_q5 explanation inaccurately claims \", so therefore,\" \"破坏了句子边界\" (when \", so\" is actually a valid coordinator and the real issue is causal redundancy + messy punctuation)."
+          ],
+          "fix": "1. Mark the error spots in diagram.wrongExample with [...] to match Cards 1–2: \"[Although] the council funded the training programme, [but] attendance remained low. The new centre opened on time[, however,] public demand fell.\" Clarify diagram.explanation from \"although/because 只留一个\" to \"although 不配 but、because 不配 so（每组只留一个）\".\n2. Rewrite both consolidationRules headlines so they don't pre-solve the FSRS items (e.g. ruleIdx 1: \"口诀一：两句完整话与 however 的标点边界\"; ruleIdx 2: \"口诀二：因果让步句与半句残缺排查\"). In ruleIdx 1 options, align wording (\"两句完整话之间写成：...\") so \"要写\" does not telegraph option 1, and make option 2 a genuine contrast error (e.g. \"Costs rose, however demand stayed high.\" or \"Costs rose, yet, demand stayed high.\" / keep a comma splice with contrast meaning like \"Costs rose, demand still stayed high.\").\n3. Turn all answer-leaking hints into Socratic prompts that do not cross out both distractors:\n   - punct_splice_q1: Rewrite hint to \"分别读横线前后，确认两边是不是都能独立成句，再想想哪种标点足够稳住两句完整话。\"\n   - punct_splice_q2: Rewrite hint to \"先辨别每个转折词是插话词还是带半句的开路词，再检查前面标点能不能扛住两句完整话。\"\n   - punct_splice_q3: Rewrite hint to \"先检查这句里有没有重复的让步转折词；修改后记得默读句号前后，确认没有留下缺少主干的半句话。\"\n   - punct_splice_q4: Rewrite hint to \"先检查因果标记是否重复；删改后顺手核对逗号两边是不是各自都能独立成句。\"\n   - punct_splice_q5: Rewrite hint to \"先判断“因此”类词能不能只靠逗号连接两句完整话，再检查有没有多余的重复因果词，选出标点干净的一项。\" Also revise q5 explanation for \"rapidly, so therefore,\" to explain that \"so 和 therefore 重复叠加因果且逗号冗余，表达累赘不规范\" rather than claiming it breaks the clause boundary (since \", so\" does join clauses).\n   - punct_splice_q6: Rewrite hint to \"找出不能单独成句的那半段原因，看看把它并入主句的哪种写法既不残缺，又满足分号两边各自完整成句的要求。\"\n   - punct_splice_q7: Rewrite hint to \"对比三个选项的标点和连接词：哪些是能配逗号连接两整句的真正胶水词，哪些只是插话词或会把后半句变成半句话？\"",
+          "model": "inherit",
+          "tokens": 481,
+          "raw": {
+            "fix": "1. Mark the error spots in diagram.wrongExample with [...] to match Cards 1–2: \"[Although] the council funded the training programme, [but] attendance remained low. The new centre opened on time[, however,] public demand fell.\" Clarify diagram.explanation from \"although/because 只留一个\" to \"although 不配 but、because 不配 so（每组只留一个）\".\n2. Rewrite both consolidationRules headlines so they don't pre-solve the FSRS items (e.g. ruleIdx 1: \"口诀一：两句完整话与 however 的标点边界\"; ruleIdx 2: \"口诀二：因果让步句与半句残缺排查\"). In ruleIdx 1 options, align wording (\"两句完整话之间写成：...\") so \"要写\" does not telegraph option 1, and make option 2 a genuine contrast error (e.g. \"Costs rose, however demand stayed high.\" or \"Costs rose, yet, demand stayed high.\" / keep a comma splice with contrast meaning like \"Costs rose, demand still stayed high.\").\n3. Turn all answer-leaking hints into Socratic prompts that do not cross out both distractors:\n   - punct_splice_q1: Rewrite hint to \"分别读横线前后，确认两边是不是都能独立成句，再想想哪种标点足够稳住两句完整话。\"\n   - punct_splice_q2: Rewrite hint to \"先辨别每个转折词是插话词还是带半句的开路词，再检查前面标点能不能扛住两句完整话。\"\n   - punct_splice_q3: Rewrite hint to \"先检查这句里有没有重复的让步转折词；修改后记得默读句号前后，确认没有留下缺少主干的半句话。\"\n   - punct_splice_q4: Rewrite hint to \"先检查因果标记是否重复；删改后顺手核对逗号两边是不是各自都能独立成句。\"\n   - punct_splice_q5: Rewrite hint to \"先判断“因此”类词能不能只靠逗号连接两句完整话，再检查有没有多余的重复因果词，选出标点干净的一项。\" Also revise q5 explanation for \"rapidly, so therefore,\" to explain that \"so 和 therefore 重复叠加因果且逗号冗余，表达累赘不规范\" rather than claiming it breaks the clause boundary (since \", so\" does join clauses).\n   - punct_splice_q6: Rewrite hint to \"找出不能单独成句的那半段原因，看看把它并入主句的哪种写法既不残缺，又满足分号两边各自完整成句的要求。\"\n   - punct_splice_q7: Rewrite hint to \"对比三个选项的标点和连接词：哪些是能配逗号连接两整句的真正胶水词，哪些只是插话词或会把后半句变成半句话？\"",
+            "id": "atom:clinic:out_punctuation_splice",
+            "reasons": [
+              "Blatant upfront FSRS spoilers in both consolidationRules headlines: ruleIdx 1 (\"however 前用分号或句号\") directly dictates option 1 (\"Costs rose; however, ...\"), and ruleIdx 2 (\"因果让步单飞不成对，带开路词绝不单留半句\") directly solves ruleIdx 2 upfront. Rule 1 options also leak via asymmetric phrasing (\"直接写\" / \"要写\" / \"可以写\"), and distractor 2 omits contrast despite the prompt asking for \"转折语气\".",
+              "Systematic hint spoilers across 6 of 7 questions (punct_splice_q1, q3, q4, q5, q6, q7 — plus q2 partially): each hint explicitly crosses out both distractors (e.g. q1 tells you both comma and no-punctuation fail; q5 tells you comma fails, extra causal conjunction is unnecessary, and to use a full stop; q3/q4/q6/q7 similarly eliminate both wrong options one by one).",
+              "diagram.wrongExample omits [...] error highlights, diagram.explanation wording \"although/because 只留一个\" is mildly ambiguous (could be misread as choosing between although and because), and punct_splice_q5 explanation inaccurately claims \", so therefore,\" \"破坏了句子边界\" (when \", so\" is actually a valid coordinator and the real issue is causal redundancy + messy punctuation)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "Order-dependent option references break under option shuffling: all 7 `questions[*].explanation` and both `consolidationRules[*].why` refer to distractors by hardcoded array position (`第一项`, `第二项`, `第三项`) rather than quoting the option text/form (and `punct_splice_q1`, `q5`, `q6` do not even name the distractor string for some options). Because quiz and `ConceptCardReviewStage` options are shuffled by `sessionSeed`, positional labels will misidentify options—including labelling the correct option as an error—actively misleading learners.",
+            "Minor conceptual inaccuracy in `diagram.staticGuide.plainAnalogy`: groups `therefore` together with `however` as a `“转弯提示牌”` (turn/contrast sign), even though `therefore` marks cause-and-effect rather than contrast, conflicting with the discourse-marker taxonomy taught in Card 5 (`out_discourse_logic`)."
+          ],
+          "fix": "1) Rewrite all 7 `questions[*].explanation` and both `consolidationRules[*].why` to remove all positional references (`第一项`, `第二项`, `第三项`) and explicitly cite each distractor's exact option text or grammatical form instead (matching `out_discourse_logic`), e.g.:\n- `punct_splice_q1`: cite `centre, many` (comma splice) and `centre many` (fused run-on).\n- `punct_splice_q2`: cite `lanes, however,` and `lanes; although,`.\n- `punct_splice_q3`: cite `Although ..., however,` and the fragment `Although ... training. Several ...`.\n- `punct_splice_q4`: cite `Because ..., therefore,` and the comma-spliced `Fuel costs ..., several ...`.\n- `punct_splice_q5`: cite `rapidly, therefore,` and `rapidly, so therefore,`.\n- `punct_splice_q6`: cite `; because` (fragment after semicolon) and `Because ... region. Public ...` (fronted fragment).\n- `punct_splice_q7`: cite `programme, also` and `programme; while`.\n- `consolidationRules[0].why`: cite `用逗号接 however` and `用分号接 although`.\n- `consolidationRules[1].why`: cite `Although ... but` and `Because ...` 单独用句号收尾.\n2) In `diagram.staticGuide.plainAnalogy`, change `而 however、therefore 只是贴在车厢上的“转弯提示牌”` to `而 however、therefore 只是贴在车厢上的“逻辑提示牌”` (or `“方向提示牌”`) so `therefore` (a causal/result marker) is not mislabelled as a contrast/turn marker.",
+          "model": "inherit",
+          "tokens": 301,
+          "raw": {
+            "fix": "1) Rewrite all 7 `questions[*].explanation` and both `consolidationRules[*].why` to remove all positional references (`第一项`, `第二项`, `第三项`) and explicitly cite each distractor's exact option text or grammatical form instead (matching `out_discourse_logic`), e.g.:\n- `punct_splice_q1`: cite `centre, many` (comma splice) and `centre many` (fused run-on).\n- `punct_splice_q2`: cite `lanes, however,` and `lanes; although,`.\n- `punct_splice_q3`: cite `Although ..., however,` and the fragment `Although ... training. Several ...`.\n- `punct_splice_q4`: cite `Because ..., therefore,` and the comma-spliced `Fuel costs ..., several ...`.\n- `punct_splice_q5`: cite `rapidly, therefore,` and `rapidly, so therefore,`.\n- `punct_splice_q6`: cite `; because` (fragment after semicolon) and `Because ... region. Public ...` (fronted fragment).\n- `punct_splice_q7`: cite `programme, also` and `programme; while`.\n- `consolidationRules[0].why`: cite `用逗号接 however` and `用分号接 although`.\n- `consolidationRules[1].why`: cite `Although ... but` and `Because ...` 单独用句号收尾.\n2) In `diagram.staticGuide.plainAnalogy`, change `而 however、therefore 只是贴在车厢上的“转弯提示牌”` to `而 however、therefore 只是贴在车厢上的“逻辑提示牌”` (or `“方向提示牌”`) so `therefore` (a causal/result marker) is not mislabelled as a contrast/turn marker.",
+            "id": "atom:clinic:out_punctuation_splice",
+            "reasons": [
+              "Order-dependent option references break under option shuffling: all 7 `questions[*].explanation` and both `consolidationRules[*].why` refer to distractors by hardcoded array position (`第一项`, `第二项`, `第三项`) rather than quoting the option text/form (and `punct_splice_q1`, `q5`, `q6` do not even name the distractor string for some options). Because quiz and `ConceptCardReviewStage` options are shuffled by `sessionSeed`, positional labels will misidentify options—including labelling the correct option as an error—actively misleading learners.",
+              "Minor conceptual inaccuracy in `diagram.staticGuide.plainAnalogy`: groups `therefore` together with `however` as a `“转弯提示牌”` (turn/contrast sign), even though `therefore` marks cause-and-effect rather than contrast, conflicting with the discourse-marker taxonomy taught in Card 5 (`out_discourse_logic`)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "reject",
+          "reasons": [
+            "`diagram.rightExample` (and matching `diagram.wrongExample`) contains an unnatural collocation and logical mismatch: \"The new centre opened on time; however, public demand fell.\" A newly opened centre has no prior operational baseline from which demand could simply \"fall\" upon opening, and bare \"public demand\" (without \"for [X]\") reads as subtle Chinglish in British English, where \"public demand\" normally refers to popular pressure rather than visitor turnout at a new facility.",
+            "In `punct_splice_q5`, the filled sentence \"Air quality in the city centre declined rapidly. Therefore, the local council restricted older diesel vehicles.\" uses bare transitive `restricted` directly before a concrete plural noun without a complement or action noun, which sounds truncated in idiomatic British English (compared with \"restricted the use of older diesel vehicles\" or \"introduced restrictions on older diesel vehicles\")."
+          ],
+          "fix": "1. In `diagram.wrongExample` and `diagram.rightExample`, replace `public demand fell.` with `visitor numbers were disappointing.` (e.g., rightExample: `Although the council funded the training programme, attendance remained low. The new centre opened on time; however, visitor numbers were disappointing.` and wrongExample: `Although the council funded the training programme, [but] attendance remained low. The new centre opened on time[, however,] visitor numbers were disappointing.`).\n2. In `questions` (`punct_splice_q5`), change `the local council restricted older diesel vehicles.` to `the local council restricted the use of older diesel vehicles.` (or `the local council introduced restrictions on older diesel vehicles.`).",
+          "model": "inherit",
+          "tokens": 296,
+          "raw": {
+            "fix": "1. In `diagram.wrongExample` and `diagram.rightExample`, replace `public demand fell.` with `visitor numbers were disappointing.` (e.g., rightExample: `Although the council funded the training programme, attendance remained low. The new centre opened on time; however, visitor numbers were disappointing.` and wrongExample: `Although the council funded the training programme, [but] attendance remained low. The new centre opened on time[, however,] visitor numbers were disappointing.`).\n2. In `questions` (`punct_splice_q5`), change `the local council restricted older diesel vehicles.` to `the local council restricted the use of older diesel vehicles.` (or `the local council introduced restrictions on older diesel vehicles.`).",
+            "id": "atom:clinic:out_punctuation_splice",
+            "reasons": [
+              "`diagram.rightExample` (and matching `diagram.wrongExample`) contains an unnatural collocation and logical mismatch: \"The new centre opened on time; however, public demand fell.\" A newly opened centre has no prior operational baseline from which demand could simply \"fall\" upon opening, and bare \"public demand\" (without \"for [X]\") reads as subtle Chinglish in British English, where \"public demand\" normally refers to popular pressure rather than visitor turnout at a new facility.",
+              "In `punct_splice_q5`, the filled sentence \"Air quality in the city centre declined rapidly. Therefore, the local council restricted older diesel vehicles.\" uses bare transitive `restricted` directly before a concrete plural noun without a complement or action noun, which sounds truncated in idiomatic British English (compared with \"restricted the use of older diesel vehicles\" or \"introduced restrictions on older diesel vehicles\")."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Positional option references (`第一项`/`第二项`/`第三项`) appear in all 7 `questions[].explanation` fields and both `consolidationRules[].why` fields; when quiz or FSRS `ConceptCardReviewStage` options are shuffled per session, these ordinal references point to the wrong options on screen and mislead learners (unlike `out_discourse_logic`, which names each option's actual text directly).",
+            "Inaccurate blank references in hints confuse B1->B2 learners: `punct_splice_q2.hint` refers to `横线后面那个转折词`, but the contrast word (`however`/`although`) is inside the options rather than after `____` (which is followed by `many commuters`); `punct_splice_q7.hint` instructs `先看横线前后各自是否完整`, yet before `____` is `The local school launched a recycling`, which is incomplete without `programme` from the options.",
+            "Unintroduced coined terminology: `punct_splice_q2` (hint and explanation), `punct_splice_q7` (hint and explanation), and both `consolidationRules[].why` rely on the coined label `开路词`, which is never defined in `diagram.explanation`, `staticGuide.plainAnalogy`, or `staticGuide.stepByStep` (it only appears once in passing inside `commonQuestions[0]`)."
+          ],
+          "fix": "1. Rewrite all 7 `questions[].explanation` fields and both `consolidationRules[].why` fields to remove positional option labels (`第一项`/`第二项`/`第三项`) and refer directly to each distractor by its actual wording or pattern (e.g., Q1: `centre, many` / `centre many`; Q2: `lanes, however,` / `lanes; although,`; Q3: `把 but 换成 however 的选项` / `在 Although 铺垫后加句号的选项`; Q4: `Because...therefore` / `删去连词只留逗号的选项`; Q5: `rapidly, therefore,` / `rapidly, so therefore,`; Q6: `分号接 because 半句的选项` / `Because 半句加句号的选项`; Q7: `programme, also` / `programme; while`; Rule 1: `逗号接 however` / `分号接 although`; Rule 2: `Although...but 连词叠用` / `Because 半句加句号`).\n2. Fix inaccurate spatial references in hints: in `punct_splice_q2.hint`, replace `横线后面那个转折词` with `选项里的转折词`; in `punct_splice_q7.hint`, replace `先看横线前后各自是否完整` with `把选项代入后，先看标点前后两半各自是否都能独立成句` (and optionally align `punct_splice_q1.hint` similarly since `city centre` spans the blank).\n3. Define `开路词` explicitly in `diagram.staticGuide.stepByStep` (e.g., clearly label `although/because/when/while` as `引出铺垫半句的“开路词”`) or replace bare `开路词` in `punct_splice_q2`, `punct_splice_q7`, and `consolidationRules` with self-explanatory phrasing (`引出铺垫半句的词`) so learners who haven't opened `commonQuestions[0]` immediately understand the hints and explanations.",
+          "model": "inherit",
+          "tokens": 424,
+          "raw": {
+            "fix": "1. Rewrite all 7 `questions[].explanation` fields and both `consolidationRules[].why` fields to remove positional option labels (`第一项`/`第二项`/`第三项`) and refer directly to each distractor by its actual wording or pattern (e.g., Q1: `centre, many` / `centre many`; Q2: `lanes, however,` / `lanes; although,`; Q3: `把 but 换成 however 的选项` / `在 Although 铺垫后加句号的选项`; Q4: `Because...therefore` / `删去连词只留逗号的选项`; Q5: `rapidly, therefore,` / `rapidly, so therefore,`; Q6: `分号接 because 半句的选项` / `Because 半句加句号的选项`; Q7: `programme, also` / `programme; while`; Rule 1: `逗号接 however` / `分号接 although`; Rule 2: `Although...but 连词叠用` / `Because 半句加句号`).\n2. Fix inaccurate spatial references in hints: in `punct_splice_q2.hint`, replace `横线后面那个转折词` with `选项里的转折词`; in `punct_splice_q7.hint`, replace `先看横线前后各自是否完整` with `把选项代入后，先看标点前后两半各自是否都能独立成句` (and optionally align `punct_splice_q1.hint` similarly since `city centre` spans the blank).\n3. Define `开路词` explicitly in `diagram.staticGuide.stepByStep` (e.g., clearly label `although/because/when/while` as `引出铺垫半句的“开路词”`) or replace bare `开路词` in `punct_splice_q2`, `punct_splice_q7`, and `consolidationRules` with self-explanatory phrasing (`引出铺垫半句的词`) so learners who haven't opened `commonQuestions[0]` immediately understand the hints and explanations.",
+            "id": "atom:clinic:out_punctuation_splice",
+            "reasons": [
+              "Positional option references (`第一项`/`第二项`/`第三项`) appear in all 7 `questions[].explanation` fields and both `consolidationRules[].why` fields; when quiz or FSRS `ConceptCardReviewStage` options are shuffled per session, these ordinal references point to the wrong options on screen and mislead learners (unlike `out_discourse_logic`, which names each option's actual text directly).",
+              "Inaccurate blank references in hints confuse B1->B2 learners: `punct_splice_q2.hint` refers to `横线后面那个转折词`, but the contrast word (`however`/`although`) is inside the options rather than after `____` (which is followed by `many commuters`); `punct_splice_q7.hint` instructs `先看横线前后各自是否完整`, yet before `____` is `The local school launched a recycling`, which is incomplete without `programme` from the options.",
+              "Unintroduced coined terminology: `punct_splice_q2` (hint and explanation), `punct_splice_q7` (hint and explanation), and both `consolidationRules[].why` rely on the coined label `开路词`, which is never defined in `diagram.explanation`, `staticGuide.plainAnalogy`, or `staticGuide.stepByStep` (it only appears once in passing inside `commonQuestions[0]`)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Grammar rules are accurate and appropriately scoped: comma splices, run-ons, paired conjunctions (although...but / because...so), subordinate clause fragments, and conjunctive adverbs (however / therefore / also) are explained cleanly, including careful nuances such as lowercase after semicolons, clause-medial vs. sentence-final however, and formal written vs. spoken fragment register.",
+            "All 7 questions and 2 consolidation rules have a single unambiguous correct answer in natural British English (centre, programme, organisation, behaviour, cycle lanes, local council, public transport) well suited to IELTS Writing Task 1/2 contexts.",
+            "Distractors accurately mirror high-frequency Chinese-learner errors (e.g., substituting however/therefore for but/so after although/because, comma splices with however/therefore/also, semicolon before subordinating conjunctions, and double causal connectors) with balanced option lengths.",
+            "Hints are genuinely heuristic with zero answer/keyword spoilers, and every explanation clearly justifies the correct answer and identifies the exact flaw in each distractor."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 312,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_punctuation_splice",
+            "reasons": [
+              "Grammar rules are accurate and appropriately scoped: comma splices, run-ons, paired conjunctions (although...but / because...so), subordinate clause fragments, and conjunctive adverbs (however / therefore / also) are explained cleanly, including careful nuances such as lowercase after semicolons, clause-medial vs. sentence-final however, and formal written vs. spoken fragment register.",
+              "All 7 questions and 2 consolidation rules have a single unambiguous correct answer in natural British English (centre, programme, organisation, behaviour, cycle lanes, local council, public transport) well suited to IELTS Writing Task 1/2 contexts.",
+              "Distractors accurately mirror high-frequency Chinese-learner errors (e.g., substituting however/therefore for but/so after although/because, comma splices with however/therefore/also, semicolon before subordinating conjunctions, and double causal connectors) with balanced option lengths.",
+              "Hints are genuinely heuristic with zero answer/keyword spoilers, and every explanation clearly justifies the correct answer and identifies the exact flaw in each distractor."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "Every correct example, filled question sentence (Q1–Q7), static Q&A example, and consolidation rule example reads as natural, idiomatic British academic English with consistent en-GB spelling and vocabulary (programme, centre, organisation, behaviour, local council, leisure centre, cycle lanes, public transport, scheme) and zero Chinglish.",
+            "All punctuation and clause-boundary rules are accurately applied across semicolons, full stops, commas with coordinating conjunctions, conjunctive adverbs (however, therefore, also), and subordinate clauses (although, because, while), with zero punctuation errors.",
+            "All distractors are unambiguously incorrect and mirror genuine L1 Chinese transfer errors (comma splices, fused sentences, paired although/but and because/so, semicolon/full-stop fragments), with balanced option lengths and non-spoiling hints."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 249,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_punctuation_splice",
+            "reasons": [
+              "Every correct example, filled question sentence (Q1–Q7), static Q&A example, and consolidation rule example reads as natural, idiomatic British academic English with consistent en-GB spelling and vocabulary (programme, centre, organisation, behaviour, local council, leisure centre, cycle lanes, public transport, scheme) and zero Chinglish.",
+              "All punctuation and clause-boundary rules are accurately applied across semicolons, full stops, commas with coordinating conjunctions, conjunctive adverbs (however, therefore, also), and subordinate clauses (although, because, while), with zero punctuation errors.",
+              "All distractors are unambiguously incorrect and mirror genuine L1 Chinese transfer errors (comma splices, fused sentences, paired although/but and because/so, semicolon/full-stop fragments), with balanced option lengths and non-spoiling hints."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Jargon-free, immediately intuitive mental model for B1->B2 Chinese adult learners: replaces grammatical jargon with memorable plain-Chinese categories (火车车厢/便利贴/连接胶水词/插话词/铺垫词) and a concise exam mnemonic (76 Chinese characters, well within the 120-character limit).",
+            "High pedagogical value that genuinely cures both primary Chinese redline errors (comma splices, although...but, because...so, sentence fragments) and realistic second-order overcorrections (Although...however, Because...therefore, ; although, ; because, , also, , so therefore,).",
+            "All 7 hints act as spoiler-free diagnostic scaffolds (guiding learners to test independent clauses, classify linkers, and check redundancy/boundaries) without leaking answer words or option keywords.",
+            "Static guide Q&As directly resolve real learner doubts (when commas between clauses are legal, whether semicolons are mandatory in IELTS, and spoken vs written Because-fragments), and all 7 questions + 2 consolidation rules have clear, balanced, unambiguous British English options and explanations."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 298,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_punctuation_splice",
+            "reasons": [
+              "Jargon-free, immediately intuitive mental model for B1->B2 Chinese adult learners: replaces grammatical jargon with memorable plain-Chinese categories (火车车厢/便利贴/连接胶水词/插话词/铺垫词) and a concise exam mnemonic (76 Chinese characters, well within the 120-character limit).",
+              "High pedagogical value that genuinely cures both primary Chinese redline errors (comma splices, although...but, because...so, sentence fragments) and realistic second-order overcorrections (Although...however, Because...therefore, ; although, ; because, , also, , so therefore,).",
+              "All 7 hints act as spoiler-free diagnostic scaffolds (guiding learners to test independent clauses, classify linkers, and check redundancy/boundaries) without leaking answer words or option keywords.",
+              "Static guide Q&As directly resolve real learner doubts (when commas between clauses are legal, whether semicolons are mandatory in IELTS, and spoken vs written Because-fragments), and all 7 questions + 2 consolidation rules have clear, balanced, unambiguous British English options and explanations."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

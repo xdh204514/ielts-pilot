@@ -1,0 +1,44 @@
+{
+  "itemId": "duct",
+  "contentHash": "5325638d6e4304ae86962fbeb7a35d4286b349f33514c78187c2381943206f62",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词源公式与前缀方向解释准确，例句自然，干扰项合理且中文解析清晰。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "duct",
+            "reasons": [
+              "词源公式与前缀方向解释准确，例句自然，干扰项合理且中文解析清晰。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

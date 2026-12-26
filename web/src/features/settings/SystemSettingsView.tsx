@@ -100,7 +100,96 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
           <div className="text-base sm:text-lg font-extrabold">界面外观与训练交互偏好</div>
 
           <div className="space-y-4 divide-y divide-slate-100 dark:divide-slate-800">
-            <div className="pt-2 flex flex-wrap items-center justify-between gap-3">
+            {/* V8 Global Single Target Selector (ADR-02 / ADR-03 / §3.2) */}
+            <div className="pt-2 space-y-3">
+              <div>
+                <div className="font-bold">学习目标档位（全局单一选择）</div>
+                <div className="text-xs sm:text-sm text-slate-500">
+                  按目标档位自动分配每日词汇阶梯、微诊所与雅思实战权重
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                {(
+                  [
+                    { id: 'rehab_55', label: '复健实用 (~5.5)', desc: '1,500→3,000 词 + 红线 + 情景输入' },
+                    { id: 'ielts_65_70', label: '雅思通关 (6.5~7.0)', desc: '核心 5,000 词 + 四科全题型实战' },
+                    { id: 'mastery_75_plus', label: '高分精通 (7.5+)', desc: '全三阶词库 + 长篇限时与深度输出' },
+                  ] as const
+                ).map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={async () => {
+                      await db.profile.update('singleton', { targetLevel: opt.id });
+                      onPlanUpdated();
+                      onNotify(`已切换目标档位：${opt.label}`);
+                    }}
+                    className={`p-3 rounded-xl border text-left transition ${
+                      (profile?.targetLevel || 'ielts_65_70') === opt.id
+                        ? 'border-blue-600 bg-blue-600/8 text-blue-800 dark:text-blue-200'
+                        : 'border-slate-200 dark:border-slate-700 hover:border-blue-400'
+                    }`}
+                  >
+                    <div className="font-extrabold">{opt.label}</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{opt.desc}</div>
+                  </button>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div>
+                  <div className="font-bold">暂不备考 / 纯英语模式</div>
+                  <div className="text-xs text-slate-500">
+                    开启后隐藏考试倒计时并将「今天」排课切至英语基础与真实语境；顶栏「雅思实战」原地保留随时可点
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    const next = !profile?.pureEnglishMode;
+                    await db.profile.update('singleton', { pureEnglishMode: next });
+                    onPlanUpdated();
+                    onNotify(next ? '已开启纯英语模式（排课聚焦基础与真实输入）' : '已恢复雅思实战联考排课');
+                  }}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${
+                    profile?.pureEnglishMode
+                      ? 'bg-emerald-600 text-white border-emerald-600'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700'
+                  }`}
+                >
+                  {profile?.pureEnglishMode ? '纯英语模式：已开启' : '纯英语模式：关'}
+                </button>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <div>
+                  <div className="font-bold">每日可用时长（最小有效块 ≥ 15 分钟）</div>
+                  <div className="text-xs text-slate-500">30 分钟档自动启用跨天整块轮换，防止碎片化</div>
+                </div>
+                <div className="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 gap-1 text-xs">
+                  {([15, 30, 60, 90] as const).map((m) => (
+                    <button
+                      key={m}
+                      type="button"
+                      onClick={async () => {
+                        await db.profile.update('singleton', { dailyMinutes: m });
+                        onPlanUpdated();
+                        onNotify(`每日节奏已调整为 ${m} 分钟`);
+                      }}
+                      className={`px-3 py-1.5 rounded-lg font-mono font-bold ${
+                        (profile?.dailyMinutes || 30) === m
+                          ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs'
+                          : 'text-slate-500'
+                      }`}
+                    >
+                      {m}m
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="font-bold">外观主题模式</div>
                 <div className="text-xs sm:text-sm text-slate-500">
@@ -278,7 +367,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
             </div>
           </div>
           <p className="text-slate-600 dark:text-slate-300">
-            零付费服务器依赖、零商业教材侵权照搬的雅思系统学习与刻意练习工具。全部学习进度、记忆调度参数与录音均存储于用户本地浏览器 IndexedDB（IeltsPilotDB_V7）。
+            零付费服务器依赖、零商业教材侵权照搬的离线英语复健与雅思实战工作台。全部学习进度、记忆调度参数与录音均存储于用户本地浏览器 IndexedDB（IeltsPilotDB_V8）。
           </p>
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs sm:text-sm">
             <div className="font-bold">开源与内容许可声明</div>

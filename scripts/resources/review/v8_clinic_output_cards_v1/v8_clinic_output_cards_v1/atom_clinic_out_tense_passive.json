@@ -1,0 +1,86 @@
+{
+  "itemId": "atom:clinic:out_tense_passive",
+  "contentHash": "dcedaab58236e819d44d781c0f73dfaee0f27bbfe238991d33e7165a22e0657b",
+  "riskLevel": "high",
+  "category": "v8_clinic_output_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Grammar rules, en-GB tense/voice distinctions (including transitive 'increase' vs strictly intransitive 'rise'), and IELTS Task 1/2 contexts are Band 9 accurate.",
+            "All 7 questions and 2 consolidation rules have single unambiguous answers, authentic Chinese-learner distractors, and zero upfront or hint spoilers."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 419,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_tense_passive",
+            "reasons": [
+              "Grammar rules, en-GB tense/voice distinctions (including transitive 'increase' vs strictly intransitive 'rise'), and IELTS Task 1/2 contexts are Band 9 accurate.",
+              "All 7 questions and 2 consolidation rules have single unambiguous answers, authentic Chinese-learner distractors, and zero upfront or hint spoilers."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "All correct examples, filled sentences, and consolidation rules read as natural, idiomatic British academic English (e.g. 'recycling centre', 'cycling programme', 'public transport', 'city council') with accurate punctuation, clear distractor separation, and spoiler-free hints."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_tense_passive",
+            "reasons": [
+              "All correct examples, filled sentences, and consolidation rules read as natural, idiomatic British academic English (e.g. 'recycling centre', 'cycling programme', 'public transport', 'city council') with accurate punctuation, clear distractor separation, and spoiler-free hints."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Diagram, analogies (双印章, 历史相册 vs 进度条), step-by-step checklist, and Q&As are immediately intuitive and jargon-free for B1->B2 Chinese learners.",
+            "wrongExample clearly brackets both error spots ([was risen], [sorted]), rightExample and all 7 questions are natural, unambiguous en-GB, and consolidationRules headlines check recall without leaking the answers."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 481,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_tense_passive",
+            "reasons": [
+              "Diagram, analogies (双印章, 历史相册 vs 进度条), step-by-step checklist, and Q&As are immediately intuitive and jargon-free for B1->B2 Chinese learners.",
+              "wrongExample clearly brackets both error spots ([was risen], [sorted]), rightExample and all 7 questions are natural, unambiguous en-GB, and consolidationRules headlines check recall without leaking the answers."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

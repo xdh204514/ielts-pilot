@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
-  applyValidatedBackupV7,
+  applyValidatedBackupV8,
   db,
   estimateFullBackupSize,
   exportCompactMigrationCode,
   exportFullBackupFileBlob,
   importCorpusPackFromRawText,
+  parseAndValidateBackupV8,
+  type BackupPreviewInfo,
   type BackupSizeEstimate,
 } from '../../db/db';
-import { parseAndValidateBackupV7, type BackupPreviewInfo } from '../../db/backupSchema';
 import { buildOrUpdateDailyPlan } from '../../engine/localPlannerL0';
 import { playSuccessDing } from '../../engine/soundEffects';
 
@@ -37,7 +38,7 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
       playSuccessDing();
       onPlanUpdated();
       onNotify(
-        `题包导入完成！共更新：听力 ${res.listeningCount} · 阅读 ${res.readingCount} · 写作 ${res.writingCount} · 口语 ${res.speakingCount}${
+        `题包导入完成！共更新 ${res.totalItems} 条语料${
           res.errataUpdatedCards > 0 ? `（修正 ${res.errataUpdatedCards} 张卡片释义）` : ''
         }`
       );
@@ -68,7 +69,7 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
     a.href = url;
     a.download = filename;
     a.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
     onNotify(`已下载完整备份 ${filename}（含进度与录音，不含任何个人 API 密钥）`);
   };
 
@@ -97,12 +98,12 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
   const handleCopyMigrationCode = async () => {
     const code = await exportCompactMigrationCode();
     await navigator.clipboard.writeText(code);
-    onNotify('已复制 V7 跨设备进度同步码（轻量剪贴板版，不含录音音频）！');
+    onNotify('已复制 V8 跨设备进度同步码（轻量剪贴板版，不含录音音频）！');
   };
 
   const handlePreviewBackupInput = (rawText: string) => {
     try {
-      const preview = parseAndValidateBackupV7(rawText);
+      const preview = parseAndValidateBackupV8(rawText);
       setPendingRestorePreview(preview);
     } catch (err) {
       onNotify('备份校验未通过：' + (err instanceof Error ? err.message : String(err)));
@@ -125,14 +126,14 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
   const handleConfirmApplyRestore = async () => {
     if (!pendingRestorePreview) return;
     try {
-      const res = await applyValidatedBackupV7(pendingRestorePreview);
+      const res = await applyValidatedBackupV8(pendingRestorePreview);
       await buildOrUpdateDailyPlan();
       playSuccessDing();
       setPendingRestorePreview(null);
       setMigrationInput('');
       onPlanUpdated();
       onNotify(
-        `进度合并恢复完成：${res.cardsRestored} 张卡片 · ${res.lessonsRestored} 课进度 · ${res.takesRestored} 段录音！`
+        `进度合并恢复完成：${res.cardsRestored} 张卡片 · ${res.atomsRestored} 项诊所进度 · ${res.takesRestored} 段录音！`
       );
     } catch (err) {
       onNotify('恢复写入失败：' + (err instanceof Error ? err.message : String(err)));
@@ -244,25 +245,18 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
               <div className="font-bold text-slate-800 dark:text-slate-100">将按最新时间戳智能合并：</div>
               <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
                 <li>
-                  <strong>{pendingRestorePreview.cardsCount}</strong> 张 FSRS 记忆卡片（共{' '}
-                  {pendingRestorePreview.logsCount} 条复习日志）
+                  <strong>{pendingRestorePreview.cardsCount}</strong> 张 FSRS 记忆卡片（含词根/规则卡）
                 </li>
                 <li>
-                  <strong>{pendingRestorePreview.lessonsCount}</strong> 节课程星级与步骤进度
+                  <strong>{pendingRestorePreview.atomsCount}</strong> 项诊所进度与{' '}
+                  <strong>{pendingRestorePreview.screeningCount}</strong> 条快筛词记录
                 </li>
                 <li>
-                  <strong>{pendingRestorePreview.takesCount}</strong> 段口语与跟读录音
+                  <strong>{pendingRestorePreview.takesCount}</strong> 段口语与跟读录音（含音频{' '}
+                  {pendingRestorePreview.audioTakesCount} 段）
                 </li>
               </ul>
             </div>
-
-            {pendingRestorePreview.unplayableAudioCount > 0 && (
-              <div className="p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 text-amber-900 dark:text-amber-200 text-xs">
-                ⚠️ 其中 {pendingRestorePreview.unplayableAudioCount} 段录音（
-                {pendingRestorePreview.unplayableMimes.join(', ')}
-                ）在本设备上可能无法直接播放，但仍会完整保存进数据库。
-              </div>
-            )}
 
             <div className="flex justify-end gap-2.5">
               <button

@@ -1,0 +1,75 @@
+{
+  "itemId": "log",
+  "contentHash": "02f76aded34f6a9f87594640a434e696d423151d26d7c4b5a7eb42a227da8b37",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "reject",
+          "reasons": [
+            "存在民间词源混淆：希腊语前缀 dia- 意为“穿过、跨过（through/across）”，而非表示“二”的 di-；consolidationRule 选项与 why 中的“两人互动对话 / 在两者之间”及 root_log_d1 解析中的“dia-（两者之间）”将 dia- 误等同于“两人/两者”，易误导学习者。"
+          ],
+          "fix": "将 consolidationRule 选项及 why、root_log_d1 解析中对 dia- 的“两者之间 / 两人互动”释义改为“穿过、跨过（引申为彼此往来交流）”，例如“dia- + log → 彼此往来对话”，避免与表示“二”的 di- 混淆。",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "将 consolidationRule 选项及 why、root_log_d1 解析中对 dia- 的“两者之间 / 两人互动”释义改为“穿过、跨过（引申为彼此往来交流）”，例如“dia- + log → 彼此往来对话”，避免与表示“二”的 di- 混淆。",
+            "id": "log",
+            "reasons": [
+              "存在民间词源混淆：希腊语前缀 dia- 意为“穿过、跨过（through/across）”，而非表示“二”的 di-；consolidationRule 选项与 why 中的“两人互动对话 / 在两者之间”及 root_log_d1 解析中的“dia-（两者之间）”将 dia- 误等同于“两人/两者”，易误导学习者。"
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "Etymology and morpheme splits (mono-/dia-/ana-/eco- + log) are accurate without folk etymology.",
+            "Sentences use natural British English ('ten-minute monologue', 'lecturer', 'railway network').",
+            "Single unambiguous correct answer with plausible distractors, plain-Chinese explanations, and non-spoiler hints."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 106,
+          "raw": {
+            "fix": "",
+            "id": "log",
+            "reasons": [
+              "Etymology and morpheme splits (mono-/dia-/ana-/eco- + log) are accurate without folk etymology.",
+              "Sentences use natural British English ('ten-minute monologue', 'lecturer', 'railway network').",
+              "Single unambiguous correct answer with plausible distractors, plain-Chinese explanations, and non-spoiler hints."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

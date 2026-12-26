@@ -1,9 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { ContextualTutorDrawer } from '../components/ContextualTutorDrawer';
 import { DualModeSentenceBuilder } from '../components/DualModeSentenceBuilder';
 import { LookupText } from '../components/LookupText';
 import { Tooltip } from '../components/Tooltip';
 import {
-  loadHundredSentencesV6,
+  loadV8Sentences100,
   recordItemOutcome,
   recordPracticeActivity,
 } from '../db/db';
@@ -12,6 +13,7 @@ import type { HundredSentencesPackV6 } from '../types/curriculum';
 
 interface HundredSentencesViewProps {
   activeLessonId?: string;
+  onNotify?: (msg: string) => void;
 }
 
 const ROLE_LABELS: Record<string, string> = {
@@ -24,6 +26,7 @@ const ROLE_LABELS: Record<string, string> = {
 
 export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
   activeLessonId,
+  onNotify = () => {},
 }) => {
   const [pack, setPack] = useState<HundredSentencesPackV6 | null>(null);
   const [loading, setLoading] = useState(true);
@@ -42,7 +45,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
 
   useEffect(() => {
     let mounted = true;
-    void loadHundredSentencesV6()
+    void loadV8Sentences100()
       .then((p) => {
         if (!mounted) return;
         setPack(p);
@@ -297,6 +300,19 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                     🇨🇳 <strong>精准译文：</strong>
                     {currentSentence.zhTranslation}
                   </div>
+                </div>
+
+                {/* Controlled Tutor Node ② (ADR-11): Mounts STRICTLY ONLY AFTER breakdown reveal (hidden while showBuilder=true) */}
+                <div data-sentences-tutor="true">
+                  <ContextualTutorDrawer
+                    scene="sentences_revealed"
+                    contextId={`sentences:${currentSentence.sentenceId}`}
+                    title={`百句剥壳 · ${currentSentence.sentenceId} (${currentSentence.category})`}
+                    content={currentSentence.analysisTip}
+                    exampleSentence={currentSentence.fullSentence}
+                    officialExplanation={currentSentence.zhTranslation}
+                    onNotify={onNotify}
+                  />
                 </div>
               </>
             )}

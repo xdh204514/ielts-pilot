@@ -1,0 +1,44 @@
+{
+  "itemId": "graph",
+  "contentHash": "6b585ad2c81753a3850a65ac386129a920e51e1e7a62ef0227f868250b0405ff",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词源切分与前缀释义准确（dia- 正确解释为“穿透”），英式表达自然（local councils、centres），解析通俗清晰。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "graph",
+            "reasons": [
+              "词源切分与前缀释义准确（dia- 正确解释为“穿透”），英式表达自然（local councils、centres），解析通俗清晰。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

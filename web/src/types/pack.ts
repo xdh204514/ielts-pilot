@@ -1,8 +1,14 @@
 import { z } from 'zod';
 import type { SlideHighlightSchema } from './curriculum';
+import type {
+  CatProfileV8,
+  DailyMinutesV8,
+  FsrsCardEncounter,
+  FsrsCardTypeV8,
+  TargetLevelV8,
+} from './v8';
 
 export type SlideHighlightItem = z.infer<typeof SlideHighlightSchema>;
-import type { PersonalizedStudyRoadmap } from './curriculum';
 
 // ==================== Provenance & Chapter / 3-Tier Lexical Schemas ====================
 export const SourceMetaSchema = z.object({
@@ -23,6 +29,8 @@ export type SourceMeta = z.infer<typeof SourceMetaSchema>;
 export const ChapterMetaSchema = z.object({
   chapterId: z.string().min(1),
   tier: z.enum(['listening_spell', 'reading_vocab', 'collocation']),
+  ladderTier: z.enum(['rehab', 'core', 'mastery']).optional(),
+  topicTag: z.string().optional(),
   title: z.string().min(1),
   subtitle: z.string().default(''),
   itemCount: z.number().int().nonnegative().default(0),
@@ -35,6 +43,7 @@ export const ListeningItemSchema = z.object({
   module: z.literal('listening').default('listening'),
   chapterId: z.string().default('scene_accommodation'),
   chapterTitle: z.string().default('听力拼写核心场景'),
+  topicTag: z.string().optional(),
   word: z.string().min(1),
   answers: z.array(z.string().min(1)).min(1),
   pos: z.string().default('n.'),
@@ -54,6 +63,7 @@ export const ListeningItemSchema = z.object({
 export const ReadingVocabItemSchema = z.object({
   itemId: z.string().min(1),
   tier: z.literal('reading_vocab').default('reading_vocab'),
+  ladderTier: z.enum(['rehab', 'core', 'mastery']).optional(),
   chapterId: z.string().min(1),
   chapterTitle: z.string().default(''),
   word: z.string().min(1),
@@ -81,6 +91,7 @@ export const ThemeCollocationItemSchema = z.object({
   tier: z.literal('collocation').default('collocation'),
   chapterId: z.string().min(1),
   chapterTitle: z.string().default(''),
+  topicTag: z.string().optional(),
   phrase: z.string().min(1),
   zh: z.string().min(1),
   source: SourceMetaSchema.optional(),
@@ -139,6 +150,7 @@ export const WritingItemSchema = z.object({
   module: z.literal('writing').default('writing'),
   taskType: z.enum(['task1', 'task2']),
   title: z.string().min(1),
+  archetypeTag: z.string().optional(),
   topicTag: z.string().default('general'),
   prompt: z.string().min(1),
   visualKind: z.enum(['svg', 'markdownTable', 'image', 'none']).default('none'),
@@ -162,6 +174,7 @@ export const SpeakingItemSchema = z.object({
   module: z.literal('speaking').default('speaking'),
   part: z.enum(['part1', 'part2_3']).default('part2_3'),
   category: z.string().default(''),
+  topicTag: z.string().optional(),
   title: z.string().min(1),
   linkedThemes: z.array(z.string()).default([]),
   cueCard: z.string().min(1),
@@ -199,13 +212,15 @@ export type WritingItem = z.infer<typeof WritingItemSchema>;
 export type SpeakingItem = z.infer<typeof SpeakingItemSchema>;
 export type CorpusPack = z.infer<typeof CorpusPackSchema>;
 
-// ==================== Self-Contained FSRS Card & V7 Progress Records ====================
+// ==================== Self-Contained FSRS Card & V8 Progress Records ====================
 export type CardKind =
   | 'listening_spell'
   | 'reading_synonym'
   | 'writing_collocation'
   | 'sentence_build'
-  | 'concept';
+  | 'concept'
+  | 'root'
+  | 'rule';
 
 export interface CardSnapshot {
   word: string;
@@ -221,9 +236,16 @@ export interface CardSnapshot {
   detail?: string;
   syllables?: string[];
   morphemeTip?: string;
-  // F-A Concept Card fields (reused directly from LessonSlide.quickCheck & visualExample)
+  topicTag?: string;
+  // V8 Multi-context "Word Passport" & optional self-authored sentence (reserved in V8.0, UX in V8.2)
+  encounters?: FsrsCardEncounter[];
+  mySentence?: string;
+  // V8 Root / Rule consolidation fields (reused directly by ConceptCardReviewStage)
+  atomId?: string;
+  rootId?: string;
+  rootFormula?: string;
+  rootSiblings?: string[];
   slideId?: string;
-  lessonId?: string;
   conceptBadge?: string;
   headline?: string;
   question?: string;
@@ -239,9 +261,7 @@ export interface FsrsCardRecord {
   cardId: string;
   itemId: string;
   source: string;
-  cardType?: 'vocab' | 'collocation' | 'sentence' | 'concept';
-  lessonId?: string;
-  lessonIds?: string[];
+  cardType: FsrsCardTypeV8;
   lastOptionOrder?: string[];
   snapshot: CardSnapshot;
   errataUpdated?: boolean;
@@ -263,7 +283,6 @@ export interface ReviewLogRecord {
   eventId: string;
   cardId: string;
   rating: 1 | 2 | 3 | 4;
-  lessonId?: string;
   practiceOnly?: boolean;
   clientTs: number;
   synced: 0 | 1;
@@ -271,11 +290,18 @@ export interface ReviewLogRecord {
 
 export interface ItemProgressRecord {
   itemId: string;
-  module: 'listening' | 'reading' | 'writing' | 'speaking' | 'reading_vocab' | 'collocation' | 'paraphrase' | 'sentences100';
+  module:
+    | 'listening'
+    | 'reading'
+    | 'writing'
+    | 'speaking'
+    | 'reading_vocab'
+    | 'collocation'
+    | 'paraphrase'
+    | 'sentences100'
+    | 'guide'
+    | 'drill';
   chapterId: string;
-  lessonId?: string;
-  lessonIds?: string[];
-  lessonOutcomes?: Record<string, boolean>;
   status: 'mastered' | 'mistake';
   attempts: number;
   correctCount: number;
@@ -297,22 +323,27 @@ export interface DailyActivityRecord {
 export type ErrorTag =
   | 'plural_omission'
   | 'double_consonant'
+  | 'silent_letter'
   | 'vowel_order'
   | 'slow_reflex'
   | 'listening_distractor'
   | 'listening_wordlimit'
   | 'tfng_overinference'
-  | 'reading_anchor_miss';
+  | 'absolute_modifier'
+  | 'subject_reversal'
+  | 'reading_anchor_miss'
+  | 'synonym_paraphrase';
 
 export interface MistakeEventRecord {
   eventId: string;
   dayKey: string;
   ts: number;
-  module: 'fsrs' | 'listening' | 'reading' | 'writing' | 'speaking' | 'cambridge';
+  module: 'fsrs' | 'listening' | 'reading' | 'writing' | 'speaking' | 'cambridge' | 'clinic';
   itemId: string;
   target: string;
   userInput: string;
   errorTags: ErrorTag[];
+  atomIds: string[];
   deviceType: 'desktop-kb' | 'touch-pad';
   synced: 0 | 1;
 }
@@ -430,17 +461,27 @@ export interface SpeakingSessionRecord {
 
 export interface PlaylistStep {
   stepId: string;
-  module: 'fsrs' | 'listening' | 'reading' | 'writing' | 'speaking' | 'lesson' | 'exemption_quiz' | 'paraphrase' | 'sentences100';
+  module:
+    | 'fsrs'
+    | 'vocab_screener'
+    | 'clinic'
+    | 'listening'
+    | 'reading'
+    | 'writing'
+    | 'speaking'
+    | 'paraphrase'
+    | 'sentences100'
+    | 'fausa';
   badge: string;
   title: string;
   description: string;
   targetCount: number;
   filterTag?: string;
-  lessonId?: string;
-  stageId?: string;
+  atomId?: string;
   itemIds?: string[];
   reason?: string;
   estimatedMinutes: number;
+  isRemediation?: boolean;
 }
 
 export interface StudyPlanRecord {
@@ -466,11 +507,13 @@ export const AiCoachPlanResponseSchema = z.object({
 
 export type AiCoachPlanResponse = z.infer<typeof AiCoachPlanResponseSchema>;
 
-export type OnboardingStage = 'welcome' | 'placement' | 'first_lesson' | 'done';
+export type OnboardingStage = 'welcome' | 'placement' | 'first_try' | 'done';
 
 export interface UserProfileRecord {
   id: 'singleton';
-  targetPreset: '6.0' | '6.5' | '7.0+';
+  targetLevel: TargetLevelV8;
+  pureEnglishMode: boolean;
+  dailyMinutes: DailyMinutesV8;
   defaultSpeed: 1.0 | 1.2 | 1.4;
   accent: 'en-GB' | 'en-AU';
   examDate?: string; // YYYY-MM-DD
@@ -481,15 +524,12 @@ export interface UserProfileRecord {
   lastActiveDayKey: string;
   onboardingDone?: boolean;
   onboardingStage?: OnboardingStage;
-  dailyGoalMinutes?: 15 | 30 | 60;
   reminderTime?: string; // HH:MM
-  firstDayLessonId?: string;
   firstDayTrialDone?: boolean;
   firstDayCompletedAt?: number;
   postOnboardingOpens?: number;
-  showAllArenaEntrances?: boolean;
   ttsSourceMode?: 'auto' | 'system_only';
   backupReminderDisabled?: boolean;
   lastBackupExportedAt?: number;
-  roadmap?: PersonalizedStudyRoadmap;
+  catProfile?: CatProfileV8;
 }

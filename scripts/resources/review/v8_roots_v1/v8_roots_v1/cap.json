@@ -1,0 +1,16 @@
+{
+  "itemId": "cap",
+  "contentHash": "db25f6856d71b9025950b2f401e143323837c99da3f88fb96932df751f848439",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

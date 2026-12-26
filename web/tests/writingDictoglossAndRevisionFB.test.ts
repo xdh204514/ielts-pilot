@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { db, evaluateStar3 } from '../src/db/db';
+import { db } from '../src/db/db';
 import {
   enrollMissedDictoglossCollocations,
   evaluateDictoglossSubmission,
@@ -17,7 +17,7 @@ import {
   recheckRevisedSentence,
   settleWritingRevisionLoop,
 } from '../src/engine/writingRevisionLoop';
-import { StagePackV6Schema } from '../src/types/curriculum';
+import { V8IeltsDrillsPackSchema } from '../src/types/v8';
 import { CorpusPackSchema, type WritingModelParagraph } from '../src/types/pack';
 
 const PACKS_DIR = path.resolve(__dirname, '../public/packs');
@@ -113,7 +113,7 @@ describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () =
 
     const stored = await db.fsrsCards.get(cards[0].cardId);
     expect(stored).toBeDefined();
-    expect(stored?.cardType).toBe('collocation');
+    expect(stored?.cardType).toBe('colloc');
     expect(stored?.snapshot.cardKind).toBe('writing_collocation');
     expect(stored?.snapshot.answers).toEqual(['threefold surge']);
     expect(stored?.snapshot.contextSentence).toContain('________');
@@ -239,33 +239,9 @@ describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () =
       nextText: 'National governments ought to channel funds into inter-city rail corridors.',
     }).updated;
     expect(canSettleRevisionLoop([manualFixed]).ok).toBe(true);
-
-    // Stage 6 writing lesson (L6.7) does NOT require revision === 2 for 3★, unlike Stage 5
-    await db.lessonProgress.put({
-      lessonId: 'L6.7',
-      stageId: 'stage_6',
-      arenaJumpModule: 'writing_task2',
-      status: 'completed',
-      stars: 2,
-      completedSteps: 4,
-      enrolledVocabCount: 0,
-      updatedAt: Date.now(),
-    });
-    await db.writingDrafts.put({
-      draftId: 'starter:write:0008:L6.7',
-      promptId: 'starter:write:0008',
-      taskType: 'task2',
-      lessonId: 'L6.7',
-      promptTitle: 'Mock',
-      content: 'word '.repeat(260).trim(),
-      wordCount: 260,
-      selfCheckPassed: true,
-      updatedAt: Date.now(),
-    });
-    expect(await evaluateStar3('L6.7')).toBe(true);
   });
 
-  it('verifies starter_public.json modelParagraphs, §9 review logs, and §9.5 Stage 5 drill non-regression', () => {
+  it('verifies starter_public.json modelParagraphs, §9 review logs, and V8 writing dictogloss lossless repackaging', () => {
     const rawStarter = JSON.parse(
       fs.readFileSync(path.join(PACKS_DIR, 'starter_public.json'), 'utf-8')
     );
@@ -300,16 +276,12 @@ describe('F-B Writing Dictogloss Reconstruction (B1) & Revision Loop (B2)', () =
       }
     }
 
-    // §9.5 Non-regression: Stage 5 lessons each have >= 7 drills (old = 6) including 1 dictogloss drill
-    const rawStage5 = JSON.parse(
-      fs.readFileSync(path.join(PACKS_DIR, 'v6/stage_5.json'), 'utf-8')
+    // V8 lossless repackaging: all 12 writing dictogloss drills preserved in v8/ielts_drills.json
+    const rawDrills = JSON.parse(
+      fs.readFileSync(path.join(PACKS_DIR, 'v8/ielts_drills.json'), 'utf-8')
     );
-    const stage5 = StagePackV6Schema.parse(rawStage5);
-    expect(stage5.lessons).toHaveLength(12);
-    for (const lesson of stage5.lessons) {
-      expect(lesson.scaffoldedDrills.length).toBeGreaterThanOrEqual(7);
-      const dictoDrills = lesson.scaffoldedDrills.filter((d) => d.kind === 'dictogloss');
-      expect(dictoDrills).toHaveLength(1);
-    }
+    const v8Drills = V8IeltsDrillsPackSchema.parse(rawDrills);
+    const dictoDrills = v8Drills.drills.writing.filter((d) => d.kind === 'dictogloss');
+    expect(dictoDrills).toHaveLength(12);
   });
 });

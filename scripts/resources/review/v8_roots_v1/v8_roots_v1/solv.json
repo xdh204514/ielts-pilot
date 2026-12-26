@@ -1,0 +1,16 @@
+{
+  "itemId": "solv",
+  "contentHash": "f0d523d4031108459b329489921bef3d5597b530bbeedde04d0313e4ba9086ff",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "sampled_out_objective_only",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": []
+}

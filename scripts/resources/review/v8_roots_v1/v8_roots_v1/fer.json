@@ -1,0 +1,44 @@
+{
+  "itemId": "fer",
+  "contentHash": "a7e8366c6593b38c11eabd0f2407009c5107262c1f6a116b8e1dc0c8fa6d34fb",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "构词推理严谨，英式拼写自然（centre），干扰项区分度好。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "fer",
+            "reasons": [
+              "构词推理严谨，英式拼写自然（centre），干扰项区分度好。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

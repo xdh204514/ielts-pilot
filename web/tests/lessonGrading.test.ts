@@ -17,7 +17,7 @@ import {
   PRE_DRILL_STEPS_MASK,
   STEP_BIT,
   tokenizePassageWords,
-} from '../src/features/lesson/grading';
+} from '../src/features/drills/grading';
 import type { LessonIndexEntry, ScaffoldedDrill, StageMeta } from '../src/types/curriculum';
 
 const SAMPLE_DRILLS: Record<ScaffoldedDrill['kind'], ScaffoldedDrill> = {

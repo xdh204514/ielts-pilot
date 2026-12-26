@@ -1,0 +1,44 @@
+{
+  "itemId": "gen",
+  "contentHash": "2aa27f79e11406a618f7b59d576eea78a53b10fd262a73898f9970a3cb02654c",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词源归属准确（indigenous 的 in- 源自拉丁语 indu-“在内部”），英式拼写规范（programmes），选项明确无剧透。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "gen",
+            "reasons": [
+              "词源归属准确（indigenous 的 in- 源自拉丁语 indu-“在内部”），英式拼写规范（programmes），选项明确无剧透。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

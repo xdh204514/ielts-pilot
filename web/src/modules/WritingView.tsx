@@ -4,7 +4,6 @@ import {
   addOrGetFsrsCard,
   buildClozePattern,
   db,
-  evaluateStar3,
   recordPracticeActivity,
 } from '../db/db';
 import { LocalGrammarHintsPanel } from '../components/LocalGrammarHintsPanel';
@@ -225,9 +224,6 @@ export const WritingView: React.FC<WritingViewProps> = ({
       updatedAt: Date.now(),
       lastReview: nextReview,
     });
-    if (activeLessonId && wc >= minReq) {
-      await evaluateStar3(activeLessonId);
-    }
     await recordPracticeActivity({ field: 'outputCount', delta: 1, completedStepId: 'step_output' });
   };
 
@@ -456,7 +452,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700'
                 }`}
               >
-                题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.topicTag] || p.topicTag}
+                题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.archetypeTag || p.topicTag] || p.topicTag}
               </button>
             ))}
           </div>
@@ -543,7 +539,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                         : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400'
                     }`}
                   >
-                    题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.topicTag] || p.topicTag}
+                    题 {i + 1} · {WRITING_ARCHETYPE_LABELS[p.archetypeTag || p.topicTag] || p.topicTag}
                   </button>
                 </Tooltip>
               ))}
@@ -773,6 +769,33 @@ export const WritingView: React.FC<WritingViewProps> = ({
               })()}
 
               {wordCount >= 12 && <LocalGrammarHintsPanel text={essayText} />}
+
+              {/* Passive direct links to V8 5 Chinese-Output Redline Clinic Cards (ADR-09 — NEVER auto-injected into Today) */}
+              <div
+                data-writing-clinic-links="true"
+                className="p-3 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-500/20 text-xs space-y-1.5"
+              >
+                <div className="font-bold text-indigo-800 dark:text-indigo-200">
+                  🩺 中式写作高频排雷卡（按需直通，不打断当前写作）：
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {[
+                    { id: 'atom:clinic:out_tense_passive', label: '① 时间与主被动' },
+                    { id: 'atom:clinic:out_double_verb', label: '② 一句一谓语' },
+                    { id: 'atom:clinic:out_articles_uncountable', label: '③ 冠词与不可数' },
+                    { id: 'atom:clinic:out_punctuation_splice', label: '④ 逗号拼接边界' },
+                    { id: 'atom:clinic:out_discourse_logic', label: '⑤ 语篇逻辑路标' },
+                  ].map((c) => (
+                    <a
+                      key={c.id}
+                      href={`#/clinic/${encodeURIComponent(c.id)}?from=ielts`}
+                      className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-500/25 text-indigo-700 dark:text-indigo-300 font-semibold hover:border-indigo-500 transition"
+                    >
+                      {c.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
 
               {wordCount >= 40 && (
                 <WritingRevisionLoopPanel

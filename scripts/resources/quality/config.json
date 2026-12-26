@@ -32,6 +32,8 @@
     "stage_audit_min_samples": 5,
     "stage_audit_max_samples": 50,
     "stage_audit_high_risk_full_cutoff": 20,
+    "stage_audit_small_high_risk_rate": 0.20,
+    "stage_audit_small_high_risk_min_samples": 3,
     "stage_audit_max_veto_rate": 0.05,
     "small_sample_cutoff": 50,
     "small_sample_max_vetoes": 1,

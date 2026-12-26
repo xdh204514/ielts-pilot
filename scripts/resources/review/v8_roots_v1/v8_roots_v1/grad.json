@@ -1,0 +1,44 @@
+{
+  "itemId": "grad",
+  "contentHash": "16c7707c16829f515f9e83ba6ad559d63ce5dc06407e970a541d94bd28f6f066",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "构词与同化规律（ag- 源于 ad-）说明准确，英式拼写自然（behaviour），题目与解析质量高。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "grad",
+            "reasons": [
+              "构词与同化规律（ag- 源于 ad-）说明准确，英式拼写自然（behaviour），题目与解析质量高。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

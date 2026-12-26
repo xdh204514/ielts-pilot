@@ -1,0 +1,44 @@
+{
+  "itemId": "vis",
+  "contentHash": "6a3c0cfaf6779a6d45ae634d6f240ec88c79fbe3b674d4c2aef454a4f7eaf22f",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词源公式与解析准确，英式表达自然（programme、autumn term），答案无歧义且无剧透。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "vis",
+            "reasons": [
+              "词源公式与解析准确，英式表达自然（programme、autumn term），答案无歧义且无剧透。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

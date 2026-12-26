@@ -156,7 +156,7 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  const badgeText = card.snapshot.conceptBadge || card.lessonId || '课程要点';
+  const badgeText = card.snapshot.conceptBadge || (card.cardType === 'root' ? '核心词根' : '规则巩固');
   const headline = card.snapshot.headline || card.snapshot.word;
   const question = card.snapshot.question || card.snapshot.prompt;
   const why = card.snapshot.why || card.snapshot.detail || '';
@@ -168,11 +168,11 @@ export const ConceptCardReviewStage: React.FC<ConceptCardReviewStageProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="px-2.5 py-1 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 font-extrabold">
-              要点卡 · {badgeText}
+              {card.cardType === 'root' ? '词根巩固卡' : '要点巩固卡'} · {badgeText}
             </span>
-            {card.lessonId && (
+            {card.snapshot.atomId && (
               <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-mono font-bold text-slate-600 dark:text-slate-300">
-                {card.lessonId}
+                {card.snapshot.atomId.replace(/^atom:/, '')}
               </span>
             )}
           </div>

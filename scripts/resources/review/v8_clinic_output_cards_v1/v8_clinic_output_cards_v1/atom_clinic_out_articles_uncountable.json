@@ -1,0 +1,175 @@
+{
+  "itemId": "atom:clinic:out_articles_uncountable",
+  "contentHash": "a1f0bb38e10dd65ea513aaa93d6ace1ad1568d37a7e144da246764291c7cb00c",
+  "riskLevel": "high",
+  "category": "v8_clinic_output_card",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 2,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "reject",
+          "reasons": [
+            "[Hint spoiler] In out_articles_q5, the hint (\"‘研究’在学术英语里当打包算的不可数概念，前面不加不定冠词，后面不加复数尾巴，动词按单数配。\") dictates the exact answer form and eliminates both distractors outright instead of giving a heuristic clue.",
+            "[Upfront spoiler] consolidationRules[0].headline (\"口诀 1：可数名词防裸奔与冠词听音法\") leaks both answer keys upfront (\"防裸奔\" directly refutes option 2 \"可以裸奔\"; \"听音法\" points straight to option 0 \"看读音不看字母\").",
+            "[en-GB accuracy & distractor quality] diagram.wrongExample treats bare \"Government should provide...\" as an absolute bare-singular error, even though bare \"Government\" is attested in formal British institutional English (unlike strictly countable \"local council\" or \"local school\"). In out_articles_q1, \"an vital role\" is an implausible distractor (learners do not confuse a/an before /v/), and \"very vital role\" mixes a non-gradable adjective error (\"very vital\") with a missing-article error without explaining gradability."
+          ],
+          "fix": "1. Rewrite out_articles_q5 hint as a heuristic prompt without revealing countability or verb form, e.g., \"先判断‘研究’在雅思学术语境中属于能按个计数的名词，还是打包算的总称，再据此核对冠词、词尾和动词单复数。\" 2. Change consolidationRules[0].headline to a spoiler-free topic title, e.g., \"口诀 1 · 单数可数名词与不定冠词判断\". 3. In diagram.wrongExample, rightExample, and explanation, replace \"Government\" / \"The government\" with \"Local council\" / \"The local council\" (e.g., \"[Local council] should provide useful [informations] and modern [equipments] for [local school].\" -> \"The local council should provide useful information and modern equipment for local schools.\") so every flagged item is indisputably ungrammatical in en-GB. 4. In out_articles_q1, change \"vital\" to \"important\" and use options [\"important role\", \"a important role\", \"an important role\"] (correctIndex: 2), updating prompt and explanation accordingly, so both distractors target genuine high-frequency Chinese-learner errors without the \"very vital\" gradability issue.",
+          "model": "inherit",
+          "tokens": 419,
+          "raw": {
+            "fix": "1. Rewrite out_articles_q5 hint as a heuristic prompt without revealing countability or verb form, e.g., \"先判断‘研究’在雅思学术语境中属于能按个计数的名词，还是打包算的总称，再据此核对冠词、词尾和动词单复数。\" 2. Change consolidationRules[0].headline to a spoiler-free topic title, e.g., \"口诀 1 · 单数可数名词与不定冠词判断\". 3. In diagram.wrongExample, rightExample, and explanation, replace \"Government\" / \"The government\" with \"Local council\" / \"The local council\" (e.g., \"[Local council] should provide useful [informations] and modern [equipments] for [local school].\" -> \"The local council should provide useful information and modern equipment for local schools.\") so every flagged item is indisputably ungrammatical in en-GB. 4. In out_articles_q1, change \"vital\" to \"important\" and use options [\"important role\", \"a important role\", \"an important role\"] (correctIndex: 2), updating prompt and explanation accordingly, so both distractors target genuine high-frequency Chinese-learner errors without the \"very vital\" gradability issue.",
+            "id": "atom:clinic:out_articles_uncountable",
+            "reasons": [
+              "[Hint spoiler] In out_articles_q5, the hint (\"‘研究’在学术英语里当打包算的不可数概念，前面不加不定冠词，后面不加复数尾巴，动词按单数配。\") dictates the exact answer form and eliminates both distractors outright instead of giving a heuristic clue.",
+              "[Upfront spoiler] consolidationRules[0].headline (\"口诀 1：可数名词防裸奔与冠词听音法\") leaks both answer keys upfront (\"防裸奔\" directly refutes option 2 \"可以裸奔\"; \"听音法\" points straight to option 0 \"看读音不看字母\").",
+              "[en-GB accuracy & distractor quality] diagram.wrongExample treats bare \"Government should provide...\" as an absolute bare-singular error, even though bare \"Government\" is attested in formal British institutional English (unlike strictly countable \"local council\" or \"local school\"). In out_articles_q1, \"an vital role\" is an implausible distractor (learners do not confuse a/an before /v/), and \"very vital role\" mixes a non-gradable adjective error (\"very vital\") with a missing-article error without explaining gradability."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        },
+        "native_editor": {
+          "perspective": "native_editor",
+          "verdict": "pass",
+          "reasons": [
+            "All correct examples, filled sentences, and consolidation rules reflect idiomatic British academic English ('medical centre', 'local organisation', 'public transport', accurate a/an phonetic guidance and countable/uncountable distinctions) with zero punctuation errors or distractor ambiguity."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_articles_uncountable",
+            "reasons": [
+              "All correct examples, filled sentences, and consolidation rules reflect idiomatic British academic English ('medical centre', 'local organisation', 'public transport', accurate a/an phonetic guidance and countable/uncountable distinctions) with zero punctuation errors or distractor ambiguity."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Severe hint spoilers: out_articles_q5 hint (\"“研究”在学术英语里当打包算的不可数概念，前面不加不定冠词，后面不加复数尾巴，动词按单数配\") literally spells out the entire answer key and uses jargon \"不定冠词\"; out_articles_q3 hint (\"不能裸奔\" + \"别被元音字母的外表骗了\") crosses out both distractors; out_articles_q2 prompt leaks \"不可数名词\" upfront and its hint (\"打包算的名词前后都不能乱加东西\") eliminates both \"a modern equipment\" and \"modern equipments\".",
+            "Upfront FSRS spoiler in consolidationRules ruleIdx 1 headline (\"口诀 1：可数名词防裸奔与冠词听音法\"): directly matches correct option 0 (\"看读音不看字母\") and directly contradicts distractors 1 (\"元音字母开头\") and 2 (\"可以裸奔\"). Also \"物主词\" in option 0/why is slightly unnatural Chinese without an example.",
+            "diagram.wrongExample (\"Government should provide useful informations and modern equipments for local school.\") fails to visually mark the four error spots (unlike Cards 1–2's [...] markers), forcing a B1 learner to hunt for all four bugs in the red example."
+          ],
+          "fix": "1. Highlight all four error spots in diagram.wrongExample using [...] to match Cards 1–2: \"[Government] should provide useful [informations] and modern [equipments] for [local school].\"\n2. Rewrite consolidationRules ruleIdx 1 headline to a non-spoiling topic label (e.g. \"口诀 1：单数可数名词与 a/an 选择自检\"), and change \"物主词\" in option 0 and why to clearer \"物主代词（如 my/their）\".\n3. Remove spoilers and jargon from question prompts/hints:\n   - out_articles_q2: Change prompt from \"哪一项避开了不可数名词的常见雷区？\" to \"选出符合英语名词单复数与冠词习惯的一项：\" (so countability isn't given away upfront), and rewrite hint to \"先判断“设备”在英语里是能按台数的单个物件，还是打包称重的总称，再检查前后该不该加冠词或 s。\"\n   - out_articles_q3: Rewrite hint to \"先看“学位”作为单数能不能光着身子出现；选冠词时默读后面单词的开头音素，只听发音不看拼写。\" (remove \"别被元音字母的外表骗了\").\n   - out_articles_q5: Rewrite hint to \"先判断“研究”在学术英语里能不能按个计数，再据此决定前面能不能加 a、词尾能不能加 s，以及动词该配单数还是复数。\" (removes full answer leak and \"不定冠词\" jargon).",
+          "model": "inherit",
+          "tokens": 481,
+          "raw": {
+            "fix": "1. Highlight all four error spots in diagram.wrongExample using [...] to match Cards 1–2: \"[Government] should provide useful [informations] and modern [equipments] for [local school].\"\n2. Rewrite consolidationRules ruleIdx 1 headline to a non-spoiling topic label (e.g. \"口诀 1：单数可数名词与 a/an 选择自检\"), and change \"物主词\" in option 0 and why to clearer \"物主代词（如 my/their）\".\n3. Remove spoilers and jargon from question prompts/hints:\n   - out_articles_q2: Change prompt from \"哪一项避开了不可数名词的常见雷区？\" to \"选出符合英语名词单复数与冠词习惯的一项：\" (so countability isn't given away upfront), and rewrite hint to \"先判断“设备”在英语里是能按台数的单个物件，还是打包称重的总称，再检查前后该不该加冠词或 s。\"\n   - out_articles_q3: Rewrite hint to \"先看“学位”作为单数能不能光着身子出现；选冠词时默读后面单词的开头音素，只听发音不看拼写。\" (remove \"别被元音字母的外表骗了\").\n   - out_articles_q5: Rewrite hint to \"先判断“研究”在学术英语里能不能按个计数，再据此决定前面能不能加 a、词尾能不能加 s，以及动词该配单数还是复数。\" (removes full answer leak and \"不定冠词\" jargon).",
+            "id": "atom:clinic:out_articles_uncountable",
+            "reasons": [
+              "Severe hint spoilers: out_articles_q5 hint (\"“研究”在学术英语里当打包算的不可数概念，前面不加不定冠词，后面不加复数尾巴，动词按单数配\") literally spells out the entire answer key and uses jargon \"不定冠词\"; out_articles_q3 hint (\"不能裸奔\" + \"别被元音字母的外表骗了\") crosses out both distractors; out_articles_q2 prompt leaks \"不可数名词\" upfront and its hint (\"打包算的名词前后都不能乱加东西\") eliminates both \"a modern equipment\" and \"modern equipments\".",
+              "Upfront FSRS spoiler in consolidationRules ruleIdx 1 headline (\"口诀 1：可数名词防裸奔与冠词听音法\"): directly matches correct option 0 (\"看读音不看字母\") and directly contradicts distractors 1 (\"元音字母开头\") and 2 (\"可以裸奔\"). Also \"物主词\" in option 0/why is slightly unnatural Chinese without an example.",
+              "diagram.wrongExample (\"Government should provide useful informations and modern equipments for local school.\") fails to visually mark the four error spots (unlike Cards 1–2's [...] markers), forcing a B1 learner to hunt for all four bugs in the red example."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "examiner": {
+          "perspective": "examiner",
+          "verdict": "pass",
+          "reasons": [
+            "Grammar rules accurately cover IELTS Academic British English standards: determiner/plural requirements for singular countable nouns, core uncountable nouns (information, advice, equipment, research, transport, furniture, evidence, traffic) disallowing 'a/an' and '-s' and taking singular verbs, sound-based 'a/an' selection (/j/ vs /ɪ/, /ɜː/, /aʊ/), and 'less' (uncountable) vs 'fewer' (plural countable).",
+            "All 7 questions (6 fill-in-the-blank + 1 dual-error correction) and 2 consolidation rules have a single unambiguous answer with accurate correctIndex alignment and strong IELTS Task 2 relevance in natural British English ('medical centre', 'public transport', 'organisation', 'local council').",
+            "Distractors are length-balanced and reflect authentic Chinese-learner pitfalls without self-revealing cues; all hints guide reasoning without leaking answer words or option keywords; diagram explanation is concise and accurate."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 262,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_articles_uncountable",
+            "reasons": [
+              "Grammar rules accurately cover IELTS Academic British English standards: determiner/plural requirements for singular countable nouns, core uncountable nouns (information, advice, equipment, research, transport, furniture, evidence, traffic) disallowing 'a/an' and '-s' and taking singular verbs, sound-based 'a/an' selection (/j/ vs /ɪ/, /ɜː/, /aʊ/), and 'less' (uncountable) vs 'fewer' (plural countable).",
+              "All 7 questions (6 fill-in-the-blank + 1 dual-error correction) and 2 consolidation rules have a single unambiguous answer with accurate correctIndex alignment and strong IELTS Task 2 relevance in natural British English ('medical centre', 'public transport', 'organisation', 'local council').",
+              "Distractors are length-balanced and reflect authentic Chinese-learner pitfalls without self-revealing cues; all hints guide reasoning without leaking answer words or option keywords; diagram explanation is concise and accurate."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        },
+        "learner": {
+          "perspective": "learner",
+          "verdict": "reject",
+          "reasons": [
+            "Verbatim Step 1 -> Step 2 answer leaks on 4 of 7 questions: `commonQuestions[2].a` prints `play an important role` verbatim (tested in Q1); `diagram.rightExample` and `commonQuestions[0].a` both print `modern equipment` verbatim (tested in Q2 with the same `modern equipments` trap from `diagram.wrongExample`); `stepByStep[2]` and `commonQuestions[1].a` both print `a university` and `an urban area` verbatim (tested directly in Q3 and Q6). Over half the quiz rewards rote phrase recall from Step 1 rather than testing rule transfer.",
+            "Self-defeating giveaway distractor in `consolidationRules[0]`: Option 2 (\"放在句首作主语时可以直接单数裸奔，只有在动词后面才需要戴冠词\") reuses the pejorative error label \"单数裸奔\" that the diagram headline explicitly banned (\"绝不能裸奔\"), making it immediately eliminable without recalling the actual rule.",
+            "Hint clarity and partial spoiler issues: `q2.hint` uses the unnatural/confusing phrase \"按件单数的物件\" (conflating \"单独数\" with the grammar term \"单数\"); `q7.hint` (\"以及“家庭”这种能按户数的复数前面该配哪种“更少”\") tells the learner outright that `families` is countable instead of letting them judge countability first."
+          ],
+          "fix": "1. Eliminate verbatim Step 1 -> Step 2 answer overlap across Q1, Q2, Q3, and Q6 so learners prove transfer on fresh nouns and sound-vs-spelling pairs:\n   - Q1 / `commonQuestions[2].a`: Change the parenthetical example in `commonQuestions[2].a` from `play an important role` to a different collocation (e.g., `make a positive difference`) so Q1 (`an important role`) is not spoiled.\n   - Q2: Keep `modern equipment` in `diagram` and `commonQuestions[0]`, and replace Q2 with another high-frequency IELTS uncountable noun not tested elsewhere in the quiz (e.g., sentence: \"The new clinical study provides ____ that regular walking lowers blood pressure.\", options: [\"strong evidence\", \"strong evidences\", \"a strong evidence\"]), updating `prompt`, `hint`, and `explanation`.\n   - Q3 & Q6: Keep `a university` and `an urban area` in `stepByStep[2]` and `commonQuestions[1]`, and test fresh sound-vs-spelling transfer targets in Q3 and Q6 — e.g., Q3 with `a European city` (\"Spending a semester in ____ can broaden students' cultural awareness.\", options: [\"an European city\", \"a European city\", \"European city\"]) and Q6 with `an urgent issue` (\"Rising housing rent has become ____ for young workers across the region.\", options: [\"a urgent issue\", \"an urgent issue\", \"an urgent issues\"]), updating prompts, hints, and explanations accordingly.\n2. Rewrite `consolidationRules[0].options[2]` neutrally without the pejorative buzzword \"裸奔\": \"放在句首作主语时可以省略冠词，只在动词后面作宾语时才需要配冠词\".\n3. Polish the two hints:\n   - In `q2.hint`, replace the awkward phrase \"按件单数的物件\" with natural phrasing (e.g., \"能按个单独数的物品\", adapted to the updated Q2 noun).\n   - In `q7.hint`, avoid stating upfront that `families` is countable: change to \"分别检查“建议”能不能加复数尾巴，再判断“家庭”能不能按户计数、前面该配哪种“更少”。\"",
+          "model": "inherit",
+          "tokens": 702,
+          "raw": {
+            "fix": "1. Eliminate verbatim Step 1 -> Step 2 answer overlap across Q1, Q2, Q3, and Q6 so learners prove transfer on fresh nouns and sound-vs-spelling pairs:\n   - Q1 / `commonQuestions[2].a`: Change the parenthetical example in `commonQuestions[2].a` from `play an important role` to a different collocation (e.g., `make a positive difference`) so Q1 (`an important role`) is not spoiled.\n   - Q2: Keep `modern equipment` in `diagram` and `commonQuestions[0]`, and replace Q2 with another high-frequency IELTS uncountable noun not tested elsewhere in the quiz (e.g., sentence: \"The new clinical study provides ____ that regular walking lowers blood pressure.\", options: [\"strong evidence\", \"strong evidences\", \"a strong evidence\"]), updating `prompt`, `hint`, and `explanation`.\n   - Q3 & Q6: Keep `a university` and `an urban area` in `stepByStep[2]` and `commonQuestions[1]`, and test fresh sound-vs-spelling transfer targets in Q3 and Q6 — e.g., Q3 with `a European city` (\"Spending a semester in ____ can broaden students' cultural awareness.\", options: [\"an European city\", \"a European city\", \"European city\"]) and Q6 with `an urgent issue` (\"Rising housing rent has become ____ for young workers across the region.\", options: [\"a urgent issue\", \"an urgent issue\", \"an urgent issues\"]), updating prompts, hints, and explanations accordingly.\n2. Rewrite `consolidationRules[0].options[2]` neutrally without the pejorative buzzword \"裸奔\": \"放在句首作主语时可以省略冠词，只在动词后面作宾语时才需要配冠词\".\n3. Polish the two hints:\n   - In `q2.hint`, replace the awkward phrase \"按件单数的物件\" with natural phrasing (e.g., \"能按个单独数的物品\", adapted to the updated Q2 noun).\n   - In `q7.hint`, avoid stating upfront that `families` is countable: change to \"分别检查“建议”能不能加复数尾巴，再判断“家庭”能不能按户计数、前面该配哪种“更少”。\"",
+            "id": "atom:clinic:out_articles_uncountable",
+            "reasons": [
+              "Verbatim Step 1 -> Step 2 answer leaks on 4 of 7 questions: `commonQuestions[2].a` prints `play an important role` verbatim (tested in Q1); `diagram.rightExample` and `commonQuestions[0].a` both print `modern equipment` verbatim (tested in Q2 with the same `modern equipments` trap from `diagram.wrongExample`); `stepByStep[2]` and `commonQuestions[1].a` both print `a university` and `an urban area` verbatim (tested directly in Q3 and Q6). Over half the quiz rewards rote phrase recall from Step 1 rather than testing rule transfer.",
+              "Self-defeating giveaway distractor in `consolidationRules[0]`: Option 2 (\"放在句首作主语时可以直接单数裸奔，只有在动词后面才需要戴冠词\") reuses the pejorative error label \"单数裸奔\" that the diagram headline explicitly banned (\"绝不能裸奔\"), making it immediately eliminable without recalling the actual rule.",
+              "Hint clarity and partial spoiler issues: `q2.hint` uses the unnatural/confusing phrase \"按件单数的物件\" (conflating \"单独数\" with the grammar term \"单数\"); `q7.hint` (\"以及“家庭”这种能按户数的复数前面该配哪种“更少”\") tells the learner outright that `families` is countable instead of letting them judge countability first."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 2,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "learner": {
+          "perspective": "learner",
+          "verdict": "pass",
+          "reasons": [
+            "Diagram and supermarket analogy ('单件货' vs '散装称重货', '裸奔/戴帽') make countable vs uncountable rules immediately concrete and memorable without overgeneralizing (accurately specifies '不加 a/an 和 s' rather than banning 'the').",
+            "Static guide's Q&As address exact adult learner sticking points: measuring uncountables ('a piece of'), choosing 'a/an' by pronunciation rather than spelling (including a helpful Chinese sound cue for IPA /j/), and using plurals for generic IELTS Task 2 nouns.",
+            "All 7 questions and 2 consolidation rules are unambiguous, spoiler-free in hints, aligned with the 3-step checklist (covering bare singulars, a/an pronunciation, uncountable nouns, verb agreement, and fewer/less), and explain every distractor clearly."
+          ],
+          "fix": "",
+          "model": "inherit",
+          "tokens": 211,
+          "raw": {
+            "fix": "",
+            "id": "atom:clinic:out_articles_uncountable",
+            "reasons": [
+              "Diagram and supermarket analogy ('单件货' vs '散装称重货', '裸奔/戴帽') make countable vs uncountable rules immediately concrete and memorable without overgeneralizing (accurately specifies '不加 a/an 和 s' rather than banning 'the').",
+              "Static guide's Q&As address exact adult learner sticking points: measuring uncountables ('a piece of'), choosing 'a/an' by pronunciation rather than spelling (including a helpful Chinese sound cue for IPA /j/), and using plurals for generic IELTS Task 2 nouns.",
+              "All 7 questions and 2 consolidation rules are unambiguous, spoiler-free in hints, aligned with the 3-step checklist (covering bare singulars, a/an pronunciation, uncountable nouns, verb agreement, and fewer/less), and explain every distractor clearly."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

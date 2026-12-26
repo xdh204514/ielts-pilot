@@ -112,10 +112,13 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
   const existingCard = useLiveQuery(
     async () => {
       if (!result) return undefined;
-      const byLookup = await db.fsrsCards.where('itemId').equals(targetItemId).first();
+      const byLookup = await db.fsrsCards
+        .where('[cardType+itemId]')
+        .equals(['vocab', targetItemId])
+        .first();
       if (byLookup) return byLookup;
-      const all = await db.fsrsCards.toArray();
-      return all.find(
+      const vocabCards = await db.fsrsCards.where('cardType').equals('vocab').toArray();
+      return vocabCards.find(
         (c) => (c.snapshot.answers[0] || '').toLowerCase() === result.headword.toLowerCase()
       );
     },
@@ -280,6 +283,10 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
         zhHint: result.zh,
         syllables: result.syllables && result.syllables !== word ? result.syllables.split('·') : undefined,
         morphemeTip: result.note || undefined,
+        rootFormula: result.rootInfo
+          ? `${result.rootInfo.root}（${result.rootInfo.meaningZh}）· ${result.rootInfo.formula}`
+          : undefined,
+        rootSiblings: result.rootInfo?.siblings,
         detail: `${result.pos ? `${result.pos} ` : ''}${result.zh}${result.note ? ` · ${result.note}` : ''}`,
       },
     });
@@ -440,6 +447,39 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                         • <strong className="font-mono">{cp.word}</strong>：{cp.pos} {cp.zh}
                       </div>
                     ))}
+                  </div>
+                )}
+
+                {result.rootInfo && (
+                  <div
+                    data-lookup-root-card="true"
+                    className="text-xs rounded-xl px-3 py-2.5 bg-indigo-500/8 border border-indigo-500/25 space-y-1.5"
+                  >
+                    <div className="font-extrabold text-indigo-700 dark:text-indigo-300 flex items-center justify-between gap-2">
+                      <span>
+                        🧬 词根 {result.rootInfo.root}（{result.rootInfo.meaningZh}）
+                      </span>
+                      <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-indigo-600/12">
+                        {result.rootInfo.formula}
+                      </span>
+                    </div>
+                    {result.rootInfo.siblings.length > 0 && (
+                      <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                        <span className="text-[11px] text-slate-500">同根词：</span>
+                        {result.rootInfo.siblings.map((sib) => (
+                          <button
+                            key={sib}
+                            type="button"
+                            onClick={() =>
+                              openCardForWord({ word: sib, anchorRect: activeQuery.anchorRect })
+                            }
+                            className="px-2 py-0.5 rounded-md bg-white dark:bg-slate-900 border border-indigo-500/25 font-mono text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 hover:border-indigo-500 transition"
+                          >
+                            {sib}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 )}
 

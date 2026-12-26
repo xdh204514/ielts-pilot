@@ -1,0 +1,752 @@
+{
+  "atom:clinic:out_tense_passive": {
+    "atomId": "atom:clinic:out_tense_passive",
+    "consolidationRules": [
+      {
+        "correctIndex": 1,
+        "headline": "铁律 1 · 锁定时间锚点，选准动词时态",
+        "options": [
+          "两句都用一般过去式，分别配 grew 和 fell，因为起点都在过去",
+          "前者配一般过去式 grew，后者从过去连到今天配 has grown",
+          "前者配现在完成时 has grown，后者配进行态 is growing"
+        ],
+        "question": "图表句出现 in 2010 与 since 2010 两种时间标志，哪组动词搭配正确？",
+        "ruleIdx": 1,
+        "why": "in 2010 是已经翻篇的过去年份，动词必须用一般过去式（如 grew、fell、spent）；since 2010 把过去一路拉到现在，必须用现在完成时 has/have + 过去分词（如 has grown），不能只用过去式或进行态。"
+      },
+      {
+        "correctIndex": 2,
+        "headline": "铁律 2 · 区分“被人动”与“自己动”，避开主被动双坑",
+        "options": [
+          "客观图表里动词统统改被动，像 happen、rise 和 consist of 前面都要加 be 动词",
+          "流程图的物品被加工时直接写过去分词就行，比如 sorted 或 heated，不必多加 be 动词",
+          "物品被处理要写全 be 加过去分词，而 happen、rise 和 consist of 只用主动"
+        ],
+        "question": "描写回收流程或数据变化时，遇到被动步骤与“发生/上升/组成”类动词，下面哪种判断完全正确？",
+        "ruleIdx": 2,
+        "why": "流程图中“物品被分类、原料被加热”必须凑齐 be 动词 + 过去分词（如 are sorted、is heated），漏掉 be 动词就是残缺句；而 occur、happen、rise、fall、consist of 这类动作没有承受对象，天生只能用主动。"
+      }
+    ],
+    "diagram": {
+      "explanation": "看到 2015 这种过去年份，全句立刻切过去式。rise 是“自己涨”，天生不能配 was；瓶子不会自己分类，必须凑齐 were + sorted 两件套。考场口诀：先锁时间点，再问主语自己动还是被人动。",
+      "headline": "中文动词不变形，英文动词却自带“时间 + 主动/被动”双标签，漏改一步就踩红线",
+      "rightExample": "In 2015, glass waste rose sharply, and more bottles were sorted at the local recycling centre.",
+      "staticGuide": {
+        "commonQuestions": [
+          {
+            "a": "在雅思图表里写“数字自己涨跌”时，rise、fall、grow、increase、decrease 全都用主动（如 Sales rose / Sales increased），不要写 were risen 或 were increased。只有明确表达“政府把税率调高了”这类被人推动的动作，increase 才能用被动，而 rise 任何时候都不带被动。",
+            "q": "既然 rise 不能用被动，那 increase 和 decrease 呢？"
+          },
+          {
+            "a": "没有标具体年份的生产流程图、生命周期图，说的都是“平时一直这么运作”的客观流程，通篇用一般现在时即可，重点是把被动两件套写全，比如 is heated、are sorted、are packed。",
+            "q": "Task 1 流程图既没有过去年份，也没有 since，到底用什么时态？"
+          },
+          {
+            "a": "核心看时间线有没有“断在过去”。in 2010 是已经合上的历史相册，只用过去式 grew；since 2010 是从 2010 年一路亮到今天的进度条，必须用 has/have + 过去分词（has grown）把过去和现在连起来。",
+            "q": "为什么 2010 年发生的事用 grew，而从 2010 年至今却必须用 has grown？"
+          }
+        ],
+        "plainAnalogy": "英文动词就像快递单上的双印章：一枚盖“几时发的货”（过去/现在/一直持续到现在），另一枚盖“自己跑还是被打包”（主动还是被动）。两枚章缺一枚或盖反了，考官一眼就拦下扣分。",
+        "stepByStep": [
+          "第一步锁时间：看到 in 2010、between 2005 and 2015 等已经翻篇的时间，动词一律改过去式；看到 since 2010 这种从过去一路拉到今天的时间，改用 has/have + 过去分词。",
+          "第二步查“谁干活”：看主语能不能自己完成动作。瓶子不会自己洗、液体不会自己加温，只要表示“被处理”，必须写全 be 动词 + 过去分词，绝不能只写一个过去分词。",
+          "第三步排“伪被动”：遇到 occur（发生）、happen（发生）、rise（上升）、fall（下降）、consist of（由……组成）这类自己发生的动作，直接主动写，前面千万别加 is/was/were。"
+        ]
+      },
+      "wrongExample": "In 2015, glass waste [was risen] sharply, and more bottles [sorted] at the local recycling centre."
+    },
+    "questions": [
+      {
+        "correctIndex": 0,
+        "explanation": "句首 2005 至 2015 年是已经结束的过去时间，动词必须用过去式 rose；was risen 错在“上升”是自己发生的动作，天生不能用被动；rises 错在停留在现在时，没有切回过去。",
+        "hint": "先看句首的时间区间是否已经结束，再想一想“上升”这个动作能不能加被动。",
+        "options": [
+          "rose steadily",
+          "was risen steadily",
+          "rises steadily"
+        ],
+        "prompt": "图表展示的是 2005 至 2015 年的英国数据，请选择正确填入空白处的动词形式。",
+        "questionId": "tense_passive_q1",
+        "sentence": "Between 2005 and 2015, household energy use in Britain ____."
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "客观流程描述用一般现在时；衣服是被工作人员按尺码分类的，必须凑齐 be 动词 + 过去分词（are sorted）。sorted 漏掉了 be 动词，are sorting 写成了衣服自己在干活。",
+        "hint": "问自己：衣服能自己动手按尺码分类吗？客观流程又该用什么时态？",
+        "options": [
+          "sorted by size",
+          "are sorted by size",
+          "are sorting by size"
+        ],
+        "prompt": "下面是一句公益机构处理流程的描述，请选出语法正确的动词结构。",
+        "questionId": "tense_passive_q2",
+        "sentence": "After the donated clothes reach the charity centre, they ____."
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "2018 年是明确的过去时间，需要用一般过去式 occurred；was occurred 错在“发生”没有承受对象，天生不能用被动；occurs 错在没有根据 2018 年切回过去式。",
+        "hint": "先锁定句首的具体年份，再想一想“发生”这类动词前面能不能加被动标志。",
+        "options": [
+          "was occurred across",
+          "occurs across",
+          "occurred across"
+        ],
+        "prompt": "下面是一句描述 2018 年气候变化的句子，请选出正确的动词搭配。",
+        "questionId": "tense_passive_q3",
+        "sentence": "In 2018, a sharp drop in annual rainfall ____ southern England."
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "since 2010 表示动作从 2010 年一路持续至今，必须用现在完成时 has grown。grew 只能配已经结束的过去时间点（如 in 2010），is growing 不能直接搭配 since 引导的跨时间段。",
+        "hint": "这个时间段从十多年前一直延续到现在，并没有断在过去，想想哪种时态负责把过去和现在连起来。",
+        "options": [
+          "has grown in popularity",
+          "grew in popularity",
+          "is growing in popularity"
+        ],
+        "prompt": "句首给出了“自 2010 年以来”的时间锚点，请选出时态正确的表达。",
+        "questionId": "tense_passive_q4",
+        "sentence": "Since 2010, the local cycling programme ____."
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "后半句 cools 表明这是客观生产流程，要用一般现在时；液体是被电热线圈处理的，必须写全 be 动词 + 过去分词（is heated）。heated 漏掉了 is，is heating 写成了主动进行态，无法搭配后面的 by 短语。",
+        "hint": "后半句已经提示整条流程用一般现在时，再看句中的液体是自己干活还是被装置处理。",
+        "options": [
+          "heated slowly",
+          "is heated slowly",
+          "is heating slowly"
+        ],
+        "prompt": "下面是一句生产流程图的中间步骤描述，请选出正确的主被动与时态形式。",
+        "questionId": "tense_passive_q5",
+        "sentence": "Next, the liquid mixture ____ by electric coils before it cools."
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "in 2010 是已经结束的过去时间点，必须用一般过去式 spent，不能用现在完成时 has spent；市政府是主动花钱的一方，所以也不能写成被动 was spent。",
+        "hint": "先判断 2010 年有没有延续到现在，再看主语“市政府”是花钱的一方还是被花掉的对象。",
+        "options": [
+          "has spent more money",
+          "was spent more money",
+          "spent more money"
+        ],
+        "prompt": "句首锁定了 2010 年这一具体过去年份，请选出时态与主被动都正确的选项。",
+        "questionId": "tense_passive_q6",
+        "sentence": "In 2010, the city council ____ on public transport."
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "表示“由……组成”时，consist of 天生只能用主动一般态（主语是单数，写作 consists of）。is consisted of 错在硬套了中文思维的被动，is consisting of 错在把静态构成误写成了进行态。",
+        "hint": "别按中文“被组成”的字面去套被动，再想想描述固定结构时该用一般态还是进行态。",
+        "options": [
+          "consists of four main stages",
+          "is consisted of four main stages",
+          "is consisting of four main stages"
+        ],
+        "prompt": "下面是一句 Task 1 流程图总览句，请选出表达“由四个主要阶段组成”的正确写法。",
+        "questionId": "tense_passive_q7",
+        "sentence": "According to the diagram, the water treatment process ____."
+      }
+    ]
+  },
+  "atom:clinic:out_double_verb": {
+    "atomId": "atom:clinic:out_double_verb",
+    "consolidationRules": [
+      {
+        "correctIndex": 2,
+        "headline": "考场红线：描述“某处有人做事”",
+        "options": [
+          "There have many young professionals working in the city centre.",
+          "There are many young professionals work in the city centre.",
+          "There are many young professionals working in the city centre."
+        ],
+        "question": "想表达“有许多年轻职场人士在市中心工作”，哪一句的“当家动词”安排完全正确？",
+        "ruleIdx": 1,
+        "why": "表客观存在必须用 There are，不能用 There have；且句中已有 are 当家，后面的动作必须降级成 working，或改用 who work 另起小句，不能直接写原形 work。"
+      },
+      {
+        "correctIndex": 0,
+        "headline": "考场红线：评价事物现状与给出建议",
+        "options": [
+          "The train fare is high, so the council should support local bus services.",
+          "The train fare is high, so the council should supports local bus services.",
+          "The train fare very high, so the council should support local bus services."
+        ],
+        "question": "想表达“火车票价偏高，因此市政厅应当扶持本地公交服务”，哪一句两处常见红线都没踩？",
+        "ruleIdx": 2,
+        "why": "前半句用形容词 high 描述票价怎么样，句中缺少当家动词，不能拿 very 顶替，必须补成 is high；后半句情态词 should 后面一律接动词原形 support，哪怕主语 the council 是单数也不能加 s 写成 supports。"
+      }
+    ],
+    "diagram": {
+      "explanation": "中文常说“有人住”“很方便”，直译就会在一句里塞两个动词，或漏掉动词。考场口诀：每句只留一个“当家动词”——表存在用 there be；形容词单独描述状态补 be；多出动作套 to/-ing/连词；情态词后接原形。",
+      "headline": "一个英文简单句只能有一个“当家动词”，不能多塞，也不能缺席",
+      "rightExample": "There are many residents who live near the station, and public transport is very convenient.",
+      "staticGuide": {
+        "commonQuestions": [
+          {
+            "a": "因为 agree 本身就是动词，不能像中文“很同意”那样拿 very 直接修饰动词，要换成副词 strongly 或 fully，如 I strongly agree；加上 am 又会让 am 和 agree 两个动词打架。",
+            "q": "为什么不能说 I very agree 或 I am agree？"
+          },
+          {
+            "a": "are 已经是这句话唯一的当家动词，后面的 live 又想当一次动词，造成“一车两司机”。把第二个动作降级成 living，或用 who 另起一个小句写成 who live here 即可。",
+            "q": "There are many people live here 看起来很顺口，到底错在哪？"
+          },
+          {
+            "a": "对，一律不加。can、should、may、must、will 就像“定海神针”，不管主语是单数还是复数，它们后面永远只接动词原形，比如 The government should invest，绝不加 s、ing 或 to。",
+            "q": "主语是单数（比如 the government）时，情态动词后面的动词也不用加 s 吗？"
+          }
+        ],
+        "plainAnalogy": "把每个英文简单句想象成一辆车：车上必须有、也只能有一位“正驾驶”（当家动词）。形容词和 very 只是乘客，不配 be 车就发动不了；硬塞两位正驾驶同时抢方向盘（双动词），车也会当场熄火。多出来的动作得坐后座——套上 to 或 -ing，或者用连接词另开一辆车；should、can 这类词只是助力器，后面必须接没变形的动词原形。",
+        "stepByStep": [
+          "第 1 步：圈出这句话唯一的“当家动词”。如果只看到形容词、very 或介词短语，赶紧补上合适的 be 动词；如果写成了 there have 或 there has，立刻改成 there is 或 there are。",
+          "第 2 步：扫一遍全句有没有“撞车动词”。只要同一小句里出现第二个动作，就给它降级成 to do 或 doing，或者用 who、which、and 拆成两小句。",
+          "第 3 步：盯紧 can、should、must、will 等情态动词。它们已经帮句子挑了大梁，后面紧跟的动词一律退回原形，绝不加 s、ed、ing，也不多加 to。"
+        ]
+      },
+      "wrongExample": "There [have] many residents [live] near the station, and public transport [very] convenient."
+    },
+    "questions": [
+      {
+        "correctIndex": 1,
+        "explanation": "表示客观存在必须用 there be 结构，且后面 several public parks 为复数，故用 There are；There have 把中文“有”硬译成了“拥有”，There is 则没有对上后面的复数名词。",
+        "hint": "先想清楚这是说某人“拥有”东西，还是客观“存在”着什么；再往后看一眼紧跟的名词数量。",
+        "options": [
+          "There have",
+          "There are",
+          "There is"
+        ],
+        "prompt": "补全下面介绍城市公共设施的句子，选出最准确的一项。",
+        "questionId": "out_double_verb_q1",
+        "sentence": "____ several public parks near the city centre where local families can relax."
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "useful 是形容词，不能直接充当句子的当家动词，主语 the new online course 为单数，必须补上变形后的 is，故选 is extremely useful；extremely useful 缺少动词，be extremely useful 忘了把原形 be 随主语变成 is。",
+        "hint": "先找一下前半句的“当家动词”在哪里，再确认它的形态有没有配合前面的主语。",
+        "options": [
+          "extremely useful",
+          "be extremely useful",
+          "is extremely useful"
+        ],
+        "prompt": "补全下面评价在线课程的句子，选出语法正确的一项。",
+        "questionId": "out_double_verb_q2",
+        "sentence": "For busy office workers, the new online course ____ and includes weekly feedback from tutors."
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "一句只能有一个当家动词，want 后接第二个动作时需用 to 连接并保持动词原形，故选 want to improve；want improve 让两个原形动词直接撞车，want to improving 错在 to 后多加了 ing。",
+        "hint": "这里连着出现“想要”和“提升”两个动作，想一想英文里怎么给第二个目标动作安排位置，才不会和主动作撞车。",
+        "options": [
+          "want to improve",
+          "want improve",
+          "want to improving"
+        ],
+        "prompt": "补全下面关于职场发展的句子，选出语法正确的一项。",
+        "questionId": "out_double_verb_q3",
+        "sentence": "Many young graduates ____ their communication skills before applying for senior roles."
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "情态动词 must 后面一律接动词原形，不受单数主语影响，故选 must maintain；must maintains 误受单数主语 every hospital 干扰多加了 s，must maintaining 错把情态动词后的动作变成了 ing 形态。",
+        "hint": "注意三个选项开头的助力词已经替句子挑了大梁，想想它后面紧跟的动作有没有单复数或变形要求。",
+        "options": [
+          "must maintains",
+          "must maintain",
+          "must maintaining"
+        ],
+        "prompt": "补全下面关于医院卫生管理的句子，选出语法正确的一项。",
+        "questionId": "out_double_verb_q4",
+        "sentence": "Every hospital ____ strict hygiene standards to protect patients from infection."
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "前半句已有 are 作为当家动词，后面表示“在家办公”的动作必须降级为 working from（或加连接词写成 who work from）；work from 和 are working from 都会导致一句里挤进两个当家动词。",
+        "hint": "先找找前半句是不是已经有“当家动词”了，再判断后面补充的动作还能不能再当一次正驾驶。",
+        "options": [
+          "work from",
+          "are working from",
+          "working from"
+        ],
+        "prompt": "补全下面描述远程办公现状的句子，选出最准确的一项。",
+        "questionId": "out_double_verb_q5",
+        "sentence": "Today, there are thousands of employees ____ home at least twice a week."
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "believe 本身就是当家动词，修饰动词的程度要用副词 firmly，故选 firmly believe；very believe 误把修饰形容词的 very 用在动词前，are firmly believe 多塞了一个 are，导致一句出现两个当家动词。",
+        "hint": "先确认“相信”在英文里算动作还是形容词，再想想表达程度加深时，它前面该怎么搭才自然且不撞车。",
+        "options": [
+          "firmly believe",
+          "very believe",
+          "are firmly believe"
+        ],
+        "prompt": "补全下面讨论阅读习惯的句子，选出地道且语法正确的一项。",
+        "questionId": "out_double_verb_q6",
+        "sentence": "Most teachers ____ that daily reading builds stronger writing skills."
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "句中已有 can improve 作当家动词，用介词 by 补充“通过减少”的方式时，后面动词必须降级为 ing 形态，故选 by reducing；by reduce 在介词后误用原形，and reducing 与前面的 can improve 形态不匹配且偏离“方式”逻辑。",
+        "hint": "先想清楚前后两步谁是目标、谁是具体做法；确定用哪个词来衔接后，再检查后面动作的形式对不对。",
+        "options": [
+          "by reduce",
+          "by reducing",
+          "and reducing"
+        ],
+        "prompt": "补全下面关于城市空气治理的句子，选出最准确的一项。",
+        "questionId": "out_double_verb_q7",
+        "sentence": "Local councils can improve air quality ____ heavy traffic in residential areas."
+      }
+    ]
+  },
+  "atom:clinic:out_articles_uncountable": {
+    "atomId": "atom:clinic:out_articles_uncountable",
+    "consolidationRules": [
+      {
+        "correctIndex": 0,
+        "headline": "口诀 1：单数可数名词与冠词检查",
+        "options": [
+          "配冠词、my/their 或变复数，a/an 看读音不看字母",
+          "前面加了形容词就能直接省掉冠词，见到元音字母开头就必须用 an",
+          "只要放在句首作主语或泛指一类事物，单数名词前面就可以省掉冠词"
+        ],
+        "question": "雅思写作检查句子时，遇到能按个数的单数名词，哪条规则完全正确？",
+        "ruleIdx": 1,
+        "why": "单数可数名词不管放在句首还是泛指一类事物，哪怕前面加了形容词，也必须配冠词、my/their 这类表归属的词，或直接改成复数（如 a vital role、local schools）；同时 a 与 an 只听后面单词的开头读音，不看字母拼写（如 a university、an urban area）。"
+      },
+      {
+        "correctIndex": 1,
+        "headline": "口诀 2：高频不可数红线与数量对比",
+        "options": [
+          "表达数量多时可在词尾加 s，且不管能否按个数都统一用 less",
+          "不加 a 和 s，不可数配 less，可数复数配 fewer",
+          "前面加 a 表一件，不可数配 fewer、可数复数配 less"
+        ],
+        "question": "使用 information、equipment、evidence、furniture 等高频词并比较数量时，哪条做法无硬伤？",
+        "ruleIdx": 2,
+        "why": "information、equipment、evidence、furniture、advice、research、transport、traffic 都是雅思高频不可数词，严禁加 a/an 或 s，作主语配单数动词，要表示“一条/一件”需借用 a piece of；比较“更少”时记住分界线：不可数用 less（less traffic），可数复数用 fewer（fewer families）。"
+      }
+    ],
+    "diagram": {
+      "explanation": "错句里 council 和 school 没戴冠词也没变复数，等于单数裸奔；information、equipment 不可数却硬加了 s。考场口诀：见名词先问能否按个数，能数就戴帽或变复数，不能数绝不加 a 和 s。",
+      "headline": "可数名词单数绝不能裸奔，不可数词绝不能乱加 s",
+      "rightExample": "The local council should provide useful information and modern equipment for primary schools.",
+      "staticGuide": {
+        "commonQuestions": [
+          {
+            "a": "借用量词“盒子”来装就行！一条信息说 a piece of information，两台设备说 two pieces of equipment；平时写大作文也可以直接用 some、much 或形容词修饰（如 strong evidence、clear guidance），千万不要在核心词后面偷偷加 s。",
+            "q": "我想表达“一条信息”或“两台设备”，不可数名词不能加 a 和 s 怎么办？"
+          },
+          {
+            "a": "a 和 an 是给嘴巴省力气的，只看后面单词第一个音怎么读，不看字母长什么样。useful 开头读辅音 /j/（像“优”），所以用 a useful tool；urgent 开头读元音 /ɜː/、hour 里的 h 不发音读 /aʊ/，所以用 an urgent issue、an hour。",
+            "q": "为什么 useful 是 u 开头却用 a，而 urgent 和 hour 却用 an？"
+          },
+          {
+            "a": "大作文谈普遍群体或现象时，优先直接用复数（如 primary schools、modern cities），既省去反复纠结冠词的风险，又更自然地道；只有在固定短语（如 solve a major problem）或特指某一个对象（如 the local council）时，再配单数加冠词。",
+            "q": "写雅思大作文泛指“学校”“城市”时，用单数加冠词还是直接用复数更好？"
+          }
+        ],
+        "plainAnalogy": "把英语名词想象成超市货架上的两种货：苹果、杯子这类能按个拿的“单件货”（可数名词），出门必须套上包装袋（a/an/the/their）或成箱带走（变复数），绝不能光溜溜单个拎出门；而水、大米、信息这类“散装称重货”（不可数名词）本来就没有单个形态，既不能说“一个水”，也不能给它贴上复数标签 s。",
+        "stepByStep": [
+          "第一步：扫一眼句中每个名词，先分清它是“能按个数”还是“打包称重”。像 information、advice、equipment、research、transport、furniture、evidence、traffic 都是雅思高频“打包货”，直接锁死：不加 a/an，不加 s，后面配单数动词。",
+          "第二步：只要是能按个数的名词，绝不允许光着身子当单数——要么前面戴帽子（a / an / the / their 等），要么直接变复数表泛指（如 primary schools、modern cities）。",
+          "第三步：复查两处高频翻车点——选 a 还是 an 只听开头读音不看拼写（an urgent issue、an hour，但 a useful tool、a European city）；表达“更少”时，能按个数的复数配 fewer，打包称重的不可数配 less。"
+        ]
+      },
+      "wrongExample": "[Local council] should provide useful [informations] and modern [equipments] for [primary school]."
+    },
+    "questions": [
+      {
+        "correctIndex": 2,
+        "explanation": "选 an important role。role 是单数可数名词，前面哪怕加了形容词也不能省略冠词裸奔（important role 错）；important 开头读元音 /ɪ/，必须配 an 而非 a（a important role 错）。",
+        "hint": "先判断核心名词能否按个计数，再核对前面是否需要冠词，以及冠词形式是否贴合后面单词的开头读音。",
+        "options": [
+          "important role",
+          "a important role",
+          "an important role"
+        ],
+        "prompt": "雅思大作文里想表达“起着重要作用”，选出语法无硬伤的一项填入空白处：",
+        "questionId": "out_articles_q1",
+        "sentence": "Public libraries play ____ in supporting lifelong learning across local communities."
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "选 suitable furniture。furniture 是典型的不可数总称词，既不能在词尾加复数 s（suitable furnitures 错），也不能在前面直接加 a（a suitable furniture 错）。",
+        "hint": "先判断“家具”在英语里是能一件件拆开数的单品，还是打包算的一整类总称，再检查冠词和词尾复数。",
+        "options": [
+          "suitable furniture",
+          "suitable furnitures",
+          "a suitable furniture"
+        ],
+        "prompt": "这句话想表达需要“合适的家具”，选出名词形式与冠词都准确的一项填入空白处：",
+        "questionId": "out_articles_q2",
+        "sentence": "The new youth centre needs ____ before opening its study rooms next month."
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "选 a university degree。degree 是单数可数名词，去掉冠词属于裸奔（university degree 错）；university 开头读辅音 /j/，因此必须用 a 而非 an（an university degree 错）。",
+        "hint": "先确认核心名词能否按个计数；若需要冠词，默读紧跟在后面的单词首音再作选择。",
+        "options": [
+          "an university degree",
+          "a university degree",
+          "university degree"
+        ],
+        "prompt": "选出正确的表达填入空白处，表达“一个大学学位”：",
+        "questionId": "out_articles_q3",
+        "sentence": "Many employers still expect young applicants to hold ____ before applying for management roles."
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "选 less traffic congestion。traffic 和 congestion 都不可数，表达“更少”要用 less 而非 fewer（fewer traffic congestion 错），且不可数名词结尾严禁加 s（less traffic congestions 错）。",
+        "hint": "先判断“拥堵”能不能按个计数，再决定前面配哪种“更少”，同时注意结尾是否能变复数。",
+        "options": [
+          "fewer traffic congestion",
+          "less traffic congestions",
+          "less traffic congestion"
+        ],
+        "prompt": "这句话想表达“更少的交通拥堵”，请根据名词能否按个计数选出正确搭配：",
+        "questionId": "out_articles_q4",
+        "sentence": "Investing in reliable public transport leads to ____ along major city roads."
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "选 Recent research shows。research 是不可数名词，不能加复数变 researches（Recent researches show 错），也不能在前面直接加 a（A recent research shows 错），作主语时动词配单数 shows。",
+        "hint": "先想想“研究”在英语里是按项拆着数，还是当一整类打包看，再检查冠词、词尾和动词单复数是否一致。",
+        "options": [
+          "Recent research shows",
+          "Recent researches show",
+          "A recent research shows"
+        ],
+        "prompt": "想在雅思写作中表达“近期研究表明……”，选出名词和动词搭配都正确的一项：",
+        "questionId": "out_articles_q5",
+        "sentence": "____ that regular sleep improves memory, focus, and mood in teenagers."
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "选 an urban area。urban 开头读元音 /ɜː/，要用 an 而非 a（a urban area 错）；既然前面用了表示“一个”的 an，后面的 area 就必须保持单数（an urban areas 错）。",
+        "hint": "先听形容词开头的读音是元音还是辅音，再核对冠词和后面名词的单复数能不能搭在一起。",
+        "options": [
+          "a urban area",
+          "an urban area",
+          "an urban areas"
+        ],
+        "prompt": "句中需要表达“一个城市地区”，选出冠词与单复数都准确的一项：",
+        "questionId": "out_articles_q6",
+        "sentence": "Moving from a quiet village to ____ often brings higher living costs for young couples."
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "选“The local organisation gave helpful advice, so fewer families faced financial hardship.”。advice 不可数，绝不能加 s（含 advices 的项错）；families 是可数复数，表达“更少”必须用 fewer 而非 less（含 less families 的项错）。",
+        "hint": "分别判断“建议”和“家庭”各自能不能按个数，再据此核对词尾复数以及前面的“更少”用词。",
+        "options": [
+          "The local organisation gave helpful advice, so less families faced financial hardship.",
+          "The local organisation gave helpful advices, so fewer families faced financial hardship.",
+          "The local organisation gave helpful advice, so fewer families faced financial hardship."
+        ],
+        "prompt": "下面这句原稿暗藏两处红线硬伤，请选出全部修正后的地道表达：",
+        "questionId": "out_articles_q7",
+        "sentence": "The local organisation gave helpful advices, so less families faced financial hardship."
+      }
+    ]
+  },
+  "atom:clinic:out_punctuation_splice": {
+    "atomId": "atom:clinic:out_punctuation_splice",
+    "consolidationRules": [
+      {
+        "correctIndex": 1,
+        "headline": "规则一：两句完整话的转折边界",
+        "options": [
+          "前句后用逗号接 however，如 Costs rose sharply, however, demand remained high.",
+          "前句后用分号接 however，如 Costs rose sharply; however, demand remained high.",
+          "前句后用分号接 although，如 Costs rose sharply; although demand remained high."
+        ],
+        "question": "想用转折语气把前后两句完整话连在一起时，下面哪一种写法符合英文句子边界规矩？",
+        "ruleIdx": 1,
+        "why": "“前句后用分号接 however”的写法完全规范：两句完整话之间不能只靠逗号连接，however 只是插话词，没有连接胶水的功能，夹在两句完整话中间时前面必须用分号或句号断开，再在 however 后加逗号。“前句后用逗号接 however”犯了逗号拼接；“前句后用分号接 although”把铺垫词 although 放进分号后面，导致分号右边成了缺少主句的半句话。"
+      },
+      {
+        "correctIndex": 0,
+        "headline": "规则二：让步与因果句的边界检查",
+        "options": [
+          "只留一头连接词并紧跟主句，如 Although funding fell, the centre remained open.",
+          "前后两头同时放上连接词，如 Although funding fell, but the centre remained open.",
+          "带原因词的半句用句号收尾，如 Because funding fell. The local centre soon closed."
+        ],
+        "question": "在表达“虽然”或“因为”这类铺垫关系时，下面哪一条句子边界规矩完全正确？",
+        "ruleIdx": 2,
+        "why": "“只留一头连接词并紧跟主句”才符合英文规矩：although 不能配 but，because 不能配 so，两头只留一个就够了；同时，带铺垫词的半句话不能独自站住，句号前必须紧跟完整主句。“前后两头同时放上连接词”犯了连词成对叠加；“带原因词的半句用句号收尾”把 Because 半句直接用句号截成了缺少主句的残缺句。"
+      }
+    ],
+    "diagram": {
+      "explanation": "中文爱用逗号连到底。英文逗号太轻，粘不住两句完整话；however 是插话词，当不了连接胶水；although/because 是铺垫词，不能独自成句。口诀：一逗不粘两整句；虽然但是、因为所以只留一头；两整句间的插话词前换分号或句号。",
+      "headline": "英文逗号太轻，扛不住两句完整的话；连词也不能一前一后成对用",
+      "rightExample": "Although the council funded the training programme, attendance remained low. The new leisure centre opened on time; however, it attracted few visitors.",
+      "staticGuide": {
+        "commonQuestions": [
+          {
+            "a": "两种情况完全合法：一是逗号后面紧跟真正的连接胶水词（and、but、so、or、yet 等），比如“Costs rose, and demand fell.”；二是前面那半句本来就站不住，只是带了 although、because、when 这类铺垫词的半句话，比如“Because costs rose, demand fell.”，这时用逗号把铺垫和后面的主句隔开就完全正确。",
+            "q": "既然不能用逗号连接两句完整话，那什么时候可以在两句之间用逗号？"
+          },
+          {
+            "a": "分号就像“语气更紧凑的句号”：它左右两边都必须是能独立站住的完整话，而且意思紧密相关，比如“The scheme was popular; however, funding ran out.”。雅思写作不强制用分号，拿不准时直接拆成句号照样稳拿高分；但一旦用了分号，后面第一个普通词要小写，千万别再用分号去接半句话。",
+            "q": "分号（;）到底该怎么用？雅思写作里一定要用分号吗？"
+          },
+          {
+            "a": "日常聊天有上下文托底，回答“为什么”时可以只说半句原因；但雅思大作文和小作文属于正式书面表达，每一句在句号落笔前都必须把“正事”（主句）交代完整。单写一句“Because cities grew rapidly.”只给了原因没给结果，考官会直接判成残缺句，拖累语法得分。",
+            "q": "口语里经常听到外国人说“Because it was raining.”就结束了，为什么雅思写作这样算错？"
+          }
+        ],
+        "plainAnalogy": "把每句能独立站住的话想象成一节火车车厢。中文里逗号像绳子，随便绑几节都能跑；但在英文里，逗号只是一张便利贴，根本拉不住两节完整车厢。想把两节车厢连起来，要么直接脱钩各自开（换句号），要么用硬车钩扣紧（换分号），要么给便利贴配上真正的钢锁扣（逗号 + and/but/so 这类连接胶水词）。而 however、therefore 只是贴在车厢上的“逻辑提示牌”（插话词，只负责提示转折或结果，不是锁扣）；至于 although、because、while 这类“铺垫词”，一旦放在句首，整半句就像挂在车头前的半截拖车，不能单独上路，必须紧跟主句车厢。",
+        "stepByStep": [
+          "第一步：拿逗号当分界线，把前后分别遮住读一遍。如果两边各自都有“谁 + 干了什么”，都能单独当一句话讲，单靠一个逗号肯定扛不住，马上改成分号、句号，或补上 and/but/so 这类连接胶水词。",
+          "第二步：扫一眼句首和中间有没有“成双成对”的词。看到铺垫词 although 或 though，后面立刻删掉 but；看到铺垫词 because，后面立刻删掉 so，两头只留一个就够了。",
+          "第三步：查清半句话和插话词的边界。带 because/although/while 这类铺垫词的半句话不能独自成句，句号或分号前后都别把它单独截断；如果插话词 however/therefore 夹在两句完整话中间（而不是放在句尾作补充），它前面的逗号必须升格成分号或句号。"
+        ]
+      },
+      "wrongExample": "Although the council funded the training programme, [but] attendance remained low. The new leisure centre opened on time[, however,] it attracted few visitors."
+    },
+    "questions": [
+      {
+        "correctIndex": 0,
+        "explanation": "“centre; many”用分号稳稳接住两句意思紧密相关的完整话，符合英文句子边界规矩；“centre, many”只用逗号硬粘两句完整话，属于典型逗号拼接；“centre many”干脆没有任何标点或连接词，把两句话直接撞在一起。",
+        "hint": "先把选项填进去，再把前后两段拆开单独读一遍，先判断两边是不是各自都能独立成句，再想想哪种边界符号能稳稳接住它们。",
+        "options": [
+          "centre; many",
+          "centre, many",
+          "centre many"
+        ],
+        "prompt": "请补全下面这句话的中间衔接处，使整句符合英文句子边界规矩。",
+        "questionId": "punct_splice_q1",
+        "sentence": "Housing costs rose sharply in the city ____ young families moved to nearby towns."
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "“lanes; however,”先用分号稳稳收住前一句完整话，再用插话词 however 加逗号引出转折，结构完全规范；“lanes, however,”只用逗号硬粘两句完整话，因为 however 只是插话词，当不了连接胶水；“lanes; although,”把铺垫词 although 误当成插话词放在分号后面还加了逗号，导致分号右边成了缺少主句的半句话。",
+        "hint": "先把选项填进横线，辨认选项里的转折词属于“插话词”还是“铺垫词”，再检查它前面的标点能不能稳稳收住前一句完整话。",
+        "options": [
+          "lanes, however,",
+          "lanes; although,",
+          "lanes; however,"
+        ],
+        "prompt": "下面这句话前后构成转折关系，请选择标点与转折衔接最规范的一项。",
+        "questionId": "punct_splice_q2",
+        "sentence": "The local council invested heavily in cycle ____ many commuters still prefer driving to work."
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "在“online training,”后直接接“several rural offices...”的改写删去了多余的 but，用逗号自然衔接铺垫和主句，完全规范；带“, however,”的改写只是把 but 换成了 however，依然属于转折重复且标点混乱；写成“training. Several”的改写在 Although 铺垫后强行加句号，把前半句截成了缺少主句的残缺句。",
+        "hint": "先看前半段开头的词是否已经点明了转折关系，再念一念前半段能不能独自站住当一句完整话。",
+        "options": [
+          "Although the organisation expanded its online training, however, several rural offices still lacked reliable access.",
+          "Although the organisation expanded its online training, several rural offices still lacked reliable access.",
+          "Although the organisation expanded its online training. Several rural offices still lacked reliable access."
+        ],
+        "prompt": "下面这句原句存在句子边界与衔接错误，请选择改写后唯一规范的一句。",
+        "questionId": "punct_splice_q3",
+        "sentence": "Although the organisation expanded its online training, but several rural offices still lacked reliable access."
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "保留句首 Because 并在“last year,”后直接接“several regional airlines...”的写法去掉了多余的 so，只留一头铺垫词再顺畅引出主句，完全规范；带“, therefore,”的写法把 so 换成了 therefore，依然犯了因果两头重复的毛病；删掉 Because 直接以“Fuel costs...”开头的写法把两句完整话只靠一个逗号硬粘在一起，变成了逗号拼接。",
+        "hint": "数一数三个选项里各自用了几个表达因果的词，同时检查中间的标点能否支撑左右两边的结构。",
+        "options": [
+          "Because fuel costs climbed steadily last year, several regional airlines raised their ticket prices.",
+          "Because fuel costs climbed steadily last year, therefore, several regional airlines raised their ticket prices.",
+          "Fuel costs climbed steadily last year, several regional airlines raised their ticket prices."
+        ],
+        "prompt": "下面这句原句在因果衔接上不符合英文规矩，请选择修改后唯一规范的一句。",
+        "questionId": "punct_splice_q4",
+        "sentence": "Because fuel costs climbed steadily last year, so several regional airlines raised their ticket prices."
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "“rapidly. Therefore,”先用句号干脆结束前一句完整话，再大写插话词 Therefore 并加逗号引出结果句，完全规范；“rapidly, therefore,”只用逗号硬粘两句完整话，犯了逗号拼接，因为 therefore 当不了连接胶水；“rapidly, so therefore,”把连接胶水词 so 和插话词 therefore 叠在一起，既造成因果重复，逗号标点也不规范。",
+        "hint": "先把选项填进去，判断前后是不是两句各自站得住的完整话，再想想表示“因此”的插话词前面需要什么强度的边界标点，以及衔接词是否简洁不重复。",
+        "options": [
+          "rapidly, therefore,",
+          "rapidly, so therefore,",
+          "rapidly. Therefore,"
+        ],
+        "prompt": "下面这句话前后构成因果关系，请选择标点与衔接最规范的一项。",
+        "questionId": "punct_splice_q5",
+        "sentence": "Air quality in the city centre declined ____ the local council introduced restrictions on older diesel vehicles."
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "写成“pressure because”的改写去掉了中间多余的句号，把铺垫词 because 引导的原因部分直接并入前面的主句，组成一句完整话；写成“pressure; because”的改写把句号换成分号仍然不对，因为分号右边也必须是完整话，不能单独放 because 半句；以“Because ... region.”单独加句号收尾的改写只是调换了顺序，句号前的 Because 半句依旧缺少主句。",
+        "hint": "试着把带原因词的那一部分单独拿出来读，看看它自己能不能交代完一件正事，再检查标点左右两边是不是都站得住。",
+        "options": [
+          "Public transport is under heavy pressure; because major cities are expanding rapidly across the region.",
+          "Public transport is under heavy pressure because major cities are expanding rapidly across the region.",
+          "Because major cities are expanding rapidly across the region. Public transport is under heavy pressure."
+        ],
+        "prompt": "下面这段表达存在句子边界问题，请选择修改后唯一完整规范的一项。",
+        "questionId": "punct_splice_q6",
+        "sentence": "Public transport is under heavy pressure. Because major cities are expanding rapidly across the region."
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "“programme, and”用“逗号 + 连接胶水词 and”顺畅连起两句完整话，完全规范；“programme, also”里的 also 只是插话词，跟在逗号后面拉不住两句完整话，依然构成逗号拼接；“programme; while”把铺垫词 while 放在分号后面，既不符合顺承语意，又让分号右边成了缺少主句的半句话。",
+        "hint": "先把选项填进去，确认前后两段是不是各自完整的两句话，再区分其中的衔接词属于“连接胶水词”“插话词”还是“铺垫词”，核对它和前面标点是否配套。",
+        "options": [
+          "programme, and",
+          "programme, also",
+          "programme; while"
+        ],
+        "prompt": "下面这句话前后按顺承关系展开，请选择标点与衔接最规范的一项。",
+        "questionId": "punct_splice_q7",
+        "sentence": "The local school launched a recycling ____ students quickly changed their daily behaviour."
+      }
+    ]
+  },
+  "atom:clinic:out_discourse_logic": {
+    "atomId": "atom:clinic:out_discourse_logic",
+    "consolidationRules": [
+      {
+        "correctIndex": 2,
+        "headline": "路标铁律 1：先判句间逻辑，再选精准路标",
+        "options": [
+          "The new cycle network protects young cyclists on busy roads. However, it offers direct routes to the town centre.",
+          "The new cycle network protects young cyclists on busy roads. Consequently, it offers direct routes to the town centre.",
+          "The new cycle network protects young cyclists on busy roads. Furthermore, it offers direct routes to the town centre."
+        ],
+        "question": "请判断前后两句的真实关系，选出衔接最准确的一组表达。",
+        "ruleIdx": 1,
+        "why": "保护年轻骑行者的安全与提供直达市中心的路线是自行车路网的两项独立优点，方向一致且互不构成因果，因此应选递进路标 Furthermore；However 用于方向反转，Consequently 用于前因后果。"
+      },
+      {
+        "correctIndex": 1,
+        "headline": "路标铁律 2：让步路标看身材，短语整句别混搭",
+        "options": [
+          "Although the tight budget, the community centre opened on schedule.",
+          "Despite the tight budget, the community centre opened on schedule.",
+          "Despite of the tight budget, the community centre opened on schedule."
+        ],
+        "question": "想用名词短语开头表达“尽管预算紧张，社区中心仍如期开放”，下面哪一句完全正确？",
+        "ruleIdx": 2,
+        "why": "the tight budget 只是没有动词的名词短语，必须配介词型路标 Despite，且不能画蛇添足加 of；Although 后面必须接完整句子，只有 in spite of 才带 of。"
+      }
+    ],
+    "diagram": {
+      "explanation": "前后都在夸铁路好，属于同向加码，塞进转折词 However 就像直行路插了掉头牌。考场自检口诀：先给前后句标“同向/反向/因果”，再配路标——同向递进用 Furthermore，真正反转才用 However。",
+      "headline": "逻辑路标不是高级贴纸：方向指反了，比不写扣分更狠",
+      "rightExample": "The new rail link saves commuters time. Furthermore, it reduces air pollution across the city centre.",
+      "staticGuide": {
+        "commonQuestions": [
+          {
+            "a": "两组数据或两类人群直接打擂台（比如城市对乡村、年轻人对老年人），用 whereas 最干净利落，几乎不会产生歧义；while 除了对比还能表示“在……期间”，语境里涉及时间同步时容易串味，纯对比优先用 whereas。",
+            "q": "while 和 whereas 都能表对比，在雅思小作文和大作文里怎么选？"
+          },
+          {
+            "a": "看后面是不是完整的一句话就行：although 后面必须跟带当家动词的完整句子（如 Although prices rose）；despite 后面只能接名词短语或 -ing 开头的短语（如 Despite high prices 或 Despite facing high costs），而且 despite 后面千万不能多加 of，只有 in spite of 才带 of。",
+            "q": "despite 和 although 意思都是“尽管”，考场上怎么一秒分清？"
+          },
+          {
+            "a": "恰恰相反。考官看重的是逻辑路标贴得准不准，而不是贴得多不多。如果两句话根本没有因果关系却硬写 consequently，或者同向观点硬写 however，反而会被判机械套模板，衔接分卡在 6 分以下。",
+            "q": "句首多用 furthermore、consequently 这些长词，是不是一定能拉高衔接分？"
+          }
+        ],
+        "plainAnalogy": "把衔接词当成马路上的交通指示牌：Furthermore 是“直行加一车道”（同向补充），Consequently 是“前方结果出口”（前因后果），Whereas 是“左右双车道对照”（两组对比），However 和 Despite 才是“掉头急转弯”（态度反转）。贴错路牌，考官顺着你的字读就会一脚踩空。",
+        "stepByStep": [
+          "第一步：先遮住连接词，给前后两件事贴标签——是同向补充（+接+或-接-）、前因后果（因推果）、两组对照（A对B），还是态度反转（预期落空）。",
+          "第二步：再看空位后面跟着什么——后面是完整的一句话（有人有动作），用 although 或 whereas；后面只是名词或短语（没有当家动词），用 despite 或 in spite of。",
+          "第三步：最后看标点能不能扛住——however、consequently、furthermore 属于独立路标词，前面必须用句号或分号，后面紧跟逗号，不能拿逗号夹在两句中间。"
+        ]
+      },
+      "wrongExample": "The new rail link saves commuters time. [However], it reduces air pollution across the city centre."
+    },
+    "questions": [
+      {
+        "correctIndex": 1,
+        "explanation": "城市通勤者与乡村居民是两组并列对照数据，应选表示直接对比的 whereas；because 误将对比当因果，moreover 既属同向递进又不能只靠逗号连接两句。",
+        "hint": "先看前后两组数据是“谁导致谁”，还是“A 和 B 放在一起打擂台”；同时留意逗号后接的是完整句子。",
+        "options": [
+          "because",
+          "whereas",
+          "moreover"
+        ],
+        "prompt": "请根据前后分句的逻辑关系，选择最准确的衔接词。",
+        "questionId": "discourse_logic_q1",
+        "sentence": "Nearly 65% of urban commuters use public transport daily, ____ fewer than 20% of rural residents rely on local buses."
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "逗号前 strict government regulations 是没有动词的名词短语，必须用介词 Despite；Although 后面只能接完整句子，而 Despite of 属于中式错拼，只有 in spite of 才带 of。",
+        "hint": "先检查逗号前面有没有当家动词，分清该接短语还是接整句，再确认所选路标的标准写法。",
+        "options": [
+          "Despite",
+          "Although",
+          "Despite of"
+        ],
+        "prompt": "请为句首选择语法与逻辑都正确的衔接词。",
+        "questionId": "discourse_logic_q2",
+        "sentence": "____ strict government regulations, air quality in several northern towns remains below national standards."
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "逗号前 energy prices have fallen 是带主语和动词的完整句子，必须用连词 Although；In spite of 与 Despite 都是介词型路标，后面只能接名词或短语。",
+        "hint": "三个选项都表让步，先看逗号前面是名词短语，还是带当家动词的完整句子，再按结构选对应的路标。",
+        "options": [
+          "In spite of",
+          "Despite",
+          "Although"
+        ],
+        "prompt": "请根据句子结构和语义，选择最准确的句首连接词。",
+        "questionId": "discourse_logic_q3",
+        "sentence": "____ energy prices have fallen this year, many local organisations still struggle to heat older buildings."
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "扩建夜间公交服务是原因，通勤者更方便进城是直接后果，应选表示因果的 Consequently；Furthermore 只用于平行补充另一件事，Nevertheless 表示与预期相反的转折。",
+        "hint": "先判断第二句是在平行补充另一项举措，还是由第一句直接带来的结果，或是违背预期的反转。",
+        "options": [
+          "Furthermore",
+          "Consequently",
+          "Nevertheless"
+        ],
+        "prompt": "请根据两句话之间的逻辑关系，为第二句开头选择最合适的衔接词。",
+        "questionId": "discourse_logic_q4",
+        "sentence": "The local council expanded the evening bus service across nearby suburbs. ____, commuters can now reach the city centre far more easily."
+      },
+      {
+        "correctIndex": 0,
+        "explanation": "安静自习区与免费借电脑是图书馆平行提供的两项服务，应选表补充的 In addition；As a result 强加了不存在的因果关系，For instance 错把平行设施当成具体举例。",
+        "hint": "先判断第二句与第一句的关系：是第一句带来的结果，是补充更多信息，还是对第一句的具体举例。",
+        "options": [
+          "In addition",
+          "As a result",
+          "For instance"
+        ],
+        "prompt": "请根据两句话的内容关系，为第二句开头选择最准确的过渡短语。",
+        "questionId": "discourse_logic_q5",
+        "sentence": "The new university library offers quiet spaces for individual study. ____, it provides free laptop loans for undergraduate students."
+      },
+      {
+        "correctIndex": 2,
+        "explanation": "高房价与高托育费都是年轻家庭面临的负面压力，属于同向叠加，应选 Moreover；However 只能用于方向反转，Therefore 错把两条独立困境当成了因果关系。",
+        "hint": "先给两句话标出正负情绪：它们是在一正一反唱反调，是前因后果，还是朝同一个方向再叠加一层压力？",
+        "options": [
+          "However",
+          "Therefore",
+          "Moreover"
+        ],
+        "prompt": "请结合前后两句的语义方向，选出最准确的句首路标词。",
+        "questionId": "discourse_logic_q6",
+        "sentence": "Rising house prices force young families to move far from their workplaces. ____, high nursery fees make it harder for both parents to remain employed."
+      },
+      {
+        "correctIndex": 1,
+        "explanation": "加大投入升级运动中心，健身课出勤率却大幅下跌，前后方向明显反转，必须改用 however；consequently 错把意外落差说成必然结果，for instance 错把反常现象说成具体举例。",
+        "hint": "前半句讲学校大力投入运动中心，后半句讲健身课出勤率大幅下滑——先判断这是顺理成章的结果、具体举例，还是出乎意料的落差。",
+        "options": [
+          "The university invested heavily in its sports centre; consequently, student attendance at fitness classes fell sharply this term.",
+          "The university invested heavily in its sports centre; however, student attendance at fitness classes fell sharply this term.",
+          "The university invested heavily in its sports centre; for instance, student attendance at fitness classes fell sharply this term."
+        ],
+        "prompt": "下面原句中的逻辑路标使用有误，请选出修改最准确的一句。",
+        "questionId": "discourse_logic_q7",
+        "sentence": "The university invested heavily in its sports centre; furthermore, student attendance at fitness classes fell sharply this term."
+      }
+    ]
+  }
+}

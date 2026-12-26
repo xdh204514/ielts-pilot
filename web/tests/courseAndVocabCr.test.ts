@@ -2,202 +2,28 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
+  buildClinicHash,
   buildDeckHash,
   buildPracticeHash,
-  canonicalHashForLegacyRoute,
   parseHashRoute,
 } from '../src/app/Router';
-import {
-  addOrGetFsrsCard,
-  cardBelongsToLesson,
-  db,
-  enrollLessonVocabDrills,
-  evaluateStar3,
-  isListeningLexicalWordItem,
-} from '../src/db/db';
-import { gradeFsrsCard } from '../src/engine/fsrsScheduler';
-import { PRACTICE_CATALOG, PRACTICE_GROUPS } from '../src/features/course/practiceCatalog';
-import {
-  buildValidParaphraseBatchIds,
-  computePendingHomework,
-  computePracticeLessonLinkage,
-  computeUnlockedListeningProgress,
-  countCompletedParaphraseBatches,
-} from '../src/features/course/usePendingHomework';
+import { db, isListeningLexicalWordItem } from '../src/db/db';
 import {
   classifyVocabRowStatus,
   computeVocabDeckOverview,
 } from '../src/features/vocab/vocabCatalogHelpers';
-import type {
-  CurriculumManifestV6,
-  ParaphraseBankV6,
-  StagePackV6,
-} from '../src/types/curriculum';
 import type { CorpusPack } from '../src/types/pack';
 
 const WEB_ROOT = path.resolve(__dirname, '..');
-const MANIFEST_PATH = path.join(WEB_ROOT, 'public/packs/v6/manifest.json');
-const STAGE1_PATH = path.join(WEB_ROOT, 'public/packs/v6/stage_1.json');
-const PARA_PATH = path.join(WEB_ROOT, 'public/packs/v6/paraphrase_bank.json');
 const STARTER_PATH = path.join(WEB_ROOT, 'public/packs/starter_public.json');
 
-describe('CR: Course & Practice Hub + Unified Vocab Hub', () => {
-  const manifest = JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf-8')) as CurriculumManifestV6;
-  const stage1 = JSON.parse(fs.readFileSync(STAGE1_PATH, 'utf-8')) as StagePackV6;
-  const paraBank = JSON.parse(fs.readFileSync(PARA_PATH, 'utf-8')) as ParaphraseBankV6;
+describe('V8 Fixed 4+1 Routes, Unified Vocab Deck Reservoir & Naming Hygiene', () => {
   const starter = JSON.parse(fs.readFileSync(STARTER_PATH, 'utf-8')) as CorpusPack;
 
   beforeEach(async () => {
     await db.fsrsCards.clear();
     await db.reviewLogs.clear();
-    await db.lessonProgress.clear();
     await db.itemProgress.clear();
-  });
-
-  it('keeps exactly 7 practice cards across 基本功 / 输入 / 输出 with zero hardcoded stage tags or 真人 wording', () => {
-    expect(PRACTICE_GROUPS.map((g) => g.title)).toEqual(['基本功', '输入', '输出']);
-    expect(PRACTICE_CATALOG).toHaveLength(7);
-    expect(PRACTICE_CATALOG.map((c) => c.key)).toEqual([
-      'paraphrase',
-      'sentences100',
-      'listening',
-      'reading',
-      'writing_task1',
-      'writing_task2',
-      'speaking',
-    ]);
-    for (const card of PRACTICE_CATALOG) {
-      expect(card.desc).not.toContain('真人');
-    }
-  });
-
-  it('computes linked lesson counts & stage labels dynamically from manifest.lessonIndex', () => {
-    const paraLink = computePracticeLessonLinkage(manifest.lessonIndex, 'paraphrase');
-    expect(paraLink.lessonCount).toBe(9);
-    expect(paraLink.stageNumbers).toEqual([1, 3, 4]);
-    expect(paraLink.label).toBe('第 1、3、4 阶共 9 课的作业');
-
-    const sentLink = computePracticeLessonLinkage(manifest.lessonIndex, 'sentences100');
-    expect(sentLink.lessonCount).toBe(8);
-    expect(sentLink.stageNumbers).toEqual([1, 2]);
-    expect(sentLink.label).toBe('第 1、2 阶共 8 课的作业');
-
-    const lisLink = computePracticeLessonLinkage(manifest.lessonIndex, 'listening');
-    expect(lisLink.lessonCount).toBe(15);
-    expect(lisLink.label).toContain('共 15 课的作业');
-
-    const t1Link = computePracticeLessonLinkage(manifest.lessonIndex, 'writing_task1');
-    expect(t1Link.lessonCount).toBe(5);
-    expect(t1Link.stageNumbers).toEqual([5]);
-    expect(t1Link.label).toBe('第 5 阶共 5 课的作业');
-  });
-
-  it('computes pending 3-star homework queue & per-module badges from 2-star lessonProgress rows', () => {
-    const pending = computePendingHomework(manifest.lessonIndex, [
-      {
-        lessonId: 'L1.1',
-        stageId: 'stage_1',
-        arenaJumpModule: 'listening',
-        status: 'completed',
-        stars: 2,
-        stepsDone: 15,
-        bestSolvedRatio: 0.85,
-        completedSteps: 4,
-        enrolledVocabCount: 7,
-        updatedAt: 1000,
-      },
-      {
-        lessonId: 'L1.4',
-        stageId: 'stage_1',
-        arenaJumpModule: 'sentences100',
-        status: 'completed',
-        stars: 2,
-        stepsDone: 15,
-        bestSolvedRatio: 0.9,
-        completedSteps: 4,
-        enrolledVocabCount: 8,
-        updatedAt: 2000,
-      },
-      {
-        lessonId: 'L1.3',
-        stageId: 'stage_1',
-        arenaJumpModule: 'paraphrase',
-        status: 'completed',
-        stars: 3,
-        stepsDone: 15,
-        bestSolvedRatio: 1,
-        completedSteps: 4,
-        enrolledVocabCount: 7,
-        updatedAt: 3000,
-      },
-    ]);
-
-    expect(pending.map((p) => p.lesson.lessonId)).toEqual(['L1.4', 'L1.1']);
-    expect(pending[0].module).toBe('sentences100');
-    expect(pending[1].module).toBe('listening');
-  });
-
-  it('tags Step 2 enrolled cards with lessonId, filters fsrs_review by lessonId, and upgrades 2★ to 3★ upon completion', async () => {
-    const l12 = stage1.lessons.find((l) => l.lessonId === 'L1.2')!;
-    expect(l12.arenaJumpModule).toBe('fsrs_review');
-
-    // Pre-existing card from lookup/catalog should also receive L1.2 in lessonIds
-    const firstWord = l12.vocabDrills[0];
-    await addOrGetFsrsCard({
-      itemId: firstWord.itemId,
-      source: '词库 · 阅读学术词',
-      snapshot: {
-        word: firstWord.word,
-        cardKind: 'listening_spell',
-        prompt: firstWord.zh,
-        answers: [firstWord.word],
-      },
-    });
-
-    // Unrelated card from another source should NOT match L1.2 filter
-    await addOrGetFsrsCard({
-      itemId: 'other:card:1',
-      source: '词库 · 阅读学术词',
-      snapshot: {
-        word: 'unaffiliated',
-        cardKind: 'reading_synonym',
-        prompt: 'unaffiliated',
-        answers: ['无关联的'],
-      },
-    });
-
-    await enrollLessonVocabDrills(l12);
-    const allCards = await db.fsrsCards.toArray();
-    const l12Cards = allCards.filter((c) => cardBelongsToLesson(c, 'L1.2'));
-    expect(l12Cards.length).toBe(l12.vocabDrills.length);
-    expect(l12Cards.some((c) => c.snapshot.word === 'unaffiliated')).toBe(false);
-
-    await db.lessonProgress.put({
-      lessonId: 'L1.2',
-      stageId: 'stage_1',
-      arenaJumpModule: 'fsrs_review',
-      status: 'completed',
-      stars: 2,
-      stepsDone: 15,
-      bestSolvedRatio: 0.9,
-      completedSteps: 4,
-      enrolledVocabCount: l12Cards.length,
-      updatedAt: Date.now(),
-    });
-
-    expect(await evaluateStar3('L1.2', 'fsrs_review')).toBe(false);
-
-    for (const card of l12Cards) {
-      await gradeFsrsCard(card, 3, undefined, {
-        spellOk: true,
-        firstKeyLatencyMs: 1200,
-        lessonId: 'L1.2',
-      });
-    }
-
-    expect(await evaluateStar3('L1.2', 'fsrs_review')).toBe(true);
-    const updatedProg = await db.lessonProgress.get('L1.2');
-    expect(updatedProg?.stars).toBe(3);
   });
 
   it('excludes non-word dictation entries (digits, dates, postcodes, currency, surnames) from lexical word count', () => {
@@ -213,30 +39,74 @@ describe('CR: Course & Practice Hub + Unified Vocab Hub', () => {
     expect(isListeningLexicalWordItem({ word: 'Wednesday', tags: ['letter_spelling', 'days_months'] })).toBe(true);
   });
 
-  it('redirects all legacy vocab & bank hashes and computes deck overview stats accurately', () => {
-    expect(canonicalHashForLegacyRoute('#/course/banks')).toBe('#/course/practice');
-    expect(canonicalHashForLegacyRoute('#/course/catalog')).toBe('#/me/deck?view=catalog');
-    expect(canonicalHashForLegacyRoute('#/practice/fsrs?lessonId=L1.2&from=course')).toBe(
-      '#/me/deck?view=review&lessonId=L1.2&from=course'
-    );
-    expect(buildPracticeHash({ module: 'fsrs', lessonId: 'L1.6', from: 'course' })).toBe(
-      buildDeckHash({ view: 'review', lessonId: 'L1.6', from: 'course' })
-    );
-    expect(parseHashRoute('#/me/deck?view=catalog')).toEqual({
+  it('parses all V8 4+1 domain routes cleanly without V6/V7 compatibility baggage', () => {
+    expect(parseHashRoute('')).toEqual({ top: 'today' });
+    expect(parseHashRoute('#/today')).toEqual({ top: 'today' });
+    expect(parseHashRoute('#/foundation')).toEqual({
+      top: 'foundation',
+      tab: 'vocab',
+      sub: undefined,
+      actId: undefined,
+    });
+    expect(parseHashRoute('#/foundation/clinic')).toEqual({
+      top: 'foundation',
+      tab: 'clinic',
+      sub: undefined,
+      actId: undefined,
+    });
+    expect(parseHashRoute('#/foundation/immersion/ep01_act1')).toEqual({
+      top: 'foundation',
+      tab: 'immersion',
+      sub: undefined,
+      actId: 'ep01_act1',
+    });
+    expect(parseHashRoute('#/ielts/listening')).toEqual({
+      top: 'ielts',
+      skill: 'listening',
+      drillId: undefined,
+    });
+    expect(parseHashRoute('#/me/deck?from=today')).toEqual({
       top: 'me',
       section: 'deck',
-      deckView: 'catalog',
-      lessonId: undefined,
-      from: undefined,
+      from: 'today',
     });
+    expect(parseHashRoute('#/settings/backup')).toEqual({
+      top: 'settings',
+      tab: 'backup',
+    });
+    expect(parseHashRoute(buildClinicHash('atom:clinic:spell_double_consonant', 'foundation'))).toEqual({
+      top: 'clinic',
+      atomId: 'atom:clinic:spell_double_consonant',
+      from: 'foundation',
+    });
+    expect(buildPracticeHash({ module: 'fsrs', from: 'today' })).toBe(
+      buildDeckHash({ from: 'today' })
+    );
 
+    const practiceHash = buildPracticeHash({
+      module: 'reading',
+      itemIds: ['r_01', 'r_02'],
+      from: 'ielts',
+    });
+    expect(parseHashRoute(practiceHash)).toEqual({
+      top: 'practice',
+      module: 'reading',
+      itemIds: ['r_01', 'r_02'],
+      filterTag: undefined,
+      writingMode: undefined,
+      from: 'ielts',
+    });
+  });
+
+  it('computes deck overview stats accurately with V8 cardType values', () => {
     const now = 1_700_000_000_000;
     const overview = computeVocabDeckOverview(
       [
         {
-          cardId: 'c1',
+          cardId: 'vocab:i1',
           itemId: 'i1',
-          source: '词库',
+          source: '词汇阶梯',
+          cardType: 'vocab',
           snapshot: { word: 'alpha', cardKind: 'reading_synonym', prompt: 'alpha', answers: ['甲'] },
           due: now - 1000,
           stability: 0,
@@ -249,9 +119,10 @@ describe('CR: Course & Practice Hub + Unified Vocab Hub', () => {
           state: 0,
         },
         {
-          cardId: 'c2',
+          cardId: 'vocab:i2',
           itemId: 'i2',
-          source: '词库',
+          source: '词汇阶梯',
+          cardType: 'vocab',
           snapshot: { word: 'beta', cardKind: 'reading_synonym', prompt: 'beta', answers: ['乙'] },
           due: now + 3600_000,
           stability: 28,
@@ -278,7 +149,7 @@ describe('CR: Course & Practice Hub + Unified Vocab Hub', () => {
     expect(classifyVocabRowStatus(undefined)).toBe('unenrolled');
   });
 
-  it('enforces unified naming across web/src with zero legacy vocab synonyms', () => {
+  it('enforces unified naming and ZERO bare React.lazy() across web/src', () => {
     const forbidden = [
       '分级' + '核心词库',
       '词伙' + '总表',
@@ -289,6 +160,7 @@ describe('CR: Course & Practice Hub + Unified Vocab Hub', () => {
     ];
     const srcRoot = path.join(WEB_ROOT, 'src');
     const hits: string[] = [];
+    const bareLazyHits: string[] = [];
 
     const walk = (dir: string) => {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -297,63 +169,20 @@ describe('CR: Course & Practice Hub + Unified Vocab Hub', () => {
           walk(full);
         } else if (entry.name.endsWith('.ts') || entry.name.endsWith('.tsx')) {
           const content = fs.readFileSync(full, 'utf-8');
+          const rel = path.relative(WEB_ROOT, full);
           for (const term of forbidden) {
             if (content.includes(term)) {
-              hits.push(`${path.relative(WEB_ROOT, full)} -> ${term}`);
+              hits.push(`${rel} -> ${term}`);
             }
+          }
+          if (rel !== 'src/app/lazyWithRetry.ts' && /\bReact\.lazy\s*\(/.test(content)) {
+            bareLazyHits.push(rel);
           }
         }
       }
     };
     walk(srcRoot);
     expect(hits).toEqual([]);
-  });
-
-  it('counts only para_batch:* records for Paraphrase progress, scopes Listening denominator to unlocked scenes, and drops legacy explore origin', () => {
-    const validBatches = buildValidParaphraseBatchIds(paraBank);
-    const firstBatchId = [...validBatches][0];
-    const doneBatches = countCompletedParaphraseBatches(
-      [
-        { itemId: firstBatchId, module: 'paraphrase', attempts: 1 },
-        { itemId: 'para:p001', module: 'paraphrase', attempts: 3 },
-        { itemId: 'para:p002', module: 'paraphrase', attempts: 1 },
-        { itemId: 'para_batch:unknown_unit:99', module: 'paraphrase', attempts: 1 },
-      ],
-      validBatches
-    );
-    expect(doneBatches).toBe(1);
-
-    // Stage 1 zero-base learner sees only the 2 starter survival scenes instead of the entire listening corpus
-    const stage1Prog = computeUnlockedListeningProgress({
-      listeningItems: starter.listening,
-      progressRows: [
-        { itemId: starter.listening[0].itemId, module: 'listening', attempts: 1 },
-      ],
-      unlockedStages: new Set(['stage_1']),
-    });
-    expect(stage1Prog.unlockedSceneCount).toBe(2);
-    expect(stage1Prog.total).toBeLessThan(200);
-    expect(stage1Prog.done).toBe(1);
-
-    // Unlocking Stage 4 expands to all 10 scenes
-    const stage4Prog = computeUnlockedListeningProgress({
-      listeningItems: starter.listening,
-      progressRows: [],
-      unlockedStages: new Set(['stage_1', 'stage_2', 'stage_3', 'stage_4']),
-    });
-    expect(stage4Prog.unlockedSceneCount).toBe(10);
-    expect(stage4Prog.total).toBe(starter.listening.length);
-
-    // Legacy ?from=explore is no longer mapped to 'practice'
-    expect(parseHashRoute('#/practice/reading?from=explore').top === 'practice' && parseHashRoute('#/practice/reading?from=explore')).toMatchObject({
-      top: 'practice',
-      module: 'reading',
-      from: undefined,
-    });
-    expect(parseHashRoute('#/practice/reading?from=practice')).toMatchObject({
-      top: 'practice',
-      module: 'reading',
-      from: 'practice',
-    });
+    expect(bareLazyHits).toEqual([]);
   });
 });

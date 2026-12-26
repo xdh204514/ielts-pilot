@@ -1,0 +1,75 @@
+{
+  "itemId": "flu",
+  "contentHash": "20c810439992a085b41c510e0c777405b71fac894eceefccb358530d9cb58d68",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 1,
+  "firstPass": false,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "reject",
+          "reasons": [
+            "consolidationRule gives `flu + -ate` as the formula for `fluctuate` in option 0 and `why` (`fluctuate（flu + -ate）`), which omits the `-ctu-` stem element (`fluctuate` derives from Latin *fluctus* \"wave\", not directly `flu + -ate`)."
+          ],
+          "fix": "In consolidationRule, replace the inaccurate formula `flu + -ate` for `fluctuate` (which comes from Latin *fluctus* \"wave\", not directly `flu + -ate`) with an exact transparent formula such as `flu + -ent → 语言动作如水流般顺畅` (for `fluent`), and update `why` accordingly (or explicitly note the *fluctu-* stem from *fluctus* if keeping `fluctuate`).",
+          "model": "flash",
+          "tokens": 98,
+          "raw": {
+            "fix": "In consolidationRule, replace the inaccurate formula `flu + -ate` for `fluctuate` (which comes from Latin *fluctus* \"wave\", not directly `flu + -ate`) with an exact transparent formula such as `flu + -ent → 语言动作如水流般顺畅` (for `fluent`), and update `why` accordingly (or explicitly note the *fluctu-* stem from *fluctus* if keeping `fluctuate`).",
+            "id": "flu",
+            "reasons": [
+              "consolidationRule gives `flu + -ate` as the formula for `fluctuate` in option 0 and `why` (`fluctuate（flu + -ate）`), which omits the `-ctu-` stem element (`fluctuate` derives from Latin *fluctus* \"wave\", not directly `flu + -ate`)."
+            ],
+            "verdict": "reject"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    },
+    {
+      "round_index": 1,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "Etymology and affix formulas (flu + -ent, in- + flu + -ence, ad-/af- + flu + -ent) are accurate.",
+            "British English spelling and phrasing ('neighbourhoods', 'coastal town') are natural.",
+            "Unambiguous single correct answers, plausible distractors, clear Chinese explanations, and non-spoiler hints."
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 106,
+          "raw": {
+            "fix": "",
+            "id": "flu",
+            "reasons": [
+              "Etymology and affix formulas (flu + -ent, in- + flu + -ence, ad-/af- + flu + -ent) are accurate.",
+              "British English spelling and phrasing ('neighbourhoods', 'coastal town') are natural.",
+              "Unambiguous single correct answers, plausible distractors, clear Chinese explanations, and non-spoiler hints."
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

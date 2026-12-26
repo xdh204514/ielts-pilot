@@ -1,0 +1,44 @@
+{
+  "itemId": "vers",
+  "contentHash": "f924369251891c874598fed732e9cb80ba1a1e2ee5c556dc2aaa4ccca5b11a25",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "词根与前缀变化（di- 源于 dis-）解释准确，英式拼写与用词自然（city centre），题目无缺陷。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "vers",
+            "reasons": [
+              "词根与前缀变化（di- 源于 dis-）解释准确，英式拼写与用词自然（city centre），题目无缺陷。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

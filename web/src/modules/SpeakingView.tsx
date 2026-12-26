@@ -4,7 +4,6 @@ import {
   addOrGetFsrsCard,
   buildClozePattern,
   db,
-  evaluateStar3,
   recordPracticeActivity,
 } from '../db/db';
 import { playSuccessDing } from '../engine/soundEffects';
@@ -305,9 +304,6 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
           transcript: liveTranscriptRef.current,
         });
 
-        if (activeLessonId) {
-          await evaluateStar3(activeLessonId);
-        }
         await recordPracticeActivity({ field: 'outputCount', delta: 1, completedStepId: 'step_output' });
         await checkStorageQuota();
 

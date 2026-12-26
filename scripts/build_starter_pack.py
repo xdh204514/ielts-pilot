@@ -41,6 +41,83 @@ SELF_GEN_SOURCE = {
     "attribution": "IELTS Pilot Project (self_generated)",
 }
 
+# Unified V8 TopicTag enum (9 core topics shared across listening, collocations, writing, speaking)
+V8_TOPIC_TAGS = (
+    "environment",
+    "education",
+    "technology",
+    "health",
+    "work_economy",
+    "city_housing",
+    "transport_travel",
+    "society_culture",
+    "data_process",
+)
+
+LISTEN_SCENE_TO_TOPIC: dict[str, str] = {
+    "scene_accommodation": "city_housing",
+    "scene_travel_transport": "transport_travel",
+    "scene_leisure_community": "society_culture",
+    "scene_employment": "work_economy",
+    "scene_campus_research": "education",
+    "scene_health_psychology": "health",
+    "scene_environment_wildlife": "environment",
+    "scene_history_architecture": "society_culture",
+    "scene_science_technology": "technology",
+    "scene_business_economics": "work_economy",
+}
+
+COLLOC_DOMAIN_TO_TOPIC: dict[str, str] = {
+    "wcolloc_d01": "data_process",
+    "wcolloc_d02": "city_housing",
+    "wcolloc_d03": "environment",
+    "wcolloc_d04": "education",
+    "wcolloc_d05": "technology",
+    "wcolloc_d06": "work_economy",
+    "wcolloc_d07": "health",
+    "wcolloc_d08": "society_culture",
+}
+
+WRITING_ARCHETYPE_TO_TOPIC: dict[str, str] = {
+    "transport_trends": "transport_travel",
+    "energy_comparison": "environment",
+    "household_spending": "work_economy",
+    "education_digital": "education",
+    "media_demographics": "technology",
+    "process_diagram": "data_process",
+    "map_redevelopment": "city_housing",
+    "government_spending": "work_economy",
+    "work_technology": "work_economy",
+    "higher_education": "education",
+    "environment_policy": "environment",
+    "urban_heritage": "city_housing",
+    "crime_justice": "society_culture",
+    "media_algorithms": "technology",
+}
+
+
+def infer_speaking_topic_tag(raw: dict) -> str:
+    text = " ".join([
+        str(raw.get("title", "")),
+        " ".join(raw.get("linked_themes", [])),
+        str(raw.get("cue_card", "")),
+    ])
+    if any(k in text for k in ("环保", "湿地", "天气", "季节", "自然", "园艺", "公园", "绿地", "郊外", "山脊")):
+        return "environment"
+    if any(k in text for k in ("通勤", "公共交通", "地铁", "高铁", "火车", "旅行", "古镇", "出行", "旅途")):
+        return "transport_travel"
+    if any(k in text for k in ("工作", "职业", "匠人", "学业", "购物", "省钱")):
+        return "work_economy"
+    if any(k in text for k in ("图书馆", "阅读", "书籍", "学习")):
+        return "education"
+    if any(k in text for k in ("平板", "断网", "屏幕", "电子", "数码")):
+        return "technology"
+    if any(k in text for k in ("锻炼", "健身", "睡眠", "熬夜", "游泳", "健康", "作息", "早起", "烹饪", "美食", "咖啡")):
+        return "health"
+    if any(k in text for k in ("房屋", "街区", "家乡", "城市", "邻里", "社区")):
+        return "city_housing"
+    return "society_culture"
+
 
 def sha256_short(payload: object) -> str:
     raw = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode("utf-8")
@@ -82,12 +159,14 @@ def build_all() -> tuple[dict, dict, dict]:
         title = f"{sc['titleZh']}（{' / '.join(sc['ieltsParts'])}）"
         sub = sc["subtitleZh"]
         scene_items = sc["items"]
+        scene_topic = LISTEN_SCENE_TO_TOPIC[sid]
 
         listen_chapters_meta.append({
             "chapterId": sid,
             "tier": "listening_spell",
             "title": title,
             "subtitle": sub,
+            "topicTag": scene_topic,
             "itemCount": len(scene_items),
         })
 
@@ -102,6 +181,7 @@ def build_all() -> tuple[dict, dict, dict]:
                 "module": "listening",
                 "chapterId": sid,
                 "chapterTitle": title,
+                "topicTag": scene_topic,
                 "word": raw["word"],
                 "answers": raw["answers"],
                 "pos": raw["pos"],
@@ -118,19 +198,21 @@ def build_all() -> tuple[dict, dict, dict]:
             entry["contentHash"] = sha256_short(entry)
             listening_items.append(entry)
 
-    # ==================== 2. Tier 2: Academic & Core Reading Vocabulary (NGSL + NAWL) ====================
-    # Group organically into ~100-word units by thematic band: NAWL Focus -> NAWL Academic -> NGSL A2 -> NGSL B1 -> NGSL B2+
+    # ==================== 2. Tier 2: Academic & Core Reading Vocabulary (V8 Reordered: NGSL A2/B1 -> NGSL B2 -> NAWL) ====================
+    # ADR-05: Adult rehab path puts NGSL A2 (739) + B1 (857) = 1,596 words FIRST (Unit 01..15),
+    # followed by Core tier NGSL B2 (400) + NAWL Focus (522) = 922 words (Unit 16..24),
+    # and Mastery tier NAWL Extended (435) (Unit 25..28). Zero-token lossless reorder.
     buckets = [
-        ("nawl_focus", "学术聚焦词（NAWL × 课内阅读）", "NAWL 学术词表中在本项目阅读文本高频复现的核心认知词",
-         [x for x in reading_approved if x["ieltsFocus"]]),
-        ("nawl_ext", "学术阅读扩展词（NAWL）", "NAWL 学术词表扩展高频词，眼见速认词义与语境",
-         [x for x in reading_approved if not x["ieltsFocus"] and x["wordlist"] == "nawl_1.0"]),
-        ("ngsl_a2", "通用阅读基石词（NGSL · A2）", "NGSL 通用核心词表 CEFR-J A2 级高频阅读词",
+        ("ngsl_a2", "rehab", "复健基石词（NGSL · A2）", "NGSL 通用高频 A2 词表，支持 30 秒快筛唤醒沉睡词汇",
          [x for x in reading_approved if x["wordlist"] != "nawl_1.0" and x["cefr"] == "A2"]),
-        ("ngsl_b1", "通用阅读进阶词（NGSL · B1）", "NGSL 通用核心词表 CEFR-J B1 级高频阅读词",
+        ("ngsl_b1", "rehab", "复健进阶词（NGSL · B1）", "NGSL 通用高频 B1 词表，打通 1,500→3,000 词日常与学术底座",
          [x for x in reading_approved if x["wordlist"] != "nawl_1.0" and x["cefr"] == "B1"]),
-        ("ngsl_b2", "通用阅读高阶词（NGSL · B2+）", "NGSL 通用核心词表 CEFR-J B2 及以上高阶词",
+        ("ngsl_b2", "core", "核心桥梁词（NGSL · B2+）", "NGSL 通用 B2+ 进阶阅读词，衔接通用英语与雅思学术语篇",
          [x for x in reading_approved if x["wordlist"] != "nawl_1.0" and x["cefr"] not in ("A1", "A2", "B1")]),
+        ("nawl_focus", "core", "核心学术聚焦词（NAWL × 课内阅读）", "NAWL 学术词表中在本项目阅读文本高频复现的核心认知词",
+         [x for x in reading_approved if x["ieltsFocus"]]),
+        ("nawl_ext", "mastery", "高阶学术扩展词（NAWL）", "NAWL 学术词表扩展高频词，冲击 7.5+ 与原版长文自由阅读",
+         [x for x in reading_approved if not x["ieltsFocus"] and x["wordlist"] == "nawl_1.0"]),
     ]
 
     reading_vocab_items = []
@@ -138,7 +220,7 @@ def build_all() -> tuple[dict, dict, dict]:
     unit_size = 110
     unit_seq = 1
 
-    for b_key, b_title, b_sub, rows in buckets:
+    for b_key, ladder_tier, b_title, b_sub, rows in buckets:
         if not rows:
             continue
         n_chunks = (len(rows) + unit_size - 1) // unit_size
@@ -149,6 +231,7 @@ def build_all() -> tuple[dict, dict, dict]:
             reading_units_meta.append({
                 "chapterId": uid,
                 "tier": "reading_vocab",
+                "ladderTier": ladder_tier,
                 "title": u_title,
                 "subtitle": b_sub,
                 "itemCount": len(chunk),
@@ -157,6 +240,7 @@ def build_all() -> tuple[dict, dict, dict]:
                 v_entry = {
                     "itemId": f"lex:read:{slug_word(row['word'])}",
                     "tier": "reading_vocab",
+                    "ladderTier": ladder_tier,
                     "chapterId": uid,
                     "chapterTitle": u_title,
                     "word": row["word"],
@@ -177,11 +261,13 @@ def build_all() -> tuple[dict, dict, dict]:
     collocation_themes_meta = []
     col_idx = 1
     for theme_id, theme_title, pairs in WRITING_COLLOCATION_DOMAINS:
+        col_topic = COLLOC_DOMAIN_TO_TOPIC[theme_id]
         collocation_themes_meta.append({
             "chapterId": theme_id,
             "tier": "collocation",
             "title": theme_title,
             "subtitle": "雅思写作 Task 1/2 与口语 Part 3 高分地道英式词伙",
+            "topicTag": col_topic,
             "itemCount": len(pairs),
         })
         for phrase, zh in pairs:
@@ -190,6 +276,7 @@ def build_all() -> tuple[dict, dict, dict]:
                 "tier": "collocation",
                 "chapterId": theme_id,
                 "chapterTitle": theme_title,
+                "topicTag": col_topic,
                 "phrase": phrase.strip(),
                 "zh": zh.strip(),
                 "source": dict(COLLOCATIONS_SOURCE_META),
@@ -231,12 +318,15 @@ def build_all() -> tuple[dict, dict, dict]:
     writing_items = []
     for w_idx, raw in enumerate(WRITING_PROMPTS, start=1):
         item_id = f"starter:write:{w_idx:04d}"
+        arch_tag = raw["topic_tag"]
+        unified_topic = WRITING_ARCHETYPE_TO_TOPIC[arch_tag]
         entry = {
             "itemId": item_id,
             "module": "writing",
             "taskType": raw["task_type"],
             "title": raw["title"],
-            "topicTag": raw["topic_tag"],
+            "archetypeTag": arch_tag,
+            "topicTag": unified_topic,
             "prompt": raw["prompt"],
             "visualKind": raw["visual_kind"],
             "visualData": raw["visual_data"],
@@ -244,7 +334,7 @@ def build_all() -> tuple[dict, dict, dict]:
             "scaffold": raw["scaffold"],
             "collocations": raw["collocations"],
             "modelParagraphs": model_para_map.get(item_id, []),
-            "tags": ["writing", raw["task_type"], raw["topic_tag"]],
+            "tags": ["writing", raw["task_type"], unified_topic, arch_tag],
             "source": dict(SELF_GEN_SOURCE),
         }
         entry["contentHash"] = sha256_short(entry)
@@ -254,11 +344,13 @@ def build_all() -> tuple[dict, dict, dict]:
     for s_idx, raw in enumerate(SPEAKING_FRAMEWORKS, start=1):
         part_kind = raw.get("part", "part2_3")
         cat_kind = raw.get("category", "")
+        sp_topic = infer_speaking_topic_tag(raw)
         entry = {
             "itemId": f"starter:speak:{s_idx:04d}",
             "module": "speaking",
             "part": part_kind,
             "category": cat_kind,
+            "topicTag": sp_topic,
             "title": raw["title"],
             "linkedThemes": raw["linked_themes"],
             "cueCard": raw["cue_card"],
@@ -267,7 +359,7 @@ def build_all() -> tuple[dict, dict, dict]:
             "hiddenStoryNotes": raw["hidden_story_notes"],
             "part3Questions": raw["part3_questions"],
             "collocations": raw["collocations"],
-            "tags": ["speaking", part_kind] + ([cat_kind] if cat_kind else []),
+            "tags": ["speaking", part_kind, sp_topic] + ([cat_kind] if cat_kind else []),
             "source": dict(SELF_GEN_SOURCE),
         }
         entry["contentHash"] = sha256_short(entry)
@@ -298,14 +390,14 @@ def build_all() -> tuple[dict, dict, dict]:
         "writing": writing_items,
         "speaking": speaking_items,
     }
-    starter_pack["version"] = f"7.1.0-{sha256_short(starter_pack)}"
+    starter_pack["version"] = f"8.0.0-{sha256_short(starter_pack)}"
 
     reading_vocab_pack = {
         "packId": "reading_vocab_core_v4_0",
         "units": reading_units_meta,
         "items": reading_vocab_items,
     }
-    reading_vocab_pack["version"] = f"7.1.0-{sha256_short(reading_vocab_pack)}"
+    reading_vocab_pack["version"] = f"8.0.0-{sha256_short(reading_vocab_pack)}"
 
     return starter_pack, reading_vocab_pack, listen_data
 

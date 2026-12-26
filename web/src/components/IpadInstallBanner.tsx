@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
-  applyValidatedBackupV7,
+  applyValidatedBackupV8,
   db,
   exportCompactMigrationCode,
   exportFullBackupFileBlob,
   importProgressFromCodeOrJson,
+  parseAndValidateBackupV8,
 } from '../db/db';
-import { parseAndValidateBackupV7 } from '../db/backupSchema';
 
 const SNOOZE_KEY = 'ielts_install_banner_snooze_until';
 const SNOOZE_DURATION_MS = 14 * 24 * 3600 * 1000; // G3: 14 days
@@ -39,10 +39,13 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
   const [showPasteBox, setShowPasteBox] = useState(false);
   const [pasteVal, setPasteVal] = useState('');
 
-  const lessonCount = useLiveQuery(() => db.lessonProgress.count(), []) ?? 0;
+  const atomCount = useLiveQuery(() => db.atomProgress.count(), []) ?? 0;
+  const fsrsCount = useLiveQuery(() => db.fsrsCards.count(), []) ?? 0;
+  const activityCount = useLiveQuery(() => db.dailyActivity.count(), []) ?? 0;
   const takesCount = useLiveQuery(() => db.speakingTakes.count(), []) ?? 0;
   const draftsCount = useLiveQuery(() => db.writingDrafts.count(), []) ?? 0;
-  const hasRealProgress = lessonCount > 0 || takesCount > 0 || draftsCount > 0;
+  const hasRealProgress =
+    atomCount > 0 || fsrsCount > 0 || activityCount > 0 || takesCount > 0 || draftsCount > 0;
 
   // F4: In standalone mode on fresh empty install, show a one-click file restore helper!
   if (isStandalone) {
@@ -64,11 +67,11 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
                 if (!file) return;
                 try {
                   const text = await file.text();
-                  const preview = parseAndValidateBackupV7(text);
-                  const res = await applyValidatedBackupV7(preview);
+                  const preview = parseAndValidateBackupV8(text);
+                  const res = await applyValidatedBackupV8(preview);
                   onDataRestored();
                   onNotify(
-                    `已恢复 ${res.cardsRestored} 张卡片、${res.lessonsRestored} 课进度与 ${res.takesRestored} 段录音！`
+                    `已恢复 ${res.cardsRestored} 张卡片、${res.atomsRestored} 项诊所进度与 ${res.takesRestored} 段录音！`
                   );
                 } catch (err) {
                   onNotify('恢复失败：' + (err instanceof Error ? err.message : String(err)));
@@ -125,7 +128,7 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
       a.href = url;
       a.download = filename;
       a.click();
-      URL.revokeObjectURL(url);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       onNotify(`已下载完整备份 ${filename}（含口语录音），添加到主屏后可直接导入！`);
     } catch (err) {
       onNotify('导出失败：' + (err instanceof Error ? err.message : String(err)));
@@ -136,7 +139,7 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
     try {
       const code = await exportCompactMigrationCode();
       await navigator.clipboard.writeText(code);
-      onNotify('已复制 V7 进度同步码（不含录音）！从主屏幕打开应用后粘贴即可恢复。');
+      onNotify('已复制 V8 进度同步码（不含录音）！从主屏幕打开应用后粘贴即可恢复。');
     } catch (err) {
       onNotify('复制失败：' + (err instanceof Error ? err.message : String(err)));
     }
@@ -149,7 +152,7 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
       setPasteVal('');
       onDataRestored();
       onNotify(
-        `学习进度已同步！共恢复 ${res.cardsRestored} 张卡片、${res.lessonsRestored} 课进度。`
+        `学习进度已同步！共恢复 ${res.cardsRestored} 张卡片、${res.atomsRestored} 项诊所进度。`
       );
     } catch (err) {
       onNotify('同步码无效：' + (err instanceof Error ? err.message : String(err)));

@@ -3,7 +3,7 @@ import { Tooltip } from '../components/Tooltip';
 import {
   addOrGetFsrsCard,
   buildClozePattern,
-  loadParaphraseBankV6,
+  loadV8ParaphraseBank,
   recordItemOutcome,
   recordPracticeActivity,
 } from '../db/db';
@@ -38,7 +38,7 @@ export const ParaphraseReflexView: React.FC<ParaphraseReflexViewProps> = ({
 
   useEffect(() => {
     let mounted = true;
-    void loadParaphraseBankV6()
+    void loadV8ParaphraseBank()
       .then((b) => {
         if (!mounted) return;
         setBank(b);

@@ -1,0 +1,44 @@
+{
+  "itemId": "port",
+  "contentHash": "d2d4f07c059a3d9a5ecf17355834e4f78f4e9d055e1123b69ca22abbae63f179",
+  "riskLevel": "medium",
+  "category": "v8_root_family",
+  "verdict": "pass",
+  "passed": true,
+  "roundsUsed": 0,
+  "firstPass": true,
+  "cacheHit": false,
+  "reviewMode": "full",
+  "objectivePassed": true,
+  "objectiveErrors": [],
+  "errorDetails": [],
+  "rounds": [
+    {
+      "round_index": 0,
+      "objective_passed": true,
+      "objective_errors": [],
+      "perspectives": {
+        "combined": {
+          "perspective": "combined",
+          "verdict": "pass",
+          "reasons": [
+            "构词推理准确，例句采用地道英式拼写与表达（organisation、centres），题目无歧义且无剧透。"
+          ],
+          "fix": "",
+          "model": "flash",
+          "tokens": 31,
+          "raw": {
+            "fix": "",
+            "id": "port",
+            "reasons": [
+              "构词推理准确，例句采用地道英式拼写与表达（organisation、centres），题目无歧义且无剧透。"
+            ],
+            "verdict": "pass"
+          },
+          "error_detail": null
+        }
+      },
+      "simulation": null
+    }
+  ]
+}

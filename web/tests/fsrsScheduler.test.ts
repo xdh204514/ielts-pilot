@@ -10,11 +10,12 @@ import {
 } from '../src/engine/fsrsScheduler';
 import type { FsrsCardRecord } from '../src/types/pack';
 
-function makeFreshCard(cardId = 'card:test_1', nowMs = 1_700_000_000_000): FsrsCardRecord {
+function makeFreshCard(cardId = 'spell:test_1', nowMs = 1_700_000_000_000): FsrsCardRecord {
   return {
     cardId,
     itemId: 'item:test_1',
     source: 'listening',
+    cardType: 'spell',
     snapshot: {
       cardKind: 'listening_spell',
       word: 'accommodation',

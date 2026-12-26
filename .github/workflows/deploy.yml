@@ -1,4 +1,4 @@
-name: Verify, Test & Deploy IELTS Pilot V7 PWA
+name: Verify, Test & Deploy IELTS Pilot V8 PWA
 
 on:
   push:
@@ -23,15 +23,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build starter_public.json, reading_vocab_core.json & V7 curriculum packs
+      - name: Build starter_public.json, reading_vocab_core.json & V8 packs
         run: |
           python3 scripts/build_starter_pack.py
-          python3 scripts/build_v6_curriculum.py
-          python3 scripts/apply_v77_writing_dictogloss.py
+          python3 scripts/build_v8_packs.py
 
-      - name: Run full A2 content linter
+      - name: Run V8 content linter & quality system tests
         run: |
           python3 scripts/lint_content.py
+          python3 -m unittest scripts/resources/quality/test_quality_system.py scripts/resources/quality/test_pipeline.py
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -48,7 +48,7 @@ jobs:
           npm test
           npm run build
 
-      - name: Check V7 JS bundle size budgets (I2)
+      - name: Check V8 JS bundle size budgets
         run: |
           python3 scripts/check_bundle_budget.py
 
