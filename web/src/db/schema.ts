@@ -101,6 +101,27 @@ export function isListeningLexicalWordItem(item: Pick<ListeningItem, 'word' | 't
   return true;
 }
 
+const SPOILER_ZH_LISTENING_TAGS = new Set([
+  'numbers',
+  'dates',
+  'currency_time',
+  'letter_spelling',
+  'days_months',
+]);
+
+/**
+ * Returns true when a listening dictation item's Chinese `zh` directly reveals the answer
+ * (e.g. `400` -> `四百微克叶酸含量`, `£145` -> `每周一百四十五英镑`, `Wednesday` -> `星期三`).
+ * Such items must NEVER render `zh` before submission so the learner truly relies on audio.
+ */
+export function isListeningZhSpoilerItem(
+  item: Pick<ListeningItem, 'word' | 'pos' | 'tags'>
+): boolean {
+  if (item.pos === 'num.') return true;
+  if (/\d/.test(item.word || '')) return true;
+  return (item.tags || []).some((t) => SPOILER_ZH_LISTENING_TAGS.has(t));
+}
+
 /**
  * V8 Clean Break IndexedDB (`IeltsPilotDB_V8`, schemaVersion: 8):
  * - Zero legacy `lessonProgress` / `lessonAttempts` tables (ADR-01).

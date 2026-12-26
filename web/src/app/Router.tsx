@@ -27,11 +27,19 @@ export type PracticeOriginId = 'today' | 'foundation' | 'ielts' | 'me';
  *   - `#/clinic/:atomId`     (full-screen AtomUnitPlayer)
  * Zero V6/V7 legacy hash compatibility baggage.
  */
+export type DeckCardTypeParam = 'all' | 'vocab' | 'spell' | 'colloc' | 'root' | 'rule' | 'sentence';
+
 export type AppRoute =
   | { top: 'today' }
   | { top: 'foundation'; tab: FoundationTabId; sub?: string; actId?: string }
   | { top: 'ielts'; skill: IeltsSkillTabId; drillId?: string }
-  | { top: 'me'; section: MeSectionId; from?: PracticeOriginId }
+  | {
+      top: 'me';
+      section: MeSectionId;
+      from?: PracticeOriginId;
+      deckMode?: 'review' | 'deck_list';
+      cardType?: DeckCardTypeParam;
+    }
   | { top: 'settings'; tab: SettingsTabId }
   | { top: 'clinic'; atomId: string; from?: PracticeOriginId }
   | {
@@ -68,9 +76,25 @@ function parseOrigin(raw: string | null): PracticeOriginId | undefined {
   return undefined;
 }
 
-export function buildDeckHash(params?: { from?: PracticeOriginId }): string {
+const VALID_DECK_CARD_TYPES = new Set<DeckCardTypeParam>([
+  'all',
+  'vocab',
+  'spell',
+  'colloc',
+  'root',
+  'rule',
+  'sentence',
+]);
+
+export function buildDeckHash(params?: {
+  from?: PracticeOriginId;
+  mode?: 'review' | 'deck_list';
+  cardType?: DeckCardTypeParam;
+}): string {
   const qs = new URLSearchParams();
   if (params?.from) qs.set('from', params.from);
+  if (params?.mode) qs.set('mode', params.mode);
+  if (params?.cardType) qs.set('type', params.cardType);
   const qStr = qs.toString();
   return `#/me/deck${qStr ? `?${qStr}` : ''}`;
 }
@@ -146,7 +170,15 @@ export function parseHashRoute(rawHash: string): AppRoute {
       segs[1] && VALID_ME_SECTIONS.has(segs[1] as MeSectionId)
         ? (segs[1] as MeSectionId)
         : 'overview';
-    return { top: 'me', section, from: parseOrigin(params.get('from')) };
+    const modeRaw = params.get('mode');
+    const deckMode: 'review' | 'deck_list' | undefined =
+      section === 'deck' && (modeRaw === 'review' || modeRaw === 'deck_list')
+        ? modeRaw
+        : undefined;
+    const typeRaw = params.get('type') as DeckCardTypeParam | null;
+    const cardType: DeckCardTypeParam | undefined =
+      section === 'deck' && typeRaw && VALID_DECK_CARD_TYPES.has(typeRaw) ? typeRaw : undefined;
+    return { top: 'me', section, from: parseOrigin(params.get('from')), deckMode, cardType };
   }
 
   if (head === 'settings') {

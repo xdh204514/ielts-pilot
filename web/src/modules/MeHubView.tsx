@@ -11,7 +11,7 @@ import {
   Play,
   RotateCcw,
 } from 'lucide-react';
-import type { MeSectionId } from '../app/Router';
+import type { DeckCardTypeParam, MeSectionId } from '../app/Router';
 import { db, FSRS_MASTERED_STABILITY_DAYS, getRecentDayKeys, getStudyDayKey } from '../db/db';
 import { CoachReviewPanel } from '../features/coach/CoachReviewPanel';
 import type { UserProfileRecord } from '../types/pack';
@@ -30,6 +30,8 @@ const MonthlyReviewCardModal = lazyWithRetry(() =>
 
 interface MeHubViewProps {
   section: MeSectionId;
+  initialDeckMode?: 'review' | 'deck_list';
+  initialDeckCardType?: DeckCardTypeParam;
   onSelectSection: (section: MeSectionId) => void;
   onGoVocabLadder: () => void;
   onOpenClinicAtom?: (atomId: string) => void;
@@ -66,6 +68,8 @@ const LEVEL_NAMES = ['未达 A2', 'CEFR A2', 'CEFR B1', 'CEFR B2', 'CEFR C1'];
 
 export const MeHubView: React.FC<MeHubViewProps> = ({
   section,
+  initialDeckMode,
+  initialDeckCardType,
   onSelectSection,
   onGoVocabLadder,
   onOpenClinicAtom,
@@ -311,6 +315,8 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
           <FsrsView
             profile={profile}
             initialSubView="review"
+            initialDeckMode={initialDeckMode}
+            initialTypeFilter={initialDeckCardType}
             useSoftKeyboard={useSoftKeyboard}
             onNotify={onNotify}
             onGoVocabLadder={onGoVocabLadder}

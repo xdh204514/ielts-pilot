@@ -664,6 +664,8 @@ export const App: React.FC = () => {
             {route.top === 'me' && (
               <MeHubView
                 section={route.section}
+                initialDeckMode={route.deckMode}
+                initialDeckCardType={route.cardType}
                 onSelectSection={(sec: MeSectionId) => navigateHash(`#/me/${sec}`)}
                 onGoVocabLadder={() => navigateHash('#/foundation/vocab')}
                 onOpenClinicAtom={(atomId) => navigateHash(buildClinicHash(atomId, 'me'))}
@@ -704,6 +706,10 @@ export const App: React.FC = () => {
                 atomId={route.atomId}
                 useSoftKeyboard={useSoftKeyboard}
                 accent={profile?.accent || 'en-GB'}
+                onOpenDeck={({ mode, cardType }) => {
+                  void refreshPlan(true);
+                  navigateHash(buildDeckHash({ mode, cardType }));
+                }}
                 onExit={() => {
                   void refreshPlan(true);
                   navigateHash(

@@ -53,6 +53,8 @@ import type { FsrsCardTypeV8 } from '../types/v8';
 interface FsrsViewProps {
   profile?: UserProfileRecord;
   initialSubView?: 'review' | 'mistakes';
+  initialDeckMode?: 'review' | 'deck_list';
+  initialTypeFilter?: DeckCardTypeFilter;
   useSoftKeyboard: boolean;
   onNotify: (msg: string) => void;
   onGoVocabLadder?: () => void;
@@ -121,6 +123,8 @@ function renderHighlightedWordInSentence(sentence: string, targetWord?: string):
 export const FsrsView: React.FC<FsrsViewProps> = ({
   profile,
   initialSubView = 'review',
+  initialDeckMode,
+  initialTypeFilter,
   useSoftKeyboard,
   onNotify,
   onGoVocabLadder,
@@ -131,8 +135,16 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 }) => {
   const isMistakesOnly = initialSubView === 'mistakes';
 
-  const [mode, setMode] = useState<'review' | 'deck_list'>('review');
-  const [typeFilter, setTypeFilter] = useState<DeckCardTypeFilter>('all');
+  const [mode, setMode] = useState<'review' | 'deck_list'>(initialDeckMode || 'review');
+  const [typeFilter, setTypeFilter] = useState<DeckCardTypeFilter>(initialTypeFilter || 'all');
+
+  useEffect(() => {
+    if (initialDeckMode) setMode(initialDeckMode);
+  }, [initialDeckMode]);
+
+  useEffect(() => {
+    if (initialTypeFilter) setTypeFilter(initialTypeFilter);
+  }, [initialTypeFilter]);
   const [topicFilter, setTopicFilter] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [atomTitles, setAtomTitles] = useState<Record<string, string>>({});

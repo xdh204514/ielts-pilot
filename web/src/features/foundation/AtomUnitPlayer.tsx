@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   Check,
   ChevronDown,
@@ -25,6 +26,7 @@ import {
   recordMistakeEvent,
   recordPracticeActivity,
 } from '../../db/db';
+import { isListeningZhSpoilerItem } from '../../db/schema';
 import { playPronunciation } from '../../engine/audioEngine';
 import { pickItems } from '../../engine/itemPicker';
 import { shuffleOptions } from '../../engine/shuffle';
@@ -40,6 +42,7 @@ export interface AtomUnitPlayerProps {
   accent?: 'en-GB' | 'en-AU';
   initialSpellingUnit?: ClinicSpellingUnit;
   initialOutputCard?: ClinicOutputCard;
+  onOpenDeck?: (params: { mode: 'deck_list'; cardType: 'rule' | 'spell' }) => void;
   onExit: () => void;
   onNotify: (msg: string) => void;
 }
@@ -67,6 +70,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
   accent = 'en-GB',
   initialSpellingUnit,
   initialOutputCard,
+  onOpenDeck,
   onExit,
   onNotify,
 }) => {
@@ -86,6 +90,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
   const [attemptSeed] = useState(() => `clinic:${atomId}:${Date.now()}`);
   const [itemIdx, setItemIdx] = useState(0);
   const [showHint, setShowHint] = useState(false);
+  const [showSpellZhHint, setShowSpellZhHint] = useState(false);
   const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
   const [typedSpell, setTypedSpell] = useState('');
   const [submittedSpell, setSubmittedSpell] = useState<{ ok: boolean; userVal: string } | null>(null);
@@ -149,6 +154,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
   // Reset per-item anti-spoiler states strictly whenever itemIdx or step changes!
   useEffect(() => {
     setShowHint(false);
+    setShowSpellZhHint(false);
     setSelectedOpt(null);
     setTypedSpell('');
     setSubmittedSpell(null);
@@ -382,7 +388,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
               }`}
             >
-              {s === 1 ? '1. 红绿图解' : s === 2 ? '2. 靶向排雷' : '3. 规则入库'}
+              {s === 1 ? '1. 先看避坑口诀' : s === 2 ? '2. 实战排雷' : '3. 错词与口诀入库'}
             </span>
           ))}
         </div>
@@ -416,6 +422,9 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
       {step === 1 && (
         <div className="space-y-4 animate-fade-up">
           <div className="p-5 sm:p-6 rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
+            <div className="text-[11px] font-semibold text-blue-700 dark:text-blue-300 bg-blue-50/80 dark:bg-blue-950/30 border border-blue-500/20 rounded-xl px-3 py-2">
+              第 1 步（约 30 秒）：先扫一眼常见错法与正确写法，本页无需答题；看懂后点右下角蓝按钮开始 {totalStep2Items} 题实战练习。
+            </div>
             <div className="text-base font-extrabold text-slate-900 dark:text-white">
               {activeDiagram.headline}
             </div>
@@ -435,20 +444,22 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                   <span className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">
                     ✅ 地道精准修正
                   </span>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      playPronunciation({
-                        text: activeDiagram.rightExample,
-                        rate: 0.96,
-                        accent,
-                      })
-                    }
-                    className="text-xs font-bold text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1 hover:underline"
-                  >
-                    <Volume2 className="w-3.5 h-3.5" />
-                    <span>朗读</span>
-                  </button>
+                  {!/[\u4e00-\u9fff]/.test(activeDiagram.rightExample) && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        playPronunciation({
+                          text: activeDiagram.rightExample,
+                          rate: 0.96,
+                          accent,
+                        })
+                      }
+                      className="text-xs font-bold text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1 hover:underline"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                      <span>朗读例句</span>
+                    </button>
+                  )}
                 </div>
                 <div className="font-serif text-slate-900 dark:text-white leading-relaxed font-medium">
                   {activeDiagram.rightExample}
@@ -708,9 +719,40 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                   </span>{' '}
                   {currentSpellItem.contextAfter}
                 </div>
-                <div className="text-xs text-slate-500">
-                  {currentSpellItem.pos} {currentSpellItem.zh}
-                </div>
+                {submittedSpell !== null ? (
+                  <div className="text-xs text-slate-500">
+                    {currentSpellItem.pos} {currentSpellItem.zh}
+                  </div>
+                ) : isListeningZhSpoilerItem(currentSpellItem) ? (
+                  <div data-spell-zh-hidden="true" className="text-[11px] text-slate-400">
+                    纯听音作答（数字 / 金额 / 日期 / 星期类不展示中文提示，防止剧透答案）
+                  </div>
+                ) : (
+                  <div className="text-xs text-slate-500 space-y-1">
+                    {showSpellZhHint ? (
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span>
+                          {currentSpellItem.pos} {currentSpellItem.zh}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => setShowSpellZhHint(false)}
+                          className="text-[11px] text-slate-400 hover:underline"
+                        >
+                          隐藏中文
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setShowSpellZhHint(true)}
+                        className="text-[11px] font-semibold text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 underline"
+                      >
+                        词性 {currentSpellItem.pos} · 需要中文词义提示？点此查看
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Opt-in spelling skeleton hint (strictly hidden by default & reset per item!) */}
@@ -847,14 +889,39 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2.5 text-xs">
-            <span className="px-3 py-1.5 rounded-xl bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 font-bold">
-              ✓ 已沉淀 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}规则巩固卡到 FSRS（rule:）
-            </span>
-            {settledInfo.enrolledMissedWords > 0 && (
-              <span className="px-3 py-1.5 rounded-xl bg-amber-500/12 text-amber-800 dark:text-amber-300 font-bold">
-                ✓ 已将 {settledInfo.enrolledMissedWords} 个错词加入听写拼写复习
+            {onOpenDeck ? (
+              <button
+                type="button"
+                data-settlement-open-rules="true"
+                onClick={() => onOpenDeck({ mode: 'deck_list', cardType: 'rule' })}
+                className="px-3.5 py-2 rounded-xl bg-indigo-600/12 hover:bg-indigo-600/20 text-indigo-700 dark:text-indigo-300 font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <span>
+                  ✓ 已沉淀 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}规则巩固卡到复习牌组 · 去查看
+                </span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            ) : (
+              <span className="px-3 py-1.5 rounded-xl bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 font-bold">
+                ✓ 已沉淀 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}规则巩固卡到复习牌组
               </span>
             )}
+            {settledInfo.enrolledMissedWords > 0 &&
+              (onOpenDeck ? (
+                <button
+                  type="button"
+                  data-settlement-open-missed="true"
+                  onClick={() => onOpenDeck({ mode: 'deck_list', cardType: 'spell' })}
+                  className="px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-800 dark:text-amber-300 font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  <span>✓ 已将 {settledInfo.enrolledMissedWords} 个错词加入听写拼写复习 · 去查看</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              ) : (
+                <span className="px-3 py-1.5 rounded-xl bg-amber-500/12 text-amber-800 dark:text-amber-300 font-bold">
+                  ✓ 已将 {settledInfo.enrolledMissedWords} 个错词加入听写拼写复习
+                </span>
+              ))}
           </div>
           <div className="flex flex-wrap justify-center gap-2.5 pt-2">
             <button

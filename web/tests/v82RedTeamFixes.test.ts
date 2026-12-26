@@ -5,7 +5,7 @@ import path from 'node:path';
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { buildClinicHash, parseHashRoute } from '../src/app/Router';
+import { buildClinicHash, buildDeckHash, parseHashRoute } from '../src/app/Router';
 import {
   addOrGetFsrsCard,
   db,
@@ -13,12 +13,14 @@ import {
   enrollUnitToFsrs,
   recordMistakeEvent,
 } from '../src/db/db';
+import { isListeningZhSpoilerItem } from '../src/db/schema';
 import { buildOrUpdateDailyPlan } from '../src/engine/localPlannerL0';
 import { UNIFIED_TOPIC_LIST } from '../src/engine/semanticTokens';
 import { FsrsView } from '../src/modules/FsrsView';
 import { SpeakingView } from '../src/modules/SpeakingView';
+import { AtomUnitPlayer } from '../src/features/foundation/AtomUnitPlayer';
 import { FoundationHubView } from '../src/features/foundation/FoundationHubView';
-import type { V8Manifest } from '../src/types/v8';
+import type { ClinicSpellingUnit, V8Manifest } from '../src/types/v8';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -36,6 +38,7 @@ async function resetDb() {
   await db.atomProgress.clear();
   await db.speakingTakes.clear();
   await db.speakingItems.clear();
+  await db.listeningItems.clear();
   await db.readingVocabItems.clear();
   await db.chapterMeta.clear();
   await db.studyPlans.clear();
@@ -492,5 +495,144 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     expect(spellCtx?.textContent).toContain('________');
     expect(spellCtx?.textContent).not.toContain('accommodation');
     expect(host!.querySelector('[data-fsrs-speak-sentence="true"]')).toBeNull();
+  });
+
+  it('V8.2.4 Clinic & Dictation: hides numeric Chinese spoiler before submit, hides Chinese-mixed Step 1 TTS, and deep-links Step 3 settlement pills into filtered deck', async () => {
+    // 1. Router deck deep-link round-trip
+    const ruleHash = buildDeckHash({ mode: 'deck_list', cardType: 'rule' });
+    expect(ruleHash).toBe('#/me/deck?mode=deck_list&type=rule');
+    expect(parseHashRoute(ruleHash)).toEqual({
+      top: 'me',
+      section: 'deck',
+      from: undefined,
+      deckMode: 'deck_list',
+      cardType: 'rule',
+    });
+
+    // 2. isListeningZhSpoilerItem flags numeric/date/currency/day items
+    expect(isListeningZhSpoilerItem({ word: '400', pos: 'num.', tags: ['numbers'] })).toBe(true);
+    expect(isListeningZhSpoilerItem({ word: 'Wednesday', pos: 'n.', tags: ['days_months'] })).toBe(true);
+    expect(isListeningZhSpoilerItem({ word: 'accommodation', pos: 'n.', tags: ['double_consonant'] })).toBe(false);
+
+    await db.listeningItems.put({
+      itemId: 'lis_num_400',
+      module: 'listening',
+      chapterId: 'ch_num',
+      chapterTitle: '数字金额',
+      word: '400',
+      answers: ['400'],
+      wordLimit: 'ONE WORD AND/OR A NUMBER',
+      phonetic: '/fɔː ˈhʌndrəd/',
+      pos: 'num.',
+      zh: '四百微克叶酸含量',
+      contextBefore: 'Health guidelines advise taking',
+      contextAfter: 'micrograms of folic acid daily.',
+      speakText: 'Health guidelines advise taking 400 micrograms of folic acid daily.',
+      tags: ['numbers'],
+      contentHash: 'h_400',
+    });
+
+    const spellUnit: ClinicSpellingUnit = {
+      atomId: 'atom:clinic:spell_numbers_currency',
+      domain: 'clinic',
+      group: 'spelling_redline',
+      title: '数字、金额与时间格式红线',
+      subtitle: '专杀 13 vs 30 尾音、小数点、货币符号与 12/24 小时制听写失分',
+      rules: ['重音辨 -teen/-ty'],
+      itemIds: ['lis_num_400'],
+      itemCount: 1,
+      diagram: {
+        headline: '数字听写三秒自检',
+        wrongExample: '£13.50 听成 £30.50',
+        rightExample: 'thirTEEN（尾重读+长 /i:/）vs THIRty（首重读+短 /i/）',
+        explanation: '听音先锁重音位置。',
+      },
+      consolidationRules: [
+        {
+          ruleIdx: 1,
+          headline: '-teen vs -ty 重音辨别',
+          question: 'thirteen 的重音在哪里？',
+          options: ['尾音节 -teen', '首音节 thir-', '无重音'],
+          correctIndex: 0,
+          why: '-teen 尾音节重读且元音偏长。',
+        },
+      ],
+    };
+
+    const openedDeckCalls: Array<{ mode: string; cardType: string }> = [];
+    await act(async () => {
+      root!.render(
+        React.createElement(AtomUnitPlayer, {
+          atomId: spellUnit.atomId,
+          initialSpellingUnit: spellUnit,
+          onOpenDeck: (p) => openedDeckCalls.push(p),
+          onExit: () => {},
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi();
+
+    // Step 1: plain-Chinese step labels & NO TTS button on Chinese-mixed rightExample
+    expect(host!.textContent).toContain('1. 先看避坑口诀');
+    expect(host!.textContent).not.toContain('朗读例句');
+
+    // Advance to Step 2
+    const enterStep2 = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('进入 1 题靶向排雷')
+    );
+    expect(enterStep2).toBeTruthy();
+    await act(async () => {
+      enterStep2!.click();
+    });
+    await flushUi();
+
+    // Step 2 before submit: MUST NOT spoil "四百微克叶酸含量"!
+    expect(host!.textContent).not.toContain('四百微克叶酸含量');
+    expect(host!.querySelector('[data-spell-zh-hidden="true"]')).toBeTruthy();
+
+    // Submit wrong answer ("300") so both rule card and missed spelling word get enrolled
+    const input = host!.querySelector('input[type="text"]') as HTMLInputElement | null;
+    expect(input).toBeTruthy();
+    await act(async () => {
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value')?.set;
+      setter?.call(input, '300');
+      input!.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    const submitBtn = Array.from(host!.querySelectorAll('button')).find(
+      (b) => b.textContent?.trim() === '核对'
+    );
+    expect(submitBtn).toBeTruthy();
+    await act(async () => {
+      submitBtn!.click();
+    });
+    await flushUi();
+
+    // After submit, Chinese meaning is revealed
+    expect(host!.textContent).toContain('四百微克叶酸含量');
+
+    // Finish into Step 3 settlement -> click both deep-link pills
+    const finishBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('完成诊所并沉淀规则卡')
+    );
+    expect(finishBtn).toBeTruthy();
+    await act(async () => {
+      finishBtn!.click();
+    });
+    await flushUi();
+
+    const rulePill = host!.querySelector('[data-settlement-open-rules="true"]') as HTMLButtonElement | null;
+    const missedPill = host!.querySelector('[data-settlement-open-missed="true"]') as HTMLButtonElement | null;
+    expect(rulePill).toBeTruthy();
+    expect(missedPill).toBeTruthy();
+
+    await act(async () => {
+      rulePill!.click();
+      missedPill!.click();
+    });
+    expect(openedDeckCalls).toEqual([
+      { mode: 'deck_list', cardType: 'rule' },
+      { mode: 'deck_list', cardType: 'spell' },
+    ]);
   });
 });

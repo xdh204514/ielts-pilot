@@ -8,6 +8,7 @@ import {
   recordMistakeEvent,
   recordPracticeActivity,
 } from '../db/db';
+import { isListeningZhSpoilerItem } from '../db/schema';
 import { playPronunciation } from '../engine/audioEngine';
 import { playErrorThud, playKeyClick, playMilestoneChord, playSuccessDing } from '../engine/soundEffects';
 import {
@@ -709,7 +710,11 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
             ) : activeTier === 1 && mode === 'auto' ? (
               <div className="space-y-2">
                 <div>
-                  <strong>1档建形</strong> · {currentItem.pos} {currentItem.zh} · 首字母已提示 · 共 {canonicalTarget.length} 个字符（默认隐藏完整拼写，听音补全按 Enter 提交）
+                  <strong>1档建形</strong> ·{' '}
+                  {isListeningZhSpoilerItem(currentItem)
+                    ? `词性 ${currentItem.pos}（数字/金额/日期盲听，防中文剧透）`
+                    : `${currentItem.pos} ${currentItem.zh}`}{' '}
+                  · 首字母已提示 · 共 {canonicalTarget.length} 个字符（默认隐藏完整拼写，听音补全按 Enter 提交）
                 </div>
                 <button
                   type="button"
