@@ -27,6 +27,7 @@ interface FlowRunnerViewProps {
   liveDueCount?: number;
   onStartStep: (step: PlaylistStep, stepIndex: number) => void;
   onGoCourse: () => void;
+  onGoBanks?: () => void;
   onGoExplore?: () => void;
   onGoMe: (section?: 'overview' | 'mistakes' | 'deck') => void;
   onRefreshL0Plan: () => void;
@@ -41,6 +42,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   liveDueCount = 0,
   onStartStep,
   onGoCourse,
+  onGoBanks,
   onGoExplore,
   onGoMe,
   onRefreshL0Plan,
@@ -323,17 +325,28 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
             className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
           >
             <BookOpen className="w-4 h-4" />
-            <span>六阶主线课程</span>
+            <span>六阶主线正课</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
+          {onGoBanks && (
+            <button
+              type="button"
+              onClick={onGoBanks}
+              className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
+            >
+              <Layers className="w-4 h-4" />
+              <span>配套专项题库（3★ 实操 / 词库 / 自由练）</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          )}
           {onGoExplore && (
             <button
               type="button"
               onClick={onGoExplore}
               className="hover:text-blue-600 dark:hover:text-blue-400 font-semibold inline-flex items-center gap-1.5 transition"
             >
-              <Layers className="w-4 h-4" />
-              <span>拓展与题库（词库 / 自由练 / 走遍美国）</span>
+              <Compass className="w-4 h-4" />
+              <span>课外拓展（走遍美国 / 资料夹）</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           )}

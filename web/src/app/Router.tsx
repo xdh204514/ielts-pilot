@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import type { StageId } from '../types/curriculum';
 
-export type ExploreTabId = 'overview' | 'catalog' | 'fausa' | 'vault';
+export type CourseSubTabId = 'lessons' | 'banks' | 'catalog';
+export type ExploreTabId = 'fausa' | 'vault';
 export type MeSectionId = 'overview' | 'mistakes' | 'deck';
 export type SettingsTabId = 'preferences' | 'backup' | 'ai_keys' | 'about';
 
@@ -14,11 +15,11 @@ export type PracticeModuleId =
   | 'paraphrase'
   | 'sentences100';
 
-export type PracticeOriginId = 'today' | 'course' | 'explore' | 'me';
+export type PracticeOriginId = 'today' | 'course' | 'banks' | 'me';
 
 export type AppRoute =
   | { top: 'today' }
-  | { top: 'course'; stageId?: StageId; lessonId?: string }
+  | { top: 'course'; subTab: CourseSubTabId; stageId?: StageId; lessonId?: string }
   | { top: 'explore'; tab: ExploreTabId; actId?: string }
   | { top: 'me'; section: MeSectionId }
   | { top: 'settings'; tab: SettingsTabId }
@@ -40,7 +41,7 @@ const VALID_STAGES = new Set<string>([
   'stage_5',
   'stage_6',
 ]);
-const VALID_EXPLORE_TABS = new Set<ExploreTabId>(['overview', 'catalog', 'fausa', 'vault']);
+const VALID_EXPLORE_TABS = new Set<ExploreTabId>(['fausa', 'vault']);
 const VALID_ME_SECTIONS = new Set<MeSectionId>(['overview', 'mistakes', 'deck']);
 const VALID_SETTINGS_TABS = new Set<SettingsTabId>(['preferences', 'backup', 'ai_keys', 'about']);
 const VALID_PRACTICE_MODULES = new Set<PracticeModuleId>([
@@ -62,21 +63,34 @@ export function parseHashRoute(rawHash: string): AppRoute {
   const head = segs[0];
 
   if (head === 'course') {
-    // Legacy compatibility: #/course/fausa/... moved to Explore Hub
+    // Legacy compatibility: #/course/fausa/... lives under External Extensions (#/explore/fausa)
     if (segs[1] === 'fausa') {
       const actId = segs[2] ? decodeURIComponent(segs[2]) : undefined;
       return { top: 'explore', tab: 'fausa', actId };
     }
+    if (segs[1] === 'banks') {
+      return { top: 'course', subTab: 'banks' };
+    }
+    if (segs[1] === 'catalog') {
+      return { top: 'course', subTab: 'catalog' };
+    }
     const stageId = segs[1] && VALID_STAGES.has(segs[1]) ? (segs[1] as StageId) : undefined;
     const lessonId = segs[2] ? decodeURIComponent(segs[2]) : undefined;
-    return { top: 'course', stageId, lessonId };
+    return { top: 'course', subTab: 'lessons', stageId, lessonId };
   }
 
   if (head === 'explore') {
+    // Legacy compatibility redirects after moving self-authored IELTS banks back into #/course
+    if (segs[1] === 'overview') {
+      return { top: 'course', subTab: 'banks' };
+    }
+    if (segs[1] === 'catalog') {
+      return { top: 'course', subTab: 'catalog' };
+    }
     const tab: ExploreTabId =
       segs[1] && VALID_EXPLORE_TABS.has(segs[1] as ExploreTabId)
         ? (segs[1] as ExploreTabId)
-        : 'overview';
+        : 'fausa';
     const actId = tab === 'fausa' && segs[2] ? decodeURIComponent(segs[2]) : undefined;
     return { top: 'explore', tab, actId };
   }
@@ -91,8 +105,8 @@ export function parseHashRoute(rawHash: string): AppRoute {
 
   if (head === 'me') {
     const sub = segs[1];
-    // Legacy compatibility redirects into their clean new homes
-    if (sub === 'catalog') return { top: 'explore', tab: 'catalog' };
+    // Legacy compatibility redirects into their clean homes
+    if (sub === 'catalog') return { top: 'course', subTab: 'catalog' };
     if (sub === 'vault') return { top: 'explore', tab: 'vault' };
     if (sub === 'settings') return { top: 'settings', tab: 'preferences' };
     if (sub === 'backup') return { top: 'settings', tab: 'backup' };
@@ -125,9 +139,11 @@ export function parseHashRoute(rawHash: string): AppRoute {
         : undefined;
     const fromRaw = params.get('from');
     const from: PracticeOriginId | undefined =
-      fromRaw === 'course' || fromRaw === 'explore' || fromRaw === 'me' || fromRaw === 'today'
-        ? fromRaw
-        : undefined;
+      fromRaw === 'explore' || fromRaw === 'banks'
+        ? 'banks'
+        : fromRaw === 'course' || fromRaw === 'me' || fromRaw === 'today'
+          ? fromRaw
+          : undefined;
 
     return {
       top: 'practice',

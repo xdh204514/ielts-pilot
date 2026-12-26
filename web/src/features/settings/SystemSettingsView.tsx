@@ -291,7 +291,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
                 <code>CC BY-SA 4.0</code> 许可发布（详见仓库 <code>LICENSE-CONTENT</code>）。所有自编文本与中文释义均在数据层标注 <code>self_generated</code>，不声称为官方真题。
               </li>
               <li>
-                <strong>语音合成与外部拓展说明：</strong> 课内预生成听力由 <code>Kokoro-82M</code>（Apache-2.0）离线合成；「拓展与题库」中的外部情景视听资料与用户书签独立于仓库内置开源语料，仅供个人非商业学习参考。
+                <strong>语音合成与课外拓展说明：</strong> 课内预生成听力由 <code>Kokoro-82M</code>（Apache-2.0）离线合成；「课外拓展」中的外部情景视听资料与用户书签独立于仓库内置开源语料，仅供个人非商业学习参考。
               </li>
             </ul>
           </div>
