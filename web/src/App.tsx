@@ -46,6 +46,7 @@ import {
   APP_VERSION_TAG,
   checkAndTriggerAppUpdate,
 } from './engine/version';
+import { evaluateFirstDaySuppression, pickTomorrowNextLessonId } from './engine/firstDayFlow';
 import type {
   CurriculumManifestV6,
   InteractiveLesson,
@@ -98,6 +99,11 @@ const ExemptionQuizModal = lazy(() =>
 );
 const CambridgeReflowModal = lazy(() =>
   import('./components/CambridgeReflowModal').then((m) => ({ default: m.CambridgeReflowModal }))
+);
+const FirstDayExperience = lazy(() =>
+  import('./features/onboarding/FirstDayExperience').then((m) => ({
+    default: m.FirstDayExperience,
+  }))
 );
 
 function detectTouchTablet(): boolean {
@@ -178,12 +184,13 @@ export const App: React.FC = () => {
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
   const lessonProgressRows = useLiveQuery(() => db.lessonProgress.toArray(), []) ?? [];
   const dueStats = useLiveQuery(async () => {
-    const list = await db.fsrsCards.where('due').belowOrEqual(Date.now()).toArray();
+    const now = Date.now();
+    const list = (await db.fsrsCards.toArray()).filter((c) => c.due <= now);
     const concept = list.filter(
       (c) => c.cardType === 'concept' || c.snapshot.cardKind === 'concept'
     ).length;
     return { total: list.length, concept };
-  }, [route.top]);
+  }, [route.top, profile?.onboardingStage, profile?.firstDayTrialDone]);
   const dueCount = dueStats?.total ?? 0;
   const dueConceptCount = dueStats?.concept ?? 0;
   const allDailyActivities = useLiveQuery(() => db.dailyActivity.toArray(), []) ?? [];
@@ -412,6 +419,25 @@ export const App: React.FC = () => {
     );
   };
 
+  const firstDaySuppression = useMemo(
+    () => evaluateFirstDaySuppression(profile),
+    [profile]
+  );
+
+  // Track opens after onboarding completion so iPad install banner only appears from the 2nd open onward
+  useEffect(() => {
+    if (!profile || !firstDaySuppression.isCompleted) return;
+    try {
+      const key = 'ielts_v77_post_onboarding_open_counted';
+      if (sessionStorage.getItem(key) === '1') return;
+      sessionStorage.setItem(key, '1');
+      const nextOpens = (profile.postOnboardingOpens ?? 0) + 1;
+      void db.profile.update('singleton', { postOnboardingOpens: nextOpens });
+    } catch {
+      // Ignore storage errors in restricted contexts
+    }
+  }, [firstDaySuppression.isCompleted, profile?.onboardingStage]);
+
   if (booting) {
     return (
       <div className="h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex items-center justify-center p-6">
@@ -456,7 +482,8 @@ export const App: React.FC = () => {
     route.top === 'practice' && (route.module === 'reading' || route.module === 'writing');
 
   const backupOverdue = Boolean(
-    profile &&
+    firstDaySuppression.allowBackupReminder &&
+      profile &&
       !profile.backupReminderDisabled &&
       completedLessonSet.size >= 1 &&
       Date.now() - (profile.lastBackupExportedAt || 0) > 7 * 24 * 3600 * 1000
@@ -467,6 +494,35 @@ export const App: React.FC = () => {
     const meta = THEME_OPTIONS.find((o) => o.id === next) || THEME_OPTIONS[2];
     notify(`已切换外观主题：${meta.label}`);
   };
+
+  // F-C: Dedicated distraction-free First-Day Experience before `onboardingStage === 'done'`
+  if (profile && curriculum && firstDaySuppression.showFirstDayFlow) {
+    return (
+      <Suspense
+        fallback={
+          <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950 text-xs text-slate-500">
+            正在准备首日体验...
+          </div>
+        }
+      >
+        <FirstDayExperience
+          profile={profile}
+          curriculum={curriculum}
+          externalKeyboardDetected={externalKeyboardDetected}
+          onFinishedOnboarding={async () => {
+            await refreshPlan(true);
+            navigateHash('#/today');
+          }}
+          onNotify={notify}
+        />
+        {toastMsg && (
+          <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-2.5 text-xs shadow-xl">
+            {toastMsg}
+          </div>
+        )}
+      </Suspense>
+    );
+  }
 
   return (
     <div className="h-screen overflow-hidden bg-slate-50/50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col">
@@ -501,7 +557,7 @@ export const App: React.FC = () => {
         </div>
       )}
 
-      {!isImmersiveShell && (
+      {!isImmersiveShell && firstDaySuppression.allowInstallBanner && (
         <IpadInstallBanner
           isTouchTablet={isTouchDevice}
           isStandalone={isStandalone}
@@ -798,6 +854,11 @@ export const App: React.FC = () => {
                     streakDays={liveStreakDays}
                     liveDueCount={dueCount}
                     liveDueConceptCount={dueConceptCount}
+                    tomorrowNextLessonId={
+                      curriculum && profile?.firstDayLessonId
+                        ? pickTomorrowNextLessonId(curriculum, profile.firstDayLessonId)
+                        : undefined
+                    }
                     onStartStep={(step) => handleStartTodayStep(step)}
                     onGoCourse={() => navigateHash('#/course')}
                     onGoBanks={() => navigateHash('#/course/practice')}
@@ -807,7 +868,11 @@ export const App: React.FC = () => {
                     onOpenStageZero={(mode) => setStageZeroModal({ open: true, mode })}
                     onDismissOnboarding={() => {
                       if (profile) {
-                        void db.profile.update('singleton', { onboardingDone: true });
+                        void db.profile.update('singleton', {
+                          onboardingDone: true,
+                          onboardingStage: 'done',
+                          postOnboardingOpens: Math.max(1, profile.postOnboardingOpens ?? 1),
+                        });
                         notify('已开启零基础第 1 阶主线！随时可在「课程与练习」或「我的档案」重开导览与定级');
                       }
                     }}

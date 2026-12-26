@@ -466,6 +466,8 @@ export const AiCoachPlanResponseSchema = z.object({
 
 export type AiCoachPlanResponse = z.infer<typeof AiCoachPlanResponseSchema>;
 
+export type OnboardingStage = 'welcome' | 'placement' | 'first_lesson' | 'done';
+
 export interface UserProfileRecord {
   id: 'singleton';
   targetPreset: '6.0' | '6.5' | '7.0+';
@@ -478,6 +480,12 @@ export interface UserProfileRecord {
   streakDays: number;
   lastActiveDayKey: string;
   onboardingDone?: boolean;
+  onboardingStage?: OnboardingStage;
+  dailyGoalMinutes?: 15 | 30 | 60;
+  reminderTime?: string; // HH:MM
+  firstDayLessonId?: string;
+  firstDayTrialDone?: boolean;
+  postOnboardingOpens?: number;
   showAllArenaEntrances?: boolean;
   ttsSourceMode?: 'auto' | 'system_only';
   backupReminderDisabled?: boolean;

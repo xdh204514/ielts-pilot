@@ -342,7 +342,9 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
                 <span className="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 text-xs font-bold inline-flex items-center gap-1">
                   <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
                   <span>
-                    已获 {previewStars} 星{previewProg?.star3SelfReported ? '（自报）' : ''}
+                    {previewProg?.trialStar && previewProg.status !== 'completed'
+                      ? '已体验 · 体验 1★'
+                      : `已获 ${previewStars} 星${previewProg?.star3SelfReported ? '（自报）' : ''}`}
                   </span>
                 </span>
               )}

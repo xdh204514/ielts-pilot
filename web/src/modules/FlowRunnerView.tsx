@@ -26,6 +26,7 @@ interface FlowRunnerViewProps {
   streakDays?: number;
   liveDueCount?: number;
   liveDueConceptCount?: number;
+  tomorrowNextLessonId?: string;
   onStartStep: (step: PlaylistStep, stepIndex: number) => void;
   onGoCourse: () => void;
   onGoBanks?: () => void;
@@ -42,6 +43,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   streakDays = 0,
   liveDueCount = 0,
   liveDueConceptCount = 0,
+  tomorrowNextLessonId,
   onStartStep,
   onGoCourse,
   onGoBanks,
@@ -82,7 +84,11 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   const progressPct = Math.round((doneStepsCount / Math.max(1, plan.playlist.length)) * 100);
 
   const showNewcomerBanner = Boolean(
-    profile && !profile.roadmap && !profile.onboardingDone && onOpenStageZero
+    profile &&
+      !profile.roadmap &&
+      !profile.onboardingDone &&
+      profile.onboardingStage === 'done' &&
+      onOpenStageZero
   );
 
   return (
@@ -317,6 +323,31 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
           })}
         </div>
       </div>
+
+      {/* F-C Tomorrow Preview Card (visible after completing first-day flow) */}
+      {profile?.onboardingStage === 'done' && tomorrowNextLessonId && (
+        <div className="p-4 sm:p-5 rounded-2xl border border-blue-500/25 bg-blue-600/5 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+          <div className="space-y-0.5">
+            <div className="font-extrabold text-blue-800 dark:text-blue-200 inline-flex items-center gap-1.5">
+              <Calendar className="w-4 h-4" />
+              <span>
+                明天预告：复习 {Math.max(1, liveDueCount)} 张卡 + 下一课 {tomorrowNextLessonId}
+              </span>
+            </div>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              每天坚持 {profile.dailyGoalMinutes || 30} 分钟
+              {profile.reminderTime ? `（已设每日 ${profile.reminderTime} 学习提醒）` : ''}，今天也可以继续完成上方清单。
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onGoCourse}
+            className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900 border border-blue-500/30 text-blue-700 dark:text-blue-300 text-xs font-bold hover:bg-blue-600 hover:text-white transition"
+          >
+            查看课程地图 →
+          </button>
+        </div>
+      )}
 
       {/* Subtle Secondary Footer Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-3 px-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">

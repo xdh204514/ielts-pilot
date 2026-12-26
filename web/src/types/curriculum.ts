@@ -737,6 +737,8 @@ export interface LessonProgressRecord {
   arenaJumpModule?: ArenaJumpModule;
   status: 'completed' | 'in_progress';
   stars?: 0 | 1 | 2 | 3;
+  trialCompleted?: boolean;
+  trialStar?: boolean;
   stepsDone?: number;
   bestSolvedRatio?: number;
   star3EvidenceAt?: number;

@@ -653,6 +653,11 @@ export async function upsertCorpusPack(pack: CorpusPack): Promise<{
         importedPacks: [],
         streakDays: 0,
         lastActiveDayKey: todayKey,
+        onboardingStage: 'welcome' as const,
+        onboardingDone: false,
+        dailyGoalMinutes: 30 as const,
+        reminderTime: '20:00',
+        postOnboardingOpens: 0,
       };
       const filteredPacks = prof.importedPacks.filter((p) => p.packId !== pack.packId);
       filteredPacks.push({
@@ -740,6 +745,11 @@ export async function upsertReadingVocabPack(
         importedPacks: [],
         streakDays: 0,
         lastActiveDayKey: todayKey,
+        onboardingStage: 'welcome' as const,
+        onboardingDone: false,
+        dailyGoalMinutes: 30 as const,
+        reminderTime: '20:00',
+        postOnboardingOpens: 0,
       };
       const filtered = prof.importedPacks.filter(
         (p) => p.packId !== 'reading_vocab_core' && p.packId !== parsed.packId
@@ -1693,13 +1703,16 @@ export async function completeInteractiveLesson(
       await db.fsrsCards.bulkPut(newCards);
     }
     const prev = await db.lessonProgress.get(lesson.lessonId);
-    finalStars = Math.max(prev?.stars || 0, summary.earnedStars) as 1 | 2 | 3;
+    const prevEarnedStars = prev?.trialStar && prev.status !== 'completed' ? 0 : prev?.stars || 0;
+    finalStars = Math.max(prevEarnedStars, summary.earnedStars) as 1 | 2 | 3;
     await db.lessonProgress.put({
       lessonId: lesson.lessonId,
       stageId: lesson.stageId,
       arenaJumpModule: lesson.arenaJumpModule ?? prev?.arenaJumpModule,
       status: 'completed',
       stars: finalStars,
+      trialCompleted: prev?.trialCompleted,
+      trialStar: false,
       stepsDone: 15,
       bestSolvedRatio: Math.max(prev?.bestSolvedRatio ?? 0, summary.solvedRatio),
       star3EvidenceAt: prev?.star3EvidenceAt,
@@ -1893,8 +1906,96 @@ export async function sampleExemptSurvivalWordsToFsrs(): Promise<number> {
   return sampledCards.length;
 }
 
+export async function recordFirstDayTrialLesson(
+  lesson: InteractiveLesson
+): Promise<{ enrolledCardsCount: number }> {
+  const now = Date.now();
+  const prev = await db.lessonProgress.get(lesson.lessonId);
+
+  const existingIds = new Set((await db.fsrsCards.toArray()).map((c) => c.cardId));
+  const toCreate: FsrsCardRecord[] = [];
+  const slide0 = lesson.slides[0];
+  if (slide0) {
+    const snap = buildConceptSnapshotFromSlide(lesson, slide0);
+    const cid = `concept:${slide0.slideId}`;
+    if (snap && !existingIds.has(cid)) {
+      existingIds.add(cid);
+      toCreate.push(
+        serializeEmptyFsrsCard({
+          cardId: cid,
+          itemId: cid,
+          source: `课程要点 · ${lesson.lessonId} ${lesson.title}`,
+          cardType: 'concept',
+          lessonId: lesson.lessonId,
+          lessonIds: [lesson.lessonId],
+          snapshot: snap,
+        })
+      );
+    }
+  }
+  for (const v of lesson.vocabDrills.slice(0, 3)) {
+    const cid = `card:${v.itemId}`;
+    if (existingIds.has(cid)) continue;
+    existingIds.add(cid);
+    toCreate.push(
+      serializeEmptyFsrsCard({
+        cardId: cid,
+        itemId: v.itemId,
+        source: `主线课 ${lesson.lessonId} · ${lesson.title}`,
+        cardType: 'vocab',
+        lessonId: lesson.lessonId,
+        lessonIds: [lesson.lessonId],
+        snapshot: {
+          word: v.word,
+          cardKind: 'listening_spell',
+          prompt: `${v.pos} ${v.zh.split('（')[0]}`,
+          answers: [v.word],
+          phonetic: v.phonetic,
+          pos: v.pos,
+          zhHint: v.zh,
+          detail: v.morphemeTip ? `${v.pos} ${v.zh} ｜ ${v.morphemeTip}` : `${v.pos} ${v.zh}`,
+          syllables: v.syllables,
+          morphemeTip: v.morphemeTip,
+        },
+      })
+    );
+  }
+
+  await db.transaction('rw', [db.lessonProgress, db.fsrsCards, db.profile], async () => {
+    if (toCreate.length > 0) {
+      await db.fsrsCards.bulkPut(toCreate);
+    }
+    if (!prev || prev.status !== 'completed') {
+      await db.lessonProgress.put({
+        lessonId: lesson.lessonId,
+        stageId: lesson.stageId,
+        arenaJumpModule: lesson.arenaJumpModule ?? prev?.arenaJumpModule,
+        status: 'in_progress',
+        stars: 1,
+        trialCompleted: true,
+        trialStar: true,
+        stepsDone: Math.max(prev?.stepsDone || 0, 1),
+        completedSteps: Math.max(prev?.completedSteps || 0, 1),
+        enrolledVocabCount: (prev?.enrolledVocabCount || 0) + toCreate.length,
+        updatedAt: now,
+      });
+    }
+    const prof = await db.profile.get('singleton');
+    if (prof) {
+      await db.profile.update('singleton', {
+        firstDayLessonId: lesson.lessonId,
+        firstDayTrialDone: true,
+      });
+    }
+  });
+
+  await recordPracticeActivity({ field: 'reviewsCount', delta: 1 });
+  return { enrolledCardsCount: toCreate.length };
+}
+
 export async function applyRoadmapAndExemptions(
-  roadmap: PersonalizedStudyRoadmap
+  roadmap: PersonalizedStudyRoadmap,
+  options?: { preserveOnboardingStage?: boolean }
 ): Promise<{ sampledExemptWords: number }> {
   const targetPreset: UserProfileRecord['targetPreset'] =
     roadmap.targetBand === '6.0'
@@ -1912,7 +2013,9 @@ export async function applyRoadmapAndExemptions(
     const prof = await db.profile.get('singleton');
     if (prof) {
       await db.profile.update('singleton', {
-        onboardingDone: true,
+        ...(options?.preserveOnboardingStage
+          ? {}
+          : { onboardingDone: true, onboardingStage: 'done' as const }),
         targetPreset,
         defaultSpeed: targetPreset === '6.0' ? 1.0 : 1.2,
         roadmap,
