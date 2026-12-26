@@ -114,6 +114,25 @@ const STATUS_BADGES: Record<VocabStatusKind, { label: string; cls: string }> = {
   },
 };
 
+function maskAnswerInContextSentence(
+  sentence: string,
+  answers: readonly string[],
+  fallbackWord?: string
+): string {
+  const candidates = [...answers, ...(fallbackWord ? [fallbackWord] : [])]
+    .map((s) => s.replace(/^\([^)]+\)\s*/, '').trim())
+    .filter((s) => s.length >= 2)
+    .sort((a, b) => b.length - a.length);
+  if (candidates.length === 0) return sentence;
+  let out = sentence;
+  for (const cand of candidates) {
+    const escaped = cand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`\\b${escaped}\\b`, 'gi');
+    out = out.replace(re, '________');
+  }
+  return out;
+}
+
 export const FsrsView: React.FC<FsrsViewProps> = ({
   profile,
   initialSubView = 'review',
@@ -1164,7 +1183,14 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
                   {currentCard.snapshot.contextSentence && (
                     <div className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-mono bg-slate-50 dark:bg-slate-950 rounded-2xl p-3.5 max-w-xl mx-auto border border-slate-200/80 dark:border-slate-800">
-                      {currentCard.snapshot.contextSentence}
+                      {!flipped &&
+                      (isSpellCard || currentCard.snapshot.cardKind === 'writing_collocation')
+                        ? maskAnswerInContextSentence(
+                            currentCard.snapshot.contextSentence,
+                            currentCard.snapshot.answers,
+                            currentCard.snapshot.word
+                          )
+                        : currentCard.snapshot.contextSentence}
                     </div>
                   )}
 

@@ -75,6 +75,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
   const [attemptsCount, setAttemptsCount] = useState(0);
   const [hintsUsed, setHintsUsed] = useState(0);
   const [showGrammarHint, setShowGrammarHint] = useState(false);
+  const [showFirstLetterHint, setShowFirstLetterHint] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [completedOk, setCompletedOk] = useState(false);
   const resultReportedRef = useRef(false);
@@ -107,6 +108,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
     setAttemptsCount(0);
     setHintsUsed(0);
     setShowGrammarHint(false);
+    setShowFirstLetterHint(false);
     setRevealed(false);
     setCompletedOk(false);
     resultReportedRef.current = false;
@@ -555,7 +557,11 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
                     autoCorrect="off"
                     autoCapitalize="off"
                     spellCheck={false}
-                    placeholder={forceKeyboardOnly ? '_'.repeat(cleanLen) : w[0] + '_'.repeat(Math.max(1, cleanLen - 1))}
+                    placeholder={
+                      !forceKeyboardOnly && showFirstLetterHint
+                        ? w[0] + '_'.repeat(Math.max(1, cleanLen - 1))
+                        : '_'.repeat(cleanLen)
+                    }
                     onChange={(e) => {
                       const v = e.target.value;
                       if (v.endsWith(' ')) {
@@ -606,6 +612,18 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
           <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
             <span>⌨️ 敲完每个词按 [Space] 推进 · [Shift+Tab] 提示当前词（失误 {attemptsCount} 次）</span>
             <div className="flex items-center gap-2">
+              {!forceKeyboardOnly && !completedOk && !revealed && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setShowFirstLetterHint((v) => !v);
+                    wordInputRef.current?.focus();
+                  }}
+                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold"
+                >
+                  {showFirstLetterHint ? '🙈 隐藏首字母' : '👁️ 显示首字母'}
+                </button>
+              )}
               {!completedOk && !revealed && (
                 <button
                   type="button"

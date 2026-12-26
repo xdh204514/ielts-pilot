@@ -81,6 +81,34 @@ describe('Anti-spoiler defaults, placement context/progress, Step2 preview, and 
     expect(container.textContent).toContain(hintText);
   });
 
+  it('DualModeSentenceBuilder keyboard mode hides first-letter placeholder by default until toggled', async () => {
+    await act(async () => {
+      root = createRoot(container);
+      root.render(
+        React.createElement(DualModeSentenceBuilder, {
+          questionId: 'test_q_kb',
+          zhPrompt: '新学员通过跟读简短对话来改善他们的英语发音。',
+          chunks: ['new learners', 'improve'],
+          fullSentence: 'New learners improve.',
+          defaultTouchMode: false,
+        })
+      );
+    });
+
+    const input = container.querySelector('input[type="text"]') as HTMLInputElement | null;
+    expect(input).toBeTruthy();
+    expect(input!.placeholder).toBe('___');
+
+    const toggleBtn = Array.from(container.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('显示首字母')
+    );
+    expect(toggleBtn).toBeTruthy();
+    await act(async () => {
+      toggleBtn!.click();
+    });
+    expect(input!.placeholder).toBe('N__');
+  });
+
   it('FirstDayPlacementCard renders subText sentence and x/y progress (1 / 12~16)', async () => {
     const manifest = readJson<CurriculumManifestV6>('v6/manifest.json');
     await act(async () => {

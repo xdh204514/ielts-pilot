@@ -108,7 +108,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
   const [taskType, setTaskType] = useState<'task1' | 'task2'>(initialTaskType || 'task1');
   const [selectedIdx, setSelectedIdx] = useState(0);
   const [selectedParaIdx, setSelectedParaIdx] = useState(0);
-  const [showScaffold, setShowScaffold] = useState(true);
+  const [showScaffold, setShowScaffold] = useState(false);
 
   const [essayText, setEssayText] = useState('');
   const [saveStatus, setSaveStatus] = useState('草稿自动保存中');
