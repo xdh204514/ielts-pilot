@@ -1,5 +1,6 @@
-import React, { Suspense, lazy, useMemo, useState } from 'react';
+import React, { Suspense, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { lazyWithRetry } from '../app/lazyWithRetry';
 import {
   AlertCircle,
   BarChart3,
@@ -17,10 +18,10 @@ import { db, getRecentDayKeys, getStudyDayKey } from '../db/db';
 import { CoachReviewPanel } from '../features/coach/CoachReviewPanel';
 import type { UserProfileRecord } from '../types/pack';
 
-const FsrsView = lazy(() =>
+const FsrsView = lazyWithRetry(() =>
   import('./FsrsView').then((m) => ({ default: m.FsrsView }))
 );
-const WritingRevisionDiffGroup = lazy(() =>
+const WritingRevisionDiffGroup = lazyWithRetry(() =>
   import('../features/writing/WritingRevisionDiffGroup').then((m) => ({
     default: m.WritingRevisionDiffGroup,
   }))

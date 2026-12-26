@@ -4,7 +4,9 @@ import {
   advanceCatSession,
   computeRoadmapFromCatAnswers,
   createInitialCatSession,
+  DIMENSION_LABELS,
   evaluateCatQuestionInput,
+  getCatSessionProgress,
   pickCurrentCatQuestion,
   prepareCatChoiceOptions,
   type CatSessionState,
@@ -54,7 +56,7 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
         typedText: typedSpell,
         isUnsureClick: isUnsure,
       },
-      preparedCatChoices?.correctDisplayIndex
+      catState.sessionSeed
     );
     const nextState = advanceCatSession(catState, currentCatQ, isCorrect, unsureFlag);
     setSelectedChoice(null);
@@ -125,56 +127,107 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
   }
 
   if (!currentCatQ) return null;
+  const progress = getCatSessionProgress(catState);
 
   return (
-    <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5 shadow-xs">
-      <div className="flex items-center justify-between text-xs text-slate-500">
-        <span className="font-bold">快速起步小测 · 第 {catState.answers.length + 1} 题</span>
-        <button
-          type="button"
-          onClick={() => void onSkipPlacement()}
-          className="text-blue-600 dark:text-blue-400 font-bold hover:underline"
-        >
-          跳过测评，直接从第 1 阶开始
-        </button>
+    <div
+      data-no-lookup="true"
+      className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-5 shadow-xs"
+    >
+      <div className="space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-extrabold text-slate-700 dark:text-slate-200">
+              快速起步小测 · 第 {progress.current} / {progress.totalLabel} 题
+            </span>
+            <span className="px-2 py-0.5 rounded-md bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold">
+              维度 {progress.dimNumber}/{progress.dimTotal} · {DIMENSION_LABELS[currentCatQ.dimension]}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => void onSkipPlacement()}
+            className="text-blue-600 dark:text-blue-400 font-bold hover:underline"
+          >
+            跳过测评，直接从第 1 阶开始
+          </button>
+        </div>
+        <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+          <div
+            className="h-full rounded-full bg-blue-600 transition-all duration-300"
+            style={{ width: `${progress.percent}%` }}
+          />
+        </div>
       </div>
 
-      <div className="text-base font-bold leading-relaxed">{currentCatQ.prompt}</div>
+      <div className="space-y-3">
+        <div className="text-base font-bold leading-relaxed">{currentCatQ.prompt}</div>
 
-      {currentCatQ.kind === 'choice' && preparedCatChoices ? (
-        <div className="space-y-2">
-          {preparedCatChoices.displayOptions.map((opt, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => setSelectedChoice(idx)}
-              className={`w-full p-3.5 rounded-xl border text-left text-sm transition ${
-                selectedChoice === idx
-                  ? 'border-2 border-blue-600 bg-blue-50/60 dark:bg-blue-950/40 font-bold'
-                  : 'border-slate-200 dark:border-slate-800 hover:border-blue-400'
-              }`}
-            >
-              {String.fromCharCode(65 + idx)}. {opt}
-            </button>
-          ))}
-        </div>
-      ) : (
-        <div className="space-y-3">
+        {currentCatQ.subText && (
+          <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 text-sm font-serif whitespace-pre-line leading-relaxed text-slate-800 dark:text-slate-100">
+            {currentCatQ.subText}
+          </div>
+        )}
+
+        {currentCatQ.speakText && (
           <button
             type="button"
             onClick={() =>
-              playPronunciation({ text: currentCatQ.speakText || currentCatQ.prompt })
+              playPronunciation({
+                text: currentCatQ.speakText || currentCatQ.prompt,
+                rate: 1.0,
+                accent: 'en-GB',
+              })
             }
-            className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold"
+            className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold inline-flex items-center gap-2 shadow-xs"
           >
-            🔊 播放录音
+            🔊 点击播放原音（可重听）
           </button>
+        )}
+      </div>
+
+      {currentCatQ.kind === 'choice' && preparedCatChoices ? (
+        <div className="space-y-2">
+          {preparedCatChoices.displayOptions.map((opt, idx) => {
+            const isUnsureOpt = idx === preparedCatChoices.unsureDisplayIndex;
+            return (
+              <button
+                key={`${currentCatQ.questionId}_opt_${idx}`}
+                type="button"
+                onClick={() => setSelectedChoice(idx)}
+                className={`w-full p-3.5 rounded-xl border text-left text-sm transition ${
+                  selectedChoice === idx
+                    ? 'border-2 border-blue-600 bg-blue-50/60 dark:bg-blue-950/40 font-bold text-blue-700 dark:text-blue-300'
+                    : isUnsureOpt
+                      ? 'border-dashed border-slate-300 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500'
+                      : 'border-slate-200 dark:border-slate-800 hover:border-blue-400'
+                }`}
+              >
+                <span className="font-mono mr-2 opacity-60">
+                  {isUnsureOpt ? '?' : `${String.fromCharCode(65 + idx)}.`}
+                </span>
+                {opt}
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <div className="space-y-3">
           <input
             type="text"
             value={typedSpell}
             onChange={(e) => setTypedSpell(e.target.value)}
-            placeholder="听音输入听到的英文单词..."
-            className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-sm"
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && typedSpell.trim()) {
+                void handleSubmitAnswer(false);
+              }
+            }}
+            autoComplete="off"
+            autoCorrect="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            placeholder="听音输入听到的英文单词（回车提交）..."
+            className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 font-mono text-sm focus:outline-none focus:border-blue-600"
           />
         </div>
       )}

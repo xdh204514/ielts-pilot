@@ -34,6 +34,7 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
   const [pickedBlockIndices, setPickedBlockIndices] = useState<number[]>([]);
   const [currentHints, setCurrentHints] = useState(0);
   const [completedKeys, setCompletedKeys] = useState<Record<string, boolean>>({});
+  const [showMorphemeTip, setShowMorphemeTip] = useState(false);
 
   useEffect(() => {
     const initial = lesson.vocabDrills.map((vocab) => ({ vocab, pass: 1 }));
@@ -41,16 +42,9 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
     setCursor(0);
     setPickedBlockIndices([]);
     setCurrentHints(0);
-    if (isStepAlreadyDone) {
-      const done: Record<string, boolean> = {};
-      initial.forEach((e, idx) => {
-        done[`${e.vocab.word}_${e.pass}_${idx}`] = true;
-      });
-      setCompletedKeys(done);
-    } else {
-      setCompletedKeys({});
-    }
-  }, [lesson.lessonId, lesson.vocabDrills, isStepAlreadyDone]);
+    setCompletedKeys({});
+    setShowMorphemeTip(false);
+  }, [lesson.lessonId, lesson.vocabDrills]);
 
   const currentEntry = queue[cursor] || queue[0];
   const currentVocab = currentEntry?.vocab;
@@ -72,6 +66,7 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
   const nextBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
+    setShowMorphemeTip(false);
     if (cursor > 0 && currentVocab) {
       playPronunciation({ text: currentVocab.word, wordOnly: currentVocab.word, rate: 0.96 });
     }
@@ -133,7 +128,7 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
   };
 
   const handleAdvanceNext = () => {
-    if (!isCurrentWordComplete) {
+    if (!isCurrentWordComplete && !isStepAlreadyDone) {
       playErrorThud();
       onNotify(`请先拼完当前单词「${currentVocab.zh}」再继续`);
       return;
@@ -145,17 +140,19 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
       setCurrentHints(0);
       return;
     }
-    // Verify all entries in queue completed
-    const unspelledIdx = queue.findIndex(
-      (e, idx) => !completedKeys[`${e.vocab.word}_${e.pass}_${idx}`] && idx !== cursor
-    );
-    if (unspelledIdx >= 0) {
-      playErrorThud();
-      setCursor(unspelledIdx);
-      setPickedBlockIndices([]);
-      setCurrentHints(0);
-      onNotify(`请先完成第 ${unspelledIdx + 1} 个单词的音节拼装`);
-      return;
+    if (!isStepAlreadyDone) {
+      // Verify all entries in queue completed
+      const unspelledIdx = queue.findIndex(
+        (e, idx) => !completedKeys[`${e.vocab.word}_${e.pass}_${idx}`] && idx !== cursor
+      );
+      if (unspelledIdx >= 0) {
+        playErrorThud();
+        setCursor(unspelledIdx);
+        setPickedBlockIndices([]);
+        setCurrentHints(0);
+        onNotify(`请先完成第 ${unspelledIdx + 1} 个单词的音节拼装`);
+        return;
+      }
     }
     playSuccessDing();
     onStepComplete();
@@ -297,8 +294,19 @@ export const Step2Syllables: React.FC<Step2SyllablesProps> = ({
         )}
 
         {!isCurrentWordComplete && currentVocab.morphemeTip && (
-          <div className="text-xs text-slate-500 max-w-lg mx-auto">
-            🧬 助记线索：{currentVocab.morphemeTip}
+          <div className="space-y-1.5 max-w-lg mx-auto">
+            <button
+              type="button"
+              onClick={() => setShowMorphemeTip((v) => !v)}
+              className="px-3 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-blue-400 transition"
+            >
+              {showMorphemeTip ? '🙈 隐藏词根助记' : '🧬 查看词根助记线索'}
+            </button>
+            {showMorphemeTip && (
+              <div className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                🧬 助记线索：{currentVocab.morphemeTip}
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -2,21 +2,15 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import { App } from './App';
+import { tryRecoverFromStaleChunk } from './app/lazyWithRetry';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import './index.css';
 
-// I2: One-shot reload guard when a lazy route chunk from an older deployment fails to load
+// I2: Cooldown-guarded auto-reload when a lazy route chunk from an older deployment fails to load
 if (typeof window !== 'undefined') {
   window.addEventListener('vite:preloadError', (event) => {
-    try {
-      const key = 'ielts_preload_reload_once_v7';
-      if (sessionStorage.getItem(key) !== '1') {
-        event.preventDefault();
-        sessionStorage.setItem(key, '1');
-        window.location.reload();
-      }
-    } catch {
-      // Allow ErrorBoundary to catch if storage unavailable
+    if (tryRecoverFromStaleChunk()) {
+      event.preventDefault();
     }
   });
 

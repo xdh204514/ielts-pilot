@@ -55,6 +55,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   const [mistakesOnly, setMistakesOnly] = useState(false);
 
   const [mode, setMode] = useState<'auto' | 'follow' | 'masked' | 'blind'>('auto');
+  const [showFollowLetters, setShowFollowLetters] = useState(false);
   const [speed, setSpeed] = useState<1.0 | 1.2 | 1.4>(profile?.defaultSpeed || 1.2);
   const [accent, setAccent] = useState<'en-GB' | 'en-AU'>(profile?.accent || 'en-GB');
 
@@ -162,6 +163,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
   }, [useSoftKeyboard]);
 
   useEffect(() => {
+    setShowFollowLetters(false);
     if (viewMode !== 'practice' || !currentItem || showSettlement) return;
     promptShownAtRef.current = Date.now();
     firstKeyAtRef.current = null;
@@ -468,8 +470,9 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
           ? 2
           : 3;
   const tierMeta = spellingTierLabel(activeTier);
-  const showTargetLetters = activeTier === 1 || peeking || needsRetype;
-  const showMaskedFirstLetter = activeTier === 2 && !showTargetLetters;
+  const showTargetLetters =
+    mode === 'follow' || (activeTier === 1 && showFollowLetters) || peeking || needsRetype;
+  const showMaskedFirstLetter = (activeTier === 2 || (activeTier === 1 && mode === 'auto' && !showFollowLetters)) && !showTargetLetters;
   const hasContext = Boolean(currentItem.contextBefore || currentItem.contextAfter);
 
   return (
@@ -690,19 +693,51 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
           )}
 
           {/* Phonetic & POS / Meaning Clue */}
-          <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 pt-1">
+          <div className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 pt-1 space-y-2">
             {showTargetLetters ? (
-              <span>
+              <div>
                 <strong className="font-mono">{currentItem.phonetic}</strong> · {currentItem.pos} {currentItem.zh}
-              </span>
+              </div>
+            ) : activeTier === 1 && mode === 'auto' ? (
+              <div className="space-y-2">
+                <div>
+                  <strong>1档建形</strong> · {currentItem.pos} {currentItem.zh} · 首字母已提示 · 共 {canonicalTarget.length} 个字符（默认隐藏完整拼写，听音补全按 Enter 提交）
+                </div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowFollowLetters((v) => !v);
+                    focusStageInput();
+                  }}
+                  className="px-3 py-1 rounded-xl border border-indigo-500/35 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-bold hover:bg-indigo-500/15 transition"
+                >
+                  👁️ 显示完整字母（跟打辅助）
+                </button>
+              </div>
             ) : showMaskedFirstLetter ? (
-              <span>
+              <div>
                 <strong>2档遮盖默写</strong> · 词性 {currentItem.pos} · 首字母已提示 · 共 {canonicalTarget.length} 个字符（听音补全，按 Enter 提交）
-              </span>
+              </div>
             ) : (
-              <span>
+              <div>
                 <strong>3档考场盲打</strong> · 词性 {currentItem.pos} · 共 {canonicalTarget.length} 个字符（纯听音输入，按 Enter 提交）
-              </span>
+              </div>
+            )}
+            {activeTier === 1 && mode === 'auto' && showFollowLetters && !needsRetype && (
+              <div>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowFollowLetters(false);
+                    focusStageInput();
+                  }}
+                  className="px-3 py-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-200"
+                >
+                  🙈 隐藏完整字母
+                </button>
+              </div>
             )}
           </div>
         </div>

@@ -20,12 +20,14 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
   const [attempts, setAttempts] = useState(0);
   const [status, setStatus] = useState<'idle' | 'retry' | 'solved' | 'revealed'>('idle');
   const [diff, setDiff] = useState<PureSpellDiffResult | null>(null);
+  const [showGrammarTip, setShowGrammarTip] = useState(false);
 
   useEffect(() => {
     setInput('');
     setAttempts(0);
     setStatus('idle');
     setDiff(null);
+    setShowGrammarTip(false);
   }, [lessonId, drillIndex, attemptNumber]);
 
   const isLocked = status === 'solved' || status === 'revealed';
@@ -77,10 +79,25 @@ export const ListeningClozeDrill: React.FC<DrillComponentProps<'guided_listening
         />
       </div>
 
-      <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
-        🧭 <strong>考场先审题预判：</strong>
-        {drill.grammarTip}
-      </div>
+      {drill.grammarTip && (
+        <div className="space-y-1.5">
+          {!isLocked && (
+            <button
+              type="button"
+              onClick={() => setShowGrammarTip((v) => !v)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-amber-400 transition"
+            >
+              {showGrammarTip ? '🙈 隐藏审题预判' : '🧭 查看审题预判提示'}
+            </button>
+          )}
+          {(showGrammarTip || isLocked) && (
+            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
+              🧭 <strong>考场先审题预判：</strong>
+              {drill.grammarTip}
+            </div>
+          )}
+        </div>
+      )}
 
       <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm font-serif leading-loose flex flex-wrap items-center gap-2">
         <span><LookupText text={drill.contextBefore} /></span>

@@ -1,13 +1,14 @@
-import React, { Suspense, lazy, useState } from 'react';
+import React, { Suspense, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { FolderHeart, Headphones } from 'lucide-react';
+import { lazyWithRetry } from '../../app/lazyWithRetry';
 import type { ExploreTabId } from '../../app/Router';
 import { db } from '../../db/db';
 import { BookmarkVaultView } from '../../modules/BookmarkVaultView';
 import type { CurriculumManifestV6 } from '../../types/curriculum';
 import { readFausaProgress } from '../fausa/fausaStore';
 
-const FamilyAlbumView = lazy(() =>
+const FamilyAlbumView = lazyWithRetry(() =>
   import('../fausa/FamilyAlbumView').then((m) => ({ default: m.FamilyAlbumView }))
 );
 

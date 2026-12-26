@@ -81,6 +81,51 @@ export interface CatSessionState {
   finished: boolean;
 }
 
+export interface CatSessionProgress {
+  current: number;
+  minTotal: number;
+  maxTotal: number;
+  totalLabel: string;
+  percent: number;
+  dimNumber: number;
+  dimTotal: number;
+}
+
+export function getCatSessionProgress(state: CatSessionState): CatSessionProgress {
+  const answered = state.answers.length;
+  const dimTotal = DIMENSIONS.length;
+  if (state.finished) {
+    const total = Math.max(1, answered);
+    return {
+      current: answered,
+      minTotal: total,
+      maxTotal: total,
+      totalLabel: String(total),
+      percent: 100,
+      dimNumber: dimTotal,
+      dimTotal,
+    };
+  }
+  const current = answered + 1;
+  // Each dimension asks 3..4 questions; once dimStepCount === 3 without finishing early, 1 more question is guaranteed.
+  const curDimMinRem = Math.max(1, 3 - state.dimStepCount);
+  const curDimMaxRem = Math.max(1, 4 - state.dimStepCount);
+  const futureDims = Math.max(0, dimTotal - 1 - state.dimIdx);
+  const minTotal = answered + curDimMinRem + futureDims * 3;
+  const maxTotal = answered + curDimMaxRem + futureDims * 4;
+  const totalLabel = minTotal === maxTotal ? String(minTotal) : `${minTotal}~${maxTotal}`;
+  const percent = Math.min(99, Math.max(6, Math.round((answered / Math.max(1, minTotal)) * 100)));
+  return {
+    current,
+    minTotal,
+    maxTotal,
+    totalLabel,
+    percent,
+    dimNumber: Math.min(dimTotal, state.dimIdx + 1),
+    dimTotal,
+  };
+}
+
 export function createInitialCatSession(seed?: number): CatSessionState {
   const resolvedSeed =
     typeof seed === 'number'

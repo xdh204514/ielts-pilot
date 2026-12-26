@@ -16,12 +16,14 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
   const [attempts, setAttempts] = useState(0);
   const [checkedStatus, setCheckedStatus] = useState<'idle' | 'retry' | 'solved' | 'revealed'>('idle');
   const [slotResults, setSlotResults] = useState<Record<number, boolean>>({});
+  const [showPhoneticTip, setShowPhoneticTip] = useState(false);
 
   useEffect(() => {
     setInputs({});
     setAttempts(0);
     setCheckedStatus('idle');
     setSlotResults({});
+    setShowPhoneticTip(false);
   }, [lessonId, drillIndex, attemptNumber]);
 
   const chunks = drill.template.split(/(\[\d+\])/g);
@@ -83,9 +85,22 @@ export const DictationDrill: React.FC<DrillComponentProps<'sentence_dictation'>>
       </div>
 
       {drill.phoneticTip && (
-        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
-          👂 <strong>听辨要点：</strong>
-          {drill.phoneticTip}
+        <div className="space-y-1.5">
+          {!locked && (
+            <button
+              type="button"
+              onClick={() => setShowPhoneticTip((v) => !v)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-amber-400 transition"
+            >
+              {showPhoneticTip ? '🙈 隐藏听辨要点' : '👂 查看听辨要点'}
+            </button>
+          )}
+          {(showPhoneticTip || locked) && (
+            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
+              👂 <strong>听辨要点：</strong>
+              {drill.phoneticTip}
+            </div>
+          )}
         </div>
       )}
 

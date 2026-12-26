@@ -35,9 +35,7 @@ export const Step3MicroReading: React.FC<Step3MicroReadingProps> = ({
   const [activeVocabPopover, setActiveVocabPopover] = useState<SyllableVocabDrill | null>(null);
   const [choice, setChoice] = useState<number | null>(null);
   const [attempts, setAttempts] = useState(0);
-  const [status, setStatus] = useState<'idle' | 'retry' | 'done'>(
-    isStepAlreadyDone ? 'done' : 'idle'
-  );
+  const [status, setStatus] = useState<'idle' | 'retry' | 'done'>('idle');
 
   useEffect(() => {
     setSvoBackboneOn(true);
@@ -45,8 +43,8 @@ export const Step3MicroReading: React.FC<Step3MicroReadingProps> = ({
     setActiveVocabPopover(null);
     setChoice(null);
     setAttempts(0);
-    setStatus(isStepAlreadyDone ? 'done' : 'idle');
-  }, [lesson.lessonId, isStepAlreadyDone]);
+    setStatus('idle');
+  }, [lesson.lessonId]);
 
   const fullPassagePlainText = useMemo(
     () => lesson.microReading.segments.map((s) => s.text).join(' '),
@@ -313,7 +311,7 @@ export const Step3MicroReading: React.FC<Step3MicroReadingProps> = ({
         <button
           type="button"
           onClick={() => {
-            if (status !== 'done') {
+            if (!isStepAlreadyDone && status !== 'done') {
               playErrorThud();
               onNotify('请先完成上方的「读懂验证」选择题，再进入第 4 步实战微练');
               return;

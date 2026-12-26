@@ -57,7 +57,14 @@ export function useLessonAttempt(params: {
     setRetryQueue([]);
     setBlindRetypeQueue([]);
 
-    if (currentStars >= 1 || previewOnly) {
+    if (previewOnly) {
+      // Preview mode keeps freeNavigation unlocked across all tabs without pre-solving steps 1~3
+      setStepsDoneMask(0);
+      setStep(1);
+      return;
+    }
+
+    if (currentStars >= 1) {
       setStepsDoneMask(PRE_DRILL_STEPS_MASK | STEP_BIT[4]);
       setStep(1);
       return;

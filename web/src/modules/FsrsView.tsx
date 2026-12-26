@@ -1,6 +1,7 @@
-import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeft, Check, Star } from 'lucide-react';
+import { lazyWithRetry } from '../app/lazyWithRetry';
 import type { DeckViewId } from '../app/Router';
 import { AntiCheatKeyboard } from '../components/AntiCheatKeyboard';
 import { Tooltip } from '../components/Tooltip';
@@ -40,7 +41,7 @@ import {
 } from '../engine/spellingRamp';
 import { ConceptCardReviewStage } from '../features/vocab/ConceptCardReviewStage';
 
-const ConceptCatalogPanel = lazy(() =>
+const ConceptCatalogPanel = lazyWithRetry(() =>
   import('../features/vocab/ConceptCatalogPanel').then((m) => ({
     default: m.ConceptCatalogPanel,
   }))
@@ -258,6 +259,8 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const [practiceAhead, setPracticeAhead] = useState(false);
   const [flipped, setFlipped] = useState(false);
   const [typed, setTyped] = useState('');
+  const [showSpellHint, setShowSpellHint] = useState(false);
+  const [showClozeHint, setShowClozeHint] = useState(false);
   const [spellOk, setSpellOk] = useState(true);
   const [shakeError, setShakeError] = useState(false);
   const [diffResult, setDiffResult] = useState<PureSpellDiffResult | null>(null);
@@ -474,6 +477,11 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       accent: profile?.accent || 'en-GB',
     });
   }, [currentCard, profile?.accent]);
+
+  useEffect(() => {
+    setShowSpellHint(false);
+    setShowClozeHint(false);
+  }, [currentCard?.cardId]);
 
   useEffect(() => {
     if (isMistakesOnly || subTab !== 'review' || !currentCard || isConceptCard || flipped || showBatchSummary) return;
@@ -1161,8 +1169,19 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                   )}
 
                   {!isSpellCard && currentCard.snapshot.clozePattern && !flipped && (
-                    <div className="text-sm sm:text-base font-mono text-blue-600 dark:text-blue-400 pt-1">
-                      提示：{currentCard.snapshot.clozePattern}
+                    <div className="pt-1 space-y-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setShowClozeHint((v) => !v)}
+                        className="px-3 py-1 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:border-blue-400 transition"
+                      >
+                        {showClozeHint ? '🙈 隐藏填空提示' : '💡 查看填空提示'}
+                      </button>
+                      {showClozeHint && (
+                        <div className="text-sm sm:text-base font-mono text-blue-600 dark:text-blue-400">
+                          提示：{currentCard.snapshot.clozePattern}
+                        </div>
+                      )}
                     </div>
                   )}
 
@@ -1176,25 +1195,53 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                           });
                           if (ramp.tier === 1) {
                             return (
-                              <div className="inline-block px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25">
-                                <div className="text-[11px] font-bold text-indigo-700 dark:text-indigo-300">
-                                  1档跟打模式（对照字母敲写，连续 2 次全对升至 2 档遮盖默写）
+                              <div className="space-y-2">
+                                <div className="flex flex-wrap items-center justify-center gap-2">
+                                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                                    1档建形 · 默认隐藏拼写，先听音尝试（连续 2 次全对升至 2 档）
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => setShowSpellHint((v) => !v)}
+                                    className="px-2.5 py-1 rounded-lg border border-indigo-500/35 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold hover:bg-indigo-500/15 transition"
+                                  >
+                                    {showSpellHint ? '🙈 隐藏拼写' : '👁️ 显示拼写（跟打辅助）'}
+                                  </button>
                                 </div>
-                                <div className="font-mono text-xl font-extrabold tracking-widest text-indigo-900 dark:text-indigo-200 mt-0.5">
-                                  {currentCard.snapshot.word}
-                                </div>
+                                {showSpellHint && (
+                                  <div className="inline-block px-4 py-2 rounded-xl bg-indigo-500/10 border border-indigo-500/25">
+                                    <div className="font-mono text-xl font-extrabold tracking-widest text-indigo-900 dark:text-indigo-200">
+                                      {currentCard.snapshot.word}
+                                    </div>
+                                  </div>
+                                )}
                               </div>
                             );
                           }
                           if (ramp.tier === 2) {
                             return (
-                              <div className="inline-block px-4 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/25 text-xs">
-                                <span className="text-blue-700 dark:text-blue-300 font-bold mr-2">
-                                  2档遮盖提示（{currentCard.snapshot.word.length} 字母）：
-                                </span>
-                                <span className="font-mono text-base font-extrabold tracking-widest">
-                                  {formatMaskedWordHint(currentCard.snapshot.word)}
-                                </span>
+                              <div className="space-y-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => setShowSpellHint((v) => !v)}
+                                  className="px-2.5 py-1 rounded-lg border border-blue-500/35 bg-blue-500/10 text-blue-700 dark:text-blue-300 text-[11px] font-bold hover:bg-blue-500/15 transition"
+                                >
+                                  {showSpellHint
+                                    ? '🙈 隐藏首字母提示'
+                                    : `💡 显示首字母与词长提示（${currentCard.snapshot.word.length} 字母）`}
+                                </button>
+                                {showSpellHint && (
+                                  <div>
+                                    <div className="inline-block px-4 py-1.5 rounded-xl bg-blue-500/10 border border-blue-500/25 text-xs">
+                                      <span className="text-blue-700 dark:text-blue-300 font-bold mr-2">
+                                        2档遮盖提示（{currentCard.snapshot.word.length} 字母）：
+                                      </span>
+                                      <span className="font-mono text-base font-extrabold tracking-widest">
+                                        {formatMaskedWordHint(currentCard.snapshot.word)}
+                                      </span>
+                                    </div>
+                                  </div>
+                                )}
                               </div>
                             );
                           }

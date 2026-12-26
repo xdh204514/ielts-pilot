@@ -1,5 +1,6 @@
-import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
+import { lazyWithRetry } from './app/lazyWithRetry';
 import {
   ArrowLeft,
   BookOpen,
@@ -60,52 +61,52 @@ import type {
 } from './types/curriculum';
 import type { PlaylistStep, StudyPlanRecord, UserProfileRecord } from './types/pack';
 
-// I2: Route-level React.lazy code splitting across Today, Course, Me, and all 7 practice arenas!
-const FlowRunnerView = lazy(() =>
+// I2: Route-level lazyWithRetry code splitting across Today, Course, Me, and all 7 practice arenas!
+const FlowRunnerView = lazyWithRetry(() =>
   import('./modules/FlowRunnerView').then((m) => ({ default: m.FlowRunnerView }))
 );
-const CourseHubView = lazy(() =>
+const CourseHubView = lazyWithRetry(() =>
   import('./features/course/CourseHubView').then((m) => ({ default: m.CourseHubView }))
 );
-const ExploreHubView = lazy(() =>
+const ExploreHubView = lazyWithRetry(() =>
   import('./features/explore/ExploreHubView').then((m) => ({ default: m.ExploreHubView }))
 );
-const MeHubView = lazy(() =>
+const MeHubView = lazyWithRetry(() =>
   import('./modules/MeHubView').then((m) => ({ default: m.MeHubView }))
 );
-const SystemSettingsView = lazy(() =>
+const SystemSettingsView = lazyWithRetry(() =>
   import('./features/settings/SystemSettingsView').then((m) => ({
     default: m.SystemSettingsView,
   }))
 );
-const ListeningView = lazy(() =>
+const ListeningView = lazyWithRetry(() =>
   import('./modules/ListeningView').then((m) => ({ default: m.ListeningView }))
 );
-const ReadingView = lazy(() =>
+const ReadingView = lazyWithRetry(() =>
   import('./modules/ReadingView').then((m) => ({ default: m.ReadingView }))
 );
-const WritingView = lazy(() =>
+const WritingView = lazyWithRetry(() =>
   import('./modules/WritingView').then((m) => ({ default: m.WritingView }))
 );
-const SpeakingView = lazy(() =>
+const SpeakingView = lazyWithRetry(() =>
   import('./modules/SpeakingView').then((m) => ({ default: m.SpeakingView }))
 );
-const ParaphraseReflexView = lazy(() =>
+const ParaphraseReflexView = lazyWithRetry(() =>
   import('./modules/ParaphraseReflexView').then((m) => ({ default: m.ParaphraseReflexView }))
 );
-const HundredSentencesView = lazy(() =>
+const HundredSentencesView = lazyWithRetry(() =>
   import('./modules/HundredSentencesView').then((m) => ({ default: m.HundredSentencesView }))
 );
-const StageZeroAndCatModal = lazy(() =>
+const StageZeroAndCatModal = lazyWithRetry(() =>
   import('./components/StageZeroAndCatModal').then((m) => ({ default: m.StageZeroAndCatModal }))
 );
-const ExemptionQuizModal = lazy(() =>
+const ExemptionQuizModal = lazyWithRetry(() =>
   import('./components/ExemptionQuizModal').then((m) => ({ default: m.ExemptionQuizModal }))
 );
-const CambridgeReflowModal = lazy(() =>
+const CambridgeReflowModal = lazyWithRetry(() =>
   import('./components/CambridgeReflowModal').then((m) => ({ default: m.CambridgeReflowModal }))
 );
-const FirstDayExperience = lazy(() =>
+const FirstDayExperience = lazyWithRetry(() =>
   import('./features/onboarding/FirstDayExperience').then((m) => ({
     default: m.FirstDayExperience,
   }))

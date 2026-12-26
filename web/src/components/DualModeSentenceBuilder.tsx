@@ -74,6 +74,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
   const [localAttemptId, setLocalAttemptId] = useState(1);
   const [attemptsCount, setAttemptsCount] = useState(0);
   const [hintsUsed, setHintsUsed] = useState(0);
+  const [showGrammarHint, setShowGrammarHint] = useState(false);
   const [revealed, setRevealed] = useState(false);
   const [completedOk, setCompletedOk] = useState(false);
   const resultReportedRef = useRef(false);
@@ -105,6 +106,7 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
     setCurrentTyped('');
     setAttemptsCount(0);
     setHintsUsed(0);
+    setShowGrammarHint(false);
     setRevealed(false);
     setCompletedOk(false);
     resultReportedRef.current = false;
@@ -358,12 +360,27 @@ export const DualModeSentenceBuilder: React.FC<DualModeSentenceBuilderProps> = (
         </div>
       )}
 
-      <div className="space-y-1">
+      <div className="space-y-1.5">
         <div className="text-sm font-extrabold text-slate-900 dark:text-white leading-relaxed">
           🇨🇳 {zhPrompt}
         </div>
         {grammarHint && (
-          <div className="text-xs text-slate-500 dark:text-slate-400">💡 句法线索：{grammarHint}</div>
+          <div className="space-y-1.5">
+            {!completedOk && !revealed && (
+              <button
+                type="button"
+                onClick={() => setShowGrammarHint((v) => !v)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-blue-400 transition"
+              >
+                {showGrammarHint ? '🙈 隐藏句法线索' : '💡 查看句法线索'}
+              </button>
+            )}
+            {(showGrammarHint || completedOk || revealed) && (
+              <div className="p-2.5 rounded-xl bg-amber-500/8 border border-amber-500/20 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                💡 句法线索：{grammarHint}
+              </div>
+            )}
+          </div>
         )}
       </div>
 

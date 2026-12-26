@@ -54,18 +54,11 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
 
   useEffect(() => {
     setSlideIdx(0);
-    if (isStepAlreadyDone) {
-      const init: Record<string, boolean> = {};
-      lesson.slides.forEach((s) => {
-        if (s.quickCheck) init[s.slideId] = true;
-      });
-      setPassedSlides(init);
-    } else {
-      setPassedSlides({});
-    }
+    // Keep quickChecks interactive & unsolved on entry even when revisiting a completed step
+    setPassedSlides({});
     setWrongPicks({});
     setRetryCounter({});
-  }, [lesson.lessonId, isStepAlreadyDone]);
+  }, [lesson.lessonId]);
 
   const currentSlide = lesson.slides[slideIdx] || lesson.slides[0];
 
@@ -80,17 +73,19 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
   }, [currentSlide, lesson.lessonId, attemptSeed, retryCounter]);
 
   const handleFinishStep1 = () => {
-    const firstUnpassedIdx = lesson.slides.findIndex(
-      (s) => s.quickCheck && !passedSlides[s.slideId]
-    );
-    if (firstUnpassedIdx >= 0) {
-      if (firstUnpassedIdx !== slideIdx) {
-        setSlideIdx(firstUnpassedIdx);
-      }
-      spotlightUnansweredQuickCheck(
-        `请先答对第 ${firstUnpassedIdx + 1} 张教案卡的快问快答，再进入第 2 步`
+    if (!isStepAlreadyDone) {
+      const firstUnpassedIdx = lesson.slides.findIndex(
+        (s) => s.quickCheck && !passedSlides[s.slideId]
       );
-      return;
+      if (firstUnpassedIdx >= 0) {
+        if (firstUnpassedIdx !== slideIdx) {
+          setSlideIdx(firstUnpassedIdx);
+        }
+        spotlightUnansweredQuickCheck(
+          `请先答对第 ${firstUnpassedIdx + 1} 张教案卡的快问快答，再进入第 2 步`
+        );
+        return;
+      }
     }
     playSuccessDing();
     onStepComplete();
@@ -290,7 +285,7 @@ export const Step1Slides: React.FC<Step1SlidesProps> = ({
           <button
             type="button"
             onClick={() => {
-              if (currentSlide.quickCheck && !slidePassed) {
+              if (!isStepAlreadyDone && currentSlide.quickCheck && !slidePassed) {
                 spotlightUnansweredQuickCheck('请先答对上方「10 秒快问快答」，再翻到下一张卡片');
                 return;
               }

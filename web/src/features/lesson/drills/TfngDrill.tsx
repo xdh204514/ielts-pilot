@@ -42,6 +42,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
   const [choice, setChoice] = useState<'TRUE' | 'FALSE' | 'NOT GIVEN' | null>(null);
   const [judgeAttempts, setJudgeAttempts] = useState(0);
   const [judgeStatus, setJudgeStatus] = useState<'idle' | 'retry' | 'solved' | 'revealed'>('idle');
+  const [showStep1Hint, setShowStep1Hint] = useState(false);
 
   useEffect(() => {
     setSelectedIndices([]);
@@ -53,6 +54,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
     setChoice(null);
     setJudgeAttempts(0);
     setJudgeStatus('idle');
+    setShowStep1Hint(false);
   }, [lessonId, drillIndex, attemptNumber]);
 
   const handleTapWord = (idx: number) => {
@@ -165,9 +167,22 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
       </div>
 
       {drill.step1Hint && (
-        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
-          🧭 <strong>定位线索：</strong>
-          {drill.step1Hint}
+        <div className="space-y-1.5">
+          {!evidenceLocked && (
+            <button
+              type="button"
+              onClick={() => setShowStep1Hint((v) => !v)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-amber-400 transition"
+            >
+              {showStep1Hint ? '🙈 隐藏定位线索' : '🧭 查看定位线索'}
+            </button>
+          )}
+          {(showStep1Hint || evidenceLocked) && (
+            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
+              🧭 <strong>定位线索：</strong>
+              {drill.step1Hint}
+            </div>
+          )}
         </div>
       )}
 
@@ -323,6 +338,7 @@ export const TfngDrill: React.FC<DrillComponentProps<'tfng_guided'>> = ({
                   onClick={() => {
                     setChoice(null);
                     setJudgeStatus('idle');
+    setShowStep1Hint(false);
                   }}
                   className="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold"
                 >

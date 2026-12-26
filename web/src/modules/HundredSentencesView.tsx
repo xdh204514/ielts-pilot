@@ -238,53 +238,68 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
               </div>
             </div>
 
-            {/* Annotated Long Sentence Box */}
-            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 font-serif text-base sm:text-lg leading-[2.2]">
-              {currentSentence.segments.map((seg, i) => {
-                const role = seg.grammarRole;
-                let cls = '';
-                if (backboneOn) {
-                  if (role === 'subject') {
-                    cls = 'bg-blue-500/12 text-blue-900 dark:text-blue-200 border-b-2 border-blue-500 px-1 rounded';
-                  } else if (role === 'verb') {
-                    cls =
-                      'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 border-b-2 border-emerald-500 px-1 rounded font-semibold';
-                  } else if (role === 'object') {
-                    cls = 'bg-indigo-500/10 text-indigo-900 dark:text-indigo-200 border-b border-indigo-400 px-1 rounded';
-                  } else if (role === 'modifier') {
-                    cls = 'opacity-50 text-slate-500 dark:text-slate-400 text-[0.93em]';
-                  } else if (role === 'connector') {
-                    cls = 'bg-rose-500/12 text-rose-700 dark:text-rose-300 px-1.5 rounded font-bold';
-                  }
-                }
-                return (
-                  <span key={i} className="mr-1.5 inline">
-                    {backboneOn && role === 'modifier' && <span className="opacity-45">(</span>}
-                    <span className={cls}>
-                      <LookupText text={seg.text} />
-                    </span>
-                    {backboneOn && ROLE_LABELS[role] && role !== 'modifier' && (
-                      <sup className="ml-0.5 px-1 rounded text-[10px] font-sans font-extrabold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 select-none">
-                        {ROLE_LABELS[role]}
-                      </sup>
-                    )}
-                    {backboneOn && role === 'modifier' && <span className="opacity-45">)</span>}
-                  </span>
-                );
-              })}
-            </div>
+            {/* Annotated Long Sentence Box (hidden while back-translation builder is open so answer isn't leaked) */}
+            {showBuilder ? (
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2">
+                <span>🙈 原句与拆解心法已遮盖，请先在下方回译组装台完成独立回译。</span>
+                <button
+                  type="button"
+                  onClick={() => setShowBuilder(false)}
+                  className="font-bold text-blue-600 dark:text-blue-400 hover:underline shrink-0"
+                >
+                  显示原句
+                </button>
+              </div>
+            ) : (
+              <>
+                <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 font-serif text-base sm:text-lg leading-[2.2]">
+                  {currentSentence.segments.map((seg, i) => {
+                    const role = seg.grammarRole;
+                    let cls = '';
+                    if (backboneOn) {
+                      if (role === 'subject') {
+                        cls = 'bg-blue-500/12 text-blue-900 dark:text-blue-200 border-b-2 border-blue-500 px-1 rounded';
+                      } else if (role === 'verb') {
+                        cls =
+                          'bg-emerald-500/15 text-emerald-900 dark:text-emerald-200 border-b-2 border-emerald-500 px-1 rounded font-semibold';
+                      } else if (role === 'object') {
+                        cls = 'bg-indigo-500/10 text-indigo-900 dark:text-indigo-200 border-b border-indigo-400 px-1 rounded';
+                      } else if (role === 'modifier') {
+                        cls = 'opacity-50 text-slate-500 dark:text-slate-400 text-[0.93em]';
+                      } else if (role === 'connector') {
+                        cls = 'bg-rose-500/12 text-rose-700 dark:text-rose-300 px-1.5 rounded font-bold';
+                      }
+                    }
+                    return (
+                      <span key={i} className="mr-1.5 inline">
+                        {backboneOn && role === 'modifier' && <span className="opacity-45">(</span>}
+                        <span className={cls}>
+                          <LookupText text={seg.text} />
+                        </span>
+                        {backboneOn && ROLE_LABELS[role] && role !== 'modifier' && (
+                          <sup className="ml-0.5 px-1 rounded text-[10px] font-sans font-extrabold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500 select-none">
+                            {ROLE_LABELS[role]}
+                          </sup>
+                        )}
+                        {backboneOn && role === 'modifier' && <span className="opacity-45">)</span>}
+                      </span>
+                    );
+                  })}
+                </div>
 
-            {/* Analysis & Translation */}
-            <div className="p-4 rounded-xl bg-amber-500/8 border border-amber-500/25 text-xs space-y-1.5 leading-relaxed">
-              <div>
-                🔪 <strong>剥洋葱拆解心法：</strong>
-                {currentSentence.analysisTip}
-              </div>
-              <div className="text-slate-600 dark:text-slate-300">
-                🇨🇳 <strong>精准译文：</strong>
-                {currentSentence.zhTranslation}
-              </div>
-            </div>
+                {/* Analysis & Translation */}
+                <div className="p-4 rounded-xl bg-amber-500/8 border border-amber-500/25 text-xs space-y-1.5 leading-relaxed">
+                  <div>
+                    🔪 <strong>剥洋葱拆解心法：</strong>
+                    {currentSentence.analysisTip}
+                  </div>
+                  <div className="text-slate-600 dark:text-slate-300">
+                    🇨🇳 <strong>精准译文：</strong>
+                    {currentSentence.zhTranslation}
+                  </div>
+                </div>
+              </>
+            )}
 
             {currentSentence.keyVocab.length > 0 && (
               <div className="flex flex-wrap gap-2 text-xs">

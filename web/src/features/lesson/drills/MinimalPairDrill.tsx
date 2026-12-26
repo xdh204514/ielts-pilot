@@ -21,6 +21,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
   const [lockedRight, setLockedRight] = useState<Record<number, boolean>>({});
   const [attempts, setAttempts] = useState(0);
   const [status, setStatus] = useState<'answering' | 'retry' | 'solved' | 'revealed'>('answering');
+  const [showTip, setShowTip] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -28,6 +29,7 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
     setLockedRight({});
     setAttempts(0);
     setStatus('answering');
+    setShowTip(false);
     void loadLessonAudioSprite(lessonId).then((m) => {
       if (alive) setSpriteMeta(m);
     });
@@ -134,9 +136,22 @@ export const MinimalPairDrill: React.FC<DrillComponentProps<'minimal_pair'>> = (
       </div>
 
       {drill.tip && (
-        <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
-          👂 <strong>辨音要领：</strong>
-          {drill.tip}
+        <div className="space-y-1.5">
+          {!isFinal && (
+            <button
+              type="button"
+              onClick={() => setShowTip((v) => !v)}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-[11px] font-semibold text-slate-600 dark:text-slate-300 hover:border-amber-400 transition"
+            >
+              {showTip ? '🙈 隐藏辨音要领' : '👂 查看辨音要领'}
+            </button>
+          )}
+          {(showTip || isFinal) && (
+            <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900 dark:text-amber-200">
+              👂 <strong>辨音要领：</strong>
+              {drill.tip}
+            </div>
+          )}
         </div>
       )}
 

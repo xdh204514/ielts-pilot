@@ -7,6 +7,7 @@ import {
   createInitialCatSession,
   DIMENSION_LABELS,
   evaluateCatQuestionInput,
+  getCatSessionProgress,
   pickCurrentCatQuestion,
   prepareCatChoiceOptions,
   type CatSessionState,
@@ -161,6 +162,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
 
   if (!open) return null;
 
+  const catProgress = getCatSessionProgress(catState);
   const guide = curriculum.stageZeroGuide;
   const activeStrategy = guide.tianjiStrategies[targetBand] || guide.tianjiStrategies['6.5'];
 
@@ -267,7 +269,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                     guideStep
                   ]
                 : mode === 'cat_quiz'
-                  ? `第 ${catState.answers.length + 1} 题 · ${currentQuestion ? DIMENSION_LABELS[currentQuestion.dimension] : ''}`
+                  ? `第 ${catProgress.current} / ${catProgress.totalLabel} 题 · ${currentQuestion ? DIMENSION_LABELS[currentQuestion.dimension] : ''}`
                   : '能力画像已完成 · 智能免修跳级与每日配速'}
             </h2>
           </div>
@@ -510,7 +512,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                       <span className="group-hover:translate-x-0.5 transition">→</span>
                     </div>
                     <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                      <strong>10~12 道自适应微题</strong>测出四维能力雷达，<strong>智能免修跳过</strong>已掌握阶段并定制每日补强权重。
+                      <strong>12~16 道自适应微题</strong>测出四维能力雷达，<strong>智能免修跳过</strong>已掌握阶段并定制每日补强权重。
                     </p>
                   </button>
                 </div>
@@ -545,22 +547,33 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
         {/* ==================== MODE 2: PURE-LOCAL CAT ADAPTIVE QUIZ ==================== */}
         {mode === 'cat_quiz' && currentQuestion && (
           <div data-no-lookup="true" className="p-5 sm:p-7 space-y-5">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold">
-                  维度 {catState.dimIdx + 1}/4 · {DIMENSION_LABELS[currentQuestion.dimension]}
-                </span>
-                <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
-                  {TIER_FRIENDLY_BADGES[currentQuestion.tier]}
-                </span>
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-1 rounded-lg bg-blue-600/10 text-blue-600 dark:text-blue-400 font-bold">
+                    维度 {catProgress.dimNumber}/{catProgress.dimTotal} · {DIMENSION_LABELS[currentQuestion.dimension]}
+                  </span>
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono font-bold">
+                    进度 {catProgress.current} / {catProgress.totalLabel} 题
+                  </span>
+                  <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">
+                    {TIER_FRIENDLY_BADGES[currentQuestion.tier]}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setMode('guide')}
+                  className="text-slate-400 hover:text-slate-600 font-semibold"
+                >
+                  返回导览
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setMode('guide')}
-                className="text-slate-400 hover:text-slate-600 font-semibold"
-              >
-                返回导览
-              </button>
+              <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-blue-600 transition-all duration-300"
+                  style={{ width: `${catProgress.percent}%` }}
+                />
+              </div>
             </div>
 
             <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950 space-y-3">
