@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "models": {
     "reviewer_examiner": "inherit",
     "reviewer_native_editor": "inherit",
@@ -13,23 +13,52 @@
   "batching": {
     "review_unit": "lesson",
     "bank_batch_size": 25,
+    "long_text_batch_size": 5,
     "options_only_batch_size": 40,
-    "options_only_attempts": 3,
-    "solvers": 2
+    "options_only_attempts": 1,
+    "solvers": 1
   },
   "thresholds": {
     "review_pass_min_dim_score": 3,
     "review_first_pass_rate_min": 0.80,
+    "spec_update_first_pass_rate_min": 0.70,
     "options_only_margin_over_random": 0.10,
-    "options_only_leak_attempts": 3,
+    "options_only_leak_attempts": 2,
     "coverage_min_items_per_objective": 2,
     "harper_errors_max": 0,
     "cefr_out_of_range_max": {"stage_1": 0.02, "stage_2": 0.04, "stage_3": 0.05, "stage_4": 0.05, "stage_5": 0.05, "stage_6": 0.05},
     "cefr_stage_ceiling": {"stage_1": "A2", "stage_2": "B1", "stage_3": "B2", "stage_4": "B2", "stage_5": "B2", "stage_6": "B2"},
     "stage_audit_sample_rate": 0.10,
+    "stage_audit_min_samples": 5,
+    "stage_audit_max_samples": 50,
+    "stage_audit_high_risk_full_cutoff": 20,
     "stage_audit_max_veto_rate": 0.05,
-    "max_rewrite_rounds": 3,
+    "small_sample_cutoff": 50,
+    "small_sample_max_vetoes": 1,
+    "in_batch_warmup_count": 30,
+    "in_batch_sampling_trigger_pass_rate": 0.90,
+    "in_batch_sampling_rate": 0.30,
+    "error_rate_halt_max": 0.20,
+    "max_error_retries": 1,
+    "max_rewrite_rounds": 2,
     "audio_wer_max": 0.05,
     "audio_answer_word_accuracy": 1.0
+  },
+  "pipeline_v2": {
+    "models_by_risk": {
+      "low": "flash",
+      "medium": "flash",
+      "high": "inherit",
+      "simulation": "flash",
+      "author": "inherit"
+    },
+    "perspectives_by_risk": {
+      "low": ["combined"],
+      "medium": ["combined"],
+      "high": ["examiner", "native_editor", "learner"]
+    },
+    "batch_size_short": 25,
+    "batch_size_long": 5,
+    "cache_path": "scripts/resources/review/cache/review_cache.json"
   }
 }

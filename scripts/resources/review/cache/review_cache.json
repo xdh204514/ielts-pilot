@@ -1,0 +1,468 @@
+{
+  "version": 2,
+  "entries": {
+    "ecb411b82b5476dd15dc8215714bc82be5ffa128931a3a99c16367c72cd6f947": {
+      "contentHash": "ecb411b82b5476dd15dc8215714bc82be5ffa128931a3a99c16367c72cd6f947",
+      "itemId": "starter:write:0001",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 2,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 39,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.543653+00:00"
+    },
+    "11f3be4e284b6f4bac1aab0fdd424db46c3f66bda0a30f082873b1c105b5de3a": {
+      "contentHash": "11f3be4e284b6f4bac1aab0fdd424db46c3f66bda0a30f082873b1c105b5de3a",
+      "itemId": "starter:write:0002",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 1,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 38,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544001+00:00"
+    },
+    "351a729275da38bdab3cb8d9af569859d66f4c357042b83cf2f53b598ad649b5": {
+      "contentHash": "351a729275da38bdab3cb8d9af569859d66f4c357042b83cf2f53b598ad649b5",
+      "itemId": "starter:write:0003",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 2,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 38,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544067+00:00"
+    },
+    "5d884ca8e603bb3c74d283ba8cd93cbdb9a0a296500968a71d0fc2cb6056a0a4": {
+      "contentHash": "5d884ca8e603bb3c74d283ba8cd93cbdb9a0a296500968a71d0fc2cb6056a0a4",
+      "itemId": "starter:write:0004",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 1,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 39,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544130+00:00"
+    },
+    "aae154f59decdbd5a2f4162634326d96d9f4f7d7bbf1640768d5e949f0e1acca": {
+      "contentHash": "aae154f59decdbd5a2f4162634326d96d9f4f7d7bbf1640768d5e949f0e1acca",
+      "itemId": "starter:write:0005",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 2,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 38,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544193+00:00"
+    },
+    "2b6a98645f6d3e1889428d4de5bebd5deec54b4537e38274e9968cca60c47204": {
+      "contentHash": "2b6a98645f6d3e1889428d4de5bebd5deec54b4537e38274e9968cca60c47204",
+      "itemId": "starter:write:0006",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 3,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 38,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544255+00:00"
+    },
+    "de10e88c88a9abcf56bd17d35a16e276519ba74904f03f81029bf686278d9cbb": {
+      "contentHash": "de10e88c88a9abcf56bd17d35a16e276519ba74904f03f81029bf686278d9cbb",
+      "itemId": "starter:write:0007",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 3,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 33,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544311+00:00"
+    },
+    "c142ac0f36c4d211736daae35667e50fd381a7dfbb9b9ac467e254dee9fba494": {
+      "contentHash": "c142ac0f36c4d211736daae35667e50fd381a7dfbb9b9ac467e254dee9fba494",
+      "itemId": "starter:write:0008",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 1,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 39,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544377+00:00"
+    },
+    "e22282533922354ca646c245c21519c1ef1957ff35b4317f80c9a3d26586dd00": {
+      "contentHash": "e22282533922354ca646c245c21519c1ef1957ff35b4317f80c9a3d26586dd00",
+      "itemId": "starter:write:0009",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 1,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 37,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544437+00:00"
+    },
+    "2ea1dc74384c9dc7d70ab4f6551e8c1a44d2812444379aa5ea82f684863eef72": {
+      "contentHash": "2ea1dc74384c9dc7d70ab4f6551e8c1a44d2812444379aa5ea82f684863eef72",
+      "itemId": "starter:write:0010",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 2,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 36,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544499+00:00"
+    },
+    "101afe6889b9b285910706bd14fcfa3b43cc8abc8130c3a6e3ac2a5a0e8397a2": {
+      "contentHash": "101afe6889b9b285910706bd14fcfa3b43cc8abc8130c3a6e3ac2a5a0e8397a2",
+      "itemId": "starter:write:0011",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 1,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 38,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544570+00:00"
+    },
+    "22b0df1bc0e4e036b6666c74c089e7944637a4721e67fbb19810a81ba387379a": {
+      "contentHash": "22b0df1bc0e4e036b6666c74c089e7944637a4721e67fbb19810a81ba387379a",
+      "itemId": "starter:write:0012",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 3,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 39,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544637+00:00"
+    },
+    "74e638db922b294c524e9974e75ce0ee5938a54ce4be99d2b46b913f9a8758aa": {
+      "contentHash": "74e638db922b294c524e9974e75ce0ee5938a54ce4be99d2b46b913f9a8758aa",
+      "itemId": "starter:write:0013",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 2,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 38,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544701+00:00"
+    },
+    "5dfa28f65179da1e46f21d7a8fa420b9a845d1933da1128cb8c41edf617ebf50": {
+      "contentHash": "5dfa28f65179da1e46f21d7a8fa420b9a845d1933da1128cb8c41edf617ebf50",
+      "itemId": "starter:write:0014",
+      "riskLevel": "high",
+      "verdict": "pass",
+      "passed": true,
+      "roundsUsed": 1,
+      "sourceBatch": "v77_writing_dictogloss",
+      "perspectives": {
+        "examiner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "native_editor": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "learner": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        },
+        "simulation": {
+          "verdict": "pass",
+          "source": "v77_fb_approved"
+        }
+      },
+      "metadata": {
+        "paragraphCount": 4,
+        "blankCount": 39,
+        "harperErrors": 0
+      },
+      "cachedAt": "2026-12-26T10:32:16.544768+00:00"
+    }
+  },
+  "updatedAt": "2026-12-26T10:35:27.071752+00:00"
+}
