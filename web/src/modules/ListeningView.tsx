@@ -313,7 +313,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
           detail: currentItem.zh,
         },
         encounter: fullSentence
-          ? { sourceLabel: `听力工坊 · ${currentItem.chapterTitle.split(' ')[0]}`, sentence: fullSentence }
+          ? { sourceLabel: `雅思听力 · ${currentItem.chapterTitle.split(' ')[0]}`, sentence: fullSentence }
           : undefined,
       });
       if (res.created) {
@@ -438,10 +438,10 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
     return (
       <div className="rounded-3xl border border-emerald-500/40 bg-white dark:bg-slate-900 p-8 text-center space-y-5 shadow-sm animate-fade-up">
         <div className="text-4xl">🎯</div>
-        <div className="text-xl font-extrabold">本组 15 词盲打闯关完成！</div>
+        <div className="text-xl font-extrabold">本组 15 词听写练习完成！</div>
         <div className="grid grid-cols-3 gap-3 max-w-md mx-auto text-xs">
           <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950">
-            <div className="text-slate-500">一次盲打准确率</div>
+            <div className="text-slate-500">一次听写准确率</div>
             <div className="text-xl font-extrabold text-emerald-600 mt-1">{accuracy}%</div>
           </div>
           <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950">
@@ -531,7 +531,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                 ['auto', '📶 三档爬坡'],
                 ['follow', '1·跟打'],
                 ['masked', '2·遮盖'],
-                ['blind', '3·盲打'],
+                ['blind', '3·纯听写'],
               ] as const
             ).map(([mKey, mLabel]) => (
               <button
@@ -732,7 +732,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                 <div>
                   <strong>1档建形</strong> ·{' '}
                   {isListeningZhSpoilerItem(currentItem)
-                    ? `词性 ${currentItem.pos}（数字/金额/日期盲听，防中文剧透）`
+                    ? `词性 ${currentItem.pos}（数字/金额/日期纯听写，不提前显示中文）`
                     : `${currentItem.pos} ${currentItem.zh}`}{' '}
                   · 首字母已提示 · 共 {canonicalTarget.length} 个字符（默认隐藏完整拼写，听音补全按 Enter 提交）
                 </div>
@@ -754,7 +754,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
               </div>
             ) : (
               <div>
-                <strong>3档考场盲打</strong> · 词性 {currentItem.pos} · 共 {canonicalTarget.length} 个字符（纯听音输入，按 Enter 提交）
+                <strong>3档纯听写</strong> · 词性 {currentItem.pos} · 共 {canonicalTarget.length} 个字符（纯听音输入，按 Enter 提交）
               </div>
             )}
             {activeTier === 1 && mode === 'auto' && showFollowLetters && !needsRetype && (
@@ -843,7 +843,7 @@ export const ListeningView: React.FC<ListeningViewProps> = ({
                   speakCurrent();
                 }
               }}
-              placeholder="在此保持焦点盲打，Enter 提交..."
+              placeholder="在此输入听到的英文，按 Enter 提交..."
               className="w-full text-center text-xs py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 text-slate-500 focus:outline-none focus:border-blue-500"
             />
           </div>

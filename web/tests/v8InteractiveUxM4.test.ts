@@ -121,7 +121,7 @@ describe('V8.0 M4: QuickVocabScreener, AtomUnitPlayer, RootsWorkshop & Sentences
 
     // Click "秒认跳过" -> marks vocabScreening known, keeps FSRS mastered=0, flashes prev Chinese!
     const knownBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('秒认跳过')
+      b.textContent?.includes('认识，跳过')
     );
     expect(knownBtn).toBeTruthy();
     await act(async () => {
@@ -190,7 +190,7 @@ describe('V8.0 M4: QuickVocabScreener, AtomUnitPlayer, RootsWorkshop & Sentences
 
     // Step 1: shows ❌ vs ✅ diagram + Card 1 collapsible 50-verb table
     expect(container.textContent).toContain(card1.diagram.headline);
-    expect(container.textContent).toContain('CAT 已免修');
+    expect(container.textContent).toContain('测试已达标');
     expect(container.querySelector('[data-irregular-verb-table]')).toBeNull();
 
     const verbToggle = Array.from(container.querySelectorAll('button')).find((b) =>
@@ -205,7 +205,7 @@ describe('V8.0 M4: QuickVocabScreener, AtomUnitPlayer, RootsWorkshop & Sentences
 
     // Enter Step 2 (7 targeted items, NEVER pre-solved!)
     const startStep2 = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('进入 7 题靶向排雷')
+      b.textContent?.includes('开始 7 题练习')
     );
     expect(startStep2).toBeTruthy();
     await act(async () => {
@@ -217,7 +217,7 @@ describe('V8.0 M4: QuickVocabScreener, AtomUnitPlayer, RootsWorkshop & Sentences
     // Hint MUST be hidden by default, and tutor MUST NOT exist while solving!
     expect(container.querySelector('[data-clinic-hint]')).toBeNull();
     expect(container.querySelector('[data-clinic-wrong-tutor]')).toBeNull();
-    expect(container.textContent).not.toContain('排雷成功');
+    expect(container.textContent).not.toContain('答对了！');
 
     // Toggle hint open
     const hintBtn = Array.from(container.querySelectorAll('button')).find((b) =>
@@ -281,7 +281,7 @@ describe('V8.0 M4: QuickVocabScreener, AtomUnitPlayer, RootsWorkshop & Sentences
 
     // Finish Step 2 -> Step 3 settlement & mandatory `rule:` FSRS enrollment!
     const finishBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('完成诊所并沉淀规则卡')
+      b.textContent?.includes('完成练习并保存要点卡')
     );
     expect(finishBtn).toBeTruthy();
     await act(async () => {
@@ -314,12 +314,12 @@ describe('V8.0 M4: QuickVocabScreener, AtomUnitPlayer, RootsWorkshop & Sentences
     });
     await flushUi(4);
 
-    expect(container.textContent).toContain('45 大家族');
+    expect(container.textContent).toContain('45 个常用词根');
     expect(container.textContent).toContain('第 1 / 2 题');
     expect(container.textContent).not.toContain(rootsPack.families[0].drills[0].hint!);
 
     const enrollBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('加入 FSRS 词根巩固卡')
+      b.textContent?.includes('加入复习本（词根卡）')
     );
     expect(enrollBtn).toBeTruthy();
     await act(async () => {

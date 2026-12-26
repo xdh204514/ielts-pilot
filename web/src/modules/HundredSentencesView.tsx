@@ -130,7 +130,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
         .then(() => {
           onPlanUpdated?.();
           if (initialAtomId === targetAtomId) {
-            onNotify('✅ 已完成本级长难句结构补漏，相关错因回流已进入 7 天冷却！');
+            onNotify('✅ 已完成本级长难句专项练习，同类错题提醒 7 天内不再重复打扰！');
           }
         })
         .catch(() => {});
@@ -338,7 +338,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
                   <ContextualTutorDrawer
                     scene="sentences_revealed"
                     contextId={`sentences:${currentSentence.sentenceId}`}
-                    title={`百句剥壳 · ${currentSentence.sentenceId} (${currentSentence.category})`}
+                    title={`长难句拆解 · ${currentSentence.sentenceId} (${currentSentence.category})`}
                     content={currentSentence.analysisTip}
                     exampleSentence={currentSentence.fullSentence}
                     officialExplanation={currentSentence.zhTranslation}

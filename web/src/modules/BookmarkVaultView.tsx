@@ -175,7 +175,7 @@ export const BookmarkVaultView: React.FC<BookmarkVaultViewProps> = ({ onNotify }
               🗂️ 随身外挂资料夹（个人拓展英文视频与文章库）
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              把平时在 B站 / 抖音 / 小红书刷到的好课挂到对应关卡上，上哪一课就浮现哪一课的辅助弹药；还可一键导出 `.json` 资料单私发给朋友共享！
+              把平时在 B站 / 抖音 / 小红书刷到的好课挂到对应练习上，练到哪一节就自动浮现对应的参考视频与资料；还可一键导出 `.json` 资料单分享给朋友！
             </p>
           </div>
 

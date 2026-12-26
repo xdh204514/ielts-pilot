@@ -141,7 +141,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
       setFlashPrev(null);
       await addOrGetFsrsCard({
         itemId: cur.itemId,
-        source: '首日 10 词快筛',
+        source: '首日 10 词筛选',
         cardType: 'vocab',
         snapshot: {
           word: cur.word,
@@ -169,7 +169,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
     await undoVocabScreeningKnown(flashPrev.itemId, 'rehab');
     await addOrGetFsrsCard({
       itemId: flashPrev.itemId,
-      source: '首日 10 词快筛（撤回入库）',
+      source: '首日 10 词筛选（撤回加入）',
       cardType: 'vocab',
       snapshot: {
         word: flashPrev.word,
@@ -184,7 +184,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
     setKnownCnt((c) => Math.max(0, c - 1));
     setForgotCnt((c) => c + 1);
     setFlashPrev(null);
-    onNotify(`已撤回「${flashPrev.word}」并精准加入 FSRS 复习队列`);
+    onNotify(`已撤回「${flashPrev.word}」并加入复习本`);
   };
 
   const handleEnterToday = async () => {
@@ -224,7 +224,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
         <div className="flex items-center justify-between">
           <div className="inline-flex items-center gap-2 font-extrabold text-base">
             <Compass className="w-5 h-5 text-blue-600" />
-            <span>IELTS Pilot V8 · 英语底座 × 雅思实战</span>
+            <span>IELTS Pilot · 英语基础 × 雅思实战</span>
           </div>
           <button
             type="button"
@@ -251,8 +251,8 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
               {(
                 [
-                  { id: 'rehab_55', title: '复健实用 (~5.5)', desc: '1,500→3,000 词唤醒 + 红线 + 情景输入' },
-                  { id: 'ielts_65_70', title: '雅思通关 (6.5~7.0)', desc: '核心 5,000 词 + 四科全题型实战（推荐）' },
+                  { id: 'rehab_55', title: '基础恢复 (~5.5)', desc: '高频词复习 + 易错点纠错 + 情景对话' },
+                  { id: 'ielts_65_70', title: '雅思目标 (6.5~7.0)', desc: '核心 5,000 词 + 听说读写四科实战（推荐）' },
                   { id: 'mastery_75_plus', title: '高分精通 (7.5+)', desc: '全三阶词表 + 长篇限时与高阶输出' },
                 ] as const
               ).map((opt) => (
@@ -417,7 +417,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                 onClick={() => void handleScreenDecision('known')}
                 className="py-3.5 rounded-2xl border-2 border-emerald-500/50 bg-emerald-500/10 hover:bg-emerald-500/18 text-emerald-900 dark:text-emerald-200 font-extrabold text-sm"
               >
-                秒认（直接跳过）
+                认识（直接跳过）
               </button>
             </div>
           </div>
@@ -431,7 +431,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
             </div>
             <h2 className="text-xl font-extrabold">首日启动完成！你已经迈出最关键的一步</h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-              刚刚体验中秒认跳过 <strong>{knownCnt}</strong> 词、精准捞出 <strong>{forgotCnt}</strong> 个待巩固词；明日预计到期复习{' '}
+              刚刚体验中跳过熟词 <strong>{knownCnt}</strong> 个、加入待复习 <strong>{forgotCnt}</strong> 个；明日预计到期复习{' '}
               <strong>{tomorrowDueCount}</strong> 张卡。
             </p>
             <div className="flex flex-wrap justify-center gap-2.5 pt-2">
@@ -449,7 +449,7 @@ export const FirstDayExperience: React.FC<FirstDayExperienceProps> = ({
                 className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5"
               >
                 <Check className="w-4 h-4" />
-                <span>进入今日航行台 →</span>
+                <span>进入今日学习计划 →</span>
               </button>
             </div>
           </div>

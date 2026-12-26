@@ -100,14 +100,14 @@ export function inferLookupSourceLabelFromContext(
   }
   const hash =
     hashOverride ?? (typeof window !== 'undefined' ? window.location.hash || '' : '');
-  if (hash.includes('/ielts/reading')) return '阅读工坊';
-  if (hash.includes('/ielts/listening')) return '听力工坊';
-  if (hash.includes('/ielts/writing')) return '写作工坊';
-  if (hash.includes('/ielts/speaking')) return '口语工坊';
+  if (hash.includes('/ielts/reading')) return '雅思阅读';
+  if (hash.includes('/ielts/listening')) return '雅思听力';
+  if (hash.includes('/ielts/writing')) return '雅思写作';
+  if (hash.includes('/ielts/speaking')) return '雅思口语';
   if (hash.includes('/foundation/immersion')) return '真实语境输入';
-  if (hash.includes('/foundation/clinic') || hash.includes('/clinic/')) return '听辨与句法诊所';
-  if (hash.includes('/foundation/vocab')) return '词汇阶梯';
-  if (hash.includes('/me/')) return '复习牌组';
+  if (hash.includes('/foundation/clinic') || hash.includes('/clinic/')) return '发音、拼写与语法';
+  if (hash.includes('/foundation/vocab')) return '分级词库';
+  if (hash.includes('/me/')) return '复习本';
   return '全站查词';
 }
 

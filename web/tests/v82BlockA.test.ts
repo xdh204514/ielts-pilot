@@ -206,7 +206,7 @@ describe('V8.2 A1: Multi-Context Word Passport, mySentence & Backup', () => {
       'Urban planners inspect walkable streets regularly!'
     );
     expect(extractSentenceContainingWord('A ________ sentence with inspect.', 'inspect')).toBeUndefined();
-    expect(inferLookupSourceLabelFromContext(null, '#/ielts/reading')).toBe('阅读工坊');
+    expect(inferLookupSourceLabelFromContext(null, '#/ielts/reading')).toBe('雅思阅读');
     expect(inferLookupSourceLabelFromContext(null, '#/foundation/immersion')).toBe('真实语境输入');
   });
 
@@ -328,7 +328,7 @@ describe('V8.2 A2: BYOC Offline Corpus Workbench', () => {
     await flushUi();
     expect(container.querySelector('[data-contextual-tutor="byoc_syntax"]')).not.toBeNull();
 
-    const dgBtn = findButtonByText(container, /一键生成 Dictogloss 挖空练/);
+    const dgBtn = findButtonByText(container, /一键生成文章挖空复原练习/);
     expect(dgBtn).toBeTruthy();
     await act(async () => {
       dgBtn!.click();
@@ -435,7 +435,7 @@ describe('V8.2 A3: Monthly Growth Review Card & Safari Delayed Revoke', () => {
     expect(svg.startsWith('<svg')).toBe(true);
     expect(svg).toContain('2026 年 12 月');
     expect(svg).toContain('+10%');
-    expect(svg).toContain('初筛秒认跳过（独立口径）');
+    expect(svg).toContain('已筛过熟词（独立统计）');
   });
 
   it('delays URL.revokeObjectURL by 1000ms for Safari compatibility', () => {

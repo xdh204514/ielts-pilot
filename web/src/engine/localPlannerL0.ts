@@ -286,12 +286,12 @@ export async function buildOrUpdateDailyPlan(
       return {
         stepId: `step_vocab_screen_${dayKey}`,
         module: 'vocab_screener',
-        badge: '英语基础 · 词汇阶梯',
+        badge: '英语基础 · 分级词库',
         title:
           targetLevel === 'rehab_55'
-            ? '30 秒快筛唤醒器（筛出 1 组 40 词真遗忘缺口）'
-            : '词汇阶梯核心推进（快筛 + 高频词伙）',
-        description: '利用成人再学习加速效应：秒认直接跳过不占配额，模糊词精准入 FSRS 队列。',
+            ? '快速筛词（40 词快速跳过熟词、留下不熟词）'
+            : '分级词库核心推进（快速筛词 + 短语搭配）',
+        description: '认识的词直接跳过不占复习配额，不熟的词自动加入复习本按遗忘曲线安排复习。',
         targetCount: 40,
         estimatedMinutes: mins,
       };
@@ -300,9 +300,9 @@ export async function buildOrUpdateDailyPlan(
       return {
         stepId: `step_clinic_${dayKey}`,
         module: 'clinic',
-        badge: '英语基础 · 听辨与句法诊所',
-        title: `微诊所通关：${nextClinic.title}`,
-        description: '1 屏图解 + 6~8 道靶向练 + 自动沉淀 1~2 张 FSRS 巩固卡。',
+        badge: '英语基础 · 发音、拼写与语法',
+        title: `专项练习：${nextClinic.title}`,
+        description: '先看要点速览 + 6~8 道练习题 + 自动保存 1~2 张要点巩固卡到复习本。',
         targetCount: 8,
         atomId: nextClinic.atomId,
         estimatedMinutes: mins,
@@ -312,8 +312,8 @@ export async function buildOrUpdateDailyPlan(
       return {
         stepId: `step_sentences100_${dayKey}`,
         module: 'sentences100',
-        badge: '英语基础 · 百句剥壳树',
-        title: '长难句剥壳与遮原句回译（5 句精练）',
+        badge: '英语基础 · 100 句长难句拆解',
+        title: '长难句拆解与遮原句回译（5 句精练）',
         description: '先划主干、剥离介词括号，再遮住原句汉译英回译巩固动词结构。',
         targetCount: 5,
         estimatedMinutes: mins,
@@ -336,9 +336,9 @@ export async function buildOrUpdateDailyPlan(
       return {
         stepId: `step_ielts_listen_${dayKey}`,
         module: 'listening',
-        badge: '雅思实战 · 听力工坊',
-        title: `微语境精听盲打（${LISTEN_TAG_LABELS[preferredListenTag] || '高频必拼词'}）`,
-        description: '三档爬坡听写 + 真题型互动题，守住单复数与双写得分红线。',
+        badge: '雅思实战 · 听力',
+        title: `语境听写练习（${LISTEN_TAG_LABELS[preferredListenTag] || '高频必拼词'}）`,
+        description: '三档进阶听写 + 真题型练习，稳稳拿住单复数与双写等易错分。',
         targetCount: pickedListen.length || 14,
         filterTag: preferredListenTag,
         itemIds: pickedListen.map((i) => i.itemId),
@@ -349,7 +349,7 @@ export async function buildOrUpdateDailyPlan(
       return {
         stepId: `step_ielts_read_${dayKey}`,
         module: 'reading',
-        badge: '雅思实战 · 阅读工坊',
+        badge: '雅思实战 · 阅读',
         title: `证据句定位与 TFNG 实战（${pickedRead.length || 3} 篇）`,
         description: '先点原文证据句再判 TRUE/FALSE/NOT GIVEN，杜绝脑补丢分。',
         targetCount: pickedRead.length || 3,
@@ -363,9 +363,9 @@ export async function buildOrUpdateDailyPlan(
       return {
         stepId: `step_ielts_write_${dayKey}`,
         module: 'writing',
-        badge: '雅思实战 · 写作工坊',
-        title: mode === 'task2' ? '大作文范文 Dictogloss + v1→v2 改写' : '小作文 Overview 精练 + 本地体检',
-        description: '本地 Harper 语法排雷 + 逐句改写闭环，拒绝只写不改。',
+        badge: '雅思实战 · 写作',
+        title: mode === 'task2' ? '大作文范文挖空复原 + 初稿修改对比' : '小作文 Overview 精练 + 本地检查',
+        description: '本地语法检查 + 逐句修改对比，写了就改才提分。',
         targetCount: 1,
         filterTag: mode,
         estimatedMinutes: mins,
@@ -374,8 +374,8 @@ export async function buildOrUpdateDailyPlan(
     return {
       stepId: `step_ielts_speak_${dayKey}`,
       module: 'speaking',
-      badge: '雅思实战 · 口语工坊',
-      title: 'Part 1~3 录音连贯输出与停顿率体检',
+      badge: '雅思实战 · 口语',
+      title: 'Part 1~3 录音连贯表达与语速停顿检查',
       description: '完成 1 组母题录音并回听检查过去时态与语速停顿指标。',
       targetCount: 1,
       estimatedMinutes: mins,
@@ -389,12 +389,12 @@ export async function buildOrUpdateDailyPlan(
   playlist.push({
     stepId: `step_fsrs_${dayKey}`,
     module: 'fsrs',
-    badge: '记忆巩固 · FSRS',
+    badge: '记忆复习',
     title:
       dueCount > 0
         ? `复习今日到期的 ${dueCount} 张卡片`
-        : '词汇牌组巩固（今日零积压，可顺手加新词）',
-    description: '间隔重复优先清理到期词汇、词伙与诊所规则巩固卡。',
+        : '复习本巩固（今日没有积压，可顺手加新词）',
+    description: '按遗忘曲线优先复习今日到期的单词、短语搭配与语法要点卡。',
     targetCount: Math.max(dueCount, 10),
     estimatedMinutes: fsrsMinutes,
   });
@@ -466,15 +466,15 @@ export async function buildOrUpdateDailyPlan(
   }
 
   const targetTitleMap: Record<TargetLevelV8, string> = {
-    rehab_55: '英语复健实用档',
-    ielts_65_70: '雅思 6.5~7.0 通关档',
+    rehab_55: '英语基础恢复档',
+    ielts_65_70: '雅思 6.5~7.0 目标档',
     mastery_75_plus: '7.5+ 高分与原版精通档',
   };
 
   const headline =
     aiOverride?.payload.encouragementHeadline ||
     (pureEnglishMode
-      ? `纯英语模式 · 今日 ${dailyMinutes} 分钟专注复健与真实输入`
+      ? `纯英语模式 · 今日 ${dailyMinutes} 分钟专注基础提升与真实输入`
       : dailyMinutes === 30
         ? `${targetTitleMap[targetLevel]} · 30 分钟整块推进（今日轮换：${rotation.slot === 'foundation' ? '英语基础' : '雅思实战'}）`
         : `${targetTitleMap[targetLevel]} · 今日 ${dailyMinutes} 分钟基础 × 实战双推进`);
@@ -482,8 +482,8 @@ export async function buildOrUpdateDailyPlan(
   const summary =
     aiOverride?.payload.encouragementSummary ||
     (dailyMinutes === 30
-      ? '遵循“最小有效块 ≥ 15 分钟”原则：先清空 FSRS 到期卡，再整块专注完成 1 项 20 分钟核心任务，绝不拆成碎片拼盘。'
-      : '保持 75%+ 真实听读与输出比例，每完成一次微诊所自动沉淀 1~2 张巩固卡进入遗忘曲线。');
+      ? '每次保持 15 分钟以上整块学习：先清理今日到期复习卡，再专注完成 1 项 20 分钟核心练习，不拆成碎片任务。'
+      : '保持 75% 以上真实听读与表达练习，每完成一节专项练习都会自动保存 1~2 张巩固卡到复习本。');
 
   const record: StudyPlanRecord = {
     dayKey,

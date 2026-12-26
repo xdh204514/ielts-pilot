@@ -176,7 +176,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
   const handleEnrollByocWord = async (w: ByocWordItem) => {
     const res = await addOrGetFsrsCard({
       itemId: `byoc_vocab:${w.headword}`,
-      source: 'BYOC 个人语料',
+      source: '导入的文章',
       cardType: 'vocab',
       snapshot: {
         word: w.headword,
@@ -194,7 +194,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
         detail: `${w.pos ? `${w.pos} ` : ''}${w.zh}`,
       },
       encounter: {
-        sourceLabel: 'BYOC 个人语料',
+        sourceLabel: '导入的文章',
         sentence: w.sampleSentence,
       },
     });
@@ -202,15 +202,15 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
     playSuccessDing();
     onNotify(
       res.created
-        ? `已将「${w.headword}」连同 BYOC 原文例句加入 FSRS 牌组！`
-        : `「${w.headword}」已在牌组，已将本次 BYOC 原文例句追加至单词护照！`
+        ? `已将「${w.headword}」连同原文例句加入复习本！`
+        : `「${w.headword}」已在复习本中，已将本次原文例句保存到例句记录！`
     );
   };
 
   const handleBatchEnrollTop = async () => {
     const targets = filteredWords.filter((w) => w.status === 'unknown' && !enrolledNow[w.headword]).slice(0, 10);
     if (targets.length === 0) {
-      onNotify('当前筛选下的生词均已在复习牌组中。');
+      onNotify('当前筛选下的生词均已在复习本中。');
       return;
     }
     let createdCount = 0;
@@ -218,7 +218,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
     for (const w of targets) {
       const res = await addOrGetFsrsCard({
         itemId: `byoc_vocab:${w.headword}`,
-        source: 'BYOC 个人语料',
+        source: '导入的文章',
         cardType: 'vocab',
         snapshot: {
           word: w.headword,
@@ -236,7 +236,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
           detail: `${w.pos ? `${w.pos} ` : ''}${w.zh}`,
         },
         encounter: {
-          sourceLabel: 'BYOC 个人语料',
+          sourceLabel: '导入的文章',
           sentence: w.sampleSentence,
         },
       });
@@ -245,7 +245,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
       setEnrolledNow((prev) => ({ ...prev, [w.headword]: true }));
     }
     playSuccessDing();
-    onNotify(`已批量导入 ${createdCount} 个新词，并为 ${updatedCount} 个已有词追加了 BYOC 护照语境！`);
+    onNotify(`已批量导入 ${createdCount} 个新词，并为 ${updatedCount} 个已有词补充了原文例句！`);
   };
 
   const handleGenerateDictogloss = () => {
@@ -272,10 +272,10 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
     setDgReport(report);
     if (report.acceptedCount === report.totalBlanks) {
       playSuccessDing();
-      onNotify(`🎉 BYOC 原文挖空全部还原成功（${report.acceptedCount}/${report.totalBlanks}）！`);
+      onNotify(`🎉 文章挖空全部还原正确（${report.acceptedCount}/${report.totalBlanks}）！`);
     } else {
       playErrorThud();
-      onNotify(`已完成核对：${report.acceptedCount}/${report.totalBlanks} 正确，漏填词可一键入 FSRS！`);
+      onNotify(`已完成核对：${report.acceptedCount}/${report.totalBlanks} 正确，漏填词可一键加入复习本！`);
     }
   };
 
@@ -301,7 +301,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
             value={dgInputs[bIdx] || ''}
             onChange={(e) => setDgInputs((prev) => ({ ...prev, [bIdx]: e.target.value }))}
             placeholder={dgShowHints ? formatDictoglossBlankHint(blank.answer) : `#${bIdx + 1}`}
-            aria-label={`BYOC 挖空第 ${bIdx + 1} 题`}
+            aria-label={`文章挖空第 ${bIdx + 1} 题`}
             className={`px-2 py-0.5 rounded-lg border font-mono text-xs w-32 sm:w-36 focus:outline-none focus:ring-2 focus:ring-blue-500/40 ${borderCls}`}
           />
           {dgReport && outcome && !outcome.accepted && (
@@ -324,17 +324,17 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
   };
 
   return (
-    <div data-lookup-source="BYOC 个人语料" data-byoc-studio="true" className="space-y-4">
+    <div data-lookup-source="导入的文章" data-byoc-studio="true" className="space-y-4">
       {/* Header & Input Card */}
       <div className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3.5 text-xs">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <div className="text-sm sm:text-base font-extrabold flex items-center gap-2">
               <FileText className="w-4 h-4 text-blue-600" />
-              <span>BYOC 个人语料吸收台（100% 本地离线零请求）</span>
+              <span>导入自己的文章（完全离线处理）</span>
             </div>
             <p className="text-slate-500 leading-relaxed">
-              粘贴任意英文文章、技术文档、论文段落或 SRT/VTT 字幕，本地秒级标出生词、词根亲戚与长难句，一键转 Dictogloss 挖空复原与 FSRS 单词护照。
+              粘贴任意英文文章、工作邮件、论文段落或 SRT/VTT 字幕，离线自动标出生词、同根词与长难句，可一键生成文章挖空复原练习并将原句加入复习本。
             </p>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -385,7 +385,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
               data-byoc-origin-badge="ai"
               className="px-2 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-900 dark:text-amber-200 font-bold"
             >
-              ✨ AI 拓展表达（仅按需微助教）
+              ✨ AI 拓展表达（按需展开）
             </span>
             {analysis.wasSubtitleCleaned && (
               <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
@@ -454,7 +454,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
               </div>
             </div>
             <div className="p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <div className="text-slate-500">命中词根亲戚</div>
+              <div className="text-slate-500">识别到同根词</div>
               <div className="text-lg font-extrabold font-mono text-indigo-600 mt-0.5">
                 {analysis.rootWords.length}
               </div>
@@ -498,7 +498,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                   activeTab === 'dictogloss' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
                 }`}
               >
-                Dictogloss 挖空练
+                文章挖空复原练习
               </button>
             </div>
 
@@ -510,8 +510,8 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
               <Layers className="w-3.5 h-3.5" />
               <span>
                 {selectedSentenceIds.length > 0
-                  ? `用已选 ${selectedSentenceIds.length} 句生成 Dictogloss`
-                  : '一键生成 Dictogloss 挖空练'}
+                  ? `用已选 ${selectedSentenceIds.length} 句生成挖空练习`
+                  : '一键生成文章挖空复原练习'}
               </span>
             </button>
           </div>
@@ -551,7 +551,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                           />
                           <div className="space-y-1.5 flex-1 min-w-0">
                             <div className="text-slate-800 dark:text-slate-100">
-                              <LookupText text={s.text} sourceLabel="BYOC 个人语料" />
+                              <LookupText text={s.text} sourceLabel="导入的文章" />
                             </div>
                             <div className="flex flex-wrap items-center gap-1.5 text-[10px]">
                               <span className="font-mono text-slate-400">
@@ -591,7 +591,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
               {/* Right: Unknown Words & Root Relatives */}
               <div className="lg:col-span-5 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 text-xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="font-extrabold">生词与词根亲戚雷达</div>
+                  <div className="font-extrabold">生词与同根词分析</div>
                   <button
                     type="button"
                     onClick={() => void handleBatchEnrollTop()}
@@ -663,7 +663,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                               }`}
                             >
                               {isDone ? <Check className="w-3 h-3" /> : <BookPlus className="w-3 h-3" />}
-                              <span>{isDone ? '追加护照' : '+ 入牌组'}</span>
+                              <span>{isDone ? '保存原句' : '+ 加入复习'}</span>
                             </button>
                           </div>
                           <div className="text-slate-600 dark:text-slate-300">
@@ -676,7 +676,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                               {w.rootInfo.siblings.length > 0 && (
                                 <span className="text-slate-500 dark:text-slate-400">
                                   {' '}
-                                  · 亲戚：{w.rootInfo.siblings.slice(0, 3).join(', ')}
+                                  · 同根词：{w.rootInfo.siblings.slice(0, 3).join(', ')}
                                 </span>
                               )}
                             </div>
@@ -734,7 +734,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
 
                   {/* Original Sentence Block */}
                   <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-sm sm:text-base leading-relaxed font-medium text-slate-900 dark:text-white">
-                    <LookupText text={activeSyntaxSentence.text} sourceLabel="BYOC 个人语料" />
+                    <LookupText text={activeSyntaxSentence.text} sourceLabel="导入的文章" />
                   </div>
 
                   {/* Deterministic Local Clause & Root Breakdown */}
@@ -760,7 +760,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                     </div>
                     <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200/80 dark:border-slate-800 space-y-1.5">
                       <div className="font-extrabold text-slate-700 dark:text-slate-200">
-                        句内词根亲戚（Wiktionary 白名单）
+                        句内同根词（Wiktionary 白名单）
                       </div>
                       {activeSyntaxSentence.rootHeadwords.length > 0 ? (
                         <div className="flex flex-wrap gap-1.5">
@@ -790,12 +790,12 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                   >
                     <div className="flex items-center gap-2 text-xs font-bold text-amber-800 dark:text-amber-300">
                       <Sparkles className="w-3.5 h-3.5" />
-                      <span>✨ AI 拓展表达与长难句微助教（与上方「原文例句」严格隔离 · 限 1~2 轮切题销毁）</span>
+                      <span>✨ AI 拓展表达与长难句讲解（与上方「原文例句」分开显示）</span>
                     </div>
                     <ContextualTutorDrawer
                       scene="byoc_syntax"
                       contextId={activeSyntaxSentence.id}
-                      title={`BYOC 长难句拆解（第 ${activeSyntaxSentence.index + 1} 句）`}
+                      title={`文章长难句拆解（第 ${activeSyntaxSentence.index + 1} 句）`}
                       content={activeSyntaxSentence.text}
                       exampleSentence={activeSyntaxSentence.text}
                       staticGuide={{
@@ -805,10 +805,10 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                             ? `先圈出本句逻辑/从句路标：${activeSyntaxSentence.clauseMarkers.join(' / ')}`
                             : '先定位主句主语和核心谓语动词。',
                           '将介词短语和分词修饰暂放括号，读通主干后再逐层还原修饰关系。',
-                          '把句中最实用的动宾/介词搭配记入单词护照，下次写作或口语直接套用。',
+                          '把句中最实用的动词或介词搭配存进复习本，下次写作或口语直接套用。',
                         ],
                       }}
-                      triggerLabel="没拆明白这句长难句？点开大白话微助教"
+                      triggerLabel="没拆明白这句长难句？点开 AI 讲解"
                       onNotify={onNotify}
                     />
                   </div>
@@ -830,7 +830,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-[11px] font-bold">
-                    📄 原文例句 · Dictogloss 挖空复原
+                    📄 原文例句 · 文章挖空复原练习
                   </span>
                   <span className="font-mono text-xs text-slate-500">
                     共 {dgParagraph.blanks.length} 空
@@ -885,7 +885,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                   <div className="text-[11px] font-extrabold text-amber-800 dark:text-amber-200 mb-1">
                     📄 原文对照
                   </div>
-                  <LookupText text={dgParagraph.text} sourceLabel="BYOC 个人语料" />
+                  <LookupText text={dgParagraph.text} sourceLabel="导入的文章" />
                 </div>
               )}
 
@@ -947,7 +947,7 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                                   },
                                 });
                                 playSuccessDing();
-                                onNotify(`已将漏填词「${o.blank.answer}」收入 FSRS 并写入单词护照！`);
+                                onNotify(`已将漏填词「${o.blank.answer}」加入复习本并保存原句！`);
                               }}
                               className="px-2.5 py-1 rounded-lg border border-rose-500/35 bg-rose-500/8 text-rose-700 dark:text-rose-300 font-bold"
                             >
@@ -965,11 +965,11 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                       <ContextualTutorDrawer
                         scene="byoc_syntax"
                         contextId={`dg_review_${dgParagraph.paraId}`}
-                        title="BYOC Dictogloss 复盘解析"
+                        title="文章挖空复原解析"
                         content={dgParagraph.text}
                         exampleSentence={dgParagraph.text}
                         officialExplanation={`本段关键词：${dgParagraph.blanks.map((b) => b.answer).join(', ')}`}
-                        triggerLabel="交卷复盘：点开微助教讲透本段搭配与衔接"
+                        triggerLabel="核对复盘：点开 AI 讲解本段搭配与衔接"
                         onNotify={onNotify}
                       />
                     </div>

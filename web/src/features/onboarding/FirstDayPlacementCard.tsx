@@ -96,13 +96,13 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
       <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-6 shadow-xs animate-fade-up">
         <div className="space-y-2">
           <span className="px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 text-xs font-bold">
-            第 2 步 · 3 分钟 4D CEFR 摸底定级（可选）
+            第 2 步 · 3 分钟四项水平测试（可选）
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold">
-            测一下当前四维水平，已达标的基础诊所直接免修
+            测一下当前四项水平，已达标的基础项直接跳过
           </h2>
           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            底子较薄或想直接体验可点左侧跳过；若已有一定英语基础，花 3 分钟做 12~16 道自适应题即可把已过关诊所标为 <code className="font-mono">exempt_by_cat</code> 直通进阶。
+            底子较薄或想直接体验可点左侧跳过；若已有一定英语基础，花 3 分钟做 12~16 道自适应题，即可把已掌握的基础项自动标为已达标。
           </p>
         </div>
 
@@ -116,7 +116,7 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
               跳过定级，直接起步 →
             </div>
             <div className="text-xs text-slate-600 dark:text-slate-400">
-              立刻体验 10 词快筛唤醒器 + 3 分钟微诊所
+              立刻体验 10 词快速筛选 + 3 分钟专项练习
             </div>
           </button>
 
@@ -130,7 +130,7 @@ export const FirstDayPlacementCard: React.FC<FirstDayPlacementCardProps> = ({
             className="p-5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-blue-500 text-left space-y-1.5 transition disabled:opacity-40"
           >
             <div className="text-base font-extrabold text-slate-900 dark:text-white">
-              开始 4D 自适应摸底（约 3 分钟）
+              开始四项水平测试（约 3 分钟）
             </div>
             <div className="text-xs text-slate-600 dark:text-slate-400">
               精准评估词汇 / 句法 / 听辨 / 逻辑，达标项自动免修

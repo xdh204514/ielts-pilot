@@ -56,9 +56,9 @@ interface EphemeralTurn {
 
 const SCENE_QUICK_FOLLOWUPS: Record<ContextualTutorScene, readonly string[]> = {
   clinic_diagram: [
-    '再用更通俗的大白话给我讲一遍',
+    '再换一种更直白的说法给我讲一遍',
     '用简单日常词再举 2 个正反对比小例子',
-    '考场上最容易踩坑的地方是哪一步？',
+    '做这类题最容易错在哪一步？',
   ],
   clinic_wrong: [
     '为什么我这个答案不对？帮我点出最关键的错因',
@@ -73,7 +73,7 @@ const SCENE_QUICK_FOLLOWUPS: Record<ContextualTutorScene, readonly string[]> = {
     '下次遇到同类题干怎么 3 秒识别避坑？',
   ],
   guide_card: [
-    '再用更通俗的大白话给我讲一遍',
+    '再换一种更直白的说法给我讲一遍',
     '考场上遇到这个题型怎么第一时间下手？',
   ],
   byoc_syntax: [
@@ -155,15 +155,15 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
   };
 
   const handleCopyForExternalAi = async () => {
-    const q = questionInput.trim() || '请用通俗大白话和简单例子帮我讲透当前要点与错因';
+    const q = questionInput.trim() || '请用通俗易懂的话和简单例子帮我讲清楚当前要点与错因';
     const prompt = buildContextualTutorClipboardPrompt(buildParams(q));
     await navigator.clipboard.writeText(prompt);
     onNotify('已复制当前上下文与疑问！可直接粘贴给豆包 / Kimi / DeepSeek / 通义千问获取解答');
   };
 
   const closedLabel = triggerLabel || (scene === 'clinic_wrong' || scene === 'ielts_review'
-    ? '没看懂解析？点开大白话微助教'
-    : '没太看懂？点我看大白话细讲');
+    ? '没看懂解析？点开 AI 讲解'
+    : '没太看懂？点我看详细讲解');
 
   return (
     <div className="space-y-2.5" data-contextual-tutor={scene}>
@@ -178,7 +178,7 @@ export const ContextualTutorDrawer: React.FC<ContextualTutorDrawerProps> = ({
           }`}
         >
           <HelpCircle className="w-4 h-4 shrink-0" />
-          <span>{open ? '收起大白话微助教' : closedLabel}</span>
+          <span>{open ? '收起 AI 讲解' : closedLabel}</span>
           {open ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
         </button>
 

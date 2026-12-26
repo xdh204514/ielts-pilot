@@ -187,7 +187,7 @@ export const CausalChainDrill: React.FC<DrillComponentProps<'causal_chain_builde
 
       {status === 'retry' && (
         <div className="p-3 rounded-xl bg-amber-500/12 border border-amber-500/30 text-xs text-amber-900 dark:text-amber-200 font-semibold">
-          ⚠️ 标红空位的因果词伙或语法搭配不匹配，请点击标红词块替换重试（暂不揭晓示范句）
+          ⚠️ 标红空位的因果搭配或语法不匹配，请点击标红词块替换重试（暂不揭晓示范句）
         </div>
       )}
 

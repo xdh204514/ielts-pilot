@@ -286,7 +286,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
     const itemId = `writing_colloc:${phrase.toLowerCase().replace(/[^a-z0-9]+/g, '_')}`;
     await addOrGetFsrsCard({
       itemId,
-      source: `写作高分词伙 · ${taskType.toUpperCase()}`,
+      source: `写作常用搭配 · ${taskType.toUpperCase()}`,
       snapshot: {
         word: phrase,
         cardKind: 'writing_collocation',
@@ -699,7 +699,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
             <div className="lg:col-span-7 lg:h-full lg:overflow-y-auto p-5 flex flex-col justify-between gap-3">
               {revisionLoopOpen && (
                 <div className="px-3.5 py-2 rounded-xl bg-indigo-500/12 border border-indigo-500/30 text-indigo-800 dark:text-indigo-200 text-xs font-bold">
-                  🔒 改写闭环进行中，主编辑框已暂时锁定以保持一稿 (v1) 快照一致。请在下方逐句改写并点击「完成本篇」，或点击「收起并解锁编辑」。
+                  🔒 修改对比进行中，主编辑框已暂时锁定以保留初稿 (v1) 记录。请在下方逐句修改并点击「完成本篇」，或点击「收起并解锁编辑」。
                 </div>
               )}
               <textarea
@@ -755,7 +755,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                 return (
                   <div className="p-3.5 rounded-xl bg-slate-100/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs space-y-1">
                     <div className="font-extrabold text-slate-700 dark:text-slate-200">
-                      纯本地离线自检：连接词 {localCheck.foundConnectors.length} 处 · 共 {localCheck.sentenceCount} 句（句长标准差 {localCheck.sentenceLengthStdDev}）
+                      本地基础检查：连接词 {localCheck.foundConnectors.length} 处 · 共 {localCheck.sentenceCount} 句（句长标准差 {localCheck.sentenceLengthStdDev}）
                     </div>
                     {!localCheck.connectorsOk && (
                       <div className="text-amber-600 font-semibold">建议补充学术逻辑连接词（如 overall / whereas / consequently / furthermore）</div>
@@ -785,7 +785,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                 className="p-3 rounded-xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-500/20 text-xs space-y-1.5"
               >
                 <div className="font-bold text-indigo-800 dark:text-indigo-200">
-                  🩺 中式写作高频排雷卡（按需直通，不打断当前写作）：
+                  🩺 常见中式写作纠错（按需点开，不打断当前写作）：
                 </div>
                 <div className="flex flex-wrap gap-1.5">
                   {[
@@ -827,7 +827,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
                 <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 space-y-3 text-xs sm:text-sm">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="text-sm sm:text-base font-extrabold text-emerald-600 dark:text-emerald-400">
-                      四维写作诊断报告 · 预估总分 Band {review.overallBand}
+                      四项写作评分参考 · 预估总分 Band {review.overallBand}
                     </div>
                     <span className="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-800 dark:text-amber-300 text-xs font-bold">
                       AI 分数仅供参考，误差可能达到 ±1 分
@@ -869,7 +869,7 @@ export const WritingView: React.FC<WritingViewProps> = ({
 
                   {review.recommendedCollocations.length > 0 && (
                     <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
-                      <span className="font-bold">推荐升级词伙：</span>
+                      <span className="font-bold">推荐替换搭配：</span>
                       {review.recommendedCollocations.map((col) => {
                         const added = Boolean(addedCollocs[col.phrase]);
                         return (

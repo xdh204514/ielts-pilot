@@ -36,7 +36,7 @@ export const DRILL_KIND_LABELS: Record<ScaffoldedDrill['kind'], string> = {
   matching_headings: '段落标题配对',
   gap_completion: '阅读原词填空',
   reading_endurance_sprint: '20分钟长篇冲刺',
-  paragraph_writing: '段落写作自检',
+  paragraph_writing: '段落写作检查',
   dictogloss: '范文复原',
 };
 

@@ -97,7 +97,7 @@ export const TopicPersonalLexiconPanel: React.FC<TopicPersonalLexiconPanelProps>
         <div className="flex flex-wrap items-center gap-2 min-w-0">
           <BookMarked className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
           <span className="font-extrabold text-emerald-900 dark:text-emerald-200">
-            调出本主题已学个人词伙与同义表达
+            调出本主题已学常用搭配与同义表达
           </span>
           <span className="px-2 py-0.5 rounded-full bg-emerald-600/12 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">
             #{topicLabel}
@@ -118,14 +118,14 @@ export const TopicPersonalLexiconPanel: React.FC<TopicPersonalLexiconPanelProps>
           {/* 1. Enrolled Personal Collocations & Words */}
           <div className="space-y-1.5">
             <div className="font-bold text-slate-700 dark:text-slate-200 flex items-center justify-between">
-              <span>🎯 我已入库的「{topicLabel}」个人词伙与词汇</span>
+              <span>🎯 我已收藏的「{topicLabel}」常用搭配与词汇</span>
               <span className="font-mono text-[10px] text-slate-400">
-                词伙 {personalMatches.collocs.length} · 词卡 {personalMatches.words.length}
+                短语 {personalMatches.collocs.length} · 词卡 {personalMatches.words.length}
               </span>
             </div>
             {personalMatches.collocs.length === 0 && personalMatches.words.length === 0 ? (
               <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-200 dark:border-slate-800 text-slate-500 text-[11px]">
-                你的复习牌组尚未收录「{topicLabel}」主题词伙。可前往「英语基础 → 词汇阶梯」按该主题筛词入库，或先参考下方同义替换表达。
+                你的复习本尚未收录「{topicLabel}」主题短语搭配。可前往「英语基础 → 分级词库」按该主题挑选加入，或先参考下方同义替换表达。
               </div>
             ) : (
               <div className="flex flex-wrap gap-1.5">

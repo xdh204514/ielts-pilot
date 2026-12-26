@@ -124,7 +124,7 @@ describe('Anti-spoiler defaults, placement context/progress, DictationDrill & ch
     });
 
     const startQuizBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('开始 4D 自适应摸底')
+      b.textContent?.includes('开始四项水平测试')
     );
     expect(startQuizBtn).toBeTruthy();
 

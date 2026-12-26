@@ -7,7 +7,7 @@ const SUBTITLE_MODES: Array<{ id: FausaSubtitleMode; label: string; tip: string 
   { id: 'bilingual', label: '中英双语', tip: '同时显示英文原句与中文译文' },
   { id: 'en_only', label: '仅英文', tip: '隐藏中文译文，训练纯英文语境理解' },
   { id: 'cn_only', label: '看中说英', tip: '隐藏英文原句，看着中文尝试口语复述' },
-  { id: 'blind', label: '盲听遮罩', tip: '模糊遮盖字幕（悬停或点击单句临时显形）' },
+  { id: 'blind', label: '隐藏字幕', tip: '模糊遮盖字幕（悬停或点击单句临时显形）' },
 ];
 
 const PLAYBACK_RATES = [0.75, 0.9, 1.0, 1.25, 1.5];

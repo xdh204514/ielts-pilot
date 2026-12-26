@@ -9,11 +9,11 @@
     "ielts_drills": "8.0.0-af1fced5086659b4",
     "paraphrase_bank": "8.0.0-8a55f7c260b4cbd5",
     "sentences_100": "8.0.0-502e831345641725",
-    "clinic_spelling_units": "8.0.0-9dc8b4c2d8cd2b84",
+    "clinic_spelling_units": "8.0.0-4686ce6a75602069",
     "root_lookup_index": "8.0.0-aaa47f2ddf3d24d9",
     "roots_drills": "8.0.0-e474c28454117642",
     "clinic_output_cards": "8.0.0-448a3fffac022530",
-    "clinic_phonetics": "8.0.0-89885c6a463f091b",
+    "clinic_phonetics": "8.0.0-de1ea792e3d8b995",
     "graded_reading": "8.1.0-a17d0fbf8cdff2d1",
     "academic_listening": "v8.2-53fcebac"
   },
@@ -69,7 +69,7 @@
       "atomId": "atom:clinic:spell_numbers_currency",
       "domain": "clinic",
       "group": "spelling_redline",
-      "title": "数字、金额与时间格式红线",
+      "title": "数字、金额与时间格式易错点",
       "catExemptDim": "listening",
       "catExemptMinCefr": 3
     },
@@ -77,7 +77,7 @@
       "atomId": "atom:clinic:spell_dates_days",
       "domain": "clinic",
       "group": "spelling_redline",
-      "title": "日期序数与星期月份红线",
+      "title": "日期序数与星期月份易错点",
       "catExemptDim": "listening",
       "catExemptMinCefr": 3
     },
@@ -531,7 +531,7 @@
       "atomId": "atom:clinic:out_tense_passive",
       "domain": "clinic",
       "group": "output_redline",
-      "title": "排雷卡 1 · 时间与主被动（附 50 高频不规则动词表）",
+      "title": "语法纠错 1 · 时间与主被动（附 50 高频不规则动词表）",
       "catExemptDim": "grammar",
       "catExemptMinCefr": 3
     },
@@ -539,7 +539,7 @@
       "atomId": "atom:clinic:out_double_verb",
       "domain": "clinic",
       "group": "output_redline",
-      "title": "排雷卡 2 · 一句一谓语（专治双动词与缺系动词）",
+      "title": "语法纠错 2 · 一句一谓语（解决双动词与缺系动词）",
       "catExemptDim": "grammar",
       "catExemptMinCefr": 3
     },
@@ -547,7 +547,7 @@
       "atomId": "atom:clinic:out_articles_uncountable",
       "domain": "clinic",
       "group": "output_redline",
-      "title": "排雷卡 3 · 冠词与可数 / 不可数红线",
+      "title": "语法纠错 3 · 冠词与可数 / 不可数易错点",
       "catExemptDim": "grammar",
       "catExemptMinCefr": 4
     },
@@ -555,7 +555,7 @@
       "atomId": "atom:clinic:out_punctuation_splice",
       "domain": "clinic",
       "group": "output_redline",
-      "title": "排雷卡 4 · 逗号拼接与句子边界",
+      "title": "语法纠错 4 · 逗号拼接与句子边界",
       "catExemptDim": "grammar",
       "catExemptMinCefr": 3
     },
@@ -563,7 +563,7 @@
       "atomId": "atom:clinic:out_discourse_logic",
       "domain": "clinic",
       "group": "output_redline",
-      "title": "排雷卡 5 · 语篇衔接与逻辑路标",
+      "title": "语法纠错 5 · 语篇衔接与逻辑路标",
       "catExemptDim": "logic",
       "catExemptMinCefr": 4
     },
@@ -571,7 +571,7 @@
       "atomId": "atom:clinic:phonetics_minimal_pairs",
       "domain": "clinic",
       "group": "phonetics_clinic",
-      "title": "最小对立音辨听、音节拼读原理与重音速查",
+      "title": "辨音与音节拼读规律",
       "catExemptDim": "listening",
       "catExemptMinCefr": 3
     }
@@ -601,5 +601,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-1f22fd1bdc0e533a"
+  "version": "8.0.0-9674d252d7f37804"
 }

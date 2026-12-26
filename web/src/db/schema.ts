@@ -228,7 +228,10 @@ function resolvePackUrl(relPath: string): string {
   const baseUrl =
     (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || './';
   const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-  return `${cleanBase}packs/${relPath.replace(/^\/+/, '')}`;
+  const appVer =
+    typeof __APP_VERSION__ !== 'undefined' && __APP_VERSION__ ? __APP_VERSION__ : '';
+  const cacheBust = appVer ? `?v=${encodeURIComponent(appVer)}` : '';
+  return `${cleanBase}packs/${relPath.replace(/^\/+/, '')}${cacheBust}`;
 }
 
 let cachedManifestV8: V8Manifest | null = null;

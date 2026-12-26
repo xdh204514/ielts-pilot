@@ -47,7 +47,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
   if (loading) {
     return (
       <div className="p-8 text-center text-xs text-slate-500">
-        正在加载最小对立音辨音与重音速查诊所...
+        正在加载辨音与音节规律内容...
       </div>
     );
   }
@@ -79,8 +79,8 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
       await recordPracticeActivity({ field: 'listeningCount', delta: activeGroup.items.length });
       onNotify(
         count >= 4
-          ? `✅ 辨音小组「${activeGroup.contrastLabel}」通关！（已完成 ${count}/${pack.groups.length} 组）`
-          : `✓ 辨音小组「${activeGroup.contrastLabel}」全部答对！`
+          ? `✅ 辨音练习「${activeGroup.contrastLabel}」已达标！（已完成 ${count}/${pack.groups.length} 组）`
+          : `✓ 辨音练习「${activeGroup.contrastLabel}」全部答对！`
       );
     }
   };
@@ -101,7 +101,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                 className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:border-blue-500 inline-flex items-center gap-1 font-bold"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>返回诊所总览</span>
+                <span>返回列表</span>
               </button>
             )}
             <span className="text-sm font-extrabold flex items-center gap-1.5">
@@ -120,7 +120,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
               subTab === 'pairs' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
             }`}
           >
-            最小对立音辨听（{pack.totalGroups} 组）
+            易混音辨听（{pack.totalGroups} 组）
           </button>
           <button
             type="button"
@@ -129,7 +129,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
               subTab === 'stress' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
             }`}
           >
-            {pack.stressCards.length} 条音节拼读与重音原理
+            音节拼读与重音规律（{pack.stressCards.length} 条）
           </button>
         </div>
       </div>
@@ -143,7 +143,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
                 辨音进度：<span className="font-mono text-blue-600">{groupIdx + 1} / {pack.groups.length}</span>
                 {solvedCount > 0 && (
                   <span className="ml-2 text-emerald-600 font-semibold">
-                    （本次已通关 {solvedCount} 组）
+                    （本次已完成 {solvedCount} 组）
                   </span>
                 )}
               </div>
@@ -278,10 +278,10 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
               <div className="space-y-3">
                 <div className="p-3.5 rounded-2xl border border-indigo-500/25 bg-indigo-50/60 dark:bg-indigo-950/20 space-y-1">
                   <div className="text-sm font-extrabold text-indigo-900 dark:text-indigo-200">
-                    ✂️ 第一部分：听音拼词 4 条音节底层原理
+                    ✂️ 听音拼词：{syllablePrincipleCards.length} 条音节底层原理
                   </div>
                   <p className="text-[11px] text-slate-600 dark:text-slate-300">
-                    先花 3 分钟理解「为什么这样切音节与推出拼写」；之后在 FSRS 复习翻面、快筛或听写核对后看到 <strong>✂️ 音节切分</strong> 标签，每次都会自动强化这套肌肉记忆。
+                    先花 3 分钟看懂「怎么按音节拆词、推出拼写」；之后在复习翻面、筛词或听写核对后都会自动显示 <strong>✂️ 音节拆分</strong>，帮你在背词中反复巩固。
                   </p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -293,7 +293,7 @@ export const PhoneticsClinicPanel: React.FC<PhoneticsClinicPanelProps> = ({
             {stressPositionCards.length > 0 && (
               <div className="space-y-3">
                 <div className="text-sm font-extrabold text-slate-800 dark:text-slate-100 px-0.5">
-                  🎵 第二部分：4 条多音节重音定位律
+                  🎵 读准重音：{stressPositionCards.length} 条多音节重音规律
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {stressPositionCards.map(renderRuleCard)}

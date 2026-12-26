@@ -143,7 +143,7 @@ export const FamilyAlbumView: React.FC<FamilyAlbumViewProps> = ({
             《走遍美国》沉浸点读与连读跟读剧场
           </h2>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            真实家庭情景对话，专治日常口语反应慢与语流连读盲区。支持单句循环跟读、四档盲听字幕切换，点击任意英文单词即可查词并一键加入背词复习库。
+            真实家庭情景对话，适合练习日常口语反应与连读听力。支持单句循环跟读、四档字幕显示切换，点击任意英文单词即可查词并一键加入复习本。
           </p>
         </div>
 

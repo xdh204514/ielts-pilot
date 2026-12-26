@@ -244,7 +244,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
         detail: `${stem} ⇄ ${passagePhrase} · ${item.topic}`,
       },
       encounter: {
-        sourceLabel: `阅读工坊 · ${item.topic}`,
+        sourceLabel: `雅思阅读 · ${item.topic}`,
         sentence: `${stem} ⇄ ${passagePhrase} (${item.tokens.join(' ').slice(0, 120).trim()}...)`,
       },
     });
@@ -281,7 +281,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-base sm:text-lg font-extrabold">
-                分级学术阅读工坊（95% 词汇覆盖率三阶坡度）
+                分级学术阅读（三档难度循序渐进）
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
                 短文定位热身（{allPassages?.length || 32} 篇）→ 中篇双题型 450 词（{mediumPassages.length} 篇）→ 真题级全篇限时 800 词（{fullPassages.length} 篇）
@@ -289,7 +289,7 @@ export const ReadingView: React.FC<ReadingViewProps> = ({
             </div>
             <div className="flex gap-2 text-xs">
               <span className="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold">
-                已通关 {masteredCnt}
+                已完成 {masteredCnt}
               </span>
               {mistakeCnt > 0 && (
                 <span className="px-3 py-1 rounded-lg bg-red-500/10 text-red-600 dark:text-red-400 font-bold">

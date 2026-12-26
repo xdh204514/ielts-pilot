@@ -1,7 +1,7 @@
 {
   "atomId": "atom:clinic:phonetics_minimal_pairs",
-  "title": "最小对立音辨听、音节拼读原理与重音速查",
-  "subtitle": "14 组高频辨音对立练 + 4 条听音拼词底层音节原理 + 4 条多音节重音定位律",
+  "title": "辨音与音节拼读规律",
+  "subtitle": "14 组易混发音对比练 + 4 条听音拼词音节原理 + 4 条多音节重音规律",
   "groups": [
     {
       "groupId": "mp_01",

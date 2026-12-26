@@ -33,8 +33,8 @@ const ERROR_TAG_ZH: Record<string, string> = {
   tfng_overinference: '过度推理 / 脑补陷阱',
   absolute_modifier: '绝对化限定词陷阱',
   subject_reversal: '主客体 / 比较方向反转',
-  synonym_paraphrase: '高密度同义改写（回流同义替换网）',
-  reading_anchor_miss: '段落主旨 / 定位锚点偏离',
+  synonym_paraphrase: '高密度同义改写（建议复习同义替换库）',
+  reading_anchor_miss: '段落主旨 / 定位关键词偏离',
 };
 
 /**
@@ -259,7 +259,7 @@ export const GradedReadingPlayer: React.FC<GradedReadingPlayerProps> = ({
     }
 
     onNotify(
-      `交卷完成：答对 ${result.correctCount} / ${result.totalCount}（正确率 ${result.accuracyPct}%），错因已自动写入 ADR-07 诊断账本！`
+      `交卷完成：答对 ${result.correctCount} / ${result.totalCount}（正确率 ${result.accuracyPct}%），错题已自动记入错题本！`
     );
   };
 
@@ -390,7 +390,7 @@ export const GradedReadingPlayer: React.FC<GradedReadingPlayerProps> = ({
                   📊 交卷成绩：{submission.correctCount} / {submission.totalCount}（正确率 {submission.accuracyPct}%）
                 </div>
                 <div className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">
-                  点击下方任意题目即可在左侧原文高亮证据句，并可展开受控微助教深挖同义改写与逻辑陷阱。
+                  点击下方任意题目即可在左侧原文高亮证据句，并可展开 AI 讲解分析同义改写与干扰选项。
                 </div>
               </div>
             </div>
@@ -604,7 +604,7 @@ export const GradedReadingPlayer: React.FC<GradedReadingPlayerProps> = ({
           {!submission && (
             <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs text-slate-500">
-                已作答 {answeredCount} / {totalCount} 题（支持交卷后高亮原文证据与错因回流）
+                已作答 {answeredCount} / {totalCount} 题（交卷后自动高亮原文证据并记入错题本）
               </span>
               <button
                 type="button"

@@ -4,7 +4,7 @@
   "units": [
     {
       "atomId": "atom:clinic:spell_numbers_currency",
-      "title": "数字、金额与时间格式红线",
+      "title": "数字、金额与时间格式易错点",
       "subtitle": "专杀 13 vs 30 尾音、小数点、货币符号与 12/24 小时制听写失分",
       "rules": [
         "numbers",
@@ -206,7 +206,7 @@
     },
     {
       "atomId": "atom:clinic:spell_dates_days",
-      "title": "日期序数与星期月份红线",
+      "title": "日期序数与星期月份易错点",
       "subtitle": "根治 Wednesday / February / Thursday 拼错及日期格式扣分",
       "rules": [
         "dates",
@@ -378,7 +378,7 @@
       "consolidationRules": [
         {
           "ruleIdx": 1,
-          "headline": "英式邮编与 double 拼读排雷",
+          "headline": "英式邮编与 double 拼读要点",
           "question": "录音拼读邮编 'B-R-four, double-seven-K'（或常见两段邮编），正确的速记策略是？",
           "options": [
             "按原序逐字符记为 BR4 77K，double 代表紧随字符重复两次",
@@ -1140,5 +1140,5 @@
     "license": "CC-BY-SA-4.0",
     "attribution": "IELTS Pilot Project (self_generated)"
   },
-  "version": "8.0.0-9dc8b4c2d8cd2b84"
+  "version": "8.0.0-4686ce6a75602069"
 }

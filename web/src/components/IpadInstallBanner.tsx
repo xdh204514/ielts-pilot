@@ -71,7 +71,7 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
                   const res = await applyValidatedBackupV8(preview);
                   onDataRestored();
                   onNotify(
-                    `已恢复 ${res.cardsRestored} 张卡片、${res.atomsRestored} 项诊所进度与 ${res.takesRestored} 段录音！`
+                    `已恢复 ${res.cardsRestored} 张复习卡、${res.atomsRestored} 项专项进度与 ${res.takesRestored} 段录音！`
                   );
                 } catch (err) {
                   onNotify('恢复失败：' + (err instanceof Error ? err.message : String(err)));
@@ -152,7 +152,7 @@ export const IpadInstallBanner: React.FC<IpadInstallBannerProps> = ({
       setPasteVal('');
       onDataRestored();
       onNotify(
-        `学习进度已同步！共恢复 ${res.cardsRestored} 张卡片、${res.atomsRestored} 项诊所进度。`
+        `学习进度已同步！共恢复 ${res.cardsRestored} 张复习卡、${res.atomsRestored} 项专项进度。`
       );
     } catch (err) {
       onNotify('同步码无效：' + (err instanceof Error ? err.message : String(err)));

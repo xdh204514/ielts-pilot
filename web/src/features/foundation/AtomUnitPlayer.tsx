@@ -253,7 +253,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
   if (loading) {
     return (
       <div className="p-8 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-500">
-        正在加载微诊所单元...
+        正在加载专项练习...
       </div>
     );
   }
@@ -262,14 +262,14 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
     return (
       <div className="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3 text-center">
         <div className="text-sm font-bold text-slate-700 dark:text-slate-200">
-          未找到对应的微诊所单元（{atomId}）
+          未找到对应的专项练习（{atomId}）
         </div>
         <button
           type="button"
           onClick={onExit}
           className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold"
         >
-          返回诊所总览
+          返回列表
         </button>
       </div>
     );
@@ -295,7 +295,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
         const it = r.missedItem;
         const added = await addOrGetFsrsCard({
           itemId: it.itemId,
-          source: `诊所错词 · ${activeTitle}`,
+          source: `拼写错词 · ${activeTitle}`,
           cardType: 'spell',
           snapshot: {
             word: it.word,
@@ -416,7 +416,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
           className="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs font-bold inline-flex items-center gap-1.5 hover:border-blue-500"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>返回诊所总览</span>
+          <span>返回列表</span>
         </button>
 
         <div className="flex items-center gap-1.5 text-xs">
@@ -431,7 +431,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                     : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
               }`}
             >
-              {s === 1 ? '1. 先看避坑口诀' : s === 2 ? '2. 实战排雷' : '3. 错词与口诀入库'}
+              {s === 1 ? '1. 要点速览' : s === 2 ? '2. 专项练习' : '3. 总结与保存'}
             </span>
           ))}
         </div>
@@ -442,11 +442,11 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
         <div className="flex flex-wrap items-center gap-2">
           <span className="px-2.5 py-0.5 rounded-full bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold inline-flex items-center gap-1">
             <Stethoscope className="w-3.5 h-3.5" />
-            <span>{loaded.kind === 'output' ? '中式输出红线排雷卡' : '听辨与拼写红线诊所'}</span>
+            <span>{loaded.kind === 'output' ? '常见中式表达纠错' : '听力拼写易错点练习'}</span>
           </span>
           {existingAtomProgress?.status === 'exempt_by_cat' && (
             <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[11px] font-bold">
-              CAT 已免修 · 自由复盘模式（不预设答案）
+              测试已达标 · 自由复习模式（不预设答案）
             </span>
           )}
           {existingAtomProgress?.status === 'mastered' && (
@@ -475,7 +475,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <div className="p-4 rounded-2xl bg-rose-500/8 border border-rose-500/30 space-y-1.5">
                 <div className="text-xs font-extrabold text-rose-700 dark:text-rose-300">
-                  ❌ 考场高频踩坑写法
+                  ❌ 常见错误写法
                 </div>
                 <div className="font-serif text-slate-800 dark:text-slate-100 leading-relaxed">
                   {activeDiagram.wrongExample}
@@ -601,7 +601,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                 }}
                 className="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold transition"
               >
-                看懂了，进入 {totalStep2Items} 题靶向排雷 →
+                看懂了，开始 {totalStep2Items} 题练习 →
               </button>
             </div>
           </div>
@@ -704,7 +704,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                     }`}
                   >
                     <div className="font-extrabold">
-                      {isOutputWrongRevealed ? '❌ 这题踩坑了，看精准解析：' : '✅ 排雷成功！'}
+                      {isOutputWrongRevealed ? '❌ 这题做错了，看看解析：' : '✅ 答对了！'}
                     </div>
                     <div className="text-slate-700 dark:text-slate-200">
                       {currentOutputQ.explanation}
@@ -919,7 +919,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                 onClick={() => void handleAdvanceStep2()}
                 className="px-6 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold"
               >
-                {itemIdx + 1 < totalStep2Items ? '下一题 →' : '完成诊所并沉淀规则卡 →'}
+                {itemIdx + 1 < totalStep2Items ? '下一题 →' : '完成练习并保存要点卡 →'}
               </button>
             </div>
           )}
@@ -936,10 +936,10 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
             <Sparkles className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-xl font-extrabold">微诊所闭环完成！</h3>
+            <h3 className="text-xl font-extrabold">本节练习完成！</h3>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
               本轮正确率 <strong className="font-mono text-emerald-600">{settledInfo.accuracy}%</strong> ·
-              状态已更新，7 天内不再重复推送同主题微回流。
+              状态已更新，7 天内不再重复推送同类提醒。
             </p>
           </div>
           <div className="flex flex-wrap justify-center gap-2.5 text-xs">
@@ -951,13 +951,13 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
                 className="px-3.5 py-2 rounded-xl bg-indigo-600/12 hover:bg-indigo-600/20 text-indigo-700 dark:text-indigo-300 font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
               >
                 <span>
-                  ✓ 已沉淀 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}规则巩固卡到复习牌组 · 去查看
+                  ✓ 已保存 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}要点巩固卡到复习本 · 去查看
                 </span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             ) : (
               <span className="px-3 py-1.5 rounded-xl bg-indigo-600/12 text-indigo-700 dark:text-indigo-300 font-bold">
-                ✓ 已沉淀 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}规则巩固卡到复习牌组
+                ✓ 已保存 {settledInfo.enrolledRules > 0 ? `${settledInfo.enrolledRules} 张新` : ''}要点巩固卡到复习本
               </span>
             )}
             {settledInfo.enrolledMissedWords > 0 &&
@@ -996,7 +996,7 @@ export const AtomUnitPlayer: React.FC<AtomUnitPlayerProps> = ({
               className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-1.5"
             >
               <Check className="w-4 h-4" />
-              <span>返回诊所总览</span>
+              <span>返回列表</span>
             </button>
           </div>
         </div>

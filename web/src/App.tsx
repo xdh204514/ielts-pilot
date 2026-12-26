@@ -127,7 +127,7 @@ const TOP_DESTINATIONS = [
     Icon: ListChecks,
     label: '今天',
     mobileLabel: '今天',
-    hint: '每日整块执行航行台（最小有效块 ≥ 15 分钟）',
+    hint: '每日整块学习计划（每次专注 15 分钟以上）',
   },
   {
     id: 'foundation' as const,
@@ -135,7 +135,7 @@ const TOP_DESTINATIONS = [
     Icon: BookOpen,
     label: '英语基础',
     mobileLabel: '英语基础',
-    hint: '词汇阶梯、听辨与句法诊所、真实语境输入',
+    hint: '分级词库、发音拼写与语法、真实语境输入',
   },
   {
     id: 'ielts' as const,
@@ -143,7 +143,7 @@ const TOP_DESTINATIONS = [
     Icon: Target,
     label: '雅思实战',
     mobileLabel: '雅思实战',
-    hint: '4D 定级体检与听说读写四科提纯工坊',
+    hint: '水平测试与听说读写四科练习',
   },
   {
     id: 'me' as const,
@@ -151,7 +151,7 @@ const TOP_DESTINATIONS = [
     Icon: User,
     label: '我的档案',
     mobileLabel: '我的档案',
-    hint: '能力总览、已入库复习牌组与错题诊断',
+    hint: '学习总览、复习本与错题本',
   },
 ];
 
@@ -298,8 +298,8 @@ export const App: React.FC = () => {
     await refreshPlan(true);
     notify(
       catProfile.mode === 'cat_assessed'
-        ? `🎯 定级已生效（估分 ${catProfile.estimatedBand}），已自动免修 ${exempted.length} 项达标诊所`
-        : '🌱 已切换为复健基础起步路线'
+        ? `🎯 水平测试已生效（估分 ${catProfile.estimatedBand}），${exempted.length} 项基础练习已标记达标`
+        : '🌱 已切换为基础起步路线'
     );
   };
 
@@ -411,7 +411,7 @@ export const App: React.FC = () => {
             <Compass className="w-6 h-6 text-blue-600 dark:text-blue-400" />
             <span>IELTS Pilot V8</span>
           </div>
-          <div className="text-sm text-slate-400">正在就绪英语底座与雅思实战本地数据包...</div>
+          <div className="text-sm text-slate-400">正在加载英语基础与雅思练习本地数据包...</div>
         </div>
       </div>
     );

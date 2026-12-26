@@ -99,7 +99,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
                 <Flame className="w-3.5 h-3.5 text-amber-500" />
                 <span>连续 {streakDays} 天</span>
               </span>
-              <span>· 已达标诊所 {masteredAtomsCount} 项</span>
+              <span>· 已完成专项 {masteredAtomsCount} 项</span>
               {liveDueCount > 0 && (
                 <span className="text-blue-600 dark:text-blue-400 font-bold">
                   · 到期复习 {liveDueCount} 张{liveDueConceptCount > 0 ? `（含 ${liveDueConceptCount} 巩固卡）` : ''}
@@ -272,8 +272,8 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
           className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-left space-y-1 transition"
         >
           <BookOpen className="w-4 h-4 text-blue-600" />
-          <div className="font-extrabold">词汇阶梯</div>
-          <div className="text-slate-500">快筛唤醒与三阶选词</div>
+          <div className="font-extrabold">分级词库</div>
+          <div className="text-slate-500">快速筛词与三档词表</div>
         </button>
         <button
           type="button"
@@ -281,8 +281,8 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
           className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-left space-y-1 transition"
         >
           <Stethoscope className="w-4 h-4 text-emerald-600" />
-          <div className="font-extrabold">听辨与句法诊所</div>
-          <div className="text-slate-500">红线排雷与百句树</div>
+          <div className="font-extrabold">发音、拼写与语法</div>
+          <div className="text-slate-500">拼写纠错、辨音与长难句</div>
         </button>
         <button
           type="button"
@@ -291,7 +291,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
         >
           <Target className="w-4 h-4 text-indigo-600" />
           <div className="font-extrabold">雅思实战</div>
-          <div className="text-slate-500">四科工坊与真题题库</div>
+          <div className="text-slate-500">听说读写四科练习</div>
         </button>
         <button
           type="button"
@@ -299,8 +299,8 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
           className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-500 text-left space-y-1 transition"
         >
           <User className="w-4 h-4 text-amber-600" />
-          <div className="font-extrabold">复习牌组</div>
-          <div className="text-slate-500">已入库 FSRS 蓄水池</div>
+          <div className="font-extrabold">复习本</div>
+          <div className="text-slate-500">已收录词卡与遗忘曲线复习</div>
         </button>
       </div>
     </div>

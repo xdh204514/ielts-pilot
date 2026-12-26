@@ -91,7 +91,7 @@ export const MonthlyReviewCardModal: React.FC<MonthlyReviewCardModalProps> = ({
               <span>{summary.monthLabel} · 月度成长复盘存图卡</span>
             </div>
             <div className="text-[11px] text-slate-500">
-              100% 本地真实学习数据生成 · FSRS 掌握与初筛秒认独立统计 · 支持一键存图
+              基于本地真实学习记录生成 · 已牢记词卡与已筛过熟词分开统计 · 支持一键存图
             </div>
           </div>
           <button

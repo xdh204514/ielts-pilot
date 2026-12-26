@@ -262,11 +262,11 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
     }
     if (right === activePassage.questions.length) {
       playSuccessDing();
-      onNotify(`🎉 考场盲听全对（${right}/${activePassage.questions.length}）！现已解锁四步精听复盘。`);
+      onNotify(`🎉 无字幕听题全对（${right}/${activePassage.questions.length}）！现已解锁四步精听复盘。`);
     } else {
       playErrorThud();
       onNotify(
-        `已交卷：${right}/${activePassage.questions.length} 题正确，已解锁四步精听（变速/单句循环/原文/微助教）！`
+        `已交卷：${right}/${activePassage.questions.length} 题正确，已解锁四步精听（变速/单句循环/原文/AI 讲解）！`
       );
     }
   };
@@ -298,7 +298,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
               <span>雅思听力 Part 3 / Part 4 连贯学术语段精听（{pack.totalPassages} 段 · {pack.totalQuestions} 题）</span>
             </div>
             <p className="text-slate-500">
-              严格区隔「考场盲听（隐藏原文与提示）」与「四步精听复盘（0.8x/1.0x/1.2x 变速 · 单句循环 · 错因解析 · 微助教）」。
+              严格区隔「无字幕做题（隐藏原文与提示）」与「四步精听复盘（0.8x/1.0x/1.2x 变速 · 单句循环 · 错因解析 · AI 讲解）」。
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -366,7 +366,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
                   onClick={() => setActivePassage(p)}
                   className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold"
                 >
-                  开始考场盲听 →
+                  开始无字幕听题 →
                 </button>
               </div>
             </div>
@@ -380,7 +380,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
   return (
     <div
       data-academic-listening-player={submitted ? 'review' : 'blind'}
-      data-lookup-source={`听力工坊 · ${activePassage.part.toUpperCase()}`}
+      data-lookup-source={`雅思听力 · ${activePassage.part.toUpperCase()}`}
       className="space-y-4"
     >
       {/* Top Bar: Mode Banner + Audio Controls */}
@@ -405,7 +405,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
                   : 'bg-blue-600/12 text-blue-700 dark:text-blue-300'
               }`}
             >
-              {submitted ? '🔬 四步精听复盘模式' : '🎧 考场盲听作答模式'}
+              {submitted ? '🔬 四步精听复盘模式' : '🎧 无字幕听题模式'}
             </span>
             <span className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-500 text-[11px] font-semibold">
               {activePassage.synthesisLabel}
@@ -501,7 +501,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
               className="px-3 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 font-bold inline-flex items-center gap-1"
             >
               <RotateCcw className="w-3.5 h-3.5" />
-              <span>重置再盲听一遍</span>
+              <span>重置再听一遍</span>
             </button>
           )}
         </div>
@@ -523,7 +523,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
         >
           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
             <span className="font-extrabold">
-              📜 逐句精听原文（点左侧喇叭单句精听/循环，点任意单词自动查词并记入单词护照）
+              📜 逐句精听原文（点左侧喇叭单句精听/循环，点任意单词即可查词并保存原句到复习本）
             </span>
             <span className="text-slate-400">共 {activePassage.script.length} 轮</span>
           </div>
@@ -557,7 +557,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
                     <div className="text-slate-800 dark:text-slate-100">
                       <LookupText
                         text={turn.text}
-                        sourceLabel={`听力工坊 · ${activePassage.part.toUpperCase()}`}
+                        sourceLabel={`雅思听力 · ${activePassage.part.toUpperCase()}`}
                       />
                     </div>
                   </div>
@@ -572,7 +572,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
       {submitted && gradedResults && (
         <div className="p-4 rounded-2xl border border-emerald-500/35 bg-emerald-50/60 dark:bg-emerald-950/20 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
           <div className="font-extrabold text-emerald-900 dark:text-emerald-200">
-            🎯 盲听成绩：{gradedResults.right} / {gradedResults.total} 题正确（四步精听：1. 盲听核对 → 2. 0.8x 听证据句 → 3. 核对干扰陷阱 → 4. 展开原文查词写护照）
+            🎯 本篇成绩：{gradedResults.right} / {gradedResults.total} 题正确（四步精听：1. 核对答案 → 2. 0.8x 听定位句 → 3. 核对干扰选项 → 4. 展开原文查词记生词）
           </div>
         </div>
       )}
@@ -688,7 +688,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
                       }
                       className="text-blue-600 dark:text-blue-400 font-bold hover:underline"
                     >
-                      {expandedReviewQ === q.questionId ? '收起详细解析' : '查看干扰陷阱与微助教'}
+                      {expandedReviewQ === q.questionId ? '收起详细解析' : '查看干扰解析与 AI 讲解'}
                     </button>
                   </div>
 
@@ -696,7 +696,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
                     <div>
                       <span className="font-extrabold text-slate-700 dark:text-slate-200">证据原句：</span>
                       <span className="italic text-slate-700 dark:text-slate-300">
-                        “<LookupText text={q.evidenceQuote} sourceLabel={`听力工坊 · ${activePassage.part.toUpperCase()}`} />”
+                        “<LookupText text={q.evidenceQuote} sourceLabel={`雅思听力 · ${activePassage.part.toUpperCase()}`} />”
                       </span>
                     </div>
                     <div className="text-amber-800 dark:text-amber-300">
@@ -737,7 +737,7 @@ export const AcademicListeningPanel: React.FC<AcademicListeningPanelProps> = ({
             onClick={() => void handleSubmit()}
             className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-extrabold shadow-sm"
           >
-            提交盲听答卷并进入四步精听复盘（已答 {answeredCount}/{activePassage.questions.length}）
+            提交答卷并进入四步精听复盘（已答 {answeredCount}/{activePassage.questions.length}）
           </button>
         </div>
       )}

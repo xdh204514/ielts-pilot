@@ -216,7 +216,7 @@ export const DrillAudioBar: React.FC<DrillAudioBarProps> = ({
                       #{idx + 1} · {cue.speaker}
                     </span>
                     <span className="text-slate-700 dark:text-slate-200 font-serif">
-                      {showTranscript ? cue.text : `（盲听句 #${idx + 1} · ${(cue.endSec - cue.startSec).toFixed(1)}s）`}
+                      {showTranscript ? cue.text : `（无字幕第 ${idx + 1} 句 · ${(cue.endSec - cue.startSec).toFixed(1)}s）`}
                     </span>
                   </div>
                   <div className="flex items-center gap-1 shrink-0">

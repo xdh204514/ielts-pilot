@@ -378,7 +378,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
     onNotify(
       res.created
         ? `已将「${word}」加入我的背词复习库（今日待复习已同步更新）`
-        : `「${word}」已在复习库，已将本次偶遇原句记入单词护照！`
+        : `「${word}」已在复习本中，已保存本次原文例句！`
     );
   };
 
@@ -586,7 +586,7 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
                     data-lookup-passport-toast="true"
                     className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 rounded-xl px-3 py-2"
                   >
-                    🛂 单词护照已自动收录本次偶遇原句（共 {passportRecordedCount} / 5 条语境）
+                    📖 已自动保存本次原文例句（共 {passportRecordedCount} / 5 条记录）
                   </div>
                 )}
 

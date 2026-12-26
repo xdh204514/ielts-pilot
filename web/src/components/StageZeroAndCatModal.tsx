@@ -167,8 +167,8 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
       msg: isCorrect
         ? '回答准确！难度自适应上调 →'
         : isUnsure
-          ? '已标记不确定，自适应回调基础阶梯'
-          : '本题未命中，已记录维度诊断',
+          ? '已标记不确定，自动调整到基础题'
+          : '本题未答对，已记录当前水平',
     });
 
     window.setTimeout(() => {
@@ -198,8 +198,8 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
               {mode === 'guide'
                 ? '📖 雅思算分与田忌赛马配分指南'
                 : mode === 'cat_quiz'
-                  ? `🧭 4D CEFR 自适应摸底 · 第 ${catProgress.current} / ${catProgress.totalLabel} 题`
-                  : '🎯 四维定级诊断与诊所免修方案'}
+                  ? `🧭 四项水平测试 · 第 ${catProgress.current} / ${catProgress.totalLabel} 题`
+                  : '🎯 四项水平测试结果与学习建议'}
             </div>
           </div>
           <button
@@ -215,7 +215,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
           {mode === 'guide' && stageZeroGuide && (
             <div className="space-y-4">
               <div className="flex flex-wrap gap-1.5 text-xs">
-                {(['四科题型与时间', '0.25 进位与田忌赛马', '高频避坑红线'] as const).map((lbl, idx) => (
+                {(['四科题型与时间', '0.25 进位与提分策略', '常见丢分点'] as const).map((lbl, idx) => (
                   <button
                     key={lbl}
                     type="button"
@@ -318,7 +318,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                   }}
                   className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-bold"
                 >
-                  跳过测评，直接从复健层起步
+                  跳过测评，直接从基础层起步
                 </button>
                 <button
                   type="button"
@@ -328,7 +328,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                   }}
                   className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-extrabold"
                 >
-                  开始 3 分钟 4D CAT 定级 →
+                  开始 3 分钟四项水平测试 →
                 </button>
               </div>
             </div>
@@ -453,8 +453,8 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                     优先补强维度：<strong>{DIMENSION_LABELS[generatedProfile.weakestDimension]}</strong>
                   </div>
                   <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/25 text-xs text-indigo-800 dark:text-indigo-200">
-                    🎯 已达标的 <strong>{generatedProfile.exemptedAtomIds.length}</strong> 个基础诊所微单元将直接标记为{' '}
-                    <code className="font-mono">exempt_by_cat</code> 免修（仍可随时手动重练，不占用「今天」主线）。
+                    🎯 已达标的 <strong>{generatedProfile.exemptedAtomIds.length}</strong> 项基础专项练习将自动标记为{' '}
+                    <strong>测试已达标</strong>（仍可随时手动重练，不占用「今天」学习计划）。
                   </div>
                 </div>
               </div>
@@ -473,7 +473,7 @@ export const StageZeroAndCatModal: React.FC<StageZeroAndCatModalProps> = ({
                   }}
                   className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs"
                 >
-                  应用定级并写入诊所免修 →
+                  保存测试结果并应用计划 →
                 </button>
               </div>
             </div>

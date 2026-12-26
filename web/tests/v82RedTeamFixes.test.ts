@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import React, { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { buildClinicHash, buildDeckHash, parseHashRoute } from '../src/app/Router';
 import {
   addOrGetFsrsCard,
@@ -397,7 +397,7 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     await flushUi();
     expect(host!.querySelector('[data-vocab-topic-filter="true"]')).toBeTruthy();
     const ladderTabBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('三阶词表')
+      b.textContent?.includes('分级词表')
     );
     await act(async () => {
       ladderTabBtn!.click();
@@ -415,9 +415,9 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     await flushUi();
     expect(host!.querySelector('[data-foundation-guide-card="vocab"]')).toBeNull();
 
-    // Click "+25 入复习库" -> updates live enrolled badge and shows Go-to-Deck banner
+    // Click "+25 加入复习" -> updates live enrolled badge and shows Go-to-Deck banner
     const enrollBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('+25 入复习库')
+      b.textContent?.includes('+25 加入复习')
     );
     expect(enrollBtn).toBeTruthy();
     await act(async () => {
@@ -426,13 +426,13 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     await flushUi();
 
     expect(host!.querySelector('[data-unit-enrolled-badge="rv_ngsl_a2_01"]')?.textContent).toContain(
-      '已入复习库 1'
+      '已加入复习 1'
     );
     const banner = host!.querySelector('[data-enroll-feedback-banner="true"]');
     expect(banner).toBeTruthy();
 
     const goDeckBtn = Array.from(banner!.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('去复习牌组开背')
+      b.textContent?.includes('去复习本开背')
     );
     expect(goDeckBtn).toBeTruthy();
     await act(async () => {
@@ -597,7 +597,7 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     await flushUi();
 
     // Step 1: plain-Chinese step labels & clean English-only TTS button preserved
-    expect(host!.textContent).toContain('1. 先看避坑口诀');
+    expect(host!.textContent).toContain('1. 要点速览');
     expect(host!.querySelector('[data-clinic-diagram-speak="true"]')).toBeTruthy();
     const speakText = extractSpeakableEnglishFromDiagram(
       'thirTEEN（尾重读+长 /iː/）vs THIRty（首重读+短 /i/）；统一记 £13.50 / $45 / 9.30 a.m.'
@@ -611,7 +611,7 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
 
     // Advance to Step 2
     const enterStep2 = Array.from(host!.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('进入 1 题靶向排雷')
+      b.textContent?.includes('开始 1 题练习')
     );
     expect(enterStep2).toBeTruthy();
     await act(async () => {
@@ -645,7 +645,7 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
 
     // Finish into Step 3 settlement -> click both deep-link pills
     const finishBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('完成诊所并沉淀规则卡')
+      b.textContent?.includes('完成练习并保存要点卡')
     );
     expect(finishBtn).toBeTruthy();
     await act(async () => {
@@ -734,5 +734,89 @@ describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
     );
 
     injectLookupDictForTests(null);
+  });
+
+  it('V8.2.8 Plain-Chinese UI & Clinic Peer Tabs: removes redundant back button, removes duplicate phonetics CTA, and renders standalone syllable & stress headings', async () => {
+    const phoneticsPack = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'public/packs/v8/clinic_phonetics.json'), 'utf-8')
+    );
+    const spellingPack = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'public/packs/v8/clinic_spelling_units.json'), 'utf-8')
+    );
+    const outputPack = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'public/packs/v8/clinic_output_cards.json'), 'utf-8')
+    );
+
+    const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input) => {
+      const url = String(input);
+      if (url.includes('clinic_phonetics.json')) {
+        return new Response(JSON.stringify(phoneticsPack), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      if (url.includes('clinic_spelling_units.json')) {
+        return new Response(JSON.stringify(spellingPack), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      if (url.includes('clinic_output_cards.json')) {
+        return new Response(JSON.stringify(outputPack), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+      }
+      return new Response('', { status: 404 });
+    });
+
+    await act(async () => {
+      root!.render(
+        React.createElement(FoundationHubView, {
+          tab: 'clinic',
+          sub: 'overview',
+          onSelectTab: () => {},
+          onOpenClinicAtom: () => {},
+          onSelectFausaAct: () => {},
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi();
+
+    // Clean plain-Chinese peer tabs & zero jargon
+    expect(host!.textContent).toContain('发音、拼写与语法');
+    expect(host!.textContent).toContain('拼写与表达纠错');
+    expect(host!.textContent).toContain('辨音与音节规律');
+    expect(host!.textContent).not.toContain('红线诊所总览');
+    expect(host!.textContent).not.toContain('排雷急救箱');
+    expect(host!.textContent).not.toContain('进入辨音与重音诊所');
+
+    // Switch to peer tab "辨音与音节规律" -> NO redundant "返回诊所总览" button
+    const phoneticsTab = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('辨音与音节规律')
+    );
+    expect(phoneticsTab).toBeTruthy();
+    await act(async () => {
+      phoneticsTab!.click();
+    });
+    await flushUi();
+    expect(host!.textContent).not.toContain('返回诊所总览');
+    expect(host!.textContent).not.toContain('返回列表');
+
+    // Open syllable & stress tab -> standalone headings (NO dangling "第二部分")
+    const rulesBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('音节拼读与重音规律')
+    );
+    expect(rulesBtn).toBeTruthy();
+    await act(async () => {
+      rulesBtn!.click();
+    });
+    await flushUi();
+    expect(host!.textContent).toContain('听音拼词：4 条音节底层原理');
+    expect(host!.textContent).toContain('读准重音：4 条多音节重音规律');
+    expect(host!.textContent).not.toContain('第二部分');
+
+    fetchSpy.mockRestore();
   });
 });

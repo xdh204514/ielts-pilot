@@ -133,7 +133,7 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
       setMigrationInput('');
       onPlanUpdated();
       onNotify(
-        `进度合并恢复完成：${res.cardsRestored} 张卡片 · ${res.atomsRestored} 项诊所进度 · ${res.takesRestored} 段录音！`
+        `进度合并恢复完成：${res.cardsRestored} 张复习卡 · ${res.atomsRestored} 项专项进度 · ${res.takesRestored} 段录音！`
       );
     } catch (err) {
       onNotify('恢复写入失败：' + (err instanceof Error ? err.message : String(err)));
@@ -245,11 +245,11 @@ export const DataBackupPanel: React.FC<DataBackupPanelProps> = ({ onPlanUpdated,
               <div className="font-bold text-slate-800 dark:text-slate-100">将按最新时间戳智能合并：</div>
               <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
                 <li>
-                  <strong>{pendingRestorePreview.cardsCount}</strong> 张 FSRS 记忆卡片（含词根/规则卡）
+                  <strong>{pendingRestorePreview.cardsCount}</strong> 张复习卡（含词根/要点卡）
                 </li>
                 <li>
-                  <strong>{pendingRestorePreview.atomsCount}</strong> 项诊所进度与{' '}
-                  <strong>{pendingRestorePreview.screeningCount}</strong> 条快筛词记录
+                  <strong>{pendingRestorePreview.atomsCount}</strong> 项专项进度与{' '}
+                  <strong>{pendingRestorePreview.screeningCount}</strong> 条筛词记录
                 </li>
                 <li>
                   <strong>{pendingRestorePreview.takesCount}</strong> 段口语与跟读录音（含音频{' '}

@@ -53,8 +53,8 @@ const PROFILE_TABS: Array<{
   label: string;
 }> = [
   { id: 'overview', Icon: BarChart3, label: '能力总览' },
-  { id: 'deck', Icon: Brain, label: '复习牌组' },
-  { id: 'mistakes', Icon: AlertCircle, label: '错题诊断' },
+  { id: 'deck', Icon: Brain, label: '复习本' },
+  { id: 'mistakes', Icon: AlertCircle, label: '错题本' },
 ];
 
 const DIM_LABELS: Record<string, string> = {
@@ -159,7 +159,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
           {/* Top-right Monthly Review Card trigger (V8.2 §9 Phase 3, zero extra tabs) */}
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-xs text-slate-500">
-              确定性本地档案 · 实时统计连击、FSRS 掌握、诊所进度与时光机裸测
+              本地学习档案 · 实时统计连击天数、复习进度、专项完成情况与阶段对比记录
             </div>
             <button
               type="button"
@@ -181,21 +181,21 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
               </div>
             </div>
             <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <div className="text-slate-500">FSRS 稳固掌握 (≥21d)</div>
+              <div className="text-slate-500">已牢记词卡 (≥21天)</div>
               <div className="text-2xl font-extrabold font-mono text-emerald-600 mt-1">
                 {masteredFsrsCount}
               </div>
               <div className="text-[11px] text-slate-400">已入库共 {allCards.length} 张</div>
             </div>
             <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <div className="text-slate-500">初筛秒认跳过（独立统计）</div>
+              <div className="text-slate-500">已筛过熟词（独立统计）</div>
               <div className="text-2xl font-extrabold font-mono text-slate-700 dark:text-slate-200 mt-1">
                 {screenedKnownCount}
               </div>
-              <div className="text-[11px] text-slate-400">不混算入 FSRS 掌握率</div>
+              <div className="text-[11px] text-slate-400">不计入复习本牢记数</div>
             </div>
             <div className="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
-              <div className="text-slate-500">诊所已达标 / 免修</div>
+              <div className="text-slate-500">专项已完成 / 已达标</div>
               <div className="text-2xl font-extrabold font-mono text-indigo-600 mt-1">
                 {masteredAtomsCount}
               </div>
@@ -206,7 +206,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
             <div className="lg:col-span-6 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-4">
               <div className="flex items-center justify-between">
-                <div className="text-base font-extrabold">4D CEFR 能力画像</div>
+                <div className="text-base font-extrabold">四项能力水平评估</div>
                 <span className="px-2.5 py-1 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 text-xs font-mono font-bold">
                   估分 {profile?.catProfile?.estimatedBand || '未定级'}
                 </span>
@@ -238,7 +238,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                   })}
                 </div>
               ) : (
-                <p className="text-xs text-slate-500">完成 3 分钟 4D CAT 定级后可生成四维画像并自动免修达标诊所。</p>
+                <p className="text-xs text-slate-500">完成 3 分钟四项水平测试后可查看各项评估，并自动把已达标的基础项标为已达标。</p>
               )}
 
               <div className="flex flex-wrap gap-2">
@@ -248,7 +248,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
                   className="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold inline-flex items-center gap-1.5"
                 >
                   {profile?.catProfile ? <RotateCcw className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                  <span>{profile?.catProfile ? '重新 4D 定级' : '开始 3 分钟定级'}</span>
+                  <span>{profile?.catProfile ? '重新做水平测试' : '开始 3 分钟测试'}</span>
                 </button>
                 <button
                   type="button"
@@ -311,7 +311,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
       )}
 
       {section === 'deck' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载复习牌组...</div>}>
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载复习本...</div>}>
           <FsrsView
             profile={profile}
             initialSubView="review"
@@ -326,7 +326,7 @@ export const MeHubView: React.FC<MeHubViewProps> = ({
       )}
 
       {section === 'mistakes' && (
-        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载错题诊断...</div>}>
+        <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载错题本...</div>}>
           <FsrsView
             profile={profile}
             initialSubView="mistakes"

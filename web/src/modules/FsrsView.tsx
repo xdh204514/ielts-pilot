@@ -69,7 +69,7 @@ const CARD_TYPE_LABELS: Record<FsrsCardTypeV8, string> = {
   spell: '听力拼写',
   colloc: '固定搭配',
   root: '词根家族',
-  rule: '诊所规则',
+  rule: '语法与拼写要点',
   sentence: '长难句',
 };
 
@@ -535,7 +535,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       await setAtomCooldown(sig.atomId, sig.targetRoute === 'paraphrase' ? 'vocab' : 'clinic', 7);
       setReflowRefreshTick((t) => t + 1);
       onPlanUpdated?.();
-      onNotify('已静音该项错因回流 7 天');
+      onNotify('已暂停该项错题提醒 7 天');
     };
     const handleJumpSignal = (sig: AtomWeakSignal) => {
       if (sig.targetRoute === 'paraphrase') {
@@ -555,7 +555,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
-                🩺 高信噪比错因回流诊断（近 14 天实时衰减）
+                🩺 近期常错重点推荐（近 14 天统计）
               </h2>
               <p className="text-slate-600 dark:text-slate-300 mt-0.5">
                 触发条件：7 天衰减权 ≥ 1.8 且跨 ≥ 2 天或 ≥ 2 题 · 每日最多推送 1 条 · 完成后或静音进入 7 天冷却 ·{' '}
@@ -569,7 +569,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
           {activeSignals.length === 0 ? (
             <div className="p-3 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 text-slate-500">
-              近 14 天暂无触发高信噪比回流的错因信号（单次偶发手滑不会触发打断）。
+              近 14 天暂无高频重复出错项（偶尔错一次不会打扰你）。
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -605,7 +605,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                           }`}
                         >
                           {sig.eligibleForReflow
-                            ? '已达回流阈值'
+                            ? '建议重点复习'
                             : sig.inCooldown
                               ? `冷却中 · 剩 ${remainDays} 天`
                               : '观察中（未达阈值）'}
@@ -613,7 +613,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                       </div>
                       <div className="text-[11px] text-slate-500 font-mono">
                         衰减权 {sig.decayedWeight.toFixed(2)} / 1.80 · 跨 {sig.distinctDays} 天 · 涉 {sig.distinctItems} 题 ·{' '}
-                        {sig.targetRoute === 'paraphrase' ? '路由：同义替换网' : '路由：专项微诊所'}
+                        {sig.targetRoute === 'paraphrase' ? '去向：同义替换库' : '去向：对应专项练习'}
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -622,7 +622,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                         onClick={() => handleJumpSignal(sig)}
                         className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold"
                       >
-                        {sig.targetRoute === 'paraphrase' ? '前往同义替换网 →' : '打开对应微诊所 →'}
+                        {sig.targetRoute === 'paraphrase' ? '前往同义替换库 →' : '打开对应专项练习 →'}
                       </button>
                       {!sig.inCooldown && (
                         <button
@@ -643,9 +643,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold">错题诊断记录（近 100 条）</h2>
+            <h2 className="text-base sm:text-lg font-extrabold">错题记录（近 100 条）</h2>
             <p className="text-xs text-slate-500">
-              高置信客观错因经 7 天指数衰减驱动诊所精准补漏；synonym_paraphrase 专回同义替换网
+              系统会自动归纳近期反复出错的类型，帮你直达对应的专项练习或同义替换库。
             </p>
           </div>
           <span className="text-xs font-mono text-slate-500">共 {(mistakes || []).length} 条</span>
@@ -653,7 +653,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
         {(mistakes || []).length === 0 ? (
           <div className="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs sm:text-sm text-slate-500">
-            目前暂无错题记录。练习听力盲打、阅读定位或微诊所后，高置信错因会自动沉淀到这里。
+            目前暂无错题记录。做完听力听写、阅读练习或拼写专项后，错题会自动记到这里。
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -728,7 +728,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
             </div>
           </div>
           <div>
-            <div className="text-slate-500 text-xs">已入库牌组</div>
+            <div className="text-slate-500 text-xs">复习本总数</div>
             <div className="text-xl font-extrabold font-mono">{deckOverview.total}</div>
           </div>
           <div>
@@ -738,7 +738,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
             </div>
           </div>
           <div>
-            <div className="text-slate-500 text-xs">初筛秒认跳过（独立口径）</div>
+            <div className="text-slate-500 text-xs">已筛过熟词（独立统计）</div>
             <div className="text-xl font-extrabold font-mono text-slate-600 dark:text-slate-300">
               {screenedKnownCount}
             </div>
@@ -772,7 +772,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
               onClick={onGoVocabLadder}
               className="px-3.5 py-2 rounded-xl bg-blue-600/10 hover:bg-blue-600/15 text-blue-700 dark:text-blue-300 text-xs font-bold transition"
             >
-              去「词汇阶梯」筛词入库 →
+              去「分级词库」挑词加入 →
             </button>
           )}
         </div>
@@ -817,12 +817,12 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
               <div className="text-3xl">{deckOverview.total === 0 ? '🌱' : '✅'}</div>
               <div className="text-base font-extrabold">
                 {deckOverview.total === 0
-                  ? '你的复习牌组还是空的'
+                  ? '你的复习本还是空的'
                   : '今日到期卡片已全部清空！'}
               </div>
               <p className="text-xs sm:text-sm text-slate-500 max-w-md mx-auto">
                 {deckOverview.total === 0
-                  ? '先去「英语基础 → 词汇阶梯」用 30 秒快筛唤醒器捞出遗忘词，或完成 1 个微诊所自动沉淀巩固卡。'
+                  ? '先去「英语基础 → 分级词库」筛选生词加入复习本，或做 1 节拼写与表达纠错练习自动保存要点卡。'
                   : `下次复习预计在：${formatNextDueLabel(deckOverview.nextDueMs, nowCutoff)}`}
               </p>
               <div className="flex flex-wrap justify-center gap-2 pt-2">
@@ -832,7 +832,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     onClick={onGoVocabLadder}
                     className="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold"
                   >
-                    去词汇阶梯筛词加卡
+                    去分级词库选词加入
                   </button>
                 )}
                 {deckOverview.total > 0 && (
@@ -1064,7 +1064,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     {liveSyllables && (
                       <span
                         data-fsrs-syllables-back="true"
-                        title="按音节切拍拼写脚手架（大写表示主重读音节）"
+                        title="按音节拆分记忆拼写（大写表示主重读音节）"
                         className="text-xs px-2 py-0.5 rounded-md bg-violet-500/10 border border-violet-500/25 text-violet-700 dark:text-violet-300 font-mono font-bold"
                       >
                         ✂️ {liveSyllables}
@@ -1111,7 +1111,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                       className="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-500/25 text-xs space-y-1"
                     >
                       <div className="font-extrabold text-indigo-700 dark:text-indigo-300">
-                        🧬 词根构词脚手架：
+                        🧬 词根拆解：
                         {liveRootInfo
                           ? `${liveRootInfo.root}（${liveRootInfo.meaningZh}）· ${liveRootInfo.formula}`
                           : currentCard.snapshot.rootFormula}
@@ -1120,7 +1120,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                         (currentCard.snapshot.rootSiblings &&
                           currentCard.snapshot.rootSiblings.length > 0)) && (
                         <div className="text-slate-600 dark:text-slate-300">
-                          同根高频亲戚：
+                          同根高频词：
                           {(liveRootInfo?.siblings && liveRootInfo.siblings.length > 0
                             ? liveRootInfo.siblings
                             : currentCard.snapshot.rootSiblings || []
@@ -1137,7 +1137,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                        <span>🛂 单词护照</span>
+                        <span>📖 例句记录</span>
                         {currentCard.snapshot.encounters && currentCard.snapshot.encounters.length > 0 && (
                           <span className="px-1.5 py-0.5 rounded bg-blue-600/10 text-blue-700 dark:text-blue-300 font-mono text-[10px]">
                             {currentCard.snapshot.encounters.length} / 5 语境
@@ -1181,7 +1181,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                       </div>
                     ) : (
                       <div className="text-[11px] text-slate-500">
-                        在阅读、听力、词根或 BYOC 语料台查词/加词命中本词时，会自动追加真实偶遇原句（最多保留最近 5 条）。
+                        在阅读、听力、词根或导入的文章里查词/收词时，会自动把原句存到这里（最多保留最近 5 条）。
                       </div>
                     )}
 
@@ -1222,7 +1222,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                                 await updateCardMySentence(currentCard.cardId, mySentenceDraft);
                                 onNotify(
                                   mySentenceDraft.trim()
-                                    ? `已保存「${currentCard.snapshot.word}」的自造例句至单词护照！`
+                                    ? `已保存「${currentCard.snapshot.word}」的自造例句！`
                                     : '已清空该词的自造例句。'
                                 );
                                 setShowMySentenceEditor(false);
@@ -1339,7 +1339,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
           {filteredDeckCards.length === 0 ? (
             <div className="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
-              当前筛选下没有已入库卡片。去「英语基础 → 词汇阶梯」挑选并加入复习牌组。
+              当前筛选下没有已收录卡片。去「英语基础 → 分级词库」挑选并加入复习本。
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -1415,7 +1415,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                         }}
                         className="text-[11px] font-bold text-blue-600 dark:text-blue-400 inline-flex items-center gap-1 hover:underline"
                       >
-                        <span>{isExpanded ? '收起单词护照' : '护照语境 / 造句'}</span>
+                        <span>{isExpanded ? '收起例句记录' : '例句记录 / 造句'}</span>
                         {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                       </button>
                     </div>

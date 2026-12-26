@@ -59,7 +59,7 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
 
   const handleStartLoop = async () => {
     if (currentWords < 40) {
-      onNotify('请先完成初稿正文，再开启二稿改写闭环');
+      onNotify('请先完成初稿正文，再开始二稿修改对比');
       return;
     }
     let harperHints: HarperGrammarHint[] = [];
@@ -129,7 +129,7 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
       setLoopOpen(false);
       onSettled(res.draftV2.content, res.star3Lit);
       if (res.star3Lit && lessonId) {
-        onNotify(`🎉 已保存一稿与二稿并完成改写闭环，${lessonId} 点亮第 3★！`);
+        onNotify(`🎉 已保存初稿与修改稿对比，${lessonId} 点亮第 3★！`);
       } else {
         onNotify('已保存一稿 (v1) 与二稿 (v2)！可在「我的档案 → 错题本」并排对比改写差异。');
       }
@@ -145,7 +145,7 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="space-y-0.5">
           <div className="font-extrabold text-indigo-900 dark:text-indigo-200">
-            ✍️ 二稿改写闭环（逐句消缺 · 保存 v1/v2 对比{lessonId ? ' · 3★ 作业必做' : ''}）
+            ✍️ 二稿修改对比（逐句改错 · 保存初稿/修改稿对比{lessonId ? ' · 3★ 作业必做' : ''}）
           </div>
           <div className="text-xs text-slate-600 dark:text-slate-400">
             按「语法错误 &gt; 重复用词 &gt; 缺少衔接 &gt; 句子过长」提取最多 5 句逐句升级。
@@ -166,14 +166,14 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
             onClick={() => void handleStartLoop()}
             className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition"
           >
-            {open ? '重新扫描初稿' : '开启改写闭环'}
+            {open ? '重新检查初稿' : '开始二稿修改'}
           </button>
         </div>
       </div>
 
       {doneBanner && (
         <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-800 dark:text-emerald-200 text-xs font-bold">
-          ✓ 本篇已完成二稿改写闭环（一稿与二稿均已存档，可在「我的档案 → 错题本」查看并排差异高亮）。
+          ✓ 本篇已完成二稿修改对比（初稿与修改稿均已存档，可在「我的档案 → 错题本」查看并排差异高亮）。
         </div>
       )}
 
@@ -182,7 +182,7 @@ export const WritingRevisionLoopPanel: React.FC<WritingRevisionLoopPanelProps> =
           {items.length === 0 ? (
             <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2.5 text-xs">
               <div className="text-emerald-700 dark:text-emerald-300 font-bold">
-                ✓ 本地自检未发现硬伤！请从下方初稿中自选 1 句进行表达升级，完成改写后即可结算并计 3★：
+                ✓ 本地检查未发现明显硬伤！请从下方初稿中自选 1 句润色升级，完成修改后即可保存并计 3★：
               </div>
               <div className="space-y-1.5 max-h-52 overflow-y-auto pr-1">
                 {splitEssayIntoSentences(v1Snapshot).map((sp) => (

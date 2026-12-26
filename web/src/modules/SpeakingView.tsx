@@ -194,7 +194,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
         key: 'part2',
         label: '第一段 · Part 2 个人话题独白 (限时 120 秒自动停录)',
         promptText: currentTopic.cueCard,
-        hint: '看着上方关键词白板自然脱稿讲述，注意回忆过去经历时使用过去时态',
+        hint: '看着上方关键词提示自然不看稿讲述，注意回忆过去经历时使用过去时态',
         maxSec: 120,
       },
       {
@@ -713,7 +713,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                   }}
                   className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold"
                 >
-                  🎙️ 开始脱稿模考录音 →
+                  🎙️ 开始模拟口语录音 →
                 </button>
               </div>
             </div>
@@ -774,7 +774,7 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
                     onClick={() => setShowHiddenNotes((v) => !v)}
                     className="text-blue-600 dark:text-blue-400 font-semibold"
                   >
-                    {showHiddenNotes ? '收起参考思路 ▲' : '展开参考思路与地道词伙 ▼'}
+                    {showHiddenNotes ? '收起参考思路 ▲' : '展开参考思路与常用搭配 ▼'}
                   </button>
                 </div>
                 {showHiddenNotes && (

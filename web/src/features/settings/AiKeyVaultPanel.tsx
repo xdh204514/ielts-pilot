@@ -45,7 +45,7 @@ export const AiKeyVaultPanel: React.FC<AiKeyVaultPanelProps> = ({ onNotify }) =>
           个人大模型 API 密钥配置（高级可选）
         </div>
         <p className="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-          不配密钥也完全不影响刷课、离线查词、教案大白话深讲与网页 AI 剪贴板复盘。若你拥有个人模型密钥或本地 Ollama，配置后可在课内助教追问、写作批改与档案复盘中一键直连调用。密钥与备份文件物理隔离，绝不会被导出泄露。
+          不配密钥也完全不影响正常学习、离线查词、离线解析与网页 AI 剪贴板复盘。若你拥有个人模型密钥或本地 Ollama，配置后可在课内 AI 讲解、写作批改与档案复盘中一键直连调用。密钥与备份文件物理隔离，绝不会被导出泄露。
         </p>
       </div>
 

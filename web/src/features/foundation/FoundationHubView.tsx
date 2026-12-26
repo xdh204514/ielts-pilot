@@ -89,54 +89,54 @@ const TAB_GUIDE_CONTENT: Record<
   }
 > = {
   vocab: {
-    headline: '词汇阶梯怎么用？3 步看懂入口与后果',
+    headline: '分级词库怎么用？3 步看懂怎么选词和复习',
     steps: [
       {
-        title: '① 选词入库（二选一）',
-        body: '「⚡ 先筛再收」只看英文秒过熟词，仅把不熟词送进复习库；「+25 入复习库」跳过筛选，直接批量加入本组词。',
+        title: '① 选词加入复习（二选一）',
+        body: '「⚡ 先筛再收」只看英文快速跳过认识的词，只把不熟的加入复习本；「+25 加入复习」跳过筛选，直接批量加入本组词。',
       },
       {
-        title: '② 词根 / 同义 / 短语搭配',
-        body: '把孤立词按词根家族、英英同义替换与写作/口语短语搭配连成网（同义与搭配页支持按 9 大话题筛选）。',
+        title: '② 词根 / 同义替换 / 短语搭配',
+        body: '把零散单词按词根、英英同义替换与写作/口语常用搭配串起来记（同义替换与短语搭配支持按 9 大话题筛选）。',
       },
       {
         title: '③ 加入之后去哪了？',
-        body: '所有收录的词卡都会汇总到「我的档案 → 复习牌组」，按遗忘曲线自动排期提醒，可随时查看或撤回。',
+        body: '所有收录的词卡都会汇总到「我的档案 → 复习本」，按遗忘曲线自动安排复习时间，可随时查看或撤回。',
       },
     ],
     showColorLegend: true,
   },
   clinic: {
-    headline: '听辨与句法诊所怎么用？按痛点 5 分钟精准修补',
+    headline: '发音、拼写与语法怎么用？挑薄弱项 5 分钟针对练',
     steps: [
       {
-        title: '① 对症挑微单元',
-        body: '涵盖 6 个拼写红线、14 组辨音重音、5 张中式输出排雷卡和 100 句长难句剥壳树，不必按顺序全做。',
+        title: '① 按薄弱项挑选',
+        body: '包含 6 组拼写易错点、5 组常见中式表达纠错、14 组辨音与 8 条音节重音规律，以及 100 句长难句拆解，不必按顺序全做。',
       },
       {
-        title: '② 5 分钟三步闭环',
-        body: '点开即练「1 屏图解 → 6~8 题靶向练 → 结算巩固」；CAT 定级已达标的项会标为免修，仍可随时重练。',
+        title: '② 5 分钟三步练习',
+        body: '点开即练「先看要点 → 6~8 题练习 → 总结入库」；水平测试已达标的项会标为已达标，仍可随时重练。',
       },
       {
-        title: '③ 通关后会怎样？',
-        body: '自动把 1~2 张规则卡送入「复习牌组」防遗忘，并让该类错因进入 7 天冷却，不再反复推送打扰。',
+        title: '③ 练完后会怎样？',
+        body: '自动把 1~2 张要点巩固卡加入「复习本」防遗忘，并让该类错题在 7 天内不再反复提醒打扰。',
       },
     ],
   },
   immersion: {
-    headline: '真实语境输入怎么用？边看剧/读原版边攒个人词库',
+    headline: '真实语境输入怎么用？边看剧、读文章边攒生词',
     steps: [
       {
-        title: '① 选择真实语料',
-        body: '在《走遍美国》精听跟读，或在「BYOC 语料台」粘贴自己的英文文章/邮件，离线自动筛出生词。',
+        title: '① 选择真实材料',
+        body: '在《走遍美国》精听跟读，或在「导入自己的文章」粘贴英文文章或字幕，离线自动标出生词。',
       },
       {
         title: '② 点词即查即收',
-        body: '台词、文章中点任意英文词即可离线看释义、听发音，一键收录到复习库。',
+        body: '台词和文章里点任意英文词都能离线看释义、听发音，一键加入复习本。',
       },
       {
         title: '③ 收录后会怎样？',
-        body: '系统会自动把当前原句记入该词的「单词护照」（最多保留 5 条真实出处），复习翻面时一目了然。',
+        body: '系统会自动把当前原句存进该词的「例句记录」（最多保留 5 条真实出处），复习翻面时一眼就能回想起语境。',
       },
     ],
   },
@@ -148,9 +148,9 @@ const FOUNDATION_TABS: Array<{
   label: string;
   desc: string;
 }> = [
-  { id: 'vocab', Icon: BookOpen, label: '词汇阶梯', desc: 'NGSL→NAWL 三阶选词进水口 · 快筛唤醒 · 词根 · 同义 · 词伙' },
-  { id: 'clinic', Icon: Stethoscope, label: '听辨与句法诊所', desc: '6 拼写红线 · 14 组辨音与重音卡 · 百句剥壳树 · 5 排雷卡' },
-  { id: 'immersion', Icon: Headphones, label: '真实语境输入', desc: '《走遍美国》情景剧场 · 个人英文书签库 · BYOC 语料吸收台' },
+  { id: 'vocab', Icon: BookOpen, label: '分级词库', desc: '三档词表 · 快速筛词 · 词根记词 · 同义替换 · 短语搭配' },
+  { id: 'clinic', Icon: Stethoscope, label: '发音、拼写与语法', desc: '拼写与表达纠错 · 辨音与音节规律 · 100 句长难句拆解' },
+  { id: 'immersion', Icon: Headphones, label: '真实语境输入', desc: '《走遍美国》情景对话 · 导入自己的文章 · 个人英文书签' },
 ];
 
 /**
@@ -423,7 +423,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 核心词（阅读/听力词）
               </span>
               <span className={`px-2 py-0.5 rounded-full border font-semibold ${SEMANTIC_TOKENS.collocation.badgeCls}`}>
-                固定搭配（写作/口语词伙）
+                固定搭配（写作/口语短语）
               </span>
             </div>
           )}
@@ -437,9 +437,9 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
             <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold gap-0.5">
               {(
                 [
-                  { id: 'ladder', label: '三阶词表' },
-                  { id: 'screener', label: '⚡ 30秒快筛' },
-                  { id: 'roots', label: '🧬 45词根工坊' },
+                  { id: 'ladder', label: '分级词表' },
+                  { id: 'screener', label: '⚡ 快速筛词' },
+                  { id: 'roots', label: '🧬 45 词根记词' },
                   { id: 'paraphrase', label: '336 同义替换' },
                   { id: 'collocations', label: '304 短语搭配' },
                 ] as const
@@ -459,7 +459,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               {screenedKnownCount > 0 && (
                 <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-mono font-bold text-slate-600 dark:text-slate-300">
-                  已快筛跳过 {screenedKnownCount} 词
+                  已筛过熟词 {screenedKnownCount} 词
                 </span>
               )}
               {onGoDeck && (
@@ -468,7 +468,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   onClick={onGoDeck}
                   className="px-2.5 py-1 rounded-full bg-blue-600/10 hover:bg-blue-600/15 text-blue-700 dark:text-blue-300 font-bold inline-flex items-center gap-1 transition"
                 >
-                  <span>复习牌组（{enrolledVocabCards.length + enrolledCollocCards.length} 张）</span>
+                  <span>复习本（{enrolledVocabCards.length + enrolledCollocCards.length} 张）</span>
                   <ArrowRight className="w-3 h-3" />
                 </button>
               )}
@@ -491,7 +491,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                     onClick={onGoDeck}
                     className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold inline-flex items-center gap-1 transition"
                   >
-                    <span>去复习牌组开背</span>
+                    <span>去复习本开背</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 )}
@@ -547,9 +547,9 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                 {(
                   [
-                    { id: 'rehab', title: '第 1 阶 · 复健层', sub: '1,500 → 3,000 词（NGSL A2 + B1 置顶）' },
-                    { id: 'core', title: '第 2 阶 · 核心层', sub: '3,000 → 5,000 词（NGSL B2 + NAWL 聚焦）' },
-                    { id: 'mastery', title: '第 3 阶 · 高阶层', sub: '5,000+ 词（NAWL 学术扩展）' },
+                    { id: 'rehab', title: '第 1 档 · 基础层', sub: '日常高频词（1,500 → 3,000 词）' },
+                    { id: 'core', title: '第 2 档 · 核心层', sub: '进阶与学术常用词（3,000 → 5,000 词）' },
+                    { id: 'mastery', title: '第 3 档 · 高阶层', sub: '高阶学术拓展词（5,000+ 词）' },
                   ] as const
                 ).map((t) => (
                   <button
@@ -572,10 +572,10 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 <div className="p-4 rounded-2xl border border-blue-500/30 bg-blue-50/60 dark:bg-blue-950/25 flex flex-wrap items-center justify-between gap-3 text-xs">
                   <div className="space-y-0.5">
                     <div className="font-extrabold text-blue-800 dark:text-blue-200">
-                      ⚡ 复健层推荐：先用 30 秒快筛唤醒器秒过熟词，只把真遗忘缺口送入 FSRS
+                      ⚡ 基础层推荐：先用「快速筛词」跳过认识的词，只把不熟的加入复习本
                     </div>
                     <div className="text-slate-600 dark:text-slate-300">
-                      每次 40 词小块无压力推进；快筛秒认与 FSRS 稳定掌握独立计数，误点可按 Z 键撤回。
+                      每次 40 词轻松推进；筛过的熟词与复习本里牢记的词分开统计，点错了可按 Z 键撤回。
                     </div>
                   </div>
                   <button
@@ -586,15 +586,15 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                     }}
                     className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold shrink-0"
                   >
-                    立即开始 30 秒快筛 →
+                    立即开始快速筛词 →
                   </button>
                 </div>
               )}
 
               <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 px-0.5">
                 <span>
-                  选词入库二选一：<strong className="text-slate-700 dark:text-slate-200">⚡ 先筛再收</strong>（扫一遍只把不熟词送入复习牌组）或{' '}
-                  <strong className="text-slate-700 dark:text-slate-200">+25 入复习库</strong>（跳过筛选，直接批量加入并按遗忘曲线排期）
+                  选词加入复习（二选一）：<strong className="text-slate-700 dark:text-slate-200">⚡ 先筛再收</strong>（快速扫一遍，只把不熟词加入复习本）或{' '}
+                  <strong className="text-slate-700 dark:text-slate-200">+25 加入复习</strong>（跳过筛选，直接批量加入并按遗忘曲线排期）
                 </span>
               </div>
 
@@ -620,7 +620,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                               data-unit-enrolled-badge={u.chapterId}
                               className="px-2 py-0.5 rounded-full bg-blue-600/10 text-blue-700 dark:text-blue-300 font-bold"
                             >
-                              已入复习库 {enrolledCnt}
+                              已加入复习 {enrolledCnt}
                             </span>
                           )}
                           {knownCnt > 0 && (
@@ -633,7 +633,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                       <div className="flex items-center justify-end gap-1.5">
                         <button
                           type="button"
-                          title="快速浏览英文，熟词直接跳过，只把不熟词加入复习牌组"
+                          title="快速浏览英文，熟词直接跳过，只把不熟词加入复习本"
                           onClick={() => {
                             setScreenerChapterId(u.chapterId);
                             setVocabPane('screener');
@@ -644,19 +644,19 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                         </button>
                         <button
                           type="button"
-                          title="跳过筛选，直接把本组前 25 个词加入复习牌组按遗忘曲线安排复习"
+                          title="跳过筛选，直接把本组前 25 个词加入复习本，按遗忘曲线安排复习"
                           onClick={async () => {
                             const added = await enrollUnitToFsrs('reading_vocab', u.chapterId, 25);
                             const msg =
                               added > 0
-                                ? `已从「${u.title}」加入 ${added} 张新词卡到复习牌组（已同步今日到期队列）`
-                                : `「${u.title}」前批词汇已全部在复习牌组中。`;
+                                ? `已从「${u.title}」加入 ${added} 张新词卡到复习本（已同步今日待复习）`
+                                : `「${u.title}」前批词汇已全部在复习本中。`;
                             setRecentEnrollBanner({ message: msg, added });
                             onNotify(msg);
                           }}
                           className="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold transition"
                         >
-                          +25 入复习库
+                          +25 加入复习
                         </button>
                       </div>
                     </div>
@@ -667,7 +667,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
           )}
 
           {vocabPane === 'screener' && (
-            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 30 秒快筛唤醒器...</div>}>
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载快速筛词...</div>}>
               <QuickVocabScreener
                 tier={ladderTier}
                 initialChapterId={screenerChapterId}
@@ -678,13 +678,13 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
           )}
 
           {vocabPane === 'roots' && (
-            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 45 词根工坊...</div>}>
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 45 词根记词...</div>}>
               <RootsWorkshopView onNotify={onNotify} />
             </Suspense>
           )}
 
           {vocabPane === 'paraphrase' && (
-            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载同义替换网...</div>}>
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载同义替换库...</div>}>
               <ParaphraseReflexView
                 topicFilter={topicFilter === 'all' ? undefined : topicFilter}
                 onNotify={onNotify}
@@ -695,7 +695,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
           {vocabPane === 'collocations' && (
             <div className="space-y-3">
               <div className="text-[11px] text-slate-500 px-0.5">
-                写作 / 口语高分动宾短语搭配（可直接嵌进句子使用，如 <span className="font-mono">Governments should curb greenhouse gas emissions.</span>）· 支持按上方 9 大话题筛选、展开预览中文与发音，或批量加入复习牌组。
+                写作 / 口语高分动宾短语搭配（可直接嵌进句子使用，如 <span className="font-mono">Governments should curb greenhouse gas emissions.</span>）· 支持按上方 9 大话题筛选、展开预览中文与发音，或批量加入复习本。
               </div>
               {filteredCollocChapters.length === 0 ? (
                 <div className="p-8 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-500">
@@ -721,7 +721,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                               <span>本主题 {c.itemCount} 组短语搭配</span>
                               {enrolledCollocCnt > 0 && (
                                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-mono font-bold text-[11px]">
-                                  已入复习库 {enrolledCollocCnt}
+                                  已加入复习 {enrolledCollocCnt}
                                 </span>
                               )}
                             </div>
@@ -741,19 +741,19 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                             </button>
                             <button
                               type="button"
-                              title="将该主题短语搭配批量加入复习牌组，按遗忘曲线安排复习"
+                              title="将该主题短语搭配批量加入复习本，按遗忘曲线安排复习"
                               onClick={async () => {
                                 const added = await enrollUnitToFsrs('collocation', c.chapterId, 20);
                                 const msg =
                                   added > 0
-                                    ? `已加入 ${added} 组「${c.title.split('（')[0]}」短语搭配到复习牌组！`
-                                    : '该主题首批短语搭配已全部在复习牌组中。';
+                                    ? `已加入 ${added} 组「${c.title.split('（')[0]}」短语搭配到复习本！`
+                                    : '该主题首批短语搭配已全部在复习本中。';
                                 setRecentEnrollBanner({ message: msg, added });
                                 onNotify(msg);
                               }}
                               className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold"
                             >
-                              +20 入复习库
+                              +20 加入复习
                             </button>
                           </div>
                         </div>
@@ -800,7 +800,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                                             detail: c.title,
                                           },
                                         });
-                                        onNotify(`已收录短语「${it.phrase}」到复习牌组！`);
+                                        onNotify(`已收录短语「${it.phrase}」到复习本！`);
                                       }}
                                       className={`px-2 py-1 rounded-lg text-[11px] font-bold ${
                                         already
@@ -826,7 +826,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
         </div>
       )}
 
-      {/* 2. LISTENING & SYNTAX CLINIC (<= 20 Micro-Units per ADR-04) */}
+      {/* 2. PRONUNCIATION, SPELLING & GRAMMAR (3 Peer Sub-Tabs, No Redundant Nesting) */}
       {tab === 'clinic' && (
         <div className="space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -838,7 +838,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   clinicView === 'overview' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
                 }`}
               >
-                红线诊所总览（{spellingUnits.length + outputCards.length + 1} 微单元）
+                拼写与表达纠错（{spellingUnits.length + outputCards.length} 组）
               </button>
               <button
                 type="button"
@@ -847,7 +847,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   clinicView === 'phonetics' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
                 }`}
               >
-                🎧 辨音、音节与拼读原理（14 组 + 8 律）
+                🎧 辨音与音节规律（14 组 + 8 条）
               </button>
               <button
                 type="button"
@@ -856,7 +856,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                   clinicView === 'sentences100' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
                 }`}
               >
-                百句 6 级剥壳树（100 句）
+                100 句长难句拆解
               </button>
             </div>
           </div>
@@ -865,32 +865,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
             <div className="space-y-6">
               <div className="space-y-3">
                 <div className="text-sm font-extrabold flex items-center gap-2">
-                  <span>🎧 听辨与拼写红线诊所（6 拼写微单元 + 最小对立音与重音速查）</span>
-                </div>
-                {/* V8.2 Phonetics Depth Entry Card */}
-                <div className="p-4 rounded-2xl border border-violet-500/35 bg-violet-50/50 dark:bg-violet-950/20 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <div className="space-y-1">
-                    <div className="flex items-center gap-2">
-                      <span className="font-extrabold text-sm text-violet-900 dark:text-violet-200">
-                        最小对立音辨听、音节拼读原理与重音速查（14 组辨音 + 8 条规律）
-                      </span>
-                      {atomStatusMap.get('atom:clinic:phonetics_minimal_pairs')?.status === 'mastered' && (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">
-                          已通关
-                        </span>
-                      )}
-                    </div>
-                    <p className="text-slate-600 dark:text-slate-300">
-                      精准攻克 /iː/ vs /ɪ/、/æ/ vs /e/、/θ/ vs /s/、/v/ vs /w/、-teen vs -ty 等 14 组高频辨音痛点，附 4 条听音拼词底层音节原理 + 4 条重音定位律。
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setClinicView('phonetics')}
-                    className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-extrabold shrink-0"
-                  >
-                    进入辨音与重音诊所 →
-                  </button>
+                  <span>🎧 听力常见拼写易错点（{spellingUnits.length} 组专项练习）</span>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {spellingUnits.map((u) => {
@@ -907,12 +882,12 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                             </span>
                             {prog?.status === 'exempt_by_cat' && (
                               <span className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-bold text-[10px]">
-                                CAT 免修（可重练）
+                                测试已达标（可重练）
                               </span>
                             )}
                             {prog?.status === 'mastered' && (
                               <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold text-[10px]">
-                                已通关
+                                已完成
                               </span>
                             )}
                           </div>
@@ -925,7 +900,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                             onClick={() => onOpenClinicAtom(u.atomId)}
                             className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold"
                           >
-                            开始 5 分钟诊所 →
+                            开始 5 分钟练习 →
                           </button>
                         </div>
                       </div>
@@ -938,7 +913,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 <div className="space-y-3">
                   <div className="text-sm font-extrabold flex items-center gap-2">
                     <Sparkles className="w-4 h-4 text-amber-500" />
-                    <span>✍️ 中式输出排雷急救箱（5 张高杠杆诊所卡）</span>
+                    <span>✍️ 常见中式表达纠错（{outputCards.length} 组核心语法）</span>
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     {outputCards.map((c) => {
@@ -953,20 +928,20 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                               <span className="font-extrabold text-sm">{c.title}</span>
                               {prog?.status === 'mastered' && (
                                 <span className="px-2 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 text-[10px] font-bold">
-                                  已通关
+                                  已完成
                                 </span>
                               )}
                             </div>
                             <p className="text-slate-500">{c.subtitle}</p>
                           </div>
                           <div className="flex items-center justify-between">
-                            <span className="font-mono text-slate-400">{c.questions.length} 道靶向改错题</span>
+                            <span className="font-mono text-slate-400">{c.questions.length} 道改错练习题</span>
                             <button
                               type="button"
                               onClick={() => onOpenClinicAtom(c.atomId)}
                               className="px-3.5 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold"
                             >
-                              进入排雷 →
+                              开始改错练习 →
                             </button>
                           </div>
                         </div>
@@ -977,21 +952,18 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
               )}
             </div>
           ) : clinicView === 'phonetics' ? (
-            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载辨音与重音诊所...</div>}>
-              <PhoneticsClinicPanel
-                onBack={() => setClinicView('overview')}
-                onNotify={onNotify}
-              />
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载辨音与音节规律...</div>}>
+              <PhoneticsClinicPanel onNotify={onNotify} />
             </Suspense>
           ) : (
-            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载百句长难句树...</div>}>
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 100 句长难句拆解...</div>}>
               <HundredSentencesView />
             </Suspense>
           )}
         </div>
       )}
 
-      {/* 3. AUTHENTIC IMMERSION (FAUSA + Bookmark Vault + BYOC Studio) */}
+      {/* 3. AUTHENTIC IMMERSION (FAUSA + Personal Articles + Bookmark Vault) */}
       {tab === 'immersion' && (
         <div className="space-y-4">
           <div className="inline-flex flex-wrap rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-bold gap-0.5">
@@ -1002,7 +974,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 immersionPane === 'fausa' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
               }`}
             >
-              《走遍美国》情景剧场（全 26 集）
+              《走遍美国》情景对话（全 26 集）
             </button>
             <button
               type="button"
@@ -1011,7 +983,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 immersionPane === 'byoc' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
               }`}
             >
-              ✨ BYOC 个人语料吸收台
+              ✨ 导入自己的文章
             </button>
             <button
               type="button"
@@ -1020,7 +992,7 @@ export const FoundationHubView: React.FC<FoundationHubViewProps> = ({
                 immersionPane === 'vault' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
               }`}
             >
-              个人英文书签库
+              个人英文书签
             </button>
           </div>
 

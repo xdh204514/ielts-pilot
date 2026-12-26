@@ -176,8 +176,8 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
     playSuccessDing();
     onNotify(
       added > 0
-        ? `已将词根巩固卡「${activeFamily.title}」加入 FSRS 复习牌组（与同名单词严格隔离）！`
-        : `词根卡「${activeFamily.title}」已在你的复习牌组中。`
+        ? `已将词根巩固卡「${activeFamily.title}」加入复习本！`
+        : `词根卡「${activeFamily.title}」已在你的复习本中。`
     );
   };
 
@@ -188,7 +188,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
       .slice(0, 4);
     const res = await addOrGetFsrsCard({
       itemId: `root_mem:${mem.word.toLowerCase()}`,
-      source: `词根工坊 · ${activeFamily.root}`,
+      source: `词根记词 · ${activeFamily.root}`,
       cardType: 'vocab',
       snapshot: {
         word: mem.word,
@@ -202,7 +202,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
         rootSiblings: siblings,
       },
       encounter: mem.exampleEn
-        ? { sourceLabel: `词根工坊 · ${activeFamily.root}`, sentence: mem.exampleEn }
+        ? { sourceLabel: `词根记词 · ${activeFamily.root}`, sentence: mem.exampleEn }
         : undefined,
     });
     setEnrolledWords((prev) => ({ ...prev, [mem.word]: true }));
@@ -210,7 +210,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
     onNotify(
       res.created
         ? `已加入「${mem.word}」（含词根公式）到背词队列！`
-        : `「${mem.word}」已在复习库，已自动追加词根例句至单词护照！`
+        : `「${mem.word}」已在复习本中，已自动补充词根例句！`
     );
   };
 
@@ -220,7 +220,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
         <div className="space-y-1">
           <div className="font-extrabold text-sm flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-indigo-600" />
-            <span>高透明词根工坊（{pack.totalFamilies} 大家族 · {pack.totalMembers} 核心派生词）</span>
+            <span>词根记词（{pack.totalFamilies} 个常用词根 · {pack.totalMembers} 个核心派生词）</span>
           </div>
           <div className="text-slate-500">
             100% 源自 Wiktionary（CC BY-SA 4.0）真词源与词缀白名单，杜绝伪词根联想。
@@ -315,7 +315,7 @@ export const RootsWorkshopView: React.FC<RootsWorkshopViewProps> = ({
                 }`}
               >
                 {isRootEnrolled ? <Check className="w-3.5 h-3.5" /> : <BookPlus className="w-3.5 h-3.5" />}
-                <span>{isRootEnrolled ? '词根卡已在 FSRS' : '加入 FSRS 词根巩固卡'}</span>
+                <span>{isRootEnrolled ? '词根卡已在复习本' : '加入复习本（词根卡）'}</span>
               </button>
             </div>
 

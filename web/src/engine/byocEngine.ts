@@ -394,7 +394,7 @@ export function buildByocDictoglossParagraph(params: {
     paraId: `byoc_dg_${Date.now()}`,
     role: 'body1',
     text: fullText,
-    zhSummary: `BYOC 个人语料原文挖空复原（${chosen.length} 句，${blanks.length} 空）`,
+    zhSummary: `个人文章原文挖空复原（${chosen.length} 句，${blanks.length} 空）`,
     blanks,
   };
 }

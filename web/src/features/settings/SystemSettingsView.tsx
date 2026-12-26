@@ -105,14 +105,14 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
               <div>
                 <div className="font-bold">学习目标档位（全局单一选择）</div>
                 <div className="text-xs sm:text-sm text-slate-500">
-                  按目标档位自动分配每日词汇阶梯、微诊所与雅思实战权重
+                  按目标档位自动分配每日分级词库、发音拼写专项与雅思实战比重
                 </div>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                 {(
                   [
-                    { id: 'rehab_55', label: '复健实用 (~5.5)', desc: '1,500→3,000 词 + 红线 + 情景输入' },
-                    { id: 'ielts_65_70', label: '雅思通关 (6.5~7.0)', desc: '核心 5,000 词 + 四科全题型实战' },
+                    { id: 'rehab_55', label: '基础恢复 (~5.5)', desc: '1,500→3,000 高频词 + 易错点纠错 + 情景对话' },
+                    { id: 'ielts_65_70', label: '雅思目标 (6.5~7.0)', desc: '核心 5,000 词 + 听说读写四科实战' },
                     { id: 'mastery_75_plus', label: '高分精通 (7.5+)', desc: '全三阶词库 + 长篇限时与深度输出' },
                   ] as const
                 ).map((opt) => (
@@ -348,7 +348,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-base sm:text-lg font-extrabold inline-flex items-center gap-2">
               <Compass className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <span>IELTS Pilot（雅思领航舱）{APP_VERSION_TAG}</span>
+              <span>IELTS Pilot {APP_VERSION_TAG}</span>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono font-bold">
@@ -367,7 +367,7 @@ export const SystemSettingsView: React.FC<SystemSettingsViewProps> = ({
             </div>
           </div>
           <p className="text-slate-600 dark:text-slate-300">
-            零付费服务器依赖、零商业教材侵权照搬的离线英语复健与雅思实战工作台。全部学习进度、记忆调度参数与录音均存储于用户本地浏览器 IndexedDB（IeltsPilotDB_V8）。
+            零付费服务器依赖、零商业教材侵权照搬的离线英语基础与雅思练习工具（记忆排期基于开源 FSRS 算法）。全部学习进度、记忆参数与录音均存储于用户本地浏览器 IndexedDB（IeltsPilotDB_V8）。
           </p>
           <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs sm:text-sm">
             <div className="font-bold">开源与内容许可声明</div>

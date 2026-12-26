@@ -101,9 +101,9 @@ export default defineConfig({
       registerType: 'prompt',
       includeManifestIcons: false,
       manifest: {
-        name: 'IELTS Pilot — 雅思领航舱',
+        name: 'IELTS Pilot — 英语基础与雅思学习',
         short_name: 'IELTS Pilot',
-        description: '离线优先英语复健底座与四科雅思实战工作台',
+        description: '离线优先的英语基础提升与雅思听说读写练习工具',
         start_url: './',
         scope: './',
         display: 'standalone',
@@ -160,10 +160,11 @@ export default defineConfig({
         // G5 + V7.1: Cache local pre-generated audio sprites, on-demand Harper WASM & CORS-enabled audio sources; NEVER cache opaque Youdao/Baidu!
         runtimeCaching: [
           {
-            urlPattern: /\/packs\/.*\.json$/i,
-            handler: 'StaleWhileRevalidate',
+            urlPattern: /\/packs\/.*\.json(?:\?.*)?$/i,
+            handler: 'NetworkFirst',
             options: {
-              cacheName: 'ielts-data-packs-v8',
+              cacheName: 'ielts-data-packs-v8-2',
+              networkTimeoutSeconds: 3,
               expiration: {
                 maxEntries: 64,
                 maxAgeSeconds: 60 * 60 * 24 * 90,

@@ -38,8 +38,8 @@ export interface MonthlyReviewSummary {
 }
 
 const TARGET_LABELS: Record<string, string> = {
-  rehab_55: '复健实用 · 5.5 底座',
-  ielts_65_70: '雅思通关 · 6.5~7.0',
+  rehab_55: '基础恢复 · 5.5 目标',
+  ielts_65_70: '雅思目标 · 6.5~7.0',
   mastery_75_plus: '高分精通 · 7.5+ / 原版自由',
 };
 
@@ -156,7 +156,7 @@ export function buildMonthlyReviewSummary(params: {
     passportEncountersTotal,
     mySentencesCount,
     estimatedBand: params.profile?.catProfile?.estimatedBand || '未定级',
-    targetLabel: TARGET_LABELS[params.profile?.targetLevel || 'ielts_65_70'] || '雅思通关',
+    targetLabel: TARGET_LABELS[params.profile?.targetLevel || 'ielts_65_70'] || '雅思目标',
     timeMachine,
   };
 }
@@ -181,16 +181,16 @@ function fmtSigned(n: number, suffix = ''): string {
 export function renderMonthlyReviewCardSvg(s: MonthlyReviewSummary): string {
   const tmLine1 =
     s.timeMachine.snapshotCount >= 2
-      ? `快照对比：${s.timeMachine.earliestLabel} → ${s.timeMachine.latestLabel}（共 ${s.timeMachine.snapshotCount} 次裸测）`
+      ? `阶段对比：${s.timeMachine.earliestLabel} → ${s.timeMachine.latestLabel}（共 ${s.timeMachine.snapshotCount} 次自测）`
       : s.timeMachine.snapshotCount === 1
         ? `已建立基线快照：${s.timeMachine.earliestLabel}（再做 1 次即可对比成长曲线）`
-        : '尚未记录英语时光机裸测快照（可在能力总览页 10 分钟建档）';
+        : '尚未记录阶段对比自测（可在能力总览页花 10 分钟建档）';
 
   const tmLine2 =
     s.timeMachine.snapshotCount >= 2
-      ? `B2/C1 词占比 ${s.timeMachine.latestB2C1Pct}% (${fmtSigned(s.timeMachine.b2c1DeltaPct || 0, '%')}) · 词汇多样性 TTR ${s.timeMachine.latestTtr} (${fmtSigned(s.timeMachine.ttrDelta || 0)}) · 词伙命中 ${s.timeMachine.latestCollocHits} (${fmtSigned(s.timeMachine.collocDelta || 0)})`
+      ? `高阶词占比 ${s.timeMachine.latestB2C1Pct}% (${fmtSigned(s.timeMachine.b2c1DeltaPct || 0, '%')}) · 用词丰富度 ${s.timeMachine.latestTtr} (${fmtSigned(s.timeMachine.ttrDelta || 0)}) · 搭配命中 ${s.timeMachine.latestCollocHits} (${fmtSigned(s.timeMachine.collocDelta || 0)})`
       : s.timeMachine.snapshotCount === 1
-        ? `基线指标：B2/C1 词占比 ${s.timeMachine.latestB2C1Pct}% · 词汇多样性 TTR ${s.timeMachine.latestTtr} · 词伙命中 ${s.timeMachine.latestCollocHits}`
+        ? `基线指标：高阶词占比 ${s.timeMachine.latestB2C1Pct}% · 用词丰富度 ${s.timeMachine.latestTtr} · 搭配命中 ${s.timeMachine.latestCollocHits}`
         : '纯本地确定性客观指标，零 AI 主观打分';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1120" viewBox="0 0 900 1120">
@@ -214,7 +214,7 @@ export function renderMonthlyReviewCardSvg(s: MonthlyReviewSummary): string {
   <text x="836" y="92" text-anchor="end" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">${escXml(s.generatedDate)}</text>
 
   <text x="64" y="160" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="42" font-weight="800">${escXml(s.monthLabel)} · 英语成长复盘</text>
-  <text x="64" y="198" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="20">目标档位：${escXml(s.targetLabel)} ｜ 4D CAT 估分：${escXml(s.estimatedBand)}</text>
+  <text x="64" y="198" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Segoe UI', sans-serif" font-size="20">目标档位：${escXml(s.targetLabel)} ｜ 水平估分：${escXml(s.estimatedBand)}</text>
   <rect x="64" y="220" width="772" height="4" rx="2" fill="url(#accentGrad)"/>
 
   <!-- Row 1: Streak & Active Days -->
@@ -224,40 +224,40 @@ export function renderMonthlyReviewCardSvg(s: MonthlyReviewSummary): string {
   <text x="92" y="388" fill="#cbd5e1" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">本月打卡活跃 ${s.activeDaysInMonth} 天</text>
 
   <rect x="464" y="252" width="372" height="152" rx="22" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="492" y="294" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="600">本月 FSRS 复习提取</text>
+  <text x="492" y="294" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="600">本月复习打卡次数</text>
   <text x="492" y="356" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="48" font-weight="800">${s.monthlyReviews}</text>
   <text x="492" y="388" fill="#cbd5e1" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">听 ${s.monthlyListening} · 读 ${s.monthlyReading} · 输出 ${s.monthlyOutput}</text>
 
   <!-- Row 2: Strictly Separated Vocab Reservoir (ADR-05) -->
   <rect x="64" y="428" width="372" height="164" rx="22" fill="#1e293b" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5"/>
-  <text x="92" y="470" fill="#6ee7b7" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700">FSRS 稳固掌握词卡 (S ≥ 21天)</text>
+  <text x="92" y="470" fill="#6ee7b7" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700">已牢记词卡 (稳固 ≥ 21天)</text>
   <text x="92" y="534" fill="#34d399" font-family="ui-monospace, SFMono-Regular, monospace" font-size="48" font-weight="800">${s.masteredFsrsCount}</text>
-  <text x="92" y="568" fill="#cbd5e1" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">牌组在库共 ${s.totalFsrsCards} 张（独立于初筛秒认）</text>
+  <text x="92" y="568" fill="#cbd5e1" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">复习本共 ${s.totalFsrsCards} 张（与筛过熟词分开统计）</text>
 
   <rect x="464" y="428" width="372" height="164" rx="22" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="492" y="470" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="600">初筛秒认跳过（独立口径）</text>
+  <text x="492" y="470" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="600">已筛过熟词（独立统计）</text>
   <text x="492" y="534" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, monospace" font-size="48" font-weight="800">${s.screenedKnownCount}</text>
-  <text x="492" y="568" fill="#cbd5e1" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">快速唤醒沉睡熟词，不虚增 FSRS 掌握率</text>
+  <text x="492" y="568" fill="#cbd5e1" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">跳过原本就认识的词，不虚增牢记率</text>
 
   <!-- Row 3: Clinic Mastery & Word Passport -->
   <rect x="64" y="616" width="372" height="148" rx="22" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="92" y="658" fill="#a5b4fc" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700">听辨与句法诊所进度</text>
+  <text x="92" y="658" fill="#a5b4fc" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700">发音、拼写与语法进度</text>
   <text x="92" y="716" fill="#818cf8" font-family="ui-monospace, SFMono-Regular, monospace" font-size="42" font-weight="800">${s.masteredAtomsCount + s.exemptAtomsCount} 项</text>
-  <text x="92" y="746" fill="#cbd5e1" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">实测通关 ${s.masteredAtomsCount} 项 · CAT 免修 ${s.exemptAtomsCount} 项</text>
+  <text x="92" y="746" fill="#cbd5e1" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">已完成 ${s.masteredAtomsCount} 项 · 测试达标 ${s.exemptAtomsCount} 项</text>
 
   <rect x="464" y="616" width="372" height="148" rx="22" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
-  <text x="492" y="658" fill="#93c5fd" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700">单词护照 &amp; 自造例句</text>
+  <text x="492" y="658" fill="#93c5fd" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="700">例句记录 &amp; 自造例句</text>
   <text x="492" y="716" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, monospace" font-size="42" font-weight="800">${s.passportEncountersTotal} 语境</text>
   <text x="492" y="746" fill="#cbd5e1" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="15">跨模块偶遇沉淀 · 自造例句 ${s.mySentencesCount} 句</text>
 
   <!-- Row 4: English Time Machine Snapshot Comparison -->
   <rect x="64" y="788" width="772" height="172" rx="22" fill="#0f172a" stroke="#3b82f6" stroke-opacity="0.55" stroke-width="1.5"/>
-  <text x="92" y="832" fill="#60a5fa" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="800">⏳ 英语时光机 · 确定性裸测对比</text>
+  <text x="92" y="832" fill="#60a5fa" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="20" font-weight="800">⏳ 阶段进步对比 · 独立自测记录</text>
   <text x="92" y="876" fill="#e2e8f0" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="18" font-weight="600">${escXml(tmLine1)}</text>
   <text x="92" y="920" fill="#94a3b8" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">${escXml(tmLine2)}</text>
 
   <!-- Footer -->
-  <text x="64" y="1028" fill="#64748b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">100% 本地离线确定性数据生成 · 英语基础 × 雅思实战 × BYOC 终身吸收</text>
+  <text x="64" y="1028" fill="#64748b" font-family="-apple-system, 'PingFang SC', sans-serif" font-size="16">基于本地离线真实学习数据生成 · 英语基础 × 雅思实战</text>
   <text x="836" y="1028" text-anchor="end" fill="#475569" font-family="ui-monospace, SFMono-Regular, monospace" font-size="15">ielts-pilot</text>
 </svg>`;
 }

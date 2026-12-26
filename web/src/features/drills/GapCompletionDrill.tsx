@@ -172,7 +172,7 @@ export const GapCompletionDrill: React.FC<DrillComponentProps<'gap_completion'>>
             微练 {drillIndex + 1} · {drill.title || VARIANT_LABELS[drill.variant]}
           </span>
           <span className="px-2.5 py-0.5 rounded-lg bg-rose-500/12 text-rose-700 dark:text-rose-300 font-mono text-xs font-extrabold">
-            字数红线: {drill.wordLimit}
+            字数限制: {drill.wordLimit}
           </span>
         </div>
 

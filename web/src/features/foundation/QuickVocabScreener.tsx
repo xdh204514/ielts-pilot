@@ -163,7 +163,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
         rootSiblings: rootInfo?.siblings,
       },
       encounter: item.exampleEn
-        ? { sourceLabel: '词汇阶梯 · 快筛', sentence: item.exampleEn }
+        ? { sourceLabel: '分级词库 · 快速筛词', sentence: item.exampleEn }
         : undefined,
     });
     return rootInfo ?? null;
@@ -195,7 +195,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
     playKeyClick();
     await recordVocabScreening(currentItem.itemId, tier, 'forgot');
     const [rootInfo, syl] = await Promise.all([
-      enrollWordToFsrs(currentItem, `快筛入库 · ${currentItem.chapterTitle}`),
+      enrollWordToFsrs(currentItem, `快速筛词 · ${currentItem.chapterTitle}`),
       lookupWordSyllables(currentItem.word),
     ]);
     setRevealedRoot(rootInfo);
@@ -221,12 +221,12 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
     const target = flashPrev.item;
     if (flashTimerRef.current !== null) window.clearTimeout(flashTimerRef.current);
     await undoVocabScreeningKnown(target.itemId, tier);
-    await enrollWordToFsrs(target, `快筛撤回入库 · ${target.chapterTitle}`);
+    await enrollWordToFsrs(target, `快速筛词撤回 · ${target.chapterTitle}`);
     setFlashPrev({ item: target, undone: true });
     setSessionKnown((v) => Math.max(0, v - 1));
     setSessionForgot((v) => v + 1);
     playSuccessDing();
-    onNotify(`已撤回「${target.word}」（${target.zh}）并加入 FSRS 复习队列！`);
+    onNotify(`已撤回「${target.word}」（${target.zh}）并加入复习本！`);
     flashTimerRef.current = window.setTimeout(() => setFlashPrev(null), 1600);
   }, [enrollWordToFsrs, flashPrev, onNotify, tier]);
 
@@ -278,10 +278,10 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
         <div className="space-y-1">
           <div className="font-extrabold text-sm flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-blue-600" />
-            <span>30 秒高频词快筛唤醒器</span>
+            <span>快速筛词</span>
           </div>
           <div className="text-slate-500">
-            只看英文秒判熟词直接过；不熟词自动捞入 FSRS 间隔复习队列（快捷键：← 不熟 · → 秒认 · Z 撤回）
+            只看英文判断：认识直接跳过，不熟的自动加入复习本（快捷键：← 不熟 · → 认识 · Z 撤回）
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -289,13 +289,13 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
             data-screener-known-stat="true"
             className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold"
           >
-            快筛秒认 {totalScreenedKnown}
+            已筛过熟词 {totalScreenedKnown}
           </span>
           <span
             data-screener-mastered-stat="true"
             className="px-2.5 py-1 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold"
           >
-            FSRS 掌握 {masteredFsrsCount}
+            已牢记 {masteredFsrsCount}
           </span>
           {onExit && (
             <button
@@ -364,14 +364,14 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
       ) : isFinished ? (
         <div className="p-6 sm:p-8 rounded-3xl border border-emerald-500/30 bg-white dark:bg-slate-900 text-center space-y-4">
           <div className="text-lg font-extrabold text-emerald-700 dark:text-emerald-300">
-            🎉 本组 {sessionQueue.length} 词快筛完成！
+            🎉 本组 {sessionQueue.length} 词筛选完成！
           </div>
           <div className="flex flex-wrap justify-center gap-3 text-xs">
             <span className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 font-bold">
-              秒认跳过（screened_known）：{sessionKnown} 词
+              认识跳过：{sessionKnown} 词
             </span>
             <span className="px-3 py-1.5 rounded-xl bg-blue-600/12 text-blue-700 dark:text-blue-300 font-bold">
-              精准捞入 FSRS：{sessionForgot} 词
+              加入复习本：{sessionForgot} 词
             </span>
           </div>
           <div className="flex flex-wrap justify-center gap-2 pt-2">
@@ -399,7 +399,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
                 本组进度 {idx + 1} / {sessionQueue.length}
               </span>
               <span className="font-mono">
-                秒认 {sessionKnown} · 捞出 {sessionForgot}
+                认识 {sessionKnown} · 待复习 {sessionForgot}
               </span>
             </div>
 
@@ -451,7 +451,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
                   className="py-3.5 px-4 rounded-2xl border-2 border-emerald-500/45 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm inline-flex items-center justify-center gap-2 transition"
                 >
                   <Check className="w-4 h-4" />
-                  <span>秒认跳过 (→)</span>
+                  <span>认识，跳过 (→)</span>
                 </button>
               </div>
             ) : (
@@ -489,7 +489,7 @@ export const QuickVocabScreener: React.FC<QuickVocabScreenerProps> = ({
                 )}
                 <div className="flex items-center justify-between pt-1">
                   <span className="text-xs font-bold text-blue-600 dark:text-blue-400">
-                    ✓ 已自动加入 FSRS 复习队列
+                    ✓ 已自动加入复习本
                   </span>
                   <button
                     type="button"

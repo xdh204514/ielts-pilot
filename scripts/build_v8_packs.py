@@ -94,7 +94,7 @@ LESSON_TO_DICTOGLOSS: Dict[str, Tuple[str, str, str]] = {
 SPELLING_CLINIC_BLUEPRINTS: List[Dict[str, Any]] = [
     {
         "atomId": "atom:clinic:spell_numbers_currency",
-        "title": "数字、金额与时间格式红线",
+        "title": "数字、金额与时间格式易错点",
         "subtitle": "专杀 13 vs 30 尾音、小数点、货币符号与 12/24 小时制听写失分",
         "rules": ["numbers", "currency_time"],
         "catExemptDim": "listening",
@@ -135,7 +135,7 @@ SPELLING_CLINIC_BLUEPRINTS: List[Dict[str, Any]] = [
     },
     {
         "atomId": "atom:clinic:spell_dates_days",
-        "title": "日期序数与星期月份红线",
+        "title": "日期序数与星期月份易错点",
         "subtitle": "根治 Wednesday / February / Thursday 拼错及日期格式扣分",
         "rules": ["dates", "days_months"],
         "catExemptDim": "listening",
@@ -201,7 +201,7 @@ SPELLING_CLINIC_BLUEPRINTS: List[Dict[str, Any]] = [
         "consolidationRules": [
             {
                 "ruleIdx": 1,
-                "headline": "英式邮编与 double 拼读排雷",
+                "headline": "英式邮编与 double 拼读要点",
                 "question": "录音拼读邮编 'B-R-four, double-seven-K'（或常见两段邮编），正确的速记策略是？",
                 "options": [
                     "按原序逐字符记为 BR4 77K，double 代表紧随字符重复两次",
@@ -776,7 +776,7 @@ def build_all_v8() -> None:
             {
                 "packId": "v8_clinic_phonetics",
                 "atomId": ph_stage.get("atomId", "atom:clinic:phonetics_minimal_pairs"),
-                "title": ph_stage.get("title", "最小对立音辨音与重音速查诊所"),
+                "title": ph_stage.get("title", "辨音与音节拼读规律"),
                 "subtitle": ph_stage.get("subtitle", ""),
                 "totalGroups": len(ph_groups),
                 "totalPairs": sum(len(g.get("items", [])) for g in ph_groups),
@@ -832,7 +832,7 @@ def build_all_v8() -> None:
                         "atomId": opt_data.get("atomId", "atom:clinic:phonetics_minimal_pairs"),
                         "domain": "clinic",
                         "group": "phonetics_clinic",
-                        "title": opt_data.get("title", "最小对立音辨音与重音速查诊所"),
+                        "title": opt_data.get("title", "辨音与音节拼读规律"),
                         "catExemptDim": "listening",
                         "catExemptMinCefr": 3,
                     }

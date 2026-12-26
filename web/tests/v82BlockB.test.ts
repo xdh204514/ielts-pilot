@@ -165,7 +165,7 @@ describe('V8.2 Block B: Academic Listening Pack & Kokoro Whisper-QC Sprites', ()
     expect(container.querySelector('[data-academic-listening-dir="true"]')).not.toBeNull();
     expect(container.textContent).toContain('合成语音（Kokoro）');
 
-    const startBtn = findButtonByText(container, /开始考场盲听/);
+    const startBtn = findButtonByText(container, /开始无字幕听题/);
     expect(startBtn).toBeTruthy();
     await act(async () => {
       startBtn!.click();
@@ -179,7 +179,7 @@ describe('V8.2 Block B: Academic Listening Pack & Kokoro Whisper-QC Sprites', ()
     expect(container.textContent).toContain('0 / 5');
 
     // Submit blind exam -> unlocks 4-step intensive review, speed, loop, opt-in transcript & post-submit tutor!
-    const submitBtn = findButtonByText(container, /提交盲听答卷/);
+    const submitBtn = findButtonByText(container, /提交答卷/);
     expect(submitBtn).toBeTruthy();
     await act(async () => {
       submitBtn!.click();
@@ -201,7 +201,7 @@ describe('V8.2 Block B: Academic Listening Pack & Kokoro Whisper-QC Sprites', ()
     expect(container.querySelector('[data-academic-listening-transcript="true"]')).not.toBeNull();
 
     // Expand question review -> ContextualTutorDrawer (`ielts_review`) becomes available ONLY post-submit!
-    const reviewBtn = findButtonByText(container, /查看干扰陷阱与微助教/);
+    const reviewBtn = findButtonByText(container, /查看干扰解析与 AI 讲解/);
     expect(reviewBtn).toBeTruthy();
     await act(async () => {
       reviewBtn!.click();

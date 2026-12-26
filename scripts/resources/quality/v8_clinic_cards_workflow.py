@@ -125,7 +125,7 @@ IRREGULAR_VERBS_50: List[Dict[str, str]] = [
 CLINIC_CARD_SPECS: List[Dict[str, Any]] = [
     {
         "atomId": "atom:clinic:out_tense_passive",
-        "title": "排雷卡 1 · 时间与主被动（附 50 高频不规则动词表）",
+        "title": "语法纠错 1 · 时间与主被动（附 50 高频不规则动词表）",
         "subtitle": "锁定过去/现在/完成态时间锚点，杜绝 Task 1 流程图漏 be 动词或误用不及物动词被动",
         "catExemptDim": "grammar",
         "catExemptMinCefr": 3,
@@ -140,7 +140,7 @@ CLINIC_CARD_SPECS: List[Dict[str, Any]] = [
     },
     {
         "atomId": "atom:clinic:out_double_verb",
-        "title": "排雷卡 2 · 一句一谓语（专治双动词与缺系动词）",
+        "title": "语法纠错 2 · 一句一谓语（解决双动词与缺系动词）",
         "subtitle": "彻底消灭 `There have many people...`、`I very agree`、`Government should encourages` 等中式重伤",
         "catExemptDim": "grammar",
         "catExemptMinCefr": 3,
@@ -155,7 +155,7 @@ CLINIC_CARD_SPECS: List[Dict[str, Any]] = [
     },
     {
         "atomId": "atom:clinic:out_articles_uncountable",
-        "title": "排雷卡 3 · 冠词与可数 / 不可数红线",
+        "title": "语法纠错 3 · 冠词与可数 / 不可数易错点",
         "subtitle": "单数可数名词绝不裸奔；information / advice / equipment / research / traffic 绝不加 s",
         "catExemptDim": "grammar",
         "catExemptMinCefr": 4,
@@ -170,7 +170,7 @@ CLINIC_CARD_SPECS: List[Dict[str, Any]] = [
     },
     {
         "atomId": "atom:clinic:out_punctuation_splice",
-        "title": "排雷卡 4 · 逗号拼接与句子边界",
+        "title": "语法纠错 4 · 逗号拼接与句子边界",
         "subtitle": "告别 `Although...but`、`Because...so` 与逗号硬粘两句完整话（Comma Splice）",
         "catExemptDim": "grammar",
         "catExemptMinCefr": 3,
@@ -185,7 +185,7 @@ CLINIC_CARD_SPECS: List[Dict[str, Any]] = [
     },
     {
         "atomId": "atom:clinic:out_discourse_logic",
-        "title": "排雷卡 5 · 语篇衔接与逻辑路标",
+        "title": "语法纠错 5 · 语篇衔接与逻辑路标",
         "subtitle": "走出中式万能 because/so/but，精准区分让步、对比、因果与举例路标",
         "catExemptDim": "logic",
         "catExemptMinCefr": 4,

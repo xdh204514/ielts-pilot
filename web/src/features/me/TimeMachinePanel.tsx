@@ -277,7 +277,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
     setElapsedSec(0);
     setTimerRunning(false);
     setPendingAudioTakeId(undefined);
-    onNotify('⏳ 时光机裸测快照已封存！可在下方并排对比历史成长轨迹。');
+    onNotify('⏳ 阶段对比记录已保存！可在下方并排对比历史进步情况。');
   };
 
   const handleDeleteSnapshot = async (id: string) => {
@@ -308,14 +308,14 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
           <div className="flex flex-wrap items-center gap-2">
             <History className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
             <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
-              ⏳ 英语时光机 · 月度 10 分钟裸测快照
+              ⏳ 阶段进步对比 · 每月 10 分钟独立自测
             </h3>
             <span className="px-2 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-mono text-[10px] font-bold">
               纯本地确定性指标（非 AI 主观打分）
             </span>
           </div>
           <p className="text-slate-500">
-            用固定母题不查词典、不看提示裸写/裸说，记录 TTR 词汇多样性、平均句长、B2–C1 词占比、词伙命中与语速停顿率，并排见证 Day 1 → Day 30 → Day 60 真实跃迁。
+            用固定题目不查词典、不看提示独立写/说一段，自动记录用词丰富度、平均句长、高阶词占比、常用搭配与语速停顿，并排对比第 1 天 → 第 30 天 → 第 60 天的真实进步。
           </p>
         </div>
 
@@ -350,7 +350,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="font-extrabold text-sm text-indigo-900 dark:text-indigo-200">
-              🔒 裸测进行中：{activePrompt.title}
+              🔒 独立自测进行中：{activePrompt.title}
             </div>
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-indigo-500/30 font-mono font-extrabold inline-flex items-center gap-1">
@@ -373,7 +373,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
 
           <div className="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">
             <div className="text-[11px] font-bold text-amber-700 dark:text-amber-300">
-              ⚠️ 裸测规则：已关闭词典查词、词伙提示与拼写自动纠错，请直接呈现你当下最真实的英语输出。
+              ⚠️ 自测说明：已关闭词典查词、搭配提示与拼写自动纠错，请直接写出或说出你当前的真实水平。
             </div>
             <p className="font-serif text-sm text-slate-900 dark:text-white leading-relaxed select-none">
               {activePrompt.promptEn}
@@ -496,7 +496,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
 
         {modeSnapshots.length === 0 ? (
           <div className="p-6 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-center text-slate-500">
-            还没有{compareMode === 'writing' ? '裸写' : '裸说'}基线快照。点击上方母题完成你的 <strong>Day 1</strong> 裸测，30 天与 60 天后回来并排看真实进化！
+            还没有{compareMode === 'writing' ? '写作' : '口语'}初始记录。点击上方题目完成你的 <strong>第 1 次</strong> 独立自测，30 天和 60 天后再回来并排看进步！
           </div>
         ) : (
           <>
@@ -577,7 +577,7 @@ export const TimeMachinePanel: React.FC<TimeMachinePanelProps> = ({ onNotify }) 
                           </div>
                         </div>
                         <div className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
-                          <div className="text-slate-400 font-sans text-[10px]">目标词伙命中</div>
+                          <div className="text-slate-400 font-sans text-[10px]">目标搭配命中</div>
                           <div className="font-extrabold text-emerald-700 dark:text-emerald-300">
                             {snap.metrics.targetCollocHits} 组
                           </div>

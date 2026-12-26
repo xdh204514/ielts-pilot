@@ -20,7 +20,7 @@ const ROLE_LABELS: Record<WritingModelParagraph['role'], string> = {
 
 const KIND_BADGES: Record<'cohesion' | 'collocation' | 'data', { label: string; cls: string }> = {
   cohesion: { label: '衔接词', cls: 'bg-blue-600/12 text-blue-700 dark:text-blue-300' },
-  collocation: { label: '高分词伙', cls: 'bg-violet-600/12 text-violet-700 dark:text-violet-300' },
+  collocation: { label: '常用搭配', cls: 'bg-violet-600/12 text-violet-700 dark:text-violet-300' },
   data: { label: '数据表达', cls: 'bg-amber-500/15 text-amber-800 dark:text-amber-300' },
 };
 
@@ -127,9 +127,9 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
         });
         const words = cards.map((c) => c.snapshot.word);
         setEnrolledWords(words);
-        onNotify?.(`已将 ${words.length} 个未默出的目标词伙（附范文原句）自动加入词库`);
+        onNotify?.(`已将 ${words.length} 个未填出的常用搭配（附范文原句）自动加入复习本`);
       } catch {
-        onNotify?.('部分词伙自动入库暂未完成，本次复原成绩已正常记录');
+        onNotify?.('部分搭配自动加入暂未完成，本次复原成绩已正常记录');
       }
     }
     onCompleted?.(rep);
@@ -158,7 +158,7 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
           {([
             ['read', '1. 限时精读', 'bg-blue-600 text-white'],
             ['reconstruct', '2. 挖空复原', 'bg-blue-600 text-white'],
-            ['compare', '3. 对照 & 词伙入库', 'bg-emerald-600 text-white'],
+            ['compare', '3. 对照 & 搭配加入复习', 'bg-emerald-600 text-white'],
           ] as const).map(([id, label, activeCls]) => (
             <span
               key={id}
@@ -185,7 +185,7 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
         <div className="space-y-4">
           <div className="flex items-center justify-between text-xs">
             <span className="text-slate-500 font-semibold">
-              请仔细阅读下方 Band 7+ 范文段落，重点留意逻辑衔接词、核心词伙与数据句型：
+              请仔细阅读下方 Band 7+ 范文段落，重点留意逻辑衔接词、常用搭配与数据句型：
             </span>
             <span className="px-3 py-1 rounded-full bg-blue-600/12 text-blue-700 dark:text-blue-300 font-mono font-extrabold">
               ⏱️ 剩余 {secondsLeft}s
@@ -302,7 +302,7 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
               </div>
             </div>
             <div className="p-3 rounded-xl bg-violet-500/8 border border-violet-500/25">
-              <div className="text-violet-700 dark:text-violet-300 font-semibold">词伙正确率</div>
+              <div className="text-violet-700 dark:text-violet-300 font-semibold">搭配正确率</div>
               <div className="text-base sm:text-lg font-extrabold text-violet-700 dark:text-violet-300 mt-0.5 font-mono">
                 {fmtPct(report.collocationAccuracy)} ({report.collocationCorrect}/{report.collocationTotal})
               </div>
@@ -377,7 +377,7 @@ export const DictoglossPlayer: React.FC<DictoglossPlayerProps> = ({
           {enrolledWords.length > 0 && (
             <div className="p-3.5 rounded-xl border border-violet-500/35 bg-violet-500/10 text-xs space-y-1">
               <div className="font-extrabold text-violet-800 dark:text-violet-200">
-                📥 已自动将 {enrolledWords.length} 个答错词伙加入词库（附带范文原句语境）：
+                📥 已自动将 {enrolledWords.length} 个答错搭配加入复习本（附带范文原句语境）：
               </div>
               <div className="font-mono text-violet-700 dark:text-violet-300">
                 {enrolledWords.join(' · ')}

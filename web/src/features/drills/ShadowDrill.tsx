@@ -219,7 +219,7 @@ export const ShadowDrill: React.FC<DrillComponentProps<'speaking_short_shadow'>>
           >
             {recording
               ? `⏹ 停止录音（剩余 ${remainingSec}s 自动停止）`
-              : `🎙️ 脱稿跟读录 ${targetRecordSec} 秒`}
+              : `🎙️ 不看稿跟读录 ${targetRecordSec} 秒`}
           </button>
 
           {finalState !== 'solved' && finalState !== 'self_report' && !recording && (

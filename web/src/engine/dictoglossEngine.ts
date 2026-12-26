@@ -425,7 +425,7 @@ export function evaluateDictoglossSubmission(
           const zh =
             blank.zh?.trim() ||
             fallbackCollocationZh?.get(key) ||
-            `写作学术词伙：${blank.answer}`;
+            `写作常用搭配：${blank.answer}`;
           missedCollocations.push({
             answer: blank.answer,
             zh,

@@ -98,7 +98,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
   const handleCopyPrompt = async () => {
     const promptStr = buildEssayReviewPromptForClipboard({
       taskType: baseTaskType,
-      promptText: `${drill.prompt} (必须运用词伙: ${drill.mustUse.join(', ')})`,
+      promptText: `${drill.prompt} (必须运用搭配: ${drill.mustUse.join(', ')})`,
       essayText: text,
     });
     await navigator.clipboard.writeText(promptStr);
@@ -177,7 +177,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
         )}
 
         <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="font-bold text-slate-500">本段必用目标词伙：</span>
+          <span className="font-bold text-slate-500">本段必用目标搭配：</span>
           {drill.mustUse.map((phrase) => {
             const hit = check.usedMustUse.includes(phrase);
             return (
@@ -203,7 +203,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
         spellCheck={false}
         autoCorrect="off"
         autoCapitalize="off"
-        placeholder={`在此输入英文段落（禁拼写纠错红线，需满 ${drill.minWords}~${drill.maxWords} 词并融入上方目标词伙与学术连接词）...`}
+        placeholder={`在此输入英文段落（已关闭拼写纠错，需满 ${drill.minWords}~${drill.maxWords} 词并融入上方目标搭配与学术连接词）...`}
         onChange={(e) => setText(e.target.value)}
         className="w-full rounded-2xl border border-slate-300 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-950 p-3.5 font-mono text-base leading-relaxed focus:outline-none focus:border-blue-600"
       />
@@ -212,7 +212,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
 
       {/* Checklist */}
       <div className="space-y-1.5">
-        <div className="font-bold text-slate-600 dark:text-slate-300">提交前逐项自检勾选：</div>
+        <div className="font-bold text-slate-600 dark:text-slate-300">提交前逐项检查勾选：</div>
         {drill.checklist.map((item, idx) => (
           <label key={idx} className="flex items-center gap-2 cursor-pointer">
             <input
@@ -230,7 +230,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
       {submitted && (
         <div className="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 space-y-1.5">
           <div className="font-extrabold">
-            🔍 纯本地六维写作体检结果：{solved ? '✅ 全部达标已通关' : '⚠️ 尚有待修正项（修正后可再次提交）'}
+            🔍 本地六项写作检查结果：{solved ? '✅ 全部达标' : '⚠️ 尚有待修正项（修正后可再次提交）'}
           </div>
           <ul className="list-disc pl-5 space-y-1">
             <li className={check.wordCountOk ? 'text-emerald-600' : 'text-rose-600 font-bold'}>
@@ -238,8 +238,8 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
             </li>
             <li className={check.mustUseOk ? 'text-emerald-600' : 'text-rose-600 font-bold'}>
               {check.mustUseOk
-                ? `已完整运用目标词伙 (${check.usedMustUse.join(', ')})`
-                : `尚未用到目标词伙：${check.missingMustUse.join(', ')}`}
+                ? `已完整运用目标搭配 (${check.usedMustUse.join(', ')})`
+                : `尚未用到目标搭配：${check.missingMustUse.join(', ')}`}
             </li>
             <li className={check.connectorsOk ? 'text-emerald-600' : 'text-rose-600 font-bold'}>
               {check.connectorsOk
@@ -263,7 +263,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
                 </li>
               ))}
             {!allChecklistTicked && (
-              <li className="text-rose-600 font-bold">请先勾选上方全部写作自检清单</li>
+              <li className="text-rose-600 font-bold">请先勾选上方全部检查项</li>
             )}
           </ul>
         </div>
@@ -273,7 +273,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
       {submitted && check.wordCount >= Math.floor(drill.minWords * 0.6) && (
         <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 space-y-3">
           <div className="font-extrabold text-emerald-800 dark:text-emerald-300">
-            📖 高分参考范段对照（请对比词伙衔接与句式推进）：
+            📖 高分参考范段对照（请对比搭配衔接与句式推进）：
           </div>
           <p className="font-serif text-sm leading-relaxed text-slate-800 dark:text-slate-100">
             {drill.modelParagraph}
@@ -281,7 +281,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
 
           <div className="pt-2 border-t border-emerald-500/20 flex flex-wrap items-center justify-between gap-2">
             <span className="text-[11px] text-amber-700 dark:text-amber-300 font-bold">
-              ⚠️ AI 分数仅供参考，误差可能达到 ±1 分（不影响本课通关星级）
+              ⚠️ AI 分数仅供参考，误差可能达到 ±1 分（不影响本课完成状态）
             </span>
             <button
               type="button"
@@ -346,7 +346,7 @@ export const ParagraphWritingDrill: React.FC<DrillComponentProps<'paragraph_writ
           onClick={() => void handleSelfCheckSubmit()}
           className="px-5 py-2 rounded-xl bg-emerald-600 text-white font-extrabold"
         >
-          {solved ? '✓ 已通关（可修改后重新保存）' : '运行本地自检并提交段落'}
+          {solved ? '✓ 已达标（可修改后重新保存）' : '运行本地检查并提交段落'}
         </button>
       </div>
     </div>

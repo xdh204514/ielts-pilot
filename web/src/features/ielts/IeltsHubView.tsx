@@ -50,11 +50,11 @@ const IELTS_TABS: Array<{
   Icon: React.ComponentType<{ className?: string }>;
   label: string;
 }> = [
-  { id: 'overview', Icon: Compass, label: '体检与概览' },
-  { id: 'listening', Icon: Headphones, label: '听力工坊' },
-  { id: 'reading', Icon: BookOpen, label: '阅读工坊' },
-  { id: 'writing', Icon: PenTool, label: '写作工坊' },
-  { id: 'speaking', Icon: Mic, label: '口语工坊' },
+  { id: 'overview', Icon: Compass, label: '测试与概览' },
+  { id: 'listening', Icon: Headphones, label: '听力' },
+  { id: 'reading', Icon: BookOpen, label: '阅读' },
+  { id: 'writing', Icon: PenTool, label: '写作' },
+  { id: 'speaking', Icon: Mic, label: '口语' },
 ];
 
 /**
@@ -139,9 +139,9 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
       {skill === 'overview' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
           <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-            <div className="text-base font-extrabold">🧭 4D CEFR 自适应定级</div>
+            <div className="text-base font-extrabold">🧭 3 分钟四项水平测试</div>
             <p className="text-slate-500 text-xs leading-relaxed">
-              48 题四维自适应测试（词汇 / 句法 / 听辨 / 逻辑），完成即自动为已达标的英语基础诊所写入免修（exempt_by_cat）。
+              四项自适应测试（词汇 / 语法 / 听辨 / 逻辑），测完后已达标的基础练习会自动标为已达标，省去重复刷基础。
             </p>
             <div className="text-xs font-mono text-blue-600 dark:text-blue-400">
               当前估分：{profile?.catProfile?.estimatedBand || '尚未测评'}
@@ -151,14 +151,14 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
               onClick={() => onOpenStageZero('cat_quiz')}
               className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold"
             >
-              {profile?.catProfile ? '重新 4D CAT 定级' : '开始 3 分钟 4D 定级'}
+              {profile?.catProfile ? '重新做水平测试' : '开始 3 分钟水平测试'}
             </button>
           </div>
 
           <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
             <div className="text-base font-extrabold">📖 雅思算分与田忌赛马指南</div>
             <p className="text-slate-500 text-xs leading-relaxed">
-              1 分钟看懂总分 0.25 进位规律、目标 6.5/7.0/7.5 四科容错配分与高频避坑红线。
+              1 分钟看懂总分 0.25 进位规律、目标 6.5/7.0/7.5 四科容错配分与常见丢分点。
             </p>
             <button
               type="button"
@@ -170,9 +170,9 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
           </div>
 
           <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 space-y-3">
-            <div className="text-base font-extrabold">📓 线下全真模考错题回流</div>
+            <div className="text-base font-extrabold">📓 线下模考错题录入</div>
             <p className="text-slate-500 text-xs leading-relaxed">
-              线下做完纸笔/机考套题后 30 秒录入失分词伙与错因标签，直接注入 FSRS 队列并关联诊所薄弱权重。
+              线下做完纸笔或机考套题后，30 秒记下错词、短语与错因，自动加入复习本并更新薄弱项提醒。
             </p>
             <button
               type="button"
@@ -198,7 +198,7 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
                   skillMode === 'arena' ? 'bg-white dark:bg-slate-900 text-blue-600 shadow-2xs' : 'text-slate-500'
                 }`}
               >
-                核心工坊专项
+                四科专项练习
               </button>
               {skill === 'listening' && (
                 <button
@@ -280,7 +280,7 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
 
           {/* Mode A: Core Skill Workshop */}
           {skillMode === 'arena' && (
-            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载专项工坊...</div>}>
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载专项练习...</div>}>
               {skill === 'listening' && (
                 <ListeningView
                   profile={profile}
@@ -298,7 +298,7 @@ export const IeltsHubView: React.FC<IeltsHubViewProps> = ({
 
           {/* Mode A2: V8.2 Academic Listening Part 3/4 Coherent Passages */}
           {skill === 'listening' && skillMode === 'part34' && (
-            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 Part 3/4 学术精听工坊...</div>}>
+            <Suspense fallback={<div className="p-8 text-center text-xs text-slate-500">加载 Part 3/4 学术精听练习...</div>}>
               <AcademicListeningPanel
                 useSoftKeyboard={useSoftKeyboard}
                 onNotify={onNotify}
