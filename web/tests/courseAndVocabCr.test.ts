@@ -271,6 +271,8 @@ describe('CR: Course & Practice Hub + Unified Vocab Hub', () => {
       dueToday: 1,
       mastered: 1,
       newCount: 1,
+      conceptCount: 0,
+      dueConceptToday: 0,
       nextDueMs: now + 3600_000,
     });
     expect(classifyVocabRowStatus(undefined)).toBe('unenrolled');

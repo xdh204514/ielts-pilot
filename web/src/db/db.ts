@@ -205,6 +205,7 @@ export function serializeEmptyFsrsCard(params: {
   cardId: string;
   itemId: string;
   source: string;
+  cardType?: FsrsCardRecord['cardType'];
   lessonId?: string;
   lessonIds?: string[];
   snapshot: CardSnapshot;
@@ -217,10 +218,20 @@ export function serializeEmptyFsrsCard(params: {
     : params.lessonId
       ? [params.lessonId]
       : undefined;
+  const resolvedType: FsrsCardRecord['cardType'] =
+    params.cardType ??
+    (params.snapshot.cardKind === 'concept'
+      ? 'concept'
+      : params.snapshot.cardKind === 'writing_collocation'
+        ? 'collocation'
+        : params.snapshot.cardKind === 'sentence_build'
+          ? 'sentence'
+          : 'vocab');
   return {
     cardId: params.cardId,
     itemId: params.itemId,
     source: params.source,
+    cardType: resolvedType,
     lessonId: params.lessonId,
     lessonIds: mergedLessonIds,
     snapshot: params.snapshot,
@@ -754,6 +765,83 @@ export async function streamReadingVocabIfNeeded(
   }
 }
 
+export function buildConceptSnapshotFromSlide(
+  lesson: Pick<InteractiveLesson, 'lessonId' | 'title'>,
+  slide: InteractiveLesson['slides'][number]
+): CardSnapshot | null {
+  if (!slide.quickCheck) return null;
+  const correctAns =
+    slide.quickCheck.options[slide.quickCheck.correctIndex] || slide.quickCheck.options[0] || '';
+  return {
+    word: slide.headline,
+    cardKind: 'concept',
+    prompt: slide.quickCheck.question,
+    answers: [correctAns],
+    detail: slide.quickCheck.why,
+    slideId: slide.slideId,
+    lessonId: lesson.lessonId,
+    conceptBadge: slide.badge,
+    headline: slide.headline,
+    question: slide.quickCheck.question,
+    options: [...slide.quickCheck.options],
+    correctIndex: slide.quickCheck.correctIndex,
+    why: slide.quickCheck.why,
+    exampleSentence: slide.visualExample?.sentence,
+    exampleZh: slide.visualExample?.zhTranslation,
+    exampleHighlights: slide.visualExample?.highlights
+      ? [...slide.visualExample.highlights]
+      : undefined,
+  };
+}
+
+export async function enrollLessonConceptCards(
+  lesson: InteractiveLesson,
+  options?: { forceManual?: boolean }
+): Promise<number> {
+  if (!options?.forceManual) {
+    const prof = await db.profile.get('singleton');
+    const exemptSet = new Set<StageId>(prof?.roadmap?.exemptStageIds || []);
+    if (exemptSet.has(lesson.stageId)) {
+      return 0;
+    }
+  }
+
+  const existingIds = new Set((await db.fsrsCards.toArray()).map((c) => c.cardId));
+  const toCreate: FsrsCardRecord[] = [];
+
+  for (const slide of lesson.slides) {
+    const snap = buildConceptSnapshotFromSlide(lesson, slide);
+    if (!snap) continue;
+    const cid = `concept:${slide.slideId}`;
+    if (existingIds.has(cid)) continue;
+    existingIds.add(cid);
+    toCreate.push(
+      serializeEmptyFsrsCard({
+        cardId: cid,
+        itemId: cid,
+        source: `课程要点 · ${lesson.lessonId} ${lesson.title}`,
+        cardType: 'concept',
+        lessonId: lesson.lessonId,
+        lessonIds: [lesson.lessonId],
+        snapshot: snap,
+      })
+    );
+  }
+
+  if (toCreate.length > 0) {
+    await db.fsrsCards.bulkPut(toCreate);
+  }
+  return toCreate.length;
+}
+
+export async function enrollStageConceptCards(stagePack: StagePackV6): Promise<number> {
+  let totalAdded = 0;
+  for (const lesson of stagePack.lessons) {
+    totalAdded += await enrollLessonConceptCards(lesson, { forceManual: true });
+  }
+  return totalAdded;
+}
+
 export async function syncStagePackErrata(pack: StagePackV6): Promise<number> {
   const existingCards = await db.fsrsCards.toArray();
   if (existingCards.length === 0) return 0;
@@ -766,10 +854,17 @@ export async function syncStagePackErrata(pack: StagePackV6): Promise<number> {
     string,
     { fullSentence: string; zhPrompt: string; grammarHint?: string }
   >();
+  const conceptMap = new Map<string, CardSnapshot>();
 
   for (const lesson of pack.lessons) {
     for (const v of lesson.vocabDrills) {
       vocabMap.set(v.itemId, { lesson, v });
+    }
+    for (const slide of lesson.slides) {
+      const snap = buildConceptSnapshotFromSlide(lesson, slide);
+      if (snap) {
+        conceptMap.set(`concept:${slide.slideId}`, snap);
+      }
     }
     lesson.scaffoldedDrills.forEach((d, idx) => {
       if (d.kind === 'dual_mode_sentence_builder') {
@@ -837,6 +932,30 @@ export async function syncStagePackErrata(pack: StagePackV6): Promise<number> {
               prompt: hitS.zhPrompt,
               answers: [hitS.fullSentence],
               detail: `${hitS.fullSentence} — ${hitS.zhPrompt}`,
+            },
+          });
+        }
+        continue;
+      }
+
+      const hitConcept = conceptMap.get(c.cardId) || conceptMap.get(c.itemId);
+      if (hitConcept) {
+        const prevOpts = JSON.stringify(c.snapshot.options || []);
+        const nextOpts = JSON.stringify(hitConcept.options || []);
+        const changed =
+          c.snapshot.headline !== hitConcept.headline ||
+          c.snapshot.question !== hitConcept.question ||
+          c.snapshot.correctIndex !== hitConcept.correctIndex ||
+          c.snapshot.why !== hitConcept.why ||
+          c.snapshot.exampleSentence !== hitConcept.exampleSentence ||
+          prevOpts !== nextOpts;
+        if (changed) {
+          updated++;
+          await db.fsrsCards.update(c.cardId, {
+            errataUpdated: true,
+            snapshot: {
+              ...c.snapshot,
+              ...hitConcept,
             },
           });
         }
@@ -1666,7 +1785,12 @@ export async function evaluateStar3(
     achieved = rows.filter(isItemRightForLesson).length >= 5;
   } else if (targetMod === 'fsrs_review') {
     const allCards = await db.fsrsCards.toArray();
-    const lessonCards = allCards.filter((c) => cardBelongsToLesson(c, lessonId));
+    const lessonCards = allCards.filter(
+      (c) =>
+        cardBelongsToLesson(c, lessonId) &&
+        c.cardType !== 'concept' &&
+        c.snapshot.cardKind !== 'concept'
+    );
     const logs = await db.reviewLogs.where('lessonId').equals(lessonId).toArray();
     const goodCardIds = new Set(
       logs.filter((l) => !l.practiceOnly && l.rating >= 3).map((l) => l.cardId)

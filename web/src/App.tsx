@@ -177,8 +177,15 @@ export const App: React.FC = () => {
 
   const profile = useLiveQuery(() => db.profile.get('singleton'), []);
   const lessonProgressRows = useLiveQuery(() => db.lessonProgress.toArray(), []) ?? [];
-  const dueCount =
-    useLiveQuery(() => db.fsrsCards.where('due').belowOrEqual(Date.now()).count(), [route.top]) ?? 0;
+  const dueStats = useLiveQuery(async () => {
+    const list = await db.fsrsCards.where('due').belowOrEqual(Date.now()).toArray();
+    const concept = list.filter(
+      (c) => c.cardType === 'concept' || c.snapshot.cardKind === 'concept'
+    ).length;
+    return { total: list.length, concept };
+  }, [route.top]);
+  const dueCount = dueStats?.total ?? 0;
+  const dueConceptCount = dueStats?.concept ?? 0;
   const allDailyActivities = useLiveQuery(() => db.dailyActivity.toArray(), []) ?? [];
   const liveStreakDays = useMemo(
     () => computeStreakDays(allDailyActivities),
@@ -790,6 +797,7 @@ export const App: React.FC = () => {
                     profile={profile}
                     streakDays={liveStreakDays}
                     liveDueCount={dueCount}
+                    liveDueConceptCount={dueConceptCount}
                     onStartStep={(step) => handleStartTodayStep(step)}
                     onGoCourse={() => navigateHash('#/course')}
                     onGoBanks={() => navigateHash('#/course/practice')}

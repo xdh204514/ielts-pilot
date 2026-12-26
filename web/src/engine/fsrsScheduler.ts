@@ -1,7 +1,95 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade, type State } from 'ts-fsrs';
 import { db, generateUuidV7 } from '../db/db';
+import { shuffleOptions } from './shuffle';
 import { advanceSpellingRamp } from './spellingRamp';
 import type { CardKind, FsrsCardRecord, ReviewLogRecord } from '../types/pack';
+
+export const MAX_CONCEPT_CARDS_PER_BATCH = 4;
+
+export function isConceptFsrsCard(rec: Pick<FsrsCardRecord, 'cardType' | 'snapshot'>): boolean {
+  return rec.cardType === 'concept' || rec.snapshot.cardKind === 'concept';
+}
+
+export function computeConceptAutoRating(isCorrect: boolean, elapsedMs: number): 1 | 3 | 4 {
+  if (!isCorrect) return 1;
+  if (Number.isFinite(elapsedMs) && elapsedMs >= 0 && elapsedMs < 5000) {
+    return 4;
+  }
+  return 3;
+}
+
+/**
+ * F-A: Mixes due vocab/collocation/sentence cards with concept cards so that
+ * any single batch of `batchSize` (15) contains AT MOST `maxConceptPerBatch` (4) concept cards.
+ */
+export function buildMixedFsrsBatchQueue(
+  dueCards: readonly FsrsCardRecord[],
+  batchSize = 15,
+  maxConceptPerBatch = MAX_CONCEPT_CARDS_PER_BATCH
+): FsrsCardRecord[] {
+  if (dueCards.length === 0 || batchSize <= 0) return [];
+  const capConcept = Math.max(0, Math.min(batchSize, maxConceptPerBatch));
+  const concepts: FsrsCardRecord[] = [];
+  const others: FsrsCardRecord[] = [];
+
+  for (const c of dueCards) {
+    if (isConceptFsrsCard(c)) {
+      concepts.push(c);
+    } else {
+      others.push(c);
+    }
+  }
+
+  const pickedConcepts = concepts.slice(0, capConcept);
+  const pickedOthers = others.slice(0, Math.max(0, batchSize - pickedConcepts.length));
+
+  if (pickedConcepts.length === 0) return pickedOthers;
+  if (pickedOthers.length === 0) return pickedConcepts;
+
+  // Interleave concept cards evenly among vocab cards so a batch never feels clumped
+  const mixed: FsrsCardRecord[] = [];
+  const stride = Math.max(1, Math.floor(pickedOthers.length / pickedConcepts.length));
+  let cIdx = 0;
+  for (let oIdx = 0; oIdx < pickedOthers.length; oIdx++) {
+    mixed.push(pickedOthers[oIdx]);
+    if ((oIdx + 1) % stride === 0 && cIdx < pickedConcepts.length) {
+      mixed.push(pickedConcepts[cIdx++]);
+    }
+  }
+  while (cIdx < pickedConcepts.length) {
+    mixed.push(pickedConcepts[cIdx++]);
+  }
+  return mixed;
+}
+
+/**
+ * F-A: Shuffles concept card options on every review and guarantees the resulting order
+ * differs from `previousOrder` whenever `options.length >= 2`.
+ */
+export function shuffleConceptOptionsForReview(
+  options: readonly string[],
+  correctIndex: number,
+  seed: string,
+  previousOrder?: readonly string[]
+): { options: string[]; correctIndex: number } {
+  if (options.length < 2) {
+    return { options: [...options], correctIndex };
+  }
+  const base = shuffleOptions([...options], correctIndex, seed);
+  const compareAgainst =
+    previousOrder && previousOrder.length === options.length ? previousOrder : null;
+
+  if (
+    compareAgainst &&
+    base.options.every((opt, idx) => opt === compareAgainst[idx])
+  ) {
+    // Deterministically rotate by 1 slot so consecutive reviews NEVER repeat the same order
+    const rotated = [...base.options.slice(1), base.options[0]];
+    const nextCorrect = (base.correctIndex - 1 + rotated.length) % rotated.length;
+    return { options: rotated, correctIndex: nextCorrect };
+  }
+  return { options: base.options, correctIndex: base.correctIndex };
+}
 
 export function requiresMandatoryTyping(cardKind: CardKind): boolean {
   return cardKind === 'listening_spell' || cardKind === 'sentence_build';
@@ -118,6 +206,7 @@ export interface GradeFsrsOptions {
   firstKeyLatencyMs?: number | null;
   isPracticeAhead?: boolean;
   lessonId?: string;
+  lastOptionOrder?: string[];
   now?: Date;
 }
 
@@ -179,6 +268,7 @@ export async function gradeFsrsCard(
   const updatedRecord: FsrsCardRecord = {
     ...rec,
     errataUpdated: false,
+    lastOptionOrder: options?.lastOptionOrder ?? rec.lastOptionOrder,
     spellingTier: nextRamp ? nextRamp.tier : rec.spellingTier,
     spellingStreak: nextRamp ? nextRamp.consecutiveCorrect : rec.spellingStreak,
     due: next.due.getTime(),

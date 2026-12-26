@@ -1,4 +1,7 @@
 import { z } from 'zod';
+import type { SlideHighlightSchema } from './curriculum';
+
+export type SlideHighlightItem = z.infer<typeof SlideHighlightSchema>;
 import type { PersonalizedStudyRoadmap } from './curriculum';
 
 // ==================== Provenance & Chapter / 3-Tier Lexical Schemas ====================
@@ -177,7 +180,12 @@ export type SpeakingItem = z.infer<typeof SpeakingItemSchema>;
 export type CorpusPack = z.infer<typeof CorpusPackSchema>;
 
 // ==================== Self-Contained FSRS Card & V7 Progress Records ====================
-export type CardKind = 'listening_spell' | 'reading_synonym' | 'writing_collocation' | 'sentence_build';
+export type CardKind =
+  | 'listening_spell'
+  | 'reading_synonym'
+  | 'writing_collocation'
+  | 'sentence_build'
+  | 'concept';
 
 export interface CardSnapshot {
   word: string;
@@ -193,14 +201,28 @@ export interface CardSnapshot {
   detail?: string;
   syllables?: string[];
   morphemeTip?: string;
+  // F-A Concept Card fields (reused directly from LessonSlide.quickCheck & visualExample)
+  slideId?: string;
+  lessonId?: string;
+  conceptBadge?: string;
+  headline?: string;
+  question?: string;
+  options?: string[];
+  correctIndex?: number;
+  why?: string;
+  exampleSentence?: string;
+  exampleZh?: string;
+  exampleHighlights?: SlideHighlightItem[];
 }
 
 export interface FsrsCardRecord {
   cardId: string;
   itemId: string;
   source: string;
+  cardType?: 'vocab' | 'collocation' | 'sentence' | 'concept';
   lessonId?: string;
   lessonIds?: string[];
+  lastOptionOrder?: string[];
   snapshot: CardSnapshot;
   errataUpdated?: boolean;
   spellingTier?: 1 | 2 | 3;

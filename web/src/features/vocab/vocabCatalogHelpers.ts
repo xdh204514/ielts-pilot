@@ -1,15 +1,18 @@
 import { FSRS_MASTERED_STABILITY_DAYS } from '../../db/db';
+import { isConceptFsrsCard } from '../../engine/fsrsScheduler';
 import type { StageId } from '../../types/curriculum';
 import type { FsrsCardRecord } from '../../types/pack';
 
-export type VocabCategoryTier = 'reading_vocab' | 'listening_spell' | 'collocation';
+export type VocabCategoryTier = 'reading_vocab' | 'listening_spell' | 'collocation' | 'concept';
 export type VocabStatusKind = 'unenrolled' | 'learning' | 'mastered';
 export type VocabStatusFilter = 'all' | VocabStatusKind;
 export type VocabStageFilter = 'all' | StageId;
 
 export interface VocabDeckOverview {
   total: number;
+  conceptCount: number;
   dueToday: number;
+  dueConceptToday: number;
   mastered: number;
   newCount: number;
   nextDueMs: number | null;
@@ -19,14 +22,20 @@ export function computeVocabDeckOverview(
   cards: readonly FsrsCardRecord[],
   nowCutoff: number
 ): VocabDeckOverview {
+  let conceptCount = 0;
   let dueToday = 0;
+  let dueConceptToday = 0;
   let mastered = 0;
   let newCount = 0;
   let nextDueMs: number | null = null;
 
   for (const card of cards) {
+    const isConcept = isConceptFsrsCard(card);
+    if (isConcept) conceptCount++;
+
     if (card.due <= nowCutoff) {
       dueToday++;
+      if (isConcept) dueConceptToday++;
     } else if (nextDueMs === null || card.due < nextDueMs) {
       nextDueMs = card.due;
     }
@@ -40,7 +49,9 @@ export function computeVocabDeckOverview(
 
   return {
     total: cards.length,
+    conceptCount,
     dueToday,
+    dueConceptToday,
     mastered,
     newCount,
     nextDueMs,

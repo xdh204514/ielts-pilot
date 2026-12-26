@@ -439,6 +439,9 @@ export async function buildOrUpdateDailyPlan(
   const playlist: PlaylistStep[] = [];
 
   // ==================== 1. FSRS Due Review ====================
+  const dueConceptCount = dueCards.filter(
+    (c) => c.cardType === 'concept' || c.snapshot.cardKind === 'concept'
+  ).length;
   const fsrsMinutes = Math.min(
     Math.round(dailyMinutes * 0.25),
     Math.max(5, Math.ceil(Math.max(8, dueLockedCount) * 0.35))
@@ -447,10 +450,10 @@ export async function buildOrUpdateDailyPlan(
     stepId: 'step_fsrs',
     module: 'fsrs',
     badge: '1 · 记忆唤醒',
-    title: `FSRS 到期词汇与句型复习（${dueLockedCount} 张到期${
+    title: `复习 ${dueLockedCount} 张卡（含 ${dueConceptCount} 个要点）${
       newCardsQuota > 0 ? ` · 新卡配额 ${newCardsQuota}` : ' · 防雪崩暂停新卡'
-    }）`,
-    description: '强制拼写与整句盲敲提取，拼错自动限制评分档位并重排间隔',
+    }`,
+    description: '词汇拼写盲敲与课程要点快问快答混合提取，自动重排遗忘间隔',
     reason:
       dueLockedCount > 45
         ? `当前到期卡片 ${dueLockedCount} 张（>45），已自动暂停新卡以保护复习节奏`

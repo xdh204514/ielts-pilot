@@ -20,6 +20,7 @@ import { Tooltip } from '../components/Tooltip';
 import {
   completeInteractiveLesson,
   db,
+  enrollStageConceptCards,
   loadStagePackV6,
   selfReportCambridgeStar3,
 } from '../db/db';
@@ -94,6 +95,25 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
 
   const { progressRows: lessonProgressRows, pendingHomework } = usePendingHomework(curriculum);
   const allBookmarks = useLiveQuery(() => db.resourceBookmarks.toArray(), []) ?? [];
+  const conceptCards =
+    useLiveQuery(
+      () =>
+        db.fsrsCards
+          .filter((c) => c.cardType === 'concept' || c.snapshot.cardKind === 'concept')
+          .toArray(),
+      []
+    ) ?? [];
+
+  const conceptCountByLesson = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const c of conceptCards) {
+      const lid = c.lessonId || c.snapshot.lessonId;
+      if (lid) {
+        map.set(lid, (map.get(lid) || 0) + 1);
+      }
+    }
+    return map;
+  }, [conceptCards]);
 
   const progressByLesson = useMemo(() => {
     const m = new Map<string, (typeof lessonProgressRows)[number]>();
@@ -297,6 +317,15 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
   const renderLessonDetailContent = (lesson: LessonIndexEntry, isModal = false) => {
     const cappedVocab = lesson.vocabPreview.slice(0, 6);
     const extraVocabCount = Math.max(0, lesson.vocabPreview.length - cappedVocab.length);
+    const lessonConceptEnrolledCount = conceptCountByLesson.get(lesson.lessonId) || 0;
+    const stageConceptEnrolledCount = stageLessonIndex.reduce(
+      (sum, l) => sum + (conceptCountByLesson.get(l.lessonId) || 0),
+      0
+    );
+    const stageConceptTotalCount = stageLessonIndex.reduce(
+      (sum, l) => sum + l.slideHeadlines.length,
+      0
+    );
 
     return (
       <div className="space-y-5">
@@ -373,6 +402,29 @@ export const CurriculumMapView: React.FC<CurriculumMapViewProps> = ({
               </span>
               <div className="space-y-2 min-w-0">
                 <div>完成教案、音节破词与微读，且随堂题独立答对 ≥ 50%（{lesson.slideHeadlines.join(' · ')}）</div>
+                <div className="flex flex-wrap items-center gap-2 text-xs">
+                  {lessonConceptEnrolledCount > 0 && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-bold">
+                      本课 {lessonConceptEnrolledCount} 个要点已加入复习
+                    </span>
+                  )}
+                  {loadedStagePack && stageConceptEnrolledCount < stageConceptTotalCount && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const added = await enrollStageConceptCards(loadedStagePack);
+                        if (added > 0) {
+                          onNotify(`已将本阶 ${added} 个课程要点加入复习`);
+                        } else {
+                          onNotify('本阶课程要点已全部在复习队列中');
+                        }
+                      }}
+                      className="px-2.5 py-0.5 rounded-lg border border-blue-500/40 text-blue-600 dark:text-blue-400 hover:bg-blue-600 hover:text-white font-bold transition"
+                    >
+                      把本阶要点加入复习
+                    </button>
+                  )}
+                </div>
                 {cappedVocab.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {cappedVocab.map((vp) => (

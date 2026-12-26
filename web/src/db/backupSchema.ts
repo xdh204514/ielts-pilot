@@ -2,6 +2,7 @@ import { jsonrepair } from 'jsonrepair';
 import { z } from 'zod';
 import {
   ExternalResourceBookmarkSchema,
+  SlideHighlightSchema,
   StageIdSchema,
 } from '../types/curriculum';
 import { AiEssayReviewSchema } from '../types/pack';
@@ -13,7 +14,13 @@ const LEGACY_PREFIXES = ['IELTS_PILOT_V5:', 'IELTS_PILOT_V4:', 'IELTS_PILOT_V32:
 
 const CardSnapshotV7Schema = z.object({
   word: z.string(),
-  cardKind: z.enum(['listening_spell', 'reading_synonym', 'writing_collocation', 'sentence_build']),
+  cardKind: z.enum([
+    'listening_spell',
+    'reading_synonym',
+    'writing_collocation',
+    'sentence_build',
+    'concept',
+  ]),
   prompt: z.string(),
   answers: z.array(z.string()).min(1),
   phonetic: z.string().optional(),
@@ -25,14 +32,27 @@ const CardSnapshotV7Schema = z.object({
   detail: z.string().optional(),
   syllables: z.array(z.string()).optional(),
   morphemeTip: z.string().optional(),
+  slideId: z.string().optional(),
+  lessonId: z.string().optional(),
+  conceptBadge: z.string().optional(),
+  headline: z.string().optional(),
+  question: z.string().optional(),
+  options: z.array(z.string()).optional(),
+  correctIndex: z.number().int().nonnegative().optional(),
+  why: z.string().optional(),
+  exampleSentence: z.string().optional(),
+  exampleZh: z.string().optional(),
+  exampleHighlights: z.array(SlideHighlightSchema).optional(),
 });
 
 const FsrsCardV7Schema = z.object({
   cardId: z.string().min(1),
   itemId: z.string().min(1),
   source: z.string(),
+  cardType: z.enum(['vocab', 'collocation', 'sentence', 'concept']).optional(),
   lessonId: z.string().optional(),
   lessonIds: z.array(z.string()).optional(),
+  lastOptionOrder: z.array(z.string()).optional(),
   snapshot: CardSnapshotV7Schema,
   errataUpdated: z.boolean().optional(),
   spellingTier: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),

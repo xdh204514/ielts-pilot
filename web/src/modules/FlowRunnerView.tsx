@@ -25,6 +25,7 @@ interface FlowRunnerViewProps {
   profile?: UserProfileRecord;
   streakDays?: number;
   liveDueCount?: number;
+  liveDueConceptCount?: number;
   onStartStep: (step: PlaylistStep, stepIndex: number) => void;
   onGoCourse: () => void;
   onGoBanks?: () => void;
@@ -40,6 +41,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
   profile,
   streakDays = 0,
   liveDueCount = 0,
+  liveDueConceptCount = 0,
   onStartStep,
   onGoCourse,
   onGoBanks,
@@ -147,7 +149,7 @@ export const FlowRunnerView: React.FC<FlowRunnerViewProps> = ({
               <span>· 已完成 {completedLessonsCount} 课</span>
               {liveDueCount > 0 && (
                 <span className="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 font-bold">
-                  · 待复习 {liveDueCount} 词
+                  · 复习 {liveDueCount} 张卡（含 {liveDueConceptCount} 个要点）
                 </span>
               )}
               {daysUntilExam !== null && daysUntilExam >= 0 && (

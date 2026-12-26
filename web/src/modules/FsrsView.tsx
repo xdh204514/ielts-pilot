@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowLeft, Check, Star } from 'lucide-react';
 import type { DeckViewId } from '../app/Router';
@@ -14,14 +14,18 @@ import {
   evaluateStar3,
   FSRS_MASTERED_STABILITY_DAYS,
   isListeningLexicalWordItem,
+  loadCurriculumManifestV6,
   loadStagePackV6,
   recordMistakeEvent,
   recordPracticeActivity,
 } from '../db/db';
 import { playPronunciation } from '../engine/audioEngine';
 import {
+  buildMixedFsrsBatchQueue,
   getAllowedFsrsRatings,
   gradeFsrsCard,
+  isConceptFsrsCard,
+  MAX_CONCEPT_CARDS_PER_BATCH,
   previewCardGrades,
   requiresMandatoryTyping,
   undoFsrsGrade,
@@ -34,6 +38,13 @@ import {
   normalizeSpellingRamp,
   spellingTierLabel,
 } from '../engine/spellingRamp';
+import { ConceptCardReviewStage } from '../features/vocab/ConceptCardReviewStage';
+
+const ConceptCatalogPanel = lazy(() =>
+  import('../features/vocab/ConceptCatalogPanel').then((m) => ({
+    default: m.ConceptCatalogPanel,
+  }))
+);
 import {
   classifyVocabRowStatus,
   collocationChapterMatchesStage,
@@ -126,6 +137,23 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const [statusFilter, setStatusFilter] = useState<VocabStatusFilter>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [stageWordToLesson, setStageWordToLesson] = useState<Map<string, string> | null>(null);
+  const [conceptTotalCount, setConceptTotalCount] = useState<number>(180);
+
+  useEffect(() => {
+    let mounted = true;
+    void loadCurriculumManifestV6()
+      .then((m) => {
+        if (!mounted) return;
+        const count = m.lessonIndex.reduce((sum, l) => sum + l.slideHeadlines.length, 0);
+        if (count > 0) setConceptTotalCount(count);
+      })
+      .catch(() => {
+        // Fallback to 180 when manifest isn't fetched in isolated unit test
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (initialSubView === 'collocations') {
@@ -177,7 +205,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     const sid = `stage_${match[1]}` as StageId;
     void (async () => {
       const existing = await db.fsrsCards.toArray();
-      if (existing.some((c) => cardBelongsToLesson(c, activeLessonId))) return;
+      if (existing.some((c) => !isConceptFsrsCard(c) && cardBelongsToLesson(c, activeLessonId))) return;
       try {
         const pack = await loadStagePackV6(sid);
         const lesson = pack.lessons.find((l) => l.lessonId === activeLessonId);
@@ -235,6 +263,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   const [diffResult, setDiffResult] = useState<PureSpellDiffResult | null>(null);
   const [pendingMistakeId, setPendingMistakeId] = useState<string | undefined>(undefined);
   const [batchDone, setBatchDone] = useState(0);
+  const [batchConceptDone, setBatchConceptDone] = useState(0);
   const [batchCorrect, setBatchCorrect] = useState(0);
   const [showBatchSummary, setShowBatchSummary] = useState(false);
   const [undoStack, setUndoStack] = useState<FsrsUndoToken[]>([]);
@@ -286,7 +315,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
         : tierChapters[0]?.chapterId || '';
 
   const rawCatalogRows = useLiveQuery(async (): Promise<CatalogDisplayRow[]> => {
-    if (isMistakesOnly || subTab !== 'catalog') return [];
+    if (isMistakesOnly || subTab !== 'catalog' || catalogTier === 'concept') return [];
     const q = searchQuery.trim().toLowerCase();
     const fetchAllUnits = Boolean(q) || stageFilter !== 'all' || activeUnitId === '__ALL__';
 
@@ -369,8 +398,13 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
 
   const lessonCards = useMemo(() => {
     if (!activeLessonId || !allCards) return [];
-    return allCards.filter((c) => cardBelongsToLesson(c, activeLessonId));
+    return allCards.filter((c) => !isConceptFsrsCard(c) && cardBelongsToLesson(c, activeLessonId));
   }, [activeLessonId, allCards]);
+
+  const dueCards = useMemo(() => {
+    if (!allCards) return [];
+    return allCards.filter((c) => c.due <= nowCutoff);
+  }, [allCards, nowCutoff]);
 
   const activeQueue = useMemo(() => {
     if (!allCards) return [];
@@ -378,12 +412,30 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       const goodIds = lessonGoodCardIds || new Set<string>();
       return lessonCards.filter((c) => !goodIds.has(c.cardId));
     }
-    const due = allCards.filter((c) => c.due <= nowCutoff);
-    if (due.length > 0) return due;
+    const remainingSlots = Math.max(1, 15 - batchDone);
+    const remainingConceptSlots = Math.max(0, MAX_CONCEPT_CARDS_PER_BATCH - batchConceptDone);
+    if (dueCards.length > 0) {
+      return buildMixedFsrsBatchQueue(dueCards, remainingSlots, remainingConceptSlots);
+    }
     if (!practiceAhead) return [];
     const doneSet = new Set(aheadDoneIds);
-    return allCards.filter((c) => !doneSet.has(c.cardId)).slice(0, 10);
-  }, [activeLessonId, aheadDoneIds, allCards, lessonCards, lessonGoodCardIds, nowCutoff, practiceAhead]);
+    const candidates = allCards.filter((c) => !doneSet.has(c.cardId));
+    return buildMixedFsrsBatchQueue(
+      candidates,
+      Math.min(10, remainingSlots),
+      remainingConceptSlots
+    );
+  }, [
+    activeLessonId,
+    aheadDoneIds,
+    allCards,
+    batchConceptDone,
+    batchDone,
+    dueCards,
+    lessonCards,
+    lessonGoodCardIds,
+    practiceAhead,
+  ]);
 
   useEffect(() => {
     if (activeLessonId && lessonCards.length > 0 && activeQueue.length === 0) {
@@ -392,7 +444,8 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   }, [activeLessonId, activeQueue.length, lessonCards.length]);
 
   const currentCard = activeQueue[0] ?? null;
-  const isSpellCard = currentCard ? requiresMandatoryTyping(currentCard.snapshot.cardKind) : false;
+  const isConceptCard = currentCard ? isConceptFsrsCard(currentCard) : false;
+  const isSpellCard = currentCard && !isConceptCard ? requiresMandatoryTyping(currentCard.snapshot.cardKind) : false;
   const isUnexpiredAheadCard = Boolean(
     !activeLessonId && currentCard && practiceAhead && currentCard.due > nowCutoff
   );
@@ -412,7 +465,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   }, [currentCard, profile?.accent]);
 
   useEffect(() => {
-    if (isMistakesOnly || subTab !== 'review' || !currentCard || flipped || showBatchSummary) return;
+    if (isMistakesOnly || subTab !== 'review' || !currentCard || isConceptCard || flipped || showBatchSummary) return;
     cardShownAtRef.current = Date.now();
     firstKeyAtRef.current = null;
     setFirstKeyLatencyMs(null);
@@ -424,7 +477,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
         window.setTimeout(() => inputRef.current?.focus(), 30);
       }
     }
-  }, [currentCard?.cardId, flipped, isMistakesOnly, showBatchSummary, speakCurrent, subTab, useSoftKeyboard]);
+    },
+    [currentCard?.cardId, flipped, isConceptCard, isMistakesOnly, showBatchSummary, speakCurrent, subTab, useSoftKeyboard]
+  );
 
   const handleCheckSpelling = useCallback(async () => {
     if (!currentCard || flipped) return;
@@ -517,9 +572,12 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       setPendingMistakeId(undefined);
       setNowCutoff(Date.now());
 
-      if (!activeLessonId && nextBatchDone >= 15) {
+      const shouldFinishBatch =
+        !activeLessonId &&
+        (nextBatchDone >= 15 || (activeQueue.length <= 1 && dueCards.length > 1));
+      if (shouldFinishBatch) {
         playMilestoneChord();
-        setBatchDone(15);
+        setBatchDone(nextBatchDone);
         setShowBatchSummary(true);
       } else {
         setBatchDone(nextBatchDone);
@@ -531,11 +589,76 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
       allowedRatings,
       batchDone,
       currentCard,
+      dueCards.length,
       firstKeyLatencyMs,
       isUnexpiredAheadCard,
       onNotify,
       pendingMistakeId,
       spellOk,
+    ]
+  );
+
+  const handleCommitConceptGrade = useCallback(
+    async (params: {
+      ratingNum: 1 | 3 | 4;
+      isCorrect: boolean;
+      elapsedMs: number;
+      shownOptions: string[];
+      pickedOptionText: string;
+    }) => {
+      if (!currentCard) return;
+      let mistakeId: string | undefined;
+      if (!params.isCorrect) {
+        mistakeId = await recordMistakeEvent({
+          module: 'fsrs',
+          itemId: currentCard.itemId,
+          target: currentCard.snapshot.headline || currentCard.snapshot.word,
+          userInput: params.pickedOptionText,
+          errorTags: [],
+          deviceType: useSoftKeyboard ? 'touch-pad' : 'desktop-kb',
+        });
+      }
+      const token = await gradeFsrsCard(currentCard, params.ratingNum, mistakeId, {
+        spellOk: true,
+        isPracticeAhead: isUnexpiredAheadCard,
+        lastOptionOrder: params.shownOptions,
+      });
+      if (isUnexpiredAheadCard) {
+        setAheadDoneIds((prev) => [...prev, currentCard.cardId]);
+      }
+      const nextBatchDone = batchDone + 1;
+      const nextConceptDone = batchConceptDone + 1;
+      await recordPracticeActivity({
+        field: 'reviewsCount',
+        delta: 1,
+        completedStepId: nextBatchDone >= 10 || dueCards.length <= 1 ? 'step_fsrs' : undefined,
+      });
+
+      setUndoStack((prev) => [...prev, token]);
+      if (params.isCorrect) setBatchCorrect((c) => c + 1);
+      setBatchConceptDone(nextConceptDone);
+      setNowCutoff(Date.now());
+
+      const shouldFinishBatch =
+        !activeLessonId &&
+        (nextBatchDone >= 15 || (activeQueue.length <= 1 && dueCards.length > 1));
+      if (shouldFinishBatch) {
+        playMilestoneChord();
+        setBatchDone(nextBatchDone);
+        setShowBatchSummary(true);
+      } else {
+        setBatchDone(nextBatchDone);
+      }
+    },
+    [
+      activeLessonId,
+      activeQueue.length,
+      batchConceptDone,
+      batchDone,
+      currentCard,
+      dueCards.length,
+      isUnexpiredAheadCard,
+      useSoftKeyboard,
     ]
   );
 
@@ -545,6 +668,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     await undoFsrsGrade(last);
     if (last.practiceOnly) {
       setAheadDoneIds((prev) => prev.filter((id) => id !== last.previousCard.cardId));
+    }
+    if (isConceptFsrsCard(last.previousCard)) {
+      setBatchConceptDone((c) => Math.max(0, c - 1));
     }
     setUndoStack((prev) => prev.slice(0, -1));
     setBatchDone((d) => Math.max(0, d - 1));
@@ -567,7 +693,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
         }
         return;
       }
-      if (!currentCard) return;
+      if (!currentCard || isConceptCard) return;
       const activeTag = (document.activeElement?.tagName || '').toUpperCase();
       if (!flipped) {
         if (!isSpellCard && e.code === 'Space' && activeTag !== 'INPUT' && activeTag !== 'TEXTAREA') {
@@ -592,6 +718,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
     handleFlipRecall,
     handleGrade,
     handleUndo,
+    isConceptCard,
     isMistakesOnly,
     isSpellCard,
     showBatchSummary,
@@ -601,7 +728,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
   ]);
 
   const handleEnrollUnit = async (chapterId: string) => {
-    if (!chapterId || chapterId === '__ALL__') return;
+    if (!chapterId || chapterId === '__ALL__' || catalogTier === 'concept') return;
     const added = await enrollUnitToFsrs(catalogTier, chapterId, 20);
     if (added > 0) {
       playSuccessDing();
@@ -661,6 +788,11 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                   <div className="text-slate-400">{m.dayKey}</div>
                 </div>
                 <div className="flex flex-wrap gap-1.5">
+                  {m.itemId.startsWith('concept:') && m.errorTags.length === 0 && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/12 text-indigo-700 dark:text-indigo-300 font-semibold">
+                      课程要点误选
+                    </span>
+                  )}
                   {m.errorTags.map((t) => (
                     <span
                       key={t}
@@ -745,6 +877,14 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
           <span>
             新词 <strong className="font-mono text-amber-600 dark:text-amber-400">{deckOverview.newCount}</strong> 张
           </span>
+          <span className="text-slate-300 dark:text-slate-700">·</span>
+          <span>
+            概念卡{' '}
+            <strong className="font-mono text-indigo-600 dark:text-indigo-400">
+              {deckOverview.conceptCount}
+            </strong>{' '}
+            张
+          </span>
         </div>
       </div>
 
@@ -788,23 +928,26 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
           {showBatchSummary ? (
             <div className="rounded-3xl border border-emerald-500/40 bg-white dark:bg-slate-900 p-8 text-center space-y-4 shadow-2xs animate-fade-up">
               <div className="text-4xl">🏆</div>
-              <div className="text-xl font-extrabold">已完成本批 15 张复习卡片！</div>
+              <div className="text-xl font-extrabold">已完成本批 {batchDone || 15} 张复习卡片！</div>
               <div className="flex justify-center gap-6 text-xs">
                 <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 min-w-[110px]">
                   <div className="text-slate-500">一次顺利提取</div>
-                  <div className="text-xl font-extrabold text-emerald-600 mt-0.5">{batchCorrect} / 15</div>
+                  <div className="text-xl font-extrabold text-emerald-600 mt-0.5">
+                    {batchCorrect} / {batchDone || 15}
+                  </div>
                 </div>
                 <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950 min-w-[110px]">
                   <div className="text-slate-500">剩余到期卡片</div>
-                  <div className="text-xl font-extrabold text-blue-600 mt-0.5">{activeQueue.length} 张</div>
+                  <div className="text-xl font-extrabold text-blue-600 mt-0.5">{dueCards.length} 张</div>
                 </div>
               </div>
               <div className="flex flex-wrap justify-center gap-3 pt-2 text-xs">
-                {activeQueue.length > 0 && (
+                {(dueCards.length > 0 || activeQueue.length > 0) && (
                   <button
                     type="button"
                     onClick={() => {
                       setBatchDone(0);
+                      setBatchConceptDone(0);
                       setBatchCorrect(0);
                       setShowBatchSummary(false);
                     }}
@@ -880,6 +1023,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                       type="button"
                       onClick={() => {
                         setAheadDoneIds([]);
+                        setBatchDone(0);
+                        setBatchConceptDone(0);
+                        setBatchCorrect(0);
                         setPracticeAhead(true);
                         setNowCutoff(Date.now());
                       }}
@@ -938,11 +1084,20 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                 </div>
               </div>
 
-              <div
-                className={`rounded-3xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5 shadow-xs ${
-                  shakeError ? 'animate-shake border-red-400' : ''
-                }`}
-              >
+              {isConceptCard ? (
+                <ConceptCardReviewStage
+                  card={currentCard}
+                  accent={profile?.accent || 'en-GB'}
+                  isPracticeAhead={isUnexpiredAheadCard}
+                  onCommitGrade={handleCommitConceptGrade}
+                />
+              ) : (
+                <>
+                  <div
+                    className={`rounded-3xl border-2 border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-5 shadow-xs ${
+                      shakeError ? 'animate-shake border-red-400' : ''
+                    }`}
+                  >
                 <div className="flex items-center justify-between text-xs gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <span className="px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 font-semibold text-slate-600 dark:text-slate-300">
@@ -1219,6 +1374,8 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                   </div>
                 </div>
               )}
+                </>
+              )}
             </div>
           )}
         </>
@@ -1272,6 +1429,20 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                 >
                   写作口语词伙 ({lexData?.collocation ?? '…'})
                 </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCatalogTier('concept');
+                    setSelectedUnitId('');
+                  }}
+                  className={`px-3.5 py-2 rounded-xl font-bold transition ${
+                    catalogTier === 'concept'
+                      ? 'bg-violet-600 text-white'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
+                  }`}
+                >
+                  课程要点 ({conceptTotalCount})
+                </button>
               </div>
 
               <input
@@ -1323,6 +1494,25 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
             </div>
           </div>
 
+          {catalogTier === 'concept' ? (
+            <Suspense
+              fallback={
+                <div className="p-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-center text-xs text-slate-400">
+                  正在加载课程要点目录...
+                </div>
+              }
+            >
+              <ConceptCatalogPanel
+                allCards={allCards || []}
+                stageFilter={stageFilter}
+                statusFilter={statusFilter}
+                searchQuery={searchQuery}
+                accent={profile?.accent || 'en-GB'}
+                onEnrolledChange={() => setNowCutoff(Date.now())}
+                onNotify={onNotify}
+              />
+            </Suspense>
+          ) : (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             {/* Left Unit Directory */}
             <div className="lg:col-span-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 space-y-1.5 max-h-[560px] overflow-y-auto">
@@ -1483,6 +1673,7 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
               )}
             </div>
           </div>
+          )}
         </div>
       )}
     </div>
