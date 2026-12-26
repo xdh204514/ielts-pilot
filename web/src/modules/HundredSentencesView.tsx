@@ -5,6 +5,7 @@ import { LookupText } from '../components/LookupText';
 import { Tooltip } from '../components/Tooltip';
 import {
   loadV8Sentences100,
+  recordAtomProgress,
   recordItemOutcome,
   recordPracticeActivity,
 } from '../db/db';
@@ -13,7 +14,9 @@ import type { HundredSentencesPackV6 } from '../types/curriculum';
 
 interface HundredSentencesViewProps {
   activeLessonId?: string;
+  initialAtomId?: string;
   onNotify?: (msg: string) => void;
+  onPlanUpdated?: () => void;
 }
 
 const ROLE_LABELS: Record<string, string> = {
@@ -26,7 +29,9 @@ const ROLE_LABELS: Record<string, string> = {
 
 export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
   activeLessonId,
+  initialAtomId,
   onNotify = () => {},
+  onPlanUpdated,
 }) => {
   const [pack, setPack] = useState<HundredSentencesPackV6 | null>(null);
   const [loading, setLoading] = useState(true);
@@ -49,6 +54,13 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
       .then((p) => {
         if (!mounted) return;
         setPack(p);
+        if (initialAtomId && initialAtomId.startsWith('atom:syntax:')) {
+          const hit = p.sentences.find((s) => s.atomId === initialAtomId);
+          if (hit) {
+            setCategoryFilter(hit.category);
+            setSelectedId(hit.sentenceId);
+          }
+        }
       })
       .finally(() => {
         if (mounted) setLoading(false);
@@ -56,7 +68,7 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [initialAtomId]);
 
   const categories = useMemo(() => {
     if (!pack) return ['全部'];
@@ -104,6 +116,25 @@ export const HundredSentencesView: React.FC<HundredSentencesViewProps> = ({
       lessonId: activeLessonId,
     });
     void recordPracticeActivity({ field: 'readingCount', delta: 1 });
+    const targetAtomId =
+      currentSentence.atomId ||
+      (initialAtomId && initialAtomId.startsWith('atom:syntax:') ? initialAtomId : undefined);
+    if (targetAtomId) {
+      void recordAtomProgress({
+        atomId: targetAtomId,
+        domain: 'clinic',
+        score: 85,
+        markMastered: false,
+        applyCooldownDays: 7,
+      })
+        .then(() => {
+          onPlanUpdated?.();
+          if (initialAtomId === targetAtomId) {
+            onNotify('✅ 已完成本级长难句结构补漏，相关错因回流已进入 7 天冷却！');
+          }
+        })
+        .catch(() => {});
+    }
   };
 
   return (

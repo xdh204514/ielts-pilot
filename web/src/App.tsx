@@ -760,7 +760,11 @@ export const App: React.FC = () => {
               <ParaphraseReflexView onNotify={notify} />
             )}
             {route.top === 'practice' && route.module === 'sentences100' && (
-              <HundredSentencesView />
+              <HundredSentencesView
+                initialAtomId={route.filterTag}
+                onNotify={notify}
+                onPlanUpdated={() => void refreshPlan(true)}
+              />
             )}
           </Suspense>
         </div>

@@ -1011,6 +1011,67 @@ def run_all_rules() -> List[RuleReport]:
     r_atom.summary_note = f"已注册 {len(registered_atoms)} 个 atomId，校验 {atom_refs_checked} 处引用，悬空 {r_atom.hit_count} 处"
     reports.append(r_atom)
 
+    # -------------------------------------------------------------------------
+    # 16. L-TOPIC-TAG: Unified 9-value topicTag enum consistency across all packs
+    # -------------------------------------------------------------------------
+    r_topic = RuleReport(
+        "L-TOPIC-TAG",
+        "跨模块 topicTag 严格对齐统一 9 主题枚举（防断链/裸露英文）",
+        "100% 命中 9 主题白名单",
+    )
+    valid_topic_tags = {
+        "environment",
+        "education",
+        "technology",
+        "health",
+        "work_economy",
+        "city_housing",
+        "transport_travel",
+        "society_culture",
+        "data_process",
+    }
+    topic_checked = 0
+
+    def walk_topic_tags(node: Any, file_rel: str, path_hint: str = "") -> None:
+        nonlocal topic_checked
+        if isinstance(node, dict):
+            item_label = (
+                node.get("passageId")
+                or node.get("unitId")
+                or node.get("itemId")
+                or node.get("promptId")
+                or path_hint
+                or "root"
+            )
+            if "topicTag" in node and node["topicTag"]:
+                topic_checked += 1
+                tag_val = str(node["topicTag"])
+                if tag_val not in valid_topic_tags:
+                    r_topic.add_hit(
+                        file_rel,
+                        str(item_label),
+                        f"非法 topicTag {tag_val!r}（仅允许 {sorted(valid_topic_tags)}）",
+                    )
+            for k, v in node.items():
+                if k != "topicTag":
+                    walk_topic_tags(v, file_rel, str(item_label))
+        elif isinstance(node, list):
+            for idx, el in enumerate(node):
+                walk_topic_tags(el, file_rel, f"{path_hint}[{idx}]")
+
+    for p_path in sorted(PACKS_DIR.rglob("*.json")):
+        try:
+            p_json = json.loads(p_path.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        walk_topic_tags(p_json, rel_path(p_path))
+
+    r_topic.total_count = topic_checked
+    r_topic.hit_count = len(r_topic.hits)
+    r_topic.passed = r_topic.hit_count == 0
+    r_topic.summary_note = f"扫描全部数据包 {topic_checked} 处 topicTag，越界 {r_topic.hit_count} 处"
+    reports.append(r_topic)
+
     return reports
 
 
@@ -1025,7 +1086,7 @@ def main() -> int:
     reports = run_all_rules()
 
     print("=" * 92)
-    print("IELTS Pilot V8 全量 15 条内容与合规校验规则报告")
+    print(f"IELTS Pilot V8 全量 {len(reports)} 条内容与合规校验规则报告")
     print("=" * 92)
 
     failed_rules: List[str] = []
@@ -1050,7 +1111,7 @@ def main() -> int:
         print(f"❌ V8 内容校验未通过：{len(failed_rules)} 条规则失败 ({', '.join(failed_rules)})。")
         return 1
 
-    print("✅ IELTS Pilot V8 全量 15 条内容校验通过！")
+    print(f"✅ IELTS Pilot V8 全量 {len(reports)} 条内容校验通过！")
     return 0
 
 

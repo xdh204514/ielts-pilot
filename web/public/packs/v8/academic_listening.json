@@ -950,7 +950,7 @@
       ],
       "subtitle": "Part 4 学术独白 · 废弃铁路高架桥改造为城市绿道（路标词精听 · 3 填空 + 2 选择）",
       "title": "Reclaiming Abandoned Railway Viaducts as Urban Greenways",
-      "topicTag": "urban",
+      "topicTag": "city_housing",
       "speakers": [
         {
           "id": "NARRATOR",
@@ -1400,7 +1400,7 @@
       ],
       "subtitle": "Part 4 学术独白 · 社区工具图书馆与循环邻里经济（实证案例精听 · 3 填空 + 2 选择）",
       "title": "Community Tool Libraries and the Circular Neighbourhood Economy",
-      "topicTag": "society",
+      "topicTag": "society_culture",
       "speakers": [
         {
           "id": "NARRATOR",
@@ -1426,5 +1426,5 @@
     "license": "CC-BY-SA-4.0",
     "verifiedAt": "2026-12-27"
   },
-  "version": "v8.2-61003c3b"
+  "version": "v8.2-53fcebac"
 }

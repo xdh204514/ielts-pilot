@@ -355,8 +355,8 @@ export const GlobalWordLookupLayer: React.FC<GlobalWordLookupLayerProps> = ({
       snapshot: {
         word,
         cardKind: 'reading_synonym',
-        prompt: `${word} — 回想核心中文释义`,
-        answers: [word],
+        prompt: word,
+        answers: [result.zh || word],
         phonetic: result.phonetic || undefined,
         pos: result.pos || undefined,
         zhHint: result.zh,

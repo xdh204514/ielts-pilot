@@ -181,8 +181,8 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
       snapshot: {
         word: w.headword,
         cardKind: 'reading_synonym',
-        prompt: `${w.headword} — 回想核心中文释义`,
-        answers: [w.headword],
+        prompt: w.headword,
+        answers: [w.zh || w.headword],
         phonetic: w.phonetic || undefined,
         pos: w.pos || undefined,
         zhHint: w.zh,
@@ -223,8 +223,8 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
         snapshot: {
           word: w.headword,
           cardKind: 'reading_synonym',
-          prompt: `${w.headword} — 回想核心中文释义`,
-          answers: [w.headword],
+          prompt: w.headword,
+          answers: [w.zh || w.headword],
           phonetic: w.phonetic || undefined,
           pos: w.pos || undefined,
           zhHint: w.zh,
@@ -936,8 +936,8 @@ export const ByocStudioView: React.FC<ByocStudioViewProps> = ({ onNotify }) => {
                                   snapshot: {
                                     word: o.blank.answer,
                                     cardKind: 'reading_synonym',
-                                    prompt: `${o.blank.answer} — ${o.blank.zh || '语境核心词'}`,
-                                    answers: [o.blank.answer],
+                                    prompt: o.blank.answer,
+                                    answers: [o.blank.zh || '语境核心词'],
                                     zhHint: o.blank.zh || '语境核心词',
                                     contextSentence: dgParagraph.text,
                                   },

@@ -186,7 +186,9 @@ function pickNextUnmasteredClinicAtom(
   manifest: V8Manifest | null,
   statusMap: Map<string, string>
 ): { atomId: string; title: string } {
-  const atoms = (manifest?.clinicAtomRegistry || []).filter((a) => a.domain === 'clinic');
+  const atoms = (manifest?.clinicAtomRegistry || []).filter(
+    (a) => a.domain === 'clinic' && a.group !== 'syntax_tree'
+  );
   const next = atoms.find((a) => {
     const st = statusMap.get(a.atomId);
     return st !== 'mastered' && st !== 'exempt_by_cat';
@@ -445,13 +447,17 @@ export async function buildOrUpdateDailyPlan(
         isRemediation: true,
       });
     } else if (topRemMeta) {
+      const isSyntaxAtom = topRemediation.atomId.startsWith('atom:syntax:');
       playlist.push({
         stepId: `step_remediation_${dayKey}`,
-        module: 'clinic',
+        module: isSyntaxAtom ? 'sentences100' : 'clinic',
         badge: '精准补漏 · 5 分钟',
-        title: `高频错因补漏：${topRemMeta.title}`,
+        title: isSyntaxAtom
+          ? `长难句结构补漏：${topRemMeta.title}`
+          : `高频错因补漏：${topRemMeta.title}`,
         description: `近 14 天在 ${topRemediation.distinctItems} 处命中（衰减权 ${topRemediation.decayedWeight}），花 5 分钟顺手扫雷（完成后 7 天冷却）。`,
-        targetCount: 6,
+        targetCount: isSyntaxAtom ? 3 : 6,
+        filterTag: isSyntaxAtom ? topRemediation.atomId : undefined,
         atomId: topRemediation.atomId,
         estimatedMinutes: 5,
         isRemediation: true,

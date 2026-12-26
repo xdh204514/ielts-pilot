@@ -634,6 +634,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
         return (
           c.snapshot.word.toLowerCase().includes(q) ||
           c.snapshot.prompt.toLowerCase().includes(q) ||
+          (c.snapshot.answers[0] || '').toLowerCase().includes(q) ||
+          (c.snapshot.zhHint || '').toLowerCase().includes(q) ||
+          (c.snapshot.detail || '').toLowerCase().includes(q) ||
           (c.snapshot.topicTag || '').toLowerCase().includes(q)
         );
       })
@@ -962,6 +965,26 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                     )}
                   </div>
 
+                  {(() => {
+                    const primary = (currentCard.snapshot.answers[0] || '').trim();
+                    const extraMeaning = (
+                      currentCard.snapshot.zhHint ||
+                      currentCard.snapshot.detail ||
+                      ''
+                    ).trim();
+                    if (!extraMeaning || extraMeaning.toLowerCase() === primary.toLowerCase()) {
+                      return null;
+                    }
+                    return (
+                      <div
+                        data-fsrs-back-meaning="true"
+                        className="text-sm font-semibold text-slate-700 dark:text-slate-200"
+                      >
+                        {extraMeaning}
+                      </div>
+                    );
+                  })()}
+
                   {diffResult && !spellOk && (
                     <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-700 dark:text-rose-300">
                       拼写差异：你输入了 <span className="font-mono font-bold">{typed || '(空)'}</span>，标准拼写为{' '}
@@ -1243,7 +1266,9 @@ export const FsrsView: React.FC<FsrsViewProps> = ({
                           )}
                         </div>
                         <div className="text-slate-600 dark:text-slate-300 line-clamp-1">
-                          {c.snapshot.prompt}
+                          {c.snapshot.prompt.trim().toLowerCase() === c.snapshot.word.trim().toLowerCase()
+                            ? c.snapshot.zhHint || c.snapshot.answers[0] || c.snapshot.detail || c.snapshot.prompt
+                            : c.snapshot.prompt}
                         </div>
                       </div>
                       <div className="shrink-0 text-right space-y-1">

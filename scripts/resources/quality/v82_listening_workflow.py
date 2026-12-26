@@ -164,7 +164,7 @@ PASSAGE_SPECS: List[Dict[str, Any]] = [
     {
         "passageId": "al_p4_01",
         "part": "part4",
-        "topicTag": "urban",
+        "topicTag": "city_housing",
         "title": "Reclaiming Abandoned Railway Viaducts as Urban Greenways",
         "subtitle": "Part 4 学术独白 · 废弃铁路高架桥改造为城市绿道（路标词精听 · 3 填空 + 2 选择）",
         "recommendedMinutes": 7,
@@ -212,7 +212,7 @@ PASSAGE_SPECS: List[Dict[str, Any]] = [
     {
         "passageId": "al_p4_03",
         "part": "part4",
-        "topicTag": "society",
+        "topicTag": "society_culture",
         "title": "Community Tool Libraries and the Circular Neighbourhood Economy",
         "subtitle": "Part 4 学术独白 · 社区工具图书馆与循环邻里经济（实证案例精听 · 3 填空 + 2 选择）",
         "recommendedMinutes": 7,

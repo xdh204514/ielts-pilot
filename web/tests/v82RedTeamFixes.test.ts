@@ -1,0 +1,333 @@
+// @vitest-environment happy-dom
+import 'fake-indexeddb/auto';
+import fs from 'node:fs';
+import path from 'node:path';
+import React, { act } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { buildClinicHash, parseHashRoute } from '../src/app/Router';
+import {
+  addOrGetFsrsCard,
+  db,
+  enrollClinicRuleCards,
+  enrollUnitToFsrs,
+  recordMistakeEvent,
+} from '../src/db/db';
+import { buildOrUpdateDailyPlan } from '../src/engine/localPlannerL0';
+import { UNIFIED_TOPIC_LIST } from '../src/engine/semanticTokens';
+import { FsrsView } from '../src/modules/FsrsView';
+import { SpeakingView } from '../src/modules/SpeakingView';
+import type { V8Manifest } from '../src/types/v8';
+
+(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+
+async function flushUi(ticks = 6) {
+  for (let i = 0; i < ticks; i++) {
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 25));
+    });
+  }
+}
+
+async function resetDb() {
+  await db.fsrsCards.clear();
+  await db.mistakeLedger.clear();
+  await db.atomProgress.clear();
+  await db.speakingTakes.clear();
+  await db.speakingItems.clear();
+  await db.readingVocabItems.clear();
+  await db.studyPlans.clear();
+  await db.profile.clear();
+}
+
+describe('V8.2.1 Red-Team P0/P1 Regression Suite', () => {
+  let host: HTMLDivElement | null = null;
+  let root: Root | null = null;
+
+  beforeEach(async () => {
+    await resetDb();
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = createRoot(host);
+  });
+
+  afterEach(async () => {
+    if (root) {
+      await act(async () => {
+        root?.unmount();
+      });
+      root = null;
+    }
+    if (host) {
+      host.remove();
+      host = null;
+    }
+  });
+
+  it('P0-1: routes atom:syntax:s100_* to sentences100 in Router and localPlannerL0 instead of AtomUnitPlayer dead-end', async () => {
+    const built = buildClinicHash('atom:syntax:s100_l1', 'me');
+    expect(built).toBe('#/practice/sentences100?tag=atom%3Asyntax%3As100_l1&from=me');
+
+    const parsedDirect = parseHashRoute('#/clinic/atom%3Asyntax%3As100_l2?from=today');
+    expect(parsedDirect).toEqual({
+      top: 'practice',
+      module: 'sentences100',
+      filterTag: 'atom:syntax:s100_l2',
+      from: 'today',
+    });
+
+    await recordMistakeEvent({
+      module: 'reading',
+      itemId: 'gr_01_q1',
+      target: 'FALSE',
+      userInput: 'TRUE',
+      errorTags: ['subject_reversal'],
+      deviceType: 'desktop-kb',
+    });
+    await recordMistakeEvent({
+      module: 'reading',
+      itemId: 'gr_02_q2',
+      target: 'FALSE',
+      userInput: 'TRUE',
+      errorTags: ['subject_reversal'],
+      deviceType: 'desktop-kb',
+    });
+
+    const manifestStub: V8Manifest = {
+      packId: 'v8_manifest',
+      version: '8.2.1',
+      schemaVersion: 8,
+      topicTags: [],
+      contentVersions: {
+        starter_public: '1',
+        reading_vocab_core: '1',
+        cat_placement: '1',
+        clinic_spelling_units: '1',
+        clinic_output_cards: '1',
+        roots_drills: '1',
+        root_lookup_index: '1',
+        ielts_guides: '1',
+        ielts_drills: '1',
+        paraphrase_bank: '1',
+        sentences_100: '1',
+      },
+      clinicAtomRegistry: [
+        {
+          atomId: 'atom:syntax:s100_l1',
+          domain: 'clinic',
+          group: 'syntax_tree',
+          title: '第 1 级 · 简单句主干与介词括号剥离',
+        },
+        {
+          atomId: 'atom:clinic:spell_double_consonant',
+          domain: 'clinic',
+          group: 'spelling_redline',
+          title: '高频双写辅音',
+        },
+      ],
+    };
+
+    const plan = await buildOrUpdateDailyPlan(undefined, { manifest: manifestStub, dayKey: '2026-12-27' });
+    const remStep = plan.playlist.find((s) => s.isRemediation);
+    expect(remStep).toBeDefined();
+    expect(remStep?.module).toBe('sentences100');
+    expect(remStep?.filterTag).toBe('atom:syntax:s100_l1');
+    expect(remStep?.atomId).toBe('atom:syntax:s100_l1');
+
+    const nonRemClinic = plan.playlist.find((s) => !s.isRemediation && s.module === 'clinic');
+    if (nonRemClinic) {
+      expect(nonRemClinic.atomId).not.toMatch(/^atom:syntax:/);
+    }
+  });
+
+  it('P0-2 & P1-1: FsrsView renders Chinese meaning on back face even for legacy answers=[word] cards and supports Chinese deck display/search', async () => {
+    await addOrGetFsrsCard({
+      itemId: 'byoc_vocab:ubiquitous',
+      source: 'BYOC 个人语料',
+      cardType: 'vocab',
+      dueOffsetMs: -1000,
+      snapshot: {
+        word: 'ubiquitous',
+        cardKind: 'reading_synonym',
+        prompt: 'ubiquitous',
+        answers: ['ubiquitous'],
+        zhHint: 'adj. 无处不在的',
+        detail: 'adj. 无处不在的',
+      },
+    });
+
+    await act(async () => {
+      root!.render(
+        React.createElement(FsrsView, {
+          useSoftKeyboard: false,
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi();
+
+    // Before flip: Chinese meaning must stay hidden!
+    expect(host!.textContent).toContain('ubiquitous');
+    expect(host!.textContent).not.toContain('无处不在的');
+
+    // Flip card -> back face MUST display Chinese meaning fallback
+    const flipBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('点此翻面核对答案')
+    );
+    expect(flipBtn).toBeTruthy();
+    await act(async () => {
+      flipBtn!.click();
+    });
+    await flushUi();
+    expect(host!.querySelector('[data-fsrs-back-meaning="true"]')?.textContent).toContain('无处不在的');
+
+    // Switch to deck_list -> Chinese meaning shown (not duplicate English) & searchable in Chinese
+    const deckBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('已入库检索')
+    );
+    expect(deckBtn).toBeTruthy();
+    await act(async () => {
+      deckBtn!.click();
+    });
+    await flushUi();
+    expect(host!.textContent).toContain('adj. 无处不在的');
+
+    const searchInput = host!.querySelector('input[type="search"]') as HTMLInputElement | null;
+    expect(searchInput).toBeTruthy();
+    await act(async () => {
+      const nativeSetter = Object.getOwnPropertyDescriptor(
+        window.HTMLInputElement.prototype,
+        'value'
+      )?.set;
+      nativeSetter?.call(searchInput, '无处不在');
+      searchInput!.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await flushUi();
+    expect(host!.textContent).toContain('ubiquitous');
+  });
+
+  it('P0-3: SpeakingView excludes time_machine:* takes from IELTS Speaking archive count and groups', async () => {
+    await db.speakingItems.put({
+      itemId: 'spk_p2_env',
+      module: 'speaking',
+      part: 'part2_3',
+      category: 'Place',
+      topicTag: 'environment',
+      title: 'Describe a quiet green park',
+      linkedThemes: ['environment'],
+      cueCard: 'Describe a quiet green park you enjoy visiting.',
+      bullets: ['Where it is', 'What you do there'],
+      sampleKeywords: 'green space, urban oasis',
+      hiddenStoryNotes: 'Quiet morning walks.',
+      part3Questions: [{ question: 'Why do cities need green parks?', angle_hint: 'wellbeing' }],
+      collocations: [{ phrase: 'green space', zh: '绿地空间' }],
+      tags: ['speaking'],
+      contentHash: 'hash_spk_test',
+    });
+    const dummyBlob = new Blob(['test'], { type: 'audio/webm' });
+    await db.speakingTakes.bulkPut([
+      {
+        takeId: 'take_ielts_1',
+        topicId: 'spk_p2_env',
+        slotKey: 'part2_main',
+        blob: dummyBlob,
+        mimeType: 'audio/webm',
+        durationSec: 45,
+        recordedAt: Date.now() - 2000,
+        pinned: true,
+      },
+      {
+        takeId: 'take_tm_1',
+        topicId: 'time_machine:tm_speak_city_change',
+        slotKey: 'tm_1',
+        blob: dummyBlob,
+        mimeType: 'audio/webm',
+        durationSec: 90,
+        recordedAt: Date.now() - 1000,
+        pinned: true,
+      },
+    ]);
+
+    await act(async () => {
+      root!.render(
+        React.createElement(SpeakingView, {
+          onNotify: () => {},
+        })
+      );
+    });
+    await flushUi();
+
+    // Archive button count MUST be 1 (excluding time_machine take), never 2!
+    const archiveBtn = Array.from(host!.querySelectorAll('button')).find((b) =>
+      b.textContent?.includes('历史多版录音库')
+    );
+    expect(archiveBtn?.textContent).toContain('(1 段)');
+  });
+
+  it('P0-4: academic_listening.json passages strictly align with UNIFIED_TOPIC_LIST (zero urban/society drift)', () => {
+    const packPath = path.resolve(process.cwd(), 'public/packs/v8/academic_listening.json');
+    const data = JSON.parse(fs.readFileSync(packPath, 'utf-8')) as {
+      passages: Array<{ passageId: string; topicTag: string }>;
+    };
+    const allowed = new Set<string>(UNIFIED_TOPIC_LIST);
+    expect(data.passages.length).toBeGreaterThanOrEqual(6);
+    for (const p of data.passages) {
+      expect(allowed.has(p.topicTag), `${p.passageId} has invalid topicTag ${p.topicTag}`).toBe(true);
+    }
+  });
+
+  it('P1-2 & P1-3: enrollUnitToFsrs unifies Word Passport encounters/dedup and enrollClinicRuleCards supports multi-rule root keys', async () => {
+    await db.readingVocabItems.put({
+      itemId: 'lex:read:resilient',
+      tier: 'reading_vocab',
+      ladderTier: 'core',
+      chapterId: 'rv_test_1',
+      chapterTitle: 'Unit Test',
+      word: 'resilient',
+      phonetic: '/rɪˈzɪliənt/',
+      pos: 'adj.',
+      zh: '有韧性的；能迅速恢复的',
+      cefr: 'B2',
+      ieltsFocus: false,
+      exampleEn: 'Coastal ecosystems are remarkably resilient after storms.',
+      exampleZh: '沿海生态系统在风暴后具有惊人的恢复力。',
+    });
+
+    const added = await enrollUnitToFsrs('reading_vocab', 'rv_test_1', 10);
+    expect(added).toBe(1);
+
+    const card = await db.fsrsCards.get('vocab:lex:read:resilient');
+    expect(card).toBeDefined();
+    expect(card?.snapshot.prompt).toBe('resilient');
+    expect(card?.snapshot.answers[0]).toBe('有韧性的；能迅速恢复的');
+    expect(card?.snapshot.encounters?.length).toBe(1);
+    expect(card?.snapshot.encounters?.[0]?.sentence).toContain('Coastal ecosystems');
+
+    const rootAdded = await enrollClinicRuleCards({
+      atomId: 'atom:root:port',
+      badgeTitle: '词根 · port',
+      cardType: 'root',
+      rules: [
+        {
+          ruleIdx: 0,
+          headline: 'port = carry',
+          question: 'What does port mean?',
+          options: ['carry', 'write', 'see'],
+          correctIndex: 0,
+          why: 'Latin portare means to carry.',
+        },
+        {
+          ruleIdx: 1,
+          headline: 'portable vs export',
+          question: 'Which means carry out?',
+          options: ['import', 'export', 'support'],
+          correctIndex: 1,
+          why: 'ex- (out) + port (carry).',
+        },
+      ],
+    });
+    expect(rootAdded).toBe(2);
+    expect(await db.fsrsCards.get('root:port')).toBeDefined();
+    expect(await db.fsrsCards.get('root:port:1')).toBeDefined();
+  });
+});

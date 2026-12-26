@@ -684,6 +684,9 @@ export const LongSentenceEntrySchema = z.object({
   zhTranslation: z.string(),
   analysisTip: z.string(),
   keyVocab: z.array(z.object({ word: z.string(), zh: z.string() })).default([]),
+  atomId: z.string().optional(),
+  syntaxLevel: z.number().int().positive().optional(),
+  syntaxLevelLabel: z.string().optional(),
 });
 export type LongSentenceEntry = z.infer<typeof LongSentenceEntrySchema>;
 

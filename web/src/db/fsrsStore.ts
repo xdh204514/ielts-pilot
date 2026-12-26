@@ -246,33 +246,29 @@ export async function enrollUnitToFsrs(
       .where('chapterId')
       .equals(chapterId)
       .toArray();
-    const existingIds = new Set(
-      (await db.fsrsCards.where('cardType').equals('vocab').toArray()).map((c) => c.itemId)
-    );
-    const toAdd: FsrsCardRecord[] = [];
     for (const row of rows) {
-      if (existingIds.has(row.itemId)) continue;
-      toAdd.push(
-        serializeEmptyFsrsCard({
-          itemId: row.itemId,
-          source: row.chapterTitle || '词汇阶梯',
-          cardType: 'vocab',
-          snapshot: {
-            word: row.word,
-            cardKind: 'reading_synonym',
-            prompt: row.zh,
-            answers: [row.word],
-            phonetic: row.phonetic,
-            pos: row.pos,
-            contextSentence: row.exampleEn || undefined,
-            detail: row.exampleZh || `${row.cefr || ''} 核心词`.trim(),
-          },
-        })
-      );
-      if (toAdd.length >= limit) break;
+      if (added >= limit) break;
+      const res = await addOrGetFsrsCard({
+        itemId: row.itemId,
+        source: row.chapterTitle || '词汇阶梯',
+        cardType: 'vocab',
+        snapshot: {
+          word: row.word,
+          cardKind: 'reading_synonym',
+          prompt: row.word,
+          answers: [row.zh],
+          phonetic: row.phonetic,
+          pos: row.pos,
+          zhHint: row.zh,
+          contextSentence: row.exampleEn || undefined,
+          detail: row.exampleZh || `${row.cefr || ''} 核心词`.trim(),
+        },
+        encounter: row.exampleEn
+          ? { sourceLabel: row.chapterTitle || '词汇阶梯', sentence: row.exampleEn }
+          : undefined,
+      });
+      if (res.created) added++;
     }
-    if (toAdd.length > 0) await db.fsrsCards.bulkPut(toAdd);
-    added = toAdd.length;
   } else if (tier === 'listening_spell') {
     const rows: ListeningItem[] = (
       await db.listeningItems.where('chapterId').equals(chapterId).toArray()
@@ -358,8 +354,14 @@ export async function enrollClinicRuleCards(params: {
   const type: 'rule' | 'root' = params.cardType || 'rule';
   let createdCount = 0;
 
-  for (const r of params.rules.slice(0, 2)) {
-    const key = type === 'root' ? params.atomId.replace(/^atom:root:/, '') : `${params.atomId}:${r.ruleIdx}`;
+  for (const [idx, r] of params.rules.slice(0, 2).entries()) {
+    const rootBase = params.atomId.replace(/^atom:root:/, '');
+    const key =
+      type === 'root'
+        ? idx > 0
+          ? `${rootBase}:${r.ruleIdx}`
+          : rootBase
+        : `${params.atomId}:${r.ruleIdx}`;
     const res = await addOrGetFsrsCard({
       cardId: makeFsrsCardId(type, key),
       itemId: key,

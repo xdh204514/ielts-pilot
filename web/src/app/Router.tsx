@@ -76,6 +76,14 @@ export function buildDeckHash(params?: { from?: PracticeOriginId }): string {
 }
 
 export function buildClinicHash(atomId: string, from?: PracticeOriginId): string {
+  // Syntax atoms (`atom:syntax:s100_l1..l6`) live in HundredSentencesView, never AtomUnitPlayer
+  if (atomId.startsWith('atom:syntax:')) {
+    return buildPracticeHash({
+      module: 'sentences100',
+      filterTag: atomId,
+      from,
+    });
+  }
   const qs = new URLSearchParams();
   if (from) qs.set('from', from);
   const qStr = qs.toString();
@@ -150,10 +158,20 @@ export function parseHashRoute(rawHash: string): AppRoute {
   }
 
   if (head === 'clinic' && segs[1]) {
+    const decodedAtomId = decodeURIComponent(segs[1]);
+    const from = parseOrigin(params.get('from'));
+    if (decodedAtomId.startsWith('atom:syntax:')) {
+      return {
+        top: 'practice',
+        module: 'sentences100',
+        filterTag: decodedAtomId,
+        from,
+      };
+    }
     return {
       top: 'clinic',
-      atomId: decodeURIComponent(segs[1]),
-      from: parseOrigin(params.get('from')),
+      atomId: decodedAtomId,
+      from,
     };
   }
 

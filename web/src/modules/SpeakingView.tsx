@@ -51,7 +51,15 @@ export const SpeakingView: React.FC<SpeakingViewProps> = ({
   onCompleteFlow,
 }) => {
   const allTopics = useLiveQuery(() => db.speakingItems.toArray(), []);
-  const allTakes = useLiveQuery(() => db.speakingTakes.orderBy('recordedAt').reverse().toArray(), []);
+  const allTakes = useLiveQuery(
+    () =>
+      db.speakingTakes
+        .orderBy('recordedAt')
+        .reverse()
+        .toArray()
+        .then((rows) => rows.filter((t) => !t.topicId.startsWith('time_machine:'))),
+    []
+  );
 
   const [subMode, setSubMode] = useState<'studio' | 'mother_tree' | 'fluency_432' | 'archive'>('studio');
   const [partFilter, setPartFilter] = useState<'all' | 'part1' | 'part2_3'>('all');
